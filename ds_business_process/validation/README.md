@@ -63,9 +63,9 @@ V1 to V9 test the ontology. `dsbp_graph.py` tests the documents around it (DSBP-
 | When a row says it amends, refines, confirms, supersedes or widens another, the other row names it back | Link stated on one side only |
 | Every B3 change names its decision | Required link missing |
 | The counts the documents promise match their sources: locked and held questions, B3's changes by kind, skill-gap rows, Step 4 facts | Count that does not add up |
-| Every repository path a file cites exists. A path a done line of `../GOAL.md` names, for a file a later step makes, is pending, not a finding | Link to nothing |
+| Every repository path a file cites exists. A path a done line of `../GOAL.md` names, for a file a later step makes, is pending, not a finding. A path in `OUTSIDE_FILES`, the working research that stays in the project's working files (`../README.md`), is recorded as an outside file, not a finding | Link to nothing |
 | A row or ID the parser cannot read is reported, never skipped | Unreadable source form |
 
 Its commands: `check` prints the findings and exits 1 when there are any; `summary` counts nodes and links; `impact ID` lists what is linked to a decision, question, change or file within three hops, so run it before you change what the ID names; `query 'CYPHER'` runs read-only Cypher; `export` prints the graph as Cypher. `check`, `summary` and `export` need only Python. `impact` and `query` need `relate`.
 
-`scripts/check.sh` runs its tests, and runs `check` report-only: it prints the findings and does not fail. On 2026-11-28 it found 13: 8 links between decisions stated on one side only, and 5 citations of files in `research/`, which is not in the repository. Once those are fixed or settled, `check` becomes a gate.
+`scripts/check.sh` runs its tests, then runs `check` as a gate: any finding fails the script. On 2026-11-28 `check` first found 13: 8 links between decisions stated on one side only, and 5 citations of files in `research/`, which is not in the repository. The 8 rows now name their links back, and the 4 research files are listed in `OUTSIDE_FILES`, since they stay outside the public repository on purpose.

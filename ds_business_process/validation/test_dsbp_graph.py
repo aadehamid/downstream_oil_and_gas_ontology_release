@@ -357,6 +357,16 @@ class Project(Fixture):
         os.makedirs(start, exist_ok=True)
         self.assertEqual(dsbp_graph.repo_root(start), self.root)
 
+    def test_a_listed_outside_file_is_recorded_not_reported(self):
+        write(self.root, dsbp_graph.BUILD_STATUS, STATUS + "\nSee `research/peer-hierarchy-findings.md`.\n")
+        self.assertEqual(self.findings(), [])
+        graph = dsbp_graph.build(self.root)
+        self.assertEqual(graph.nodes["research/peer-hierarchy-findings.md"]["label"], "OutsideFile")
+
+    def test_an_unlisted_research_path_is_still_reported(self):
+        write(self.root, dsbp_graph.BUILD_STATUS, STATUS + "\nSee `research/gone.md`.\n")
+        self.assertTrue(any("points to research/gone.md" in f for f in self.findings()), self.findings())
+
     def test_a_path_a_done_line_promises_is_pending(self):
         graph = dsbp_graph.build(self.root)
         self.assertEqual(graph.nodes["migration/files.csv"]["label"], "PendingPath")

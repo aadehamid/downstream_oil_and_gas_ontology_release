@@ -312,6 +312,15 @@ SKIP_DIRS = {f"{DSBP}/validation"}
 # others (a path inside a cited standard's own files) lead outside on purpose.
 PATH_ROOTS = {"research", "registers", "foundations", "batches", "validation", "migration", "vision", "reviews",
               "tooling", "ontology", DSBP, "scripts", "business_architecture", "kpi_store", "skills"}
+# Working research the documents cite but the public repository leaves out on purpose: it discusses the
+# internal structure of the 1.2 baseline, so it stays in the project's working files (ds_business_process/README.md).
+# A citation of one of these is recorded as an outside file, not reported. Any other missing path is still a finding.
+OUTSIDE_FILES = {
+    "research/peer-hierarchy-findings.md",
+    "research/peer-hierarchy-evidence.csv",
+    "research/local-review/registry-search-2026-11-24.md",
+    "research/sources/talisman-catalog-comparison-2026-11-24.md",
+}
 PATH = re.compile(r"`([A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)+\.(?:md|csv|py|sh|ttl|yaml|txt|json))`")
 CITE = re.compile(r"DSBP-DEC-(\d+)((?:(?:,| and|, and| to) \d{4}(?![\d-]))*)(?![\d-])")
 # Links one decision's row states to another, and the way each reads. A link is stated on the row
@@ -480,7 +489,10 @@ def read_documents(graph):
                 here = os.path.dirname(rel)
                 if any(os.path.exists(os.path.join(graph.root, base, p)) for base in (here, DSBP, "")):
                     continue
-                if rel == GOAL and DONE_LINE.match(line):  # a done line promises files a later step makes
+                if p in OUTSIDE_FILES:
+                    graph.node("OutsideFile", p, where)
+                    graph.link(rel, "CITES_OUTSIDE", p, where)
+                elif rel == GOAL and DONE_LINE.match(line):  # a done line promises files a later step makes
                     graph.node("PendingPath", p, where)
                     graph.link(rel, "PROMISES", p, where)
                 else:
