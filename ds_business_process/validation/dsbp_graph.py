@@ -321,11 +321,12 @@ OUTSIDE_FILES = {
     "research/local-review/registry-search-2026-11-24.md",
     "research/sources/talisman-catalog-comparison-2026-11-24.md",
 }
-# Files a decision renamed, as old path: (new path, decision). A quoted review keeps the old name as it was said, so a
-# citation of an old path is recorded as a renamed path while its new name exists, not reported. Once the new name is
-# gone too, the old one is a finding again.
+# Files a decision renamed: old path -> (new path, the decision that renamed it, the one decision row that may still
+# cite the old path). A quoted review keeps the old name as it was said, so on that row only, and while the new file
+# exists, the old path is recorded as a renamed path rather than reported. Anywhere else the old path is a finding.
+# Paths are relative to ds_business_process/.
 RENAMED_FILES = {
-    "migration/core-b3-approved.txt": ("migration/core-approved.txt", "DSBP-DEC-0053"),
+    "migration/core-b3-approved.txt": ("migration/core-approved.txt", "DSBP-DEC-0053", "DSBP-DEC-0050"),
 }
 PATH = re.compile(r"`([A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)+\.(?:md|csv|py|sh|ttl|yaml|txt|json))`")
 CITE = re.compile(r"DSBP-DEC-(\d+)((?:(?:,| and|, and| to) \d{4}(?![\d-]))*)(?![\d-])")
@@ -498,11 +499,14 @@ def read_documents(graph):
                 if any(os.path.exists(os.path.join(graph.root, base, p)) for base in (here, DSBP, "")):
                     continue
                 renamed = RENAMED_FILES.get(p)
-                if renamed and os.path.exists(os.path.join(graph.root, DSBP, renamed[0])):
-                    graph.node("RenamedPath", p, where, decision=renamed[1])
-                    graph.node("File", renamed[0], where)
-                    graph.link(rel, "CITES_RENAMED", p, where)
-                    graph.link(p, "RENAMED_TO", renamed[0], where)
+                if (renamed and rel == REGISTER and line.startswith(f"| {renamed[2]} |")
+                        and os.path.exists(os.path.join(graph.root, DSBP, renamed[0]))):
+                    new_path = f"{DSBP}/{renamed[0]}"
+                    graph.node("RenamedPath", p, where)
+                    graph.node("File", new_path, where)
+                    graph.link(renamed[2], "CITES_RENAMED", p, where)
+                    graph.link(p, "RENAMED_TO", new_path, where)
+                    graph.link(p, "RENAMED_BY", renamed[1], where)
                 elif p in OUTSIDE_FILES:
                     graph.node("OutsideFile", p, where)
                     graph.link(rel, "CITES_OUTSIDE", p, where)
