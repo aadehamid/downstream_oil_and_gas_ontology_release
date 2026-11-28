@@ -363,6 +363,11 @@ class Project(Fixture):
         graph = dsbp_graph.build(self.root)
         self.assertEqual(graph.nodes["research/peer-hierarchy-findings.md"]["label"], "OutsideFile")
 
+    def test_the_evidence_table_a_done_line_promises_stays_pending(self):
+        write(self.root, dsbp_graph.GOAL, GOAL + "6. Each node has a row in `research/peer-hierarchy-evidence.csv`.\n")
+        graph = dsbp_graph.build(self.root)
+        self.assertEqual(graph.nodes["research/peer-hierarchy-evidence.csv"]["label"], "PendingPath")
+
     def test_an_unlisted_research_path_is_still_reported(self):
         write(self.root, dsbp_graph.BUILD_STATUS, STATUS + "\nSee `research/gone.md`.\n")
         self.assertTrue(any("points to research/gone.md" in f for f in self.findings()), self.findings())
