@@ -368,6 +368,16 @@ class Project(Fixture):
         graph = dsbp_graph.build(self.root)
         self.assertEqual(graph.nodes["research/peer-hierarchy-findings.md"]["label"], "OutsideFile")
 
+    def test_a_renamed_file_is_recorded_while_its_new_name_exists(self):
+        write(self.root, dsbp_graph.BUILD_STATUS, STATUS + "\nSee `migration/core-b3-approved.txt`.\n")
+        self.assertTrue(any("points to migration/core-b3-approved.txt" in f for f in self.findings()), self.findings())
+        write(self.root, "ds_business_process/migration/core-approved.txt", "DSBP-P-000001\n")
+        self.assertEqual(self.findings(), [])
+        graph = dsbp_graph.build(self.root)
+        self.assertEqual(graph.nodes["migration/core-b3-approved.txt"]["label"], "RenamedPath")
+        self.assertIn(("migration/core-b3-approved.txt", "RENAMED_TO", "migration/core-approved.txt"), graph.edges)
+        self.assertEqual(graph.nodes["migration/core-b3-approved.txt"]["props"]["decision"], "DSBP-DEC-0053")
+
     def test_the_evidence_table_a_done_line_promises_stays_pending(self):
         write(self.root, dsbp_graph.GOAL, GOAL + "6. Each node has a row in `research/peer-hierarchy-evidence.csv`.\n")
         graph = dsbp_graph.build(self.root)
