@@ -333,9 +333,11 @@ DECISION_LINKS = [(kind, re.compile(pattern, re.I)) for kind, pattern in [
     ("REFINES", rf"\brefines {_ID}"),
     ("REFINED_BY", rf"\brefined on {_DATE} by {_ID}"),
     ("CONFIRMS", rf"\bconfirms {_ID}"),
+    ("CONFIRMED_BY", rf"\bconfirmed on {_DATE} by {_ID}"),
     ("SUPERSEDES", rf"\bsupersedes {_ID}"),
     ("SUPERSEDED_BY", rf"\bsuperseded on {_DATE} by {_ID}"),
     ("WIDENED_BY", rf"\bwidened {_DATE} [^().|]*\({_ID}\)"),
+    ("WIDENS", rf"\bwidens {_ID}"),
 ]]
 # Promised counts in prose, read where any document states them.
 # "locks 61 of the 70 questions", "61 of the 70 questions in `file.md` are locked", "61 of the 70 are locked";

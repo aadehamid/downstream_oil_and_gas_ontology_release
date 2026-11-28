@@ -281,6 +281,11 @@ class Project(Fixture):
              "# Goal", "# Goal\n\nSee `registers/typo.md`."),
             ("the decision cell 'see above' names no decision", dsbp_graph.B3_CHANGES, "move,DSBP-DEC-0002", "move,see above"),
             ("skill-gaps.csv:3: row has no id", dsbp_graph.SKILL_GAPS, "SG-02,b", ",b"),
+            # Review (Gemini): the back-note forms the register uses, "Confirmed on ... by" and "Widens", are read too.
+            ("DSBP-DEC-0003 widens DSBP-DEC-0002, but DSBP-DEC-0002's row does not name DSBP-DEC-0003",
+             dsbp_graph.REGISTER, "Third, replacing 0001.", "Third, replacing 0001. Widens DSBP-DEC-0002."),
+            ("DSBP-DEC-0004 confirmed by DSBP-DEC-0001, but DSBP-DEC-0001's row does not name DSBP-DEC-0004",
+             dsbp_graph.REGISTER, "| Fourth. |", "| Fourth. Confirmed on 2026-11-26 by DSBP-DEC-0001. |"),
         ]
         for message, rel, old, new in cases:
             with self.subTest(message):
