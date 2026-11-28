@@ -215,7 +215,8 @@ def taxonomy_failures(graph: rdflib.Graph, tmp_path) -> list[str]:
 
 
 def unlisted_taxonomy_failures(failures: list[str]) -> tuple[list[str], dict[str, int]]:
-    known = list(csv.DictReader(KNOWN.open(encoding="utf-8")))
+    with KNOWN.open(encoding="utf-8") as fh:
+        known = list(csv.DictReader(fh))
     counts = {row["id"]: 0 for row in known}
     unlisted = []
     for failure in failures:

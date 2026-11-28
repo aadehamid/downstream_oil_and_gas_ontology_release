@@ -48,7 +48,8 @@ B5 = _load_b5()
 
 
 def read_register(path: Path = REGISTER) -> list[dict]:
-    rows = list(csv.DictReader(path.open(encoding="utf-8")))
+    with path.open(encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
     for r in rows:
         if r["disposition"] not in DISPOSITIONS:
             raise ValueError(f"{r['id']}: unknown disposition {r['disposition']!r}")
