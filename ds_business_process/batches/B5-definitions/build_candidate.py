@@ -9,6 +9,9 @@ What a row of changes.csv does, by its `change`:
 - scope, reciprocal: changes only the scope note, by `scope_mode` (replace it, or append a sentence);
 - sources: changes only the sources, and appends to the scope note when the row has one;
 - exclude: the concept leaves the release, with its reason in the migration map.
+A row's `editorial_note`, when it has one, is added as a skos:editorialNote: the decision behind a boundary, or work a
+later batch will do, which is for the ontology's maintainers rather than its readers. `read_changes` refuses a row
+that breaks the rules of its kind (RULES).
 Every changed concept loses the predecessor's private workbook as a source (check V6 and DSBP-DEC-0002) and gets a
 change note naming this batch's decision.
 """
@@ -16,6 +19,7 @@ from __future__ import annotations
 
 import csv
 import importlib.util
+import re
 import sys
 from pathlib import Path
 
@@ -47,16 +51,60 @@ def _load_b3():
 B3, CE = _load_b3()
 
 
+DECISION_IDS = re.compile(r"DSBP-DEC-\d{4}(; DSBP-DEC-\d{4})*")
+# What each kind of row may carry: whether it needs a definition (True), may not have one (False); whether it needs
+# sources; and the scope modes it may use.
+RULES = {
+    "rewrite": dict(definition=True, sources=True, modes={"replace"}),
+    "add": dict(definition=True, sources=True, modes={"replace"}),
+    "scope": dict(definition=False, sources=False, modes={"replace", "append"}),
+    "reciprocal": dict(definition=False, sources=False, modes={"replace", "append"}),
+    "sources": dict(definition=False, sources=True, modes={"append", "none"}),
+    "exclude": dict(definition=False, sources=False, modes={"none"}),
+}
+
+
 def read_changes(path: Path = CHANGES) -> list[dict]:
-    rows = list(csv.DictReader(path.open(encoding="utf-8")))
+    """The change list, refused when a row breaks the rules of its kind, so that a typo cannot be applied silently."""
+    with path.open(encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    seen = set()
     for r in rows:
+        cid = r["id"]
         if r["change"] not in KINDS or r["scope_mode"] not in MODES:
-            raise ValueError(f"{r['id']}: unknown change {r['change']!r} or scope mode {r['scope_mode']!r}")
+            raise ValueError(f"{cid}: unknown change {r['change']!r} or scope mode {r['scope_mode']!r}")
+        if cid in seen:
+            raise ValueError(f"{cid}: two rows change the same concept")
+        seen.add(cid)
+        rule = RULES[r["change"]]
+        if bool(r["definition"]) != rule["definition"]:
+            raise ValueError(f"{cid}: a {r['change']} row {'needs' if rule['definition'] else 'may not carry'} "
+                             f"a definition")
+        if bool(source_keys(r)) != rule["sources"]:
+            raise ValueError(f"{cid}: a {r['change']} row {'needs' if rule['sources'] else 'may not carry'} sources")
+        if r["scope_mode"] not in rule["modes"]:
+            raise ValueError(f"{cid}: a {r['change']} row may not use scope mode {r['scope_mode']!r}")
+        if (r["scope_mode"] == "none") == bool(r["scope_note"]):
+            raise ValueError(f"{cid}: scope mode {r['scope_mode']!r} "
+                             f"{'may not carry' if r['scope_mode'] == 'none' else 'needs'} a scope note")
+        if not DECISION_IDS.fullmatch(r["decision"]):
+            raise ValueError(f"{cid}: decision {r['decision']!r} is not a list of DSBP-DEC IDs")
     return rows
 
 
 def read_sources(path: Path = SOURCES) -> dict[str, dict]:
-    return {r["key"]: r for r in csv.DictReader(path.open(encoding="utf-8"))}
+    """The source list, refused when two rows share a key or a web address, or a date is not a real one."""
+    with path.open(encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    keys, urls = [r["key"] for r in rows], [r["url"] for r in rows]
+    if len(keys) != len(set(keys)) or len(urls) != len(set(urls)):
+        raise ValueError("two sources share a key or a web address")
+    for r in rows:
+        if not d._is_date(r["access_date"]):
+            raise ValueError(f"{r['key']}: access date {r['access_date']!r} is not a date such as 2026-11-28")
+        if r["issued"]:
+            issued(r["issued"])
+    return {r["key"]: r for r in rows}
 
 
 def source_keys(r: dict) -> list[str]:
@@ -64,10 +112,13 @@ def source_keys(r: dict) -> list[str]:
 
 
 def issued(text: str) -> Literal:
-    """An issue date, typed: a full date as xsd:date, a month (such as ISO 31000's 2018-02) as xsd:gYearMonth."""
-    if len(text) == 7:
+    """An issue date, typed: a full date as xsd:date, a month (such as ISO 31000's 2018-02) as xsd:gYearMonth.
+    Anything else, such as 2026-13 or 2026-02-31, is refused."""
+    if re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", text):
         return Literal(text, datatype=XSD.gYearMonth)
-    return Literal(text, datatype=XSD.date)
+    if d._is_date(text):
+        return Literal(text, datatype=XSD.date)
+    raise ValueError(f"issue date {text!r} is neither a month (2018-02) nor a date (2018-02-15)")
 
 
 def build_b3() -> tuple[rdflib.Graph, list[dict], set[str]]:
@@ -92,7 +143,7 @@ def cite(g: rdflib.Graph, s: URIRef, src: dict) -> str:
 
 def apply(g: rdflib.Graph, rows: list[dict], changes: list[dict], sources: dict[str, dict]) -> set[str]:
     """Applies the changes to g and rows in place; returns the IDs this batch changes, in old local IDs (check V3)."""
-    new_to_old = {r["new_iri"]: d.local_id(r["baseline_iri"]) for r in rows if r["new_iri"]}
+    new_to_old = {r["new_iri"]: d.local_id(r["baseline_iri"]) for r in rows if r["new_iri"] and r["baseline_iri"]}
     approved = set()
     for c in changes:
         s = URIRef(d.NEW_PROC + c["id"])
@@ -113,8 +164,10 @@ def apply(g: rdflib.Graph, rows: list[dict], changes: list[dict], sources: dict[
         if c["scope_mode"] == "replace":
             g.remove((s, SKOS.scopeNote, None))
             g.add((s, SKOS.scopeNote, Literal(c["scope_note"], lang="en")))
-        elif c["scope_mode"] == "append" and c["scope_note"]:
+        elif c["scope_mode"] == "append":
             g.add((s, SKOS.scopeNote, Literal(c["scope_note"], lang="en")))
+        if c["editorial_note"]:
+            g.add((s, SKOS.editorialNote, Literal(c["editorial_note"], lang="en")))
         for src in list(g.objects(s, DCTERMS.source)):
             if d.INTERNAL_SOURCE.search(str(src)):
                 g.remove((s, DCTERMS.source, src))
@@ -133,8 +186,9 @@ def declare_access_date(g: rdflib.Graph, sources: dict[str, dict]) -> set[str]:
     p = d.DSBP.accessDate
     g.add((p, RDF.type, OWL.AnnotationProperty))
     g.add((p, RDFS.label, Literal("access date", lang="en")))
-    g.add((p, SKOS.definition, Literal("The day on which a cited source was last consulted and found to hold what "
-                                       "it is cited for.", lang="en")))
+    g.add((p, SKOS.definition, Literal("The day on which a cited source was last opened and found to hold what it "
+                                       "is cited for, so that a reader of the ontology can judge how current the "
+                                       "citation is and when to check it again.", lang="en")))
     g.add((p, SKOS.scopeNote, Literal("ISO 690 calls it the date of citation. Dublin Core has no term for it, so "
                                       "this ontology defines one. Its value is an xsd:date, such as 2026-11-28 "
                                       "(check V6).", lang="en")))

@@ -345,7 +345,7 @@ def only_approved_changed(baseline: rdflib.Graph, candidate: rdflib.Graph, rows:
         old, new = URIRef(r["baseline_iri"]), URIRef(r["new_iri"])
         before = _statements(baseline, old, mapping, ignore)
         after = _statements(candidate, new, {}, ignore)
-        if before != after and not {local_id(str(old)), local_id(str(new))} & approved:
+        if before != after and not {local_id(str(old)), local_id(str(new)), str(old), str(new)} & approved:
             fails.append(f"V3: {local_id(str(old))} (now {local_id(str(new))}) changed but is not on the approved list "
                          f"({len(before - after)} statements removed, {len(after - before)} added)")
     known = {r["new_iri"] for r in rows if r.get("new_iri")}
@@ -354,7 +354,7 @@ def only_approved_changed(baseline: rdflib.Graph, candidate: rdflib.Graph, rows:
             continue
         if not NEW_IRI.fullmatch(str(s)):
             fails.append(f"V3: {s} is in the candidate but is neither a mapped concept nor a new neutral ID")
-        elif local_id(str(s)) not in approved:
+        elif local_id(str(s)) not in approved and str(s) not in approved:
             fails.append(f"V3: {local_id(str(s))} is a new concept but is not on the approved list")
     before, after = _others(baseline, mapping, ignore), _others(candidate, {}, ignore)
     for s in sorted(set(before) | set(after), key=str):
