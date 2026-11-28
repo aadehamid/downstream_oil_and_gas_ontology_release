@@ -281,6 +281,11 @@ class Project(Fixture):
              "# Goal", "# Goal\n\nSee `registers/typo.md`."),
             ("the decision cell 'see above' names no decision", dsbp_graph.B3_CHANGES, "move,DSBP-DEC-0002", "move,see above"),
             ("skill-gaps.csv:3: row has no id", dsbp_graph.SKILL_GAPS, "SG-02,b", ",b"),
+            # Review (Gemini): the back-note forms the register uses, "Confirmed on ... by" and "Widens", are read too.
+            ("DSBP-DEC-0003 widens DSBP-DEC-0002, but DSBP-DEC-0002's row does not name DSBP-DEC-0003",
+             dsbp_graph.REGISTER, "Third, replacing 0001.", "Third, replacing 0001. Widens DSBP-DEC-0002."),
+            ("DSBP-DEC-0004 confirmed by DSBP-DEC-0001, but DSBP-DEC-0001's row does not name DSBP-DEC-0004",
+             dsbp_graph.REGISTER, "| Fourth. |", "| Fourth. Confirmed on 2026-11-26 by DSBP-DEC-0001. |"),
         ]
         for message, rel, old, new in cases:
             with self.subTest(message):
@@ -356,6 +361,21 @@ class Project(Fixture):
         start = os.path.join(self.root, "ds_business_process", "validation")
         os.makedirs(start, exist_ok=True)
         self.assertEqual(dsbp_graph.repo_root(start), self.root)
+
+    def test_a_listed_outside_file_is_recorded_not_reported(self):
+        write(self.root, dsbp_graph.BUILD_STATUS, STATUS + "\nSee `research/peer-hierarchy-findings.md`.\n")
+        self.assertEqual(self.findings(), [])
+        graph = dsbp_graph.build(self.root)
+        self.assertEqual(graph.nodes["research/peer-hierarchy-findings.md"]["label"], "OutsideFile")
+
+    def test_the_evidence_table_a_done_line_promises_stays_pending(self):
+        write(self.root, dsbp_graph.GOAL, GOAL + "6. Each node has a row in `research/peer-hierarchy-evidence.csv`.\n")
+        graph = dsbp_graph.build(self.root)
+        self.assertEqual(graph.nodes["research/peer-hierarchy-evidence.csv"]["label"], "PendingPath")
+
+    def test_an_unlisted_research_path_is_still_reported(self):
+        write(self.root, dsbp_graph.BUILD_STATUS, STATUS + "\nSee `research/gone.md`.\n")
+        self.assertTrue(any("points to research/gone.md" in f for f in self.findings()), self.findings())
 
     def test_a_path_a_done_line_promises_is_pending(self):
         graph = dsbp_graph.build(self.root)
