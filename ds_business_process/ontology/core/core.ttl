@@ -12,7 +12,7 @@ ns2:accessDate a owl:AnnotationProperty ;
     dcterms:source <https://www.iso.org/standard/72642.html> ;
     rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology> ;
     skos:definition "The day on which a cited source was last opened and found to hold what it is cited for, so that a reader of the ontology can judge how current the citation is and when to check it again."@en ;
-    skos:scopeNote "ISO 690 calls it the date of citation. Dublin Core has no term for it, so this ontology defines one. Its value is an xsd:date, such as 2026-11-28 (check V6)."@en .
+    skos:scopeNote "ISO 690 calls it the date of citation. Dublin Core has no term for it, so this ontology defines one. Its value is an xsd:date, such as 2026-11-28."@en .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000012> a skos:Concept ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000011> ;
@@ -2103,11 +2103,11 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
         <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
     skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0029)."@en ;
-    skos:definition "Give the business legal advice and representation, keep its corporate governance and records as corporate secretary, and manage its relations with governments, regulators, the public and its own people, so that the business acts within the law and speaks with one voice."@en ;
+    skos:definition "Give the business legal advice and representation, keep its corporate governance and records as corporate secretary, and manage its relations with governments and its communications, so that the business acts within the law and speaks with one voice."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000681" ;
     skos:prefLabel "Legal & External Affairs"@en ;
-    skos:scopeNote "Includes legal advice; contract, transaction and dispute support; litigation; regulatory and compliance advice; corporate governance, the corporate secretary and entity management; government and regulatory affairs; public, media and community relations; and internal communications. It advises Environment, Health & Safety on legal privilege, enforcement exposure and disclosure when an incident raises them."@en ;
+    skos:scopeNote "Includes legal advice, corporate governance and the corporate secretary, government affairs, and communications. It advises Environment, Health & Safety on legal privilege, enforcement exposure and disclosure when an incident raises them."@en ;
     ns1:apqcMappingDecision <https://w3id.org/mpc/ontology/modules/core/apqc-mapping-decision/rejected> ;
     ns1:priorPreferredLabel "Legal & Corp Comm"@en ;
     ns1:taxonomyLevel 1 .
@@ -2305,7 +2305,7 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
         <https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/cvx-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000676> ;
     skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0030)."@en ;
-    skos:definition "Make petrochemicals and plastics from petroleum-derived feedstocks, in the company's own plants or through a joint venture it holds, and market them, so that those feedstocks reach chemical markets as products to specification."@en ;
+    skos:definition "Make chemicals, synthetic rubber and plastics from petroleum-derived feedstocks, in the company's own plants or through a joint venture it holds, and market them, so that those feedstocks reach chemical markets as products to specification."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000713" ;
     skos:prefLabel "Petrochemicals"@en ;
@@ -2319,7 +2319,7 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
         <https://www.sec.gov/Archives/edgar/data/821483/000082148326000005/parr-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000399> ;
     skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0045)."@en ;
-    skos:definition "Run the fuel stations and convenience stores where the company sells fuel and goods to consumers, so that consumers can buy from the company's own sites."@en ;
+    skos:definition "Run the fuel stations and convenience stores where the company sells fuel and goods to consumers, so that its products reach consumers directly rather than through resellers."@en ;
     skos:editorialNote "Site pricing is placed here to settle the overlap batch B3's definition review found (DSBP-DEC-0045)."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000714" ;
@@ -7925,11 +7925,11 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
         <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
     skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0026)."@en ;
-    skos:definition "Set where and how the company will compete, plan its portfolio, and find, assess and close acquisitions, divestitures, joint ventures and new businesses, so that the portfolio serves the company's long-term goals."@en ;
+    skos:definition "Set where and how the company will compete, plan its portfolio, and find, assess and close new business opportunities, so that the portfolio serves the company's long-term goals."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000710" ;
     skos:prefLabel "Strategy & Business Development"@en ;
-    skos:scopeNote "Includes vision and strategy, portfolio planning, the strategic business plan (Develop Strategic Business Plan), and business development through acquisitions, divestitures, joint ventures and new businesses."@en ;
+    skos:scopeNote "Includes vision and strategy, portfolio planning, the strategic business plan (Develop Strategic Business Plan), and business development."@en ;
     ns1:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000711> a skos:Concept ;
@@ -11043,7 +11043,7 @@ Out of scope: Employment status, classification, compensation, ratings, promotio
     skos:notation "DSBP-P-000684" ;
     skos:prefLabel "Refining"@en ;
     skos:scopeNote "Encompasses refinery production operations and the planning, execution, and recovery activities required to maintain refinery assets, reliability, integrity, safety, and operating availability, including major maintenance and turnarounds."@en,
-        "Where a company has Lubricants & Specialties or Petrochemicals as processes of their own, finishing and selling lubricants and making chemicals belong there; Refining makes the base oils and petrochemical feedstocks it supplies them."@en ;
+        "Where a company has Lubricants & Specialties or Petrochemicals as processes of their own, making base oils and finished lubricants, and making chemicals, belong there; Refining supplies them the distillate and residue streams and the petrochemical feedstocks they start from."@en ;
     ns1:apqcMappingDecision <https://w3id.org/mpc/ontology/modules/core/apqc-mapping-decision/no-candidate> ;
     ns1:taxonomyLevel 1 .
 

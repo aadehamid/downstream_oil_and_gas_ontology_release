@@ -5,7 +5,7 @@ changes.csv, with the sources in sources.csv. It writes the working core, the mi
 (DSBP-DEC-0053), and the tests fail when a committed file differs by one byte from a fresh run.
 
 What a row of changes.csv does, by its `change`:
-- rewrite, add: sets the definition (when the row has one) and the scope note, and cites the row's sources;
+- rewrite, add: sets the definition and the scope note, and cites the row's sources;
 - scope, reciprocal: changes only the scope note, by `scope_mode` (replace it, or append a sentence);
 - sources: changes only the sources, and appends to the scope note when the row has one;
 - exclude: the concept leaves the release, with its reason in the migration map.
@@ -190,8 +190,8 @@ def declare_access_date(g: rdflib.Graph, sources: dict[str, dict]) -> set[str]:
                                        "is cited for, so that a reader of the ontology can judge how current the "
                                        "citation is and when to check it again.", lang="en")))
     g.add((p, SKOS.scopeNote, Literal("ISO 690 calls it the date of citation. Dublin Core has no term for it, so "
-                                      "this ontology defines one. Its value is an xsd:date, such as 2026-11-28 "
-                                      "(check V6).", lang="en")))
+                                      "this ontology defines one. Its value is an xsd:date, such as "
+                                      "2026-11-28.", lang="en")))
     g.add((p, RDFS.isDefinedBy, URIRef(str(d.DSBP).rstrip("/"))))
     return {str(p), cite(g, p, sources["iso-690"])}
 
