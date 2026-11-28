@@ -2107,7 +2107,7 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000681" ;
     skos:prefLabel "Legal & External Affairs"@en ;
-    skos:scopeNote "Includes legal advice, corporate governance and the corporate secretary, government affairs, and communications. It advises Environment, Health & Safety on legal privilege, enforcement exposure and disclosure when an incident raises them."@en ;
+    skos:scopeNote "Includes legal advice, corporate governance and the corporate secretary, government affairs, and communications. It advises Environment, Health & Safety on legal privilege, enforcement exposure, disclosure, litigation holds, regulator strategy and approved internal and external communications when an incident raises them."@en ;
     ns1:apqcMappingDecision <https://w3id.org/mpc/ontology/modules/core/apqc-mapping-decision/rejected> ;
     ns1:priorPreferredLabel "Legal & Corp Comm"@en ;
     ns1:taxonomyLevel 1 .
@@ -2309,7 +2309,7 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000713" ;
     skos:prefLabel "Petrochemicals"@en ;
-    skos:scopeNote "Includes making and selling petrochemicals and plastics from petrochemical feedstocks, whether in the company's own plants or through a joint venture it holds. Supplying the feedstock streams from a refinery belongs to Refining. A company without this business leaves this process empty."@en ;
+    skos:scopeNote "Includes making and selling chemicals, synthetic rubber and plastics from petrochemical feedstocks, whether in the company's own plants or through a joint venture it holds. Supplying the feedstock streams from a refinery belongs to Refining. A company without this business leaves this process empty."@en ;
     ns1:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000714> a skos:Concept ;
@@ -11043,7 +11043,7 @@ Out of scope: Employment status, classification, compensation, ratings, promotio
     skos:notation "DSBP-P-000684" ;
     skos:prefLabel "Refining"@en ;
     skos:scopeNote "Encompasses refinery production operations and the planning, execution, and recovery activities required to maintain refinery assets, reliability, integrity, safety, and operating availability, including major maintenance and turnarounds."@en,
-        "Where a company has Lubricants & Specialties or Petrochemicals as processes of their own, making base oils and finished lubricants, and making chemicals, belong there; Refining supplies them the distillate and residue streams and the petrochemical feedstocks they start from."@en ;
+        "Where a company has Lubricants & Specialties or Petrochemicals as processes of their own, making base oils and finished lubricants, and making chemicals, synthetic rubber and plastics, belong there; Refining supplies them the distillate and residue streams and the petrochemical feedstocks they start from."@en ;
     ns1:apqcMappingDecision <https://w3id.org/mpc/ontology/modules/core/apqc-mapping-decision/no-candidate> ;
     ns1:taxonomyLevel 1 .
 
