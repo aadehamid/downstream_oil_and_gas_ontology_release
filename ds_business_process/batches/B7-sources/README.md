@@ -1,6 +1,6 @@
 # Batch B7: public sources for processes that cite none (applied, part 1)
 
-Status: applied by script on top of batch B6 (DSBP-DEC-0062, decided, delegated under DSBP-DEC-0040). `build_candidate.py --out --map-out --approved-out` writes the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv` and `../../migration/core-approved.txt`. This batch's test took the byte comparison over from B6's (DSBP-DEC-0050).
+Status: applied by script on top of batch B6 (DSBP-DEC-0062, delegated under DSBP-DEC-0040; decided once the independent reviewer agrees). `build_candidate.py --out --map-out --approved-out` writes the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv` and `../../migration/core-approved.txt`. This batch's test took the byte comparison over from B6's (DSBP-DEC-0050).
 
 ## Why
 
@@ -13,7 +13,7 @@ After batch B6, 206 of the 709 processes cite no source: they cited only the pri
 | Change | Count | What the batch does |
 |---|---|---|
 | sources | 2 | Cites the sources and keeps the definition, since the sources say what it says. |
-| rewrite | 9 | Also sets a new definition. The sources support a narrower or plainer wording, and a term that fewer than three companies name becomes an example or leaves (other hydrocarbons and affiliated shippers on pipelines; blending at terminals; towboats and barges as the only kind of vessel; allocating and tracking storage capacity; excess storage charges). One rewrite also adds what three companies name and the old wording left out: billing a terminal customer's shortfall against its committed throughput. |
+| rewrite | 9 | Also sets a new definition. The sources support a narrower or plainer wording, and a term that fewer than three companies name becomes an example or leaves (other hydrocarbons, shippers and affiliated shippers on pipelines; blending at terminals; towboats and barges as the only kind of vessel, and refiners as the customers; billing marine fees; allocating and tracking storage capacity; excess storage charges). |
 
 A row's sources are keys of this batch's `sources.csv` (3 annual reports new to the core: Delek Logistics, Kirby and Martin Midstream), keys of B5's `sources.csv` (annual reports already in the core), or the web address of a source already in the core whose work was read. A source already in the core is cited as it is and never changed. A key may be in one of the two lists only.
 
@@ -21,7 +21,7 @@ The word-for-word passages behind each row's evidence are in `evidence.md`, quot
 
 ## What this does not do
 
-It leaves 195 processes without a source. About 160 of them are planning-cycle steps named after one company's own tools and meetings; what happens to those waits for the owner's choice. The other 35 are in parts to come: the top-level areas, Marketing, Supply & Trading, two Midstream & Logistics processes, five turnaround processes, refinery planning and scheduling, and demand forecasting. Two labels no longer match their definitions: Measure Pipeline Throughput and Bill Transportation (no source names measuring) and Account for Terminal Throughput and Bill Services (no source names the accounting); they wait for the batch that reviews labels.
+It leaves 195 processes without a source. About 160 of them are planning-cycle steps named after one company's own tools and meetings; what happens to those waits for the owner's choice. The other 35 are in parts to come: the top-level areas, Marketing, Supply & Trading, two Midstream & Logistics processes, five turnaround processes, refinery planning and scheduling, and demand forecasting. Three labels no longer match their definitions: Measure Pipeline Throughput and Bill Transportation (no source names measuring), Account for Terminal Throughput and Bill Services (no source names the accounting) and Manage Marine Service Agreements and Billing (fewer than three name the billing); they wait for the batch that reviews labels.
 
 ## Result
 
