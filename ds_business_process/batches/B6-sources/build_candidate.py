@@ -9,7 +9,7 @@ What a row of register.csv does, by its `disposition`:
   IRI, with the title, publisher, version and issue date as the page shows them, and the access date. Every citation
   of 1.2's minted source IRI moves to it, and the minted node leaves.
 - partial: the same move, but the page is a hub or catalogue for the work, not the work, so the node gets no access
-  date (the date the hub was read goes in its comment): check V6 refuses it for any new or changed definition until
+  date (the date the page was read goes in its comment): check V6 refuses it for any new or changed definition until
   someone reads the work itself.
 - unverified: the same move, with no access date, since the page could not be read.
 1.2's use limits on each moved source (its dcterms:rights notes) move to the new node unchanged.
@@ -107,7 +107,7 @@ def apply(g: rdflib.Graph, register: list[dict]) -> set[str]:
             g.add((new, d.DSBP.accessDate, Literal(r["access_date"], datatype=XSD.date)))
         note = r["note"]
         if r["disposition"] == "partial":
-            note = f"{note.rstrip('.')}. The hub was read on {r['access_date']}; the work itself was not."
+            note = f"{note.rstrip('.')}. The page was read on {r['access_date']}; the work itself was not."
         if note:
             g.add((new, rdflib.RDFS.comment, Literal(note, lang="en")))
         for o in rights:

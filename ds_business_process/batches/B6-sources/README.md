@@ -1,6 +1,6 @@
 # Batch B6: 1.2's cited sources, checked at their web addresses (applied)
 
-Status: applied by script on top of batch B5 (DSBP-DEC-0054, delegated under DSBP-DEC-0040; decided when the independent review agrees). `build_candidate.py --out --map-out --approved-out` writes the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv` and `../../migration/core-approved.txt`. This batch's test took the byte comparison over from B5's (DSBP-DEC-0050).
+Status: applied by script on top of batch B5 (DSBP-DEC-0054, decided, delegated under DSBP-DEC-0040). `build_candidate.py --out --map-out --approved-out` writes the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv` and `../../migration/core-approved.txt`. This batch's test took the byte comparison over from B5's (DSBP-DEC-0050).
 
 ## What changes
 
@@ -15,7 +15,7 @@ Status: applied by script on top of batch B5 (DSBP-DEC-0054, delegated under DSB
 | unverified | 7 | The same as partial, but the page refused an automated read. |
 | not-found | 2 | Nothing changes. 1.2's CCRO risk standards gave only CCRO's home page, which was read and does not name them; its FASB credit-loss source gave only FASB's home page, which refused the read. Both minted nodes stay until a public copy is found. |
 
-So 45 sources move. Every citation of a moved source's minted IRI moves to its web address, and the minted node leaves. 1.2's use limits on each source (its `dcterms:rights` notes, such as "evidence only, not text to copy") move to the new node unchanged. 1.2's own citation strings and minted identifiers leave with the minted node, since the register's title, publisher, version and date replace them. The private workbook leaves every concept that cites it (DSBP-DEC-0002), and its node leaves too.
+So 45 sources move. Every citation of a moved source's minted IRI moves to its web address, and the minted node leaves. 1.2's use limits on each source (its `dcterms:rights` notes, such as "evidence only, not text to copy") move to the new node unchanged. 1.2's own citation strings and minted identifiers leave with the minted node, since the register's title, publisher, version and date replace them. Twelve of the new nodes' comments mention 1.2, saying what 1.2 recorded; the batch that rewrites 1.2's editorial notes rewords them too. The private workbook leaves every concept that cites it (DSBP-DEC-0002), and its node leaves too.
 
 A site that holds many works, such as FASB's codification, is titled as the site, and the note names the part 1.2 cited, so the next part cited from it reuses the node.
 

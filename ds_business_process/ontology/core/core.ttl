@@ -6727,11 +6727,10 @@ ns1:taxonomyLevel a owl:DatatypeProperty ;
     ns2:accessDate "2026-11-28"^^xsd:date .
 
 <https://ofac.treasury.gov/> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "home page as read on the access date"@en ;
     dcterms:publisher "U.S. Department of the Treasury, Office of Foreign Assets Control"@en ;
     dcterms:rights "US sanctions-screening and compliance-program context, including SDN/consolidated-list screening and risk-based compliance expectations. Applicability, screening frequency, match handling, true/false-match adjudication, blocking/rejecting, reporting, and program design are determined by Compliance/Legal under applicable law and enterprise policy. The source does not determine commercial credit process ownership or legal conclusions."@en ;
     dcterms:title "Office of Foreign Assets Control"@en ;
-    rdfs:comment "The agency's home page, which links its programs and lists. The hub was read on 2026-11-28; the work itself was not."@en .
+    rdfs:comment "The agency's home page, which links its programs and lists. The page was read on 2026-11-28; the work itself was not."@en .
 
 <https://storage.fasb.org/ASU%202014-09_Section%20A.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "ASU 2014-09"@en ;
@@ -8775,11 +8774,10 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "Financial Instruments — Credit Losses (Topic 326) — ASU 2016-13, the current expected credit loss (CECL) model (amendment document; the authoritative codification is FASB ASC 326, access-controlled)"@en .
 
 <https://www.api.org/products-and-services/individual-certification-programs/certifications/api653> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "certification page as read on the access date"@en ;
     dcterms:publisher "American Petroleum Institute"@en ;
     dcterms:rights "In-service aboveground storage tank inspection and integrity practice context. Applicability is tank-specific (API 650/12C-constructed tanks) and jurisdiction-dependent; the enterprise's engineering standards and governing regulations control; not for underground tanks, pipeline integrity, metering methodology, capital decision rights, or asset-management ownership; standard text is purchase access - claims based on public API materials. Evidence only, not text to copy."@en ;
     dcterms:title "API 653 Aboveground Storage Tank Inspector (certification program for API Standard 653)"@en ;
-    rdfs:comment "The certification page that cites API Standard 653, not the standard. The hub was read on 2026-11-28; the work itself was not."@en .
+    rdfs:comment "The certification page that cites API Standard 653, not the standard. The page was read on 2026-11-28; the work itself was not."@en .
 
 <https://www.eia.gov/tools/glossary/index.php?id=L> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
@@ -13910,7 +13908,7 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     dcterms:publisher "Federal Motor Carrier Safety Administration"@en ;
     dcterms:rights "US motor-carrier and hazardous-materials transport-safety compliance context for fleet management. FMCSA and PHMSA are distinct agencies and legal regimes; state, hours-of-service, CDL, drug/alcohol, inspection, and insurance requirements apply additionally; does not determine internal fleet ownership or process design; non-US regimes differ. Evidence only, not text to copy."@en ;
     dcterms:title "Regulations (Federal Motor Carrier Safety Regulations, 49 CFR Parts 300 to 399)"@en ;
-    rdfs:comment "FMCSA's regulations landing page, not the regulation text; 1.2 also names PHMSA's Hazardous Materials Regulations, not checked here. The hub was read on 2026-11-28; the work itself was not."@en .
+    rdfs:comment "FMCSA's regulations landing page, not the regulation text; 1.2 also names PHMSA's Hazardous Materials Regulations, not checked here. The page was read on 2026-11-28; the work itself was not."@en .
 
 <https://www.hfsinclair.com/about-us/leadership/default.aspx> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
@@ -18804,7 +18802,7 @@ ns1:PlanningLevel a skos:ConceptScheme ;
     dcterms:publisher "U.S. Commodity Futures Trading Commission"@en ;
     dcterms:rights "Applies to US CFTC-regulated swap-data reporting. Supports terminology and the creation-data/continuation-data distinction only; does not establish that every trade, product, legal entity, or jurisdiction is reportable to an SDR or determine internal ownership of reporting controls. Evidence only, not text to copy."@en ;
     dcterms:title "Data Recordkeeping (Dodd-Frank rulemaking: 17 CFR Part 45, Swap Data Recordkeeping and Reporting Requirements)"@en ;
-    rdfs:comment "The CFTC rulemaking page that lists the Part 45 rules, not the rule text. The hub was read on 2026-11-28; the work itself was not."@en .
+    rdfs:comment "The CFTC rulemaking page that lists the Part 45 rules, not the rule text. The page was read on 2026-11-28; the work itself was not."@en .
 
 <urn:epm:comment:6116668059> a dcterms:BibliographicResource ;
     dcterms:title "Source-author answer, comment 6116668059"@en .
@@ -19414,7 +19412,7 @@ Out of scope: Dispute adjudication (CM-1-3-8-3-1) | bill adjustment and credits 
     dcterms:publisher "PCI Security Standards Council"@en ;
     dcterms:rights "PCI DSS payment-card security scope and control context for card-program processes that store, process, transmit, or can affect the security of applicable payment-card account data. Applicability is fact-dependent and must be determined by Security with relevant business, technology, processor, acquirer, Treasury, and legal owners. Closed-loop/proprietary card programs may have different scope depending on architecture and data handling. The source does not determine internal process ownership, card-program design, fraud liability, payment settlement, or legal compliance conclusions."@en ;
     dcterms:title "PCI Data Security Standard (PCI DSS)"@en ;
-    rdfs:comment "The council's landing page for the standard, not the standard's text; \"v4.x\" on the page names a resource hub, not a version. The hub was read on 2026-11-28; the work itself was not."@en .
+    rdfs:comment "The council's landing page for the standard, not the standard's text; \"v4.x\" on the page names a resource hub, not a version. The page was read on 2026-11-28; the work itself was not."@en .
 
 <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001510295-26-000009"@en ;
@@ -19976,11 +19974,10 @@ Out of scope: Case ownership (CM-1-3-7-5) | pricing, credits, tax, invoicing (Th
     dcterms:title "APQC Downstream Petroleum PCF v7.2.2, element 20682"@en .
 
 <https://www.ccro.org/credit-industry-standards> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "initiative page as read on the access date"@en ;
     dcterms:publisher "Committee of Chief Risk Officers"@en ;
     dcterms:rights "Energy-trading credit-risk terminology and control-practice context, including counterparty review, limit, exposure, collateral, margin, monitoring, and reporting. Does not determine internal ownership, governance authorities, regulatory obligations, legal enforceability, credit methodology, model assumptions, limit amounts, or customer-credit practices. Evidence only, not text to copy."@en ;
     dcterms:title "Energy Credit Industry Standards"@en ;
-    rdfs:comment "The initiative page of the white-paper series, not a paper. The hub was read on 2026-11-28; the work itself was not."@en .
+    rdfs:comment "The initiative page of the white-paper series, not a paper. The page was read on 2026-11-28; the work itself was not."@en .
 
 <https://www.energyinst.org/industry/publications/topics/hydrocarbon-management/hm-31.-guide-to-hydrocarbon-management-in-petroleum-refinery-operations> a dcterms:BibliographicResource ;
     dcterms:hasVersion "3rd edition, ISBN 9781787252776"@en ;
@@ -21130,7 +21127,7 @@ ns1:HoldStatus a skos:ConceptScheme ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:rights "Petroleum-product demand forecasting practice and driver-based modeling; evidence only, not text to copy"@en ;
     dcterms:title "Short-Term Energy Outlook"@en ;
-    rdfs:comment "The outlook page; the model documentation 1.2 names was not on it. The hub was read on 2026-11-28; the work itself was not."@en .
+    rdfs:comment "The outlook page; the model documentation 1.2 names was not on it. The page was read on 2026-11-28; the work itself was not."@en .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000147> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/19569> ;
@@ -21471,11 +21468,10 @@ Out of scope: The business decisions records encode (pricing, credit, KYC, tax p
     dcterms:title "APQC Downstream Petroleum PCF v7.2.2, element 19521"@en .
 
 <https://www.ftc.gov/business-guidance/advertising-marketing> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "web page as read on the access date"@en ;
     dcterms:publisher "Federal Trade Commission"@en ;
     dcterms:rights "US advertising and marketing-communication legal-context for communications-strategy guardrails. Usage by communication type (review requirement): CAN-SPAM and Telemarketing Sales Rule context for direct marketing strategy (CM-1-3-3-5-2); truth-in-advertising, substantiation, and endorsement context for advertising strategy (CM-1-3-3-5-3); online-disclosure and native-advertising context for digital marketing strategy (CM-1-3-3-5-5); general framework context for the L4 (CM-1-3-3-5). Fact- and jurisdiction-dependent; state, FCC, and non-US regimes apply additionally; fuel-specific claim regimes (octane, environmental, renewable content) separate; must not support conclusions that specific claims or campaigns are lawful, nor internal authority/process ownership — Legal owns interpretation. Evidence only, not text to copy."@en ;
     dcterms:title "Advertising and Marketing"@en ;
-    rdfs:comment "The FTC's business-guidance hub, which links to its sub-topics, not one work. The hub was read on 2026-11-28; the work itself was not."@en .
+    rdfs:comment "The FTC's business-guidance hub, which links to its sub-topics, not one work. The page was read on 2026-11-28; the work itself was not."@en .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000104> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/20022> ;
@@ -21980,7 +21976,7 @@ Out of scope: Enterprise accounting policy, valuation policy, material technical
     dcterms:publisher "American Petroleum Institute"@en ;
     dcterms:rights "Measurement practice evidence; evidence only, not text to copy"@en ;
     dcterms:title "API Publications Catalog 2025: Petroleum Measurement (Manual of Petroleum Measurement Standards)"@en ;
-    rdfs:comment "The page is API's catalog listing of the MPMS chapters, not the manual; it confirms the chapters and their editions only. The hub was read on 2026-11-28; the work itself was not."@en .
+    rdfs:comment "The page is API's catalog listing of the MPMS chapters, not the manual; it confirms the chapters and their editions only. The page was read on 2026-11-28; the work itself was not."@en .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000529> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/10102> ;
