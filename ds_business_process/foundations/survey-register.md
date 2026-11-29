@@ -80,7 +80,8 @@ The owner asked that every part of the ontology reuse a standard where one fits,
 |---|---|---|
 | Measures and KPIs | ISO 22400-1 and -2, KPIOnto 2.0.0, API RP 754 (process safety indicators), QUDT (units), W3C Data Cube | ISO 22400-1, KPIOnto, QUDT surveyed; the rest to survey |
 | Organization, roles and RACI | W3C ORG, BPMN 2.0.2 (lanes and roles), ISO 8000-150 (data roles) | To survey: ORG is listed above, but its licence and version are not checked for this build |
-| Data products | DCAT 3, DPROD, Open Data Product Standard (ODPS), PROV-O | DCAT 3 and PROV-O surveyed; the rest to survey |
+| Data products | DCAT 3, DPROD, Open Data Product Standard (ODPS), PROV-O | DCAT 3 and PROV-O surveyed. DPROD (OMG, 1.0 beta 2, September 2026, ontology file under CC BY 4.0) and ODPS (Bitol, v1.0.0, 2025-09-24; no licence on the pages read) were read on 2026-11-29 for question 59 (DSBP-DEC-0056): both give a data product its inputs, a lifecycle status and a domain, and neither classifies products by kind. Their reuse is still to survey |
+| Market data | IOSCO Principles for Oil Price Reporting Agencies (FR06/12, 2012); price-reporting agencies' methodologies (Argus, OPIS, Platts) | Read on 2026-11-29 for question 67 (DSBP-DEC-0057). The agencies' guides are company material, used as evidence for which fields an observation carries, not as reused terms |
 | Information objects and logical model | ISA-95 (IEC 62264) Parts 1 to 3, API MPMS (measurement), PIDX downstream standards | To survey |
 | Processes | APQC PCF (cross-industry and downstream petroleum) | Crosswalk only (DSBP-DEC-0005). Downstream Petroleum 7.2.2 re-checked 2026-11-29: licence read, all 251 cited elements found. Departure rows written 2026-11-29 ("Boundary notes"). Cross-industry 8.0 not in hand |
 | Supply chain and logistics | IOF Supply Chain, GS1 EPCIS and CBV 2.0 | IOF Supply Chain surveyed. GS1 EPCIS and CBV to survey: the terms for reusing them are not checked |
