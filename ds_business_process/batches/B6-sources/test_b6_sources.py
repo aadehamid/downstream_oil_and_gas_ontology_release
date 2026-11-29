@@ -2,10 +2,13 @@
 
 * On B5's core, 1.2's 47 checked sources still carry minted IRIs and the private workbook is cited; on the core this
   batch builds, each moved source's IRI is the web address that was opened, every citation follows it, and the
-  workbook is gone. Checks V1 to V4 and V6 to V8 pass, and V5 finds fewer company-namespace IRIs.
-* A source the page could not be read for has no access date, so check V6 refuses it for a new definition.
-* The register is refused when a row has an unknown disposition, an access date that does not fit it, or a web
-  address another row has.
+  workbook is gone. Nothing else changes from B5's core, which guards the 547 processes the approved list now
+  names. Checks V2 to V4 and V6 to V8 pass (V1 is left to its pinned test), and V5 falls by the 46 minted IRIs.
+* A source whose work was not read (a hub page, or a page that could not be read) has no access date, so check V6
+  refuses it for a new definition. 1.2's use limits move with each source.
+* The register is refused when a row has an unknown disposition, an access date that does not fit it, a missing
+  title, publisher or version, an address that is not public, a malformed date, or a web address another row has.
+  The count of each disposition is the README's.
 * The taxonomy gate (DSBP-DEC-0045) holds.
 * The release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050). This batch's test takes that
   comparison over from B5's.
@@ -23,7 +26,7 @@ from pathlib import Path
 import pytest
 import rdflib
 from rdflib import Literal, URIRef
-from rdflib.namespace import DCTERMS, RDF, SKOS
+from rdflib.namespace import DCTERMS, RDF, RDFS, SKOS
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "validation"))
@@ -102,8 +105,31 @@ def test_the_built_core_passes_v8(built):
     assert d.logic(built[0]) == []
 
 
-def test_v5_finds_fewer_company_terms(b5, built):
-    assert len(d.company_neutral(built[0])) < len(d.company_neutral(b5[0]))
+def test_v5_falls_by_the_46_minted_sources(b5, built):
+    assert (len(d.company_neutral(b5[0])), len(d.company_neutral(built[0]))) == (1454, 1408)
+
+
+def test_nothing_but_the_sources_changes_from_b5(b5, built, register):
+    before, after = b5[0], built[0]
+    nodes = {b6.WORKBOOK} | {old(r) for r in register} | {URIRef(r["url"]) for r in register if r["disposition"] in b6.MOVES}
+    changed = set(before ^ after)
+    assert changed
+    strays = [t for t in changed if t[0] not in nodes and not (t[1] == DCTERMS.source and t[2] in nodes)]
+    assert strays == []
+
+
+def test_the_approved_list_covers_547_processes(built):
+    assert len([x for x in built[2] if not x.startswith("http")]) == 547
+
+
+def test_how_many_processes_cite_a_public_source(built):
+    g = built[0]
+    counts = {"public": 0, "other": 0, "none": 0}
+    for s in {s for s in g.subjects() if str(s).startswith(d.NEW_PROC)}:
+        sources = list(g.objects(s, DCTERMS.source))
+        key = "none" if not sources else "public" if any(d._public(g, x) == [] for x in sources) else "other"
+        counts[key] += 1
+    assert counts == {"public": 230, "other": 273, "none": 206}
 
 
 def test_each_moved_source_takes_its_web_address_and_keeps_every_citation(b5, built, register):
@@ -115,6 +141,13 @@ def test_each_moved_source_takes_its_web_address_and_keeps_every_citation(b5, bu
             assert (old(r), None, None) not in after and (None, None, old(r)) not in after, r["id"]
             assert set(after.subjects(DCTERMS.source, new)) == cited, r["id"]
             assert str(after.value(new, DCTERMS.title)) == r["title"], r["id"]
+            assert str(after.value(new, DCTERMS.publisher)) == r["publisher"], r["id"]
+            assert str(after.value(new, DCTERMS.hasVersion) or "") == r["version"], r["id"]
+            assert str(after.value(new, DCTERMS.issued) or "") == r["issued"], r["id"]
+            assert str(after.value(new, RDFS.comment) or "").startswith(r["note"].rstrip(".")), r["id"]
+            date = after.value(new, d.DSBP.accessDate)
+            assert (str(date) if date else "") == (r["access_date"] if r["disposition"] in b6.READ else ""), r["id"]
+            assert set(after.objects(new, DCTERMS.rights)) == set(before.objects(old(r), DCTERMS.rights)), r["id"]
         else:
             assert set(after.subjects(DCTERMS.source, old(r))) == cited, r["id"]
 
@@ -130,8 +163,8 @@ def test_a_checked_source_is_public_and_an_unchecked_one_is_not(built, register)
         if r["disposition"] not in b6.MOVES:
             continue
         missing = d._public(g, URIRef(r["url"]))
-        if r["disposition"] == "unverified":
-            assert missing == ["access date (as a date, such as 2026-11-27)"], r["id"]
+        if r["disposition"] not in b6.READ:
+            assert "access date (as a date, such as 2026-11-27)" in missing, r["id"]
         else:
             assert missing == [], r["id"]
 
@@ -187,6 +220,30 @@ def test_the_register_covers_every_minted_source_but_the_deferred_ones(b5, regis
     minted = {d.local_id(str(o)) for o in g.objects(None, DCTERMS.source) if str(o).startswith(b6.OLD_SOURCE)}
     deferred = {"src-apqc-pcf-001", "step3c-definition-workbook"}  # APQC waits for Step 0's re-check
     assert {r["id"] for r in register} == minted - deferred
+
+
+def test_each_disposition_has_the_readmes_count(register):
+    counts = {}
+    for r in register:
+        counts[r["disposition"]] = counts.get(r["disposition"], 0) + 1
+    assert counts == {"verified": 19, "verified-paywalled": 4, "corrected": 6, "partial": 9, "unverified": 7,
+                      "not-found": 2}
+
+
+@pytest.mark.parametrize("field, value, message", [
+    ("title", " ", "needs a title"),
+    ("publisher", "", "needs a publisher"),
+    ("version", "", "needs a version"),
+    ("url", "ftp://example.org/x", "not a public web address"),
+    ("url", b6.OLD_SOURCE + "src-x", "not a public web address"),
+    ("issued", "2024-13", "neither a year, a month nor a date"),
+    ("access_date", "2026-02-30", "is not a date"),
+])
+def test_a_broken_moved_row_is_refused(tmp_path, register, field, value, message):
+    row = dict(next(r for r in register if r["disposition"] == "verified"))
+    row[field] = value
+    with pytest.raises(ValueError, match=message):
+        b6.read_register(write(tmp_path, [row]))
 
 
 def test_every_dated_fact_is_a_date_and_every_note_says_why(register):
@@ -263,3 +320,7 @@ def test_the_release_map_has_its_columns_and_unix_line_ends():
 
 def test_the_release_approved_list_is_the_batch_list(built):
     assert d.read_approved(RELEASE_FILES["--approved-out"]) == built[2]
+
+
+def test_b3s_approved_list_is_gone():
+    assert not (HERE.parents[1] / "migration" / "core-b3-approved.txt").exists()

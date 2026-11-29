@@ -5,11 +5,14 @@ register.csv (DSBP-DEC-0054). It writes the working core, the migration map and 
 when a committed file differs by one byte from a fresh run (DSBP-DEC-0050).
 
 What a row of register.csv does, by its `disposition`:
-- verified, verified-paywalled, corrected, partial: the source's web address, opened on its access date, becomes the
-  source's IRI, with the title, publisher, version and issue date as the page shows them. Every citation of 1.2's
-  minted source IRI moves to it, and the minted node leaves.
-- unverified: the same move, but with no access date, since the page could not be read: check V6 then refuses the
-  source for any new or changed definition until someone reads it.
+- verified, verified-paywalled, corrected: the source's web address, opened on its access date, becomes the source's
+  IRI, with the title, publisher, version and issue date as the page shows them, and the access date. Every citation
+  of 1.2's minted source IRI moves to it, and the minted node leaves.
+- partial: the same move, but the page is a hub or catalogue for the work, not the work, so the node gets no access
+  date (the date the hub was read goes in its comment): check V6 refuses it for any new or changed definition until
+  someone reads the work itself.
+- unverified: the same move, with no access date, since the page could not be read.
+1.2's use limits on each moved source (its dcterms:rights notes) move to the new node unchanged.
 - not-found: nothing changes; 1.2's minted node stays until a public copy is found.
 The private Step 3c workbook leaves every concept that cites it (DSBP-DEC-0002, check V6), and its node leaves too.
 """
@@ -17,6 +20,7 @@ from __future__ import annotations
 
 import csv
 import importlib.util
+import re
 import sys
 from pathlib import Path
 
@@ -32,7 +36,8 @@ DECISION = "DSBP-DEC-0054"
 REGISTER = HERE / "register.csv"
 OLD_SOURCE = "https://w3id.org/mpc/ontology/source/"
 WORKBOOK = URIRef(OLD_SOURCE + "step3c-definition-workbook")
-MOVES = {"verified", "verified-paywalled", "corrected", "partial", "unverified"}
+READ = {"verified", "verified-paywalled", "corrected"}  # the work itself was read: the node gets its access date
+MOVES = READ | {"partial", "unverified"}
 DISPOSITIONS = MOVES | {"not-found"}
 
 
@@ -53,8 +58,19 @@ def read_register(path: Path = REGISTER) -> list[dict]:
     for r in rows:
         if r["disposition"] not in DISPOSITIONS:
             raise ValueError(f"{r['id']}: unknown disposition {r['disposition']!r}")
-        if r["disposition"] in MOVES and (r["disposition"] == "unverified") == bool(r["access_date"]):
+        if r["disposition"] not in MOVES:
+            continue
+        if (r["disposition"] == "unverified") == bool(r["access_date"]):
             raise ValueError(f"{r['id']}: an unverified source has no access date, and every other moved one has one")
+        if r["access_date"] and not d._is_date(r["access_date"]):
+            raise ValueError(f"{r['id']}: access date {r['access_date']!r} is not a date")
+        for field in ("title", "publisher") + (("version",) if r["disposition"] in READ else ()):
+            if not r[field].strip():
+                raise ValueError(f"{r['id']}: a {r['disposition']} source needs a {field}")
+        if not r["url"].startswith(("https://", "http://")) or r["url"].startswith(OLD_SOURCE):
+            raise ValueError(f"{r['id']}: {r['url']!r} is not a public web address")
+        if r["issued"]:
+            issued(r["issued"], r["id"])
     urls = [r["url"] for r in rows if r["disposition"] in MOVES]
     if len(urls) != len(set(urls)):
         raise ValueError("two sources in the register share a web address")
@@ -73,6 +89,7 @@ def apply(g: rdflib.Graph, register: list[dict]) -> set[str]:
         new = URIRef(r["url"])
         if (new, None, None) in g:
             raise ValueError(f"{r['id']}: {new} is already in the core")
+        rights = list(g.objects(old, DCTERMS.rights))
         for s in list(g.subjects(DCTERMS.source, old)):
             g.remove((s, DCTERMS.source, old))
             g.add((s, DCTERMS.source, new))
@@ -82,13 +99,19 @@ def apply(g: rdflib.Graph, register: list[dict]) -> set[str]:
         g.add((new, RDF.type, DCTERMS.BibliographicResource))
         g.add((new, DCTERMS.title, Literal(r["title"], lang="en")))
         g.add((new, DCTERMS.publisher, Literal(r["publisher"], lang="en")))
-        g.add((new, DCTERMS.hasVersion, Literal(r["version"], lang="en")))
+        if r["version"]:
+            g.add((new, DCTERMS.hasVersion, Literal(r["version"], lang="en")))
         if r["issued"]:
-            g.add((new, DCTERMS.issued, issued(r["issued"])))
-        if r["access_date"]:
+            g.add((new, DCTERMS.issued, issued(r["issued"], r["id"])))
+        if r["disposition"] in READ:
             g.add((new, d.DSBP.accessDate, Literal(r["access_date"], datatype=XSD.date)))
-        if r["note"]:
-            g.add((new, rdflib.RDFS.comment, Literal(r["note"], lang="en")))
+        note = r["note"]
+        if r["disposition"] == "partial":
+            note = f"{note.rstrip('.')}. The hub was read on {r['access_date']}; the work itself was not."
+        if note:
+            g.add((new, rdflib.RDFS.comment, Literal(note, lang="en")))
+        for o in rights:
+            g.add((new, DCTERMS.rights, o))
     for s in list(g.subjects(DCTERMS.source, WORKBOOK)):
         g.remove((s, DCTERMS.source, WORKBOOK))
         approved.add(d.local_id(str(s)) if str(s).startswith(d.NEW_PROC) else str(s))
@@ -97,10 +120,15 @@ def apply(g: rdflib.Graph, register: list[dict]) -> set[str]:
     return approved
 
 
-def issued(text: str) -> Literal:
+def issued(text: str, where: str = "") -> Literal:
     """A year as xsd:gYear, a month as xsd:gYearMonth, a full date as xsd:date."""
-    kind = {4: XSD.gYear, 7: XSD.gYearMonth, 10: XSD.date}[len(text)]
-    return Literal(text, datatype=kind)
+    if re.fullmatch(r"\d{4}", text):
+        return Literal(text, datatype=XSD.gYear)
+    if re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", text):
+        return Literal(text, datatype=XSD.gYearMonth)
+    if d._is_date(text):
+        return Literal(text, datatype=XSD.date)
+    raise ValueError(f"{where}: issued {text!r} is neither a year, a month nor a date")
 
 
 def build() -> tuple[rdflib.Graph, list[dict], set[str]]:

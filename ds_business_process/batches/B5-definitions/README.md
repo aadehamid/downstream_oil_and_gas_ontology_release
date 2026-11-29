@@ -1,6 +1,6 @@
 # Batch B5: definitions, scope notes and public sources (applied)
 
-Status: applied by script on top of batch B3 (DSBP-DEC-0053, delegated under DSBP-DEC-0040; decided when the independent review agrees). `build_candidate.py --out --map-out --approved-out` writes the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv` and the approved list `../../migration/core-approved.txt`. Tests fail when a committed file differs by one byte from a fresh run. This batch's test took that comparison over from B3's (DSBP-DEC-0050). Note of 2026-11-28: batch B6 builds on this result and its script now writes those files; B6's test makes the comparison, and this batch's was retired (DSBP-DEC-0054).
+Status: applied by script on top of batch B3 (DSBP-DEC-0053, decided, delegated under DSBP-DEC-0040). `build_candidate.py --out --map-out --approved-out` writes the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv` and the approved list `../../migration/core-approved.txt`. Tests fail when a committed file differs by one byte from a fresh run. This batch's test took that comparison over from B3's (DSBP-DEC-0050). Note of 2026-11-28: batch B6 builds on this result and its script now writes those files; B6's test makes the comparison, and this batch's was retired (DSBP-DEC-0054).
 
 ## What changes
 

@@ -6729,14 +6729,15 @@ ns1:taxonomyLevel a owl:DatatypeProperty ;
 <https://ofac.treasury.gov/> a dcterms:BibliographicResource ;
     dcterms:hasVersion "home page as read on the access date"@en ;
     dcterms:publisher "U.S. Department of the Treasury, Office of Foreign Assets Control"@en ;
+    dcterms:rights "US sanctions-screening and compliance-program context, including SDN/consolidated-list screening and risk-based compliance expectations. Applicability, screening frequency, match handling, true/false-match adjudication, blocking/rejecting, reporting, and program design are determined by Compliance/Legal under applicable law and enterprise policy. The source does not determine commercial credit process ownership or legal conclusions."@en ;
     dcterms:title "Office of Foreign Assets Control"@en ;
-    rdfs:comment "The agency's home page, which links its programs and lists"@en ;
-    ns2:accessDate "2026-11-28"^^xsd:date .
+    rdfs:comment "The agency's home page, which links its programs and lists. The hub was read on 2026-11-28; the work itself was not."@en .
 
 <https://storage.fasb.org/ASU%202014-09_Section%20A.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "ASU 2014-09"@en ;
     dcterms:issued "2014-05"^^xsd:gYearMonth ;
     dcterms:publisher "Financial Accounting Standards Board"@en ;
+    dcterms:rights "US GAAP revenue-recognition context under Topic 606, including the five-step model, contracts with customers, performance obligations, transaction price, allocation, and recognition upon satisfaction of obligations. The source does not determine entity-specific policy elections, contract/accounting judgments, tax treatment, financial reporting conclusions, disclosure, internal authority, or process ownership; these remain Finance/Accounting determinations."@en ;
     dcterms:title "Accounting Standards Update No. 2014-09, Revenue from Contracts with Customers (Topic 606)"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
 
@@ -8776,9 +8777,9 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
 <https://www.api.org/products-and-services/individual-certification-programs/certifications/api653> a dcterms:BibliographicResource ;
     dcterms:hasVersion "certification page as read on the access date"@en ;
     dcterms:publisher "American Petroleum Institute"@en ;
+    dcterms:rights "In-service aboveground storage tank inspection and integrity practice context. Applicability is tank-specific (API 650/12C-constructed tanks) and jurisdiction-dependent; the enterprise's engineering standards and governing regulations control; not for underground tanks, pipeline integrity, metering methodology, capital decision rights, or asset-management ownership; standard text is purchase access - claims based on public API materials. Evidence only, not text to copy."@en ;
     dcterms:title "API 653 Aboveground Storage Tank Inspector (certification program for API Standard 653)"@en ;
-    rdfs:comment "The certification page that cites API Standard 653, not the standard"@en ;
-    ns2:accessDate "2026-11-28"^^xsd:date .
+    rdfs:comment "The certification page that cites API Standard 653, not the standard. The hub was read on 2026-11-28; the work itself was not."@en .
 
 <https://www.eia.gov/tools/glossary/index.php?id=L> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
@@ -8801,6 +8802,7 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
 <https://www.epa.gov/emergency-response> a dcterms:BibliographicResource ;
     dcterms:hasVersion "last updated 2026-11-09"@en ;
     dcterms:publisher "U.S. Environmental Protection Agency"@en ;
+    dcterms:rights "EHS release, spill, emergency-response scope evidence"@en ;
     dcterms:title "Emergency Response"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
 
@@ -8824,11 +8826,12 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     ns2:accessDate "2026-11-24"^^xsd:date .
 
 <https://www.naesb.org/wgq/imp.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Version 4.0 as cited by 1.2; Version 4.1 of 2026-09-25 is now the latest"@en ;
+    dcterms:hasVersion "Version 4.0"@en ;
     dcterms:issued "2023-09-29"^^xsd:date ;
     dcterms:publisher "North American Energy Standards Board"@en ;
+    dcterms:rights "US wholesale natural-gas nomination, allocation, flowing-gas, and invoicing practice context. Pipeline tariffs, interconnection agreements, imbalance rules, and bilateral contracts govern the specific transaction and take precedence. Does not establish enterprise settlement ownership or apply outside the relevant jurisdiction. Evidence only, not text to copy."@en ;
     dcterms:title "Wholesale Gas Quadrant Standards"@en ;
-    rdfs:comment "A newer version exists; 1.2's claims rest on 4.0"@en ;
+    rdfs:comment "The page lists the versions; the standards' text is for members or for sale. Version 4.1 of 2026-09-25 is now the latest; 1.2's claims rest on 4.0"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
 
 <https://www.osha.gov/recordkeeping> a dcterms:BibliographicResource ;
@@ -11233,6 +11236,7 @@ Out of scope: Employment status, classification, compensation, ratings, promotio
     dcterms:hasVersion "first edition"@en ;
     dcterms:issued "2025-03"^^xsd:gYearMonth ;
     dcterms:publisher "Committee of Chief Risk Officers"@en ;
+    dcterms:rights "Model-risk boundaries, model governance, and validation terminology for energy trading. Does not determine internal ownership, validation mandates, or methodologies. Evidence only, not text to copy."@en ;
     dcterms:title "CCRO Establishing Model Risk Management white paper"@en ;
     rdfs:comment "1.2 called it \"Model Risk in Energy\"; the page names the paper this way"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
@@ -11240,24 +11244,27 @@ Out of scope: Employment status, classification, compensation, ratings, promotio
 <https://www.consumerfinance.gov/rules-policy/regulations/1002/> a dcterms:BibliographicResource ;
     dcterms:hasVersion "most recently amended 2026-07-21"@en ;
     dcterms:publisher "Consumer Financial Protection Bureau"@en ;
+    dcterms:rights "US consumer/commercial credit nondiscrimination and adverse-action context; applicability and procedures are fact-dependent and determined by Legal/Compliance. Evidence only; does not determine credit process ownership or legal conclusions."@en ;
     dcterms:title "12 CFR Part 1002, Equal Credit Opportunity Act (Regulation B)"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1452> a dcterms:BibliographicResource ;
     dcterms:hasVersion "up to date as of 2026-10-20"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:rights "US RFS/EMTS transaction reporting and recordkeeping mechanics, including applicable party and account-holder obligations. Does not establish internal organizational ownership and does not apply to non-US programs, REC tracking systems, or all environmental instruments. Evidence only, not text to copy."@en ;
     dcterms:title "40 CFR 80.1452, Requirements related to the EPA Moderated Transaction System (EMTS)"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
 
 <https://www.epa.gov/green-power-markets/renewable-energy-certificates-recs> a dcterms:BibliographicResource ;
     dcterms:hasVersion "last updated 2026-07-10"@en ;
     dcterms:publisher "U.S. Environmental Protection Agency"@en ;
+    dcterms:rights "General REC and energy-attribute tracking-system terminology and context. Does not define requirements for a specific REC registry, renewable portfolio standard, voluntary-market claim, or enterprise operating responsibility. Evidence only, not text to copy."@en ;
     dcterms:title "Renewable Energy Certificates (RECs)"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
 
 <https://www.ferc.gov/power-sales-and-markets/rtos-and-isos> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "web page as cited by 1.2"@en ;
     dcterms:publisher "Federal Energy Regulatory Commission"@en ;
+    dcterms:rights "US RTO/ISO market-structure and market-settlement context, including day-ahead and real-time market design where applicable. Does not define a specific ISO/RTO's settlement calendar, billing determinants, charge types, resettlement/versioning, dispute procedures, or internal process ownership. Evidence only, not text to copy."@en ;
     dcterms:title "RTOs and ISOs"@en ;
     rdfs:comment "The page refused an automated read on 2026-11-28; 1.2 recorded reading it on 2026-09-19"@en .
 
@@ -11302,13 +11309,15 @@ Out of scope: Employment status, classification, compensation, ratings, promotio
     dcterms:hasVersion "5th edition"@en ;
     dcterms:issued "2024-08-01"^^xsd:date ;
     dcterms:publisher "U.S. Department of Energy, Office of Petroleum Reserves"@en ;
-    dcterms:title "Crude Oil Assay Manual"@en ;
+    dcterms:rights "Crude assay content, characterization structure, and test-method context. SPR procedures do not establish the enterprise's assay-governance process, quality-data ownership, refinery-model approach, commercial assay convention, or contract-quality terms; implementation-level work cites contractual assay clauses, refinery lab standards, inspector procedures, and applicable API/ASTM methods. Evidence only, not text to copy."@en ;
+    dcterms:title "Strategic Petroleum Reserve Crude Oil Assay Manual"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
 
 <https://www.w3.org/TR/skos-reference/> a dcterms:BibliographicResource ;
     dcterms:hasVersion "W3C Recommendation"@en ;
     dcterms:issued "2009-08-18"^^xsd:date ;
     dcterms:publisher "World Wide Web Consortium (W3C)"@en ;
+    dcterms:rights "Ontology representation guidance, not downstream process content"@en ;
     dcterms:title "SKOS Simple Knowledge Organization System Reference"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
 
@@ -13885,21 +13894,23 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
 <https://www.ecfr.gov/current/title-17/chapter-I/part-180> a dcterms:BibliographicResource ;
     dcterms:hasVersion "up to date as of 2026-10-08"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:rights "US market-conduct and anti-manipulation surveillance context for CFTC-jurisdictional markets. Does not cover FERC-jurisdictional conduct (18 CFR 1c), exchange-specific rules, or non-US regimes; does not prescribe internal surveillance design or organizational ownership; not a substitute for legal advice or interpretation. Evidence only, not text to copy."@en ;
     dcterms:title "17 CFR Part 180, Prohibition Against Manipulation"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
 
 <https://www.epa.gov/emissions-trading> a dcterms:BibliographicResource ;
     dcterms:hasVersion "last updated 2026-09-21"@en ;
     dcterms:publisher "U.S. Environmental Protection Agency"@en ;
+    dcterms:rights "Emissions-trading and allowance-market mechanics; evidence only, not text to copy. Applicability is jurisdiction- and program-specific; use only where an applicable emissions-trading regime exists. Does not determine internal ownership assignments."@en ;
     dcterms:title "Emissions Trading"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
 
 <https://www.fmcsa.dot.gov/regulations> a dcterms:BibliographicResource ;
     dcterms:hasVersion "last updated 2024-05-17"@en ;
     dcterms:publisher "Federal Motor Carrier Safety Administration"@en ;
+    dcterms:rights "US motor-carrier and hazardous-materials transport-safety compliance context for fleet management. FMCSA and PHMSA are distinct agencies and legal regimes; state, hours-of-service, CDL, drug/alcohol, inspection, and insurance requirements apply additionally; does not determine internal fleet ownership or process design; non-US regimes differ. Evidence only, not text to copy."@en ;
     dcterms:title "Regulations (Federal Motor Carrier Safety Regulations, 49 CFR Parts 300 to 399)"@en ;
-    rdfs:comment "FMCSA's regulations landing page, not the regulation text; 1.2 also names PHMSA's Hazardous Materials Regulations, not checked here"@en ;
-    ns2:accessDate "2026-11-28"^^xsd:date .
+    rdfs:comment "FMCSA's regulations landing page, not the regulation text; 1.2 also names PHMSA's Hazardous Materials Regulations, not checked here. The hub was read on 2026-11-28; the work itself was not."@en .
 
 <https://www.hfsinclair.com/about-us/leadership/default.aspx> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
@@ -13910,6 +13921,7 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
 <https://www.iea.org/reports/oil-market-report> a dcterms:BibliographicResource ;
     dcterms:hasVersion "monthly series"@en ;
     dcterms:publisher "International Energy Agency"@en ;
+    dcterms:rights "Product-level oil demand assessment and forecast practice; evidence only, not text to copy"@en ;
     dcterms:title "Oil Market Report"@en ;
     rdfs:comment "The page refused an automated read on 2026-11-28; 1.2 recorded reading it on 2026-09-19"@en .
 
@@ -13926,10 +13938,10 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     ns2:accessDate "2026-11-24"^^xsd:date .
 
 <https://asc.fasb.org/> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "current codification"@en ;
     dcterms:publisher "Financial Accounting Standards Board"@en ;
-    dcterms:title "ASC Topic 815, Derivatives and Hedging"@en ;
-    rdfs:comment "The codification site refused an automated read on 2026-11-28; its text needs a subscription"@en .
+    dcterms:rights "US GAAP derivative and hedge accounting concepts relevant to treatment assessment and economic-versus-accounting P&L differences: derivative scope, hedge accounting, normal purchases and normal sales, treatment-assessment terminology. Not for internal process ownership, accounting conclusions on individual transactions, IFRS or non-US accounting, or tax treatment. Jurisdiction-specific - IFRS 9 and related standards govern elsewhere. Evidence only, not text to copy."@en ;
+    dcterms:title "FASB Accounting Standards Codification"@en ;
+    rdfs:comment "Cited for Topic 815, Derivatives and Hedging. The codification site refused an automated read on 2026-11-28; its text needs a subscription"@en .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000046> a skos:Concept ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000010> ;
@@ -16488,6 +16500,7 @@ ns1:EvidenceBases a skos:ConceptScheme ;
 <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119> a dcterms:BibliographicResource ;
     dcterms:hasVersion "up to date as of 2026-08-13"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:rights "EHS/process-safety scope and boundary evidence"@en ;
     dcterms:title "29 CFR 1910.119, Process safety management of highly hazardous chemicals"@en ;
     rdfs:comment "1.2 gave no URL; this is the regulation's eCFR page"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
@@ -16495,7 +16508,9 @@ ns1:EvidenceBases a skos:ConceptScheme ;
 <https://www.uspto.gov/trademarks/basics> a dcterms:BibliographicResource ;
     dcterms:hasVersion "last updated 2026-11-24"@en ;
     dcterms:publisher "United States Patent and Trademark Office"@en ;
+    dcterms:rights "US federal IP-registration context for intellectual-asset framework, registration coordination, and protection processes: what registration provides, how examination works, and that enforcement is the owner's responsibility exercised through counsel. Not sufficient for trade secrets, copyright, contract law, international filings, licensing terms, patentability opinions, freedom-to-operate, IP litigation, brand/franchise legal interpretation, or internal IP-process ownership; US-only; state, common-law, and non-US regimes differ; legal strategy, filings, prosecution, and enforcement belong to Legal. Evidence only, not text to copy."@en ;
     dcterms:title "Trademark basics"@en ;
+    rdfs:comment "1.2 cited it for trademark and patent basics; the page covers trademarks only"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000021> a skos:Concept ;
@@ -17735,12 +17750,14 @@ ns1:requires a owl:ObjectProperty ;
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-79> a dcterms:BibliographicResource ;
     dcterms:hasVersion "up to date as of 2026-10-22"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:rights "US federal regulatory-gate context for determining whether a motor-vehicle fuel or fuel additive may require EPA registration/testing under 40 CFR Part 79 before introduction into US commerce. Applicability depends on product classification, intended use, regulated-party role, composition, market, and other facts. Other EPA, state, federal, non-US, product-stewardship, tax, quality, labeling, and environmental requirements may apply. Regulatory classification, submission, testing obligations, and legal sufficiency are determined by accountable Regulatory, Legal, Quality, and Product Stewardship functions. RFS-related registration (§80.1450) is a separate regime. Does not determine internal process design. Evidence only, not text to copy."@en ;
     dcterms:title "40 CFR Part 79, Registration of Fuels and Fuel Additives"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
 
 <https://www.epa.gov/renewable-fuel-standard/overview-renewable-fuel-standard-program> a dcterms:BibliographicResource ;
     dcterms:hasVersion "last updated 2026-04-16"@en ;
     dcterms:publisher "U.S. Environmental Protection Agency"@en ;
+    dcterms:rights "RFS, RVO, and RIN mechanics; evidence only, not text to copy. Applicable to US RFS/RIN mechanics; jurisdiction- and program-specific. Does not generalize to REC programs or all environmental-credit schemes."@en ;
     dcterms:title "Overview of the Renewable Fuel Standard Program"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
 
@@ -17748,6 +17765,7 @@ ns1:requires a owl:ObjectProperty ;
     dcterms:hasVersion "revised December 2025"@en ;
     dcterms:issued "2025-12"^^xsd:gYearMonth ;
     dcterms:publisher "Internal Revenue Service"@en ;
+    dcterms:rights "US federal motor-fuels excise tax mechanics and terminology context. Does not cover state motor-fuel or non-US regimes, does not determine internal tax-function ownership or process design, and is not tax advice. Evidence only, not text to copy."@en ;
     dcterms:title "Publication 510, Excise Taxes"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
 
@@ -18784,9 +18802,9 @@ ns1:PlanningLevel a skos:ConceptScheme ;
 <https://www.cftc.gov/LawRegulation/DoddFrankAct/Rulemakings/DF_17_Recordkeeping/index.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "final rule of 2020-11-25, 85 FR 75503"@en ;
     dcterms:publisher "U.S. Commodity Futures Trading Commission"@en ;
+    dcterms:rights "Applies to US CFTC-regulated swap-data reporting. Supports terminology and the creation-data/continuation-data distinction only; does not establish that every trade, product, legal entity, or jurisdiction is reportable to an SDR or determine internal ownership of reporting controls. Evidence only, not text to copy."@en ;
     dcterms:title "Data Recordkeeping (Dodd-Frank rulemaking: 17 CFR Part 45, Swap Data Recordkeeping and Reporting Requirements)"@en ;
-    rdfs:comment "The CFTC rulemaking page that lists the Part 45 rules, not the rule text"@en ;
-    ns2:accessDate "2026-11-28"^^xsd:date .
+    rdfs:comment "The CFTC rulemaking page that lists the Part 45 rules, not the rule text. The hub was read on 2026-11-28; the work itself was not."@en .
 
 <urn:epm:comment:6116668059> a dcterms:BibliographicResource ;
     dcterms:title "Source-author answer, comment 6116668059"@en .
@@ -19393,10 +19411,10 @@ Out of scope: Dispute adjudication (CM-1-3-8-3-1) | bill adjustment and credits 
     dcterms:title "APQC Downstream Petroleum PCF v7.2.2, element 12942"@en .
 
 <https://www.pcisecuritystandards.org/standards/pci-dss/> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "v4.x"@en ;
     dcterms:publisher "PCI Security Standards Council"@en ;
+    dcterms:rights "PCI DSS payment-card security scope and control context for card-program processes that store, process, transmit, or can affect the security of applicable payment-card account data. Applicability is fact-dependent and must be determined by Security with relevant business, technology, processor, acquirer, Treasury, and legal owners. Closed-loop/proprietary card programs may have different scope depending on architecture and data handling. The source does not determine internal process ownership, card-program design, fraud liability, payment settlement, or legal compliance conclusions."@en ;
     dcterms:title "PCI Data Security Standard (PCI DSS)"@en ;
-    ns2:accessDate "2026-11-28"^^xsd:date .
+    rdfs:comment "The council's landing page for the standard, not the standard's text; \"v4.x\" on the page names a resource hub, not a version. The hub was read on 2026-11-28; the work itself was not."@en .
 
 <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001510295-26-000009"@en ;
@@ -19960,14 +19978,15 @@ Out of scope: Case ownership (CM-1-3-7-5) | pricing, credits, tax, invoicing (Th
 <https://www.ccro.org/credit-industry-standards> a dcterms:BibliographicResource ;
     dcterms:hasVersion "initiative page as read on the access date"@en ;
     dcterms:publisher "Committee of Chief Risk Officers"@en ;
+    dcterms:rights "Energy-trading credit-risk terminology and control-practice context, including counterparty review, limit, exposure, collateral, margin, monitoring, and reporting. Does not determine internal ownership, governance authorities, regulatory obligations, legal enforceability, credit methodology, model assumptions, limit amounts, or customer-credit practices. Evidence only, not text to copy."@en ;
     dcterms:title "Energy Credit Industry Standards"@en ;
-    rdfs:comment "The initiative page of the white-paper series, not a paper"@en ;
-    ns2:accessDate "2026-11-28"^^xsd:date .
+    rdfs:comment "The initiative page of the white-paper series, not a paper. The hub was read on 2026-11-28; the work itself was not."@en .
 
 <https://www.energyinst.org/industry/publications/topics/hydrocarbon-management/hm-31.-guide-to-hydrocarbon-management-in-petroleum-refinery-operations> a dcterms:BibliographicResource ;
     dcterms:hasVersion "3rd edition, ISBN 9781787252776"@en ;
     dcterms:issued "2021-10"^^xsd:gYearMonth ;
     dcterms:publisher "Energy Institute"@en ;
+    dcterms:rights "Refinery-side stock control practice; evidence only"@en ;
     dcterms:title "HM 31. Guide to hydrocarbon management in petroleum refinery operations"@en ;
     rdfs:comment "The publisher's product page; the text is sold, so only its overview was read"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
@@ -19975,6 +19994,7 @@ Out of scope: Case ownership (CM-1-3-7-5) | pricing, credits, tax, invoicing (Th
 <https://www.ftc.gov/advice-guidance/competition-guidance/guide-antitrust-laws/price-discrimination-robinson-patman-violations> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
     dcterms:publisher "Federal Trade Commission"@en ;
+    dcterms:rights "US federal price-discrimination and below-cost-pricing legal-context for pricing-strategy guardrails: sales to competing purchasers, competitive-injury risk, and the existence of defenses (cost justification, meeting competition) whose assessment belongs to Legal. Fact- and jurisdiction-dependent; state below-cost/unfair-sales motor-fuel statutes apply additionally; must not support conclusions that a particular pricing practice is lawful or unlawful, universal pricing-policy design, state motor-fuel law interpretation, non-US pricing law, or internal authority/process ownership. Evidence only, not text to copy."@en ;
     dcterms:title "Price Discrimination: Robinson-Patman Violations"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
 
@@ -20599,6 +20619,7 @@ Out of scope: The customer-request experience (CM-1-3-7-5) | employment policy, 
 <https://www.bimco.org/contractual-affairs/bimco-contracts/contracts/laytime-definitions-for-charter-parties-2013/> a dcterms:BibliographicResource ;
     dcterms:hasVersion "2013"@en ;
     dcterms:publisher "BIMCO"@en ;
+    dcterms:rights "Marine laytime and demurrage terminology and concepts. Definitions apply to a transaction only where incorporated into or otherwise applicable under the governing charter party, contract of affreightment, or agreement - the governing contract controls. Not a source for claim quantum, entitlement, legal enforceability, internal process ownership, or non-marine delay-compensation treatment. Evidence only, not text to copy."@en ;
     dcterms:title "Laytime Definitions for Charter Parties 2013"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
 
@@ -20606,6 +20627,7 @@ Out of scope: The customer-request experience (CM-1-3-7-5) | employment policy, 
     dcterms:hasVersion "white paper"@en ;
     dcterms:issued "2009-09"^^xsd:gYearMonth ;
     dcterms:publisher "Jacobs Consultancy Inc., for the U.S. Energy Information Administration"@en ;
+    dcterms:rights "Refinery LP input categories and model structure; evidence only, not text to copy"@en ;
     dcterms:title "White Paper on the Development of the Liquid Fuels Market Module (LFMM)"@en ;
     rdfs:comment "Title and author corrected to the paper"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
@@ -20613,6 +20635,7 @@ Out of scope: The customer-request experience (CM-1-3-7-5) | employment policy, 
 <https://www.energy.gov/sites/default/files/2023-08/Pipeline%20Backgrounder_FINAL_508.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "backgrounder as read on the access date"@en ;
     dcterms:publisher "U.S. Department of Energy"@en ;
+    dcterms:rights "Nomination, cycle, batching, and FERC common-carrier practice; contextual evidence only, not text to copy and not asserted as this organization's commercial model"@en ;
     dcterms:title "How it Works: Refined Petroleum Product Pipelines"@en ;
     rdfs:comment "No date is printed on the document"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
@@ -21105,9 +21128,9 @@ ns1:HoldStatus a skos:ConceptScheme ;
 <https://www.eia.gov/outlooks/steo/> a dcterms:BibliographicResource ;
     dcterms:hasVersion "release of 2026-10-06"@en ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
+    dcterms:rights "Petroleum-product demand forecasting practice and driver-based modeling; evidence only, not text to copy"@en ;
     dcterms:title "Short-Term Energy Outlook"@en ;
-    rdfs:comment "The outlook page; the model documentation 1.2 names was not on it"@en ;
-    ns2:accessDate "2026-11-28"^^xsd:date .
+    rdfs:comment "The outlook page; the model documentation 1.2 names was not on it. The hub was read on 2026-11-28; the work itself was not."@en .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000147> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/19569> ;
@@ -21337,6 +21360,7 @@ ns1:constrainedBy a owl:ObjectProperty ;
     dcterms:hasVersion "ISBN 978-82-491-0612-7"@en ;
     dcterms:issued "2009"^^xsd:gYear ;
     dcterms:publisher "Institute for Research in Economics and Business Administration (SNF), Bergen"@en ;
+    dcterms:rights "Planning hierarchy and horizon separation; evidence only"@en ;
     dcterms:title "Refinery planning and scheduling: An overview (SNF Report No. 29/08)"@en ;
     rdfs:comment "Title and report number corrected to the cover"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
@@ -21449,9 +21473,9 @@ Out of scope: The business decisions records encode (pricing, credit, KYC, tax p
 <https://www.ftc.gov/business-guidance/advertising-marketing> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
     dcterms:publisher "Federal Trade Commission"@en ;
+    dcterms:rights "US advertising and marketing-communication legal-context for communications-strategy guardrails. Usage by communication type (review requirement): CAN-SPAM and Telemarketing Sales Rule context for direct marketing strategy (CM-1-3-3-5-2); truth-in-advertising, substantiation, and endorsement context for advertising strategy (CM-1-3-3-5-3); online-disclosure and native-advertising context for digital marketing strategy (CM-1-3-3-5-5); general framework context for the L4 (CM-1-3-3-5). Fact- and jurisdiction-dependent; state, FCC, and non-US regimes apply additionally; fuel-specific claim regimes (octane, environmental, renewable content) separate; must not support conclusions that specific claims or campaigns are lawful, nor internal authority/process ownership — Legal owns interpretation. Evidence only, not text to copy."@en ;
     dcterms:title "Advertising and Marketing"@en ;
-    rdfs:comment "The FTC business-guidance hub"@en ;
-    ns2:accessDate "2026-11-28"^^xsd:date .
+    rdfs:comment "The FTC's business-guidance hub, which links to its sub-topics, not one work. The hub was read on 2026-11-28; the work itself was not."@en .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000104> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/20022> ;
@@ -21714,6 +21738,7 @@ ns1:BusinessDomain a skos:ConceptScheme ;
 <https://www.eia.gov/petroleum/marketing/monthly/> a dcterms:BibliographicResource ;
     dcterms:hasVersion "monthly series, release of 2026-10-01"@en ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
+    dcterms:rights "US refined-product marketing price, volume, and channel statistics for market, customer, and competitor analysis context at aggregate levels. US-only coverage; survey categories are EIA's, not the enterprise's segmentation; not evidence about individual competitors, customer behavior, consumer preferences, internal marketing design, or non-US markets; does not determine internal analysis design or ownership. Evidence only, not text to copy."@en ;
     dcterms:title "Petroleum Marketing Monthly"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
 
@@ -21746,8 +21771,8 @@ Out of scope: Channel strategy (CM-1-3-2-4) | retail network design (CM-1-3-3-4)
     ns1:taxonomyLevel 4 .
 
 <https://www.isda.org/book-taxonomy/mas-and-user-guides/> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "as cited by 1.2"@en ;
     dcterms:publisher "International Swaps and Derivatives Association"@en ;
+    dcterms:rights "ISDA OTC-derivatives master-agreement, confirmation, close-out, and novation terminology. Applies to relevant OTC derivative frameworks only; does not define physical commodity, transportation, storage, lease-purchase, or enterprise contract-management practices, nor internal ownership assignments. Evidence only, not text to copy."@en ;
     dcterms:title "ISDA Master Agreements and User Guides"@en ;
     rdfs:comment "The page returned almost no text on 2026-11-28, so the listing could not be confirmed"@en .
 
@@ -21755,6 +21780,7 @@ Out of scope: Channel strategy (CM-1-3-2-4) | retail network design (CM-1-3-3-4)
     dcterms:hasVersion "Vol. 29, No. 2"@en ;
     dcterms:issued "2012-06"^^xsd:gYearMonth ;
     dcterms:publisher "Brazilian Society of Chemical Engineering (Brazilian Journal of Chemical Engineering)"@en ;
+    dcterms:rights "Planning-versus-scheduling separation and monthly rolling plan evidence; evidence only"@en ;
     dcterms:title "Refinery production planning and scheduling: the refining core business"@en ;
     rdfs:comment "1.2 gave the title as \"the refining coordination case\"; the page at its URL is \"the refining core business\". The claims 1.2 cites it for are not re-checked here"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
@@ -21763,6 +21789,7 @@ Out of scope: Channel strategy (CM-1-3-2-4) | retail network design (CM-1-3-3-4)
     dcterms:hasVersion "chapter in Optimization and Decision Support Systems for Supply Chains"@en ;
     dcterms:issued "2016-09-14"^^xsd:date ;
     dcterms:publisher "Springer International Publishing"@en ;
+    dcterms:rights "Secondary-distribution planning and short-term network demand; evidence only"@en ;
     dcterms:title "Downstream Oil Products Distribution Planning: A Portuguese Case Study"@en ;
     rdfs:comment "The DOI resolves to the publisher's page; only the abstract is free"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
@@ -21770,6 +21797,7 @@ Out of scope: Channel strategy (CM-1-3-2-4) | retail network design (CM-1-3-3-4)
 <https://egon.cheme.cmu.edu/Papers/Su_IntegratedRefineryPlanning.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "paper as read on the access date"@en ;
     dcterms:publisher "Carnegie Mellon University, Department of Chemical Engineering"@en ;
+    dcterms:rights "Planning-versus-scheduling decision separation; evidence only"@en ;
     dcterms:title "Modeling for Integrated Refinery Planning with Crude-oil Scheduling"@en ;
     rdfs:comment "No date is printed on the paper"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
@@ -21918,6 +21946,7 @@ Out of scope: Enterprise accounting policy, valuation policy, material technical
 <https://uscode.house.gov/view.xhtml?path=/prelim@title15/chapter55&edition=prelim> a dcterms:BibliographicResource ;
     dcterms:hasVersion "current codification"@en ;
     dcterms:publisher "Office of the Law Revision Counsel, U.S. House of Representatives"@en ;
+    dcterms:rights "US federal franchise-relationship constraint context for branded dealer and distributor channel and brand strategy, where an arrangement meets the statutory franchise criteria. Provisions used: §2801 (definitions; trademark/supply/lease franchise elements), §2802 (termination and non-renewal protections), §2804 (notification requirements). Applicability is fact-dependent per arrangement; US-only; state franchise and marketing laws apply additionally; legal classification and interpretation belong to Legal & Corporate Communications (locked rule); does not determine channel-strategy choices or internal process design. Evidence only, not text to copy."@en ;
     dcterms:title "Petroleum Marketing Practices Act, 15 U.S.C. 2801 et seq."@en ;
     rdfs:comment "The page refused an automated read on 2026-11-28; 1.2 recorded reading it on 2026-09-20"@en .
 
@@ -21949,9 +21978,9 @@ Out of scope: Enterprise accounting policy, valuation policy, material technical
 <https://www.api.org/-/media/files/publications/2025-catalog/03_measurement_2025.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "2025 catalog; Chapter 3.1A 3rd edition, August 2013"@en ;
     dcterms:publisher "American Petroleum Institute"@en ;
+    dcterms:rights "Measurement practice evidence; evidence only, not text to copy"@en ;
     dcterms:title "API Publications Catalog 2025: Petroleum Measurement (Manual of Petroleum Measurement Standards)"@en ;
-    rdfs:comment "The page is API's catalog listing of the MPMS chapters, not the manual; it confirms the chapters and their editions only"@en ;
-    ns2:accessDate "2026-11-28"^^xsd:date .
+    rdfs:comment "The page is API's catalog listing of the MPMS chapters, not the manual; it confirms the chapters and their editions only. The hub was read on 2026-11-28; the work itself was not."@en .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000529> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/10102> ;
@@ -22091,6 +22120,7 @@ Out of scope: Enterprise-wide commodity-price risk, corporate hedging policy, an
 <https://www.sciencedirect.com/science/article/pii/S2214716021000129> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Vol. 8, 2021"@en ;
     dcterms:publisher "Elsevier (Operations Research Perspectives)"@en ;
+    dcterms:rights "Downstream planning structure and demand as planning input; evidence only"@en ;
     dcterms:title "Integrated planning of downstream petroleum supply chain: a multi-objective stochastic approach"@en ;
     rdfs:comment "The page refused an automated read on 2026-11-28; 1.2 recorded reading it on 2026-09-19"@en .
 
@@ -22140,8 +22170,8 @@ ns1:ScopedSequence a owl:Class ;
     skos:scopeNote "A qualified-relation node. It is separate from core:precedes, which means the whole earlier process completes before the later process begins; neither relation implies the other. Its skos:definition is the source author's approved scope-note sentence, which names the parts of each process."@en .
 
 <https://www.ascm.org/globalassets/ascm_website_assets/docs/ecm/ecm-cscp.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "as cited by 1.2"@en ;
     dcterms:publisher "Association for Supply Chain Management"@en ;
+    dcterms:rights "Supply-chain planning terminology; evidence only"@en ;
     dcterms:title "CSCP Exam Content Manual"@en ;
     rdfs:comment "The page refused an automated read on 2026-11-28; 1.2 recorded reading it on 2026-09-18"@en .
 
@@ -22220,6 +22250,7 @@ Out of scope: Trade execution as an act of purchasing or selling (authorized tra
 <https://www.eia.gov/tools/glossary/> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
+    dcterms:rights "Standard US downstream terminology; evidence only, not text to copy"@en ;
     dcterms:title "Glossary"@en ;
     rdfs:comment "Title corrected to the page, an A to Z energy glossary"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
@@ -22228,6 +22259,7 @@ Out of scope: Trade execution as an act of purchasing or selling (authorized tra
     dcterms:hasVersion "3rd edition, ISBN 9781787252394"@en ;
     dcterms:issued "2021-09"^^xsd:gYearMonth ;
     dcterms:publisher "Energy Institute"@en ;
+    dcterms:rights "Terminal stock control practice; evidence only"@en ;
     dcterms:title "HM 32. Guide to hydrocarbon management at petroleum product marketing and distribution terminals"@en ;
     rdfs:comment "The publisher's product page; the text is sold, so only its overview was read"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
@@ -22327,6 +22359,7 @@ Out of scope: Supply, production, inventory, and allocation decisions (Regional 
 <https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
     dcterms:publisher "U.S. Commodity Futures Trading Commission"@en ;
+    dcterms:rights "Derivatives and commodity-trading terminology; evidence only, not text to copy. Does not define the enterprise's process ownership, control model, or operating model."@en ;
     dcterms:title "Futures Glossary: A Guide to the Language of the Futures Industry"@en ;
     rdfs:comment "Title corrected to the page: a futures glossary that includes option terms"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
