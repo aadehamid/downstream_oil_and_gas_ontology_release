@@ -61,7 +61,11 @@ Each row's `evidence` in `changes.csv` paraphrases the passages below. They are 
 
 ## Part 2: pipeline scheduling
 
+A tariff is the set of rules a carrier publishes, files with FERC and is bound by, not a report of its practice. Each carrier's owner is noted, so a later row does not count a carrier and its owner as two companies.
+
 ### Colonial Pipeline Company (`colonial-rules`)
+
+A products pipeline whose owners include a Shell company. Its rules tariff covers its whole system.
 
 - Item 25(a): "Shippers shall be required to submit nominations to carrier by the first Tuesday of the month preceding the month"
 - Item 25(c): "Carrier will prepare and make available, via electronic information networks, schedules showing the estimated time"
@@ -71,7 +75,10 @@ Each row's `evidence` in `changes.csv` paraphrases the passages below. They are 
 
 ### Sunoco Pipeline L.P. (`sunoco-tariff`)
 
+A carrier of Energy Transfer. This tariff covers one short products line in Massachusetts; its rules are the carrier's for that line.
+
 - Item 5: "the Shipper shall, on or before the fifteenth (15th) day of the preceding calendar month notify the Carrier"
+- Item 5: "Nominations for the transportation of Petroleum Products will be accepted each month"
 - Item 18: "shall provide information needed by Carrier to schedule each shipment"
 - Item 1: "\"Batch\" means a quantity of Commodity or Commodities of like characteristics shipped as an identifiable unit."
 - Item 6: "When more Petroleum Product is offered by the Shippers to the Carrier under this tariff than can be transported"
@@ -79,10 +86,12 @@ Each row's `evidence` in `changes.csv` paraphrases the passages below. They are 
 
 ### Valero Partners Lucas, LLC (`vpl-lucas-rules`)
 
-A crude oil tariff. It moves crude in a common stream, so it names no batches.
+A carrier of Valero Energy, whose annual report (`vlo-10k`) is in the core; the two are one company for counting. A crude oil tariff, issued in 2020: whether a later issue replaced it was not confirmed. It moves crude in a common stream, so it names no batches.
 
 - Item 4: "Nominations must be received by the Final Nomination Deadline."
 - Item 5: "For each calendar month Carrier will establish a sequence for pumping Crude Petroleum through its trunk lines"
+- Item 4: "The Final Nomination Deadline is 3:00 p.m. on the twenty-fifth (25th) day"
+- Item 4: "In the event the total nominations submitted for shipment in a pipeline segment exceed the capacity of that segment"
 - Item 4: "the capacity will be prorated equitably among all shipments according to the proration procedure set forth in Item No. 20"
 - Item 20(c): "space shall be allocated among Shippers in that segment by the following procedure"
 
@@ -95,42 +104,15 @@ A turnaround is a planned shutdown of refinery units for inspection, repair and 
 ### CVR Energy, Inc. (`cvi-10k`)
 
 - "Turnarounds represent major maintenance activities that require the shutdown of significant parts of a plant to perform necessary inspections, cleanings, repairs, and replacements of assets."
-- "The next scheduled turnaround is currently expected to commence in August 2026 at the East Dubuque Fertilizer Facility at an estimated cost of $30 million."
 
 ### Delek US Holdings, Inc. (`dk-10k`)
 
 - "Refinery turnaround costs are incurred in connection with planned shutdowns and inspections of our refineries' major units to perform necessary repairs and replacements."
-- "Refinery turnaround costs are deferred when incurred, classified as property, plant and equipment and amortized on a straight-line basis over that period of time estimated to lapse until the next planned turnaround occurs."
 
 ### Marathon Petroleum Corporation (`mpc-10k`)
 
 - "Planned maintenance activities, or turnarounds, requiring temporary shutdown of certain refinery operating units, are periodically performed at each refinery."
-- "Refining throughput can exceed crude oil refining capacity due to ... the timing of planned turnaround and major maintenance activity."
-- "Costs for planned turnaround and other major maintenance activities are expensed in the period incurred."
 
 ### PBF Energy Inc. (`pbf-10k`)
 
-- "Refinery turnaround costs, which are incurred in connection with planned major maintenance activities, are capitalized when incurred and amortized on a straight-line basis over the period of time estimated to lapse until the next turnaround occurs, which is based on an engineering assessment."
-- "we currently expect to spend ... approximately $850.0 million to $900.0 million in 2026 for facility improvements and refinery maintenance and turnarounds"
-
-### HF Sinclair Corporation (`dino-10k`)
-
-- "The required frequency of the maintenance varies by unit and by catalyst, but generally occurs no less than once every five years."
-- "we expect to run between 585,000-615,000 barrels per day of crude oil, which reflects the planned turnarounds at our Puget Sound and Woods Cross refineries."
-- "Turnaround costs are deferred and amortized over the period until the next scheduled turnaround."
-
-### Calumet, Inc. (`clmt-10k`)
-
-- "our scheduled turnaround for each unit every one to five years."
-- "Our throughput volumes increased in the current year, despite a planned turnaround at our Shreveport facility in June 2025."
-- "Turnaround costs represent capitalized costs associated with the Company's periodic major maintenance and repairs"
-- "amortizes the costs on a straight-line basis over the lives of the turnaround assets which is generally two to five years."
-
-### Par Pacific Holdings, Inc. (`parr-10k`)
-
-- "Our capital expenditures and deferred turnaround costs budget for 2026 is approximately $190 to $220 million and primarily relates to the planned Hawaii and Wyoming refinery turnarounds"
-- "defer and amortize these costs on a straight-line basis over the period estimated until the next planned turnaround."
-
-### Phillips 66 (`psx-10k`)
-
-- "Major refinery maintenance turnarounds are expensed as incurred."
+- "“turnaround” refers to a periodically required shutdown and comprehensive maintenance event to refurbish and maintain a refinery unit or units that involves the cleaning, repair, and inspection of such units and occurs generally on a periodic cycle."
