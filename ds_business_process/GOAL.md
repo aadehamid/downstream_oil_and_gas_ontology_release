@@ -39,6 +39,8 @@ These notes record how the checks read three lines. They change no line; the dec
 - Line 4: a company name may appear in `skos:example`, but a company-built system may not, even there (DSBP-DEC-0006). Check V5 reads examples for the systems in the register and lets company names through. It also lets a company name stand in the title or description of a cited source, such as a peer's 10-K, since that is the publisher's own wording (DSBP-DEC-0002).
 - Line 8: check V6 accepts a version or an issue date, because a filing or a report has a date and no version. Every other field is as the line says.
 
+Note of 2026-11-29: since DSBP-DEC-0055 the independent review is given by Claude Fable 5.2 in the cloud thread. Line 16's "reviewed by Gemini Neon" and the Target's "Independent review runs on Mac-Studio-4" read as that review; reviews Gemini gave before then stand.
+
 ## Owner's steps after the release
 
 - Following the runbook in the target environment, including the first Databricks load, which no test here can stand in for.

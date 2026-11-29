@@ -7,8 +7,8 @@
 * Every scope note this batch writes that names another process has a sentence naming it back, unless the two are
   parent and child (the quality bar, point 4).
 * The taxonomy gate (DSBP-DEC-0045) holds: every check_taxonomy.py failure is one taxonomy-known.csv lists.
-* The release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050). This batch's test takes
-  that comparison over from B3's.
+* B5's script wrote the release files until batch B6 built on its result; B6's test now compares them with a
+  fresh run (DSBP-DEC-0050, DSBP-DEC-0054).
 """
 from __future__ import annotations
 
@@ -405,39 +405,3 @@ def test_the_definition_review_covers_every_row(changes):
     reviewed = set(re.findall(r"^\| `(DSBP-P-\d{6})`", review, re.M))
     assert reviewed == {c["id"] for c in changes}
     assert re.search(r"^\| `dsbp:accessDate`", review, re.M), "the property this batch declares has no row"
-
-
-# The applied batch: the release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050) -----------
-
-RELEASE = HERE.parents[1]
-RELEASE_FILES = {"--out": RELEASE / "ontology" / "core" / "core.ttl",
-                 "--map-out": RELEASE / "migration" / "core-process-map.csv",
-                 "--approved-out": RELEASE / "migration" / "core-approved.txt"}
-
-
-@pytest.fixture(scope="module")
-def fresh_build(tmp_path_factory):
-    out = tmp_path_factory.mktemp("fresh")
-    paths = {flag: out / path.name for flag, path in RELEASE_FILES.items()}
-    subprocess.run([sys.executable, str(HERE / "build_candidate.py"),
-                    *[x for flag, path in paths.items() for x in (flag, str(path))]], check=True, cwd=HERE)
-    return paths
-
-
-@pytest.mark.parametrize("flag", sorted(RELEASE_FILES))
-def test_the_release_file_is_what_the_script_writes(fresh_build, flag):
-    assert RELEASE_FILES[flag].read_bytes() == fresh_build[flag].read_bytes()
-
-
-def test_the_release_map_has_its_columns_and_unix_line_ends():
-    data = RELEASE_FILES["--map-out"].read_bytes()
-    assert data.splitlines()[0] == b"baseline_iri,new_iri,status,note"
-    assert b"\r" not in data
-
-
-def test_the_release_approved_list_is_the_batch_list(built):
-    assert d.read_approved(RELEASE_FILES["--approved-out"]) == built[2]
-
-
-def test_b3s_approved_list_is_gone():
-    assert not (RELEASE / "migration" / "core-b3-approved.txt").exists()
