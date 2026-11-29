@@ -2124,7 +2124,7 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
     dcterms:source <https://commoncarrier.energytransfer.com/InfoPost/CommonCarriers/resources/SPLPNR/Tariffs/SPLP_FERC_195.19.0.pdf>,
         <https://www.colpipe.com/wp-content/uploads/2025/02/FERC-98.66.1.pdf>,
         <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm>,
-        <https://www.valero.com/sites/default/files/valero-documents/Valero%20Partners%20Lucas%20LLC%20FERC%20No.%204.1.0%20Rules%20%26%20Regulations.pdf> ;
+        <https://www.valero.com/sites/default/files/valero-documents/2026-01/Valero%20Partners%20Lucas%20LLC%20FERC%20No.%204.1.0%20Rules%20%26%20Regulations.pdf> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000690> ;
     skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 and DSBP-DEC-0063."@en ;
     skos:definition "Take the shippers' nominations and schedule each month's shipments through the pipeline, such as in batches, and allocate capacity among shippers when they offer more than it can move."@en ;
@@ -8937,7 +8937,7 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "Valero Suppliers"@en ;
     ns2:accessDate "2026-11-24"^^xsd:date .
 
-<https://www.valero.com/sites/default/files/valero-documents/Valero%20Partners%20Lucas%20LLC%20FERC%20No.%204.1.0%20Rules%20%26%20Regulations.pdf> a dcterms:BibliographicResource ;
+<https://www.valero.com/sites/default/files/valero-documents/2026-01/Valero%20Partners%20Lucas%20LLC%20FERC%20No.%204.1.0%20Rules%20%26%20Regulations.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "F.E.R.C. No. 4.1.0, effective 2020-03-01"@en ;
     dcterms:issued "2020-01-30"^^xsd:date ;
     dcterms:publisher "Valero Partners Lucas, LLC"@en ;

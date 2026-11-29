@@ -683,5 +683,5 @@ https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/cvx-20251231.ht
 https://www.spr.doe.gov/reports/docs/crudeoilassaymanual.pdf
 https://www.uspto.gov/trademarks/basics
 https://www.valero.com/about/valero-suppliers
-https://www.valero.com/sites/default/files/valero-documents/Valero%20Partners%20Lucas%20LLC%20FERC%20No.%204.1.0%20Rules%20%26%20Regulations.pdf
+https://www.valero.com/sites/default/files/valero-documents/2026-01/Valero%20Partners%20Lucas%20LLC%20FERC%20No.%204.1.0%20Rules%20%26%20Regulations.pdf
 https://www.w3.org/TR/skos-reference/
