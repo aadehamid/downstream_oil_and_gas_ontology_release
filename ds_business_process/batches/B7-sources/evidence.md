@@ -1,6 +1,6 @@
 # Batch B7 evidence: the passages behind `changes.csv`
 
-Each row's `evidence` in `changes.csv` paraphrases the passages below. They are quoted word for word from each company's annual report on Form 10-K for the fiscal year ended December 31, 2025, read on 2026-11-29 at the web address in `sources.csv` (new to the core) or in B5's `sources.csv` (already in the core). The section of each passage is not recorded; the quoted words find it with a text search of the filing. Most are in Item 1 (Business) or Item 7 (Management's Discussion and Analysis), and a few in the notes to the financial statements.
+Each row's `evidence` in `changes.csv` paraphrases the passages below. They are quoted word for word from each company's annual report on Form 10-K for the fiscal year ended December 31, 2025, or, for part 2's pipeline scheduling, from three carriers' tariffs on file with FERC (the Federal Energy Regulatory Commission, which regulates interstate oil pipeline rates and rules), each read on 2026-11-29 at the web address in `sources.csv` (new to the core) or in B5's `sources.csv` (already in the core). A tariff passage names its item number. The section of a 10-K passage is not recorded; the quoted words find it with a text search of the filing. Most are in Item 1 (Business) or Item 7 (Management's Discussion and Analysis), and a few in the notes to the financial statements.
 
 ## MPLX LP (`mplx-10k`)
 
@@ -58,3 +58,62 @@ Each row's `evidence` in `changes.csv` paraphrases the passages below. They are 
 - "Martin Resource Management Corporation pays us for terminalling and storage of asphalt at these facilities through a terminalling service agreement that includes a provision for minimum volume throughput requirements. We charge either a fixed monthly fee or a throughput fee for the use of services we perform at our facilities based on the capacity of the applicable tank."
 - "We attempt to balance our short-term and long-term terminalling contracts in order to allow us to maintain a consistent level of cash flow while maintaining flexibility to earn higher storage revenues when demand for storage space increases."
 - "The service function of a terminal includes, among other things, the safe storage of product at specified temperature, moisture and other conditions and receiving and delivering product to and from the terminal."
+
+## Part 2: pipeline scheduling
+
+A tariff is the set of rules a carrier publishes, files with FERC and is bound by, not a report of its practice. Each carrier's owner is noted, so a later row does not count a carrier and its owner as two companies.
+
+### Colonial Pipeline Company (`colonial-rules`)
+
+A products pipeline whose owners include a Shell company. Its rules tariff covers its whole system.
+
+- Item 25(a): "Shippers shall be required to submit nominations to carrier by the first Tuesday of the month preceding the month"
+- Item 25(c): "Carrier will prepare and make available, via electronic information networks, schedules showing the estimated time"
+- Item 5: "\"Batch\" means a quantity of petroleum product moved through the pipeline as an identifiable unit."
+- Item 31(a): "greater than can be transported within the period and between the locations specified by such offers"
+- Item 31(a): "carrier will equitably allocate capacity of the applicable Segment to Shippers"
+
+### Sunoco Pipeline L.P. (`sunoco-tariff`)
+
+A carrier of Energy Transfer. This tariff covers one short products line in Massachusetts; its rules are the carrier's for that line.
+
+- Item 5: "the Shipper shall, on or before the fifteenth (15th) day of the preceding calendar month notify the Carrier"
+- Item 5: "Nominations for the transportation of Petroleum Products will be accepted each month"
+- Item 18: "shall provide information needed by Carrier to schedule each shipment"
+- Item 1: "\"Batch\" means a quantity of Commodity or Commodities of like characteristics shipped as an identifiable unit."
+- Item 6: "When more Petroleum Product is offered by the Shippers to the Carrier under this tariff than can be transported"
+- Item 6: "the transportation and services provided by the Carrier shall be apportioned among all Shippers to be equitable"
+
+### Valero Partners Lucas, LLC (`vpl-lucas-rules`)
+
+A carrier of Valero Energy, whose annual report (`vlo-10k`) is in the core; the two are one company for counting. A crude oil tariff, issued in 2020: whether a later issue replaced it was not confirmed. It moves crude in a common stream, so it names no batches.
+
+- Item 4: "Nominations must be received by the Final Nomination Deadline."
+- Item 5: "For each calendar month Carrier will establish a sequence for pumping Crude Petroleum through its trunk lines"
+- Item 4: "The Final Nomination Deadline is 3:00 p.m. on the twenty-fifth (25th) day"
+- Item 4: "In the event the total nominations submitted for shipment in a pipeline segment exceed the capacity of that segment"
+- Item 4: "the capacity will be prorated equitably among all shipments according to the proration procedure set forth in Item No. 20"
+- Item 20(c): "space shall be allocated among Shippers in that segment by the following procedure"
+
+Plains's passage on batching (`paa-10k`) is under part 1.
+
+## Part 2: refinery turnarounds
+
+A turnaround is a planned shutdown of refinery units for inspection, repair and maintenance.
+
+### CVR Energy, Inc. (`cvi-10k`)
+
+- "Turnarounds represent major maintenance activities that require the shutdown of significant parts of a plant to perform necessary inspections, cleanings, repairs, and replacements of assets."
+
+### Delek US Holdings, Inc. (`dk-10k`)
+
+- "Refinery turnaround costs are incurred in connection with planned shutdowns and inspections of our refineries' major units to perform necessary repairs and replacements."
+
+### Marathon Petroleum Corporation (`mpc-10k`)
+
+- "Planned maintenance activities, or turnarounds, requiring temporary shutdown of certain refinery operating units, are periodically performed at each refinery."
+
+### PBF Energy Inc. (`pbf-10k`)
+
+- "Refinery turnaround costs, which are incurred in connection with planned major maintenance activities"
+- "“turnaround” refers to a periodically required shutdown and comprehensive maintenance event to refurbish and maintain a refinery unit or units that involves the cleaning, repair, and inspection of such units and occurs generally on a periodic cycle."
