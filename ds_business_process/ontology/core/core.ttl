@@ -8944,6 +8944,12 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "Calumet, Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
     ns2:accessDate "2026-11-24"^^xsd:date .
 
+<https://www.sec.gov/Archives/edgar/data/821483/000082148326000005/parr-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0000821483-26-000005"@en ;
+    dcterms:publisher "Par Pacific Holdings, Inc."@en ;
+    dcterms:title "Par Pacific Holdings, Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    ns2:accessDate "2026-11-24"^^xsd:date .
+
 <https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/cvx-20251231.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0000093410-26-000078"@en ;
     dcterms:publisher "Chevron Corporation"@en ;
@@ -9947,17 +9953,8 @@ Out of scope: Physical terminal operations (operators, Midstream) | own-producti
     ns1:taxonomyLevel 5 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000390> a skos:Concept ;
-    dcterms:source <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/821483/000082148326000005/parr-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000229> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065."@en ;
-    skos:definition "Move refined products from the refineries to customers and markets through terminals and by pipeline, barge, ship, rail and truck, and exchange products with other companies, delivering a quantity at one place and receiving the same product at another."@en ;
+    skos:definition "Product distribution management involves managing product and transportation agreements, terminal operations."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000390" ;
     skos:prefLabel "Products Distribution Management"@en ;
@@ -11379,6 +11376,20 @@ Out of scope: Employment status, classification, compensation, ratings, promotio
     dcterms:publisher "International Organization for Standardization"@en ;
     dcterms:title "ISO 31000:2018, Risk management: Guidelines"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
+
+<https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001376139-26-000014"@en ;
+    dcterms:issued "2026-02-18"^^xsd:date ;
+    dcterms:publisher "CVR Energy, Inc."@en ;
+    dcterms:title "CVR Energy, Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    ns2:accessDate "2026-11-29"^^xsd:date .
+
+<https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001628280-26-012664"@en ;
+    dcterms:issued "2026-02-27"^^xsd:date ;
+    dcterms:publisher "Delek US Holdings, Inc."@en ;
+    dcterms:title "Delek US Holdings, Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    ns2:accessDate "2026-11-29"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0000034088-26-000045"@en ;
@@ -14035,24 +14046,10 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     dcterms:title "Shell plc, Annual Report and Form 20-F 2025"@en ;
     ns2:accessDate "2026-11-24"^^xsd:date .
 
-<https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001376139-26-000014"@en ;
-    dcterms:issued "2026-02-18"^^xsd:date ;
-    dcterms:publisher "CVR Energy, Inc."@en ;
-    dcterms:title "CVR Energy, Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    ns2:accessDate "2026-11-29"^^xsd:date .
-
-<https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001628280-26-012664"@en ;
-    dcterms:issued "2026-02-27"^^xsd:date ;
-    dcterms:publisher "Delek US Holdings, Inc."@en ;
-    dcterms:title "Delek US Holdings, Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    ns2:accessDate "2026-11-29"^^xsd:date .
-
-<https://www.sec.gov/Archives/edgar/data/821483/000082148326000005/parr-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0000821483-26-000005"@en ;
-    dcterms:publisher "Par Pacific Holdings, Inc."@en ;
-    dcterms:title "Par Pacific Holdings, Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
+<https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001915657-26-000016"@en ;
+    dcterms:publisher "HF Sinclair Corporation"@en ;
+    dcterms:title "HF Sinclair Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
     ns2:accessDate "2026-11-24"^^xsd:date .
 
 <https://asc.fasb.org/> a dcterms:BibliographicResource ;
@@ -15066,13 +15063,11 @@ Out of scope: Intake (CM-1-2-4-4-3) | negotiation (CM-1-2-4-4-6) | underlying ph
         <https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/821483/000082148326000005/parr-20251231.htm> ;
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000229> ;
     skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065."@en ;
-    skos:definition "Supply the refineries with crude oil and other feedstocks: buy them under term contracts and on the spot market, optimize the crude slate each refinery runs, and have them delivered to the refineries by pipeline, ship, barge, rail or truck."@en ;
+    skos:definition "Supply the refineries with the crude oil and other feedstocks they run, bought under term contracts and on the spot market, and have them delivered to the refineries by pipeline, ship, barge, rail or truck."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000359" ;
     skos:prefLabel "Crude/Feed Supply Chain Management"@en ;
@@ -16632,10 +16627,10 @@ ns1:EvidenceBases a skos:ConceptScheme ;
     rdfs:comment "1.2 gave no URL; this is the regulation's eCFR page"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
 
-<https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001915657-26-000016"@en ;
-    dcterms:publisher "HF Sinclair Corporation"@en ;
-    dcterms:title "HF Sinclair Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
+<https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001628280-26-011499"@en ;
+    dcterms:publisher "Valero Energy Corporation"@en ;
+    dcterms:title "Valero Energy Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
     ns2:accessDate "2026-11-24"^^xsd:date .
 
 <https://www.uspto.gov/trademarks/basics> a dcterms:BibliographicResource ;
@@ -17894,12 +17889,6 @@ ns1:requires a owl:ObjectProperty ;
     dcterms:rights "US federal motor-fuels excise tax mechanics and terminology context. Does not cover state motor-fuel or non-US regimes, does not determine internal tax-function ownership or process design, and is not tax advice. Evidence only, not text to copy."@en ;
     dcterms:title "Publication 510, Excise Taxes"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
-
-<https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001628280-26-011499"@en ;
-    dcterms:publisher "Valero Energy Corporation"@en ;
-    dcterms:title "Valero Energy Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    ns2:accessDate "2026-11-24"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000002> a skos:Concept ;
     dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
@@ -19562,6 +19551,18 @@ Out of scope: Dispute adjudication (CM-1-3-8-3-1) | bill adjustment and credits 
     dcterms:title "PCI Data Security Standard (PCI DSS)"@en ;
     rdfs:comment "The council's landing page for the standard, not the standard's text; \"v4.x\" on the page names a resource hub, not a version. The page was read on 2026-11-28; the work itself was not."@en .
 
+<https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001534504-26-000010"@en ;
+    dcterms:publisher "PBF Energy Inc."@en ;
+    dcterms:title "PBF Energy Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    ns2:accessDate "2026-11-24"^^xsd:date .
+
+<https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001534701-26-000006"@en ;
+    dcterms:publisher "Phillips 66"@en ;
+    dcterms:title "Phillips 66, Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    ns2:accessDate "2026-11-24"^^xsd:date .
+
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000008> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/10306> ;
     dcterms:source <https://www.ascm.org/globalassets/ascm_website_assets/docs/ecm/ecm-cscp.pdf>,
@@ -20130,12 +20131,6 @@ Out of scope: Case ownership (CM-1-3-7-5) | pricing, credits, tax, invoicing (Th
     dcterms:rights "US federal price-discrimination and below-cost-pricing legal-context for pricing-strategy guardrails: sales to competing purchasers, competitive-injury risk, and the existence of defenses (cost justification, meeting competition) whose assessment belongs to Legal. Fact- and jurisdiction-dependent; state below-cost/unfair-sales motor-fuel statutes apply additionally; must not support conclusions that a particular pricing practice is lawful or unlawful, universal pricing-policy design, state motor-fuel law interpretation, non-US pricing law, or internal authority/process ownership. Evidence only, not text to copy."@en ;
     dcterms:title "Price Discrimination: Robinson-Patman Violations"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
-
-<https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001534504-26-000010"@en ;
-    dcterms:publisher "PBF Energy Inc."@en ;
-    dcterms:title "PBF Energy Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    ns2:accessDate "2026-11-24"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001628280-26-012666"@en ;
@@ -20786,10 +20781,10 @@ Out of scope: The customer-request experience (CM-1-3-7-5) | employment policy, 
     rdfs:comment "No date is printed on the document"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
 
-<https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001534701-26-000006"@en ;
-    dcterms:publisher "Phillips 66"@en ;
-    dcterms:title "Phillips 66, Form 10-K for the fiscal year ended December 31, 2025"@en ;
+<https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001510295-26-000009"@en ;
+    dcterms:publisher "Marathon Petroleum Corporation"@en ;
+    dcterms:title "Marathon Petroleum Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
     ns2:accessDate "2026-11-24"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000113> a skos:Concept ;
@@ -21288,12 +21283,6 @@ ns1:HoldStatus a skos:ConceptScheme ;
     dcterms:hasVersion "accession 0001070423-26-000014"@en ;
     dcterms:publisher "Plains All American Pipeline, L.P."@en ;
     dcterms:title "Plains All American Pipeline, L.P., Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    ns2:accessDate "2026-11-24"^^xsd:date .
-
-<https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001510295-26-000009"@en ;
-    dcterms:publisher "Marathon Petroleum Corporation"@en ;
-    dcterms:title "Marathon Petroleum Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
     ns2:accessDate "2026-11-24"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000147> a skos:Concept ;

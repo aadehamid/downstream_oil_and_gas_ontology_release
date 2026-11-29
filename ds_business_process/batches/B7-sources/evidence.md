@@ -163,91 +163,41 @@ These rest on regulators (tier 1): the agencies that run each program describe i
 
 - "Use Form 7218 to claim the section 45Z credit for the production of qualified clean fuel produced and sold after 2024."
 
-## Part 4: two Supply & Trading groupings
+## Part 4: crude and feedstock supply in Supply & Trading
 
-Each is a grouping of narrower processes, and its definition names only what three or more refiners' 2025 annual reports name. MPC and MPLX, which MPC controls, count as one company. A crude slate is the mix of crude oils a refinery processes.
+Crude/Feed Supply Chain Management is a grouping of narrower processes, and its definition names only what three or more refiners' 2025 annual reports name. MPC and MPLX, which MPC controls, count as one company.
 
-### Crude/Feed Supply Chain Management
-
-#### Marathon Petroleum Corporation (`mpc-10k`)
+### Marathon Petroleum Corporation (`mpc-10k`)
 
 - "We obtain the crude oil we refine through negotiated term contracts and purchases or exchanges on the spot market."
 - "Certain of our refineries receive crude oil and other feedstocks by tanker or barge."
 
-#### PBF Energy Inc. (`pbf-10k`)
+### PBF Energy Inc. (`pbf-10k`)
 
 - "We source our crude oil and feedstock needs for the East Coast Refining System through waterborne deliveries, primarily through short-term, spot market, and term agreements."
-- "The Delaware City refinery is a fully integrated operation that receives crude via rail at our crude unloading facilities, or via ship or barge at its docks located on the Delaware River."
-- "Crude is delivered to the Toledo refinery through three primary pipelines"
-- "Crude is also delivered to a nearby terminal by rail and from local sources by truck to a truck unloading facility within the refinery."
+- Delaware City refinery: "The Delaware City refinery is a fully integrated operation that receives crude via rail at our crude unloading facilities, or via ship or barge at its docks located on the Delaware River."
+- Toledo refinery: "Crude is delivered to the Toledo refinery through three primary pipelines: (1) Enbridge from the north, (2) Patoka from the west and (3) Mid-Valley from the south."
+- Toledo refinery: "Crude is also delivered to a nearby terminal by rail and from local sources by truck to a truck unloading facility within the refinery."
 
-#### Valero Energy Corporation (`vlo-10k`)
+### Valero Energy Corporation (`vlo-10k`)
 
 - "Crude oil and other feedstocks are purchased through a combination of term and spot contracts."
-- "The refinery receives its feedstocks via ship and barge through docks on the Milford Haven Waterway"
-- "The refinery receives feedstocks via a marine dock and pipelines and distributes most of its products via pipeline and truck."
+- Pembroke refinery, Wales: "The refinery receives its feedstocks via ship and barge through docks on the Milford Haven Waterway and distributes its products via truck, ship, barge, and our Mainline Pipeline."
+- Benicia refinery, California: "The refinery receives feedstocks via a marine dock and pipelines and distributes most of its products via pipeline and truck."
+- Port Arthur refinery, Texas: "The refinery receives feedstocks via rail, ship, barge, and pipeline and distributes its products via pipeline, including the Colonial Pipeline and Explorer Pipeline, and via ship and barge."
 
-#### Delek US Holdings, Inc. (`dk-10k`)
+### Delek US Holdings, Inc. (`dk-10k`)
 
 - "We purchase more crude oil than our refineries process, generally through a combination of long-term acreage dedication agreements and short-term crude oil purchase agreements."
-- "This location provides access to crude from barge, pipeline, railcar and truck."
-- "we can also purchase crude delivered via rail from other regions, including Oklahoma and Canada."
+- Krotz Springs refinery: "This location provides access to crude from barge, pipeline, railcar and truck."
+- "The majority of the crude oil we purchase is sourced from inland domestic sources, primarily in areas of Texas, Arkansas, and Louisiana, although we can also purchase crude delivered via rail from other regions, including Oklahoma and Canada."
 - "Our Big Spring refinery receives WTS and WTI crude by truck from local gathering systems, our own gathering system, and regional common carrier pipelines."
 
-#### HF Sinclair Corporation (`dino-10k`)
+### HF Sinclair Corporation (`dino-10k`)
 
-- "The proximity of the refineries to the Cushing pipeline and storage hub provides the flexibility to optimize their crude slate with a wide variety of crude oil supply options."
 - "The Woods Cross Refinery currently obtains crude oil from suppliers in Canada, Wyoming and Utah as delivered via common carrier pipelines, including the SLC Pipeline and Frontier Pipeline."
 - "Supplies of wax crude oil are shipped via truck."
 
-#### Phillips 66 (`psx-10k`)
+### CVR Energy, Inc. (`cvi-10k`)
 
-- "could limit our ability to obtain optimum crude slates and other feedstocks and effectively distribute refined products."
-
-#### CVR Energy, Inc. (`cvi-10k`)
-
-- "At the Coffeyville Refinery, the Company has been optimizing crude and feedstock slates and refined product marketing."
 - "For the acquisition of crude oil within close proximity of the Refineries, we operate a fleet of trucks and have contracts with third-party trucking fleets to acquire and deliver crude oil to our pipeline systems or directly to the Refineries primarily for consumption."
-
-#### Par Pacific Holdings, Inc. (`parr-10k`)
-
-- "Our refineries receive and transport conventional and renewable feedstocks and refined products via tankers, barges, pipelines, and railcars."
-
-### Products Distribution Management
-
-#### Delek US Holdings, Inc. (`dk-10k`)
-
-- "Our owned refined product terminals, as well as the other third-party terminals we use to sell refined products, compete with other independent terminal operators as well as integrated oil companies on the basis of terminal location, price, versatility and services provided."
-
-#### Marathon Petroleum Corporation (`mpc-10k`)
-
-- "MPLX also owns and operates light products terminals, storage assets and maintains a fleet of owned and leased towboats and barges in support of fuels distribution on behalf of MPC."
-- "We enter into exchange contracts and matching buy/sell arrangements whereby we agree to deliver a particular quantity and quality of crude oil or refined products at a specified location and date to a particular counterparty and to receive from the same counterparty the same commodity at a specified location on the same or another specified date."
-
-#### Par Pacific Holdings, Inc. (`parr-10k`)
-
-- "four wholly owned and three joint venture refined product terminals located in Montana and Washington."
-- "Our refineries receive and transport conventional and renewable feedstocks and refined products via tankers, barges, pipelines, and railcars."
-- "We enter into refined product and crude oil exchange agreements with other oil companies."
-
-#### HF Sinclair Corporation (`dino-10k`)
-
-- "The gasoline, diesel and jet fuel produced by the El Dorado Refinery are primarily shipped via pipeline to terminals for distribution by truck or rail."
-
-#### Phillips 66 (`psx-10k`)
-
-- "Refined petroleum products are distributed to East Coast customers by pipeline, barge and railcar."
-
-#### CVR Energy, Inc. (`cvi-10k`)
-
-- "Products produced at our Wynnewood Refinery are generally shipped via pipeline, railcar, and truck, primarily to Oklahoma and parts of Arkansas, as well as eastern Missouri."
-
-#### PBF Energy Inc. (`pbf-10k`)
-
-- "an extensive distribution network of pipelines, barges and tankers, truck and rail."
-- "The Company enters into buy/sell arrangements and exchange contracts where it agrees to deliver a specified quantity and quality of crude oil or refined products at a specified location and date to a particular counterparty and to receive from the same counterparty the same commodity at a specified location on the same or another specified date."
-
-#### Valero Energy Corporation (`vlo-10k`)
-
-- "distributes its products via truck, ship, barge, and our Mainline Pipeline."
-- "We also enter into refined petroleum product exchange transactions to fulfill sales contracts with our customers by accessing refined petroleum products in markets where we do not operate our own refineries."
