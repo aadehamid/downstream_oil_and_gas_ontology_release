@@ -165,7 +165,7 @@ These rest on regulators (tier 1): the agencies that run each program describe i
 
 ## Part 4: crude and feedstock supply in Supply & Trading
 
-Crude/Feed Supply Chain Management is a grouping of narrower processes, and its definition names only what three or more refiners' 2025 annual reports name. MPC and MPLX, which MPC controls, count as one company.
+Crude/Feed Supply Chain Management is a grouping of narrower processes, and its definition names only what three or more refiners' 2025 annual reports name. Valero's passages say feedstocks, which it uses for crude oil and other feedstocks together, so they count for buying but not for how crude oil is delivered. MPC and MPLX, which MPC controls, count as one company.
 
 ### Marathon Petroleum Corporation (`mpc-10k`)
 
@@ -197,7 +197,12 @@ Crude/Feed Supply Chain Management is a grouping of narrower processes, and its 
 
 - "The Woods Cross Refinery currently obtains crude oil from suppliers in Canada, Wyoming and Utah as delivered via common carrier pipelines, including the SLC Pipeline and Frontier Pipeline."
 - "Supplies of wax crude oil are shipped via truck."
+- Puget Sound refinery: "The Alaskan North Slope crudes are supplied by oil tankers that load the crude from Valdez, Alaska and offload at the Puget Sound Refinery’s marine dock."
 
 ### CVR Energy, Inc. (`cvi-10k`)
 
 - "For the acquisition of crude oil within close proximity of the Refineries, we operate a fleet of trucks and have contracts with third-party trucking fleets to acquire and deliver crude oil to our pipeline systems or directly to the Refineries primarily for consumption."
+
+### Par Pacific Holdings, Inc. (`parr-10k`)
+
+- "These or other regulations that require the reduction of volatile or flammable constituents in crude oil that is transported by rail, change the design or standards for rail cars used to transport the crude oil we purchase, change the routing or scheduling of trains carrying crude oil, or require any other changes that detrimentally affect the economics of delivering North American crude oil by rail, could increase the time required to move crude oil from production areas to our refineries, increase the cost of rail transportation, and decrease the efficiency of shipments of crude oil by rail within our operations."

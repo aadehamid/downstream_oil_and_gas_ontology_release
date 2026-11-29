@@ -8944,12 +8944,6 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "Calumet, Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
     ns2:accessDate "2026-11-24"^^xsd:date .
 
-<https://www.sec.gov/Archives/edgar/data/821483/000082148326000005/parr-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0000821483-26-000005"@en ;
-    dcterms:publisher "Par Pacific Holdings, Inc."@en ;
-    dcterms:title "Par Pacific Holdings, Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    ns2:accessDate "2026-11-24"^^xsd:date .
-
 <https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/cvx-20251231.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0000093410-26-000078"@en ;
     dcterms:publisher "Chevron Corporation"@en ;
@@ -11408,6 +11402,12 @@ Out of scope: Employment status, classification, compensation, ratings, promotio
     dcterms:hasVersion "accession 0000789460-26-000015"@en ;
     dcterms:publisher "World Kinect Corporation"@en ;
     dcterms:title "World Kinect Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    ns2:accessDate "2026-11-24"^^xsd:date .
+
+<https://www.sec.gov/Archives/edgar/data/821483/000082148326000005/parr-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0000821483-26-000005"@en ;
+    dcterms:publisher "Par Pacific Holdings, Inc."@en ;
+    dcterms:title "Par Pacific Holdings, Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
     ns2:accessDate "2026-11-24"^^xsd:date .
 
 <https://www.spr.doe.gov/reports/docs/crudeoilassaymanual.pdf> a dcterms:BibliographicResource ;
@@ -15064,10 +15064,11 @@ Out of scope: Intake (CM-1-2-4-4-3) | negotiation (CM-1-2-4-4-6) | underlying ph
         <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/821483/000082148326000005/parr-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000229> ;
     skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065."@en ;
-    skos:definition "Supply the refineries with the crude oil and other feedstocks they run, bought under term contracts and on the spot market, and have them delivered to the refineries by pipeline, ship, barge, rail or truck."@en ;
+    skos:definition "Supply the refineries with the crude oil and other feedstocks they run, the crude oil bought under term contracts and on the spot market and delivered to the refineries by pipeline, ship, barge, rail or truck."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000359" ;
     skos:prefLabel "Crude/Feed Supply Chain Management"@en ;
