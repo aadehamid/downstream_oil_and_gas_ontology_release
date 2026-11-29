@@ -1,6 +1,6 @@
-# Batch B7: public sources for processes that cite none (parts 1 and 2 applied, part 3 proposed)
+# Batch B7: public sources for processes that cite none (applied, parts 1 to 3)
 
-Status: applied by script on top of batch B6. Part 1 is DSBP-DEC-0062 (decided, delegated under DSBP-DEC-0040); part 2 is DSBP-DEC-0063 (decided, delegated under DSBP-DEC-0040); part 3 is DSBP-DEC-0064 (proposed). `build_candidate.py --out --map-out --approved-out` writes the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv` and `../../migration/core-approved.txt`. This batch's test took the byte comparison over from B6's (DSBP-DEC-0050).
+Status: applied by script on top of batch B6. Part 1 is DSBP-DEC-0062 (decided, delegated under DSBP-DEC-0040); part 2 is DSBP-DEC-0063 (decided, delegated under DSBP-DEC-0040); part 3 is DSBP-DEC-0064 (decided, delegated under DSBP-DEC-0040). `build_candidate.py --out --map-out --approved-out` writes the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv` and `../../migration/core-approved.txt`. This batch's test took the byte comparison over from B6's (DSBP-DEC-0050).
 
 ## Why
 
