@@ -44,7 +44,7 @@ COLUMNS = ["key", "address", "also_cited_as", "title", "publisher", "version", "
 MINTED = "https://w3id.org/mpc/ontology/source/"
 APQC_MINTED = MINTED + "src-apqc-pcf-001"
 ANSWER = re.compile(r"urn:epm:comment:(\d+)$")
-URL = re.compile(r"(?<!`)https?://[^\s`),]+")
+URL = re.compile(r"(?<!`)https?://[^\s`),;]+")
 
 # Why a source should be confirmed or replaced, by status. Check V6 (../validation/dsbp_checks.py) asks each new or
 # changed definition for one complete public source; 1.2's unchanged definitions keep the sources 1.2 gave them.
