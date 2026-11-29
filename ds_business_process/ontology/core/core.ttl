@@ -2113,7 +2113,7 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
         <https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000690> ;
     skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062."@en ;
-    skos:definition "Set up and maintain the transportation service agreements, committed volumes and tariff rates the provider offers its shippers."@en ;
+    skos:definition "Set up and maintain the transportation service agreements, committed volumes and tariff rates for the provider's pipelines."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000691" ;
     skos:prefLabel "Manage Pipeline Service Agreements and Tariffs"@en ;
@@ -2136,7 +2136,7 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
         <https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000690> ;
     skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062."@en ;
-    skos:definition "Apply the tariff or contract fee to the volumes each shipper moves through the pipeline, and bill each shipper for its throughput and for any shortfall against its committed volumes."@en ;
+    skos:definition "Apply the tariff or contract fee to the volumes moved through the pipeline, and bill for that throughput and for any shortfall against committed volumes."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000693" ;
     skos:prefLabel "Measure Pipeline Throughput and Bill Transportation"@en ;
@@ -2163,7 +2163,7 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
         <https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000694> ;
     skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062."@en ;
-    skos:definition "Bill each customer the fees due under its terminal agreement for its receipts, deliveries, throughput and other services, including any minimum fee or deficiency payment the agreement sets."@en ;
+    skos:definition "Bill each customer the fees due under its terminal agreement for its receipts, deliveries, throughput and other services, such as a minimum fee or deficiency payment the agreement sets."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000696" ;
     skos:prefLabel "Account for Terminal Throughput and Bill Services"@en ;
@@ -2198,7 +2198,7 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
         <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000700> ;
     skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062."@en ;
-    skos:definition "Set up and maintain the storage agreements, the tank capacity each commits to a customer, and the fees for it."@en ;
+    skos:definition "Set up and maintain the storage agreements, the storage capacity each commits to a customer, and the fees for it."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000701" ;
     skos:prefLabel "Manage Storage Agreements and Capacity"@en ;
@@ -10956,7 +10956,7 @@ Out of scope: Employment status, classification, compensation, ratings, promotio
         <https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000682> ;
     skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062."@en ;
-    skos:definition "Provide tank storage for crude oil and products to affiliated and third-party customers."@en ;
+    skos:definition "Provide storage services to customers, such as tank storage of crude oil and refined products."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000700" ;
     skos:prefLabel "Storage Services"@en ;
@@ -13787,7 +13787,7 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000682> ;
     skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0049)."@en,
         "Sources added by batch B7 under DSBP-DEC-0062."@en ;
-    skos:definition "Provide the receipt, storage, throughput and delivery of products at terminals, with related services such as blending, for affiliated and third-party customers."@en ;
+    skos:definition "Provide the receipt, storage, throughput and delivery of products at terminals, with related services such as blending."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000694" ;
     skos:prefLabel "Terminal Services"@en ;
