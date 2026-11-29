@@ -1,12 +1,12 @@
 # Competency questions
 
-Status: 61 questions locked on 2026-11-27 by the owner (DSBP-DEC-0044, Step 1, policy 1). Nine are held until their evidence is cited: 59, 67 and 70, which name values with no standard or 3 or more independent companies behind them yet, and 20, 22, 41, 42, 43 and 50, which carry 1.2 assumptions. Each held question is marked *(Held)*. A held question is locked by a later decision once its evidence is in.
+Status: 61 questions locked on 2026-11-27 by the owner (DSBP-DEC-0044, Step 1, policy 1), and 59, 67, 70 and 20 locked on 2026-11-29 once their evidence was cited (DSBP-DEC-0056 to 0059), so 65 of the 70 questions are locked. 5 are held until their evidence is cited: 22, 41, 42, 43 and 50, which carry 1.2 assumptions. Each held question is marked *(Held)*. A held question is locked by a later decision once its evidence is in.
 
 The locked questions are the acceptance test for DS_Business_Process: if the ontology cannot answer one, the ontology is incomplete, not the question. The Step 11 regression will run each locked question as SPARQL. A held question joins the test, and may support a design choice, only once it is locked.
 
 Questions 1 to 55 carry over 1.2's 55 locked questions (`business_architecture/ontology/competency-questions.md` on `kpi-store/1.2`), with the same numbers. Where 1.2's wording named one company's systems, tools or data, the change is noted. Questions 56 to 70 are new, for an industry reference.
 
-Before a question is locked, every list of values a question names (fields, categories, roles) needs a standard or 3 or more independent companies behind it, as any reference term does (DSBP-DEC-0002). Where a question names values without that evidence yet, it is marked *(Evidence needed)*. Questions 20, 22, 41 to 43 and 50 carry 1.2 assumptions (party-role functions, loading authorization, rules for agents), which need the same evidence before they are locked.
+Before a question is locked, every list of values a question names (fields, categories, roles) needs a standard or 3 or more independent companies behind it, as any reference term does (DSBP-DEC-0002). Where a question names values without that evidence yet, it is marked *(Evidence needed)*. Questions 22, 41 to 43 and 50 carry 1.2 assumptions (loading authorization, rules for agents), which need the same evidence before they are locked. Question 20 carried one too (party-role functions) and was locked once its evidence was cited (DSBP-DEC-0059).
 
 ## I. Process structure
 1. What are the child processes of process P, and what is its full path from the top?
@@ -41,7 +41,7 @@ Before a question is locked, every list of values a question names (fields, cate
 
 ## VII. Party
 19. What is a party, and how is it different from a customer account?
-20. Which roles can the same party hold at the same time (sold-to, bill-to, payer and so on)? *(Held: 1.2 assumption, DSBP-DEC-0044.)*
+20. Which roles can the same party hold at the same time in one transaction (such as buyer, delivery party, invoicee, accounting customer, payer and payee)? *(Changed: the roles carry UBL 2.4's and the UN/EDIFACT party function codes' names; 1.2's sold-to is the buyer and its bill-to the invoicee. Locked 2026-11-29, DSBP-DEC-0059.)*
 21. Are those roles permanent types or dated holds? Is ship-to a role or a location?
 22. What is a loading-authorized party, and how is that different from an authorization object? *(Held: 1.2 assumption, DSBP-DEC-0044.)*
 23. Where does credit sit: on the party, the account or the payer?
@@ -94,7 +94,7 @@ Before a question is locked, every list of values a question names (fields, cate
 56. What is the one nature of measure M (observation, operational, financial, market, forecast, risk or data quality), what roles does it play (input, analysis, decision support, benchmark, typical KPI), and which public source anchors its nature? (DSBP-DEC-0039)
 57. Which typical measures evaluate each process area, and which areas have none?
 58. For a measure with the typical-KPI role, which components does the reference name (by component role, such as numerator and denominator), with which unit, grain and direction, and which items are left to the company layer (governed-KPI status, target, thresholds, owner, formula version, authoritative system)? (DSBP-DEC-0039)
-59. Which inputs is data product D built from, and how does a public data-product standard (such as DPROD or ODPS) classify it? *(Evidence needed: the classes come from the standard once surveyed.)* *(Held: evidence needed, DSBP-DEC-0044.)*
+59. Which inputs is data product D built from, and which lifecycle status and domain does it carry, as a public data-product standard (DPROD or the Open Data Product Standard) defines them? *(Changed: the two standards read both name a product's inputs, lifecycle status and domain, and neither classifies products by kind. Locked 2026-11-29, DSBP-DEC-0056.)*
 60. Which roles exist, which occupational standard or companies support each, and which processes have no RACI yet?
 61. For a company title, which role does it map to? *(Answered by a company specialization, which the reference must make possible.)*
 62. Which concepts rest on a standard, which on 3 or more independent companies, and which on fewer?
@@ -102,7 +102,7 @@ Before a question is locked, every list of values a question names (fields, cate
 64. Which 1.2 IRI became which DS_Business_Process IRI, with which status (retained, relabeled, modified, deprecated or excluded)?
 65. Which processes map to an external ontology term (IOF, APQC), and with which match?
 66. Which areas in the coverage table are complete, which are thin, and on what evidence?
-67. What must a market observation carry, and which standard or price-reporting agency methodology names each field? *(Evidence needed: 1.2's market-data module lists commodity, specification, location or hub, marker, observation date, delivery period, publication time, source and version, and status; each must be confirmed.)* *(Held: evidence needed, DSBP-DEC-0044.)*
+67. What must a market observation carry, and which standard or price-reporting agency methodology names each field? *(Evidence: the commodity and its specification, the location or delivery basis, the marker a differential is assessed against, the date and time the price is assessed for, the delivery period, the unit and currency, and the source with its methodology version are each named by the IOSCO PRA Principles or by three price-reporting agencies' methodologies (DSBP-DEC-0057). 1.2's status field is named by one of the three, as a corrected price, so it is left to the company layer. Locked 2026-11-29, DSBP-DEC-0057.)*
 68. Which information objects does each process produce or consume, and which standard or company names each?
 69. Which off-the-shelf products are examples of system category S, and which public page supports each?
-70. Which risk categories does each Supply & Trading process manage, and which standard or company disclosures name each category? *(Evidence needed: a draft list of price, basis, crack, volume, quality, logistics, credit, liquidity, operational and regulatory risk is to be confirmed against filings' risk-factor sections.)* *(Held: evidence needed, DSBP-DEC-0044.)*
+70. Which risk categories does each Supply & Trading process manage, and which standard or company disclosures name each category? *(Evidence: four U.S. refiners' 2025 annual reports (DSBP-DEC-0058) name commodity price, margin (crack), basis (crude differentials), volume (product demand), logistics, counterparty credit, liquidity, operational, regulatory, compliance-credit price, interest rate and foreign currency risk, each at 3 or more of the four. Quality risk is named by one, so it is left to the company layer. Some of these risks are managed company-wide, so a category may have no Supply & Trading process. Locked 2026-11-29, DSBP-DEC-0058.)*

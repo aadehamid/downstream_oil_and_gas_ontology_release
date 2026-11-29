@@ -19,13 +19,13 @@ inputs:
     note: "GOAL.md, approved by the owner (DSBP-DEC-0014), and the Phase 1 report."
   competency_questions:
     status: thin
-    note: "61 of the 70 questions in competency-questions.md are locked (DSBP-DEC-0044), so Step 1 closes on them. Nine are held until their evidence is cited (59, 67 and 70, and the 1.2 assumptions in 20, 22, 41, 42, 43 and 50); until each is locked, no design choice may rest on it and the Step 11 regression does not test it."
+    note: "65 of the 70 questions in competency-questions.md are locked (DSBP-DEC-0044, and 0056 to 0059 for 59, 67, 70 and 20), so Step 1 closes on them. 5 are held until their evidence is cited (the 1.2 assumptions in 22, 41, 42, 43 and 50); until each is locked, no design choice may rest on it and the Step 11 regression does not test it."
   representative_data:
     status: have
     note: "The hierarchy is the 1.2 core process taxonomy (707 concepts), as a seed, reshaped by round 2 decisions DSBP-DEC-0012 and 0016 to 0031. The other 11 modules of 1.2 return as overlays."
   reusable_vocabularies:
     status: thin
-    note: "APQC PCF 7.x is used as a crosswalk. Step 0's survey (foundations/survey-register.md) has read IOF Core, Supply Chain, Production Planning and Maintenance, FIBO, QUDT, KPIOnto and ISO 22400-1; the registry hits, OSDU, ISO 14224 and the other leads it lists are still to assess."
+    note: "APQC PCF 7.x is used as a crosswalk. Step 0's survey (foundations/survey-register.md) has read IOF Core, Supply Chain, Production Planning and Maintenance, FIBO, QUDT, KPIOnto, ISO 22400-1, ISO 14224, OSDU's reference-value lists and APQC's Downstream Petroleum 7.2.2; the registry hits, the cross-industry APQC 8.0 and the other leads it lists are still to assess."
   semantic_evidence:
     status: thin
     note: "Peer SEC filings and public materials (research/peer-hierarchy-evidence.csv), EIA definitions, and the module research under research/modules. Of the standards, DCAT 3, PROV-O and ISO 22400-1 are checked; ISO 22400-2, IEC 62264, O*NET-SOC and ISCO-08 are still to survey (foundations/survey-register.md)."
