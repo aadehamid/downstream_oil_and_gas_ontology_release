@@ -8,7 +8,8 @@ migration map and the approved list, and the tests fail when a committed file di
 
 What a row of changes.csv does, by its `change`:
 - sources: cites the row's sources and leaves the definition as it is, since the sources say what it says;
-- rewrite: also sets the definition, where the sources support a narrower or plainer wording than the old one.
+- rewrite: also sets the definition, where the sources support a narrower or plainer wording than the old one, or where
+  three companies name what the old wording left out; a term fewer than three companies name becomes an example or leaves.
 Either kind may replace the scope note or append a sentence to it (`scope_mode`), or leave it (`none`).
 A row's `sources` are keys of this batch's sources.csv (a source new to the core), keys of B5's sources.csv, or the
 web address of another source already in B6's core whose work was read (it has an access date); a source already in

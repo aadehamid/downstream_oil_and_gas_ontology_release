@@ -2136,7 +2136,7 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
         <https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000690> ;
     skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062."@en ;
-    skos:definition "Record the volumes each shipper moves through the pipeline, apply the tariff or contract fee, and bill each shipper for its throughput and for any shortfall against its committed volumes."@en ;
+    skos:definition "Apply the tariff or contract fee to the volumes each shipper moves through the pipeline, and bill each shipper for its throughput and for any shortfall against its committed volumes."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000693" ;
     skos:prefLabel "Measure Pipeline Throughput and Bill Transportation"@en ;
@@ -2198,7 +2198,7 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
         <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000700> ;
     skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062."@en ;
-    skos:definition "Make tank capacity available to each customer for the term of its storage agreement, whether or not the customer uses it all."@en ;
+    skos:definition "Set up and maintain the storage agreements, the tank capacity each commits to a customer, and the fees for it."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000701" ;
     skos:prefLabel "Manage Storage Agreements and Capacity"@en ;
@@ -13771,7 +13771,7 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
         <https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000682> ;
     skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062."@en ;
-    skos:definition "Provide pipeline transportation of crude oil, refined products and other hydrocarbons to shippers under transportation agreements and tariffs."@en ;
+    skos:definition "Provide pipeline transportation of crude oil and refined products to shippers under transportation agreements and tariffs."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000690" ;
     skos:prefLabel "Pipeline Transportation Services"@en ;

@@ -1,6 +1,6 @@
 # Batch B7 evidence: the passages behind `changes.csv`
 
-Each row's `evidence` in `changes.csv` paraphrases the passages below. They are quoted word for word from each company's annual report on Form 10-K for the fiscal year ended December 31, 2025, read on 2026-11-29 at the web address in `sources.csv` (new to the core) or in B5's `sources.csv` (already in the core). The quoted words find the passage with a text search of the filing; most are in Item 1 (Business) or Item 7 (Management's Discussion and Analysis), and a few in the notes to the financial statements.
+Each row's `evidence` in `changes.csv` paraphrases the passages below. They are quoted word for word from each company's annual report on Form 10-K for the fiscal year ended December 31, 2025, read on 2026-11-29 at the web address in `sources.csv` (new to the core) or in B5's `sources.csv` (already in the core). The section of each passage is not recorded; the quoted words find it with a text search of the filing. Most are in Item 1 (Business) or Item 7 (Management's Discussion and Analysis), and a few in the notes to the financial statements.
 
 ## MPLX LP (`mplx-10k`)
 
@@ -12,7 +12,7 @@ Each row's `evidence` in `changes.csv` paraphrases the passages below. They are 
 - "Some of our terminal services agreements contain minimum commitments for various additional services such as storage and blending."
 - "Under these agreements MPC pays MPLX agreed upon fees relating to MPC product receipts, deliveries and storage as well as any blending"
 - "We have multiple transportation and terminal services agreements with third parties under which we provide use of pipelines and tank storage, and provide services, facilities and other infrastructure related to the receipt, storage, throughput, blending and delivery of commodities."
-- "storage services agreements ... under which MPC pays MPLX per-barrel fees for providing storage services."
+- "storage services agreements ... under which MPC pays MPLX per-barrel fees for providing storage services. Some of these agreements provide MPC with exclusive access to storage at certain locations"
 - "Under these agreements, MPC pays MPLX a per-barrel fee for such storage capacity, regardless of whether MPC fully utilizes the available capacity."
 - "Under the marine transportation services agreement, MPC has committed to pay a fixed fee for 100 percent of available capacity for boats, barges and third-party chartered equipment."
 - "The ICA and FERC regulations require that tariff rates for oil pipelines ... be just and reasonable"
@@ -49,7 +49,7 @@ Each row's `evidence` in `changes.csv` paraphrases the passages below. They are 
 - "Of the 266 inland towboats, 200 are owned by the Company and 66 are chartered."
 - "Marine transportation services for inland movements are conducted under term contracts, which have contract terms of 12 months or longer, or spot contracts"
 - "transports petrochemicals, black oil, refined petroleum products, and agricultural chemicals by tank barge"
-- "the regional distribution of refined petroleum products from refineries and storage facilities to a variety of destinations, including other refineries, distribution terminals, power plants and ships"
+- "the regional distribution of refined petroleum products from refineries and storage facilities to a variety of destinations, including other refineries, distribution terminals, power plants and ships, the regional movement of crude oil and natural gas condensate to Gulf Coast, Northeast and West Coast refineries"
 
 ## Martin Midstream Partners L.P. (`mmlp-10k`)
 
