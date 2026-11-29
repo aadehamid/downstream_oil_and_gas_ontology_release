@@ -255,6 +255,10 @@ class Project(Fixture):
             ("says 2 of 3 questions are locked; ds_business_process/foundations/competency-questions.md locks 1 of 3",
              dsbp_graph.QUESTIONS, "3. Which measure does M feed?", "3. Which measure does M feed? *(Held)*"),
             ("says 2 questions are held", dsbp_graph.QUESTIONS, "1 held.", "2 held."),
+            # A question moved to the company layer is neither locked nor held.
+            ("says 2 of 3 questions are locked; ds_business_process/foundations/competency-questions.md locks 1 of 3",
+             dsbp_graph.QUESTIONS, "3. Which measure does M feed?", "3. Which measure does M feed? *(Moved)*"),
+            ("says 1 questions are moved", dsbp_graph.QUESTIONS, "1 held.", "1 held; 1 moved."),
             ("says B3 has {'rename': 2, 'move': 1, 'exclude': 1, 'new': 1}", dsbp_graph.BUILD_STATUS,
              "1 renames", "2 renames"),
             ("SkillGap: the sources define 2, but ds_business_process/BUILD-STATUS.md says 3",
@@ -303,6 +307,18 @@ class Project(Fixture):
     def test_a_date_after_a_citation_is_not_a_decision(self):
         write(self.root, dsbp_graph.BUILD_STATUS, STATUS + "\nRecorded as DSBP-DEC-0004, 2026-11-28.\n")
         self.assertEqual(self.findings(), [])
+
+    def test_a_moved_question_counts_as_neither_locked_nor_held(self):
+        moved = QUESTIONS.replace("2 of the 3 questions are locked; 1 held.",
+                                  "1 of the 3 questions are locked; 1 held; 1 moved.").replace(
+            "3. Which measure does M feed?", "3. Which measure does M feed? *(Moved to the company layer.)*")
+        write(self.root, dsbp_graph.QUESTIONS, moved)
+        self.assertEqual(self.findings(), [])
+        # The last number in a list of question numbers is not a count; the count after it is read.
+        write(self.root, dsbp_graph.BUILD_STATUS, STATUS + "\nOf the questions, 1 and 3 moved; 1 moved in all.\n")
+        self.assertEqual(self.findings(), [])
+        write(self.root, dsbp_graph.BUILD_STATUS, STATUS + "\nOf the questions, 1 and 3 moved; 2 moved in all.\n")
+        self.assertTrue(any("says 2 questions are moved" in f for f in self.findings()), self.findings())
 
     def test_counts_are_read_only_where_they_speak_of_questions(self):
         write(self.root, dsbp_graph.BUILD_STATUS, STATUS + "\nOf the reviews, 2 are held.\n1 of the 3 questions is held.\n")
