@@ -40,7 +40,7 @@ A definition cites its source with `dcterms:source`. The source is its own subje
 
 V6 accepts an access date written as a real calendar date, `YYYY-MM-DD`, typed as `xsd:date` or not; any other text, such as "last week" or 2026-02-31, is no access date.
 
-Dublin Core has no term for the day a reader opened a source, so this project defines `dsbp:accessDate`. The release's ontology header declares it as an `owl:DatatypeProperty` with the range `xsd:date` when the first sourced batch (B5) lands. V6 reads it under that IRI only.
+Dublin Core has no term for the day a reader opened a source, so this project defines `dsbp:accessDate`. Batch B5, the first sourced batch, declares it as an `owl:AnnotationProperty`, as Dublin Core's own terms are in an OWL file, and its value is an `xsd:date`. It has no declared range: HermiT, the reasoner check V8 runs, accepts only the OWL 2 datatype map, which has no `xsd:date` (DSBP-DEC-0053). V6 reads it under that IRI only.
 
 ## What the baseline gives today
 
@@ -68,4 +68,4 @@ V1 to V9 test the ontology. `dsbp_graph.py` tests the documents around it (DSBP-
 
 Its commands: `check` prints the findings and exits 1 when there are any; `summary` counts nodes and links; `impact ID` lists what is linked to a decision, question, change or file within three hops, so run it before you change what the ID names; `query 'CYPHER'` runs read-only Cypher; `export` prints the graph as Cypher. `check`, `summary` and `export` need only Python. `impact` and `query` need `relate`.
 
-`scripts/check.sh` runs its tests, then runs `check` as a gate: any finding fails the script. On 2026-11-28 `check` first found 13: 8 links between decisions stated on one side only, and 5 citations of files in `research/`, which is not in the repository. The 7 rows those 8 links point to now name them back, and the 3 cited research files are listed in `OUTSIDE_FILES`, since they stay outside the public repository on purpose.
+`scripts/check.sh` runs its tests, then runs `check` as a gate: any finding fails the script. On 2026-11-28 `check` first found 13: 8 links between decisions stated on one side only, and 5 citations of files in `research/`, which is not in the repository. The 7 rows those 8 links point to now name them back, and the 3 cited research files are listed in `OUTSIDE_FILES`, since they stay outside the public repository on purpose. Batch B5 renamed the approved list to `migration/core-approved.txt` (DSBP-DEC-0053), and DSBP-DEC-0050's quoted review still names the old file, since a quote is not edited. `RENAMED_FILES` maps the old path to the new one, the decision that renamed it and the one decision row that may still cite it. On that row, and while the new file exists, the old path is recorded as a renamed path, linked to the new file and to the renaming decision. Cited anywhere else, or once the new file is gone, it is a finding.

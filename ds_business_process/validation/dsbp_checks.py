@@ -146,13 +146,14 @@ def old_to_new(rows: list[dict]) -> dict[str, str]:
 
 def read_approved(path: Path | None) -> set[str]:
     """No path means nothing is approved. A path that does not exist is an error, not an empty list: a mistyped
-    name must not turn the check into one that passes everything or nothing by surprise."""
+    name must not turn the check into one that passes everything or nothing by surprise. A line that is a full IRI
+    (with "://") stays whole and approves that IRI only, such as a cited source's page; any other line is an ID."""
     if path is None:
         return set()
     if not path.exists():
         raise FileNotFoundError(f"approved list {path} does not exist")
-    return {local_id(x.strip()) for x in path.read_text(encoding="utf-8").splitlines()
-            if x.strip() and not x.strip().startswith("#")}
+    lines = [x.strip() for x in path.read_text(encoding="utf-8").splitlines()]
+    return {x if "://" in x else local_id(x) for x in lines if x and not x.startswith("#")}
 
 
 # V1 ---------------------------------------------------------------------------------------------------------------
@@ -344,7 +345,7 @@ def only_approved_changed(baseline: rdflib.Graph, candidate: rdflib.Graph, rows:
         old, new = URIRef(r["baseline_iri"]), URIRef(r["new_iri"])
         before = _statements(baseline, old, mapping, ignore)
         after = _statements(candidate, new, {}, ignore)
-        if before != after and not {local_id(str(old)), local_id(str(new))} & approved:
+        if before != after and not {local_id(str(old)), local_id(str(new)), str(old), str(new)} & approved:
             fails.append(f"V3: {local_id(str(old))} (now {local_id(str(new))}) changed but is not on the approved list "
                          f"({len(before - after)} statements removed, {len(after - before)} added)")
     known = {r["new_iri"] for r in rows if r.get("new_iri")}
@@ -353,7 +354,7 @@ def only_approved_changed(baseline: rdflib.Graph, candidate: rdflib.Graph, rows:
             continue
         if not NEW_IRI.fullmatch(str(s)):
             fails.append(f"V3: {s} is in the candidate but is neither a mapped concept nor a new neutral ID")
-        elif local_id(str(s)) not in approved:
+        elif local_id(str(s)) not in approved and str(s) not in approved:
             fails.append(f"V3: {local_id(str(s))} is a new concept but is not on the approved list")
     before, after = _others(baseline, mapping, ignore), _others(candidate, {}, ignore)
     for s in sorted(set(before) | set(after), key=str):

@@ -14,6 +14,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPT = os.path.join(HERE, "dsbp_graph.py")
@@ -367,6 +368,42 @@ class Project(Fixture):
         self.assertEqual(self.findings(), [])
         graph = dsbp_graph.build(self.root)
         self.assertEqual(graph.nodes["research/peer-hierarchy-findings.md"]["label"], "OutsideFile")
+
+    def renamed(self):
+        # The fixture's IDs stand in for the real entry: DSBP-DEC-0004 renamed the file, DSBP-DEC-0003's row quotes it.
+        patch = mock.patch.dict(dsbp_graph.RENAMED_FILES, {"migration/old.txt": ("migration/new.txt", "DSBP-DEC-0004",
+                                                                                 "DSBP-DEC-0003")}, clear=True)
+        patch.start()
+        self.addCleanup(patch.stop)
+        write(self.root, dsbp_graph.REGISTER, REGISTER.replace("Third, replacing 0001.",
+                                                               'Third, replacing 0001. Review: "see `migration/old.txt`".'))
+
+    def test_a_renamed_file_on_its_quoting_row_is_recorded_while_its_new_name_exists(self):
+        self.renamed()
+        self.assertTrue(any("points to migration/old.txt" in f for f in self.findings()), self.findings())
+        write(self.root, "ds_business_process/migration/new.txt", "x\n")
+        self.assertEqual(self.findings(), [])
+        graph = dsbp_graph.build(self.root)
+        self.assertEqual(graph.nodes["migration/old.txt"]["label"], "RenamedPath")
+        self.assertEqual(graph.nodes["ds_business_process/migration/new.txt"]["label"], "File")
+        for edge in [("DSBP-DEC-0003", "CITES_RENAMED", "migration/old.txt"),
+                     ("migration/old.txt", "RENAMED_TO", "ds_business_process/migration/new.txt"),
+                     ("migration/old.txt", "RENAMED_BY", "DSBP-DEC-0004")]:
+            self.assertIn(edge, graph.edges)
+
+    def test_a_renamed_file_cited_anywhere_else_is_still_reported(self):
+        self.renamed()
+        write(self.root, "ds_business_process/migration/new.txt", "x\n")
+        write(self.root, dsbp_graph.BUILD_STATUS, STATUS + "\nSee `migration/old.txt`.\n")
+        self.assertEqual([f for f in self.findings() if "migration/old.txt" in f],
+                         [f"{dsbp_graph.BUILD_STATUS}:{STATUS.count(chr(10)) + 2}: points to migration/old.txt, "
+                          "which is not in the repository"])
+
+    def test_a_renamed_file_whose_decision_is_unknown_is_reported(self):
+        self.renamed()
+        write(self.root, "ds_business_process/migration/new.txt", "x\n")
+        dsbp_graph.RENAMED_FILES["migration/old.txt"] = ("migration/new.txt", "DSBP-DEC-0099", "DSBP-DEC-0003")
+        self.assertTrue(any("DSBP-DEC-0099" in f for f in self.findings()), self.findings())
 
     def test_the_evidence_table_a_done_line_promises_stays_pending(self):
         write(self.root, dsbp_graph.GOAL, GOAL + "6. Each node has a row in `research/peer-hierarchy-evidence.csv`.\n")
