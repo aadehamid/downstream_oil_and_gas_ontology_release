@@ -25,7 +25,7 @@ inputs:
     note: "The hierarchy is the 1.2 core process taxonomy (707 concepts), as a seed, reshaped by round 2 decisions DSBP-DEC-0012 and 0016 to 0031. The other 11 modules of 1.2 return as overlays."
   reusable_vocabularies:
     status: thin
-    note: "APQC PCF 7.x is used as a crosswalk. Step 0's survey (foundations/survey-register.md) has read IOF Core, Supply Chain, Production Planning and Maintenance, FIBO, QUDT, KPIOnto and ISO 22400-1; the registry hits, OSDU, ISO 14224 and the other leads it lists are still to assess."
+    note: "APQC PCF 7.x is used as a crosswalk. Step 0's survey (foundations/survey-register.md) has read IOF Core, Supply Chain, Production Planning and Maintenance, FIBO, QUDT, KPIOnto, ISO 22400-1, ISO 14224, OSDU's reference-value lists and APQC's Downstream Petroleum 7.2.2; the registry hits, the cross-industry APQC 8.0 and the other leads it lists are still to assess."
   semantic_evidence:
     status: thin
     note: "Peer SEC filings and public materials (research/peer-hierarchy-evidence.csv), EIA definitions, and the module research under research/modules. Of the standards, DCAT 3, PROV-O and ISO 22400-1 are checked; ISO 22400-2, IEC 62264, O*NET-SOC and ISCO-08 are still to survey (foundations/survey-register.md)."
