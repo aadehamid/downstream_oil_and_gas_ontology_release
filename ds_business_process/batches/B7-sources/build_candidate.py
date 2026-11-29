@@ -78,9 +78,15 @@ def read_changes(path: Path = CHANGES) -> list[dict]:
     return rows
 
 
-def read_sources(path: Path = SOURCES) -> dict[str, dict]:
-    """The new sources, refused as B5 refuses its own: a shared key or web address, or a date that is not one."""
-    return B5.read_sources(path)
+def read_sources(path: Path = SOURCES, earlier: dict[str, dict] | None = None) -> dict[str, dict]:
+    """The new sources, refused as B5 refuses its own (a shared key or web address, or a date that is not one), and
+    refused when a key is also one of B5's, since a row's key must name one source only."""
+    sources = B5.read_sources(path)
+    earlier = B5.read_sources() if earlier is None else earlier
+    shared = sorted(set(sources) & set(earlier))
+    if shared:
+        raise ValueError(f"{', '.join(shared)}: a key of this batch's sources.csv is also a key of B5's")
+    return sources
 
 
 def cite_existing(g: rdflib.Graph, s: URIRef, url: str) -> str:

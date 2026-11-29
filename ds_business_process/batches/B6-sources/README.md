@@ -42,4 +42,4 @@ Every process that cited a moved source or the workbook goes on the approved lis
 - The release checks pass, V5 falls by 46, and the approved list and the 230, 273 and 206 above are what the build gives.
 - A moved source has an access date exactly when its work was read. V6 refuses an unread one for a new definition.
 - The register is refused when a disposition is unknown, an access date doesn't fit the disposition or is not a date, a title, publisher or (for a read work) version is missing, an address is not public, an issue date is malformed, or two rows share a web address. It covers every minted source but APQC and the workbook, each disposition has the count above, and every row that is not a plain "verified" says why in its note.
-- The release files equal a fresh build, byte for byte, and B3's old approved list is gone.
+- The release files equal a fresh build, byte for byte, and B3's old approved list is gone. Note of 2026-11-29: both tests moved to batch B7's test file (DSBP-DEC-0062).

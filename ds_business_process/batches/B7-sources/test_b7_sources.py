@@ -21,7 +21,7 @@ from pathlib import Path
 
 import pytest
 import rdflib
-from rdflib import URIRef
+from rdflib import Literal, URIRef
 from rdflib.namespace import DCTERMS, RDF, SKOS
 
 HERE = Path(__file__).resolve().parent
@@ -109,6 +109,31 @@ def test_a_source_already_in_the_core_is_not_changed(b6, built):
         assert set(b6[0].triples((s, None, None))) == set(built[0].triples((s, None, None))), s
 
 
+def test_a_changed_process_differs_only_where_its_row_says(b6, built, changes):
+    """Check V3 no longer watches these processes, since they are approved; this test stands in for it."""
+    for c in changes:
+        s = proc(c["id"])
+        allowed = {DCTERMS.source, SKOS.changeNote}
+        allowed |= {SKOS.definition} if c["change"] == "rewrite" else set()
+        allowed |= {SKOS.scopeNote} if c["scope_mode"] != "none" else set()
+        diff = set(b6[0].triples((s, None, None))) ^ set(built[0].triples((s, None, None)))
+        assert {p for _, p, _ in diff} <= allowed, c["id"]
+        assert set(built[0].triples((None, None, s))) == set(b6[0].triples((None, None, s))), c["id"]
+        assert Literal(f"Sources added by batch B7 under {b7.DECISION}.", lang="en") in set(
+            built[0].objects(s, SKOS.changeNote)), c["id"]
+
+
+def test_scope_modes_replace_and_append(b6, changes):
+    row = next(c for c in changes if c["change"] == "sources")
+    s = proc(row["id"])
+    for mode in ("replace", "append"):
+        g = copy(b6[0])
+        old = set(g.objects(s, SKOS.scopeNote))
+        b7.apply(g, [dict(row, scope_mode=mode, scope_note="A new note.")], b7.read_sources())
+        expected = {Literal("A new note.", lang="en")} | (old if mode == "append" else set())
+        assert set(g.objects(s, SKOS.scopeNote)) == expected, mode
+
+
 def test_the_built_core_passes_the_release_checks(baseline, built):
     g, rows, approved = built
     assert d.nothing_lost(baseline, rows, g) == []
@@ -154,6 +179,7 @@ def write(tmp_path, rows):
     ("scope_mode", "prepend", "unknown change"),
     ("definition", "A definition on a sources row.", "may not carry a definition"),
     ("scope_mode", "append", "needs a scope note"),
+    ("scope_note", "A note on a row whose mode is none.", "may not carry a scope note"),
     ("sources", "", "needs at least one source"),
     ("evidence", " ", "needs its evidence"),
 ])
@@ -201,6 +227,56 @@ def test_a_process_that_already_cites_a_source_is_refused(b6, changes):
     row = dict(changes[0], id=d.local_id(str(cited)), label=str(g.value(cited, SKOS.prefLabel)))
     with pytest.raises(ValueError, match="already cites"):
         b7.apply(g, [row], b7.read_sources())
+
+
+def copy(graph: rdflib.Graph) -> rdflib.Graph:
+    g = rdflib.Graph()
+    for t in graph:
+        g.add(t)
+    return g
+
+
+def test_a_row_whose_label_differs_from_the_core_is_refused(b6, changes):
+    with pytest.raises(ValueError, match="in B6's core, not"):
+        b7.apply(copy(b6[0]), [dict(changes[0], label="Another label")], b7.read_sources())
+
+
+def test_a_row_for_no_concept_of_the_core_is_refused(b6, changes):
+    with pytest.raises(ValueError, match="is not a concept"):
+        b7.apply(copy(b6[0]), [dict(changes[0], id="DSBP-P-999999")], b7.read_sources())
+
+
+def test_a_new_source_already_in_the_core_is_refused(b6, changes):
+    g = copy(b6[0])
+    old = next(str(s) for s in g.subjects(RDF.type, DCTERMS.BibliographicResource) if str(s).startswith("https://"))
+    key = next(iter(b7.read_sources()))
+    sources = dict(b7.read_sources(), **{key: dict(b7.read_sources()[key], url=old)})
+    with pytest.raises(ValueError, match="cite it by its B5 key"):
+        b7.apply(g, [dict(changes[0], sources=key)], sources)
+
+
+def test_a_web_address_not_in_the_core_is_refused(b6, changes):
+    with pytest.raises(ValueError, match="neither a key"):
+        b7.apply(copy(b6[0]), [dict(changes[0], sources="https://example.org/no-such-work")], b7.read_sources())
+
+
+def test_a_source_key_that_is_also_b5s_is_refused(tmp_path):
+    rows = list(b7.read_sources().values())
+    with (tmp_path / "sources.csv").open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0]), lineterminator="\n")
+        w.writeheader()
+        w.writerow(dict(rows[0], key=next(iter(b7.B5.read_sources()))))
+    with pytest.raises(ValueError, match="also a key of B5's"):
+        b7.read_sources(tmp_path / "sources.csv")
+
+
+def test_every_row_has_its_definition_review_and_its_evidence_file():
+    review = (HERE / "definition-review.md").read_text(encoding="utf-8")
+    for c in b7.read_changes():
+        assert f"| `{c['id']}` {c['label']} (" in review, c["id"]
+    evidence = (HERE / "evidence.md").read_text(encoding="utf-8")
+    for key in {k for c in b7.read_changes() for k in b7.source_keys(c)}:
+        assert f"(`{key}`)" in evidence, key
 
 
 def test_every_new_source_is_used_and_dated(changes):
@@ -273,3 +349,7 @@ def test_the_release_map_has_its_columns_and_unix_line_ends():
 
 def test_the_release_approved_list_is_the_batch_list(built):
     assert d.read_approved(RELEASE_FILES["--approved-out"]) == built[2]
+
+
+def test_b3s_approved_list_is_gone():
+    assert not (RELEASE / "migration" / "core-b3-approved.txt").exists()

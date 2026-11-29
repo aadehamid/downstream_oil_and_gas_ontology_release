@@ -10,8 +10,9 @@
   title, publisher or version, an address that is not public, a malformed date, or a web address another row has.
   The count of each disposition is the README's.
 * The taxonomy gate (DSBP-DEC-0045) holds.
-* The release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050). This batch's test takes that
-  comparison over from B5's.
+* The release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050). This batch's test took that
+  comparison over from B5's, and handed it on to batch B7's test (DSBP-DEC-0062), which also checks that B3's old
+  approved list is gone.
 """
 from __future__ import annotations
 
