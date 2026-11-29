@@ -347,6 +347,9 @@ DECISION_LINKS = [(kind, re.compile(pattern, re.I)) for kind, pattern in [
     ("WIDENS", rf"\bwidens {_ID}"),
 ]]
 # Promised counts in prose, read where any document states them.
+# A historical count (a decision row that recorded the count of its day) is written in a form these
+# patterns do not read, such as "61 questions of the 70 ... are locked", with a dated note giving the
+# current count; do not put it back in a form they read.
 # "locks 61 of the 70 questions", "61 of the 70 questions in `file.md` are locked", "61 of the 70 are locked";
 # read only on a line about the questions
 CQ_LOCKED = re.compile(r"\blocks (\d+) of the (\d+) (?:competency )?questions\b"
