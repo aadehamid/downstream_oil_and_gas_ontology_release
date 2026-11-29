@@ -62,7 +62,7 @@ V1 to V9 test the ontology. `dsbp_graph.py` tests the documents around it (DSBP-
 | Every decision a file cites, in full, short or range form, is a row of the register | Link to nothing |
 | When a row says it amends, refines, confirms, supersedes or widens another, or is amended, refined, confirmed, superseded or widened by one, the other row names it back | Link stated on one side only |
 | Every B3 change names its decision | Required link missing |
-| The counts the documents promise match their sources: locked and held questions, B3's changes by kind, skill-gap rows, Step 4 facts | Count that does not add up |
+| The counts the documents promise match their sources: locked, held and moved questions, B3's changes by kind, skill-gap rows, Step 4 facts | Count that does not add up |
 | Every repository path a file cites exists. A path a done line of `../GOAL.md` names, for a file a later step makes, is pending, not a finding. A path in `OUTSIDE_FILES`, the working research that stays in the project's working files (`../README.md`), is recorded as an outside file, not a finding | Link to nothing |
 | A row or ID the parser cannot read is reported, never skipped | Unreadable source form |
 

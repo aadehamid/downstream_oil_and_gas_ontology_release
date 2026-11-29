@@ -356,6 +356,10 @@ CQ_LOCKED = re.compile(r"\blocks (\d+) of the (\d+) (?:competency )?questions\b"
                        r"|\b(\d+) of the (\d+) (?:competency )?questions\b(?:[^.;`\n]|\.(?=\w)|`[^`\n]+`)*?\blocked\b"
                        r"|\b(\d+) of the (\d+) are locked\b")
 CQ_HELD = re.compile(r"\b(\d+) (?:are )?held\b")  # read only on a line about the questions
+# A question moved to the company layer keeps its number but leaves the acceptance test; it is neither locked nor held.
+# Read only on a line about the questions. A number that ends a list of question numbers ("43 and 50 moved") is not a
+# count, nor is the tail of a decision ID ("DSBP-DEC-0061 moved").
+CQ_MOVED = re.compile(r"(?<!\d and )(?<!\d, )(?<!\d, and )(?<!DEC-)\b(\d+) (?:are |were )?moved\b")
 # A path into the master copy of the skills (personal-agent-skills), which lives outside this repository;
 # this repository's own copy sits at skills/<name>/ with no group folder.
 MASTER_SKILL_PATHS = tuple(f"skills/{group}/" for group in ("data", "engineering", "planning", "research", "writing"))
@@ -472,13 +476,14 @@ def read_questions(graph):
         m = re.match(r"(\d+)\. ", line)
         if m:
             graph.node("Question", f"CQ-{int(m.group(1))}", QUESTIONS,
-                       status="held" if "*(Held" in line else "locked")
+                       status="held" if "*(Held" in line else "moved" if "*(Moved" in line else "locked")
 
 
 def read_documents(graph):
     """What each document cites, points to and promises."""
     questions = [n for n in graph.nodes.values() if n["label"] == "Question"]
     held = sum(1 for n in questions if n["props"].get("status") == "held")
+    moved = sum(1 for n in questions if n["props"].get("status") == "moved")
     has_questions = os.path.exists(os.path.join(graph.root, QUESTIONS))  # an empty file still checks the counts
     b3_rows = csv_rows(graph, B3_CHANGES)
     b3 = b3_rows or []
@@ -521,12 +526,15 @@ def read_documents(graph):
             if has_questions and CQ_LINE.search(line):
                 for m in CQ_LOCKED.finditer(line):
                     locked, total = next((m.group(i), m.group(i + 1)) for i in (1, 3, 5) if m.group(i))
-                    if (int(locked), int(total)) != (len(questions) - held, len(questions)):
+                    if (int(locked), int(total)) != (len(questions) - held - moved, len(questions)):
                         graph.problem(f"{where}: says {locked} of {total} questions are locked; "
-                                      f"{QUESTIONS} locks {len(questions) - held} of {len(questions)}")
+                                      f"{QUESTIONS} locks {len(questions) - held - moved} of {len(questions)}")
                 for n in CQ_HELD.findall(line):
                     if int(n) != held:
                         graph.problem(f"{where}: says {n} questions are held; {QUESTIONS} holds {held}")
+                for n in CQ_MOVED.findall(line):
+                    if int(n) != moved:
+                        graph.problem(f"{where}: says {n} questions are moved; {QUESTIONS} moves {moved}")
             for m in B3_KINDS.findall(line):
                 said = dict(zip(("rename", "move", "exclude", "new"), map(int, m)))
                 if b3_rows is not None and said != kinds:
