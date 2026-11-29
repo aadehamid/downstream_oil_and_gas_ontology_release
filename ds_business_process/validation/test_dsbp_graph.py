@@ -259,6 +259,9 @@ class Project(Fixture):
             ("says 2 of 3 questions are locked; ds_business_process/foundations/competency-questions.md locks 1 of 3",
              dsbp_graph.QUESTIONS, "3. Which measure does M feed?", "3. Which measure does M feed? *(Moved)*"),
             ("says 1 questions are moved", dsbp_graph.QUESTIONS, "1 held.", "1 held; 1 moved."),
+            # A count after "locked and" or "locked," is a count, not the end of a list.
+            ("says 9 questions are moved", dsbp_graph.QUESTIONS, "1 held.", "1 held, 2 locked and 9 moved."),
+            ("says 9 questions are moved", dsbp_graph.QUESTIONS, "1 held.", "1 held, 2 locked, 9 moved."),
             ("says B3 has {'rename': 2, 'move': 1, 'exclude': 1, 'new': 1}", dsbp_graph.BUILD_STATUS,
              "1 renames", "2 renames"),
             ("SkillGap: the sources define 2, but ds_business_process/BUILD-STATUS.md says 3",
@@ -315,8 +318,11 @@ class Project(Fixture):
         write(self.root, dsbp_graph.QUESTIONS, moved)
         self.assertEqual(self.findings(), [])
         # The last number in a list of question numbers is not a count; the count after it is read.
-        write(self.root, dsbp_graph.BUILD_STATUS, STATUS + "\nOf the questions, 1 and 3 moved; 1 moved in all.\n")
-        self.assertEqual(self.findings(), [])
+        for line in ("Of the questions, 1 and 3 moved; 1 moved in all.", "Of the questions, 1, 2 and 3 moved; 1 moved.",
+                     "Of the questions, 1, 3 moved; 1 moved.", "Of the questions, DSBP-DEC-0004 moved 3; 1 moved."):
+            with self.subTest(line):
+                write(self.root, dsbp_graph.BUILD_STATUS, STATUS + "\n" + line + "\n")
+                self.assertEqual(self.findings(), [])
         write(self.root, dsbp_graph.BUILD_STATUS, STATUS + "\nOf the questions, 1 and 3 moved; 2 moved in all.\n")
         self.assertTrue(any("says 2 questions are moved" in f for f in self.findings()), self.findings())
 

@@ -357,7 +357,9 @@ CQ_LOCKED = re.compile(r"\blocks (\d+) of the (\d+) (?:competency )?questions\b"
                        r"|\b(\d+) of the (\d+) are locked\b")
 CQ_HELD = re.compile(r"\b(\d+) (?:are )?held\b")  # read only on a line about the questions
 # A question moved to the company layer keeps its number but leaves the acceptance test; it is neither locked nor held.
-CQ_MOVED = re.compile(r"(?<!and )(?<!, )\b(\d+) (?:are |were )?moved\b")  # not the last of a list of question numbers  # read only on a line about the questions
+# Read only on a line about the questions. A number that ends a list of question numbers ("43 and 50 moved") is not a
+# count, nor is the tail of a decision ID ("DSBP-DEC-0061 moved").
+CQ_MOVED = re.compile(r"(?<!\d and )(?<!\d, )(?<!\d, and )(?<!DEC-)\b(\d+) (?:are |were )?moved\b")
 # A path into the master copy of the skills (personal-agent-skills), which lives outside this repository;
 # this repository's own copy sits at skills/<name>/ with no group folder.
 MASTER_SKILL_PATHS = tuple(f"skills/{group}/" for group in ("data", "engineering", "planning", "research", "writing"))
