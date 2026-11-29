@@ -2163,7 +2163,7 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
         <https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000694> ;
     skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062."@en ;
-    skos:definition "Bill each customer the fees due under its terminal agreement for its receipts, deliveries, throughput and other services, such as a minimum fee or deficiency payment the agreement sets."@en ;
+    skos:definition "Bill each customer the fees due under its terminal agreement for its receipts, deliveries, throughput and other services, and any other fee the agreement sets, such as a minimum fee or deficiency payment."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000696" ;
     skos:prefLabel "Account for Terminal Throughput and Bill Services"@en ;
