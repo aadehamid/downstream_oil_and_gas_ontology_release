@@ -2231,7 +2231,7 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
         <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000688> ;
     skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 and DSBP-DEC-0063."@en ;
-    skos:definition "Plan the scope of each turnaround: the refinery units it shuts down and the work on them, such as inspection, cleaning, repair and replacement."@en ;
+    skos:definition "Plan the scope of each turnaround: the refinery units it shuts down."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000703" ;
     skos:prefLabel "Define Turnaround Scope and Business Impacts"@en ;

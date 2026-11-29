@@ -115,4 +115,5 @@ A turnaround is a planned shutdown of refinery units for inspection, repair and 
 
 ### PBF Energy Inc. (`pbf-10k`)
 
+- "Refinery turnaround costs, which are incurred in connection with planned major maintenance activities"
 - "“turnaround” refers to a periodically required shutdown and comprehensive maintenance event to refurbish and maintain a refinery unit or units that involves the cleaning, repair, and inspection of such units and occurs generally on a periodic cycle."
