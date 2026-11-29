@@ -1817,7 +1817,7 @@ Out of scope: Confirmation documents (CM-1-2-2-2-2) | contract and legal documen
         <https://www.epa.gov/renewable-fuel-standard/renewable-identification-numbers-rins-under-renewable-fuel-standard-program> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000347> ;
     skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0064."@en ;
-    skos:definition "Run the lifecycle of the compliance credits of each fuel program, such as RINs under the Renewable Fuel Standard or credits under a low carbon fuel standard: determine the compliance obligation, generate credits with qualifying fuel, buy, sell and transfer them, and retire them to show compliance."@en ;
+    skos:definition "Run the lifecycle of the compliance credits of each fuel program, such as RINs under the United States' Renewable Fuel Standard or credits under a low carbon fuel standard: determine the compliance obligation, generate credits with qualifying fuel, buy, sell and transfer them, and retire them to show compliance."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000348" ;
     skos:prefLabel "Manage Environmental Compliance Credits"@en ;
@@ -1831,7 +1831,7 @@ Out of scope: Confirmation documents (CM-1-2-2-2-2) | contract and legal documen
         <https://www.irs.gov/newsroom/frequently-asked-questions-about-applying-for-registration-for-the-clean-fuel-production-credit-under-ss-45z> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000347> ;
     skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0064."@en ;
-    skos:definition "Run the lifecycle of a clean-fuel production tax credit, such as the United States' Section 45Z credit: register as a producer before claiming it, show that each fuel qualifies, determine the credit from the fuel's emissions factor, and claim it with the income tax return."@en ;
+    skos:definition "Run the lifecycle of a clean-fuel production tax credit, such as the United States' Section 45Z credit: be registered as a producer when the fuel is produced, determine the credit for the qualifying fuel produced and sold from the fuel's emissions factor, and claim it with the income tax return."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000349" ;
     skos:prefLabel "Manage Clean-Fuel Production Tax Credits"@en ;

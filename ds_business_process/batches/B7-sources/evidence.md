@@ -124,8 +124,11 @@ These rest on regulators (tier 1): the agencies that run each program describe i
 
 ### U.S. Environmental Protection Agency, RINs under the Renewable Fuel Standard (`epa-rins`)
 
+- Under "RIN Lifecycle": "Renewable fuel producers generate RINs"
 - Under "RIN Lifecycle": "Generate - when a fuel is produced, a RIN is generated"
 - Under "RIN Lifecycle": "Assigned RINs - directly associated with a batch of fuel"
+- Under "RIN Lifecycle": "Buy - when an assigned/separated RIN is bought/traded by a buyer from a seller"
+- Under "RIN Lifecycle": "Sell - when an assigned/separated RIN is sold/traded by a seller to a buyer"
 - Under "RIN Lifecycle": "RINs can be traded in two forms:"
 - Under "RIN Transactions in EMTS": "RINs are transferred between accounts"
 - Under "RIN Transactions in EMTS": "RINs are retired for compliance by obligated parties and exporters based on their RVO."
@@ -145,9 +148,9 @@ These rest on regulators (tier 1): the agencies that run each program describe i
 ### Internal Revenue Service, Clean Fuel Production Credit (`irs-45z`)
 
 - "The credit is for clean transportation fuel produced domestically and sold between January 1, 2025 and December 31, 2029."
-- "the applicable amount per gallon (or gallon equivalent)"
+- "The credit is equal to the product of:" ... "the applicable amount per gallon (or gallon equivalent)"
 - "the emissions factor for such fuel as determined under the Code."
-- "A taxpayer cannot claim a Clean Fuel Production Credit unless the taxpayer is registered"
+- "A taxpayer cannot claim a Clean Fuel Production Credit unless the taxpayer is registered as a producer of clean fuel at the time of production."
 - "any clean transportation fuel produced after December 31, 2025 must be exclusively derived from feedstocks" ... "either produced or grown in the United States, Mexico, or Canada"
 - Under "How to claim the credit": "Taxpayers will first need to register using Form 637"
 - Under "How to claim the credit": "Taxpayers will then need to file Form 7218, Clean Fuel Production Credit" ... "with their income tax return"
