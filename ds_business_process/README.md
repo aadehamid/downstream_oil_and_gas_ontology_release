@@ -7,7 +7,7 @@ Status: 66 of the 70 competency questions are locked and the other 4 moved to th
 - `GOAL.md`: what "done" means for release 1.0.
 - `registers/decision-register.md`: every decision, with the owner's words.
 - `registers/company-terms.csv`: the company terms that must not appear in the reference layer, and `company-terms-allowed.csv`, the generic phrases that share their letters.
-- `registers/sources.md` and `registers/sources.csv`: every source the build lists or cites, in one place, with the sources not fit to stand as evidence on their own flagged. `registers/build_source_register.py` writes both from the batches' source lists, the survey register and the working core; its test fails when they are stale.
+- `registers/sources.md` and `registers/sources.csv`: the sources the build lists and cites, in one place, with the sources to confirm or replace flagged. `registers/build_source_register.py` writes both from the batches' source lists, the survey register and the working core; its test fails when they are stale.
 - `registers/baseline-manifests.csv`: the KPI Store 1.2 release manifests that check V1 keeps unchanged.
 - `validation/`: the release checks and their tests.
 

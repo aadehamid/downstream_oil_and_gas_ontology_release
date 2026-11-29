@@ -1,18 +1,21 @@
-"""Write the combined source register: every source DS_Business_Process lists or cites, in one place.
+"""Write the combined source register: the sources DS_Business_Process lists and cites, in one place.
 
     python build_source_register.py
 
-It reads the four lists that hold the sources, and the working core for what cites them:
+It reads the lists that hold the sources, and the working core for what cites them:
 
-* `../batches/B5-definitions/sources.csv`: the public sources batch B5 added;
+* `../batches/*/sources.csv`: the public sources each batch added (B5 and B7 so far; a new batch's list is read too);
 * `../batches/B6-sources/register.csv`: 1.2's cited sources, each checked at its web address, with its disposition;
-* `../batches/B7-sources/sources.csv`: the public sources batch B7 added;
-* `../foundations/survey-register.md`: the standards, frameworks and ontologies surveyed (its survey table);
+* `../foundations/survey-register.md`: its survey table (one row per standard, framework or ontology surveyed) and
+  its standards-by-module table (one row per module, naming the standards for it, with those read for decisions);
 * `../ontology/core/core.ttl`: every `dcterms:source`, and the source author's answers 1.2 cites, which no list holds.
 
-It writes `sources.csv` (one row per source) and `sources.md` (the counts and the flagged sources). The lists stay the
-place a source is added; this register is only written from them, and its test fails when it is stale or when the
-core cites a source that no list holds.
+It writes `sources.csv` (one row per source, or per module for the standards-by-module table) and `sources.md` (the
+counts and the flagged sources). The lists stay the place a source is added; this register is only written from them,
+and its test fails when it is stale or when the core cites a source that no list holds.
+
+It leaves out APQC's 251 process elements, which the core links by `dcterms:references` as a crosswalk
+(DSBP-DEC-0005): the survey register counts them, and the register lists APQC's framework once.
 """
 from __future__ import annotations
 
@@ -28,9 +31,8 @@ from rdflib.namespace import DCTERMS
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-B5 = ROOT / "batches" / "B5-definitions" / "sources.csv"
-B6 = ROOT / "batches" / "B6-sources" / "register.csv"
-B7 = ROOT / "batches" / "B7-sources" / "sources.csv"
+BATCHES = ROOT / "batches"
+B6 = BATCHES / "B6-sources" / "register.csv"
 SURVEY = ROOT / "foundations" / "survey-register.md"
 CORE = ROOT / "ontology" / "core" / "core.ttl"
 OUT_CSV = HERE / "sources.csv"
@@ -40,63 +42,105 @@ COLUMNS = ["key", "address", "also_cited_as", "title", "publisher", "version", "
            "kind", "listed_in", "status", "flag", "cited_by", "note"]
 
 MINTED = "https://w3id.org/mpc/ontology/source/"
+APQC_MINTED = MINTED + "src-apqc-pcf-001"
 ANSWER = re.compile(r"urn:epm:comment:(\d+)$")
+URL = re.compile(r"(?<!`)https?://[^\s`),]+")
 
-# Why a source is not fit to stand as evidence on its own, by status.
+# Why a source should be confirmed or replaced, by status. Check V6 (../validation/dsbp_checks.py) asks each new or
+# changed definition for one complete public source; 1.2's unchanged definitions keep the sources 1.2 gave them.
+REFUSED = "check V6 does not count it as the public source a new or changed definition needs"
 FLAGS = {
-    "partial": "Its page is a hub, catalogue or landing page, not the work itself; check V6 refuses it as evidence",
-    "unverified": "Its page refused an automated read; check V6 refuses it as evidence",
-    "not-found": "No public copy found yet; check V6 refuses it as evidence",
-    "verified-paywalled": "The text is sold or for members; only the publisher's page for it was read",
-    "author's answer": "An answer of 1.2's source author, not a public source; to be re-sourced",
+    "partial": f"Its page is a hub, catalogue or landing page, not the work itself, so the core gives it no access "
+               f"date; {REFUSED}",
+    "unverified": f"Its page refused an automated read, so the core gives it no access date; {REFUSED}",
+    "not-found": f"No public copy found yet; the core still cites the IRI 1.2 minted for it; {REFUSED}",
+    "verified-paywalled": "Its text is sold or for members, so only the publisher's page for it was read; check V6 "
+                          "counts it, but the claims it is cited for were not read in it",
+    "crosswalk only": f"A crosswalk only (DSBP-DEC-0005); the core cites it by the IRI 1.2 minted, with no address "
+                      f"or access date; {REFUSED}",
+    "author's answer": f"An answer of 1.2's source author, not a public source; {REFUSED}",
 }
+NO_ACCESS_DATE = {"partial", "unverified", "not-found"}
 
 
-def _batch_rows(path: Path, batch: str) -> list[dict]:
-    with path.open(newline="", encoding="utf-8") as fh:
-        return [{"key": r["key"], "address": r["url"], "title": r["title"], "publisher": r["publisher"],
-                 "version": r["version"], "issued": r["issued"], "access_date": r["access_date"], "tier": r["tier"],
-                 "kind": r["kind"], "listed_in": f"batches/{batch}/sources.csv", "status": "read"}
-                for r in csv.DictReader(fh)]
+def _batch_rows() -> list[dict]:
+    rows = []
+    for path in sorted(BATCHES.glob("*/sources.csv")):
+        with path.open(newline="", encoding="utf-8") as fh:
+            rows += [{"key": r["key"], "address": r["url"], "title": r["title"], "publisher": r["publisher"],
+                      "version": r["version"], "issued": r["issued"], "access_date": r["access_date"],
+                      "tier": r["tier"], "kind": r["kind"], "listed_in": f"batches/{path.parent.name}/sources.csv",
+                      "status": "read"}
+                     for r in csv.DictReader(fh)]
+    return rows
 
 
 def _b6_rows() -> list[dict]:
+    rows = []
     with B6.open(newline="", encoding="utf-8") as fh:
-        return [{"key": r["id"], "address": r["url"], "also_cited_as": MINTED + r["id"], "title": r["title"],
-                 "publisher": r["publisher"], "version": r["version"], "issued": r["issued"],
-                 "access_date": r["access_date"], "kind": "1.2 source", "listed_in": "batches/B6-sources/register.csv",
-                 "status": r["disposition"], "note": r["note"]}
-                for r in csv.DictReader(fh)]
+        for r in csv.DictReader(fh):
+            row = {"key": r["id"], "address": r["url"], "also_cited_as": MINTED + r["id"], "title": r["title"],
+                   "publisher": r["publisher"], "version": r["version"], "issued": r["issued"],
+                   "access_date": r["access_date"], "kind": "1.2 source",
+                   "listed_in": "batches/B6-sources/register.csv", "status": r["disposition"], "note": r["note"]}
+            if r["disposition"] in NO_ACCESS_DATE and r["access_date"]:
+                # B6's date is the day the page was read; the core gives these sources no access date.
+                row["access_date"] = ""
+                row["note"] = f"{r['note']}. Page read {r['access_date']}."
+            rows.append(row)
+    return rows
+
+
+def _table(text: str, heading: str, header: str, width: int) -> list[list[str]]:
+    section = text.split(f"## {heading}", 1)[1].split("\n## ", 1)[0]
+    rows = []
+    for line in section.splitlines():
+        if not line.startswith("|") or line.startswith(header) or line.startswith("|---"):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split(" | ")]
+        if not line.startswith("| ") or len(cells) != width:
+            raise ValueError(f"{heading}: a row the register cannot read: {line[:80]}")
+        rows.append(cells)
+    return rows
+
+
+def _slug(text: str) -> str:
+    slug = re.sub(r"[^a-z0-9]+", "-", text.split(" (")[0].lower()).strip("-")
+    return slug if len(slug) <= 40 else slug[:40].rsplit("-", 1)[0]
 
 
 def _survey_rows() -> list[dict]:
     text = SURVEY.read_text(encoding="utf-8")
-    table = text.split("## Survey of public ontologies and code lists", 1)[1].split("\n## ", 1)[0]
+    listed_in = "foundations/survey-register.md"
     rows = []
-    for line in table.splitlines():
-        if not line.startswith("| ") or line.startswith("| Source |"):
-            continue
-        cells = [c.strip() for c in line.strip().strip("|").split(" | ")]
-        if len(cells) != 6:
-            raise ValueError(f"survey row with {len(cells)} cells: {line[:80]}")
-        name, covers, licence, version, treatment, step = cells
+    for name, _covers, _licence, version, treatment, _step in _table(
+            text, "Survey of public ontologies and code lists", "| Source |", 6):
         title = re.split(r",\s+`?https?://", name, maxsplit=1)[0]
         title = re.sub(r"\s*\(`[^)]*\)", "", title).strip()
-        url = re.search(r"(?<!`)https?://[^\s`),]+", name)
-        slug = re.sub(r"[^a-z0-9]+", "-", title.split(" (")[0].lower()).strip("-")
-        key = "survey-" + (slug if len(slug) <= 40 else slug[:40].rsplit("-", 1)[0])
-        row = {"key": key, "address": url.group(0) if url else "", "title": title, "version": version,
-               "kind": "standard or framework surveyed", "listed_in": "foundations/survey-register.md",
-               "status": "surveyed", "note": f"Treatment: {treatment}"}
+        urls = URL.findall(name)
+        note = f"Treatment: {treatment}"
+        if urls[1:]:
+            note += f" Also at: {', '.join(urls[1:])}."
+        row = {"key": "survey-" + _slug(title), "address": urls[0] if urls else "", "title": title,
+               "version": version, "kind": "standard or framework surveyed", "listed_in": listed_in,
+               "status": "surveyed", "note": note}
         if title.startswith("APQC PCF"):
-            # 1.2 cites APQC by an IRI it minted; batch B6 left it, since APQC is a crosswalk only (DSBP-DEC-0005).
-            row["also_cited_as"] = MINTED + "src-apqc-pcf-001"
+            # 1.2 cites APQC's framework, with no version, by an IRI it minted; batch B6 left that node, since APQC is
+            # a crosswalk only. The register counts its citations on this row, the version the survey re-checked.
+            row["also_cited_as"] = APQC_MINTED
+            row["status"] = "crosswalk only"
+            row["note"] += (" The core cites 1.2's unversioned node for APQC's framework, "
+                            f"{APQC_MINTED}; its citations are counted here.")
         rows.append(row)
+    for module, standards, status in _table(text, "Standards by module", "| Module or area |", 3):
+        rows.append({"key": "module-" + _slug(module), "title": f"Standards for {module}: {standards}",
+                     "kind": "standards for a module", "listed_in": listed_in, "status": "listed by module",
+                     "note": f"Status: {status}"})
     return rows
 
 
 def build_rows(core: rdflib.Graph) -> list[dict]:
-    rows = _batch_rows(B5, "B5-definitions") + _b6_rows() + _batch_rows(B7, "B7-sources") + _survey_rows()
+    rows = _batch_rows() + _b6_rows() + _survey_rows()
     cited = Counter(str(o) for _, o in set(core.subject_objects(DCTERMS.source)))
     for address in sorted(a for a in cited if ANSWER.match(a)):
         title = core.value(rdflib.URIRef(address), DCTERMS.title)
@@ -104,26 +148,23 @@ def build_rows(core: rdflib.Graph) -> list[dict]:
                      "title": str(title) if title else "", "publisher": "1.2's source author",
                      "kind": "source author's answer", "listed_in": "ontology/core/core.ttl",
                      "status": "author's answer"})
-    by_address: dict[str, dict] = {}
+    out, by_address, keys = [], {}, set()
     for r in rows:
-        r = {c: r.get(c, "") for c in COLUMNS} | r
-        for a in [r.get("address", ""), *filter(None, r.get("also_cited_as", "").split(" "))]:
-            if a and a in by_address:
-                raise ValueError(f"{a} is on two rows: {by_address[a]['key']} and {r['key']}")
-            if a:
-                by_address[a] = r
+        r = {c: r.get(c, "") for c in COLUMNS}
+        if r["key"] in keys:
+            raise ValueError(f"the key {r['key']} is on two rows")
+        keys.add(r["key"])
+        addresses = [a for a in [r["address"], *r["also_cited_as"].split(" ")] if a]
+        for a in addresses:
+            if a in by_address:
+                raise ValueError(f"{a} is on two rows: {by_address[a]} and {r['key']}")
+            by_address[a] = r["key"]
+        r["cited_by"] = str(sum(cited[a] for a in addresses))
+        r["flag"] = FLAGS.get(r["status"], "")
+        out.append(r)
     missing = sorted(set(cited) - set(by_address))
     if missing:
         raise ValueError(f"the core cites sources that no list holds: {', '.join(missing)}")
-    out = []
-    for r in rows:
-        r = {c: r.get(c, "") for c in COLUMNS}
-        r["cited_by"] = str(sum(cited[a] for a in [r["address"], *filter(None, r["also_cited_as"].split(" "))] if a))
-        r["flag"] = FLAGS.get(r["status"], "")
-        out.append(r)
-    keys = Counter(r["key"] for r in out)
-    if [k for k, n in keys.items() if n > 1]:
-        raise ValueError(f"keys on two rows: {[k for k, n in keys.items() if n > 1]}")
     return out
 
 
@@ -141,15 +182,21 @@ def render(rows: list[dict]) -> tuple[str, str]:
     cited = [r for r in rows if r["cited_by"] != "0"]
     flagged = [r for r in rows if r["flag"]]
     md = ["# Source register", "",
-          "Every source DS_Business_Process lists or cites, in one place. `build_source_register.py` writes this page and "
-          "`sources.csv` from the lists below and the working core; edit those lists, never this page. Its test fails "
-          "when the register is stale, or when the core cites a source that no list holds.", "",
-          f"{len(rows)} sources; the working core cites {len(cited)} of them.", "",
-          "| Listed in | Sources |", "|---|---|"]
+          "The sources DS_Business_Process lists and cites, in one place. `build_source_register.py` writes this page "
+          "and `sources.csv` from the lists below and the working core; edit those lists, never this page. Its test "
+          "fails when the register is stale, or when the core cites a source that no list holds.", "",
+          f"{len(rows)} rows. The working core cites {len(cited)} of them. A row's count of citations is the number "
+          "of things in the core that cite it: processes and other concepts, sequences and properties. The "
+          "standards-by-module rows name a module's standards together, as the survey register lists them. APQC's "
+          "251 process elements, which the core links as a crosswalk, are counted in the survey register, not "
+          "here.", "",
+          "| Listed in | Rows |", "|---|---|"]
     md += [f"| `{k}` | {n} |" for k, n in by_list.items()]
-    md += ["", "## Sources not fit to stand as evidence on their own", "",
-           f"{len(flagged)} sources. Each stays flagged until a later batch confirms it, replaces it or removes it.", "",
-           "| Key | Title | Status | Concepts citing it | Why it is flagged |", "|---|---|---|---|---|"]
+    md += ["", "## Sources to confirm or replace", "",
+           f"{len(flagged)} sources. Check V6 asks each new or changed definition for one complete public source, and "
+           "it does not count any of these but the paywalled ones; those it counts, though only the publisher's page "
+           "for each was read. Each keeps its flag while its list records it so.", "",
+           "| Key | Title | Status | Citations in the core | Why it is flagged |", "|---|---|---|---|---|"]
     md += [f"| `{r['key']}` | {_cell(r['title'])} | {r['status']} | {r['cited_by']} | {r['flag']} |" for r in flagged]
     md += ["", "The full register, with each source's address, version, access date and note, is `sources.csv`.", ""]
     return buf.getvalue(), "\n".join(md)
