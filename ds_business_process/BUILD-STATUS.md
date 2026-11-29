@@ -19,7 +19,7 @@ Status as of 2026-11-29. The owner's answers to the review pack of 2026-11-27 ar
 
 ## Next
 
-1. Cite the evidence for the 5 held competency questions (22, 41, 42, 43 and 50) and lock each, delegated under DSBP-DEC-0040 and 0041 (59, 67, 70 and 20 are locked: DSBP-DEC-0056 to 0059). Questions 21, 23 and 25 ask about the same party roles as 20; the party module answers them with it. Q-P2 is answered: no active consumers (DSBP-DEC-0047). The vision is approved (`VISION.md`, DSBP-DEC-0043).
+1. Cite the evidence for the 5 held competency questions (22, 41, 42, 43 and 50) and lock each, delegated under DSBP-DEC-0040 and 0041 (59, 67, 70 and 20 are locked: DSBP-DEC-0056 to 0059). Questions 21, 23 and 25 ask about the same party roles as 20; the party module answers them with it, and settles the wording of 25, which still says sold-to (the buyer, DSBP-DEC-0059). Q-P2 is answered: no active consumers (DSBP-DEC-0047). The vision is approved (`VISION.md`, DSBP-DEC-0043).
 2. Finish Step 0: the cross-industry APQC 8.0 (not in hand) and the leads still named in the survey register (ISO 14224, APQC's Downstream Petroleum 7.2.2 with its departure rows, and OSDU's lists are done).
 3. Batches B3, B5 and B6 are applied (DSBP-DEC-0050, 0053 and 0054). On the applied core, run with `--approved migration/core-approved.txt --ignore skos:notation --skip V9` (the notation is ignored because DSBP-DEC-0048 changes it on every concept; V9 is not built yet), checks V1 to V4 and V6 to V8 pass; V5's 1,408 company-term failures wait for their batches. Add the evidence row for the H-10 placement, which also sets where crude gathering meets the Upstream fence (DSBP-DEC-0046).
 4. Extend check V2 to the Step 4 facts before any migration runs.

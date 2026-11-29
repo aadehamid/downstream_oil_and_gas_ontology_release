@@ -41,7 +41,7 @@ Before a question is locked, every list of values a question names (fields, cate
 
 ## VII. Party
 19. What is a party, and how is it different from a customer account?
-20. Which roles can the same party hold at the same time in one transaction (such as buyer, delivery party or ship-to, invoicee, accounting customer, payer and payee)? *(Changed: the roles are named as UBL 2.4 and the UN/EDIFACT party function codes name them, in place of 1.2's sold-to and bill-to. Locked 2026-11-29, DSBP-DEC-0059.)*
+20. Which roles can the same party hold at the same time in one transaction (such as buyer, delivery party, invoicee, accounting customer, payer and payee)? *(Changed: the roles carry UBL 2.4's and the UN/EDIFACT party function codes' names; 1.2's sold-to is the buyer and its bill-to the invoicee (DSBP-DEC-0059). Locked 2026-11-29, DSBP-DEC-0059.)*
 21. Are those roles permanent types or dated holds? Is ship-to a role or a location?
 22. What is a loading-authorized party, and how is that different from an authorization object? *(Held: 1.2 assumption, DSBP-DEC-0044.)*
 23. Where does credit sit: on the party, the account or the payer?
