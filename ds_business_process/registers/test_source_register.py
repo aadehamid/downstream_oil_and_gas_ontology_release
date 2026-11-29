@@ -67,7 +67,7 @@ def test_keys_and_addresses_are_unique(rows):
     assert not [a for a, n in addresses.items() if n > 1]
 
 
-def test_sources_unfit_alone_are_flagged(rows):
+def test_sources_to_confirm_or_replace_are_flagged(rows):
     for r in rows:
         unfit = r["status"] in {"partial", "unverified", "not-found", "verified-paywalled", "crosswalk only",
                                 "author's answer"}
@@ -81,7 +81,7 @@ def test_every_list_row_is_read(rows):
     text = reg.SURVEY.read_text(encoding="utf-8")
     for heading, width in (("Survey of public ontologies and code lists", 6), ("Standards by module", 3)):
         section = text.split(f"## {heading}", 1)[1].split("\n## ", 1)[0]
-        table = [ln for ln in section.splitlines() if ln.startswith("|")]
+        table = [ln for ln in section.splitlines() if ln.lstrip().startswith("|") or " | " in ln]
         assert len(reg._table(text, heading, table[0][:12], width)) == len(table) - 2
     listed = Counter(r["listed_in"] for r in rows)
     assert listed["foundations/survey-register.md"] == 20 + 10
@@ -119,10 +119,11 @@ def test_an_address_on_two_rows_is_refused(core, tmp_path, monkeypatch):
 def test_a_survey_row_it_cannot_read_is_refused(core, tmp_path, monkeypatch):
     text = reg.SURVEY.read_text(encoding="utf-8")
     bad = tmp_path / "survey-register.md"
-    bad.write_text(text.replace("| QUDT, ", "|QUDT, ", 1), encoding="utf-8")
-    monkeypatch.setattr(reg, "SURVEY", bad)
-    with pytest.raises(ValueError, match="cannot read"):
-        reg.build_rows(core)
+    for broken in ("|QUDT, ", " | QUDT, ", "QUDT, "):
+        bad.write_text(text.replace("| QUDT, ", broken, 1), encoding="utf-8")
+        monkeypatch.setattr(reg, "SURVEY", bad)
+        with pytest.raises(ValueError, match="cannot read"):
+            reg.build_rows(core)
 
 
 def test_csv_columns():

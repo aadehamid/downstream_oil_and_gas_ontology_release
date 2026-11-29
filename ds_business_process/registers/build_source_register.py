@@ -14,7 +14,7 @@ It writes `sources.csv` (one row per source, or per module for the standards-by-
 counts and the flagged sources). The lists stay the place a source is added; this register is only written from them,
 and its test fails when it is stale or when the core cites a source that no list holds.
 
-It leaves out APQC's 251 process elements, which the core links by `dcterms:references` as a crosswalk
+It leaves out APQC's process elements, which the core links by `dcterms:references` as a crosswalk
 (DSBP-DEC-0005): the survey register counts them, and the register lists APQC's framework once.
 """
 from __future__ import annotations
@@ -58,7 +58,8 @@ FLAGS = {
                           "counts it, but the claims it is cited for were not read in it",
     "crosswalk only": f"A crosswalk only (DSBP-DEC-0005); the core cites it by the IRI 1.2 minted, with no address "
                       f"or access date; {REFUSED}",
-    "author's answer": f"An answer of 1.2's source author, not a public source; {REFUSED}",
+    "author's answer": "An answer of 1.2's source author, not a public source; check V6 refuses a new or changed "
+                       "definition that still cites it, even beside a public source",
 }
 NO_ACCESS_DATE = {"partial", "unverified", "not-found"}
 
@@ -95,7 +96,9 @@ def _table(text: str, heading: str, header: str, width: int) -> list[list[str]]:
     section = text.split(f"## {heading}", 1)[1].split("\n## ", 1)[0]
     rows = []
     for line in section.splitlines():
-        if not line.startswith("|") or line.startswith(header) or line.startswith("|---"):
+        if not line.lstrip().startswith("|") and " | " not in line:
+            continue
+        if line.startswith(header) or line.startswith("|---"):
             continue
         cells = [c.strip() for c in line.strip().strip("|").split(" | ")]
         if not line.startswith("| ") or len(cells) != width:
@@ -118,7 +121,7 @@ def _survey_rows() -> list[dict]:
         title = re.split(r",\s+`?https?://", name, maxsplit=1)[0]
         title = re.sub(r"\s*\(`[^)]*\)", "", title).strip()
         urls = URL.findall(name)
-        note = f"Treatment: {treatment}"
+        note = f"Treatment: {treatment.rstrip('.')}."
         if urls[1:]:
             note += f" Also at: {', '.join(urls[1:])}."
         row = {"key": "survey-" + _slug(title), "address": urls[0] if urls else "", "title": title,
@@ -188,14 +191,15 @@ def render(rows: list[dict]) -> tuple[str, str]:
           f"{len(rows)} rows. The working core cites {len(cited)} of them. A row's count of citations is the number "
           "of things in the core that cite it: processes and other concepts, sequences and properties. The "
           "standards-by-module rows name a module's standards together, as the survey register lists them. APQC's "
-          "251 process elements, which the core links as a crosswalk, are counted in the survey register, not "
-          "here.", "",
+          "process elements, which the core links as a crosswalk by `dcterms:references`, are counted in the survey "
+          "register, not here.", "",
           "| Listed in | Rows |", "|---|---|"]
     md += [f"| `{k}` | {n} |" for k, n in by_list.items()]
     md += ["", "## Sources to confirm or replace", "",
            f"{len(flagged)} sources. Check V6 asks each new or changed definition for one complete public source, and "
            "it does not count any of these but the paywalled ones; those it counts, though only the publisher's page "
-           "for each was read. Each keeps its flag while its list records it so.", "",
+           "for each was read. It refuses a new or changed definition that still cites one of the source author's "
+           "answers at all. Each keeps its flag while its list records it so.", "",
            "| Key | Title | Status | Citations in the core | Why it is flagged |", "|---|---|---|---|---|"]
     md += [f"| `{r['key']}` | {_cell(r['title'])} | {r['status']} | {r['cited_by']} | {r['flag']} |" for r in flagged]
     md += ["", "The full register, with each source's address, version, access date and note, is `sources.csv`.", ""]
