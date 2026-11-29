@@ -1,4 +1,4 @@
-# Definition review: batch B7, parts 1 and 2, 2026-11-29
+# Definition review: batch B7, parts 1 to 3, 2026-11-29
 
 Step 3's definition review for every concept that batch B7 changes, one row for each row of `changes.csv`. The rules are the ontology skill's `references/quality.md`, "Definition quality bar". Each cell is P (passes), F (fails) or n/a. The texts are the ones on the core that `build_candidate.py` makes. The passages behind point 7 are in `evidence.md`.
 
@@ -6,7 +6,7 @@ Reviewer: the modeller (Claude), with the independent reviewer named in the pull
 
 Stated once here, not repeated in Notes:
 - **Point 8, provenance, fails on every row.** No concept has `dcterms:dateAccepted` or a `dcterms:creator` role yet, so each is still a candidate. The fix is the release batch (Step 10).
-- **Point 7 asks for every claim of a definition to rest on a standard or a public body, or on three or more independent companies' public descriptions.** A term named by fewer companies is an example after "such as", or leaves the definition. Every source cited is an annual report on Form 10-K or a carrier's FERC tariff, with an access date (check V6).
+- **Point 7 asks for every claim of a definition to rest on a standard or a public body, or on three or more independent companies' public descriptions.** A term named by fewer companies is an example after "such as", or leaves the definition. Every source cited is an annual report on Form 10-K, a carrier's FERC tariff or a regulator's page, with an access date (check V6).
 - **Points 1 to 6** are 1.2's wording or follow its form for an activity (a verb, what is done, for whom), and the parents are unchanged from batch B3.
 
 | Term | Kind | 1 Form for its kind | 2 Distinguishing | 3 Parent test | 4 Bounded | 5 Stable terms | 6 Park | 7 Evidence | 8 Provenance | Notes |
@@ -24,3 +24,5 @@ Stated once here, not repeated in Notes:
 | `DSBP-P-000702` Bill Storage Services (rewritten) | activity | P | P | P | P | P | P | P | F | Excess charges left. Storage fees rest on four companies; the fee for capacity held, used or not, is an example resting on Plains, MPLX and Martin Midstream. No party is named, since fewer than three passages call it a customer. |
 | `DSBP-P-000692` Schedule and Operate Pipeline Movements (rewritten) | activity | P | P | P | P | P | P | P | F | Shippers' nominations, each month's shipments, scheduling, and allocating capacity among shippers when more is offered than can be moved each rest on the tariffs of Colonial, Sunoco and Valero Partners Lucas. Batches are an example (Colonial, Sunoco and Plains). Running the movements left, since no source names it beyond the schedule; the label's "Operate" is left to the label review. |
 | `DSBP-P-000703` Define Turnaround Scope and Business Impacts (rewritten) | activity | P | P | P | P | P | P | P | F | Planned turnarounds that shut down refinery units rest on MPC, PBF and Delek US. The work on the units is left out, since the scope note gives the maintenance work list to maintenance. 1.2's estimates of cost, throughput, yields, supply and margin left, since fewer than three companies state one for a refinery turnaround; timing is the sibling's. The label's "and Business Impacts" is left to the label review. |
+| `DSBP-P-000348` Manage Environmental Compliance Credits (rewritten) | activity | P | P | P | P | P | P | P | F | The obligation, generating credits with qualifying fuel, buying, selling and transferring, and retiring them each rest on the program's regulator (EPA; CARB where it says so). The programs are examples. 1.2's integrity checks on bought credits rest on one company and leave. |
+| `DSBP-P-000349` Manage Clean-Fuel Production Tax Credits (rewritten) | activity | P | P | P | P | P | P | P | F | Registering before claiming, the fuel qualifying, the credit from its emissions factor and the claim with the tax return each rest on the IRS. The United States' Section 45Z credit is the example; its form numbers and feedstock rule leave the definition as that credit's details. |
