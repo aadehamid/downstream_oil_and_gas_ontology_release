@@ -15,7 +15,7 @@ Carried from 1.2: 251 distinct APQC elements cited by `dcterms:references`, coun
 
 ### Boundary notes
 
-The round 2 decisions record where the hierarchy departs from APQC (for example DSBP-DEC-0012, supply chain split; 0017, IT apart from process excellence). Each round 2 decision that places an area has a row below, saying whether it departs from APQC and how, written 2026-11-29 against the Downstream Petroleum 7.2.2 workbook (element ID, hierarchy ID and name as the workbook gives them). A departure is a choice the decision made from company evidence; APQC is a crosswalk only (DSBP-DEC-0005), so a departure is not a defect. Where no element name in the workbook names an area, the row says so. No row sets a SKOS match: APQC elements stay on `dcterms:references`, so the skill template's mapping column is "none" for every row and is left out.
+The round 2 decisions record where the hierarchy departs from APQC (for example DSBP-DEC-0012, supply chain split; 0019, EHS as an L1). Each round 2 decision that places an area has a row below, saying whether it departs from APQC and how, written 2026-11-29 against the Downstream Petroleum 7.2.2 workbook (element ID, hierarchy ID and name as the workbook gives them). A departure is a choice the decision made from company evidence; APQC is a crosswalk only (DSBP-DEC-0005), so a departure is not a defect. Where no element name in the workbook names an area, the row says so. No row sets a SKOS match: APQC elements stay on `dcterms:references`, so the skill template's mapping column is "none" for every row and is left out.
 
 | Decision | DS_Business_Process placement | Nearest APQC 7.2.2 elements | How it departs |
 |---|---|---|---|
