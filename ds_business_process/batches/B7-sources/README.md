@@ -12,8 +12,8 @@ After batch B6, 206 of the 709 processes cite no source: they cited only the pri
 
 | Change | Count | What the batch does |
 |---|---|---|
-| sources | 1 | Cites the sources and keeps the definition, since the sources say what it says. |
-| rewrite | 10 | Also sets a new definition. The sources support a narrower or plainer wording, and a term that fewer than three companies name becomes an example or leaves (other hydrocarbons, shippers and affiliated shippers on pipelines; affiliated and third-party customers at terminals and storage; blending at terminals; towboats and barges as the only kind of vessel, and refiners as the customers; billing marine fees; allocating and tracking storage capacity; excess storage charges). |
+| sources | 0 | Cites the sources and keeps the definition, since the sources say what it says. No row of part 1 is of this kind. |
+| rewrite | 11 | Also sets a new definition. The sources support a narrower or plainer wording, and a term that fewer than three companies name becomes an example or leaves (other hydrocarbons, shippers and affiliated shippers on pipelines; customers at terminals and storage; blending at terminals; towboats and barges as the only kind of vessel, and refiners as the customers; billing marine fees; allocating and tracking storage capacity; excess storage charges). |
 
 A row's sources are keys of this batch's `sources.csv` (3 annual reports new to the core: Delek Logistics, Kirby and Martin Midstream), keys of B5's `sources.csv` (annual reports already in the core), or the web address of a source already in the core whose work was read. A source already in the core is cited as it is and never changed. A key may be in one of the two lists only.
 

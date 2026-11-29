@@ -124,7 +124,7 @@ def test_a_changed_process_differs_only_where_its_row_says(b6, built, changes):
 
 
 def test_scope_modes_replace_and_append(b6, changes):
-    row = next(c for c in changes if c["change"] == "sources")
+    row = dict(changes[0], change="sources", definition="")
     s = proc(row["id"])
     for mode in ("replace", "append"):
         g = copy(b6[0])
@@ -184,7 +184,7 @@ def write(tmp_path, rows):
     ("evidence", " ", "needs its evidence"),
 ])
 def test_a_broken_row_is_refused(tmp_path, changes, field, value, message):
-    row = dict(next(c for c in changes if c["change"] == "sources"), **{field: value})
+    row = dict(dict(changes[0], change="sources", definition=""), **{field: value})
     with pytest.raises(ValueError, match=message):
         b7.read_changes(write(tmp_path, [row]))
 
