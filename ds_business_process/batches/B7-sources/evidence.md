@@ -1,6 +1,6 @@
 # Batch B7 evidence: the passages behind `changes.csv`
 
-Each row's `evidence` in `changes.csv` paraphrases the passages below. They are quoted word for word from each company's annual report on Form 10-K for the fiscal year ended December 31, 2025, or, for part 2's pipeline scheduling, from three carriers' tariffs on file with FERC (the Federal Energy Regulatory Commission, which regulates interstate oil pipeline rates and rules), each read on 2026-11-29 at the web address in `sources.csv` (new to the core) or in B5's `sources.csv` (already in the core). A tariff passage names its item number. The section of a 10-K passage is not recorded; the quoted words find it with a text search of the filing. Most are in Item 1 (Business) or Item 7 (Management's Discussion and Analysis), and a few in the notes to the financial statements.
+Each row's `evidence` in `changes.csv` paraphrases the passages below. They are quoted word for word from each company's annual report on Form 10-K for the fiscal year ended December 31, 2025, or, for part 2's pipeline scheduling, from three carriers' tariffs on file with FERC (the Federal Energy Regulatory Commission, which regulates interstate oil pipeline rates and rules), or, for part 3, from regulators' pages, each read on 2026-11-29 at the web address in `sources.csv` (new to the core) or in B5's `sources.csv` (already in the core); a source already in the core by web address only is headed by that address. A tariff passage names its item number. The section of a 10-K passage is not recorded; the quoted words find it with a text search of the filing. Most are in Item 1 (Business) or Item 7 (Management's Discussion and Analysis), and a few in the notes to the financial statements.
 
 ## MPLX LP (`mplx-10k`)
 
@@ -117,3 +117,48 @@ A turnaround is a planned shutdown of refinery units for inspection, repair and 
 
 - "Refinery turnaround costs, which are incurred in connection with planned major maintenance activities"
 - "“turnaround” refers to a periodically required shutdown and comprehensive maintenance event to refurbish and maintain a refinery unit or units that involves the cleaning, repair, and inspection of such units and occurs generally on a periodic cycle."
+
+## Part 3: compliance credits and the clean-fuel production tax credit
+
+These rest on regulators (tier 1): the agencies that run each program describe its lifecycle.
+
+### U.S. Environmental Protection Agency, RINs under the Renewable Fuel Standard (`epa-rins`)
+
+- Under "RIN Lifecycle": "Renewable fuel producers generate RINs"
+- Under "RIN Lifecycle": "Generate - when a fuel is produced, a RIN is generated"
+- Under "RIN Lifecycle": "Assigned RINs - directly associated with a batch of fuel"
+- Under "RIN Lifecycle": "Buy - when an assigned/separated RIN is bought/traded by a buyer from a seller"
+- Under "RIN Lifecycle": "Sell - when an assigned/separated RIN is sold/traded by a seller to a buyer"
+- Under "RIN Lifecycle": "RINs can be traded in two forms:"
+- Under "RIN Transactions in EMTS": "RINs are transferred between accounts"
+- Under "RIN Transactions in EMTS": "RINs are retired for compliance by obligated parties and exporters based on their RVO."
+
+### U.S. Environmental Protection Agency, Overview of the Renewable Fuel Standard Program, already in the core (`https://www.epa.gov/renewable-fuel-standard/overview-renewable-fuel-standard-program`)
+
+- Under "RFS Program Compliance Basics": "Obligated parties under the RFS program are refiners or importers of gasoline or diesel fuel."
+- Under "RFS Program Compliance Basics": "Obligated parties calculate their annual RVOs by using the following formula"
+- Under "RFS Program Compliance Basics": "Obligated parties achieve compliance by obtaining and retiring for compliance enough RINs"
+
+### California Air Resources Board, Low Carbon Fuel Standard (`carb-lcfs-about`)
+
+- "The carbon intensity scores assessed for each fuel are compared to a declining CI benchmark for each year."
+- "Low carbon fuels below the benchmark generate credits, while fuels above the CI benchmark generate deficits."
+- "A deficit generator meets its compliance obligation by ensuring that the amount of credits it earns or otherwise acquires from another party"
+
+### Internal Revenue Service, Clean Fuel Production Credit (`irs-45z`)
+
+- "The credit is for clean transportation fuel produced domestically and sold between January 1, 2025 and December 31, 2029."
+- "The credit is equal to the product of:" ... "the applicable amount per gallon (or gallon equivalent)"
+- "the emissions factor for such fuel as determined under the Code."
+- "A taxpayer cannot claim a Clean Fuel Production Credit unless the taxpayer is registered as a producer of clean fuel at the time of production."
+- "any clean transportation fuel produced after December 31, 2025 must be exclusively derived from feedstocks" ... "either produced or grown in the United States, Mexico, or Canada"
+- Under "How to claim the credit": "Taxpayers will first need to register using Form 637"
+- Under "How to claim the credit": "Taxpayers will then need to file Form 7218, Clean Fuel Production Credit" ... "with their income tax return"
+
+### Internal Revenue Service, registration questions under Section 45Z (`irs-45z-registration`)
+
+- Under "Background": "Producers apply for registration on Form 637"
+
+### Internal Revenue Service, About Form 7218 (`irs-form-7218`)
+
+- "Use Form 7218 to claim the section 45Z credit for the production of qualified clean fuel produced and sold after 2024."

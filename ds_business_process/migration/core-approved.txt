@@ -215,6 +215,8 @@ DSBP-P-000343
 DSBP-P-000344
 DSBP-P-000345
 DSBP-P-000346
+DSBP-P-000348
+DSBP-P-000349
 DSBP-P-000350
 DSBP-P-000351
 DSBP-P-000352
@@ -615,6 +617,7 @@ https://w3id.org/mpc/ontology/source/src-snf-refps-001
 https://w3id.org/mpc/ontology/source/src-uspto-001
 https://w3id.org/mpc/ontology/source/src-w3c-skos-001
 https://w3id.org/mpc/ontology/source/step3c-definition-workbook
+https://ww2.arb.ca.gov/our-work/programs/low-carbon-fuel-standard/about
 https://www.api.org/-/media/files/publications/2025-catalog/03_measurement_2025.pdf
 https://www.api.org/products-and-services/individual-certification-programs/certifications/api653
 https://www.ascm.org/globalassets/ascm_website_assets/docs/ecm/ecm-cscp.pdf
@@ -644,12 +647,16 @@ https://www.epa.gov/emissions-trading
 https://www.epa.gov/ghgreporting/learn-about-greenhouse-gas-reporting-program-ghgrp
 https://www.epa.gov/green-power-markets/renewable-energy-certificates-recs
 https://www.epa.gov/renewable-fuel-standard/overview-renewable-fuel-standard-program
+https://www.epa.gov/renewable-fuel-standard/renewable-identification-numbers-rins-under-renewable-fuel-standard-program
 https://www.ferc.gov/power-sales-and-markets/rtos-and-isos
 https://www.fmcsa.dot.gov/regulations
 https://www.ftc.gov/advice-guidance/competition-guidance/guide-antitrust-laws/price-discrimination-robinson-patman-violations
 https://www.ftc.gov/business-guidance/advertising-marketing
 https://www.hfsinclair.com/about-us/leadership/default.aspx
 https://www.iea.org/reports/oil-market-report
+https://www.irs.gov/credits-deductions/clean-fuel-production-credit
+https://www.irs.gov/forms-pubs/about-form-7218
+https://www.irs.gov/newsroom/frequently-asked-questions-about-applying-for-registration-for-the-clean-fuel-production-credit-under-ss-45z
 https://www.irs.gov/publications/p510
 https://www.isda.org/book-taxonomy/mas-and-user-guides/
 https://www.iso.org/standard/65694.html
