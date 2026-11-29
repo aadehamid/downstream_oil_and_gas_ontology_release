@@ -1,6 +1,6 @@
 # Batch B6: 1.2's cited sources, checked at their web addresses (applied)
 
-Status: applied by script on top of batch B5 (DSBP-DEC-0054, decided, delegated under DSBP-DEC-0040). `build_candidate.py --out --map-out --approved-out` writes the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv` and `../../migration/core-approved.txt`. This batch's test took the byte comparison over from B5's (DSBP-DEC-0050).
+Status: applied by script on top of batch B5 (DSBP-DEC-0054, decided, delegated under DSBP-DEC-0040). `build_candidate.py --out --map-out --approved-out` writes the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv` and `../../migration/core-approved.txt`. This batch's test took the byte comparison over from B5's (DSBP-DEC-0050). Note of 2026-11-29: batch B7 builds on this result and its script now writes those files; B7's test makes the comparison, and this batch's was retired (DSBP-DEC-0062).
 
 ## What changes
 
