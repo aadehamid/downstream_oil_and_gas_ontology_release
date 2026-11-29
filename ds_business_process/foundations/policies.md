@@ -6,7 +6,7 @@ Rows 5, 6, 8 and 10 carry 1.2's policy over unchanged, as the owner confirmed (D
 
 | # | Policy | Choice | Reason | Decided by |
 |---|---|---|---|---|
-| 1 | Competency questions | Locked list in `competency-questions.md`, drafted from 1.2's 55 locked questions with company names taken out and industry questions added. 65 of the 70 are locked; 5 are held until their evidence is cited | The acceptance test (Step 11) | DSBP-DEC-0044, 0056 to 0059 |
+| 1 | Competency questions | Locked list in `competency-questions.md`, drafted from 1.2's 55 locked questions with company names taken out and industry questions added. 66 of the 70 are locked; 4 are held until their evidence is cited | The acceptance test (Step 11) | DSBP-DEC-0044, 0056 to 0060 |
 | 2 | Data scope | Concepts, definitions, relationships, typical measures and typical RACI by role. No event records, observed values, company instances or company extensions | Records belong in consumers' systems; the reference must stay company-agnostic | DSBP-DEC-0033; the project's safeguards (company extensions and instances out of scope) |
 | 3 | Evidence order | 1. standards and sector bodies, which drive the design; 2. public disclosures of 3 or more independent companies, which validate it; 3. sector-specific sources such as government agencies and price-reporting agencies; 4. generic frameworks, such as APQC, as a crosswalk only. Private company material may show what exists and is never cited | The reference must hold for the industry, not for one company | DSBP-DEC-0002, 0005, 0032 |
 | 4 | URI policy | Base `https://w3id.org/ds-bp/`, a placeholder that is not registered until hosting is approved. Processes are `…/ontology/process/DSBP-P-000123`, an ID that says nothing about place. Old IRIs and codes live only in the migration map | A rename or a move changes no IRI | DSBP-DEC-0003, 0031 |
@@ -21,4 +21,4 @@ Rows 5, 6, 8 and 10 carry 1.2's policy over unchanged, as the owner confirmed (D
 
 - **Q-P1.** Answered: carry them over (DSBP-DEC-0036).
 - **Q-P2.** Answered: no active consumer yet, so the first release is 1.0.0 with no migration duty to consumers (DSBP-DEC-0047).
-- **Q-CQ.** Answered by DSBP-DEC-0044, which locked 61 questions and held the rest until their evidence is cited, and by DSBP-DEC-0056 to 0059, which locked 59, 67, 70 and 20 on 2026-11-29: 65 are locked and 5 held. Each held question is locked by a later decision once its evidence is in, delegated under DSBP-DEC-0040 and 0041.
+- **Q-CQ.** Answered by DSBP-DEC-0044, which locked 61 questions and held the rest until their evidence is cited, and by DSBP-DEC-0056 to 0060, which locked 59, 67, 70, 20 and 22 on 2026-11-29: 66 are locked and 4 held. Each held question is locked by a later decision once its evidence is in, delegated under DSBP-DEC-0040 and 0041.

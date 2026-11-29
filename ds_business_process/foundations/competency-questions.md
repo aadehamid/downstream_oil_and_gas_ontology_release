@@ -1,12 +1,12 @@
 # Competency questions
 
-Status: 61 questions locked on 2026-11-27 by the owner (DSBP-DEC-0044, Step 1, policy 1), and 59, 67, 70 and 20 locked on 2026-11-29 once their evidence was cited (DSBP-DEC-0056 to 0059), so 65 of the 70 questions are locked. 5 are held until their evidence is cited: 22, 41, 42, 43 and 50, which carry 1.2 assumptions. Each held question is marked *(Held)*. A held question is locked by a later decision once its evidence is in.
+Status: 61 questions locked on 2026-11-27 by the owner (DSBP-DEC-0044, Step 1, policy 1), and 59, 67, 70, 20 and 22 locked on 2026-11-29 once their evidence was cited (DSBP-DEC-0056 to 0060), so 66 of the 70 questions are locked. 4 are held until their evidence is cited: 41, 42, 43 and 50, which carry 1.2 assumptions. Each held question is marked *(Held)*. A held question is locked by a later decision once its evidence is in.
 
 The locked questions are the acceptance test for DS_Business_Process: if the ontology cannot answer one, the ontology is incomplete, not the question. The Step 11 regression will run each locked question as SPARQL. A held question joins the test, and may support a design choice, only once it is locked.
 
 Questions 1 to 55 carry over 1.2's 55 locked questions (`business_architecture/ontology/competency-questions.md` on `kpi-store/1.2`), with the same numbers. Where 1.2's wording named one company's systems, tools or data, the change is noted. Questions 56 to 70 are new, for an industry reference.
 
-Before a question is locked, every list of values a question names (fields, categories, roles) needs a standard or 3 or more independent companies behind it, as any reference term does (DSBP-DEC-0002). Where a question names values without that evidence yet, it is marked *(Evidence needed)*. Questions 22, 41 to 43 and 50 carry 1.2 assumptions (loading authorization, rules for agents), which need the same evidence before they are locked. Question 20 carried one too (party-role functions) and was locked once its evidence was cited (DSBP-DEC-0059).
+Before a question is locked, every list of values a question names (fields, categories, roles) needs a standard or 3 or more independent companies behind it, as any reference term does (DSBP-DEC-0002). Where a question names values without that evidence yet, it is marked *(Evidence needed)*. Questions 41 to 43 and 50 carry 1.2 assumptions (rules for agents), which need the same evidence before they are locked. Questions 20 and 22 carried one too (party-role functions, loading authorization) and were locked once their evidence was cited (DSBP-DEC-0059 and 0060).
 
 ## I. Process structure
 1. What are the child processes of process P, and what is its full path from the top?
@@ -43,7 +43,7 @@ Before a question is locked, every list of values a question names (fields, cate
 19. What is a party, and how is it different from a customer account?
 20. Which roles can the same party hold at the same time in one transaction (such as buyer, delivery party, invoicee, accounting customer, payer and payee)? *(Changed: the roles carry UBL 2.4's and the UN/EDIFACT party function codes' names; 1.2's sold-to is the buyer and its bill-to the invoicee. Locked 2026-11-29, DSBP-DEC-0059.)*
 21. Are those roles permanent types or dated holds? Is ship-to a role or a location?
-22. What is a loading-authorized party, and how is that different from an authorization object? *(Held: 1.2 assumption, DSBP-DEC-0044.)*
+22. What is a loading-authorized party (a party allowed to load product at a terminal), and how is that different from the authorization that lets it load? *(Changed: 1.2's "authorization object" is named for what it is, the authorization. Locked 2026-11-29, DSBP-DEC-0060.)*
 23. Where does credit sit: on the party, the account or the payer?
 24. Can the same organization be a customer in one deal and a supplier or exchange counterparty in another, without a second "Customer" class?
 25. Which concept should a customer-grained measure bind to (party, account, sold-to, payer or site), and why not the bare word "customer"?
