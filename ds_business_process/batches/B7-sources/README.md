@@ -1,10 +1,10 @@
-# Batch B7: public sources for processes that cite none (applied, part 1)
+# Batch B7: public sources for processes that cite none (part 1 applied, part 2 proposed)
 
-Status: applied by script on top of batch B6 (DSBP-DEC-0062, decided, delegated under DSBP-DEC-0040). `build_candidate.py --out --map-out --approved-out` writes the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv` and `../../migration/core-approved.txt`. This batch's test took the byte comparison over from B6's (DSBP-DEC-0050).
+Status: applied by script on top of batch B6. Part 1 is DSBP-DEC-0062 (decided, delegated under DSBP-DEC-0040); part 2 is DSBP-DEC-0063 (proposed). `build_candidate.py --out --map-out --approved-out` writes the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv` and `../../migration/core-approved.txt`. This batch's test took the byte comparison over from B6's (DSBP-DEC-0050).
 
 ## Why
 
-After batch B6, 206 of the 709 processes cite no source: they cited only the private workbook, or nothing even in 1.2. A reference term needs a standard, or 3 or more independent companies, behind it (DSBP-DEC-0002). This batch gives such processes their public sources, a few areas at a time. Part 1 covers 11 of the 13 Midstream & Logistics processes that cited none. Schedule and Operate Pipeline Movements and Manage Marine Fleet Availability wait for a later part, with the turnaround processes: the sources read so far back some of their claims with fewer than three companies (the independent review's first round).
+After batch B6, 206 of the 709 processes cite no source: they cited only the private workbook, or nothing even in 1.2. A reference term needs a standard, or 3 or more independent companies, behind it (DSBP-DEC-0002). This batch gives such processes their public sources, a few areas at a time. Part 1 covers 11 of the 13 Midstream & Logistics processes that cited none. Part 2 adds Schedule and Operate Pipeline Movements, from three carriers' FERC tariffs (the published rules under which a pipeline takes and schedules shipments), and three of the six refinery turnaround processes, from refiners' annual reports. A turnaround is a planned shutdown of refinery units for inspection and repair. Manage Marine Fleet Availability and the other three turnaround processes wait: the sources read so far name their work at fewer than three companies (planning turnaround supplies, following a turnaround against its plan, and restarting the units).
 
 ## What a row does
 
@@ -13,19 +13,19 @@ After batch B6, 206 of the 709 processes cite no source: they cited only the pri
 | Change | Count | What the batch does |
 |---|---|---|
 | sources | 0 | Cites the sources and keeps the definition, since the sources say what it says. No row of part 1 is of this kind. |
-| rewrite | 11 | Also sets a new definition. The sources support a narrower or plainer wording, and a term that fewer than three companies name becomes an example or leaves (other hydrocarbons, shippers and affiliated shippers on pipelines; customers at terminals and storage; blending at terminals; towboats and barges as the only kind of vessel, and refiners as the customers; billing marine fees; allocating and tracking storage capacity; excess storage charges). |
+| rewrite | 14 | Also sets a new definition. The sources support a narrower or plainer wording, and a term that fewer than three companies name becomes an example or leaves (other hydrocarbons, shippers and affiliated shippers on pipelines; customers at terminals and storage; blending at terminals; towboats and barges as the only kind of vessel, and refiners as the customers; billing marine fees; allocating and tracking storage capacity; excess storage charges; running pipeline movements beyond the schedule; a turnaround's effect on yields, supply and margin, and the review of its performance). |
 
-A row's sources are keys of this batch's `sources.csv` (3 annual reports new to the core: Delek Logistics, Kirby and Martin Midstream), keys of B5's `sources.csv` (annual reports already in the core), or the web address of a source already in the core whose work was read. A source already in the core is cited as it is and never changed. A key may be in one of the two lists only.
+A row's sources are keys of this batch's `sources.csv` (new to the core: the annual reports of Delek Logistics, Kirby, Martin Midstream, CVR Energy and Delek US, and the tariffs of Colonial, Sunoco and Valero Partners Lucas), keys of B5's `sources.csv` (annual reports already in the core), or the web address of a source already in the core whose work was read. A source already in the core is cited as it is and never changed. A key may be in one of the two lists only.
 
-The word-for-word passages behind each row's evidence are in `evidence.md`, quoted from each report; the words find each passage with a text search. `definition-review.md` tests each changed definition against the ontology skill's quality bar.
+The word-for-word passages behind each row's evidence are in `evidence.md`, quoted from each report or tariff; the words find each passage with a text search. `definition-review.md` tests each changed definition against the ontology skill's quality bar.
 
 ## What this does not do
 
-It leaves 195 processes without a source. About 160 of them are planning-cycle steps named after one company's own tools and meetings; what happens to those waits for the owner's choice. The other 35 are in parts to come: the top-level areas, Marketing, Supply & Trading, two Midstream & Logistics processes, five turnaround processes, refinery planning and scheduling, and demand forecasting. Three labels no longer match their definitions: Measure Pipeline Throughput and Bill Transportation (no source names measuring), Account for Terminal Throughput and Bill Services (no source names the accounting) and Manage Marine Service Agreements and Billing (fewer than three name the billing); they wait for the batch that reviews labels.
+It leaves 192 processes without a source. About 160 of them are planning-cycle steps named after one company's own tools and meetings; what happens to those waits for the owner's choice. The other 32 are in parts to come: the top-level areas, Marketing, Supply & Trading, Manage Marine Fleet Availability, three turnaround processes, refinery planning and scheduling, and demand forecasting. Five labels no longer match their definitions: Measure Pipeline Throughput and Bill Transportation (no source names measuring), Account for Terminal Throughput and Bill Services (no source names the accounting), Manage Marine Service Agreements and Billing (fewer than three name the billing), Schedule and Operate Pipeline Movements (none names operating beyond the schedule) and Reconcile Turnaround Costs and Review Performance (none names the review); they wait for the batch that reviews labels.
 
 ## Result
 
-- 241 of the 709 processes now cite at least one source that meets every point of check V6. 273 still cite only APQC, a hub, an unverified source or a not-found source. 195 cite nothing.
+- 244 of the 709 processes now cite at least one source that meets every point of check V6. 273 still cite only APQC, a hub, an unverified source or a not-found source. 192 cite nothing.
 - Checks V2 to V4 and V6 to V8 pass, and V5 does not rise.
 - `check_taxonomy.py` fails only where `taxonomy-known.csv` says, the same list as B6's.
 
