@@ -2273,7 +2273,7 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
         <https://www.energy.ca.gov/sites/default/files/2024-05/SBX1-2_Refinery_Maintenance_Guidelines_ada.pdf> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000688> ;
     skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065 and DSBP-DEC-0067."@en ;
-    skos:definition "Track the turnaround against its planned dates, and update the supply and inventory estimates when the work starts, slips or is rescheduled."@en ;
+    skos:definition "Track the turnaround against its planned dates, and revise what is reported on it when a change affects it, such as commencing the work, delays in the receipt of repair components, rescheduling the event, or securing contracts that affect the inventory and supply estimates."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000705" ;
     skos:prefLabel "Monitor Execution and Manage Commercial Impacts"@en ;
