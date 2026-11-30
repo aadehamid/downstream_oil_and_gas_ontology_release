@@ -1,4 +1,6 @@
-# Runs on every pull request, and every job must pass.
+# Runs on every pull request, and every job that runs must pass. The stores job is left out of a pull request that
+# changes only files under ds_business_process/ (DSBP-DEC-0066, at the sign-in job); a run started by hand always
+# runs it.
 # check: the release's check script, scripts/check.sh, on Linux and on Windows under Git Bash. The job sets no
 #   encoding variable, so on Windows Python reads text as cp1252 unless the code names UTF-8, as on most machines.
 # check-plain-account: the same check script on Windows as an account without administrator rights meets it: no
@@ -166,13 +168,48 @@ jobs:
   # settings: KPI_CI_DATABRICKS_TOKEN, KPI_CI_DATABRICKS_HOST and KPI_CI_DATABRICKS_WAREHOUSE. The release itself holds
   # no token, no workspace address and no warehouse id, and no step prints one. GitHub gives no secret to a pull
   # request from a fork: such a run skips the stores job and says so. On a branch of this repository the secrets
-  # must be there, and a run without them fails here.
+  # must be there, and a run without them fails here. A pull request that changes only files under
+  # ds_business_process/ also skips the stores job, and says so (the next comment).
   sign-in:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
       databricks: ${{ steps.secrets.outputs.databricks }}
+      stores: ${{ steps.scope.outputs.stores }}
     steps:
+      # The rehearsal workspace is on a plan that caps how many runs it accepts in a period, and every part of the
+      # stores job submits runs to it. So the stores job runs on a pull request only when the change touches a file
+      # outside ds_business_process/, and always on a run started by hand, as before a release (DSBP-DEC-0066). No
+      # store loader reads a file under ds_business_process/: the stores are built from business_architecture/. The
+      # stores job does still zip every tracked file, those included, and its part run runs scripts/check.sh, which
+      # runs the DS_Business_Process tests; the job check runs both on every pull request, on Linux and on Windows.
+      # A renamed file counts at its old path and its new one. If the diff fails, or lists no file, this step fails,
+      # so the stores job is never skipped on a wrong answer.
+      - uses: actions/checkout@v5
+        if: github.event_name == 'pull_request'
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: does this change reach the store loads
+        id: scope
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [ "$EVENT" != "pull_request" ]; then
+            echo "stores=on" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          changed="$RUNNER_TEMP/changed.txt"
+          git diff --no-renames --name-only "$BASE...$HEAD" > "$changed"
+          [ -s "$changed" ] || { echo "::error::the diff of this pull request lists no file"; exit 1; }
+          if grep -qv '^ds_business_process/' "$changed"; then
+            echo "stores=on" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Every changed file is under ds_business_process/, which no store loader reads, so the stores job is skipped (DSBP-DEC-0066). Start the workflow by hand to run it."
+            echo "stores=off" >> "$GITHUB_OUTPUT"
+          fi
       - name: are the three Databricks secrets there
         id: secrets
         env:
@@ -229,7 +266,7 @@ jobs:
   # What this job does not run is in scripts/DOC-SNIPPETS.md, "Blocks the test does not run".
   stores:
     needs: sign-in
-    if: needs.sign-in.outputs.databricks == 'on'
+    if: needs.sign-in.outputs.databricks == 'on' && needs.sign-in.outputs.stores == 'on'
     strategy:
       fail-fast: false
       matrix:
