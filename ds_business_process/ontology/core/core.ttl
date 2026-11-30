@@ -7506,43 +7506,43 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     ns2:accessDate "2026-11-29"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-I/section-23.500> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "up to date as of 2026-09-15; latest citation in its source note 86 FR 225, 2021-01-05"@en ;
+    dcterms:hasVersion "section 23.500 as last amended 2021-02-04, per eCFR's versions of title 17; latest citation in its source note 86 FR 225, 2021-01-05"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
     dcterms:title "17 CFR 23.500, Definitions (swap confirmation, portfolio reconciliation and portfolio compression)"@en ;
     ns2:accessDate "2026-11-30"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-I/section-23.501> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "up to date as of 2026-10-23; latest citation in its source note 89 FR 35001, 2024-05-01"@en ;
+    dcterms:hasVersion "section 23.501 as last amended 2024-05-31, per eCFR's versions of title 17; latest citation in its source note 89 FR 35001, 2024-05-01"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
     dcterms:title "17 CFR 23.501, Swap confirmation"@en ;
     ns2:accessDate "2026-11-30"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-J/section-23.600> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "up to date as of 2026-10-22; latest citation in its source note 79 FR 41126, 2014-07-15"@en ;
+    dcterms:hasVersion "section 23.600 as last amended 2016-12-27, per eCFR's versions of title 17; latest citation in its source note 79 FR 41126, 2014-07-15"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
     dcterms:title "17 CFR 23.600, Risk Management Program for swap dealers and major swap participants"@en ;
     ns2:accessDate "2026-11-30"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFR03b318d46549873/section-240.13a-13> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "up to date as of 2026-11-25"@en ;
+    dcterms:hasVersion "section 240.13a-13 as last amended 2018-06-01, per eCFR's versions of title 17"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
     dcterms:title "17 CFR 240.13a-13, Quarterly reports on Form 10-Q"@en ;
     ns2:accessDate "2026-11-30"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFR03b318d46549873/section-240.13a-15> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "up to date as of 2026-11-25; latest citation in its source note 72 FR 35321, 2007-06-27"@en ;
+    dcterms:hasVersion "section 240.13a-15 as last amended 2016-12-31, per eCFR's versions of title 17; latest citation in its source note 72 FR 35321, 2007-06-27"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
     dcterms:title "17 CFR 240.13a-15, Controls and procedures"@en ;
     ns2:accessDate "2026-11-30"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFRdddb497e986c071/section-240.13a-1> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "up to date as of 2026-11-25"@en ;
+    dcterms:hasVersion "section 240.13a-1 as last amended 2016-12-31, per eCFR's versions of title 17"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
     dcterms:title "17 CFR 240.13a-1, Requirements of annual reports"@en ;
     ns2:accessDate "2026-11-30"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1464> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "up to date as of 2026-10-20; its source note cites only 75 FR 14863, 2010-03-26, the original rule, and sends the reader to the List of CFR Sections Affected for later amendments"@en ;
+    dcterms:hasVersion "section 80.1464 as last amended 2025-03-14, per eCFR's versions of title 40; its source note cites only 75 FR 14863, 2010-03-26, the original rule, and sends the reader to the List of CFR Sections Affected for later amendments"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
     dcterms:title "40 CFR 80.1464, What are the attest engagement requirements under the RFS program?"@en ;
     ns2:accessDate "2026-11-30"^^xsd:date .
@@ -9971,14 +9971,14 @@ Out of scope: Employment status, classification, compensation, ratings, promotio
     ns2:accessDate "2026-11-28"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1452> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "up to date as of 2026-10-20"@en ;
+    dcterms:hasVersion "section 80.1452 as last amended 2026-06-15, per eCFR's versions of title 40"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
     dcterms:rights "US RFS/EMTS transaction reporting and recordkeeping mechanics, including applicable party and account-holder obligations. Does not establish internal organizational ownership and does not apply to non-US programs, REC tracking systems, or all environmental instruments. Evidence only, not text to copy."@en ;
     dcterms:title "40 CFR 80.1452, Requirements related to the EPA Moderated Transaction System (EMTS)"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1454> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "up to date as of 2026-10-20; latest citation in its source note 91 FR 16495, 2026-04-01; its timeline also lists a change dated 2026-06-15"@en ;
+    dcterms:hasVersion "section 80.1454 as last amended 2026-06-15, per eCFR's versions of title 40; latest citation in its source note 91 FR 16495, 2026-04-01"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
     dcterms:title "40 CFR 80.1454, What are the recordkeeping requirements under the RFS program?"@en ;
     ns2:accessDate "2026-11-30"^^xsd:date .
@@ -12642,7 +12642,7 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     dcterms:title "APQC Downstream Petroleum PCF v7.2.2, element 19569"@en .
 
 <https://www.ecfr.gov/current/title-17/chapter-I/part-180> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "up to date as of 2026-10-08"@en ;
+    dcterms:hasVersion "part 180 as last amended 2016-12-16, per eCFR's versions of title 17, part 180"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
     dcterms:rights "US market-conduct and anti-manipulation surveillance context for CFTC-jurisdictional markets. Does not cover FERC-jurisdictional conduct (18 CFR 1c), exchange-specific rules, or non-US regimes; does not prescribe internal surveillance design or organizational ownership; not a substitute for legal advice or interpretation. Evidence only, not text to copy."@en ;
     dcterms:title "17 CFR Part 180, Prohibition Against Manipulation"@en ;
@@ -16458,7 +16458,7 @@ ns1:requires a owl:ObjectProperty ;
     dcterms:title "APQC Downstream Petroleum PCF v7.2.2, element 20962"@en .
 
 <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "up to date as of 2026-08-13"@en ;
+    dcterms:hasVersion "section 1910.119 as last amended 2023-01-13, per eCFR's versions of title 29"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
     dcterms:rights "EHS/process-safety scope and boundary evidence"@en ;
     dcterms:title "29 CFR 1910.119, Process safety management of highly hazardous chemicals"@en ;
@@ -16466,7 +16466,7 @@ ns1:requires a owl:ObjectProperty ;
     ns2:accessDate "2026-11-28"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-79> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "up to date as of 2026-10-22"@en ;
+    dcterms:hasVersion "part 79 as last amended 2024-11-08, per eCFR's versions of title 40, part 79"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
     dcterms:rights "US federal regulatory-gate context for determining whether a motor-vehicle fuel or fuel additive may require EPA registration/testing under 40 CFR Part 79 before introduction into US commerce. Applicability depends on product classification, intended use, regulated-party role, composition, market, and other facts. Other EPA, state, federal, non-US, product-stewardship, tax, quality, labeling, and environmental requirements may apply. Regulatory classification, submission, testing obligations, and legal sufficiency are determined by accountable Regulatory, Legal, Quality, and Product Stewardship functions. RFS-related registration (§80.1450) is a separate regime. Does not determine internal process design. Evidence only, not text to copy."@en ;
     dcterms:title "40 CFR Part 79, Registration of Fuels and Fuel Additives"@en ;
