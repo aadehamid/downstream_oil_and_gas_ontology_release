@@ -18,6 +18,11 @@ name: check
 on:
   pull_request:
   workflow_dispatch:
+    inputs:
+      stores:
+        description: Run the stores job (the store loads in the rehearsal Databricks workspace)
+        type: boolean
+        default: true
 concurrency:
   group: check-${{ github.ref }}
   cancel-in-progress: true
@@ -172,7 +177,38 @@ jobs:
     timeout-minutes: 5
     outputs:
       databricks: ${{ steps.secrets.outputs.databricks }}
+      stores: ${{ steps.scope.outputs.stores }}
     steps:
+      # The rehearsal workspace is on a plan that caps how many runs it accepts in a period, and each stores run submits
+      # about four. So the stores job runs only where a change can reach the store loads: on a pull request that
+      # changes any file outside ds_business_process/, whose working files no store load reads, and on a run started
+      # by hand with the box stores ticked, as before a release (DSBP-DEC-0066).
+      - uses: actions/checkout@v5
+        if: github.event_name == 'pull_request'
+        with:
+          fetch-depth: 0
+      - name: does this change reach the store loads
+        id: scope
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          WANT: ${{ inputs.stores }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then
+            outside="$(git diff --name-only "$BASE...$HEAD" | grep -v '^ds_business_process/' || true)"
+            if [ -n "$outside" ]; then
+              echo "stores=on" >> "$GITHUB_OUTPUT"
+            else
+              echo "::notice::Every changed file is under ds_business_process/, which no store load reads, so the stores job is skipped. Start the workflow by hand to run it."
+              echo "stores=off" >> "$GITHUB_OUTPUT"
+            fi
+          elif [ "$WANT" = "false" ]; then
+            echo "::notice::Started by hand with the box stores cleared, so the stores job is skipped."
+            echo "stores=off" >> "$GITHUB_OUTPUT"
+          else
+            echo "stores=on" >> "$GITHUB_OUTPUT"
+          fi
       - name: are the three Databricks secrets there
         id: secrets
         env:
@@ -229,7 +265,7 @@ jobs:
   # What this job does not run is in scripts/DOC-SNIPPETS.md, "Blocks the test does not run".
   stores:
     needs: sign-in
-    if: needs.sign-in.outputs.databricks == 'on'
+    if: needs.sign-in.outputs.databricks == 'on' && needs.sign-in.outputs.stores == 'on'
     strategy:
       fail-fast: false
       matrix:
