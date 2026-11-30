@@ -7518,7 +7518,7 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     ns2:accessDate "2026-11-30"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-J/section-23.600> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "section 23.600 as last amended 2016-12-27, per eCFR's versions of title 17; latest citation in its source note 79 FR 41126, 2014-07-15"@en ;
+    dcterms:hasVersion "section 23.600: no amendment in eCFR's versions of title 17, whose earliest version of it is dated 2016-12-27; latest citation in its source note 79 FR 41126, 2014-07-15"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
     dcterms:title "17 CFR 23.600, Risk Management Program for swap dealers and major swap participants"@en ;
     ns2:accessDate "2026-11-30"^^xsd:date .
@@ -7530,13 +7530,13 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     ns2:accessDate "2026-11-30"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFR03b318d46549873/section-240.13a-15> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "section 240.13a-15 as last amended 2016-12-31, per eCFR's versions of title 17; latest citation in its source note 72 FR 35321, 2007-06-27"@en ;
+    dcterms:hasVersion "section 240.13a-15: no amendment in eCFR's versions of title 17, whose earliest version of it is dated 2016-12-31; latest citation in its source note 72 FR 35321, 2007-06-27"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
     dcterms:title "17 CFR 240.13a-15, Controls and procedures"@en ;
     ns2:accessDate "2026-11-30"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFRdddb497e986c071/section-240.13a-1> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "section 240.13a-1 as last amended 2016-12-31, per eCFR's versions of title 17"@en ;
+    dcterms:hasVersion "section 240.13a-1: no amendment in eCFR's versions of title 17, whose earliest version of it is dated 2016-12-31"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
     dcterms:title "17 CFR 240.13a-1, Requirements of annual reports"@en ;
     ns2:accessDate "2026-11-30"^^xsd:date .
@@ -7548,13 +7548,13 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     ns2:accessDate "2026-11-30"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-46/chapter-I/subchapter-D/part-31/subpart-31.10/section-31.10-21> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "section 31.10-21 as last amended 2016-10-31, per eCFR's versions of title 46, part 31"@en ;
+    dcterms:hasVersion "section 31.10-21: no amendment in eCFR's versions of title 46, part 31, whose earliest version of it is dated 2016-10-31"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
     dcterms:title "46 CFR 31.10-21, Drydock examination, internal structural examination, cargo tank internal examination, and underwater survey intervals"@en ;
     ns2:accessDate "2026-11-30"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-46/chapter-I/subchapter-M/part-137/subpart-C> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "sections 137.300 and 137.330 as last amended 2016-10-25, per eCFR's versions of title 46, part 137"@en ;
+    dcterms:hasVersion "sections 137.300 and 137.330: no amendment in eCFR's versions of title 46, part 137, whose earliest version of them is dated 2016-10-25"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
     dcterms:title "46 CFR Part 137, Subpart C: sections 137.300, Intervals for drydock and internal structural examinations, and 137.330, Scope of the drydock examination (towing vessels)"@en ;
     ns2:accessDate "2026-11-30"^^xsd:date .
@@ -12642,7 +12642,7 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     dcterms:title "APQC Downstream Petroleum PCF v7.2.2, element 19569"@en .
 
 <https://www.ecfr.gov/current/title-17/chapter-I/part-180> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "part 180 as last amended 2016-12-16, per eCFR's versions of title 17, part 180"@en ;
+    dcterms:hasVersion "part 180: no amendment in eCFR's versions of title 17, part 180, whose earliest version is dated 2016-12-16"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
     dcterms:rights "US market-conduct and anti-manipulation surveillance context for CFTC-jurisdictional markets. Does not cover FERC-jurisdictional conduct (18 CFR 1c), exchange-specific rules, or non-US regimes; does not prescribe internal surveillance design or organizational ownership; not a substitute for legal advice or interpretation. Evidence only, not text to copy."@en ;
     dcterms:title "17 CFR Part 180, Prohibition Against Manipulation"@en ;
