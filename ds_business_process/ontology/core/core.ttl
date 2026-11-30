@@ -7548,13 +7548,13 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     ns2:accessDate "2026-11-30"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-46/chapter-I/subchapter-D/part-31/subpart-31.10/section-31.10-21> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "up to date as of 2026-10-19"@en ;
+    dcterms:hasVersion "section 31.10-21 as last amended 2016-10-31, per eCFR's versions of title 46, part 31"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
     dcterms:title "46 CFR 31.10-21, Drydock examination, internal structural examination, cargo tank internal examination, and underwater survey intervals"@en ;
     ns2:accessDate "2026-11-30"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-46/chapter-I/subchapter-M/part-137/subpart-C> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "up to date as of 2026-10-19"@en ;
+    dcterms:hasVersion "sections 137.300 and 137.330 as last amended 2016-10-25, per eCFR's versions of title 46, part 137"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
     dcterms:title "46 CFR Part 137, Subpart C: sections 137.300, Intervals for drydock and internal structural examinations, and 137.330, Scope of the drydock examination (towing vessels)"@en ;
     ns2:accessDate "2026-11-30"^^xsd:date .
