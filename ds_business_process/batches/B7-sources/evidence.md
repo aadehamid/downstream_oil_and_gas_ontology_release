@@ -1,6 +1,6 @@
 # Batch B7 evidence: the passages behind `changes.csv`
 
-Each row's `evidence` in `changes.csv` paraphrases the passages below. They are quoted word for word from each company's annual report on Form 10-K for the fiscal year ended December 31, 2025, or, for part 2's pipeline scheduling, from three carriers' tariffs on file with FERC (the Federal Energy Regulatory Commission, which regulates interstate oil pipeline rates and rules), or, for part 3, from regulators' pages, or, for part 5, from the pages and a report of the U.S. Energy Information Administration, a state energy agency's guidelines, federal rules and the pages of two ISO standards, or, for part 6, from federal and state rules, a regulator's FAQ, a standard contract form and three companies' published trading terms, each read on 2026-11-29 at the web address in `sources.csv` (new to the core) or in B5's `sources.csv` (already in the core), or, for part 7, from the SEC's rules, the IRS's pages and six refiners' annual reports, read on 2026-11-30 as that part says; a source already in the core by web address only is headed by that address. A tariff passage names its item number. The section of a 10-K passage is not recorded; the quoted words find it with a text search of the filing. Most are in Item 1 (Business) or Item 7 (Management's Discussion and Analysis), and a few in the notes to the financial statements. Part 5's passages give their place, since they were read through a tool that saw only the start of each filing (Item 1 and the start of Item 1A); they were checked word for word against the pages on 2026-11-30, and curly apostrophes and quotation marks are copied as the pages have them. A source already in the core keeps the access date its first batch gave it.
+Each row's `evidence` in `changes.csv` paraphrases the passages below. They are quoted word for word from each company's annual report on Form 10-K for the fiscal year ended December 31, 2025, or, for part 2's pipeline scheduling, from three carriers' tariffs on file with FERC (the Federal Energy Regulatory Commission, which regulates interstate oil pipeline rates and rules), or, for part 3, from regulators' pages, or, for part 5, from the pages and a report of the U.S. Energy Information Administration, a state energy agency's guidelines, federal rules and the pages of two ISO standards, or, for part 6, from federal and state rules, a regulator's FAQ, a standard contract form and three companies' published trading terms, each read on 2026-11-29 at the web address in `sources.csv` (new to the core) or in B5's `sources.csv` (already in the core), or, for part 7, from the SEC's rules, the IRS's pages and six refiners' annual reports, read on 2026-11-30 as that part says, or, for part 8, from the EIA's page and five refiners' annual reports, read on 2026-11-30 as that part says; a source already in the core by web address only is headed by that address. A tariff passage names its item number. The section of a 10-K passage is not recorded; the quoted words find it with a text search of the filing. Most are in Item 1 (Business) or Item 7 (Management's Discussion and Analysis), and a few in the notes to the financial statements. Part 5's passages give their place, since they were read through a tool that saw only the start of each filing (Item 1 and the start of Item 1A); they were checked word for word against the pages on 2026-11-30, and curly apostrophes and quotation marks are copied as the pages have them. A source already in the core keeps the access date its first batch gave it.
 
 ## MPLX LP (`mplx-10k`)
 
@@ -568,3 +568,42 @@ The six refiners' passages are those batch B8's part 2 read on 2026-11-30 from t
 ### Internal Revenue Service, About Form 1120, U.S. Corporation Income Tax Return (`irs-form-1120`)
 
 - "Domestic corporations use this form to:" ... "Report their income, gains, losses, deductions, credits." ... "Figure their income tax liability." (a lead-in and two list items)
+
+## Part 8: Commercial & Marketing
+
+The five refiners' annual reports are already in the core, and the EIA's page is new to it. Each was opened on 2026-11-30 with the web-fetch tool, which reads about the first 100,000 characters of a filing (Item 1, Item 1A and the start of Item 2) and quotes at most about 120 characters at a time; a longer sentence is given in the pieces the tool returned, joined without a gap. sec.gov could not be reached from this network directly. MPC's sentence on intermediates is also the one batch B8 read in the saved filing (`../B8-planning-cycle/evidence.md`), and the EIA's sentence is the one B8's part 2 read in full there; this part read the EIA's in part only.
+
+### U.S. Energy Information Administration, Oil and petroleum products explained (`eia-oil-products-explained`)
+
+- "refineries adjust production to meet market demand and to maximize profitability" (part of a sentence; the page shows no date)
+
+### Marathon Petroleum Corporation (`mpc-10k`)
+
+- Item 1, crude oil supply: "We obtain the crude oil we refine through negotiated term contracts and purchases or exchanges on the spot market."
+- Item 1, Refineries: "The transportation links that connect our refineries allow the movement of intermediate products between refineries to optimize operations, produce higher margin products and efficiently utilize our processing capacity."
+- Item 1, refined product sales: "Our refined products are sold to independent retailers, wholesale customers, our brand jobbers and direct dealers."
+- Item 1A: "Lower refined product margins, including renewable diesel margins have in the past, and may in the future, lead us to reduce the amount of refined products we produce, which may reduce our revenues, income from operations and cash flows."
+
+### Valero Energy Corporation (`vlo-10k`)
+
+- Items 1 and 2, feedstock supply: "Crude oil and other feedstocks are purchased through a combination of term and spot contracts."
+- Items 1 and 2, marketing: "We sell refined petroleum products in both the wholesale rack and bulk markets."
+- Same: "Approximately 7,000 outlets carry our brand names."
+
+### HF Sinclair Corporation (`dino-10k`)
+
+- Company overview: "The Marketing segment includes branded fuel sales."
+- Crude oil and feedstock supplies: "We purchase crude oil from independent producers in southeastern New Mexico and west Texas" (part of a sentence)
+- Same, Mid-Continent: "We also purchase isobutane, natural gasoline, butane and other feedstocks for processing at our Mid-Continent refineries."
+- Products and customers: "Diesel fuel is sold to other refiners, branded sites, truck stop chains, wholesalers and railroads."
+
+### Phillips 66 (`psx-10k`)
+
+- Item 1A: "We do not produce crude oil and other feedstocks and must purchase all of the feedstocks we process."
+- Same: "Lower margins have in the past, and may in the future, lead us to reduce the amount of refined products we produce, which may reduce our results of operations and cash flows."
+- Items 1 and 2, Marketing, United States: "Our refined products are marketed on both a branded and unbranded basis."
+
+### PBF Energy Inc. (`pbf-10k`)
+
+- Item 1A: "Refining is primarily a margin-based business and, to increase profitability, it is important to maximize the yields of high value finished products while minimizing the costs of feedstock and operating expenses."
+- Item 1, East Coast refining system: "We market and sell all of our refined products to a variety of customers on the spot market or through term agreements."
