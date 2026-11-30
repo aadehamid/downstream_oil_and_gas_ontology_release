@@ -9929,7 +9929,7 @@ Out of scope: Bank operation and cash management (Treasury/banking) | receivable
         <https://www.irs.gov/forms-pubs/about-form-7218> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000339> ;
     skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067 and DSBP-DEC-0068."@en ;
-    skos:definition "Manage the environmental compliance credits a company generates, buys, sells and retires, and the clean-fuel production tax credits it earns and claims, and keep the records of credit transactions that each program requires, which are examined under the annual attest engagement procedures of a program such as the Renewable Fuel Standard."@en ;
+    skos:definition "Manage the environmental compliance credits a company generates, buys, sells and retires, and the clean-fuel production tax credits it earns and claims, and keep the records of credit transactions that each program requires, on which a program such as the Renewable Fuel Standard requires annual attest engagement procedures."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000347" ;
     skos:prefLabel "Manage Environmental Credits and Clean-Fuel Incentives"@en ;
