@@ -31,7 +31,7 @@ Every process that cited a moved source or the workbook goes on the approved lis
 
 ## Result
 
-- Checks V2 to V4 and V6 to V8 pass, and V1 passes on the shipped tree. Check V5 falls from 1,454 to 1,408 failures, since 46 minted source IRIs are gone.
+- Checks V2 to V4 and V6 to V8 pass, and V1 passes on the shipped tree. Check V5 falls from 1,454 to 1,408 failures, since 46 minted source IRIs are gone. (Note of 2026-11-30: the test now pins 1,464 and 1,418, because batch B8 added rows for two company system names to the terms register, the planning screen in two forms and the planning database, DSBP-DEC-0069; the fall is still 46.)
 - 230 of the 709 processes now cite at least one source that meets every point of check V6. 273 cite only APQC, a hub, an unverified source or a not-found source. 206 cite nothing: they cited only the workbook, or nothing even in 1.2.
 - `check_taxonomy.py` fails only where `taxonomy-known.csv` says, the same list as B5's.
 

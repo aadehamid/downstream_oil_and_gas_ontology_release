@@ -107,7 +107,10 @@ def test_the_built_core_passes_v8(built):
 
 
 def test_v5_falls_by_the_46_minted_sources(b5, built):
-    assert (len(d.company_neutral(b5[0])), len(d.company_neutral(built[0]))) == (1454, 1408)
+    # 1454 and 1408 under the terms register of this batch; batch B8 added rows for two planning-cycle system names
+    # to the register (DSBP-DEC-0069: the planning screen, in two forms, and the planning database), which 1.2's
+    # planning steps carry 10 times on each core.
+    assert (len(d.company_neutral(b5[0])), len(d.company_neutral(built[0]))) == (1464, 1418)
 
 
 def test_nothing_but_the_sources_changes_from_b5(b5, built, register):

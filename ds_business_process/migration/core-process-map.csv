@@ -9,95 +9,95 @@ https://w3id.org/mpc/ontology/process/CM-1-1-1-1-3,https://w3id.org/ds-bp/ontolo
 https://w3id.org/mpc/ontology/process/CM-1-1-1-1-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000008,retained,notation CM 1.1.1.1.4
 https://w3id.org/mpc/ontology/process/CM-1-1-1-1-5,https://w3id.org/ds-bp/ontology/process/DSBP-P-000009,retained,notation CM 1.1.1.1.5
 https://w3id.org/mpc/ontology/process/CM-1-1-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000010,retained,notation CM 1.1.2
-https://w3id.org/mpc/ontology/process/CM-1-1-2-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000011,retained,notation CM 1.1.2.1
-https://w3id.org/mpc/ontology/process/CM-1-1-2-1-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000012,retained,notation CM 1.1.2.1.1
-https://w3id.org/mpc/ontology/process/CM-1-1-2-1-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000013,retained,notation CM 1.1.2.1.2
-https://w3id.org/mpc/ontology/process/CM-1-1-2-1-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000014,retained,notation CM 1.1.2.1.3
-https://w3id.org/mpc/ontology/process/CM-1-1-2-1-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000015,retained,notation CM 1.1.2.1.4
-https://w3id.org/mpc/ontology/process/CM-1-1-2-1-5,https://w3id.org/ds-bp/ontology/process/DSBP-P-000016,retained,notation CM 1.1.2.1.5
-https://w3id.org/mpc/ontology/process/CM-1-1-2-1-6,https://w3id.org/ds-bp/ontology/process/DSBP-P-000017,retained,notation CM 1.1.2.1.6
-https://w3id.org/mpc/ontology/process/CM-1-1-2-1-7,https://w3id.org/ds-bp/ontology/process/DSBP-P-000018,retained,notation CM 1.1.2.1.7
-https://w3id.org/mpc/ontology/process/CM-1-1-2-1-8,https://w3id.org/ds-bp/ontology/process/DSBP-P-000019,retained,notation CM 1.1.2.1.8
+https://w3id.org/mpc/ontology/process/CM-1-1-2-1,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-1-1,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-1-2,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-1-3,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-1-4,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-1-5,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-1-6,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-1-7,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-1-8,,excluded,"company-specific step, kept in 1.2"
 https://w3id.org/mpc/ontology/process/CM-1-1-2-10,https://w3id.org/ds-bp/ontology/process/DSBP-P-000020,retained,notation CM 1.1.2.10
 https://w3id.org/mpc/ontology/process/CM-1-1-2-11,https://w3id.org/ds-bp/ontology/process/DSBP-P-000021,retained,notation CM 1.1.2.11
 https://w3id.org/mpc/ontology/process/CM-1-1-2-12,https://w3id.org/ds-bp/ontology/process/DSBP-P-000022,retained,notation CM 1.1.2.12
 https://w3id.org/mpc/ontology/process/CM-1-1-2-13,https://w3id.org/ds-bp/ontology/process/DSBP-P-000023,retained,notation CM 1.1.2.13
-https://w3id.org/mpc/ontology/process/CM-1-1-2-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000024,retained,notation CM 1.1.2.2
-https://w3id.org/mpc/ontology/process/CM-1-1-2-2-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000025,retained,notation CM 1.1.2.2.1
-https://w3id.org/mpc/ontology/process/CM-1-1-2-2-1-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000026,retained,notation CM 1.1.2.2.1.1
-https://w3id.org/mpc/ontology/process/CM-1-1-2-2-1-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000027,retained,notation CM 1.1.2.2.1.2
-https://w3id.org/mpc/ontology/process/CM-1-1-2-2-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000028,retained,notation CM 1.1.2.2.2
-https://w3id.org/mpc/ontology/process/CM-1-1-2-2-2-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000029,retained,notation CM 1.1.2.2.2.1
-https://w3id.org/mpc/ontology/process/CM-1-1-2-2-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000030,retained,notation CM 1.1.2.2.3
-https://w3id.org/mpc/ontology/process/CM-1-1-2-2-3-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000031,retained,notation CM 1.1.2.2.3.1
-https://w3id.org/mpc/ontology/process/CM-1-1-2-2-3-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000032,retained,notation CM 1.1.2.2.3.2
-https://w3id.org/mpc/ontology/process/CM-1-1-2-2-3-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000033,retained,notation CM 1.1.2.2.3.3
-https://w3id.org/mpc/ontology/process/CM-1-1-2-2-3-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000034,retained,notation CM 1.1.2.2.3.4
-https://w3id.org/mpc/ontology/process/CM-1-1-2-2-3-5,https://w3id.org/ds-bp/ontology/process/DSBP-P-000035,retained,notation CM 1.1.2.2.3.5
-https://w3id.org/mpc/ontology/process/CM-1-1-2-2-3-6,https://w3id.org/ds-bp/ontology/process/DSBP-P-000036,retained,notation CM 1.1.2.2.3.6
-https://w3id.org/mpc/ontology/process/CM-1-1-2-2-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000037,retained,notation CM 1.1.2.2.4
-https://w3id.org/mpc/ontology/process/CM-1-1-2-2-5,https://w3id.org/ds-bp/ontology/process/DSBP-P-000038,retained,notation CM 1.1.2.2.5
-https://w3id.org/mpc/ontology/process/CM-1-1-2-2-5-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000039,retained,notation CM 1.1.2.2.5.1
-https://w3id.org/mpc/ontology/process/CM-1-1-2-2-5-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000040,retained,notation CM 1.1.2.2.5.2
-https://w3id.org/mpc/ontology/process/CM-1-1-2-2-6,https://w3id.org/ds-bp/ontology/process/DSBP-P-000041,retained,notation CM 1.1.2.2.6
-https://w3id.org/mpc/ontology/process/CM-1-1-2-2-6-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000042,retained,notation CM 1.1.2.2.6.1
-https://w3id.org/mpc/ontology/process/CM-1-1-2-2-6-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000043,retained,notation CM 1.1.2.2.6.2
-https://w3id.org/mpc/ontology/process/CM-1-1-2-2-7,https://w3id.org/ds-bp/ontology/process/DSBP-P-000044,retained,notation CM 1.1.2.2.7
-https://w3id.org/mpc/ontology/process/CM-1-1-2-2-8,https://w3id.org/ds-bp/ontology/process/DSBP-P-000045,retained,notation CM 1.1.2.2.8
-https://w3id.org/mpc/ontology/process/CM-1-1-2-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000046,retained,notation CM 1.1.2.3
-https://w3id.org/mpc/ontology/process/CM-1-1-2-3-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000047,retained,notation CM 1.1.2.3.1
-https://w3id.org/mpc/ontology/process/CM-1-1-2-3-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000048,retained,notation CM 1.1.2.3.2
-https://w3id.org/mpc/ontology/process/CM-1-1-2-3-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000049,retained,notation CM 1.1.2.3.3
-https://w3id.org/mpc/ontology/process/CM-1-1-2-3-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000050,retained,notation CM 1.1.2.3.4
-https://w3id.org/mpc/ontology/process/CM-1-1-2-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000051,retained,notation CM 1.1.2.4
-https://w3id.org/mpc/ontology/process/CM-1-1-2-4-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000052,retained,notation CM 1.1.2.4.1
-https://w3id.org/mpc/ontology/process/CM-1-1-2-4-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000053,retained,notation CM 1.1.2.4.2
-https://w3id.org/mpc/ontology/process/CM-1-1-2-5,https://w3id.org/ds-bp/ontology/process/DSBP-P-000054,retained,notation CM 1.1.2.5
-https://w3id.org/mpc/ontology/process/CM-1-1-2-5-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000055,retained,notation CM 1.1.2.5.1
-https://w3id.org/mpc/ontology/process/CM-1-1-2-5-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000056,retained,notation CM 1.1.2.5.2
-https://w3id.org/mpc/ontology/process/CM-1-1-2-5-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000057,retained,notation CM 1.1.2.5.3
-https://w3id.org/mpc/ontology/process/CM-1-1-2-5-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000058,retained,notation CM 1.1.2.5.4
-https://w3id.org/mpc/ontology/process/CM-1-1-2-5-5,https://w3id.org/ds-bp/ontology/process/DSBP-P-000059,retained,notation CM 1.1.2.5.5
-https://w3id.org/mpc/ontology/process/CM-1-1-2-5-6,https://w3id.org/ds-bp/ontology/process/DSBP-P-000060,retained,notation CM 1.1.2.5.6
-https://w3id.org/mpc/ontology/process/CM-1-1-2-5-6-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000061,retained,notation CM 1.1.2.5.6.1
-https://w3id.org/mpc/ontology/process/CM-1-1-2-5-6-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000062,retained,notation CM 1.1.2.5.6.2
-https://w3id.org/mpc/ontology/process/CM-1-1-2-5-7,https://w3id.org/ds-bp/ontology/process/DSBP-P-000063,retained,notation CM 1.1.2.5.7
-https://w3id.org/mpc/ontology/process/CM-1-1-2-5-8,https://w3id.org/ds-bp/ontology/process/DSBP-P-000064,retained,notation CM 1.1.2.5.8
-https://w3id.org/mpc/ontology/process/CM-1-1-2-5-9,https://w3id.org/ds-bp/ontology/process/DSBP-P-000065,retained,notation CM 1.1.2.5.9
-https://w3id.org/mpc/ontology/process/CM-1-1-2-6,https://w3id.org/ds-bp/ontology/process/DSBP-P-000066,retained,notation CM 1.1.2.6
-https://w3id.org/mpc/ontology/process/CM-1-1-2-6-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000067,retained,notation CM 1.1.2.6.1
-https://w3id.org/mpc/ontology/process/CM-1-1-2-6-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000068,retained,notation CM 1.1.2.6.2
-https://w3id.org/mpc/ontology/process/CM-1-1-2-6-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000069,retained,notation CM 1.1.2.6.3
-https://w3id.org/mpc/ontology/process/CM-1-1-2-6-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000070,retained,notation CM 1.1.2.6.4
-https://w3id.org/mpc/ontology/process/CM-1-1-2-6-5,https://w3id.org/ds-bp/ontology/process/DSBP-P-000071,retained,notation CM 1.1.2.6.5
-https://w3id.org/mpc/ontology/process/CM-1-1-2-6-6,https://w3id.org/ds-bp/ontology/process/DSBP-P-000072,retained,notation CM 1.1.2.6.6
-https://w3id.org/mpc/ontology/process/CM-1-1-2-7,https://w3id.org/ds-bp/ontology/process/DSBP-P-000073,retained,notation CM 1.1.2.7
-https://w3id.org/mpc/ontology/process/CM-1-1-2-7-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000074,retained,notation CM 1.1.2.7.1
-https://w3id.org/mpc/ontology/process/CM-1-1-2-7-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000075,retained,notation CM 1.1.2.7.2
-https://w3id.org/mpc/ontology/process/CM-1-1-2-7-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000076,retained,notation CM 1.1.2.7.3
-https://w3id.org/mpc/ontology/process/CM-1-1-2-7-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000077,retained,notation CM 1.1.2.7.4
-https://w3id.org/mpc/ontology/process/CM-1-1-2-7-5,https://w3id.org/ds-bp/ontology/process/DSBP-P-000078,retained,notation CM 1.1.2.7.5
-https://w3id.org/mpc/ontology/process/CM-1-1-2-8,https://w3id.org/ds-bp/ontology/process/DSBP-P-000079,retained,notation CM 1.1.2.8
-https://w3id.org/mpc/ontology/process/CM-1-1-2-8-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000080,retained,notation CM 1.1.2.8.1
-https://w3id.org/mpc/ontology/process/CM-1-1-2-8-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000081,retained,notation CM 1.1.2.8.2
-https://w3id.org/mpc/ontology/process/CM-1-1-2-8-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000082,retained,notation CM 1.1.2.8.3
-https://w3id.org/mpc/ontology/process/CM-1-1-2-8-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000083,retained,notation CM 1.1.2.8.4
-https://w3id.org/mpc/ontology/process/CM-1-1-2-9,https://w3id.org/ds-bp/ontology/process/DSBP-P-000084,retained,notation CM 1.1.2.9
-https://w3id.org/mpc/ontology/process/CM-1-1-2-9-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000085,retained,notation CM 1.1.2.9.1
-https://w3id.org/mpc/ontology/process/CM-1-1-2-9-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000086,retained,notation CM 1.1.2.9.2
+https://w3id.org/mpc/ontology/process/CM-1-1-2-2,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-2-1,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-2-1-1,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-2-1-2,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-2-2,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-2-2-1,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-2-3,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-2-3-1,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-2-3-2,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-2-3-3,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-2-3-4,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-2-3-5,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-2-3-6,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-2-4,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-2-5,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-2-5-1,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-2-5-2,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-2-6,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-2-6-1,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-2-6-2,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-2-7,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-2-8,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-3,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-3-1,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-3-2,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-3-3,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-3-4,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-4,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-4-1,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-4-2,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-5,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-5-1,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-5-2,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-5-3,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-5-4,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-5-5,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-5-6,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-5-6-1,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-5-6-2,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-5-7,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-5-8,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-5-9,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-6,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-6-1,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-6-2,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-6-3,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-6-4,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-6-5,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-6-6,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-7,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-7-1,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-7-2,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-7-3,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-7-4,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-7-5,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-8,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-8-1,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-8-2,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-8-3,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-8-4,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-9,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-9-1,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-2-9-2,,excluded,"company-specific step, kept in 1.2"
 https://w3id.org/mpc/ontology/process/CM-1-1-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000087,retained,notation CM 1.1.3
-https://w3id.org/mpc/ontology/process/CM-1-1-3-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000088,retained,notation CM 1.1.3.1
-https://w3id.org/mpc/ontology/process/CM-1-1-3-1-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000089,retained,notation CM 1.1.3.1.1
-https://w3id.org/mpc/ontology/process/CM-1-1-3-1-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000090,retained,notation CM 1.1.3.1.2
-https://w3id.org/mpc/ontology/process/CM-1-1-3-1-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000091,retained,notation CM 1.1.3.1.3
-https://w3id.org/mpc/ontology/process/CM-1-1-3-1-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000092,retained,notation CM 1.1.3.1.4
-https://w3id.org/mpc/ontology/process/CM-1-1-3-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000093,retained,notation CM 1.1.3.2
-https://w3id.org/mpc/ontology/process/CM-1-1-3-2-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000094,retained,notation CM 1.1.3.2.1
-https://w3id.org/mpc/ontology/process/CM-1-1-3-2-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000095,retained,notation CM 1.1.3.2.2
-https://w3id.org/mpc/ontology/process/CM-1-1-3-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000096,retained,notation CM 1.1.3.3
-https://w3id.org/mpc/ontology/process/CM-1-1-3-3-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000097,retained,notation CM 1.1.3.3.1
-https://w3id.org/mpc/ontology/process/CM-1-1-3-3-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000098,retained,notation CM 1.1.3.3.2
-https://w3id.org/mpc/ontology/process/CM-1-1-3-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000099,retained,notation CM 1.1.3.4
+https://w3id.org/mpc/ontology/process/CM-1-1-3-1,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-3-1-1,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-3-1-2,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-3-1-3,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-3-1-4,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-3-2,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-3-2-1,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-3-2-2,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-3-3,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-3-3-1,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-3-3-2,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-3-4,,excluded,"company-specific step, kept in 1.2"
 https://w3id.org/mpc/ontology/process/CM-1-1-3-5,https://w3id.org/ds-bp/ontology/process/DSBP-P-000100,retained,notation CM 1.1.3.5
 https://w3id.org/mpc/ontology/process/CM-1-1-3-5-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000101,retained,notation CM 1.1.3.5.1
 https://w3id.org/mpc/ontology/process/CM-1-1-3-5-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000102,retained,notation CM 1.1.3.5.2
@@ -127,20 +127,20 @@ https://w3id.org/mpc/ontology/process/CM-1-1-3-8-2,https://w3id.org/ds-bp/ontolo
 https://w3id.org/mpc/ontology/process/CM-1-1-3-8-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000126,retained,notation CM 1.1.3.8.3
 https://w3id.org/mpc/ontology/process/CM-1-1-3-8-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000127,retained,notation CM 1.1.3.8.4
 https://w3id.org/mpc/ontology/process/CM-1-1-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000128,modified,notation CM 1.1.4
-https://w3id.org/mpc/ontology/process/CM-1-1-4-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000129,modified,notation CM 1.1.4.1
-https://w3id.org/mpc/ontology/process/CM-1-1-4-1-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000130,modified,notation CM 1.1.4.1.1
-https://w3id.org/mpc/ontology/process/CM-1-1-4-1-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000131,modified,notation CM 1.1.4.1.2
-https://w3id.org/mpc/ontology/process/CM-1-1-4-1-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000132,modified,notation CM 1.1.4.1.3
-https://w3id.org/mpc/ontology/process/CM-1-1-4-1-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000133,modified,notation CM 1.1.4.1.4
-https://w3id.org/mpc/ontology/process/CM-1-1-4-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000134,modified,notation CM 1.1.4.2
-https://w3id.org/mpc/ontology/process/CM-1-1-4-2-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000135,modified,notation CM 1.1.4.2.1
-https://w3id.org/mpc/ontology/process/CM-1-1-4-2-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000136,modified,notation CM 1.1.4.2.2
-https://w3id.org/mpc/ontology/process/CM-1-1-4-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000137,modified,notation CM 1.1.4.3
-https://w3id.org/mpc/ontology/process/CM-1-1-4-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000138,modified,notation CM 1.1.4.4
-https://w3id.org/mpc/ontology/process/CM-1-1-4-4-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000139,modified,notation CM 1.1.4.4.1
-https://w3id.org/mpc/ontology/process/CM-1-1-4-4-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000140,modified,notation CM 1.1.4.4.2
-https://w3id.org/mpc/ontology/process/CM-1-1-4-4-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000141,modified,notation CM 1.1.4.4.3
-https://w3id.org/mpc/ontology/process/CM-1-1-4-5,https://w3id.org/ds-bp/ontology/process/DSBP-P-000142,modified,notation CM 1.1.4.5
+https://w3id.org/mpc/ontology/process/CM-1-1-4-1,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-4-1-1,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-4-1-2,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-4-1-3,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-4-1-4,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-4-2,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-4-2-1,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-4-2-2,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-4-3,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-4-4,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-4-4-1,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-4-4-2,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-4-4-3,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-4-5,,excluded,"company-specific step, kept in 1.2"
 https://w3id.org/mpc/ontology/process/CM-1-1-4-6,,excluded,"DSBP-DEC-0043: Retired in 1.2, where it had no meaning of its own, and emptied by this batch's move of its one child, CM-1-1-4-6-1. Excluded with a map row, not kept as deprecated (H-7, DSBP-DEC-0043). Its one step goes to DSBP-P-000710 (Strategy & Business Development); the migration map says so."
 https://w3id.org/mpc/ontology/process/CM-1-1-4-6-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000144,modified,notation CM 1.1.4.6.1
 https://w3id.org/mpc/ontology/process/CM-1-1-4-6-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000145,retained,notation CM 1.1.4.6.2
@@ -155,62 +155,62 @@ https://w3id.org/mpc/ontology/process/CM-1-1-4-7-6,https://w3id.org/ds-bp/ontolo
 https://w3id.org/mpc/ontology/process/CM-1-1-4-7-7,https://w3id.org/ds-bp/ontology/process/DSBP-P-000154,modified,notation CM 1.1.4.7.7
 https://w3id.org/mpc/ontology/process/CM-1-1-4-7-8,https://w3id.org/ds-bp/ontology/process/DSBP-P-000155,modified,notation CM 1.1.4.7.8
 https://w3id.org/mpc/ontology/process/CM-1-1-5,https://w3id.org/ds-bp/ontology/process/DSBP-P-000156,retained,notation CM 1.1.5
-https://w3id.org/mpc/ontology/process/CM-1-1-5-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000157,retained,notation CM 1.1.5.1
-https://w3id.org/mpc/ontology/process/CM-1-1-5-1-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000158,retained,notation CM 1.1.5.1.1
-https://w3id.org/mpc/ontology/process/CM-1-1-5-1-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000159,retained,notation CM 1.1.5.1.2
-https://w3id.org/mpc/ontology/process/CM-1-1-5-1-2-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000160,retained,notation CM 1.1.5.1.2.1
-https://w3id.org/mpc/ontology/process/CM-1-1-5-1-2-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000161,retained,notation CM 1.1.5.1.2.2
-https://w3id.org/mpc/ontology/process/CM-1-1-5-1-2-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000162,retained,notation CM 1.1.5.1.2.3
-https://w3id.org/mpc/ontology/process/CM-1-1-5-1-2-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000163,retained,notation CM 1.1.5.1.2.4
-https://w3id.org/mpc/ontology/process/CM-1-1-5-1-2-5,https://w3id.org/ds-bp/ontology/process/DSBP-P-000164,retained,notation CM 1.1.5.1.2.5
-https://w3id.org/mpc/ontology/process/CM-1-1-5-1-2-6,https://w3id.org/ds-bp/ontology/process/DSBP-P-000165,retained,notation CM 1.1.5.1.2.6
-https://w3id.org/mpc/ontology/process/CM-1-1-5-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000166,retained,notation CM 1.1.5.2
-https://w3id.org/mpc/ontology/process/CM-1-1-5-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000167,retained,notation CM 1.1.5.3
-https://w3id.org/mpc/ontology/process/CM-1-1-5-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000168,retained,notation CM 1.1.5.4
-https://w3id.org/mpc/ontology/process/CM-1-1-5-4-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000169,retained,notation CM 1.1.5.4.1
-https://w3id.org/mpc/ontology/process/CM-1-1-5-4-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000170,retained,notation CM 1.1.5.4.2
-https://w3id.org/mpc/ontology/process/CM-1-1-5-5,https://w3id.org/ds-bp/ontology/process/DSBP-P-000171,retained,notation CM 1.1.5.5
-https://w3id.org/mpc/ontology/process/CM-1-1-5-5-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000172,retained,notation CM 1.1.5.5.1
-https://w3id.org/mpc/ontology/process/CM-1-1-5-5-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000173,retained,notation CM 1.1.5.5.2
-https://w3id.org/mpc/ontology/process/CM-1-1-5-5-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000174,retained,notation CM 1.1.5.5.3
-https://w3id.org/mpc/ontology/process/CM-1-1-5-5-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000175,retained,notation CM 1.1.5.5.4
-https://w3id.org/mpc/ontology/process/CM-1-1-5-5-5,https://w3id.org/ds-bp/ontology/process/DSBP-P-000176,retained,notation CM 1.1.5.5.5
-https://w3id.org/mpc/ontology/process/CM-1-1-5-5-6,https://w3id.org/ds-bp/ontology/process/DSBP-P-000177,retained,notation CM 1.1.5.5.6
-https://w3id.org/mpc/ontology/process/CM-1-1-5-5-7,https://w3id.org/ds-bp/ontology/process/DSBP-P-000178,retained,notation CM 1.1.5.5.7
-https://w3id.org/mpc/ontology/process/CM-1-1-5-5-8,https://w3id.org/ds-bp/ontology/process/DSBP-P-000179,retained,notation CM 1.1.5.5.8
-https://w3id.org/mpc/ontology/process/CM-1-1-5-6,https://w3id.org/ds-bp/ontology/process/DSBP-P-000180,retained,notation CM 1.1.5.6
-https://w3id.org/mpc/ontology/process/CM-1-1-5-6-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000181,retained,notation CM 1.1.5.6.1
-https://w3id.org/mpc/ontology/process/CM-1-1-5-6-10,https://w3id.org/ds-bp/ontology/process/DSBP-P-000182,retained,notation CM 1.1.5.6.10
-https://w3id.org/mpc/ontology/process/CM-1-1-5-6-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000183,retained,notation CM 1.1.5.6.2
-https://w3id.org/mpc/ontology/process/CM-1-1-5-6-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000184,retained,notation CM 1.1.5.6.3
-https://w3id.org/mpc/ontology/process/CM-1-1-5-6-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000185,retained,notation CM 1.1.5.6.4
-https://w3id.org/mpc/ontology/process/CM-1-1-5-6-5,https://w3id.org/ds-bp/ontology/process/DSBP-P-000186,retained,notation CM 1.1.5.6.5
-https://w3id.org/mpc/ontology/process/CM-1-1-5-6-6,https://w3id.org/ds-bp/ontology/process/DSBP-P-000187,retained,notation CM 1.1.5.6.6
-https://w3id.org/mpc/ontology/process/CM-1-1-5-6-7,https://w3id.org/ds-bp/ontology/process/DSBP-P-000188,retained,notation CM 1.1.5.6.7
-https://w3id.org/mpc/ontology/process/CM-1-1-5-6-8,https://w3id.org/ds-bp/ontology/process/DSBP-P-000189,retained,notation CM 1.1.5.6.8
-https://w3id.org/mpc/ontology/process/CM-1-1-5-6-9,https://w3id.org/ds-bp/ontology/process/DSBP-P-000190,retained,notation CM 1.1.5.6.9
-https://w3id.org/mpc/ontology/process/CM-1-1-5-7,https://w3id.org/ds-bp/ontology/process/DSBP-P-000191,retained,notation CM 1.1.5.7
-https://w3id.org/mpc/ontology/process/CM-1-1-5-7-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000192,retained,notation CM 1.1.5.7.1
-https://w3id.org/mpc/ontology/process/CM-1-1-5-7-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000193,retained,notation CM 1.1.5.7.2
-https://w3id.org/mpc/ontology/process/CM-1-1-5-7-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000194,retained,notation CM 1.1.5.7.3
-https://w3id.org/mpc/ontology/process/CM-1-1-5-7-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000195,retained,notation CM 1.1.5.7.4
-https://w3id.org/mpc/ontology/process/CM-1-1-5-7-5,https://w3id.org/ds-bp/ontology/process/DSBP-P-000196,retained,notation CM 1.1.5.7.5
-https://w3id.org/mpc/ontology/process/CM-1-1-5-8,https://w3id.org/ds-bp/ontology/process/DSBP-P-000197,retained,notation CM 1.1.5.8
-https://w3id.org/mpc/ontology/process/CM-1-1-5-8-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000198,retained,notation CM 1.1.5.8.1
-https://w3id.org/mpc/ontology/process/CM-1-1-5-8-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000199,retained,notation CM 1.1.5.8.2
-https://w3id.org/mpc/ontology/process/CM-1-1-5-8-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000200,retained,notation CM 1.1.5.8.3
-https://w3id.org/mpc/ontology/process/CM-1-1-5-8-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000201,retained,notation CM 1.1.5.8.4
-https://w3id.org/mpc/ontology/process/CM-1-1-5-8-5,https://w3id.org/ds-bp/ontology/process/DSBP-P-000202,retained,notation CM 1.1.5.8.5
-https://w3id.org/mpc/ontology/process/CM-1-1-5-8-6,https://w3id.org/ds-bp/ontology/process/DSBP-P-000203,retained,notation CM 1.1.5.8.6
-https://w3id.org/mpc/ontology/process/CM-1-1-5-9,https://w3id.org/ds-bp/ontology/process/DSBP-P-000204,retained,notation CM 1.1.5.9
-https://w3id.org/mpc/ontology/process/CM-1-1-5-9-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000205,retained,notation CM 1.1.5.9.1
-https://w3id.org/mpc/ontology/process/CM-1-1-5-9-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000206,retained,notation CM 1.1.5.9.2
-https://w3id.org/mpc/ontology/process/CM-1-1-5-9-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000207,retained,notation CM 1.1.5.9.3
+https://w3id.org/mpc/ontology/process/CM-1-1-5-1,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-1-1,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-1-2,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-1-2-1,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-1-2-2,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-1-2-3,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-1-2-4,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-1-2-5,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-1-2-6,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-2,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-3,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-4,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-4-1,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-4-2,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-5,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-5-1,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-5-2,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-5-3,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-5-4,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-5-5,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-5-6,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-5-7,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-5-8,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-6,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-6-1,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-6-10,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-6-2,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-6-3,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-6-4,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-6-5,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-6-6,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-6-7,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-6-8,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-6-9,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-7,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-7-1,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-7-2,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-7-3,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-7-4,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-7-5,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-8,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-8-1,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-8-2,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-8-3,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-8-4,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-8-5,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-8-6,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-9,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-9-1,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-9-2,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-5-9-3,,excluded,"company-specific step, kept in 1.2"
 https://w3id.org/mpc/ontology/process/CM-1-1-6,https://w3id.org/ds-bp/ontology/process/DSBP-P-000208,retained,notation CM 1.1.6
-https://w3id.org/mpc/ontology/process/CM-1-1-6-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000209,retained,notation CM 1.1.6.1
-https://w3id.org/mpc/ontology/process/CM-1-1-6-1-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000210,retained,notation CM 1.1.6.1.1
-https://w3id.org/mpc/ontology/process/CM-1-1-6-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000211,retained,notation CM 1.1.6.2
-https://w3id.org/mpc/ontology/process/CM-1-1-6-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000212,retained,notation CM 1.1.6.3
+https://w3id.org/mpc/ontology/process/CM-1-1-6-1,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-6-1-1,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-6-2,,excluded,"company-specific step, kept in 1.2"
+https://w3id.org/mpc/ontology/process/CM-1-1-6-3,,excluded,"company-specific step, kept in 1.2"
 https://w3id.org/mpc/ontology/process/CM-1-1-7,https://w3id.org/ds-bp/ontology/process/DSBP-P-000213,retained,notation CM 1.1.7
 https://w3id.org/mpc/ontology/process/CM-1-1-7-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000214,retained,notation CM 1.1.7.1
 https://w3id.org/mpc/ontology/process/CM-1-1-7-1-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000215,retained,notation CM 1.1.7.1.1

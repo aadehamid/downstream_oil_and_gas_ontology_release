@@ -28,3 +28,6 @@ TMR,yes,system,MPC internal system
 MCS,yes,system,MPC internal system
 MSMIS,no,system,MPC internal system
 PRM,yes,system,MPC internal pricing system
+Planning DB,yes,system,MPC planning database named in 1.2's planning-cycle steps
+Planning and Scheduling UI,no,system,MPC planning input screen named in 1.2's planning-cycle steps
+Planning and Scheduling Input UI,no,system,MPC planning input screen named in 1.2's planning-cycle steps (the form one step's definition used)

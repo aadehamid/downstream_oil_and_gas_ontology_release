@@ -1,0 +1,206 @@
+id,baseline_iri,parent,cites,class,reason
+DSBP-P-000003,https://w3id.org/mpc/ontology/process/CM-1-1-1,DSBP-P-000002,0,stays,generic stage
+DSBP-P-000004,https://w3id.org/mpc/ontology/process/CM-1-1-1-1,DSBP-P-000003,4,stays,generic process with a public source
+DSBP-P-000005,https://w3id.org/mpc/ontology/process/CM-1-1-1-1-1,DSBP-P-000004,2,stays,generic process with a public source
+DSBP-P-000006,https://w3id.org/mpc/ontology/process/CM-1-1-1-1-2,DSBP-P-000004,3,stays,generic process with a public source
+DSBP-P-000007,https://w3id.org/mpc/ontology/process/CM-1-1-1-1-3,DSBP-P-000004,2,stays,generic process with a public source
+DSBP-P-000008,https://w3id.org/mpc/ontology/process/CM-1-1-1-1-4,DSBP-P-000004,3,stays,generic process with a public source
+DSBP-P-000009,https://w3id.org/mpc/ontology/process/CM-1-1-1-1-5,DSBP-P-000004,2,stays,generic process with a public source
+DSBP-P-000010,https://w3id.org/mpc/ontology/process/CM-1-1-2,DSBP-P-000002,0,stays,generic stage
+DSBP-P-000011,https://w3id.org/mpc/ontology/process/CM-1-1-2-1,DSBP-P-000010,0,moves,names a planning tool
+DSBP-P-000012,https://w3id.org/mpc/ontology/process/CM-1-1-2-1-1,DSBP-P-000011,0,moves,a step of one company's planning cycle
+DSBP-P-000013,https://w3id.org/mpc/ontology/process/CM-1-1-2-1-2,DSBP-P-000011,0,moves,names a planning tool
+DSBP-P-000014,https://w3id.org/mpc/ontology/process/CM-1-1-2-1-3,DSBP-P-000011,0,moves,names a planning tool
+DSBP-P-000015,https://w3id.org/mpc/ontology/process/CM-1-1-2-1-4,DSBP-P-000011,0,moves,names a planning tool
+DSBP-P-000016,https://w3id.org/mpc/ontology/process/CM-1-1-2-1-5,DSBP-P-000011,0,moves,names a planning tool
+DSBP-P-000017,https://w3id.org/mpc/ontology/process/CM-1-1-2-1-6,DSBP-P-000011,0,moves,names a planning tool
+DSBP-P-000018,https://w3id.org/mpc/ontology/process/CM-1-1-2-1-7,DSBP-P-000011,0,moves,names a planning tool
+DSBP-P-000019,https://w3id.org/mpc/ontology/process/CM-1-1-2-1-8,DSBP-P-000011,0,moves,names a planning tool
+DSBP-P-000020,https://w3id.org/mpc/ontology/process/CM-1-1-2-10,DSBP-P-000010,3,stays,generic process with a public source
+DSBP-P-000021,https://w3id.org/mpc/ontology/process/CM-1-1-2-11,DSBP-P-000010,3,stays,generic process with a public source
+DSBP-P-000022,https://w3id.org/mpc/ontology/process/CM-1-1-2-12,DSBP-P-000010,1,stays,generic process with a public source
+DSBP-P-000023,https://w3id.org/mpc/ontology/process/CM-1-1-2-13,DSBP-P-000010,2,stays,generic process with a public source
+DSBP-P-000024,https://w3id.org/mpc/ontology/process/CM-1-1-2-2,DSBP-P-000010,0,moves,names a planning tool
+DSBP-P-000025,https://w3id.org/mpc/ontology/process/CM-1-1-2-2-1,DSBP-P-000024,0,moves,names a planning tool
+DSBP-P-000026,https://w3id.org/mpc/ontology/process/CM-1-1-2-2-1-1,DSBP-P-000025,0,moves,names a planning tool
+DSBP-P-000027,https://w3id.org/mpc/ontology/process/CM-1-1-2-2-1-2,DSBP-P-000025,0,moves,names a planning tool
+DSBP-P-000028,https://w3id.org/mpc/ontology/process/CM-1-1-2-2-2,DSBP-P-000024,0,moves,names a planning tool
+DSBP-P-000029,https://w3id.org/mpc/ontology/process/CM-1-1-2-2-2-1,DSBP-P-000028,0,moves,a screen or data-entry step
+DSBP-P-000030,https://w3id.org/mpc/ontology/process/CM-1-1-2-2-3,DSBP-P-000024,0,moves,a screen or data-entry step
+DSBP-P-000031,https://w3id.org/mpc/ontology/process/CM-1-1-2-2-3-1,DSBP-P-000030,0,moves,a screen or data-entry step
+DSBP-P-000032,https://w3id.org/mpc/ontology/process/CM-1-1-2-2-3-2,DSBP-P-000030,0,moves,a screen or data-entry step
+DSBP-P-000033,https://w3id.org/mpc/ontology/process/CM-1-1-2-2-3-3,DSBP-P-000030,0,moves,a screen or data-entry step
+DSBP-P-000034,https://w3id.org/mpc/ontology/process/CM-1-1-2-2-3-4,DSBP-P-000030,0,moves,a screen or data-entry step
+DSBP-P-000035,https://w3id.org/mpc/ontology/process/CM-1-1-2-2-3-5,DSBP-P-000030,0,moves,names a planning tool
+DSBP-P-000036,https://w3id.org/mpc/ontology/process/CM-1-1-2-2-3-6,DSBP-P-000030,0,moves,a step of one company's planning cycle
+DSBP-P-000037,https://w3id.org/mpc/ontology/process/CM-1-1-2-2-4,DSBP-P-000024,0,moves,a step of one company's planning cycle
+DSBP-P-000038,https://w3id.org/mpc/ontology/process/CM-1-1-2-2-5,DSBP-P-000024,0,moves,a screen or data-entry step
+DSBP-P-000039,https://w3id.org/mpc/ontology/process/CM-1-1-2-2-5-1,DSBP-P-000038,0,moves,a screen or data-entry step
+DSBP-P-000040,https://w3id.org/mpc/ontology/process/CM-1-1-2-2-5-2,DSBP-P-000038,0,moves,a screen or data-entry step
+DSBP-P-000041,https://w3id.org/mpc/ontology/process/CM-1-1-2-2-6,DSBP-P-000024,0,moves,names a planning tool
+DSBP-P-000042,https://w3id.org/mpc/ontology/process/CM-1-1-2-2-6-1,DSBP-P-000041,0,moves,a screen or data-entry step
+DSBP-P-000043,https://w3id.org/mpc/ontology/process/CM-1-1-2-2-6-2,DSBP-P-000041,0,moves,names a planning tool
+DSBP-P-000044,https://w3id.org/mpc/ontology/process/CM-1-1-2-2-7,DSBP-P-000024,0,moves,names a planning tool
+DSBP-P-000045,https://w3id.org/mpc/ontology/process/CM-1-1-2-2-8,DSBP-P-000024,0,moves,names a planning tool
+DSBP-P-000046,https://w3id.org/mpc/ontology/process/CM-1-1-2-3,DSBP-P-000010,0,moves,names a planning tool
+DSBP-P-000047,https://w3id.org/mpc/ontology/process/CM-1-1-2-3-1,DSBP-P-000046,0,moves,names a planning tool
+DSBP-P-000048,https://w3id.org/mpc/ontology/process/CM-1-1-2-3-2,DSBP-P-000046,0,moves,a meeting or its preparation
+DSBP-P-000049,https://w3id.org/mpc/ontology/process/CM-1-1-2-3-3,DSBP-P-000046,0,moves,a meeting or its preparation
+DSBP-P-000050,https://w3id.org/mpc/ontology/process/CM-1-1-2-3-4,DSBP-P-000046,0,moves,names a planning tool
+DSBP-P-000051,https://w3id.org/mpc/ontology/process/CM-1-1-2-4,DSBP-P-000010,0,moves,names a planning tool
+DSBP-P-000052,https://w3id.org/mpc/ontology/process/CM-1-1-2-4-1,DSBP-P-000051,0,moves,names a planning tool
+DSBP-P-000053,https://w3id.org/mpc/ontology/process/CM-1-1-2-4-2,DSBP-P-000051,0,moves,names a planning tool
+DSBP-P-000054,https://w3id.org/mpc/ontology/process/CM-1-1-2-5,DSBP-P-000010,0,moves,names a planning tool
+DSBP-P-000055,https://w3id.org/mpc/ontology/process/CM-1-1-2-5-1,DSBP-P-000054,0,moves,names a planning tool
+DSBP-P-000056,https://w3id.org/mpc/ontology/process/CM-1-1-2-5-2,DSBP-P-000054,0,moves,a step of one company's planning cycle
+DSBP-P-000057,https://w3id.org/mpc/ontology/process/CM-1-1-2-5-3,DSBP-P-000054,0,moves,names a planning tool
+DSBP-P-000058,https://w3id.org/mpc/ontology/process/CM-1-1-2-5-4,DSBP-P-000054,0,moves,names a planning tool
+DSBP-P-000059,https://w3id.org/mpc/ontology/process/CM-1-1-2-5-5,DSBP-P-000054,0,moves,names a planning tool
+DSBP-P-000060,https://w3id.org/mpc/ontology/process/CM-1-1-2-5-6,DSBP-P-000054,0,moves,names a planning tool
+DSBP-P-000061,https://w3id.org/mpc/ontology/process/CM-1-1-2-5-6-1,DSBP-P-000060,0,moves,names a planning tool
+DSBP-P-000062,https://w3id.org/mpc/ontology/process/CM-1-1-2-5-6-2,DSBP-P-000060,0,moves,names a planning tool
+DSBP-P-000063,https://w3id.org/mpc/ontology/process/CM-1-1-2-5-7,DSBP-P-000054,0,moves,names a planning tool
+DSBP-P-000064,https://w3id.org/mpc/ontology/process/CM-1-1-2-5-8,DSBP-P-000054,0,moves,names a planning tool
+DSBP-P-000065,https://w3id.org/mpc/ontology/process/CM-1-1-2-5-9,DSBP-P-000054,0,moves,names a planning tool
+DSBP-P-000066,https://w3id.org/mpc/ontology/process/CM-1-1-2-6,DSBP-P-000010,0,moves,names a planning tool
+DSBP-P-000067,https://w3id.org/mpc/ontology/process/CM-1-1-2-6-1,DSBP-P-000066,0,moves,names a planning tool
+DSBP-P-000068,https://w3id.org/mpc/ontology/process/CM-1-1-2-6-2,DSBP-P-000066,0,moves,a step of one company's planning cycle
+DSBP-P-000069,https://w3id.org/mpc/ontology/process/CM-1-1-2-6-3,DSBP-P-000066,0,moves,names a planning tool
+DSBP-P-000070,https://w3id.org/mpc/ontology/process/CM-1-1-2-6-4,DSBP-P-000066,0,moves,names a planning tool
+DSBP-P-000071,https://w3id.org/mpc/ontology/process/CM-1-1-2-6-5,DSBP-P-000066,0,moves,names a planning tool
+DSBP-P-000072,https://w3id.org/mpc/ontology/process/CM-1-1-2-6-6,DSBP-P-000066,0,moves,names a planning tool
+DSBP-P-000073,https://w3id.org/mpc/ontology/process/CM-1-1-2-7,DSBP-P-000010,0,moves,names a planning tool
+DSBP-P-000074,https://w3id.org/mpc/ontology/process/CM-1-1-2-7-1,DSBP-P-000073,0,moves,names a planning tool
+DSBP-P-000075,https://w3id.org/mpc/ontology/process/CM-1-1-2-7-2,DSBP-P-000073,0,moves,a step of one company's planning cycle
+DSBP-P-000076,https://w3id.org/mpc/ontology/process/CM-1-1-2-7-3,DSBP-P-000073,0,moves,names a planning tool
+DSBP-P-000077,https://w3id.org/mpc/ontology/process/CM-1-1-2-7-4,DSBP-P-000073,0,moves,names a planning tool
+DSBP-P-000078,https://w3id.org/mpc/ontology/process/CM-1-1-2-7-5,DSBP-P-000073,0,moves,names a planning tool
+DSBP-P-000079,https://w3id.org/mpc/ontology/process/CM-1-1-2-8,DSBP-P-000010,0,moves,names a planning tool
+DSBP-P-000080,https://w3id.org/mpc/ontology/process/CM-1-1-2-8-1,DSBP-P-000079,0,moves,a meeting or its preparation
+DSBP-P-000081,https://w3id.org/mpc/ontology/process/CM-1-1-2-8-2,DSBP-P-000079,0,moves,a meeting or its preparation
+DSBP-P-000082,https://w3id.org/mpc/ontology/process/CM-1-1-2-8-3,DSBP-P-000079,0,moves,names a planning tool
+DSBP-P-000083,https://w3id.org/mpc/ontology/process/CM-1-1-2-8-4,DSBP-P-000079,0,moves,a meeting or its preparation
+DSBP-P-000084,https://w3id.org/mpc/ontology/process/CM-1-1-2-9,DSBP-P-000010,0,moves,names a planning tool
+DSBP-P-000085,https://w3id.org/mpc/ontology/process/CM-1-1-2-9-1,DSBP-P-000084,0,moves,names a planning tool
+DSBP-P-000086,https://w3id.org/mpc/ontology/process/CM-1-1-2-9-2,DSBP-P-000084,0,moves,names a planning tool
+DSBP-P-000087,https://w3id.org/mpc/ontology/process/CM-1-1-3,DSBP-P-000002,0,stays,generic stage
+DSBP-P-000088,https://w3id.org/mpc/ontology/process/CM-1-1-3-1,DSBP-P-000087,0,moves,a step of one company's planning cycle
+DSBP-P-000089,https://w3id.org/mpc/ontology/process/CM-1-1-3-1-1,DSBP-P-000088,0,moves,a meeting or its preparation
+DSBP-P-000090,https://w3id.org/mpc/ontology/process/CM-1-1-3-1-2,DSBP-P-000088,0,moves,a meeting or its preparation
+DSBP-P-000091,https://w3id.org/mpc/ontology/process/CM-1-1-3-1-3,DSBP-P-000088,0,moves,a step of one company's planning cycle
+DSBP-P-000092,https://w3id.org/mpc/ontology/process/CM-1-1-3-1-4,DSBP-P-000088,0,moves,a meeting or its preparation
+DSBP-P-000093,https://w3id.org/mpc/ontology/process/CM-1-1-3-2,DSBP-P-000087,0,moves,names a planning tool
+DSBP-P-000094,https://w3id.org/mpc/ontology/process/CM-1-1-3-2-1,DSBP-P-000093,0,moves,names a planning tool
+DSBP-P-000095,https://w3id.org/mpc/ontology/process/CM-1-1-3-2-2,DSBP-P-000093,0,moves,names a planning tool
+DSBP-P-000096,https://w3id.org/mpc/ontology/process/CM-1-1-3-3,DSBP-P-000087,0,moves,names a planning tool
+DSBP-P-000097,https://w3id.org/mpc/ontology/process/CM-1-1-3-3-1,DSBP-P-000096,0,moves,names a planning tool
+DSBP-P-000098,https://w3id.org/mpc/ontology/process/CM-1-1-3-3-2,DSBP-P-000096,0,moves,names a planning tool
+DSBP-P-000099,https://w3id.org/mpc/ontology/process/CM-1-1-3-4,DSBP-P-000087,0,moves,a step of one company's planning cycle
+DSBP-P-000100,https://w3id.org/mpc/ontology/process/CM-1-1-3-5,DSBP-P-000087,2,stays,generic process with a public source
+DSBP-P-000101,https://w3id.org/mpc/ontology/process/CM-1-1-3-5-1,DSBP-P-000100,2,stays,generic process with a public source
+DSBP-P-000102,https://w3id.org/mpc/ontology/process/CM-1-1-3-5-2,DSBP-P-000100,2,stays,generic process with a public source
+DSBP-P-000104,https://w3id.org/mpc/ontology/process/CM-1-1-3-6,DSBP-P-000087,3,stays,generic process with a public source
+DSBP-P-000105,https://w3id.org/mpc/ontology/process/CM-1-1-3-6-1,DSBP-P-000104,1,stays,generic process with a public source
+DSBP-P-000106,https://w3id.org/mpc/ontology/process/CM-1-1-3-6-2,DSBP-P-000104,2,stays,generic process with a public source
+DSBP-P-000107,https://w3id.org/mpc/ontology/process/CM-1-1-3-6-3,DSBP-P-000104,2,stays,generic process with a public source
+DSBP-P-000108,https://w3id.org/mpc/ontology/process/CM-1-1-3-6-4,DSBP-P-000104,2,stays,generic process with a public source
+DSBP-P-000109,https://w3id.org/mpc/ontology/process/CM-1-1-3-7,DSBP-P-000087,3,stays,generic process with a public source
+DSBP-P-000110,https://w3id.org/mpc/ontology/process/CM-1-1-3-7-1,DSBP-P-000109,2,stays,generic process with a public source
+DSBP-P-000111,https://w3id.org/mpc/ontology/process/CM-1-1-3-7-10,DSBP-P-000109,2,stays,generic process with a public source
+DSBP-P-000112,https://w3id.org/mpc/ontology/process/CM-1-1-3-7-11,DSBP-P-000109,2,stays,generic process with a public source
+DSBP-P-000113,https://w3id.org/mpc/ontology/process/CM-1-1-3-7-12,DSBP-P-000109,2,stays,generic process with a public source
+DSBP-P-000114,https://w3id.org/mpc/ontology/process/CM-1-1-3-7-13,DSBP-P-000109,0,stays,generic process
+DSBP-P-000115,https://w3id.org/mpc/ontology/process/CM-1-1-3-7-2,DSBP-P-000109,2,stays,generic process with a public source
+DSBP-P-000116,https://w3id.org/mpc/ontology/process/CM-1-1-3-7-3,DSBP-P-000109,2,stays,generic process with a public source
+DSBP-P-000117,https://w3id.org/mpc/ontology/process/CM-1-1-3-7-4,DSBP-P-000109,2,stays,generic process with a public source
+DSBP-P-000118,https://w3id.org/mpc/ontology/process/CM-1-1-3-7-5,DSBP-P-000109,2,stays,generic process with a public source
+DSBP-P-000119,https://w3id.org/mpc/ontology/process/CM-1-1-3-7-6,DSBP-P-000109,2,stays,generic process with a public source
+DSBP-P-000120,https://w3id.org/mpc/ontology/process/CM-1-1-3-7-7,DSBP-P-000109,2,stays,generic process with a public source
+DSBP-P-000121,https://w3id.org/mpc/ontology/process/CM-1-1-3-7-8,DSBP-P-000109,2,stays,generic process with a public source
+DSBP-P-000122,https://w3id.org/mpc/ontology/process/CM-1-1-3-7-9,DSBP-P-000109,2,stays,generic process with a public source
+DSBP-P-000123,https://w3id.org/mpc/ontology/process/CM-1-1-3-8,DSBP-P-000087,2,stays,generic process with a public source
+DSBP-P-000124,https://w3id.org/mpc/ontology/process/CM-1-1-3-8-1,DSBP-P-000123,1,stays,generic process with a public source
+DSBP-P-000125,https://w3id.org/mpc/ontology/process/CM-1-1-3-8-2,DSBP-P-000123,1,stays,generic process with a public source
+DSBP-P-000126,https://w3id.org/mpc/ontology/process/CM-1-1-3-8-3,DSBP-P-000123,2,stays,generic process with a public source
+DSBP-P-000127,https://w3id.org/mpc/ontology/process/CM-1-1-3-8-4,DSBP-P-000123,2,stays,generic process with a public source
+DSBP-P-000128,https://w3id.org/mpc/ontology/process/CM-1-1-4,DSBP-P-000002,2,stays,generic process with a public source
+DSBP-P-000129,https://w3id.org/mpc/ontology/process/CM-1-1-4-1,DSBP-P-000128,0,moves,a step of one company's planning cycle
+DSBP-P-000130,https://w3id.org/mpc/ontology/process/CM-1-1-4-1-1,DSBP-P-000129,0,moves,a meeting or its preparation
+DSBP-P-000131,https://w3id.org/mpc/ontology/process/CM-1-1-4-1-2,DSBP-P-000129,0,moves,a meeting or its preparation
+DSBP-P-000132,https://w3id.org/mpc/ontology/process/CM-1-1-4-1-3,DSBP-P-000129,0,moves,a step of one company's planning cycle
+DSBP-P-000133,https://w3id.org/mpc/ontology/process/CM-1-1-4-1-4,DSBP-P-000129,0,moves,a meeting or its preparation
+DSBP-P-000134,https://w3id.org/mpc/ontology/process/CM-1-1-4-2,DSBP-P-000128,0,moves,names a planning tool
+DSBP-P-000135,https://w3id.org/mpc/ontology/process/CM-1-1-4-2-1,DSBP-P-000134,0,moves,names a planning tool
+DSBP-P-000136,https://w3id.org/mpc/ontology/process/CM-1-1-4-2-2,DSBP-P-000134,0,moves,names a planning tool
+DSBP-P-000137,https://w3id.org/mpc/ontology/process/CM-1-1-4-3,DSBP-P-000128,0,moves,names a planning tool
+DSBP-P-000138,https://w3id.org/mpc/ontology/process/CM-1-1-4-4,DSBP-P-000128,0,moves,names a planning tool
+DSBP-P-000139,https://w3id.org/mpc/ontology/process/CM-1-1-4-4-1,DSBP-P-000138,0,moves,a meeting or its preparation
+DSBP-P-000140,https://w3id.org/mpc/ontology/process/CM-1-1-4-4-2,DSBP-P-000138,0,moves,names a planning tool
+DSBP-P-000141,https://w3id.org/mpc/ontology/process/CM-1-1-4-4-3,DSBP-P-000138,0,moves,names a planning tool
+DSBP-P-000142,https://w3id.org/mpc/ontology/process/CM-1-1-4-5,DSBP-P-000128,0,moves,names a planning tool
+DSBP-P-000147,https://w3id.org/mpc/ontology/process/CM-1-1-4-7,DSBP-P-000128,3,stays,generic process with a public source
+DSBP-P-000148,https://w3id.org/mpc/ontology/process/CM-1-1-4-7-1,DSBP-P-000147,3,stays,generic process with a public source
+DSBP-P-000149,https://w3id.org/mpc/ontology/process/CM-1-1-4-7-2,DSBP-P-000147,3,stays,generic process with a public source
+DSBP-P-000150,https://w3id.org/mpc/ontology/process/CM-1-1-4-7-3,DSBP-P-000147,3,stays,generic process with a public source
+DSBP-P-000151,https://w3id.org/mpc/ontology/process/CM-1-1-4-7-4,DSBP-P-000147,3,stays,generic process with a public source
+DSBP-P-000152,https://w3id.org/mpc/ontology/process/CM-1-1-4-7-5,DSBP-P-000147,3,stays,generic process with a public source
+DSBP-P-000153,https://w3id.org/mpc/ontology/process/CM-1-1-4-7-6,DSBP-P-000147,3,stays,generic process with a public source
+DSBP-P-000154,https://w3id.org/mpc/ontology/process/CM-1-1-4-7-7,DSBP-P-000147,4,stays,generic process with a public source
+DSBP-P-000155,https://w3id.org/mpc/ontology/process/CM-1-1-4-7-8,DSBP-P-000147,4,stays,generic process with a public source
+DSBP-P-000156,https://w3id.org/mpc/ontology/process/CM-1-1-5,DSBP-P-000002,0,stays,generic stage
+DSBP-P-000157,https://w3id.org/mpc/ontology/process/CM-1-1-5-1,DSBP-P-000156,0,moves,names a planning tool
+DSBP-P-000158,https://w3id.org/mpc/ontology/process/CM-1-1-5-1-1,DSBP-P-000157,0,moves,names a planning tool
+DSBP-P-000159,https://w3id.org/mpc/ontology/process/CM-1-1-5-1-2,DSBP-P-000157,0,moves,names a planning tool
+DSBP-P-000160,https://w3id.org/mpc/ontology/process/CM-1-1-5-1-2-1,DSBP-P-000159,0,moves,a screen or data-entry step
+DSBP-P-000161,https://w3id.org/mpc/ontology/process/CM-1-1-5-1-2-2,DSBP-P-000159,0,moves,a screen or data-entry step
+DSBP-P-000162,https://w3id.org/mpc/ontology/process/CM-1-1-5-1-2-3,DSBP-P-000159,0,moves,a screen or data-entry step
+DSBP-P-000163,https://w3id.org/mpc/ontology/process/CM-1-1-5-1-2-4,DSBP-P-000159,0,moves,names a planning tool
+DSBP-P-000164,https://w3id.org/mpc/ontology/process/CM-1-1-5-1-2-5,DSBP-P-000159,0,moves,a screen or data-entry step
+DSBP-P-000165,https://w3id.org/mpc/ontology/process/CM-1-1-5-1-2-6,DSBP-P-000159,0,moves,a screen or data-entry step
+DSBP-P-000166,https://w3id.org/mpc/ontology/process/CM-1-1-5-2,DSBP-P-000156,0,moves,names a planning tool
+DSBP-P-000167,https://w3id.org/mpc/ontology/process/CM-1-1-5-3,DSBP-P-000156,0,moves,names a planning tool
+DSBP-P-000168,https://w3id.org/mpc/ontology/process/CM-1-1-5-4,DSBP-P-000156,0,moves,names a planning tool
+DSBP-P-000169,https://w3id.org/mpc/ontology/process/CM-1-1-5-4-1,DSBP-P-000168,0,moves,names a planning tool
+DSBP-P-000170,https://w3id.org/mpc/ontology/process/CM-1-1-5-4-2,DSBP-P-000168,0,moves,names a planning tool
+DSBP-P-000171,https://w3id.org/mpc/ontology/process/CM-1-1-5-5,DSBP-P-000156,0,moves,names a planning tool
+DSBP-P-000172,https://w3id.org/mpc/ontology/process/CM-1-1-5-5-1,DSBP-P-000171,0,moves,names a planning tool
+DSBP-P-000173,https://w3id.org/mpc/ontology/process/CM-1-1-5-5-2,DSBP-P-000171,0,moves,names a planning tool
+DSBP-P-000174,https://w3id.org/mpc/ontology/process/CM-1-1-5-5-3,DSBP-P-000171,0,moves,names a planning tool
+DSBP-P-000175,https://w3id.org/mpc/ontology/process/CM-1-1-5-5-4,DSBP-P-000171,0,moves,names a planning tool
+DSBP-P-000176,https://w3id.org/mpc/ontology/process/CM-1-1-5-5-5,DSBP-P-000171,0,moves,names a planning tool
+DSBP-P-000177,https://w3id.org/mpc/ontology/process/CM-1-1-5-5-6,DSBP-P-000171,0,moves,names a planning tool
+DSBP-P-000178,https://w3id.org/mpc/ontology/process/CM-1-1-5-5-7,DSBP-P-000171,0,moves,names a planning tool
+DSBP-P-000179,https://w3id.org/mpc/ontology/process/CM-1-1-5-5-8,DSBP-P-000171,0,moves,names a planning tool
+DSBP-P-000180,https://w3id.org/mpc/ontology/process/CM-1-1-5-6,DSBP-P-000156,0,moves,names a planning tool
+DSBP-P-000181,https://w3id.org/mpc/ontology/process/CM-1-1-5-6-1,DSBP-P-000180,0,moves,names a planning tool
+DSBP-P-000182,https://w3id.org/mpc/ontology/process/CM-1-1-5-6-10,DSBP-P-000180,0,moves,names a planning tool
+DSBP-P-000183,https://w3id.org/mpc/ontology/process/CM-1-1-5-6-2,DSBP-P-000180,0,moves,names a planning tool
+DSBP-P-000184,https://w3id.org/mpc/ontology/process/CM-1-1-5-6-3,DSBP-P-000180,0,moves,names a planning tool
+DSBP-P-000185,https://w3id.org/mpc/ontology/process/CM-1-1-5-6-4,DSBP-P-000180,0,moves,names a planning tool
+DSBP-P-000186,https://w3id.org/mpc/ontology/process/CM-1-1-5-6-5,DSBP-P-000180,0,moves,names a planning tool
+DSBP-P-000187,https://w3id.org/mpc/ontology/process/CM-1-1-5-6-6,DSBP-P-000180,0,moves,names a planning tool
+DSBP-P-000188,https://w3id.org/mpc/ontology/process/CM-1-1-5-6-7,DSBP-P-000180,0,moves,names a planning tool
+DSBP-P-000189,https://w3id.org/mpc/ontology/process/CM-1-1-5-6-8,DSBP-P-000180,0,moves,names a planning tool
+DSBP-P-000190,https://w3id.org/mpc/ontology/process/CM-1-1-5-6-9,DSBP-P-000180,0,moves,names a planning tool
+DSBP-P-000191,https://w3id.org/mpc/ontology/process/CM-1-1-5-7,DSBP-P-000156,0,moves,names a planning tool
+DSBP-P-000192,https://w3id.org/mpc/ontology/process/CM-1-1-5-7-1,DSBP-P-000191,0,moves,names a planning tool
+DSBP-P-000193,https://w3id.org/mpc/ontology/process/CM-1-1-5-7-2,DSBP-P-000191,0,moves,names a planning tool
+DSBP-P-000194,https://w3id.org/mpc/ontology/process/CM-1-1-5-7-3,DSBP-P-000191,0,moves,names a planning tool
+DSBP-P-000195,https://w3id.org/mpc/ontology/process/CM-1-1-5-7-4,DSBP-P-000191,0,moves,names a planning tool
+DSBP-P-000196,https://w3id.org/mpc/ontology/process/CM-1-1-5-7-5,DSBP-P-000191,0,moves,a step of one company's planning cycle
+DSBP-P-000197,https://w3id.org/mpc/ontology/process/CM-1-1-5-8,DSBP-P-000156,0,moves,a meeting or its preparation
+DSBP-P-000198,https://w3id.org/mpc/ontology/process/CM-1-1-5-8-1,DSBP-P-000197,0,moves,a step of one company's planning cycle
+DSBP-P-000199,https://w3id.org/mpc/ontology/process/CM-1-1-5-8-2,DSBP-P-000197,0,moves,a step of one company's planning cycle
+DSBP-P-000200,https://w3id.org/mpc/ontology/process/CM-1-1-5-8-3,DSBP-P-000197,0,moves,a step of one company's planning cycle
+DSBP-P-000201,https://w3id.org/mpc/ontology/process/CM-1-1-5-8-4,DSBP-P-000197,0,moves,a meeting or its preparation
+DSBP-P-000202,https://w3id.org/mpc/ontology/process/CM-1-1-5-8-5,DSBP-P-000197,0,moves,a meeting or its preparation
+DSBP-P-000203,https://w3id.org/mpc/ontology/process/CM-1-1-5-8-6,DSBP-P-000197,0,moves,a meeting or its preparation
+DSBP-P-000204,https://w3id.org/mpc/ontology/process/CM-1-1-5-9,DSBP-P-000156,0,moves,a meeting or its preparation
+DSBP-P-000205,https://w3id.org/mpc/ontology/process/CM-1-1-5-9-1,DSBP-P-000204,0,moves,names a planning tool
+DSBP-P-000206,https://w3id.org/mpc/ontology/process/CM-1-1-5-9-2,DSBP-P-000204,0,moves,a meeting or its preparation
+DSBP-P-000207,https://w3id.org/mpc/ontology/process/CM-1-1-5-9-3,DSBP-P-000204,0,moves,a meeting or its preparation
+DSBP-P-000208,https://w3id.org/mpc/ontology/process/CM-1-1-6,DSBP-P-000002,0,stays,generic stage
+DSBP-P-000209,https://w3id.org/mpc/ontology/process/CM-1-1-6-1,DSBP-P-000208,0,moves,names a planning tool
+DSBP-P-000210,https://w3id.org/mpc/ontology/process/CM-1-1-6-1-1,DSBP-P-000209,0,moves,names a planning tool
+DSBP-P-000211,https://w3id.org/mpc/ontology/process/CM-1-1-6-2,DSBP-P-000208,0,moves,names a planning tool
+DSBP-P-000212,https://w3id.org/mpc/ontology/process/CM-1-1-6-3,DSBP-P-000208,0,moves,names a planning tool

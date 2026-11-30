@@ -6,8 +6,9 @@
 * The count of processes that cite nothing falls from B6's 206 by the number of rows.
 * The change list is refused when a row breaks the rules of its kind, and the source list as B5 refuses its own.
 * The taxonomy gate (DSBP-DEC-0045) holds.
-* The release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050). This batch's test takes that
-  comparison over from B6's.
+* The release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050). This batch's test took that
+  comparison over from B6's, and handed it on to batch B8's test (DSBP-DEC-0069), which also checks that B3's old
+  approved list is gone.
 """
 from __future__ import annotations
 
@@ -319,37 +320,5 @@ def test_the_core_fails_check_taxonomy_only_where_listed(built, tmp_path):
     assert got == {row["id"]: int(row["count"]) for row in known}
 
 
-# The applied batch: the release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050) -----------
-
-RELEASE = HERE.parents[1]
-RELEASE_FILES = {"--out": RELEASE / "ontology" / "core" / "core.ttl",
-                 "--map-out": RELEASE / "migration" / "core-process-map.csv",
-                 "--approved-out": RELEASE / "migration" / "core-approved.txt"}
-
-
-@pytest.fixture(scope="module")
-def fresh_build(tmp_path_factory):
-    out = tmp_path_factory.mktemp("fresh")
-    paths = {flag: out / path.name for flag, path in RELEASE_FILES.items()}
-    subprocess.run([sys.executable, str(HERE / "build_candidate.py"),
-                    *[x for flag, path in paths.items() for x in (flag, str(path))]], check=True, cwd=HERE)
-    return paths
-
-
-@pytest.mark.parametrize("flag", sorted(RELEASE_FILES))
-def test_the_release_file_is_what_the_script_writes(fresh_build, flag):
-    assert RELEASE_FILES[flag].read_bytes() == fresh_build[flag].read_bytes()
-
-
-def test_the_release_map_has_its_columns_and_unix_line_ends():
-    data = RELEASE_FILES["--map-out"].read_bytes()
-    assert data.splitlines()[0] == b"baseline_iri,new_iri,status,note"
-    assert b"\r" not in data
-
-
-def test_the_release_approved_list_is_the_batch_list(built):
-    assert d.read_approved(RELEASE_FILES["--approved-out"]) == built[2]
-
-
-def test_b3s_approved_list_is_gone():
-    assert not (RELEASE / "migration" / "core-b3-approved.txt").exists()
+# The applied batch --------------------------------------------------------------------------------------------------
+# Batch B8's script now writes the release files, and its test takes over the byte comparison (DSBP-DEC-0050).

@@ -14,96 +14,6 @@ ns2:accessDate a owl:AnnotationProperty ;
     skos:definition "The day on which a cited source was last opened and found to hold what it is cited for, so that a reader of the ontology can judge how current the citation is and when to check it again."@en ;
     skos:scopeNote "ISO 690 calls it the date of citation. Dublin Core has no term for it, so this ontology defines one. Its value is an xsd:date, such as 2026-11-28."@en .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000012> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000011> ;
-    skos:definition "Check notifications for new materials or locations; potential connection to NPR (New Product Realization) process"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000012" ;
-    skos:prefLabel "Check if new location or material has been identified"@en ;
-    ns1:plannedInput "Notifications on new locations / materials not mapped"@en ;
-    ns1:plannedOutput "New Locations / Materials Identified"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000013> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000011> ;
-    skos:definition "Check if new location and / or material is included in XPIMS model"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000013" ;
-    skos:prefLabel "Perform validation check for new location and material in XPIMS model"@en ;
-    ns1:plannedInput "New Locations / Materials Identified"@en ;
-    ns1:plannedOutput "Location or Material Identified in Model"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000014> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000011> ;
-    skos:definition "Update XPIMS model with new products (including pricing) and new location node, if needed"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000014" ;
-    skos:prefLabel "Update XPIMS model with new products and new location node"@en ;
-    ns1:plannedInput "Consolidated list of all new Material Codes, Locations, and Nodes"@en,
-        "Location or Material Identified in Model"@en ;
-    ns1:plannedOutput "Material and Location Codes (XPIMS)"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000015> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000011> ;
-    skos:definition "Cross validate XPIMS products and location nodes with DPO products and location nodes"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000015" ;
-    skos:prefLabel "Perform validation check for new location and material in DPO model"@en ;
-    ns1:plannedInput "New Locations / Materials Identified"@en ;
-    ns1:plannedOutput "Location or Material Identified in Model"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000016> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000011> ;
-    skos:definition "Update DPO model with new products and/or nodes"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000016" ;
-    skos:prefLabel "Update DPO model with new products and/or nodes"@en ;
-    ns1:plannedInput "Consolidated list of all new Material Codes, Locations, and Nodes"@en,
-        "Location or Material Identified in Model"@en ;
-    ns1:plannedOutput "DPO Material Codes, DPO Locations Codes"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000017> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000011> ;
-    skos:definition "Update PPIMS model with New Products"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000017" ;
-    skos:prefLabel "Update PPIMS model with New Products"@en ;
-    ns1:plannedInput "Consolidated list of all new Material Codes, Locations, and Nodes"@en,
-        "Location or Material Identified in Model"@en ;
-    ns1:plannedOutput "Updated PPIMS model"@en,
-        "XPIMS Material Codes"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000018> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000011> ;
-    skos:definition "Develop price tags in MPR for each new location and / or material"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000018" ;
-    skos:prefLabel "Create price tags for new location / material"@en ;
-    ns1:plannedInput "DPO Location Codes"@en,
-        "DPO Material Codes"@en,
-        "XPIMS Location Codes"@en,
-        "XPIMS Material Codes"@en ;
-    ns1:plannedOutput "Price codes"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000019> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000011> ;
-    skos:definition "Update location and product tag mapping in Profisee for master tags"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000019" ;
-    skos:prefLabel "Update location and product tag mapping"@en ;
-    ns1:plannedInput "DPO Location Codes"@en,
-        "DPO Material Codes"@en,
-        "XPIMS Location Codes"@en,
-        "XPIMS Material Codes"@en ;
-    ns1:plannedOutput "Profisee solution with Updated Location tags and Product Tags"@en ;
-    ns1:taxonomyLevel 5 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000022> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/10252> ;
     dcterms:source <https://www.ascm.org/globalassets/ascm_website_assets/docs/ecm/ecm-cscp.pdf> ;
@@ -135,654 +45,6 @@ Out of scope: Enterprise master-data policy and governance standards (Data Gover
     ns1:responsibleDomain "Commercial & Marketing"@en ;
     ns1:taxonomyLevel 4 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000026> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000025> ;
-    skos:definition "Decide on breakdown of periods for XPIMS and update the period definition in UI"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000026" ;
-    skos:prefLabel "Decide Upon Breakdown of Time Periods for XPIMS for Entire Planning Horizon"@en ;
-    ns1:plannedInput "Refinery Operational / Maintenance Plans"@en,
-        "Refinery Premise"@en ;
-    ns1:plannedOutput "Initial Regional Plan in UI"@en,
-        "Notifications in UI"@en,
-        "Regional Plan Period Definition"@en ;
-    ns1:taxonomyLevel 6 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000027> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000025> ;
-    skos:definition "Decide on breakdown of periods for DPO and update the period definition in UI"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000027" ;
-    skos:prefLabel "Decide Upon Breakdown of Time Periods for DPO for Entire Planning Horizon"@en ;
-    ns1:plannedInput "(Pipeline Cycles"@en,
-        "Logistical Maintenance Plans)"@en,
-        "Network Premise"@en ;
-    ns1:plannedOutput "Distribution Plan Period Definition"@en,
-        "Initial Distribution Plan in UI"@en,
-        "Notifications in UI"@en ;
-    ns1:taxonomyLevel 6 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000029> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000028> ;
-    skos:definition "Automated data gathering of Clean Products demand and pricing into Planning and Scheduling Input UI"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000029" ;
-    skos:prefLabel "Gather Committed Deals, Spot Opportunities, Exports opportunities at Regional Level for Clean Products"@en ;
-    ns1:plannedInput "Committed Deals, Exports, Spot Deals"@en ;
-    ns1:plannedOutput "Demand Maximum"@en,
-        "Demand Minimum"@en,
-        "Overrides required in UI"@en ;
-    ns1:taxonomyLevel 6 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000031> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000030> ;
-    skos:definition "Manual data gathering of Petrochemical demand and pricing into model"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000031" ;
-    skos:prefLabel "Gather Committed Deals, Spot Opportunities, and Export Demand at Regional Level for Petrochemicals"@en ;
-    ns1:plannedInput "Committed, Export, and Spot Deals for Petrochemicals"@en ;
-    ns1:plannedOutput "Demand Maximum"@en,
-        "Demand Minimum"@en,
-        "Overrides required in UI"@en ;
-    ns1:taxonomyLevel 6 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000032> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000030> ;
-    skos:definition "Manual data gathering of Blendstock demand and pricing into model"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000032" ;
-    skos:prefLabel "Gather Committed Deals, Spot Opportunities, and Export Demand at Regional Level for Blendstocks (non-Crude)"@en ;
-    ns1:plannedInput "Committed, Export, and Spot Deals for Blendstocks"@en ;
-    ns1:plannedOutput "Demand Maximum"@en,
-        "Demand Minimum"@en,
-        "Overrides required in UI"@en ;
-    ns1:taxonomyLevel 6 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000033> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000030> ;
-    skos:definition "Manual data gathering of Feedstock demand and pricing into model"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000033" ;
-    skos:prefLabel "Gather Committed Deals, Spot Opportunities, and Export Demand at Regional Level for Feedstocks (non-Crude)"@en ;
-    ns1:plannedInput "Committed, Export, and Spot Deals for Feedstocks"@en ;
-    ns1:plannedOutput "Demand Maximum"@en,
-        "Demand Minimum"@en,
-        "Overrides required in UI"@en ;
-    ns1:taxonomyLevel 6 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000034> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000030> ;
-    skos:definition "Manual data gathering of Asphalt demand and pricing into model"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000034" ;
-    skos:prefLabel "Gather Committed Deals, Spot Opportunities, and Export Demand at Regional Level for Asphalt"@en ;
-    ns1:plannedInput "Asphalt Demand"@en ;
-    ns1:plannedOutput "Demand Maximum"@en,
-        "Demand Minimum"@en,
-        "Overrides required in UI"@en ;
-    ns1:taxonomyLevel 6 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000035> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000030> ;
-    skos:definition "Update Regional Premise"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000035" ;
-    skos:prefLabel "Update Regional Premise"@en ;
-    ns1:plannedInput "Data Objects for Regional Premise"@en,
-        "Updated Network Premise"@en,
-        "Updated Refinery Premise"@en ;
-    ns1:plannedOutput "Aligned Regional Premise"@en,
-        "Period Definition (XPIMS / DPO)"@en,
-        "Recommended out of cycle premise updates (Refinery, Network)"@en ;
-    ns1:taxonomyLevel 6 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000036> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000030> ;
-    skos:definition "Update Opening Inventory"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000036" ;
-    skos:prefLabel "Update Opening Inventory"@en ;
-    ns1:plannedInput "Opening Inventory at Refinery"@en,
-        "Opening Inventory at Terminals"@en ;
-    ns1:plannedOutput "Updated Opening Inventory at Refinery"@en,
-        "Updated Opening Inventory at Terminals"@en ;
-    ns1:taxonomyLevel 6 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000037> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000024> ;
-    skos:definition "Update Crude Avails and Crude Cost"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000037" ;
-    skos:prefLabel "Update Crude Avails and Crude Cost"@en ;
-    ns1:plannedInput "Regional and Periodic Crude Avails"@en,
-        "Regional and Periodic Crude Cost"@en ;
-    ns1:plannedOutput "Finalized Regional and Periodic Crude Avails"@en,
-        "Finalized Regional and Periodic Crude Cost"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000039> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000038> ;
-    skos:definition "Use Planning and Scheduling UI to identify any data inconsistencies"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000039" ;
-    skos:prefLabel "Identify inaccurate, out of range, or missing data for all data in UI (including periods identified)"@en ;
-    ns1:plannedInput "Demand Maximum"@en,
-        "Demand Minimum"@en ;
-    ns1:plannedOutput "Overrides Required in UI"@en ;
-    ns1:taxonomyLevel 6 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000040> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000038> ;
-    skos:definition "Check if Regional and Distribution Plan inputs are consistent"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000040" ;
-    skos:prefLabel "Identify data gaps between Regional and Distribution Plan inputs"@en ;
-    ns1:plannedInput "Initial Distribution Plan in UI"@en,
-        "Initial Regional Plan in UI"@en ;
-    ns1:plannedOutput "Overrides Required Outside of UI"@en ;
-    ns1:taxonomyLevel 6 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000042> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000041> ;
-    skos:definition "Fix data inconsistencies after validation check"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000042" ;
-    skos:prefLabel "Address Data Inconsistencies if they Exist (Demand, Price, Opening Inventory, and Supply)"@en ;
-    ns1:plannedInput "Overrides Required in UI"@en,
-        "Regional and Distribution Plan Inputs in UI"@en ;
-    ns1:plannedOutput "Data Inconsistencies addressed for all data in UI"@en ;
-    ns1:taxonomyLevel 6 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000043> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000041> ;
-    skos:definition "Perform overrides in Planning and Scheduling UI to address data gaps between Regional and Distribution Plan inputs"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000043" ;
-    skos:prefLabel "Perform overrides against data gaps for Regional and Distribution Plan inputs"@en ;
-    ns1:plannedInput "Overrides Required Outside of UI"@en ;
-    ns1:plannedOutput "Updated model inputs (DPO)"@en,
-        "Updated model inputs (XPIMS)"@en ;
-    ns1:taxonomyLevel 6 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000044> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000024> ;
-    skos:definition "Review demand and pricing forecast and make updates to inputs as needed in preparation of Market Outlook and Avails Meeting"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000044" ;
-    skos:prefLabel "Review model inputs for Market Outlook and Avails meeting"@en ;
-    ns1:plannedInput "Aligned Regional Premise"@en,
-        "Updated model inputs (DPO)"@en,
-        "Updated model inputs (XPIMS)"@en ;
-    ns1:plannedOutput "Draft Model Inputs (DPO)"@en,
-        "Draft Model Inputs (XPIMS)"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000045> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000024> ;
-    skos:definition "Publish model input spreadsheets for XPIMS and DPO"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000045" ;
-    skos:prefLabel "Publish data for model input"@en ;
-    ns1:plannedInput "Finalized model inputs (DPO)"@en,
-        "Finalized model inputs (XPIMS)"@en ;
-    ns1:plannedOutput "Model Input Spreadsheet (DPO)"@en,
-        "Model Input Spreadsheet (XPIMS)"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000047> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000046> ;
-    skos:definition "Business Analyst conducts analysis on historical data going into meeting"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000047" ;
-    skos:prefLabel "Analyze Forecast and Historical Market Data"@en ;
-    ns1:plannedInput "Draft Model Inputs (DPO)"@en,
-        "Draft Model Inputs (XPIMS)"@en ;
-    ns1:plannedOutput "Gaps and Insights Identified for Forecast Data"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000048> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000046> ;
-    skos:definition "Meeting documentation includes insights to the historical market data"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000048" ;
-    skos:prefLabel "Prepare Meeting Documentation"@en ;
-    ns1:plannedInput "Gaps and Insights Identified for Forecast Data"@en ;
-    ns1:plannedOutput "Meeting Agenda and Discussion Points"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000049> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000046> ;
-    skos:definition "Key meeting outcome includes aligned list of standard scenarios"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000049" ;
-    skos:prefLabel "Publish Meeting Outcomes"@en ;
-    ns1:plannedInput "Meeting Agenda and Discussion Points"@en ;
-    ns1:plannedOutput "Aligned List of Standard Scenarios and Modifications"@en,
-        "Suggested Changes to Data Inputs"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000050> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000046> ;
-    skos:definition "Update demand and pricing data based on market demand and pricing outlook discussions"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000050" ;
-    skos:prefLabel "Update Data Inputs Based on Outcomes of Market Outlook and Avails Meeting"@en ;
-    ns1:plannedInput "Suggested Changes to Data Inputs"@en ;
-    ns1:plannedOutput "Finalized Model Inputs (DPO)"@en,
-        "Finalized Model Inputs (XPIMS)"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000052> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000051> ;
-    skos:definition "Develop and stabilize input solution in PPIMS"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000052" ;
-    skos:prefLabel "Generate PPIMS Base Models"@en ;
-    ns1:plannedInput "Finalized Refinery Premise"@en,
-        "Product Demand / Pricing"@en,
-        "XPIMS Period Definition"@en ;
-    ns1:plannedOutput "Stabilized Input Solution"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000053> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000051> ;
-    skos:definition "Run XPIMS model input spreadsheet and generate XPIMS base plan"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000053" ;
-    skos:prefLabel "Generate XPIMS Base Plan"@en ;
-    ns1:plannedInput "Model Input Spreadsheet (XPIMS)"@en,
-        "Stabilized Input Solution"@en ;
-    ns1:plannedOutput "Points of Reconciliation (DPO)"@en,
-        "XPIMS Base Plan"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000055> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000054> ;
-    skos:definition "Standard list of scenarios developed from Market Outlook and Avails; Run scenarios in XPIMS Base Plan"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000055" ;
-    skos:prefLabel "Run list of standard scenarios for evaluation"@en ;
-    ns1:plannedInput "Aligned List of Standard Scenarios"@en,
-        "XPIMS Base Plan"@en ;
-    ns1:plannedOutput "Analysis outcomes from run of standard scenarios"@en,
-        "Initial list of identified opportunities and value added for out-months"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000056> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000054> ;
-    skos:definition "Initial analysis conducted by Regional Production Planner on recommended additional scenarios"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000056" ;
-    skos:prefLabel "Identify Additional scenarios based on outcome analysis"@en ;
-    ns1:plannedInput "Analysis outcomes from run of standard scenarios"@en ;
-    ns1:plannedOutput "Recommendation for scenarios"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000057> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000054> ;
-    skos:definition "Review scenario results from XPIMS Base Plan and align on additional scenario runs if needed"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000057" ;
-    skos:prefLabel "Conduct Business Tactics Discussion"@en ;
-    ns1:plannedInput "Aligned List of Standard Scenarios"@en,
-        "Initial list of identified opportunities and value added for out-months"@en,
-        "Recommendation for scenarios"@en ;
-    ns1:plannedOutput "Actions Identified to incorporate into Regional Plan"@en,
-        "List of additional scenarios (if needed)"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000058> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000054> ;
-    skos:definition "Run additional scenarios beyond standard list of scenarios aligned upon; analyze data and publish to Planning DB"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000058" ;
-    skos:prefLabel "Run additional scenarios identified from Business Tactics Discussion"@en ;
-    ns1:plannedInput "List of additional scenarios (if needed)"@en ;
-    ns1:plannedOutput "Scenario outcomes and recommendations for forecast"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000059> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000054> ;
-    skos:definition "Regional Production Planner and Distribution Planner collaborate to reconcile model outputs during XPIMS <> DPO Reconciliation; Run feasibility check with DPO model"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000059" ;
-    skos:prefLabel "Facilitate Alignment for Identified Points of Reconciliation between XPIMS and DPO Output"@en ;
-    ns1:plannedInput "DPO Base Plan"@en,
-        "Points of Reconciliation (DPO)"@en,
-        "Points of Reconciliation (XPIMS)"@en,
-        "XPIMS Base Plan"@en ;
-    ns1:plannedOutput "Direction on updates to Network Constraints"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000061> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000060> ;
-    skos:definition "Make updates to DPO model inputs based on outcomes of XPIMS <> DPO Reconciliation"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000061" ;
-    skos:prefLabel "Update Network Constraints for DPO Plan"@en ;
-    ns1:plannedInput "Direction on updates to Network Constraints"@en ;
-    ns1:plannedOutput "Reconciled Regional Plan"@en ;
-    ns1:taxonomyLevel 6 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000062> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000060> ;
-    skos:definition "Make updates to XPIMS model inputs based on outcomes of XPIMS <> DPO Reconciliation"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000062" ;
-    skos:prefLabel "Update Model Constraints for XPIMS Plan"@en ;
-    ns1:plannedInput "Direction on updates to Network Constraints"@en ;
-    ns1:plannedOutput "Reconciled Regional Plan"@en ;
-    ns1:taxonomyLevel 6 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000063> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000054> ;
-    skos:definition "Check output of Reconciled Regional Plan and validate feasibility in PPIMS model"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000063" ;
-    skos:prefLabel "Conduct plan feasibility check for PPIMS"@en ;
-    ns1:plannedInput "Draft Plan of M+1 (PPIMS)"@en,
-        "Reconciled Regional Plan (XPIMS)"@en ;
-    ns1:plannedOutput "Direction on changes needed in Reconciled Regional Plan"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000064> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000054> ;
-    skos:definition "Regional Production Planner and Distribution Planner collaborate to reconcile any additional model outputs from PPIMS feasibility check"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000064" ;
-    skos:prefLabel "Update XPIMS Plan based on PPIMS plan feasibility check"@en ;
-    ns1:plannedInput "Direction on changes needed in Reconciled Regional Plan"@en ;
-    ns1:plannedOutput "Updated Reconciled Regional Plan"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000065> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000054> ;
-    skos:definition "Regional Production Planner and Distribution Planner collaborate to reconcile any additional model outputs from PPIMS feasibility check"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000065" ;
-    skos:prefLabel "Consolidate MOP XPIMS plan for MOP Review"@en ;
-    ns1:plannedInput "Finalized Distribution Plan"@en,
-        "Updated Reconciled Regional Plan"@en ;
-    ns1:plannedOutput "Final Base Plan"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000067> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000066> ;
-    skos:changeNote "core 2.4.0 (2026-10-26): renamed from 'Obtain latest XPIMS MOP model' to 'Obtain latest XPIMS MOP model for Crude Oil Evaluation', the name the process map gives it from commit 4906666, by MPC-P12 (the decision of 2026-10-26). The old name, which other processes shared, is kept as the prior preferred label."@en ;
-    skos:definition "Obtain latest XPIMS model in support of COE; Validate latest plan"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000067" ;
-    skos:prefLabel "Obtain latest XPIMS MOP model for Crude Oil Evaluation"@en ;
-    ns1:plannedInput "Final Base Plan"@en ;
-    ns1:plannedOutput "Latest Final Base Plan"@en ;
-    ns1:priorPreferredLabel "Obtain latest XPIMS MOP model"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000068> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000066> ;
-    skos:definition "Refresh inputs going into COEs"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000068" ;
-    skos:prefLabel "Refresh Crude Avails and Crude Cost"@en ;
-    ns1:plannedInput "Finalized Regional and Periodic Crude Avails"@en,
-        "Finalized Regional and Periodic Crude Cost"@en,
-        "Latest Final Base Plan"@en ;
-    ns1:plannedOutput "Base Case for COE"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000069> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000066> ;
-    skos:definition "Align on step cases to run for COEs"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000069" ;
-    skos:prefLabel "Develop Crude Evaluation Step Cases"@en ;
-    ns1:plannedInput "Base Case for COE"@en,
-        "Crude Step Cases by plan periods"@en ;
-    ns1:plannedOutput "Crude Step Cases created in XPIMS"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000070> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000066> ;
-    skos:definition "Run Crude step cases in XPIMS"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000070" ;
-    skos:prefLabel "Run Base Case and Crude Step Cases"@en ;
-    ns1:plannedInput "Crude Step Cases created in XPIMS model"@en ;
-    ns1:plannedOutput "Crude Step Cases run in XPIMS"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000071> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000066> ;
-    skos:definition "Generate COE Report for viewing"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000071" ;
-    skos:prefLabel "Publish COE results"@en ;
-    ns1:plannedInput "Crude Step Cases run in XPIMS"@en ;
-    ns1:plannedOutput "COE Report - Relative Refining Value (Regional)"@en,
-        "RRVs into VALT to be evaluated"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000072> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000066> ;
-    skos:definition "Discuss COE results and additional scenarios to be run"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000072" ;
-    skos:prefLabel "Conduct Weekly Crude Optimization Meeting"@en ;
-    ns1:plannedInput "COE Report - Relative Refining Value (Regional)"@en,
-        "RRVs into VALT to be evaluated"@en ;
-    ns1:plannedOutput "Crude Step Cases by Plan Periods"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000074> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000073> ;
-    skos:changeNote "core 2.4.0 (2026-10-26): renamed from 'Obtain latest XPIMS MOP model' to 'Obtain latest XPIMS MOP model for Product Evaluation', the name the process map gives it from commit 4906666, by MPC-P12 (the decision of 2026-10-26). The old name, which other processes shared, is kept as the prior preferred label."@en ;
-    skos:definition "Obtain latest XPIMS model in support of COP; Validate latest plan"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000074" ;
-    skos:prefLabel "Obtain latest XPIMS MOP model for Product Evaluation"@en ;
-    ns1:plannedInput "Final Base Plan"@en ;
-    ns1:plannedOutput "Latest Final Base Plan"@en ;
-    ns1:priorPreferredLabel "Obtain latest XPIMS MOP model"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000075> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000073> ;
-    skos:definition "Refresh inputs going into COPs"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000075" ;
-    skos:prefLabel "Refresh Product Pricing and Demands"@en ;
-    ns1:plannedInput "Initial Product Demands"@en,
-        "Initial Product Pricing"@en ;
-    ns1:plannedOutput "Updated Product Demand Volume"@en,
-        "Updated Product Pricing"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000076> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000073> ;
-    skos:definition "Align on step cases for out months"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000076" ;
-    skos:prefLabel "Develop Step Cases for Out Month Horizon"@en ;
-    ns1:plannedInput "Latest Final Base Plan"@en,
-        "Step Cases for Alky Feed COPs"@en,
-        "Step Cases for Asphalt COPs"@en,
-        "Step Cases for Clean Products COPs"@en,
-        "Step Cases for Gas Oil COPs"@en,
-        "Step Cases for Heavy Oil COPs"@en,
-        "Step Cases for Intermediate and Component COPs"@en,
-        "Step Cases for NGL COPs"@en,
-        "Step Cases for PetChem (Cumene) COPs"@en ;
-    ns1:plannedOutput "Step Cases Created in XPIMS model"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000077> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000073> ;
-    skos:definition "Run step cases in XPIMS model"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000077" ;
-    skos:prefLabel "Run Step Cases for Out Month Horizon"@en ;
-    ns1:plannedInput "Step Cases Created in XPIMS model"@en ;
-    ns1:plannedOutput "Step Cases run in XPIMS model"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000078> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000073> ;
-    skos:definition "Publish COP / ACOP reports"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000078" ;
-    skos:prefLabel "Publish COP / ACOP results"@en ;
-    ns1:plannedInput "Step Cases run in XPIMS model"@en ;
-    ns1:plannedOutput "COP / ACOP Reports - Regional Incentives"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000080> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000079> ;
-    skos:definition "Review Regional Plan, out-month strategy, and key scenarios"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000080" ;
-    skos:prefLabel "Conduct MOP Strategy Review"@en ;
-    ns1:plannedInput "Final Base Plan"@en,
-        "Scenario outcomes and recommendations for forecast"@en ;
-    ns1:plannedOutput "Aligned Draft Forecast (Based on Recommended Scenarios)"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000081> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000079> ;
-    skos:definition "Review Look Forward Analysis and Scenarios Review Recommendations Analysis and scenarios"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000081" ;
-    skos:prefLabel "Conduct Management Review with Leadership"@en ;
-    ns1:plannedInput "Current Steer and YTD Performance of Strategy"@en,
-        "Review of \"Lagging“ and “Leading” Metrics and KPIs for Business Performance"@en ;
-    ns1:plannedOutput "New Activities aligned"@en,
-        "Suggested Changes to Final Base Plan from Management Review"@en,
-        "Updated Strategic Steer"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000082> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000079> ;
-    skos:definition "Update regional plan based on outputs of Management Review"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000082" ;
-    skos:prefLabel "Update Regional Plan"@en ;
-    ns1:plannedInput "Suggested Changes to Final Plan from Management Review"@en ;
-    ns1:plannedOutput "Finalized MOP (Basis for Backcasting) - XPIMS model"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000083> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000079> ;
-    skos:definition "Report out actions and decisions from meeting"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000083" ;
-    skos:prefLabel "Communicate Decisions and Actions from Management Review Meeting"@en ;
-    ns1:plannedInput "Backcast Opportunities Pushed for Execution"@en,
-        "Recommendations to Changes in Future Month Evaluations"@en ;
-    ns1:plannedOutput "Notes and Actions from Management Review"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000086> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000084> ;
-    skos:definition "Publish distribution targets for in-month DPO Runs"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000086" ;
-    skos:prefLabel "Publish Distribution Targets"@en ;
-    ns1:plannedInput "Finalized MOP (Basis for Backcasting) - XPIMS model"@en ;
-    ns1:plannedOutput "Plan Handed Over for Execution"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000089> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000088> ;
-    skos:definition "Review data objects included in Network Premise"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000089" ;
-    skos:prefLabel "Review business context and identify data objects requiring changes in Network Premise"@en ;
-    ns1:plannedInput "Data objects for Network Premise"@en ;
-    ns1:plannedOutput "Updated Data Objects for Network Premise"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000090> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000088> ;
-    skos:definition "Utilize Premise Review meeting to align on overrides required"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000090" ;
-    skos:prefLabel "Engage Key stakeholders to finalize overrides and develop rationale for Network Premise"@en ;
-    ns1:plannedInput "Updated Data Objects for Network Premise"@en ;
-    ns1:plannedOutput "Overrides Required in Network Premise"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000091> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000088> ;
-    skos:definition "Update Network Premise based on aligned overrides"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000091" ;
-    skos:prefLabel "Perform overrides (with rationale) in Network Premise"@en ;
-    ns1:plannedInput "Overrides Required in Network Premise"@en ;
-    ns1:plannedOutput "Draft Network Premise"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000092> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000088> ;
-    skos:definition "Review out of cycle constraints and update premise as needed"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000092" ;
-    skos:prefLabel "Identify changes needed out of cycle for network premise"@en ;
-    ns1:plannedInput "Draft Network Premise"@en,
-        "Recommended Out of Cycle Network Premise Updates"@en ;
-    ns1:plannedOutput "Finalized Network Premise"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000094> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000093> ;
-    skos:definition "Run DPO model input spreadsheet and generate DPO base plan"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000094" ;
-    skos:prefLabel "Generate DPO Base Plan"@en ;
-    ns1:plannedInput "Finalized Network Premise"@en,
-        "Model Input Spreadsheet (DPO)"@en ;
-    ns1:plannedOutput "DPO Base Plan"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000095> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000093> ;
-    skos:definition "Review DPO Base Plan output in XPIMS <>DPO Reconciliation Meeting and reconcile model constraints between XPIMS and DPO"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000095" ;
-    skos:prefLabel "Share DPO Base Plan in XPIMS DPO Reconciliation"@en ;
-    ns1:plannedInput "DPO Base Plan"@en ;
-    ns1:plannedOutput "Points of Reconciliation (XPIMS)"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000097> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000096> ;
-    skos:definition "Review distribution network constraints and evaluate impacts to distribution plan (e.g., network maintenance activitiy)"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000097" ;
-    skos:prefLabel "Receive updated constraints from Schedulers for impacts to Distribution Plan"@en ;
-    ns1:plannedInput "Recommended model constraint updates (DPO)"@en ;
-    ns1:plannedOutput "Finalized model constraint updates (DPO)"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000098> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000096> ;
-    skos:definition "Make updates to Distribution Plan in DPO"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000098" ;
-    skos:prefLabel "Perform updates to Distribution Plan"@en ;
-    ns1:plannedInput "DPO Base Plan"@en,
-        "Finalized model constraints (DPO)"@en ;
-    ns1:plannedOutput "Finalized Distribution Plan"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000099> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000087> ;
-    skos:definition "Check and Update (as needed) Demand, Pricing, Crude, Premise, and Inventory Levels for Local Level for month M"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000099" ;
-    skos:prefLabel "Handover Final Distribution Plan"@en ;
-    ns1:plannedInput "Finalized Distribution Plan"@en ;
-    ns1:plannedOutput "Targets to Distribution Schedule"@en ;
-    ns1:taxonomyLevel 4 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000114> a skos:Concept ;
     dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-19 (process-map gap: movement losses and gains); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000109> ;
@@ -792,131 +54,6 @@ Out of scope: Enterprise master-data policy and governance standards (Data Gover
     skos:prefLabel "Reconcile Movement Losses and Gains"@en ;
     skos:scopeNote "Gains and losses come from pressure and temperature changes, evaporation and differences between meter readings and other measurement methods; until settled, an imbalance is carried as an asset or a payable, and it is settled in cash, by physical delivery of volumes from another source, or tracked and settled later (MPLX FY2025 Form 10-K, Note 2, Imbalances). API MPMS Chapter 17.5 (marine cargo quantity differences) and Chapter 23 (loss and gain on non-marine systems) are the industry standards for this work. Produces the Loss Control data product (the decision of 2026-10-19)."@en ;
     ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000130> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000129> ;
-    skos:definition "Review data objects included in Refinery Premise"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000130" ;
-    skos:prefLabel "Review business context and identify data objects requiring changes in Refinery Premise"@en ;
-    ns1:plannedInput "Data objects for Refinery Premise"@en ;
-    ns1:plannedOutput "Updated Data Objects for Refinery Premise"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000131> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000129> ;
-    skos:definition "Utilize Premise Review meeting to align on overrides required"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000131" ;
-    skos:prefLabel "Engage Key stakeholders to finalize overrides and develop rationale for Refinery Premise"@en ;
-    ns1:plannedInput "Updated Data Objects for Refinery Premise"@en ;
-    ns1:plannedOutput "Overrides Required in Network Premise"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000132> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000129> ;
-    skos:definition "Update Refinery Premise based on aligned overrides"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000132" ;
-    skos:prefLabel "Perform overrides (with rationale) in Refinery Premise"@en ;
-    ns1:plannedInput "Overrides Required in Network Premise"@en ;
-    ns1:plannedOutput "Draft Refinery Premise"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000133> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000129> ;
-    skos:definition "Review out of cycle constraints and update premise as needed"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000133" ;
-    skos:prefLabel "Identify changes needed out of cycle for refinery premise"@en ;
-    ns1:plannedInput "Draft Refinery Premise"@en,
-        "Recommended Out of Cycle Refinery Premise Updates"@en ;
-    ns1:plannedOutput "Finalized Refinery Premise"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000135> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000134> ;
-    skos:definition "Perform review of demand targets for month M+1"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000135" ;
-    skos:prefLabel "Perform Initial Review of M+1"@en ;
-    ns1:plannedInput "Finalized Refinery Premise"@en,
-        "Reconciled Regional Plan"@en,
-        "Refinery Premise (Assumption Basis)"@en ;
-    ns1:plannedOutput "Draft Plan of M+1 (PPIMS)"@en,
-        "Recommended Out of Cycle Refinery Premise Updates"@en,
-        "Suggested Changes to Premise (if needed)"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000136> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000134> ;
-    skos:definition "Receive handover of M+1 plan from Planning team"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000136" ;
-    skos:prefLabel "Receive Handover of M+1 Plan"@en ;
-    ns1:plannedInput "Plan Handed Over for Execution"@en ;
-    ns1:plannedOutput "Final Updated Plan of M+1 (PPIMS)"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000137> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000128> ;
-    skos:definition "Check and Update (as needed) Demand, Pricing, Crude, Premise, and Inventory Levels for Local Level for month M"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000137" ;
-    skos:prefLabel "Refresh Refinery Plan for month M"@en ;
-    ns1:plannedInput "Updated Plan of M+1 (PPIMS)"@en,
-        "Updates Post P-B Handover"@en ;
-    ns1:plannedOutput "Refreshed Final Plan of Month M (PPIMS)"@en ;
-    ns1:taxonomyLevel 4 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000139> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000138> ;
-    skos:definition "Review Market Scenarios for prompt month horizon"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000139" ;
-    skos:prefLabel "Evaluate Market Scenarios Identified for Prompt Month Horizon"@en ;
-    ns1:plannedInput "Evaluation Scenarios Identified for Prompt Month Horizon"@en ;
-    ns1:plannedOutput "Evaluation Outcomes for identified scenarios"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000140> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000138> ;
-    skos:definition "Develop step cases for aligned scenarios"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000140" ;
-    skos:prefLabel "Develop Step Cases for Prompt Month Horizon"@en ;
-    ns1:plannedInput "Step Cases for Alky Feed COPs"@en,
-        "Step Cases for Asphalt COPs"@en,
-        "Step Cases for Gas Oil COPs"@en,
-        "Step Cases for Gasoline COPs"@en,
-        "Step Cases for Heavy Oil COPs"@en,
-        "Step Cases for Intermediate and Component COPs"@en,
-        "Step Cases for NGL COPs"@en,
-        "Step Cases for PetChem (Cumene) COPs"@en ;
-    ns1:plannedOutput "Step Cases Created in PPIMS"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000141> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000138> ;
-    skos:definition "Run Step Cases for Prompt Month Horizon; analyze and publish to Planning DB"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000141" ;
-    skos:prefLabel "Run Step Cases for Prompt Month Horizon"@en ;
-    ns1:plannedInput "Final Plan of Month M (PPIMS)"@en,
-        "Step Cases Created in PPIMS"@en ;
-    ns1:plannedOutput "COP / ACOP Reports - Refinery Incentives"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000142> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000128> ;
-    skos:definition "Communicate changes to plan to scheduling team"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000142" ;
-    skos:prefLabel "Communicate Changes to Scheduling"@en ;
-    ns1:plannedInput "Final Plan of M+1 (PPIMS)"@en,
-        "Final Plan of Month M (PPIMS)"@en ;
-    ns1:plannedOutput "Schedule in APS"@en ;
-    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000144> a skos:Concept ;
     dcterms:provenance "Parked by PTC-001 (step3c-parked-tree-changes.md), 2026-09-18. the subject matter expert accepted Option A: this node leaves Refinery Planning. It cannot be moved yet — verified against downstream_process_map.json, the destination domain has no decomposition at all, so there is no parent to move it to. Set to blocked rather than left pending so it is not read as queued for definition. Revived by the Step 3d tree pass, not by a definition batch. Destination undecided: Finance or a future strategy domain. the subject matter expert ruled out creating a Strategy L1, since the ten L1 definitions are approved baseline and changing the L1 set is a charter-level decision. Step 3d PTC-001 tree pass (2026-09-21): stays blocked under PTC-001-B — enterprise strategy-ownership decision (options: Corporate Planning within Finance / Corporate Strategy / executive cross-functional governance). Parent Commercial Development tombstoned (owl:deprecated) pending PTC-001-B resolution."@en ;
@@ -1023,540 +160,6 @@ Out of scope: Setting and implementing customer sales prices, owned by Sales Pri
     ns1:primaryPurpose "Establish the reproducible price and economic assumption set used to value the optimization case."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
     ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000158> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000157> ;
-    skos:definition "Aggregate periodic data inputs into month average values from regional forecast model"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000158" ;
-    skos:prefLabel "Receive aggregated month average forecast data"@en ;
-    ns1:plannedInput "Crude Purchase Price"@en,
-        "Finalized DPO model"@en,
-        "Finalized XPIMS model"@en,
-        "Forecast Data Files - DPO"@en,
-        "Forecast Data Files - XPIMS"@en ;
-    ns1:plannedOutput "Aggregated Forecast Data - DPO"@en,
-        "Aggregated Forecast Data - XPIMS"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000160> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000159> ;
-    skos:definition "Receive actuals data for feedstock purchases / costs and IRT volumes / costs"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000160" ;
-    skos:prefLabel "Receive actual data for feedstock (crude, gas oil, etc.) purchases / costs and IRT volumes / costs"@en ;
-    ns1:plannedInput "CP, HP&P, NGL IRT Volume / Cost (Actuals)"@en,
-        "Crude Purchase Price (Actuals)"@en,
-        "Crude Purchase Volume (Actuals)"@en,
-        "HP&P and NGL Purchase Price (Consumption) (Actuals)"@en,
-        "Non-crude Purchase Price (Actuals)"@en,
-        "Non-crude Purchase Volume (Actuals)"@en ;
-    ns1:plannedOutput "Actuals Case Prep File"@en ;
-    ns1:taxonomyLevel 6 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000161> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000159> ;
-    skos:definition "Receive actuals data for product sales / purchases"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000161" ;
-    skos:prefLabel "Receive actual data for product sales/ purchases volumes"@en ;
-    ns1:plannedInput "CP Purchase Volumes (Actuals)"@en,
-        "CP Sales Volumes - Demand (Actuals)"@en,
-        "CP Sales Volumes - Spot (Actuals)"@en,
-        "HP&P Purchase Volume (Actuals)"@en,
-        "HP&P Sales Volume (Actuals)"@en,
-        "NGL Purchase Volume (Actuals)"@en,
-        "NGL Sales Volume (Actuals)"@en ;
-    ns1:plannedOutput "Actuals Case Prep File"@en ;
-    ns1:taxonomyLevel 6 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000162> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000159> ;
-    skos:definition "Receive actuals data for refinery operations"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000162" ;
-    skos:prefLabel "Receive actual data for refinery operations"@en ;
-    ns1:plannedInput "PROCLIM (Actuals)"@en,
-        "UTILITIES (Actuals)"@en,
-        "Unit BOUNDS (Actuals)"@en,
-        "Unit CAPS (Actuals)"@en ;
-    ns1:plannedOutput "Actuals Case Prep File"@en ;
-    ns1:taxonomyLevel 6 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000163> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000159> ;
-    skos:definition "Receive actuals data for network components - not currently including DPO information in PIMS backcast"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000163" ;
-    skos:prefLabel "Receive actual data for network components"@en ;
-    ns1:plannedInput "Network Availability"@en,
-        "Network Constraints"@en ;
-    ns1:plannedOutput "Actuals Case Prep File"@en ;
-    ns1:taxonomyLevel 6 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000164> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000159> ;
-    skos:definition "Receive actuals data for inventory & transfers"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000164" ;
-    skos:prefLabel "Receive actual data for inventory & transfers"@en ;
-    ns1:plannedInput "CP Inventory Volume/ Cost (Actuals)"@en,
-        "CP Regional Transfer Volume/ Cost (Actuals)"@en,
-        "HP&P and NGL Inventory/ Cost (Actuals)"@en ;
-    ns1:plannedOutput "Actuals Case Prep File"@en ;
-    ns1:taxonomyLevel 6 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000165> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000159> ;
-    skos:definition "Receive actual data for product pricing"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000165" ;
-    skos:prefLabel "Receive actual data product prices"@en ;
-    ns1:plannedInput "CP Purchase Price (Actuals)"@en,
-        "CP Sales Price (Demand) (Actuals)"@en,
-        "CP Sales Price (Exports) (Actuals)"@en,
-        "CP Sales Price (Spot) (Actuals)"@en,
-        "HP&P and NGL Sales Price (Production) (Actuals)"@en ;
-    ns1:plannedOutput "Actuals Case Prep File"@en ;
-    ns1:taxonomyLevel 6 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000166> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000156> ;
-    skos:definition "Receive latest XPIMS forecast model and update data inputs to establish the aggregated month average forecast for regional backcast"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000166" ;
-    skos:prefLabel "Set up and Stabilize Aggregated Forecast Model"@en ;
-    ns1:plannedInput "Aggregated Forecast Data - XPIMS"@en,
-        "Forecast Model - XPIMS"@en ;
-    ns1:plannedOutput "Aggregated Month Average Forecast (XPIMS)"@en ;
-    ns1:taxonomyLevel 4 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000167> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000156> ;
-    skos:definition "Update pricing to actuals and evaluate impact in backcasting dashboard (outside of LP)"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000167" ;
-    skos:prefLabel "Evaluate the price adjusted forecast against the original forecast"@en ;
-    ns1:plannedInput "Aggregated Month Average Forecast"@en,
-        "Consolidated Actuals Data (Pricing)"@en ;
-    ns1:plannedOutput "Price Adjusted GRM Waterfall"@en ;
-    ns1:taxonomyLevel 4 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000169> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000168> ;
-    skos:definition "Evaluate the impact of updating the forecast pricing with actuals pricing"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000169" ;
-    skos:prefLabel "Build and run the LP price adjusted forecast"@en ;
-    ns1:plannedInput "Aggregated Month Average Forecast"@en,
-        "Consolidated Actuals Data (Pricing)"@en ;
-    ns1:plannedOutput "Consolidated Actuals Data (Pricing)"@en,
-        "LP Price Adjusted Forecast - XPIMS"@en,
-        "XPIMS Case Results"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000170> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000168> ;
-    skos:definition "Publish backcasting case results to Planning DB"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000170" ;
-    skos:prefLabel "Publish LP Price Adjusted Forecast Results"@en ;
-    ns1:plannedInput "XPIMS Case Results"@en ;
-    ns1:plannedOutput "Published LP Price Adjusted Forecast Results (XPIMS)"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000172> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000171> ;
-    skos:definition "Evaluate impact of feed optimization case runs, including crude optimization and crude + feedstock optimization"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000172" ;
-    skos:prefLabel "Build and run feed optimization cases"@en ;
-    ns1:plannedInput "LP Price Adjusted Forecast - XPIMS"@en,
-        "Updated Feedstock Inputs based on relaxation criteria"@en ;
-    ns1:plannedOutput "XPIMS Case Structure"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000173> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000171> ;
-    skos:definition "Evaluate impact of product optimization case runs"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000173" ;
-    skos:prefLabel "Build and run product optimization cases"@en ;
-    ns1:plannedInput "LP Price Adjusted Forecast - XPIMS"@en,
-        "Updated Product Inputs based on relaxation criteria"@en ;
-    ns1:plannedOutput "XPIMS Case Structure"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000174> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000171> ;
-    skos:definition "Evaluate impact of unit optimization case run"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000174" ;
-    skos:prefLabel "Build and run unit optimization case"@en ;
-    ns1:plannedInput "LP Price Adjusted Forecast - XPIMS"@en,
-        "Updated Refinery Unit Inputs based on relaxation criteria"@en ;
-    ns1:plannedOutput "XPIMS Case Structure"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000175> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000171> ;
-    skos:definition "Evaluate impact of IRT case run"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000175" ;
-    skos:prefLabel "Build and run IRT optimization case"@en ;
-    ns1:plannedInput "LP Price Adjusted Forecast - XPIMS"@en,
-        "Updated transfer (IRT) Inputs based on relaxation criteria"@en ;
-    ns1:plannedOutput "XPIMS Case Structure"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000176> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000171> ;
-    skos:definition "Evaluate impact of distribution optimization case run"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000176" ;
-    skos:prefLabel "Build and run distribution optimization case"@en ;
-    ns1:plannedInput "LP Price Adjusted Forecast - XPIMS / DPO"@en,
-        "Updated distribution Inputs based on relaxation criteria"@en ;
-    ns1:plannedOutput "XPIMS Case Structure"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000177> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000171> ;
-    skos:definition "Evaluate impact of blue sky case 1 run (combine feed + product + IRT optimization)"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000177" ;
-    skos:prefLabel "Build and run blue sky case 1"@en ;
-    ns1:plannedInput "LP Price Adjusted Forecast (XPIMS)"@en,
-        "XPIMS Case Structure (Feed / Product / IRT Optimization)"@en ;
-    ns1:plannedOutput "XPIMS Case Results"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000178> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000171> ;
-    skos:definition "Evaluate impact of blue sky case 1 run (combine blue sky 1 + unit optimization)"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000178" ;
-    skos:prefLabel "Build and run blue sky case 2"@en ;
-    ns1:plannedInput "LP Price Adjusted Forecast (XPIMS)"@en,
-        "XPIMS Case Structure (Feed / Product / IRT / Unit Optimization)"@en ;
-    ns1:plannedOutput "XPIMS Case Results"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000179> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000171> ;
-    skos:definition "Publish backcasting case results to Planning DB"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000179" ;
-    skos:prefLabel "Publish optimization case results"@en ;
-    ns1:plannedInput "XPIMS Case Results"@en ;
-    ns1:plannedOutput "Published Optimization Results (XPIMS)"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000181> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000180> ;
-    skos:definition "Evaluate impact of actuals unplanned downtime case runs"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000181" ;
-    skos:prefLabel "Build and run unplanned downtime cases"@en ;
-    ns1:plannedInput "Consolidated Actuals Data (Updated Downtime Inputs)"@en,
-        "LP Price Adjusted Forecast - XPIMS"@en ;
-    ns1:plannedOutput "XPIMS Case Structure (Unplanned Downtime)"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000182> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000180> ;
-    skos:definition "Publish backcasting case results to Planning DB"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000182" ;
-    skos:prefLabel "Publish actuals case results"@en ;
-    ns1:plannedInput "XPIMS Case Results"@en ;
-    ns1:plannedOutput "Published Actuals Results (XPIMS)"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000183> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000180> ;
-    skos:definition "Evaluate impact of actuals global crude purchase case run"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000183" ;
-    skos:prefLabel "Build and run actual global crude purchase case"@en ;
-    ns1:plannedInput "Consolidated Actuals Data (Updated Crude Purchase Inputs)"@en,
-        "XPIMS Case Structure (Unplanned Downtime)"@en ;
-    ns1:plannedOutput "XPIMS Case Structure (Global Crude Purchase)"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000184> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000180> ;
-    skos:definition "Evaluate impact of actuals crude allocation case run"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000184" ;
-    skos:prefLabel "Build and run actual crude allocation case"@en ;
-    ns1:plannedInput "Consolidated Actuals Data (Updated Crude Allocation Inputs)"@en,
-        "XPIMS Case Structure (Global Crude Purchase)"@en ;
-    ns1:plannedOutput "XPIMS Case Structure (Crude Allocation)"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000185> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000180> ;
-    skos:definition "Evaluate impact of actuals non crude feed case run"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000185" ;
-    skos:prefLabel "Build and run actual non crude feed case"@en ;
-    ns1:plannedInput "Consolidated Actuals Data (Updated Non-Crude Feed Inputs)"@en,
-        "XPIMS Case Structure (Crude Allocation)"@en ;
-    ns1:plannedOutput "XPIMS Case Structure (Non Crude Feed)"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000186> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000180> ;
-    skos:definition "Evaluate impact of actuals IRTs case run"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000186" ;
-    skos:prefLabel "Build and run actual IRTs case"@en ;
-    ns1:plannedInput "Consolidated Actuals Data (Updated IRT Inputs)"@en,
-        "XPIMS Case Structure (Non Crude Feed)"@en ;
-    ns1:plannedOutput "XPIMS Case Structure (IRT)"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000187> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000180> ;
-    skos:definition "Evaluate impact of actuals product case run"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000187" ;
-    skos:prefLabel "Build and run actual product case"@en ;
-    ns1:plannedInput "Consolidated Actuals Data (Updated Product Inputs)"@en,
-        "XPIMS Case Structure (IRT)"@en ;
-    ns1:plannedOutput "XPIMS Case Structure (Product)"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000188> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000180> ;
-    skos:definition "Evaluate impact of actuals supply case run"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000188" ;
-    skos:prefLabel "Build and run actual supply case"@en ;
-    ns1:plannedInput "Consolidated Actuals Data (Updated Supply Inputs)"@en,
-        "XPIMS Case Structure (Product)"@en ;
-    ns1:plannedOutput "XPIMS Case Structure (Supply)"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000189> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000180> ;
-    skos:definition "Evaluate impact of actuals throughput case run"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000189" ;
-    skos:prefLabel "Build and run actual throughput case"@en ;
-    ns1:plannedInput "Consolidated Actuals Data (Updated Throughput Inputs)"@en,
-        "XPIMS Case Structure (Supply)"@en ;
-    ns1:plannedOutput "XPIMS Case Structure (Throughput)"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000190> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000180> ;
-    skos:definition "Evaluate impact of final actuals case run"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000190" ;
-    skos:prefLabel "Build and run final actual case"@en ;
-    ns1:plannedInput "XPIMS Case Structure (Throughput)"@en ;
-    ns1:plannedOutput "XPIMS Case Results"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000192> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000191> ;
-    skos:definition "Analyze backcast results and note impact on margin categories"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000192" ;
-    skos:prefLabel "Evaluate output w.r.t shift in margin and changes in parameters"@en ;
-    ns1:plannedInput "Published Actuals Results (DPO)"@en,
-        "Published Actuals Results (XPIMS)"@en,
-        "Published LP Price Adjusted Forecast Results (XPIMS)"@en,
-        "Published Optimization Results (DPO)"@en,
-        "Published Optimization Results (XPIMS)"@en ;
-    ns1:plannedOutput "Learnings from Backcast Runs"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000193> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000191> ;
-    skos:definition "Validate regional volume balance between final case and actuals"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000193" ;
-    skos:prefLabel "Establish difference between regional volume in final case and actual volume"@en ;
-    ns1:plannedInput "Published Actuals Results (DPO)"@en,
-        "Published Actuals Results (XPIMS)"@en,
-        "Published LP Price Adjusted Forecast Results (XPIMS)"@en,
-        "Published Optimization Results (DPO)"@en,
-        "Published Optimization Results (XPIMS)"@en ;
-    ns1:plannedOutput "Learnings from Backcast Runs"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000194> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000191> ;
-    skos:definition "Validate refinery production volume vs. actual volumes between final case and actuals"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000194" ;
-    skos:prefLabel "Establish difference between refinery production in final case and actual volumes"@en ;
-    ns1:plannedInput "Published Actuals Results (DPO)"@en,
-        "Published Actuals Results (XPIMS)"@en,
-        "Published LP Price Adjusted Forecast Results (XPIMS)"@en,
-        "Published Optimization Results (DPO)"@en,
-        "Published Optimization Results (XPIMS)"@en ;
-    ns1:plannedOutput "Learnings from Backcast Runs"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000195> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000191> ;
-    skos:definition "Identify GRM impact for each category on GRM waterfall visualization"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000195" ;
-    skos:prefLabel "Capture the impact of each event on GRM waterfall"@en ;
-    ns1:plannedInput "Published Actuals Results (DPO)"@en,
-        "Published Actuals Results (XPIMS)"@en,
-        "Published LP Price Adjusted Forecast Results (XPIMS)"@en,
-        "Published Optimization Results (DPO)"@en,
-        "Published Optimization Results (XPIMS)"@en ;
-    ns1:plannedOutput "Learnings from Backcast Runs"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000196> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000191> ;
-    skos:definition "Analyze backcast results and note RCA outcomes"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000196" ;
-    skos:prefLabel "Collate RCA and potential action items for all high-level impact areas"@en ;
-    ns1:plannedInput "Learnings from Backcast Runs"@en ;
-    ns1:plannedOutput "Actions Identified from previous backcasts"@en,
-        "RCA output"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000198> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000197> ;
-    skos:definition "Generate materials to discuss GRM impacts for the region"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000198" ;
-    skos:prefLabel "Prepare monthly GRM waterfall for the region"@en ;
-    ns1:plannedInput "Learnings from Backcast Runs"@en ;
-    ns1:plannedOutput "Monthly GRM cascade (Refinery)"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000199> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000197> ;
-    skos:definition "Generate reports to discuss RCA outcomes"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000199" ;
-    skos:prefLabel "Prepare reports highlighting root causes for each events"@en ;
-    ns1:plannedInput "Actions Identified from previous backcasts"@en,
-        "RCA output"@en ;
-    ns1:plannedOutput "RCA Findings"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000200> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000197> ;
-    skos:definition "Generate reports to discuss backcast reports and future opportunities"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000200" ;
-    skos:prefLabel "Prepare full potential (optimized) reports and trends"@en ;
-    ns1:plannedInput "Monthly GRM cascade (Refinery)"@en,
-        "RCA Findings"@en ;
-    ns1:plannedOutput "Draft Backcasting Report"@en,
-        "Regional Backcast and Identified Opportunities"@en,
-        "Review of \"Lagging\" Metrics and KPIs for Business Performance"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000201> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000197> ;
-    skos:definition "Communicate GRM impacts, RCA outcomes, and future opportunties"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000201" ;
-    skos:prefLabel "Conduct backcasting meeting(s)"@en ;
-    ns1:plannedInput "Draft Backcasting Report"@en,
-        "Regional Backcast and Identified Opportunities"@en,
-        "Review of \"Lagging\" Metrics and KPIs for Business Performance"@en ;
-    ns1:plannedOutput "Notes and Actions Identified from Backcasting Meeting"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000202> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000197> ;
-    skos:definition "Communicate GRM impacts, RCA outcomes, and future opportunities in broader, bimonthly meeting with leadership"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000202" ;
-    skos:prefLabel "Present outcomes in CCI Management Review meeting <TBD>"@en ;
-    ns1:plannedInput "Draft Backcasting Report"@en,
-        "Regional Backcast and Identified Opportunities"@en,
-        "Review of \"Lagging\" Metrics and KPIs for Business Performance"@en ;
-    ns1:plannedOutput "Notes and Actions Identified from CCI Management Review Meeting"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000203> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000197> ;
-    skos:definition "Identify improvement opportunities following RCA outcomes"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000203" ;
-    skos:prefLabel "Review all root causes along with next steps with all business units"@en ;
-    ns1:plannedInput "RCA Findings"@en ;
-    ns1:plannedOutput "Actions Identified from RCA Findings"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000205> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000204> ;
-    skos:definition "Make updates as needed to future backcasting case runs"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000205" ;
-    skos:prefLabel "Incorporate comments & notes from key meetings"@en ;
-    ns1:plannedInput "Draft Backcasting Report"@en,
-        "Notes and Actions Identified from Backcasting Meeting"@en,
-        "Notes and Actions Identified from CCI Management Review Meeting"@en ;
-    ns1:plannedOutput "Updated Backcasting Report"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000206> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000204> ;
-    skos:definition "Generate list of actions / improvement opportunities following key meetings and include in backcasting report"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000206" ;
-    skos:prefLabel "Prepare & review list of consolidated action items/ RCA opportunities"@en ;
-    ns1:plannedInput "Actions Identified from RCA Findings"@en,
-        "Updated Backcasting Report"@en ;
-    ns1:plannedOutput "Updated Backcasting Report"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000207> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000204> ;
-    skos:definition "Finalize backcasting report and publish to stakeholders"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000207" ;
-    skos:prefLabel "Finalize Backcasting Report"@en ;
-    ns1:plannedInput "Updated Backcasting Report"@en ;
-    ns1:plannedOutput "Final Backcasting Report"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000210> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000209> ;
-    skos:definition "Aggregate periodic data inputs into month average from forecast model"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000210" ;
-    skos:prefLabel "Aggregate periods for month average forecast"@en ;
-    ns1:plannedInput "Backcasting model - DPO"@en ;
-    ns1:plannedOutput "Final backcasting model - DPO"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000211> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000208> ;
-    skos:definition "Build and run actuals case stack in DPO - DPO actuals case stack to be defined"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000211" ;
-    skos:prefLabel "Evaluate actuals cases in DPO"@en ;
-    ns1:plannedInput "Updated Case Prep File"@en ;
-    ns1:plannedOutput "Published Actuals Results (DPO)"@en ;
-    ns1:taxonomyLevel 4 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000212> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000208> ;
-    skos:definition "Build and run optimization case stack in DPO - DPO optimization case stack to be defined"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000212" ;
-    skos:prefLabel "Evaluate optimization cases in DPO"@en ;
-    ns1:plannedInput "Updated Case Prep File"@en ;
-    ns1:plannedOutput "Published Optimization Results (DPO)"@en ;
-    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000219> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/10252> ;
@@ -2692,12 +1295,6 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
     ns1:factObject <https://w3id.org/ds-bp/ontology/process/DSBP-P-000127> ;
     ns1:factPredicate ns1:precedes ;
     ns1:factSubject <https://w3id.org/ds-bp/ontology/process/DSBP-P-000125> .
-
-<https://w3id.org/mpc/ontology/fact/CM-1-1-4--informedBy--CM-1-1-2-9-1> a ns1:CanonicalFact ;
-    ns1:evidenceRow "REL-00028" ;
-    ns1:factObject <https://w3id.org/ds-bp/ontology/process/DSBP-P-000085> ;
-    ns1:factPredicate ns1:informedBy ;
-    ns1:factSubject <https://w3id.org/ds-bp/ontology/process/DSBP-P-000128> .
 
 <https://w3id.org/mpc/ontology/fact/CM-1-1-4--informedBy--CM-1-2-5-2-3> a ns1:CanonicalFact ;
     ns1:evidenceRow "REL-00445" ;
@@ -6867,20 +5464,6 @@ Out of scope: Supply-planning master data (Maintain Supply Planning Master Data,
     ns1:responsibleDomain "Commercial & Marketing"@en ;
     ns1:taxonomyLevel 5 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000028> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000024> ;
-    skos:definition "Gather committed deals, spot opportunities, and export opportunities for Clean Products in Planning and Scheduling UI"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000028" ;
-    skos:prefLabel "Gather Automated Data Inputs"@en ;
-    ns1:plannedInput "Committed Deals, Exports, Spot Deals"@en,
-        "DPO Period Definition"@en,
-        "XPIMS Period Definition"@en ;
-    ns1:plannedOutput "Demand Maximum (Clean Products)"@en,
-        "Demand Minimum (Clean Products)"@en,
-        "Regional and Distribution Plan Inputs in UI"@en ;
-    ns1:taxonomyLevel 5 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000102> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/16820> ;
     dcterms:source <https://www.eia.gov/tools/glossary/>,
@@ -7005,15 +5588,17 @@ Out of scope: Measuring, counting, and reconciling inventory, owned by Measure I
     ns1:responsibleDomain "Commercial & Marketing"@en ;
     ns1:taxonomyLevel 5 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000209> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000208> ;
-    skos:definition "Update data inputs and obtain model to run distribution backcast"@en ;
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000156> a skos:Concept ;
+    dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/11222> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000002> ;
+    skos:definition "Reconcile actual regional supply, demand, production, inventory, product movements, and commercial outcomes against the approved plan and its contemporaneous assumptions and constraints; quantify and explain variances; and use the findings to improve subsequent regional planning and optimization cycles."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000209" ;
-    skos:prefLabel "Set up and stabilize base case for Distribution Backcast"@en ;
-    ns1:plannedInput "Backcasting model - DPO"@en ;
-    ns1:plannedOutput "Final backcasting model - DPO"@en ;
-    ns1:taxonomyLevel 4 .
+    skos:notation "DSBP-P-000156" ;
+    skos:prefLabel "Regional Backcasting"@en ;
+    skos:scopeNote "Regional Backcasting preserves and compares the approved planning baseline, actual outcomes, material assumptions, constraints, decisions, and variance explanations for a completed planning period. It produces commercially meaningful plan-versus-actual analysis — such as margin, price, volume, mix, yield, availability, inventory, logistics, quality, and customer-fulfillment variances — and feeds validated lessons into subsequent regional optimization. It does not replace Finance's statutory or management-close processes, SCM's execution control, or operating functions' technical root-cause investigations."@en ;
+    ns1:apqcMappingDecision <https://w3id.org/mpc/ontology/modules/core/apqc-mapping-decision/no-candidate> ;
+    ns1:enabledBy <https://w3id.org/ds-bp/ontology/process/DSBP-P-000154> ;
+    ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000215> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/20954> ;
@@ -9078,116 +7663,6 @@ Out of scope: Plan-versus-actual supply and distribution variance analysis (Regi
     ns1:responsibleDomain "Commercial & Marketing"@en ;
     ns1:taxonomyLevel 5 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000025> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000024> ;
-    skos:definition "Review draft refinery and network premise to align on period definition and updates to regional premise"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000025" ;
-    skos:prefLabel "Conduct Regional Premise Review"@en ;
-    ns1:plannedInput "Data Objects for Regional Premise"@en,
-        "Draft Network Premise"@en,
-        "Draft Refinery Premise"@en ;
-    ns1:plannedOutput "Aligned Regional Premise"@en,
-        "DPO Period Definition"@en,
-        "Recommended Out of Cycle Network Premise Updates"@en,
-        "Recommended Out of Cycle Refinery Premise Updates"@en,
-        "XPIMS Period Definition"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000038> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000024> ;
-    skos:definition "Check data for inconsistencies or gaps"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000038" ;
-    skos:prefLabel "Perform data validation checks"@en ;
-    ns1:plannedInput "Demand Maximum (Clean Products)"@en,
-        "Demand Maximum (non-Clean Products)"@en,
-        "Demand Minimum (Clean Products)"@en,
-        "Demand Minimum (non-Clean Products)"@en ;
-    ns1:plannedOutput "Overrides Required Outside of UI"@en,
-        "Overrides Required in UI"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000041> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000024> ;
-    skos:definition "Update data to address data inconsistencies"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000041" ;
-    skos:prefLabel "Update data inputs to address data inconsistencies and gaps"@en ;
-    ns1:plannedInput "Overrides Required Outside of UI"@en,
-        "Overrides Required in UI"@en,
-        "Regional and Distribution Plan Inputs in UI"@en ;
-    ns1:plannedOutput "Data Inconsistencies addressed for all data in UI"@en,
-        "Updated model inputs (DPO)"@en,
-        "Updated model inputs (XPIMS)"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000051> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000010> ;
-    skos:definition "Base Regional Plan is key input for XPIMS <> DPO Reconciliation"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000051" ;
-    skos:prefLabel "Develop Base Regional Plan"@en ;
-    ns1:plannedInput "Finalized Refinery Premise"@en,
-        "Model Input Spreadsheet (XPIMS)"@en,
-        "Product Demand / Pricing"@en,
-        "XPIMS Period Definition"@en ;
-    ns1:plannedOutput "Points of Reconciliation (DPO)"@en,
-        "XPIMS Base Plan"@en ;
-    ns1:taxonomyLevel 4 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000060> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000054> ;
-    skos:definition "Make updates to models inputs based on outcomes of XPIMS <> DPO Reconciliation"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000060" ;
-    skos:prefLabel "Update Model Constraints based on Outcomes of XPIMS <> DPO Reconciliation"@en ;
-    ns1:plannedInput "Direction on updates to Network Constraints"@en ;
-    ns1:plannedOutput "Reconciled Regional Plan"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000084> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000010> ;
-    skos:definition "Handover Regional Plan for execution"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000084" ;
-    skos:prefLabel "Handover Regional Plan"@en ;
-    ns1:plannedInput "Finalized MOP (Basis for Backcasting) - XPIMS model"@en ;
-    ns1:plannedOutput "Plan Handed Over for Execution"@en ;
-    ns1:taxonomyLevel 4 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000085> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000084> ;
-    skos:definition "Update premise solution with regional priorities (e.g., inventory strategy, refinery transfers, product allocation, etc.)"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000085" ;
-    skos:prefLabel "Publish Local Refinery Targets for Regional to Local Transition"@en ;
-    ns1:plannedInput "Finalized MOP (Basis for Backcasting) - XPIMS model"@en ;
-    ns1:plannedOutput "Plan Handed Over for Execution"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000093> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000087> ;
-    skos:definition "Base Distribution Plan is reconciled with Base Regional Plan in XPIMS <> DPO Reconciliation"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000093" ;
-    skos:prefLabel "Develop Base Distribution Plan"@en ;
-    ns1:plannedInput "Finalized Network Premise"@en,
-        "Model Input Spreadsheet (DPO)"@en ;
-    ns1:plannedOutput "Points of Reconciliation (XPIMS)"@en ;
-    ns1:taxonomyLevel 4 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000096> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000087> ;
-    skos:definition "Check and Update (as needed) Demand, Pricing, Crude, Premise, and Inventory Levels for Local Level for month M"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000096" ;
-    skos:prefLabel "Develop Final Distribution Plan"@en ;
-    ns1:plannedInput "DPO Base Plan"@en,
-        "Recommended model constraint updates (DPO)"@en ;
-    ns1:plannedOutput "Finalized Distribution plan"@en ;
-    ns1:taxonomyLevel 4 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000101> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/16501> ;
     dcterms:source <https://doi.org/10.1007/978-3-319-42421-7_3>,
@@ -9379,49 +7854,6 @@ Out of scope: Physical additive injection, blending, and testing (Midstream, Ref
     ns1:primaryPurpose "Ensure re-designated stock is qualified, authorized, and correctly reflected in records."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
     ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000134> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000128> ;
-    skos:definition "Receive Handover of M+1 Month Plan from Planning to Business Including Refinery Level Demand Targets from Regional Plan Output"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000134" ;
-    skos:prefLabel "Receive RO Targets"@en ;
-    ns1:plannedInput "Finalized Refinery Premise"@en,
-        "Plan Handed Over for Execution"@en,
-        "Reconciled Regional Plan"@en,
-        "Refinery Premise (Assumption Basis)"@en ;
-    ns1:plannedOutput "Final Updated Plan of M+1 (PPIMS)"@en ;
-    ns1:taxonomyLevel 4 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000157> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000156> ;
-    skos:definition "Receive actuals and forecast data for backcast runs"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000157" ;
-    skos:prefLabel "Generate Inputs for Regional Backcast"@en ;
-    ns1:plannedInput "Actuals Data - DPO"@en,
-        "Actuals Data - XPIMS"@en,
-        "Finalized DPO model"@en,
-        "Finalized XPIMS model"@en,
-        "Forecast Data Files - XPIMS"@en ;
-    ns1:plannedOutput "Aggregated Forecast Data - DPO"@en,
-        "Aggregated Forecast Data - XPIMS"@en,
-        "Consolidated Actuals Data - DPO"@en,
-        "Consolidated Actuals Data - XPIMS"@en ;
-    ns1:taxonomyLevel 4 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000168> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000156> ;
-    skos:definition "Evaluate impact of LP price adjusted case run"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000168" ;
-    skos:prefLabel "Evaluate the LP price adjusted forecast against the original forecast"@en ;
-    ns1:plannedInput "Aggregated Month Average Forecast"@en,
-        "Consolidated Actuals Data (Pricing)"@en ;
-    ns1:plannedOutput "Consolidated Actuals Data (Pricing)"@en,
-        "LP Price Adjusted Forecast - XPIMS"@en,
-        "Published LP Price Adjusted Forecast Results (XPIMS)"@en ;
-    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000220> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/12916> ;
@@ -11718,25 +10150,6 @@ Out of scope: Customer-initiated order capture (Order Management, CM-1-3-7) | te
     ns1:responsibleDomain "Commercial & Marketing"@en ;
     ns1:taxonomyLevel 5 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000138> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000128> ;
-    skos:definition "Evaluate aligned scenarios for prompt month horizon"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000138" ;
-    skos:prefLabel "Perform Prompt Month Evaluations"@en ;
-    ns1:plannedInput "Evaluation Scenarios Identified for Prompt Month Horizon"@en,
-        "Final Plan of Month M (PPIMS)"@en,
-        "Step Cases for Alky Feed COPs"@en,
-        "Step Cases for Asphalt COPs"@en,
-        "Step Cases for Gas Oil COPs"@en,
-        "Step Cases for Gasoline COPs"@en,
-        "Step Cases for Heavy Oil COPs"@en,
-        "Step Cases for Intermediate and Component COPs"@en,
-        "Step Cases for NGL COPs"@en,
-        "Step Cases for PetChem (Cumene) COPs"@en ;
-    ns1:plannedOutput "COP / ACOP Reports - Refinery Incentives"@en ;
-    ns1:taxonomyLevel 4 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000149> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/20732> ;
     dcterms:source <https://egon.cheme.cmu.edu/Papers/Su_IntegratedRefineryPlanning.pdf>,
@@ -11803,18 +10216,6 @@ Out of scope: Selecting and approving the production plan, owned by Refinery Pla
     ns1:primaryPurpose "Issue and register the approved monthly production plan as the plan of record."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
     ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000204> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000156> ;
-    skos:definition "Review notes and actions from key meetings and finalize backcasting report"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000204" ;
-    skos:prefLabel "Distribute final report with agreed upon action plans"@en ;
-    ns1:plannedInput "Actions Identified from RCA Findings"@en,
-        "Notes and Actions Identified from Backcasting Meeting"@en,
-        "Notes and Actions Identified from CCI Management Review Meeting"@en ;
-    ns1:plannedOutput "Final Backcasting Report"@en ;
-    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000213> a skos:Concept ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000684> ;
@@ -14226,41 +12627,13 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     dcterms:title "FASB Accounting Standards Codification"@en ;
     rdfs:comment "Cited for Topic 815, Derivatives and Hedging. The codification site refused an automated read on 2026-11-28; its text needs a subscription"@en .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000046> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000010> ;
-    skos:definition "Discuss market demand and pricing outlook and align on list of standard scenarios for evaluation"@en ;
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000087> a skos:Concept ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000002> ;
+    skos:definition "Covers distribution planning connections to Regional Optimization plus product scheduling, physical distribution scheduling, inventory management, and secondary distribution."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000046" ;
-    skos:prefLabel "Conduct Market Outlook and Avails Meeting"@en ;
-    ns1:plannedInput "Draft Model Inputs (DPO)"@en,
-        "Draft Model Inputs (XPIMS)"@en ;
-    ns1:plannedOutput "Aligned List of Standard Scenarios and Modifications"@en,
-        "Finalized model inputs (DPO)"@en,
-        "Finalized model inputs (XPIMS)"@en,
-        "Planning Insights and Identified Actions"@en ;
-    ns1:taxonomyLevel 4 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000079> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000010> ;
-    skos:definition "Review plan outlook and strategy with management team"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000079" ;
-    skos:prefLabel "Management Review"@en ;
-    ns1:plannedInput "Final Base Plan"@en,
-        "Scenario outcomes and recommendations for forecast"@en ;
-    ns1:plannedOutput "Finalized MOP (Basis for Backcasting) - XPIMS model"@en,
-        "Notes and Actions from Management Review"@en ;
-    ns1:taxonomyLevel 4 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000088> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000087> ;
-    skos:definition "Network premise is an input into regional optimization plan"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000088" ;
-    skos:prefLabel "Develop Network Premise for Prompt and Out Month"@en ;
-    ns1:plannedInput "Data objects for Network Premise"@en ;
-    ns1:plannedOutput "Finalized Network Premise"@en ;
-    ns1:taxonomyLevel 4 .
+    skos:notation "DSBP-P-000087" ;
+    skos:prefLabel "Distribution Planning & Scheduling and Inventory Management"@en ;
+    ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000100> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/16820> ;
@@ -14431,22 +12804,6 @@ Out of scope: Plan-versus-actual backcasting (Distribution Backcasting, CM-1-1-6
     ns1:responsibleDomain "Commercial & Marketing"@en ;
     ns1:taxonomyLevel 5 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000129> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000128> ;
-    skos:definition "Refinery Premise serves as input into Regional Optimization Plan"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000129" ;
-    skos:prefLabel "Develop Refinery Premise for Prompt and Out Month"@en ;
-    ns1:plannedInput "Adjustments to Feedrates for Specific Streams"@en,
-        "ECPs and Cutpoints"@en,
-        "Etc."@en,
-        "Logistics Constraints"@en,
-        "Planned Shutdown"@en,
-        "Recommended Overrides for Refinery Premise"@en,
-        "Unit Slowdown / Performance Issues"@en ;
-    ns1:plannedOutput "Refinery Premise (Changes to PIMS model tables of PROCLIM, CAPS, BOUNDS, etc.; Rationale for changes / comments)"@en ;
-    ns1:taxonomyLevel 4 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000148> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/11331> ;
     dcterms:source <https://www.ascm.org/globalassets/ascm_website_assets/docs/ecm/ecm-cscp.pdf>,
@@ -14514,6 +12871,21 @@ Out of scope: Selecting and approving the production plan, owned by Refinery Pla
     ns1:primaryPurpose "Quantify and compare production alternatives and their sensitivities to support case selection."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
     ns1:taxonomyLevel 5 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000208> a skos:Concept ;
+    dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/17042> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000002> ;
+    skos:definition "Reconcile actual distribution inventory availability, movements, deliveries, transportation costs, and customer fulfillment outcomes against the approved distribution plan and its contemporaneous assumptions and constraints; quantify and explain variances; and use validated lessons to improve subsequent distribution planning and optimization cycles."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000208" ;
+    skos:prefLabel "Distribution Backcasting"@en ;
+    skos:scopeNote "Distribution Backcasting preserves and compares the approved distribution baseline, actual inventory availability and deployment, shipments, deliveries, transportation performance and cost, service outcomes, material constraints, decisions, and variance explanations for a completed period. It identifies commercially meaningful drivers — such as demand, supply availability, allocation, inventory, route or mode, freight, carrier capacity, terminal/rack availability, delivery reliability, and customer-service effects — and feeds validated findings into subsequent distribution planning. It does not dispatch equipment, operate terminals or transportation assets, conduct product movements, perform delivery, or replace Finance's freight-payment and financial-close processes."@en ;
+    ns1:apqcMappingDecision <https://w3id.org/mpc/ontology/modules/core/apqc-mapping-decision/review-link> ;
+    ns1:dependsOnOutputOf <https://w3id.org/ds-bp/ontology/process/DSBP-P-000104>,
+        <https://w3id.org/ds-bp/ontology/process/DSBP-P-000118>,
+        <https://w3id.org/ds-bp/ontology/process/DSBP-P-000123>,
+        <https://w3id.org/ds-bp/ontology/process/DSBP-P-000127> ;
+    ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000217> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/10774> ;
@@ -16884,26 +15256,6 @@ Out of scope: Finished-product inventory policy setting (Develop Finished Produc
     ns1:responsibleDomain "Commercial & Marketing"@en ;
     ns1:taxonomyLevel 4 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000073> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000010> ;
-    skos:definition "Perform Product Evaluations - COP / ACOP"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000073" ;
-    skos:prefLabel "Perform Product Evaluations - COP / ACOP"@en ;
-    ns1:plannedInput "Final Base Plan"@en,
-        "Initial Product Demands"@en,
-        "Initial Product Pricing"@en,
-        "Step Cases for Alky Feed COPs"@en,
-        "Step Cases for Asphalt COPs"@en,
-        "Step Cases for Clean Products COPs"@en,
-        "Step Cases for Gas Oil COPs"@en,
-        "Step Cases for Heavy Oil COPs"@en,
-        "Step Cases for Intermediate and Component COPs"@en,
-        "Step Cases for NGL COPs"@en,
-        "Step Cases for PetChem (Cumene) COPs"@en ;
-    ns1:plannedOutput "COP / ACOP Reports - Regional Incentives"@en ;
-    ns1:taxonomyLevel 4 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000105> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/20851> ;
     dcterms:source <https://www.energy.gov/sites/default/files/2023-08/Pipeline%20Backgrounder_FINAL_508.pdf> ;
@@ -16990,21 +15342,6 @@ Out of scope: Stock-point position stewardship (Monitor and Control Inventory Po
     ns1:primaryPurpose "Keep en-route product visible and the schedule honest about arrivals."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
     ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000191> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000156> ;
-    skos:definition "Analyze backcast run outcomes and communicate learnings"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000191" ;
-    skos:prefLabel "Compile and communicate learnings by business decisions and functions"@en ;
-    ns1:plannedInput "Published Actuals Results (DPO)"@en,
-        "Published Actuals Results (XPIMS)"@en,
-        "Published LP Price Adjusted Forecast Results (XPIMS)"@en,
-        "Published Optimization Results (DPO)"@en,
-        "Published Optimization Results (XPIMS)"@en ;
-    ns1:plannedOutput "Actions Identified from Backcast Analysis"@en,
-        "RCA output"@en ;
-    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000214> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/19243> ;
@@ -18082,33 +16419,6 @@ ns1:requires a owl:ObjectProperty ;
     ns1:priorPreferredLabel "Planning & Scheduling"@en ;
     ns1:taxonomyLevel 2 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000030> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000024> ;
-    skos:definition "Gather committed deals and spot opportunities for Petrochemicals, Blendstocks, Feedstocks, and Asphalt"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000030" ;
-    skos:prefLabel "Gather Manual Data Inputs"@en ;
-    ns1:plannedInput "Asphalt Demand"@en,
-        "Committed, Export, and Spot Deals for Blendstocks"@en,
-        "Committed, Export, and Spot Deals for Feedstocks"@en,
-        "Committed, Export, and Spot Deals for Petrochemicals"@en ;
-    ns1:plannedOutput "Demand Maximum (non-Clean Products)"@en,
-        "Demand Minimum (non-Clean Products)"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000066> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000010> ;
-    skos:definition "Perform Crude Oil Evaluations"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000066" ;
-    skos:prefLabel "Perform Crude Oil Evaluations"@en ;
-    ns1:plannedInput "Final Base Plan"@en,
-        "Finalized Regional and Periodic Crude Avails"@en,
-        "Finalized Regional and Periodic Crude Cost"@en ;
-    ns1:plannedOutput "COE Report - Relative Refining Value (Regional)"@en,
-        "RRVs into VALT to be evaluated"@en ;
-    ns1:taxonomyLevel 4 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000152> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/10226> ;
     dcterms:source <https://egon.cheme.cmu.edu/Papers/Su_IntegratedRefineryPlanning.pdf>,
@@ -18140,30 +16450,6 @@ Out of scope: Setting and owning unit operating limits and process control, owne
     ns1:primaryPurpose "Establish the validated feasible operating envelope the production case must respect."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
     ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000159> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000157> ;
-    skos:definition "Receive actuals data for backcast runs"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000159" ;
-    skos:prefLabel "Receive actual data for feedstock, products, IRTS, refinery operations, inventory, network components, and prices"@en ;
-    ns1:plannedInput "Actuals Data - DPO"@en,
-        "Actuals Data - XPIMS"@en ;
-    ns1:plannedOutput "Consolidated Actuals Data - DPO"@en,
-        "Consolidated Actuals Data - XPIMS"@en ;
-    ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000197> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000156> ;
-    skos:definition "Communicate all backcasting results with stakeholders and identify actions / opportunities for improvement"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000197" ;
-    skos:prefLabel "Conduct backcasting meeting(s) with key stakeholders"@en ;
-    ns1:plannedInput "Actions Identified from previous backcasts"@en,
-        "Learnings from Backcast Runs"@en,
-        "RCA output"@en ;
-    ns1:plannedOutput "Draft Backcasting Report, Notes and Actions Identified from Backcasting Meeting, Notes and Actions Identified from CCI Management Review Meeting, Actions Identified from RCA Findings"@en ;
-    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000240> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/12944> ;
@@ -19144,21 +17430,6 @@ Out of scope: Plan-period inventory targets (Plan Finished Goods Inventory, CM-1
     ns1:responsibleDomain "Commercial & Marketing"@en ;
     ns1:taxonomyLevel 5 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000208> a skos:Concept ;
-    dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/17042> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000002> ;
-    skos:definition "Reconcile actual distribution inventory availability, movements, deliveries, transportation costs, and customer fulfillment outcomes against the approved distribution plan and its contemporaneous assumptions and constraints; quantify and explain variances; and use validated lessons to improve subsequent distribution planning and optimization cycles."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000208" ;
-    skos:prefLabel "Distribution Backcasting"@en ;
-    skos:scopeNote "Distribution Backcasting preserves and compares the approved distribution baseline, actual inventory availability and deployment, shipments, deliveries, transportation performance and cost, service outcomes, material constraints, decisions, and variance explanations for a completed period. It identifies commercially meaningful drivers — such as demand, supply availability, allocation, inventory, route or mode, freight, carrier capacity, terminal/rack availability, delivery reliability, and customer-service effects — and feeds validated findings into subsequent distribution planning. It does not dispatch equipment, operate terminals or transportation assets, conduct product movements, perform delivery, or replace Finance's freight-payment and financial-close processes."@en ;
-    ns1:apqcMappingDecision <https://w3id.org/mpc/ontology/modules/core/apqc-mapping-decision/review-link> ;
-    ns1:dependsOnOutputOf <https://w3id.org/ds-bp/ontology/process/DSBP-P-000104>,
-        <https://w3id.org/ds-bp/ontology/process/DSBP-P-000118>,
-        <https://w3id.org/ds-bp/ontology/process/DSBP-P-000123>,
-        <https://w3id.org/ds-bp/ontology/process/DSBP-P-000127> ;
-    ns1:taxonomyLevel 3 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000222> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/10224> ;
     dcterms:source <https://www.scielo.br/j/bjce/a/GMRKZJGQ5HPqWRPfwKxnWTq/> ;
@@ -19765,52 +18036,18 @@ Out of scope: Supply and allocation decisions (Regional Optimization, CM-1-1-2) 
     ns1:responsibleDomain "Commercial & Marketing"@en ;
     ns1:taxonomyLevel 5 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000011> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000010> ;
-    skos:definition "Make updates to models and other systems (Profisee) in response to new configurations required."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000011" ;
-    skos:prefLabel "Model and System Maintenance"@en ;
-    ns1:plannedInput "Consolidated list of all new Material Codes, Locations, and Nodes"@en,
-        "Notifications on new locations / materials not mapped"@en ;
-    ns1:plannedOutput "Price Codes"@en,
-        "Profisee solution with Updated Location tags and Product Tags"@en ;
-    ns1:taxonomyLevel 4 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000024> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000010> ;
-    skos:definition "Generate model input spreadsheet in Planning and Scheduling UI"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000024" ;
-    skos:prefLabel "Generate Inputs for Regional Optimization Plan"@en ;
-    ns1:plannedInput "Committed Deals, Exports, Spot Deals (CP and non-CP)"@en,
-        "Data Objects for Regional Premise"@en,
-        "Draft Network Premise"@en,
-        "Draft Refinery Premise"@en,
-        "Regional and Periodic Crude Avails"@en,
-        "Regional and Periodic Crude Cost"@en ;
-    ns1:plannedOutput "Updated DPO model inputs"@en,
-        "Updated XPIMS model inputs"@en ;
-    ns1:taxonomyLevel 4 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000087> a skos:Concept ;
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000010> a skos:Concept ;
+    dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/19569> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000002> ;
-    skos:definition "Covers distribution planning connections to Regional Optimization plus product scheduling, physical distribution scheduling, inventory management, and secondary distribution."@en ;
+    skos:definition "Optimize the integrated regional supply, demand, production, inventory, and product-movement plan to maximize commercial margin and reliably fulfill customer commitments within refinery, terminal, transportation, product-quality, and contractual constraints."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000087" ;
-    skos:prefLabel "Distribution Planning & Scheduling and Inventory Management"@en ;
+    skos:notation "DSBP-P-000010" ;
+    skos:prefLabel "Regional Optimization"@en ;
+    skos:scopeNote "Regional Optimization determines the commercially preferred regional supply-and-disposition plan, including demand allocation, supply sourcing, product placement, inventory positioning, exchanges, and inter-regional movements. It does not directly operate refinery units, terminals, pipelines, vessels, trucks, or retail/wholesale delivery activities; those functions provide capabilities, constraints, and execution feedback to the optimization cycle."@en ;
+    ns1:apqcMappingDecision <https://w3id.org/mpc/ontology/modules/core/apqc-mapping-decision/rejected> ;
+    ns1:dependsOnOutputOf <https://w3id.org/ds-bp/ontology/process/DSBP-P-000109> ;
+    ns1:informedBy <https://w3id.org/ds-bp/ontology/process/DSBP-P-000378> ;
     ns1:taxonomyLevel 3 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000171> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000156> ;
-    skos:definition "Build and run optimization case stack in XPIMS against the plan and actual prices"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000171" ;
-    skos:prefLabel "Evaluate optimization cases"@en ;
-    ns1:plannedInput "LP Price Adjusted Forecast - XPIMS"@en,
-        "Updated Model Inputs based on Relaxation Criteria"@en ;
-    ns1:plannedOutput "Published Optimization Results (XPIMS)"@en ;
-    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000287> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/16385> ;
@@ -20310,22 +18547,6 @@ Out of scope: Case ownership (CM-1-3-7-5) | pricing, credits, tax, invoicing (Th
     dcterms:publisher "Delek Logistics Partners, LP"@en ;
     dcterms:title "Delek Logistics Partners, LP, Form 10-K for the fiscal year ended December 31, 2025"@en ;
     ns2:accessDate "2026-11-29"^^xsd:date .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000054> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000010> ;
-    skos:definition "Run XPIMS scenarios and finalize the MOP"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000054" ;
-    skos:prefLabel "Develop Final Regional Plan"@en ;
-    ns1:plannedInput "Aligned List of Standard Scenarios"@en,
-        "DPO Base Plan"@en,
-        "Points of Reconciliation (DPO)"@en,
-        "Points of Reconciliation (XPIMS)"@en,
-        "XPIMS Base Plan"@en ;
-    ns1:plannedOutput "Direction on updates to Network Constraints"@en,
-        "Final Base Plan"@en,
-        "Reconciled Regional Plan"@en ;
-    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000122> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/12942> ;
@@ -20993,29 +19214,6 @@ Out of scope: Inventory policy design (CM-1-1-3-7-1/-2/-3) | measurement methodo
     ns1:primaryPurpose "Keep day-to-day finished-product and intermediates positions inside operating limits and make the current position visible."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
     ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000156> a skos:Concept ;
-    dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/11222> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000002> ;
-    skos:definition "Reconcile actual regional supply, demand, production, inventory, product movements, and commercial outcomes against the approved plan and its contemporaneous assumptions and constraints; quantify and explain variances; and use the findings to improve subsequent regional planning and optimization cycles."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000156" ;
-    skos:prefLabel "Regional Backcasting"@en ;
-    skos:scopeNote "Regional Backcasting preserves and compares the approved planning baseline, actual outcomes, material assumptions, constraints, decisions, and variance explanations for a completed planning period. It produces commercially meaningful plan-versus-actual analysis — such as margin, price, volume, mix, yield, availability, inventory, logistics, quality, and customer-fulfillment variances — and feeds validated lessons into subsequent regional optimization. It does not replace Finance's statutory or management-close processes, SCM's execution control, or operating functions' technical root-cause investigations."@en ;
-    ns1:apqcMappingDecision <https://w3id.org/mpc/ontology/modules/core/apqc-mapping-decision/no-candidate> ;
-    ns1:enabledBy <https://w3id.org/ds-bp/ontology/process/DSBP-P-000154> ;
-    ns1:taxonomyLevel 3 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000180> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000156> ;
-    skos:definition "Build and run actuals case stack in XPIMS"@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000180" ;
-    skos:prefLabel "Evaluate actuals cases"@en ;
-    ns1:plannedInput "Consolidated Actuals Data - Volumes (XPIMS)"@en,
-        "LP Price Adjusted Forecast - XPIMS"@en ;
-    ns1:plannedOutput "Published Actuals Results (XPIMS)"@en ;
-    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000218> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/10303> ;
@@ -21702,6 +19900,22 @@ ns1:constrainedBy a owl:ObjectProperty ;
     rdfs:comment "Title and report number corrected to the cover"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000128> a skos:Concept ;
+    dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/19243> ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000002> ;
+    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0016)."@en ;
+    skos:definition "Develop the commercially optimal refinery production plan — selecting crude and feedstock intake, refinery operating modes, unit-throughput targets, product yield and quality targets, and production horizons — to fulfill commercial commitments and maximize margin within feasible refinery, supply, inventory, product-specification, and contractual constraints."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000128" ;
+    skos:prefLabel "Refinery Planning and Optimization"@en ;
+    skos:scopeNote "Refinery Planning and Optimization owns the commercial and economic production-plan targets supplied to the refinery, including feedstock and crude-slate choices, target throughput and operating modes, target product yields and specifications, planned production availability, and economically preferred production alternatives. It does not own detailed unit-operation scheduling, tank and transfer line-ups, blend execution, process control, operating procedures, maintenance, turnaround execution, or the operational decision to depart from plan for safety, reliability, or immediate process conditions; those belong to Refining and its operating functions. It distinguishes the plan premise (input assumptions, CM-1-1-4-1), the approved plan (the decision this concept owns), and the plan of record (the versioned registered case, CM-1-1-4-7-7)."@en ;
+    ns1:apqcMappingDecision <https://w3id.org/mpc/ontology/modules/core/apqc-mapping-decision/review-link> ;
+    ns1:informedBy <https://w3id.org/ds-bp/ontology/process/DSBP-P-000369> ;
+    ns1:priorPreferredLabel "Refinery Planning"@en ;
+    ns1:taxonomyLevel 3 .
+
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000254> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/20074> ;
     dcterms:source <https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm> ;
@@ -22237,19 +20451,6 @@ Out of scope: Credit, KYC, and qualification decisions (their owners) | consent 
     dcterms:isPartOf <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2> ;
     dcterms:title "APQC Downstream Petroleum PCF v7.2.2, element 19948"@en .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000010> a skos:Concept ;
-    dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/19569> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000002> ;
-    skos:definition "Optimize the integrated regional supply, demand, production, inventory, and product-movement plan to maximize commercial margin and reliably fulfill customer commitments within refinery, terminal, transportation, product-quality, and contractual constraints."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000010" ;
-    skos:prefLabel "Regional Optimization"@en ;
-    skos:scopeNote "Regional Optimization determines the commercially preferred regional supply-and-disposition plan, including demand allocation, supply sourcing, product placement, inventory positioning, exchanges, and inter-regional movements. It does not directly operate refinery units, terminals, pipelines, vessels, trucks, or retail/wholesale delivery activities; those functions provide capabilities, constraints, and execution feedback to the optimization cycle."@en ;
-    ns1:apqcMappingDecision <https://w3id.org/mpc/ontology/modules/core/apqc-mapping-decision/rejected> ;
-    ns1:dependsOnOutputOf <https://w3id.org/ds-bp/ontology/process/DSBP-P-000109> ;
-    ns1:informedBy <https://w3id.org/ds-bp/ontology/process/DSBP-P-000378> ;
-    ns1:taxonomyLevel 3 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000326> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/10774> ;
     dcterms:source <https://asc.fasb.org/>,
@@ -22291,23 +20492,6 @@ Out of scope: Enterprise accounting policy, valuation policy, material technical
     dcterms:rights "US federal franchise-relationship constraint context for branded dealer and distributor channel and brand strategy, where an arrangement meets the statutory franchise criteria. Provisions used: §2801 (definitions; trademark/supply/lease franchise elements), §2802 (termination and non-renewal protections), §2804 (notification requirements). Applicability is fact-dependent per arrangement; US-only; state franchise and marketing laws apply additionally; legal classification and interpretation belong to Legal & Corporate Communications (locked rule); does not determine channel-strategy choices or internal process design. Evidence only, not text to copy."@en ;
     dcterms:title "Petroleum Marketing Practices Act, 15 U.S.C. 2801 et seq."@en ;
     rdfs:comment "The page refused an automated read on 2026-11-28; 1.2 recorded reading it on 2026-09-20"@en .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000128> a skos:Concept ;
-    dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/19243> ;
-    dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000002> ;
-    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0016)."@en ;
-    skos:definition "Develop the commercially optimal refinery production plan — selecting crude and feedstock intake, refinery operating modes, unit-throughput targets, product yield and quality targets, and production horizons — to fulfill commercial commitments and maximize margin within feasible refinery, supply, inventory, product-specification, and contractual constraints."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000128" ;
-    skos:prefLabel "Refinery Planning and Optimization"@en ;
-    skos:scopeNote "Refinery Planning and Optimization owns the commercial and economic production-plan targets supplied to the refinery, including feedstock and crude-slate choices, target throughput and operating modes, target product yields and specifications, planned production availability, and economically preferred production alternatives. It does not own detailed unit-operation scheduling, tank and transfer line-ups, blend execution, process control, operating procedures, maintenance, turnaround execution, or the operational decision to depart from plan for safety, reliability, or immediate process conditions; those belong to Refining and its operating functions. It distinguishes the plan premise (input assumptions, CM-1-1-4-1), the approved plan (the decision this concept owns), and the plan of record (the versioned registered case, CM-1-1-4-7-7)."@en ;
-    ns1:apqcMappingDecision <https://w3id.org/mpc/ontology/modules/core/apqc-mapping-decision/review-link> ;
-    ns1:informedBy <https://w3id.org/ds-bp/ontology/process/DSBP-P-000085>,
-        <https://w3id.org/ds-bp/ontology/process/DSBP-P-000369> ;
-    ns1:priorPreferredLabel "Refinery Planning"@en ;
-    ns1:taxonomyLevel 3 .
 
 <https://w3id.org/mpc/ontology/source/src-ccro-002a> a dcterms:BibliographicResource ;
     dcterms:bibliographicCitation "CCRO, Risk Management Standards for Energy Market Participants v1.0; https://www.ccro.org/"@en ;
@@ -22805,11 +20989,6 @@ ns1:dependsOnOutputOf a owl:ObjectProperty ;
     skos:prefLabel "Process"@en ;
     skos:topConceptOf ns1:ConceptKind .
 
-ns1:CanonicalFact a owl:Class ;
-    rdfs:label "canonical fact"@en ;
-    dcterms:bibliographicCitation "decided on 2026-10-18 by a subject matter expert reviewing the documents"@en ;
-    skos:definition "One relationship fact between two processes, as a node that names its subject, predicate and object and carries the workbook rows that support it. The direct triple stays; the node is its evidence record."@en .
-
 <https://w3id.org/mpc/ontology/modules/core> a owl:Ontology,
         skos:ConceptScheme ;
     dcterms:creator "The decision owner" ;
@@ -22823,4 +21002,9 @@ ns1:CanonicalFact a owl:Class ;
     owl:versionInfo "2.4.0" ;
     skos:hasTopConcept <https://w3id.org/ds-bp/ontology/process/DSBP-P-000676>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> .
+
+ns1:CanonicalFact a owl:Class ;
+    rdfs:label "canonical fact"@en ;
+    dcterms:bibliographicCitation "decided on 2026-10-18 by a subject matter expert reviewing the documents"@en ;
+    skos:definition "One relationship fact between two processes, as a node that names its subject, predicate and object and carries the workbook rows that support it. The direct triple stays; the node is its evidence record."@en .
 
