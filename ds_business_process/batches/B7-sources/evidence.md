@@ -571,11 +571,11 @@ The six refiners' passages are those batch B8's part 2 read on 2026-11-30 from t
 
 ## Part 8: Commercial & Marketing
 
-The five refiners' annual reports are already in the core, and the EIA's page is new to it. Each was opened on 2026-11-30 with the web-fetch tool, which reads about the first 100,000 characters of a filing (Item 1, Item 1A and the start of Item 2) and quotes at most about 120 characters at a time; a longer sentence is given in the pieces the tool returned, joined without a gap. sec.gov could not be reached from this network directly. MPC's sentence on intermediates is also the one batch B8 read in the saved filing (`../B8-planning-cycle/evidence.md`), and the EIA's sentence is the one B8's part 2 read in full there; this part read the EIA's in part only.
+The five refiners' annual reports are already in the core, and the EIA's page is new to it. Each was opened on 2026-11-30 with the web-fetch tool, which reads about the first 100,000 characters of a filing (Item 1, Item 1A and the start of Item 2) and quotes at most about 120 characters at a time; a longer sentence is given in the pieces the tool returned, joined without a gap. sec.gov could not be reached from this network directly. MPC's sentence on intermediates is also the one batch B8 read in the saved filing (`../B8-planning-cycle/evidence.md`), and the EIA's sentence is the one B8's part 2 read in full there.
 
 ### U.S. Energy Information Administration, Oil and petroleum products explained (`eia-oil-products-explained`)
 
-- "refineries adjust production to meet market demand and to maximize profitability" (part of a sentence; the page shows no date)
+- "The amount of individual products produced varies from month-to-month and year-to-year as refineries adjust production to meet market demand and to maximize profitability." (the page shows no date; read in two pieces on 2026-11-30, and the same as the sentence batch B8's part 2 read)
 
 ### Marathon Petroleum Corporation (`mpc-10k`)
 
@@ -588,7 +588,7 @@ The five refiners' annual reports are already in the core, and the EIA's page is
 
 - Items 1 and 2, feedstock supply: "Crude oil and other feedstocks are purchased through a combination of term and spot contracts."
 - Items 1 and 2, marketing: "We sell refined petroleum products in both the wholesale rack and bulk markets."
-- Same: "Approximately 7,000 outlets carry our brand names."
+- Items 1 and 2, Our Operations: "our Refining segment, which includes the operations of our petroleum refineries, the associated activities to market our refined petroleum products, and the logistics assets that support those operations;" (part of a sentence)
 
 ### HF Sinclair Corporation (`dino-10k`)
 
@@ -606,4 +606,4 @@ The five refiners' annual reports are already in the core, and the EIA's page is
 ### PBF Energy Inc. (`pbf-10k`)
 
 - Item 1A: "Refining is primarily a margin-based business and, to increase profitability, it is important to maximize the yields of high value finished products while minimizing the costs of feedstock and operating expenses."
-- Item 1, East Coast refining system: "We market and sell all of our refined products to a variety of customers on the spot market or through term agreements."
+- Item 1, East Coast refining system, Delaware City: "We market and sell all of our refined products to a variety of customers on the spot market or through term agreements."

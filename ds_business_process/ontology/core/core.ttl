@@ -10066,7 +10066,7 @@ Out of scope: Employment status, classification, compensation, ratings, promotio
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000001" ;
     skos:prefLabel "Commercial & Marketing"@en ;
-    skos:scopeNote "Moving, storing and handling crude oil, feedstocks and products belongs to Midstream & Logistics, and operating the refineries belongs to Refining. Lubricants & Specialties and Petrochemicals make and sell their own products. Selling fuel and goods at the company's own fuel stations and convenience stores is Retail's, under Marketing."@en ;
+    skos:scopeNote "Moving, storing and handling crude oil, feedstocks and products belongs to Midstream & Logistics, and operating the refineries belongs to Refining. Planning and scheduling what a refinery's units run belongs to Refinery Production Planning and Scheduling, under Refining; this area sets how much of each product the refineries are to make. Lubricants & Specialties and Petrochemicals make and sell their own products. Within this area, Retail, under Marketing, sells fuel and goods at the company's own fuel stations and convenience stores."@en ;
     ns1:apqcMappingDecision <https://w3id.org/mpc/ontology/modules/core/apqc-mapping-decision/review-link> ;
     ns1:taxonomyLevel 1 .
 
