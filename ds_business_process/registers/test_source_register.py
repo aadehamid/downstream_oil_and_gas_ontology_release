@@ -1,0 +1,131 @@
+"""Tests for the combined source register, written before it (validation first, DSBP-DEC-0011).
+
+* `sources.csv` and `sources.md` are what `build_source_register.py` writes from the lists it reads, byte for byte,
+  so the register cannot drift from them.
+* Every source the working core cites (`dcterms:source`) has a row, and each row's count of what cites it is right.
+* Each key and each address is on one row only.
+* A source to confirm or replace is flagged: 1.2's partial, unverified, not-found and paywalled sources, APQC's
+  framework (a crosswalk only), and the source author's answers 1.2 cites.
+* Every row of the survey register's two tables, and every batch's sources.csv, is read.
+* The build refuses a cited source that no list holds, an address on two rows, and a survey row it cannot read.
+"""
+from __future__ import annotations
+
+import csv
+import importlib.util
+from collections import Counter
+from pathlib import Path
+
+import pytest
+import rdflib
+from rdflib.namespace import DCTERMS
+
+HERE = Path(__file__).resolve().parent
+
+_spec = importlib.util.spec_from_file_location("build_source_register", HERE / "build_source_register.py")
+reg = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(reg)
+
+
+@pytest.fixture(scope="module")
+def core():
+    g = rdflib.Graph()
+    g.parse(reg.CORE, format="turtle")
+    return g
+
+
+@pytest.fixture(scope="module")
+def rows(core):
+    return reg.build_rows(core)
+
+
+def test_files_are_what_the_script_writes(rows):
+    csv_text, md_text = reg.render(rows)
+    assert reg.OUT_CSV.read_text(encoding="utf-8") == csv_text, "sources.csv is stale: run build_source_register.py"
+    assert reg.OUT_MD.read_text(encoding="utf-8") == md_text, "sources.md is stale: run build_source_register.py"
+
+
+def test_every_cited_source_has_a_row_with_the_right_count(core, rows):
+    cited = Counter()
+    for s, o in set(core.subject_objects(DCTERMS.source)):
+        cited[str(o)] += 1
+    by_address = {}
+    for r in rows:
+        for a in [r["address"], *filter(None, r["also_cited_as"].split(" "))]:
+            by_address[a] = r
+    missing = sorted(set(cited) - set(by_address))
+    assert not missing, f"cited but in no list: {missing}"
+    for r in rows:
+        n = sum(cited[a] for a in [r["address"], *filter(None, r["also_cited_as"].split(" "))])
+        assert int(r["cited_by"]) == n, r["key"]
+
+
+def test_keys_and_addresses_are_unique(rows):
+    keys = Counter(r["key"] for r in rows)
+    assert not [k for k, n in keys.items() if n > 1]
+    addresses = Counter(a for r in rows for a in [r["address"], *filter(None, r["also_cited_as"].split(" "))] if a)
+    assert not [a for a, n in addresses.items() if n > 1]
+
+
+def test_sources_to_confirm_or_replace_are_flagged(rows):
+    for r in rows:
+        unfit = r["status"] in {"partial", "unverified", "not-found", "verified-paywalled", "crosswalk only",
+                                "author's answer"}
+        assert bool(r["flag"]) == unfit, r["key"]
+    flagged = Counter(r["status"] for r in rows if r["flag"])
+    assert flagged == Counter({"partial": 9, "unverified": 7, "verified-paywalled": 4, "not-found": 2,
+                               "crosswalk only": 1, "author's answer": 2})
+
+
+def test_every_list_row_is_read(rows):
+    text = reg.SURVEY.read_text(encoding="utf-8")
+    for heading, width in (("Survey of public ontologies and code lists", 6), ("Standards by module", 3)):
+        section = text.split(f"## {heading}", 1)[1].split("\n## ", 1)[0]
+        table = [ln for ln in section.splitlines() if ln.lstrip().startswith("|") or " | " in ln]
+        assert len(reg._table(text, heading, table[0][:12], width)) == len(table) - 2
+    listed = Counter(r["listed_in"] for r in rows)
+    assert listed["foundations/survey-register.md"] == 20 + 10
+    for path in reg.BATCHES.glob("*/sources.csv"):
+        with path.open(newline="", encoding="utf-8") as fh:
+            assert listed[f"batches/{path.parent.name}/sources.csv"] == len(list(csv.DictReader(fh)))
+    with reg.B6.open(newline="", encoding="utf-8") as fh:
+        assert listed["batches/B6-sources/register.csv"] == len(list(csv.DictReader(fh)))
+
+
+def test_a_cited_source_in_no_list_is_refused(core):
+    g = rdflib.Graph()
+    for t in core:
+        g.add(t)
+    g.add((rdflib.URIRef("https://example.org/p"), DCTERMS.source, rdflib.URIRef("https://example.org/unlisted")))
+    with pytest.raises(ValueError, match="unlisted"):
+        reg.build_rows(g)
+
+
+def test_an_address_on_two_rows_is_refused(core, tmp_path, monkeypatch):
+    batch = tmp_path / "batches" / "BX"
+    batch.mkdir(parents=True)
+    for path in reg.BATCHES.glob("*/sources.csv"):
+        (tmp_path / "batches" / path.parent.name).mkdir(exist_ok=True)
+        (tmp_path / "batches" / path.parent.name / "sources.csv").write_bytes(path.read_bytes())
+    with reg.B6.open(newline="", encoding="utf-8") as fh:
+        url = next(csv.DictReader(fh))["url"]
+    (batch / "sources.csv").write_text("key,url,title,publisher,version,issued,access_date,tier,kind\n"
+                                       f"dup,{url},T,P,1,,2026-11-29,1,web page\n", encoding="utf-8")
+    monkeypatch.setattr(reg, "BATCHES", tmp_path / "batches")
+    with pytest.raises(ValueError, match="on two rows"):
+        reg.build_rows(core)
+
+
+def test_a_survey_row_it_cannot_read_is_refused(core, tmp_path, monkeypatch):
+    text = reg.SURVEY.read_text(encoding="utf-8")
+    bad = tmp_path / "survey-register.md"
+    for broken in ("|QUDT, ", " | QUDT, ", "QUDT, "):
+        bad.write_text(text.replace("| QUDT, ", broken, 1), encoding="utf-8")
+        monkeypatch.setattr(reg, "SURVEY", bad)
+        with pytest.raises(ValueError, match="cannot read"):
+            reg.build_rows(core)
+
+
+def test_csv_columns():
+    with reg.OUT_CSV.open(newline="", encoding="utf-8") as fh:
+        assert csv.DictReader(fh).fieldnames == reg.COLUMNS
