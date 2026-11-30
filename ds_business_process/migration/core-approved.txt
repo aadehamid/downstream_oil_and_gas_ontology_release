@@ -134,6 +134,7 @@ DSBP-P-000259
 DSBP-P-000260
 DSBP-P-000261
 DSBP-P-000262
+DSBP-P-000263
 DSBP-P-000264
 DSBP-P-000265
 DSBP-P-000266
@@ -165,6 +166,7 @@ DSBP-P-000291
 DSBP-P-000292
 DSBP-P-000293
 DSBP-P-000294
+DSBP-P-000295
 DSBP-P-000296
 DSBP-P-000297
 DSBP-P-000298
@@ -215,6 +217,7 @@ DSBP-P-000343
 DSBP-P-000344
 DSBP-P-000345
 DSBP-P-000346
+DSBP-P-000347
 DSBP-P-000348
 DSBP-P-000349
 DSBP-P-000350
@@ -226,11 +229,13 @@ DSBP-P-000355
 DSBP-P-000356
 DSBP-P-000357
 DSBP-P-000358
+DSBP-P-000359
 DSBP-P-000360
 DSBP-P-000361
 DSBP-P-000362
 DSBP-P-000363
 DSBP-P-000364
+DSBP-P-000365
 DSBP-P-000366
 DSBP-P-000367
 DSBP-P-000368
@@ -566,6 +571,7 @@ L1-supply-chain-mgmt
 L2-refinery-performance-and-risk-coordination
 MS-1-2
 https://asc.fasb.org/
+https://bp.com/content/dam/bp/business-sites/en/global/bp-supply-trading-and-shipping/documents/goa-gtc-2020.pdf
 https://commoncarrier.energytransfer.com/InfoPost/CommonCarriers/resources/SPLPNR/Tariffs/SPLP_FERC_195.19.0.pdf
 https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final
 https://doi.org/10.1007/978-3-319-42421-7_3
@@ -623,6 +629,8 @@ https://w3id.org/mpc/ontology/source/src-uspto-001
 https://w3id.org/mpc/ontology/source/src-w3c-skos-001
 https://w3id.org/mpc/ontology/source/step3c-definition-workbook
 https://ww2.arb.ca.gov/our-work/programs/low-carbon-fuel-standard/about
+https://ww2.arb.ca.gov/sites/default/files/2025-08/2025_lcfs_fro_oal-approved_unofficial_08112025.pdf
+https://ww2.arb.ca.gov/sites/default/files/2026-07/2026.7.14%20LCFS%20FAQ.pdf
 https://www.api.org/-/media/files/publications/2025-catalog/03_measurement_2025.pdf
 https://www.api.org/products-and-services/individual-certification-programs/certifications/api653
 https://www.ascm.org/globalassets/ascm_website_assets/docs/ecm/ecm-cscp.pdf
@@ -631,12 +639,18 @@ https://www.ccro.org/credit-industry-standards
 https://www.ccro.org/model-risk-in-energy
 https://www.cftc.gov/LawRegulation/DoddFrankAct/Rulemakings/DF_17_Recordkeeping/index.htm
 https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm
+https://www.chevron.com/-/media/chevron/operations/documents/supply-and-trading-us-domestic-crude-supplement.pdf
 https://www.colpipe.com/wp-content/uploads/2025/02/FERC-98.66.1.pdf
 https://www.consumerfinance.gov/rules-policy/regulations/1002/
 https://www.ecfr.gov/current/title-17/chapter-I/part-180
+https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-I/section-23.500
+https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-I/section-23.501
+https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-J/section-23.600
 https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119
 https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-79
 https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1452
+https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1454
+https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1464
 https://www.eia.gov/analysis/requests/2007/SROOG200701.pdf
 https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-inputs-and-outputs.php
 https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php
@@ -678,6 +692,7 @@ https://www.marathonpetroleum.com/content/documents/Responsibility/Sustainabilit
 https://www.naesb.org/wgq/imp.asp
 https://www.osha.gov/recordkeeping
 https://www.pcisecuritystandards.org/standards/pci-dss/
+https://www.repsol.com/content/dam/repsol-corporate/es/productos-y-servicios/productos/oil-gas-trading/trading-general-terms-conditions-sales-purchases-crude-oil-petroleum-products.pdf
 https://www.scielo.br/j/bjce/a/GMRKZJGQ5HPqWRPfwKxnWTq/
 https://www.sciencedirect.com/science/article/pii/S2214716021000129
 https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm
@@ -693,6 +708,7 @@ https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.
 https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm
 https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm
 https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm
+https://www.sec.gov/Archives/edgar/data/1842279/000184227923000092/opal_naesbbaseagreementxmm.htm
 https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm
 https://www.sec.gov/Archives/edgar/data/2013745/000201374526000007/clmt-20251231x10k.htm
 https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm

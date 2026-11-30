@@ -1,6 +1,6 @@
 # Batch B7 evidence: the passages behind `changes.csv`
 
-Each row's `evidence` in `changes.csv` paraphrases the passages below. They are quoted word for word from each company's annual report on Form 10-K for the fiscal year ended December 31, 2025, or, for part 2's pipeline scheduling, from three carriers' tariffs on file with FERC (the Federal Energy Regulatory Commission, which regulates interstate oil pipeline rates and rules), or, for part 3, from regulators' pages, or, for part 5, from the pages and a report of the U.S. Energy Information Administration, a state energy agency's guidelines, federal rules and the pages of two ISO standards, each read on 2026-11-29 at the web address in `sources.csv` (new to the core) or in B5's `sources.csv` (already in the core); a source already in the core by web address only is headed by that address. A tariff passage names its item number. The section of a 10-K passage is not recorded; the quoted words find it with a text search of the filing. Most are in Item 1 (Business) or Item 7 (Management's Discussion and Analysis), and a few in the notes to the financial statements. Part 5's passages give their place, since they were read through a tool that saw only the start of each filing (Item 1 and the start of Item 1A); they were checked word for word against the pages on 2026-11-30, and curly apostrophes and quotation marks are copied as the pages have them. A source already in the core keeps the access date its first batch gave it.
+Each row's `evidence` in `changes.csv` paraphrases the passages below. They are quoted word for word from each company's annual report on Form 10-K for the fiscal year ended December 31, 2025, or, for part 2's pipeline scheduling, from three carriers' tariffs on file with FERC (the Federal Energy Regulatory Commission, which regulates interstate oil pipeline rates and rules), or, for part 3, from regulators' pages, or, for part 5, from the pages and a report of the U.S. Energy Information Administration, a state energy agency's guidelines, federal rules and the pages of two ISO standards, or, for part 6, from federal and state rules, a regulator's FAQ, a standard contract form and three companies' published trading terms, each read on 2026-11-29 at the web address in `sources.csv` (new to the core) or in B5's `sources.csv` (already in the core); a source already in the core by web address only is headed by that address. A tariff passage names its item number. The section of a 10-K passage is not recorded; the quoted words find it with a text search of the filing. Most are in Item 1 (Business) or Item 7 (Management's Discussion and Analysis), and a few in the notes to the financial statements. Part 5's passages give their place, since they were read through a tool that saw only the start of each filing (Item 1 and the start of Item 1A); they were checked word for word against the pages on 2026-11-30, and curly apostrophes and quotation marks are copied as the pages have them. A source already in the core keeps the access date its first batch gave it.
 
 ## MPLX LP (`mplx-10k`)
 
@@ -347,3 +347,168 @@ These rest on Regulation S-K's human capital item and on ISO 30414 (tier 1), wit
 - Same: "Delek offers several levels of leadership development for new leaders, seasoned leaders, future leaders"
 - Same: "Delek also recognizes the importance of our employees’ financial health and provides competitive base salaries."
 - Same: "26.6% of which (approximately 505 employees) were subject to a collective bargaining agreement"
+
+## Part 6: renewable feedstock records and the credit programs
+
+These rest on regulators (tier 1). The federal rules were read in Cornell LII's copy and their wording checked against eCFR on 2026-11-30, when the two read the same; the core cites them at eCFR. CARB's rule was checked in CARB's unofficial text with the 2025 amendments on 2026-11-30.
+
+### Office of the Federal Register (eCFR), 40 CFR 80.1454 (`ecfr-40-80-1454`)
+
+- Heading: "What are the recordkeeping requirements under the RFS program?"
+- (a): "Any obligated party or exporter of renewable fuel must keep all the following records:"
+- (a)(3): "Records related to each RIN transaction, including all of the following:"
+- (b), lead-in: "In addition to any other applicable records a renewable fuel producer must maintain under this section, any domestic or RIN-generating foreign producer of a renewable fuel must keep all the following records:"
+- (b)(3): "Records related to the generation and assignment of RINs for each facility, including all of the following:"
+- (b)(3)(vi): "Type and quantity of feedstocks used."
+- (c)(1), foreign producers and importers: "must keep records of feedstock purchases and transfers associated with renewable fuel for which RINs are generated, sufficient to verify that feedstocks used are renewable biomass."
+- (d)(1), domestic producers: "must keep documents associated with feedstock purchases and transfers that identify where the feedstocks were produced" (part of a sentence)
+- (j)(1)(ii), waste oils, fats and greases: "Documents demonstrating the location of any establishment(s) from which the waste stream consisting solely of separated yard waste, separated food waste, or biogenic waste oils/fats/greases is collected."
+- (s)(1): "must be kept for five years from the date they were created" (part of a sentence)
+
+### Office of the Federal Register (eCFR), 40 CFR 80.1464 (`ecfr-40-80-1464`)
+
+- Heading: "What are the attest engagement requirements under the RFS program?"
+- Introductory text: "The requirements regarding annual attest engagements in 40 CFR 1090.1800, also apply to any attest engagement procedures required under this subpart M. In addition to any other applicable attest engagement procedures, such as the requirements in § 80.1466, the following annual attest engagement procedures are required under this subpart."
+- (a): "The following attest procedures shall be completed for any obligated party or exporter of renewable fuel:"
+- (a)(1)(vi): "Obtain the database, spreadsheet, or other documentation for all RINs by type of renewable fuel used for compliance" (part of a sentence)
+- (a)(2)(i): "of each RIN transaction type (RINs purchased, RINs sold, RINs retired, RINs separated, RINs reinstated)" (part of a sentence)
+
+### California Air Resources Board, 17 CCR 95491.1 (`ccr-17-95491-1`)
+
+- (a): "Any record required to be maintained under this subarticle shall be retained for ten years."
+- (a)(2), lead-in: "Fuel pathway holders and applicants must maintain all records relied upon in producing fuel pathway applications and annual Fuel Pathway Reports."
+- (a)(2), lead-in: "including CI input source data and supplemental documentation" (part of a sentence)
+- (a)(2)(B): "The quantity of feedstocks purchased to produce the fuel specified in subsection (A) above."
+- (a)(2)(F): "Evidence demonstrating chain of custody from the point of origin along the supply chain to the fuel production facility is required for any feedstock defined as a specified source feedstock" (part of a sentence)
+
+### California Air Resources Board, Low Carbon Fuel Standard: Frequently Asked Questions (`carb-lcfs-faq-2026-07`)
+
+- FAQ 7, answer: "holders of pathways utilizing biomass covered under section 95488.9(g)(1)(A) must maintain attestations as specified by section 95488.9(g)(5)(C)."
+- FAQ 11, answer: "Identification of the sourcing area for the biomass used in the LCFS pathway;"
+- FAQ 11, answer: "Records supporting mass balance, chain of custody, and eligible volume calculations; and/or"
+- FAQ 13, answer: "must be retained and made available to certification systems, verifiers, and/or CARB staff on request" (part of a sentence)
+
+The passages of the EPA's, CARB's and the IRS's pages on the credits themselves (`epa-rins`, `https://www.epa.gov/renewable-fuel-standard/overview-renewable-fuel-standard-program`, `carb-lcfs-about`, `irs-45z`, `irs-form-7218`) are under part 3.
+
+## Part 6: confirmations and trading risk
+
+These rest on the CFTC's rules (tier 1), which bind swap dealers and major swap participants, and on the NAESB base contract, a standard form for natural gas.
+
+### Office of the Federal Register (eCFR), 17 CFR 23.500 (`ecfr-17-23-500`)
+
+- (c): "Confirmation means the consummation (electronically or otherwise) of legally binding documentation (electronic or otherwise) that memorializes the agreement of the counterparties to all of the terms of a swap transaction."
+- (d): "Execution means, with respect to a swap transaction, an agreement by the counterparties (whether orally, in writing, electronically, or otherwise) to the terms of the swap transaction" (part of a sentence)
+
+### Office of the Federal Register (eCFR), 17 CFR 23.501 (`ecfr-17-23-501`)
+
+- Heading, in eCFR's wording: "§ 23.501 Swap confirmation."
+- (a)(1), the duty on each swap dealer and major swap participant to confirm, read with WebFetch on 2026-11-30: "shall execute a confirmation for the swap transaction" (part of a sentence)
+- Same, its deadline: "as soon as technologically practicable, but in any event by the end of first business day following the day of execution" (part of a sentence)
+
+### Office of the Federal Register (eCFR), 17 CFR 23.600 (`ecfr-17-23-600`)
+
+- (b)(1), read with WebFetch on 2026-11-30: "Each swap dealer and major swap participant shall establish, document, maintain, and enforce a system of risk management policies and procedures designed to monitor and manage the risks associated with the swaps activities of the swap dealer or major swap participant."
+
+- (c)(4)(i): "Market risk policies and procedures shall take into account, among other things:"
+- (c)(4)(i)(A): "Daily measurement of market exposure, including exposure due to unique product characteristics," (part of a list item)
+- (c)(4)(ii): "Credit risk policies and procedures shall take into account, among other things:"
+- (c)(4)(ii)(A): "Daily measurement of overall credit exposure to comply with counterparty credit limits;"
+- (c)(4)(ii)(B): "Monitoring and reporting of violations of counterparty credit limits" ... "performed by personnel that are independent of the business trading unit; and"
+- (b)(5): "The risk management unit shall report directly to senior management and shall be independent from the business trading unit."
+
+### North American Energy Standards Board, Base Contract for Sale and Purchase of Natural Gas (`naesb-base-contract-2006`)
+
+- Section 1.2: "The parties will use the following Transaction Confirmation procedure."
+- Section 1.2, written procedure: "the Confirming Party shall, and the other party may, record that agreement on a Transaction Confirmation" (part of a sentence)
+- Section 5, read with WebFetch on 2026-11-30: "Measurement of Gas quantities hereunder shall be in accordance with the established procedures of the Receiving Transporter."
+- Section 2.32, Transaction Confirmation: "a document, similar to the form of Exhibit A, setting forth the terms of a transaction" (part of the definition)
+- Section 7.1: "If the actual quantity delivered is not known by the billing date, billing will be prepared based on the quantity of Scheduled Gas."
+- Section 7.1: "The invoiced quantity will then be adjusted to the actual quantity on the following Month's billing" (part of a sentence)
+
+### Valero Energy Corporation (`vlo-10k`)
+
+- Item 7A, Commodity Price Risk: "Our positions in commodity derivative instruments are monitored and managed on a daily basis by our risk control group" (part of a sentence; support only)
+
+## Part 6: actualizations
+
+The three companies' terms are each the company's published general terms and conditions for buying and selling crude oil and products, which bind its counterparties. Chevron counts once with its annual report (`cvx-10k`), which the core holds.
+
+### Chevron Products Company, General Terms & Conditions for Sales and Purchases of Crude Oil, U.S. Domestic Supplement (`chevron-crude-gtc-us-2018`)
+
+- Schedule D, s. 2.1.1(a), Measurement and Sampling: "The determinations made by such inspector shall be final and binding for invoice purposes" (part of a sentence)
+- Schedule E, s. 6.1(b), rail tank cars: "shall be determined by the relevant terminal operator’s proven metering device readings" (part of a sentence)
+
+### BP Global Oil Americas, General Terms and Conditions (`bp-goa-gtc-2020`)
+
+- Section 6.2.1(a), invoice documents: "a copy of the pipeline ticket containing the information identifying the transaction" (part of a list item)
+- Section 6.3.2: "the Seller may issue and the Buyer shall make payment against a provisional invoice" (part of a sentence)
+- Section 6.3.2: "as soon as practicable after all relevant pricing and/or quantity information becomes available" (part of a sentence)
+
+### Repsol Trading, General Terms & Conditions for Sales and Purchases of Crude Oil & Petroleum Products (`repsol-trading-gtc-2017`)
+
+- Clause 3.2.3, heading, read with WebFetch on 2026-11-30: "Provisional Invoice"
+- Clause 3.2.3.1: "Unless otherwise agreed in writing, when the pricing mechanism or other issue does not allow the preparation of the final invoice to be completed before the payment due date, the Seller may issue and the Buyer shall make payment against a provisional invoice."
+- Clause 3.2.3.2: "the Seller’s final invoice which shall be prepared as soon as practicable" ... "after all the relevant pricing and/or quantity information becomes available to the Seller."
+- Clause 21.2.2 (Part II, FOB), read with WebFetch on 2026-11-30: "The certificates of quality and quantity (or other equivalent document) shall, except in cases of manifest error or fraud, be conclusive and binding for invoicing purposes and the Buyer shall be obliged to make full payment in accordance with Clause 3" (part of a sentence)
+
+The NAESB passages on billing on actual quantities are under confirmations and trading risk above.
+
+## Part 6: crude and feedstock supply
+
+Items 1 and 1A unless marked. The XBRL note pages (`R*.htm`) are parts of the same filings, in each filing's folder on sec.gov.
+
+### Marathon Petroleum Corporation (`mpc-10k`)
+
+- Item 1, Crude Oil Supply: "We obtain the crude oil we refine through negotiated term contracts and purchases or exchanges on the spot market."
+- Item 1: "Our refineries receive crude oil and other feedstocks and distribute our refined products through a variety of channels" (part of a sentence)
+- Item 1, Refining & Marketing, read with WebFetch on 2026-11-30: "process a wide variety of condensate and light and heavy crude oils" (part of a sentence)
+- R44, Summary of Principal Accounting Policies, Derivative Instruments: "commodity derivatives used to hedge price risk on (1) inventories," (part of a sentence)
+
+### Valero Energy Corporation (`vlo-10k`)
+
+- Items 1 and 2, Feedstock Supply: "Crude oil and other feedstocks are purchased through a combination of term and spot contracts."
+- Item 1A: "purchase and process crude oil feedstocks that historically have been cheaper than benchmark crude oils" (part of a sentence)
+- Items 1 and 2, Corpus Christi: "The East Refinery processes sour crude oil and the West Refinery processes sweet crude oil" (part of a sentence)
+- Item 1A: "We generally purchase our feedstocks long before we process them and sell the resulting products."
+- Item 7A, Commodity Price Risk: "we use commodity derivative instruments, including futures and options to manage the volatility of:" ... "inventories and firm commitments to purchase inventories"
+
+### PBF Energy Inc. (`pbf-10k`)
+
+- Item 1, Delaware City: "primarily through short-term, spot market, and term agreements" (part of a sentence)
+- Item 1, Delaware City: "primarily processes a variety of medium to heavy, sour crude oils" (part of a sentence)
+- Item 1A, crude oil differentials: "purchase and process crude oil feedstocks that historically have been less expensive than benchmark crude oils" (part of a sentence)
+- Item 1, Chalmette, read with WebFetch on 2026-11-30: "is capable of processing both light and heavy crude oil through its 185,000 bpd crude units" (part of a sentence)
+- Item 1A, read with WebFetch on 2026-11-30: "strategy to acquire cost advantaged Mid-Continent and Canadian crude" (part of a sentence)
+- Same: "such crude slate typically results in favorable refinery production yield" (part of a sentence)
+- Item 1, Toledo: "Crude is delivered to the Toledo refinery through three primary pipelines" (part of a sentence, which goes on after a colon)
+- R38, Summary of Significant Accounting Policies: "used to (i) manage price volatility in certain refinery feedstock and refined product inventories" (part of a sentence)
+- Same: "manage price volatility in certain forecasted refinery feedstock purchases and refined product sales" (part of a sentence)
+
+### Phillips 66 (`psx-10k`)
+
+- Item 1A: "We do not produce crude oil and other feedstocks and must purchase all of the feedstocks we process."
+- Same: "We normally purchase our feedstocks weeks before manufacturing and selling the refined products."
+
+### HF Sinclair Corporation (`dino-10k`)
+
+- Mid-Continent Region, Crude Oil and Feedstock Supplies: "We also purchase isobutane, natural gasoline, butane and other feedstocks for processing at our Mid-Continent refineries."
+- Same: "provides the flexibility to optimize their crude slate with a wide variety of crude oil supply options" (part of a sentence)
+- West Region, Crude Oil and Feedstock Supplies: "The Alaskan North Slope crudes are supplied by oil tankers that load the crude from Valdez, Alaska" (part of a sentence)
+
+### Delek US Holdings, Inc. (`dk-10k`)
+
+- Items 1 and 2, Refining System Feedstock Purchases: "This provides us with the opportunity to optimize the supply cost to the refineries" (part of a sentence)
+- Same: "Our refining system processes a combination of light sweet and medium sour crude oil," (part of a sentence)
+- Items 1 and 2, Big Spring, read with WebFetch on 2026-11-30: "is capable of processing substantial volumes of both sour crude oil or sweet crude oil, which we optimize based on price differentials." (part of a sentence)
+- Items 1 and 2, El Dorado, read with WebFetch on 2026-11-30: "is designed to process a wide variety of crude oil, ranging from light sweet to heavy sour." (part of a sentence)
+- Items 1 and 2, Refining System Feedstock Purchases: "Most of the crude supplied to the Tyler refinery is delivered by third-party pipelines" (part of a sentence)
+
+### CVR Energy, Inc. (`cvi-10k`)
+
+- Item 1, Petroleum Segment, Supply: "process a variety of crude oils ranging from medium sour to light sweet crude oil" (part of a sentence)
+- Same: "Crude oils are delivered to the Wynnewood Refinery through third-party and joint venture pipelines" (part of a sentence)
+
+### Par Pacific Holdings, Inc. (`parr-10k`)
+
+- Item 1A: "we purchase our refinery feedstocks before manufacturing and selling the refined products." (part of a sentence)
+- Item 1, Refining: "Our refining business sources and obtains all of our crude oil from third-party sources" (part of a sentence)
