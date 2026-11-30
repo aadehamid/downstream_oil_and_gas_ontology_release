@@ -1,6 +1,6 @@
 # Batch B7 evidence: the passages behind `changes.csv`
 
-Each row's `evidence` in `changes.csv` paraphrases the passages below. They are quoted word for word from each company's annual report on Form 10-K for the fiscal year ended December 31, 2025, or, for part 2's pipeline scheduling, from three carriers' tariffs on file with FERC (the Federal Energy Regulatory Commission, which regulates interstate oil pipeline rates and rules), or, for part 3, from regulators' pages, or, for part 5, from the pages and a report of the U.S. Energy Information Administration, a state energy agency's guidelines, federal rules, the pages of two ISO standards, and an agreement filed with an annual report, each read on 2026-11-29 at the web address in `sources.csv` (new to the core) or in B5's `sources.csv` (already in the core); a source already in the core by web address only is headed by that address. A tariff passage names its item number. The section of a 10-K passage is not recorded; the quoted words find it with a text search of the filing. Most are in Item 1 (Business) or Item 7 (Management's Discussion and Analysis), and a few in the notes to the financial statements. Part 5's passages give their place, since they were read through a tool that saw only the start of each filing (Item 1 and the start of Item 1A); they were checked word for word against the pages on 2026-11-30, when the Coast Guard's rules were read again for the date the page showed, and curly apostrophes and quotation marks are copied as the pages have them. A source already in the core keeps the access date its first batch gave it.
+Each row's `evidence` in `changes.csv` paraphrases the passages below. They are quoted word for word from each company's annual report on Form 10-K for the fiscal year ended December 31, 2025, or, for part 2's pipeline scheduling, from three carriers' tariffs on file with FERC (the Federal Energy Regulatory Commission, which regulates interstate oil pipeline rates and rules), or, for part 3, from regulators' pages, or, for part 5, from the pages and a report of the U.S. Energy Information Administration, a state energy agency's guidelines, federal rules and the pages of two ISO standards, each read on 2026-11-29 at the web address in `sources.csv` (new to the core) or in B5's `sources.csv` (already in the core); a source already in the core by web address only is headed by that address. A tariff passage names its item number. The section of a 10-K passage is not recorded; the quoted words find it with a text search of the filing. Most are in Item 1 (Business) or Item 7 (Management's Discussion and Analysis), and a few in the notes to the financial statements. Part 5's passages give their place, since they were read through a tool that saw only the start of each filing (Item 1 and the start of Item 1A); they were checked word for word against the pages on 2026-11-30, and curly apostrophes and quotation marks are copied as the pages have them. A source already in the core keeps the access date its first batch gave it.
 
 ## MPLX LP (`mplx-10k`)
 
@@ -187,7 +187,7 @@ These rest on the U.S. Energy Information Administration (tier 1), a statistical
 
 ## Part 5: refinery turnarounds
 
-These rest on two public bodies (tier 1), not on three refiners: the EIA's report on refinery outages, an analysis of how refiners plan and run turnarounds, and the California Energy Commission's guidelines, which set what each refiner in the state reports on a planned turnaround. The guidelines are one state's, so they are evidence of the work, and no definition names them. The guidelines' second edition (August 2025) is marked as proposed, a draft, and was not used.
+These rest on public bodies (tier 1), not on three refiners, some terms on one of the two alone (see each row): the EIA's report on refinery outages, an analysis of how refiners plan and run turnarounds, and the California Energy Commission's guidelines, which set what each refiner in the state reports on a planned turnaround. The guidelines are one state's, so they are evidence of the work, and no definition names them. The guidelines' second edition (August 2025) is marked as proposed, a draft, and was not used.
 
 ### U.S. Energy Information Administration, Refinery Outages: Description and Potential Impact on Petroleum Product Prices (`eia-refinery-outages-2007`)
 
@@ -218,54 +218,13 @@ These rest on two public bodies (tier 1), not on three refiners: the EIA's repor
 - Item H: "produced by each affected processing unit in preparation for or during the planned maintenance event to replace lost production." (the end of the item, which opens "In-state-purchases from other market participants in California of gasoline and gasoline blend components")
 - Chapter 4, Maintenance Turnaround Schedules: "each refiner shall, pursuant to Public Resources Code section 25354 (m) (3), submit its turnaround schedule to the Executive Director of the CEC." (part of a sentence)
 
-## Part 5: marine fleet availability
-
-MPLX's marine transportation agreement is with MPC, its parent, so the two count as one company. HSM in its passages is Hardin Street Marine, MPLX's marine carrier.
-
-### Kirby Corporation (`kex-10k`)
-
-- Item 1, Marine Transportation Operations: "Through the Company’s proprietary vessel management computer system, the Company’s barge and towboat fleet is dispatched from a centralized dispatch group."
-- Same: "Kirby Inland Marine also utilizes San Jac to construct inland towboats and perform routine maintenance and repairs."
-- Item 1: "Most of the Company’s tank barges are inspected by the USCG and carry certificates of inspection."
-- Part 1's passage on term and spot contracts is above.
-
-### Martin Midstream Partners L.P. (`mmlp-10k`)
-
-- Item 1, Transportation segment: "Our marine transportation assets include 27 inland marine tank barges, 15 inland push boats and one articulated offshore tug and barge unit" (part of a sentence)
-- Item 1, Marine Transportation Operations: "Our inland tows generally consist of one push boat and one to three tank barges, depending upon the horsepower of the push boat, the river or canal capacity and conditions, and customer requirements."
-- Same: "We conduct our marine transportation services on a fee basis primarily under spot contracts."
-
-### Genesis Energy, L.P. (`gel-10k`)
-
-- Item 1, Marine Transportation: "Our marine transportation segment consists of (i) our inland marine fleet, which transports intermediate refined petroleum products, including asphalt, principally serving refineries and storage terminals along the Gulf Coast" (part of a sentence)
-- Same: "All of our barges are inspected by the USCG and carry certificates of inspection."
-- Same: "Marine transportation services are conducted under term contracts" (part of a sentence)
-
-### MPLX LP, Exhibit 10.56: the transportation services agreement between Marathon Petroleum Company LP and Hardin Street Marine LLC (`mplx-ex1056`)
-
-- §1.40: "\"Mechanical Availability\" means the percentage of time that HSM determines the Equipment is available"
-- §3.1(a): "During the Term and upon receipt of MPC's oral or written request for Transportation Services, HSM shall provide (i) transportation services to MPC to transport Cargoes" (part of a sentence)
-- §3.2: "At all times during the Term, HSM shall control and direct the Equipment and the crew of such Equipment" (part of a sentence)
-- §4.5: "HSM may employ such item of Equipment in other service (\"Outcharter\")." (part of a sentence; chartering out is a matter of the agreement)
-- §5.1: "HSM shall provide MPC with at least ninety (90) days' notice of any planned maintenance or repair activity on the Equipment that HSM determines will significantly reduce the Transportation Services."
-- Exhibit E, §2(a): "A towboat is deemed not capable of performing work during periods of scheduled downtime and unscheduled downtime."
-- Exhibit E, §2(a): "such as regulatory inspections, planned maintenance/repairs, dry docking, overhaul or other planned work" (part of a sentence)
-
-### U.S. Coast Guard, 46 CFR Part 137 Subpart C, Drydock and Internal Structural Surveys (`uscg-46cfr-137-300`)
-
-- §137.300(a), for a towing vessel in salt water more than 6 months a year: "at least twice every 5 years, with not more than 36 months between examinations." (part of a sentence)
-- §137.300(a), for other towing vessels: "must undergo a drydock and internal structural examination at least once every 5 years." (part of a sentence)
-- §137.330(a): "The drydock examination must be conducted while the vessel is hauled out of the water or placed in a drydock or slipway."
-
-### U.S. Coast Guard, 46 CFR 31.10-21 (`uscg-46cfr-31-10-21`)
-
-- The section's heading: "Drydock examination, internal structural examination, cargo tank internal examination, and underwater survey intervals—TB/ALL." (its table of intervals is an image and was not read)
-
 ## Part 5: Environment, Health & Safety
 
 These rest on OSHA's and the EPA's rules and pages and on ISO 45001 (tier 1), with the 2025 annual reports of six refiners. The rules are evidence of the work, and the definition names no program.
 
-### Occupational Safety and Health Administration, 29 CFR 1910.119, Process safety management of highly hazardous chemicals (`osha-psm`)
+### Occupational Safety and Health Administration, 29 CFR 1910.119, Process safety management of highly hazardous chemicals, already in the core (`https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119`)
+
+The passages were read in OSHA's copy of the rule (osha.gov) on 2026-11-29; the core cites the rule at its eCFR address, as it is.
 
 - Purpose: "This section contains requirements for preventing or minimizing the consequences of catastrophic releases" ... "of toxic, reactive, flammable, or explosive chemicals."
 - (l)(1): "The employer shall establish and implement written procedures to manage changes"
