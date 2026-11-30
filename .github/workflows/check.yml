@@ -183,7 +183,8 @@ jobs:
       # store loader reads a file under ds_business_process/: the stores are built from business_architecture/. The
       # stores job does still zip every tracked file, those included, and its part run runs scripts/check.sh, which
       # runs the DS_Business_Process tests; the job check runs both on every pull request, on Linux and on Windows.
-      # A renamed file counts at its old path and its new one, and a failed diff fails this step, not the gate.
+      # A renamed file counts at its old path and its new one. If the diff fails, or lists no file, this step fails,
+      # so the stores job is never skipped on a wrong answer.
       - uses: actions/checkout@v5
         if: github.event_name == 'pull_request'
         with:
