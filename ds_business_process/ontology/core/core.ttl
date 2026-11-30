@@ -419,7 +419,7 @@ Out of scope: Confirmation documents (CM-1-2-2-2-2) | contract and legal documen
         <https://www.epa.gov/renewable-fuel-standard/overview-renewable-fuel-standard-program>,
         <https://www.epa.gov/renewable-fuel-standard/renewable-identification-numbers-rins-under-renewable-fuel-standard-program> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000347> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067 and DSBP-DEC-0068."@en ;
+    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068 and DSBP-DEC-0071."@en ;
     skos:definition "Run the lifecycle of the compliance credits of each fuel program, such as RINs under the United States' Renewable Fuel Standard or credits under a low carbon fuel standard: determine the compliance obligation, generate credits with qualifying fuel, buy, sell and transfer them, and retire them to show compliance."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000348" ;
@@ -433,7 +433,7 @@ Out of scope: Confirmation documents (CM-1-2-2-2-2) | contract and legal documen
         <https://www.irs.gov/forms-pubs/about-form-7218>,
         <https://www.irs.gov/newsroom/frequently-asked-questions-about-applying-for-registration-for-the-clean-fuel-production-credit-under-ss-45z> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000347> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067 and DSBP-DEC-0068."@en ;
+    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068 and DSBP-DEC-0071."@en ;
     skos:definition "Run the lifecycle of a clean-fuel production tax credit, such as the United States' Section 45Z credit: be registered as a producer when the fuel is produced, determine the credit for the qualifying fuel produced and sold from the fuel's emissions factor, and claim it with the income tax return."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000349" ;
@@ -447,7 +447,7 @@ Out of scope: Confirmation documents (CM-1-2-2-2-2) | contract and legal documen
         <https://ww2.arb.ca.gov/sites/default/files/2026-07/2026.7.14%20LCFS%20FAQ.pdf>,
         <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1454> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000360> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067 and DSBP-DEC-0068."@en ;
+    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068 and DSBP-DEC-0071."@en ;
     skos:definition "Keep the records of the renewable feedstock that credits from fuel made with it rest on, as each program requires, such as the United States' Renewable Fuel Standard or a low carbon fuel standard: the type and quantity of feedstock used, where it was produced or collected, the data behind the fuel pathway's carbon intensity and, where the program asks for it, evidence of the feedstock's chain of custody."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000365" ;
@@ -687,7 +687,7 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
         <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067 and DSBP-DEC-0068."@en ;
+    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068 and DSBP-DEC-0071."@en ;
     skos:definition "Attract, develop and retain the company's workforce: recruit employees, train and develop them, plan succession, set their pay and benefits, and report on the workforce as disclosure rules require."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000680" ;
@@ -736,7 +736,7 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
         <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000690> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067 and DSBP-DEC-0068."@en ;
+    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068 and DSBP-DEC-0071."@en ;
     skos:definition "Set up and maintain the transportation service agreements, committed volumes and tariff rates for the provider's pipelines."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000691" ;
@@ -750,7 +750,7 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
         <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm>,
         <https://www.valero.com/sites/default/files/valero-documents/2026-01/Valero%20Partners%20Lucas%20LLC%20FERC%20No.%204.1.0%20Rules%20%26%20Regulations.pdf> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000690> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067 and DSBP-DEC-0068."@en ;
+    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068 and DSBP-DEC-0071."@en ;
     skos:definition "Take the shippers' nominations and schedule each month's shipments through the pipeline, such as in batches, and allocate capacity among shippers when they offer more than it can move."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000692" ;
@@ -764,7 +764,7 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
         <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000690> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067 and DSBP-DEC-0068."@en ;
+    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068 and DSBP-DEC-0071."@en ;
     skos:definition "Apply the tariff or contract fee to the volumes moved through the pipeline, and bill for that throughput and for any shortfall against committed volumes."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000693" ;
@@ -777,7 +777,7 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
         <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000694> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067 and DSBP-DEC-0068."@en ;
+    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068 and DSBP-DEC-0071."@en ;
     skos:definition "Set up and maintain the terminal service agreements, with the committed throughput and the fees each sets."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000695" ;
@@ -791,7 +791,7 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
         <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000694> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067 and DSBP-DEC-0068."@en ;
+    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068 and DSBP-DEC-0071."@en ;
     skos:definition "Bill the fees due under each terminal agreement, such as fees for receipts, deliveries and throughput, or a minimum fee or deficiency payment."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000696" ;
@@ -813,7 +813,7 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
         <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/56047/000119312526054016/kex-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000697> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067 and DSBP-DEC-0068."@en ;
+    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068 and DSBP-DEC-0071."@en ;
     skos:definition "Set up and maintain the marine transportation agreements, such as term contracts, spot contracts and charters."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000699" ;
@@ -826,7 +826,7 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
         <https://www.sec.gov/Archives/edgar/data/1176334/000117633426000012/mmlp-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000700> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067 and DSBP-DEC-0068."@en ;
+    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068 and DSBP-DEC-0071."@en ;
     skos:definition "Set up and maintain the storage agreements, the storage capacity each commits, and the fees for it."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000701" ;
@@ -840,7 +840,7 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
         <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000700> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067 and DSBP-DEC-0068."@en ;
+    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068 and DSBP-DEC-0071."@en ;
     skos:definition "Bill the storage fees due under each storage agreement, such as a fee for the capacity held whether or not it is used."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000702" ;
@@ -854,7 +854,7 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
         <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000688> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067 and DSBP-DEC-0068."@en ;
+    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068 and DSBP-DEC-0071."@en ;
     skos:definition "Plan the scope of each turnaround: the refinery units it shuts down."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000703" ;
@@ -867,7 +867,7 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
     dcterms:source <https://www.eia.gov/analysis/requests/2007/SROOG200701.pdf>,
         <https://www.energy.ca.gov/sites/default/files/2024-05/SBX1-2_Refinery_Maintenance_Guidelines_ada.pdf> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000688> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067 and DSBP-DEC-0068."@en ;
+    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068 and DSBP-DEC-0071."@en ;
     skos:definition "Set the timing of each turnaround and plan the supply around it: the crude oil the lower runs need, the product purchases and inventory that cover the lost production, and the intermediate feedstocks stored or bought for the units that keep running."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000704" ;
@@ -879,7 +879,7 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
     dcterms:source <https://www.eia.gov/analysis/requests/2007/SROOG200701.pdf>,
         <https://www.energy.ca.gov/sites/default/files/2024-05/SBX1-2_Refinery_Maintenance_Guidelines_ada.pdf> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000688> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067 and DSBP-DEC-0068."@en ;
+    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068 and DSBP-DEC-0071."@en ;
     skos:definition "Track the turnaround against its planned dates, and revise what is reported on it when a change affects it, such as commencing the work, delays in the receipt of repair components, rescheduling the event, or securing contracts that affect the inventory and supply estimates."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000705" ;
@@ -892,7 +892,7 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
     dcterms:source <https://www.eia.gov/analysis/requests/2007/SROOG200701.pdf>,
         <https://www.energy.ca.gov/sites/default/files/2024-05/SBX1-2_Refinery_Maintenance_Guidelines_ada.pdf> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000688> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067 and DSBP-DEC-0068."@en ;
+    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068 and DSBP-DEC-0071."@en ;
     skos:definition "Estimate the date each unit the turnaround shuts down returns to service at its scheduled production rates, and update it as the work and the restart proceed."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000706" ;
@@ -5713,7 +5713,7 @@ Out of scope: Creation-data reporting (CM-1-2-1-3-10) | regulatory-policy owners
         <https://www.repsol.com/content/dam/repsol-corporate/es/productos-y-servicios/productos/oil-gas-trading/trading-general-terms-conditions-sales-purchases-crude-oil-petroleum-products.pdf>,
         <https://www.sec.gov/Archives/edgar/data/1842279/000184227923000092/opal_naesbbaseagreementxmm.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000229> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067 and DSBP-DEC-0068."@en ;
+    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068 and DSBP-DEC-0071."@en ;
     skos:definition "Bring the actual quantity delivered, as measured, into each trade once it is known, replacing any provisional or scheduled quantity, so that the trade is invoiced and settled on actuals."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000295" ;
@@ -6510,7 +6510,7 @@ Out of scope: Promises of price, compensation, credit, product quality, tax, leg
         <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
     skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0027; DSBP-DEC-0029)."@en,
-        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067 and DSBP-DEC-0068."@en ;
+        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068 and DSBP-DEC-0071."@en ;
     skos:definition "Protect people from the hazards of the company's operations and keep those operations within environmental law: manage process safety to prevent or limit catastrophic releases of hazardous chemicals; manage occupational health and safety; comply with environmental laws and permits; plan for and respond to emergencies; investigate incidents that caused, or could have caused, a catastrophic release, and act on their findings; and file the environmental, health and safety reports the law requires."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000678" ;
@@ -6522,14 +6522,25 @@ Out of scope: Promises of price, compensation, credit, product quality, tax, leg
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000679> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/10922> ;
+    dcterms:source <https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFR03b318d46549873/section-240.13a-13>,
+        <https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFR03b318d46549873/section-240.13a-15>,
+        <https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFRdddb497e986c071/section-240.13a-1>,
+        <https://www.irs.gov/businesses/small-businesses-self-employed/understanding-employment-taxes>,
+        <https://www.irs.gov/forms-pubs/about-form-1120>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
-    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0045)."@en ;
-    skos:definition "Planning, recording, controlling, reporting, and managing the financial resources, performance, obligations, and risks of the downstream business, including financial planning and analysis, accounting, reporting, payroll, treasury, tax, and internal financial controls."@en ;
+    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0045)."@en,
+        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068 and DSBP-DEC-0071."@en ;
+    skos:definition "Plan and budget the company's financial results for each coming year, and compare its actual financial results with that plan or budget; maintain internal control over financial reporting, so that transactions are recorded as needed to prepare financial statements in accordance with generally accepted accounting principles, and file the annual and quarterly reports, as the SEC's rules require of the companies that report to it; withhold employment taxes from employees' wages, and deposit and report them; and report the company's income and figure its income tax liability."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000679" ;
     skos:prefLabel "Finance"@en ;
-    skos:scopeNote "Environmental, health and safety reports to regulators belong to Regulatory Reporting."@en,
-        "Includes budgeting, forecasting, financial and management accounting, period close, statutory and management reporting, accounts payable, expense reimbursement, payroll, treasury, liquidity and cash management, tax, financial compliance, internal controls, audit support, and financial risk management. Supports commercial, supply-chain, refining, midstream, distribution, and enabling-function processes through financial governance, measurement, and transaction processing. Excludes operational execution in those business domains and fixed-asset project accounting where it is intentionally governed and executed as an ERP-native capability outside this taxonomy's modeled scope."@en ;
+    skos:scopeNote "Environmental, health and safety reports to regulators belong to Regulatory Reporting. Human Resources provides the employee, time, compensation and deduction inputs to payroll; Finance withholds, deposits and reports the employment taxes on the wages. A business area's own transaction accounting, such as Supply & Trading's settlements and accounting, stays with that area's processes, whose records the financial statements draw on."@en ;
     ns1:apqcMappingDecision <https://w3id.org/mpc/ontology/modules/core/apqc-mapping-decision/no-candidate> ;
     ns1:taxonomyLevel 1 .
 
@@ -7504,6 +7515,24 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "17 CFR 23.600, Risk Management Program for swap dealers and major swap participants"@en ;
     ns2:accessDate "2026-11-30"^^xsd:date .
 
+<https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFR03b318d46549873/section-240.13a-13> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "up to date as of 2026-11-25"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "17 CFR 240.13a-13, Quarterly reports on Form 10-Q"@en ;
+    ns2:accessDate "2026-11-30"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFR03b318d46549873/section-240.13a-15> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "up to date as of 2026-11-25; latest citation in its source note 72 FR 35321, 2007-06-27"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "17 CFR 240.13a-15, Controls and procedures"@en ;
+    ns2:accessDate "2026-11-30"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFRdddb497e986c071/section-240.13a-1> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "up to date as of 2026-11-25"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "17 CFR 240.13a-1, Requirements of annual reports"@en ;
+    ns2:accessDate "2026-11-30"^^xsd:date .
+
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1464> a dcterms:BibliographicResource ;
     dcterms:hasVersion "up to date as of 2026-10-20; its source note cites only 75 FR 14863, 2010-03-26, the original rule, and sends the reader to the List of CFR Sections Affected for later amendments"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
@@ -7548,6 +7577,18 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:publisher "U.S. Environmental Protection Agency"@en ;
     dcterms:title "Clean Air Act Section 112(r): Accidental Release Prevention / Risk Management Plan Rule"@en ;
     ns2:accessDate "2026-11-29"^^xsd:date .
+
+<https://www.irs.gov/businesses/small-businesses-self-employed/understanding-employment-taxes> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "last reviewed or updated 2026-05-01"@en ;
+    dcterms:publisher "Internal Revenue Service"@en ;
+    dcterms:title "Understanding employment taxes"@en ;
+    ns2:accessDate "2026-11-30"^^xsd:date .
+
+<https://www.irs.gov/forms-pubs/about-form-1120> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "last reviewed or updated 2026-08-19"@en ;
+    dcterms:publisher "Internal Revenue Service"@en ;
+    dcterms:title "About Form 1120, U.S. Corporation Income Tax Return"@en ;
+    ns2:accessDate "2026-11-30"^^xsd:date .
 
 <https://www.irs.gov/newsroom/frequently-asked-questions-about-applying-for-registration-for-the-clean-fuel-production-credit-under-ss-45z> a dcterms:BibliographicResource ;
     dcterms:hasVersion "fact sheet FS-2024-25"@en ;
@@ -8360,7 +8401,7 @@ Out of scope: Bank operation and cash management (Treasury/banking) | receivable
         <https://www.irs.gov/credits-deductions/clean-fuel-production-credit>,
         <https://www.irs.gov/forms-pubs/about-form-7218> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000339> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067 and DSBP-DEC-0068."@en ;
+    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068 and DSBP-DEC-0071."@en ;
     skos:definition "Manage the environmental compliance credits a company generates, buys, sells and retires, and the clean-fuel production tax credits it earns and claims, and keep the records of credit transactions that each program requires, on which a program such as the Renewable Fuel Standard requires annual attest engagement procedures."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000347" ;
@@ -9520,7 +9561,7 @@ Out of scope: Employment status, classification, compensation, ratings, promotio
         <https://www.eia.gov/tools/glossary/index.php?id=R> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000676> ;
     skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0030)."@en,
-        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067 and DSBP-DEC-0068."@en ;
+        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068 and DSBP-DEC-0071."@en ;
     skos:definition "Operate petroleum refineries that convert crude oil and other feedstocks, such as unfinished oils and natural gas liquids, into petroleum products, such as gasoline, distillates, jet fuel and asphalt, and into feedstocks for making chemicals, by separating, converting and treating them, and by combining streams from the processing units to make products such as gasoline."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000684" ;
@@ -9536,7 +9577,7 @@ Out of scope: Employment status, classification, compensation, ratings, promotio
         <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/56047/000119312526054016/kex-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000682> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067 and DSBP-DEC-0068."@en ;
+    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068 and DSBP-DEC-0071."@en ;
     skos:definition "Provide marine transportation by vessel, such as tankers and tank barges moved by towboats, of cargoes such as crude oil and refined products."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000697" ;
@@ -9551,7 +9592,7 @@ Out of scope: Employment status, classification, compensation, ratings, promotio
         <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000682> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067 and DSBP-DEC-0068."@en ;
+    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068 and DSBP-DEC-0071."@en ;
     skos:definition "Provide storage services, such as tank storage of crude oil and refined products."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000700" ;
@@ -9957,13 +9998,6 @@ Out of scope: Employment status, classification, compensation, ratings, promotio
     dcterms:publisher "Occupational Safety and Health Administration"@en ;
     dcterms:title "Recordkeeping"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
-
-<https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001376139-26-000014"@en ;
-    dcterms:issued "2026-02-18"^^xsd:date ;
-    dcterms:publisher "CVR Energy, Inc."@en ;
-    dcterms:title "CVR Energy, Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    ns2:accessDate "2026-11-29"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1842279/000184227923000092/opal_naesbbaseagreementxmm.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "the copy shows the footer Copyright © 2006 North American Energy Standards Board, Inc., and no standard number or revision; executed copy dated 2023-09-15"@en ;
@@ -10396,7 +10430,7 @@ Out of scope: Deal structuring and negotiation (strategy, origination) | indepen
         <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1842279/000184227923000092/opal_naesbbaseagreementxmm.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000229> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067 and DSBP-DEC-0068."@en ;
+    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068 and DSBP-DEC-0071."@en ;
     skos:definition "Confirm the terms of each executed trade with its counterparty, and measure, monitor and manage the risks of the trading activity, among them market risk and counterparty credit risk, independently of the people who trade, as rules such as those for swap dealers require."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000263" ;
@@ -12409,7 +12443,7 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
         <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000682> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067 and DSBP-DEC-0068."@en ;
+    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068 and DSBP-DEC-0071."@en ;
     skos:definition "Provide pipeline transportation of crude oil and refined products under transportation agreements and tariffs."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000690" ;
@@ -12425,7 +12459,7 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
         <https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000682> ;
     skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0049)."@en,
-        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067 and DSBP-DEC-0068."@en ;
+        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068 and DSBP-DEC-0071."@en ;
     skos:definition "Provide the receipt, storage, throughput and delivery of products at terminals, with related services such as blending."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000694" ;
@@ -12620,6 +12654,13 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     dcterms:publisher "Shell plc"@en ;
     dcterms:title "Shell plc, Annual Report and Form 20-F 2025"@en ;
     ns2:accessDate "2026-11-24"^^xsd:date .
+
+<https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001376139-26-000014"@en ;
+    dcterms:issued "2026-02-18"^^xsd:date ;
+    dcterms:publisher "CVR Energy, Inc."@en ;
+    dcterms:title "CVR Energy, Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    ns2:accessDate "2026-11-29"^^xsd:date .
 
 <https://asc.fasb.org/> a dcterms:BibliographicResource ;
     dcterms:publisher "Financial Accounting Standards Board"@en ;
@@ -13608,7 +13649,7 @@ Out of scope: Intake (CM-1-2-4-4-3) | negotiation (CM-1-2-4-4-6) | underlying ph
         <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/821483/000082148326000005/parr-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000229> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067 and DSBP-DEC-0068."@en ;
+    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068 and DSBP-DEC-0071."@en ;
     skos:definition "Arrange the supply of the crude oil and other feedstocks the refineries process, crude oil bought under term contracts and on the spot market: work out and recommend which crude oils to seek, among those each refinery can process, by their price, and request their purchase; have the crude oil delivered to each refinery; and manage the price risk of the feedstock bought before it is processed."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000359" ;
@@ -15162,13 +15203,6 @@ ns1:EvidenceBases a skos:ConceptScheme ;
     dcterms:isPartOf <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2> ;
     dcterms:title "APQC Downstream Petroleum PCF v7.2.2, element 20002"@en .
 
-<https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001628280-26-012664"@en ;
-    dcterms:issued "2026-02-27"^^xsd:date ;
-    dcterms:publisher "Delek US Holdings, Inc."@en ;
-    dcterms:title "Delek US Holdings, Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    ns2:accessDate "2026-11-29"^^xsd:date .
-
 <https://www.uspto.gov/trademarks/basics> a dcterms:BibliographicResource ;
     dcterms:hasVersion "last updated 2026-11-24"@en ;
     dcterms:publisher "United States Patent and Trademark Office"@en ;
@@ -16399,11 +16433,12 @@ ns1:requires a owl:ObjectProperty ;
     dcterms:title "Publication 510, Excise Taxes"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
 
-<https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001915657-26-000016"@en ;
-    dcterms:publisher "HF Sinclair Corporation"@en ;
-    dcterms:title "HF Sinclair Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    ns2:accessDate "2026-11-24"^^xsd:date .
+<https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001628280-26-012664"@en ;
+    dcterms:issued "2026-02-27"^^xsd:date ;
+    dcterms:publisher "Delek US Holdings, Inc."@en ;
+    dcterms:title "Delek US Holdings, Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    ns2:accessDate "2026-11-29"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000002> a skos:Concept ;
     dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
@@ -17398,6 +17433,12 @@ ns1:PlanningLevel a skos:ConceptScheme ;
     dcterms:title "Kinder Morgan, Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
     ns2:accessDate "2026-11-24"^^xsd:date .
 
+<https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001915657-26-000016"@en ;
+    dcterms:publisher "HF Sinclair Corporation"@en ;
+    dcterms:title "HF Sinclair Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    ns2:accessDate "2026-11-24"^^xsd:date .
+
 <urn:epm:comment:6116668059> a dcterms:BibliographicResource ;
     dcterms:title "Source-author answer, comment 6116668059"@en .
 
@@ -18000,12 +18041,6 @@ Out of scope: Dispute adjudication (CM-1-3-8-3-1) | bill adjustment and credits 
     dcterms:title "PCI Data Security Standard (PCI DSS)"@en ;
     rdfs:comment "The council's landing page for the standard, not the standard's text; \"v4.x\" on the page names a resource hub, not a version. The page was read on 2026-11-28; the work itself was not."@en .
 
-<https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001628280-26-011499"@en ;
-    dcterms:publisher "Valero Energy Corporation"@en ;
-    dcterms:title "Valero Energy Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    ns2:accessDate "2026-11-24"^^xsd:date .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000008> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/10306> ;
     dcterms:source <https://www.ascm.org/globalassets/ascm_website_assets/docs/ecm/ecm-cscp.pdf>,
@@ -18540,6 +18575,12 @@ Out of scope: Case ownership (CM-1-3-7-5) | pricing, credits, tax, invoicing (Th
     dcterms:rights "US federal price-discrimination and below-cost-pricing legal-context for pricing-strategy guardrails: sales to competing purchasers, competitive-injury risk, and the existence of defenses (cost justification, meeting competition) whose assessment belongs to Legal. Fact- and jurisdiction-dependent; state below-cost/unfair-sales motor-fuel statutes apply additionally; must not support conclusions that a particular pricing practice is lawful or unlawful, universal pricing-policy design, state motor-fuel law interpretation, non-US pricing law, or internal authority/process ownership. Evidence only, not text to copy."@en ;
     dcterms:title "Price Discrimination: Robinson-Patman Violations"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
+
+<https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001628280-26-011499"@en ;
+    dcterms:publisher "Valero Energy Corporation"@en ;
+    dcterms:title "Valero Energy Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    ns2:accessDate "2026-11-24"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001628280-26-012666"@en ;
@@ -19655,12 +19696,6 @@ ns1:HoldStatus a skos:ConceptScheme ;
     dcterms:title "Plains All American Pipeline, L.P., Form 10-K for the fiscal year ended December 31, 2025"@en ;
     ns2:accessDate "2026-11-24"^^xsd:date .
 
-<https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001534701-26-000006"@en ;
-    dcterms:publisher "Phillips 66"@en ;
-    dcterms:title "Phillips 66, Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    ns2:accessDate "2026-11-24"^^xsd:date .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000147> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/19569> ;
     dcterms:source <https://egon.cheme.cmu.edu/Papers/Su_IntegratedRefineryPlanning.pdf>,
@@ -19882,10 +19917,10 @@ ns1:constrainedBy a owl:ObjectProperty ;
     rdfs:range skos:Concept ;
     skos:definition "The subject activity, decision or outcome is bounded by the object, its binding constraint source. Advice, broad association, ownership, sequencing and optional considerations are excluded."@en .
 
-<https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001510295-26-000009"@en ;
-    dcterms:publisher "Marathon Petroleum Corporation"@en ;
-    dcterms:title "Marathon Petroleum Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
+<https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001534701-26-000006"@en ;
+    dcterms:publisher "Phillips 66"@en ;
+    dcterms:title "Phillips 66, Form 10-K for the fiscal year ended December 31, 2025"@en ;
     ns2:accessDate "2026-11-24"^^xsd:date .
 
 <urn:epm:comment:6115309253> a dcterms:BibliographicResource ;
@@ -20026,6 +20061,12 @@ Out of scope: The business decisions records encode (pricing, credit, KYC, tax p
     dcterms:rights "US advertising and marketing-communication legal-context for communications-strategy guardrails. Usage by communication type (review requirement): CAN-SPAM and Telemarketing Sales Rule context for direct marketing strategy (CM-1-3-3-5-2); truth-in-advertising, substantiation, and endorsement context for advertising strategy (CM-1-3-3-5-3); online-disclosure and native-advertising context for digital marketing strategy (CM-1-3-3-5-5); general framework context for the L4 (CM-1-3-3-5). Fact- and jurisdiction-dependent; state, FCC, and non-US regimes apply additionally; fuel-specific claim regimes (octane, environmental, renewable content) separate; must not support conclusions that specific claims or campaigns are lawful, nor internal authority/process ownership — Legal owns interpretation. Evidence only, not text to copy."@en ;
     dcterms:title "Advertising and Marketing"@en ;
     rdfs:comment "The FTC's business-guidance hub, which links to its sub-topics, not one work. The page was read on 2026-11-28; the work itself was not."@en .
+
+<https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001510295-26-000009"@en ;
+    dcterms:publisher "Marathon Petroleum Corporation"@en ;
+    dcterms:title "Marathon Petroleum Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    ns2:accessDate "2026-11-24"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000104> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/20022> ;

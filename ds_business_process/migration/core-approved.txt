@@ -672,6 +672,7 @@ DSBP-P-000674
 DSBP-P-000676
 DSBP-P-000677
 DSBP-P-000678
+DSBP-P-000679
 DSBP-P-000680
 DSBP-P-000684
 DSBP-P-000687
@@ -787,6 +788,9 @@ https://www.ecfr.gov/current/title-17/chapter-I/part-180
 https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-I/section-23.500
 https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-I/section-23.501
 https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-J/section-23.600
+https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFR03b318d46549873/section-240.13a-13
+https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFR03b318d46549873/section-240.13a-15
+https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFRdddb497e986c071/section-240.13a-1
 https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119
 https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-79
 https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1452
@@ -819,7 +823,9 @@ https://www.ftc.gov/advice-guidance/competition-guidance/guide-antitrust-laws/pr
 https://www.ftc.gov/business-guidance/advertising-marketing
 https://www.hfsinclair.com/about-us/leadership/default.aspx
 https://www.iea.org/reports/oil-market-report
+https://www.irs.gov/businesses/small-businesses-self-employed/understanding-employment-taxes
 https://www.irs.gov/credits-deductions/clean-fuel-production-credit
+https://www.irs.gov/forms-pubs/about-form-1120
 https://www.irs.gov/forms-pubs/about-form-7218
 https://www.irs.gov/newsroom/frequently-asked-questions-about-applying-for-registration-for-the-clean-fuel-production-credit-under-ss-45z
 https://www.irs.gov/publications/p510
