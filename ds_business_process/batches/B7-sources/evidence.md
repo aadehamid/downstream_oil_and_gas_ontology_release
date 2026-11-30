@@ -1,6 +1,6 @@
 # Batch B7 evidence: the passages behind `changes.csv`
 
-Each row's `evidence` in `changes.csv` paraphrases the passages below. They are quoted word for word from each company's annual report on Form 10-K for the fiscal year ended December 31, 2025, or, for part 2's pipeline scheduling, from three carriers' tariffs on file with FERC (the Federal Energy Regulatory Commission, which regulates interstate oil pipeline rates and rules), or, for part 3, from regulators' pages, or, for part 5, from the pages and a report of the U.S. Energy Information Administration, a state energy agency's guidelines, federal rules and the pages of two ISO standards, or, for part 6, from federal and state rules, a regulator's FAQ, a standard contract form and three companies' published trading terms, each read on 2026-11-29 at the web address in `sources.csv` (new to the core) or in B5's `sources.csv` (already in the core); a source already in the core by web address only is headed by that address. A tariff passage names its item number. The section of a 10-K passage is not recorded; the quoted words find it with a text search of the filing. Most are in Item 1 (Business) or Item 7 (Management's Discussion and Analysis), and a few in the notes to the financial statements. Part 5's passages give their place, since they were read through a tool that saw only the start of each filing (Item 1 and the start of Item 1A); they were checked word for word against the pages on 2026-11-30, and curly apostrophes and quotation marks are copied as the pages have them. A source already in the core keeps the access date its first batch gave it.
+Each row's `evidence` in `changes.csv` paraphrases the passages below. They are quoted word for word from each company's annual report on Form 10-K for the fiscal year ended December 31, 2025, or, for part 2's pipeline scheduling, from three carriers' tariffs on file with FERC (the Federal Energy Regulatory Commission, which regulates interstate oil pipeline rates and rules), or, for part 3, from regulators' pages, or, for part 5, from the pages and a report of the U.S. Energy Information Administration, a state energy agency's guidelines, federal rules and the pages of two ISO standards, or, for part 6, from federal and state rules, a regulator's FAQ, a standard contract form and three companies' published trading terms, each read on 2026-11-29 at the web address in `sources.csv` (new to the core) or in B5's `sources.csv` (already in the core), or, for part 7, from the SEC's rules, the IRS's pages and six refiners' annual reports, read on 2026-11-30 as that part says; a source already in the core by web address only is headed by that address. A tariff passage names its item number. The section of a 10-K passage is not recorded; the quoted words find it with a text search of the filing. Most are in Item 1 (Business) or Item 7 (Management's Discussion and Analysis), and a few in the notes to the financial statements. Part 5's passages give their place, since they were read through a tool that saw only the start of each filing (Item 1 and the start of Item 1A); they were checked word for word against the pages on 2026-11-30, and curly apostrophes and quotation marks are copied as the pages have them. A source already in the core keeps the access date its first batch gave it.
 
 ## MPLX LP (`mplx-10k`)
 
@@ -512,3 +512,59 @@ Items 1 and 1A unless marked. The XBRL note pages (`R*.htm`) are parts of the sa
 
 - Item 1A: "we purchase our refinery feedstocks before manufacturing and selling the refined products." (part of a sentence)
 - Item 1, Refining: "Our refining business sources and obtains all of our crude oil from third-party sources" (part of a sentence)
+
+## Part 7: Finance
+
+The six refiners' passages are those batch B8's part 2 read on 2026-11-30 from the primary 10-K documents saved from sec.gov and checked by script against the saved text (`../B8-planning-cycle/evidence.md`, DSBP-DEC-0070); they are repeated here with B8's section labels. In this part, sec.gov could not be reached from this network and the fetch tool read only the start of each filing, so only Valero's monthly passage was opened again, through EDGAR's full-text search on 2026-11-30, and it matched word for word. The federal rules and the IRS pages were read on 2026-11-30 at the addresses in `sources.csv`.
+
+### Marathon Petroleum Corporation (`mpc-10k`)
+
+- Item 8, segment note: "The CODM uses adjusted EBITDA by segment results and considers forecast-to-actual variances on a periodic basis when making decisions about allocating capital and personnel as part of the annual business plan process and ongoing monitoring of performance."
+
+### Valero Energy Corporation (`vlo-10k`)
+
+- Item 8, segment note: "Our CODM uses operating income (loss) by segment to allocate resources (including employees, property, and financial or capital resources) for each segment primarily during the annual budget process."
+- Item 8, segment note, opened again in this part: "On a monthly basis, our CODM considers budget-to-actual variances for operating income (loss) by segment when evaluating the operating performance of each segment."
+
+### Phillips 66 (`psx-10k`)
+
+- Item 8, segment note: "The CODM uses segment income (loss) before income taxes to allocate resources to each segment predominantly in the annual budgeting and forecasting process."
+- Item 8, segment note: "The CODM compares budget-to-actual segment income (loss) before income taxes on a monthly and quarterly basis and considers trend analyses, as well as other market factors when making decisions about allocating capital and personnel to the segments."
+
+### HF Sinclair Corporation (`dino-10k`)
+
+- Item 8, segment note: "The CODM uses segment Income from operations to allocate resources to each segment predominantly in the annual budgeting and forecasting process."
+
+### CVR Energy, Inc. (`cvi-10k`)
+
+- Item 7A: "our refining business seeks to reduce the variability of commodity price exposure by engaging in hedging strategies and transactions that will serve to protect gross margin as forecasted in the annual operating plan."
+- Item 8, segment note: "Segment operating income (loss) is also used to analyze performance against the budget and the Company’s competitors."
+
+### Delek US Holdings, Inc. (`dk-10k`)
+
+- Notes, segment data: "The CODM considers budget to actual variances on a monthly basis when making decisions about the allocation of operating and capital resources to each segment."
+
+### Office of the Federal Register (eCFR), 17 CFR 240.13a-15 (`ecfr-17-240-13a-15`)
+
+- (a): "must maintain disclosure controls and procedures (as defined in paragraph (e) of this section) and" ... "internal control over financial reporting (as defined in paragraph (f) of this section)." (parts of a sentence; the eCFR page shows the paragraph references as links)
+- (f): "The term internal control over financial reporting is defined as a process designed by, or under the supervision of, the issuer's principal executive and principal financial officers, or persons performing similar functions, and effected by the issuer's board of directors, management and other personnel, to provide reasonable assurance regarding the reliability of financial reporting and the preparation of financial statements for external purposes in accordance with generally accepted accounting principles" (part of a sentence)
+- (f)(1): "Pertain to the maintenance of records that in reasonable detail accurately and fairly reflect the transactions and dispositions of the assets of the issuer;"
+- (f)(2): "Provide reasonable assurance that transactions are recorded as necessary to permit preparation of financial statements in accordance with generally accepted accounting principles" (part of a sentence)
+
+### Office of the Federal Register (eCFR), 17 CFR 240.13a-1 (`ecfr-17-240-13a-1`)
+
+- "shall file an annual report on the appropriate form authorized or prescribed therefor for each fiscal year after the last full fiscal year for which financial statements were filed in its registration statement." (part of a sentence)
+
+### Office of the Federal Register (eCFR), 17 CFR 240.13a-13 (`ecfr-17-240-13a-13`)
+
+- (a): "shall file a quarterly report on Form 10-Q" (part of a sentence)
+
+### Internal Revenue Service, Understanding employment taxes (`irs-employment-taxes`)
+
+- "Employers must deposit and report federal employment taxes."
+- Federal income tax: "Employers generally must withhold federal income tax from employees' wages."
+- Social Security and Medicare taxes: "Employers generally must withhold Social Security and Medicare taxes from employees' wages and pay the employer share of these taxes."
+
+### Internal Revenue Service, About Form 1120, U.S. Corporation Income Tax Return (`irs-form-1120`)
+
+- "Domestic corporations use this form to:" ... "Report their income, gains, losses, deductions, credits." ... "Figure their income tax liability." (a lead-in and two list items)

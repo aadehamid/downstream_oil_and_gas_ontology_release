@@ -6,7 +6,8 @@
   each Step 4 fact that has it at one end; nothing else differs from B7's core. Its map row carries its 1.2 IRI, no
   new IRI, status excluded and the neutral note only, and no other map row changes.
 * No company system name is left in the core or in this batch's files, and check V5 falls.
-* The count of processes that cite nothing falls from B7's 180 by the number of moved steps.
+* The count of processes that cite nothing falls from B7's 179 (180 until B7's part 7 sourced Finance) by the number of
+  moved steps.
 * Checks V2 to V4 and V6 to V8 pass (V1 is left to its pinned test), and the taxonomy gate (DSBP-DEC-0045) holds.
 * The lists are refused when a row breaks their rules.
 * The proposed stages are staying processes of the planning cycle, and each waits until its wording has a source.
@@ -139,8 +140,8 @@ def test_a_staying_process_differs_only_by_links_to_moved_steps(b7, built, steps
 
 
 def test_the_count_that_cites_nothing_falls_by_the_moved_steps(b7, built):
-    assert none_count(b7[0]) == 180
-    assert none_count(built[0]) == 180 - MOVES
+    assert none_count(b7[0]) == 179
+    assert none_count(built[0]) == 179 - MOVES
 
 
 def test_no_company_system_name_is_left_in_the_core(built):
