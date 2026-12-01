@@ -4,22 +4,25 @@ script (DSBP-DEC-0086).
 1.2 built its taxonomy in numbered steps, and its notes name them: "Step 3d naming pass", "the Step 3d tree pass",
 "the Step 3b human gate". The number is a mark of 1.2's working method. 1.2's worklog names step 3b its definition
 triangulation, which ended at a human gate, and step 3d its tree reconciliation, which began with a naming pass and
-ended with a consolidated tree pass. `rules.csv` lists 5 rules, each a regular expression applied to every editorial
-note and provenance of a process:
+ended with a consolidated tree pass. The notes also name step 3b bare ("scored STRONG at 3b"). `rules.csv` lists 7
+rules, each a regular expression applied to every editorial note and provenance of a process:
 - R1, 96 matches: "Step 3d naming pass" becomes "1.2's naming pass";
 - R2, 3 matches: "the Step 3d tree pass" becomes "1.2's tree pass";
 - R3, 2 matches: "Step 3d tree pass for 1.2's change" becomes "1.2's tree pass for its change";
 - R4, 4 matches: "the Step 3b human gate" becomes "the human gate of 1.2's definition triangulation";
-- R5, 1 match: "cosmetic Step 3d item" becomes "cosmetic item of 1.2's tree reconciliation".
+- R5, 1 match: "cosmetic Step 3d item" becomes "cosmetic item of 1.2's tree reconciliation";
+- R6, 18 matches: "at 3b" becomes "in 1.2's definition triangulation";
+- R7, 1 match: "Workbook 3b review note" becomes "1.2's definition-triangulation review note".
 Each rule states how many matches it makes and in how many values, and gives an example that it must turn into its
-stated result. Every date stays, and 1.2 keeps the step numbers in its own text. 106 matches on 104 processes, in 104
-values. No note in the core cites a step by its number, so no anchor leaves the core; `removed-steps.csv` still records
+stated result. Every date stays, and 1.2 keeps the step numbers in its own text. 125 matches on 118 processes, in 118
+values. No note in the core cites a step this batch removes by its number, so no anchor leaves the core; `removed-steps.csv` still records
 each removed passage (process, field, rule, step and passage), as batch B14's `removed-labels.csv` does. Each changed
 process gets the change note "Revised by batch B15 under DSBP-DEC-0086.". No IRI and no migration-map row changes.
 
 Left: the 16 module-property citations of "1.2's Step 4 modelling decisions", which name a document of 1.2 by its
-title, and the "(Step 3b)" in the definition of the class for an APQC mapping decision, which is a definition, not a
-note.
+title; the "(Step 3b)" in the definition of the class for an APQC mapping decision, which is a definition, not a
+note; and the 4 references to "playbook step 7" on DSBP-P-000109 and DSBP-P-000118, whose step 1.2's records do not
+name plainly.
 
 It writes the working core, the migration map, the approved list and, with `--steps-out`, `removed-steps.csv`, and the
 tests fail when a committed file differs by one byte from a fresh run (DSBP-DEC-0050). `read_rules` refuses a list that
@@ -48,7 +51,13 @@ REMOVED_COLUMNS = ["id", "field", "rule", "step", "passage"]
 COLUMNS = ["id", "pattern", "replacement", "count", "values", "example_old", "example_new", "reason"]
 FIELDS = (SKOS.editorialNote, DCTERMS.provenance)
 DATE = re.compile(r"20\d\d-\d\d-\d\d")
-STEP = re.compile(r"\bStep (\d+[a-z]?)\b")
+# A step of 1.2 named by its number: "Step 3d", "step 7", or a bare "3b" ("scored STRONG at 3b").
+STEP = re.compile(r"\b(?:[Ss]tep (\d+[a-z]?)|(3[a-d]))\b")
+
+
+def step_of(m: re.Match) -> str:
+    """The step number a STEP match names."""
+    return m.group(1) or m.group(2)
 
 
 def _load(name: str, folder: str):
@@ -82,7 +91,8 @@ def read_rules(path: Path = RULES) -> list[dict]:
             r["rx"] = re.compile(r["pattern"])
         except re.error as e:
             raise ValueError(f"{r['id']}: the pattern does not compile: {e}") from None
-        if "Step " not in r["pattern"]:
+        hits = list(r["rx"].finditer(r["example_old"]))
+        if not hits or not all(STEP.search(m.group(0)) for m in hits):
             raise ValueError(f"{r['id']}: the pattern must match a step name")
         for col in ("count", "values"):
             if not r[col].isdigit() or int(r[col]) < 1:
@@ -158,7 +168,7 @@ def removed_steps(g: rdflib.Graph, rules: list[dict]) -> list[dict]:
                 for r in rules:
                     for m in r["rx"].finditer(text):
                         out.append({"id": d.local_id(str(s)), "field": name, "rule": r["id"],
-                                    "step": STEP.search(m.group(0)).group(1), "passage": m.group(0)})
+                                    "step": step_of(STEP.search(m.group(0))), "passage": m.group(0)})
                     text = r["rx"].sub(r["replacement"], text)
     return out
 

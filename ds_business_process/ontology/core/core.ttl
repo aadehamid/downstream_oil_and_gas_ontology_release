@@ -5998,7 +5998,7 @@ Out of scope: External financial reporting and statutory filings (Finance) | ris
     ns1:taxonomyLevel 5 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000353> a skos:Concept ;
-    dcterms:provenance "1.2's intake review of 2026-09-20. Inbound leg intake (Q3 reading); normalized label 'Receive Inbound Delay Compensation Claim' queued. Receipt-stage observations are recorded without prejudging their legal effect (the decision owner, batch 17) — assessment and legal/commercial review determine the response position. APQC 20096 'Receive warranty claim' scored STRONG at 3b but NO SOURCE — honored; warranty analogy, comparative only. 1.2's naming pass — directionality-missing batch of 2026-09-21: renamed from 'Receive Demurrage Claim' to 'Receive Inbound Delay Compensation Claim'. Prior label retained as altLabel."@en ;
+    dcterms:provenance "1.2's intake review of 2026-09-20. Inbound leg intake (Q3 reading); normalized label 'Receive Inbound Delay Compensation Claim' queued. Receipt-stage observations are recorded without prejudging their legal effect (the decision owner, batch 17) — assessment and legal/commercial review determine the response position. APQC 20096 'Receive warranty claim' scored STRONG in 1.2's definition triangulation but NO SOURCE — honored; warranty analogy, comparative only. 1.2's naming pass — directionality-missing batch of 2026-09-21: renamed from 'Receive Demurrage Claim' to 'Receive Inbound Delay Compensation Claim'. Prior label retained as altLabel."@en ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/20096> ;
     dcterms:source <https://www.bimco.org/contractual-affairs/bimco-contracts/contracts/laytime-definitions-for-charter-parties-2013/> ;
     skos:altLabel "Receive Demurrage Claim"@en ;
@@ -8658,9 +8658,10 @@ Out of scope: First-purchaser settlement (CM-1-2-4-1-6) | lease contract adminis
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/10759> ;
     dcterms:source <https://w3id.org/mpc/ontology/source/src-apqc-pcf-001> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000326> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en ;
+    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+        "Revised by batch B15 under DSBP-DEC-0086."@en ;
     skos:definition "Apply cash receipts to open trading receivables — matching bank-reported receipts against invoices, settlement statements, and netting arrangements, investigating and coordinating resolution of unapplied, unidentified, short, and over payments, and evidencing application — so the receivables position is accurate and cash is accounted for daily."@en ;
-    skos:editorialNote "1.2's intake review of 2026-09-20. Application-not-custody: this process accounts for cash received; Treasury owns the cash itself. Short payments or delinquency may trigger credit involvement, but the credit decision belongs to Credit Risk (batch 11 boundary). APQC 10759 'Manage cash' scored STRONG at 3b but NO SOURCE — honored; that candidate is treasury cash management, a false match for application."@en ;
+    skos:editorialNote "1.2's intake review of 2026-09-20. Application-not-custody: this process accounts for cash received; Treasury owns the cash itself. Short payments or delinquency may trigger credit involvement, but the credit decision belongs to Credit Risk (batch 11 boundary). APQC 10759 'Manage cash' scored STRONG in 1.2's definition triangulation but NO SOURCE — honored; that candidate is treasury cash management, a false match for application."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000338" ;
     skos:prefLabel "Manage Cash Application"@en ;
@@ -8704,9 +8705,10 @@ Out of scope: Bank operation and cash management (Treasury/banking) | receivable
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/10188> ;
     dcterms:source <https://www.bimco.org/contractual-affairs/bimco-contracts/contracts/laytime-definitions-for-charter-parties-2013/> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000350> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en ;
+    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+        "Revised by batch B15 under DSBP-DEC-0086."@en ;
     skos:definition "Screen completed voyages and terminal operations for potential demurrage, despatch, and detention entitlements and exposures — comparing used against allowed laytime from actualized notices, statements of fact, and timesheets under the governing terms, computing preliminary claim values in both directions, and identifying the contractual deadlines and evidence needed to preserve or defend each claim — so every potential claim is identified before rights lapse."@en ;
-    skos:editorialNote "1.2's intake review of 2026-09-20. Receiving end of the batch 13 handoff: actualization supplies the facts, this process makes the potential-claim determination. Contract-first rule (the decision owner, batch 17): notice, documentation, and time-limit requirements vary by agreement and are identified per contract, not assumed uniform. APQC 10188 'Identify potential customers' scored STRONG at 3b but NO SOURCE — honored; false lexical match."@en ;
+    skos:editorialNote "1.2's intake review of 2026-09-20. Receiving end of the batch 13 handoff: actualization supplies the facts, this process makes the potential-claim determination. Contract-first rule (the decision owner, batch 17): notice, documentation, and time-limit requirements vary by agreement and are identified per contract, not assumed uniform. APQC 10188 'Identify potential customers' scored STRONG in 1.2's definition triangulation but NO SOURCE — honored; false lexical match."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000351" ;
     skos:prefLabel "Identify Potential Demurrage"@en ;
@@ -8844,9 +8846,10 @@ Out of scope: Contract record administration (CM-1-2-1-2-10) | capacity deal cap
     dcterms:source <https://www.energyinst.org/technical/publications/topics/hydrocarbon-management/hm-32.-guide-to-hydrocarbon-management-at-petroleum-product-marketing-and-distribution-terminals>,
         <https://www.fmcsa.dot.gov/regulations> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000395> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en ;
+    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+        "Revised by batch B15 under DSBP-DEC-0086."@en ;
     skos:definition "Manage the capacity, readiness, safety, compliance, maintenance, and performance of company-operated and contracted road-delivery fleet resources so Secondary Distribution Management can assign safe, qualified, and available vehicles and carriers to approved delivery schedules."@en ;
-    skos:editorialNote "1.2's intake review of 2026-09-20. The decision owner's consistency correction applied: where the company operates its own fleet, this function's vehicles and drivers execute the scheduled deliveries — execution is not categorically excluded; what stays excluded is the scheduling and dispatch decision (CM-1-1-3-8, batch 05 split). US transport-safety context spans two regimes: FMCSA motor-carrier safety regulations and PHMSA hazardous-materials/cargo-tank rules — different agencies; state, hours-of-service, CDL, drug/alcohol, inspection, and insurance requirements apply additionally; jurisdiction-specific elsewhere. Dispatch execution ownership after scheduling is an operating-model follow-up carried in batch 20 of the process-map work. APQC 'Manage third party bulk storage' scored STRONG at 3b but NO SOURCE — honored; storage candidate, not fleet."@en ;
+    skos:editorialNote "1.2's intake review of 2026-09-20. The decision owner's consistency correction applied: where the company operates its own fleet, this function's vehicles and drivers execute the scheduled deliveries — execution is not categorically excluded; what stays excluded is the scheduling and dispatch decision (CM-1-1-3-8, batch 05 split). US transport-safety context spans two regimes: FMCSA motor-carrier safety regulations and PHMSA hazardous-materials/cargo-tank rules — different agencies; state, hours-of-service, CDL, drug/alcohol, inspection, and insurance requirements apply additionally; jurisdiction-specific elsewhere. Dispatch execution ownership after scheduling is an operating-model follow-up carried in batch 20 of the process-map work. APQC 'Manage third party bulk storage' scored STRONG in 1.2's definition triangulation but NO SOURCE — honored; storage candidate, not fleet."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000397" ;
     skos:prefLabel "Manage Fleet (Own/Third Party)"@en ;
@@ -11264,7 +11267,7 @@ Out of scope: Claim creation (CM-1-2-4-4-2) | inbound negotiation (CM-1-2-4-4-6)
     ns1:taxonomyLevel 5 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000356> a skos:Concept ;
-    dcterms:provenance "1.2's intake review of 2026-09-20. Inbound negotiation leg (Q3 reading); normalized label 'Validate and Negotiate Inbound Claim' queued. Same authority limitation as the outbound leg: concessions beyond the documented delegation route to the designated approval. APQC 12671 'Validate warranty claim' scored STRONG at 3b but NO SOURCE — honored; warranty analogy, comparative only. 1.2's naming pass — directionality-missing batch of 2026-09-21: renamed from 'Validate and Negotiate Claim' to 'Validate and Negotiate Inbound Claim'. Prior label retained as altLabel."@en ;
+    dcterms:provenance "1.2's intake review of 2026-09-20. Inbound negotiation leg (Q3 reading); normalized label 'Validate and Negotiate Inbound Claim' queued. Same authority limitation as the outbound leg: concessions beyond the documented delegation route to the designated approval. APQC 12671 'Validate warranty claim' scored STRONG in 1.2's definition triangulation but NO SOURCE — honored; warranty analogy, comparative only. 1.2's naming pass — directionality-missing batch of 2026-09-21: renamed from 'Validate and Negotiate Claim' to 'Validate and Negotiate Inbound Claim'. Prior label retained as altLabel."@en ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/12671> ;
     dcterms:source <https://www.bimco.org/contractual-affairs/bimco-contracts/contracts/laytime-definitions-for-charter-parties-2013/> ;
     skos:altLabel "Validate and Negotiate Claim"@en ;
@@ -11320,7 +11323,7 @@ Out of scope: Negotiation (CM-1-2-4-4-5) | AR booking and cash application (CM-1
     ns1:taxonomyLevel 5 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000358> a skos:Concept ;
-    dcterms:provenance "1.2's intake review of 2026-09-20. Inbound invoicing leg (Q3 reading); normalized label 'Process Invoice for Agreed Inbound Claim' queued. Batch 14 Q3 rule applied: this process prepares the request; the designated payment authority approves and releases. Pay-what-was-agreed control: the invoice validates against the negotiated resolution, not the original claim. APQC 20096 scored STRONG at 3b but NO SOURCE — honored; warranty analogy, comparative only. 1.2's naming pass — directionality-missing batch of 2026-09-21: renamed from 'Receive Claim Invoice' to 'Process Invoice for Agreed Inbound Claim'. Prior label retained as altLabel."@en ;
+    dcterms:provenance "1.2's intake review of 2026-09-20. Inbound invoicing leg (Q3 reading); normalized label 'Process Invoice for Agreed Inbound Claim' queued. Batch 14 Q3 rule applied: this process prepares the request; the designated payment authority approves and releases. Pay-what-was-agreed control: the invoice validates against the negotiated resolution, not the original claim. APQC 20096 scored STRONG in 1.2's definition triangulation but NO SOURCE — honored; warranty analogy, comparative only. 1.2's naming pass — directionality-missing batch of 2026-09-21: renamed from 'Receive Claim Invoice' to 'Process Invoice for Agreed Inbound Claim'. Prior label retained as altLabel."@en ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/20096> ;
     dcterms:source <https://www.bimco.org/contractual-affairs/bimco-contracts/contracts/laytime-definitions-for-charter-parties-2013/> ;
     skos:altLabel "Receive Claim Invoice"@en ;
@@ -11466,9 +11469,10 @@ Out of scope: Analysis (CM-1-3-1-1-3) | vendor licensing ownership (batch 12 fol
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000401> ;
     skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
         "Revised by batch B14 under DSBP-DEC-0085."@en,
+        "Revised by batch B15 under DSBP-DEC-0086."@en,
         "core 2.4.0 (2026-10-26): renamed from 'Define Analysis Objectives & Scope' to 'Define Analysis Objectives & Scope for Market Analysis', the name the process map gives it from commit 4906666, by the decision of 2026-10-26. The old name, which other processes shared, is kept as the prior preferred label."@en ;
     skos:definition "Define each market-analysis cycle's objectives, questions, scope, and method with the consuming stakeholders — which markets, products, channels, and periods, answering which decisions — so analysis effort lands on the questions strategy and planning actually need answered."@en ;
-    skos:editorialNote "1.2's intake review of 2026-09-20. Framing step of the shared lifecycle, market instance — the lifecycle's first step per the normalized order. APQC 'Define objectives' scored STRONG at 3b but NO SOURCE — honored; generic-step match, comparative only."@en ;
+    skos:editorialNote "1.2's intake review of 2026-09-20. Framing step of the shared lifecycle, market instance — the lifecycle's first step per the normalized order. APQC 'Define objectives' scored STRONG in 1.2's definition triangulation but NO SOURCE — honored; generic-step match, comparative only."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000403" ;
     skos:prefLabel "Define Analysis Objectives & Scope for Market Analysis"@en ;
@@ -13961,9 +13965,10 @@ Out of scope: Royalty and interest payment execution (CM-1-2-4-2-3) | lease actu
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/10736> ;
     dcterms:source <https://www.irs.gov/publications/p510> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000326> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en ;
+    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+        "Revised by batch B15 under DSBP-DEC-0086."@en ;
     skos:definition "Execute transaction- and commodity-tax accounting for supply and trading activity by applying approved tax rules and tax-determination data to transactions, recording tax amounts, maintaining required transaction-level evidence, and preparing controlled tax-accounting and filing-support outputs for the accountable enterprise Tax function."@en ;
-    skos:editorialNote "1.2's intake review of 2026-09-20. Q3 decision (the decision owner): transaction- and commodity-tax accounting execution under approved rules — tax-determination data, licenses, exemption certificates, and classifications are consumed from their accountable owners (Tax, Legal, EHS, or master-data governance per the operating model), validated for presence and applicability, never owned here; separation-of-duties in downstream fuels taxation. Motor-fuels excise is jurisdiction-specific; IRS Publication 510 covers the US federal regime as context, not tax advice; state and non-US regimes differ. APQC 10736 'Manage taxes' scored 1.0 at 3b but NO SOURCE — honored; that candidate is the corporate tax function, broader than this execution row."@en ;
+    skos:editorialNote "1.2's intake review of 2026-09-20. Q3 decision (the decision owner): transaction- and commodity-tax accounting execution under approved rules — tax-determination data, licenses, exemption certificates, and classifications are consumed from their accountable owners (Tax, Legal, EHS, or master-data governance per the operating model), validated for presence and applicability, never owned here; separation-of-duties in downstream fuels taxation. Motor-fuels excise is jurisdiction-specific; IRS Publication 510 covers the US federal regime as context, not tax advice; state and non-US regimes differ. APQC 10736 'Manage taxes' scored 1.0 in 1.2's definition triangulation but NO SOURCE — honored; that candidate is the corporate tax function, broader than this execution row."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000329" ;
     skos:prefLabel "Manage Taxes"@en ;
@@ -14050,9 +14055,10 @@ Out of scope: Ledger-structure administration (CM-1-2-4-2-8) | treatment assessm
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/17058> ;
     dcterms:source <https://w3id.org/mpc/ontology/source/src-apqc-pcf-001> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000326> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en ;
+    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+        "Revised by batch B15 under DSBP-DEC-0086."@en ;
     skos:definition "Administer the financial system structures used by trading accounting — chart-of-accounts mapping, ledger and book structures, posting rules and business interface configuration from trading systems to the general ledger, and accounting master data — so postings land correctly, completely, and controllably in the financial records."@en ;
-    skos:editorialNote "1.2's intake review of 2026-09-20. Business administration versus technical ownership (the decision owner, batch 15): this process owns accounting-specific configuration and business interface administration; technical development, platform operation, security, infrastructure, and deployment belong to the technology delivery function. Receiving end of the batch 12 book-structure partition: risk-reporting hierarchies at CM-1-2-2-3-1, ledger structures here. APQC 17058 scored STRONG at 3b but NO SOURCE — honored; comparative evidence only."@en ;
+    skos:editorialNote "1.2's intake review of 2026-09-20. Business administration versus technical ownership (the decision owner, batch 15): this process owns accounting-specific configuration and business interface administration; technical development, platform operation, security, infrastructure, and deployment belong to the technology delivery function. Receiving end of the batch 12 book-structure partition: risk-reporting hierarchies at CM-1-2-2-3-1, ledger structures here. APQC 17058 scored STRONG in 1.2's definition triangulation but NO SOURCE — honored; comparative evidence only."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000337" ;
     skos:prefLabel "Manage Financial System/GL"@en ;
@@ -14104,9 +14110,10 @@ Out of scope: Internal market-risk framework monitoring (CM-1-2-2-3-10, reciproc
     dcterms:source <https://w3id.org/mpc/ontology/source/src-apqc-pcf-001>,
         <https://www.irs.gov/publications/p510> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000339> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en ;
+    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+        "Revised by batch B15 under DSBP-DEC-0086."@en ;
     skos:definition "Monitor and assure compliance with transaction- and commodity-tax obligations affecting supply and trading activity by reviewing evidence of registration, licensing, exemption-certificate, filing-calendar, and tax-determination-control compliance; coordinating relevant tax-authority notices and examinations with the enterprise Tax function; and escalating material gaps."@en ;
-    skos:editorialNote "1.2's intake review of 2026-09-20. Q4 decision (the decision owner): evidence-based monitoring and assurance, completing the batch 15 split (execute at CM-1-2-4-2-11; own policy, registrations, and filing at the Tax function and accountable owners; monitor here) — this process reviews evidence, it does not own the underlying data or renewal activity. Jurisdiction-specific regimes per batch 15; IRS Publication 510 anchors the US federal fuels context. APQC 17467 scored STRONG at 3b but NO SOURCE — honored; comparative evidence only."@en ;
+    skos:editorialNote "1.2's intake review of 2026-09-20. Q4 decision (the decision owner): evidence-based monitoring and assurance, completing the batch 15 split (execute at CM-1-2-4-2-11; own policy, registrations, and filing at the Tax function and accountable owners; monitor here) — this process reviews evidence, it does not own the underlying data or renewal activity. Jurisdiction-specific regimes per batch 15; IRS Publication 510 anchors the US federal fuels context. APQC 17467 scored STRONG in 1.2's definition triangulation but NO SOURCE — honored; comparative evidence only."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000344" ;
     skos:prefLabel "Manage Tax Compliance"@en ;
@@ -14131,9 +14138,10 @@ Out of scope: Transaction-tax accounting execution (CM-1-2-4-2-11) | tax policy,
     dcterms:source <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1452>,
         <https://www.epa.gov/renewable-fuel-standard/overview-renewable-fuel-standard-program> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000339> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en ;
+    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+        "Revised by batch B15 under DSBP-DEC-0086."@en ;
     skos:definition "Coordinate the trading organization's Renewable Fuel Standard reporting obligations — assembling and quality-assuring RIN transaction, position, and renewable-volume-obligation data from the trading systems and registries, reconciling it to EMTS, and preparing controlled reporting inputs and supporting evidence for the accountable filer — so RFS reports attributable to trading activity are complete, accurate, and evidenced."@en ;
-    skos:editorialNote "1.2's intake review of 2026-09-20. Q3 decision (the decision owner, Option A with tightened accountability): controlled-inputs coordination on the batch 11 precedent — this process supports the accountable filer and never becomes the de facto owner of regulatory filing; operational tasks require a documented delegation with the accountable filer retaining filing and attestation accountability; the batch 13 Q3 split (per-transaction EMTS at CM-1-2-3-1-7, periodic compliance at EHS&GR) is preserved exactly. EPA RFS/EMTS sources cover US RIN mechanics only — not internal ownership, delegation of account authority, EHS-versus-trading responsibilities, non-US programs, or other environmental-credit reporting. RFS mechanics per 40 CFR 80 subpart M (EMTS at 80.1452). APQC 10522 scored STRONG at 3b but NO SOURCE — honored; generic reporting candidate."@en ;
+    skos:editorialNote "1.2's intake review of 2026-09-20. Q3 decision (the decision owner, Option A with tightened accountability): controlled-inputs coordination on the batch 11 precedent — this process supports the accountable filer and never becomes the de facto owner of regulatory filing; operational tasks require a documented delegation with the accountable filer retaining filing and attestation accountability; the batch 13 Q3 split (per-transaction EMTS at CM-1-2-3-1-7, periodic compliance at EHS&GR) is preserved exactly. EPA RFS/EMTS sources cover US RIN mechanics only — not internal ownership, delegation of account authority, EHS-versus-trading responsibilities, non-US programs, or other environmental-credit reporting. RFS mechanics per 40 CFR 80 subpart M (EMTS at 80.1452). APQC 10522 scored STRONG in 1.2's definition triangulation but NO SOURCE — honored; generic reporting candidate."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000345" ;
     skos:prefLabel "Manage RINs Reporting"@en ;
@@ -14403,7 +14411,7 @@ Out of scope: Inventory policy (CM-1-1-3-7-1) | reconciliation (CM-1-1-3-7-5) | 
     ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000388> a skos:Concept ;
-    dcterms:provenance "1.2's intake review of 2026-09-20. Q2 decision at its sharpest point: the batch 04 decision right ('Manage Inventory Replenishment owns the replenishment decision') is preserved verbatim — this row is the S&T fulfillment counterpart, decide-versus-fulfill mirroring decide-versus-advise. Normalized label 'Fulfill Replenishment From Trading Sources' queued with priority (the decision owner, batch 19: highest naming collision in the batch; names mirror the locked taxonomy, so carried as alt label until the naming pass). APQC 'Manage collaborative replenishment planning' scored STRONG at 3b but NO SOURCE — honored. 1.2's naming pass — scope-ambiguity Batch 1 (A+B+C, 2026-09-21): renamed from 'Manage Replenishment' to 'Fulfill Replenishment From Trading Sources'. Prior label(s) retained as altLabel(s): 'Manage Replenishment'."@en ;
+    dcterms:provenance "1.2's intake review of 2026-09-20. Q2 decision at its sharpest point: the batch 04 decision right ('Manage Inventory Replenishment owns the replenishment decision') is preserved verbatim — this row is the S&T fulfillment counterpart, decide-versus-fulfill mirroring decide-versus-advise. Normalized label 'Fulfill Replenishment From Trading Sources' queued with priority (the decision owner, batch 19: highest naming collision in the batch; names mirror the locked taxonomy, so carried as alt label until the naming pass). APQC 'Manage collaborative replenishment planning' scored STRONG in 1.2's definition triangulation but NO SOURCE — honored. 1.2's naming pass — scope-ambiguity Batch 1 (A+B+C, 2026-09-21): renamed from 'Manage Replenishment' to 'Fulfill Replenishment From Trading Sources'. Prior label(s) retained as altLabel(s): 'Manage Replenishment'."@en ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/10256> ;
     dcterms:source <https://www.sciencedirect.com/science/article/pii/S2214716021000129> ;
     skos:altLabel "Manage Replenishment"@en ;
@@ -16521,9 +16529,10 @@ Out of scope: Refining-, Midstream-, centrally-, and third-party-operated assets
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000401> ;
     skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
         "Revised by batch B14 under DSBP-DEC-0085."@en,
+        "Revised by batch B15 under DSBP-DEC-0086."@en,
         "core 2.4.0 (2026-10-26): renamed from 'Analyze Data' to 'Analyze Market Data', the name the process map gives it from commit 4906666, by the decision of 2026-10-26. The old name, which other processes shared, is kept as the prior preferred label."@en ;
     skos:definition "Analyze the collected market data against the defined objectives — market sizing, demand and supply balance, channel and margin structure, trend and scenario analysis — producing evidenced analytical results with their assumptions and confidence stated."@en ;
-    skos:editorialNote "1.2's intake review of 2026-09-20. Analysis step of the shared lifecycle, market instance. APQC 'Analyze data' scored STRONG at 3b but NO SOURCE — honored; generic-step match."@en ;
+    skos:editorialNote "1.2's intake review of 2026-09-20. Analysis step of the shared lifecycle, market instance. APQC 'Analyze data' scored STRONG in 1.2's definition triangulation but NO SOURCE — honored; generic-step match."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000404" ;
     skos:prefLabel "Analyze Market Data"@en ;
@@ -17725,9 +17734,10 @@ Out of scope: Design and planning (CM-1-3-3/5) | brand standard enforcement (CM-
         <https://w3id.org/mpc/ontology/source/src-apqc-pcf-001> ;
     skos:altLabel "Develop and Update Customer and Marketer Value Proposition Strategy"@en ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000438> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en ;
+    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+        "Revised by batch B15 under DSBP-DEC-0086."@en ;
     skos:definition "Develop or update the customer-and-marketer value-proposition strategy from the tested elements and evaluated alternatives, secure the applicable approvals, and issue the approved proposition to offer definition, channel strategy, and channel management."@en ;
-    skos:editorialNote "1.2's intake review of 2026-09-20. Develop-and-maintain step of the B2B VP lifecycle; governance-safe wording per review. Workbook 3b review note confirmed: APQC 'Develop KM strategy' is a FALSE lexical match (knowledge-management 'strategy', different sense) — carried forward; comparative only. Expanded normalized label queued."@en ;
+    skos:editorialNote "1.2's intake review of 2026-09-20. Develop-and-maintain step of the B2B VP lifecycle; governance-safe wording per review. 1.2's definition-triangulation review note confirmed: APQC 'Develop KM strategy' is a FALSE lexical match (knowledge-management 'strategy', different sense) — carried forward; comparative only. Expanded normalized label queued."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000442" ;
     skos:prefLabel "Develop/Update Strategy (CVP)"@en ;
@@ -18927,7 +18937,7 @@ Out of scope: Chartering and voyage operations (marine logistics processes) | ma
     ns1:taxonomyLevel 5 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000330> a skos:Concept ;
-    dcterms:provenance "1.2's intake review of 2026-09-20. Q4 decision (the decision owner): despite the row name, this process develops procedures within — never policy above — the Finance-owned framework; the set-versus-apply pattern (batches 07/11) governs. The displayed label overstates the mandate: preferred normalized label 'Maintain Trading Accounting Procedures and Guidance' (alternative 'Manage Trading Accounting Procedures') recorded as alt labels and queued for the naming pass with priority. APQC 16592 scored STRONG at 3b but NO SOURCE — honored; it is a retail omni-channel candidate. 1.2's naming pass, authority-risk category (2026-09-21, the subject matter expert's approval): renamed 'Develop Accounting Policies & Procedures' -> 'Maintain Trading Accounting Procedures and Guidance' — the label overstated the mandate: the concept maintains trading accounting procedures and guidance, it does not develop accounting policy."@en ;
+    dcterms:provenance "1.2's intake review of 2026-09-20. Q4 decision (the decision owner): despite the row name, this process develops procedures within — never policy above — the Finance-owned framework; the set-versus-apply pattern (batches 07/11) governs. The displayed label overstates the mandate: preferred normalized label 'Maintain Trading Accounting Procedures and Guidance' (alternative 'Manage Trading Accounting Procedures') recorded as alt labels and queued for the naming pass with priority. APQC 16592 scored STRONG in 1.2's definition triangulation but NO SOURCE — honored; it is a retail omni-channel candidate. 1.2's naming pass, authority-risk category (2026-09-21, the subject matter expert's approval): renamed 'Develop Accounting Policies & Procedures' -> 'Maintain Trading Accounting Procedures and Guidance' — the label overstated the mandate: the concept maintains trading accounting procedures and guidance, it does not develop accounting policy."@en ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/16592> ;
     dcterms:source <https://asc.fasb.org/>,
         <https://w3id.org/mpc/ontology/source/src-apqc-pcf-001> ;
@@ -19674,9 +19684,10 @@ Out of scope: Strategy decisions (CM-1-3-2/3) | demand forecast production (CM-1
     dcterms:source <https://uscode.house.gov/view.xhtml?path=/prelim@title15/chapter55&edition=prelim>,
         <https://w3id.org/mpc/ontology/source/src-apqc-pcf-001> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000432> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en ;
+    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+        "Revised by batch B15 under DSBP-DEC-0086."@en ;
     skos:definition "Develop and maintain the approved value proposition offered to the company's direct customers and branded marketers — the strategic promise concerning supply, brand, program, service, and support value made to commercial customers, resellers, jobbers, distributors, and dealers — through a recurring, hypothesis-driven strategy cycle, so B2B and channel relationships are built on a deliberate, evidenced, approved promise."@en ;
-    skos:editorialNote "1.2's intake review of 2026-09-20. Concept-type: process — one hypothesis-driven VP lifecycle (template shared with CM-1-3-2-3; batch 08/21 variant pattern). Lifecycle order: Establish CVP principles and objectives → Formulate and Evaluate Strategic Operating Alternatives (CVP) → Test Customer value proposition → Develop/Update Strategy (CVP). 'Marketer' per the batch 21 Branded Marketer glossary candidate. Review wording: the strategic promise concerning supply, brand, program, service, and support value — operational promises live with the design and management branches. PMPA applicability fact-dependent (verbatim in scope note). Batch 22 durable rule and price-role boundary recorded verbatim in scope note. APQC 'Define offering and customer value proposition' scored STRONG at 3b with no validator agreement — treated as genuine comparative anchor."@en ;
+    skos:editorialNote "1.2's intake review of 2026-09-20. Concept-type: process — one hypothesis-driven VP lifecycle (template shared with CM-1-3-2-3; batch 08/21 variant pattern). Lifecycle order: Establish CVP principles and objectives → Formulate and Evaluate Strategic Operating Alternatives (CVP) → Test Customer value proposition → Develop/Update Strategy (CVP). 'Marketer' per the batch 21 Branded Marketer glossary candidate. Review wording: the strategic promise concerning supply, brand, program, service, and support value — operational promises live with the design and management branches. PMPA applicability fact-dependent (verbatim in scope note). Batch 22 durable rule and price-role boundary recorded verbatim in scope note. APQC 'Define offering and customer value proposition' scored STRONG in 1.2's definition triangulation with no validator agreement — treated as genuine comparative anchor."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000438" ;
     skos:prefLabel "Customer And Marketer Value Proposition"@en ;
@@ -20281,9 +20292,10 @@ Out of scope: Physical measurement at custody transfer (operations and independe
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/20807> ;
     dcterms:source <https://w3id.org/mpc/ontology/source/src-apqc-pcf-001> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000339> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en ;
+    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+        "Revised by batch B15 under DSBP-DEC-0086."@en ;
     skos:definition "Manage compliance exceptions through their lifecycle — logging and classifying identified violations, control failures, and approved deviations, assessing severity and regulatory implications, coordinating waiver, remediation-plan, and closure approvals under the documented compliance delegation, tracking remediation to closure, and evidencing the record — so every compliance gap is visibly owned, decided, and closed."@en ;
-    skos:editorialNote "1.2's intake review of 2026-09-20. Coordinate-not-approve (the decision owner, batch 16): this process manages the exception workflow, evidence, and closure; the authorized approver is whoever the documented compliance delegation designates. Compliance-exception lifecycle only: risk-limit exceptions (batch 12) and credit exceptions (batch 11) stay with their documented procedures; the exception partition mirrors the dispute partition discipline (batch 10). Pattern analysis closes the loop to CM-1-2-4-3-1. APQC 20807 scored STRONG at 3b but NO SOURCE — honored; it is an IT-architecture candidate."@en ;
+    skos:editorialNote "1.2's intake review of 2026-09-20. Coordinate-not-approve (the decision owner, batch 16): this process manages the exception workflow, evidence, and closure; the authorized approver is whoever the documented compliance delegation designates. Compliance-exception lifecycle only: risk-limit exceptions (batch 12) and credit exceptions (batch 11) stay with their documented procedures; the exception partition mirrors the dispute partition discipline (batch 10). Pattern analysis closes the loop to CM-1-2-4-3-1. APQC 20807 scored STRONG in 1.2's definition triangulation but NO SOURCE — honored; it is an IT-architecture candidate."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000346" ;
     skos:prefLabel "Manage Exceptions"@en ;
@@ -20617,9 +20629,10 @@ Out of scope: Approval and ownership of the production plan and its commercial t
     dcterms:source <https://w3id.org/mpc/ontology/source/src-apqc-pcf-001>,
         <https://www.ecfr.gov/current/title-17/chapter-I/part-180> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000339> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en ;
+    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+        "Revised by batch B15 under DSBP-DEC-0086."@en ;
     skos:definition "Develop and maintain the trading compliance program's policies and procedures — market-conduct rules, information barriers, personal-account dealing, communications and conflicts requirements, regulatory-change management, and compliance monitoring and escalation procedures — within the enterprise compliance and legal governance framework, so trading activity operates under current, communicated compliance requirements."@en ;
-    skos:editorialNote "1.2's intake review of 2026-09-20. Trading-program-within-enterprise-framework, parallel to the batch 15 Q4 pattern: this row owns the trading compliance program's documentation under enterprise delegation; enterprise policy and legal interpretation stay above it. APQC 17469 scored STRONG at 3b but NO SOURCE — honored; comparative evidence only."@en ;
+    skos:editorialNote "1.2's intake review of 2026-09-20. Trading-program-within-enterprise-framework, parallel to the batch 15 Q4 pattern: this row owns the trading compliance program's documentation under enterprise delegation; enterprise policy and legal interpretation stay above it. APQC 17469 scored STRONG in 1.2's definition triangulation but NO SOURCE — honored; comparative evidence only."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000340" ;
     skos:prefLabel "Develop Compliance Policies & Procedures"@en ;
@@ -21067,9 +21080,10 @@ Out of scope: Physical measurement (CM-1-1-3-7-4) | financial write-offs and val
         <https://www.ecfr.gov/current/title-17/chapter-I/part-180> ;
     skos:altLabel "Trading Compliance"@en ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000229> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en ;
+    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+        "Revised by batch B15 under DSBP-DEC-0086."@en ;
     skos:definition "The capability to keep supply and trading activity compliant with external law, regulation, and market rules and with the organization's own compliance framework — maintaining the trading compliance program's policies and procedures, monitoring external regulatory compliance, internal policy adherence, and the operation of compliance-supporting controls, assuring tax compliance, coordinating regulatory reporting obligations with their accountable owners, and managing compliance exceptions through to closure."@en ;
-    skos:editorialNote "1.2's intake review of 2026-09-20. Concept-type: capability per the batch 11/12/15 test. Monitor partition (the decision owner, batch 16): external rules (CM-1-2-4-3-2); internal compliance policies (CM-1-2-4-3-3); compliance-supporting control operation (CM-1-2-4-3-4); internal market-risk framework (CM-1-2-2-3-10) — the batch 12 dependency is resolved under Option A with reciprocal exclusions on both sides. Q5 decision: taxonomy placement retained under Commercial & Marketing with the mandatory independence and delivery-model statement in the scope note. APQC 16463 scored STRONG at 3b but NO SOURCE — honored; comparative evidence only."@en ;
+    skos:editorialNote "1.2's intake review of 2026-09-20. Concept-type: capability per the batch 11/12/15 test. Monitor partition (the decision owner, batch 16): external rules (CM-1-2-4-3-2); internal compliance policies (CM-1-2-4-3-3); compliance-supporting control operation (CM-1-2-4-3-4); internal market-risk framework (CM-1-2-2-3-10) — the batch 12 dependency is resolved under Option A with reciprocal exclusions on both sides. Q5 decision: taxonomy placement retained under Commercial & Marketing with the mandatory independence and delivery-model statement in the scope note. APQC 16463 scored STRONG in 1.2's definition triangulation but NO SOURCE — honored; comparative evidence only."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000339" ;
     skos:prefLabel "Regulatory & Compliance"@en ;

@@ -1,18 +1,19 @@
 """Tests for batch B15, part 3 of the rewrite of 1.2's editorial notes, the names of 1.2's steps, written before the
 release files were rebuilt (validation first, DSBP-DEC-0011).
 
-* rules.csv lists 5 rules, 106 matches: R1 for the 96 names of 1.2's naming pass, R2 and R3 for the 5 of its tree
+* rules.csv lists 7 rules, 125 matches: R1 for the 96 names of 1.2's naming pass, R2 and R3 for the 5 of its tree
   pass, R4 for the 4 of the human gate of its definition triangulation, R5 for the 1 cosmetic item of its tree
-  reconciliation. Each rule turns its example into its stated result, and the list is refused when a rule breaks its
+  reconciliation, R6 and R7 for the 19 bare "3b" of its definition triangulation. The test writes each rule's pattern
+  and replacement out itself. Each rule turns its example into its stated result, and the list is refused when a rule breaks its
   rules.
 * On the core this batch builds, no editorial note or provenance of a process keeps a match of any rule; every date
   is kept; each changed literal is exactly the old one with the rules applied, and nothing else in it changes, its
   language tag and datatype included.
-* removed-steps.csv lists each of the 106 removed step names and is what the script writes; no literal of the built
+* removed-steps.csv lists each of the 125 removed step names and is what the script writes; no literal of the built
   core cites a removed step by its number.
 * Check V5 does not change: 1,031 before and after.
 * No IRI changes, no process is added or removed, and no migration-map row changes.
-* Nothing else differs from B14's core: 104 processes change, one value each; all 104 were on the approved list
+* Nothing else differs from B14's core: 118 processes change, one value each; all 118 were on the approved list
   already; 556 processes, 19 citing nothing, as before. The README's "Still open" counts are what this batch's core
   holds.
 * Checks V2 to V4 and V6 to V8 pass (V1 is left to its pinned test), and the taxonomy gate (DSBP-DEC-0045) holds.
@@ -44,8 +45,21 @@ _spec.loader.exec_module(b15)
 
 IGNORE = frozenset({SKOS.notation})
 V5 = 1031
-CHANGED, VALUES, NEWLY_APPROVED, ALREADY_APPROVED = 104, 104, 0, 104
-MATCHES = {"R1": (96, 95), "R2": (3, 3), "R3": (2, 2), "R4": (4, 4), "R5": (1, 1)}
+CHANGED, VALUES, NEWLY_APPROVED, ALREADY_APPROVED = 118, 118, 0, 118
+MATCHES = {"R1": (96, 95), "R2": (3, 3), "R3": (2, 2), "R4": (4, 4), "R5": (1, 1), "R6": (18, 18), "R7": (1, 1)}
+# Each rule's pattern and replacement, written out here rather than read from rules.csv, so a wrong replacement in
+# rules.csv with a matching example still fails.
+PINNED = {
+    "R1": (r"\bStep 3d naming pass\b", "1.2's naming pass"),
+    "R2": (r"\bthe Step 3d tree pass\b", "1.2's tree pass"),
+    "R3": (r"\bStep 3d tree pass for 1\.2's change\b", "1.2's tree pass for its change"),
+    "R4": (r"\b(The|the) Step 3b human gate\b", r"\1 human gate of 1.2's definition triangulation"),
+    "R5": (r"\bcosmetic Step 3d item\b", "cosmetic item of 1.2's tree reconciliation"),
+    "R6": (r"\bat 3b\b", "in 1.2's definition triangulation"),
+    "R7": (r"\bWorkbook 3b review note\b", "1.2's definition-triangulation review note"),
+}
+# A step of 1.2 named by its number, in any of the forms the core used: "Step 3d", "step 7", or a bare "3b".
+ANY_STEP = re.compile(r"\b(?:[Ss]tep (\d+[a-z]?)|(3[a-d]))\b")
 DATE = re.compile(r"20\d\d-\d\d-\d\d")
 
 
@@ -82,9 +96,10 @@ def texts(g: rdflib.Graph):
 
 
 def test_the_rules_are_the_slice(rules):
-    assert [r["id"] for r in rules] == ["R1", "R2", "R3", "R4", "R5"]
+    assert [r["id"] for r in rules] == ["R1", "R2", "R3", "R4", "R5", "R6", "R7"]
     assert {r["id"]: (int(r["count"]), int(r["values"])) for r in rules} == MATCHES
-    assert sum(int(r["count"]) for r in rules) == 106
+    assert sum(int(r["count"]) for r in rules) == 125
+    assert {r["id"]: (r["pattern"], r["replacement"]) for r in rules} == PINNED
 
 
 def test_each_rules_example_gives_its_result(rules):
@@ -98,8 +113,9 @@ def test_no_match_of_a_rule_is_left(b14, built, rules):
         before = sum(len(r["rx"].findall(str(o))) for _, _, o in texts(b14[0]))
         after = sum(len(r["rx"].findall(str(o))) for _, _, o in texts(built[0]))
         assert (before, after) == (MATCHES[r["id"]][0], 0), r["id"]
-    left = [str(o) for _, _, o in texts(built[0]) if re.search(r"\bStep \d+[a-z]?\b", str(o))]
-    assert left == []
+    # What is left in the notes and provenances names step 7 of a playbook, on two processes, and nothing else.
+    left = [(d.local_id(str(s)), m.group(0)) for s, _, o in texts(built[0]) for m in ANY_STEP.finditer(str(o))]
+    assert sorted(left) == [("DSBP-P-000109", "step 7"), ("DSBP-P-000118", "step 7")], left
 
 
 def test_each_changed_literal_is_the_old_one_with_the_rules_applied(b14, built, rules):
@@ -114,8 +130,8 @@ def test_each_changed_literal_is_the_old_one_with_the_rules_applied(b14, built, 
                 # Written out here rather than through the script's rewrite(), so a wrong script fails. The whole
                 # literal is compared, its language tag and datatype too.
                 text = new = str(lit)
-                for r in rules:
-                    new = re.sub(r["pattern"], r["replacement"], new)
+                for pattern, replacement in PINNED.values():
+                    new = re.sub(pattern, replacement, new)
                 expected.add(Literal(new, lang=lit.language, datatype=lit.datatype))
                 if new != text:
                     n += 1
@@ -139,7 +155,7 @@ def test_the_removed_steps_are_every_match(b14, built, steps):
         old = " ".join(str(o) for o in b14[0].objects(s, field[r["field"]]))
         new = " ".join(str(o) for o in built[0].objects(s, field[r["field"]]))
         assert r["passage"] in old and r["passage"] not in new, r
-        assert f"Step {r['step']} " in r["passage"], r
+        assert r["step"] in r["passage"] and ANY_STEP.search(r["passage"]), r
     assert {r["step"] for r in steps} == {"3b", "3d"}
 
 
@@ -152,14 +168,16 @@ def test_the_removed_steps_file_is_the_list(steps):
 
 def test_no_literal_cites_a_removed_step(built, steps):
     """No anchor leaves the core: the step names this batch removes are cited nowhere else in it. What is left names
-    step 4, as the title of a document of 1.2, and step 3b, in one class definition."""
+    step 4, as the title of a document of 1.2, step 3b, in one class definition, and step 7 of a playbook, four times on
+    two processes."""
     left = {}
     for s, p, o in built[0]:
         if isinstance(o, Literal):
-            for m in re.finditer(r"\bStep (\d+[a-z]?)\b", str(o)):
-                left.setdefault(m.group(1), []).append(str(p))
-    assert sorted(left) == ["3b", "4"]
+            for m in ANY_STEP.finditer(str(o)):
+                left.setdefault(m.group(1) or m.group(2), []).append(str(p))
+    assert sorted(left) == ["3b", "4", "7"]
     assert left["3b"] == [str(SKOS.definition)]
+    assert len(left["7"]) == 4
     assert set(left["4"]) == {str(DCTERMS.bibliographicCitation)} and len(left["4"]) == 16
 
 
@@ -207,6 +225,7 @@ STILL_OPEN = {  # the README's "Still open" counts: (pattern, case-insensitive) 
     (r"\bbatch \d+", True): (566, 270),
     (r"\bb\d+\b", False): (239, 113),
     (r"\bStep \d+[a-z]?\b", False): (17, 17),
+    (r"\bstep 7\b", False): (4, 2),
     (r"\bOption [A-Z0-9]\b", False): (29, 25),
 }
 
@@ -215,6 +234,7 @@ STILL_OPEN_LINES = [  # each count as the README's "Still open" list states it
     r"^- 566 batch numbers on 270 concepts, among",
     r'^- 239 review shorthands such as "b26 precedent" on 113;$',
     r'^- 17 step names \("Step 4 modelling decisions"\) on 17;$',
+    r'^- 4 playbook step references \("playbook step 7"\) on 2;$',
     r'^- 29 option letters \("Option A"\) on 25;$',
 ]
 
