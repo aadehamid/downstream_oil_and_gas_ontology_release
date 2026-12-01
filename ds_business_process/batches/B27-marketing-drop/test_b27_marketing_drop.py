@@ -55,6 +55,13 @@ DRAWN = ["https://w3id.org/mpc/ontology/fact/CM-1-3-3-3--informedBy--CM-1-3-2-4"
 OWNER_QUESTION = "Drop the untested Marketing links if a 20-fact sample finds little evidence?"
 OWNER_CHOICE = "Yes: sample 20, drop if under 5"
 OTHER_OPTIONS = ("No: research every link", "Keep them held for now")
+# The chosen option's description on the card, word for word. The register and the README quote it from "if fewer
+# than 5", since the words before it put a number right before "held", which the register's graph check misreads.
+OPTION_HEAD = "I test 20 of the 194 held Marketing links; "
+OPTION_TAIL = "if fewer than 5 have public evidence, the rest are dropped with a record, and any can return later on evidence."
+# Fixed historical facts of the thread, pinned as recorded: when the result was reported and when the owner answered.
+REPORTED, ANSWERED = "19:58 UTC", "20:27 UTC"
+WORDS = {3: "three", 6: "Six"}  # figures the README writes as words
 
 
 @pytest.fixture(scope="module")
@@ -303,6 +310,8 @@ def counts(b26, built, sample):
         "marketing_still": len(still & group),
         "cq39": sum(held[k]["predicate"] in CQ39 for k in still),
         "processes": len(d.processes(built[0])),
+        "edgar": sum("EDGAR" in r["reason"] for r in sample if r["how_chosen"] == "drawn"),
+        "examined_still": len(examined - restored()),
     }
 
 
@@ -337,7 +346,19 @@ def test_the_readme_states_the_facts_and_figures(counts):
         c["dropped"], c["drawn"]]
     assert figures(r"The fact map's N rows for them stay `excluded`", text) == [c["dropped"]]
     assert figures(r"N of B22's facts still wait for a restoring batch", text) == [c["still"]]
-    assert figures(r"N of B22's facts remain out of the core", text) == [c["out"]]
+    assert figures(r"N of the N facts B22 held remain out of the core: the N and the N dropped", text) == [
+        c["out"], c["held"], c["still"], c["dropped"]]
+    assert figures(r"Batch B22 \(DSBP-DEC-0093\) held N of 1.2's", text) == [c["held"]]
+    assert figures(r"less the N facts batches B24 and B25 restored", text) == [c["restored"]]
+    assert figures(r"The N facts of the earlier pass were not drawn at random", text) == [c["examined"]]
+    assert f"For {WORDS[c['edgar']]} of them, EDGAR" in text
+    assert f"{WORDS[c['drawn']]} facts are a small sample. They give no sign that the rest would pass." in text
+    assert f'"{OPTION_TAIL}"' in text and OPTION_HEAD not in text
+    assert figures(r"The N other facts of the earlier pass had been examined before the card", text) == [
+        c["examined_still"]]
+    assert figures(r"which would drop N", text) == [c["dropped"] + c["examined_still"]]
+    assert f"reported to the owner in the project thread at {REPORTED}, before the owner answered at {ANSWERED}" in text
+    assert figures(r"N of the N passes:", text) == [c["passes"], c["sample"]]
     assert figures(r"Of the Marketing group, N still wait", text) == [c["marketing_still"]]
     assert figures(r"N of the facts still waiting are `dependsOnOutputOf` or `informedBy`", text) == [c["cq39"]]
     assert figures(r"The core still has N processes", text) == [c["processes"]]
@@ -359,8 +380,18 @@ def test_the_decision_row_holds_the_facts_and_figures(counts):
     assert figures(r"none of the N drawn at random", decision) == [c["drawn"]]
     assert figures(r"drops the N untested facts", decision) == [c["dropped"]]
     assert figures(r"the N facts the earlier pass read and could not restore", decision) == [c["marketing_still"]]
-    assert figures(r"N of B22's facts still wait for a restoring batch and N remain out of the core", decision) == [
-        c["still"], c["out"]]
+    assert figures(r"N of B22's facts still wait for a restoring batch and N of the N facts B22 kept out pending "
+                   r"evidence remain out of the core", decision) == [c["still"], c["out"], c["held"]]
+    assert f'"{OPTION_TAIL}"' in words and OPTION_HEAD not in text
+    assert f"reported to the owner in the project thread at {REPORTED}, before the owner answered at {ANSWERED}" \
+        in decision
+    assert figures(r"The N other facts of the earlier pass had been examined before the card", decision) == [
+        c["examined_still"]]
+    assert figures(r"read the N card and credit facts an earlier pass examined", decision) == [c["examined"]]
+    assert figures(r"The N were not drawn at random", decision) == [c["examined"]]
+    assert figures(r"so only the N estimate the rest", decision) == [c["drawn"]]
+    assert figures(r"less the N restored facts", decision) == [c["restored"]]
+    assert figures(r"N of the N sampled facts passes", decision) == [c["passes"], c["sample"]]
     assert figures(r"V5 stays at N", decision) == [V5]
     assert "were not drawn at random" in decision
     assert not re.search(r"\d held", text)
@@ -371,9 +402,9 @@ def test_build_status_records_the_batch(counts):
     assert "B27 applied on top (DSBP-DEC-0098, " in status
     assert "B27 (the untested Marketing facts dropped on the owner's sample rule) applied" in status
     assert figures(r"batch B27, DSBP-DEC-0098, drops N untested Marketing facts on the owner's sample rule, since a "
-                   r"sample of N found public evidence for N; N of B22's facts remain out of the core, N of them still "
+                   r"sample of N found public evidence for N; N of the N facts B22 held remain out of the core, N of them still "
                    r"waiting for a restoring batch", status) == [c["dropped"], c["sample"], c["passes"], c["out"],
-                                                                 c["still"]]
+                                                                 c["held"], c["still"]]
     assert figures(r"so the N untested facts, the N drawn for the sample among them, turn from held to dropped",
                    status) == [c["dropped"], c["drawn"]]
     assert figures(r"and the N the earlier pass read stay held with their reasons", status) == [c["marketing_still"]]
@@ -386,7 +417,16 @@ def test_the_earlier_batches_dated_notes_state_the_change(counts):
     for path in (HERE.parent / "B22-fact-dispositions" / "README.md", HERE.parent / "B24-relationships" / "README.md",
                  HERE.parent / "B24-relationships" / "PLAN.md", HERE.parent / "B25-relationships-2" / "README.md"):
         assert figures(note, flat(path)) == [c["dropped"], c["still"]], path
+    b22 = flat(HERE.parent / "B22-fact-dispositions" / "README.md")
+    assert figures(r"still wait for a restoring batch, N fewer", b22) == [c["dropped"]]
+    assert figures(r"drops N of these held facts on the owner's sample rule; this file does not change", b22) == [
+        c["dropped"]]
     vocab = flat(HERE.parent / "B24-relationships" / "VOCABULARY.md")
+    assert ("Question 5 is not about the vocabulary and stays open. (Note of 2026-12-01: the owner answered it; batch "
+            "B27, DSBP-DEC-0098, applies the answer.)") in vocab
+    assert figures(r"The sample found public evidence for N of N facts", vocab) == [c["passes"], c["sample"]]
+    plan = flat(HERE.parent / "B24-relationships" / "PLAN.md")
+    assert figures(r"The sample found public evidence for N of N facts", plan) == [c["passes"], c["sample"]]
     assert f'Note of 2026-12-01: the owner chose "{OWNER_CHOICE}"' in vocab
     assert "Batch B27, DSBP-DEC-0098, applies it" in vocab
     b26 = flat(HERE.parent / "B26-relationship-vocabulary" / "README.md")
