@@ -15,8 +15,9 @@
 #   --no-suite          every check but the test suite of the ontology and the scripts (SUITE below)
 #   --suite-shard K/N   only part K of N of that suite: the files at places K, K+N, K+2N, ... of SUITE
 #   --dsbp              the scoped check of a change to ds_business_process/ only (scripts/check-dsbp.sh): the
-#                       DS_Business_Process tests with DSBP_FROZEN=1, the consistency graph, this script's own test,
-#                       and the checks that read the whole tree. It leaves out the release builders and SUITE.
+#                       DS_Business_Process tests with DSBP_FROZEN=1 on every processor, the consistency graph, this
+#                       script's own tests, and the checks that read the whole tree. It leaves out the release
+#                       builders and SUITE.
 # --no-suite and every shard together run what the script runs with no option. CHECK_DRY_RUN=1 prints each command
 # that `run` or `run_tests` would start, on stderr, and starts none; scripts/test_check_script.py reads it.
 set -euo pipefail
@@ -136,9 +137,14 @@ fi
 if runs all no-suite dsbp; then
   batch_list="$("$PYTHON" ds_business_process/batches/batch_suite.py tests | tr -d '\r')"
   [ -n "$batch_list" ] || { echo "ds_business_process/batches/batch_suite.py found no batch test" >&2; exit 1; }
-  mapfile -t BATCH_TESTS <<<"$batch_list"
-  run uv run -q --no-project --with pytest==9.2.0 --with rdflib==7.6.0 --with pyshacl==0.40.2 --with owlready2==0.51 \
-    python -m pytest -q -p no:cacheprovider --rootdir "$ROOT" --confcutdir "$ROOT" ds_business_process/validation/test_dsbp_checks.py \
+  BATCH_TESTS=(); while IFS= read -r t; do BATCH_TESTS+=("$t"); done <<<"$batch_list"
+  # The scoped check spreads the tests over the processors (pytest-xdist); the full check runs them one at a time.
+  uv_xdist=() pytest_xdist=()
+  if [ "$MODE" = dsbp ]; then
+    uv_xdist=(--with pytest-xdist==3.8.0) pytest_xdist=(-n "${CHECK_WORKERS:-auto}" --maxprocesses=8 --dist load)
+  fi
+  run uv run -q --no-project --with pytest==9.2.0 ${uv_xdist[@]+"${uv_xdist[@]}"} --with rdflib==7.6.0 --with pyshacl==0.40.2 --with owlready2==0.51 \
+    python -m pytest -q -p no:cacheprovider ${pytest_xdist[@]+"${pytest_xdist[@]}"} --rootdir "$ROOT" --confcutdir "$ROOT" ds_business_process/validation/test_dsbp_checks.py \
     "${BATCH_TESTS[@]}" \
     ds_business_process/validation/test_dsbp_graph.py ds_business_process/registers/test_source_register.py \
     ds_business_process/batches/test_batch_suite.py
@@ -287,7 +293,7 @@ if runs dsbp; then
   # The scoped check runs the code blocks of the DS_Business_Process documents only, and checks the tags, files and
   # parses of every other document without running them.
   dsbp_docs="$(find ds_business_process -type f \( -name '*.md' -o -name '*.html' \) -not -path '*/__pycache__/*' | LC_ALL=C sort)"
-  mapfile -t DSBP_DOCS <<<"$dsbp_docs"
+  DSBP_DOCS=(); while IFS= read -r d; do DSBP_DOCS+=("$d"); done <<<"$dsbp_docs"
   run with_deps python scripts/doc_snippets.py check "${DSBP_DOCS[@]}"
   run with_deps python scripts/doc_snippets.py check --static
 else

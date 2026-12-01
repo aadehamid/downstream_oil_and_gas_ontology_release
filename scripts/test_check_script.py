@@ -108,7 +108,14 @@ def _dry(*args):
 
 
 def _is_suite(line):
-    return "--dist load" in line
+    return "scripts/test_check_standalone.py" in line or "kpi_store/tests/" in line or "business_architecture/business_process/test_" in line
+
+
+def _serial(line):
+    """A command without the scoped check's pytest-xdist options."""
+    for words in (" --with pytest-xdist==3.8.0", " -n auto --maxprocesses=8 --dist load"):
+        line = line.replace(words, "")
+    return line
 
 
 def _suite_files(line):
@@ -150,7 +157,8 @@ def test_the_parts_of_ci_run_every_command_of_the_whole_script_once():
 def test_the_scoped_check_runs_the_ds_business_process_checks_as_the_whole_script_does():
     whole, scoped = _dry(), _dry("--dsbp")
     dsbp = [line for line in whole if "ds_business_process/" in line and "doc_snippets" not in line]
-    assert len(dsbp) == 3 and all(line in scoped for line in dsbp)  # the tests, the graph's summary and its check
+    # the tests (spread over the processors in the scoped check), the graph's summary and its check
+    assert len(dsbp) == 3 and all(line in [_serial(x) for x in scoped] for line in dsbp)
     for words in ("epm_facts.py names", "build_docs_html.py --check", "doc_snippets.py links", "check_standalone.py"):
         line = next(x for x in whole if words in x and not _is_suite(x))
         assert line in scoped, words
