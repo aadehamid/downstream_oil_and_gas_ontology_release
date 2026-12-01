@@ -4,7 +4,7 @@ This batch drops 179 Marketing links that nobody had tested for public evidence,
 
 Two words have a fixed meaning here. A held fact is out of the core and waits for a batch that finds public evidence for it. A dropped fact is out of the core and no batch looks for evidence for it, though the same link can come back as a new fact on evidence. The facts come from 1.2, the earlier ontology release (KPI Store 1.2) this one starts from.
 
-Status: applied to the working core, DSBP-DEC-0098 (decided, delegated under DSBP-DEC-0040). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out --dropped-out` applies the batch on top of batch B26 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`, and this folder's `dropped.csv`. This batch's test takes the byte comparison of those files over from B26's (DSBP-DEC-0050).
+Status: applied to the working core, DSBP-DEC-0098 (decided, delegated under DSBP-DEC-0040). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out --dropped-out` applies the batch on top of batch B26 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`, and this folder's `dropped.csv`. This batch's test takes the byte comparison of those files over from B26's (DSBP-DEC-0050). (Note of 2026-12-01: batch B28's test takes the release files over, DSBP-DEC-0100; this batch's test keeps comparing `dropped.csv`.)
 
 ## Why
 

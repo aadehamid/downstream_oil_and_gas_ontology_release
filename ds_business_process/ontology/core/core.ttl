@@ -12012,18 +12012,21 @@ dsbp:triggeredBy a owl:ObjectProperty ;
 <https://w3id.org/ds-bp/ontology/business-domain/it-services> a skos:Concept ;
     skos:definition "The IT services that support the commercial and marketing processes (CM 1.4)."@en ;
     skos:inScheme dsbp:BusinessDomain ;
+    skos:notation "business-domain/it-services" ;
     skos:prefLabel "IT Services"@en ;
     skos:topConceptOf dsbp:BusinessDomain .
 
 <https://w3id.org/ds-bp/ontology/cadence/annual> a skos:Concept ;
     skos:definition "Once a year."@en ;
     skos:inScheme dsbp:Cadence ;
+    skos:notation "cadence/annual" ;
     skos:prefLabel "Annual"@en ;
     skos:topConceptOf dsbp:Cadence .
 
 <https://w3id.org/ds-bp/ontology/cadence/quarterly> a skos:Concept ;
     skos:definition "Once a quarter."@en ;
     skos:inScheme dsbp:Cadence ;
+    skos:notation "cadence/quarterly" ;
     skos:prefLabel "Quarterly"@en ;
     skos:topConceptOf dsbp:Cadence .
 
@@ -12032,90 +12035,105 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     skos:changeNote "Added by batch B26 under DSBP-DEC-0097."@en ;
     skos:definition "A standard, or a regulator's rule that applies to the work an operator does, states the link in its published text: a primary source on what the work must do."@en ;
     skos:inScheme dsbp:EvidenceBases ;
+    skos:notation "evidence-basis/regulator-or-standard" ;
     skos:prefLabel "Regulator or standard"@en ;
     skos:topConceptOf dsbp:EvidenceBases .
 
 <https://w3id.org/ds-bp/ontology/governance-status/approved-baseline> a skos:Concept ;
     skos:definition "Approved by the owner."@en ;
     skos:inScheme dsbp:GovernanceStatus ;
+    skos:notation "governance-status/approved-baseline" ;
     skos:prefLabel "Approved baseline"@en ;
     skos:topConceptOf dsbp:GovernanceStatus .
 
 <https://w3id.org/ds-bp/ontology/governance-status/candidate> a skos:Concept ;
     skos:definition "Proposed for approval."@en ;
     skos:inScheme dsbp:GovernanceStatus ;
+    skos:notation "governance-status/candidate" ;
     skos:prefLabel "Candidate"@en ;
     skos:topConceptOf dsbp:GovernanceStatus .
 
 <https://w3id.org/ds-bp/ontology/governance-status/draft> a skos:Concept ;
     skos:definition "Written, not yet proposed for approval."@en ;
     skos:inScheme dsbp:GovernanceStatus ;
+    skos:notation "governance-status/draft" ;
     skos:prefLabel "Draft"@en ;
     skos:topConceptOf dsbp:GovernanceStatus .
 
 <https://w3id.org/ds-bp/ontology/governance-status/exploratory> a skos:Concept ;
     skos:definition "Under exploration; not proposed."@en ;
     skos:inScheme dsbp:GovernanceStatus ;
+    skos:notation "governance-status/exploratory" ;
     skos:prefLabel "Exploratory"@en ;
     skos:topConceptOf dsbp:GovernanceStatus .
 
 <https://w3id.org/ds-bp/ontology/governance-status/implemented> a skos:Concept ;
     skos:definition "Approved and in use by a consumer."@en ;
     skos:inScheme dsbp:GovernanceStatus ;
+    skos:notation "governance-status/implemented" ;
     skos:prefLabel "Implemented"@en ;
     skos:topConceptOf dsbp:GovernanceStatus .
 
 <https://w3id.org/ds-bp/ontology/hold-status/decision-hold> a skos:Concept ;
     skos:definition "Waiting for a decision."@en ;
     skos:inScheme dsbp:HoldStatus ;
+    skos:notation "hold-status/decision-hold" ;
     skos:prefLabel "Decision hold"@en ;
     skos:topConceptOf dsbp:HoldStatus .
 
 <https://w3id.org/ds-bp/ontology/hold-status/evidence-hold> a skos:Concept ;
     skos:definition "Waiting for evidence."@en ;
     skos:inScheme dsbp:HoldStatus ;
+    skos:notation "hold-status/evidence-hold" ;
     skos:prefLabel "Evidence hold"@en ;
     skos:topConceptOf dsbp:HoldStatus .
 
 <https://w3id.org/ds-bp/ontology/hold-status/implementation-hold> a skos:Concept ;
     skos:definition "Decided, waiting for the change to be made."@en ;
     skos:inScheme dsbp:HoldStatus ;
+    skos:notation "hold-status/implementation-hold" ;
     skos:prefLabel "Implementation hold"@en ;
     skos:topConceptOf dsbp:HoldStatus .
 
 <https://w3id.org/ds-bp/ontology/hold-status/no-hold> a skos:Concept ;
     skos:definition "Nothing holds the concept."@en ;
     skos:inScheme dsbp:HoldStatus ;
+    skos:notation "hold-status/no-hold" ;
     skos:prefLabel "No hold"@en ;
     skos:topConceptOf dsbp:HoldStatus .
 
 <https://w3id.org/ds-bp/ontology/hold-status/ownership-hold> a skos:Concept ;
     skos:definition "Waiting for an owner."@en ;
     skos:inScheme dsbp:HoldStatus ;
+    skos:notation "hold-status/ownership-hold" ;
     skos:prefLabel "Ownership hold"@en ;
     skos:topConceptOf dsbp:HoldStatus .
 
 <https://w3id.org/ds-bp/ontology/lifecycle-status/active> a skos:Concept ;
     skos:definition "In use."@en ;
     skos:inScheme dsbp:LifecycleStatus ;
+    skos:notation "lifecycle-status/active" ;
     skos:prefLabel "Active"@en ;
     skos:topConceptOf dsbp:LifecycleStatus .
 
 <https://w3id.org/ds-bp/ontology/lifecycle-status/deprecated> a skos:Concept ;
     skos:definition "Still resolvable, no longer to be used; superseded concepts are deprecated and carry dcterms:isReplacedBy."@en ;
     skos:inScheme dsbp:LifecycleStatus ;
+    skos:notation "lifecycle-status/deprecated" ;
     skos:prefLabel "Deprecated"@en ;
     skos:topConceptOf dsbp:LifecycleStatus .
 
 <https://w3id.org/ds-bp/ontology/lifecycle-status/retired> a skos:Concept ;
     skos:definition "Out of active use; restorable only through a new governance decision with provenance."@en ;
     skos:inScheme dsbp:LifecycleStatus ;
+    skos:notation "lifecycle-status/retired" ;
     skos:prefLabel "Retired"@en ;
     skos:topConceptOf dsbp:LifecycleStatus .
 
 <https://w3id.org/ds-bp/ontology/planning-level/operational> a skos:Concept ;
     skos:definition "Short-horizon execution planning."@en ;
     skos:inScheme dsbp:PlanningLevel ;
+    skos:notation "planning-level/operational" ;
     skos:prefLabel "Operational"@en ;
     skos:topConceptOf dsbp:PlanningLevel .
 
@@ -13442,6 +13460,7 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
 <https://w3id.org/ds-bp/ontology/business-domain/refining> a skos:Concept ;
     skos:definition "The refining domain."@en ;
     skos:inScheme dsbp:BusinessDomain ;
+    skos:notation "business-domain/refining" ;
     skos:prefLabel "Refining"@en ;
     skos:topConceptOf dsbp:BusinessDomain .
 
@@ -14145,6 +14164,7 @@ Out of scope: IP ownership, registration, legal protection, and rights enforceme
 <https://w3id.org/ds-bp/ontology/concept-kind/structural-anchor> a skos:Concept ;
     skos:definition "A navigation or grouping node, such as an L0 root, an empty stub or a tombstone. Not work anyone performs."@en ;
     skos:inScheme dsbp:ConceptKind ;
+    skos:notation "concept-kind/structural-anchor" ;
     skos:prefLabel "Structural anchor"@en ;
     skos:topConceptOf dsbp:ConceptKind .
 
@@ -14153,6 +14173,7 @@ Out of scope: IP ownership, registration, legal protection, and rights enforceme
     skos:changeNote "Added by batch B26 under DSBP-DEC-0097."@en ;
     skos:definition "The published terms or filings of three or more independent companies each state the link for the company's own work, each a primary source on that work. Two sources of one company count once, and a source cited as support only does not count."@en ;
     skos:inScheme dsbp:EvidenceBases ;
+    skos:notation "evidence-basis/three-companies" ;
     skos:prefLabel "Three companies"@en ;
     skos:topConceptOf dsbp:EvidenceBases .
 
@@ -16920,6 +16941,7 @@ Out of scope: Enterprise accounting policy, valuation policy, material technical
 <https://w3id.org/ds-bp/ontology/business-domain/cross-functional> a skos:Concept ;
     skos:definition "Shared by two or more domains; the process's note names them."@en ;
     skos:inScheme dsbp:BusinessDomain ;
+    skos:notation "business-domain/cross-functional" ;
     skos:prefLabel "Cross-functional"@en ;
     skos:topConceptOf dsbp:BusinessDomain .
 
@@ -16974,6 +16996,7 @@ dsbp:BusinessDomain a skos:ConceptScheme ;
 <https://w3id.org/ds-bp/ontology/business-domain/finance-enabled-supply-and-trading> a skos:Concept ;
     skos:definition "Supply and trading work that Finance enables."@en ;
     skos:inScheme dsbp:BusinessDomain ;
+    skos:notation "business-domain/finance-enabled-supply-and-trading" ;
     skos:prefLabel "Finance-enabled Supply & Trading"@en ;
     skos:topConceptOf dsbp:BusinessDomain .
 
@@ -17095,6 +17118,7 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
 <https://w3id.org/ds-bp/ontology/cadence/weekly> a skos:Concept ;
     skos:definition "Once a week."@en ;
     skos:inScheme dsbp:Cadence ;
+    skos:notation "cadence/weekly" ;
     skos:prefLabel "Weekly"@en ;
     skos:topConceptOf dsbp:Cadence .
 
@@ -17164,6 +17188,7 @@ Out of scope: Actualization (CM-1-2-3-1) | AR/AP booking, cash application, accr
 <https://w3id.org/ds-bp/ontology/concept-kind/capability> a skos:Concept ;
     skos:definition "An ability the organization has, realized by processes. A classification value, not core:BusinessCapability."@en ;
     skos:inScheme dsbp:ConceptKind ;
+    skos:notation "concept-kind/capability" ;
     skos:prefLabel "Capability"@en ;
     skos:topConceptOf dsbp:ConceptKind .
 
@@ -17181,12 +17206,14 @@ Out of scope: Actualization (CM-1-2-3-1) | AR/AP booking, cash application, accr
 <https://w3id.org/ds-bp/ontology/business-domain/finance> a skos:Concept ;
     skos:definition "The finance domain."@en ;
     skos:inScheme dsbp:BusinessDomain ;
+    skos:notation "business-domain/finance" ;
     skos:prefLabel "Finance"@en ;
     skos:topConceptOf dsbp:BusinessDomain .
 
 <https://w3id.org/ds-bp/ontology/planning-level/strategic> a skos:Concept ;
     skos:definition "Long-horizon direction setting."@en ;
     skos:inScheme dsbp:PlanningLevel ;
+    skos:notation "planning-level/strategic" ;
     skos:prefLabel "Strategic"@en ;
     skos:topConceptOf dsbp:PlanningLevel .
 
@@ -17210,18 +17237,21 @@ Out of scope: Actualization (CM-1-2-3-1) | AR/AP booking, cash application, accr
 <https://w3id.org/ds-bp/ontology/cadence/monthly> a skos:Concept ;
     skos:definition "Once a month."@en ;
     skos:inScheme dsbp:Cadence ;
+    skos:notation "cadence/monthly" ;
     skos:prefLabel "Monthly"@en ;
     skos:topConceptOf dsbp:Cadence .
 
 <https://w3id.org/ds-bp/ontology/cadence/daily> a skos:Concept ;
     skos:definition "Once a day."@en ;
     skos:inScheme dsbp:Cadence ;
+    skos:notation "cadence/daily" ;
     skos:prefLabel "Daily"@en ;
     skos:topConceptOf dsbp:Cadence .
 
 <https://w3id.org/ds-bp/ontology/planning-level/tactical> a skos:Concept ;
     skos:definition "Medium-horizon planning within the strategy."@en ;
     skos:inScheme dsbp:PlanningLevel ;
+    skos:notation "planning-level/tactical" ;
     skos:prefLabel "Tactical"@en ;
     skos:topConceptOf dsbp:PlanningLevel .
 
@@ -17243,12 +17273,14 @@ Out of scope: Actualization (CM-1-2-3-1) | AR/AP booking, cash application, accr
 <https://w3id.org/ds-bp/ontology/operating-mode/continuous> a skos:Concept ;
     skos:definition "Runs without stopping."@en ;
     skos:inScheme dsbp:OperatingMode ;
+    skos:notation "operating-mode/continuous" ;
     skos:prefLabel "Continuous"@en ;
     skos:topConceptOf dsbp:OperatingMode .
 
 <https://w3id.org/ds-bp/ontology/operating-mode/event-driven> a skos:Concept ;
     skos:definition "Runs when a defined event occurs."@en ;
     skos:inScheme dsbp:OperatingMode ;
+    skos:notation "operating-mode/event-driven" ;
     skos:prefLabel "Event-driven"@en ;
     skos:topConceptOf dsbp:OperatingMode .
 
@@ -17262,18 +17294,21 @@ Out of scope: Actualization (CM-1-2-3-1) | AR/AP booking, cash application, accr
 <https://w3id.org/ds-bp/ontology/operating-mode/periodic> a skos:Concept ;
     skos:definition "Runs on a repeating schedule."@en ;
     skos:inScheme dsbp:OperatingMode ;
+    skos:notation "operating-mode/periodic" ;
     skos:prefLabel "Periodic"@en ;
     skos:topConceptOf dsbp:OperatingMode .
 
 <https://w3id.org/ds-bp/ontology/business-domain/commercial> a skos:Concept ;
     skos:definition "The commercial work of the downstream business: planning and scheduling, and supply and trading (CM 1.1, CM 1.2)."@en ;
     skos:inScheme dsbp:BusinessDomain ;
+    skos:notation "business-domain/commercial" ;
     skos:prefLabel "Commercial"@en ;
     skos:topConceptOf dsbp:BusinessDomain .
 
 <https://w3id.org/ds-bp/ontology/business-domain/marketing> a skos:Concept ;
     skos:definition "The marketing work of the downstream business (CM 1.3)."@en ;
     skos:inScheme dsbp:BusinessDomain ;
+    skos:notation "business-domain/marketing" ;
     skos:prefLabel "Marketing"@en ;
     skos:topConceptOf dsbp:BusinessDomain .
 
@@ -17301,6 +17336,7 @@ Out of scope: Actualization (CM-1-2-3-1) | AR/AP booking, cash application, accr
 <https://w3id.org/ds-bp/ontology/concept-kind/process> a skos:Concept ;
     skos:definition "A real business process, with inputs, outputs and a cadence."@en ;
     skos:inScheme dsbp:ConceptKind ;
+    skos:notation "concept-kind/process" ;
     skos:prefLabel "Process"@en ;
     skos:topConceptOf dsbp:ConceptKind .
 

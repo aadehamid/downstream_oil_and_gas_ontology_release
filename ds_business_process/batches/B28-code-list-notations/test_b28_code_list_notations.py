@@ -11,7 +11,7 @@ rebuilt (validation first, DSBP-DEC-0011).
 * Check V5 stays at 3; checks V2 (with the term, source and fact maps) to V4 and V6 to V8 pass, and the taxonomy gate
   (DSBP-DEC-0045) holds with this batch's `taxonomy-known.csv`, which is B26's less the TX-1 row: check_taxonomy.py's
   failures fall from 40 to 4.
-* The README, the decision row, BUILD-STATUS and the dated notes in B20's and B27's records state the rule and the
+* The README, the decision row, BUILD-STATUS and the dated notes in B20's, B26's and B27's records state the rule and the
   figures, each computed from the data.
 * The release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050). This batch's test takes that
   comparison over from B27's.
@@ -275,7 +275,7 @@ def test_the_readme_states_the_rule_and_figures(counts):
     for code in APQC.values():
         assert f'"{code}"' in text
     assert figures(r"falls from N failures to N", text) == [FAILS_BEFORE, FAILS_AFTER]
-    assert figures(r"V5 stays at N", text) == [V5]
+    assert figures(r"V5 stays at N", text) == [V5, V5]  # the result and the tests
     assert figures(r"The core still has N processes", text) == [c["processes"]]
 
 
@@ -312,6 +312,9 @@ def test_the_earlier_batches_dated_notes_state_the_change(counts):
     b20 = flat(HERE.parent / "B20-module-namespace" / "README.md")
     assert figures(r"batch B28, DSBP-DEC-0100, gives the N values left after batch B26 their neutral IDs as their "
                    r"notations", b20) == [counts["given"]]
+    b26 = flat(HERE.parent / "B26-relationship-vocabulary" / "README.md")
+    assert ("as the list's other values have none (TX-1). (Note of 2026-12-01: batch B28, DSBP-DEC-0100, gives these "
+            "values and the other code-list values with none their neutral IDs as their notations.)") in b26
     b27 = flat(HERE.parent / "B27-marketing-drop" / "README.md")
     assert "(Note of 2026-12-01: batch B28's test takes the release files over, DSBP-DEC-0100; this batch's test keeps " \
            "comparing `dropped.csv`.)" in b27

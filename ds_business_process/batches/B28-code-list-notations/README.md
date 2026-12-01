@@ -50,5 +50,5 @@ The script refuses a value whose IRI is not a list and a slug under the namespac
 - A value outside the namespace's paths, a value in two schemes and a notation another value of the scheme already has are refused, each with a tamper test.
 - The core is B27's plus the 36 notation triples; the maps, the approved list and the removals list are B27's.
 - V5 stays at 3; checks V2 (with the term, source and fact maps) to V4 and V6 to V8 pass; the taxonomy gate holds with this batch's list, which is B26's less exactly the TX-1 row.
-- The README, the decision row, BUILD-STATUS and the dated notes in B20's and B27's records state the rule and the figures, each computed from the data.
+- The README, the decision row, BUILD-STATUS and the dated notes in B20's, B26's and B27's records state the rule and the figures, each computed from the data.
 - The release files are what `build_candidate.py` writes, byte for byte, and `scripts/check.sh` runs this test.
