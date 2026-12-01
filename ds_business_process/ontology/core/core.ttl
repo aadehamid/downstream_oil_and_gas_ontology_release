@@ -820,7 +820,7 @@ Out of scope: Inventory policy design (CM-1-1-3-7-1/-2/-3) | measurement methodo
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000109> ;
     skos:changeNote "Revised by batch B23 under DSBP-DEC-0094."@en ;
     skos:definition "Compare the quantities measured at each end of a movement or held in storage, find the losses and gains, and settle the imbalances, for every movement by pipeline, marine, rail, truck and storage, including transfers of intermediates between refineries."@en ;
-    skos:example "Gains and losses come from pressure and temperature changes, evaporation and differences between meter readings and other measurement methods; until settled, an imbalance is carried as an asset or a payable, and it is settled in cash, by physical delivery of volumes from another source, or tracked and settled later (MPLX FY2025 Form 10-K, Note 2, Imbalances)."@en ;
+    skos:example "MPLX LP's FY2025 Form 10-K (Note 2, Summary of Principal Accounting Policies, Imbalances) says: \"Within our pipelines and storage assets, we experience volume gains and losses due to pressure and temperature changes, evaporation and variances in meter readings and other measurement methods. Until settled, positive imbalances are recorded as other current assets and negative imbalances are recorded as accounts payable. Positive and negative imbalances are settled in cash, settled by physical delivery of volumes from a different source, or tracked and settled in the future.\""@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000114" ;
     skos:prefLabel "Reconcile Movement Losses and Gains"@en ;
@@ -4987,7 +4987,6 @@ Out of scope: Binding production slate (CM-1-1-4, the slate and run-rate decisio
     skos:changeNote "Revised by batch B23 under DSBP-DEC-0094."@en,
         "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
     skos:definition "Keep the records of the renewable feedstock that credits from fuel made with it rest on, as each program requires, such as the United States' Renewable Fuel Standard or a low carbon fuel standard: the type and quantity of feedstock used, where it was produced or collected, the data behind the fuel pathway's carbon intensity and, where the program asks for it, evidence of the feedstock's chain of custody."@en ;
-    skos:example "MPC requires its distillers corn oil and sorghum oil suppliers to adhere to a supplier feedstock information compliance commitment that includes renewable biomass certifications and source locations (MPC CDP Climate Change 2023 response)."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000365" ;
     skos:prefLabel "Manage Renewable Feedstock Traceability and Carbon-Intensity Evidence"@en ;
@@ -11178,7 +11177,6 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
         "Revised by batch B9 under DSBP-DEC-0079."@en ;
     skos:definition "Execute intercompany invoicing between legal entities: invoice intercompany product transfers, services, and charges per the approved transfer-pricing policies and executed intercompany agreements, on the approved cycles, with the evidence and documentation the policies require, and support Finance's reconciliation, elimination, and consolidation."@en ;
     skos:editorialNote "1.2's intake review of 2026-09-21. Review intercompany invoice-content and dispute-routing statements adopted verbatim; supports consolidation, never performs it."@en ;
-    skos:example "The per-barrel fees MPC's Refining & Marketing segment paid MPLX: $3.69 per barrel in 2025 (MPC FY2025 Form 10-K, Item 7)."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000657" ;
     skos:prefLabel "Manage Intercompany Invoicing"@en ;
@@ -13524,7 +13522,7 @@ Out of scope: Plan-period supply and disposition optimization (Regional Optimiza
         "Revised by batch B23 under DSBP-DEC-0094."@en,
         "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
     skos:definition "Manage the environmental compliance credits a company generates, buys, sells and retires, and the clean-fuel production tax credits it earns and claims, and keep the records of credit transactions that each program requires, on which a program such as the Renewable Fuel Standard requires annual attest engagement procedures."@en ;
-    skos:example "MPC's renewable diesel generates RINs, 45Z tax credits and LCFS credits (MPC FY2025 Form 10-K, Item 1)."@en ;
+    skos:example "MPC's FY2025 Form 10-K (Item 1, Renewable Diesel) says: \"The produced renewable diesel generates federal RINs, 45Z tax credits and LCFS credits when sold in California or similar markets\"."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000347" ;
     skos:prefLabel "Manage Environmental Credits and Clean-Fuel Incentives"@en ;
@@ -15014,7 +15012,6 @@ Out of scope: Primary distribution movements (CM-1-1-3-6) | customer-initiated o
         "Revised by batch B23 under DSBP-DEC-0094."@en,
         "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
     skos:definition "Arrange the supply of the crude oil and other feedstocks the refineries process, crude oil bought under term contracts and on the spot market: work out and recommend which crude oils to seek, among those each refinery can process, by their price, and request their purchase; have the crude oil delivered to each refinery; and manage the price risk of the feedstock bought before it is processed."@en ;
-    skos:example "Refined soybean oil is a renewable feedstock for renewable diesel (MPC FY2025 Form 10-K, renewable diesel section)."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000359" ;
     skos:prefLabel "Crude/Feed Supply Chain Management"@en ;
@@ -15281,7 +15278,6 @@ Out of scope: VP strategy (CM-1-3-2-2/-3) | pricing (CM-1-3-3-2, CM-1-3-6-3) | p
         "Revised by batch B23 under DSBP-DEC-0094."@en ;
     skos:definition "Develop and maintain the approved retail-network design—operating-model alternatives, target footprint, outlet formats, market coverage, and location criteria—within approved channel strategy and investment constraints, so site investment and network-development processes act against an evidence-based network blueprint."@en ;
     skos:editorialNote "1.2's intake review of 2026-09-20. Concept-type: process — one network-design lifecycle; tactical. Review definition adopted verbatim: a blueprint/target-setting process, never investment execution (no-capex scope statement verbatim in scope note). Lifecycle per review: Evaluate network operating alternatives → Define provisional target size and formats ↔ Define and prioritize location criteria/targets → Define network measurement framework → feed evidence back into the next design cycle; size and location iterate — the recorded precedes relation is a logical dependency, not a one-way sequence. PMPA fact-dependent per the batch 22 statement. APQC 'Design logistics network' STRONG, no validator — adjacent match (logistics network, not retail network); comparative only."@en ;
-    skos:example "MPC runs no company-operated retail since it sold Speedway in 2021 (MPC FY2025 Form 10-K, Item 1); it also sells wholesale and spot."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000473" ;
     skos:prefLabel "Network Design (Retail)"@en ;
@@ -15645,7 +15641,7 @@ Out of scope: Deal capture and capture corrections (CM-1-2-1-3) | master agreeme
         "Revised by batch B23 under DSBP-DEC-0094."@en ;
     skos:definition "The capability to keep feedstock selection running on trustworthy quality and economic information — maintaining validated crude and feedstock quality data, reviewing the integrity of the evaluation models that consume it, and developing the quality-screened term and spot procurement slates that feed the feedstock recommendation and trading execution."@en ;
     skos:editorialNote "1.2's intake review of 2026-09-20. Concept-type: capability per the batch 11/12/15 test — data stewardship, model review, and slate development are heterogeneous concurrent functions. The slate and run-rate decision is honored: production slate decided by CM-1-1-4; procurement slates recommended here. The L4 label understates the slate-development content; naming-pass note recorded. APQC: no meaningful candidate."@en ;
-    skos:example "MPC's refineries are integrated with each other through pipelines, terminals and barges, and intermediate products move between them to optimize operations, including during partial shutdowns (MPC FY2025 Form 10-K, Item 1)."@en ;
+    skos:example "MPC's FY2025 Form 10-K (Item 1) says: \"The transportation links that connect our refineries allow the movement of intermediate products between refineries to optimize operations, produce higher margin products and efficiently utilize our processing capacity.\""@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000360" ;
     skos:prefLabel "Crude/Feed Quality Management"@en ;

@@ -1,19 +1,21 @@
-"""Tests for batch B23, the company passages in seven scope notes become examples, written before the release files
-were rebuilt (validation first, DSBP-DEC-0011).
+"""Tests for batch B23, the company passages in seven scope notes leave them, 3 kept as quoted examples, written before
+the release files were rebuilt (validation first, DSBP-DEC-0011).
 
-* `texts.csv` has one row for each of the 7 scope notes V5 fails on, and is refused when a row breaks a rule.
+* `texts.csv` has one row for each of the 7 scope notes V5 fails on, and is refused when a row breaks a rule, with a
+  tamper test for each rule.
 * Each scope note is B22's with exactly its row's passage replaced, compared as a whole literal (value, language tag and
-  datatype). Each example is its row's text, with the scope note's language tag; 5 are the passage itself, and each
-  keeps the citation the passage gave.
-* The core is B22's less the 7 old scope notes, plus the 7 new ones, 7 examples and 7 change notes, and nothing else.
+  datatype), and each new passage is the old one with words removed, beyond the two pinned additions. Each of the 3
+  examples is pinned in full, with the scope note's language tag, and its quote is in its source row word for word.
+  The 4 dropped passages are `removed-passages.csv`'s rows.
+* The core is B22's less the 7 old scope notes, plus the 7 new ones, 3 examples and 7 change notes, and nothing else.
   The process map, term map, source map, fact map and removals list are B22's; the approved list is B22's plus the 7
   processes.
 * Check V5 falls from 13 to 4, losing exactly the 9 scope-note failures; checks V2 (with the term, source and fact maps)
   to V4 and V6 to V8 pass (V1 is left to its pinned test), and the taxonomy gate (DSBP-DEC-0045) holds with B22's known
   failures.
-* The README, the decision row, BUILD-STATUS and the earlier batches' dated notes state the figures.
-* The release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050). This batch's test takes that
-  comparison over from B22's.
+* The README, the decision row, BUILD-STATUS and the earlier batches' dated notes state the rule and the figures.
+* The release files and `removed-passages.csv` are what build_candidate.py writes, byte for byte (DSBP-DEC-0050). This
+  batch's test takes that comparison over from B22's.
 """
 from __future__ import annotations
 
@@ -41,11 +43,31 @@ _spec.loader.exec_module(b23)
 IGNORE = frozenset({SKOS.notation})
 V5_BEFORE, V5_AFTER = 13, 4
 NOTES, FAILURES = 7, 9  # the scope notes and their V5 failures
-VERBATIM, RESTATED = 5, 2  # examples that are the passage itself, and those that restate it
+QUOTED, DROPPED = 3, 4  # passages kept as quoted examples, and passages dropped
 OLD_HEADER = 3  # the ontology's own IRI and its 2 version IRIs
 PROCESSES = {"DSBP-P-000114", "DSBP-P-000347", "DSBP-P-000359", "DSBP-P-000360", "DSBP-P-000365", "DSBP-P-000473",
              "DSBP-P-000657"}
-CITATION = re.compile(r"\((?:[^()]*?, )?((?:MPC|MPLX) [^()]*?)\)")
+CITATION = b23.CITATION
+EXAMPLES = {
+    "DSBP-P-000114": "MPLX LP's FY2025 Form 10-K (Note 2, Summary of Principal Accounting Policies, Imbalances) says: "
+                     '"Within our pipelines and storage assets, we experience volume gains and losses due to pressure '
+                     'and temperature changes, evaporation and variances in meter readings and other measurement '
+                     'methods. Until settled, positive imbalances are recorded as other current assets and negative '
+                     'imbalances are recorded as accounts payable. Positive and negative imbalances are settled in '
+                     'cash, settled by physical delivery of volumes from a different source, or tracked and settled '
+                     'in the future."',
+    "DSBP-P-000347": "MPC's FY2025 Form 10-K (Item 1, Renewable Diesel) says: \"The produced renewable diesel "
+                     'generates federal RINs, 45Z tax credits and LCFS credits when sold in California or similar '
+                     'markets".',
+    "DSBP-P-000360": "MPC's FY2025 Form 10-K (Item 1) says: \"The transportation links that connect our refineries "
+                     'allow the movement of intermediate products between refineries to optimize operations, produce '
+                     'higher margin products and efficiently utilize our processing capacity."',
+}
+SOURCES = {"DSBP-P-000114": "loss-gain-and-feedstock-evidence.md LG-01",
+           "DSBP-P-000347": "loss-gain-and-feedstock-evidence.md FT-03",
+           "DSBP-P-000360": "loss-gain-and-feedstock-evidence.md LG-02"}
+ADDED = {"DSBP-P-000365": "evidence",
+         "DSBP-P-000657": "a per-barrel fee a refining segment pays its logistics affiliate"}
 
 
 def none_count(g: rdflib.Graph) -> int:
@@ -90,19 +112,46 @@ def write(tmp_path, rows: list[dict]) -> Path:
     return path
 
 
-@pytest.mark.parametrize("change, message", [
-    (lambda r: r.update(subject="https://w3id.org/ds-bp/ontology/cadence"), "neutral IRI"),
-    (lambda r: r.update(old="no company here"), "names no company term"),
-    (lambda r: r.update(new=r["new"] + " MPC"), "keeps"),
-    (lambda r: r.update(example=""), "needs"),
-    (lambda r: r.update(reason=""), "needs"),
-    (lambda r: r.update(new=r["old"]), "needs"),
+def row_of(rows: list[dict], ident: str) -> dict:
+    return next(r for r in rows if d.local_id(r["subject"]) == ident)
+
+
+@pytest.mark.parametrize("ident, change, message", [
+    ("DSBP-P-000114", lambda r: r.update(subject="https://w3id.org/ds-bp/ontology/cadence"), "neutral IRI"),
+    ("DSBP-P-000114", lambda r: r.update(old="no company here"), "names no company term"),
+    ("DSBP-P-000114", lambda r: r.update(old=r["old"].replace("(MPLX FY2025 Form 10-K, Note 2, Imbalances)", "MPLX")),
+     "cites no filing"),
+    ("DSBP-P-000114", lambda r: r.update(new=r["new"] + " MPC"), "keeps"),
+    ("DSBP-P-000114", lambda r: r.update(reason=""), "needs"),
+    ("DSBP-P-000114", lambda r: r.update(new=r["old"]), "needs"),
+    # a word added to a new passage, or a pinned addition changed
+    ("DSBP-P-000347",
+     lambda r: r.update(new=r["new"].replace("The note", "Every refiner audits them yearly. The note")), "adds words"),
+    ("DSBP-P-000359", lambda r: r.update(new=r["new"].replace("run", "usually run")), "adds words"),
+    ("DSBP-P-000365", lambda r: r.update(new=r["new"].replace("evidence", "documentary evidence")), "adds words"),
+    ("DSBP-P-000657", lambda r: r.update(new=r["new"].replace("a per-barrel fee", "the per-barrel fee")),
+     "must add"),
+    # an example that is not its source's words, attributed as the passage cited
+    ("DSBP-P-000114", lambda r: r.update(quote_source=""), "must quote"),
+    ("DSBP-P-000347", lambda r: r.update(example=r["example"].replace("federal RINs", "RINs")), "word for word"),
+    ("DSBP-P-000360", lambda r: r.update(example=r["example"].replace("(Item 1)", "(Item 7)")), "attribution"),
+    ("DSBP-P-000114", lambda r: r.update(example=r["example"].replace("MPLX LP's", "MPC's")), "attribution"),
+    ("DSBP-P-000360", lambda r: r.update(example=r["example"].replace(" says: ", " ")), "must quote"),
+    ("DSBP-P-000360", lambda r: r.update(example=r["example"] + " It runs them daily."), "must quote"),
+    ("DSBP-P-000360", lambda r: r.update(quote_source="loss-gain-and-feedstock-evidence.md FT-01"), "word for word"),
+    ("DSBP-P-000360", lambda r: r.update(quote_source="../mpc/x.md LG-02"), "no such file"),
+    ("DSBP-P-000657", lambda r: r.update(example="MPC's FY2025 Form 10-K (Item 7) says: \"$3.69 per barrel\"",
+                                         quote_source="pricing-domain-evidence.md E9"), "word for word"),
 ])
-def test_a_broken_row_is_refused(texts, tmp_path, change, message):
+def test_a_broken_row_is_refused(texts, tmp_path, ident, change, message):
     rows = [dict(r) for r in texts]
-    change(rows[0])
+    change(row_of(rows, ident))
     with pytest.raises(ValueError, match=message):
         b23.read_texts(write(tmp_path, rows))
+
+
+def test_the_added_words_are_pinned():
+    assert b23.ADDED == ADDED
 
 
 def test_a_repeated_subject_is_refused(texts, tmp_path):
@@ -110,10 +159,13 @@ def test_a_repeated_subject_is_refused(texts, tmp_path):
         b23.read_texts(write(tmp_path, [dict(r) for r in texts] + [dict(texts[0])]))
 
 
-def test_an_example_naming_a_company_system_is_refused(texts, tmp_path):
+def test_an_example_naming_a_company_system_is_refused(texts, tmp_path, monkeypatch):
     system = next(t for t, _, kind in d.read_terms() if kind == "system")
     rows = [dict(r) for r in texts]
-    rows[0]["example"] += f" {system}"
+    r = row_of(rows, "DSBP-P-000360")
+    r["example"] = r["example"].replace("our refineries", f"our refineries and {system}")
+    real = b23.quote_row
+    monkeypatch.setattr(b23, "quote_row", lambda source: r["example"] if source == r["quote_source"] else real(source))
     with pytest.raises(ValueError, match="company-built system"):
         b23.read_texts(write(tmp_path, rows))
 
@@ -154,27 +206,48 @@ def test_each_scope_note_is_b22s_with_the_passage_replaced(b22, built, texts):
         assert want.language == "en" and want.datatype is None
 
 
-def test_each_example_is_its_rows_text_and_keeps_the_citation(built, texts):
+def test_each_example_is_pinned_and_quotes_its_source(built, texts):
     g = built[0]
-    verbatim = 0
     for r in texts:
-        s = URIRef(r["subject"])
-        assert list(g.objects(s, SKOS.example)) == [Literal(r["example"], lang="en")]
-        verbatim += r["example"] in r["old"]
-        cited = CITATION.findall(r["old"])
-        assert cited and all(c in r["example"] for c in cited), d.local_id(r["subject"])
-    assert verbatim == VERBATIM and len(texts) - verbatim == RESTATED
+        ident = d.local_id(r["subject"])
+        got = list(g.objects(URIRef(r["subject"]), SKOS.example))
+        if ident in EXAMPLES:
+            assert got == [Literal(EXAMPLES[ident], lang="en")] and r["quote_source"] == SOURCES[ident]
+            quote = b23.EXAMPLE.fullmatch(EXAMPLES[ident])["quote"]
+            assert quote in b23.quote_row(SOURCES[ident]), ident
+        else:
+            assert got == [] and r["example"] == r["quote_source"] == ""
+    assert len(EXAMPLES) == QUOTED and len(texts) - QUOTED == DROPPED
+
+
+def test_each_new_passage_is_the_old_with_words_removed(texts):
+    for r in texts:
+        ident = d.local_id(r["subject"])
+        new = r["new"].replace(ADDED[ident], "", 1) if ident in ADDED else r["new"]
+        left = iter(b23.TOKEN.findall(r["old"]))
+        assert all(tok in left for tok in b23.TOKEN.findall(new)), ident
+        assert len(b23.TOKEN.findall(new)) < len(b23.TOKEN.findall(r["old"]))
+
+
+def test_the_dropped_passages_are_recorded_with_their_citations(texts):
+    with (HERE / "removed-passages.csv").open(newline="", encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    assert rows == b23.removed(texts)
+    assert {r["subject"] for r in rows} == PROCESSES - set(EXAMPLES) and len(rows) == DROPPED
+    for r in rows:
+        assert r["citation"] and f"({r['citation']})" in r["passage"] or f", {r['citation']})" in r["passage"]
+        assert r["reason"].startswith("Dropped: ")
 
 
 def test_only_the_scope_notes_examples_and_change_notes_differ(b22, built, texts):
     before, after = set(b22[0]), set(built[0])
     gone, new = before - after, after - before
     assert len(gone) == NOTES and {p for _, p, _ in gone} == {SKOS.scopeNote}
-    assert len(new) == 3 * NOTES
-    assert collections_count(new) == {SKOS.scopeNote: NOTES, SKOS.example: NOTES, SKOS.changeNote: NOTES}
+    assert len(new) == 2 * NOTES + QUOTED
+    assert collections_count(new) == {SKOS.scopeNote: NOTES, SKOS.example: QUOTED, SKOS.changeNote: NOTES}
     assert {d.local_id(str(s)) for s, _, _ in gone | new} == PROCESSES
     assert {str(o) for _, p, o in new if p == SKOS.changeNote} == {"Revised by batch B23 under DSBP-DEC-0094."}
-    assert len(after) - len(before) == 2 * NOTES
+    assert len(after) - len(before) == NOTES + QUOTED
     assert len(d.processes(built[0])) == 556 and none_count(built[0]) == 19
 
 
@@ -271,7 +344,7 @@ def row(ident: str) -> str:
     return next(line for line in register.splitlines() if line.startswith(f"| {ident} |"))
 
 
-def test_the_readme_states_the_counts(texts):
+def test_the_readme_states_the_counts(texts, b22):
     text = readme()
     assert figures(r"V5 falls from N to N", text) == [V5_BEFORE, V5_AFTER] * 2
     assert figures(r"check V5 \(company neutrality\) fails on N places", text) == [V5_BEFORE]
@@ -279,22 +352,27 @@ def test_the_readme_states_the_counts(texts):
     assert figures(r"and N failures on N scope notes", text) == [FAILURES, NOTES]
     assert figures(r"Those N scope notes", text) == [NOTES]
     assert figures(r"one row for each of the N scope notes", text) == [NOTES]
-    assert figures(r"N examples are the passage itself\. N restate", text) == [VERBATIM, RESTATED]
-    assert figures(r"N scope notes gain words", text) == [2]
+    assert figures(r"N examples quote the filing and N passages are dropped", text) == [QUOTED, DROPPED]
+    assert figures(r"except in N scope notes that gain words", text) == [2]
     assert figures(r"Each of the N processes gets", text) == [NOTES]
+    assert figures(r"DSBP-P-000114 joins it; the other N were on it", text) == [len(PROCESSES & b22[2])]
     assert figures(r"The core gains N triples, N examples and N change notes, and the N scope notes", text) == [
-        2 * NOTES, NOTES, NOTES, NOTES]
+        NOTES + QUOTED, QUOTED, NOTES, NOTES]
     assert figures(r"still has N processes, and N still cite nothing", text) == [556, 19]
     assert figures(r"losing only the N scope-note failures", text) == [FAILURES] * 2
     assert figures(r"N of V5's N failures are the ontology's own IRI", text) == [OLD_HEADER, V5_AFTER]
     table = [line for line in text.splitlines() if line.startswith("| DSBP-P-")]
     assert {line.split()[1] for line in table} == PROCESSES
-    assert sum("The passage itself" in line for line in table) == VERBATIM
-    assert sum("| Restated:" in line for line in table) == RESTATED
+    assert sum("| Quoted:" in line for line in table) == QUOTED
+    assert sum("| Dropped:" in line for line in table) == DROPPED
     assert "No verified MPC procedure supports it" in text
+    for rule in ("GOAL.md's done line 4", "VISION.md lines 12 and 13", "DSBP-DEC-0043 (H-1)",
+                 '"as a named, quoted example of a definition it published"', "judgement call the owner can reverse",
+                 '"is dropped, not kept as an example"'):
+        assert rule in text, rule
 
 
-def test_the_decision_row_holds_the_rule_and_the_figures():
+def test_the_decision_row_holds_the_rule_and_the_figures(b22):
     text = row(b23.DECISION)
     decision = text.split(" | ")[2]
     assert decision.endswith(" Proposed (delegated under DSBP-DEC-0040), pending the independent review.") or \
@@ -303,16 +381,21 @@ def test_the_decision_row_holds_the_rule_and_the_figures():
         assert "Independent reviewer (" in text
     assert figures(r"out of N scope notes, which V5 failed N times", decision) == [NOTES, FAILURES]
     assert {f"DSBP-P-{x}" for x in re.findall(r"(?:DSBP-P-)?(\d{6})", decision)} == PROCESSES
-    assert figures(r"N examples are the passage itself; N restate", decision) == [VERBATIM, RESTATED]
+    assert figures(r"N examples quote the filing", decision) == [QUOTED]
+    assert figures(r"N passages are dropped", decision) == [DROPPED]
     assert figures(r"N gain words", decision) == [2]
     assert figures(r"each of the N processes gets", decision) == [NOTES]
-    assert figures(r"gains N triples \(N examples and N change notes\)", decision) == [2 * NOTES, NOTES, NOTES]
+    assert figures(r"DSBP-P-000114 joins it; the other N were on it", decision) == [len(PROCESSES & b22[2])]
+    assert figures(r"gains N triples \(N examples and N change notes\)", decision) == [NOTES + QUOTED, QUOTED, NOTES]
     assert figures(r"still has N processes, N citing nothing", decision) == [556, 19]
     assert figures(r"V5 falls from N to N", decision) == [V5_BEFORE, V5_AFTER]
     assert figures(r"losing only the N scope-note failures; N of the N", decision) == [FAILURES, OLD_HEADER, V5_AFTER]
     assert figures(r"its N version IRIs", decision) == [2]
     assert "GOAL.md's done line 4" in decision and "GOAL.md, done line 4" in text
-    assert "texts.csv" in decision
+    assert "VISION.md lines 12 and 13 and DSBP-DEC-0043 (H-1)" in decision and "VISION.md, lines 12 and 13" in text
+    assert "judgement call the owner can reverse" in decision
+    assert "source author's answers, which are internal" in decision
+    assert "texts.csv" in decision and "removed-passages.csv" in decision
 
 
 def test_build_status_states_the_v5_figure():
@@ -321,7 +404,10 @@ def test_build_status_states_the_v5_figure():
     assert figures(r"N before batch B23", status) == [V5_BEFORE, V5_BEFORE]
     assert figures(r"so that N of the N are IRIs left under the old namespace", status) == [OLD_HEADER, V5_AFTER]
     assert figures(r"the passages of N scope notes that name one company", status) == [NOTES]
-    assert figures(r"the company passages of N scope notes to their processes", status) == [NOTES]
+    assert figures(r"takes the company passages of N scope notes out, keeping N as quoted examples", status) == [
+        NOTES, QUOTED]
+    assert figures(r"N stand as those processes' `skos:example`, each a quotation", status) == [QUOTED]
+    assert figures(r"and N are dropped, each recorded", status) == [DROPPED]
     assert "B23 applied on top (DSBP-DEC-0094, " in status
 
 
@@ -331,12 +417,17 @@ def test_the_earlier_batches_notes_state_what_remains():
     for p in sorted(HERE.parent.glob("B*/README.md")):
         if p.parent == HERE:
             continue
-        notes += re.findall(r"batch B23, DSBP-DEC-0094, gives[^)]*", " ".join(p.read_text(encoding="utf-8").split()))
+        notes += re.findall(r"batch B23, DSBP-DEC-0094, takes[^)]*", " ".join(p.read_text(encoding="utf-8").split()))
     counts = [figures(r"V5 counts N", n) for n in notes]
     scoped = [figures(r"those N scope notes", n) for n in notes]
+    kept = [figures(r"keeping N as quotations of the companies' filings in `skos:example` and recording the other N",
+                    n) for n in notes]
     assert sorted(map(tuple, counts)) == sorted([(V5_AFTER,)] * 5 + [()] * 2)
     assert sorted(map(tuple, scoped)) == sorted([(NOTES,)] * 5 + [()] * 2)
-    assert len(notes) == 7
+    assert kept == [[QUOTED, DROPPED]] * 7
+    b22_note = " ".join((HERE.parent / "B22-fact-dispositions" / "README.md").read_text(encoding="utf-8").split())
+    assert figures(r"it keeps N as quotations of the filings and drops N\.\)", b22_note) == [QUOTED, DROPPED]
+    assert "VISION.md lines 12 and 13 and DSBP-DEC-0043 (H-1)" in b22_note
 
 
 # The taxonomy gate ---------------------------------------------------------------------------------------------------
@@ -381,7 +472,8 @@ RELEASE_FILES = {"--out": RELEASE / "ontology" / "core" / "core.ttl",
                  "--term-map-out": RELEASE / "migration" / "core-term-map.csv",
                  "--source-map-out": RELEASE / "migration" / "core-source-map.csv",
                  "--fact-map-out": RELEASE / "migration" / "core-fact-map.csv",
-                 "--removals-out": RELEASE / "migration" / "core-removals.txt"}
+                 "--removals-out": RELEASE / "migration" / "core-removals.txt",
+                 "--removed-out": HERE / "removed-passages.csv"}
 
 
 @pytest.fixture(scope="module")
