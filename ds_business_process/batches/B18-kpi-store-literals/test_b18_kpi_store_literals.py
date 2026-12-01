@@ -5,6 +5,8 @@ DSBP-DEC-0011).
   exactly the core's literals that say "KPI Store", leaving out the description, which names KPI Store 1.2.
 * The README's counts are read from its own lines and match the file: 46 literals on 28 processes, 79 occurrences,
   and the count per field.
+* The README's other statements of the count (the intro, the heading and "So all 46 wait") give 46, and its
+  "Still open" gives the 13 literals on 11 processes that say "KPI workstream" without "KPI Store", as the core does.
 * The batch changes no text of the core: the release core is B17's build (B17's test makes the byte comparison), and
   no literal outside the description says "KPI Store 1.2".
 """
@@ -32,6 +34,7 @@ b18 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(b18)
 
 LITERALS, PROCESSES, OCCURRENCES = 46, 28, 79
+WORKSTREAM_ONLY, WORKSTREAM_PROCESSES = 13, 11
 BY_FIELD = {"scopeNote": 27, "keyInputFlow": 6, "primaryOutputFlow": 6, "editorialNote": 4, "provenance": 3}
 
 
@@ -92,3 +95,26 @@ def test_no_literal_says_kpi_store_1_2_outside_the_description():
     for s, p, o in g:
         if isinstance(o, Literal) and "KPI Store 1.2" in str(o):
             assert s == CORE_IRI, (s, p)
+
+
+def test_the_readme_states_the_count_everywhere():
+    lines = README.read_text(encoding="utf-8").splitlines()
+    intro = [l for l in lines if "other literals of the core say \"KPI Store\"" in l]
+    assert len(intro) == 1 and re.search(r"found that (\d+) other literals", intro[0]).group(1) == str(LITERALS)
+    heading = [l for l in lines if l.startswith("## What the ") and l.endswith(" literals mean")]
+    assert heading == [f"## What the {LITERALS} literals mean"]
+    wait = [l for l in lines if l.startswith("So all ") and " wait" in l]
+    assert len(wait) == 1 and re.match(r"So all (\d+) wait", wait[0]).group(1) == str(LITERALS)
+
+
+def test_the_workstream_only_literals_are_counted():
+    g = graph()
+    hits = [(s, p) for s, p, o in g
+            if isinstance(o, Literal) and "KPI workstream" in str(o) and "KPI Store" not in str(o)]
+    assert len(hits) == WORKSTREAM_ONLY
+    assert len({s for s, _ in hits}) == WORKSTREAM_PROCESSES
+    lines = README.read_text(encoding="utf-8").splitlines()
+    still = [l for l in lines if l.startswith("- The record finds the string")]
+    assert len(still) == 1
+    m = re.search(r"(\d+) literals on (\d+) processes say \"KPI workstream\"", still[0])
+    assert m and (int(m.group(1)), int(m.group(2))) == (WORKSTREAM_ONLY, WORKSTREAM_PROCESSES)

@@ -16,7 +16,7 @@ The task asked for three kinds:
 |---|---|---|
 | (a) a mention of the predecessor as a past model, which can now say "1.2" | 0 | nothing to do: in each literal the KPI Store governs KPIs now, so "1.2" would make a process route its KPIs through the predecessor |
 | (b) one company's own KPI governance practice | 0 | none is marked: the rule is the product's design, which GOAL.md's done line 5 migrates ("the KPI Store and intake pack"), not a practice a company's records define |
-| (c) generic wording with a neutral term already in the core or GOAL.md | 0 | nothing to do: no term in the core or GOAL.md names this governance neutrally, so replacing "KPI Store" would add a term, not reuse one |
+| (c) generic wording with a neutral term already in the core or GOAL.md | 0 | nothing to do: the core does hold "enterprise KPI governance (KPI Store workstream)" and "enterprise KPI governance (KPI Store)" on DSBP-P-000545, and "KPI workstream" 36 times, but those name the governance or the workstream that owns it, while "KPI Store" names the thing KPIs route through, so swapping either in would change the claims |
 
 So all 46 wait, unchanged, for the batch that migrates the KPI Store and settles what the release calls it.
 
@@ -39,11 +39,12 @@ The 46 literals are on 28 processes and say "KPI Store" 79 times.
 
 - The 46 literals on 28 processes, 79 occurrences, wait for the batch that migrates the KPI Store (GOAL.md, done line 5) and names what the release calls it; the title of the core waits for the owner's answer, DSBP-Q-B17-1.
 - "KPI Store" is not in the terms register; that batch adds it, in the sense it settles.
+- The record finds the string "KPI Store", not every reference to the governance: 13 literals on 11 processes say "KPI workstream" without "KPI Store" and are not in `kpi-store-literals.csv`. That batch reads them too.
 
 ## Tests
 
 `test_b18_kpi_store_literals.py` was written first:
 - `kpi-store-literals.csv` equals a fresh run of `classify.py` on the release core, byte for byte, and its rows are exactly the literals of the core that say "KPI Store", leaving out the description.
-- The README's counts (the table, 46, 28 and 79) are read from its own lines and match the file.
+- The README's counts (the table, 46, 28 and 79, wherever the README states them, and the 13 "KPI workstream" literals on 11 processes) are read from its own lines and match the file and the core.
 - The release core is still B17's build: the batch changed no text (B17's test makes the byte comparison).
 - No literal replaced "KPI Store" with "1.2": no literal of the core outside the description says "KPI Store 1.2", and the description is B17's.

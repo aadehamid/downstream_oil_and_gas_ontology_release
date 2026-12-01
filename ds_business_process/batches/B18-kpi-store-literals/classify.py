@@ -5,8 +5,10 @@ B17's description introduces the predecessor once, as "KPI Store 1.2", called "1
 say "KPI Store" use it for the product's own KPI governance, the route that 1.2's playbook states as its
 measurement/KPI rule: process metrics are evidence-layer, and candidate KPIs become enterprise KPIs only through the
 KPI Store (Enterprise Measurement Catalog, Candidate KPI Register, Enterprise KPI Catalog). None of them names the
-predecessor as a past model, so none can say "1.2" instead; and no term in the core or GOAL.md names that governance
-neutrally, so none is replaced. The batch changes no text of the core. It writes `kpi-store-literals.csv`, one row per
+predecessor as a past model, so none can say "1.2" instead. The core does hold "enterprise KPI governance (KPI Store
+workstream)" and "(KPI Store)" on DSBP-P-000545, and "KPI workstream" 36 times, but those name the governance or the
+workstream that owns it, while "KPI Store" names the thing KPIs route through, so a swap would change the claims, and
+none is replaced. The batch changes no text of the core. It writes `kpi-store-literals.csv`, one row per
 literal, so that a later batch, the one that migrates the KPI Store (GOAL.md, done line 5), finds them all.
 
 Usage: classify.py CORE_TTL [--out kpi-store-literals.csv]
