@@ -48,7 +48,7 @@ V5 falls by 76, from 1,127 to 1,051. 75 literals pass, and one of them, Refinery
 
 The 32 literal failures left need a new source, a rewording of what the text claims, or the owner:
 - the scope notes that describe one company's practice or cite its 10-K (seven processes, DSBP-P-000114, 000347, 000359, 000360, 000365, 000473 and 000657);
-- the core's title and description;
+- the core's title and description (note of 2026-12-01: B17, DSBP-DEC-0088, rewrites the description; the title waits for the owner, open question DSBP-Q-B17-1);
 - the definition of the reference-model assumption;
 - the PTC codes in the predecessor's parking notes, on 13 processes; their notes also name working files, which V5 reports once the code is gone (note of 2026-12-01: batch B12 removes both, DSBP-DEC-0083);
 - the 1,019 IRIs in the predecessor's namespace, since namespace hosting is reserved to the owner (DSBP-DEC-0040).

@@ -48,7 +48,7 @@ PINNED = {
         "Governed definitions of MPC's business processes: identity, hierarchy, relationships, and lifecycle.",
         "Governed, company-agnostic definitions of downstream oil and gas business processes: identity, hierarchy, "
         "relationships, and lifecycle. Generalized from the core module of KPI Store 1.2, which defined one company's "
-        "business processes and which this module's notes call \"1.2\"; the migration map pairs each concept's 1.2 "
+        "business processes and which this module's notes call \"1.2\"; the migration map pairs each process's 1.2 "
         "IRI with its neutral ID."),
 }
 GONE = {"V5: core dcterms:description contains 'MPC'"}
@@ -115,7 +115,7 @@ def test_b6s_source_comments_that_call_it_1_2_are_still_there(built):
     assert len(comments) == SOURCE_COMMENTS
 
 
-def test_v5_falls_by_the_two_texts(b16, built):
+def test_v5_loses_only_the_descriptions_failure(b16, built):
     before, after = d.company_neutral(b16[0]), d.company_neutral(built[0])
     assert len(before) == V5_BEFORE and len(after) == V5_AFTER
     assert set(before) - set(after) == GONE
@@ -134,7 +134,7 @@ def test_no_map_row_changes(b16, built):
     assert b16[1] == built[1]
 
 
-def test_the_two_subjects_join_the_approved_list(b16, built):
+def test_the_core_joins_the_approved_list(b16, built):
     assert built[2] - b16[2] == {"core"}
     assert b16[2] <= built[2]
     assert none_count(built[0]) == 19
@@ -190,6 +190,11 @@ README_COUNTS = [  # each figure as the README states it
     "V5 falls from 1,031 to 1,030",
     "1 replacement",
     "B6's 12 source comments",
+    "2 of V5's 1,030 failures",
+    "the other 9 failures are on 7 scope notes",
+    "1,019 are IRIs",
+    "The core still has 556 processes, and 19 still cite nothing",
+    "46 other literals",
 ]
 
 
@@ -197,6 +202,21 @@ def test_the_readme_states_the_counts():
     readme = (HERE / "README.md").read_text(encoding="utf-8")
     for line in README_COUNTS:
         assert line in readme, line
+
+
+def test_the_readmes_counts_are_the_built_cores(b16, built):
+    g = built[0]
+    failures = d.company_neutral(g)
+    iris = [f for f in failures if f.startswith("V5: the IRI ")]
+    literal = [f for f in failures if f not in iris]
+    assert len(failures) == 1030 and len(iris) == 1019
+    left = [f for f in literal if f not in LEFT]
+    assert len(left) == 9
+    assert all(" skos:scopeNote " in f for f in left)
+    assert len({f.split(" ")[1] for f in left}) == 7
+    assert len(d.processes(g)) == 556 and none_count(g) == 19
+    kpi_store = [o for _, _, o in g if isinstance(o, Literal) and "KPI Store" in str(o) and "KPI Store 1.2" not in str(o)]
+    assert len(kpi_store) == 46
 
 
 # The list is refused when a row breaks its rules ------------------------------------------------------------------

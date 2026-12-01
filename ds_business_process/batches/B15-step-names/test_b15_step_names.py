@@ -17,8 +17,8 @@ release files were rebuilt (validation first, DSBP-DEC-0011).
   already; 556 processes, 19 citing nothing, as before. The README's "Still open" counts are what this batch's core
   holds.
 * Checks V2 to V4 and V6 to V8 pass (V1 is left to its pinned test), and the taxonomy gate (DSBP-DEC-0045) holds.
-* Batch B16 builds on this batch's result, and its test makes the byte comparison of the release files
-  (DSBP-DEC-0050, DSBP-DEC-0087); this test took it over from B14's and handed it on. It still compares
+* Batch B16 builds on this batch's result, and B17's test now makes the byte comparison of the release files
+  (DSBP-DEC-0050, DSBP-DEC-0088), handed on through B16's; this test took it over from B14's and handed it on. It still compares
   removed-steps.csv with a fresh run of this batch's script.
 """
 from __future__ import annotations
@@ -413,7 +413,7 @@ def test_the_core_fails_check_taxonomy_only_where_listed(built, tmp_path):
     assert got == {row["id"]: int(row["count"]) for row in known}
 
 
-# removed-steps.csv is what build_candidate.py writes, byte for byte. The release files' comparison is B16's -----------
+# removed-steps.csv is what build_candidate.py writes, byte for byte. The release files' comparison is B17's -----------
 
 OUTPUTS = {"--out": "core.ttl", "--map-out": "core-process-map.csv", "--approved-out": "core-approved.txt",
            "--steps-out": "removed-steps.csv"}

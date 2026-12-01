@@ -12,7 +12,7 @@ The core's description said it held "Governed definitions of MPC's business proc
 
 | Subject | Field | Was | Now |
 |---|---|---|---|
-| the core (the ontology header) | `dcterms:description` | "Governed definitions of MPC's business processes: identity, hierarchy, relationships, and lifecycle." | "Governed, company-agnostic definitions of downstream oil and gas business processes: identity, hierarchy, relationships, and lifecycle. Generalized from the core module of KPI Store 1.2, which defined one company's business processes and which this module's notes call "1.2"; the migration map pairs each concept's 1.2 IRI with its neutral ID." |
+| the core (the ontology header) | `dcterms:description` | "Governed definitions of MPC's business processes: identity, hierarchy, relationships, and lifecycle." | "Governed, company-agnostic definitions of downstream oil and gas business processes: identity, hierarchy, relationships, and lifecycle. Generalized from the core module of KPI Store 1.2, which defined one company's business processes and which this module's notes call "1.2"; the migration map pairs each process's 1.2 IRI with its neutral ID." |
 
 Each claim of the new text is already recorded: "company-agnostic" and "downstream oil and gas business process" are the goal's aim (DSBP-DEC-0014, GOAL.md), "generalized from KPI Store 1.2" is the goal's and `ds_business_process/README.md`'s, the predecessor's description named one company's business processes, and the migration map pairs each old IRI with one neutral ID (DSBP-DEC-0031). The goal's "industry-validated" is left out: it is what the release must show, not yet what the core is.
 
@@ -26,13 +26,14 @@ V5 falls from 1,031 to 1,030: the description's failure goes, and none is new.
 
 ## Left, and why
 
-- **The title**, "MPC Core Process Ontology", still names the company, and V5 still fails on it. Naming the ontology is the owner's.
+- **The title**, "MPC Core Process Ontology", still names the company, and V5 still fails on it. DSBP-DEC-0040's reserved list does not name the title, but renaming the ontology was put to the owner on the decision card of 2026-12-01 (recommended: "Downstream Oil and Gas Business Process Ontology: Core"), and the title waits for that answer (open question DSBP-Q-B17-1).
 - **The definition of the reference-model assumption**, one of the evidence bases, still says "No verified MPC procedure supports it", and V5 still fails on it. Check V6 requires a complete public source for any changed definition, and this value of the project's own code list has none, so rewording it waits for a rule on code-list values.
 - **The core's `dcterms:rights`**, which still reads as the predecessor's proprietary notice, its dates and its version. The licence (CC BY 4.0 with the APQC/IBM notice, DSBP-DEC-0009) and the release are a later step.
 
 ## Still open
 
-- The title and the reference-model assumption's definition (above), 2 of V5's 1,030 failures; the other 9 literals that fail are scope notes that wait for a public source, and 1,019 are IRIs in the predecessor's namespace, which is the owner's to settle.
+- The title and the reference-model assumption's definition (above), 2 of V5's 1,030 failures; the other 9 failures are on 7 scope notes that wait for a public source, and 1,019 are IRIs in the predecessor's namespace, which is the owner's to settle.
+- "KPI Store" now has two meanings in the core: the description uses "KPI Store 1.2" for the predecessor, and 46 other literals (scope notes, key input flows, provenances) use "KPI Store" for one company's KPI governance and its rules, such as "KPI Store governance". The name is not in the register of company terms; those 46 wait for the batch that rewrites 1.2's editorial notes or for a term rule.
 - The rest of the rewrite of 1.2's editorial notes, as B16's README counts it: the batch citations, 17 step names, 4 playbook step references, 29 option letters and the old process codes.
 
 ## Tests

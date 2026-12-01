@@ -7,10 +7,11 @@ KPI Store 1.2 modelled, and check V5 failed on it. B11 to B16 named 1.2's workin
 `texts.csv` lists 1 whole-text replacement: the core's dcterms:description now says what the core is, company-agnostic
 definitions of downstream oil and gas business processes, from the goal's aim (DSBP-DEC-0014), and introduces the
 predecessor once: generalized from the core module of KPI Store 1.2, which the notes call "1.2", with the migration map
-pairing each concept's 1.2 IRI with its neutral ID.
+pairing each process's 1.2 IRI with its neutral ID.
 
 Left, with V5's failure on each:
-- the core's dcterms:title, "MPC Core Process Ontology": naming the ontology is the owner's;
+- the core's dcterms:title, "MPC Core Process Ontology": it waits for the owner's
+  answer on the decision card of 2026-12-01 (open question DSBP-Q-B17-1);
 - the definition of the reference-model assumption, one of the evidence bases, which says "No verified MPC procedure
   supports it": check V6 requires a complete public source for any changed definition, and this value of the
   project's own code list has none, so rewording it waits for a rule on code-list values.
