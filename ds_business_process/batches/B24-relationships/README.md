@@ -1,6 +1,6 @@
 # Batch B24: the first held relationship fact restored on public evidence
 
-Status: applied to the working core, DSBP-DEC-0095 (decided, delegated under DSBP-DEC-0040). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B23 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B23's (DSBP-DEC-0050); B23's test keeps comparing its own `removed-passages.csv`.
+Status: applied to the working core, DSBP-DEC-0095 (decided, delegated under DSBP-DEC-0040). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B23 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B23's (DSBP-DEC-0050); B23's test keeps comparing its own `removed-passages.csv`. (Note of 2026-12-01: batch B25's test takes the release files over, DSBP-DEC-0096.)
 
 `PLAN.md` ranks the held facts into research groups and records, for each fact read in this run, why it was restored or why it stays held. `VOCABULARY.md` proposes a disposition for each term of the relationship vocabulary, with the questions the owner must answer; a deprecation or a drop among them is the owner's to decide.
 
@@ -31,7 +31,7 @@ Each new source gets a record (`dcterms:BibliographicResource` with title, publi
 
 The source register (`../../registers/sources.md`) grows from 166 to 170 rows, and the core cites 141 of them, up from 137; the Phillips 66 10-K's count of citations rises from 15 to 16.
 
-The core gains 33 triples: 1 direct triple, 10 on the 1 node and 22 on the 4 source records. It still has 556 processes, 19 citing nothing. 430 held facts remain in B22's `dispositions.csv`, which this batch does not change: a fact's state is read from it together with this batch's `restored.csv`.
+The core gains 33 triples: 1 direct triple, 10 on the 1 node and 22 on the 4 source records. It still has 556 processes, 19 citing nothing. 430 held facts remain in B22's `dispositions.csv`, which this batch does not change: a fact's state is read from it together with this batch's `restored.csv`. (Note of 2026-12-01: batch B25, DSBP-DEC-0096, restores 1 more, DSBP-F-000002, so 429 of B22's facts remain out of the core; a fact's state is then read with B25's `restored.csv` too.)
 
 ## Result
 
@@ -54,4 +54,4 @@ V5 stays at 4: the new sources' addresses and titles name companies, as a cited 
 - The core is B23's plus exactly the 1 direct triple, the 1 node and the 4 source records. The maps and the removals list are B23's except the 1 fact-map row and the 1 removal, and the approved list is B23's plus the 1 node and the 4 sources. The fact kept held is still excluded in the fact map and still listed in the removals.
 - V5 stays at 4; checks V2 (with the term, source and fact maps) to V4 and V6 to V8 pass, V2 fails with B23's fact map, and the taxonomy gate holds.
 - The README, `PLAN.md`, the decision row, BUILD-STATUS and the dated notes in B22's README state the facts and the figures, each figure computed from the data: the held facts from `dispositions.csv` less `restored.csv`, the register's rows and citations from `registers/sources.csv`, the triples and processes from the built core, and `PLAN.md`'s tables from `dispositions.csv` and the core's hierarchy.
-- The release files are what `build_candidate.py` writes, byte for byte.
+- The release files are what `build_candidate.py` writes, byte for byte. (Note of 2026-12-01: batch B25's test takes that comparison over, DSBP-DEC-0096, and this test keeps the rest.)

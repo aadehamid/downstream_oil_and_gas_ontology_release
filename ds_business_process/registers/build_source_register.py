@@ -4,7 +4,7 @@
 
 It reads the lists that hold the sources, and the working core for what cites them:
 
-* `../batches/*/sources.csv`: the public sources each batch added (B5, B7 and B24 so far; a new batch's list is read too);
+* `../batches/*/sources.csv`: the public sources each batch added (B5, B7, B24 and B25 so far; a new batch's list is read too);
 * `../batches/B6-sources/register.csv`: 1.2's cited sources, each checked at its web address, with its disposition;
 * `../foundations/survey-register.md`: its survey table (one row per standard, framework or ontology surveyed) and
   its standards-by-module table (one row per module, naming the standards for it, with those read for decisions);

@@ -1239,13 +1239,16 @@ https://doi.org/10.1007/978-3-319-42421-7_3
 https://egon.cheme.cmu.edu/Papers/Su_IntegratedRefineryPlanning.pdf
 https://marathonarcorewards.com/faq
 https://marathonfuel.com/fleet-cards
+https://maverik.com/xfleet-business-account-agreement/
 https://ofac.treasury.gov/
+https://pilotcompany.com/file/titan-fuel-card-terms-and-conditions
 https://snf.no/media/2uvkatl3/r29_08.pdf
 https://storage.fasb.org/ASU%202014-09_Section%20A.pdf
 https://supplierdiversity.phillips66.com/
 https://uscode.house.gov/view.xhtml?path=/prelim@title15/chapter55&edition=prelim
 https://w3id.org/ds-bp/ontology/accessDate
 https://w3id.org/ds-bp/ontology/fact/DSBP-F-000001
+https://w3id.org/ds-bp/ontology/fact/DSBP-F-000002
 https://w3id.org/mpc/ontology/fact/CM-1-1-1-1-1--precedes--CM-1-1-1-1-2
 https://w3id.org/mpc/ontology/fact/CM-1-1-1-1-2--precedes--CM-1-1-1-1-3
 https://w3id.org/mpc/ontology/fact/CM-1-1-1-1-3--precedes--CM-1-1-1-1-4
@@ -1949,6 +1952,7 @@ https://w3id.org/mpc/ontology/source/src-snf-refps-001
 https://w3id.org/mpc/ontology/source/src-uspto-001
 https://w3id.org/mpc/ontology/source/src-w3c-skos-001
 https://w3id.org/mpc/ontology/source/step3c-definition-workbook
+https://wexdrive.com/tncs/exxonuniv.pdf
 https://ww2.arb.ca.gov/our-work/programs/low-carbon-fuel-standard/about
 https://ww2.arb.ca.gov/sites/default/files/2025-08/2025_lcfs_fro_oal-approved_unofficial_08112025.pdf
 https://ww2.arb.ca.gov/sites/default/files/2026-07/2026.7.14%20LCFS%20FAQ.pdf
@@ -1956,6 +1960,7 @@ https://www.api.org/-/media/files/publications/2025-catalog/03_measurement_2025.
 https://www.api.org/products-and-services/individual-certification-programs/certifications/api653
 https://www.ascm.org/globalassets/ascm_website_assets/docs/ecm/ecm-cscp.pdf
 https://www.bimco.org/contractual-affairs/bimco-contracts/contracts/laytime-definitions-for-charter-parties-2013/
+https://www.caseysfleetcard.com/content/dam/legal/terms-conditions/2023-tc/caseys/mc/NAPCASEMC202302NS.pdf
 https://www.ccro.org/credit-industry-standards
 https://www.ccro.org/model-risk-in-energy
 https://www.cenovus.com/-/media/Project/WWW/docs/operations/Products-and-services/Transportation-fuels/General-terms-and-conditions.pdf

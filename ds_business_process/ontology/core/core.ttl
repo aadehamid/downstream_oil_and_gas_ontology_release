@@ -100,6 +100,16 @@ dsbp:evidenceRow a owl:DatatypeProperty ;
     dsbp:factPredicate dsbp:governedBy ;
     dsbp:factSubject <https://w3id.org/ds-bp/ontology/process/DSBP-P-000611> .
 
+<https://w3id.org/ds-bp/ontology/fact/DSBP-F-000002> a dsbp:CanonicalFact ;
+    dcterms:source <https://maverik.com/xfleet-business-account-agreement/>,
+        <https://pilotcompany.com/file/titan-fuel-card-terms-and-conditions>,
+        <https://wexdrive.com/tncs/exxonuniv.pdf>,
+        <https://www.caseysfleetcard.com/content/dam/legal/terms-conditions/2023-tc/caseys/mc/NAPCASEMC202302NS.pdf> ;
+    skos:changeNote "Restored by batch B25 under DSBP-DEC-0096."@en ;
+    dsbp:factObject <https://w3id.org/ds-bp/ontology/process/DSBP-P-000618> ;
+    dsbp:factPredicate dsbp:governedBy ;
+    dsbp:factSubject <https://w3id.org/ds-bp/ontology/process/DSBP-P-000574> .
+
 dsbp:factObject a owl:ObjectProperty ;
     rdfs:label "fact object"@en ;
     dcterms:bibliographicCitation "decided on 2026-10-18 by a subject matter expert reviewing the documents"@en ;
@@ -12001,11 +12011,23 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:title "Fleet Cards (MarathonFuel.com)"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
+<https://maverik.com/xfleet-business-account-agreement/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "web page, no date or version printed"@en ;
+    dcterms:publisher "Maverik, Inc."@en ;
+    dcterms:title "Maverik XFleet Business Account Agreement"@en ;
+    dsbp:accessDate "2026-12-01"^^xsd:date .
+
 <https://ofac.treasury.gov/> a dcterms:BibliographicResource ;
     dcterms:publisher "U.S. Department of the Treasury, Office of Foreign Assets Control"@en ;
     dcterms:rights "US sanctions-screening and compliance-program context, including SDN/consolidated-list screening and risk-based compliance expectations. Applicability, screening frequency, match handling, true/false-match adjudication, blocking/rejecting, reporting, and program design are determined by Compliance/Legal under applicable law and enterprise policy. The source does not determine commercial credit process ownership or legal conclusions."@en ;
     dcterms:title "Office of Foreign Assets Control"@en ;
     rdfs:comment "The agency's home page, which links its programs and lists. The page was read on 2026-11-28; the work itself was not."@en .
+
+<https://pilotcompany.com/file/titan-fuel-card-terms-and-conditions> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "no version printed; its Addendum A is effective 2021-01-01"@en ;
+    dcterms:publisher "Pilot Travel Centers LLC, which provides any credit under the card, and RTS Carrier Services, Inc., together the Issuer"@en ;
+    dcterms:title "RTS Titan Fuel Card Terms and Conditions"@en ;
+    dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://storage.fasb.org/ASU%202014-09_Section%20A.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "ASU 2014-09"@en ;
@@ -12080,13 +12102,6 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     skos:inScheme dsbp:GovernanceStatus ;
     skos:prefLabel "Implemented"@en ;
     skos:topConceptOf dsbp:GovernanceStatus .
-
-dsbp:governedBy a owl:ObjectProperty ;
-    rdfs:label "governed by"@en ;
-    dcterms:bibliographicCitation "1.2's verb-to-predicate mapping, Governed-by (2026-09-25)"@en ;
-    rdfs:domain skos:Concept ;
-    rdfs:range skos:Concept ;
-    skos:definition "The subject process operates within a policy, authority, control framework, delegation, limit or approved rule owned by the object process."@en .
 
 <https://w3id.org/ds-bp/ontology/hold-status/decision-hold> a skos:Concept ;
     skos:definition "Waiting for a decision."@en ;
@@ -13146,6 +13161,13 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:rights "US GAAP current expected credit loss context for trade receivables, including expected-loss estimation rather than incurred-loss accounting. The source does not determine entity-specific methodology, segmentation, forecasts, qualitative adjustments, model validation, allowance conclusions, write-off policy, disclosure, internal authority, or process ownership; these remain Finance/Accounting determinations."@en ;
     dcterms:title "Financial Instruments — Credit Losses (Topic 326) — ASU 2016-13, the current expected credit loss (CECL) model (amendment document; the authoritative codification is FASB ASC 326, access-controlled)"@en .
 
+<https://wexdrive.com/tncs/exxonuniv.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "RC = 000140, dated MAY 10 2024"@en ;
+    dcterms:issued "2024-05-10"^^xsd:date ;
+    dcterms:publisher "WEX Bank, the Issuer"@en ;
+    dcterms:title "WEX Account and Services Agreement, for the ExxonMobil Universal card program"@en ;
+    dsbp:accessDate "2026-12-01"^^xsd:date .
+
 <https://ww2.arb.ca.gov/sites/default/files/2026-07/2026.7.14%20LCFS%20FAQ.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "July 2026"@en ;
     dcterms:issued "2026-07-14"^^xsd:date ;
@@ -13158,6 +13180,12 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:rights "In-service aboveground storage tank inspection and integrity practice context. Applicability is tank-specific (API 650/12C-constructed tanks) and jurisdiction-dependent; the enterprise's engineering standards and governing regulations control; not for underground tanks, pipeline integrity, metering methodology, capital decision rights, or asset-management ownership; standard text is purchase access - claims based on public API materials. Evidence only, not text to copy."@en ;
     dcterms:title "API 653 Aboveground Storage Tank Inspector (certification program for API Standard 653)"@en ;
     rdfs:comment "The certification page that cites API Standard 653, not the standard. The page was read on 2026-11-28; the work itself was not."@en .
+
+<https://www.caseysfleetcard.com/content/dam/legal/terms-conditions/2023-tc/caseys/mc/NAPCASEMC202302NS.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "document code NAPCASEMC202302NS"@en ;
+    dcterms:publisher "FLEETCOR Technologies Operating Company, LLC, which extends the credit; the card is issued by Regions Bank"@en ;
+    dcterms:title "Casey's Business Mastercard Client Agreement"@en ;
+    dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.cenovus.com/-/media/Project/WWW/docs/operations/Products-and-services/Transportation-fuels/General-terms-and-conditions.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "effective 2021-01-01"@en ;
@@ -13513,6 +13541,13 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     skos:inScheme dsbp:BusinessDomain ;
     skos:prefLabel "Refining"@en ;
     skos:topConceptOf dsbp:BusinessDomain .
+
+dsbp:governedBy a owl:ObjectProperty ;
+    rdfs:label "governed by"@en ;
+    dcterms:bibliographicCitation "1.2's verb-to-predicate mapping, Governed-by (2026-09-25)"@en ;
+    rdfs:domain skos:Concept ;
+    rdfs:range skos:Concept ;
+    skos:definition "The subject process operates within a policy, authority, control framework, delegation, limit or approved rule owned by the object process."@en .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000100> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16820> ;
@@ -15600,11 +15635,6 @@ Out of scope: Credit-memo and correction issuance (CM-1-3-8-1 controlled documen
     rdfs:comment "1.2 cited it for trademark and patent basics; the page covers trademarks only"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
 
-dsbp:CanonicalFact a owl:Class ;
-    rdfs:label "canonical fact"@en ;
-    dcterms:bibliographicCitation "decided on 2026-10-18 by a subject matter expert reviewing the documents"@en ;
-    skos:definition "One relationship fact between two processes, as a node that names its subject, predicate and object and carries the workbook rows that support it. The direct triple stays; the node is its evidence record."@en .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000004> a skos:Concept ;
     dcterms:provenance "1.2's intake review of 2026-09-19. Q1 decision (the decision owner, 2026-09-19, Option A): the L4 carries the same label as its L3 parent (CM-1-1-1) and is its only child; authored in place as the operational forecast-production cycle, with the L3 remaining the domain umbrella — no tree change, consistent with the restraint precedent on 1.2's change that moved nodes out of Refinery Planning; a later naming pass may disambiguate the duplicate prefLabels. Q2 decision (the decision owner, 2026-09-19, Option A): binding constraint on the future definition of CM-1-2-6-2-3 — it must be scoped as Supply And Trading's operational demand forecasting within Refined Product Supply Chain Management and must not claim ownership of the approved commercial planning forecast; same decide-versus-advise pattern as the slate and run-rate decision. Evidence basis: the planning-cycle forecast (monthly, product/market level; IEA OMR and EIA STEO practice) is distinct from operational network demand forecasting (short-notice, terminal/station level; Mota et al. 2017). APQC 10240 'Evaluate and revise demand forecasting approach' is REVIEW LINK only; approach-governance content sits closest to CM-1-3-5-1-2, not here. 1.2's naming pass (2026-09-21): renamed from 'Demand Forecasting' to 'Produce Demand Forecast' — critical semantic-collision resolution. Prior label not retained as altLabel: the L3 keeps it as prefLabel."@en ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10240> ;
@@ -15914,6 +15944,11 @@ Does not own maintenance strategy, engineering design authority, inspection exec
     dcterms:rights "US federal motor-fuels excise tax mechanics and terminology context. Does not cover state motor-fuel or non-US regimes, does not determine internal tax-function ownership or process design, and is not tax advice. Evidence only, not text to copy."@en ;
     dcterms:title "Publication 510, Excise Taxes"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
+
+dsbp:CanonicalFact a owl:Class ;
+    rdfs:label "canonical fact"@en ;
+    dcterms:bibliographicCitation "decided on 2026-10-18 by a subject matter expert reviewing the documents"@en ;
+    skos:definition "One relationship fact between two processes, as a node that names its subject, predicate and object and carries the workbook rows that support it. The direct triple stays; the node is its evidence record."@en .
 
 dsbp:ConceptKind a skos:ConceptScheme ;
     rdfs:label "Concept kind"@en ;
@@ -16593,36 +16628,6 @@ Out of scope: Freight settlement (CM-1-2-4-1-5) | time-fact actualization (CM-1-
     skos:scopeNote "Setting the brand, pricing, channel and marketing communications strategies belongs to Strategy and Offer Design & Development, and planning the sales, advertising and promotions that follow from them to Marketing & Sales Operations Planning; this process carries the plans out in the market. Taking and filling orders and customer credit belong to Order Management, and invoicing customers and collecting what they owe to Operational Accounting. Selling at the company's own retail sites, with their site prices and promotions, belongs to Retail."@en ;
     dsbp:taxonomyLevel 3 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000618> a skos:Concept ;
-    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11211> ;
-    dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000595> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
-        "Revised by batch B16 under DSBP-DEC-0087."@en,
-        "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0049)."@en ;
-    skos:definition "The capability that owns customer credit and counterparty risk in commercial operations: maintaining credit policies that encode the approved risk appetite, establishing customer credit limits and risk codes, monitoring exposure against limits continuously, analyzing portfolio credit risk, deciding credit-driven closure and reinstatement of commercial eligibility, and executing KYC due diligence — the decision home for every credit control the commercial processes apply."@en ;
-    skos:editorialNote "1.2's intake review of 2026-09-20. Capability per the heterogeneous-concurrent-control test; review credit authority rule adopted verbatim, replacing the absolute 'nowhere else' wording with the delegated-governance model; accountability-layer framing and trading-counterparty distinction adopted verbatim; responsible_domain set cross-functional per review (batches 26/31 precedent)."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000618" ;
-    skos:note "Responsible domain detail: Cross-functional — Commercial Operations / Credit / Finance / Compliance / Legal"@en ;
-    skos:prefLabel "Manage Credit & Risk"@en ;
-    skos:scopeNote """Credit authority rule: enterprise credit-risk appetite, reserve/impairment methodology, and bad-debt accounting are owned by Finance and designated governance bodies. Credit policies translate approved appetite into decision criteria. Customer credit limits, risk codes, terms eligibility, security requirements, holds, releases, and credit-driven closure/reinstatement are decided by the authorized Credit process under those policies and delegations. Commercial, order, card, terms, payment-method, and fulfillment processes apply those decisions and never waive, override, or substitute them. Exceptions follow the approved delegation and escalation path. Accountability layers: Finance owns enterprise risk appetite, reserves, impairment, and bad-debt accounting; Credit and its delegated governance own credit policy substance, limits, holds/releases, and security requirements; Commercial O2C and Master Data own customer-data and commercial application; Compliance and Legal own the KYC/sanctions/AML frameworks and legal determinations, with designated KYC/Compliance operations executing; O2C Collections, Finance, and Legal own financial collections and disputes as applicable. Taxonomy placement does not assign a single functional owner. This capability covers O2C commercial customer credit; trading counterparty credit risk for trading positions remains with the counterparty credit-risk processes (the batch 11 cluster). KYC and sanctions screening execute the Compliance/Legal-owned frameworks and determine nothing themselves. Decisions take effect through governed master data submission. Personal data handled here is governed under the enterprise personal-data governance framework, with collection, use, retention, and disclosure limited to what the framework and applicable law permit. When the order or fulfillment action is subject to an applicable customer-credit control, Manage Credit & Risk (CM-1-3-7-4) maintains approved customer credit policies, exposure limits, hold/release rules, and credit decisions within which Capture And Manage Order Fulfillment (CM-1-3-7-3) operates; the recipient retains its other decisions and authorities.
-In scope: Credit policy maintenance within approved appetite | customer limit and risk-code decisions under delegated authority | continuous exposure monitoring, holds, and releases | portfolio credit-risk analysis | credit-driven closure and reinstatement of commercial eligibility | KYC due diligence and sanctions-screening execution
-Out of scope: Enterprise risk appetite, reserves, impairment, and bad-debt accounting (Finance; designated governance) | trading counterparty credit risk (the counterparty credit-risk processes) | collections and dispute management (CM-1-3-8-3) | sanctions/AML framework ownership and match adjudication (Compliance; Legal) | the commercial transactions credit controls gate (their processes) | payment execution"""@en,
-        "Terminal Loading enforces credit holds at the terminal by stopping liftings."@en ;
-    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-source> ;
-    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/cross-functional> ;
-    dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/capability> ;
-    dsbp:keyInputFlow "Finance-approved risk appetite"@en,
-        "KYC outcomes"@en,
-        "customer financial and payment data"@en,
-        "exposure data from orders, fulfillment, cards, and AR"@en ;
-    dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/continuous> ;
-    dsbp:primaryOutputFlow "Governed credit decisions consumed by every commercial process that extends or services credit"@en ;
-    dsbp:primaryPurpose "Commercial growth extended only within known, approved, monitored credit risk."@en ;
-    dsbp:responsibleDomain "Cross-functional"@en ;
-    dsbp:taxonomyLevel 4 .
-
 <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20682> a dcterms:BibliographicResource ;
     dcterms:identifier "20682" ;
     dcterms:isPartOf <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2> ;
@@ -16773,6 +16778,36 @@ Out of scope: Communications strategy (CM-1-3-3-5) | program execution/activatio
     dsbp:primaryOutputFlow "The communications plan, campaign packages, and release-ready deliverables"@en ;
     dsbp:primaryPurpose "Campaigns that arrive at execution planned, funded, approved, and on-brand."@en ;
     dsbp:responsibleDomain "Commercial & Marketing"@en ;
+    dsbp:taxonomyLevel 4 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000618> a skos:Concept ;
+    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11211> ;
+    dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000595> ;
+    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+        "Revised by batch B16 under DSBP-DEC-0087."@en,
+        "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0049)."@en ;
+    skos:definition "The capability that owns customer credit and counterparty risk in commercial operations: maintaining credit policies that encode the approved risk appetite, establishing customer credit limits and risk codes, monitoring exposure against limits continuously, analyzing portfolio credit risk, deciding credit-driven closure and reinstatement of commercial eligibility, and executing KYC due diligence — the decision home for every credit control the commercial processes apply."@en ;
+    skos:editorialNote "1.2's intake review of 2026-09-20. Capability per the heterogeneous-concurrent-control test; review credit authority rule adopted verbatim, replacing the absolute 'nowhere else' wording with the delegated-governance model; accountability-layer framing and trading-counterparty distinction adopted verbatim; responsible_domain set cross-functional per review (batches 26/31 precedent)."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000618" ;
+    skos:note "Responsible domain detail: Cross-functional — Commercial Operations / Credit / Finance / Compliance / Legal"@en ;
+    skos:prefLabel "Manage Credit & Risk"@en ;
+    skos:scopeNote """Credit authority rule: enterprise credit-risk appetite, reserve/impairment methodology, and bad-debt accounting are owned by Finance and designated governance bodies. Credit policies translate approved appetite into decision criteria. Customer credit limits, risk codes, terms eligibility, security requirements, holds, releases, and credit-driven closure/reinstatement are decided by the authorized Credit process under those policies and delegations. Commercial, order, card, terms, payment-method, and fulfillment processes apply those decisions and never waive, override, or substitute them. Exceptions follow the approved delegation and escalation path. Accountability layers: Finance owns enterprise risk appetite, reserves, impairment, and bad-debt accounting; Credit and its delegated governance own credit policy substance, limits, holds/releases, and security requirements; Commercial O2C and Master Data own customer-data and commercial application; Compliance and Legal own the KYC/sanctions/AML frameworks and legal determinations, with designated KYC/Compliance operations executing; O2C Collections, Finance, and Legal own financial collections and disputes as applicable. Taxonomy placement does not assign a single functional owner. This capability covers O2C commercial customer credit; trading counterparty credit risk for trading positions remains with the counterparty credit-risk processes (the batch 11 cluster). KYC and sanctions screening execute the Compliance/Legal-owned frameworks and determine nothing themselves. Decisions take effect through governed master data submission. Personal data handled here is governed under the enterprise personal-data governance framework, with collection, use, retention, and disclosure limited to what the framework and applicable law permit. When the order or fulfillment action is subject to an applicable customer-credit control, Manage Credit & Risk (CM-1-3-7-4) maintains approved customer credit policies, exposure limits, hold/release rules, and credit decisions within which Capture And Manage Order Fulfillment (CM-1-3-7-3) operates; the recipient retains its other decisions and authorities.
+In scope: Credit policy maintenance within approved appetite | customer limit and risk-code decisions under delegated authority | continuous exposure monitoring, holds, and releases | portfolio credit-risk analysis | credit-driven closure and reinstatement of commercial eligibility | KYC due diligence and sanctions-screening execution
+Out of scope: Enterprise risk appetite, reserves, impairment, and bad-debt accounting (Finance; designated governance) | trading counterparty credit risk (the counterparty credit-risk processes) | collections and dispute management (CM-1-3-8-3) | sanctions/AML framework ownership and match adjudication (Compliance; Legal) | the commercial transactions credit controls gate (their processes) | payment execution"""@en,
+        "Terminal Loading enforces credit holds at the terminal by stopping liftings."@en ;
+    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-source> ;
+    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/cross-functional> ;
+    dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/capability> ;
+    dsbp:keyInputFlow "Finance-approved risk appetite"@en,
+        "KYC outcomes"@en,
+        "customer financial and payment data"@en,
+        "exposure data from orders, fulfillment, cards, and AR"@en ;
+    dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/continuous> ;
+    dsbp:primaryOutputFlow "Governed credit decisions consumed by every commercial process that extends or services credit"@en ;
+    dsbp:primaryPurpose "Commercial growth extended only within known, approved, monitored credit risk."@en ;
+    dsbp:responsibleDomain "Cross-functional"@en ;
     dsbp:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> a skos:Concept ;
@@ -17025,36 +17060,6 @@ Out of scope: Enterprise-wide commodity-price risk, corporate hedging policy, an
     dsbp:responsibleDomain "Commercial & Marketing"@en ;
     dsbp:taxonomyLevel 4 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000574> a skos:Concept ;
-    dcterms:provenance "1.2's intake review of 2026-09-20. Capability per the heterogeneous-concurrent-control test (batches 21/26 precedent); review-required loyalty-versus-card internal split stated; revised fact-dependent PCI DSS scope statement adopted verbatim (data handling and payment architecture, not branding alone); Security boundary statement adopted verbatim. Normalized label 'Loyalty and Cards Management (Marketing)' is a case/punctuation-only change — queued for the naming pass, not recorded as an alt label. 1.2's naming pass — normalization-only mechanical batch of 2026-09-21: renamed from 'Loyalty And Cards Management - Marketing' to 'Loyalty and Cards Management (Marketing)'. Prior label retained as altLabel."@en ;
-    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11522> ;
-    dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001>,
-        <https://www.pcisecuritystandards.org/standards/pci-dss/> ;
-    skos:altLabel "Loyalty And Cards Management - Marketing"@en ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000549> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
-        "Revised by batch B15 under DSBP-DEC-0086."@en,
-        "Revised by batch B16 under DSBP-DEC-0087."@en ;
-    skos:definition "A capability that operates loyalty, proprietary-fuel-card, fleet-card, and, where applicable, network-payment-card programs through coordinated but distinct member-program and card-program processes: administering members and cardholders from prospect setup through issuance, servicing, transaction processing, billing coordination, and program benefits, across concurrently running controls for administration, financial coordination, fraud response, compliance, card logistics, and loyalty operation."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000574" ;
-    skos:prefLabel "Loyalty and Cards Management (Marketing)"@en ;
-    skos:scopeNote """Classified as a capability because its children are not lifecycle stages of one process but heterogeneous controls operating concurrently over ongoing programs. Internal conceptual split: the loyalty-program scope covers member accounts and tiers, earn/redemption mechanics, rewards fulfillment, loyalty communications under consent, program partner benefits, and loyalty operational records; the card-program scope covers cardholder/customer accounts, card issuance/activation/replacement, card limits and purchase restrictions, transaction authorization and processing coordination, billing and reimbursement coordination, fraud and service response, and secure card production and handling. Program-coordination statement: the programs coordinate member-facing financial touchpoints, but each enterprise control retains its owner — invoicing and billing execute under Manage Customer Invoicing and Billing; customer credit limits under Manage Credit & Risk; collection, disputes, and bad-debt allowance under Manage Receivables Resolution and Finance; payment execution under the payment-authority rule. Where the card program stores, processes, transmits, or can affect the security of payment-card account data within an applicable PCI payment-card environment, PCI DSS and related card-scheme obligations may apply. Closed-loop proprietary fuel-card programs may have different or no PCI DSS scope depending on the payment architecture, payment-card data handled, service providers, and applicable scheme arrangements. Security, with the accountable business, technology, processor, acquirer, and Treasury owners, determines scope and required controls. The program applies Security-defined card-data, authentication, access, encryption, tokenization, retention, vendor, incident-response, and secure-media controls. It does not define PCI scope, security architecture, security control standards, forensic investigation, or breach notification obligations. Personal data handled here is governed under the enterprise personal-data governance framework, with collection, use, retention, and disclosure limited to what the framework and applicable law permit. Customer Program Analysis (CM-1-3-5-5-3) analyzes the performance of the loyalty and card programs operated by Loyalty and Cards Management (Marketing) (CM-1-3-6-6).
-In scope: Operate loyalty and card programs through distinct member-program and card-program processes | member/cardholder account administration | program-level financial coordination within owning-process controls | program fraud response and escalation | card logistics and production coordination | loyalty program operation
-Out of scope: Enterprise invoicing, credit, collections, and payment execution (their owning processes) | PCI scope determination, security architecture, and forensic investigation (Security) | card scheme rule-setting (external networks) | acquirer/banking relationships (Treasury) | program performance evaluation (Marketing Performance Analysis) | brand standards setting (Brand Standards Management)"""@en ;
-    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
-    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/marketing> ;
-    dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/capability> ;
-    dsbp:keyInputFlow "Program terms and rules"@en,
-        "Security-defined card-data controls"@en,
-        "card scheme specifications where applicable"@en,
-        "enterprise credit, invoicing, and consent frameworks"@en ;
-    dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/continuous> ;
-    dsbp:primaryOutputFlow "Operating card and loyalty programs with governed member, transaction, and program records"@en ;
-    dsbp:primaryPurpose "Card and loyalty programs operated reliably and compliantly as an ongoing commercial capability."@en ;
-    dsbp:responsibleDomain "Commercial & Marketing"@en ;
-    dsbp:taxonomyLevel 4 .
-
 <https://www.isda.org/book-taxonomy/mas-and-user-guides/> a dcterms:BibliographicResource ;
     dcterms:publisher "International Swaps and Derivatives Association"@en ;
     dcterms:rights "ISDA OTC-derivatives master-agreement, confirmation, close-out, and novation terminology. Applies to relevant OTC derivative frameworks only; does not define physical commodity, transportation, storage, lease-purchase, or enterprise contract-management practices, nor internal ownership assignments. Evidence only, not text to copy."@en ;
@@ -17086,6 +17091,37 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     dcterms:title "Modeling for Integrated Refinery Planning with Crude-oil Scheduling"@en ;
     rdfs:comment "No date is printed on the paper"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000574> a skos:Concept ;
+    dcterms:provenance "1.2's intake review of 2026-09-20. Capability per the heterogeneous-concurrent-control test (batches 21/26 precedent); review-required loyalty-versus-card internal split stated; revised fact-dependent PCI DSS scope statement adopted verbatim (data handling and payment architecture, not branding alone); Security boundary statement adopted verbatim. Normalized label 'Loyalty and Cards Management (Marketing)' is a case/punctuation-only change — queued for the naming pass, not recorded as an alt label. 1.2's naming pass — normalization-only mechanical batch of 2026-09-21: renamed from 'Loyalty And Cards Management - Marketing' to 'Loyalty and Cards Management (Marketing)'. Prior label retained as altLabel."@en ;
+    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11522> ;
+    dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001>,
+        <https://www.pcisecuritystandards.org/standards/pci-dss/> ;
+    skos:altLabel "Loyalty And Cards Management - Marketing"@en ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000549> ;
+    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+        "Revised by batch B15 under DSBP-DEC-0086."@en,
+        "Revised by batch B16 under DSBP-DEC-0087."@en ;
+    skos:definition "A capability that operates loyalty, proprietary-fuel-card, fleet-card, and, where applicable, network-payment-card programs through coordinated but distinct member-program and card-program processes: administering members and cardholders from prospect setup through issuance, servicing, transaction processing, billing coordination, and program benefits, across concurrently running controls for administration, financial coordination, fraud response, compliance, card logistics, and loyalty operation."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000574" ;
+    skos:prefLabel "Loyalty and Cards Management (Marketing)"@en ;
+    skos:scopeNote """Classified as a capability because its children are not lifecycle stages of one process but heterogeneous controls operating concurrently over ongoing programs. Internal conceptual split: the loyalty-program scope covers member accounts and tiers, earn/redemption mechanics, rewards fulfillment, loyalty communications under consent, program partner benefits, and loyalty operational records; the card-program scope covers cardholder/customer accounts, card issuance/activation/replacement, card limits and purchase restrictions, transaction authorization and processing coordination, billing and reimbursement coordination, fraud and service response, and secure card production and handling. Program-coordination statement: the programs coordinate member-facing financial touchpoints, but each enterprise control retains its owner — invoicing and billing execute under Manage Customer Invoicing and Billing; customer credit limits under Manage Credit & Risk; collection, disputes, and bad-debt allowance under Manage Receivables Resolution and Finance; payment execution under the payment-authority rule. Where the card program stores, processes, transmits, or can affect the security of payment-card account data within an applicable PCI payment-card environment, PCI DSS and related card-scheme obligations may apply. Closed-loop proprietary fuel-card programs may have different or no PCI DSS scope depending on the payment architecture, payment-card data handled, service providers, and applicable scheme arrangements. Security, with the accountable business, technology, processor, acquirer, and Treasury owners, determines scope and required controls. The program applies Security-defined card-data, authentication, access, encryption, tokenization, retention, vendor, incident-response, and secure-media controls. It does not define PCI scope, security architecture, security control standards, forensic investigation, or breach notification obligations. Personal data handled here is governed under the enterprise personal-data governance framework, with collection, use, retention, and disclosure limited to what the framework and applicable law permit. Customer Program Analysis (CM-1-3-5-5-3) analyzes the performance of the loyalty and card programs operated by Loyalty and Cards Management (Marketing) (CM-1-3-6-6).
+In scope: Operate loyalty and card programs through distinct member-program and card-program processes | member/cardholder account administration | program-level financial coordination within owning-process controls | program fraud response and escalation | card logistics and production coordination | loyalty program operation
+Out of scope: Enterprise invoicing, credit, collections, and payment execution (their owning processes) | PCI scope determination, security architecture, and forensic investigation (Security) | card scheme rule-setting (external networks) | acquirer/banking relationships (Treasury) | program performance evaluation (Marketing Performance Analysis) | brand standards setting (Brand Standards Management)"""@en ;
+    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
+    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/marketing> ;
+    dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/capability> ;
+    dsbp:governedBy <https://w3id.org/ds-bp/ontology/process/DSBP-P-000618> ;
+    dsbp:keyInputFlow "Program terms and rules"@en,
+        "Security-defined card-data controls"@en,
+        "card scheme specifications where applicable"@en,
+        "enterprise credit, invoicing, and consent frameworks"@en ;
+    dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/continuous> ;
+    dsbp:primaryOutputFlow "Operating card and loyalty programs with governed member, transaction, and program records"@en ;
+    dsbp:primaryPurpose "Card and loyalty programs operated reliably and compliantly as an ongoing commercial capability."@en ;
+    dsbp:responsibleDomain "Commercial & Marketing"@en ;
+    dsbp:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19948> a dcterms:BibliographicResource ;
     dcterms:identifier "19948" ;

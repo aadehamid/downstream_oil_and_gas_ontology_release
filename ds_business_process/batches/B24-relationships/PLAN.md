@@ -6,6 +6,12 @@ facts, 1 Marketing fact on order fulfilment and credit passed the evidence
 rule and is restored by this batch as DSBP-F-000001 (DSBP-DEC-0095,
 proposed). 430 held facts remain. The results for each fact
 are under "Results" below; the vocabulary analysis is in `VOCABULARY.md`.
+(Note of 2026-12-01: batch B25, DSBP-DEC-0096, restores 1 more, DSBP-F-000002,
+so 429 of B22's facts remain out of the core: Loyalty and Cards Management
+governedBy Manage Credit & Risk, from group 5, on four card programs'
+published terms. A group 4 fact, Determine Bad Debt Allowance
+dependsOnOutputOf Manage Receivables Collections, was read and stays held;
+B25's README gives both.)
 
 ## What is held, and why
 

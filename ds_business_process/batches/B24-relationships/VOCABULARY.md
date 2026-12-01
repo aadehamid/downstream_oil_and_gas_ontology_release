@@ -12,7 +12,7 @@ Batch B22 (DSBP-DEC-0093) left the core with the relationship vocabulary
 but no instance of it. Batch B24 restores one fact: the core now holds 1
 direct relationship triple between processes (`governedBy`), 1 fact node
 that cites its public sources with `dcterms:source` and carries no
-`evidenceRow`, and no scoped sequence. The question for each term
+`evidenceRow`, and no scoped sequence. (Note of 2026-12-01: batch B25, DSBP-DEC-0096, restores a second `governedBy` fact, so the core holds 2 direct relationship triples and 2 fact nodes, the second also with no `evidenceRow`.) The question for each term
 is whether it describes public evidence, which a restored fact needs, or
 1.2's workbook, which no fact may rest on any more.
 
