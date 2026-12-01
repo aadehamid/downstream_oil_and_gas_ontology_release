@@ -1,0 +1,49 @@
+# Batch B18: the literals that say "KPI Store"
+
+Status: applied, DSBP-DEC-0089 (proposed, delegated under DSBP-DEC-0040, pending the independent review). The batch changes no text of the core: batch B17's script still writes the release files, and B17's test still compares them byte for byte. `classify.py` writes `kpi-store-literals.csv` from the core, and this batch's test checks the file against a fresh run.
+
+## Why
+
+Batch B17's description introduces the predecessor once, as "KPI Store 1.2", called "1.2". Its review found that 46 other literals of the core say "KPI Store" in another sense, and B17 listed them as open (DSBP-DEC-0088).
+
+## What the 46 literals mean
+
+Each uses "KPI Store" for the product's own KPI governance: the route that 1.2's business-process architecture playbook states as its measurement/KPI rule (rule 12). Process metrics are evidence-layer, and candidate KPIs become enterprise KPIs only through the KPI Store (Enterprise Measurement Catalog, then Candidate KPI Register, then Enterprise KPI Catalog); no process approves or publishes KPIs. The literals apply that rule in three ways: scope notes that route candidate KPIs through the KPI Store or leave its governance out of scope, key input flows that read "KPI Store classification rules" and output flows that are "KPI Store-routed", and notes and provenances that cite the rule.
+
+The task asked for three kinds:
+
+| Kind | Literals | What the batch does |
+|---|---|---|
+| (a) a mention of the predecessor as a past model, which can now say "1.2" | 0 | nothing to do: in each literal the KPI Store governs KPIs now, so "1.2" would make a process route its KPIs through the predecessor |
+| (b) one company's own KPI governance practice | 0 | none is marked: the rule is the product's design, which GOAL.md's done line 5 migrates ("the KPI Store and intake pack"), not a practice a company's records define |
+| (c) generic wording with a neutral term already in the core or GOAL.md | 0 | nothing to do: no term in the core or GOAL.md names this governance neutrally, so replacing "KPI Store" would add a term, not reuse one |
+
+So all 46 wait, unchanged, for the batch that migrates the KPI Store and settles what the release calls it.
+
+## The record
+
+`kpi-store-literals.csv` has one row per literal (process ID, field, and how many times it says "KPI Store"). It leaves out the core's description, which names KPI Store 1.2.
+
+| Field | Literals |
+|---|---|
+| scopeNote | 27 |
+| keyInputFlow | 6 |
+| primaryOutputFlow | 6 |
+| editorialNote | 4 |
+| provenance | 3 |
+| all | 46 |
+
+The 46 literals are on 28 processes and say "KPI Store" 79 times.
+
+## Still open
+
+- The 46 literals on 28 processes, 79 occurrences, wait for the batch that migrates the KPI Store (GOAL.md, done line 5) and names what the release calls it; the title of the core waits for the owner's answer, DSBP-Q-B17-1.
+- "KPI Store" is not in the terms register; that batch adds it, in the sense it settles.
+
+## Tests
+
+`test_b18_kpi_store_literals.py` was written first:
+- `kpi-store-literals.csv` equals a fresh run of `classify.py` on the release core, byte for byte, and its rows are exactly the literals of the core that say "KPI Store", leaving out the description.
+- The README's counts (the table, 46, 28 and 79) are read from its own lines and match the file.
+- The release core is still B17's build: the batch changed no text (B17's test makes the byte comparison).
+- No literal replaced "KPI Store" with "1.2": no literal of the core outside the description says "KPI Store 1.2", and the description is B17's.

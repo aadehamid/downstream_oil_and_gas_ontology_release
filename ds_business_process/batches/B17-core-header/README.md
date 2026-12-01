@@ -33,7 +33,7 @@ V5 falls from 1,031 to 1,030: the description's failure goes, and none is new.
 ## Still open
 
 - The title and the reference-model assumption's definition (above), 2 of V5's 1,030 failures; the other 9 failures are on 7 scope notes that wait for a public source, and 1,019 are IRIs in the predecessor's namespace, which is the owner's to settle.
-- "KPI Store" now has two meanings in the core: the description uses "KPI Store 1.2" for the predecessor, and 46 other literals (scope notes, key input flows, provenances) use "KPI Store" for one company's KPI governance and its rules, such as "KPI Store governance". The name is not in the register of company terms; those 46 wait for the batch that rewrites 1.2's editorial notes or for a term rule.
+- "KPI Store" now has two meanings in the core: the description uses "KPI Store 1.2" for the predecessor, and 46 other literals (scope notes, key input flows, provenances) use "KPI Store" for one company's KPI governance and its rules, such as "KPI Store governance". The name is not in the register of company terms; those 46 wait for the batch that rewrites 1.2's editorial notes or for a term rule. (Note of 2026-12-01: batch B18, DSBP-DEC-0089, records the 46 in `batches/B18-kpi-store-literals/kpi-store-literals.csv`; it finds each uses "KPI Store" for the KPI governance of 1.2's measurement/KPI rule, changes none, and leaves them for the batch that migrates the KPI Store.)
 - The rest of the rewrite of 1.2's editorial notes, as B16's README counts it: the batch citations, 17 step names, 4 playbook step references, 29 option letters and the old process codes.
 
 ## Tests
