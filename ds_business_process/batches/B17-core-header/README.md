@@ -26,13 +26,13 @@ V5 falls from 1,031 to 1,030: the description's failure goes, and none is new.
 
 ## Left, and why
 
-- **The title**, "MPC Core Process Ontology", still names the company, and V5 still fails on it. DSBP-DEC-0040's reserved list does not name the title, but renaming the ontology was put to the owner on the decision card of 2026-12-01 (recommended: "Downstream Oil and Gas Business Process Ontology: Core"), and the title waits for that answer (open question DSBP-Q-B17-1).
+- **The title**, "MPC Core Process Ontology", still names the company, and V5 still fails on it. DSBP-DEC-0040's reserved list does not name the title, but renaming the ontology was put to the owner on the decision card of 2026-12-01 (recommended: "Downstream Oil and Gas Business Process Ontology: Core"), and the title waits for that answer (open question DSBP-Q-B17-1). (Note of 2026-12-01: the owner chose that title on the card; batch B19 applies it, DSBP-DEC-0090, and DSBP-Q-B17-1 is closed.)
 - **The definition of the reference-model assumption**, one of the evidence bases, still says "No verified MPC procedure supports it", and V5 still fails on it. Check V6 requires a complete public source for any changed definition, and this value of the project's own code list has none, so rewording it waits for a rule on code-list values.
 - **The core's `dcterms:rights`**, which still reads as the predecessor's proprietary notice, its dates and its version. The licence (CC BY 4.0 with the APQC/IBM notice, DSBP-DEC-0009) and the release are a later step.
 
 ## Still open
 
-- The title and the reference-model assumption's definition (above), 2 of V5's 1,030 failures; the other 9 failures are on 7 scope notes that wait for a public source, and 1,019 are IRIs in the predecessor's namespace, which is the owner's to settle.
+- The title and the reference-model assumption's definition (above), 2 of V5's 1,030 failures; the other 9 failures are on 7 scope notes that wait for a public source, and 1,019 are IRIs in the predecessor's namespace, which is the owner's to settle. (Note of 2026-12-01: batch B19, DSBP-DEC-0090, applies the title the owner chose, so V5 falls to 1,029, and the assumption's definition is the 1 of those failures left.)
 - "KPI Store" now has two meanings in the core: the description uses "KPI Store 1.2" for the predecessor, and 46 other literals (scope notes, key input flows, provenances) use "KPI Store" for one company's KPI governance and its rules, such as "KPI Store governance". The name is not in the register of company terms; those 46 wait for the batch that rewrites 1.2's editorial notes or for a term rule. (Note of 2026-12-01: batch B18, DSBP-DEC-0089, records the 46 in `batches/B18-kpi-store-literals/kpi-store-literals.csv`; it finds each uses "KPI Store" for the KPI governance of 1.2's measurement/KPI rule, changes none, and leaves them for the batch that migrates the KPI Store. That reading replaces this item's "one company's KPI governance": the rule is the product's design, which GOAL.md's done line 5 migrates.)
 - The rest of the rewrite of 1.2's editorial notes, as B16's README counts it: the batch citations, 17 step names, 4 playbook step references, 29 option letters and the old process codes.
 
@@ -45,4 +45,4 @@ V5 falls from 1,031 to 1,030: the description's failure goes, and none is new.
 - V5 falls from 1,031 to 1,030, losing exactly the description's failure and gaining none; the title's and the assumption's stay.
 - No IRI, process or map row changes; `core` joins the approved list; 556 processes, 19 citing nothing.
 - Checks V2 to V4 and V6 to V8 pass, and the taxonomy gate holds.
-- The release files equal a fresh build, byte for byte, and B3's old approved list is gone (both taken over from B16's test, which still compares its `removed-shorthands.csv` with a fresh run).
+- The release files equal a fresh build, byte for byte, and B3's old approved list is gone (both taken over from B16's test, which still compares its `removed-shorthands.csv` with a fresh run, and handed on to B19's test, DSBP-DEC-0090).

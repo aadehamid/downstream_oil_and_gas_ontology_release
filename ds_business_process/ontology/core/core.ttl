@@ -22101,7 +22101,7 @@ ns1:dependsOnOutputOf a owl:ObjectProperty ;
     dcterms:issued "2026-10-26"^^xsd:date ;
     dcterms:modified "2026-10-26"^^xsd:date ;
     dcterms:rights "All rights reserved. Proprietary. This work is based in part on an Industry Process Classification Framework (\"PCF\"), an open standard developed by APQC and IBM to promote benchmarking and best practices worldwide. The PCF is intended to facilitate organizational improvement through process management and benchmarking, regardless of industry, size, or geography. To download the full PCF or other industry-specific versions of the PCF, as well as associated measures and benchmarking, please visit www.apqc.org/pcf. ©2025 APQC and IBM. The PCF is licensed perpetually, worldwide, royalty-free for use, copying, publication, modification, and derivative works, provided this notice and the attribution above travel with all copies."@en ;
-    dcterms:title "MPC Core Process Ontology"@en ;
+    dcterms:title "Downstream Oil and Gas Business Process Ontology: Core"@en ;
     owl:priorVersion ns1:2.3.0 ;
     owl:versionIRI ns1:2.4.0 ;
     owl:versionInfo "2.4.0" ;

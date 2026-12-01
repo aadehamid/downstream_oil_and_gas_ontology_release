@@ -56,4 +56,4 @@ B6's 12 source comments call the predecessor "1.2", and the core does not introd
 - None joins the approved list and 113 were on it; 556 processes, 19 citing nothing.
 - The "Still open" counts are what the built core holds, read from the README's own lines.
 - Checks V2 to V4 and V6 to V8 pass, and the taxonomy gate holds.
-- The release files and `removed-shorthands.csv` equal a fresh build, byte for byte, and B3's old approved list is gone (both taken over from B15's test, and handed on to B17's test, DSBP-DEC-0088); `removed-shorthands.csv` still equals a fresh run here.
+- The release files and `removed-shorthands.csv` equal a fresh build, byte for byte, and B3's old approved list is gone (both taken over from B15's test, and handed on to B17's test, DSBP-DEC-0088, and from it to B19's, DSBP-DEC-0090); `removed-shorthands.csv` still equals a fresh run here.
