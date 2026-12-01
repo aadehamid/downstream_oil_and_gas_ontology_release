@@ -186,13 +186,21 @@ They pass the rule for one Marketing fact:
 
 - DSBP-F-000001: DSBP-P-000611 Capture And Manage Order Fulfillment
   governedBy DSBP-P-000618 Manage Credit & Risk. 4 companies state the
-  link: Valero's terms (a sale goes ahead only within the credit the
-  seller's credit department approves), World Fuel Services' terms (a
-  transaction needs credit approval by WFS), Husky's terms (deliveries are
-  suspended while the buyer's line of credit is insufficient and the
-  Performance Assurance it calls for is outstanding) and NGL's 10-K (sales
-  are suspended to customers that have not paid, with receivables
-  monitored against previously approved credit limits). Phillips 66's 10-K
+  link: Valero's terms (where the seller's credit department has not
+  approved sufficient credit, the buyer exceeds that credit limit or the
+  seller has reasonable grounds for insecurity, the seller may require
+  prepayment, a standby letter of credit or other credit support, and may
+  terminate the agreement or suspend its performance if the buyer does not
+  provide it in time), World Fuel Services' terms (a transaction not
+  requiring cash in advance needs credit approval by WFS, which WFS may
+  grant or refuse), Husky's terms (the seller may revoke or reduce the
+  buyer's line of credit, may require Performance Assurance when it finds
+  the line insufficient, and may suspend deliveries pending any required
+  Performance Assurance) and NGL's 10-K (its credit policy specifies its
+  procedures and limits for managing credit risk, and its means include,
+  as separate items, monitoring customer receivables against previously
+  approved credit limits and suspending sales to customers that have not
+  timely paid outstanding invoices). Phillips 66's 10-K
   sets a credit limit for each counterparty after a credit review but does
   not say its sales run within it; by the rule above it is a lead, so it
   is cited as support and not counted.

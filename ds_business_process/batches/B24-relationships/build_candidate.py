@@ -7,10 +7,14 @@ This batch restores the first one, a `governedBy` link from customer order work 
 (DSBP-P-000618):
 
 * DSBP-P-000611 Capture And Manage Order Fulfillment governedBy DSBP-P-000618, from four independent companies: three
-  sellers' published terms of sale (Valero, World Fuel Services, Husky) say a sale goes ahead only within the credit
-  the seller approved, or that deliveries are suspended while the buyer's line of credit is insufficient, and NGL Energy
-  Partners' annual report says it suspends sales to customers that have not paid, with receivables monitored against
-  previously approved credit limits. Phillips 66's annual report sets a credit limit for each counterparty after a credit
+  sellers' published terms of sale tie sales on credit to the credit the seller approves: at World Fuel Services a
+  transaction not requiring cash in advance needs its credit approval; at Valero, when credit is not approved or is
+  exceeded, the seller may require prepayment or other credit support and may terminate or suspend its performance; and
+  at Husky the seller may revoke or reduce the line of credit and may suspend deliveries pending any required
+  Performance Assurance. NGL Energy Partners' annual report says its credit policy specifies its procedures
+  and limits for managing credit risk, among them monitoring customer receivables against previously approved credit
+  limits and, as a separate means, suspending sales to customers that have not timely paid outstanding invoices.
+  Phillips 66's annual report sets a credit limit for each counterparty after a credit
   review; it does not say its sales run within that limit, so it is cited as support and not counted.
 
 `restored.csv` has one row for each restored fact: its new neutral ID, the baseline fact it restores, its two ends and

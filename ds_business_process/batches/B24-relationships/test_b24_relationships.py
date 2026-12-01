@@ -62,7 +62,14 @@ QUOTES = {
     "DSBP-F-000001": [
         "If sufficient credit for the transactions under the Agreement is not approved by Seller’s credit department, "
         "within seven (7) days before the first delivery date, or thereafter if sufficient credit has been provided and "
-        "Buyer either exceeds such credit limit",
+        "Buyer either exceeds such credit limit or Seller has reasonable grounds for insecurity as to Buyer’s "
+        "creditworthiness or performance hereunder, Seller may, in its reasonable discretion require Buyer to (i) prepay "
+        "Seller the full amount according to Seller’s invoice for any deliveries of Product by wire transfer of "
+        "immediately available funds at least two (2) Business Days prior to the delivery date, (ii) post an irrevocable "
+        "standby letter of credit that meets the requirements of Section 6.2 of these General Terms, or (iii) provide "
+        "some other form of credit support reasonably acceptable to Seller. In the event the above requirements have not "
+        "been satisfied within the specified time limits, Seller shall have the option of terminating the Agreement and/or "
+        "suspending its performance under the Agreement until the other Party provides such payment.",
         "Any individual transaction not requiring cash in advance shall require credit approval by WFS, which credit "
         "WFS may grant or refuse",
         "Seller may, from time to time, provide a line of credit to Buyer. Seller has absolute discretion to revoke or "
