@@ -1291,12 +1291,35 @@ def test_v2_passes_on_the_sources_moved_and_the_other_checks_see_no_change(basel
     assert d.relationships_kept(baseline, sources_out, rows) == []
 
 
-def test_v3_accepts_an_approval_that_names_a_moved_record_by_its_old_iri(baseline, rows, source_rows, sources_out):
+def test_v3_accepts_an_approval_that_names_a_removed_record_by_its_old_iri(baseline, rows, source_rows, sources_out):
+    # Batch B6's list names the records it re-pointed by their old IRIs (DSBP-DEC-0054).
     g = copy(sources_out)
-    moved = URIRef(source_rows[0]["new_iri"])
-    g.add((moved, DCTERMS.title, Literal("changed", lang="en")))
+    removed = URIRef(source_rows[0]["new_iri"])
+    g.remove((removed, None, None))
     assert any("is not a process, changed" in f for f in d.only_approved_changed(baseline, g, rows, set()))
     assert d.only_approved_changed(baseline, g, rows, {source_rows[0]["baseline_iri"]}) == []
+
+
+def test_v3_needs_its_own_name_for_a_record_added_or_changed_under_the_new_namespace(baseline, rows, source_rows,
+                                                                                    sources_out):
+    g = copy(sources_out)
+    changed = URIRef(source_rows[0]["new_iri"])
+    g.add((changed, DCTERMS.title, Literal("changed", lang="en")))
+    added = URIRef(d.NEW_SOURCE + "a-record-the-baseline-lacks")
+    g.add((added, DCTERMS.title, Literal("added", lang="en")))
+    old_names = {source_rows[0]["baseline_iri"], d.OLD_SOURCE + "a-record-the-baseline-lacks"}
+    fails = d.only_approved_changed(baseline, g, rows, old_names)
+    assert any(str(changed) in f for f in fails) and any(str(added) in f for f in fails)
+    assert d.only_approved_changed(baseline, g, rows, {str(changed), str(added)}) == []
+
+
+def test_v3_fails_when_a_source_record_is_in_both_namespaces(baseline, rows, source_rows, sources_out):
+    g = copy(sources_out)
+    old, new = URIRef(source_rows[0]["baseline_iri"]), URIRef(source_rows[0]["new_iri"])
+    for _, p, o in list(g.triples((new, None, None))):
+        g.add((old, p, o))
+    fails = d.only_approved_changed(baseline, g, rows, {str(old)})
+    assert f"V3: the source record {d.local_id(str(old))} is in both the old and the new namespace" in fails
 
 
 def test_v2_fails_when_a_source_has_no_row_two_rows_or_a_row_for_something_else(baseline, source_rows):
@@ -1306,6 +1329,39 @@ def test_v2_fails_when_a_source_has_no_row_two_rows_or_a_row_for_something_else(
     assert f"V2: source {source_rows[2]['baseline_iri']} has 2 rows in the source map; it needs exactly one" in fails
     assert any("is not a source record of the baseline" in f for f in fails)
     assert any("is given to 2 sources" in f for f in fails)
+
+
+def _ccro(source_rows) -> int:
+    return next(i for i, r in enumerate(source_rows) if r["baseline_iri"].endswith("/src-ccro-002a"))
+
+
+@pytest.mark.parametrize("keep", ["record", "citations"])
+def test_v2_fails_when_an_excluded_source_is_under_the_new_namespace(baseline, source_rows, sources_out, keep):
+    # Round 1's finding 1: the private workbook put back under the new namespace, as a record or by its citations.
+    rows = [dict(r) for r in source_rows]
+    i = _ccro(rows)
+    rows[i].update(status="excluded", new_iri="", note="private (a test)")
+    g, m = copy(sources_out), URIRef(source_rows[i]["new_iri"])
+    g.remove((m, None, None) if keep == "citations" else (None, None, m))
+    fails = d.sources_moved(baseline, rows, g)
+    assert any("src-ccro-002a is excluded but is in the candidate under the new source namespace" in f for f in fails)
+    g.remove((m, None, None))
+    g.remove((None, None, m))
+    assert not any("under the new source namespace" in f for f in d.sources_moved(baseline, rows, g))
+
+
+def test_v2_fails_when_a_re_pointed_source_is_under_the_new_namespace(baseline, source_rows, sources_out):
+    rows = [dict(r) for r in source_rows]
+    i = _ccro(rows)
+    address = URIRef("https://www.example.org/a-work")
+    rows[i].update(status="modified", new_iri=str(address))
+    g, m = copy(sources_out), URIRef(source_rows[i]["new_iri"])
+    g.add((address, RDF.type, DCTERMS.BibliographicResource))
+    fails = d.sources_moved(baseline, rows, g)
+    assert any("src-ccro-002a is modified but is in the candidate under the new source namespace" in f for f in fails)
+    for t in list(g.triples((m, None, None))) + list(g.triples((None, None, m))):
+        g.remove(t)
+    assert not any("under the new source namespace" in f for f in d.sources_moved(baseline, rows, g))
 
 
 def test_v2_fails_when_a_source_gets_another_name_an_address_not_held_or_loses_its_type(baseline, source_rows,

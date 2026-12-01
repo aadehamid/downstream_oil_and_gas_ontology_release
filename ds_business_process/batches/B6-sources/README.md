@@ -13,7 +13,7 @@ Status: applied by script on top of batch B5 (DSBP-DEC-0054, decided, delegated 
 | corrected | 6 | As above. The page is the work, but 1.2 recorded its title or author wrongly, and the row has the corrected one. The note says what changed. |
 | partial | 9 | The web address becomes the IRI, but the page is a hub, catalogue or landing page for the work, not the work itself, so the node gets no access date. The note says what the page is and the date it was read. Check V6 refuses the source for any new or changed definition until a person reads the work. |
 | unverified | 7 | The same as partial, but the page refused an automated read. |
-| not-found | 2 | Nothing changes. 1.2's CCRO risk standards gave only CCRO's home page, which was read and does not name them; its FASB credit-loss source gave only FASB's home page, which refused the read. Both minted nodes stay until a public copy is found. |
+| not-found | 2 | Nothing changes. 1.2's CCRO risk standards gave only CCRO's home page, which was read and does not name them; its FASB credit-loss source gave only FASB's home page, which refused the read. Both minted nodes stay until a public copy is found. (Note of 2026-12-01: batch B21, DSBP-DEC-0092, moves both nodes to `https://w3id.org/ds-bp/ontology/source/`; they are still the minted records, with no public copy.) |
 
 So 45 sources move. Every citation of a moved source's minted IRI moves to its web address, and the minted node leaves. 1.2's use limits on each source (its `dcterms:rights` notes, such as "evidence only, not text to copy") move to the new node unchanged. 1.2's own citation strings and minted identifiers leave with the minted node, since the register's title, publisher, version and date replace them. Twelve of the new nodes' comments mention 1.2, saying what 1.2 recorded; the batch that rewrites 1.2's editorial notes rewords them too. The private workbook leaves every concept that cites it (DSBP-DEC-0002), and its node leaves too.
 
@@ -38,7 +38,7 @@ Every process that cited a moved source or the workbook goes on the approved lis
 ## The tests, written first
 
 `test_b6_sources.py`:
-- On B5's core, the minted sources and the workbook are there. On this batch's core, each moved source's citations all follow it to its web address, with the row's title, publisher, version, date and note and 1.2's use limits, and the not-found ones keep theirs. Nothing else differs from B5's core.
+- On B5's core, the minted sources and the workbook are there. On this batch's core, each moved source's citations all follow it to its web address, with the row's title, publisher, version, date and note and 1.2's use limits, and the not-found ones keep theirs. (Note of 2026-12-01: batch B21, DSBP-DEC-0092, moves both nodes to `https://w3id.org/ds-bp/ontology/source/`; they are still the minted records, with no public copy.) Nothing else differs from B5's core.
 - The release checks pass, V5 falls by 46, and the approved list and the 230, 273 and 206 above are what the build gives.
 - A moved source has an access date exactly when its work was read. V6 refuses an unread one for a new definition.
 - The register is refused when a disposition is unknown, an access date doesn't fit the disposition or is not a date, a title, publisher or (for a read work) version is missing, an address is not public, an issue date is malformed, or two rows share a web address. It covers every minted source but APQC and the workbook, each disposition has the count above, and every row that is not a plain "verified" says why in its note.
