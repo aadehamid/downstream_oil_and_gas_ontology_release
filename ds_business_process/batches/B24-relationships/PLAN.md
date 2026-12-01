@@ -209,7 +209,7 @@ These kept held, though read:
 
 | Fact | Why it stays held |
 |---|---|
-| DSBP-P-000613 Allocate & Release Order governedBy DSBP-P-000618 Manage Credit & Risk | Husky's and Valero's terms let the seller suspend deliveries or its performance until the credit condition is met, World Fuel Services' terms require its credit approval for a transaction not paid in advance, and NGL lists restrictions on product liftings among its means of limiting credit exposure. None speaks of allocating product to an order or releasing it, the same reading that keeps the DSBP-P-000612 facts held. The process's own scope note is the predecessor's material, not public evidence |
+| DSBP-P-000613 Allocate & Release Order governedBy DSBP-P-000618 Manage Credit & Risk | Husky's and Valero's terms let the seller suspend deliveries or its performance until the credit condition is met, World Fuel Services' terms require its credit approval for a transaction not requiring cash in advance, and NGL lists restrictions on product liftings among its means of limiting credit exposure. None speaks of allocating product to an order or releasing it, the same reading that keeps the DSBP-P-000612 facts held. The process's own scope note is the predecessor's material, not public evidence |
 | DSBP-P-000620 Establish Credit Limit & Risk Code enabledBy DSBP-P-000619 Maintain Credit Policies | PBF, Par Pacific and NGL say credit limits are set under a credit policy, which is governedBy, not enabledBy. Restoring it under another predicate is the owner's call |
 | DSBP-P-000612 Capture & Validate Order dependsOnOutputOf, and informedBy, DSBP-P-000621 Monitor Credit Against Limit | The sources speak of deliveries and liftings, not of validating an order |
 

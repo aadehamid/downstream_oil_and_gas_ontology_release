@@ -9,10 +9,10 @@ This batch restores the first one, a `governedBy` link from customer order work 
 * DSBP-P-000611 Capture And Manage Order Fulfillment governedBy DSBP-P-000618, from four independent companies: three
   sellers' published terms of sale tie sales on credit to the credit the seller approves: at World Fuel Services a
   transaction not requiring cash in advance needs its credit approval; at Valero, when credit is not approved or is
-  exceeded, the seller may require prepayment or other credit support and may terminate or suspend its performance; and
+  exceeded, the seller may require prepayment or other credit support and may terminate or suspend its performance if the buyer does not provide it in time; and
   at Husky the seller may revoke or reduce the line of credit and may suspend deliveries pending any required
   Performance Assurance. NGL Energy Partners' annual report says its credit policy specifies its procedures
-  and limits for managing credit risk, among them monitoring customer receivables against previously approved credit
+  and limits for managing credit risk, and its means include monitoring customer receivables against previously approved credit
   limits and, as a separate means, suspending sales to customers that have not timely paid outstanding invoices.
   Phillips 66's annual report sets a credit limit for each counterparty after a credit
   review; it does not say its sales run within that limit, so it is cited as support and not counted.
