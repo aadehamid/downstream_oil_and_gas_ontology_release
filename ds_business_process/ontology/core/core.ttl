@@ -89,6 +89,27 @@ dsbp:evidenceRow a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     skos:definition "A relationship-workbook row (REL ID) that supports the fact. A fact carries every distinct row that supports it. Not core:sourceRow, whose domain is the scoped sequence."@en .
 
+<https://w3id.org/ds-bp/ontology/fact/DSBP-F-000001> a dsbp:CanonicalFact ;
+    dcterms:source <https://www.cenovus.com/Our-operations/Products/Transportation-fuels/US-refined-products/downloads/2021-General-Terms-and-Conditions.pdf>,
+        <https://www.sec.gov/Archives/edgar/data/1504461/000150446126000012/ngl-20260331.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.valero.com/sites/default/files/valero-documents/General%20Terms%20and%20Conditions_0.pdf>,
+        <https://www.worldfuel.com/wp-content/uploads/2026/09/202609_GSD_OTH_NAM_PDF_land-refined-products-north-america-general-terms-and-conditions.pdf> ;
+    skos:changeNote "Restored by batch B24 under DSBP-DEC-0095."@en ;
+    dsbp:factObject <https://w3id.org/ds-bp/ontology/process/DSBP-P-000618> ;
+    dsbp:factPredicate dsbp:governedBy ;
+    dsbp:factSubject <https://w3id.org/ds-bp/ontology/process/DSBP-P-000611> .
+
+<https://w3id.org/ds-bp/ontology/fact/DSBP-F-000002> a dsbp:CanonicalFact ;
+    dcterms:source <https://www.cenovus.com/Our-operations/Products/Transportation-fuels/US-refined-products/downloads/2021-General-Terms-and-Conditions.pdf>,
+        <https://www.sec.gov/Archives/edgar/data/1504461/000150446126000012/ngl-20260331.htm>,
+        <https://www.valero.com/sites/default/files/valero-documents/General%20Terms%20and%20Conditions_0.pdf>,
+        <https://www.worldfuel.com/wp-content/uploads/2026/09/202609_GSD_OTH_NAM_PDF_land-refined-products-north-america-general-terms-and-conditions.pdf> ;
+    skos:changeNote "Restored by batch B24 under DSBP-DEC-0095."@en ;
+    dsbp:factObject <https://w3id.org/ds-bp/ontology/process/DSBP-P-000618> ;
+    dsbp:factPredicate dsbp:governedBy ;
+    dsbp:factSubject <https://w3id.org/ds-bp/ontology/process/DSBP-P-000613> .
+
 dsbp:factObject a owl:ObjectProperty ;
     rdfs:label "fact object"@en ;
     dcterms:bibliographicCitation "decided on 2026-10-18 by a subject matter expert reviewing the documents"@en ;
@@ -116,13 +137,6 @@ dsbp:governanceStatus a owl:ObjectProperty ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
     skos:definition "How far the concept has moved through governance, taken from the governance status list. Independent of lifecycle and hold status."@en .
-
-dsbp:governedBy a owl:ObjectProperty ;
-    rdfs:label "governed by"@en ;
-    dcterms:bibliographicCitation "1.2's verb-to-predicate mapping, Governed-by (2026-09-25)"@en ;
-    rdfs:domain skos:Concept ;
-    rdfs:range skos:Concept ;
-    skos:definition "The subject process operates within a policy, authority, control framework, delegation, limit or approved rule owned by the object process."@en .
 
 dsbp:holdReason a owl:DatatypeProperty ;
     rdfs:label "hold reason"@en ;
@@ -10109,34 +10123,6 @@ Out of scope: Credit decisions and hold releases (CM-1-3-7-4) | price/terms/tax 
     dsbp:responsibleDomain "Commercial & Marketing"@en ;
     dsbp:taxonomyLevel 5 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000613> a skos:Concept ;
-    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20081> ;
-    dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000611> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
-        "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0049)."@en ;
-    skos:definition "Allocate available product and supply capacity to validated orders and release allocated orders to the physical scheduling and fulfillment processes. Apply approved allocation rules, including contractual commitments, approved priority classes, fairness rules, regulatory/safety obligations, and authorized shortage/disruption procedures."@en ;
-    skos:editorialNote "1.2's intake review of 2026-09-20. Horizon set event-driven per review, with the daily/intraday cycle statement recorded verbatim; review allocation-rule wording (regulatory/safety obligations and authorized shortage/disruption procedures replace an absolute contract-first ordering), release-condition rule, and customer-communication sentence adopted verbatim."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000613" ;
-    skos:prefLabel "Allocate & Release Order"@en ;
-    skos:scopeNote """Allocation rules are applied, not made: allocation policies, including shortage and disruption procedures, are approved by the accountable commercial and supply leadership under their own approvals, with Legal review where allocation touches contractual or regulatory obligations; this process applies the approved rules, documents allocation decisions, and escalates conflicts it cannot resolve within them. Allocation and release operate in daily/intraday operating cycles and may be re-run on supply, credit, order, contract, or disruption events. Release requires the applicable validation, allocation, credit, compliance, product-availability, authorization, and operational-readiness conditions to be satisfied. Where a condition is not met, the order remains held, partially released, substituted, or escalated under approved rules. Communicates hold, allocation, partial-release, substitution, or release status through the appropriate customer/service channel under approved communication rules. Release hands the order to the accountable scheduling/logistics processes — it does not schedule trucks, terminals, or deliveries.
-In scope: Allocation of supply and capacity to validated orders per approved rules, including regulatory/safety obligations and authorized shortage/disruption procedures | release on satisfied conditions, with hold, partial release, substitution, or escalation under approved rules otherwise | allocation documentation and conflict escalation | reallocation on supply, credit, order, contract, or disruption events | status communication through approved channels
-Out of scope: Allocation policy setting (commercial/supply leadership; Legal review) | physical scheduling and dispatch (logistics) | supply planning and inventory ownership (supply chain) | credit release decisions (CM-1-3-7-4)"""@en,
-        "Terminal Loading enforces released allocations at the terminal rack."@en ;
-    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
-    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/marketing> ;
-    dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
-    dsbp:keyInputFlow "Validated orders"@en,
-        "approved allocation rules and shortage/disruption procedures"@en,
-        "credit/compliance statuses"@en,
-        "supply and capacity availability from supply chain"@en ;
-    dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/event-driven> ;
-    dsbp:primaryOutputFlow "Allocated, released orders in the physical fulfillment pipeline with documented allocation decisions"@en ;
-    dsbp:primaryPurpose "Available supply goes to the right orders, by the approved rules, provably."@en ;
-    dsbp:responsibleDomain "Commercial & Marketing"@en ;
-    dsbp:taxonomyLevel 5 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000614> a skos:Concept ;
     dcterms:provenance "1.2's intake review of 2026-09-20. Review history-preservation rule adopted verbatim. Normalized label 'Change or Cancel Order' recorded as alt label and queued. 1.2's naming pass — normalization-only mechanical batch of 2026-09-21: renamed from 'Change / Cancel Order' to 'Change or Cancel Order'. Prior label retained as altLabel."@en ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10332> ;
@@ -12228,6 +12214,35 @@ Out of scope: Regulatory compliance programs (EHS, fuels, trade — their functi
     dsbp:responsibleDomain "Commercial & Marketing"@en ;
     dsbp:taxonomyLevel 4 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000613> a skos:Concept ;
+    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20081> ;
+    dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000611> ;
+    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+        "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0049)."@en ;
+    skos:definition "Allocate available product and supply capacity to validated orders and release allocated orders to the physical scheduling and fulfillment processes. Apply approved allocation rules, including contractual commitments, approved priority classes, fairness rules, regulatory/safety obligations, and authorized shortage/disruption procedures."@en ;
+    skos:editorialNote "1.2's intake review of 2026-09-20. Horizon set event-driven per review, with the daily/intraday cycle statement recorded verbatim; review allocation-rule wording (regulatory/safety obligations and authorized shortage/disruption procedures replace an absolute contract-first ordering), release-condition rule, and customer-communication sentence adopted verbatim."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000613" ;
+    skos:prefLabel "Allocate & Release Order"@en ;
+    skos:scopeNote """Allocation rules are applied, not made: allocation policies, including shortage and disruption procedures, are approved by the accountable commercial and supply leadership under their own approvals, with Legal review where allocation touches contractual or regulatory obligations; this process applies the approved rules, documents allocation decisions, and escalates conflicts it cannot resolve within them. Allocation and release operate in daily/intraday operating cycles and may be re-run on supply, credit, order, contract, or disruption events. Release requires the applicable validation, allocation, credit, compliance, product-availability, authorization, and operational-readiness conditions to be satisfied. Where a condition is not met, the order remains held, partially released, substituted, or escalated under approved rules. Communicates hold, allocation, partial-release, substitution, or release status through the appropriate customer/service channel under approved communication rules. Release hands the order to the accountable scheduling/logistics processes — it does not schedule trucks, terminals, or deliveries.
+In scope: Allocation of supply and capacity to validated orders per approved rules, including regulatory/safety obligations and authorized shortage/disruption procedures | release on satisfied conditions, with hold, partial release, substitution, or escalation under approved rules otherwise | allocation documentation and conflict escalation | reallocation on supply, credit, order, contract, or disruption events | status communication through approved channels
+Out of scope: Allocation policy setting (commercial/supply leadership; Legal review) | physical scheduling and dispatch (logistics) | supply planning and inventory ownership (supply chain) | credit release decisions (CM-1-3-7-4)"""@en,
+        "Terminal Loading enforces released allocations at the terminal rack."@en ;
+    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
+    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/marketing> ;
+    dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
+    dsbp:governedBy <https://w3id.org/ds-bp/ontology/process/DSBP-P-000618> ;
+    dsbp:keyInputFlow "Validated orders"@en,
+        "approved allocation rules and shortage/disruption procedures"@en,
+        "credit/compliance statuses"@en,
+        "supply and capacity availability from supply chain"@en ;
+    dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/event-driven> ;
+    dsbp:primaryOutputFlow "Allocated, released orders in the physical fulfillment pipeline with documented allocation decisions"@en ;
+    dsbp:primaryPurpose "Available supply goes to the right orders, by the approved rules, provably."@en ;
+    dsbp:responsibleDomain "Commercial & Marketing"@en ;
+    dsbp:taxonomyLevel 5 .
+
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000678> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10522> ;
     dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119>,
@@ -13477,6 +13492,13 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     skos:prefLabel "Refining"@en ;
     skos:topConceptOf dsbp:BusinessDomain .
 
+dsbp:governedBy a owl:ObjectProperty ;
+    rdfs:label "governed by"@en ;
+    dcterms:bibliographicCitation "1.2's verb-to-predicate mapping, Governed-by (2026-09-25)"@en ;
+    rdfs:domain skos:Concept ;
+    rdfs:range skos:Concept ;
+    skos:definition "The subject process operates within a policy, authority, control framework, delegation, limit or approved rule owned by the object process."@en .
+
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000100> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16820> ;
     dcterms:source <https://doi.org/10.1007/978-3-319-42421-7_3>,
@@ -13989,6 +14011,13 @@ Out of scope: IP ownership, registration, legal protection, and rights enforceme
     rdfs:comment "1.2 called it \"Model Risk in Energy\"; the page names the paper this way"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
 
+<https://www.cenovus.com/Our-operations/Products/Transportation-fuels/US-refined-products/downloads/2021-General-Terms-and-Conditions.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "effective 2021-01-01"@en ;
+    dcterms:issued "2021-01-01"^^xsd:date ;
+    dcterms:publisher "Husky Marketing and Supply Company (published by Cenovus Energy)"@en ;
+    dcterms:title "General Terms and Conditions for Petroleum Product and Natural Gas Liquid Purchases/Sales"@en ;
+    dsbp:accessDate "2026-12-01"^^xsd:date .
+
 <https://www.chevron.com/-/media/chevron/operations/documents/supply-and-trading-us-domestic-crude-supplement.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "2014 Edition Version 2.0, U.S. Domestic Supplement November 2018"@en ;
     dcterms:issued "2018-11"^^xsd:gYearMonth ;
@@ -14085,6 +14114,13 @@ Out of scope: IP ownership, registration, legal protection, and rights enforceme
     dcterms:title "General Terms & Conditions for Sales and Purchases of Crude Oil & Petroleum Products"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
+<https://www.sec.gov/Archives/edgar/data/1504461/000150446126000012/ngl-20260331.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001504461-26-000012"@en ;
+    dcterms:issued "2026-05-28"^^xsd:date ;
+    dcterms:publisher "NGL Energy Partners LP"@en ;
+    dcterms:title "NGL Energy Partners LP, Form 10-K for the fiscal year ended March 31, 2026"@en ;
+    dsbp:accessDate "2026-12-01"^^xsd:date .
+
 <https://www.sec.gov/Archives/edgar/data/1552275/000155227526000021/sun-20251231.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001552275-26-000021"@en ;
     dcterms:issued "2026-02-19"^^xsd:date ;
@@ -14125,6 +14161,12 @@ Out of scope: IP ownership, registration, legal protection, and rights enforceme
     dcterms:title "Valero Partners Lucas, LLC, Rules and Regulations Tariff Governing the Transportation of Crude Petroleum, F.E.R.C. No. 4.1.0"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
+<https://www.valero.com/sites/default/files/valero-documents/General%20Terms%20and%20Conditions_0.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2014 Edition"@en ;
+    dcterms:publisher "Valero Marketing and Supply Company"@en ;
+    dcterms:title "General Terms and Conditions for Petroleum Product Purchases and Sales, 2014 Edition"@en ;
+    dsbp:accessDate "2026-12-01"^^xsd:date .
+
 <https://www.w3.org/TR/skos-reference/> a dcterms:BibliographicResource ;
     dcterms:hasVersion "W3C Recommendation"@en ;
     dcterms:issued "2009-08-18"^^xsd:date ;
@@ -14132,6 +14174,12 @@ Out of scope: IP ownership, registration, legal protection, and rights enforceme
     dcterms:rights "Ontology representation guidance, not downstream process content"@en ;
     dcterms:title "SKOS Simple Knowledge Organization System Reference"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
+
+<https://www.worldfuel.com/wp-content/uploads/2026/09/202609_GSD_OTH_NAM_PDF_land-refined-products-north-america-general-terms-and-conditions.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "document of 17 pages, no edition printed; the file's address is dated 2026-09"@en ;
+    dcterms:publisher "World Fuel Services, Inc."@en ;
+    dcterms:title "Refined Products General Terms and Conditions (North America)"@en ;
+    dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/concept-kind/structural-anchor> a skos:Concept ;
     skos:definition "A navigation or grouping node, such as an L0 root, an empty stub or a tombstone. Not work anyone performs."@en ;
@@ -14900,11 +14948,6 @@ Out of scope: Staffing, technology, capital, and service-level decisions (Their 
     dcterms:rights "US GAAP derivative and hedge accounting concepts relevant to treatment assessment and economic-versus-accounting P&L differences: derivative scope, hedge accounting, normal purchases and normal sales, treatment-assessment terminology. Not for internal process ownership, accounting conclusions on individual transactions, IFRS or non-US accounting, or tax treatment. Jurisdiction-specific - IFRS 9 and related standards govern elsewhere. Evidence only, not text to copy."@en ;
     dcterms:title "FASB Accounting Standards Codification"@en ;
     rdfs:comment "Cited for Topic 815, Derivatives and Hedging. The codification site refused an automated read on 2026-11-28; its text needs a subscription"@en .
-
-dsbp:CanonicalFact a owl:Class ;
-    rdfs:label "canonical fact"@en ;
-    dcterms:bibliographicCitation "decided on 2026-10-18 by a subject matter expert reviewing the documents"@en ;
-    skos:definition "One relationship fact between two processes, as a node that names its subject, predicate and object and carries the workbook rows that support it. The direct triple stays; the node is its evidence record."@en .
 
 dsbp:EvidenceBases a skos:ConceptScheme ;
     skos:definition "How firm the evidence for a relationship is."@en ;
@@ -15878,6 +15921,11 @@ Does not own maintenance strategy, engineering design authority, inspection exec
     dcterms:title "Publication 510, Excise Taxes"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
 
+dsbp:CanonicalFact a owl:Class ;
+    rdfs:label "canonical fact"@en ;
+    dcterms:bibliographicCitation "decided on 2026-10-18 by a subject matter expert reviewing the documents"@en ;
+    skos:definition "One relationship fact between two processes, as a node that names its subject, predicate and object and carries the workbook rows that support it. The direct triple stays; the node is its evidence record."@en .
+
 dsbp:ConceptKind a skos:ConceptScheme ;
     rdfs:label "Concept kind"@en ;
     skos:definition "What kind of thing a process-taxonomy concept is (Q8)."@en ;
@@ -16048,62 +16096,6 @@ Out of scope: Price and discount determination (CM-1-3-6-3; CM-1-3-3-2) | credit
     dsbp:primaryOutputFlow "Governed commercial arrangements — terms, quotes, plans, methods, portal services — consumed by order-to-cash execution"@en ;
     dsbp:primaryPurpose "Every customer relationship transacts on governed, current, approved commercial arrangements."@en ;
     dsbp:responsibleDomain "Commercial & Marketing"@en ;
-    dsbp:taxonomyLevel 4 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000611> a skos:Concept ;
-    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10332> ;
-    dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000595> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en ;
-    skos:definition "The process of managing customer orders through their commercial lifecycle: capturing and validating orders against governed controls, allocating and releasing them per approved rules, coordinating fulfillment through the accountable physical operations, handling changes, cancellations, and returns, and tracking the order book through to completed, evidenced fulfillment ready for invoicing."@en ;
-    skos:editorialNote "1.2's intake review of 2026-09-20. Review wording adopted verbatim: governed commercial order lifecycle and commercial fulfillment coordination; the order/fulfillment/inventory/custody/title/billing/payment status distinction; and the commercial-exception model. Evidence is received, linked, validated, and retained — never created — by O2C."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000611" ;
-    skos:prefLabel "Capture And Manage Order Fulfillment"@en ;
-    skos:scopeNote """Commercial/physical split: this process owns the governed commercial order lifecycle and commercial fulfillment coordination; scheduling and dispatch, terminal loading, transport, delivery, and custody transfer belong to the accountable supply chain, terminal, and logistics processes — fulfillment coordinates with them and never directs equipment, drivers, or terminal operations. Custody-transfer quantities and documents (bills of lading, delivery tickets, meter records) are measurement evidence produced by the physical processes; the order processes receive, link, validate for commercial completeness, and retain fulfillment evidence supplied by physical processes as the fulfillment record and the invoicing basis, and never restate measured quantities. Order status, fulfillment status, inventory status, custody status, title-transfer status, billing status, and payment status are distinct states. This process coordinates the commercial order and fulfillment record; physical operators establish custody/measurement evidence, contract terms determine title/risk transfer, invoicing consumes billable fulfillment evidence, and payment processes establish financial settlement. Commercial exceptions include substitution, partial fulfillment, shortage, non-delivery, backorder, hold, cancellation, return, quality exception, and delivery discrepancy. The process applies approved commercial rules and routes physical/quality/safety decisions to their owners. All validation applies governed master data, credit, tax, and terms controls under the no-self-exception rule. Capture And Manage Order Fulfillment (CM-1-3-7-3) applies the credit controls — credit limits, holds and release rules — maintained by Manage Credit & Risk (CM-1-3-7-4) when it validates and releases orders. When the contractually billable fulfillment event and required evidence are available, Capture And Manage Order Fulfillment (CM-1-3-7-3) supplies confirmed, linked fulfillment evidence and completed commercial order records that Manage Customer Invoicing and Billing (CM-1-3-8-1) consumes in its defined work.
-In scope: Order capture and validation | allocation and release per approved rules | commercial fulfillment coordination and exception management | change, cancellation, and return authorization handling | order tracking and the operational order-book forecast | fulfillment evidence receipt, linkage, validation, and retention for billing
-Out of scope: Physical scheduling, dispatch, loading, transport, delivery, and custody transfer (supply chain/terminal/logistics processes) | measurement and quantity determination (measurement processes) | price, credit, tax, and terms decisions (their owners) | invoicing (CM-1-3-8-1) | allocation policy setting (commercial/supply leadership) | inventory ownership (supply chain)"""@en ;
-    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-source> ;
-    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/marketing> ;
-    dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
-    dsbp:keyInputFlow "Governed customer, product, price, tax master data"@en,
-        "approved allocation rules"@en,
-        "credit decisions"@en,
-        "fulfillment evidence from physical operations"@en ;
-    dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/continuous> ;
-    dsbp:primaryOutputFlow "Completed, evidenced fulfillments ready for invoicing, with a governed order record end to end"@en ;
-    dsbp:primaryPurpose "Every order flows from capture to evidenced fulfillment under governed controls, ready to bill."@en ;
-    dsbp:responsibleDomain "Commercial & Marketing"@en ;
-    dsbp:taxonomyLevel 4 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000618> a skos:Concept ;
-    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11211> ;
-    dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000595> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
-        "Revised by batch B16 under DSBP-DEC-0087."@en,
-        "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0049)."@en ;
-    skos:definition "The capability that owns customer credit and counterparty risk in commercial operations: maintaining credit policies that encode the approved risk appetite, establishing customer credit limits and risk codes, monitoring exposure against limits continuously, analyzing portfolio credit risk, deciding credit-driven closure and reinstatement of commercial eligibility, and executing KYC due diligence — the decision home for every credit control the commercial processes apply."@en ;
-    skos:editorialNote "1.2's intake review of 2026-09-20. Capability per the heterogeneous-concurrent-control test; review credit authority rule adopted verbatim, replacing the absolute 'nowhere else' wording with the delegated-governance model; accountability-layer framing and trading-counterparty distinction adopted verbatim; responsible_domain set cross-functional per review (batches 26/31 precedent)."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000618" ;
-    skos:note "Responsible domain detail: Cross-functional — Commercial Operations / Credit / Finance / Compliance / Legal"@en ;
-    skos:prefLabel "Manage Credit & Risk"@en ;
-    skos:scopeNote """Credit authority rule: enterprise credit-risk appetite, reserve/impairment methodology, and bad-debt accounting are owned by Finance and designated governance bodies. Credit policies translate approved appetite into decision criteria. Customer credit limits, risk codes, terms eligibility, security requirements, holds, releases, and credit-driven closure/reinstatement are decided by the authorized Credit process under those policies and delegations. Commercial, order, card, terms, payment-method, and fulfillment processes apply those decisions and never waive, override, or substitute them. Exceptions follow the approved delegation and escalation path. Accountability layers: Finance owns enterprise risk appetite, reserves, impairment, and bad-debt accounting; Credit and its delegated governance own credit policy substance, limits, holds/releases, and security requirements; Commercial O2C and Master Data own customer-data and commercial application; Compliance and Legal own the KYC/sanctions/AML frameworks and legal determinations, with designated KYC/Compliance operations executing; O2C Collections, Finance, and Legal own financial collections and disputes as applicable. Taxonomy placement does not assign a single functional owner. This capability covers O2C commercial customer credit; trading counterparty credit risk for trading positions remains with the counterparty credit-risk processes (the batch 11 cluster). KYC and sanctions screening execute the Compliance/Legal-owned frameworks and determine nothing themselves. Decisions take effect through governed master data submission. Personal data handled here is governed under the enterprise personal-data governance framework, with collection, use, retention, and disclosure limited to what the framework and applicable law permit. When the order or fulfillment action is subject to an applicable customer-credit control, Manage Credit & Risk (CM-1-3-7-4) maintains approved customer credit policies, exposure limits, hold/release rules, and credit decisions within which Capture And Manage Order Fulfillment (CM-1-3-7-3) operates; the recipient retains its other decisions and authorities.
-In scope: Credit policy maintenance within approved appetite | customer limit and risk-code decisions under delegated authority | continuous exposure monitoring, holds, and releases | portfolio credit-risk analysis | credit-driven closure and reinstatement of commercial eligibility | KYC due diligence and sanctions-screening execution
-Out of scope: Enterprise risk appetite, reserves, impairment, and bad-debt accounting (Finance; designated governance) | trading counterparty credit risk (the counterparty credit-risk processes) | collections and dispute management (CM-1-3-8-3) | sanctions/AML framework ownership and match adjudication (Compliance; Legal) | the commercial transactions credit controls gate (their processes) | payment execution"""@en,
-        "Terminal Loading enforces credit holds at the terminal by stopping liftings."@en ;
-    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-source> ;
-    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/cross-functional> ;
-    dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/capability> ;
-    dsbp:keyInputFlow "Finance-approved risk appetite"@en,
-        "KYC outcomes"@en,
-        "customer financial and payment data"@en,
-        "exposure data from orders, fulfillment, cards, and AR"@en ;
-    dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/continuous> ;
-    dsbp:primaryOutputFlow "Governed credit decisions consumed by every commercial process that extends or services credit"@en ;
-    dsbp:primaryPurpose "Commercial growth extended only within known, approved, monitored credit risk."@en ;
-    dsbp:responsibleDomain "Cross-functional"@en ;
     dsbp:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000625> a skos:Concept ;
@@ -16321,6 +16313,33 @@ Out of scope: The business decisions records encode (pricing, credit, KYC, tax p
     dsbp:primaryOutputFlow "Governed commercial master data consumed reliably by sales, fulfillment, billing, and service processes"@en ;
     dsbp:primaryPurpose "Every commercial transaction computed from governed, current, auditable records."@en ;
     dsbp:responsibleDomain "Cross-functional"@en ;
+    dsbp:taxonomyLevel 4 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000611> a skos:Concept ;
+    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10332> ;
+    dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000595> ;
+    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en ;
+    skos:definition "The process of managing customer orders through their commercial lifecycle: capturing and validating orders against governed controls, allocating and releasing them per approved rules, coordinating fulfillment through the accountable physical operations, handling changes, cancellations, and returns, and tracking the order book through to completed, evidenced fulfillment ready for invoicing."@en ;
+    skos:editorialNote "1.2's intake review of 2026-09-20. Review wording adopted verbatim: governed commercial order lifecycle and commercial fulfillment coordination; the order/fulfillment/inventory/custody/title/billing/payment status distinction; and the commercial-exception model. Evidence is received, linked, validated, and retained — never created — by O2C."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000611" ;
+    skos:prefLabel "Capture And Manage Order Fulfillment"@en ;
+    skos:scopeNote """Commercial/physical split: this process owns the governed commercial order lifecycle and commercial fulfillment coordination; scheduling and dispatch, terminal loading, transport, delivery, and custody transfer belong to the accountable supply chain, terminal, and logistics processes — fulfillment coordinates with them and never directs equipment, drivers, or terminal operations. Custody-transfer quantities and documents (bills of lading, delivery tickets, meter records) are measurement evidence produced by the physical processes; the order processes receive, link, validate for commercial completeness, and retain fulfillment evidence supplied by physical processes as the fulfillment record and the invoicing basis, and never restate measured quantities. Order status, fulfillment status, inventory status, custody status, title-transfer status, billing status, and payment status are distinct states. This process coordinates the commercial order and fulfillment record; physical operators establish custody/measurement evidence, contract terms determine title/risk transfer, invoicing consumes billable fulfillment evidence, and payment processes establish financial settlement. Commercial exceptions include substitution, partial fulfillment, shortage, non-delivery, backorder, hold, cancellation, return, quality exception, and delivery discrepancy. The process applies approved commercial rules and routes physical/quality/safety decisions to their owners. All validation applies governed master data, credit, tax, and terms controls under the no-self-exception rule. Capture And Manage Order Fulfillment (CM-1-3-7-3) applies the credit controls — credit limits, holds and release rules — maintained by Manage Credit & Risk (CM-1-3-7-4) when it validates and releases orders. When the contractually billable fulfillment event and required evidence are available, Capture And Manage Order Fulfillment (CM-1-3-7-3) supplies confirmed, linked fulfillment evidence and completed commercial order records that Manage Customer Invoicing and Billing (CM-1-3-8-1) consumes in its defined work.
+In scope: Order capture and validation | allocation and release per approved rules | commercial fulfillment coordination and exception management | change, cancellation, and return authorization handling | order tracking and the operational order-book forecast | fulfillment evidence receipt, linkage, validation, and retention for billing
+Out of scope: Physical scheduling, dispatch, loading, transport, delivery, and custody transfer (supply chain/terminal/logistics processes) | measurement and quantity determination (measurement processes) | price, credit, tax, and terms decisions (their owners) | invoicing (CM-1-3-8-1) | allocation policy setting (commercial/supply leadership) | inventory ownership (supply chain)"""@en ;
+    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-source> ;
+    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/marketing> ;
+    dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
+    dsbp:governedBy <https://w3id.org/ds-bp/ontology/process/DSBP-P-000618> ;
+    dsbp:keyInputFlow "Governed customer, product, price, tax master data"@en,
+        "approved allocation rules"@en,
+        "credit decisions"@en,
+        "fulfillment evidence from physical operations"@en ;
+    dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/continuous> ;
+    dsbp:primaryOutputFlow "Completed, evidenced fulfillments ready for invoicing, with a governed order record end to end"@en ;
+    dsbp:primaryPurpose "Every order flows from capture to evidenced fulfillment under governed controls, ready to bill."@en ;
+    dsbp:responsibleDomain "Commercial & Marketing"@en ;
     dsbp:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000651> a skos:Concept ;
@@ -16737,6 +16756,36 @@ Out of scope: Communications strategy (CM-1-3-3-5) | program execution/activatio
     dsbp:responsibleDomain "Commercial & Marketing"@en ;
     dsbp:taxonomyLevel 4 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000618> a skos:Concept ;
+    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11211> ;
+    dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000595> ;
+    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+        "Revised by batch B16 under DSBP-DEC-0087."@en,
+        "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0049)."@en ;
+    skos:definition "The capability that owns customer credit and counterparty risk in commercial operations: maintaining credit policies that encode the approved risk appetite, establishing customer credit limits and risk codes, monitoring exposure against limits continuously, analyzing portfolio credit risk, deciding credit-driven closure and reinstatement of commercial eligibility, and executing KYC due diligence — the decision home for every credit control the commercial processes apply."@en ;
+    skos:editorialNote "1.2's intake review of 2026-09-20. Capability per the heterogeneous-concurrent-control test; review credit authority rule adopted verbatim, replacing the absolute 'nowhere else' wording with the delegated-governance model; accountability-layer framing and trading-counterparty distinction adopted verbatim; responsible_domain set cross-functional per review (batches 26/31 precedent)."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000618" ;
+    skos:note "Responsible domain detail: Cross-functional — Commercial Operations / Credit / Finance / Compliance / Legal"@en ;
+    skos:prefLabel "Manage Credit & Risk"@en ;
+    skos:scopeNote """Credit authority rule: enterprise credit-risk appetite, reserve/impairment methodology, and bad-debt accounting are owned by Finance and designated governance bodies. Credit policies translate approved appetite into decision criteria. Customer credit limits, risk codes, terms eligibility, security requirements, holds, releases, and credit-driven closure/reinstatement are decided by the authorized Credit process under those policies and delegations. Commercial, order, card, terms, payment-method, and fulfillment processes apply those decisions and never waive, override, or substitute them. Exceptions follow the approved delegation and escalation path. Accountability layers: Finance owns enterprise risk appetite, reserves, impairment, and bad-debt accounting; Credit and its delegated governance own credit policy substance, limits, holds/releases, and security requirements; Commercial O2C and Master Data own customer-data and commercial application; Compliance and Legal own the KYC/sanctions/AML frameworks and legal determinations, with designated KYC/Compliance operations executing; O2C Collections, Finance, and Legal own financial collections and disputes as applicable. Taxonomy placement does not assign a single functional owner. This capability covers O2C commercial customer credit; trading counterparty credit risk for trading positions remains with the counterparty credit-risk processes (the batch 11 cluster). KYC and sanctions screening execute the Compliance/Legal-owned frameworks and determine nothing themselves. Decisions take effect through governed master data submission. Personal data handled here is governed under the enterprise personal-data governance framework, with collection, use, retention, and disclosure limited to what the framework and applicable law permit. When the order or fulfillment action is subject to an applicable customer-credit control, Manage Credit & Risk (CM-1-3-7-4) maintains approved customer credit policies, exposure limits, hold/release rules, and credit decisions within which Capture And Manage Order Fulfillment (CM-1-3-7-3) operates; the recipient retains its other decisions and authorities.
+In scope: Credit policy maintenance within approved appetite | customer limit and risk-code decisions under delegated authority | continuous exposure monitoring, holds, and releases | portfolio credit-risk analysis | credit-driven closure and reinstatement of commercial eligibility | KYC due diligence and sanctions-screening execution
+Out of scope: Enterprise risk appetite, reserves, impairment, and bad-debt accounting (Finance; designated governance) | trading counterparty credit risk (the counterparty credit-risk processes) | collections and dispute management (CM-1-3-8-3) | sanctions/AML framework ownership and match adjudication (Compliance; Legal) | the commercial transactions credit controls gate (their processes) | payment execution"""@en,
+        "Terminal Loading enforces credit holds at the terminal by stopping liftings."@en ;
+    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-source> ;
+    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/cross-functional> ;
+    dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/capability> ;
+    dsbp:keyInputFlow "Finance-approved risk appetite"@en,
+        "KYC outcomes"@en,
+        "customer financial and payment data"@en,
+        "exposure data from orders, fulfillment, cards, and AR"@en ;
+    dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/continuous> ;
+    dsbp:primaryOutputFlow "Governed credit decisions consumed by every commercial process that extends or services credit"@en ;
+    dsbp:primaryPurpose "Commercial growth extended only within known, approved, monitored credit risk."@en ;
+    dsbp:responsibleDomain "Cross-functional"@en ;
+    dsbp:taxonomyLevel 4 .
+
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10922> ;
     dcterms:source <https://www.w3.org/TR/skos-reference/> ;
@@ -17032,12 +17081,6 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     rdfs:comment "1.2 gave the title as \"the refining coordination case\"; the page at its URL is \"the refining core business\". The claims 1.2 cites it for are not re-checked here"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
 
-<https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001534701-26-000006"@en ;
-    dcterms:publisher "Phillips 66"@en ;
-    dcterms:title "Phillips 66, Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    dsbp:accessDate "2026-11-24"^^xsd:date .
-
 <https://doi.org/10.1007/978-3-319-42421-7_3> a dcterms:BibliographicResource ;
     dcterms:hasVersion "chapter in Optimization and Decision Support Systems for Supply Chains"@en ;
     dcterms:issued "2016-09-14"^^xsd:date ;
@@ -17059,6 +17102,12 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     dcterms:identifier "19948" ;
     dcterms:isPartOf <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2> ;
     dcterms:title "APQC Downstream Petroleum PCF v7.2.2, element 19948"@en .
+
+<https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001534701-26-000006"@en ;
+    dcterms:publisher "Phillips 66"@en ;
+    dcterms:title "Phillips 66, Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    dsbp:accessDate "2026-11-24"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/cadence/weekly> a skos:Concept ;
     skos:definition "Once a week."@en ;

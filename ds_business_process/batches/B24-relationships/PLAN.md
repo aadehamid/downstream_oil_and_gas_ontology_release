@@ -1,9 +1,11 @@
 # Batch B24: research plan for restoring the held relationship facts
 
-Status: plan only. This batch restores no fact yet. No held fact has public
-evidence that has been opened, quoted and checked term by term, so the
-batch commits this plan and the vocabulary analysis in `VOCABULARY.md`, and
-no decision row is added.
+Status: research run on groups 2 and 1 (2026-12-01). Group 2 restores
+nothing; group 1 restores nothing; while reading for group 1's credit
+facts, 2 Marketing facts on order fulfilment and credit passed the evidence
+rule and are restored by this batch as DSBP-F-000001 and DSBP-F-000002
+(DSBP-DEC-0095, proposed). 429 held facts remain. The results for each fact
+are under "Results" below; the vocabulary analysis is in `VOCABULARY.md`.
 
 ## What is held, and why
 
@@ -102,6 +104,100 @@ The other predicates serve questions about control and oversight (which
 policy governs a piece of work, what limits it, who assures it). They rank
 after the CQ 39 predicates, except where a regulator states the control
 link directly, which makes the evidence easier to find.
+
+## Results (2026-12-01)
+
+Every source below was opened and read on 2026-12-01. Those that support a
+restored fact are in `sources.csv` with their address, version and issue
+date; the quotations are in `restored.csv`.
+
+### Group 2: Terminal Services, nothing restored
+
+What was read:
+
+- Toptech Systems' TopHAT terminal automation manual (October 2008, a copy
+  hosted by Kinder Morgan) and DTN's TABS terminal automation manuals.
+  Both say that a customer's product allocations hang on the customer's
+  authorization record at the terminal and that a load is refused without
+  it. These are two vendors' documents of their own systems: two sources
+  at most, and neither is an operator's disclosure.
+- Kinder Morgan's SFPP terminaling agreement: the customer sets up its
+  customer files in the terminal management system and drivers need
+  loading cards. It says nothing of allocation or nominations.
+- NGL Energy Partners' rack general terms: loading numbers grant lifting
+  privileges once credit and a rack sales agreement are in place. That is
+  one company.
+- The allocation clauses of Valero's, World Fuel Services' and Husky's
+  general terms: each lets the seller allocate product in a shortage, and
+  none ties that allocation to the terminal's lifting allocation.
+- PIDX: only its product codes were found in public; no published terminal
+  authorization or nomination transaction was found. No carrier or
+  terminal operator was found publishing customer nomination rules for
+  rack liftings.
+
+Per fact, all kept held:
+
+| Fact | Why it stays held |
+|---|---|
+| DSBP-P-000428 Set Up and Maintain Terminal Customer Authorization dependsOnOutputOf DSBP-P-000431 Capture Terminal Sales Deal | Only NGL's terms tie lifting rights to a sales agreement: one company |
+| DSBP-P-000428 dependsOnOutputOf DSBP-P-000597 Maintain Customer and Commercial Account Master Data | The SFPP agreement and the two vendor manuals show customer files at the terminal, not that they are the output of the customer master data work |
+| DSBP-P-000428 informedBy DSBP-P-000624 Perform KYC Due Diligence | No source read ties terminal authorization to due diligence on the customer |
+| DSBP-P-000429 Process Customer Lifting Forecasts and Nominations constrainedBy DSBP-P-000430 Manage Terminal Lifting Allocation | No source on customer nominations for rack liftings was found |
+| DSBP-P-000429 dependsOnOutputOf DSBP-P-000428 | As above: no source on rack nominations |
+| DSBP-P-000429 dependsOnOutputOf DSBP-P-000431 | As above |
+| DSBP-P-000430 dependsOnOutputOf DSBP-P-000428 | Toptech and DTN state it, but they are two vendors' system manuals; no operator's disclosure was found |
+| DSBP-P-000430 dependsOnOutputOf DSBP-P-000429 | No source on rack nominations |
+| DSBP-P-000430 governedBy DSBP-P-000021 Allocate Finished Products | The sellers' allocation clauses cover a shortage at the supply point, not the terminal's lifting allocation |
+| DSBP-P-000431 dependsOnOutputOf DSBP-P-000597 | No source read ties a terminal sales deal to the customer master data |
+| DSBP-P-000123 Secondary Distribution Management enabledBy DSBP-P-000395 Terminal Operations Management | No source read states the link |
+
+### Group 1: Supply & Trading, nothing restored
+
+- 17 CFR 23.600 (risk management program: risk limits, a risk unit
+  separate from trading) binds swap dealers and major swap participants,
+  not refiners, so it cannot carry a refiner's process on its own.
+- The refiners' 10-Ks (Valero, HF Sinclair, PBF Energy, Delek US, CVR
+  Energy, Phillips 66, Par Pacific) were read at Item 7A and the
+  derivatives notes. Valero says a risk control group monitors compliance
+  with its risk policy; no three of them state that trading strategies
+  operate within risk limits or are approved under a delegation of
+  authority. The Trading Strategy Management, Manage Risk Limits, Market
+  Risk Management and Delegation of Authority facts stay held.
+- DSBP-P-000250 Trade Capture governedBy DSBP-P-000264 Credit Risk
+  Management stays held: the credit passages found speak of product sales
+  to customers, not of the trading book.
+- Confirmations, counterparty set-up and the risk reporting facts: no
+  source read states the links; ISDA's and NAESB's confirmation terms were
+  not opened in this run.
+
+### Marketing credit: 2 restored, the rest held
+
+Reading for group 1's credit facts turned up the credit clauses of
+published sales terms and refiners' and marketers' credit disclosures.
+They pass the rule for two Marketing facts:
+
+- DSBP-F-000001: DSBP-P-000611 Capture And Manage Order Fulfillment
+  governedBy DSBP-P-000618 Manage Credit & Risk. Five companies: Valero,
+  World Fuel Services and Husky (published terms) say a sale goes ahead
+  only within the credit the seller's credit function approves; NGL and
+  Phillips 66 (10-Ks) say credit limits are set per counterparty under a
+  credit policy or a credit review.
+- DSBP-F-000002: DSBP-P-000613 Allocate & Release Order governedBy
+  DSBP-P-000618. Four companies: Husky, World Fuel Services and Valero let
+  the seller suspend deliveries until the credit condition is met, and NGL
+  restricts liftings against previously approved credit limits.
+
+These kept held, though read:
+
+| Fact | Why it stays held |
+|---|---|
+| DSBP-P-000620 Establish Credit Limit & Risk Code enabledBy DSBP-P-000619 Maintain Credit Policies | PBF, Par Pacific and NGL say credit limits are set under a credit policy, which is governedBy, not enabledBy. Restoring it under another predicate is the owner's call |
+| DSBP-P-000612 Capture & Validate Order dependsOnOutputOf, and informedBy, DSBP-P-000621 Monitor Credit Against Limit | The sources speak of deliveries and liftings, not of validating an order |
+
+Method step 4 asks that a group be restored only when every fact in it has
+been checked. The 2 facts are restored ahead of the rest of group 5 on the
+coordinator's instruction to restore whichever facts pass; the other
+Marketing facts are still to be checked.
 
 ## Ranked research groups
 

@@ -1,6 +1,6 @@
 # Batch B23: the company passages in seven scope notes leave them, 3 kept as quoted examples
 
-Status: applied, DSBP-DEC-0094 (decided, delegated under DSBP-DEC-0040). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out --removed-out` applies the batch on top of batch B22 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`, and this folder's `removed-passages.csv`. This batch's test takes the byte comparison of those files over from B22's (DSBP-DEC-0050); B22's test keeps comparing its own `dispositions.csv`.
+Status: applied, DSBP-DEC-0094 (decided, delegated under DSBP-DEC-0040). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out --removed-out` applies the batch on top of batch B22 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`, and this folder's `removed-passages.csv`. This batch's test takes the byte comparison of those files over from B22's (DSBP-DEC-0050); B22's test keeps comparing its own `dispositions.csv`. (Note of 2026-12-01: batch B24's test takes the release files over, DSBP-DEC-0095, and this test keeps comparing `removed-passages.csv`.)
 
 ## Why
 
