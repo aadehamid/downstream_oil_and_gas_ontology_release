@@ -13,7 +13,8 @@ flag in the source register; and the EIA glossary, which nothing cites, since th
 address. So every one is kept, and none is re-pointed to a web address: B6 re-pointed every source it found one for.
 
 Each record keeps its local path and moves to `https://w3id.org/ds-bp/ontology/source/` (`src-ccro-002a`,
-`apqc-pcf-7.2.2/element/10003`), the rule batch B20 used and the key the source register already gives these sources.
+`apqc-pcf-7.2.2/element/10003`), the rule batch B20 used, and for the two with no public copy the key the source
+register gives them.
 Those paths say nothing about a place in a hierarchy or about the predecessor's company. Every use of a record's IRI,
 as subject or object, moves with it, and nothing else changes: no literal, no process, no other IRI.
 

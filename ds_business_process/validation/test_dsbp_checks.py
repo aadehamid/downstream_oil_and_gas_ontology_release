@@ -1331,6 +1331,39 @@ def test_v2_fails_when_a_source_has_no_row_two_rows_or_a_row_for_something_else(
     assert any("is given to 2 sources" in f for f in fails)
 
 
+def _ccro(source_rows) -> int:
+    return next(i for i, r in enumerate(source_rows) if r["baseline_iri"].endswith("/src-ccro-002a"))
+
+
+@pytest.mark.parametrize("keep", ["record", "citations"])
+def test_v2_fails_when_an_excluded_source_is_under_the_new_namespace(baseline, source_rows, sources_out, keep):
+    # Round 1's finding 1: the private workbook put back under the new namespace, as a record or by its citations.
+    rows = [dict(r) for r in source_rows]
+    i = _ccro(rows)
+    rows[i].update(status="excluded", new_iri="", note="private (a test)")
+    g, m = copy(sources_out), URIRef(source_rows[i]["new_iri"])
+    g.remove((m, None, None) if keep == "citations" else (None, None, m))
+    fails = d.sources_moved(baseline, rows, g)
+    assert any("src-ccro-002a is excluded but is in the candidate under the new source namespace" in f for f in fails)
+    g.remove((m, None, None))
+    g.remove((None, None, m))
+    assert not any("under the new source namespace" in f for f in d.sources_moved(baseline, rows, g))
+
+
+def test_v2_fails_when_a_re_pointed_source_is_under_the_new_namespace(baseline, source_rows, sources_out):
+    rows = [dict(r) for r in source_rows]
+    i = _ccro(rows)
+    address = URIRef("https://www.example.org/a-work")
+    rows[i].update(status="modified", new_iri=str(address))
+    g, m = copy(sources_out), URIRef(source_rows[i]["new_iri"])
+    g.add((address, RDF.type, DCTERMS.BibliographicResource))
+    fails = d.sources_moved(baseline, rows, g)
+    assert any("src-ccro-002a is modified but is in the candidate under the new source namespace" in f for f in fails)
+    for t in list(g.triples((m, None, None))) + list(g.triples((None, None, m))):
+        g.remove(t)
+    assert not any("under the new source namespace" in f for f in d.sources_moved(baseline, rows, g))
+
+
 def test_v2_fails_when_a_source_gets_another_name_an_address_not_held_or_loses_its_type(baseline, source_rows,
                                                                                          sources_out):
     renamed = [dict(r) for r in source_rows]

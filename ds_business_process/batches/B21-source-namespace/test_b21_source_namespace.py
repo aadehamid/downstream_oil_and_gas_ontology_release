@@ -398,6 +398,14 @@ def test_the_release_maps_pass_v2(baseline):
     assert d.sources_moved(baseline, d.read_map(RELEASE_FILES["--source-map-out"]), core) == []
 
 
+def test_the_release_core_holds_no_excluded_or_re_pointed_source_under_the_new_namespace():
+    core = d.load(RELEASE_FILES["--out"])
+    rows = [r for r in d.read_map(RELEASE_FILES["--source-map-out"]) if r["status"] != "retained"]
+    assert len(rows) == STATUSES["modified"] + STATUSES["excluded"]
+    held = {str(x) for t in core for x in t if isinstance(x, URIRef)}
+    assert not {d.moved_source_iri(r["baseline_iri"]) for r in rows} & held
+
+
 def test_the_core_is_still_written_with_the_dsbp_prefix():
     text = RELEASE_FILES["--out"].read_text(encoding="utf-8")
     assert f"@prefix dsbp: <{DSBP}> ." in text.splitlines()

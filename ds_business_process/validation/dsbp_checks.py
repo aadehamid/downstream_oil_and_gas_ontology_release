@@ -325,7 +325,8 @@ def sources_moved(baseline: rdflib.Graph, source_rows: list[dict], candidate: rd
     has exactly one row. A kept one either moves to the new namespace with its local path, keeping its types
     (DSBP-DEC-0092), or moved to a public web address, where the candidate holds a source record (batch B6,
     DSBP-DEC-0054); either way its old IRI is gone and no other row moves there. An excluded one has a reason, no new
-    IRI, and is gone. No row names anything else, and no IRI is left or minted in the old source namespace."""
+    IRI, and is gone. An excluded or re-pointed one is not in the candidate under the new source namespace either.
+    No row names anything else, and no IRI is left or minted in the old source namespace."""
     fails = []
     records = {str(t) for t in source_records(baseline)}
     seen: dict[str, int] = {}
@@ -358,6 +359,12 @@ def sources_moved(baseline: rdflib.Graph, source_rows: list[dict], candidate: rd
         o = URIRef(old)
         if candidate is not None and ((o, None, None) in candidate or (None, None, o) in candidate):
             fails.append(f"V2: source {old} has a row in the source map but its old IRI is still in the candidate")
+        # Checks V3 and V7 read the new-namespace IRI as the baseline record, so a record the map excludes or sends to
+        # a web address must not appear there either, as subject or object.
+        m = URIRef(moved_source_iri(old))
+        if candidate is not None and new != str(m) and ((m, None, None) in candidate or (None, None, m) in candidate):
+            fails.append(f"V2: source {local_id(old)} is {r['status']} but is in the candidate under the new source "
+                         f"namespace as {m}")
     fails += [f"V2: source {t} has {seen.get(t, 0)} rows in the source map; it needs exactly one"
               for t in sorted(records) if seen.get(t, 0) != 1]
     fails += [f"V2: source map row {x} is not a source record of the baseline" for x in sorted(set(seen) - records)]
