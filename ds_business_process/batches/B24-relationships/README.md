@@ -1,6 +1,6 @@
 # Batch B24: the first held relationship fact restored on public evidence
 
-Status: applied to the working core, DSBP-DEC-0095 (decided, delegated under DSBP-DEC-0040). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B23 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B23's (DSBP-DEC-0050); B23's test keeps comparing its own `removed-passages.csv`. (Note of 2026-12-01: batch B25's test takes the release files over, DSBP-DEC-0096.)
+Status: applied to the working core, DSBP-DEC-0095 (decided, delegated under DSBP-DEC-0040). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B23 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B23's (DSBP-DEC-0050); B23's test keeps comparing its own `removed-passages.csv`. (Note of 2026-12-01: batch B25's test takes the release files over, DSBP-DEC-0096. Note of 2026-12-01: batch B26's test takes the release files over, DSBP-DEC-0097.)
 
 `PLAN.md` ranks the held facts into research groups and records, for each fact read in this run, why it was restored or why it stays held. `VOCABULARY.md` proposes a disposition for each term of the relationship vocabulary, with the questions the owner must answer; a deprecation or a drop among them is the owner's to decide.
 
@@ -25,7 +25,7 @@ For the fact the core gains:
 - the direct triple between the two processes;
 - a node at `https://w3id.org/ds-bp/ontology/fact/DSBP-F-000001`, typed `dsbp:CanonicalFact`, naming its subject, predicate and object, with one `dcterms:source` for each source and the change note "Restored by batch B24 under DSBP-DEC-0095.".
 
-The node cites source records, not workbook rows: it carries no `dsbp:evidenceRow`, so its shape holds whichever way the owner decides the vocabulary questions in `VOCABULARY.md`. `dsbp:CanonicalFact`'s own definition still speaks of workbook rows; it changes only with that decision.
+The node cites source records, not workbook rows: it carries no `dsbp:evidenceRow`, so its shape holds whichever way the owner decides the vocabulary questions in `VOCABULARY.md`. `dsbp:CanonicalFact`'s own definition still speaks of workbook rows; it changes only with that decision. (Note of 2026-12-01: the owner chose to apply `VOCABULARY.md` as proposed; batch B26, DSBP-DEC-0097, rewrites the definition and gives the node its basis and evidence sources.)
 
 Each new source gets a record (`dcterms:BibliographicResource` with title, publisher, version and access date, and an issue date where the source prints one), written as batch B5 writes them; the Phillips 66 10-K's record is the one already in the core. The fact map's 1 row turns from `excluded` to `retained` with the new IRI and a note naming the sources; the removals list loses its 1 direct triple; the approved list gains the 1 node and the 4 source records. The process, term and source maps do not change.
 
@@ -44,7 +44,7 @@ V5 stays at 4: the new sources' addresses and titles name companies, as a cited 
 - Two terminal automation vendors' manuals state that a lifting allocation depends on the customer's terminal authorization; they are vendors' documents of their own systems, not operators' disclosures, and are two at most.
 - PBF Energy, Par Pacific and NGL say credit limits are set under a credit policy. That supports "Establish Credit Limit & Risk Code governedBy Maintain Credit Policies", while the held fact says `enabledBy`; restoring it under another predicate is the owner's call.
 - Restoring 1 fact ahead of the rest of Marketing departs from `PLAN.md`'s method step 4 (a group at a time). The author chose to restore it ahead of the rest of the group; the other Marketing facts are still to be checked.
-- The fact node is a `dsbp:CanonicalFact` whose class definition still speaks of workbook rows, and it carries none; it waits on question 2 of `VOCABULARY.md`.
+- The fact node is a `dsbp:CanonicalFact` whose class definition still speaks of workbook rows, and it carries none; it waits on question 2 of `VOCABULARY.md`. (Note of 2026-12-01: batch B26, DSBP-DEC-0097, answers it as the owner chose.)
 
 ## Tests
 

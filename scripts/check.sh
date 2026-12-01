@@ -121,6 +121,7 @@ run uv run -q --no-project --with pytest==9.2.0 --with rdflib==7.6.0 --with pysh
   ds_business_process/batches/B23-scope-note-examples/test_b23_scope_note_examples.py \
   ds_business_process/batches/B24-relationships/test_b24_relationships.py \
   ds_business_process/batches/B25-relationships-2/test_b25_relationships.py \
+  ds_business_process/batches/B26-relationship-vocabulary/test_b26_relationship_vocabulary.py \
   ds_business_process/validation/test_dsbp_graph.py ds_business_process/registers/test_source_register.py
 # The consistency graph of the DS_Business_Process documents (DSBP-DEC-0051). Any place where they disagree fails
 # this script.

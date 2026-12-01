@@ -1,0 +1,20 @@
+term,change,kind,label,sources,definition,note
+ScopedSequence,drop,class,,,,"dropped with the scoped sequences: no fact in the core is one, and its nodes pointed into 1.2's relationship workbook"
+earlierProcess,drop,object property,,,,"dropped with the scoped-sequence class, its domain"
+laterProcess,drop,object property,,,,"dropped with the scoped-sequence class, its domain"
+sequenceScope,drop,object property,,,,"dropped with the scoped-sequence class, its domain"
+sequenceCondition,drop,datatype property,,,,"dropped with the scoped-sequence class, its domain"
+refinesSequence,drop,object property,,,,"dropped with the scoped-sequence class, its domain and range"
+sourceRow,drop,datatype property,,,,"dropped with the scoped-sequence class, its domain; its value was a row of 1.2's relationship workbook"
+ScopeUnits,drop,code list,,,,"dropped with the scoped-sequence class, whose scope it listed"
+scope-unit/*,drop,code-list value,,,,"dropped with the scope-unit list"
+evidenceRow,drop,datatype property,,,,"dropped: its value was a row of 1.2's relationship workbook; replaced by dsbp:evidenceSource, which points at a source record"
+evidence-basis/reference-model-assumption,drop,code-list value,,,,"dropped: it judged the evidence by 1.2's source author; replaced by the two public-evidence values"
+evidence-basis/source-confirmed,drop,code-list value,,,,"dropped: it judged the evidence by 1.2's source author; replaced by the two public-evidence values"
+CanonicalFact,revise,class,canonical fact,w3c-nary-relations,"One relationship fact between two processes, as a node that names its subject, predicate and object and the public sources that support it. The direct triple stays; the node is its evidence record.","definition rewritten: the node names its public sources, not workbook rows"
+linksToAncestor,revise,datatype property,links to ancestor,https://www.w3.org/TR/skos-reference/,"True when one end of the relationship fact is an ancestor of the other in the process taxonomy. Allowed only where a public source of a kind the evidence-basis list names states that link explicitly.","definition rewritten and domain moved to the canonical fact: allowed only on a public source's statement"
+evidenceBasis,revise,object property,evidence basis,w3c-prov-o,"The kind of public evidence that the relationship fact rests on, taken from the evidence-basis list.","definition rewritten and domain set to the canonical fact: the kind of public evidence"
+EvidenceBases,revise,code list,Evidence bases,w3c-prov-o,"The kinds of public evidence on which a relationship fact between two processes may rest. Each is a primary source on the link: a text written by the party whose work or rule it describes.","definition rewritten and values replaced: the two kinds of public evidence"
+evidenceSource,add,object property,evidence source,w3c-prov-o,"A public source that states the link the relationship fact records and that the fact rests on: a primary source, such as a standard, a regulator's rule or a company's own published terms or filing.",
+evidence-basis/regulator-or-standard,add,code-list value,Regulator or standard,w3c-prov-o,"A standard, or a regulator's rule that applies to the work an operator does, states the link in its published text: a primary source on what the work must do.",
+evidence-basis/three-companies,add,code-list value,Three companies,w3c-prov-o,"The published terms or filings of three or more independent companies each state the link for the company's own work, each a primary source on that work. Two sources of one company count once, and a source cited as support only does not count.",

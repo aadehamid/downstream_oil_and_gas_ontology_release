@@ -1,6 +1,6 @@
 # Batch B25: a second held relationship fact restored on public evidence
 
-Status: applied to the working core, DSBP-DEC-0096 (decided, delegated under DSBP-DEC-0040). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B24 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B24's (DSBP-DEC-0050).
+Status: applied to the working core, DSBP-DEC-0096 (decided, delegated under DSBP-DEC-0040). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B24 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B24's (DSBP-DEC-0050). (Note of 2026-12-01: batch B26's test takes the release files over, DSBP-DEC-0097.)
 
 ## Why
 
@@ -57,7 +57,7 @@ V5 stays at 4: the new sources' addresses and titles name companies, as a cited 
 - The other card and credit facts the research read stay held. This batch did not re-read their sources; the research's reasons are that the card terms leave card, driver and vehicle limits to the customer and do not say they must sit within the account's credit limit (DSBP-P-000585 Handle Card Limits constrainedBy DSBP-P-000620); they assign a credit limit but do not say an account cannot be set up without one, and prepaid accounts have none (DSBP-P-000575 Set Up Prospect requires, and enabledBy, DSBP-P-000620); and declining transactions on a delinquent account does not separate the card program's delinquency work from credit monitoring (DSBP-P-000586 informedBy DSBP-P-000621).
 - The other facts of groups 3, 4 and 6 that the research read restore nothing. By the research, no public source, standard or regulator's rule opened states their links, and ISA-95 Part 3, the Energy Institute's HM 31 and HM 32 and API MPMS Chapters 12 and 21 are paid standards not read.
 - Restoring 1 fact ahead of the rest of Marketing departs, as B24 did, from B24's `PLAN.md` method step 4 (a group at a time). The author chose to restore it ahead of the rest of the group, since it passes on its own evidence.
-- The fact node is a `dsbp:CanonicalFact` whose class definition still speaks of workbook rows, and it carries none; with B24's node it waits on question 2 of B24's `VOCABULARY.md`.
+- The fact node is a `dsbp:CanonicalFact` whose class definition still speaks of workbook rows, and it carries none; with B24's node it waits on question 2 of B24's `VOCABULARY.md`. (Note of 2026-12-01: the owner chose to apply that proposal as proposed; batch B26, DSBP-DEC-0097, moves both fact nodes onto `dsbp:evidenceSource` and the basis `three-companies`, and rewrites the class definition.)
 
 ## Tests
 

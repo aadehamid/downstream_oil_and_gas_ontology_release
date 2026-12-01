@@ -16,8 +16,8 @@ rebuilt (validation first, DSBP-DEC-0011).
 * The README, the decision row, BUILD-STATUS and the dated notes in B22's and B24's records state the facts and the
   figures, each figure computed from the data: the held facts from B22's dispositions less both batches' restored.csv,
   the register's figures from registers/sources.csv, and the core's from the built core.
-* The release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050). This batch's test takes that
-  comparison over from B24's.
+* The release files were what build_candidate.py writes, byte for byte (DSBP-DEC-0050), until batch B26's test took
+  that comparison over (DSBP-DEC-0097). This batch's test had taken it over from B24's.
 """
 from __future__ import annotations
 
@@ -317,6 +317,9 @@ NUM = r"(?<![\d,])(\d[\d,]*)(?![\d,])"
 DISPOSITIONS = HERE.parent / "B22-fact-dispositions" / "dispositions.csv"
 REGISTER = HERE.parents[1] / "registers" / "sources.csv"
 LISTED_IN = "batches/B25-relationships-2/sources.csv"
+# the register as this batch left it: the rows a later batch's list added are left out (batch B26, DSBP-DEC-0097,
+# adds 2, which cite no row of this batch's or an earlier list)
+LATER = {"batches/B26-relationship-vocabulary/sources.csv"}
 SHARED_CLAUSE = "plus the outstanding balance (including Transactions authorized but not yet posted)"
 
 
@@ -346,7 +349,7 @@ def counts(built, restored):
     with DISPOSITIONS.open(newline="", encoding="utf-8") as fh:
         held = [r for r in csv.DictReader(fh) if r["disposition"] == "held"]
     with REGISTER.open(newline="", encoding="utf-8") as fh:
-        register = list(csv.DictReader(fh))
+        register = [r for r in csv.DictReader(fh) if r["listed_in"] not in LATER]
     new = [r for r in register if r["listed_in"] == LISTED_IN]
     g = built[0]
     procs = d.processes(g)
@@ -489,68 +492,3 @@ def test_the_core_fails_check_taxonomy_only_where_b22s_list_says(built, tmp_path
             unlisted.append(failure)
     assert unlisted == []
     assert got == {r["id"]: int(r["count"]) for r in known}
-
-
-# The applied batch: the release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050) -----------
-
-RELEASE = HERE.parents[1]
-RELEASE_FILES = {"--out": RELEASE / "ontology" / "core" / "core.ttl",
-                 "--map-out": RELEASE / "migration" / "core-process-map.csv",
-                 "--approved-out": RELEASE / "migration" / "core-approved.txt",
-                 "--term-map-out": RELEASE / "migration" / "core-term-map.csv",
-                 "--source-map-out": RELEASE / "migration" / "core-source-map.csv",
-                 "--fact-map-out": RELEASE / "migration" / "core-fact-map.csv",
-                 "--removals-out": RELEASE / "migration" / "core-removals.txt"}
-
-
-@pytest.fixture(scope="module")
-def fresh_build(tmp_path_factory):
-    out = tmp_path_factory.mktemp("fresh")
-    paths = {flag: out / path.name for flag, path in RELEASE_FILES.items()}
-    subprocess.run([sys.executable, str(HERE / "build_candidate.py"),
-                    *[x for flag, path in paths.items() for x in (flag, str(path))]], check=True, cwd=HERE)
-    return paths
-
-
-@pytest.mark.parametrize("flag", sorted(RELEASE_FILES))
-def test_the_release_file_is_what_the_script_writes(fresh_build, flag):
-    assert RELEASE_FILES[flag].read_bytes() == fresh_build[flag].read_bytes()
-
-
-@pytest.mark.parametrize("flag", ["--map-out", "--term-map-out", "--source-map-out", "--fact-map-out"])
-def test_the_release_maps_have_their_columns_and_unix_line_ends(flag):
-    data = RELEASE_FILES[flag].read_bytes()
-    assert data.splitlines()[0] == b"baseline_iri,new_iri,status,note"
-    assert b"\r" not in data
-
-
-def test_the_release_approved_list_is_the_batch_list(built):
-    assert d.read_approved(RELEASE_FILES["--approved-out"]) == built[2]
-
-
-def test_the_release_removals_are_the_batch_list(built):
-    assert d.read_removals(RELEASE_FILES["--removals-out"]) == set(built[6])
-
-
-def test_the_release_maps_pass_v2(baseline):
-    core = d.load(RELEASE_FILES["--out"])
-    rows = d.read_map(RELEASE_FILES["--map-out"])
-    assert d.terms_moved(baseline, d.read_map(RELEASE_FILES["--term-map-out"]), core) == []
-    assert d.sources_moved(baseline, d.read_map(RELEASE_FILES["--source-map-out"]), core) == []
-    assert d.facts_dispositioned(baseline, d.read_map(RELEASE_FILES["--fact-map-out"]), core, rows) == []
-
-
-def test_the_release_core_holds_no_excluded_or_re_pointed_source_under_the_new_namespace():
-    """Taken over from B24's test (DSBP-DEC-0092): no source the source map excludes or re-points to a web address is
-    in the core under the new source namespace."""
-    core = d.load(RELEASE_FILES["--out"])
-    rows = [r for r in d.read_map(RELEASE_FILES["--source-map-out"]) if r["status"] != "retained"]
-    assert rows
-    held = {str(x) for t in core for x in t if isinstance(x, URIRef)}
-    assert not {d.moved_source_iri(r["baseline_iri"]) for r in rows} & held
-
-
-def test_the_core_is_still_written_with_the_dsbp_prefix():
-    text = RELEASE_FILES["--out"].read_text(encoding="utf-8")
-    assert f"@prefix dsbp: <{DSBP}> ." in text.splitlines()
-    assert not re.search(r"^@prefix ns\d+:", text, re.MULTILINE)

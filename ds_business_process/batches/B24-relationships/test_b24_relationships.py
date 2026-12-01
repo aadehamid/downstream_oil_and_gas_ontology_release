@@ -301,8 +301,8 @@ DISPOSITIONS = HERE.parent / "B22-fact-dispositions" / "dispositions.csv"
 REGISTER = HERE.parents[1] / "registers" / "sources.csv"
 LISTED_IN = "batches/B24-relationships/sources.csv"
 # the register as this batch left it: the rows a later batch's list added are left out (batch B25, DSBP-DEC-0096,
-# adds 4, which cite no row of this batch's or an earlier list)
-LATER = {"batches/B25-relationships-2/sources.csv"}
+# adds 4, which cite no row of this batch's or an earlier list; batch B26, DSBP-DEC-0097, adds 2 more, which do not either)
+LATER = {"batches/B25-relationships-2/sources.csv", "batches/B26-relationship-vocabulary/sources.csv"}
 CQ39 = ("dependsOnOutputOf", "informedBy")  # with triggeredBy, which has no held fact
 
 
@@ -513,7 +513,7 @@ def test_the_decision_row_holds_the_facts_and_figures(counts):
 def test_build_status_records_the_batch(counts):
     status, c = flat(HERE.parents[1] / "BUILD-STATUS.md"), counts
     assert "B24 applied on top (DSBP-DEC-0095, " in status
-    assert "V5's 4 company-term failures" in status
+    assert "V5's 3 company-term failures" in status  # 4 until batch B26 (DSBP-DEC-0097) took it to 3
     assert figures(r"N of the N held relationship facts, the first, comes back on the public disclosures of N "
                    r"independent companies", status) == [c["restored"], c["held"], c["companies"]]
     assert figures(r"N stay held, order release governedBy Manage Credit & Risk among them", status) == [c["stay"]]

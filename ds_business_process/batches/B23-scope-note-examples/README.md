@@ -43,7 +43,7 @@ V5 falls from 13 to 4, losing only the 9 scope-note failures and gaining none. C
 ## What stays
 
 - 3 of V5's 4 failures are the ontology's own IRI and its 2 version IRIs, which the release settles.
-- The fourth is the reference-model assumption's definition, "No verified MPC procedure supports it". Check V6 requires a complete public source for a changed definition, and this value of the project's own evidence-basis list has none (batch B17's README). Since batch B22 nothing in the core uses the value, and the list waits for its own disposition in the relationship batch (DSBP-DEC-0093), which may retire it, or for a rule on code-list values.
+- The fourth is the reference-model assumption's definition, "No verified MPC procedure supports it". Check V6 requires a complete public source for a changed definition, and this value of the project's own evidence-basis list has none (batch B17's README). Since batch B22 nothing in the core uses the value, and the list waits for its own disposition in the relationship batch (DSBP-DEC-0093), which may retire it, or for a rule on code-list values. (Note of 2026-12-01: batch B26, DSBP-DEC-0097, drops it with the list's rewrite, as the owner chose, so V5 counts 3.)
 - The quotations are checked against the predecessor's record of the filings, not against the filings themselves.
 - DSBP-P-000114's scope note no longer says what the gains and losses are or how an imbalance is settled; API MPMS Chapter 23 may support a generic sentence in a later batch. DSBP-P-000365's example can return as a quotation once the CDP response is read for this project and listed with its address and access date (DSBP-DEC-0062).
 

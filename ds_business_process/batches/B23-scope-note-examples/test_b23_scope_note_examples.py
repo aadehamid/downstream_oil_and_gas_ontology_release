@@ -401,7 +401,10 @@ def test_the_decision_row_holds_the_rule_and_the_figures(b22):
 
 def test_build_status_states_the_v5_figure():
     status = (HERE.parents[1] / "BUILD-STATUS.md").read_text(encoding="utf-8")
-    assert figures(r"V5's N company-term failures", status) == [V5_AFTER, V5_AFTER]
+    # Batch B26 (DSBP-DEC-0097) drops the reference-model assumption, so the current count is 1 less than B23's and
+    # B23's figure stands as "4 before batch B26".
+    assert figures(r"V5's N company-term failures", status) == [V5_AFTER - 1, V5_AFTER - 1]
+    assert figures(r"N before batch B26", status) == [V5_AFTER, V5_AFTER]
     assert figures(r"N before batch B23", status) == [V5_BEFORE, V5_BEFORE]
     assert figures(r"so that N of the N are IRIs left under the old namespace", status) == [OLD_HEADER, V5_AFTER]
     assert figures(r"the passages of N scope notes that name one company", status) == [NOTES]
