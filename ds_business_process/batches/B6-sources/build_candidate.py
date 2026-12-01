@@ -13,7 +13,9 @@ What a row of register.csv does, by its `disposition`:
   someone reads the work itself.
 - unverified: the same move, with no access date, since the page could not be read.
 1.2's use limits on each moved source (its dcterms:rights notes) move to the new node unchanged.
-- not-found: nothing changes; 1.2's minted node stays until a public copy is found.
+- not-found: nothing changes; 1.2's minted node stays until a public copy is found. (Note of 2026-12-01: batch B21,
+  DSBP-DEC-0092, moves both nodes to `https://w3id.org/ds-bp/ontology/source/`; they are still the minted records,
+  with no public copy.)
 The private Step 3c workbook leaves every concept that cites it (DSBP-DEC-0002, check V6), and its node leaves too.
 """
 from __future__ import annotations

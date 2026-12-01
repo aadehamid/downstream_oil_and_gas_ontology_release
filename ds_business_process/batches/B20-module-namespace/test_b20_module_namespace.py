@@ -50,6 +50,7 @@ KINDS = {"object property": 26, "datatype property": 12, "annotation property": 
 MOVED = sum(KINDS.values())
 # What stays under the old namespace, by the path after https://w3id.org/mpc/ontology/.
 LEFT = {"fact": 639, "source": 256, "sequence": 17, "header": 3}
+VERSIONS = LEFT["header"] - 1  # the ontology's own IRI and its version IRIs
 
 
 def none_count(g: rdflib.Graph) -> int:
@@ -230,6 +231,18 @@ def test_the_readme_states_the_counts():
     assert figures(r"the N canonical facts, the N source records and the N scoped sequences", text) == [639, 256, 17]
     assert figures(r"still has N processes, and N still cite nothing", text) == [556, 19]
     assert figures(r"the N code-list values that have no notation", text) == [46]
+    assert figures(r"Check V5 failed N times", text) == [IRIS_BEFORE]
+    assert figures(r"its N version IRIs", text) == [VERSIONS, VERSIONS]
+    assert figures(r"the scheme of the N processes", text) == [556]
+    assert figures(r"The other N are", text) == [V5_AFTER - IRIS_AFTER]
+    assert figures(r"N failures on N scope notes", text) == [9, 7]
+    assert 1 + 9 == V5_AFTER - IRIS_AFTER  # the assumption's definition and the scope notes' failures
+
+
+def test_the_readme_counts_the_moved_properties_the_approved_list_names(built):
+    props = [r["new_iri"] for r in built[3] if r["note"].split(";")[0].endswith("property")]
+    named = [p for p in props if d.local_id(p) in built[2]]
+    assert figures(r"N of the N moved properties", readme()) == [len(named), len(props)] == [25, 40]
 
 
 def test_the_readmes_table_matches_the_term_map(built):
@@ -248,6 +261,15 @@ def test_the_decision_row_holds_the_rule_and_the_figures():
     assert figures(r"V5 falls from N to N", decision) == [V5_BEFORE, V5_AFTER]
     assert figures(r"moves the module's N terms", decision) == [MOVED]
     assert figures(r"N processes, N citing nothing", decision) == [556, 19]
+    assert figures(r"\(N properties and classes, N code lists and their N values\)", decision) == [
+        MOVED - KINDS["code list"] - KINDS["code-list value"], KINDS["code list"], KINDS["code-list value"]]
+    assert figures(r"losing only the N terms' IRI failures", decision) == [MOVED]
+    assert figures(r"the N canonical facts, the N source records and the N scoped sequences", decision) == [
+        LEFT["fact"], LEFT["source"], LEFT["sequence"]]
+    assert figures(r"its N version IRIs", decision) == [VERSIONS]
+    assert figures(r"the N code-list values that have none", decision) == [46]
+    assert figures(r"moving the N items", text) == [IRIS_BEFORE]
+    assert "`governedBy`" in decision and "never merged" in decision
     assert "cmsg_" not in text and "Yes, move them" in text and "decision card of 2026-12-01" in text
 
 
@@ -256,6 +278,37 @@ def test_build_status_states_the_v5_figure():
     # Since batch B21 (DSBP-DEC-0092), BUILD-STATUS gives V5's count after B21, and B20's as "before batch B21".
     assert figures(r"N before batch B21", status) == [V5_AFTER, V5_AFTER]
     assert figures(r"N before batch B20", status) == [V5_BEFORE, V5_BEFORE]
+    # B21 moves the N source records and B22 (DSBP-DEC-0093) excludes the facts and the sequences, so the sentence
+    # after "before batch B22" gives B22's figures: only the header's IRIs are left.
+    gone = LEFT["source"] + LEFT["fact"] + LEFT["sequence"]
+    # Batch B23 (DSBP-DEC-0094) then takes the 9 scope-note failures, so the sentence gives 4, B23's figure.
+    assert figures(r"so that N of the N are IRIs", status) == [IRIS_AFTER - gone, V5_AFTER - gone - 9]
+    assert figures(r"the N canonical facts and the N scoped sequences", status) == [LEFT["fact"], LEFT["sequence"]]
+    assert figures(r"its N version IRIs", status) == [VERSIONS]
+    assert figures(r"the module's N terms, its N properties and classes, its N code lists and their N values",
+                   status) == [MOVED, MOVED - KINDS["code list"] - KINDS["code-list value"], KINDS["code list"],
+                               KINDS["code-list value"]]
+
+
+# The dated notes in earlier batches' records state this batch's figures
+NOTED = ["B11-company-traces/README.md", "B12-parked-changes/README.md", "B12-parked-changes/build_candidate.py",
+         "B17-core-header/README.md", "B19-core-title/README.md"]
+
+
+@pytest.mark.parametrize("name", NOTED)
+def test_the_dated_notes_state_this_batchs_figures(name):
+    text = " ".join((HERE.parent / name).read_text(encoding="utf-8").split())
+    moved = figures(r"moves the module's N terms", text)
+    remain = figures(r"so N such IRIs remain", text)
+    assert moved and set(moved) == {MOVED}
+    assert remain and set(remain) == {IRIS_AFTER} and len(remain) == len(moved)
+    assert set(figures(r"V5 counts N failures", text)) <= {V5_AFTER}
+
+
+def test_nine_pairs_of_new_iris_differ_only_in_case(built):
+    news = [r["new_iri"] for r in built[3]]
+    folded = collections.Counter(n.casefold() for n in news)
+    assert sum(1 for n in folded.values() if n > 1) == 9 and max(folded.values()) == 2
 
 
 # The taxonomy gate ---------------------------------------------------------------------------------------------------

@@ -263,7 +263,9 @@ def nothing_lost(baseline: rdflib.Graph, rows: list[dict], candidate: rdflib.Gra
 def module_terms(g: rdflib.Graph) -> set[URIRef]:
     """The module's own terms under the old module namespace: every subject there with an rdf:type, such as a
     property, a class, a code list's scheme or one of its values. The ontology header's version IRIs have no type and
-    stay with the header."""
+    stay with the header. The ontology's own IRI (`.../modules/core`, typed as owl:Ontology and as the processes'
+    skos:ConceptScheme) is not under the namespace, which ends in a slash, so it is not a module term either: it stays
+    for the release batch."""
     return {s for s in g.subjects(RDF.type, None) if isinstance(s, URIRef) and str(s).startswith(str(CORE))}
 
 
@@ -330,7 +332,8 @@ def sources_moved(baseline: rdflib.Graph, source_rows: list[dict], candidate: rd
     has exactly one row. A kept one either moves to the new namespace with its local path, keeping its types
     (DSBP-DEC-0092), or moved to a public web address, where the candidate holds a source record (batch B6,
     DSBP-DEC-0054); either way its old IRI is gone and no other row moves there. An excluded one has a reason, no new
-    IRI, and is gone. No row names anything else, and no IRI is left or minted in the old source namespace."""
+    IRI, and is gone. An excluded or re-pointed one is not in the candidate under the new source namespace either.
+    No row names anything else, and no IRI is left or minted in the old source namespace."""
     fails = []
     records = {str(t) for t in source_records(baseline)}
     seen: dict[str, int] = {}
@@ -363,6 +366,12 @@ def sources_moved(baseline: rdflib.Graph, source_rows: list[dict], candidate: rd
         o = URIRef(old)
         if candidate is not None and ((o, None, None) in candidate or (None, None, o) in candidate):
             fails.append(f"V2: source {old} has a row in the source map but its old IRI is still in the candidate")
+        # Checks V3 and V7 read the new-namespace IRI as the baseline record, so a record the map excludes or sends to
+        # a web address must not appear there either, as subject or object.
+        m = URIRef(moved_source_iri(old))
+        if candidate is not None and new != str(m) and ((m, None, None) in candidate or (None, None, m) in candidate):
+            fails.append(f"V2: source {local_id(old)} is {r['status']} but is in the candidate under the new source "
+                         f"namespace as {m}")
     fails += [f"V2: source {t} has {seen.get(t, 0)} rows in the source map; it needs exactly one"
               for t in sorted(records) if seen.get(t, 0) != 1]
     fails += [f"V2: source map row {x} is not a source record of the baseline" for x in sorted(set(seen) - records)]
@@ -597,10 +606,11 @@ def only_approved_changed(baseline: rdflib.Graph, candidate: rdflib.Graph, rows:
             fails.append(f"V3: {local_id(str(s))} is a new concept but is not on the approved list")
     before, after = _others(baseline, mapping, ignore), _others(candidate, {}, ignore)
     for s in sorted(set(before) | set(after), key=str):
-        # A moved source record is compared under its new IRI; the list may still name it by its old one, as batch
-        # B6's list names the records it re-pointed (DSBP-DEC-0054, DSBP-DEC-0092).
+        # A source record is compared under its new IRI. A record the candidate removes may be approved by its old
+        # IRI, as batch B6's list names the records it re-pointed (DSBP-DEC-0054, DSBP-DEC-0092); a record the
+        # candidate adds or changes must be approved by its own name.
         names = {local_id(str(s)), str(s)}
-        if str(s).startswith(NEW_SOURCE):
+        if str(s).startswith(NEW_SOURCE) and not after.get(s):
             names.add(OLD_SOURCE + str(s)[len(NEW_SOURCE):])
         if before.get(s, set()) != after.get(s, set()) and not names & approved:
             fails.append(f"V3: {s} is not a process, changed, and is not on the approved list "
@@ -610,6 +620,11 @@ def only_approved_changed(baseline: rdflib.Graph, candidate: rdflib.Graph, rows:
     for s, p, _ in sorted(candidate):
         if str(p).startswith(str(CORE)) and (s, _same_predicate(p), None) in candidate:
             fails.append(f"V3: {local_id(str(s))} carries {local_id(str(p))} in both the old and the new namespace")
+    # Likewise a source record in both namespaces at once (DSBP-DEC-0092).
+    for s in sorted({s for s in candidate.subjects() if isinstance(s, URIRef) and str(s).startswith(OLD_SOURCE)},
+                    key=str):
+        if (_same_predicate(s), None, None) in candidate:
+            fails.append(f"V3: the source record {local_id(str(s))} is in both the old and the new namespace")
     return sorted(set(fails), key=fails.index)
 
 
