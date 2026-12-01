@@ -115,6 +115,10 @@ run uv run -q --no-project --with pytest==9.2.0 --with rdflib==7.6.0 --with pysh
   ds_business_process/batches/B17-core-header/test_b17_core_header.py \
   ds_business_process/batches/B18-kpi-store-literals/test_b18_kpi_store_literals.py \
   ds_business_process/batches/B19-core-title/test_b19_core_title.py \
+  ds_business_process/batches/B20-module-namespace/test_b20_module_namespace.py \
+  ds_business_process/batches/B21-source-namespace/test_b21_source_namespace.py \
+  ds_business_process/batches/B22-fact-dispositions/test_b22_fact_dispositions.py \
+  ds_business_process/batches/B23-scope-note-examples/test_b23_scope_note_examples.py \
   ds_business_process/validation/test_dsbp_graph.py ds_business_process/registers/test_source_register.py
 # The consistency graph of the DS_Business_Process documents (DSBP-DEC-0051). Any place where they disagree fails
 # this script.

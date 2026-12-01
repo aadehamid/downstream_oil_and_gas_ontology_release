@@ -2,7 +2,7 @@
 
 The sources DS_Business_Process lists and cites, in one place. `build_source_register.py` writes this page and `sources.csv` from the lists below and the working core; edit those lists, never this page. Its test fails when the register is stale, or when the core cites a source that no list holds.
 
-168 rows. The working core cites 139 of them. A row's count of citations is the number of things in the core that cite it: processes and other concepts, sequences and properties. The standards-by-module rows name a module's standards together, as the survey register lists them. APQC's process elements, which the core links as a crosswalk by `dcterms:references`, are counted in the survey register, not here.
+166 rows. The working core cites 137 of them. A row's count of citations is the number of things in the core that cite it: processes and other concepts, and properties. The standards-by-module rows name a module's standards together, as the survey register lists them. APQC's process elements, which the core links as a crosswalk by `dcterms:references`, are counted in the survey register, not here.
 
 | Listed in | Rows |
 |---|---|
@@ -10,11 +10,10 @@ The sources DS_Business_Process lists and cites, in one place. `build_source_reg
 | `batches/B7-sources/sources.csv` | 62 |
 | `batches/B6-sources/register.csv` | 47 |
 | `foundations/survey-register.md` | 30 |
-| `ontology/core/core.ttl` | 2 |
 
 ## Sources to confirm or replace
 
-25 sources. Check V6 asks each new or changed definition for one complete public source, and it does not count any of these but the paywalled ones; those it counts, though only the publisher's page for each was read. It refuses a new or changed definition that still cites one of the source author's answers at all. Each keeps its flag while its list records it so.
+23 sources. Check V6 asks each new or changed definition for one complete public source, and it does not count any of these but the paywalled ones; those it counts, though only the publisher's page for each was read. It refuses a new or changed definition that cites one of the source author's answers at all; since batch B22 (DSBP-DEC-0093) removed the scoped sequences, their only citers, the core cites none and the register lists none. Each keeps its flag while its list records it so.
 
 | Key | Title | Status | Citations in the core | Why it is flagged |
 |---|---|---|---|---|
@@ -23,7 +22,7 @@ The sources DS_Business_Process lists and cites, in one place. `build_source_reg
 | `src-orp-dpsc-001` | Integrated planning of downstream petroleum supply chain: a multi-objective stochastic approach | unverified | 22 | Its page refused an automated read, so the core gives it no access date; check V6 does not count it as the public source a new or changed definition needs |
 | `src-pmpa-001` | Petroleum Marketing Practices Act, 15 U.S.C. 2801 et seq. | unverified | 18 | Its page refused an automated read, so the core gives it no access date; check V6 does not count it as the public source a new or changed definition needs |
 | `src-api-mpms-001` | API Publications Catalog 2025: Petroleum Measurement (Manual of Petroleum Measurement Standards) | partial | 18 | Its page is a hub, catalogue or landing page, not the work itself, so the core gives it no access date; check V6 does not count it as the public source a new or changed definition needs |
-| `src-ccro-002a` | Risk Management Standards for Energy Market Participants, Version 1.0 | not-found | 18 | No public copy found yet; the core still cites the IRI 1.2 minted for it; check V6 does not count it as the public source a new or changed definition needs |
+| `src-ccro-002a` | Risk Management Standards for Energy Market Participants, Version 1.0 | not-found | 18 | No public copy found yet; the core still cites it by a minted IRI, 1.2's moved to the new namespace; check V6 does not count it as the public source a new or changed definition needs |
 | `src-lnl-t2s-001` | Downstream Oil Products Distribution Planning: A Portuguese Case Study | verified-paywalled | 16 | Its text is sold or for members, so only the publisher's page for it was read; check V6 counts it, but the claims it is cited for were not read in it |
 | `src-isda-ma-001` | ISDA Master Agreements and User Guides | unverified | 15 | Its page refused an automated read, so the core gives it no access date; check V6 does not count it as the public source a new or changed definition needs |
 | `src-ftc-adm-001` | Advertising and Marketing | partial | 12 | Its page is a hub, catalogue or landing page, not the work itself, so the core gives it no access date; check V6 does not count it as the public source a new or changed definition needs |
@@ -38,10 +37,8 @@ The sources DS_Business_Process lists and cites, in one place. `build_source_reg
 | `src-ferc-rto-001` | RTOs and ISOs | unverified | 2 | Its page refused an automated read, so the core gives it no access date; check V6 does not count it as the public source a new or changed definition needs |
 | `src-naesb-wgq-001` | Wholesale Gas Quadrant Standards | verified-paywalled | 1 | Its text is sold or for members, so only the publisher's page for it was read; check V6 counts it, but the claims it is cited for were not read in it |
 | `src-ofac-001` | Office of Foreign Assets Control | partial | 1 | Its page is a hub, catalogue or landing page, not the work itself, so the core gives it no access date; check V6 does not count it as the public source a new or changed definition needs |
-| `src-fasb-asc326-001` | ASU 2016-13, Financial Instruments: Credit Losses (Topic 326) | not-found | 1 | No public copy found yet; the core still cites the IRI 1.2 minted for it; check V6 does not count it as the public source a new or changed definition needs |
+| `src-fasb-asc326-001` | ASU 2016-13, Financial Instruments: Credit Losses (Topic 326) | not-found | 1 | No public copy found yet; the core still cites it by a minted IRI, 1.2's moved to the new namespace; check V6 does not count it as the public source a new or changed definition needs |
 | `src-api-653-001` | API 653 Aboveground Storage Tank Inspector (certification program for API Standard 653) | partial | 1 | Its page is a hub, catalogue or landing page, not the work itself, so the core gives it no access date; check V6 does not count it as the public source a new or changed definition needs |
-| `survey-apqc-pcf-downstream-petroleum` | APQC PCF, Downstream Petroleum | crosswalk only | 280 | A crosswalk only (DSBP-DEC-0005); the core cites it by the IRI 1.2 minted, with no address or access date; check V6 does not count it as the public source a new or changed definition needs |
-| `answer-6115309253` | Source-author answer, comment 6115309253 | author's answer | 11 | An answer of 1.2's source author, not a public source; check V6 refuses a new or changed definition that still cites it, even beside a public source |
-| `answer-6116668059` | Source-author answer, comment 6116668059 | author's answer | 6 | An answer of 1.2's source author, not a public source; check V6 refuses a new or changed definition that still cites it, even beside a public source |
+| `survey-apqc-pcf-downstream-petroleum` | APQC PCF, Downstream Petroleum | crosswalk only | 280 | A crosswalk only (DSBP-DEC-0005); the core cites it by a minted IRI, 1.2's moved to the new namespace, with no address or access date; check V6 does not count it as the public source a new or changed definition needs |
 
 The full register, with each source's address, version, access date and note, is `sources.csv`.

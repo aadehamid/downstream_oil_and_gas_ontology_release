@@ -9,8 +9,8 @@ DSBP-DEC-0011).
 * No IRI changes, no process is added or removed, and no migration-map row changes; the approved list is B17's, which
   already holds the core; 556 processes, 19 citing nothing, as before.
 * Checks V2 to V4 and V6 to V8 pass (V1 is left to its pinned test), and the taxonomy gate (DSBP-DEC-0045) holds.
-* The release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050). This batch's test takes that
-  comparison over from B17's.
+* The release files were what build_candidate.py writes, byte for byte (DSBP-DEC-0050), until batch B20's test took
+  that comparison over (DSBP-DEC-0091).
 """
 from __future__ import annotations
 
@@ -229,7 +229,8 @@ def test_the_decision_row_holds_the_title_and_the_figures():
 
 def test_build_status_states_the_v5_figure():
     status = (HERE.parents[1] / "BUILD-STATUS.md").read_text(encoding="utf-8")
-    assert figures(r"V5's N company-term failures", status) == [V5_AFTER, V5_AFTER]
+    # Since batch B20 (DSBP-DEC-0091), BUILD-STATUS gives V5's count after B20, and B19's as "before batch B20".
+    assert figures(r"N before batch B20", status) == [V5_AFTER, V5_AFTER]
     assert figures(r"N before batch B19", status) == [V5_BEFORE, V5_BEFORE]
 
 
@@ -321,38 +322,3 @@ def test_the_core_fails_check_taxonomy_only_where_listed(built, tmp_path):
     assert unlisted == []
     assert got == {row["id"]: int(row["count"]) for row in known}
 
-
-# The applied batch: the release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050) -----------
-
-RELEASE = HERE.parents[1]
-RELEASE_FILES = {"--out": RELEASE / "ontology" / "core" / "core.ttl",
-                 "--map-out": RELEASE / "migration" / "core-process-map.csv",
-                 "--approved-out": RELEASE / "migration" / "core-approved.txt"}
-
-
-@pytest.fixture(scope="module")
-def fresh_build(tmp_path_factory):
-    out = tmp_path_factory.mktemp("fresh")
-    paths = {flag: out / path.name for flag, path in RELEASE_FILES.items()}
-    subprocess.run([sys.executable, str(HERE / "build_candidate.py"),
-                    *[x for flag, path in paths.items() for x in (flag, str(path))]], check=True, cwd=HERE)
-    return paths
-
-
-@pytest.mark.parametrize("flag", sorted(RELEASE_FILES))
-def test_the_release_file_is_what_the_script_writes(fresh_build, flag):
-    assert RELEASE_FILES[flag].read_bytes() == fresh_build[flag].read_bytes()
-
-
-def test_the_release_map_has_its_columns_and_unix_line_ends():
-    data = RELEASE_FILES["--map-out"].read_bytes()
-    assert data.splitlines()[0] == b"baseline_iri,new_iri,status,note"
-    assert b"\r" not in data
-
-
-def test_the_release_approved_list_is_the_batch_list(built):
-    assert d.read_approved(RELEASE_FILES["--approved-out"]) == built[2]
-
-
-def test_b3s_approved_list_is_gone():
-    assert not (RELEASE / "migration" / "core-b3-approved.txt").exists()

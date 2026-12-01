@@ -10,7 +10,17 @@ V1  baseline_untouched      every KPI Store 1.2 release manifest in the recorded
 V2  nothing_lost            every baseline process IRI has exactly one row in the migration map, with a known status;
                             each living concept has its own neutral new ID (DSBP-P-000123) and is in the candidate,
                             and its old IRI is gone; a deprecated row is owl:deprecated in the candidate and no other
-                            row is; an excluded concept has no new IRI and is gone from the candidate
+                            row is; an excluded concept has no new IRI and is gone from the candidate; with --term-map,
+                            every module term (property, class, code list, code-list value) has exactly one row, a
+                            kept one moves to the new namespace with its local path and types (DSBP-DEC-0091), and
+                            none is left or minted in the old module namespace; with --source-map, every source
+                            record the baseline names under the old source namespace has exactly one row, a kept one
+                            either moves to the new namespace with its local path and types (DSBP-DEC-0092) or to a
+                            public web address (batch B6, DSBP-DEC-0054), and no IRI is left or minted in the old
+                            source namespace; with --fact-map, every canonical fact and scoped sequence of the
+                            baseline has exactly one row, a kept one moves to the new namespace with its ends at
+                            their new IRIs and its direct triple held, and an excluded one is gone with its direct
+                            triple (DSBP-DEC-0093)
 V3  only_approved_changed   a concept that differs from the baseline, is excluded, or is new, is on the approved list;
                             so is any other subject (a class, a property, the ontology header) whose statements differ;
                             a blank node is compared by its content and count, so a change inside one counts, and
@@ -41,8 +51,8 @@ V9  competency questions    not built yet; see README.md. It counts as a failure
 Usage, from the repository root:
 
     uv run --with rdflib --with pyshacl --with owlready2 python ds_business_process/validation/dsbp_checks.py \\
-        --candidate <candidate.ttl> --map <migration-map.csv> --approved <approved.txt> [--shapes <shapes.ttl>] \\
-        [--removals <removals.txt>] [--ignore skos:notation ...]
+        --candidate <candidate.ttl> --map <migration-map.csv> --approved <approved.txt> [--term-map <term-map.csv>] \\
+        [--source-map <source-map.csv>] [--fact-map <fact-map.csv>] [--shapes <shapes.ttl>] [--removals <removals.txt>] [--ignore skos:notation ...]
 """
 from __future__ import annotations
 
@@ -70,6 +80,13 @@ MANIFESTS = Path(__file__).resolve().parents[1] / "registers" / "baseline-manife
 OLD_PROC = "https://w3id.org/mpc/ontology/process/"
 CORE = rdflib.Namespace("https://w3id.org/mpc/ontology/modules/core/")
 DSBP = rdflib.Namespace("https://w3id.org/ds-bp/ontology/")
+# The predecessor's source records (dcterms:BibliographicResource) and where batch B21 moves them (DSBP-DEC-0092).
+OLD_SOURCE = "https://w3id.org/mpc/ontology/source/"
+NEW_SOURCE = str(DSBP) + "source/"
+# The predecessor's relationship records: its canonical facts and its scoped sequences, each a node under its own path
+# of the old namespace, which batch B22 gives a disposition each (DSBP-DEC-0093).
+OLD_FACT = "https://w3id.org/mpc/ontology/fact/"
+OLD_SEQUENCE = "https://w3id.org/mpc/ontology/sequence/"
 STATUSES = {"retained", "relabeled", "modified", "deprecated", "excluded"}
 KEEPS_IRI = {"retained", "relabeled", "modified", "deprecated"}  # statuses whose concept lives on under a new IRI
 NEW_PROC = str(DSBP) + "process/"
@@ -243,10 +260,241 @@ def nothing_lost(baseline: rdflib.Graph, rows: list[dict], candidate: rdflib.Gra
     return fails
 
 
+def module_terms(g: rdflib.Graph) -> set[URIRef]:
+    """The module's own terms under the old module namespace: every subject there with an rdf:type, such as a
+    property, a class, a code list's scheme or one of its values. The ontology header's version IRIs have no type and
+    stay with the header. The ontology's own IRI (`.../modules/core`, typed as owl:Ontology and as the processes'
+    skos:ConceptScheme) is not under the namespace, which ends in a slash, so it is not a module term either: it stays
+    for the release batch."""
+    return {s for s in g.subjects(RDF.type, None) if isinstance(s, URIRef) and str(s).startswith(str(CORE))}
+
+
+def moved_iri(old: str) -> str:
+    """Where a module term moves (DSBP-DEC-0091): the new namespace, with the same local path, as V3 and V7 read it."""
+    return str(_same_predicate(URIRef(old)))
+
+
+def source_records(g: rdflib.Graph) -> set[URIRef]:
+    """The source records under the old source namespace: every subject there typed dcterms:BibliographicResource,
+    such as a cited standard or one element of APQC's framework."""
+    return {s for s in g.subjects(RDF.type, DCTERMS.BibliographicResource)
+            if isinstance(s, URIRef) and str(s).startswith(OLD_SOURCE)}
+
+
+def moved_source_iri(old: str) -> str:
+    """Where a source record moves (DSBP-DEC-0092): the new namespace's source path, with the same local path."""
+    return str(_same_predicate(URIRef(old)))
+
+
+def terms_moved(baseline: rdflib.Graph, term_rows: list[dict], candidate: rdflib.Graph | None = None) -> list[str]:
+    """Part of V2, run when a term map is given: every module term of the baseline has exactly one row; a kept one
+    moves to the new namespace with its local path and its types, and its old IRI is gone; an excluded one has a
+    reason, no new IRI, and is gone; no row names anything else, and no term is left or minted in the old module
+    namespace."""
+    fails = []
+    terms = {str(t) for t in module_terms(baseline)}
+    seen: dict[str, int] = {}
+    for r in term_rows:
+        old = r["baseline_iri"]
+        seen[old] = seen.get(old, 0) + 1
+        if r["status"] not in STATUSES:
+            fails.append(f"V2: term {old} has unknown status {r['status']!r}")
+        if r["status"] in KEEPS_IRI:
+            if r.get("new_iri", "") != moved_iri(old):
+                fails.append(f"V2: term {old} is {r['status']} but its new IRI {r.get('new_iri', '')!r} is not "
+                             f"{moved_iri(old)} (DSBP-DEC-0091)")
+            elif candidate is not None:
+                want = set(baseline.objects(URIRef(old), RDF.type))
+                got = {_same_predicate(t) for t in candidate.objects(URIRef(r["new_iri"]), RDF.type)}
+                if {_same_predicate(t) for t in want} != got:
+                    fails.append(f"V2: term {local_id(old)} is {r['status']} but its new IRI does not carry its "
+                                 f"types in the candidate")
+        if r["status"] == "excluded":
+            if not r.get("note", "").strip():
+                fails.append(f"V2: term {old} is excluded with no reason in the note column")
+            if r.get("new_iri", "").strip():
+                fails.append(f"V2: term {old} is excluded but still has a new IRI")
+        o = URIRef(old)
+        if candidate is not None and ((o, None, None) in candidate or (None, None, o) in candidate
+                                      or (None, o, None) in candidate):
+            fails.append(f"V2: term {old} has a row in the term map but its old IRI is still in the candidate")
+    fails += [f"V2: term {t} has {seen.get(t, 0)} rows in the term map; it needs exactly one"
+              for t in sorted(terms) if seen.get(t, 0) != 1]
+    fails += [f"V2: term map row {x} is not a module term of the baseline" for x in sorted(set(seen) - terms)]
+    if candidate is not None:
+        fails += [f"V2: {t} is a term in the old module namespace, which the term map moves"
+                  for t in sorted(map(str, module_terms(candidate))) if t not in seen]
+    return fails
+
+
+def sources_moved(baseline: rdflib.Graph, source_rows: list[dict], candidate: rdflib.Graph | None = None) -> list[str]:
+    """Part of V2, run when a source map is given: every source record of the baseline under the old source namespace
+    has exactly one row. A kept one either moves to the new namespace with its local path, keeping its types
+    (DSBP-DEC-0092), or moved to a public web address, where the candidate holds a source record (batch B6,
+    DSBP-DEC-0054); either way its old IRI is gone and no other row moves there. An excluded one has a reason, no new
+    IRI, and is gone. An excluded or re-pointed one is not in the candidate under the new source namespace either.
+    No row names anything else, and no IRI is left or minted in the old source namespace."""
+    fails = []
+    records = {str(t) for t in source_records(baseline)}
+    seen: dict[str, int] = {}
+    news: dict[str, int] = {}
+    for r in source_rows:
+        old, new = r["baseline_iri"], r.get("new_iri", "").strip()
+        seen[old] = seen.get(old, 0) + 1
+        if r["status"] not in STATUSES:
+            fails.append(f"V2: source {old} has unknown status {r['status']!r}")
+        if r["status"] in KEEPS_IRI:
+            news[new] = news.get(new, 0) + 1
+            if new == moved_source_iri(old):
+                if candidate is not None:
+                    want = {_same_predicate(t) for t in baseline.objects(URIRef(old), RDF.type)}
+                    if want != {_same_predicate(t) for t in candidate.objects(URIRef(new), RDF.type)}:
+                        fails.append(f"V2: source {local_id(old)} is {r['status']} but its new IRI does not carry "
+                                     f"its types in the candidate")
+            elif _is_url(new):
+                if candidate is not None and (URIRef(new), RDF.type, DCTERMS.BibliographicResource) not in candidate:
+                    fails.append(f"V2: source {local_id(old)} moved to {new}, which is not a source record in the "
+                                 f"candidate")
+            else:
+                fails.append(f"V2: source {old} is {r['status']} but its new IRI {new!r} is neither "
+                             f"{moved_source_iri(old)} (DSBP-DEC-0092) nor a public web address")
+        if r["status"] == "excluded":
+            if not r.get("note", "").strip():
+                fails.append(f"V2: source {old} is excluded with no reason in the note column")
+            if new:
+                fails.append(f"V2: source {old} is excluded but still has a new IRI")
+        o = URIRef(old)
+        if candidate is not None and ((o, None, None) in candidate or (None, None, o) in candidate):
+            fails.append(f"V2: source {old} has a row in the source map but its old IRI is still in the candidate")
+        # Checks V3 and V7 read the new-namespace IRI as the baseline record, so a record the map excludes or sends to
+        # a web address must not appear there either, as subject or object.
+        m = URIRef(moved_source_iri(old))
+        if candidate is not None and new != str(m) and ((m, None, None) in candidate or (None, None, m) in candidate):
+            fails.append(f"V2: source {local_id(old)} is {r['status']} but is in the candidate under the new source "
+                         f"namespace as {m}")
+    fails += [f"V2: source {t} has {seen.get(t, 0)} rows in the source map; it needs exactly one"
+              for t in sorted(records) if seen.get(t, 0) != 1]
+    fails += [f"V2: source map row {x} is not a source record of the baseline" for x in sorted(set(seen) - records)]
+    fails += [f"V2: the new IRI {x} is given to {n} sources; each needs its own" for x, n in sorted(news.items())
+              if n > 1]
+    if candidate is not None:
+        left = sorted({str(x) for t in candidate for x in t if isinstance(x, URIRef) and str(x).startswith(OLD_SOURCE)})
+        fails += [f"V2: {x} is in the old source namespace, which the source map empties" for x in left
+                  if x not in seen]
+    return fails
+
+
+def relationship_records(g: rdflib.Graph) -> set[URIRef]:
+    """The relationship records under the old namespace: every subject under its fact or sequence path typed a
+    canonical fact or a scoped sequence, in the old module namespace or the new one."""
+    types = {CORE.CanonicalFact, CORE.ScopedSequence, DSBP.CanonicalFact, DSBP.ScopedSequence}
+    return {s for t in types for s in g.subjects(RDF.type, t)
+            if isinstance(s, URIRef) and str(s).startswith((OLD_FACT, OLD_SEQUENCE))}
+
+
+def _direct(g: rdflib.Graph, fact: URIRef) -> tuple | None:
+    """The direct triple a canonical fact records, from its subject, predicate and object, in either namespace."""
+    def one(name: str):
+        return g.value(fact, CORE[name]) or g.value(fact, DSBP[name])
+    s, p, o = one("factSubject"), one("factPredicate"), one("factObject")
+    return (s, p, o) if s is not None and p is not None and o is not None else None
+
+
+def facts_dispositioned(baseline: rdflib.Graph, fact_rows: list[dict], candidate: rdflib.Graph | None = None,
+                        rows: list[dict] | None = None) -> list[str]:
+    """Part of V2, run when a fact map is given: every canonical fact and scoped sequence of the baseline under the old
+    namespace has exactly one row. A kept one moves to the new namespace, keeping its types, and its ends are the new
+    IRIs the process map gives the baseline's ends, so the check covers the two ends of every fact the reference keeps
+    (skill gap SG-13); a kept fact's direct triple holds. An excluded one has a reason, no new IRI, and is gone, and so
+    is the direct triple a fact records. No row names anything else, and no relationship record is left in the old
+    namespace. With a candidate, no direct relationship between processes is left without a fact recording it."""
+    fails = []
+    mapping = old_to_new(rows or [])
+    records = {str(t) for t in relationship_records(baseline)}
+    seen: dict[str, int] = {}
+    news: dict[str, int] = {}
+
+    def moved(x):
+        return _same_predicate(URIRef(mapping.get(str(x), str(x)))) if x is not None else None
+
+    def holds(triple) -> bool:
+        """The direct triple, its ends at their new IRIs, with its predicate in either namespace."""
+        s, p, o = triple
+        return any((moved(s), q, moved(o)) in candidate for q in (p, moved(p)))
+
+    for r in fact_rows:
+        old, new = r["baseline_iri"], r.get("new_iri", "").strip()
+        seen[old] = seen.get(old, 0) + 1
+        o = URIRef(old)
+        direct = _direct(baseline, o)
+        if r["status"] not in {"retained", "excluded"}:
+            fails.append(f"V2: fact {old} has status {r['status']!r}; a fact is retained or excluded")
+        if r["status"] == "retained":
+            news[new] = news.get(new, 0) + 1
+            if not new.startswith(str(DSBP)):
+                fails.append(f"V2: fact {old} is retained but its new IRI {new!r} is not in the new namespace")
+            elif candidate is not None:
+                n = URIRef(new)
+                want = {_same_predicate(t) for t in baseline.objects(o, RDF.type)}
+                if want != {_same_predicate(t) for t in candidate.objects(n, RDF.type)}:
+                    fails.append(f"V2: fact {local_id(old)} is retained but its new IRI does not carry its types")
+                for name in ("factSubject", "factObject", "earlierProcess", "laterProcess"):
+                    end = baseline.value(o, CORE[name])
+                    if end is not None and moved(end) not in {candidate.value(n, DSBP[name]),
+                                                              candidate.value(n, CORE[name])}:
+                        fails.append(f"V2: fact {local_id(old)} is retained but its {name} is not the new IRI of "
+                                     f"the baseline's {local_id(str(end))}")
+                if direct is not None and not holds(direct):
+                    fails.append(f"V2: fact {local_id(old)} is retained but its direct triple is gone")
+        if r["status"] == "excluded":
+            if not r.get("note", "").strip():
+                fails.append(f"V2: fact {old} is excluded with no reason in the note column")
+            if new:
+                fails.append(f"V2: fact {old} is excluded but still has a new IRI")
+            if candidate is not None and direct is not None and holds(direct):
+                fails.append(f"V2: fact {local_id(old)} is excluded but its direct triple is still in the candidate")
+        if candidate is not None and ((o, None, None) in candidate or (None, None, o) in candidate):
+            fails.append(f"V2: fact {old} has a row in the fact map but its old IRI is still in the candidate")
+    fails += [f"V2: fact {t} has {seen.get(t, 0)} rows in the fact map; it needs exactly one"
+              for t in sorted(records) if seen.get(t, 0) != 1]
+    fails += [f"V2: fact map row {x} is not a canonical fact or scoped sequence of the baseline"
+              for x in sorted(set(seen) - records)]
+    fails += [f"V2: the new IRI {x} is given to {n} facts; each needs its own" for x, n in sorted(news.items())
+              if n > 1]
+    if candidate is not None:
+        left = sorted({str(x) for t in candidate for x in t
+                       if isinstance(x, URIRef) and str(x).startswith((OLD_FACT, OLD_SEQUENCE))})
+        fails += [f"V2: {x} is in the old namespace's fact or sequence path, which the fact map empties" for x in left
+                  if x not in seen]
+        fails += unrecorded_relationships(baseline, candidate)
+    return fails
+
+
+def unrecorded_relationships(baseline: rdflib.Graph, candidate: rdflib.Graph) -> list[str]:
+    """Part of V2, run with the fact map: every direct triple between two processes with one of the baseline facts'
+    predicates, in either namespace, is recorded by a canonical fact node in the candidate, so no relationship enters
+    the core without a record (DSBP-DEC-0093). Whether that record carries public evidence is for the relationship
+    batch's own check."""
+    names = {str(_direct(baseline, f)[1])[len(str(CORE)):] for f in relationship_records(baseline)
+             if _direct(baseline, f) is not None}
+    procs = processes(candidate)
+    recorded = {(s, _same_predicate(p), o) for f in set(candidate.subjects(RDF.type, CORE.CanonicalFact))
+                | set(candidate.subjects(RDF.type, DSBP.CanonicalFact)) if (t := _direct(candidate, f)) is not None
+                for s, p, o in [t]}
+    return [f"V2: the relationship {local_id(str(s))} {n} {local_id(str(o))} has no canonical fact recording it"
+            for n in sorted(names) for p in (CORE[n], DSBP[n]) for s, o in sorted(candidate.subject_objects(p))
+            if s in procs and o in procs and (s, _same_predicate(p), o) not in recorded]
+
+
 # V3 ---------------------------------------------------------------------------------------------------------------
 def _same_predicate(p: URIRef) -> URIRef:
-    """A module property moved from the old namespace to the new one is the same property for V3 and V7."""
-    return URIRef(str(p).replace(str(CORE), str(DSBP), 1)) if str(p).startswith(str(CORE)) else p
+    """A module term or a source record moved from the old namespace to the new one with its local path is the same
+    IRI for V3 and V7 (DSBP-DEC-0091, DSBP-DEC-0092)."""
+    if str(p).startswith(str(CORE)):
+        return URIRef(str(p).replace(str(CORE), str(DSBP), 1))
+    if str(p).startswith(OLD_SOURCE):
+        return URIRef(NEW_SOURCE + str(p)[len(OLD_SOURCE):])
+    return p
 
 
 def _statements(g: rdflib.Graph, s, mapping: dict[str, str], ignore: frozenset = frozenset(),
@@ -358,7 +606,13 @@ def only_approved_changed(baseline: rdflib.Graph, candidate: rdflib.Graph, rows:
             fails.append(f"V3: {local_id(str(s))} is a new concept but is not on the approved list")
     before, after = _others(baseline, mapping, ignore), _others(candidate, {}, ignore)
     for s in sorted(set(before) | set(after), key=str):
-        if before.get(s, set()) != after.get(s, set()) and local_id(str(s)) not in approved and str(s) not in approved:
+        # A source record is compared under its new IRI. A record the candidate removes may be approved by its old
+        # IRI, as batch B6's list names the records it re-pointed (DSBP-DEC-0054, DSBP-DEC-0092); a record the
+        # candidate adds or changes must be approved by its own name.
+        names = {local_id(str(s)), str(s)}
+        if str(s).startswith(NEW_SOURCE) and not after.get(s):
+            names.add(OLD_SOURCE + str(s)[len(NEW_SOURCE):])
+        if before.get(s, set()) != after.get(s, set()) and not names & approved:
             fails.append(f"V3: {s} is not a process, changed, and is not on the approved list "
                          f"({len(before.get(s, set()) - after.get(s, set()))} statements removed, "
                          f"{len(after.get(s, set()) - before.get(s, set()))} added)")
@@ -366,6 +620,11 @@ def only_approved_changed(baseline: rdflib.Graph, candidate: rdflib.Graph, rows:
     for s, p, _ in sorted(candidate):
         if str(p).startswith(str(CORE)) and (s, _same_predicate(p), None) in candidate:
             fails.append(f"V3: {local_id(str(s))} carries {local_id(str(p))} in both the old and the new namespace")
+    # Likewise a source record in both namespaces at once (DSBP-DEC-0092).
+    for s in sorted({s for s in candidate.subjects() if isinstance(s, URIRef) and str(s).startswith(OLD_SOURCE)},
+                    key=str):
+        if (_same_predicate(s), None, None) in candidate:
+            fails.append(f"V3: the source record {local_id(str(s))} is in both the old and the new namespace")
     return sorted(set(fails), key=fails.index)
 
 
@@ -708,6 +967,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--candidate", type=Path, required=True)
     ap.add_argument("--map", type=Path, required=True)
     ap.add_argument("--approved", type=Path)
+    ap.add_argument("--term-map", type=Path,
+                    help="the module terms' map (migration/core-term-map.csv); V2 then checks their move too")
+    ap.add_argument("--source-map", type=Path,
+                    help="the source records' map (migration/core-source-map.csv); V2 then checks their move too")
+    ap.add_argument("--fact-map", type=Path,
+                    help="the canonical facts' and scoped sequences' map (migration/core-fact-map.csv); V2 then checks "
+                         "their dispositions too")
     ap.add_argument("--shapes", type=Path)
     ap.add_argument("--removals", type=Path, help="approved removals of statements, one `S P O` per line (V7)")
     ap.add_argument("--baseline", type=Path, default=BASELINE_CORE)
@@ -722,7 +988,10 @@ def main(argv: list[str] | None = None) -> int:
     ignore = frozenset(expand(x) for x in a.ignore)
     checks = {
         "V1": lambda: baseline_untouched(),
-        "V2": lambda: nothing_lost(baseline, rows, candidate),
+        "V2": lambda: nothing_lost(baseline, rows, candidate) + (
+            terms_moved(baseline, read_map(a.term_map), candidate) if a.term_map else []) + (
+            sources_moved(baseline, read_map(a.source_map), candidate) if a.source_map else []) + (
+            facts_dispositioned(baseline, read_map(a.fact_map), candidate, rows) if a.fact_map else []),
         "V3": lambda: only_approved_changed(baseline, candidate, rows, approved, ignore),
         "V4": lambda: structure(candidate, a.shapes),
         "V5": lambda: company_neutral(candidate),

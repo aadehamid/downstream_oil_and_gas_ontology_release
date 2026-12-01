@@ -12,8 +12,9 @@ Left: the definition of the reference-model assumption (B17's README says why), 
 and its version, and every IRI, the version IRI, the namespace and the prefix. No process, concept or migration-map row
 changes, and no change note is added, since the ontology header carries none.
 
-It writes the working core, the migration map and the approved list, and the tests fail when a committed file differs
-by one byte from a fresh run (DSBP-DEC-0050). `read_texts` refuses a list that breaks B17's rules for its list, and
+It wrote the working core, the migration map and the approved list, and the tests failed when a committed file
+differed by one byte from a fresh run (DSBP-DEC-0050), until batch B20's script and test took them over
+(DSBP-DEC-0091). `read_texts` refuses a list that breaks B17's rules for its list, and
 `apply` refuses a row whose old text is not the subject's one value of that field on B17's core.
 """
 from __future__ import annotations

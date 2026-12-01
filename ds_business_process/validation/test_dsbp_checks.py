@@ -1173,3 +1173,366 @@ def test_v5_treats_a_minted_iri_in_any_scheme_as_minted(tmp_path):
     g = rdflib.Graph()
     g.add((URIRef(d.NEW_PROC + "DSBP-P-000001"), DCTERMS.source, URIRef("ftp://w3id.org/mpc/source/x")))
     assert any("w3id.org/mpc" in f for f in d.company_neutral(g, terms, tmp_path / "none.csv"))
+
+
+# V2, the module terms' move (DSBP-DEC-0091) -------------------------------------------------------------------------
+
+@pytest.fixture(scope="session")
+def term_rows(baseline) -> list[dict]:
+    return [{"baseline_iri": str(t), "new_iri": d.moved_iri(str(t)), "status": "retained", "note": ""}
+            for t in sorted(d.module_terms(baseline), key=str)]
+
+
+@pytest.fixture(scope="session")
+def moved(candidate, term_rows) -> rdflib.Graph:
+    """The identity candidate with every module term moved to the new namespace, and nothing else changed."""
+    m = {URIRef(r["baseline_iri"]): URIRef(r["new_iri"]) for r in term_rows}
+    out = rdflib.Graph()
+    for s, p, o in candidate:
+        out.add((m.get(s, s), m.get(p, p), m.get(o, o)))
+    return out
+
+
+def test_the_module_terms_are_the_typed_subjects_under_the_old_module_namespace(baseline):
+    terms = d.module_terms(baseline)
+    assert len(terms) == 104
+    assert URIRef(str(d.CORE) + "2.4.0") not in terms           # the header's version IRI stays with the header
+    assert d.CORE.holdStatus in terms and d.CORE.HoldStatus in terms
+    assert d.moved_iri(str(d.CORE) + "hold-status/no-hold") == "https://w3id.org/ds-bp/ontology/hold-status/no-hold"
+
+
+def test_v2_passes_on_the_terms_moved_and_the_other_checks_see_no_change(baseline, rows, term_rows, moved):
+    assert d.terms_moved(baseline, term_rows, moved) == []
+    assert d.nothing_lost(baseline, rows, moved) == []
+    assert d.only_approved_changed(baseline, moved, rows, set()) == []
+    assert d.relationships_kept(baseline, moved, rows) == []
+
+
+def test_v2_fails_when_a_term_has_no_row_two_rows_or_a_row_for_something_else(baseline, term_rows):
+    extra = {"baseline_iri": d.NEW_PROC + "DSBP-P-000001", "new_iri": "", "status": "retained", "note": ""}
+    fails = d.terms_moved(baseline, term_rows[1:] + [term_rows[2], extra])
+    assert f"V2: term {term_rows[0]['baseline_iri']} has 0 rows in the term map; it needs exactly one" in fails
+    assert f"V2: term {term_rows[2]['baseline_iri']} has 2 rows in the term map; it needs exactly one" in fails
+    assert any("is not a module term of the baseline" in f for f in fails)
+
+
+def test_v2_fails_when_a_term_gets_another_name_or_loses_its_type(baseline, term_rows, moved):
+    renamed = [dict(r) for r in term_rows]
+    renamed[0]["new_iri"] = "https://w3id.org/ds-bp/ontology/DSBP-X-000001"
+    assert any("(DSBP-DEC-0091)" in f for f in d.terms_moved(baseline, renamed))
+    g = copy(moved)
+    new = URIRef(term_rows[0]["new_iri"])
+    g.remove((new, RDF.type, None))
+    assert any("does not carry its types" in f for f in d.terms_moved(baseline, term_rows, g))
+
+
+def test_v2_fails_when_an_old_term_iri_is_left_or_a_term_is_minted_in_the_old_namespace(baseline, term_rows, moved):
+    g = copy(moved)
+    s = sorted(d.processes(g), key=str)[0]
+    g.add((s, URIRef(term_rows[0]["baseline_iri"]), Literal("x")))      # the old property, used again
+    assert any("its old IRI is still in the candidate" in f for f in d.terms_moved(baseline, term_rows, g))
+    g = copy(moved)
+    g.add((d.CORE.newTerm, RDF.type, OWL.ObjectProperty))
+    assert "V2: https://w3id.org/mpc/ontology/modules/core/newTerm is a term in the old module namespace, which the " \
+           "term map moves" in d.terms_moved(baseline, term_rows, g)
+
+
+def test_v2_fails_on_an_exclusion_with_no_reason_or_a_new_iri(baseline, term_rows):
+    broken = [dict(r) for r in term_rows]
+    broken[0].update(status="excluded")
+    fails = d.terms_moved(baseline, broken)
+    assert any("excluded with no reason" in f for f in fails)
+    assert any("excluded but still has a new IRI" in f for f in fails)
+
+
+def test_the_command_line_checks_the_term_map(tmp_path, baseline, rows, term_rows, moved):
+    cand, mp, tm = tmp_path / "c.ttl", tmp_path / "m.csv", tmp_path / "t.csv"
+    moved.serialize(cand, format="turtle")
+    for path, data in ((mp, rows), (tm, term_rows[1:])):
+        with path.open("w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, fieldnames=["baseline_iri", "new_iri", "status", "note"])
+            w.writeheader()
+            w.writerows(data)
+    args = ["--candidate", str(cand), "--map", str(mp), "--skip", "V1", "V3", "V4", "V5", "V6", "V7", "V8", "V9"]
+    assert d.main(args) == 0
+    assert d.main(args + ["--term-map", str(tm)]) == 1
+
+
+# V2, the source records' move (DSBP-DEC-0092) -----------------------------------------------------------------------
+
+@pytest.fixture(scope="session")
+def source_rows(baseline) -> list[dict]:
+    return [{"baseline_iri": str(t), "new_iri": d.moved_source_iri(str(t)), "status": "retained", "note": ""}
+            for t in sorted(d.source_records(baseline), key=str)]
+
+
+@pytest.fixture(scope="session")
+def sources_out(candidate, source_rows) -> rdflib.Graph:
+    """The identity candidate with every source record moved to the new namespace, and nothing else changed."""
+    m = {URIRef(r["baseline_iri"]): URIRef(r["new_iri"]) for r in source_rows}
+    out = rdflib.Graph()
+    for s, p, o in candidate:
+        out.add((m.get(s, s), p, m.get(o, o)))
+    return out
+
+
+def test_the_source_records_are_the_bibliographic_resources_under_the_old_source_namespace(baseline):
+    records = d.source_records(baseline)
+    assert len(records) == 302
+    assert URIRef(d.OLD_SOURCE + "src-ccro-002a") in records
+    assert d.moved_source_iri(d.OLD_SOURCE + "apqc-pcf-7.2.2/element/10003") == \
+        "https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10003"
+
+
+def test_v2_passes_on_the_sources_moved_and_the_other_checks_see_no_change(baseline, rows, source_rows, sources_out):
+    assert d.sources_moved(baseline, source_rows, sources_out) == []
+    assert d.nothing_lost(baseline, rows, sources_out) == []
+    assert d.only_approved_changed(baseline, sources_out, rows, set()) == []
+    assert d.relationships_kept(baseline, sources_out, rows) == []
+
+
+def test_v3_accepts_an_approval_that_names_a_removed_record_by_its_old_iri(baseline, rows, source_rows, sources_out):
+    # Batch B6's list names the records it re-pointed by their old IRIs (DSBP-DEC-0054).
+    g = copy(sources_out)
+    removed = URIRef(source_rows[0]["new_iri"])
+    g.remove((removed, None, None))
+    assert any("is not a process, changed" in f for f in d.only_approved_changed(baseline, g, rows, set()))
+    assert d.only_approved_changed(baseline, g, rows, {source_rows[0]["baseline_iri"]}) == []
+
+
+def test_v3_needs_its_own_name_for_a_record_added_or_changed_under_the_new_namespace(baseline, rows, source_rows,
+                                                                                    sources_out):
+    g = copy(sources_out)
+    changed = URIRef(source_rows[0]["new_iri"])
+    g.add((changed, DCTERMS.title, Literal("changed", lang="en")))
+    added = URIRef(d.NEW_SOURCE + "a-record-the-baseline-lacks")
+    g.add((added, DCTERMS.title, Literal("added", lang="en")))
+    old_names = {source_rows[0]["baseline_iri"], d.OLD_SOURCE + "a-record-the-baseline-lacks"}
+    fails = d.only_approved_changed(baseline, g, rows, old_names)
+    assert any(str(changed) in f for f in fails) and any(str(added) in f for f in fails)
+    assert d.only_approved_changed(baseline, g, rows, {str(changed), str(added)}) == []
+
+
+def test_v3_fails_when_a_source_record_is_in_both_namespaces(baseline, rows, source_rows, sources_out):
+    g = copy(sources_out)
+    old, new = URIRef(source_rows[0]["baseline_iri"]), URIRef(source_rows[0]["new_iri"])
+    for _, p, o in list(g.triples((new, None, None))):
+        g.add((old, p, o))
+    fails = d.only_approved_changed(baseline, g, rows, {str(old)})
+    assert f"V3: the source record {d.local_id(str(old))} is in both the old and the new namespace" in fails
+
+
+def test_v2_fails_when_a_source_has_no_row_two_rows_or_a_row_for_something_else(baseline, source_rows):
+    extra = {"baseline_iri": d.NEW_PROC + "DSBP-P-000001", "new_iri": "", "status": "retained", "note": ""}
+    fails = d.sources_moved(baseline, source_rows[1:] + [source_rows[2], extra])
+    assert f"V2: source {source_rows[0]['baseline_iri']} has 0 rows in the source map; it needs exactly one" in fails
+    assert f"V2: source {source_rows[2]['baseline_iri']} has 2 rows in the source map; it needs exactly one" in fails
+    assert any("is not a source record of the baseline" in f for f in fails)
+    assert any("is given to 2 sources" in f for f in fails)
+
+
+def _ccro(source_rows) -> int:
+    return next(i for i, r in enumerate(source_rows) if r["baseline_iri"].endswith("/src-ccro-002a"))
+
+
+@pytest.mark.parametrize("keep", ["record", "citations"])
+def test_v2_fails_when_an_excluded_source_is_under_the_new_namespace(baseline, source_rows, sources_out, keep):
+    # Round 1's finding 1: the private workbook put back under the new namespace, as a record or by its citations.
+    rows = [dict(r) for r in source_rows]
+    i = _ccro(rows)
+    rows[i].update(status="excluded", new_iri="", note="private (a test)")
+    g, m = copy(sources_out), URIRef(source_rows[i]["new_iri"])
+    g.remove((m, None, None) if keep == "citations" else (None, None, m))
+    fails = d.sources_moved(baseline, rows, g)
+    assert any("src-ccro-002a is excluded but is in the candidate under the new source namespace" in f for f in fails)
+    g.remove((m, None, None))
+    g.remove((None, None, m))
+    assert not any("under the new source namespace" in f for f in d.sources_moved(baseline, rows, g))
+
+
+def test_v2_fails_when_a_re_pointed_source_is_under_the_new_namespace(baseline, source_rows, sources_out):
+    rows = [dict(r) for r in source_rows]
+    i = _ccro(rows)
+    address = URIRef("https://www.example.org/a-work")
+    rows[i].update(status="modified", new_iri=str(address))
+    g, m = copy(sources_out), URIRef(source_rows[i]["new_iri"])
+    g.add((address, RDF.type, DCTERMS.BibliographicResource))
+    fails = d.sources_moved(baseline, rows, g)
+    assert any("src-ccro-002a is modified but is in the candidate under the new source namespace" in f for f in fails)
+    for t in list(g.triples((m, None, None))) + list(g.triples((None, None, m))):
+        g.remove(t)
+    assert not any("under the new source namespace" in f for f in d.sources_moved(baseline, rows, g))
+
+
+def test_v2_fails_when_a_source_gets_another_name_an_address_not_held_or_loses_its_type(baseline, source_rows,
+                                                                                         sources_out):
+    renamed = [dict(r) for r in source_rows]
+    renamed[0]["new_iri"] = "https://w3id.org/ds-bp/ontology/source/DSBP-S-000001"
+    assert any("(DSBP-DEC-0092)" in f for f in d.sources_moved(baseline, renamed))
+    renamed[0]["new_iri"] = "https://www.example.org/a-work"
+    assert any("is not a source record in the candidate" in f for f in d.sources_moved(baseline, renamed, sources_out))
+    g = copy(sources_out)
+    g.remove((URIRef(source_rows[0]["new_iri"]), RDF.type, None))
+    assert any("does not carry its types" in f for f in d.sources_moved(baseline, source_rows, g))
+
+
+def test_v2_fails_when_an_old_source_iri_is_left_or_one_is_minted_in_the_old_namespace(baseline, source_rows,
+                                                                                       sources_out):
+    g = copy(sources_out)
+    s = sorted(d.processes(g), key=str)[0]
+    g.add((s, DCTERMS.source, URIRef(source_rows[0]["baseline_iri"])))       # the old record, cited again
+    assert any("its old IRI is still in the candidate" in f for f in d.sources_moved(baseline, source_rows, g))
+    g = copy(sources_out)
+    g.add((s, DCTERMS.source, URIRef(d.OLD_SOURCE + "a-new-work")))
+    assert "V2: https://w3id.org/mpc/ontology/source/a-new-work is in the old source namespace, which the source " \
+           "map empties" in d.sources_moved(baseline, source_rows, g)
+
+
+def test_v2_fails_on_a_source_exclusion_with_no_reason_or_a_new_iri(baseline, source_rows):
+    broken = [dict(r) for r in source_rows]
+    broken[0].update(status="excluded")
+    fails = d.sources_moved(baseline, broken)
+    assert any("excluded with no reason" in f for f in fails)
+    assert any("excluded but still has a new IRI" in f for f in fails)
+
+
+def test_the_command_line_checks_the_source_map(tmp_path, baseline, rows, source_rows, sources_out):
+    cand, mp, sm = tmp_path / "c.ttl", tmp_path / "m.csv", tmp_path / "s.csv"
+    sources_out.serialize(cand, format="turtle")
+    for path, data in ((mp, rows), (sm, source_rows[1:])):
+        with path.open("w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, fieldnames=["baseline_iri", "new_iri", "status", "note"])
+            w.writeheader()
+            w.writerows(data)
+    args = ["--candidate", str(cand), "--map", str(mp), "--skip", "V1", "V3", "V4", "V5", "V6", "V7", "V8", "V9"]
+    assert d.main(args) == 0
+    assert d.main(args + ["--source-map", str(sm)]) == 1
+
+
+# V2, the canonical facts' and scoped sequences' dispositions (DSBP-DEC-0093) ---------------------------------------
+
+def _without_facts(g: rdflib.Graph) -> rdflib.Graph:
+    """The graph with every relationship record and every fact's direct triple removed, and nothing else changed."""
+    out = copy(g)
+    for r in d.relationship_records(g):
+        direct = d._direct(g, r)
+        if direct is not None:
+            out.remove(direct)
+        out.remove((r, None, None))
+        out.remove((None, None, r))
+    return out
+
+
+@pytest.fixture(scope="session")
+def fact_rows(baseline) -> list[dict]:
+    return [{"baseline_iri": str(t), "new_iri": "", "status": "excluded", "note": "held: test"}
+            for t in sorted(d.relationship_records(baseline), key=str)]
+
+
+@pytest.fixture(scope="session")
+def facts_out(candidate) -> rdflib.Graph:
+    return _without_facts(candidate)
+
+
+def a_fact(baseline) -> URIRef:
+    return sorted(x for x in d.relationship_records(baseline) if str(x).startswith(d.OLD_FACT))[0]
+
+
+def test_the_relationship_records_are_the_facts_and_sequences_under_the_old_namespace(baseline):
+    records = d.relationship_records(baseline)
+    assert len(records) == 657
+    assert sum(1 for r in records if str(r).startswith(d.OLD_FACT)) == 640
+    assert sum(1 for r in records if str(r).startswith(d.OLD_SEQUENCE)) == 17
+    s, p, o = d._direct(baseline, a_fact(baseline))
+    assert (s, p, o) in baseline and p == d.CORE.precedes
+
+
+def test_v2_passes_when_every_fact_is_excluded_with_its_direct_triple(baseline, rows, fact_rows, facts_out):
+    assert d.facts_dispositioned(baseline, fact_rows, facts_out, rows) == []
+    assert d.nothing_lost(baseline, rows, facts_out) == []
+
+
+def test_v2_fails_when_an_excluded_facts_direct_triple_stays(baseline, rows, candidate, fact_rows):
+    g = copy(candidate)
+    for r in d.relationship_records(candidate):
+        g.remove((r, None, None))
+    fails = d.facts_dispositioned(baseline, fact_rows, g, rows)
+    assert any("is excluded but its direct triple is still in the candidate" in f for f in fails)
+    assert not any("old IRI is still in the candidate" in f for f in fails)
+
+
+def test_v2_checks_the_ends_and_the_direct_triple_of_a_kept_fact(baseline, rows, candidate, fact_rows, facts_out):
+    fact = a_fact(baseline)
+    new = URIRef("https://w3id.org/ds-bp/ontology/fact/F-000001")
+    kept = [dict(r) for r in fact_rows]
+    i = next(k for k, r in enumerate(kept) if r["baseline_iri"] == str(fact))
+    kept[i].update(status="retained", new_iri=str(new), note="promoted: test")
+    old_fact = next(x for x in d.relationship_records(candidate) if x == fact)
+    g = copy(facts_out)
+    for p, o in candidate.predicate_objects(old_fact):
+        g.add((new, d._same_predicate(p), o))
+    g.add(d._direct(candidate, old_fact))
+    assert d.facts_dispositioned(baseline, kept, g, rows) == []
+    wrong = copy(g)
+    wrong.remove((new, d.DSBP.factObject, None))
+    wrong.add((new, d.DSBP.factObject, URIRef(d.NEW_PROC + "DSBP-P-999999")))
+    assert any("its factObject is not the new IRI" in f for f in d.facts_dispositioned(baseline, kept, wrong, rows))
+    gone = copy(g)
+    gone.remove(d._direct(candidate, old_fact))
+    assert any("its direct triple is gone" in f for f in d.facts_dispositioned(baseline, kept, gone, rows))
+    kept[i]["new_iri"] = d.OLD_FACT + "elsewhere"
+    assert any("is not in the new namespace" in f for f in d.facts_dispositioned(baseline, kept))
+
+
+def test_v2_fails_when_a_fact_has_no_row_two_rows_a_row_for_something_else_or_a_bad_status(baseline, fact_rows):
+    extra = {"baseline_iri": d.NEW_PROC + "DSBP-P-000001", "new_iri": "", "status": "excluded", "note": "x"}
+    odd = dict(fact_rows[3], status="modified")
+    fails = d.facts_dispositioned(baseline, fact_rows[1:3] + [fact_rows[2], odd, extra] + fact_rows[4:])
+    assert f"V2: fact {fact_rows[0]['baseline_iri']} has 0 rows in the fact map; it needs exactly one" in fails
+    assert f"V2: fact {fact_rows[2]['baseline_iri']} has 2 rows in the fact map; it needs exactly one" in fails
+    assert any("is not a canonical fact or scoped sequence of the baseline" in f for f in fails)
+    assert any("a fact is retained or excluded" in f for f in fails)
+
+
+def test_v2_fails_when_an_old_fact_iri_is_left_or_one_is_minted_in_the_old_namespace(baseline, rows, fact_rows,
+                                                                                     facts_out):
+    g = copy(facts_out)
+    g.add((URIRef(fact_rows[0]["baseline_iri"]), RDFS.comment, Literal("x")))
+    assert any("its old IRI is still in the candidate" in f
+               for f in d.facts_dispositioned(baseline, fact_rows, g, rows))
+    g = copy(facts_out)
+    g.add((URIRef(d.OLD_SEQUENCE + "a-new-one"), RDFS.comment, Literal("x")))
+    assert "V2: https://w3id.org/mpc/ontology/sequence/a-new-one is in the old namespace's fact or sequence path, " \
+           "which the fact map empties" in d.facts_dispositioned(baseline, fact_rows, g, rows)
+
+
+def test_v2_fails_on_a_fact_exclusion_with_no_reason_or_a_new_iri(baseline, fact_rows):
+    broken = [dict(r) for r in fact_rows]
+    broken[0].update(note="", new_iri="https://w3id.org/ds-bp/ontology/fact/x")
+    fails = d.facts_dispositioned(baseline, broken)
+    assert any("excluded with no reason" in f for f in fails)
+    assert any("excluded but still has a new IRI" in f for f in fails)
+
+
+def test_the_command_line_checks_the_fact_map(tmp_path, baseline, rows, fact_rows, facts_out):
+    cand, mp, fm = tmp_path / "c.ttl", tmp_path / "m.csv", tmp_path / "f.csv"
+    facts_out.serialize(cand, format="turtle")
+    for path, data in ((mp, rows), (fm, fact_rows[1:])):
+        with path.open("w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, fieldnames=["baseline_iri", "new_iri", "status", "note"])
+            w.writeheader()
+            w.writerows(data)
+    args = ["--candidate", str(cand), "--map", str(mp), "--skip", "V1", "V3", "V4", "V5", "V6", "V7", "V8", "V9"]
+    assert d.main(args) == 0
+    assert d.main(args + ["--fact-map", str(fm)]) == 1
+
+
+def test_v2_fails_on_a_relationship_no_fact_records(baseline, rows, fact_rows, facts_out):
+    g = copy(facts_out)
+    a, b = sorted(d.processes(g))[:2]
+    assert d.unrecorded_relationships(baseline, g) == []
+    g.add((a, d.DSBP.dependsOnOutputOf, b))
+    want = f"V2: the relationship {d.local_id(str(a))} dependsOnOutputOf {d.local_id(str(b))} has no canonical fact " \
+           "recording it"
+    assert want in d.facts_dispositioned(baseline, fact_rows, g, rows)
+    assert d.unrecorded_relationships(baseline, baseline) == []

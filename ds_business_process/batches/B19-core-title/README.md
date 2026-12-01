@@ -1,6 +1,6 @@
 # Batch B19: the core's title
 
-Status: applied, DSBP-DEC-0090. The new title is the owner's decision, on the decision card of 2026-12-01 (option "Downstream Business Process Core"); applying it is decided, delegated under DSBP-DEC-0040. `build_candidate.py --out --map-out --approved-out` applies the batch on top of batch B17 and writes the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv` and `../../migration/core-approved.txt`. This batch's test takes the byte comparison over from B17's (DSBP-DEC-0050). Batch B18 changes no text of the core and has no script, so this batch builds on B17's.
+Status: applied, DSBP-DEC-0090. The new title is the owner's decision, on the decision card of 2026-12-01 (option "Downstream Business Process Core"); applying it is decided, delegated under DSBP-DEC-0040. `build_candidate.py --out --map-out --approved-out` applies the batch on top of batch B17 and wrote the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv` and `../../migration/core-approved.txt`, until batch B20's script took over those files on top of this one's result (DSBP-DEC-0091). This batch's test took the byte comparison over from B17's (DSBP-DEC-0050) and handed it on to B20's (note of 2026-12-01). Batch B18 changes no text of the core and has no script, so this batch builds on B17's.
 
 ## Why
 
@@ -24,7 +24,7 @@ V5 falls from 1,030 to 1,029: the title's failure goes, and none is new.
 
 ## Still open
 
-- The definition of the reference-model assumption, 1 of V5's 1,029 failures (B17's README says why it waits); the other 9 failures are on 7 scope notes that wait for a public source, and 1,019 are IRIs in the predecessor's namespace, which is the owner's to settle.
+- The definition of the reference-model assumption, 1 of V5's 1,029 failures (B17's README says why it waits); the other 9 failures are on 7 scope notes that wait for a public source, and 1,019 are IRIs in the predecessor's namespace, which is the owner's to settle. (Note of 2026-12-01: the owner approved moving them to the new namespace on the decision card of 2026-12-01, in batches; batch B20, DSBP-DEC-0091, moves the module's 104 terms, its properties, classes and code lists, so 915 such IRIs remained and V5 counted 925 failures; batch B21, DSBP-DEC-0092, moves the 256 source records, so 659 remained and V5 counted 669; batch B22, DSBP-DEC-0093, excludes the 639 canonical facts and the 17 scoped sequences on their evidence, so 3 remain and V5 counts 13.) (Note of 2026-12-01: batch B23, DSBP-DEC-0094, takes those 7 scope notes' company passages out, keeping 3 as quotations of the companies' filings in `skos:example` and recording the other 4 in its `removed-passages.csv`, so their 9 failures pass and V5 counts 4.)
 - The core's `dcterms:rights`, its dates and its version, which the licence (DSBP-DEC-0009) and the release settle.
 
 ## Tests
@@ -36,4 +36,4 @@ V5 falls from 1,030 to 1,029: the title's failure goes, and none is new.
 - No IRI, process or map row changes; the approved list is B17's; 556 processes, 19 citing nothing.
 - Checks V2 to V4 and V6 to V8 pass, and the taxonomy gate holds.
 - The decision row cites the owner's decision card of 2026-12-01.
-- The release files equal a fresh build, byte for byte, and B3's old approved list is gone (both taken over from B17's test).
+- The release files equal a fresh build, byte for byte, and B3's old approved list is gone (both taken over from B17's test, and handed on to B20's test, DSBP-DEC-0091).

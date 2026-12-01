@@ -39,7 +39,7 @@ The rest of the rewrite of 1.2's editorial notes. These are the marks of 1.2's w
 
 The old process codes also name the predecessor's tree, so the part that takes them needs the migration map's IRIs. Develop Strategic Business Plan's provenance keeps such marks too ("Option A", "Step 3d tree pass") until that part.
 
-B6's 12 source comments call the predecessor "1.2", and the core does not introduce it yet; the same is true of B11's and B12's new passages and of this batch's. They wait for the slice that rewrites the core's title and description, which names 1.2 there once. (Note of 2026-12-01: B17, DSBP-DEC-0088, introduces 1.2 in the core's description; the title stays the owner's.)
+B6's 12 source comments call the predecessor "1.2", and the core does not introduce it yet; the same is true of B11's and B12's new passages and of this batch's. They wait for the slice that rewrites the core's title and description, which names 1.2 there once. (Note of 2026-12-01: B17, DSBP-DEC-0088, introduces 1.2 in the core's description; the title stays the owner's. Note of 2026-12-01: B19 applies the title the owner chose, DSBP-DEC-0090.)
 
 ## Tests
 

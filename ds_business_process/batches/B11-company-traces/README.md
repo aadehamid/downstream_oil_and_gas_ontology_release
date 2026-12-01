@@ -4,7 +4,7 @@ Status: applied, DSBP-DEC-0082 (decided, delegated under DSBP-DEC-0040). `build_
 
 ## Why
 
-Check V5 (company neutrality) fails on 1,127 places in B10's core: 1,019 IRIs in the predecessor's namespace, which is the owner's to settle, and 108 literals. This batch is the first slice of the literals. It takes the passages that cite the predecessor's own working records by a change-proposal code or a file name. A reader outside the predecessor cannot follow either, and fixing them needs no new source and changes no claim: each new passage keeps the decision date the old one cited, and KPI Store 1.2 keeps the code or file name.
+Check V5 (company neutrality) fails on 1,127 places in B10's core: 1,019 IRIs in the predecessor's namespace, which is the owner's to settle (note of 2026-12-01: the owner approved moving them to the new namespace on the decision card of 2026-12-01, in batches; batch B20, DSBP-DEC-0091, moves the module's 104 terms, its properties, classes and code lists, so 915 such IRIs remained; batch B21, DSBP-DEC-0092, moves the 256 source records, so 659 remained; batch B22, DSBP-DEC-0093, excludes the 639 canonical facts and the 17 scoped sequences on their evidence, so 3 remain), and 108 literals. This batch is the first slice of the literals. It takes the passages that cite the predecessor's own working records by a change-proposal code or a file name. A reader outside the predecessor cannot follow either, and fixing them needs no new source and changes no claim: each new passage keeps the decision date the old one cited, and KPI Store 1.2 keeps the code or file name.
 
 ## What changes
 
@@ -47,15 +47,15 @@ V5 falls by 76, from 1,127 to 1,051. 75 literals pass, and one of them, Refinery
 ## What stays
 
 The 32 literal failures left need a new source, a rewording of what the text claims, or the owner:
-- the scope notes that describe one company's practice or cite its 10-K (seven processes, DSBP-P-000114, 000347, 000359, 000360, 000365, 000473 and 000657);
+- the scope notes that describe one company's practice or cite its 10-K (seven processes, DSBP-P-000114, 000347, 000359, 000360, 000365, 000473 and 000657; note of 2026-12-01: batch B23, DSBP-DEC-0094, takes those passages out of the scope notes, keeping 3 as quotations of the companies' filings in `skos:example` and recording the other 4 in its `removed-passages.csv`);
 - the core's title and description (note of 2026-12-01: B17, DSBP-DEC-0088, rewrites the description; the title waits for the owner, open question DSBP-Q-B17-1; note of 2026-12-01: B19 applies the title the owner chose, DSBP-DEC-0090, which closes it);
 - the definition of the reference-model assumption;
 - the PTC codes in the predecessor's parking notes, on 13 processes; their notes also name working files, which V5 reports once the code is gone (note of 2026-12-01: batch B12 removes both, DSBP-DEC-0083);
-- the 1,019 IRIs in the predecessor's namespace, since namespace hosting is reserved to the owner (DSBP-DEC-0040).
+- the 1,019 IRIs in the predecessor's namespace, since namespace hosting is reserved to the owner (DSBP-DEC-0040). (Note of 2026-12-01: the owner approved moving them to the new namespace on the decision card of 2026-12-01, in batches; batch B20, DSBP-DEC-0091, moves the module's 104 terms, its properties, classes and code lists, so 915 such IRIs remained; batch B21, DSBP-DEC-0092, moves the 256 source records, so 659 remained; batch B22, DSBP-DEC-0093, excludes the 639 canonical facts and the 17 scoped sequences on their evidence, so 3 remain.)
 
 ## Still open
 
-The new citations call the predecessor "1.2", which the core does not introduce. The slice that rewrites the core's title and description names it there once. (Note of 2026-12-01: B17, DSBP-DEC-0088, introduces 1.2 in the core's description; the title stays the owner's.)
+The new citations call the predecessor "1.2", which the core does not introduce. The slice that rewrites the core's title and description names it there once. (Note of 2026-12-01: B17, DSBP-DEC-0088, introduces 1.2 in the core's description; the title stays the owner's. Note of 2026-12-01: B19 applies the title the owner chose, DSBP-DEC-0090.)
 
 ## Tests
 

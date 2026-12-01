@@ -73,8 +73,9 @@ def test_sources_to_confirm_or_replace_are_flagged(rows):
                                 "author's answer"}
         assert bool(r["flag"]) == unfit, r["key"]
     flagged = Counter(r["status"] for r in rows if r["flag"])
+    # Batch B22 (DSBP-DEC-0093) removed the scoped sequences, the only records citing the 2 author's answers.
     assert flagged == Counter({"partial": 9, "unverified": 7, "verified-paywalled": 4, "not-found": 2,
-                               "crosswalk only": 1, "author's answer": 2})
+                               "crosswalk only": 1})
 
 
 def test_every_list_row_is_read(rows):
