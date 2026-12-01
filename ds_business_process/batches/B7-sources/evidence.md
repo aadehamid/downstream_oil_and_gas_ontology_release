@@ -1,6 +1,6 @@
 # Batch B7 evidence: the passages behind `changes.csv`
 
-Each row's `evidence` in `changes.csv` paraphrases the passages below. They are quoted word for word from each company's annual report on Form 10-K for the fiscal year ended December 31, 2025, or, for part 2's pipeline scheduling, from three carriers' tariffs on file with FERC (the Federal Energy Regulatory Commission, which regulates interstate oil pipeline rates and rules), or, for part 3, from regulators' pages, or, for part 5, from the pages and a report of the U.S. Energy Information Administration, a state energy agency's guidelines, federal rules and the pages of two ISO standards, or, for part 6, from federal and state rules, a regulator's FAQ, a standard contract form and three companies' published trading terms, each read on 2026-11-29 at the web address in `sources.csv` (new to the core) or in B5's `sources.csv` (already in the core), or, for part 7, from the SEC's rules, the IRS's pages and six refiners' annual reports, read on 2026-11-30 as that part says, or, for part 8, from the EIA's page and five refiners' annual reports, read on 2026-11-30 as that part says, or, for part 9, from three marine carriers' annual reports, one carrier's agreement with its parent and the Coast Guard's rules, read on 2026-11-30 as that part says, or, for part 10, from one refiner's annual report and two refiners' earnings releases filed as exhibits to Form 8-K (the current report a company files with the SEC to announce events such as its quarterly results), read on 2026-12-01 as that part says, or, for part 11, from four companies' annual reports, the Petroleum Marketing Practices Act, and the fleet-card, rewards and distributor pages of three refiners or their card issuers, read on 2026-12-01 as that part says; a source already in the core by web address only is headed by that address. A tariff passage names its item number. The section of a 10-K passage is not recorded in the parts before part 5; the quoted words find it with a text search of the filing. Most passages in parts 5 and later give it. Most are in Item 1 (Business) or Item 7 (Management's Discussion and Analysis), and a few in the notes to the financial statements. Part 5's passages give their place, since they were read through a tool that saw only the start of each filing (Item 1 and the start of Item 1A); they were checked word for word against the pages on 2026-11-30, and curly apostrophes and quotation marks are copied as the pages have them. A source already in the core keeps the access date its first batch gave it.
+Each row's `evidence` in `changes.csv` paraphrases the passages below. They are quoted word for word from each company's annual report on Form 10-K for the fiscal year ended December 31, 2025, or, for part 2's pipeline scheduling, from three carriers' tariffs on file with FERC (the Federal Energy Regulatory Commission, which regulates interstate oil pipeline rates and rules), or, for part 3, from regulators' pages, or, for part 5, from the pages and a report of the U.S. Energy Information Administration, a state energy agency's guidelines, federal rules and the pages of two ISO standards, or, for part 6, from federal and state rules, a regulator's FAQ, a standard contract form and three companies' published trading terms, each read on 2026-11-29 at the web address in `sources.csv` (new to the core) or in B5's `sources.csv` (already in the core), or, for part 7, from the SEC's rules, the IRS's pages and six refiners' annual reports, read on 2026-11-30 as that part says, or, for part 8, from the EIA's page and five refiners' annual reports, read on 2026-11-30 as that part says, or, for part 9, from three marine carriers' annual reports, one carrier's agreement with its parent and the Coast Guard's rules, read on 2026-11-30 as that part says, or, for part 10, from one refiner's annual report and two refiners' earnings releases filed as exhibits to Form 8-K (the current report a company files with the SEC to announce events such as its quarterly results), read on 2026-12-01 as that part says, or, for part 11, from four companies' annual reports, the Petroleum Marketing Practices Act, and the fleet-card, rewards and distributor pages of three refiners or their card issuers, read on 2026-12-01 as that part says, or, for part 12, from the SEC's Regulation S-K Item 303 and six refiners' reports on Form 8-K, read on 2026-12-01 as that part says; a source already in the core by web address only is headed by that address. A tariff passage names its item number. The section of a 10-K passage is not recorded in the parts before part 5; the quoted words find it with a text search of the filing. Most passages in parts 5 and later give it. Most are in Item 1 (Business) or Item 7 (Management's Discussion and Analysis), and a few in the notes to the financial statements. Part 5's passages give their place, since they were read through a tool that saw only the start of each filing (Item 1 and the start of Item 1A); they were checked word for word against the pages on 2026-11-30, and curly apostrophes and quotation marks are copied as the pages have them. A source already in the core keeps the access date its first batch gave it.
 
 ## MPLX LP (`mplx-10k`)
 
@@ -742,3 +742,153 @@ Every passage in this part was read on 2026-12-01 with the web-fetch tool, which
 - Item 1, Fuel Distribution Segment, Dealer and Distributor Business: "The supply contracts require, among other things, that the customers maintain the operating standards established by the applicable brand."
 - Item 1, Fuel Distribution Segment: "We continually seek to expand through the addition of new branded dealers, distributors and commission agent locations, new commercial customers and through acquisitions of contracts for existing independently operated sites from other distributors."
 - Read and not counted. Item 1, Competition: "We compete by pricing gasoline competitively, combining our retail gasoline business with convenience stores that provide a wide variety of products, and using advertising and promotional campaigns." The sentence is about Sunoco's retail business, which Retail holds, so it does not count toward advertising here.
+
+## Part 12: Finance's cash, liquidity and debt
+
+Part 12 changes part 7's row for Finance. Every passage was read on 2026-12-01 with the web-fetch tool, which quotes at most about 125 characters at a time, so a long sentence was read in consecutive pieces and joined; where the tool skipped words, the gap is marked "…". The refiners' liquidity sections in Item 7 of their 10-Ks lie beyond what the tool reads, so the passages come from their earnings releases and current reports on Form 8-K, which are short enough to read in full. In `sources.csv`, a Form 8-K's issue date is the date it was filed with the SEC; PBF's report is dated 2026-09-30 and CVR Energy's release 2026-11-19, a day before each was filed.
+
+### U.S. Securities and Exchange Commission, Regulation S-K Item 303 (`sec-regsk-303`)
+
+- Item 303(b)(1), Liquidity and capital resources: "Analyze the registrant's ability to generate and obtain adequate amounts of cash to meet its requirements and its plans for cash in the short-term (i.e., the next 12 months from the most recent fiscal period end required to be presented) and separately in the long-term (i.e., beyond the next 12 months)."
+- Item 303(b)(1)(i), Liquidity: "Also identify and separately describe internal and external sources of liquidity, and briefly discuss any material unused sources of liquid assets." "If a material deficiency is identified, indicate the course of action that the registrant has taken or proposes to take to remedy the deficiency."
+- Item 303(b)(1)(ii), Capital resources: "Describe the registrant's material cash requirements, including commitments for capital expenditures, as of the end of the latest fiscal period, the anticipated source of funds needed to satisfy such cash requirements and the general purpose of such requirements." "The discussion must consider changes among equity, debt, and any off-balance sheet financing arrangements."
+
+### Marathon Petroleum Corporation, third-quarter 2026 earnings release (`mpc-8k-q3-2026`)
+
+- Financial Position, Liquidity, and Return of Capital: "As of September 30, 2026, MPC had $13.6 billion of cash, cash equivalents, and short-term investments, including $1.3 billion of cash at MPLX, and no borrowings outstanding under its $5 billion five-year bank revolving credit facility." "On September 15, 2026, MPC redeemed all of its outstanding $749 million senior notes due December 2026."
+
+### Valero Energy Corporation, third-quarter 2026 earnings release (`vlo-8k-q3-2026`)
+
+- Liquidity and Financial Position: "Valero repaid the outstanding principal balances of $100 million of its 7.65% Debentures that matured in July and $426 million of its 3.400% Senior Notes that matured in September." "Valero ended the third quarter of 2026 with $8.6 billion of total debt, $2.4 billion of total finance lease obligations, and $9.8 billion of cash and cash equivalents."
+- Notes to the earnings release tables, note (h): "Current assets net of current liabilities represents our operating liquidity."
+
+### HF Sinclair Corporation, third-quarter 2026 earnings release (`dino-8k-q3-2026`)
+
+- After the Midstream segment results: "At September 30, 2026, the Company's Cash and cash equivalents totaled $3,333 million, a $2,355 million increase compared to Cash and cash equivalents of $978 million at December 31, 2025." "Additionally, at September 30, 2026, the Company's consolidated debt was $2,774 million."
+
+### PBF Energy Inc., current report on its revolving credit agreement (`pbf-8k-revolver-2026`)
+
+- Item 1.01: "The 2026 Revolving Loan replaced the existing Senior Secured Revolving Credit Agreement, dated as of August 23, 2023 (the "Existing Credit Agreement")." "The 2026 Revolving Loan has a maximum commitment of $4.0 billion, reduced commitment fees on the unused portion as compared to the Existing Credit Agreement, and a maturity date of September 30, 2031."
+
+### CVR Energy, Inc., release on pricing its senior secured notes (`cvi-8k-notes-2026`)
+
+- "The Company intends to use the net proceeds from the Offering, together with cash on hand and the net proceeds from other related financing transactions, to fund the previously announced acquisition of the St. Paul Park, Minnesota and Mandan, North Dakota refineries and related marketing business … redeem the Company's outstanding 5.750% Senior Notes due 2028 (the "2028 Notes") and pay related fees and expenses."
+- "In addition, the Company is seeking to enter into a new senior secured term loan B facility in an aggregate principal amount of $1.0 billion and to amend its existing senior secured asset-based revolving credit facility to increase aggregate commitments from $550 million to $1.1 billion."
+
+### Calumet, Inc., third-quarter 2026 earnings release (`clmt-8k-q3-2026`)
+
+- "On October 25, 2026, the Issuers redeemed $150 million of the outstanding 9.75% Senior Notes due 2028 that were originally issued in June 2023 (the "2028 Notes") at a cash redemption price of 102.438% of the principal amount" (part of a sentence)
+- Highlights: "Accelerated deleveraging continues with approximately $265 million of debt retirement since July" (a list item)
+
+## Part 13: Supply & Trading's settlement, distribution and product supply groupings
+
+Read on 2026-12-01 in a browser: the BP terms, the NAESB form and the three tariffs as published, and the eight annual reports on EDGAR. Delek US and Delek Logistics count as one company, and so do Valero and Valero Partners Lucas; Sunoco Pipeline is a carrier of Energy Transfer. The NAESB form covers natural gas only, so for crude oil and products invoicing and paying rest on BP and Repsol, two companies, with the form as the tier 1 source for what it states, as in part 6.
+
+### North American Energy Standards Board, Base Contract for Sale and Purchase of Natural Gas (`naesb-base-contract-2006`)
+
+- Section 7.1: "Seller shall invoice Buyer for Gas delivered and received in the preceding Month and for any other applicable charges" (part of a sentence)
+- Section 7.2: "Buyer shall remit the amount due under Section 7.1 in the manner specified in the Base Contract, in immediately available funds" (part of a sentence)
+- Section 7.7: "the parties shall net all undisputed amounts due and owing, and/or past due, arising under the Contract such that the party owing the greater amount shall make a single payment of the net amount to the other party" (part of a sentence)
+
+### BP Global Oil Americas, General Terms and Conditions (`bp-goa-gtc-2020`)
+
+- Section 6.2.1, Payment Documents: "Payment for the Goods shall be made against presentation to the Buyer of the invoice referred to in Section 6.3" (part of a sentence; read on 2026-12-01 from the PDF's text, in a browser)
+- Section 6.1: "payment shall be made by the Buyer to the Seller without any discount, deduction, withholding, offset or counterclaim by wire transfer of same day funds on or before the Payment Date" (part of a sentence)
+- Section 6.8, Netting of Invoices: "If the Parties agree prior to the Payment Date, they may net invoices for amounts that are due to each other on the same date."
+- Section 6.8: "payments for any claims including demurrage, quantity, quality or any indemnity shall not be included in such netting of invoices" (part of a sentence)
+
+### Repsol Trading, General Terms & Conditions for Sales and Purchases of Crude Oil & Petroleum Products (`repsol-trading-gtc-2017`)
+
+- Clause 3.2.3.1, quoted under part 6: "the Seller may issue and the Buyer shall make payment against a provisional invoice" (part of a sentence)
+
+### Chevron Products Company, General Terms & Conditions for Sales and Purchases of Crude Oil, U.S. Domestic Supplement (`chevron-crude-gtc-us-2018`)
+
+- Section 7.4.1(a), US domestic barges: "the Buyer (in respect of CIF, CFR, DAP deliveries) or the Seller (in respect of FOB deliveries) shall pay demurrage upon verification of the claim" (part of a sentence; read on 2026-12-01 from the PDF's text, in a browser). It counts toward the demurrage example only; the supplement has no invoice or payment clause.
+
+### Colonial Pipeline Company (`colonial-rules`)
+
+- Item 55(a), Transportation Charges: "Transportation charges will be computed and collected, in United States currency, at the applicable tariff rate" (part of a sentence)
+- Item 55(b): "In the event that an invoice for the charges described in (a) above, or for delivery adjustments under Item 75, is not paid to and received by carrier in full within fifteen (15) days of its date" (part of a sentence)
+
+### Sunoco Pipeline L.P. (`sunoco-tariff`)
+
+- Item 8, Payment of Transportation and Other Charges: "Carrier will invoice Shipper each month for transportation and other lawful charges on petroleum Products delivered to Shipper and/or Consignee during the previous month."
+
+### Valero Partners Lucas, LLC (`vpl-lucas-rules`)
+
+- Item 23, Payment of Transportation and Other Charges: "The Shipper or Consignee shall pay the transportation and all other charges applicable to the shipment" (part of a sentence)
+
+### Marathon Petroleum Corporation (`mpc-10k`)
+
+- Under "Derivatives", with fair value measurements: "We record all derivative instruments at fair value."
+- Revenue note, "Crude Oil and Refined Product Exchanges and Matching Buy/Sell Transactions": "We enter into exchange contracts and matching buy/sell arrangements whereby we agree to deliver a particular quantity and quality of crude oil or refined products at a specified location and date to a particular counterparty and to receive from the same counterparty the same commodity at a specified location on the same or another specified date."
+- Risk factors, on prices: "We also purchase refined products manufactured by others for resale to our customers."
+
+### Valero Energy Corporation (`vlo-10k`)
+
+- Derivatives note: "These derivative instruments are recorded as either assets or liabilities measured at their fair values" (part of a sentence)
+- Business, Marketing Overview: "These sales include products that are manufactured in our refining operations, as well as products purchased or received on exchange from third parties."
+
+### Phillips 66 (`psx-10k`)
+
+- Derivatives note: "Recognition and classification of the gain or loss that results from recording and adjusting a derivative to fair value depends on the purpose for issuing or holding the derivative."
+- Contingencies, Other Contingencies: "We have contingent liabilities resulting from throughput agreements with pipeline and processing companies" (part of a sentence); read for Products Distribution Management and not counted, since it names pipeline and processing companies, not terminals
+- Business, marketing: "Our wholesale marketing network is supplied by products produced at our refineries or by products purchased from other domestic and international sources."
+- Item 7, on prices: "We also purchase refined products produced by others for sale to our customers."
+
+### PBF Energy Inc. (`pbf-10k`)
+
+- Fair value note: "Derivative instruments are recorded at fair value in the Consolidated Balance Sheets."
+- Revenue note, "Crude Oil and Refined Product Exchanges and Matching Buy/Sell Transactions": "The Company enters into buy/sell arrangements and exchange contracts where it agrees to deliver a specified quantity and quality of crude oil or refined products at a specified location and date to a particular counterparty and to receive from the same counterparty the same commodity at a specified location on the same or another specified date."
+
+### Par Pacific Holdings, Inc. (`parr-10k`)
+
+- Notes to the financial statements: "We enter into refined product and crude oil exchange agreements with other oil companies."
+
+### Delek US Holdings, Inc. (`dk-10k`)
+
+- Business and Properties, El Dorado refinery: "The El Dorado refinery also supplies products to these markets through product exchanges on the Colonial Pipeline."
+- Risk factors: "Our Tyler, El Dorado and Big Spring refineries are substantially dependent upon Delek Logistics' assets and services under several long-term pipeline and terminal, tankage and throughput agreements" (part of a sentence)
+
+### CVR Energy, Inc. (`cvi-10k`)
+
+- Notes to the financial statements: "Non-monetary product exchanges and certain buy/sell transactions which are entered into in the normal course of business are included on a net cost basis" (part of a sentence)
+
+Read and not counted: CVR Energy's transportation and terminalling services agreements with Enable JV (crude oil), Marathon Petroleum's throughput and deficiency agreements with LOOP and LOCAP (crude oil), HF Sinclair's transportation and storage agreements, which its table of obligations names without saying what they carry, and its throughput agreements, under which its Midstream segment bills its customers.
+
+## Part 14: Finance's customer accounting, after batch B9's moves
+
+Part 14 changes part 7's row for Finance, and the scope note of part 1's row for Terminal Services; it adds no row. Every passage below but the IRS page's (the last section) was read on 2026-12-01 in a browser, on EDGAR's rendered pages of each filing's notes to the financial statements (Marathon Petroleum: https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/R15.htm; Valero: https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/R10.htm; Phillips 66: https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/R9.htm and R15.htm; Sunoco: https://www.sec.gov/Archives/edgar/data/1552275/000155227526000021/R10.htm), each fetched whole and searched, so no sentence was read in pieces. The rendered pages belong to the annual reports the core already cites, so each is cited by its annual report's key.
+
+### Marathon Petroleum Corporation, annual report (`mpc-10k`)
+
+- Notes, Summary of Principal Accounting Policies, Revenue Recognition: "We recognize revenue based on consideration specified in contracts or agreements with customers when we satisfy our performance obligations by transferring control over products or services to a customer."
+- Same: "Payment terms require customers to pay shortly after delivery and do not contain significant financing components."
+- Same, Accounts Receivable and Allowance for Expected Credit Loss: "Our receivables primarily consist of customer accounts receivable." "Customer receivables are recorded at the invoiced amounts and generally do not bear interest."
+- Same: "Allowances for expected credit loss are generally recorded when it becomes probable the receivable will not be collected and are booked to bad debt expense." "We review the allowance quarterly and past-due balances over 150 days are reviewed individually for collectability."
+
+### Valero Energy Corporation, annual report (`vlo-10k`)
+
+- Notes, Note 1, Receivables: "Trade receivables are carried at amortized cost, which is the original invoice amount adjusted for cash collections, write-offs, and foreign exchange."
+- Same, the next sentence: "We maintain an allowance for credit losses, which is adjusted based on management’s assessment of our customers’ historical collection experience, known or expected credit risks, and industry and economic conditions."
+- Same, Revenue Recognition: "Revenues are recognized when we satisfy our performance obligation to transfer products to our customers, which typically occurs at a point in time upon shipment or delivery of the products, and for an amount that reflects the transaction price that is allocated to the performance obligation."
+- Same: "Payment terms for our customers vary by type of customer and method of delivery; however, the payment is typically due in full within two to ten days from the date of invoice."
+
+### Phillips 66, annual report (`psx-10k`)
+
+- Notes, Summary of Significant Accounting Policies, Revenue Recognition: "The related revenue is recognized at a point in time when control passes to the customer, which is when title and the risk of ownership pass to the customer and physical delivery of goods occurs, either immediately or within a fixed delivery schedule that is reasonable and customary in the industry."
+- Same: "The payment terms with our customers vary based on the product or service provided, but usually are 30 days or less."
+- Notes, Credit Losses: "Our activities include timely account reconciliations, dispute resolution and payment confirmations." "We may employ collection agencies and legal counsel to pursue recovery of defaulted receivables."
+- Same (part of a sentence): "we reported $9,771 million and $11,033 million of accounts and notes receivable, net of allowances of $68 million and $70 million, respectively."
+
+### Sunoco LP (`sun-10k`)
+
+- Notes, Summary of Significant Accounting Policies: "We maintain allowances for expected credit losses based on the best estimate of the amount of expected credit losses in existing accounts receivable." "Credit losses are recorded against the allowance when accounts are deemed uncollectible."
+- Same, Revenue Recognition: "Revenue is recognized under the motor fuel contracts at the point in time the customer takes control of the fuel." "The customer is invoiced the agreed-upon price with most payment terms ranging less than 30 days."
+
+### Internal Revenue Service, About Form 720 (`irs-form-720`)
+
+Read on 2026-12-01 in a browser, at https://www.irs.gov/forms-pubs/about-form-720 (last reviewed or updated 19 October 2026). Added in round 1 of part 14's review, so that Finance's wording covers the indirect tax work of its narrower processes.
+
+- Page title: "About Form 720, Quarterly Federal Excise Tax Return"
+- "Use Form 720 and attachments to:" followed by the list items "Report liability by IRS number." and "Pay the excise taxes listed on the form."

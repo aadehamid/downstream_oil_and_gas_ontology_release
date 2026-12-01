@@ -6,13 +6,14 @@
   each Step 4 fact that has it at one end; nothing else differs from B7's core. Its map row carries its 1.2 IRI, no
   new IRI, status excluded and the neutral note only, and no other map row changes.
 * No company system name is left in the core or in this batch's files, and check V5 falls.
-* The count of processes that cite nothing falls from B7's 175 (180 before its parts 7 to 11) by the number of
+* The count of processes that cite nothing falls from B7's 172 (180 before its parts 7 to 11 and 13) by the number of
   moved steps.
 * Checks V2 to V4 and V6 to V8 pass (V1 is left to its pinned test), and the taxonomy gate (DSBP-DEC-0045) holds.
 * The lists are refused when a row breaks their rules.
 * The proposed stages are staying processes of the planning cycle, and each waits until its wording has a source.
-* The release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050). This batch's test takes that
-  comparison over from B7's.
+* The release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050). This batch's test took that
+  comparison over from B7's, and handed it on to batch B9's test (DSBP-DEC-0077), which also checks that B3's old
+  approved list is gone.
 """
 from __future__ import annotations
 
@@ -140,8 +141,8 @@ def test_a_staying_process_differs_only_by_links_to_moved_steps(b7, built, steps
 
 
 def test_the_count_that_cites_nothing_falls_by_the_moved_steps(b7, built):
-    assert none_count(b7[0]) == 175
-    assert none_count(built[0]) == 175 - MOVES
+    assert none_count(b7[0]) == 172
+    assert none_count(built[0]) == 172 - MOVES
 
 
 def test_no_company_system_name_is_left_in_the_core(built):
@@ -371,40 +372,7 @@ def test_the_core_fails_check_taxonomy_only_where_listed(built, tmp_path):
     assert got == {row["id"]: int(row["count"]) for row in known}
 
 
-# The applied batch: the release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050) -----------
-
-RELEASE = HERE.parents[1]
-RELEASE_FILES = {"--out": RELEASE / "ontology" / "core" / "core.ttl",
-                 "--map-out": RELEASE / "migration" / "core-process-map.csv",
-                 "--approved-out": RELEASE / "migration" / "core-approved.txt"}
-
-
-@pytest.fixture(scope="module")
-def fresh_build(tmp_path_factory):
-    out = tmp_path_factory.mktemp("fresh")
-    paths = {flag: out / path.name for flag, path in RELEASE_FILES.items()}
-    subprocess.run([sys.executable, str(HERE / "build_candidate.py"),
-                    *[x for flag, path in paths.items() for x in (flag, str(path))]], check=True, cwd=HERE)
-    return paths
-
-
-@pytest.mark.parametrize("flag", sorted(RELEASE_FILES))
-def test_the_release_file_is_what_the_script_writes(fresh_build, flag):
-    assert RELEASE_FILES[flag].read_bytes() == fresh_build[flag].read_bytes()
-
-
-def test_the_release_map_has_its_columns_and_unix_line_ends():
-    data = RELEASE_FILES["--map-out"].read_bytes()
-    assert data.splitlines()[0] == b"baseline_iri,new_iri,status,note"
-    assert b"\r" not in data
-
-
-def test_the_release_approved_list_is_the_batch_list(built):
-    assert d.read_approved(RELEASE_FILES["--approved-out"]) == built[2]
-
-
-def test_b3s_approved_list_is_gone():
-    assert not (RELEASE / "migration" / "core-b3-approved.txt").exists()
+# Batch B9's script now writes the release files, and its test takes over the byte comparison (DSBP-DEC-0050).
 
 
 # Part 2 (DSBP-DEC-0070): the stages' sources sought again; no row is added -----------------------------------------
