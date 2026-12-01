@@ -155,7 +155,7 @@ def test_the_removed_labels_file_is_the_list(labels):
 def test_every_cited_batch_resolves_through_the_removed_labels(built, labels):
     """Each batch number the built core still cites is an intake batch in removed-labels.csv, with two exceptions that
     had no label in B13's core either: "Batch 1", the naming pass's scope-ambiguity batch, whose labels stay in the
-    core, and review batch 01, which approved no row of the core (2 citations)."""
+    core, and review batch 01, which labelled no row of the core (2 citations)."""
     intake = {int(r["batch"]) for r in labels if r["rule"] == "R1"}
     cited, batch_01 = set(), 0
     for _, _, o in built[0]:

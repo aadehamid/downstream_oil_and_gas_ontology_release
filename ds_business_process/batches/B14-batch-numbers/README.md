@@ -1,6 +1,6 @@
 # Batch B14: the rewrite of 1.2's editorial notes, part 2, the batch numbers
 
-Status: applied, DSBP-DEC-0085 (proposed, delegated under DSBP-DEC-0040, pending the independent review). `build_candidate.py --out --map-out --approved-out --labels-out` applies the batch on top of batch B13 and writes the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv`, `../../migration/core-approved.txt` and this folder's `removed-labels.csv`. This batch's test takes the byte comparison over from B13's (DSBP-DEC-0050).
+Status: applied, DSBP-DEC-0085 (decided, delegated under DSBP-DEC-0040). `build_candidate.py --out --map-out --approved-out --labels-out` applies the batch on top of batch B13 and writes the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv`, `../../migration/core-approved.txt` and this folder's `removed-labels.csv`. This batch's test takes the byte comparison over from B13's (DSBP-DEC-0050).
 
 ## Why
 
@@ -28,7 +28,7 @@ Check V5 does not change: 1,031 failures before and after. A batch number is not
 ## Still open
 
 The rest of the rewrite of 1.2's editorial notes. These are the marks of 1.2's working method that its notes keep, counted on this batch's core:
-- The anchors of the batch citations: the core keeps 566 batch numbers on 270 concepts (below), and those that cite an intake batch (every number from 2 to 41 that the core still cites) no longer have the labelled rows they point to in the core. 89 processes cite the batch their own note used to open with. Until a later part names each cited rule in words, a reader resolves a citation through `removed-labels.csv` or 1.2. Two other cited numbers had no label in B13's core either: the naming pass's scope-ambiguity Batch 1, whose labels stay in the core, and review batch 01, which approved no row of the core and is cited twice.
+- The anchors of the batch citations: the core keeps 566 batch numbers on 270 concepts (below), and those that cite an intake batch (every number from 2 to 41 that the core still cites) no longer have the labelled rows they point to in the core. 89 processes cite the batch their own note used to open with. Until a later part names each cited rule in words, a reader resolves a citation through `removed-labels.csv` or 1.2. Two other cited numbers had no label in B13's core either: the naming pass's scope-ambiguity Batch 1, whose labels stay in the core, and review batch 01, which labelled no row of the core and is cited twice.
 - 566 batch numbers on 270 concepts, among them the batch rules that notes cite ("the batch 31 distinction", "batch 07's Forecast Revenue"), the 33 scope-ambiguity batches of the naming pass, which carry option letters as well ("scope-ambiguity Batch 1 (A+B+C, ...)"), and the batches of 1.2's other passes;
 - 239 review shorthands such as "b26 precedent" on 113;
 - 123 step names ("Step 3d") on 121;
