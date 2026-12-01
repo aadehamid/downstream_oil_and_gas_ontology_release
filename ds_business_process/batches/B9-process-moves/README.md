@@ -65,7 +65,7 @@ The tags:
 - On the core this batch builds, each moved process has its new parent as its one parent, every process in a moved subtree sits one level below its parent, and each moved subtree keeps every process it had.
 - Nothing else differs from B8's core: only the five parent links and the levels in the moved subtrees change, and the core keeps the same subjects.
 - Each moved process's map row gains the neutral note of its move and keeps its status `retained`; no other map row changes.
-- The count of processes that cite nothing stays at 22; 47 processes change, and the approved list gains exactly the 46 of them that were not on it.
+- The count of processes that cite nothing stays at 22 (19 since B7's part 13); 47 processes change, and the approved list gains exactly the 46 of them that were not on it.
 - Checks V2 to V4 and V6 to V8 pass, and the taxonomy gate holds with B7's list of known failures.
 - The list is refused when a row has a code that is not a neutral ID, moves a process twice, gives the old parent as the new one, has no reason or other columns, does not match B8's core, or gives a new parent inside another row's moved subtree.
 - DSBP-DEC-0077 is recorded as the owner's decision, citing the card, with the provisional parent as delegated, and is recorded as decided only with the independent reviewer's words quoted.
