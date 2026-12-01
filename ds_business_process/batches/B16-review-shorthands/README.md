@@ -1,6 +1,6 @@
 # Batch B16: the rewrite of 1.2's editorial notes, part 4, the short forms of 1.2's review batches
 
-Status: applied, DSBP-DEC-0087 (proposed, delegated under DSBP-DEC-0040, pending the independent review). `build_candidate.py --out --map-out --approved-out --shorthands-out` applies the batch on top of batch B15 and writes the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv`, `../../migration/core-approved.txt` and this folder's `removed-shorthands.csv`. This batch's test takes the byte comparison over from B15's (DSBP-DEC-0050).
+Status: applied, DSBP-DEC-0087 (decided, delegated under DSBP-DEC-0040). `build_candidate.py --out --map-out --approved-out --shorthands-out` applies the batch on top of batch B15 and writes the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv`, `../../migration/core-approved.txt` and this folder's `removed-shorthands.csv`. This batch's test takes the byte comparison over from B15's (DSBP-DEC-0050).
 
 ## Why
 
@@ -41,7 +41,7 @@ The rest of the rewrite of 1.2's editorial notes. These are the marks of 1.2's w
 
 The batch citations grow from B15's 566 on 270 because the 220 short forms join them, written out, and because B15's count read "batch" and a number only, not "batches" and a number (18 such citations on B15's core). The option letters stay: each names which option of a question of 1.2's the decision owner or the subject matter expert chose ("Q2 decision (the decision owner, Option A)"), and the options themselves are written only in 1.2, so the letter cannot be named in words by rule.
 
-B6's 12 source comments call the predecessor "1.2", and the core does not introduce it yet; the same is true of B11's to B15's new passages. They wait for the slice that rewrites the core's title and description, which names 1.2 there once.
+B6's 12 source comments call the predecessor "1.2", and the core does not introduce it yet; the same is true of B11's to B15's new passages and of this batch's 11 key input flows that say "1.2's review batch". They wait for the slice that rewrites the core's title and description, which names 1.2 there once.
 
 ## Tests
 
