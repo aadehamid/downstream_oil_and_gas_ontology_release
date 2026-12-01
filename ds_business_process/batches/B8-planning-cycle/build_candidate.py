@@ -14,8 +14,9 @@ This script takes B7's result and, for each `moves` row:
 `stays` rows are not changed here. The generic stages proposed for the planning cycle are in `stages.csv`; a stage is
 changed only once its wording has a public source by the evidence rule, and no stage has one yet, so none is.
 
-It writes the working core, the migration map and the approved list, and the tests fail when a committed file differs
-by one byte from a fresh run (DSBP-DEC-0050). `read_steps` and `read_map_rows` refuse a list that breaks these rules.
+It wrote the working core, the migration map and the approved list, and its tests failed when a committed file
+differed by one byte from a fresh run (DSBP-DEC-0050), until batch B9's script took over those files on top of this
+one's result (DSBP-DEC-0077). `read_steps` and `read_map_rows` refuse a list that breaks these rules.
 """
 from __future__ import annotations
 

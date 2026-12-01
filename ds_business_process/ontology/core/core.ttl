@@ -425,7 +425,7 @@ Out of scope: Confirmation documents (CM-1-2-2-2-2) | contract and legal documen
     skos:notation "DSBP-P-000348" ;
     skos:prefLabel "Manage Environmental Compliance Credits"@en ;
     skos:scopeNote "RINs are generated with renewable fuel, traded assigned or separated, and retired by obligated parties for compliance (U.S. EPA, \"Renewable Identification Numbers (RINs) under the Renewable Fuel Standard Program\"). LCFS fuels below the carbon-intensity benchmark generate credits and fuels above it generate deficits, which a deficit generator meets with credits it earns or acquires (California Air Resources Board, \"Low Carbon Fuel Standard\", About page). RIN actualization (CM 1.2.3.1.7) and RIN reporting (CM 1.2.4.3.6) are steps of this lifecycle."@en ;
-    ns1:taxonomyLevel 6 .
+    ns1:taxonomyLevel 5 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000349> a skos:Concept ;
     dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (MPC-P05, environmental credits); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
@@ -439,7 +439,7 @@ Out of scope: Confirmation documents (CM-1-2-2-2-2) | contract and legal documen
     skos:notation "DSBP-P-000349" ;
     skos:prefLabel "Manage Clean-Fuel Production Tax Credits"@en ;
     skos:scopeNote "The credit is not retired against an obligation (Internal Revenue Service, \"Clean Fuel Production Credit\")."@en ;
-    ns1:taxonomyLevel 6 .
+    ns1:taxonomyLevel 5 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000365> a skos:Concept ;
     dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-19 (process-map gap: renewable feedstock traceability); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
@@ -527,7 +527,7 @@ Out of scope: EHS policy, investigation governance, reportability assessment, an
     ns1:primaryOutputFlow "Operated site safety programs with incident information and evidence into the EHS framework"@en ;
     ns1:primaryPurpose "Nobody hurt, nothing released, everything evidenced — at every company-managed site."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
-    ns1:taxonomyLevel 5 .
+    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000398> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/13930> ;
@@ -553,7 +553,7 @@ Out of scope: Engineering standards and integrity methodology (enterprise engine
     ns1:primaryOutputFlow "Available, integrity-coordinated site assets with maintained business-use configuration"@en ;
     ns1:primaryPurpose "Every tank, rack, and meter at company-managed sites fit for service when operations needs it."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
-    ns1:taxonomyLevel 5 .
+    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000484> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/16852> ;
@@ -5978,6 +5978,22 @@ Out of scope: Model validation certification and methodology approval (model gov
     ns1:responsibleDomain "Commercial & Marketing"@en ;
     ns1:taxonomyLevel 5 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000377> a skos:Concept ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000229> ;
+    skos:definition "Refined product supply chain management consist of processes that are required to maintain an optimal supply network. This covers the generation of the demand forecast, associated customer allocations, the demand & supply balancing process & the execution of terminal replenishment."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000377" ;
+    skos:prefLabel "Refined Product Supply Chain Management"@en ;
+    ns1:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000390> a skos:Concept ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000229> ;
+    skos:definition "Product distribution management involves managing product and transportation agreements, terminal operations."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000390" ;
+    skos:prefLabel "Products Distribution Management"@en ;
+    ns1:taxonomyLevel 3 .
+
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000452> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/19960> ;
     dcterms:source <https://w3id.org/mpc/ontology/source/src-apqc-pcf-001> ;
@@ -6544,37 +6560,6 @@ Out of scope: Promises of price, compensation, credit, product quality, tax, leg
     skos:scopeNote "This domain governs EHS management, environmental and safety compliance, required regulator-facing reporting, and the enterprise coordination of incidents, releases, investigations, corrective actions, and emergency response. It does not replace operational ownership: operating sites, asset owners, maintenance, logistics, product stewardship, and business functions remain accountable for safely executing their work, preventing and containing events, and completing assigned corrective actions. Legal & External Affairs advises on legal privilege, enforcement exposure, disclosure, litigation hold, regulator strategy, and approved internal and external communications when those dimensions arise. Enterprise Risk Management sets the common way risks are assessed and reported across the company; the process-safety and other EHS risks themselves are managed here."@en ;
     ns1:apqcMappingDecision <https://w3id.org/mpc/ontology/modules/core/apqc-mapping-decision/rejected> ;
     ns1:priorPreferredLabel "EHS & Gov Reporting"@en ;
-    ns1:taxonomyLevel 1 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000679> a skos:Concept ;
-    dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/10922> ;
-    dcterms:source <https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFR03b318d46549873/section-240.13a-13>,
-        <https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFR03b318d46549873/section-240.13a-15>,
-        <https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFRdddb497e986c071/section-240.13a-1>,
-        <https://www.irs.gov/businesses/small-businesses-self-employed/understanding-employment-taxes>,
-        <https://www.irs.gov/forms-pubs/about-form-1120>,
-        <https://www.law.cornell.edu/cfr/text/17/229.303>,
-        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026066795/a9302026exh9901earningsrel.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1376139/000137613926000047/exhibit991-notespricingpre.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000069/mpcq32026earningsrelease.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000033/pbf-20260930.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000071/dinoex99109-30x2026.htm>,
-        <https://www.sec.gov/Archives/edgar/data/2013745/000201374526000032/clmt-20260930xex991.htm> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
-    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0045)."@en,
-        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068 and DSBP-DEC-0071 to DSBP-DEC-0076."@en ;
-    skos:definition "Plan and budget the company's financial results for each year, and compare its actual financial results with that plan or budget; maintain internal control over financial reporting that gives reasonable assurance that transactions are recorded as needed to prepare financial statements in accordance with generally accepted accounting principles, and file the annual and quarterly reports, as the SEC's rules require of the companies that report to it; manage the company's cash, liquidity and debt, such as by arranging credit facilities and issuing notes, and repay and redeem that debt; withhold employment taxes from employees' wages, and deposit and report them; and report the company's income and figure its income tax liability."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000679" ;
-    skos:prefLabel "Finance"@en ;
-    skos:scopeNote "Environmental, health and safety reports to regulators belong to Regulatory Reporting. Human Resources provides the employee, time, compensation and deduction inputs to payroll; Finance or a designated payroll service withholds, deposits and reports the employment taxes on the wages. A business area's own transaction accounting, such as Supply & Trading's settlements and accounting, stays with that area's processes, whose records the financial statements draw on."@en ;
-    ns1:apqcMappingDecision <https://w3id.org/mpc/ontology/modules/core/apqc-mapping-decision/no-candidate> ;
     ns1:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000687> a skos:Concept ;
@@ -8584,7 +8569,7 @@ Out of scope: Bank operation and cash management (Treasury/banking) | receivable
     skos:notation "DSBP-P-000347" ;
     skos:prefLabel "Manage Environmental Credits and Clean-Fuel Incentives"@en ;
     skos:scopeNote "The instruments are not interchangeable. Compliance credits (RINs under the Renewable Fuel Standard, LCFS credits) are obtained and used against a compliance obligation; the clean-fuel production credit (Section 45Z) is a federal income tax credit claimed on a tax return, so it has its own lifecycle. MPC's renewable diesel generates RINs, 45Z tax credits and LCFS credits (MPC FY2025 Form 10-K, Item 1). the decision of 2026-10-18, MPC-P05."@en ;
-    ns1:taxonomyLevel 5 .
+    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000351> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/10188> ;
@@ -8692,14 +8677,6 @@ Out of scope: Physical terminal operations (operators, Midstream) | own-producti
     ns1:responsibleDomain "Commercial & Marketing"@en ;
     ns1:taxonomyLevel 5 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000390> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000229> ;
-    skos:definition "Product distribution management involves managing product and transportation agreements, terminal operations."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000390" ;
-    skos:prefLabel "Products Distribution Management"@en ;
-    ns1:taxonomyLevel 3 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000394> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/10815> ;
     dcterms:source <https://w3id.org/mpc/ontology/source/src-apqc-pcf-001>,
@@ -8751,7 +8728,7 @@ Out of scope: Route, load, and dispatch scheduling (CM-1-1-3-8) | order capture 
     ns1:primaryOutputFlow "Execution-ready, compliant fleet capacity assigned through scheduling"@en ;
     ns1:primaryPurpose "A safe, compliant, available fleet behind every scheduled delivery — driving it where the company operates it."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
-    ns1:taxonomyLevel 5 .
+    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000435> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/20002> ;
@@ -9622,7 +9599,7 @@ Out of scope: Tax positions, interpretations, and law-change responses (Tax func
     ns1:primaryPurpose "Every invoice carries exactly the tax the Tax function's determinations require — or holds until it can."@en ;
     ns1:priorPreferredLabel "Determine Taxability"@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
-    ns1:taxonomyLevel 5 .
+    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000656> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/10196> ;
@@ -9650,7 +9627,7 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     ns1:primaryPurpose "The treatments transactions are taxed by are current, correct, and Tax-approved — before the transactions happen."@en ;
     ns1:priorPreferredLabel "Determine Taxability"@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
-    ns1:taxonomyLevel 5 .
+    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000657> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/11743> ;
@@ -9676,7 +9653,7 @@ Out of scope: Transfer-pricing policy and arm's-length methodology (Tax; Finance
     ns1:primaryOutputFlow "Issued intercompany invoices with required documentation and reconciled balances"@en ;
     ns1:primaryPurpose "Entities bill each other exactly per the approved basis, evidenced, reconciled, and ready to eliminate."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
-    ns1:taxonomyLevel 5 .
+    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000661> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/19551> ;
@@ -9730,6 +9707,37 @@ Out of scope: Employment status, classification, compensation, ratings, promotio
     ns1:primaryPurpose "The right people, ready and scheduled — without ever borrowing HR's authority."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
     ns1:taxonomyLevel 5 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000679> a skos:Concept ;
+    dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/10922> ;
+    dcterms:source <https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFR03b318d46549873/section-240.13a-13>,
+        <https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFR03b318d46549873/section-240.13a-15>,
+        <https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFRdddb497e986c071/section-240.13a-1>,
+        <https://www.irs.gov/businesses/small-businesses-self-employed/understanding-employment-taxes>,
+        <https://www.irs.gov/forms-pubs/about-form-1120>,
+        <https://www.law.cornell.edu/cfr/text/17/229.303>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026066795/a9302026exh9901earningsrel.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1376139/000137613926000047/exhibit991-notespricingpre.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000069/mpcq32026earningsrelease.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000033/pbf-20260930.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000071/dinoex99109-30x2026.htm>,
+        <https://www.sec.gov/Archives/edgar/data/2013745/000201374526000032/clmt-20260930xex991.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
+    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0045)."@en,
+        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068 and DSBP-DEC-0071 to DSBP-DEC-0076."@en ;
+    skos:definition "Plan and budget the company's financial results for each year, and compare its actual financial results with that plan or budget; maintain internal control over financial reporting that gives reasonable assurance that transactions are recorded as needed to prepare financial statements in accordance with generally accepted accounting principles, and file the annual and quarterly reports, as the SEC's rules require of the companies that report to it; manage the company's cash, liquidity and debt, such as by arranging credit facilities and issuing notes, and repay and redeem that debt; withhold employment taxes from employees' wages, and deposit and report them; and report the company's income and figure its income tax liability."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000679" ;
+    skos:prefLabel "Finance"@en ;
+    skos:scopeNote "Environmental, health and safety reports to regulators belong to Regulatory Reporting. Human Resources provides the employee, time, compensation and deduction inputs to payroll; Finance or a designated payroll service withholds, deposits and reports the employment taxes on the wages. A business area's own transaction accounting, such as Supply & Trading's settlements and accounting, stays with that area's processes, whose records the financial statements draw on."@en ;
+    ns1:apqcMappingDecision <https://w3id.org/mpc/ontology/modules/core/apqc-mapping-decision/no-candidate> ;
+    ns1:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000684> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/19948> ;
@@ -10834,6 +10842,14 @@ Out of scope: Upstream leasehold administration, land management, production all
     ns1:responsibleDomain "Commercial & Marketing"@en ;
     ns1:taxonomyLevel 5 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000305> a skos:Concept ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000229> ;
+    skos:definition "Settlements and Accounting process covers deal attributes and deal terms at time of trade execution with counterparty through netting, invoicing and settlement post trade expiry and various accounting postings throughout deal lifecycle."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000305" ;
+    skos:prefLabel "Settlements & Accounting"@en ;
+    ns1:taxonomyLevel 3 .
+
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000312> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/19558> ;
     dcterms:source <https://www.energyinst.org/technical/publications/topics/hydrocarbon-management/hm-32.-guide-to-hydrocarbon-management-at-petroleum-product-marketing-and-distribution-terminals> ;
@@ -10934,7 +10950,7 @@ Out of scope: External-compliance monitoring (CM-1-2-4-3-2) | control-operation 
     ns1:primaryOutputFlow "Adherence monitoring results and escalated violations with evidence"@en ;
     ns1:primaryPurpose "Keep internal compliance-policy adherence visible and violations escalated."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
-    ns1:taxonomyLevel 5 .
+    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000352> a skos:Concept ;
     dcterms:provenance "Batch 17 (2026-09-20). Outbound leg of the two-directional lifecycle (Q3 reading); normalized label 'Create Outbound Delay Compensation Claim' queued for the naming pass. Legal-boundary rule (the decision owner, batch 17): high-risk, high-value, or disputed claims route to legal review per threshold; time-limit consequences are contract-specific (may prejudice, limit, or bar recovery), never assumed. APQC 10147 is a budgeting candidate, a false match. Step 3d naming pass — directionality-missing Batch 4 (2026-09-21): renamed from 'Create Claim' to 'Create Outbound Delay Compensation Claim'. Prior label retained as altLabel."@en ;
@@ -11091,14 +11107,6 @@ Out of scope: Refinery operations scheduling (Refining, CM-1-1-7-2) | receipt-wi
     ns1:primaryPurpose "Deliveries land in windows the refinery has actually agreed it can receive."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
     ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000377> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000229> ;
-    skos:definition "Refined product supply chain management consist of processes that are required to maintain an optimal supply network. This covers the generation of the demand forecast, associated customer allocations, the demand & supply balancing process & the execution of terminal replenishment."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000377" ;
-    skos:prefLabel "Refined Product Supply Chain Management"@en ;
-    ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000385> a skos:Concept ;
     dcterms:provenance "Batch 19 (2026-09-20). Batch 03 constraint implemented: operational SCM-context forecasting consuming the published forecast as calibration input; legitimate local differences reconcile through governed exception/variance processes, not forced equality (the decision owner, batch 19). Normalized label 'Forecast Operational Refined Product Demand' queued to make the boundary visible. The variance threshold that triggers escalation is an operating-model follow-up carried in batch 19 of the process-map work. APQC 'Forecast IT service demand' is a false lexical match. Step 3d naming pass — scope-ambiguity Batch 1 (A+B+C, 2026-09-21): renamed from 'Forecast Refined Product Demand' to 'Forecast Operational Refined Product Demand'. Prior label(s) retained as altLabel(s): 'Forecast Refined Product Demand'."@en ;
@@ -12386,7 +12394,7 @@ Out of scope: Self-billing agreement terms (contracting processes; Legal) | tax-
     ns1:primaryOutputFlow "Validated, recorded self-bills with preserved originals, resolved differences, and complete records"@en ;
     ns1:primaryPurpose "Customer paper accepted only when it matches governed evidence — and reconciled when it doesn't."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
-    ns1:taxonomyLevel 5 .
+    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000640> a skos:Concept ;
     dcterms:provenance "Batch 37 (2026-09-21). Review recording/notification wording and settlement-finality boundary adopted verbatim. Preferred label 'Record Customer Receipts and Payment Notifications' recorded as alt label and queued — reflects what the process actually does. Step 3d naming pass — scope-ambiguity Batch 3 (E+F, 2026-09-21): renamed from 'Receive Cash Receipts / Payment' to 'Record Customer Receipts and Payment Notifications'. Prior label retained as altLabel."@en ;
@@ -12414,7 +12422,7 @@ Out of scope: Bank, lockbox, and acquirer arrangements and funds movement (Treas
     ns1:primaryOutputFlow "Complete daily receipt records staged for application"@en ;
     ns1:primaryPurpose "Every arriving payment is captured completely, daily, and staged with what's known about it."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
-    ns1:taxonomyLevel 5 .
+    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000641> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/10397> ;
@@ -12440,7 +12448,7 @@ Out of scope: Application decisions (CM-1-3-8-2-3) | deduction and dispute adjud
     ns1:primaryOutputFlow "Normalized, linked, validated remittance evidence staged for application"@en ;
     ns1:primaryPurpose "Every receipt arrives at application with the best available, validated evidence of what it pays."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
-    ns1:taxonomyLevel 5 .
+    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000644> a skos:Concept ;
     dcterms:provenance "Batch 37 (2026-09-21). Review terminology guard adopted verbatim — 'settlement' here means settlement-file and position reconciliation, never Trading Settlement (batch 14), physical commodity settlement, or funds movement. Preferred label 'Perform Cash, Acquirer, and Receivables Reconciliations' recorded as alt label and queued. Step 3d naming pass — scope-ambiguity Batch 3 (E+F, 2026-09-21): renamed from 'Perform Reconciliations & Settlements' to 'Perform Cash, Acquirer, and Receivables Reconciliations'. Prior label retained as altLabel."@en ;
@@ -12468,7 +12476,7 @@ Out of scope: Funds movement and banking arrangements (Treasury) | Trading Settl
     ns1:primaryOutputFlow "Daily reconciled positions with owned, aged breaks"@en ;
     ns1:primaryPurpose "What the bank says, what the processors say, and what the books say agree — daily, or the break is owned."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
-    ns1:taxonomyLevel 5 .
+    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000645> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/10729> ;
@@ -12497,7 +12505,7 @@ Out of scope: Revenue-recognition policy, elections, judgments, and interpretati
     ns1:primaryOutputFlow "Accounted revenue with deferrals, cutoffs, and complete traceability into close"@en ;
     ns1:primaryPurpose "Revenue on the books exactly when and as the approved model says, traceable to approved evidence."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
-    ns1:taxonomyLevel 5 .
+    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000655> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/10881> ;
@@ -12524,7 +12532,7 @@ Out of scope: Tax positions, filings ownership, rulings, and interpretations (Ta
     ns1:primaryOutputFlow "Reconciled indirect-tax positions and prepared, evidenced, Tax-approved returns and reports"@en ;
     ns1:primaryPurpose "Every tax dollar collected or owed is reconciled, prepared, and evidenced exactly as Tax directs."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
-    ns1:taxonomyLevel 5 .
+    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000659> a skos:Concept ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000399> ;
@@ -12626,22 +12634,6 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     skos:notation "DSBP-P-000690" ;
     skos:prefLabel "Pipeline Transportation Services"@en ;
     skos:scopeNote "The shipper's side is CM 1.2.7.1.2 Manage Product Transport Agreements, CM 1.1.3.6.1 Plan & Execute Nominations, CM 1.2.3.1.1 Perform Pipeline Actualization and CM 1.2.4.1.12 Settle Pipelines."@en ;
-    ns1:taxonomyLevel 2 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000694> a skos:Concept ;
-    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (MPC-P01, fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
-    dcterms:source <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1176334/000117633426000012/mmlp-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000682> ;
-    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0049)."@en,
-        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068 and DSBP-DEC-0071 to DSBP-DEC-0076."@en ;
-    skos:definition "Provide the receipt, storage, throughput and delivery of products at terminals, with related services such as blending."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000694" ;
-    skos:prefLabel "Terminal Services"@en ;
-    skos:scopeNote "This is the terminal's service to its customers. Running the terminal site, with its safety, fleet, tanks and racks, is Terminal Operations Management, and controlling who may lift product and how much is Terminal Loading, which is part of this process."@en ;
     ns1:taxonomyLevel 2 .
 
 <https://w3id.org/mpc/ontology/modules/core/business-domain/finance> a skos:Concept ;
@@ -13515,14 +13507,6 @@ Out of scope: Valuation policy, methodology approval, and independent model vali
     ns1:responsibleDomain "Commercial & Marketing"@en ;
     ns1:taxonomyLevel 5 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000305> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000229> ;
-    skos:definition "Settlements and Accounting process covers deal attributes and deal terms at time of trade execution with counterparty through netting, invoicing and settlement post trade expiry and various accounting postings throughout deal lifecycle."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000305" ;
-    skos:prefLabel "Settlements & Accounting"@en ;
-    ns1:taxonomyLevel 3 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000310> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/19948> ;
     dcterms:source <https://www.energy.gov/sites/default/files/2023-08/Pipeline%20Backgrounder_FINAL_508.pdf> ;
@@ -13732,7 +13716,7 @@ Out of scope: Internal market-risk framework monitoring (CM-1-2-2-3-10, reciproc
     ns1:primaryOutputFlow "Control-monitoring results with escalated failures and gaps"@en ;
     ns1:primaryPurpose "Prove the controls the organization relies on for external obligations actually operate, with failures escalated."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
-    ns1:taxonomyLevel 5 .
+    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000344> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/17467> ;
@@ -13758,7 +13742,7 @@ Out of scope: Transaction-tax accounting execution (CM-1-2-4-2-11) | tax policy,
     ns1:primaryOutputFlow "Tax compliance assurance results and coordinated authority responses"@en ;
     ns1:primaryPurpose "Assure that trading tax obligations are actually being met by their owners, with material gaps escalated."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
-    ns1:taxonomyLevel 5 .
+    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000345> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/10522> ;
@@ -13787,7 +13771,7 @@ Out of scope: Filing, attestation, and submission accountability (EHS & Governme
     ns1:primaryOutputFlow "Controlled, reconciled RFS reporting inputs and evidence for the accountable filer"@en ;
     ns1:primaryPurpose "Ensure that RFS reporting attributable to trading activity is complete, reconciled, controlled, and evidenced for the accountable filer."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
-    ns1:taxonomyLevel 5 .
+    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000354> a skos:Concept ;
     dcterms:provenance "Batch 17 (2026-09-20). Inbound assessment leg (Q3 reading); normalized label 'Assess Inbound Claim' queued. Independent-recalculation discipline mirrors the batch 11 validate-not-accept pattern. Contract-first rule: no cause is automatically exculpatory or compensable — the governing agreement decides. Dispute-partition routing: a disagreement about what physically happened goes to CM-1-2-3-1-8; a disagreement about compensability stays here. APQC 20105 is a claim-closure candidate, comparative only. Step 3d naming pass — directionality-missing Batch 4 (2026-09-21): renamed from 'Assess Claim' to 'Assess Inbound Claim'. Prior label retained as altLabel."@en ;
@@ -15128,12 +15112,12 @@ Out of scope: Master-data domains and changes (CM-1-3-7-1; governed submission) 
     ns1:taxonomyLevel 5 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000632> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000399> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000679> ;
     skos:definition "Operational Accounting includes processes that denotes the ledger like capability leveraged by the users for the ease of auditing and record keeping."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000632" ;
     skos:prefLabel "Operational Accounting"@en ;
-    ns1:taxonomyLevel 3 .
+    ns1:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000637> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/10147> ;
@@ -15160,7 +15144,7 @@ Out of scope: Credit decisions and instructions (rebates, returns, disputes, cor
     ns1:primaryOutputFlow "Issued credit memos with complete authorization and linkage records"@en ;
     ns1:primaryPurpose "Every customer credit is instructed, evidenced, approved, and traceable end to end."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
-    ns1:taxonomyLevel 5 .
+    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000643> a skos:Concept ;
     dcterms:provenance "Batch 37 (2026-09-21). Review segregation-of-duties condition and the broadened unclaimed-property wording adopted verbatim; per review, jurisdiction-specific unclaimed-property applicability is recorded as an open issue — no source registered until target jurisdictions are defined. Preferred label 'Manage Unapplied Receipts and Exceptions' recorded as alt label and queued. Step 3d naming pass — scope-ambiguity Batch 3 (E+F, 2026-09-21): renamed from 'Manage Unapplied Receipts / Exceptions' to 'Manage Unapplied Receipts and Exceptions'. Prior label retained as altLabel."@en ;
@@ -15186,7 +15170,7 @@ Out of scope: Refund execution (Finance/Treasury) | write-offs (Finance) | uncla
     ns1:primaryOutputFlow "Resolved exceptions through authorized dispositions, with complete aged records for what remains"@en ;
     ns1:primaryPurpose "No dollar sits unexplained — every exception has an owner, an age, and a clock."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
-    ns1:taxonomyLevel 5 .
+    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000649> a skos:Concept ;
     dcterms:provenance "Batch 38 (2026-09-21). Review Finance-authority definition adopted verbatim — this process executes Finance-approved estimation and write-off processes, it does not own the authority; write-off non-release clarification adopted verbatim. Preferred label 'Determine Bad Debt Allowance' recorded as alt label and queued (verb-led per the taxonomy convention). Step 3d naming pass — scope-ambiguity Batch 3 (E+F, 2026-09-21): renamed from 'Bad Debt Allowance' to 'Determine Bad Debt Allowance'. Prior label retained as altLabel."@en ;
@@ -15215,7 +15199,7 @@ Out of scope: Methodology setting, segmentation, model governance, and accountin
     ns1:primaryOutputFlow "Determined allowances and recorded write-offs, delivered through close with complete estimation evidence"@en ;
     ns1:primaryPurpose "The receivables on the books are worth what the books say — provably, per the approved model."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
-    ns1:taxonomyLevel 5 .
+    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000650> a skos:Concept ;
     dcterms:provenance "Batch 38 (2026-09-21). Review action-plan discipline and root-cause category taxonomy adopted verbatim — plans bind only through owners' agreement and close only on owner evidence. Preferred label 'Develop Root-Cause Analyses and Action Plans' recorded as alt label and queued. Step 3d naming pass — scope-ambiguity Batch 3 (E+F, 2026-09-21): renamed from 'Develop Root Cause Analysis/Action Plan' to 'Develop Root-Cause Analyses and Action Plans'. Prior label retained as altLabel."@en ;
@@ -15242,7 +15226,7 @@ Out of scope: Implementing changes, waiving controls, approving remediation on o
     ns1:primaryOutputFlow "Root-cause findings and owner-agreed, owner-evidenced, tracked action plans"@en ;
     ns1:primaryPurpose "The same dispute never happens twice for the same reason — because its owner fixed it."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
-    ns1:taxonomyLevel 5 .
+    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000654> a skos:Concept ;
     dcterms:provenance "Batch 39 (2026-09-21). Review accrual scope list and distinction sentence adopted verbatim. Preferred label 'Analyze and Calculate Accruals' recorded as alt label and queued. Step 3d naming pass — normalization-only judgment Batch 7 (2026-09-22): renamed from 'Accruals Analysis And Calculation' to 'Analyze and Calculate Accruals'. Prior label retained as altLabel."@en ;
@@ -15268,7 +15252,7 @@ Out of scope: Methodology and estimates policy, estimate approval, and revenue-r
     ns1:primaryOutputFlow "Calculated, evidenced accruals and true-ups delivered into close"@en ;
     ns1:primaryPurpose "Every obligation the business has earned into existence is measured, evidenced, and on the books."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
-    ns1:taxonomyLevel 5 .
+    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000666> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/20085> ;
@@ -15338,6 +15322,22 @@ Out of scope: Technical platform monitoring (IT) | infrastructure decisions (The
     ns1:apqcMappingDecision <https://w3id.org/mpc/ontology/modules/core/apqc-mapping-decision/no-candidate> ;
     ns1:priorPreferredLabel "Midstream"@en ;
     ns1:taxonomyLevel 1 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000694> a skos:Concept ;
+    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (MPC-P01, fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1176334/000117633426000012/mmlp-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000682> ;
+    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0049)."@en,
+        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068 and DSBP-DEC-0071 to DSBP-DEC-0076."@en ;
+    skos:definition "Provide the receipt, storage, throughput and delivery of products at terminals, with related services such as blending."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000694" ;
+    skos:prefLabel "Terminal Services"@en ;
+    skos:scopeNote "This is the terminal's service to its customers. Running the terminal site, with its safety, fleet, tanks and racks, is Terminal Operations Management, and controlling who may lift product and how much is Terminal Loading, which is part of this process."@en ;
+    ns1:taxonomyLevel 2 .
 
 ns1:EvidenceBases a skos:ConceptScheme ;
     skos:definition "How firm the evidence for a relationship is."@en ;
@@ -15927,7 +15927,7 @@ Out of scope: Binding slate, run rate, and production plan (CM-1-1-4, PTC-002) |
     dcterms:source <https://www.eia.gov/outlooks/steo/>,
         <https://www.sciencedirect.com/science/article/pii/S2214716021000129> ;
     skos:altLabel "Operational Product Demand Management"@en ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000377> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000522> ;
     skos:definition "Manage refined-product demand on the supply side — maintaining the operational demand picture the supply chain runs on, forecasting location-level product demand for supply operations, and managing product-exchange volumes as a balancing lever — so supply operations, replenishment, and trading coordination work from one current, operational demand view."@en ;
     skos:editorialNote "Batch 19 (2026-09-20). Concept-type: process — one operational demand cycle. Batch 03 three-way forecast partition implemented: enterprise published forecast (CM-1-1-1-1), trading intake (CM-1-2-1-1-2), operational SCM-context forecasting here. APQC candidate is an unrelated documentation match."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -15985,7 +15985,7 @@ Out of scope: Exchange agreement administration and contractual imbalance calcul
     dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119>,
         <https://www.energyinst.org/technical/publications/topics/hydrocarbon-management/hm-32.-guide-to-hydrocarbon-management-at-petroleum-product-marketing-and-distribution-terminals> ;
     skos:altLabel "Company-Managed Terminal & Fleet Operations"@en ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000390> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000694> ;
     skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0049)."@en ;
     skos:definition "The capability to operate and maintain company-managed marketing and distribution terminals, loading facilities, and associated distribution fleet assets where the business unit is the designated operating entity, including site safety execution, fleet capability management, and site-asset integrity and availability."@en ;
     skos:editorialNote "Batch 20 (2026-09-20). Q2 decision (the decision owner, narrowed): this capability applies where the company is the designated operator — never categorically 'the terminal operator', since the same legal entity may own a facility operated by a third party, Midstream, Refining, a joint venture, or a terminal services company. Every prior operator exclusion is preserved: for facilities operated elsewhere, the operator remains external to this cluster. Concept-type: capability per the batch 11 test. Which terminals, tanks, racks, and fleet assets are actually company-managed by Marketing/Distribution is an asset-inventory follow-up carried in batch 20 of the process-map work. APQC 'Analyze internal operations' scored NONE; comparative only."@en ;
@@ -16006,7 +16006,7 @@ Out of scope: Refining-, Midstream-, centrally-, and third-party-operated assets
     ns1:primaryOutputFlow "Safely and compliantly operated company-managed terminals and fleet"@en ;
     ns1:primaryPurpose "Company-managed terminals and fleet that are safe, compliant, and reliably available."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
-    ns1:taxonomyLevel 4 .
+    ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000404> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/20962> ;
@@ -16341,14 +16341,6 @@ Out of scope: The analyses (CM-1-3-1) | research governance (CM-1-3-4-2-3) | reg
     ns1:responsibleDomain "Commercial & Marketing"@en ;
     ns1:taxonomyLevel 5 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000522> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000399> ;
-    skos:definition "Marketing sales & operations planning consist of processes that define the go-to-market approach to a level of detail that enables activity planning, forecasting, & performance review against each of the elements (customer offer, sales channel & operations, distribution network)."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000522" ;
-    skos:prefLabel "Marketing & Sales Operations Planning"@en ;
-    ns1:taxonomyLevel 3 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000575> a skos:Concept ;
     dcterms:provenance "Batch 29 (2026-09-20). Review onboarding wording adopted verbatim; records are requested through governed controls, never owned here. Normalized label 'Set Up Prospect' recorded as alt label and queued for the naming pass. Step 3d naming pass — normalization-only mechanical Batch 6 (2026-09-21): renamed from 'Setup Prospect' to 'Set Up Prospect'. Prior label retained as altLabel."@en ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/18641> ;
@@ -16495,7 +16487,7 @@ Out of scope: Difference adjudication (disputes, collections, credit owners) | t
     ns1:primaryOutputFlow "Posted applications with complete linkage, open differences routed, exceptions escalated"@en ;
     ns1:primaryPurpose "Cash lands on exactly the receivables it pays — and differences stay visible until their owners resolve them."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
-    ns1:taxonomyLevel 5 .
+    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000667> a skos:Concept ;
     dcterms:provenance "Batch 40 (2026-09-21). Reclassified to capability per review — delivery data, customer interaction, and event fulfillment are concurrent controls, not a strict sequence; case-to-service-event linkage and billable-service evidence rules adopted verbatim."@en ;
@@ -16888,7 +16880,7 @@ Out of scope: Regulatory reporting execution (CM-1-2-1-3-10, CM-1-2-2-2-4, CM-1-
     ns1:primaryOutputFlow "Surveillance results and escalated potential violations with evidence"@en ;
     ns1:primaryPurpose "Detect potential external-compliance violations early and route them to controlled assessment."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
-    ns1:taxonomyLevel 5 .
+    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000368> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/10235> ;
@@ -16950,14 +16942,6 @@ Out of scope: Binding slate and run-rate decision (CM-1-1-4, PTC-002) | crude ev
     ns1:primaryPurpose "Put the best current supply-market case in front of the planner who decides."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
     ns1:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000400> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000399> ;
-    skos:definition "Market analysis & insight process determines market attractiveness & identifies evolving opportunities & threats as to the industry in general & company specifically."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000400" ;
-    skos:prefLabel "Market Analysis & Insight"@en ;
-    ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000405> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/14095> ;
@@ -17295,6 +17279,14 @@ Out of scope: Capital expenditure authorization, site acquisition/divestment, an
     skos:prefLabel "New Product & Service Development"@en ;
     ns1:taxonomyLevel 3 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000522> a skos:Concept ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000399> ;
+    skos:definition "Marketing sales & operations planning consist of processes that define the go-to-market approach to a level of detail that enables activity planning, forecasting, & performance review against each of the elements (customer offer, sales channel & operations, distribution network)."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000522" ;
+    skos:prefLabel "Marketing & Sales Operations Planning"@en ;
+    ns1:taxonomyLevel 3 .
+
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000534> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/10428> ;
     dcterms:source <https://w3id.org/mpc/ontology/source/src-apqc-pcf-001>,
@@ -17454,7 +17446,7 @@ Out of scope: Evidence corrections (fulfillment/measurement owners) | credit mem
     ns1:primaryOutputFlow "Issued controlled correction documents with preserved chains, completed rebills, and routed patterns"@en ;
     ns1:primaryPurpose "Billing errors die by the right controlled correction, with the full history intact."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
-    ns1:taxonomyLevel 5 .
+    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000653> a skos:Concept ;
     dcterms:provenance "Batch 39 (2026-09-21). Review compliance-label clarification adopted verbatim — 'compliance' here means O2C accounting-control operation evidence only, preventing collision with the enterprise and commercial-agreement compliance clusters. Preferred label 'Perform AR Reconciliation and Compliance' recorded as alt label and queued. Step 3d naming pass — normalization-only judgment Batch 7 (2026-09-22): renamed from 'AR Reconciliation / Compliance' to 'Perform AR Reconciliation and Compliance'. Prior label retained as altLabel."@en ;
@@ -17482,7 +17474,7 @@ Out of scope: Enterprise regulatory compliance, Tax compliance, SOX design, and 
     ns1:primaryOutputFlow "Completed period reconciliations with resolved or owned items and assembled control-operation evidence"@en ;
     ns1:primaryPurpose "The subledger, the ledger, and the control evidence agree — and every difference has an owner."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
-    ns1:taxonomyLevel 5 .
+    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000658> a skos:Concept ;
     dcterms:provenance "Batch 39 (2026-09-21). Review administered-funds record distinctions and contested-obligation routing adopted verbatim. Preferred label 'Administer Royalty, Brand Fee, and Contribution Streams' recorded as alt label and queued — removes the ambiguity with the collections process; administration here, collection execution in CM-1-3-8-3. Step 3d naming pass — scope-ambiguity Batch 3 (E+F, 2026-09-21): renamed from 'Manage Collection of Royalty and Fees' to 'Administer Royalty, Brand Fee, and Contribution Streams'. Prior label retained as altLabel."@en ;
@@ -17511,7 +17503,7 @@ Out of scope: Reported-sales validation (CM-1-3-6-8-1) | agreement terms, interp
     ns1:primaryOutputFlow "Computed, invoiced, tracked royalty and fee streams with audit-adjusted, agreement-compliant fund accounting"@en ;
     ns1:primaryPurpose "Every royalty and fee the agreements earn is computed from validated figures, billed, collected, and accounted — to the letter of the agreements."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
-    ns1:taxonomyLevel 5 .
+    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000671> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/20875> ;
@@ -17668,22 +17660,6 @@ Out of scope: Operational departures for safety and reliability (Refining) | res
     ns1:responsibleDomain "Commercial & Marketing"@en ;
     ns1:taxonomyLevel 4 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000229> a skos:Concept ;
-    dcterms:source <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1306965/000162828026017024/shel-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000001> ;
-    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0012; DSBP-DEC-0020)."@en ;
-    skos:definition "Buy, sell, exchange and trade crude oil, feedstocks and refined products, so that the refineries have the crude and feedstocks they run and the products they make reach buyers."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000229" ;
-    skos:prefLabel "Supply & Trading"@en ;
-    skos:scopeNote "Includes crude and feedstock supply, refined product supply, trading, confirmations and risk management, actualization of physical deliveries, settlement and accounting of trades, and the commercial management of product distribution, which are its children in this taxonomy. It decides what is bought, sold and delivered where. Planning volumes and timing belongs to Planning, Scheduling & Optimization, and moving and storing product belongs to Midstream & Logistics. Buying the materials and services the business uses belongs to Procurement & Supply Chain (Goods and Services)."@en ;
-    ns1:priorPreferredLabel "Supply And Trading"@en ;
-    ns1:taxonomyLevel 2 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000230> a skos:Concept ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000229> ;
     skos:definition "Trading management consists of processes performed in the front office such as forecasting, pre-trade analysis, managing counterparty credit and contracts, executing and capturing trades."@en ;
@@ -17788,7 +17764,7 @@ Out of scope: Trade negotiation and execution (CM-1-2-1-3) | binding production 
     dcterms:source <https://doi.org/10.1007/978-3-319-42421-7_3>,
         <https://www.sciencedirect.com/science/article/pii/S2214716021000129> ;
     skos:altLabel "Network Management"@en ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000377> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000400> ;
     skos:definition "Analyze the refined-product supply network's market participation — segmenting customers and markets on supply economics, evaluating market attractiveness for supply-network participation, and assessing cost-to-serve performance — and recommend where and whom the network should serve profitably, informing the network and participation decisions of the accountable commercial and planning owners."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000378" ;
@@ -17892,6 +17868,14 @@ Out of scope: Replenishment decisions (CM-1-1-3-7-9) | allocation decisions (CM-
     ns1:primaryPurpose "The network reliably supplied from commercial sources, with every decision right left where earlier batches put it."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
     ns1:taxonomyLevel 4 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000400> a skos:Concept ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000399> ;
+    skos:definition "Market analysis & insight process determines market attractiveness & identifies evolving opportunities & threats as to the industry in general & company specifically."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000400" ;
+    skos:prefLabel "Market Analysis & Insight"@en ;
+    ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000428> a skos:Concept ;
     dcterms:provenance "Batch 41 (2026-09-21). Record-versus-decision wording, authorization lifecycle, and Tax/Legal-approved status wording adopted verbatim from review; Loading-Authorized Party is a governed role/relationship (CM-1-3-7-1-1), not merely an access-control flag. Receiving end of the onboarding/credit/KYC chain (b28/b31/b34). Naming queue: preferred label 'Set Up and Maintain Terminal Customer Authorization'. APQC 'Maintain IT customer contracts' is unrelated; comparative only. Step 3d naming pass — generic-operational Batch 5 (2026-09-21): renamed from 'Setup and Maintain Customer In Terminal' to 'Set Up and Maintain Terminal Customer Authorization'. Prior label retained as altLabel."@en ;
@@ -18141,7 +18125,7 @@ Out of scope: Credit memo and correction issuance (CM-1-3-8-1) | goodwill adjust
     ns1:primaryOutputFlow "Adjudicated disputes with instructed outcomes, routed concessions, and complete decision records"@en ;
     ns1:primaryPurpose "Every disputed dollar gets an evidence-based verdict, fast, with a controlled outcome."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
-    ns1:taxonomyLevel 5 ;
+    ns1:taxonomyLevel 4 ;
     ns1:triggeredBy <https://w3id.org/ds-bp/ontology/process/DSBP-P-000625> .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000648> a skos:Concept ;
@@ -18169,7 +18153,7 @@ Out of scope: Dispute adjudication (CM-1-3-8-3-1) | bill adjustment and credits 
     ns1:primaryOutputFlow "Recovered receivables, tracked commitments, and clean escalations with complete records"@en ;
     ns1:primaryPurpose "Due money comes in — systematically, lawfully, and without anyone's authority being borrowed."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
-    ns1:taxonomyLevel 5 ;
+    ns1:taxonomyLevel 4 ;
     ns1:triggeredBy <https://w3id.org/ds-bp/ontology/process/DSBP-P-000586>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000647> .
 
@@ -18267,6 +18251,22 @@ Out of scope: Supply and allocation decisions (Regional Optimization, CM-1-1-2) 
     ns1:dependsOnOutputOf <https://w3id.org/ds-bp/ontology/process/DSBP-P-000109> ;
     ns1:informedBy <https://w3id.org/ds-bp/ontology/process/DSBP-P-000378> ;
     ns1:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000229> a skos:Concept ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1306965/000162828026017024/shel-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000001> ;
+    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0012; DSBP-DEC-0020)."@en ;
+    skos:definition "Buy, sell, exchange and trade crude oil, feedstocks and refined products, so that the refineries have the crude and feedstocks they run and the products they make reach buyers."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000229" ;
+    skos:prefLabel "Supply & Trading"@en ;
+    skos:scopeNote "Includes crude and feedstock supply, refined product supply, trading, confirmations and risk management, actualization of physical deliveries, settlement and accounting of trades, and the commercial management of product distribution, which are its children in this taxonomy. It decides what is bought, sold and delivered where. Planning volumes and timing belongs to Planning, Scheduling & Optimization, and moving and storing product belongs to Midstream & Logistics. Buying the materials and services the business uses belongs to Procurement & Supply Chain (Goods and Services)."@en ;
+    ns1:priorPreferredLabel "Supply And Trading"@en ;
+    ns1:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000287> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/16385> ;
@@ -18691,7 +18691,7 @@ Out of scope: Accounting policy, elections, and interpretations (Finance) | tax 
     ns1:primaryOutputFlow "Closed periods, reconciled and evidenced positions, prepared reports and filings, and administered obligation streams"@en ;
     ns1:primaryPurpose "O2C's books close on time, reconciled, evidenced, and compliant — with every exception documented and owned."@en ;
     ns1:responsibleDomain "Cross-functional"@en ;
-    ns1:taxonomyLevel 4 .
+    ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000662> a skos:Concept ;
     dcterms:provenance "Batch 40 (2026-09-21). Review incident-escalation sentence adopted verbatim. Preferred label 'Manage Service Operations' recorded as alt label and queued. Step 3d naming pass — generic-operational Batch 5 (2026-09-21): renamed from 'Manage Operations' to 'Manage Service Operations'. Prior label retained as altLabel."@en ;
@@ -18985,6 +18985,14 @@ Out of scope: Binding production slate and run rate (CM-1-1-4, PTC-002) | crude 
     ns1:responsibleDomain "Commercial & Marketing"@en ;
     ns1:taxonomyLevel 4 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000399> a skos:Concept ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000001> ;
+    skos:definition "Marketing Includes Processes Such As Performing Market Analysis, Developing Marketing Strategy, New Product Development, Managing Retail Marketing Operations. It Includes Processes Required To Take The Products & Services From Strategic Conception, Through Planning To Operational Execution."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000399" ;
+    skos:prefLabel "Marketing"@en ;
+    ns1:taxonomyLevel 2 .
+
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000401> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/10106> ;
     dcterms:source <https://www.eia.gov/outlooks/steo/>,
@@ -19251,7 +19259,7 @@ Out of scope: Price, terms, and rebate determination (their owners) | tax positi
     ns1:primaryOutputFlow "Accurate, distributed invoices and controlled correction documents with complete audit trails"@en ;
     ns1:primaryPurpose "Every delivery becomes an accurate, evidenced bill, correctable only by controlled document events."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
-    ns1:taxonomyLevel 4 .
+    ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000634> a skos:Concept ;
     dcterms:provenance "Batch 36 (2026-09-21). Review channel-evidence definition and billing-run control adopted verbatim — evidence basis is contract/channel-dependent, never assumed to be a physical delivery quantity; e-invoicing implementation boundary adopted verbatim; fourth use of the daily horizon. Normalized label 'Create and Distribute Bill' is punctuation-only — queued, no alt label. Step 3d naming pass — normalization-only mechanical Batch 6 (2026-09-21): renamed from 'Create & Distribute Bill' to 'Create and Distribute Bill'. Prior label retained as altLabel."@en ;
@@ -19283,7 +19291,7 @@ Out of scope: Quantity determination (measurement/fulfillment evidence owners) |
     ns1:primaryOutputFlow "Accurate invoices distributed on cadence with complete run controls"@en ;
     ns1:primaryPurpose "Every confirmed billable event billed once, accurately, on cadence, in the required form."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
-    ns1:taxonomyLevel 5 .
+    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000646> a skos:Concept ;
     dcterms:provenance "Batch 38 (2026-09-21). Reclassified to capability per review — dispute adjudication, continuous collection, periodic CECL estimation, and periodic prevention run concurrently with separate authorities (the standing capability test); canonical Receivables Resolution Separation Rule adopted verbatim as a durable financial-control decision; disputed-portion-only hold rule adopted verbatim. Preferred label 'Manage Receivables Resolution' recorded as alt label and queued. Step 3d naming pass — scope-ambiguity Batch 3 (E+F, 2026-09-21): renamed from 'Manage Collection and Disputes' to 'Manage Receivables Resolution'. Prior label retained as altLabel."@en ;
@@ -19311,7 +19319,7 @@ Out of scope: Credit-memo and correction issuance (CM-1-3-8-1 controlled documen
     ns1:primaryOutputFlow "Adjudicated disputes, recovered receivables, Finance-determined allowances and write-offs, and owner-agreed corrective actions"@en ;
     ns1:primaryPurpose "Every unpaid dollar is either validly disputed, actively collected, or deliberately provided for — never ignored."@en ;
     ns1:responsibleDomain "Cross-functional"@en ;
-    ns1:taxonomyLevel 4 .
+    ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000652> a skos:Concept ;
     dcterms:provenance "Batch 39 (2026-09-21). Review close-control artifact list and qualified exception wording adopted verbatim — exceptions need documentation, compensating control, owner, resolution plan, and aging/true-up. Preferred label 'Perform Period-End Processing' recorded as alt label and queued. Step 3d naming pass — normalization-only judgment Batch 7 (2026-09-22): renamed from 'Period End Processing' to 'Perform Period-End Processing'. Prior label retained as altLabel."@en ;
@@ -19345,7 +19353,7 @@ Out of scope: Close calendar, policy, and formal sign-off ownership (Finance) | 
     ns1:primaryOutputFlow "A closed, evidenced, reconciled O2C period delivered into consolidation with a complete exception log"@en ;
     ns1:primaryPurpose "The period closes when the evidence says it can — and exceptions are Finance's explicit, controlled choice."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
-    ns1:taxonomyLevel 5 .
+    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000660> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/20875> ;
@@ -19610,7 +19618,7 @@ Out of scope: Regulatory notification and proceedings (Legal & Corporate Communi
     ns1:primaryOutputFlow "Decided, tracked, evidenced compliance exceptions closed through remediation"@en ;
     ns1:primaryPurpose "Ensure no compliance gap dies in a log — every one is decided under the right authority, remediated, and evidenced."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
-    ns1:taxonomyLevel 5 ;
+    ns1:taxonomyLevel 4 ;
     ns1:triggeredBy <https://w3id.org/ds-bp/ontology/process/DSBP-P-000341>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000342>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000343>,
@@ -19643,14 +19651,6 @@ Out of scope: Freight settlement (CM-1-2-4-1-5) | time-fact actualization (CM-1-
     ns1:primaryPurpose "Recover and defend delay compensation correctly — no entitlement missed, no invalid claim paid, every claim evidenced."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
     ns1:taxonomyLevel 4 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000399> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000001> ;
-    skos:definition "Marketing Includes Processes Such As Performing Market Analysis, Developing Marketing Strategy, New Product Development, Managing Retail Marketing Operations. It Includes Processes Required To Take The Products & Services From Strategic Conception, Through Planning To Operational Execution."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000399" ;
-    skos:prefLabel "Marketing"@en ;
-    ns1:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000411> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/13169> ;
@@ -19810,7 +19810,7 @@ Out of scope: Banking, lockbox, and acquirer arrangements, payment rails, and fu
     ns1:primaryOutputFlow "Applied receipts, reconciled receivables, and accounted revenue with complete audit trails"@en ;
     ns1:primaryPurpose "Every billed dollar is received, applied, reconciled, and accounted — or visibly in a managed exception."@en ;
     ns1:responsibleDomain "Cross-functional"@en ;
-    ns1:taxonomyLevel 4 .
+    ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/10922> ;
@@ -19957,7 +19957,7 @@ Out of scope: Enterprise compliance policy and legal interpretation (enterprise 
     ns1:primaryOutputFlow "Current, version-controlled trading compliance policies and procedures"@en ;
     ns1:primaryPurpose "Keep the trading compliance program current, complete, and communicated."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
-    ns1:taxonomyLevel 5 .
+    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000523> a skos:Concept ;
     dcterms:provenance "Batch 27 (2026-09-20). Concept-type: process — one sales-planning cycle with a feedback loop; tactical. Review label decision: strategy direction is owned upstream (batch 22), so the preferred label 'Sales Planning' is queued prominently to prevent scope creep from the locked 'Sales Strategy & Planning' name. Canonical forecast-versus-targets rule verbatim in scope note. Glossary distinctions (review): demand forecast = governed prediction produced through Produce Demand Forecast; sales target = management commitment or plan expectation allocated to a segment, channel, account group, or period; quota = individual/team performance commitment in performance-management or incentive context; sales plan = planned actions, account priorities, resources, and commercial activity to pursue targets; actual = governed realized volume, margin, revenue, cost, or activity evidence from accountable systems/processes. Lifecycle: forecast-input agreement (enduring) enables targets and account planning → margin-gap analysis → next cycle. APQC 'Develop sales strategy' STRONG, no validator — genuine anchor, direction owned at CM-1-3-2. Step 3d naming pass, authority-risk category (2026-09-21, the subject matter expert's approval): renamed 'Sales Strategy & Planning' -> 'Sales Planning' — strategy direction is owned upstream (CM-1-3-2); the concept is sales planning, not sales strategy."@en ;
@@ -20370,7 +20370,7 @@ Out of scope: Physical measurement (CM-1-1-3-7-4) | financial write-offs and val
         <https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm>,
         <https://www.ecfr.gov/current/title-17/chapter-I/part-180> ;
     skos:altLabel "Trading Compliance"@en ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000305> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000229> ;
     skos:definition "The capability to keep supply and trading activity compliant with external law, regulation, and market rules and with the organization's own compliance framework — maintaining the trading compliance program's policies and procedures, monitoring external regulatory compliance, internal policy adherence, and the operation of compliance-supporting controls, assuring tax compliance, coordinating regulatory reporting obligations with their accountable owners, and managing compliance exceptions through to closure."@en ;
     skos:editorialNote "Batch 16 (2026-09-20). Concept-type: capability per the batch 11/12/15 test. Monitor partition (the decision owner, batch 16): external rules (CM-1-2-4-3-2); internal compliance policies (CM-1-2-4-3-3); compliance-supporting control operation (CM-1-2-4-3-4); internal market-risk framework (CM-1-2-2-3-10) — the batch 12 dependency is resolved under Option A with reciprocal exclusions on both sides. Q5 decision: taxonomy placement retained under Commercial & Marketing with the mandatory independence and delivery-model statement in the scope note. APQC 16463 scored STRONG at 3b but NO SOURCE — honored; comparative evidence only."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -20389,7 +20389,7 @@ Out of scope: Internal market-risk framework monitoring (CM-1-2-2-3-10) | operat
     ns1:primaryOutputFlow "A monitored, evidenced trading compliance posture with exceptions managed to closure"@en ;
     ns1:primaryPurpose "Keep trading activity provably compliant — with the law outside and the framework inside — and every compliance gap managed to closure."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
-    ns1:taxonomyLevel 4 .
+    ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000448> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/10103> ;
