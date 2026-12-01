@@ -2,12 +2,15 @@
 applied on top of batch B13 by script (DSBP-DEC-0085).
 
 1.2 approved its rows in numbered batches, and its notes open with the batch that approved each row ("Batch 17
-(2026-09-20). ...") or name the naming-pass batch that renamed it ("naming pass — generic-operational Batch 4
-(2026-09-21): renamed from ..."). The number is a mark of 1.2's working method: it identifies the batch only in 1.2's
-own records. `rules.csv` lists 2 rules, each a regular expression applied to every editorial note and provenance of a
-process:
+(2026-09-20). ...") or name the naming-pass batch that renamed it ("naming pass — generic-operational Batch 5
+(2026-09-21): renamed from ..."). The number is a mark of 1.2's working method. In B13's core these labels were the
+anchors for the notes that cite a batch by its number ("the batch 12 EOM binding"); after this batch the core keeps
+the citations but no longer the labels, so `removed-labels.csv` records each removed label (process, field, rule,
+batch, date and passage), and 1.2 keeps the number in its own text, which each process's migration-map row reaches
+by its 1.2 IRI. `rules.csv` lists 2 rules, each a regular expression applied to every editorial note and provenance
+of a process:
 - R1, 478 notes that open with an intake batch: "Batch 17 (2026-09-20)" becomes "1.2's intake review of 2026-09-20";
-- R2, 47 naming-pass batches: "generic-operational Batch 4 (2026-09-21)" becomes "generic-operational batch of
+- R2, 47 naming-pass batches: "generic-operational Batch 5 (2026-09-21)" becomes "generic-operational batch of
   2026-09-21".
 Each rule states how many matches it makes and in how many values, and gives an example that it must turn into its
 stated result. The date stays in every match, and 1.2 keeps the number. 525 matches on 480 processes, in 480 values.
@@ -15,9 +18,10 @@ Each changed process gets the change note "Revised by batch B14 under DSBP-DEC-0
 changes.
 
 The batch numbers that other notes cite ("the batch 31 distinction", "b26 precedent") are left: naming a rule in words
-needs a reading of 1.2's record for each, so they wait for a later part of the rewrite.
+needs a reading of 1.2's record for each, so they wait for a later part of the rewrite. Until then their anchors are
+in `removed-labels.csv` and in 1.2.
 
-It writes the working core, the migration map and the approved list, and the tests fail when a committed file differs
+It writes the working core, the migration map, the approved list and, with `--labels-out`, `removed-labels.csv`, and the tests fail when a committed file differs
 by one byte from a fresh run (DSBP-DEC-0050). `read_rules` refuses a list that breaks these rules, and `apply` refuses
 a rule whose matches on B13's core are not the ones it states.
 """
@@ -39,6 +43,8 @@ import dsbp_checks as d  # noqa: E402
 
 DECISION = "DSBP-DEC-0085"
 RULES = HERE / "rules.csv"
+REMOVED = HERE / "removed-labels.csv"
+REMOVED_COLUMNS = ["id", "field", "rule", "batch", "date", "passage"]
 COLUMNS = ["id", "pattern", "replacement", "count", "values", "example_old", "example_new", "reason"]
 FIELDS = (SKOS.editorialNote, DCTERMS.provenance)
 DATE = re.compile(r"20\d\d-\d\d-\d\d")
@@ -138,6 +144,41 @@ def apply(g: rdflib.Graph, rows: list[dict], rules: list[dict]) -> set[str]:
     return {d.local_id(by_new[str(s)]["baseline_iri"]) for s in changed}
 
 
+def removed_labels(g: rdflib.Graph, rows: list[dict], rules: list[dict]) -> list[dict]:
+    """Every label the rules remove from g (B13's core), one row per match, in the order of the processes' neutral
+    IDs, then field, then position: the process, the field, the rule, the batch number as 1.2 wrote it, the date and
+    the whole passage the rule replaces. The migration map gives each process's 1.2 IRI. Read before `apply` changes
+    g. `rows` is unused and kept so the call reads like `apply`'s."""
+    out = []
+    for s in sorted(d.processes(g), key=lambda x: d.local_id(str(x))):
+        for pred in FIELDS:
+            name = "editorialNote" if pred == SKOS.editorialNote else "provenance"
+            for o in sorted(g.objects(s, pred), key=str):
+                text = str(o)
+                for r in rules:
+                    for m in r["rx"].finditer(text):
+                        number = re.search(r"Batch (\d+)", m.group(0)).group(1)
+                        out.append({"id": d.local_id(str(s)), "field": name, "rule": r["id"], "batch": number,
+                                    "date": DATE.search(m.group(0)).group(0), "passage": m.group(0)})
+                    text = r["rx"].sub(r["replacement"], text)
+    return out
+
+
+def write_removed(labels: list[dict], path: Path = REMOVED) -> None:
+    with path.open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=REMOVED_COLUMNS, lineterminator="\n")
+        w.writeheader()
+        w.writerows(labels)
+
+
+def build_with_labels() -> tuple[rdflib.Graph, list[dict], set[str], list[dict]]:
+    g, rows, approved = B13.build()
+    rules = read_rules()
+    labels = removed_labels(g, rows, rules)
+    approved |= apply(g, rows, rules)
+    return g, rows, approved, labels
+
+
 def build() -> tuple[rdflib.Graph, list[dict], set[str]]:
     g, rows, approved = B13.build()
     approved |= apply(g, rows, read_rules())
@@ -150,8 +191,11 @@ if __name__ == "__main__":
     ap.add_argument("--out", type=Path, required=True, help="where to write the working core (Turtle)")
     ap.add_argument("--map-out", type=Path, required=True, help="where to write the migration map (CSV)")
     ap.add_argument("--approved-out", type=Path, required=True, help="where to write the approved list for check V3")
+    ap.add_argument("--labels-out", type=Path, help="where to write the removed labels (removed-labels.csv)")
     a = ap.parse_args()
-    g, rows, approved = build()
+    g, rows, approved, labels = build_with_labels()
+    if a.labels_out:
+        write_removed(labels, a.labels_out)
     g.serialize(a.out, format="turtle")
     with a.map_out.open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=MAP_COLUMNS, lineterminator="\n")

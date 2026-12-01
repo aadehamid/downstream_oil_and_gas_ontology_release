@@ -6,6 +6,10 @@ batches, written before the release files were rebuilt (validation first, DSBP-D
   is refused when a rule breaks its rules.
 * On the core this batch builds, no editorial note or provenance of a process keeps a match of either rule; every date
   is kept; each changed literal is exactly the old one with the rules applied, and nothing else in it changes.
+* removed-labels.csv lists each of the 525 removed labels and is what the script writes; every batch number the built
+  core still cites resolves through it (the naming pass's scope-ambiguity Batch 1 and review batch 01 aside, which had no
+  label in B13's core either); 89 processes cite the
+  batch their own note opened with.
 * Check V5 does not change: 1,031 before and after.
 * No IRI changes, no process is added or removed, and no migration-map row changes.
 * Nothing else differs from B13's core: 480 processes change, one value each; 388 of them join the approved list,
@@ -103,20 +107,84 @@ def test_each_changed_literal_is_the_old_one_with_the_rules_applied(b13, built, 
     n = 0
     for s in d.processes(g0):
         for pred in b14.FIELDS:
-            before = {str(o) for o in g0.objects(s, pred)}
-            after = {str(o) for o in g1.objects(s, pred)}
+            before = set(g0.objects(s, pred))
+            after = set(g1.objects(s, pred))
             expected = set()
-            for text in before:
-                # Written out here rather than through the script's rewrite(), so a wrong script fails.
-                new = text
+            for lit in before:
+                # Written out here rather than through the script's rewrite(), so a wrong script fails. The whole
+                # literal is compared, its language tag and datatype too.
+                text = new = str(lit)
                 for r in rules:
                     new = re.sub(r["pattern"], r["replacement"], new)
-                expected.add(new)
+                expected.add(Literal(new, lang=lit.language, datatype=lit.datatype))
                 if new != text:
                     n += 1
                     assert DATE.findall(new) == DATE.findall(text), d.local_id(str(s))
             assert after == expected, (d.local_id(str(s)), str(pred))
     assert n == VALUES
+
+
+@pytest.fixture(scope="module")
+def labels(b13, rules):
+    return b14.removed_labels(b13[0], b13[1], rules)
+
+
+OWN_LABEL_CITED = 89  # processes whose notes still cite the batch their own note used to open with
+
+
+def test_the_removed_labels_are_every_match(b13, built, labels):
+    assert [r["rule"] for r in labels].count("R1") == MATCHES["R1"][0]
+    assert [r["rule"] for r in labels].count("R2") == MATCHES["R2"][0]
+    by_id = {d.local_id(str(s)): s for s in d.processes(b13[0])}
+    field = {"editorialNote": SKOS.editorialNote, "provenance": DCTERMS.provenance}
+    for r in labels:
+        s = by_id[r["id"]]
+        old = " ".join(str(o) for o in b13[0].objects(s, field[r["field"]]))
+        new = " ".join(str(o) for o in built[0].objects(s, field[r["field"]]))
+        assert r["passage"] in old and r["passage"] not in new, r
+        assert re.search(rf"Batch {r['batch']} \({r['date']}\)", r["passage"]), r
+
+
+def test_the_removed_labels_file_is_the_list(labels):
+    with (HERE / "removed-labels.csv").open(newline="", encoding="utf-8") as fh:
+        reader = csv.DictReader(fh)
+        assert reader.fieldnames == b14.REMOVED_COLUMNS
+        assert list(reader) == labels
+
+
+def test_every_cited_batch_resolves_through_the_removed_labels(built, labels):
+    """Each batch number the built core still cites is an intake batch in removed-labels.csv, with two exceptions that
+    had no label in B13's core either: "Batch 1", the naming pass's scope-ambiguity batch, whose labels stay in the
+    core, and review batch 01, which approved no row of the core (2 citations)."""
+    intake = {int(r["batch"]) for r in labels if r["rule"] == "R1"}
+    cited, batch_01 = set(), 0
+    for _, _, o in built[0]:
+        if isinstance(o, Literal):
+            for m in re.finditer(r"\bbatch (\d+)", str(o), re.I):
+                n = int(m.group(1))
+                cited.add(n)
+                if n in intake:
+                    continue
+                if m.group(1) == "01":
+                    batch_01 += 1
+                else:
+                    assert n == 1 and str(o)[max(0, m.start() - 16):m.start()] == "scope-ambiguity ", str(o)[:120]
+    assert cited - intake == {1}
+    assert batch_01 == 2
+
+
+def test_the_processes_that_cite_their_own_label(built, labels):
+    own: dict[str, set[int]] = {}
+    for r in labels:
+        if r["rule"] == "R1":
+            own.setdefault(r["id"], set()).add(int(r["batch"]))
+    n = 0
+    for s in d.processes(built[0]):
+        nums = {int(m.group(1)) for _, o in built[0].predicate_objects(s) if isinstance(o, Literal)
+                for m in re.finditer(r"\bbatch (\d+)", str(o), re.I)}
+        if nums & own.get(d.local_id(str(s)), set()):
+            n += 1
+    assert n == OWN_LABEL_CITED
 
 
 def test_v5_does_not_change(b13, built):
@@ -167,8 +235,29 @@ STILL_OPEN = {  # the README's "Still open" counts: (pattern, case-insensitive) 
 }
 
 
+STILL_OPEN_LINES = [  # each count as the README's "Still open" list states it
+    r"^- 566 batch numbers on 270 concepts, among",
+    r'^- 239 review shorthands such as "b26 precedent" on 113;$',
+    r'^- 123 step names \("Step 3d"\) on 121;$',
+    r'^- 29 option letters \("Option A"\) on 25;$',
+]
+
+
+def readme_still_open() -> str:
+    text = (HERE / "README.md").read_text(encoding="utf-8")
+    return text.split("## Still open", 1)[1].split("\n## ", 1)[0]
+
+
+def test_the_readme_states_the_still_open_counts():
+    section = readme_still_open()
+    for line in STILL_OPEN_LINES:
+        assert re.search(line, section, re.M), line
+    stated = [tuple(int(x.replace(",", "")) for x in m) for m in
+              re.findall(r"^- ([\d,]+) [a-z ]+(?:\([^)]*\) |such as \S+ \S+ )?on ([\d,]+)", section, re.M)]
+    assert stated == list(STILL_OPEN.values())
+
+
 def test_the_still_open_counts(built):
-    readme = (HERE / "README.md").read_text(encoding="utf-8")
     for (pattern, nocase), (marks, concepts) in STILL_OPEN.items():
         rx = re.compile(pattern, re.I if nocase else 0)
         n, subjects = 0, set()
@@ -179,7 +268,6 @@ def test_the_still_open_counts(built):
                     n += len(found)
                     subjects.add(s)
         assert (n, len(subjects)) == (marks, concepts), pattern
-        assert f"{marks:,}" in readme and f"on {concepts:,}" in readme, pattern
 
 
 def test_the_built_core_passes_the_release_checks(baseline, built):
@@ -329,7 +417,8 @@ def test_the_core_fails_check_taxonomy_only_where_listed(built, tmp_path):
 RELEASE = HERE.parents[1]
 RELEASE_FILES = {"--out": RELEASE / "ontology" / "core" / "core.ttl",
                  "--map-out": RELEASE / "migration" / "core-process-map.csv",
-                 "--approved-out": RELEASE / "migration" / "core-approved.txt"}
+                 "--approved-out": RELEASE / "migration" / "core-approved.txt",
+                 "--labels-out": HERE / "removed-labels.csv"}
 
 
 @pytest.fixture(scope="module")
