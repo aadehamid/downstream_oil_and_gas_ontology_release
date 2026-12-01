@@ -1,6 +1,6 @@
 # Batch B15: the rewrite of 1.2's editorial notes, part 3, the step names
 
-Status: applied, DSBP-DEC-0086 (proposed, delegated under DSBP-DEC-0040, pending the independent review). `build_candidate.py --out --map-out --approved-out --steps-out` applies the batch on top of batch B14 and writes the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv`, `../../migration/core-approved.txt` and this folder's `removed-steps.csv`. This batch's test takes the byte comparison over from B14's (DSBP-DEC-0050).
+Status: applied, DSBP-DEC-0086 (decided, delegated under DSBP-DEC-0040). `build_candidate.py --out --map-out --approved-out --steps-out` applies the batch on top of batch B14 and writes the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv`, `../../migration/core-approved.txt` and this folder's `removed-steps.csv`. This batch's test takes the byte comparison over from B14's (DSBP-DEC-0050).
 
 ## Why
 
