@@ -1,6 +1,6 @@
 # Batch B20: the module's terms move to the new namespace
 
-Status: applied, DSBP-DEC-0091. Moving the predecessor's IRIs to the new namespace is the owner's decision, on the decision card of 2026-12-01 (option "Yes, move them"); how this batch does it is proposed, delegated under DSBP-DEC-0040, pending the independent review. `build_candidate.py --out --map-out --approved-out --term-map-out` applies the batch on top of batch B19 and writes the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv`, `../../migration/core-approved.txt` and, new, `../../migration/core-term-map.csv`. This batch's test takes the byte comparison over from B19's (DSBP-DEC-0050).
+Status: applied, DSBP-DEC-0091. Moving the predecessor's IRIs to the new namespace is the owner's decision, on the decision card of 2026-12-01 (option "Yes, move them"); how this batch does it is proposed, delegated under DSBP-DEC-0040, pending the independent review. `build_candidate.py --out --map-out --approved-out --term-map-out` applies the batch on top of batch B19 and wrote the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv`, `../../migration/core-approved.txt` and, new, `../../migration/core-term-map.csv`, until batch B21's script took over those files on top of this one's result (DSBP-DEC-0092). This batch's test took the byte comparison over from B19's (DSBP-DEC-0050) and handed it on to B21's (note of 2026-12-01).
 
 ## Why
 
@@ -33,7 +33,7 @@ V5 falls from 1,029 to 925: the 104 terms' IRI failures go, and none is new.
 
 ## Still open
 
-- 915 of V5's 925 failures are IRIs under the old namespace: the 639 canonical facts, the 256 source records and the 17 scoped sequences, which now point at the moved terms and wait for their own batches (the sources next, then the facts with a disposition each), and the ontology's own IRI and its 2 version IRIs, which the release settles. The other 10 are the reference-model assumption's definition and 9 failures on 7 scope notes, as B19's README says.
+- 915 of V5's 925 failures are IRIs under the old namespace: the 639 canonical facts, the 256 source records and the 17 scoped sequences, which now point at the moved terms and wait for their own batches (the sources next, then the facts with a disposition each), and the ontology's own IRI and its 2 version IRIs, which the release settles. (Note of 2026-12-01: batch B21, DSBP-DEC-0092, moves the 256 source records, so 659 such IRIs remain and V5 counts 669 failures.) The other 10 are the reference-model assumption's definition and 9 failures on 7 scope notes, as B19's README says.
 - A notation for the 46 code-list values that have no notation (`taxonomy-known.csv`, TX-1, now read under the new namespace).
 
 ## Tests
@@ -47,4 +47,4 @@ V5 falls from 1,029 to 925: the 104 terms' IRI failures go, and none is new.
 - The core is written with the `dsbp:` prefix for the new namespace and no made-up prefix.
 - Checks V2 (with the term map) to V4 and V6 to V8 pass (V8's reasoner ran, with Java, OpenJDK 21, and owlready2 0.51, and found the core consistent), and the taxonomy gate holds, with this batch's `taxonomy-known.csv`, which differs from B7's only in TX-1's namespace and reason.
 - The README, the decision row and BUILD-STATUS state these figures.
-- The release files, the term map among them, equal a fresh build, byte for byte, and B3's old approved list is gone (taken over from B19's test).
+- The release files, the term map among them, equal a fresh build, byte for byte, and B3's old approved list is gone (taken over from B19's test, and handed on to B21's test, DSBP-DEC-0092).

@@ -3,7 +3,8 @@
 
 After batch B11, check V5 (company neutrality) fails on 1,051 places: 1,019 IRIs in the predecessor's namespace, which
 is the owner's to settle (note of 2026-12-01: batch B20, DSBP-DEC-0091, moves the module's 104 terms to the new
-namespace, as the owner approved, so 915 such IRIs remain), and 32 literals. This batch takes the 20 literals that
+namespace, as the owner approved, so 915 such IRIs
+remained; batch B21, DSBP-DEC-0092, moves the 256 source records, so 659 remain), and 32 literals. This batch takes the 20 literals that
 carry the predecessor's parked-tree-change codes (PTC-001, PTC-001-B and PTC-002), on 13 processes, with the working
 file names the same passages give (the parked-changes log, the process-map file and one tree proposal). `passages.csv`
 lists 41 passages. Each names the change in words:

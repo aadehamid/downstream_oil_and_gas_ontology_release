@@ -1256,3 +1256,98 @@ def test_the_command_line_checks_the_term_map(tmp_path, baseline, rows, term_row
     args = ["--candidate", str(cand), "--map", str(mp), "--skip", "V1", "V3", "V4", "V5", "V6", "V7", "V8", "V9"]
     assert d.main(args) == 0
     assert d.main(args + ["--term-map", str(tm)]) == 1
+
+
+# V2, the source records' move (DSBP-DEC-0092) -----------------------------------------------------------------------
+
+@pytest.fixture(scope="session")
+def source_rows(baseline) -> list[dict]:
+    return [{"baseline_iri": str(t), "new_iri": d.moved_source_iri(str(t)), "status": "retained", "note": ""}
+            for t in sorted(d.source_records(baseline), key=str)]
+
+
+@pytest.fixture(scope="session")
+def sources_out(candidate, source_rows) -> rdflib.Graph:
+    """The identity candidate with every source record moved to the new namespace, and nothing else changed."""
+    m = {URIRef(r["baseline_iri"]): URIRef(r["new_iri"]) for r in source_rows}
+    out = rdflib.Graph()
+    for s, p, o in candidate:
+        out.add((m.get(s, s), p, m.get(o, o)))
+    return out
+
+
+def test_the_source_records_are_the_bibliographic_resources_under_the_old_source_namespace(baseline):
+    records = d.source_records(baseline)
+    assert len(records) == 302
+    assert URIRef(d.OLD_SOURCE + "src-ccro-002a") in records
+    assert d.moved_source_iri(d.OLD_SOURCE + "apqc-pcf-7.2.2/element/10003") == \
+        "https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10003"
+
+
+def test_v2_passes_on_the_sources_moved_and_the_other_checks_see_no_change(baseline, rows, source_rows, sources_out):
+    assert d.sources_moved(baseline, source_rows, sources_out) == []
+    assert d.nothing_lost(baseline, rows, sources_out) == []
+    assert d.only_approved_changed(baseline, sources_out, rows, set()) == []
+    assert d.relationships_kept(baseline, sources_out, rows) == []
+
+
+def test_v3_accepts_an_approval_that_names_a_moved_record_by_its_old_iri(baseline, rows, source_rows, sources_out):
+    g = copy(sources_out)
+    moved = URIRef(source_rows[0]["new_iri"])
+    g.add((moved, DCTERMS.title, Literal("changed", lang="en")))
+    assert any("is not a process, changed" in f for f in d.only_approved_changed(baseline, g, rows, set()))
+    assert d.only_approved_changed(baseline, g, rows, {source_rows[0]["baseline_iri"]}) == []
+
+
+def test_v2_fails_when_a_source_has_no_row_two_rows_or_a_row_for_something_else(baseline, source_rows):
+    extra = {"baseline_iri": d.NEW_PROC + "DSBP-P-000001", "new_iri": "", "status": "retained", "note": ""}
+    fails = d.sources_moved(baseline, source_rows[1:] + [source_rows[2], extra])
+    assert f"V2: source {source_rows[0]['baseline_iri']} has 0 rows in the source map; it needs exactly one" in fails
+    assert f"V2: source {source_rows[2]['baseline_iri']} has 2 rows in the source map; it needs exactly one" in fails
+    assert any("is not a source record of the baseline" in f for f in fails)
+    assert any("is given to 2 sources" in f for f in fails)
+
+
+def test_v2_fails_when_a_source_gets_another_name_an_address_not_held_or_loses_its_type(baseline, source_rows,
+                                                                                         sources_out):
+    renamed = [dict(r) for r in source_rows]
+    renamed[0]["new_iri"] = "https://w3id.org/ds-bp/ontology/source/DSBP-S-000001"
+    assert any("(DSBP-DEC-0092)" in f for f in d.sources_moved(baseline, renamed))
+    renamed[0]["new_iri"] = "https://www.example.org/a-work"
+    assert any("is not a source record in the candidate" in f for f in d.sources_moved(baseline, renamed, sources_out))
+    g = copy(sources_out)
+    g.remove((URIRef(source_rows[0]["new_iri"]), RDF.type, None))
+    assert any("does not carry its types" in f for f in d.sources_moved(baseline, source_rows, g))
+
+
+def test_v2_fails_when_an_old_source_iri_is_left_or_one_is_minted_in_the_old_namespace(baseline, source_rows,
+                                                                                       sources_out):
+    g = copy(sources_out)
+    s = sorted(d.processes(g), key=str)[0]
+    g.add((s, DCTERMS.source, URIRef(source_rows[0]["baseline_iri"])))       # the old record, cited again
+    assert any("its old IRI is still in the candidate" in f for f in d.sources_moved(baseline, source_rows, g))
+    g = copy(sources_out)
+    g.add((s, DCTERMS.source, URIRef(d.OLD_SOURCE + "a-new-work")))
+    assert "V2: https://w3id.org/mpc/ontology/source/a-new-work is in the old source namespace, which the source " \
+           "map empties" in d.sources_moved(baseline, source_rows, g)
+
+
+def test_v2_fails_on_a_source_exclusion_with_no_reason_or_a_new_iri(baseline, source_rows):
+    broken = [dict(r) for r in source_rows]
+    broken[0].update(status="excluded")
+    fails = d.sources_moved(baseline, broken)
+    assert any("excluded with no reason" in f for f in fails)
+    assert any("excluded but still has a new IRI" in f for f in fails)
+
+
+def test_the_command_line_checks_the_source_map(tmp_path, baseline, rows, source_rows, sources_out):
+    cand, mp, sm = tmp_path / "c.ttl", tmp_path / "m.csv", tmp_path / "s.csv"
+    sources_out.serialize(cand, format="turtle")
+    for path, data in ((mp, rows), (sm, source_rows[1:])):
+        with path.open("w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, fieldnames=["baseline_iri", "new_iri", "status", "note"])
+            w.writeheader()
+            w.writerows(data)
+    args = ["--candidate", str(cand), "--map", str(mp), "--skip", "V1", "V3", "V4", "V5", "V6", "V7", "V8", "V9"]
+    assert d.main(args) == 0
+    assert d.main(args + ["--source-map", str(sm)]) == 1

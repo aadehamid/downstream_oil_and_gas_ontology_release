@@ -24,7 +24,7 @@ V5 falls from 1,030 to 1,029: the title's failure goes, and none is new.
 
 ## Still open
 
-- The definition of the reference-model assumption, 1 of V5's 1,029 failures (B17's README says why it waits); the other 9 failures are on 7 scope notes that wait for a public source, and 1,019 are IRIs in the predecessor's namespace, which is the owner's to settle. (Note of 2026-12-01: the owner approved moving them to the new namespace on the decision card of 2026-12-01, in batches; batch B20, DSBP-DEC-0091, moves the module's 104 terms, its properties, classes and code lists, so 915 such IRIs remain and V5 counts 925 failures.)
+- The definition of the reference-model assumption, 1 of V5's 1,029 failures (B17's README says why it waits); the other 9 failures are on 7 scope notes that wait for a public source, and 1,019 are IRIs in the predecessor's namespace, which is the owner's to settle. (Note of 2026-12-01: the owner approved moving them to the new namespace on the decision card of 2026-12-01, in batches; batch B20, DSBP-DEC-0091, moves the module's 104 terms, its properties, classes and code lists, so 915 such IRIs remained and V5 counted 925 failures; batch B21, DSBP-DEC-0092, moves the 256 source records, so 659 remain and V5 counts 669.)
 - The core's `dcterms:rights`, its dates and its version, which the licence (DSBP-DEC-0009) and the release settle.
 
 ## Tests

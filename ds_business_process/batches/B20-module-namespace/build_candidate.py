@@ -15,7 +15,8 @@ object, moves with it, and nothing else changes: no literal, no process, no othe
 gets one row for each term: its old IRI, its new one, the status `retained` and a note naming its kind.
 
 Left for their own batches: the 639 canonical facts, the 256 source records and the 17 scoped sequences, which stay
-under the old namespace and now point at the moved terms; the ontology's own IRI and its version IRIs, which the
+under the old namespace and now point at the moved terms (note of 2026-12-01: batch B21, DSBP-DEC-0092, moves the
+source records); the ontology's own IRI and its version IRIs, which the
 release settles; and a notation for the 46 code-list values that have none.
 
 It writes the working core, the migration map, the approved list and the term map, and the tests fail when a committed

@@ -13,7 +13,11 @@ V2  nothing_lost            every baseline process IRI has exactly one row in th
                             row is; an excluded concept has no new IRI and is gone from the candidate; with --term-map,
                             every module term (property, class, code list, code-list value) has exactly one row, a
                             kept one moves to the new namespace with its local path and types (DSBP-DEC-0091), and
-                            none is left or minted in the old module namespace
+                            none is left or minted in the old module namespace; with --source-map, every source
+                            record the baseline names under the old source namespace has exactly one row, a kept one
+                            either moves to the new namespace with its local path and types (DSBP-DEC-0092) or to a
+                            public web address (batch B6, DSBP-DEC-0054), and no IRI is left or minted in the old
+                            source namespace
 V3  only_approved_changed   a concept that differs from the baseline, is excluded, or is new, is on the approved list;
                             so is any other subject (a class, a property, the ontology header) whose statements differ;
                             a blank node is compared by its content and count, so a change inside one counts, and
@@ -45,7 +49,7 @@ Usage, from the repository root:
 
     uv run --with rdflib --with pyshacl --with owlready2 python ds_business_process/validation/dsbp_checks.py \\
         --candidate <candidate.ttl> --map <migration-map.csv> --approved <approved.txt> [--term-map <term-map.csv>] \\
-        [--shapes <shapes.ttl>] [--removals <removals.txt>] [--ignore skos:notation ...]
+        [--source-map <source-map.csv>] [--shapes <shapes.ttl>] [--removals <removals.txt>] [--ignore skos:notation ...]
 """
 from __future__ import annotations
 
@@ -73,6 +77,9 @@ MANIFESTS = Path(__file__).resolve().parents[1] / "registers" / "baseline-manife
 OLD_PROC = "https://w3id.org/mpc/ontology/process/"
 CORE = rdflib.Namespace("https://w3id.org/mpc/ontology/modules/core/")
 DSBP = rdflib.Namespace("https://w3id.org/ds-bp/ontology/")
+# The predecessor's source records (dcterms:BibliographicResource) and where batch B21 moves them (DSBP-DEC-0092).
+OLD_SOURCE = "https://w3id.org/mpc/ontology/source/"
+NEW_SOURCE = str(DSBP) + "source/"
 STATUSES = {"retained", "relabeled", "modified", "deprecated", "excluded"}
 KEEPS_IRI = {"retained", "relabeled", "modified", "deprecated"}  # statuses whose concept lives on under a new IRI
 NEW_PROC = str(DSBP) + "process/"
@@ -258,6 +265,18 @@ def moved_iri(old: str) -> str:
     return str(_same_predicate(URIRef(old)))
 
 
+def source_records(g: rdflib.Graph) -> set[URIRef]:
+    """The source records under the old source namespace: every subject there typed dcterms:BibliographicResource,
+    such as a cited standard or one element of APQC's framework."""
+    return {s for s in g.subjects(RDF.type, DCTERMS.BibliographicResource)
+            if isinstance(s, URIRef) and str(s).startswith(OLD_SOURCE)}
+
+
+def moved_source_iri(old: str) -> str:
+    """Where a source record moves (DSBP-DEC-0092): the new namespace's source path, with the same local path."""
+    return str(_same_predicate(URIRef(old)))
+
+
 def terms_moved(baseline: rdflib.Graph, term_rows: list[dict], candidate: rdflib.Graph | None = None) -> list[str]:
     """Part of V2, run when a term map is given: every module term of the baseline has exactly one row; a kept one
     moves to the new namespace with its local path and its types, and its old IRI is gone; an excluded one has a
@@ -299,10 +318,65 @@ def terms_moved(baseline: rdflib.Graph, term_rows: list[dict], candidate: rdflib
     return fails
 
 
+def sources_moved(baseline: rdflib.Graph, source_rows: list[dict], candidate: rdflib.Graph | None = None) -> list[str]:
+    """Part of V2, run when a source map is given: every source record of the baseline under the old source namespace
+    has exactly one row. A kept one either moves to the new namespace with its local path, keeping its types
+    (DSBP-DEC-0092), or moved to a public web address, where the candidate holds a source record (batch B6,
+    DSBP-DEC-0054); either way its old IRI is gone and no other row moves there. An excluded one has a reason, no new
+    IRI, and is gone. No row names anything else, and no IRI is left or minted in the old source namespace."""
+    fails = []
+    records = {str(t) for t in source_records(baseline)}
+    seen: dict[str, int] = {}
+    news: dict[str, int] = {}
+    for r in source_rows:
+        old, new = r["baseline_iri"], r.get("new_iri", "").strip()
+        seen[old] = seen.get(old, 0) + 1
+        if r["status"] not in STATUSES:
+            fails.append(f"V2: source {old} has unknown status {r['status']!r}")
+        if r["status"] in KEEPS_IRI:
+            news[new] = news.get(new, 0) + 1
+            if new == moved_source_iri(old):
+                if candidate is not None:
+                    want = {_same_predicate(t) for t in baseline.objects(URIRef(old), RDF.type)}
+                    if want != {_same_predicate(t) for t in candidate.objects(URIRef(new), RDF.type)}:
+                        fails.append(f"V2: source {local_id(old)} is {r['status']} but its new IRI does not carry "
+                                     f"its types in the candidate")
+            elif _is_url(new):
+                if candidate is not None and (URIRef(new), RDF.type, DCTERMS.BibliographicResource) not in candidate:
+                    fails.append(f"V2: source {local_id(old)} moved to {new}, which is not a source record in the "
+                                 f"candidate")
+            else:
+                fails.append(f"V2: source {old} is {r['status']} but its new IRI {new!r} is neither "
+                             f"{moved_source_iri(old)} (DSBP-DEC-0092) nor a public web address")
+        if r["status"] == "excluded":
+            if not r.get("note", "").strip():
+                fails.append(f"V2: source {old} is excluded with no reason in the note column")
+            if new:
+                fails.append(f"V2: source {old} is excluded but still has a new IRI")
+        o = URIRef(old)
+        if candidate is not None and ((o, None, None) in candidate or (None, None, o) in candidate):
+            fails.append(f"V2: source {old} has a row in the source map but its old IRI is still in the candidate")
+    fails += [f"V2: source {t} has {seen.get(t, 0)} rows in the source map; it needs exactly one"
+              for t in sorted(records) if seen.get(t, 0) != 1]
+    fails += [f"V2: source map row {x} is not a source record of the baseline" for x in sorted(set(seen) - records)]
+    fails += [f"V2: the new IRI {x} is given to {n} sources; each needs its own" for x, n in sorted(news.items())
+              if n > 1]
+    if candidate is not None:
+        left = sorted({str(x) for t in candidate for x in t if isinstance(x, URIRef) and str(x).startswith(OLD_SOURCE)})
+        fails += [f"V2: {x} is in the old source namespace, which the source map empties" for x in left
+                  if x not in seen]
+    return fails
+
+
 # V3 ---------------------------------------------------------------------------------------------------------------
 def _same_predicate(p: URIRef) -> URIRef:
-    """A module property moved from the old namespace to the new one is the same property for V3 and V7."""
-    return URIRef(str(p).replace(str(CORE), str(DSBP), 1)) if str(p).startswith(str(CORE)) else p
+    """A module term or a source record moved from the old namespace to the new one with its local path is the same
+    IRI for V3 and V7 (DSBP-DEC-0091, DSBP-DEC-0092)."""
+    if str(p).startswith(str(CORE)):
+        return URIRef(str(p).replace(str(CORE), str(DSBP), 1))
+    if str(p).startswith(OLD_SOURCE):
+        return URIRef(NEW_SOURCE + str(p)[len(OLD_SOURCE):])
+    return p
 
 
 def _statements(g: rdflib.Graph, s, mapping: dict[str, str], ignore: frozenset = frozenset(),
@@ -414,7 +488,12 @@ def only_approved_changed(baseline: rdflib.Graph, candidate: rdflib.Graph, rows:
             fails.append(f"V3: {local_id(str(s))} is a new concept but is not on the approved list")
     before, after = _others(baseline, mapping, ignore), _others(candidate, {}, ignore)
     for s in sorted(set(before) | set(after), key=str):
-        if before.get(s, set()) != after.get(s, set()) and local_id(str(s)) not in approved and str(s) not in approved:
+        # A moved source record is compared under its new IRI; the list may still name it by its old one, as batch
+        # B6's list names the records it re-pointed (DSBP-DEC-0054, DSBP-DEC-0092).
+        names = {local_id(str(s)), str(s)}
+        if str(s).startswith(NEW_SOURCE):
+            names.add(OLD_SOURCE + str(s)[len(NEW_SOURCE):])
+        if before.get(s, set()) != after.get(s, set()) and not names & approved:
             fails.append(f"V3: {s} is not a process, changed, and is not on the approved list "
                          f"({len(before.get(s, set()) - after.get(s, set()))} statements removed, "
                          f"{len(after.get(s, set()) - before.get(s, set()))} added)")
@@ -766,6 +845,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--approved", type=Path)
     ap.add_argument("--term-map", type=Path,
                     help="the module terms' map (migration/core-term-map.csv); V2 then checks their move too")
+    ap.add_argument("--source-map", type=Path,
+                    help="the source records' map (migration/core-source-map.csv); V2 then checks their move too")
     ap.add_argument("--shapes", type=Path)
     ap.add_argument("--removals", type=Path, help="approved removals of statements, one `S P O` per line (V7)")
     ap.add_argument("--baseline", type=Path, default=BASELINE_CORE)
@@ -781,7 +862,8 @@ def main(argv: list[str] | None = None) -> int:
     checks = {
         "V1": lambda: baseline_untouched(),
         "V2": lambda: nothing_lost(baseline, rows, candidate) + (
-            terms_moved(baseline, read_map(a.term_map), candidate) if a.term_map else []),
+            terms_moved(baseline, read_map(a.term_map), candidate) if a.term_map else []) + (
+            sources_moved(baseline, read_map(a.source_map), candidate) if a.source_map else []),
         "V3": lambda: only_approved_changed(baseline, candidate, rows, approved, ignore),
         "V4": lambda: structure(candidate, a.shapes),
         "V5": lambda: company_neutral(candidate),

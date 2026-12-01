@@ -42,7 +42,10 @@ COLUMNS = ["key", "address", "also_cited_as", "title", "publisher", "version", "
            "kind", "listed_in", "status", "flag", "cited_by", "note"]
 
 MINTED = "https://w3id.org/mpc/ontology/source/"
+# Where batch B21 moved the records still under 1.2's source namespace, each with its local path (DSBP-DEC-0092).
+MOVED = "https://w3id.org/ds-bp/ontology/source/"
 APQC_MINTED = MINTED + "src-apqc-pcf-001"
+APQC_MOVED = MOVED + "src-apqc-pcf-001"
 ANSWER = re.compile(r"urn:epm:comment:(\d+)$")
 URL = re.compile(r"(?<!`)https?://[^\s`),;]+")
 
@@ -53,10 +56,12 @@ FLAGS = {
     "partial": f"Its page is a hub, catalogue or landing page, not the work itself, so the core gives it no access "
                f"date; {REFUSED}",
     "unverified": f"Its page refused an automated read, so the core gives it no access date; {REFUSED}",
-    "not-found": f"No public copy found yet; the core still cites the IRI 1.2 minted for it; {REFUSED}",
+    "not-found": f"No public copy found yet; the core still cites it by a minted IRI, 1.2's moved to the new "
+                 f"namespace; {REFUSED}",
     "verified-paywalled": "Its text is sold or for members, so only the publisher's page for it was read; check V6 "
                           "counts it, but the claims it is cited for were not read in it",
-    "crosswalk only": f"A crosswalk only (DSBP-DEC-0005); the core cites it by the IRI 1.2 minted, with no address "
+    "crosswalk only": f"A crosswalk only (DSBP-DEC-0005); the core cites it by a minted IRI, 1.2's moved to the new "
+                      f"namespace, with no address "
                       f"or access date; {REFUSED}",
     "author's answer": "An answer of 1.2's source author, not a public source; check V6 refuses a new or changed "
                        "definition that still cites it, even beside a public source",
@@ -84,6 +89,9 @@ def _b6_rows() -> list[dict]:
                    "publisher": r["publisher"], "version": r["version"], "issued": r["issued"],
                    "access_date": r["access_date"], "kind": "1.2 source",
                    "listed_in": "batches/B6-sources/register.csv", "status": r["disposition"], "note": r["note"]}
+            if r["disposition"] == "not-found":
+                # B6 left the minted record; batch B21 moved it to the new namespace, and the core cites it there.
+                row["also_cited_as"] += " " + MOVED + r["id"]
             if r["disposition"] in NO_ACCESS_DATE and r["access_date"]:
                 # B6's date is the day the page was read; the core gives these sources no access date.
                 row["access_date"] = ""
@@ -129,11 +137,12 @@ def _survey_rows() -> list[dict]:
                "status": "surveyed", "note": note}
         if title.startswith("APQC PCF"):
             # 1.2 cites APQC's framework, with no version, by an IRI it minted; batch B6 left that node, since APQC is
-            # a crosswalk only. The register counts its citations on this row, the version the survey re-checked.
-            row["also_cited_as"] = APQC_MINTED
+            # a crosswalk only, and batch B21 moved it to the new namespace with its local path (DSBP-DEC-0092). The
+            # register counts its citations on this row, the version the survey re-checked.
+            row["also_cited_as"] = f"{APQC_MINTED} {APQC_MOVED}"
             row["status"] = "crosswalk only"
-            row["note"] += (" The core cites 1.2's unversioned node for APQC's framework, "
-                            f"{APQC_MINTED}; its citations are counted here.")
+            row["note"] += (" The core cites 1.2's unversioned node for APQC's framework, which 1.2 minted as "
+                            f"{APQC_MINTED} and batch B21 moved to {APQC_MOVED}; its citations are counted here.")
         rows.append(row)
     for module, standards, status in _table(text, "Standards by module", "| Module or area |", 3):
         rows.append({"key": "module-" + _slug(module), "title": f"Standards for {module}: {standards}",
