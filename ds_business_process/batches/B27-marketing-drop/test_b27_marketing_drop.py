@@ -117,7 +117,7 @@ def write(tmp_path, rows: list[dict]) -> Path:
 
 @pytest.mark.parametrize("change, message", [
     (lambda rows: rows.pop(), "the rule reads 20"),
-    (lambda rows: rows.append(dict(rows[0])), "listed twice"),
+    (lambda rows: rows.__setitem__(5, dict(rows[4])), "listed twice"),
     (lambda rows: rows[3].update(how_chosen="chosen"), "unknown kind or verdict"),
     (lambda rows: rows[3].update(verdict="maybe"), "unknown kind or verdict"),
     (lambda rows: rows[3].update(reason=" "), "no reason"),
@@ -151,7 +151,7 @@ def test_a_drawn_row_the_draw_does_not_give_is_refused(b26, sample):
     other = next(r["record"] for r in pool if r["record"] not in DRAWN)
     rows = [dict(r) for r in sample]
     next(r for r in rows if r["how_chosen"] == "drawn").update(record=other)
-    with pytest.raises(ValueError, match="does not repeat the draw"):
+    with pytest.raises(ValueError, match="do not repeat the draw"):
         b27.select(b26[0], b26[5], rows)
 
 
@@ -326,7 +326,7 @@ def test_the_readme_states_the_facts_and_figures(counts):
         c["sample"], c["examined"]]
     assert figures(r"and the N drawn at random", text) == [c["drawn"]]
     assert figures(r"N of the N pass", text) == [c["passes"], c["sample"]]
-    assert figures(r"none of the N drawn facts passes", text) == [c["drawn"]]
+    assert figures(r"one of the N drawn facts passes", text) == [c["drawn"]]
     assert figures(r"N is under the line of N", text) == [c["passes"], b27.LINE]
     assert figures(r"Only the N drawn facts estimate the rest of the group, and they found N of N", text) == [
         c["drawn"], c["drawn_passes"], c["drawn"]]
@@ -341,7 +341,7 @@ def test_the_readme_states_the_facts_and_figures(counts):
     assert figures(r"Of the Marketing group, N still wait", text) == [c["marketing_still"]]
     assert figures(r"N of the facts still waiting are `dependsOnOutputOf` or `informedBy`", text) == [c["cq39"]]
     assert figures(r"The core still has N processes", text) == [c["processes"]]
-    assert figures(r"V5 stays at N", text) == [V5]
+    assert figures(r"V5 stays at N", text) == [V5, V5]
     assert "`random.Random(20261201).sample(pool, 6)`" in text
 
 
@@ -381,8 +381,8 @@ def test_build_status_records_the_batch(counts):
 
 def test_the_earlier_batches_dated_notes_state_the_change(counts):
     c = counts
-    note = (r"Note of 2026-12-01: batch B27, DSBP-DEC-0098, drops N untested Marketing facts on the owner's sample "
-            r"rule; N of B22's facts still wait for a restoring batch")
+    note = (r"of 2026-12-01: batch B27, DSBP-DEC-0098, drops N untested Marketing facts on the owner's sample rule; N of "
+            r"B22's facts still wait for a restoring batch")  # "Note" left out: the pattern reads N as a figure
     for path in (HERE.parent / "B22-fact-dispositions" / "README.md", HERE.parent / "B24-relationships" / "README.md",
                  HERE.parent / "B24-relationships" / "PLAN.md", HERE.parent / "B25-relationships-2" / "README.md"):
         assert figures(note, flat(path)) == [c["dropped"], c["still"]], path

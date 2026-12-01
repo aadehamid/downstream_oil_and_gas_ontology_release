@@ -1,6 +1,6 @@
 # Batch B26: the relationship vocabulary cleaned up for public evidence
 
-Status: applied to the working core, DSBP-DEC-0097 (decided, delegated under DSBP-DEC-0040). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B25 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B25's (DSBP-DEC-0050).
+Status: applied to the working core, DSBP-DEC-0097 (decided, delegated under DSBP-DEC-0040). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B25 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B25's (DSBP-DEC-0050). (Note of 2026-12-01: batch B27's test takes the release files over, DSBP-DEC-0098.)
 
 ## Why
 
@@ -56,7 +56,7 @@ Competency question 39's graph part stays empty: its query follows `dependsOnOut
 ## What stays
 
 - The nine predicates, unchanged, and `factSubject`, `factPredicate` and `factObject`.
-- Question 5 of B24's `VOCABULARY.md`, whether to test a sample of 20 Marketing facts and propose dropping the group if fewer than 5 find evidence, is about the research plan, not the vocabulary. The owner's choice does not answer it, so it stays open.
+- Question 5 of B24's `VOCABULARY.md`, whether to test a sample of 20 Marketing facts and propose dropping the group if fewer than 5 find evidence, is about the research plan, not the vocabulary. The owner's choice does not answer it, so it stays open (Note of 2026-12-01: the owner chose "Yes: sample 20, drop if under 5"; batch B27, DSBP-DEC-0098, applies it.).
 - No shape yet requires a fact node to name its basis and evidence sources; the release's SHACL step (Step 9) adds one.
 - Check V2 does not test that a term the term map excludes is gone under the new namespace too: `terms_moved` checks only its old IRI. This batch's tests check it for the 21 terms dropped here; a later validation batch should add it to V2.
 

@@ -56,4 +56,6 @@ is whether it describes public evidence, which a restored fact needs, or
 4. Accept that CQ 39's graph part stays empty until a restoring batch
    brings back `dependsOnOutputOf` or `informedBy` facts?
 5. For the Marketing group: test a sample of 20 and propose dropping the
-   group if fewer than 5 find evidence (the plan's group 5)?
+   group if fewer than 5 find evidence (the plan's group 5)? (Note of 2026-12-01: the owner chose "Yes: sample
+   20, drop if under 5" on the decision card of 2026-12-01 in the project thread. The sample found public
+   evidence for 1 of 20 facts. Batch B27, DSBP-DEC-0098, applies it and drops the group's untested facts.)
