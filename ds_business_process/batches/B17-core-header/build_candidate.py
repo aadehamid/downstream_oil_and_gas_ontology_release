@@ -20,8 +20,9 @@ The core's dcterms:rights, its dates and its version are also left: the licence 
 later step. No IRI, process, concept or migration-map row changes, and no change note is added, since the ontology
 header carries none.
 
-It writes the working core, the migration map and the approved list, and the tests fail when a committed file differs
-by one byte from a fresh run (DSBP-DEC-0050). `read_texts` refuses a list that breaks these rules, and `apply` refuses
+It wrote the working core, the migration map and the approved list, and the tests failed when a committed file
+differed by one byte from a fresh run (DSBP-DEC-0050), until batch B19's script and test took them over
+(DSBP-DEC-0090). `read_texts` refuses a list that breaks these rules, and `apply` refuses
 a row whose old text is not the subject's one value of that field on B16's core.
 """
 from __future__ import annotations
