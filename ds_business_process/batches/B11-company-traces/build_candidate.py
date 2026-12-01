@@ -14,8 +14,9 @@ row changes gets the change note "Revised by batch B11 under DSBP-DEC-0082."; a 
 properties carry no change notes. No IRI and no migration-map row changes: a process's map row already carries its
 1.2 IRI, and 1.2's own text keeps the code.
 
-It writes the working core, the migration map and the approved list, and the tests fail when a committed file differs
-by one byte from a fresh run (DSBP-DEC-0050). `read_passages` refuses a list that breaks these rules, and `apply`
+Batch B12 (DSBP-DEC-0083) builds on this result and writes the working core, the migration map and the approved list;
+its test makes the byte comparison (DSBP-DEC-0050). This script can still write the three files, for a look at B11's
+result on its own. `read_passages` refuses a list that breaks these rules, and `apply`
 refuses a row that does not match B10's core.
 """
 from __future__ import annotations

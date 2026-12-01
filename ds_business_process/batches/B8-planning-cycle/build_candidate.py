@@ -16,7 +16,7 @@ changed only once its wording has a public source by the evidence rule, and no s
 
 It wrote the working core, the migration map and the approved list, and its tests failed when a committed file
 differed by one byte from a fresh run (DSBP-DEC-0050), until batch B9's script took over those files on top of this
-one's result (DSBP-DEC-0077); batch B10's script wrote them next (DSBP-DEC-0081), and batch B11's writes them now (DSBP-DEC-0082). `read_steps` and `read_map_rows` refuse a list that breaks these rules.
+one's result (DSBP-DEC-0077); batch B10's script wrote them next (DSBP-DEC-0081), batch B11's next (DSBP-DEC-0082), and batch B12's writes them now (DSBP-DEC-0083). `read_steps` and `read_map_rows` refuse a list that breaks these rules.
 """
 from __future__ import annotations
 

@@ -9,8 +9,8 @@ DSBP-DEC-0011).
 * Nothing else differs from B9's core: 11 processes change and join the approved list; 556 processes, 19 citing
   nothing, as before.
 * Checks V2 to V4 and V6 to V8 pass (V1 is left to its pinned test), and the taxonomy gate (DSBP-DEC-0045) holds.
-* Batch B11 builds on this batch's result, and its test makes the byte comparison of the release files
-  (DSBP-DEC-0050, DSBP-DEC-0082); this test took it over from B9's and handed it on.
+* Batch B11 builds on this batch's result, and B12 on B11's; B12's test makes the byte comparison of the release
+  files (DSBP-DEC-0050, DSBP-DEC-0083). This test took it over from B9's and handed it on to B11's (DSBP-DEC-0082).
 """
 from __future__ import annotations
 

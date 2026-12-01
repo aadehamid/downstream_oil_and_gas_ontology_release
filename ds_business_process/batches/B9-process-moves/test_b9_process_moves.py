@@ -13,8 +13,8 @@
 * Part 2 (DSBP-DEC-0079): followups.csv rewrites the scope-note passages and sets the domain tags the moves left,
   and nothing else; 30 processes change, 3 of them new to the approved list, and its decision is recorded as
   delegated.
-* Batch B10 builds on this batch's result, and B11 on B10's; B11's test makes the byte comparison of the release
-  files (DSBP-DEC-0050, DSBP-DEC-0082). This test took it over from B8's and handed it on to B10's (DSBP-DEC-0081).
+* Batch B10 builds on this batch's result, B11 on B10's and B12 on B11's; B12's test makes the byte comparison of the
+  release files (DSBP-DEC-0050, DSBP-DEC-0083). This test took it over from B8's and handed it on to B10's (DSBP-DEC-0081).
 """
 from __future__ import annotations
 

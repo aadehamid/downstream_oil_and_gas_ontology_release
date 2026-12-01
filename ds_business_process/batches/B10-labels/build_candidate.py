@@ -12,8 +12,8 @@ For each row this script:
 `notes.csv` then replaces, in the scope notes that name a relabeled process by its old label, that one passage, which
 must occur exactly once there. Each process a row changes gets the same change note.
 
-Batch B11 (DSBP-DEC-0082) builds on this result and writes the working core, the migration map and the approved list;
-its test makes the byte comparison (DSBP-DEC-0050). This script can still write the three files, for a look at B10's
+Batch B11 (DSBP-DEC-0082) builds on this result, and batch B12 (DSBP-DEC-0083) on B11's, and writes the working core,
+the migration map and the approved list; B12's test makes the byte comparison (DSBP-DEC-0050). This script can still write the three files, for a look at B10's
 result on its own. `read_labels` and `read_notes` refuse a list that breaks these rules,
 and `apply` refuses a row that does not match B9's core.
 """
