@@ -128,8 +128,8 @@ def test_one_row_for_each_restored_fact_with_its_ends_sources_and_quotes(restore
         counted = len(b25.counted_companies(r))
         assert counted >= b25.MIN_COMPANIES
         assert figures(r"N independent companies", r["term_check"]) == [counted]
-        assert "each itself issues, authorizes and extends credit on the fuel card" in r["term_check"]
-        assert "three of the four texts share ancestry" in r["term_check"]
+        assert "each itself authorizes transactions and extends the credit on the fuel card" in r["term_check"]
+        assert "3 of the 4 texts share ancestry" in r["term_check"]
     assert KEPT[3] not in {r["baseline_iri"] for r in restored}
     assert KEPT[3] in b25.B24.held_facts()
     assert KEPT[3] not in {r["baseline_iri"] for r in b25.B24.read_restored()}
@@ -405,7 +405,7 @@ def test_the_readme_states_the_facts_and_figures(counts):
     assert figures(r"Restoring N fact ahead of the rest of Marketing", text) == [c["restored"]]
     assert "The author chose to restore it" in text
     assert figures(r"so N of the N texts share ancestry", text) == [c["shared"], c["texts"]]
-    assert "each itself issues, authorizes and extends credit on the fuel card" in text
+    assert "each itself authorizes transactions and extends the credit on the fuel card" in text
     assert "only Pilot and Maverik would remain" in text
     for k in NEW_SOURCES:
         assert k in text
