@@ -402,7 +402,8 @@ def taxonomy_failures(paths: list[Path]) -> list[str]:
 
 def test_the_module_adds_no_taxonomy_failure():
     assert len(taxonomy_failures([d.WORKING_CORE])) == CORE_TAXONOMY_FAILS
-    assert taxonomy_failures([d.WORKING_CORE, LANE_DIR / "lane.ttl"]) == taxonomy_failures([d.WORKING_CORE])
+    with_lane = taxonomy_failures([d.WORKING_CORE, LANE_DIR / "lane.ttl"])
+    assert sorted(with_lane) == sorted(taxonomy_failures([d.WORKING_CORE]))
 
 
 def test_the_manifest_names_the_core_and_hashes_its_files(outputs):

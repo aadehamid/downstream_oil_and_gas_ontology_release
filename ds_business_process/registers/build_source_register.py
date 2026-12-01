@@ -8,7 +8,8 @@ It reads the lists that hold the sources, and the working core for what cites th
 * `../batches/B6-sources/register.csv`: 1.2's cited sources, each checked at its web address, with its disposition;
 * `../foundations/survey-register.md`: its survey table (one row per standard, framework or ontology surveyed) and
   its standards-by-module table (one row per module, naming the standards for it, with those read for decisions);
-* `../ontology/core/core.ttl`: every `dcterms:source`, and the source author's answers 1.2 cites, which no list holds.
+* `../ontology/core/core.ttl` and each module after it (`../ontology/<module>/<module>.ttl`, since batch B29): every
+  `dcterms:source`, and the source author's answers 1.2 cites, which no list holds.
 
 It writes `sources.csv` (one row per source, or per module for the standards-by-module table) and `sources.md` (the
 counts and the flagged sources). The lists stay the place a source is added; this register is only written from them,
@@ -151,6 +152,16 @@ def _survey_rows() -> list[dict]:
     return rows
 
 
+def working_release() -> rdflib.Graph:
+    """The working core and every module after it: each `ontology/<module>/<module>.ttl`, never a shapes file."""
+    g = rdflib.Graph()
+    g.parse(CORE, format="turtle")
+    for path in sorted(ROOT.glob("ontology/*/*.ttl")):
+        if path != CORE and path.stem == path.parent.name:
+            g.parse(path, format="turtle")
+    return g
+
+
 def build_rows(core: rdflib.Graph) -> list[dict]:
     rows = _batch_rows() + _b6_rows() + _survey_rows()
     cited = Counter(str(o) for _, o in set(core.subject_objects(DCTERMS.source)))
@@ -200,10 +211,11 @@ def render(rows: list[dict]) -> tuple[str, str]:
                "the register lists none. ")
     md = ["# Source register", "",
           "The sources DS_Business_Process lists and cites, in one place. `build_source_register.py` writes this page "
-          "and `sources.csv` from the lists below and the working core; edit those lists, never this page. Its test "
-          "fails when the register is stale, or when the core cites a source that no list holds.", "",
-          f"{len(rows)} rows. The working core cites {len(cited)} of them. A row's count of citations is the number "
-          "of things in the core that cite it: processes and other concepts, and properties. The "
+          "and `sources.csv` from the lists below and the working release, the core and the modules after it; edit "
+          "those lists, never this page. Its test fails when the register is stale, or when the working release "
+          "cites a source that no list holds.", "",
+          f"{len(rows)} rows. The working release cites {len(cited)} of them. A row's count of citations is the "
+          "number of things in the working release that cite it: processes and other concepts, and properties. The "
           "standards-by-module rows name a module's standards together, as the survey register lists them. APQC's "
           "process elements, which the core links as a crosswalk by `dcterms:references`, are counted in the survey "
           "register, not here.", "",
@@ -213,16 +225,14 @@ def render(rows: list[dict]) -> tuple[str, str]:
            f"{len(flagged)} sources. Check V6 asks each new or changed definition for one complete public source, and "
            "it does not count any of these but the paywalled ones; those it counts, though only the publisher's page "
            "for each was read. " + answers + "Each keeps its flag while its list records it so.", "",
-           "| Key | Title | Status | Citations in the core | Why it is flagged |", "|---|---|---|---|---|"]
+           "| Key | Title | Status | Citations | Why it is flagged |", "|---|---|---|---|---|"]
     md += [f"| `{r['key']}` | {_cell(r['title'])} | {r['status']} | {r['cited_by']} | {r['flag']} |" for r in flagged]
     md += ["", "The full register, with each source's address, version, access date and note, is `sources.csv`.", ""]
     return buf.getvalue(), "\n".join(md)
 
 
 def main() -> int:
-    core = rdflib.Graph()
-    core.parse(CORE, format="turtle")
-    csv_text, md_text = render(build_rows(core))
+    csv_text, md_text = render(build_rows(working_release()))
     OUT_CSV.write_text(csv_text, encoding="utf-8", newline="")
     OUT_MD.write_text(md_text, encoding="utf-8", newline="")
     return 0

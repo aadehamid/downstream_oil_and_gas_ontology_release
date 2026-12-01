@@ -2,7 +2,7 @@
 
 * `sources.csv` and `sources.md` are what `build_source_register.py` writes from the lists it reads, byte for byte,
   so the register cannot drift from them.
-* Every source the working core cites (`dcterms:source`) has a row, and each row's count of what cites it is right.
+* Every source the working release (the core and its modules) cites (`dcterms:source`) has a row, and each row's count of what cites it is right.
 * Each key and each address is on one row only.
 * A source to confirm or replace is flagged: 1.2's partial, unverified, not-found and paywalled sources, APQC's
   framework (a crosswalk only), and the source author's answers 1.2 cites.
@@ -29,9 +29,8 @@ _spec.loader.exec_module(reg)
 
 @pytest.fixture(scope="module")
 def core():
-    g = rdflib.Graph()
-    g.parse(reg.CORE, format="turtle")
-    return g
+    """The working release: the core and every module after it (batch B29)."""
+    return reg.working_release()
 
 
 @pytest.fixture(scope="module")

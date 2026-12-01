@@ -1,0 +1,91 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/ds-bp/ontology/modules/lane> a owl:Ontology ;
+    dcterms:description "The four office lanes of a trading organization as a code list, and the processes of the core placed in them. A process has a lane only where it is placed; its children do not inherit it. Generalized from the lane module of KPI Store 1.2, which this module's notes call \"1.2\"; the migration map pairs each of its terms and placements with its new IRI."@en ;
+    dcterms:rights "Licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/."@en ;
+    dcterms:title "Downstream Oil and Gas Business Process Ontology: Lane"@en .
+
+dsbp:officeLane a owl:ObjectProperty ;
+    rdfs:label "office lane"@en ;
+    dcterms:bibliographicCitation "1.2's process map, its office-lane field; competency question 9; the decision of 2026-10-19"@en ;
+    rdfs:domain skos:Concept ;
+    rdfs:range skos:Concept ;
+    skos:definition "The office lane the process map places a process in. Only the node that names a lane has one; its children do not inherit it."@en .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000230> dsbp:officeLane <https://w3id.org/ds-bp/ontology/lane/front-office> .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000263> dsbp:officeLane <https://w3id.org/ds-bp/ontology/lane/middle-office> .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000295> dsbp:officeLane <https://w3id.org/ds-bp/ontology/lane/operations> .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000305> dsbp:officeLane <https://w3id.org/ds-bp/ontology/lane/back-office> .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000359> dsbp:officeLane <https://w3id.org/ds-bp/ontology/lane/operations> .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000377> dsbp:officeLane <https://w3id.org/ds-bp/ontology/lane/operations> .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000390> dsbp:officeLane <https://w3id.org/ds-bp/ontology/lane/operations> .
+
+<https://w3id.org/ds-bp/ontology/lane/back-office> a skos:Concept,
+        dsbp:OfficeLane ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/67646/000119312503054119/dex991.htm> ;
+    skos:definition "Administrative and operational completion of the trade lifecycle: settlements, invoicing and netting, accounting and sub-ledger management, regulatory reporting, dispute resolution, and record-keeping."@en ;
+    skos:inScheme dsbp:OfficeLanes ;
+    skos:notation "back_office"^^xsd:string ;
+    skos:prefLabel "Back Office"@en ;
+    skos:topConceptOf dsbp:OfficeLanes .
+
+<https://w3id.org/ds-bp/ontology/lane/front-office> a skos:Concept,
+        dsbp:OfficeLane ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/67646/000119312503054119/dex991.htm> ;
+    skos:definition "Revenue-generating, market-facing functions of the trading organization: trading and deal execution, forecasting, pre-trade analysis, bidding strategy, and customer/counterparty engagement."@en ;
+    skos:inScheme dsbp:OfficeLanes ;
+    skos:notation "front_office"^^xsd:string ;
+    skos:prefLabel "Front Office"@en ;
+    skos:topConceptOf dsbp:OfficeLanes .
+
+<https://w3id.org/ds-bp/ontology/lane/middle-office> a skos:Concept,
+        dsbp:OfficeLane ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/67646/000119312503054119/dex991.htm> ;
+    skos:definition "Control and analytical layer between front and back office: monitors market and credit risk and exposure, validates captured trades, calculates P&L, manages confirmations and scenario modelling, and enforces risk limits, controls, and compliance."@en ;
+    skos:inScheme dsbp:OfficeLanes ;
+    skos:notation "middle_office"^^xsd:string ;
+    skos:prefLabel "Middle Office"@en ;
+    skos:topConceptOf dsbp:OfficeLanes .
+
+dsbp:OfficeLane a owl:Class ;
+    rdfs:label "office lane"@en ;
+    dcterms:bibliographicCitation "1.2's list of the office lanes; the decision of 2026-10-19"@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/67646/000119312503054119/dex991.htm> ;
+    skos:definition "One of the four office lanes of the trading organization."@en .
+
+<https://w3id.org/ds-bp/ontology/lane/operations> a skos:Concept,
+        dsbp:OfficeLane ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/67646/000119312503054119/dex991.htm> ;
+    skos:definition "Physical supply chain execution supporting the traded book: scheduling, movement actualization, feedstock and product inventory management, transportation, and terminal operations."@en ;
+    skos:inScheme dsbp:OfficeLanes ;
+    skos:notation "operations"^^xsd:string ;
+    skos:prefLabel "Operations"@en ;
+    skos:topConceptOf dsbp:OfficeLanes .
+
+<https://www.sec.gov/Archives/edgar/data/67646/000119312503054119/dex991.htm> a dcterms:BibliographicResource ;
+    dcterms:issued "2002-11-19"^^xsd:date ;
+    dcterms:publisher "Committee of Chief Risk Officers (CCRO)"@en ;
+    dcterms:title "Governance and Controls, Volume 2 of 6: white paper of the Organizational Independence and Governance Working Group"@en ;
+    dsbp:accessDate "2026-12-01"^^xsd:date .
+
+dsbp:OfficeLanes a skos:ConceptScheme ;
+    rdfs:label "office lanes"@en ;
+    dcterms:bibliographicCitation "1.2's list of the office lanes; the decision of 2026-10-19"@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/67646/000119312503054119/dex991.htm> ;
+    skos:definition "The four office lanes of the trading organization: front office, middle office, back office and operations. The lanes are not declared disjoint."@en ;
+    skos:hasTopConcept <https://w3id.org/ds-bp/ontology/lane/back-office>,
+        <https://w3id.org/ds-bp/ontology/lane/front-office>,
+        <https://w3id.org/ds-bp/ontology/lane/middle-office>,
+        <https://w3id.org/ds-bp/ontology/lane/operations> .
+

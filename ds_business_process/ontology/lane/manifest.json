@@ -1,0 +1,27 @@
+{
+  "module": "lane",
+  "version": "1.0.0",
+  "release_candidate": true,
+  "released": false,
+  "ontology_iri": "https://w3id.org/ds-bp/ontology/modules/lane",
+  "requires": {
+    "core": {
+      "path": "ds_business_process/ontology/core/core.ttl",
+      "version": "the working core; no release yet, so no version or checksum to pin"
+    }
+  },
+  "baseline": {
+    "module": "lane",
+    "version": "1.1.0",
+    "path": "business_architecture/ontology/releases/lane/1.1.0/lane.ttl"
+  },
+  "decisions": [
+    "DSBP-DEC-0102"
+  ],
+  "triples": 68,
+  "approved_by": null,
+  "files": {
+    "lane-shapes.ttl": "3292341e068234d2a6358345d7d7d2ba54603dd5de279deec3ee592fa7ba3604",
+    "lane.ttl": "bf4afbf8bb8aae407325c26a81021ef660eeea11e1e5f208c44579fd473d62f0"
+  }
+}
