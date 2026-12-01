@@ -50,4 +50,4 @@ V5 stays at 3. Checks V2 (with the term, source and fact maps) to V4 and V6 to V
 - The fact map is B26's with each dropped fact's note turned from held to dropped, still excluded; the core, the other maps, the approved list and the removals list are B26's.
 - V5 stays at 3; checks V2 (with the term, source and fact maps) to V4 and V6 to V8 pass; the taxonomy gate holds.
 - The README, the decision row, BUILD-STATUS and the dated notes in B22's, B24's, B25's and B26's records state the facts and the figures, each computed from the data.
-- The release files and `dropped.csv` are what `build_candidate.py` writes, byte for byte, and `scripts/check.sh` runs this test.
+- The release files and `dropped.csv` are what `build_candidate.py` writes, byte for byte, and `scripts/check.sh` runs this test. (Note of 2026-12-01: batch B28's test takes the comparison of the release files over, DSBP-DEC-0100, and this test keeps comparing `dropped.csv`.)
