@@ -951,17 +951,20 @@ Only Calumet names reviewing and revising strategies. Four companies name a poli
 
 ## Part 16: Finance borrows under its credit facilities
 
-Part 16 changes part 7's row for Finance and adds no row. Every passage below was read on 2026-12-01 with the web-fetch tool, which quotes at most about 125 characters at a time, so a long sentence was read in consecutive pieces and joined, and which reads only the first 100,000 characters of a page. The refiners' liquidity sections, in Item 7 of their 10-Ks, lie beyond that window, as part 12 found; the quarterly reports on Form 10-Q below hold their statements of cash flows and the first notes inside it. A line item is quoted as its label, with the amount for the nine months ended September 30, 2026, in millions of dollars. The apostrophes are as the tool returned them. The passages under "Read and not counted" record what the search for investing surplus cash and refinancing found; they support no wording.
+Part 16 changes part 7's row for Finance and adds no row. Every passage below was read on 2026-12-01 with the web-fetch tool, which quotes at most about 125 characters at a time, so a long sentence was read in consecutive pieces and joined, and which reads only the first 100,000 characters of a page. The refiners' liquidity sections, in Item 7 of their 10-Ks, lie beyond that window, as part 12 found; the quarterly reports on Form 10-Q below hold their statements of cash flows and their first notes inside the 100,000 characters the tool reads. A line item is quoted as its label, with the amount for the nine months ended September 30, 2026, in millions of dollars. The apostrophes are as the tool returned them. The passages under "Read and not counted" record what the search for investing surplus cash and refinancing found; they support no wording.
 
 ### PBF Energy Inc., quarterly report for the third quarter of 2026 (`pbf-10q-q3-2026`)
 
 - Condensed consolidated statements of cash flows, financing activities, line items: "Proceeds from revolver borrowings" (1,100.0) and "Repayments of revolver borrowings" (1,200.0).
+- Same statement, line items: "Proceeds from 2034 7.25% Senior Notes" (500.0) and "Redemption of 2028 6.00% Senior Notes" (801.6). The text read does not tie the new notes to the redemption; they count for refinancing debt, an example, as notes issued and notes redeemed in the same nine months.
 
 ### Delek US Holdings, Inc., quarterly report for the third quarter of 2026 (`dk-10q-q3-2026`)
 
-- Condensed consolidated statements of cash flows, financing activities, line items: "Proceeds from long-term revolvers" (6,833.3) and "Payments on long-term revolvers" (7,045.2).
+- Condensed consolidated statements of cash flows, financing activities, line items: "Proceeds from long-term revolvers" (6,833.3) and "Payments on long-term revolvers" (7,045.2). The label says proceeds, read as borrowings, since proceeds from a revolver can only be borrowed. Delek US's lines consolidate Delek Logistics, which is not counted as a company of its own for this term.
 
 ### Sunoco LP, quarterly report for the third quarter of 2026 (`sun-10q-q3-2026`)
+
+Energy Transfer controls Sunoco LP; no Energy Transfer company is counted for this term.
 
 - Note 3, Acquisitions, under "TanQuid Acquisition" and again under "Delta Acquisition": "The transaction was funded using cash on hand and amounts available under the Partnership's Credit Facility."
 - Condensed consolidated statements of cash flows, financing activities, line items: "Credit Facility borrowings" (2,917) and "Credit Facility repayments" (2,806).
@@ -977,4 +980,4 @@ Part 16 changes part 7's row for Finance and adds no row. Every passage below wa
 - Phillips 66, policies page of its 10-K for 2025 (https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/R43.htm), Cash Equivalents: "Cash equivalents are highly liquid, short-term investments that are readily convertible to known amounts of cash and will mature within 90 days or less from the date of acquisition." "We carry these investments at cost plus accrued interest."
 - Marathon Petroleum Corporation, policies page of its 10-K for 2025 (https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/R44.htm): "Cash and cash equivalents include cash on hand and on deposit and investments in highly liquid debt instruments with original maturities of three months or less." Its third-quarter 2026 release (`mpc-8k-q3-2026`, part 12) reports "cash, cash equivalents, and short-term investments" as a balance.
 
-Each says how the investments are classified and carried in the accounts. None states that the company invests its surplus cash as work, so the wording does not name it, not even as an example.
+Each says how the investments are classified and carried in the accounts. None states that the company invests its surplus cash as work, so the wording does not name it, not even as an example. The statements of cash flows were not searched for lines on buying short-term investments, the kind of line accepted for borrowing, so this is what the policy pages show, not a finding that no company does the work.

@@ -320,8 +320,8 @@ LISTED_IN = "batches/B25-relationships-2/sources.csv"
 # the register as this batch left it: the rows a later batch's list added are left out (batch B26, DSBP-DEC-0097,
 # adds 2, which cite no row of this batch's or an earlier list)
 LATER = {"batches/B26-relationship-vocabulary/sources.csv"}
-# rows that a later part of batch B7 added to its own list after this batch: part 16, DSBP-DEC-0099, adds 3, which
-# cite no row of this batch's or an earlier list
+# rows that a later part of batch B7 added to its own list after this batch: part 16, DSBP-DEC-0099, adds 3, and
+# the change that cites them alters no other row's count
 LATER_KEYS = {"pbf-10q-q3-2026", "dk-10q-q3-2026", "sun-10q-q3-2026"}
 SHARED_CLAUSE = "plus the outstanding balance (including Transactions authorized but not yet posted)"
 
