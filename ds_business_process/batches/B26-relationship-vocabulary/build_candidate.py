@@ -20,7 +20,7 @@ dropping the terms it names rather than deprecating them. This batch applies it,
 `terms.csv` lists each change: a dropped term (`scope-unit/*` stands for every value of the scope-unit list), a revised
 one with its new label, definition and sources, and an added one. A new or rewritten definition cites a public source
 (check V6): a key of `sources.csv` or the address of a source record already in the core. Each new term gets a label,
-a definition, `rdfs:isDefinedBy` and a change note, as `dsbp:accessDate` has them. The term map's row for a dropped
+a definition and a change note; the new property also gets `rdfs:isDefinedBy`, as `dsbp:accessDate` has it. The term map's row for a dropped
 term turns `excluded`, with no new IRI and a reason; a revised term's row turns `modified`. An added term gets no row:
 check V2 reads the term map as the baseline's terms, and refuses a row for a term the baseline lacks.
 

@@ -61,7 +61,7 @@ DEFINITIONS = {
                      "object and the public sources that support it. The direct triple stays; the node is its "
                      "evidence record.",
     "linksToAncestor": "True when one end of the relationship fact is an ancestor of the other in the process taxonomy. "
-                       "Allowed only where a public source of a kind the evidence-basis list names states that link "
+                       "Allowed only where public evidence of a kind the evidence-basis list names states that link "
                        "explicitly.",
 }
 FACTS = {"DSBP-F-000001": "B24", "DSBP-F-000002": "B25"}
@@ -353,10 +353,27 @@ def counts(b25, built, terms):
         "facts": len(FACTS),
         "approved": len(built[2] - b25[2]),
         "retained": sum(r["status"] == "retained" for r in built[3]), "terms": len(built[3]),
+        "tx": {name: known(path) for name, path in (("before", KNOWN_BEFORE), ("after", KNOWN))},
+        "values_dropped": sum(t.startswith(("scope-unit/", "evidence-basis/")) for t in DROPPED),
+        "values_added": sum(t.startswith("evidence-basis/") for t in ADDED),
+        "basis_dropped": sum(t.startswith("evidence-basis/") for t in DROPPED),
+        "prov": sum(r["sources"] == "w3c-prov-o" for r in terms),
+        "companies": {len(b26.B24.counted_companies(r)) for r in b26.B24.read_restored() + b26.B25.read_restored()},
+        "versions": len(EXPECTED_V5) - 1,
     }
 
 
+def known(path: Path) -> dict[str, int]:
+    """A taxonomy-known list's counts, by ID."""
+    with path.open(encoding="utf-8") as fh:
+        return {r["id"]: int(r["count"]) for r in csv.DictReader(fh)}
+
+
 def test_the_figures_hold_together(counts):
+    tx = counts["tx"]
+    assert tx["before"]["TX-1"] - counts["values_dropped"] + counts["values_added"] == tx["after"]["TX-1"]
+    assert tx["before"]["TX-3"] - 1 == tx["after"]["TX-3"]
+    assert len(counts["companies"]) == 1
     assert counts["new_rows"] == counts["new_cited"] == len(NEW_SOURCES)
     assert counts["approved"] == counts["dropped"] + counts["revised"] + counts["added"] + counts["new_rows"]
     assert counts["retained"] + counts["dropped"] + counts["revised"] == counts["terms"]
@@ -377,6 +394,14 @@ def test_the_readme_states_the_facts_and_figures(counts):
     assert figures(r"It still has N processes, N citing nothing", text) == [c["processes"], c["uncited"]]
     assert figures(r"V5 falls from N to N", text) == [V5_BEFORE, V5, V5_BEFORE, V5]
     assert figures(r"The N restored fact nodes", text) == [c["facts"]]
+    assert figures(r"`sources.csv` lists the N public sources this batch adds", text) == [c["new_rows"]]
+    assert figures(r"each rests on 3 or more independent companies \(N each\)", text) == list(c["companies"])
+    assert figures(r"TX-1 falls from N to N \(N values dropped, N added\) and TX-3 from N to N", text) == [
+        c["tx"]["before"]["TX-1"], c["tx"]["after"]["TX-1"], c["values_dropped"], c["values_added"],
+        c["tx"]["before"]["TX-3"], c["tx"]["after"]["TX-3"]]
+    assert figures(r"The N left are the ontology's own IRI and its N version IRIs", text) == [V5, c["versions"]]
+    assert "The note is a Working Group Note, not a standard" in text
+    assert "a later validation batch should add it to V2" in text
     assert "Question 5 of B24's `VOCABULARY.md`" in text and "so it stays open" in text
     assert "Competency question 39's graph part stays empty" in text
     for k in NEW_SOURCES:
@@ -400,6 +425,11 @@ def test_the_decision_row_holds_the_facts_and_figures(counts):
     assert figures(r"The core loses N triples and gains N and still has N processes, N citing nothing; V5 falls from "
                    r"N to N", decision) == [c["triples_removed"], c["triples_added"], c["processes"], c["uncited"],
                                             V5_BEFORE, V5]
+    assert figures(r"the scoped-sequence class, its N properties and the scope-unit list with its N values", decision) == [
+        c["seq_props"], c["units"]]
+    assert figures(r"\(source for these N terms: PROV-O", decision) == [c["prov"]]
+    assert figures(r"The N restored fact nodes", decision) == [c["facts"]]
+    assert figures(r"the ontology's own IRI and its N version IRIs", decision) == [c["versions"]]
     assert "Question 5, the Marketing sample, is about the research plan, not the vocabulary, and stays open" in decision
     assert "The choice accepts question 4 of `VOCABULARY.md`" in decision
     assert not re.search(r"\d held", text)
@@ -412,6 +442,14 @@ def test_build_status_records_the_batch(counts):
     assert figures(r"N before batch B26", status) == [V5_BEFORE, V5_BEFORE]
     assert figures(r"Check V5's N company-term failures", status) == [V5]
     assert figures(r"V5's N company-term failures wait for", status) == [V5]
+    c = counts
+    assert figures(r"the scoped-sequence class, its N properties, the scope-unit list with its N values, `evidenceRow` and "
+                   r"the evidence-basis list's N values", status) == [c["seq_props"], c["units"], c["basis_dropped"]]
+    assert figures(r"the N restored fact nodes name their basis", status) == [c["facts"]]
+    assert figures(r"so that the N left are those IRIs", status) == [V5]
+    assert figures(r"such as the N code-list values with no notation \(N until batch B26, DSBP-DEC-0097, dropped N and "
+                   r"added N\)", status) == [c["tx"]["after"]["TX-1"], c["tx"]["before"]["TX-1"], c["values_dropped"],
+                                             c["values_added"]]
 
 
 def test_the_earlier_batches_dated_notes_state_the_change(counts):
@@ -423,12 +461,25 @@ def test_the_earlier_batches_dated_notes_state_the_change(counts):
     b25 = flat(HERE.parent / "B25-relationships-2" / "README.md")
     assert "batch B26's test takes the release files over, DSBP-DEC-0097" in b25
     assert "batch B26, DSBP-DEC-0097, moves both fact nodes onto `dsbp:evidenceSource`" in b25
+    assert figures(r"V5 falls from N to N", vocab) == [V5_BEFORE, V5]
+    # each V5 note this batch added to an earlier batch's record gives the count after it
+    notes = []
+    for name in ("B17-core-header", "B19-core-title", "B20-module-namespace", "B21-source-namespace",
+                 "B22-fact-dispositions", "B23-scope-note-examples"):
+        notes += [(name, n) for n in re.findall(r"batch B26, DSBP-DEC-0097, drops[^)]*", flat(HERE.parent / name / "README.md"))
+                  if "V5" in n]
+    assert sorted(name for name, _ in notes) == ["B17-core-header", "B17-core-header", "B19-core-title",
+                                                 "B20-module-namespace", "B21-source-namespace",
+                                                 "B22-fact-dispositions", "B23-scope-note-examples"]
+    for name, n in notes:
+        assert figures(r"V5 counts N", n) == [V5] or n.endswith("so V5 no longer fails on it."), (name, n)
 
 
 # The taxonomy gate ---------------------------------------------------------------------------------------------------
 
 TAXONOMY = HERE.parents[2] / "skills" / "ontology" / "scripts" / "check_taxonomy.py"
 KNOWN = HERE / "taxonomy-known.csv"
+KNOWN_BEFORE = HERE.parent / "B22-fact-dispositions" / "taxonomy-known.csv"
 
 
 def test_the_core_fails_check_taxonomy_only_where_this_batch_s_list_says(built, tmp_path):

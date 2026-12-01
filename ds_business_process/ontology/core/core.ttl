@@ -190,7 +190,7 @@ dsbp:linksToAncestor a owl:DatatypeProperty,
     rdfs:domain dsbp:CanonicalFact ;
     rdfs:range xsd:boolean ;
     skos:changeNote "Revised by batch B26 under DSBP-DEC-0097."@en ;
-    skos:definition "True when one end of the relationship fact is an ancestor of the other in the process taxonomy. Allowed only where a public source of a kind the evidence-basis list names states that link explicitly."@en .
+    skos:definition "True when one end of the relationship fact is an ancestor of the other in the process taxonomy. Allowed only where public evidence of a kind the evidence-basis list names states that link explicitly."@en .
 
 dsbp:operatingMode a owl:ObjectProperty ;
     rdfs:label "operating mode"@en ;
