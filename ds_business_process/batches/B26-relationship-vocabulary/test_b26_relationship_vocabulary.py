@@ -316,6 +316,9 @@ def test_the_built_core_passes_v8(built):
 
 NUM = r"(?<![\d,])(\d[\d,]*)(?![\d,])"
 REGISTER = HERE.parents[1] / "registers" / "sources.csv"
+# rows that a later part of batch B7 added to its own list after this batch: part 16, DSBP-DEC-0099, adds 3, which
+# cite no row of this batch's or an earlier list
+LATER_KEYS = {"pbf-10q-q3-2026", "dk-10q-q3-2026", "sun-10q-q3-2026"}
 LISTED_IN = "batches/B26-relationship-vocabulary/sources.csv"
 
 
@@ -338,7 +341,7 @@ def row(ident: str) -> str:
 @pytest.fixture(scope="module")
 def counts(b25, built, terms):
     with REGISTER.open(newline="", encoding="utf-8") as fh:
-        register = list(csv.DictReader(fh))
+        register = [r for r in csv.DictReader(fh) if r["key"] not in LATER_KEYS]
     new = [r for r in register if r["listed_in"] == LISTED_IN]
     g = built[0]
     procs = d.processes(g)

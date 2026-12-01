@@ -320,6 +320,9 @@ LISTED_IN = "batches/B25-relationships-2/sources.csv"
 # the register as this batch left it: the rows a later batch's list added are left out (batch B26, DSBP-DEC-0097,
 # adds 2, which cite no row of this batch's or an earlier list)
 LATER = {"batches/B26-relationship-vocabulary/sources.csv"}
+# rows that a later part of batch B7 added to its own list after this batch: part 16, DSBP-DEC-0099, adds 3, which
+# cite no row of this batch's or an earlier list
+LATER_KEYS = {"pbf-10q-q3-2026", "dk-10q-q3-2026", "sun-10q-q3-2026"}
 SHARED_CLAUSE = "plus the outstanding balance (including Transactions authorized but not yet posted)"
 
 
@@ -349,7 +352,7 @@ def counts(built, restored):
     with DISPOSITIONS.open(newline="", encoding="utf-8") as fh:
         held = [r for r in csv.DictReader(fh) if r["disposition"] == "held"]
     with REGISTER.open(newline="", encoding="utf-8") as fh:
-        register = [r for r in csv.DictReader(fh) if r["listed_in"] not in LATER]
+        register = [r for r in csv.DictReader(fh) if r["listed_in"] not in LATER and r["key"] not in LATER_KEYS]
     new = [r for r in register if r["listed_in"] == LISTED_IN]
     g = built[0]
     procs = d.processes(g)

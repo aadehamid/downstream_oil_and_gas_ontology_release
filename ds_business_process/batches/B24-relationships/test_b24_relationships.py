@@ -310,6 +310,9 @@ LISTED_IN = "batches/B24-relationships/sources.csv"
 # the register as this batch left it: the rows a later batch's list added are left out (batch B25, DSBP-DEC-0096,
 # adds 4, which cite no row of this batch's or an earlier list; batch B26, DSBP-DEC-0097, adds 2 more, which do not either)
 LATER = {"batches/B25-relationships-2/sources.csv", "batches/B26-relationship-vocabulary/sources.csv"}
+# rows that a later part of batch B7 added to its own list after this batch: part 16, DSBP-DEC-0099, adds 3, which
+# cite no row of this batch's or an earlier list
+LATER_KEYS = {"pbf-10q-q3-2026", "dk-10q-q3-2026", "sun-10q-q3-2026"}
 CQ39 = ("dependsOnOutputOf", "informedBy")  # with triggeredBy, which has no held fact
 
 
@@ -340,7 +343,7 @@ def counts(built, restored):
         dispositions = list(csv.DictReader(fh))
     held = [r for r in dispositions if r["disposition"] == "held"]
     with REGISTER.open(newline="", encoding="utf-8") as fh:
-        register = [r for r in csv.DictReader(fh) if r["listed_in"] not in LATER]
+        register = [r for r in csv.DictReader(fh) if r["listed_in"] not in LATER and r["key"] not in LATER_KEYS]
     new = [r for r in register if r["listed_in"] == LISTED_IN]
     psx = next(r for r in register if r["address"] == PSX)
     g = built[0]

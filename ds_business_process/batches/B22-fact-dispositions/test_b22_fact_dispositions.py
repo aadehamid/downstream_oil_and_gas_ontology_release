@@ -343,11 +343,14 @@ def register_figures() -> tuple[int, int, int]:
     later = {"batches/B24-relationships/sources.csv", "batches/B25-relationships-2/sources.csv",
              "batches/B26-relationship-vocabulary/sources.csv"}
     with (HERE.parents[1] / "registers" / "sources.csv").open(newline="", encoding="utf-8") as fh:
-        rows = [r for r in csv.DictReader(fh) if r["listed_in"] not in later]
+        rows = [r for r in csv.DictReader(fh) if r["listed_in"] not in later and r["key"] not in LATER_KEYS]
     return len(rows), sum(1 for r in rows if int(r["cited_by"])), sum(1 for r in rows if r["flag"])
 
 
 ANSWERS = len(SOURCES)  # the source author's answers, whose register rows go with the sequences
+# rows that a later part of batch B7 added to its own list after this batch: part 16, DSBP-DEC-0099, adds 3, which
+# cite no row of this batch's or an earlier list
+LATER_KEYS = {"pbf-10q-q3-2026", "dk-10q-q3-2026", "sun-10q-q3-2026"}
 
 
 def test_the_readme_states_the_counts(built):

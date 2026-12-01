@@ -948,3 +948,33 @@ The same reports were searched for approving or reviewing trading strategies, an
 - Sunoco LP (`sun-10k`), Item 7A: "We may also engage in controlled trading in accordance with specific parameters set forth in a written risk management policy."
 
 Only Calumet names reviewing and revising strategies. Four companies name a policy that governs their derivatives or trading, approved by or reviewed with the board in three (Marathon Petroleum, Phillips 66 and Valero); that is a lead for a later wording, not yet one for Trading Management, whose wording would also have to name its other narrower processes' work.
+
+## Part 16: Finance borrows under its credit facilities
+
+Part 16 changes part 7's row for Finance and adds no row. Every passage below was read on 2026-12-01 with the web-fetch tool, which quotes at most about 125 characters at a time, so a long sentence was read in consecutive pieces and joined, and which reads only the first 100,000 characters of a page. The refiners' liquidity sections, in Item 7 of their 10-Ks, lie beyond that window, as part 12 found; the quarterly reports on Form 10-Q below hold their statements of cash flows and the first notes inside it. A line item is quoted as its label, with the amount for the nine months ended September 30, 2026, in millions of dollars. The apostrophes are as the tool returned them. The passages under "Read and not counted" record what the search for investing surplus cash and refinancing found; they support no wording.
+
+### PBF Energy Inc., quarterly report for the third quarter of 2026 (`pbf-10q-q3-2026`)
+
+- Condensed consolidated statements of cash flows, financing activities, line items: "Proceeds from revolver borrowings" (1,100.0) and "Repayments of revolver borrowings" (1,200.0).
+
+### Delek US Holdings, Inc., quarterly report for the third quarter of 2026 (`dk-10q-q3-2026`)
+
+- Condensed consolidated statements of cash flows, financing activities, line items: "Proceeds from long-term revolvers" (6,833.3) and "Payments on long-term revolvers" (7,045.2).
+
+### Sunoco LP, quarterly report for the third quarter of 2026 (`sun-10q-q3-2026`)
+
+- Note 3, Acquisitions, under "TanQuid Acquisition" and again under "Delta Acquisition": "The transaction was funded using cash on hand and amounts available under the Partnership's Credit Facility."
+- Condensed consolidated statements of cash flows, financing activities, line items: "Credit Facility borrowings" (2,917) and "Credit Facility repayments" (2,806).
+
+### Read and not counted: refinancing
+
+- CVR Energy, Inc., quarterly report for the third quarter of 2026 (https://www.sec.gov/Archives/edgar/data/1376139/000137613926000043/cvi-20260930.htm), Note 6, Long-Term Debt and Finance Lease Obligations: "On February 12, 2026, CVR Energy completed the issuance of $1 billion aggregate principal amount of notes, consisting of $600 million of 7.500% Senior Notes, due February 2031 (the “2031 Notes”) and $400 million of 7.875% Senior Notes, due February 2034 (the “2034 Notes” and, together with the 2031 Notes, the “Notes”)." "On February 12, 2026, certain of the Company’s subsidiaries repaid the aggregate principal balance of the senior secured term loan facility (the “Term Loan”) and settled accrued interest." The note does not say the new notes paid for the repayment, so the passage is not counted; CVR Energy counts for refinancing on its release in part 12 (`cvi-8k-notes-2026`), which names redeeming its notes due 2028 among the uses of the proceeds of new notes.
+- Calumet, Inc., third-quarter 2026 earnings release (`clmt-8k-q3-2026`), in the definition of a non-GAAP measure: "(e) debt refinancing fees, extinguishment costs, premiums and penalties" (part of a list). An item excluded from a measure is not a statement of the work.
+
+### Read and not counted: investing surplus cash
+
+- Valero Energy Corporation, policies page of its 10-K for 2025 (https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/R33.htm), Cash Equivalents: "Our cash equivalents are short-term, highly liquid investments that are readily convertible to known amounts of cash and have a maturity of three months or less when acquired." Investments in Debt Securities: "Investments in debt securities that have stated maturities of three months or less from the date of acquisition are classified as cash equivalents, and those with stated maturities of greater than three months but less than one year are classified as short-term investments, which are reflected in prepaid expenses and other in our balance sheets."
+- Phillips 66, policies page of its 10-K for 2025 (https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/R43.htm), Cash Equivalents: "Cash equivalents are highly liquid, short-term investments that are readily convertible to known amounts of cash and will mature within 90 days or less from the date of acquisition." "We carry these investments at cost plus accrued interest."
+- Marathon Petroleum Corporation, policies page of its 10-K for 2025 (https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/R44.htm): "Cash and cash equivalents include cash on hand and on deposit and investments in highly liquid debt instruments with original maturities of three months or less." Its third-quarter 2026 release (`mpc-8k-q3-2026`, part 12) reports "cash, cash equivalents, and short-term investments" as a balance.
+
+Each says how the investments are classified and carried in the accounts. None states that the company invests its surplus cash as work, so the wording does not name it, not even as an example.
