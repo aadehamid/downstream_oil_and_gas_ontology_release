@@ -1,6 +1,6 @@
 # Batch B13: the rewrite of 1.2's editorial notes, part 1
 
-Status: applied, DSBP-DEC-0084 (decided, delegated under DSBP-DEC-0040). `build_candidate.py --out --map-out --approved-out` applies the batch on top of batch B12 and writes the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv` and `../../migration/core-approved.txt`. This batch's test takes the byte comparison over from B12's (DSBP-DEC-0050).
+Status: applied, DSBP-DEC-0084 (decided, delegated under DSBP-DEC-0040). `build_candidate.py --out --map-out --approved-out` applies the batch on top of batch B12 and wrote the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv` and `../../migration/core-approved.txt`, until batch B14's script took over those files on top of this one's result (DSBP-DEC-0085). This batch's test took the byte comparison over from B12's (DSBP-DEC-0050) and handed it on to B14's.
 
 ## Why
 
@@ -54,4 +54,4 @@ B6's 12 source comments call the predecessor "1.2", and the core does not introd
 - 4 processes change, 3 join the approved list, and 19 processes still cite nothing.
 - A row that does not match B12's core is refused: an unknown process, a passage not found as often as stated, or a hold the process does not carry.
 - The release checks pass, and the taxonomy gate holds.
-- The release files equal a fresh build, byte for byte, and B3's old approved list is gone (both taken over from B12's test).
+- The release files equal a fresh build, byte for byte, and B3's old approved list is gone (both taken over from B12's test, and handed on to B14's test, DSBP-DEC-0085).
