@@ -1,22 +1,23 @@
-"""Batch B24: the first relationship facts restored on public evidence, applied on top of batch B23 by script
+"""Batch B24: the first relationship fact restored on public evidence, applied on top of batch B23 by script
 (DSBP-DEC-0095).
 
 Batch B22 (DSBP-DEC-0093) excluded all 639 of 1.2's process-to-process facts and held 431 of them for a later batch
-to restore one by one, each with a public source for the pair or 3 or more independent organizations. This batch
-restores the first 2, both `governedBy` links from customer order work to Manage Credit & Risk (DSBP-P-000618):
+to restore one by one, each with a public source for the pair or the disclosures of 3 or more independent companies.
+This batch restores the first one, a `governedBy` link from customer order work to Manage Credit & Risk
+(DSBP-P-000618):
 
-* DSBP-P-000611 Capture And Manage Order Fulfillment governedBy DSBP-P-000618, from five independent companies:
-  three sellers' published terms of sale (Valero, World Fuel Services, Husky) say a sale goes ahead within the credit
-  the seller's credit function approved, and two annual reports (NGL Energy Partners, Phillips 66) say credit limits are
-  set under a credit policy or a credit review;
-* DSBP-P-000613 Allocate & Release Order governedBy DSBP-P-000618, from four: the three terms of sale say the seller may
-  suspend deliveries until the credit condition is met, and NGL's annual report lists restricting product liftings
-  among its credit controls.
+* DSBP-P-000611 Capture And Manage Order Fulfillment governedBy DSBP-P-000618, from four independent companies: three
+  sellers' published terms of sale (Valero, World Fuel Services, Husky) say a sale goes ahead only within the credit
+  the seller approved, or that deliveries are suspended while the buyer's line of credit is insufficient, and NGL Energy
+  Partners' annual report says it suspends sales to customers that have not paid, with receivables monitored against
+  previously approved credit limits. Phillips 66's annual report sets a credit limit for each counterparty after a credit
+  review; it does not say its sales run within that limit, so it is cited as support and not counted.
 
 `restored.csv` has one row for each restored fact: its new neutral ID, the baseline fact it restores, its two ends and
 predicate, its sources (a key of this folder's `sources.csv`, or the web address of a source already in the core), the
-quotations that support it, each with its source key and section, and the term-by-term check. `sources.csv` lists the
-4 sources this batch adds, read on 2026-12-01.
+company each source stands for, the sources cited as support only, the quotations that support it, each with its
+source key and section, and the term-by-term check. `sources.csv` lists the 4 sources this batch adds, read on
+2026-12-01.
 
 For each row the batch adds the direct triple back, and a fact node at `https://w3id.org/ds-bp/ontology/fact/<ID>`
 that names its subject, predicate and object and cites each source with `dcterms:source`. The node carries no
@@ -48,13 +49,14 @@ import dsbp_checks as d  # noqa: E402
 DECISION = "DSBP-DEC-0095"
 RESTORED = HERE / "restored.csv"
 SOURCES = HERE / "sources.csv"
-COLUMNS = ["fact_id", "baseline_iri", "subject", "predicate", "object", "sources", "evidence", "term_check"]
+COLUMNS = ["fact_id", "baseline_iri", "subject", "predicate", "object", "sources", "companies", "support", "evidence",
+           "term_check"]
 FACT = "https://w3id.org/ds-bp/ontology/fact/"
 FACT_ID = re.compile(r"DSBP-F-\d{6}")
 PROCESS_ID = re.compile(r"DSBP-P-\d{6}")
 HELD = ("governedBy", "dependsOnOutputOf", "informedBy", "enabledBy", "constrainedBy", "assuredBy", "requires")
 QUOTE = re.compile(r'"([^"]+)"')
-MIN_SOURCES = 3  # a standard tied to operator work, or 3 or more independent organizations (DSBP-DEC-0093)
+MIN_COMPANIES = 3  # a standard tied to operator work, or 3 or more independent companies (DSBP-DEC-0093)
 NOTE = f"Restored by batch B24 under {DECISION}."
 
 
@@ -73,8 +75,24 @@ B5 = B7.B5
 MAP_COLUMNS = B23.MAP_COLUMNS
 
 
+def _split(text: str) -> list[str]:
+    return [k.strip() for k in text.split(";") if k.strip()]
+
+
 def source_keys(r: dict) -> list[str]:
-    return [k.strip() for k in r["sources"].split(";") if k.strip()]
+    return _split(r["sources"])
+
+
+def companies(r: dict) -> dict[str, str]:
+    """The company each source stands for, by source key, in the row's order."""
+    return dict(zip(source_keys(r), _split(r["companies"])))
+
+
+def counted_companies(r: dict) -> set[str]:
+    """The distinct companies whose sources state the link: the sources cited as support only are left out, and two
+    sources of one company count once."""
+    support = set(_split(r["support"]))
+    return {c for k, c in companies(r).items() if k not in support}
 
 
 def read_sources(path: Path = SOURCES) -> dict[str, dict]:
@@ -96,8 +114,9 @@ def held_facts() -> dict[str, dict]:
 def read_restored(path: Path = RESTORED, sources: dict[str, dict] | None = None) -> list[dict]:
     """The rows; refused when the columns differ, a fact ID is not neutral or repeats, the baseline fact is not one B22
     held or repeats, the ends or the predicate are not the held fact's, a row names a source that is neither a key of
-    this batch's list nor a web address, cites fewer than 3 sources, gives no quotation from a source it names, quotes
-    a source it does not name, or has no term check."""
+    this batch's list nor a web address, does not name one company for each source, names as support a source it does
+    not cite, rests on fewer than 3 distinct companies once the support is left out, gives no quotation from a source it
+    names, quotes a source it does not name, or has no term check."""
     sources = read_sources() if sources is None else sources
     with path.open(newline="", encoding="utf-8") as fh:
         reader = csv.DictReader(fh)
@@ -123,8 +142,12 @@ def read_restored(path: Path = RESTORED, sources: dict[str, dict] | None = None)
         for k in keys:
             if k not in sources and not k.startswith("https://"):
                 raise ValueError(f"{fid}: {k!r} is neither a key of sources.csv nor a web address")
-        if len(set(keys)) < MIN_SOURCES:
-            raise ValueError(f"{fid}: a fact needs 3 or more independent organizations' sources")
+        if len(_split(r["companies"])) != len(keys) or len(set(keys)) != len(keys):
+            raise ValueError(f"{fid}: a row names each source once and one company for each source")
+        if not set(_split(r["support"])) <= set(keys):
+            raise ValueError(f"{fid}: a source cited as support must be one of the row's sources")
+        if len(counted_companies(r)) < MIN_COMPANIES:
+            raise ValueError(f"{fid}: a fact needs the sources of 3 or more independent companies, support left out")
         quoted = {e.split(",", 1)[0].strip() for e in r["evidence"].split(" || ") if QUOTE.search(e)}
         named = {k if k in sources else _key_of(k) for k in keys}
         if quoted != named:

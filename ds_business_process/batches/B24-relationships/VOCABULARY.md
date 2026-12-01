@@ -1,12 +1,18 @@
 # Batch B24: what to do with the relationship vocabulary
 
-Status: analysis and proposals only. Nothing here changes the core. Each
-proposal is a disposition the owner decides, or that a later batch makes
-under DSBP-DEC-0040 once facts are restored.
+Status: analysis and proposals only. Nothing here changes the core. The
+owner decides each proposal that deprecates or drops a term (the sequence
+class, its properties and `ScopeUnits`, `evidenceRow`, the evidence-basis
+values and the reference-model assumption's definition): DSBP-DEC-0040
+does not delegate a deprecation. A later batch may make only the other
+changes under DSBP-DEC-0040, once the owner has answered the questions
+below.
 
-Since batch B22 (DSBP-DEC-0093), the core keeps the relationship
-vocabulary but no instance of it: no direct relationship triple between
-processes, no fact node and no scoped sequence. The question for each term
+Batch B22 (DSBP-DEC-0093) left the core with the relationship vocabulary
+but no instance of it. Batch B24 restores one fact: the core now holds 1
+direct relationship triple between processes (`governedBy`), 1 fact node
+that cites its public sources with `dcterms:source` and carries no
+`evidenceRow`, and no scoped sequence. The question for each term
 is whether it describes public evidence, which a restored fact needs, or
 1.2's workbook, which no fact may rest on any more.
 
@@ -14,9 +20,9 @@ is whether it describes public evidence, which a restored fact needs, or
 
 | Term | What it says now | Users now | Proposal |
 |---|---|---:|---|
-| The nine predicates (`dependsOnOutputOf`, `informedBy`, `enabledBy`, `governedBy`, `constrainedBy`, `assuredBy`, `requires`, `precedes`, `triggeredBy`) | Neutral definitions of how one process relies on another | 0 | Keep all nine. Their definitions name no company and no workbook, and the plan's method checks a source against them. `precedes` and `triggeredBy` have no held fact, so they come back only from new public evidence. |
-| `CanonicalFact` | A fact node that "carries the workbook rows that support it" | 0 | Keep, rewritten: one relationship fact between two processes, as a node that names its subject, predicate and object and the public sources that support it. The direct triple stays; the node is its evidence record. |
-| `factSubject`, `factPredicate`, `factObject` | The node's three ends | 0 | Keep as they are. They name no workbook. |
+| The nine predicates (`dependsOnOutputOf`, `informedBy`, `enabledBy`, `governedBy`, `constrainedBy`, `assuredBy`, `requires`, `precedes`, `triggeredBy`) | Neutral definitions of how one process relies on another | 1 (`governedBy`; the other eight 0) | Keep all nine. Their definitions name no company and no workbook, and the plan's method checks a source against them. `precedes` and `triggeredBy` have no held fact, so they come back only from new public evidence. |
+| `CanonicalFact` | A fact node that "carries the workbook rows that support it" | 1 (DSBP-F-000001, which carries no workbook row) | Keep, rewritten: one relationship fact between two processes, as a node that names its subject, predicate and object and the public sources that support it. The direct triple stays; the node is its evidence record. |
+| `factSubject`, `factPredicate`, `factObject` | The node's three ends | 1 each | Keep as they are. They name no workbook. |
 | `evidenceRow` | "A relationship-workbook row (REL ID) that supports the fact" | 0 | Replace with a property whose value is a source record under `https://w3id.org/ds-bp/ontology/source/`, so a fact points at the register entry it rests on (for example `dsbp:evidenceSource`, range the source record). Drop `evidenceRow`, since a REL ID points into 1.2's workbook. |
 | `evidenceBasis` and the `EvidenceBases` list | How firm the evidence is: `reference-model-assumption` or `source-confirmed`, both judged by "the source author", meaning 1.2's author | 0 | Rewrite the list to describe public evidence: for example `regulator-or-standard` (a tier-1 rule or standard states the link) and `three-companies` (three or more independent companies' disclosures state it). Drop both current values. A restored fact must be one or the other, so "assumption" has no place. |
 | `reference-model-assumption` (its definition) | Names MPC: "No verified MPC procedure supports it" | 0 | Drop with the list's rewrite. It is the last literal of check V5's company-term failures that is not an IRI under the old namespace, so dropping it takes V5's count from 4 to 3. |
@@ -27,21 +33,24 @@ is whether it describes public evidence, which a restored fact needs, or
 ## What follows if the owner accepts
 
 - The rewrite of `CanonicalFact`, the new evidence property and the new
-  evidence-basis list go in the first restoring batch, so the first
-  restored fact uses them and no fact ever carries a workbook row.
-- Dropping `ScopedSequence`, its properties and `ScopeUnits` can be its own
-  small batch, with the removals listed in `migration/core-removals.txt`
-  for check V2.
-- Dropping the reference-model assumption's definition leaves V5 with the
-  3 failures that are the ontology's own IRI and its two version IRIs,
-  which the release settles.
+  evidence-basis list go in the batch after the owner's answer, and that
+  batch moves the restored facts onto them. Batch B24 restored the first
+  fact before the answer: its node cites its sources with `dcterms:source`
+  and carries no workbook row, so it fits either answer.
+- If the owner drops `ScopedSequence`, its properties and `ScopeUnits`,
+  that can be its own small batch, with the removals listed in
+  `migration/core-removals.txt` for check V2.
+- If the owner drops the reference-model assumption's definition, that
+  leaves V5 with the 3 failures that are the ontology's own IRI and its
+  two version IRIs, which the release settles.
 
 ## Open questions for the owner
 
 1. Drop `ScopedSequence`, its six properties and the `ScopeUnits` list
    now, or deprecate them until a public source states a scoped sequence?
 2. Accept the neutral rewrite of `CanonicalFact`, and replace
-   `evidenceRow` with a property that points at a source record?
+   `evidenceRow` with a property that points at a source record? The
+   restored fact's node is an instance waiting on this answer.
 3. Replace the evidence-basis list with two public-evidence values, and so
    drop the reference-model assumption?
 4. Accept that CQ 39's graph part stays empty until a restoring batch

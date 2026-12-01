@@ -2,9 +2,9 @@
 
 Status: research run on groups 2 and 1 (2026-12-01). Group 2 restores
 nothing; group 1 restores nothing; while reading for group 1's credit
-facts, 2 Marketing facts on order fulfilment and credit passed the evidence
-rule and are restored by this batch as DSBP-F-000001 and DSBP-F-000002
-(DSBP-DEC-0095, proposed). 429 held facts remain. The results for each fact
+facts, 1 Marketing fact on order fulfilment and credit passed the evidence
+rule and is restored by this batch as DSBP-F-000001 (DSBP-DEC-0095,
+proposed). 430 held facts remain. The results for each fact
 are under "Results" below; the vocabulary analysis is in `VOCABULARY.md`.
 
 ## What is held, and why
@@ -14,7 +14,8 @@ facts. 431 of them are held in
 `batches/B22-fact-dispositions/dispositions.csv` (disposition `held`). 430
 carry the same reason: no public evidence was recorded for the pair, only
 1.2's workbook rows. The other one is a process governed by its own part,
-which no rule decides.
+which no rule decides. The tables below describe those 431, as B22 held
+them before this batch.
 
 A held fact comes back only on public evidence, under the rules of
 DSBP-DEC-0093:
@@ -98,7 +99,8 @@ from the changed process to the processes that rely on it. With every fact
 excluded, the graph part returns nothing, so CQ 39 is answered from its
 meaning part only. `triggeredBy` has no held fact, so CQ 39's graph part can
 come back only through the 288 held `dependsOnOutputOf` and `informedBy`
-facts. Those two predicates rank first below.
+facts. Those two predicates rank first below. The fact this batch restores
+is `governedBy`, so CQ 39's graph part still finds nothing.
 
 The other predicates serve questions about control and oversight (which
 policy governs a piece of work, what limits it, who assures it). They rank
@@ -170,34 +172,37 @@ Per fact, all kept held:
   source read states the links; ISDA's and NAESB's confirmation terms were
   not opened in this run.
 
-### Marketing credit: 2 restored, the rest held
+### Marketing credit: 1 restored, the rest held
 
 Reading for group 1's credit facts turned up the credit clauses of
 published sales terms and refiners' and marketers' credit disclosures.
-They pass the rule for two Marketing facts:
+They pass the rule for one Marketing fact:
 
 - DSBP-F-000001: DSBP-P-000611 Capture And Manage Order Fulfillment
-  governedBy DSBP-P-000618 Manage Credit & Risk. Five companies: Valero,
-  World Fuel Services and Husky (published terms) say a sale goes ahead
-  only within the credit the seller's credit function approves; NGL and
-  Phillips 66 (10-Ks) say credit limits are set per counterparty under a
-  credit policy or a credit review.
-- DSBP-F-000002: DSBP-P-000613 Allocate & Release Order governedBy
-  DSBP-P-000618. Four companies: Husky, World Fuel Services and Valero let
-  the seller suspend deliveries until the credit condition is met, and NGL
-  restricts liftings against previously approved credit limits.
+  governedBy DSBP-P-000618 Manage Credit & Risk. 4 companies state the
+  link: Valero's terms (a sale goes ahead only within the credit the
+  seller's credit department approves), World Fuel Services' terms (a
+  transaction needs credit approval by WFS), Husky's terms (deliveries are
+  suspended while the buyer's line of credit is insufficient and the
+  Performance Assurance it calls for is outstanding) and NGL's 10-K (sales
+  are suspended to customers that have not paid, with receivables
+  monitored against previously approved credit limits). Phillips 66's 10-K
+  sets a credit limit for each counterparty after a credit review but does
+  not say its sales run within it; by the rule above it is a lead, so it
+  is cited as support and not counted.
 
 These kept held, though read:
 
 | Fact | Why it stays held |
 |---|---|
+| DSBP-P-000613 Allocate & Release Order governedBy DSBP-P-000618 Manage Credit & Risk | Husky's, World Fuel Services' and Valero's terms let the seller suspend deliveries or its performance, and NGL restricts product liftings, until the credit condition is met. None speaks of allocating product to an order or releasing it, the same reading that keeps the DSBP-P-000612 facts held. The process's own scope note is the predecessor's material, not public evidence |
 | DSBP-P-000620 Establish Credit Limit & Risk Code enabledBy DSBP-P-000619 Maintain Credit Policies | PBF, Par Pacific and NGL say credit limits are set under a credit policy, which is governedBy, not enabledBy. Restoring it under another predicate is the owner's call |
 | DSBP-P-000612 Capture & Validate Order dependsOnOutputOf, and informedBy, DSBP-P-000621 Monitor Credit Against Limit | The sources speak of deliveries and liftings, not of validating an order |
 
 Method step 4 asks that a group be restored only when every fact in it has
-been checked. The 2 facts are restored ahead of the rest of group 5 on the
-coordinator's instruction to restore whichever facts pass; the other
-Marketing facts are still to be checked.
+been checked. The author chose to restore DSBP-F-000001 ahead of the rest
+of group 5, since it passes on its own evidence; the other Marketing facts
+are still to be checked.
 
 ## Ranked research groups
 
