@@ -272,7 +272,7 @@ def test_a_new_parent_inside_another_rows_moved_subtree_is_refused(b8, moves):
 # Part 2: the follow-ups the moves left (DSBP-DEC-0079) --------------------------------------------------------------
 
 FOLLOWED = {"DSBP-P-000229": "scopeNote", "DSBP-P-000395": "scopeNote", "DSBP-P-000427": "scopeNote",
-            "DSBP-P-000378": "scopeNote"}
+            "DSBP-P-000378": "scopeNote", "DSBP-P-000379": "scopeNote"}
 TAGS = {("DSBP-P-000632", "businessDomain", "marketing", "finance"),
         ("DSBP-P-000632", "responsibleDomain", "Commercial & Marketing", "Finance"),
         ("DSBP-P-000378", "businessDomain", "commercial", "marketing")}
@@ -285,7 +285,7 @@ def followups():
 
 def test_the_followups_are_the_listed_rows(followups):
     assert {(f["id"], f["field"]) for f in followups if f["change"] == "text"} == set(FOLLOWED.items())
-    assert len([f for f in followups if f["change"] == "text"]) == 6
+    assert len([f for f in followups if f["change"] == "text"]) == 7
     assert {(f["id"], f["field"], f["old"], f["new"]) for f in followups if f["change"] == "tag"} == TAGS
 
 
@@ -306,7 +306,7 @@ def test_only_the_followups_change_from_the_moves(moved, built):
     assert {p for _, p, _ in gone} <= allowed
     assert {p for _, p, _ in new} <= allowed | {SKOS.changeNote}
     assert {p: sum(1 for _, q, _ in gone if q == p) for p in allowed} == {
-        SKOS.scopeNote: 5, d.CORE.businessDomain: 27, d.CORE.responsibleDomain: 23}
+        SKOS.scopeNote: 6, d.CORE.businessDomain: 27, d.CORE.responsibleDomain: 23}
     changed = {s for s, _, _ in gone | new}
     assert len(changed) == 30
     assert {s for s, p, _ in new if p == SKOS.changeNote} == changed
@@ -323,7 +323,8 @@ def test_the_moved_subtrees_tags(built):
     assert {str(g.value(s, d.CORE.responsibleDomain)) for s in oa} == {"Finance", "Cross-functional"}
     assert {domain(s) for s in b9.B8.subtree(g, proc("DSBP-P-000378"))} == {"marketing"}
     # Terminal Operations Management keeps its tag: the domain list has no value for Midstream & Logistics, and the
-    # core's other processes there carry none or keep their 1.2 tag, as Terminal Loading does (a judgement call).
+    # core's other processes there carry none or keep their 1.2 tag, as Terminal Loading's narrower processes do (a
+    # judgement call; the tag's own definition, planning and scheduling and supply and trading, no longer fits it).
     assert {domain(s) for s in b9.B8.subtree(g, proc("DSBP-P-000395"))} == {"commercial"}
 
 

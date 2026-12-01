@@ -858,7 +858,7 @@ Read and not counted: CVR Energy's transportation and terminalling services agre
 
 ## Part 14: Finance's customer accounting, after batch B9's moves
 
-Part 14 changes part 7's row for Finance, and the scope note of part 1's row for Terminal Services; it adds no row. Every passage below was read on 2026-12-01 in a browser, on EDGAR's rendered pages of each filing's notes to the financial statements (Marathon Petroleum: https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/R15.htm; Valero: https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/R10.htm; Phillips 66: https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/R9.htm and R15.htm; Sunoco: https://www.sec.gov/Archives/edgar/data/1552275/000155227526000021/R10.htm), each fetched whole and searched, so no sentence was read in pieces. The rendered pages belong to the annual reports the core already cites, so each is cited by its annual report's key.
+Part 14 changes part 7's row for Finance, and the scope note of part 1's row for Terminal Services; it adds no row. Every passage below but the IRS page's (the last section) was read on 2026-12-01 in a browser, on EDGAR's rendered pages of each filing's notes to the financial statements (Marathon Petroleum: https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/R15.htm; Valero: https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/R10.htm; Phillips 66: https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/R9.htm and R15.htm; Sunoco: https://www.sec.gov/Archives/edgar/data/1552275/000155227526000021/R10.htm), each fetched whole and searched, so no sentence was read in pieces. The rendered pages belong to the annual reports the core already cites, so each is cited by its annual report's key.
 
 ### Marathon Petroleum Corporation, annual report (`mpc-10k`)
 
@@ -870,6 +870,7 @@ Part 14 changes part 7's row for Finance, and the scope note of part 1's row for
 ### Valero Energy Corporation, annual report (`vlo-10k`)
 
 - Notes, Note 1, Receivables: "Trade receivables are carried at amortized cost, which is the original invoice amount adjusted for cash collections, write-offs, and foreign exchange."
+- Same, the next sentence: "We maintain an allowance for credit losses, which is adjusted based on management’s assessment of our customers’ historical collection experience, known or expected credit risks, and industry and economic conditions."
 - Same, Revenue Recognition: "Revenues are recognized when we satisfy our performance obligation to transfer products to our customers, which typically occurs at a point in time upon shipment or delivery of the products, and for an amount that reflects the transaction price that is allocated to the performance obligation."
 - Same: "Payment terms for our customers vary by type of customer and method of delivery; however, the payment is typically due in full within two to ten days from the date of invoice."
 
@@ -884,3 +885,10 @@ Part 14 changes part 7's row for Finance, and the scope note of part 1's row for
 
 - Notes, Summary of Significant Accounting Policies: "We maintain allowances for expected credit losses based on the best estimate of the amount of expected credit losses in existing accounts receivable." "Credit losses are recorded against the allowance when accounts are deemed uncollectible."
 - Same, Revenue Recognition: "Revenue is recognized under the motor fuel contracts at the point in time the customer takes control of the fuel." "The customer is invoiced the agreed-upon price with most payment terms ranging less than 30 days."
+
+### Internal Revenue Service, About Form 720 (`irs-form-720`)
+
+Read on 2026-12-01 in a browser, at https://www.irs.gov/forms-pubs/about-form-720 (last reviewed or updated 19 October 2026). Added in round 1 of part 14's review, so that Finance's wording covers the indirect tax work of its narrower processes.
+
+- Page title: "About Form 720, Quarterly Federal Excise Tax Return"
+- "Use Form 720 and attachments to:" followed by the list items "Report liability by IRS number." and "Pay the excise taxes listed on the form."

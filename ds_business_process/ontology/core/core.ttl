@@ -465,7 +465,7 @@ Out of scope: Confirmation documents (CM-1-2-2-2-2) | contract and legal documen
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000379" ;
     skos:prefLabel "Segment Customers"@en ;
-    skos:scopeNote """Covers supply-economics segmentation: grouping customers and demand points by the dimensions that drive supply cost and value — volume and mix, location and logistics reach, delivery mode and service requirements, and contribution; maintaining the segmentation as the network and market change; and supplying it to attractiveness evaluation (CM-1-2-6-1-2) and cost-to-serve assessment (CM-1-2-6-1-3). Commercial, brand, and marketing segmentation for customer strategy, pricing, and offer design is owned by the Marketing processes (CM-1-3) where defined — the same customer may appear in both segmentations for different purposes. Excludes commercial and marketing segmentation (CM-1-3); customer strategy and pricing (CM-1-3); order and credit management (CM-1-3-7).
+    skos:scopeNote """Covers supply-economics segmentation: grouping customers and demand points by the dimensions that drive supply cost and value — volume and mix, location and logistics reach, delivery mode and service requirements, and contribution; maintaining the segmentation as the network and market change; and supplying it to attractiveness evaluation (CM-1-2-6-1-2) and cost-to-serve assessment (CM-1-2-6-1-3). Commercial, brand, and marketing segmentation for customer strategy, pricing, and offer design is owned by the other Marketing processes (CM-1-3) where defined — the same customer may appear in both segmentations for different purposes. Excludes commercial and marketing segmentation (CM-1-3); customer strategy and pricing (CM-1-3); order and credit management (CM-1-3-7).
 In scope: Group customers and demand points on supply-economics dimensions | maintain the segmentation as network and market change | supply the segmentation to attractiveness and cost-to-serve analysis
 Out of scope: Commercial and marketing segmentation (CM-1-3) | customer strategy and pricing (CM-1-3) | order and credit management (CM-1-3-7)"""@en ;
     ns1:apqcMappingDecision <https://w3id.org/mpc/ontology/modules/core/apqc-mapping-decision/review-link> ;
@@ -7616,6 +7616,12 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "About Form 1120, U.S. Corporation Income Tax Return"@en ;
     ns2:accessDate "2026-11-30"^^xsd:date .
 
+<https://www.irs.gov/forms-pubs/about-form-720> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "last reviewed or updated 2026-10-19"@en ;
+    dcterms:publisher "Internal Revenue Service"@en ;
+    dcterms:title "About Form 720, Quarterly Federal Excise Tax Return"@en ;
+    ns2:accessDate "2026-12-01"^^xsd:date .
+
 <https://www.irs.gov/newsroom/frequently-asked-questions-about-applying-for-registration-for-the-clean-fuel-production-credit-under-ss-45z> a dcterms:BibliographicResource ;
     dcterms:hasVersion "fact sheet FS-2024-25"@en ;
     dcterms:issued "2024-07"^^xsd:gYearMonth ;
@@ -9701,6 +9707,7 @@ Out of scope: Employment status, classification, compensation, ratings, promotio
         <https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFRdddb497e986c071/section-240.13a-1>,
         <https://www.irs.gov/businesses/small-businesses-self-employed/understanding-employment-taxes>,
         <https://www.irs.gov/forms-pubs/about-form-1120>,
+        <https://www.irs.gov/forms-pubs/about-form-720>,
         <https://www.law.cornell.edu/cfr/text/17/229.303>,
         <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1035002/000162828026066795/a9302026exh9901earningsrel.htm>,
@@ -9718,11 +9725,11 @@ Out of scope: Employment status, classification, compensation, ratings, promotio
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
     skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0045)."@en,
         "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 and DSBP-DEC-0079."@en ;
-    skos:definition "Plan and budget the company's financial results for each year, and compare its actual financial results with that plan or budget; maintain internal control over financial reporting that gives reasonable assurance that transactions are recorded as needed to prepare financial statements in accordance with generally accepted accounting principles, and file the annual and quarterly reports, as the SEC's rules require of the companies that report to it; invoice the company's customers, and account for the revenue from its sales to them, for what they owe and pay, and for what it does not expect to collect, such as by reviewing past-due balances and pursuing defaulted receivables; manage the company's cash, liquidity and debt, such as by arranging credit facilities and issuing notes, and repay and redeem that debt; withhold employment taxes from employees' wages, and deposit and report them; and report the company's income and figure its income tax liability."@en ;
+    skos:definition "Plan and budget the company's financial results for each year, and compare its actual financial results with that plan or budget; maintain internal control over financial reporting that gives reasonable assurance that transactions are recorded as needed to prepare financial statements in accordance with generally accepted accounting principles, and file the annual and quarterly reports, as the SEC's rules require of the companies that report to it; invoice the customers of the company's marketing sales, and account for the revenue from its sales to them, for what they owe and pay, and for what it does not expect to collect, such as by reviewing past-due balances and pursuing defaulted receivables; manage the company's cash, liquidity and debt, such as by arranging credit facilities and issuing notes, and repay and redeem that debt; withhold employment taxes from employees' wages, and deposit and report them; report the company's income and figure its income tax liability; and report and pay the excise taxes it owes."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000679" ;
     skos:prefLabel "Finance"@en ;
-    skos:scopeNote "Environmental, health and safety reports to regulators belong to Regulatory Reporting. Human Resources provides the employee, time, compensation and deduction inputs to payroll; Finance or a designated payroll service withholds, deposits and reports the employment taxes on the wages. Operational Accounting, part of this process, invoices the customers of the company's sales and accounts for what they owe and pay. Settling Supply & Trading's purchases, sales and trades, and accounting for that activity, belong to Settlements & Accounting, whose records the financial statements draw on. Where Operational Accounting's narrower processes name Finance as approving a policy, a method or a calendar, they mean the parts of Finance outside Operational Accounting."@en ;
+    skos:scopeNote "Environmental, health and safety reports to regulators belong to Regulatory Reporting. Human Resources provides the employee, time, compensation and deduction inputs to payroll; Finance or a designated payroll service withholds, deposits and reports the employment taxes on the wages. Operational Accounting, part of this process, invoices the customers of the company's marketing sales and accounts for what they owe and pay. Billing the customers of the company's pipeline, terminal, storage and marine services belongs to those services' processes in Midstream & Logistics. Settling Supply & Trading's purchases, sales and trades, and accounting for that activity, belong to Settlements & Accounting, whose records the financial statements draw on. Where Operational Accounting's narrower processes name Finance as approving a policy, a method or a calendar, they mean the parts of Finance outside Operational Accounting."@en ;
     ns1:apqcMappingDecision <https://w3id.org/mpc/ontology/modules/core/apqc-mapping-decision/no-candidate> ;
     ns1:taxonomyLevel 1 .
 
@@ -15363,7 +15370,7 @@ Out of scope: Technical platform monitoring (IT) | infrastructure decisions (The
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000694" ;
     skos:prefLabel "Terminal Services"@en ;
-    skos:scopeNote "This is the terminal's service to its customers and the running of the terminals that provide it. Terminal Operations Management, part of this process, runs the site, with its safety, fleet, tanks and racks, where the company is the designated operator; Terminal Loading, also part of it, controls who may lift product and how much."@en ;
+    skos:scopeNote "This is the terminal's service to its customers and the running of the terminals that provide it. Terminal Operations Management, part of this process, runs the site, with its safety, fleet, tanks and racks, where the company's marketing and distribution business is the designated operator; Terminal Loading, also part of it, controls who may lift product and how much."@en ;
     ns1:taxonomyLevel 2 .
 
 ns1:EvidenceBases a skos:ConceptScheme ;
