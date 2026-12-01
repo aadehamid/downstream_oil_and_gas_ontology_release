@@ -1,6 +1,6 @@
 # Batch B19: the core's title
 
-Status: applied, DSBP-DEC-0090. The new title is the owner's decision, on the decision card of 2026-12-01 (option "Downstream Business Process Core"); applying it is proposed, delegated under DSBP-DEC-0040, pending the independent review. `build_candidate.py --out --map-out --approved-out` applies the batch on top of batch B17 and writes the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv` and `../../migration/core-approved.txt`. This batch's test takes the byte comparison over from B17's (DSBP-DEC-0050). Batch B18 changes no text of the core and has no script, so this batch builds on B17's.
+Status: applied, DSBP-DEC-0090. The new title is the owner's decision, on the decision card of 2026-12-01 (option "Downstream Business Process Core"); applying it is decided, delegated under DSBP-DEC-0040. `build_candidate.py --out --map-out --approved-out` applies the batch on top of batch B17 and writes the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv` and `../../migration/core-approved.txt`. This batch's test takes the byte comparison over from B17's (DSBP-DEC-0050). Batch B18 changes no text of the core and has no script, so this batch builds on B17's.
 
 ## Why
 
