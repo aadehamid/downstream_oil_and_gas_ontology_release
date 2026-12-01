@@ -1,6 +1,6 @@
 # Batch B14: the rewrite of 1.2's editorial notes, part 2, the batch numbers
 
-Status: applied, DSBP-DEC-0085 (decided, delegated under DSBP-DEC-0040). `build_candidate.py --out --map-out --approved-out --labels-out` applies the batch on top of batch B13 and writes the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv`, `../../migration/core-approved.txt` and this folder's `removed-labels.csv`. This batch's test takes the byte comparison over from B13's (DSBP-DEC-0050).
+Status: applied, DSBP-DEC-0085 (decided, delegated under DSBP-DEC-0040). `build_candidate.py --out --map-out --approved-out --labels-out` applies the batch on top of batch B13 and wrote the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv` and `../../migration/core-approved.txt`, until batch B15's script took over those files on top of this one's result (DSBP-DEC-0086), and writes this folder's `removed-labels.csv`. This batch's test took the byte comparison of the release files over from B13's (DSBP-DEC-0050) and handed it on to B15's; it still compares `removed-labels.csv` with a fresh run.
 
 ## Why
 
@@ -51,4 +51,4 @@ B6's 12 source comments call the predecessor "1.2", and the core does not introd
 - 388 processes join the approved list and 92 were on it; 556 processes, 19 citing nothing.
 - The "Still open" counts are what the built core holds, read from the README's own lines.
 - Checks V2 to V4 and V6 to V8 pass, and the taxonomy gate holds.
-- The release files equal a fresh build, byte for byte, and B3's old approved list is gone (both taken over from B13's test).
+- The release files equal a fresh build, byte for byte, and B3's old approved list is gone (both taken over from B13's test, and handed on to B15's test, DSBP-DEC-0086); `removed-labels.csv` still equals a fresh run here.

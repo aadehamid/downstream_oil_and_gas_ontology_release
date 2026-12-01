@@ -54,4 +54,4 @@ B6's 12 source comments call the predecessor "1.2", and the core does not introd
 - 4 processes change, 3 join the approved list, and 19 processes still cite nothing.
 - A row that does not match B12's core is refused: an unknown process, a passage not found as often as stated, or a hold the process does not carry.
 - The release checks pass, and the taxonomy gate holds.
-- The release files equal a fresh build, byte for byte, and B3's old approved list is gone (both taken over from B12's test, and handed on to B14's test, DSBP-DEC-0085).
+- The release files equal a fresh build, byte for byte, and B3's old approved list is gone (both taken over from B12's test, and handed on to B14's test, DSBP-DEC-0085, and from it to B15's, DSBP-DEC-0086).
