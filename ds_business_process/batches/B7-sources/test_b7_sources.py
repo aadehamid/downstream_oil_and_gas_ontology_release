@@ -287,6 +287,54 @@ def test_every_new_source_is_used_and_dated(changes):
         assert d._is_date(src["access_date"]), key
 
 
+# Part 16 (DSBP-DEC-0099): Finance borrows under its credit facilities ----------------------------------------------
+
+FINANCE = "DSBP-P-000679"
+PART16_KEYS = ("pbf-10q-q3-2026", "dk-10q-q3-2026", "sun-10q-q3-2026")
+PART16_CLAUSE = ("manage the company's cash, liquidity and debt, such as by arranging credit facilities, issuing notes "
+                 "and refinancing debt, and borrow under its credit facilities and repay and redeem its debt;")
+
+
+def test_part_16_finance_borrows_under_its_credit_facilities(built):
+    text = str(built[0].value(proc(FINANCE), SKOS.definition))
+    assert PART16_CLAUSE in text
+    assert text.count("credit facilities") == 2
+    # Investing surplus cash and the word treasury stay out: no filing read states the work or uses the word.
+    assert "invest" not in text and "treasury" not in text.lower()
+
+
+def test_part_16_borrowing_rests_on_three_independent_companies(changes):
+    row = next(c for c in changes if c["id"] == FINANCE)
+    assert set(PART16_KEYS) <= set(b7.source_keys(row))
+    sources = b7.read_sources()
+    publishers = {sources[k]["publisher"] for k in PART16_KEYS}
+    assert len(publishers) == 3
+    assert {sources[k]["tier"] for k in PART16_KEYS} == {"2"}
+    assert all("Form 10-Q" in sources[k]["title"] for k in PART16_KEYS)
+    assert "Part 16 (DSBP-DEC-0099)" in row["evidence"]
+
+
+def test_part_16_has_its_evidence_and_review_notes():
+    evidence = (HERE / "evidence.md").read_text(encoding="utf-8")
+    part = evidence[evidence.index("## Part 16:"):]
+    for key in PART16_KEYS:
+        assert f"(`{key}`)" in part, key
+    for label in ("Proceeds from revolver borrowings", "Proceeds from long-term revolvers", "Credit Facility borrowings"):
+        assert f'"{label}"' in part, label
+    review = (HERE / "definition-review.md").read_text(encoding="utf-8")
+    assert review.startswith("# Definition review: batch B7, parts 1 to 16,")
+    assert "Part 16's notes:" in review
+
+
+def test_part_16_is_recorded_in_the_register_and_build_status():
+    root = HERE.parents[1]
+    register = (root / "registers" / "decision-register.md").read_text(encoding="utf-8")
+    row = next(line for line in register.splitlines() if line.startswith("| DSBP-DEC-0099 |"))
+    assert "(batch B7, part 16)" in row and PART16_CLAUSE.rstrip(";") in row
+    status = (root / "BUILD-STATUS.md").read_text(encoding="utf-8")
+    assert "part 16 (DSBP-DEC-0099" in status and "B7 parts 1 to 16 applied" in status
+
+
 # The taxonomy gate (DSBP-DEC-0045) ----------------------------------------------------------------------------------
 
 TAXONOMY = HERE.parents[2] / "skills" / "ontology" / "scripts" / "check_taxonomy.py"
