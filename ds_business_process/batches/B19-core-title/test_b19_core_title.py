@@ -25,7 +25,7 @@ from pathlib import Path
 import pytest
 import rdflib
 from rdflib import Literal, URIRef
-from rdflib.namespace import DCTERMS, SKOS
+from rdflib.namespace import DCTERMS, OWL, SKOS
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "validation"))
@@ -94,11 +94,14 @@ def test_the_description_and_the_assumption_are_left(b17, built):
         assert list(built[0].objects(s, pred)) == list(b17[0].objects(s, pred))
 
 
-def test_the_title_names_no_company_and_the_iris_stay(built):
+def test_the_title_names_no_company_and_the_iris_stay(b17, built):
     (title,) = built[0].objects(CORE_IRI, DCTERMS.title)
     assert str(title) == "Downstream Oil and Gas Business Process Ontology: Core"
     assert [t for t, rx, _ in d.read_terms() if rx.search(str(title))] == []
-    assert (CORE_IRI, None, None) in built[0]
+    # What the card promised: the version IRI and the namespace bindings stay.
+    assert list(built[0].objects(CORE_IRI, OWL.versionIRI)) == list(b17[0].objects(CORE_IRI, OWL.versionIRI))
+    assert list(built[0].objects(CORE_IRI, OWL.versionIRI)) != []
+    assert dict(built[0].namespaces()) == dict(b17[0].namespaces())
 
 
 def test_v5_loses_only_the_titles_failure(b17, built):
@@ -173,20 +176,61 @@ def test_the_decision_is_recorded_as_delegated():
     assert "decision card of 2026-12-01" in row
 
 
-README_COUNTS = [  # each figure as the README states it
-    "V5 falls from 1,030 to 1,029",
-    "1 replacement",
-    "1 of V5's 1,029 failures",
-    "the other 9 failures are on 7 scope notes",
-    "1,019 are IRIs",
-    "The core still has 556 processes, and 19 still cite nothing",
-]
+OLD_TITLE, NEW_TITLE = PINNED[(CORE_IRI, DCTERMS.title)]
+NUM = r"(?<![\d,])(\d[\d,]*)(?![\d,])"
+
+
+def figures(pattern: str, text: str) -> list[int]:
+    """Every figure the pattern finds, read as a whole number on word boundaries, so a digit put in front fails."""
+    found = re.findall(pattern.replace("N", NUM), text)
+    return [int(x.replace(",", "")) for m in found for x in (m if isinstance(m, tuple) else (m,))]
+
+
+def readme() -> str:
+    return (HERE / "README.md").read_text(encoding="utf-8")
+
+
+def row(ident: str) -> str:
+    register = (HERE.parents[1] / "registers" / "decision-register.md").read_text(encoding="utf-8")
+    return next(line for line in register.splitlines() if line.startswith(f"| {ident} |"))
 
 
 def test_the_readme_states_the_counts():
-    readme = (HERE / "README.md").read_text(encoding="utf-8")
-    for line in README_COUNTS:
-        assert line in readme, line
+    text = readme()
+    falls = figures(r"V5 falls from N to N", text)
+    assert falls and all(f == (V5_BEFORE, V5_AFTER)[i % 2] for i, f in enumerate(falls)), falls
+    assert figures(r"lists N replacement", text) == [len(PINNED)]
+    assert figures(r"N of V5's N failures", text) == [1, V5_AFTER]
+    assert figures(r"the other N failures are on N scope notes", text) == [9, 7]
+    assert figures(r"N are IRIs", text) == [1019]
+    assert figures(r"still has N processes, and N still cite nothing", text) == [556, 19]
+    assert figures(r"`texts\.csv` is the N replacement", text) == [len(PINNED)]
+
+
+def test_the_readmes_table_holds_the_titles():
+    rows = [line for line in readme().splitlines() if line.startswith("| the core")]
+    assert len(rows) == 1
+    cells = [c.strip() for c in rows[0].strip("|").split("|")]
+    assert cells[1] == "`dcterms:title`"
+    assert cells[2] == f'"{OLD_TITLE}"' and cells[3] == f'"{NEW_TITLE}"'
+
+
+def test_the_decision_row_holds_the_title_and_the_figures():
+    text = row(b19.DECISION)
+    decision = text.split(" | ")[2]
+    assert f'dcterms:title, "{OLD_TITLE}"' in decision
+    assert f'with "{NEW_TITLE}", keeping its language tag' in decision
+    assert figures(r"V5 falls from N to N", decision) == [V5_BEFORE, V5_AFTER]
+    assert figures(r"N processes, N citing nothing", decision) == [556, 19]
+    assert f'Title becomes "{NEW_TITLE}"' in text
+    closed = row("DSBP-Q-B17-1").split(" | ")[-1]
+    assert closed.startswith(f"Closed 2026-12-01 by {b19.DECISION}") and f'"{NEW_TITLE}"' in closed
+
+
+def test_build_status_states_the_v5_figure():
+    status = (HERE.parents[1] / "BUILD-STATUS.md").read_text(encoding="utf-8")
+    assert figures(r"V5's N company-term failures", status) == [V5_AFTER, V5_AFTER]
+    assert figures(r"N before batch B19", status) == [V5_BEFORE, V5_BEFORE]
 
 
 def test_the_readmes_counts_are_the_built_cores(b17, built):

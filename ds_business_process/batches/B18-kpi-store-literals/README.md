@@ -37,7 +37,7 @@ The 46 literals are on 28 processes and say "KPI Store" 79 times.
 
 ## Still open
 
-- The 46 literals on 28 processes, 79 occurrences, wait for the batch that migrates the KPI Store (GOAL.md, done line 5) and names what the release calls it; the title of the core waits for the owner's answer, DSBP-Q-B17-1.
+- The 46 literals on 28 processes, 79 occurrences, wait for the batch that migrates the KPI Store (GOAL.md, done line 5) and names what the release calls it; the title of the core waits for the owner's answer, DSBP-Q-B17-1 (note of 2026-12-01: B19 applies the title the owner chose, DSBP-DEC-0090, which closes it).
 - "KPI Store" is not in the terms register; that batch adds it, in the sense it settles.
 - The record finds the string "KPI Store", not every reference to the governance: 13 literals on 11 processes say "KPI workstream" without "KPI Store" and are not in `kpi-store-literals.csv`. That batch reads them too.
 

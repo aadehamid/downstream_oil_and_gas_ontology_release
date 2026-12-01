@@ -1,6 +1,6 @@
 # Batch B17: the core's description introduces its predecessor
 
-Status: applied, DSBP-DEC-0088 (decided, delegated under DSBP-DEC-0040). `build_candidate.py --out --map-out --approved-out` applies the batch on top of batch B16 and writes the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv` and `../../migration/core-approved.txt`. This batch's test takes the byte comparison over from B16's (DSBP-DEC-0050).
+Status: applied, DSBP-DEC-0088 (decided, delegated under DSBP-DEC-0040). `build_candidate.py --out --map-out --approved-out` applies the batch on top of batch B16 and wrote the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv` and `../../migration/core-approved.txt`, until batch B19's script took over those files on top of this one's result (DSBP-DEC-0090). This batch's test took the byte comparison over from B16's (DSBP-DEC-0050) and handed it on to B19's (note of 2026-12-01).
 
 ## Why
 

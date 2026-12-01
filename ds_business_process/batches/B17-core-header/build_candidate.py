@@ -10,8 +10,9 @@ predecessor once: generalized from the core module of KPI Store 1.2, which the n
 pairing each process's 1.2 IRI with its neutral ID.
 
 Left, with V5's failure on each:
-- the core's dcterms:title, "MPC Core Process Ontology": it waits for the owner's
-  answer on the decision card of 2026-12-01 (open question DSBP-Q-B17-1);
+- the core's dcterms:title, "MPC Core Process Ontology": it waited for the owner's
+  answer on the decision card of 2026-12-01 (open question DSBP-Q-B17-1); batch B19 applies the
+  title the owner chose there (DSBP-DEC-0090), which closes the question;
 - the definition of the reference-model assumption, one of the evidence bases, which says "No verified MPC procedure
   supports it": check V6 requires a complete public source for any changed definition, and this value of the
   project's own code list has none, so rewording it waits for a rule on code-list values.

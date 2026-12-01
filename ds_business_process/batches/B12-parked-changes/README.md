@@ -37,7 +37,7 @@ V5 falls by 20, from 1,051 to 1,031. Each of the 20 was a working-trace failure 
 
 The 12 literal failures left need a new source, a rewording of what the text claims, or the owner:
 - the scope notes that describe one company's practice or cite its 10-K (seven processes, DSBP-P-000114, 000347, 000359, 000360, 000365, 000473 and 000657);
-- the core's title and description (note of 2026-12-01: B17, DSBP-DEC-0088, rewrites the description; the title waits for the owner, open question DSBP-Q-B17-1);
+- the core's title and description (note of 2026-12-01: B17, DSBP-DEC-0088, rewrites the description; the title waits for the owner, open question DSBP-Q-B17-1; note of 2026-12-01: B19 applies the title the owner chose, DSBP-DEC-0090, which closes it);
 - the definition of the reference-model assumption;
 - and, beside them, the 1,019 IRIs in the predecessor's namespace, since namespace hosting is reserved to the owner (DSBP-DEC-0040).
 
