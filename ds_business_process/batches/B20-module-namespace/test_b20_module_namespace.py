@@ -173,6 +173,14 @@ def test_the_built_core_passes_v8(built):
     assert d.logic(built[0]) == []
 
 
+def test_the_new_namespace_is_written_with_the_dsbp_prefix(built):
+    assert dict(built[0].namespaces())["dsbp"] == URIRef(NEW)
+    text = (HERE.parents[1] / "ontology" / "core" / "core.ttl").read_text(encoding="utf-8")
+    assert f"@prefix dsbp: <{NEW}> ." in text.splitlines()
+    assert "dsbp:accessDate a owl:AnnotationProperty" in text and "dsbp:holdStatus" in text
+    assert not re.search(r"^@prefix ns\d+:", text, re.MULTILINE)
+
+
 def test_a_new_iri_already_in_use_is_refused(b19):
     g = rdflib.Graph()
     for t in b19[0]:

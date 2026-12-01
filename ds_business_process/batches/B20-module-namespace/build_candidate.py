@@ -83,8 +83,12 @@ def move(g: rdflib.Graph) -> list[dict]:
 
 
 def build() -> tuple[rdflib.Graph, list[dict], set[str], list[dict]]:
+    """B19's core with the terms moved, and the new namespace written with the `dsbp:` prefix the records use
+    (`dsbp:accessDate`, DSBP-DEC-0053) rather than a prefix the serializer makes up."""
     g, rows, approved = B19.build()
-    return g, rows, approved, move(g)
+    term_rows = move(g)
+    g.bind("dsbp", d.DSBP, override=True, replace=True)
+    return g, rows, approved, term_rows
 
 
 if __name__ == "__main__":
