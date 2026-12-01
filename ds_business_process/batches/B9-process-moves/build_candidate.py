@@ -21,8 +21,9 @@ must occur exactly once there; a `tag` row sets a domain tag (`businessDomain`, 
 Each process a row changes gets a change note naming DSBP-DEC-0079. `read_followups` refuses a row that breaks these
 rules, and `apply_followups` refuses one that does not match the core.
 
-It writes the working core, the migration map and the approved list, and the tests fail when a committed file differs
-by one byte from a fresh run (DSBP-DEC-0050). `read_moves` refuses a list that breaks these rules.
+Batch B10 (DSBP-DEC-0081) builds on this result and writes the working core, the migration map and the approved list;
+its test makes the byte comparison (DSBP-DEC-0050). This script can still write the three files, for a look at B9's
+result on its own. `read_moves` refuses a list that breaks these rules.
 """
 from __future__ import annotations
 

@@ -12,8 +12,8 @@
 * The lists are refused when a row breaks their rules.
 * The proposed stages are staying processes of the planning cycle, and each waits until its wording has a source.
 * The release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050). This batch's test took that
-  comparison over from B7's, and handed it on to batch B9's test (DSBP-DEC-0077), which also checks that B3's old
-  approved list is gone.
+  comparison over from B7's, and handed it on to batch B9's test (DSBP-DEC-0077), which handed it on to batch B10's
+  (DSBP-DEC-0081); B10's test also checks that B3's old approved list is gone.
 """
 from __future__ import annotations
 
@@ -372,7 +372,8 @@ def test_the_core_fails_check_taxonomy_only_where_listed(built, tmp_path):
     assert got == {row["id"]: int(row["count"]) for row in known}
 
 
-# Batch B9's script now writes the release files, and its test takes over the byte comparison (DSBP-DEC-0050).
+# Batch B9's script, and now batch B10's, writes the release files, and B10's test makes the byte comparison
+# (DSBP-DEC-0050).
 
 
 # Part 2 (DSBP-DEC-0070): the stages' sources sought again; no row is added -----------------------------------------

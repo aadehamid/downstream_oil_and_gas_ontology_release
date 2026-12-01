@@ -752,11 +752,13 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
         <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm>,
         <https://www.valero.com/sites/default/files/valero-documents/2026-01/Valero%20Partners%20Lucas%20LLC%20FERC%20No.%204.1.0%20Rules%20%26%20Regulations.pdf> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000690> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
+    skos:changeNote "Revised by batch B10 under DSBP-DEC-0081."@en,
+        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
     skos:definition "Take the shippers' nominations and schedule each month's shipments through the pipeline, such as in batches, and allocate capacity among shippers when they offer more than it can move."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000692" ;
-    skos:prefLabel "Schedule and Operate Pipeline Movements"@en ;
+    skos:prefLabel "Schedule Pipeline Shipments"@en ;
+    ns1:priorPreferredLabel "Schedule and Operate Pipeline Movements"@en ;
     ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000693> a skos:Concept ;
@@ -766,11 +768,13 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
         <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000690> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
+    skos:changeNote "Revised by batch B10 under DSBP-DEC-0081."@en,
+        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
     skos:definition "Apply the tariff or contract fee to the volumes moved through the pipeline, and bill for that throughput and for any shortfall against committed volumes."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000693" ;
-    skos:prefLabel "Measure Pipeline Throughput and Bill Transportation"@en ;
+    skos:prefLabel "Bill Pipeline Throughput"@en ;
+    ns1:priorPreferredLabel "Measure Pipeline Throughput and Bill Transportation"@en ;
     ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000695> a skos:Concept ;
@@ -793,11 +797,13 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
         <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000694> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
+    skos:changeNote "Revised by batch B10 under DSBP-DEC-0081."@en,
+        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
     skos:definition "Bill the fees due under each terminal agreement, such as fees for receipts, deliveries and throughput, or a minimum fee or deficiency payment."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000696" ;
-    skos:prefLabel "Account for Terminal Throughput and Bill Services"@en ;
+    skos:prefLabel "Bill Terminal Services"@en ;
+    ns1:priorPreferredLabel "Account for Terminal Throughput and Bill Services"@en ;
     ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000698> a skos:Concept ;
@@ -809,12 +815,14 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
         <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231xex1056.htm>,
         <https://www.sec.gov/Archives/edgar/data/56047/000119312526054016/kex-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000697> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
+    skos:changeNote "Revised by batch B10 under DSBP-DEC-0081."@en,
+        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
     skos:definition "Manage the fleet of vessels, such as towboats and tank barges, for the movements customers contract for: have each vessel's drydock and internal structural examinations made at the intervals that rules such as the U.S. Coast Guard's set, the drydock examination with the vessel out of the water, and do the fleet's other work, such as dispatching and directing the vessels, and taking them out of service for inspections, maintenance and repairs."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000698" ;
-    skos:prefLabel "Manage Marine Fleet Availability"@en ;
-    skos:scopeNote "Setting up and keeping the marine transportation agreements, charters among them, belongs to the sibling Manage Marine Service Agreements and Billing. Carrying the cargo is the work of the parent, Marine Transportation Services: dispatching and directing a vessel sends it to a movement and runs it, and the movement itself, the cargo carried, is the parent's. Road-delivery vehicles belong to Manage Fleet (Own/Third Party), under Terminal Operations Management."@en ;
+    skos:prefLabel "Manage Marine Fleet"@en ;
+    skos:scopeNote "Setting up and keeping the marine transportation agreements, charters among them, belongs to the sibling Manage Marine Transportation Agreements. Carrying the cargo is the work of the parent, Marine Transportation Services: dispatching and directing a vessel sends it to a movement and runs it, and the movement itself, the cargo carried, is the parent's. Road-delivery vehicles belong to Manage Fleet (Own/Third Party), under Terminal Operations Management."@en ;
+    ns1:priorPreferredLabel "Manage Marine Fleet Availability"@en ;
     ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000699> a skos:Concept ;
@@ -823,11 +831,13 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
         <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/56047/000119312526054016/kex-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000697> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
+    skos:changeNote "Revised by batch B10 under DSBP-DEC-0081."@en,
+        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
     skos:definition "Set up and maintain the marine transportation agreements, such as term contracts, spot contracts and charters."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000699" ;
-    skos:prefLabel "Manage Marine Service Agreements and Billing"@en ;
+    skos:prefLabel "Manage Marine Transportation Agreements"@en ;
+    ns1:priorPreferredLabel "Manage Marine Service Agreements and Billing"@en ;
     ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000701> a skos:Concept ;
@@ -864,12 +874,14 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
         <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000688> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
+    skos:changeNote "Revised by batch B10 under DSBP-DEC-0081."@en,
+        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
     skos:definition "Plan the scope of each turnaround: the refinery units it shuts down."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000703" ;
-    skos:prefLabel "Define Turnaround Scope and Business Impacts"@en ;
+    skos:prefLabel "Plan Turnaround Scope"@en ;
     skos:scopeNote "This is the commercial and planning view of the scope; the maintenance work list belongs to maintenance."@en ;
+    ns1:priorPreferredLabel "Define Turnaround Scope and Business Impacts"@en ;
     ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000704> a skos:Concept ;
@@ -889,12 +901,14 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
     dcterms:source <https://www.eia.gov/analysis/requests/2007/SROOG200701.pdf>,
         <https://www.energy.ca.gov/sites/default/files/2024-05/SBX1-2_Refinery_Maintenance_Guidelines_ada.pdf> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000688> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
+    skos:changeNote "Revised by batch B10 under DSBP-DEC-0081."@en,
+        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
     skos:definition "Track the turnaround against its planned dates, and revise what is reported on it when a change affects it, such as commencing the work, delays in the receipt of repair components, rescheduling the event, or securing contracts that affect the inventory and supply estimates."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000705" ;
-    skos:prefLabel "Monitor Execution and Manage Commercial Impacts"@en ;
+    skos:prefLabel "Monitor Turnaround Execution"@en ;
     skos:scopeNote "The maintenance work itself is not part of this process."@en ;
+    ns1:priorPreferredLabel "Monitor Execution and Manage Commercial Impacts"@en ;
     ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000706> a skos:Concept ;
@@ -902,11 +916,13 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
     dcterms:source <https://www.eia.gov/analysis/requests/2007/SROOG200701.pdf>,
         <https://www.energy.ca.gov/sites/default/files/2024-05/SBX1-2_Refinery_Maintenance_Guidelines_ada.pdf> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000688> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
+    skos:changeNote "Revised by batch B10 under DSBP-DEC-0081."@en,
+        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
     skos:definition "Estimate the date each unit the turnaround shuts down returns to service at its scheduled production rates, and update it as the work and the restart proceed."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000706" ;
-    skos:prefLabel "Coordinate Restart and Return-to-Service Assumptions"@en ;
+    skos:prefLabel "Estimate Return-to-Service Dates"@en ;
+    ns1:priorPreferredLabel "Coordinate Restart and Return-to-Service Assumptions"@en ;
     ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000707> a skos:Concept ;
@@ -916,12 +932,13 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
         <https://www.sec.gov/Archives/edgar/data/49938/000004993826000009/imo-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/821483/000082148324000018/a20240630991earningsreleas.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000688> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
+    skos:changeNote "Revised by batch B10 under DSBP-DEC-0081."@en,
+        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
     skos:definition "Compare a completed turnaround's actual cost with its budget, and its actual timing with its schedule."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000707" ;
     skos:prefLabel "Reconcile Turnaround Costs and Review Performance"@en ;
-    skos:scopeNote "Tracking the turnaround against its planned dates while the work runs, and revising what is reported on it, belongs to the sibling Monitor Execution and Manage Commercial Impacts; this process compares the completed turnaround with its plan. Accounting for turnaround costs in the financial statements belongs to Finance."@en ;
+    skos:scopeNote "Tracking the turnaround against its planned dates while the work runs, and revising what is reported on it, belongs to the sibling Monitor Turnaround Execution; this process compares the completed turnaround with its plan. Accounting for turnaround costs in the financial statements belongs to Finance."@en ;
     ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000708> a skos:Concept ;
@@ -5728,11 +5745,13 @@ Out of scope: Creation-data reporting (CM-1-2-1-3-10) | regulatory-policy owners
         <https://www.repsol.com/content/dam/repsol-corporate/es/productos-y-servicios/productos/oil-gas-trading/trading-general-terms-conditions-sales-purchases-crude-oil-petroleum-products.pdf>,
         <https://www.sec.gov/Archives/edgar/data/1842279/000184227923000092/opal_naesbbaseagreementxmm.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000229> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
+    skos:changeNote "Revised by batch B10 under DSBP-DEC-0081."@en,
+        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
     skos:definition "Bring the actual quantity delivered, as measured, into each trade once it is known, replacing any provisional or scheduled quantity, so that the trade is invoiced and settled on actuals."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000295" ;
-    skos:prefLabel "Actualizations"@en ;
+    skos:prefLabel "Record Actual Quantities on Trades"@en ;
+    ns1:priorPreferredLabel "Actualizations"@en ;
     ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000297> a skos:Concept ;
@@ -10873,12 +10892,13 @@ Out of scope: Upstream leasehold administration, land management, production all
         <https://www.sec.gov/Archives/edgar/data/1842279/000184227923000092/opal_naesbbaseagreementxmm.htm>,
         <https://www.valero.com/sites/default/files/valero-documents/2026-01/Valero%20Partners%20Lucas%20LLC%20FERC%20No.%204.1.0%20Rules%20%26%20Regulations.pdf> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000229> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
+    skos:changeNote "Revised by batch B10 under DSBP-DEC-0081."@en,
+        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
     skos:definition "Settle the company's purchases, sales and trades, and the transport it buys for them: invoice and pay the amounts due under the contracts and tariffs, such as charges for transport and claims for demurrage, and net the amounts the parties owe each other where their agreements allow; and account for that activity, such as by recording at fair value the derivatives used in it."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000305" ;
     skos:prefLabel "Settlements & Accounting"@en ;
-    skos:scopeNote "Confirming trades belongs to Confirmations & Risk Management, and bringing the actual quantities delivered into each trade to Actualizations; settlement starts from both. Releasing payments and moving funds belong to treasury, and accounting policy to Finance, as the notes of Settlements and Accounting say. Invoicing the customers of the company's marketing sales, and collecting what they owe, belong to Operational Accounting."@en ;
+    skos:scopeNote "Confirming trades belongs to Confirmations & Risk Management, and bringing the actual quantities delivered into each trade to Record Actual Quantities on Trades; settlement starts from both. Releasing payments and moving funds belong to treasury, and accounting policy to Finance, as the notes of Settlements and Accounting say. Invoicing the customers of the company's marketing sales, and collecting what they owe, belong to Operational Accounting."@en ;
     ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000312> a skos:Concept ;
