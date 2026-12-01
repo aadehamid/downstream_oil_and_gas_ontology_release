@@ -5970,6 +5970,7 @@ Out of scope: Model validation certification and methodology approval (model gov
         <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/821483/000082148326000005/parr-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000229> ;
     skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076 and DSBP-DEC-0078."@en ;
@@ -5977,23 +5978,22 @@ Out of scope: Model validation certification and methodology approval (model gov
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000377" ;
     skos:prefLabel "Refined Product Supply Chain Management"@en ;
-    skos:scopeNote "Deciding how much to replenish at each location, and when, belongs to Manage Inventory Replenishment, and the demand side to Refined Product Demand Management. Scheduling and moving the products belong to the Midstream & Logistics processes, entering into the exchange agreements to Products Distribution Management, and settling the purchases to Settlements & Accounting."@en ;
+    skos:scopeNote "Deciding how much to replenish at each location, and when, belongs to Manage Inventory Replenishment, and the demand side, and planning the use of exchange entitlements (Manage Refined Product Exchanges), to Refined Product Demand Management. Concluding the purchases belongs to Trading Management. Scheduling the movements belongs to Physical Distribution Scheduling and Secondary Distribution Management, and moving the products to Midstream & Logistics. Entering into the exchange agreements belongs to Products Distribution Management, and settling the purchases to Settlements & Accounting."@en ;
     ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000390> a skos:Concept ;
     dcterms:source <https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/821483/000082148326000005/parr-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000229> ;
     skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076 and DSBP-DEC-0078."@en ;
-    skos:definition "Enter into and manage the agreements under which the company distributes its refined products, such as exchange agreements with other companies and agreements with pipelines and terminals for transport, storage and throughput."@en ;
+    skos:definition "Enter into and manage the agreements under which the company distributes its refined products, such as exchange agreements with other companies and agreements for storage and throughput at terminals."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000390" ;
     skos:prefLabel "Products Distribution Management"@en ;
-    skos:scopeNote "Moving the products by pipeline, water, rail and truck, and running the terminals, belong to Midstream & Logistics. Keeping the controlled record of a trading contract belongs to Contract Management, and drafting and reviewing the agreements, and the authority to sign them, to Legal & External Affairs. Supplying the products these agreements carry belongs to Refined Product Supply Chain Management."@en ;
+    skos:scopeNote "Moving the products by pipeline, water, rail and truck, and running the terminals, belong to Midstream & Logistics. Contracts with carriers for supply and trading movements belong to Manage Carrier Contracts. Keeping the controlled record of a trading contract belongs to Contract Management, and drafting and reviewing the agreements to Legal & External Affairs. Supplying the products these agreements carry belongs to Refined Product Supply Chain Management."@en ;
     ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000452> a skos:Concept ;
@@ -7502,13 +7502,6 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:rights "In-service aboveground storage tank inspection and integrity practice context. Applicability is tank-specific (API 650/12C-constructed tanks) and jurisdiction-dependent; the enterprise's engineering standards and governing regulations control; not for underground tanks, pipeline integrity, metering methodology, capital decision rights, or asset-management ownership; standard text is purchase access - claims based on public API materials. Evidence only, not text to copy."@en ;
     dcterms:title "API 653 Aboveground Storage Tank Inspector (certification program for API Standard 653)"@en ;
     rdfs:comment "The certification page that cites API Standard 653, not the standard. The page was read on 2026-11-28; the work itself was not."@en .
-
-<https://www.chevron.com/-/media/chevron/operations/documents/supply-and-trading-us-domestic-crude-supplement.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2014 Edition Version 2.0, U.S. Domestic Supplement November 2018"@en ;
-    dcterms:issued "2018-11"^^xsd:gYearMonth ;
-    dcterms:publisher "Chevron Products Company (a division of Chevron U.S.A. Inc.)"@en ;
-    dcterms:title "General Terms & Conditions for Sales and Purchases of Crude Oil, 2014 Edition Version 2.0, U.S. Domestic Supplement"@en ;
-    ns2:accessDate "2026-11-29"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-I/section-23.500> a dcterms:BibliographicResource ;
     dcterms:hasVersion "section 23.500 as last amended 2021-02-04, per eCFR's versions of title 17; latest citation in its source note 86 FR 225, 2021-01-05"@en ;
@@ -10103,6 +10096,13 @@ Out of scope: Employment status, classification, compensation, ratings, promotio
     rdfs:comment "1.2 called it \"Model Risk in Energy\"; the page names the paper this way"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
 
+<https://www.chevron.com/-/media/chevron/operations/documents/supply-and-trading-us-domestic-crude-supplement.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2014 Edition Version 2.0, U.S. Domestic Supplement November 2018"@en ;
+    dcterms:issued "2018-11"^^xsd:gYearMonth ;
+    dcterms:publisher "Chevron Products Company (a division of Chevron U.S.A. Inc.)"@en ;
+    dcterms:title "General Terms & Conditions for Sales and Purchases of Crude Oil, 2014 Edition Version 2.0, U.S. Domestic Supplement"@en ;
+    ns2:accessDate "2026-11-29"^^xsd:date .
+
 <https://www.colpipe.com/wp-content/uploads/2025/02/FERC-98.66.1.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "FERC No. 98.66.1, effective 2024-12-01"@en ;
     dcterms:issued "2024-12-20"^^xsd:date ;
@@ -10848,6 +10848,7 @@ Out of scope: Upstream leasehold administration, land management, production all
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000305> a skos:Concept ;
     dcterms:source <https://bp.com/content/dam/bp/business-sites/en/global/bp-supply-trading-and-shipping/documents/goa-gtc-2020.pdf>,
         <https://commoncarrier.energytransfer.com/InfoPost/CommonCarriers/resources/SPLPNR/Tariffs/SPLP_FERC_195.19.0.pdf>,
+        <https://www.chevron.com/-/media/chevron/operations/documents/supply-and-trading-us-domestic-crude-supplement.pdf>,
         <https://www.colpipe.com/wp-content/uploads/2025/02/FERC-98.66.1.pdf>,
         <https://www.repsol.com/content/dam/repsol-corporate/es/productos-y-servicios/productos/oil-gas-trading/trading-general-terms-conditions-sales-purchases-crude-oil-petroleum-products.pdf>,
         <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
@@ -17622,13 +17623,6 @@ ns1:PlanningLevel a skos:ConceptScheme ;
     dcterms:title "Kinder Morgan, Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
     ns2:accessDate "2026-11-24"^^xsd:date .
 
-<https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001628280-26-012664"@en ;
-    dcterms:issued "2026-02-27"^^xsd:date ;
-    dcterms:publisher "Delek US Holdings, Inc."@en ;
-    dcterms:title "Delek US Holdings, Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    ns2:accessDate "2026-11-29"^^xsd:date .
-
 <urn:epm:comment:6116668059> a dcterms:BibliographicResource ;
     dcterms:title "Source-author answer, comment 6116668059"@en .
 
@@ -18228,6 +18222,13 @@ Out of scope: Dispute adjudication (CM-1-3-8-3-1) | bill adjustment and credits 
     dcterms:issued "2026-02-23"^^xsd:date ;
     dcterms:publisher "Martin Midstream Partners L.P."@en ;
     dcterms:title "Martin Midstream Partners L.P., Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    ns2:accessDate "2026-11-29"^^xsd:date .
+
+<https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001628280-26-012664"@en ;
+    dcterms:issued "2026-02-27"^^xsd:date ;
+    dcterms:publisher "Delek US Holdings, Inc."@en ;
+    dcterms:title "Delek US Holdings, Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
     ns2:accessDate "2026-11-29"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> a dcterms:BibliographicResource ;
@@ -20595,6 +20596,12 @@ Out of scope: Channel strategy (CM-1-3-2-4) | retail network design (CM-1-3-3-4)
     rdfs:comment "1.2 gave the title as \"the refining coordination case\"; the page at its URL is \"the refining core business\". The claims 1.2 cites it for are not re-checked here"@en ;
     ns2:accessDate "2026-11-28"^^xsd:date .
 
+<https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001534701-26-000006"@en ;
+    dcterms:publisher "Phillips 66"@en ;
+    dcterms:title "Phillips 66, Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    ns2:accessDate "2026-11-24"^^xsd:date .
+
 <https://doi.org/10.1007/978-3-319-42421-7_3> a dcterms:BibliographicResource ;
     dcterms:hasVersion "chapter in Optimization and Decision Support Systems for Supply Chains"@en ;
     dcterms:issued "2016-09-14"^^xsd:date ;
@@ -20704,12 +20711,6 @@ Out of scope: Credit, KYC, and qualification decisions (their owners) | consent 
     dcterms:identifier "19948" ;
     dcterms:isPartOf <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2> ;
     dcterms:title "APQC Downstream Petroleum PCF v7.2.2, element 19948"@en .
-
-<https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001534701-26-000006"@en ;
-    dcterms:publisher "Phillips 66"@en ;
-    dcterms:title "Phillips 66, Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    ns2:accessDate "2026-11-24"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000326> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/10774> ;

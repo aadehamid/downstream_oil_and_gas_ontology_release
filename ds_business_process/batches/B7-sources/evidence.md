@@ -782,7 +782,7 @@ Part 12 changes part 7's row for Finance. Every passage was read on 2026-12-01 w
 
 ## Part 13: Supply & Trading's settlement, distribution and product supply groupings
 
-Read on 2026-12-01 in a browser: the BP terms, the NAESB form and the three tariffs as published, and the eight annual reports on EDGAR. Delek US and Delek Logistics count as one company, and so do Valero and Valero Partners Lucas; Sunoco Pipeline is a carrier of Energy Transfer.
+Read on 2026-12-01 in a browser: the BP terms, the NAESB form and the three tariffs as published, and the eight annual reports on EDGAR. Delek US and Delek Logistics count as one company, and so do Valero and Valero Partners Lucas; Sunoco Pipeline is a carrier of Energy Transfer. The NAESB form covers natural gas only, so for crude oil and products invoicing and paying rest on BP and Repsol, two companies, with the form as the tier 1 source for what it states, as in part 6.
 
 ### North American Energy Standards Board, Base Contract for Sale and Purchase of Natural Gas (`naesb-base-contract-2006`)
 
@@ -792,12 +792,18 @@ Read on 2026-12-01 in a browser: the BP terms, the NAESB form and the three tari
 
 ### BP Global Oil Americas, General Terms and Conditions (`bp-goa-gtc-2020`)
 
+- Section 6.2.1, Payment Documents: "Payment for the Goods shall be made against presentation to the Buyer of the invoice referred to in Section 6.3" (part of a sentence; read on 2026-12-01 from the PDF's text, in a browser)
+- Section 6.1: "payment shall be made by the Buyer to the Seller without any discount, deduction, withholding, offset or counterclaim by wire transfer of same day funds on or before the Payment Date" (part of a sentence)
 - Section 6.8, Netting of Invoices: "If the Parties agree prior to the Payment Date, they may net invoices for amounts that are due to each other on the same date."
 - Section 6.8: "payments for any claims including demurrage, quantity, quality or any indemnity shall not be included in such netting of invoices" (part of a sentence)
 
 ### Repsol Trading, General Terms & Conditions for Sales and Purchases of Crude Oil & Petroleum Products (`repsol-trading-gtc-2017`)
 
 - Clause 3.2.3.1, quoted under part 6: "the Seller may issue and the Buyer shall make payment against a provisional invoice" (part of a sentence)
+
+### Chevron Products Company, General Terms & Conditions for Sales and Purchases of Crude Oil, U.S. Domestic Supplement (`chevron-crude-gtc-us-2018`)
+
+- Section 7.4.1(a), US domestic barges: "the Buyer (in respect of CIF, CFR, DAP deliveries) or the Seller (in respect of FOB deliveries) shall pay demurrage upon verification of the claim" (part of a sentence; read on 2026-12-01 from the PDF's text, in a browser). It counts toward the demurrage example only; the supplement has no invoice or payment clause.
 
 ### Colonial Pipeline Company (`colonial-rules`)
 
@@ -826,7 +832,7 @@ Read on 2026-12-01 in a browser: the BP terms, the NAESB form and the three tari
 ### Phillips 66 (`psx-10k`)
 
 - Derivatives note: "Recognition and classification of the gain or loss that results from recording and adjusting a derivative to fair value depends on the purpose for issuing or holding the derivative."
-- Contingencies, Other Contingencies: "We have contingent liabilities resulting from throughput agreements with pipeline and processing companies" (part of a sentence)
+- Contingencies, Other Contingencies: "We have contingent liabilities resulting from throughput agreements with pipeline and processing companies" (part of a sentence); read for Products Distribution Management and not counted, since it names pipeline and processing companies, not terminals
 - Business, marketing: "Our wholesale marketing network is supplied by products produced at our refineries or by products purchased from other domestic and international sources."
 - Item 7, on prices: "We also purchase refined products produced by others for sale to our customers."
 
