@@ -1,4 +1,4 @@
-# Direct triples batch B22 removes, as `subject predicate object` in the baseline's local IDs, for check V7 (DSBP-DEC-0093)
+# Direct triples batch B22 removes and batches B24 and B25 do not restore, as `subject predicate object` in the baseline's local IDs, for check V7 (DSBP-DEC-0093, DSBP-DEC-0095, DSBP-DEC-0096)
 CM-1-1-1-1-1 precedes CM-1-1-1-1-2
 CM-1-1-1-1-2 precedes CM-1-1-1-1-3
 CM-1-1-1-1-3 precedes CM-1-1-1-1-4
@@ -509,7 +509,6 @@ CM-1-3-6-5 enabledBy CM-1-3-5-3-10
 CM-1-3-6-5 enabledBy CM-1-3-5-3-8
 CM-1-3-6-5 enabledBy CM-1-3-5-4
 CM-1-3-6-5 enabledBy CM-1-3-5-4-4
-CM-1-3-6-6 governedBy CM-1-3-7-4
 CM-1-3-6-6-1 dependsOnOutputOf CM-1-3-7-1-1
 CM-1-3-6-6-1 enabledBy CM-1-3-7-4-2
 CM-1-3-6-6-1 enabledBy CM-1-3-7-4-6
@@ -550,7 +549,6 @@ CM-1-3-7-2-5 informedBy CM-1-3-7-2-3
 CM-1-3-7-2-6 dependsOnOutputOf CM-1-3-7-3-5
 CM-1-3-7-3 dependsOnOutputOf CM-1-3-7-1
 CM-1-3-7-3 dependsOnOutputOf CM-1-3-7-2
-CM-1-3-7-3 governedBy CM-1-3-7-4
 CM-1-3-7-3-1 dependsOnOutputOf CM-1-3-7-1-1
 CM-1-3-7-3-1 dependsOnOutputOf CM-1-3-7-4-3
 CM-1-3-7-3-1 enabledBy CM-1-3-7-1-3

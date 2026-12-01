@@ -338,9 +338,12 @@ def row(ident: str) -> str:
 
 
 def register_figures() -> tuple[int, int, int]:
-    """The source register's rows, cited rows and flagged rows, read from sources.csv."""
+    """The source register's rows, cited rows and flagged rows, read from sources.csv, as this batch left it: the rows
+    a later batch's list added are left out (batch B24, DSBP-DEC-0095, adds 4, and batch B25, DSBP-DEC-0096, 4 more)."""
+    later = {"batches/B24-relationships/sources.csv", "batches/B25-relationships-2/sources.csv",
+             "batches/B26-relationship-vocabulary/sources.csv"}
     with (HERE.parents[1] / "registers" / "sources.csv").open(newline="", encoding="utf-8") as fh:
-        rows = list(csv.DictReader(fh))
+        rows = [r for r in csv.DictReader(fh) if r["listed_in"] not in later]
     return len(rows), sum(1 for r in rows if int(r["cited_by"])), sum(1 for r in rows if r["flag"])
 
 
@@ -439,8 +442,9 @@ def test_the_decision_row_holds_the_rule_and_the_figures():
 
 def test_build_status_states_the_v5_figure():
     status = (HERE.parents[1] / "BUILD-STATUS.md").read_text(encoding="utf-8")
-    # Batch B23 (DSBP-DEC-0094) brings V5 to 4; the figure this batch left stands as "13 before batch B23".
-    assert figures(r"V5's N company-term failures", status) == [4, 4]
+    # Batch B23 (DSBP-DEC-0094) brings V5 to 4, and batch B26 (DSBP-DEC-0097) to 3; the figure this batch left stands
+    # as "13 before batch B23".
+    assert figures(r"V5's N company-term failures", status) == [3, 3]
     assert figures(r"N before batch B22", status) == [V5_BEFORE, V5_BEFORE]
     assert figures(r"N before batch B23", status) == [V5_AFTER, V5_AFTER]
     assert "--fact-map migration/core-fact-map.csv --removals migration/core-removals.txt" in status
