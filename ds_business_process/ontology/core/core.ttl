@@ -915,7 +915,7 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
         <https://www.sec.gov/Archives/edgar/data/821483/000082148324000018/a20240630991earningsreleas.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000688> ;
     skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068 and DSBP-DEC-0071 to DSBP-DEC-0074."@en ;
-    skos:definition "Compare a completed turnaround's actual cost with its budget, and its actual duration with its planned dates."@en ;
+    skos:definition "Compare a completed turnaround's actual cost with its budget, and its actual timing with its schedule."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000707" ;
     skos:prefLabel "Reconcile Turnaround Costs and Review Performance"@en ;
