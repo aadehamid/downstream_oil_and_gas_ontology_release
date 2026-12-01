@@ -39,7 +39,7 @@ The rest of the rewrite of 1.2's editorial notes. These are the marks of 1.2's w
 
 The old process codes also name the predecessor's tree, so the part that takes them needs the migration map's IRIs. Develop Strategic Business Plan's provenance keeps such marks too ("Option A", "Step 3d tree pass") until that part.
 
-B6's 12 source comments call the predecessor "1.2", and the core does not introduce it yet; the same is true of B11's and B12's new passages and of this batch's. They wait for the slice that rewrites the core's title and description, which names 1.2 there once.
+B6's 12 source comments call the predecessor "1.2", and the core does not introduce it yet; the same is true of B11's and B12's new passages and of this batch's. They wait for the slice that rewrites the core's title and description, which names 1.2 there once. (Note of 2026-12-01: B17, DSBP-DEC-0088, introduces 1.2 in the core's description; the title stays the owner's.)
 
 ## Tests
 
@@ -54,4 +54,4 @@ B6's 12 source comments call the predecessor "1.2", and the core does not introd
 - 4 processes change, 3 join the approved list, and 19 processes still cite nothing.
 - A row that does not match B12's core is refused: an unknown process, a passage not found as often as stated, or a hold the process does not carry.
 - The release checks pass, and the taxonomy gate holds.
-- The release files equal a fresh build, byte for byte, and B3's old approved list is gone (both taken over from B12's test, and handed on to B14's test, DSBP-DEC-0085, and from it to B15's, DSBP-DEC-0086).
+- The release files equal a fresh build, byte for byte, and B3's old approved list is gone (both taken over from B12's test, and handed on to B14's test, DSBP-DEC-0085, and from it to B15's, DSBP-DEC-0086, and to B16's, DSBP-DEC-0087, and to B17's, DSBP-DEC-0088, and to B19's, DSBP-DEC-0090).

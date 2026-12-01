@@ -1,6 +1,6 @@
 # Batch B15: the rewrite of 1.2's editorial notes, part 3, the step names
 
-Status: applied, DSBP-DEC-0086 (decided, delegated under DSBP-DEC-0040). `build_candidate.py --out --map-out --approved-out --steps-out` applies the batch on top of batch B14 and writes the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv`, `../../migration/core-approved.txt` and this folder's `removed-steps.csv`. This batch's test takes the byte comparison over from B14's (DSBP-DEC-0050).
+Status: applied, DSBP-DEC-0086 (decided, delegated under DSBP-DEC-0040). `build_candidate.py --out --map-out --approved-out --steps-out` applies the batch on top of batch B14 and wrote the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv` and `../../migration/core-approved.txt`, until batch B16's script took over those files on top of this one's result (DSBP-DEC-0087), and writes this folder's `removed-steps.csv`. This batch's test took the byte comparison of the release files over from B14's (DSBP-DEC-0050) and handed it on to B16's; it still compares `removed-steps.csv` with a fresh run.
 
 ## Why
 
@@ -40,9 +40,9 @@ The rest of the rewrite of 1.2's editorial notes. These are the marks of 1.2's w
 - 29 option letters ("Option A") on 25;
 - the old process codes ("CM-1-1-4"), in scope notes and input flows as well as notes.
 
-The 17 step names left are not notes. 16 are the citations of 16 module properties, which name a document of 1.2 by its title, "1.2's Step 4 modelling decisions" (batch B11's wording); renaming them belongs with the slice that rewrites the core's title and description and introduces 1.2. One is "(Step 3b)" in the definition of the class for an APQC mapping decision, a definition that the batch rewriting class definitions takes. The 4 playbook step references, in one editorial note, one provenance and two scope notes of DSBP-P-000109 and DSBP-P-000118, are left: they name step 7 of a playbook as the holder of an open question on loss-control ownership, and 1.2's records do not say plainly which playbook and which step 7 they mean (its playbook's own section 7 is on how the team works, and its Step 7 built the modules), so naming them in words is not mechanical.
+The 17 step names left are not notes. 16 are the citations of 16 module properties, which name a document of 1.2 by its title, "1.2's Step 4 modelling decisions" (batch B11's wording); renaming them belongs with the slice that rewrites the core's title and description and introduces 1.2. (Note of 2026-12-01: B17, DSBP-DEC-0088, introduces 1.2 in the core's description and renames none of the 16; they stay as they are, since the core now introduces 1.2, and the title waits for the owner; note of 2026-12-01: B19 applies the title the owner chose, DSBP-DEC-0090.) One is "(Step 3b)" in the definition of the class for an APQC mapping decision, a definition that the batch rewriting class definitions takes. The 4 playbook step references, in one editorial note, one provenance and two scope notes of DSBP-P-000109 and DSBP-P-000118, are left: they name step 7 of a playbook as the holder of an open question on loss-control ownership, and 1.2's records do not say plainly which playbook and which step 7 they mean (its playbook's own section 7 is on how the team works, and its Step 7 built the modules), so naming them in words is not mechanical.
 
-B6's 12 source comments call the predecessor "1.2", and the core does not introduce it yet; the same is true of B11's to B14's new passages and of this batch's. They wait for the slice that rewrites the core's title and description, which names 1.2 there once.
+B6's 12 source comments call the predecessor "1.2", and the core does not introduce it yet; the same is true of B11's to B14's new passages and of this batch's. They wait for the slice that rewrites the core's title and description, which names 1.2 there once. (Note of 2026-12-01: B17, DSBP-DEC-0088, introduces 1.2 in the core's description; the title stays the owner's.)
 
 ## Tests
 
@@ -56,4 +56,4 @@ B6's 12 source comments call the predecessor "1.2", and the core does not introd
 - None joins the approved list and 118 were on it; 556 processes, 19 citing nothing.
 - The "Still open" counts are what the built core holds, read from the README's own lines.
 - Checks V2 to V4 and V6 to V8 pass, and the taxonomy gate holds.
-- The release files and `removed-steps.csv` equal a fresh build, byte for byte, and B3's old approved list is gone (both taken over from B14's test).
+- The release files and `removed-steps.csv` equal a fresh build, byte for byte, and B3's old approved list is gone (both taken over from B14's test, and handed on to B16's test, DSBP-DEC-0087, and from it to B17's, DSBP-DEC-0088, and to B19's, DSBP-DEC-0090); `removed-steps.csv` still equals a fresh run here.

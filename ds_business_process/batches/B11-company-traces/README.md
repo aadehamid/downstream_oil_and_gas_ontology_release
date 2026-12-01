@@ -48,14 +48,14 @@ V5 falls by 76, from 1,127 to 1,051. 75 literals pass, and one of them, Refinery
 
 The 32 literal failures left need a new source, a rewording of what the text claims, or the owner:
 - the scope notes that describe one company's practice or cite its 10-K (seven processes, DSBP-P-000114, 000347, 000359, 000360, 000365, 000473 and 000657);
-- the core's title and description;
+- the core's title and description (note of 2026-12-01: B17, DSBP-DEC-0088, rewrites the description; the title waits for the owner, open question DSBP-Q-B17-1; note of 2026-12-01: B19 applies the title the owner chose, DSBP-DEC-0090, which closes it);
 - the definition of the reference-model assumption;
 - the PTC codes in the predecessor's parking notes, on 13 processes; their notes also name working files, which V5 reports once the code is gone (note of 2026-12-01: batch B12 removes both, DSBP-DEC-0083);
 - the 1,019 IRIs in the predecessor's namespace, since namespace hosting is reserved to the owner (DSBP-DEC-0040).
 
 ## Still open
 
-The new citations call the predecessor "1.2", which the core does not introduce. The slice that rewrites the core's title and description names it there once.
+The new citations call the predecessor "1.2", which the core does not introduce. The slice that rewrites the core's title and description names it there once. (Note of 2026-12-01: B17, DSBP-DEC-0088, introduces 1.2 in the core's description; the title stays the owner's.)
 
 ## Tests
 
@@ -67,4 +67,4 @@ The new citations call the predecessor "1.2", which the core does not introduce.
 - 52 processes and 25 properties change, 36 of the processes and the 25 properties join the approved list, and 19 processes still cite nothing.
 - A row that does not match B10's core (an unknown process or property, or a passage not found once) is refused.
 - The release checks pass, and the taxonomy gate holds.
-- The release files equal a fresh build, byte for byte, and B3's old approved list is gone (both taken over from B10's test, and handed on to B12's test, DSBP-DEC-0083, and from it to B13's, DSBP-DEC-0084, and to B14's, DSBP-DEC-0085, and to B15's, DSBP-DEC-0086).
+- The release files equal a fresh build, byte for byte, and B3's old approved list is gone (both taken over from B10's test, and handed on to B12's test, DSBP-DEC-0083, and from it to B13's, DSBP-DEC-0084, and to B14's, DSBP-DEC-0085, and to B15's, DSBP-DEC-0086, and to B16's, DSBP-DEC-0087, and to B17's, DSBP-DEC-0088, and to B19's, DSBP-DEC-0090).
