@@ -490,10 +490,11 @@ def only_approved_changed(baseline: rdflib.Graph, candidate: rdflib.Graph, rows:
             fails.append(f"V3: {local_id(str(s))} is a new concept but is not on the approved list")
     before, after = _others(baseline, mapping, ignore), _others(candidate, {}, ignore)
     for s in sorted(set(before) | set(after), key=str):
-        # A moved source record is compared under its new IRI; the list may still name it by its old one, as batch
-        # B6's list names the records it re-pointed (DSBP-DEC-0054, DSBP-DEC-0092).
+        # A source record is compared under its new IRI. A record the candidate removes may be approved by its old
+        # IRI, as batch B6's list names the records it re-pointed (DSBP-DEC-0054, DSBP-DEC-0092); a record the
+        # candidate adds or changes must be approved by its own name.
         names = {local_id(str(s)), str(s)}
-        if str(s).startswith(NEW_SOURCE):
+        if str(s).startswith(NEW_SOURCE) and not after.get(s):
             names.add(OLD_SOURCE + str(s)[len(NEW_SOURCE):])
         if before.get(s, set()) != after.get(s, set()) and not names & approved:
             fails.append(f"V3: {s} is not a process, changed, and is not on the approved list "
@@ -503,6 +504,11 @@ def only_approved_changed(baseline: rdflib.Graph, candidate: rdflib.Graph, rows:
     for s, p, _ in sorted(candidate):
         if str(p).startswith(str(CORE)) and (s, _same_predicate(p), None) in candidate:
             fails.append(f"V3: {local_id(str(s))} carries {local_id(str(p))} in both the old and the new namespace")
+    # Likewise a source record in both namespaces at once (DSBP-DEC-0092).
+    for s in sorted({s for s in candidate.subjects() if isinstance(s, URIRef) and str(s).startswith(OLD_SOURCE)},
+                    key=str):
+        if (_same_predicate(s), None, None) in candidate:
+            fails.append(f"V3: the source record {local_id(str(s))} is in both the old and the new namespace")
     return sorted(set(fails), key=fails.index)
 
 

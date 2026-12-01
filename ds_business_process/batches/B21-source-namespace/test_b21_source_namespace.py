@@ -256,6 +256,17 @@ def test_the_readme_states_the_counts():
     assert figures(r"still has N processes, and N still cite nothing", text) == [556, 19]
     assert figures(r"its N elements", text) == [251]
     assert figures(r"N of them referenced by a process", text) == [250]
+    # The second statement of each figure (round 1's finding 4)
+    cites = figures(r"N citations by `dcterms:source`, N references by `dcterms:references` and the N elements'", text)
+    assert cites == [299, 498, 251]
+    assert figures(r"Crosswalk only \(N\)", text) == [DISPOSITIONS["crosswalk only"]]
+    public = DISPOSITIONS["public work with no public copy found yet"]
+    assert figures(r"public copy found yet \(N\)", text) == [public]
+    assert figures(r"the N this batch moves", text) == figures(r"\x4eone of the N", text) == [MOVED]
+    assert figures(r"N moved, N re-pointed", text) == [STATUSES["retained"], STATUSES["modified"]]
+    assert figures(r"The other N", text) == [V5_AFTER - IRIS_AFTER]
+    assert figures(r"N failures on N scope notes", text) == [9, 7]
+    assert figures(r"its N version IRIs", text) == [LEFT["header"] - 1]
 
 
 def test_the_readmes_table_matches_the_dispositions():
@@ -274,6 +285,14 @@ def test_the_decision_row_holds_the_rule_and_the_figures():
     assert figures(r"V5 falls from N to N", decision) == [V5_BEFORE, V5_AFTER]
     assert figures(r"moves the N source records", decision) == [MOVED]
     assert figures(r"N processes, N citing nothing", decision) == [556, 19]
+    assert figures(r"N are APQC's framework", decision) == [DISPOSITIONS["crosswalk only"]]
+    assert figures(r"its N elements \(N referenced by a process", decision) == [251, 250]
+    public = DISPOSITIONS["public work with no public copy found yet"]
+    assert figures(r"N are public works batch B6 found no", decision) == [public]
+    assert figures(r"one row for each of the N source records", decision) == [sum(STATUSES.values())]
+    assert figures(r"the N batch B6 re-pointed", decision) == [STATUSES["modified"]]
+    assert figures(r"the N canonical facts and the N scoped seque", decision) == [LEFT["fact"], LEFT["sequence"]]
+    assert figures(r"its N version IRIs", decision) == [LEFT["header"] - 1]
     assert "cmsg_" not in text and "Yes, move them" in text and "decision card of 2026-12-01" in text
 
 
@@ -281,6 +300,12 @@ def test_build_status_states_the_v5_figure():
     status = (HERE.parents[1] / "BUILD-STATUS.md").read_text(encoding="utf-8")
     assert figures(r"V5's N company-term failures", status) == [V5_AFTER, V5_AFTER]
     assert figures(r"N before batch B21", status) == [V5_BEFORE, V5_BEFORE]
+    assert figures(r"proposed\): the N source records left", status) == [MOVED]
+    assert figures(r"moves the N source records", status) == [MOVED]
+    assert figures(r"N APQC crosswalk records, N public works", status) == [
+        DISPOSITIONS["crosswalk only"], DISPOSITIONS["public work with no public copy found yet"]]
+    assert figures(r"accounts for all N of the baseline's", status) == [sum(STATUSES.values())]
+    assert figures(r"so that N of the N are IRIs", status) == [IRIS_AFTER, V5_AFTER]
 
 
 # The taxonomy gate ---------------------------------------------------------------------------------------------------

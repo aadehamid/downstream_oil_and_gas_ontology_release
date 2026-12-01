@@ -70,8 +70,8 @@ DISPOSITIONS = {
     "eia-glossary": "public glossary that nothing cites; the core cites EIA's glossary at its web address (batch B6)",
 }
 ELEMENT = "crosswalk only: an element of APQC's framework, version 7.2.2, that a process references (DSBP-DEC-0005)"
-UNREFERENCED_ELEMENT = ("crosswalk only: an element of APQC's framework, version 7.2.2, that no process references now, "
-                        "since the one that did is excluded (DSBP-DEC-0005)")
+UNREFERENCED_ELEMENT = ("crosswalk only: an element of APQC's framework, version 7.2.2, that no process references "
+                        "now, since the one that did is excluded (DSBP-DEC-0005)")
 
 
 def disposition(g: rdflib.Graph, record: URIRef) -> str:
