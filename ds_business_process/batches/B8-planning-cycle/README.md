@@ -60,7 +60,7 @@ The segment-note passages are a lead for the source DSBP-DEC-0067 found missing 
 
 ## Result
 
-- The core holds 556 processes, down from 709. The processes that cite nothing fall from 180 to 27 (from 177 to 24 since B7's parts 7 to 9, DSBP-DEC-0071 to DSBP-DEC-0073, sourced Finance, Commercial & Marketing and Manage Marine Fleet Availability).
+- The core holds 556 processes, down from 709. The processes that cite nothing fall from 180 to 27 (from 176 to 23 since B7's parts 7 to 10, DSBP-DEC-0071 to DSBP-DEC-0074, sourced Finance, Commercial & Marketing, Manage Marine Fleet Availability and the turnaround review).
 - Check V5 falls from 1,417 to 1,127 failures, and no company system name is left in the core. (B7's core gave 1,407 before this batch added rows for two system names the moved steps carried, the planning screen (in two forms) and the planning database, to `../../registers/company-terms.csv`; they add 10 failures to each earlier core and none to this one.) What remains is the company's name in 1.2's namespace and in a few literals, and the working-trace codes.
 - Checks V2 to V4 and V6 to V8 pass on the core this batch builds, with the approved list it writes.
 - `check_taxonomy.py` fails only where B7's `taxonomy-known.csv` says.
@@ -78,7 +78,7 @@ The segment-note passages are a lead for the source DSBP-DEC-0067 found missing 
 - `steps.csv` lists every process under Planning, Scheduling & Optimization once, with its 1.2 IRI, parent and count of sources as B7's core has them; a moved step cites nothing, and no process that stays sits under a moved one.
 - Each moved step is gone from the core this batch builds, with every statement that points to it and the record of each Step 4 fact that has it at one end; nothing else differs from B7's core, and nothing is added. A process that stays differs only by its links to moved steps.
 - Each moved step's map row is its 1.2 IRI, no new IRI, `excluded` and the neutral note; no other map row changes.
-- No company system name is left in the core or in this batch's files, and V5 falls. The count that cites nothing falls from B7's (177 since B7's part 9) by the moved steps.
+- No company system name is left in the core or in this batch's files, and V5 falls. The count that cites nothing falls from B7's (176 since B7's part 10) by the moved steps.
 - The release checks pass, and the taxonomy gate holds.
 - The lists are refused when a row has an unknown class or reason, a reason of the other class, a second row for one process, a non-neutral ID, other columns, or a map row with more than the IRIs and the note; and when the classification leaves out a process, lists one outside the planning cycle, gives another parent, count or 1.2 IRI, moves a sourced process, keeps a process under a moved one, or does not match the map rows. Four of these refusals (a sourced step moving, a process kept under a moved one, a map row with another note, a reason of the other class) were seen to fail with their check removed (DSBP-DEC-0011). The round 1 independent review broke 15 copies of the script, one check or step removed in each, every refusal among them, and the tests failed on every one, each time in the test that names that rule.
 - Each proposed stage is a process that stays, keeps B7's definition and says why it waits; the decision row's status sentence records it as decided.

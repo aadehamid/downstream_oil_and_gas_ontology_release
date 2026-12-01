@@ -694,6 +694,7 @@ DSBP-P-000703
 DSBP-P-000704
 DSBP-P-000705
 DSBP-P-000706
+DSBP-P-000707
 DSBP-P-000708
 DSBP-P-000709
 DSBP-P-000710
@@ -861,12 +862,15 @@ https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231
 https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231xex1056.htm
 https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm
 https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm
+https://www.sec.gov/Archives/edgar/data/1694426/000162828026028089/dk-ex991earningsreleasex03.htm
 https://www.sec.gov/Archives/edgar/data/1842279/000184227923000092/opal_naesbbaseagreementxmm.htm
 https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm
 https://www.sec.gov/Archives/edgar/data/2013745/000201374526000007/clmt-20251231x10k.htm
 https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm
+https://www.sec.gov/Archives/edgar/data/49938/000004993826000009/imo-20251231.htm
 https://www.sec.gov/Archives/edgar/data/56047/000119312526054016/kex-20251231.htm
 https://www.sec.gov/Archives/edgar/data/789460/000078946026000015/wkc-20251231.htm
+https://www.sec.gov/Archives/edgar/data/821483/000082148324000018/a20240630991earningsreleas.htm
 https://www.sec.gov/Archives/edgar/data/821483/000082148326000005/parr-20251231.htm
 https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/cvx-20251231.htm
 https://www.spr.doe.gov/reports/docs/crudeoilassaymanual.pdf
