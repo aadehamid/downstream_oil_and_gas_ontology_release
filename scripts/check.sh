@@ -156,98 +156,98 @@ fi
 # Every test file of the ontology and the scripts (SUITE), in parallel. test_check_script.py checks that the list is
 # complete, and that the parts CI runs with --suite-shard hold each file once.
 SUITE=(
-  business_architecture/business_process/test_business_process.py
-  business_architecture/ontology/apqc/test_apqc_elements.py
-  business_architecture/ontology/authority/test_source_tiers.py
-  business_architecture/ontology/build/scripts/test_relation_correct.py
-  business_architecture/ontology/build/scripts/test_scope_note_append.py
-  business_architecture/ontology/build/scripts/test_step3c_workbook_validate.py
-  business_architecture/ontology/consumer/test_consumer_rules.py
-  business_architecture/ontology/data-product/test_data_products.py
-  business_architecture/ontology/kpi/test_measures.py
-  business_architecture/ontology/lane/test_lanes.py
-  business_architecture/ontology/logical-model/test_logical_model.py
-  business_architecture/ontology/market-data/test_market_data.py
-  business_architecture/ontology/organization/test_assignments.py
-  business_architecture/ontology/organization/test_roles.py
-  business_architecture/ontology/organization/test_vocabulary.py
-  business_architecture/ontology/party/test_party.py
-  business_architecture/ontology/party/test_party_lifecycle.py
-  business_architecture/ontology/party/test_party_systems.py
-  business_architecture/ontology/placement/test_placement.py
-  business_architecture/ontology/population/test_population.py
-  business_architecture/ontology/projection/skill-run/test_skill_run.py
-  business_architecture/ontology/projection/test_empty_stores.py
-  business_architecture/ontology/projection/test_logical_models.py
-  business_architecture/ontology/projection/test_neo4j_spec.py
-  business_architecture/ontology/projection/test_pipeline.py
-  business_architecture/ontology/projection/test_subgraph.py
-  business_architecture/ontology/projection/test_sync_stores.py
-  business_architecture/ontology/provenance/test_run_shapes.py
-  business_architecture/ontology/ref-mpc/test_ref_mpc.py
-  business_architecture/ontology/regression/test_run.py
-  business_architecture/ontology/release/test_build_catalog.py
-  business_architecture/ontology/release/test_build_core_2_4.py
-  business_architecture/ontology/release/test_build_module.py
-  business_architecture/ontology/release/test_dependents.py
-  business_architecture/ontology/release/test_frozen_sources.py
-  business_architecture/ontology/release/test_newest.py
-  business_architecture/ontology/release/test_next_version.py
-  business_architecture/ontology/release/test_onboard_example.py
-  business_architecture/ontology/release/test_update_examples.py
-  business_architecture/ontology/system/test_systems.py
-  business_architecture/ontology/technical-graph/test_technical_graph.py
-  business_architecture/ontology/validation/test_all_module_shapes.py
-  business_architecture/ontology/validation/test_controlled_values.py
-  business_architecture/ontology/validation/test_release_package_shapes.py
-  business_architecture/ontology/value-stream/test_value_streams.py
-  business_architecture/ontology/viewer/test_horoi.py
-  business_architecture/ontology/viewer/test_viewer.py
-  kpi_store/tests/test_compare.py
-  kpi_store/tests/test_cut.py
-  kpi_store/tests/test_change.py
-  kpi_store/tests/test_propose_apply.py
-  kpi_store/tests/test_reference_item.py
-  kpi_store/tests/test_new_kpi.py
-  kpi_store/tests/test_new_kpi_modules.py
-  kpi_store/tests/test_domain_and_process_map.py
-  kpi_store/tests/test_core_release.py
-  kpi_store/tests/test_new_module.py
-  kpi_store/tests/test_ai_option.py
-  kpi_store/tests/test_ai_modelling.py
-  kpi_store/tests/test_discovery.py
-  kpi_store/tests/test_load_databricks.py
-  kpi_store/tests/test_metric_view.py
-  kpi_store/tests/test_notebook.py
-  kpi_store/tests/test_ontology_view.py
-  kpi_store/tests/test_report.py
-  kpi_store/tests/test_settings.py
-  kpi_store/tests/test_tech_graph.py
-  kpi_store/tests/test_tech_graph_integration.py
-  kpi_store/tests/test_questions.py
-  kpi_store/tests/test_questions_integration.py
-  kpi_store/tests/test_local_settings.py
-  kpi_store/tests/test_load_fuseki.py
-  kpi_store/tests/test_load_neo4j.py
-  kpi_store/tests/test_copy_enterprise.py
-  kpi_store/tests/test_sync_check.py
-  kpi_store/tests/test_setup_check.py
-  kpi_store/tests/test_runner.py
-  kpi_store/tests/test_intake_catalogue.py
-  kpi_store/tests/test_intake_check.py
-  kpi_store/tests/test_intake_build.py
-  kpi_store/tests/test_reset.py
-  kpi_store/tests/test_upgrade.py
-  scripts/test_check_script.py
-  scripts/test_check_standalone.py
-  scripts/test_pre_push_hook.py
-  scripts/test_doc_snippets.py
-  scripts/test_docs_html.py
-  scripts/test_epm_facts.py
-  scripts/test_modules_guide.py
-  scripts/test_published_figures.py
-  scripts/test_memory.py
-  scripts/test_rehearsal_workspace.py
+  business_architecture/business_process/test_business_process.py \
+  business_architecture/ontology/apqc/test_apqc_elements.py \
+  business_architecture/ontology/authority/test_source_tiers.py \
+  business_architecture/ontology/build/scripts/test_relation_correct.py \
+  business_architecture/ontology/build/scripts/test_scope_note_append.py \
+  business_architecture/ontology/build/scripts/test_step3c_workbook_validate.py \
+  business_architecture/ontology/consumer/test_consumer_rules.py \
+  business_architecture/ontology/data-product/test_data_products.py \
+  business_architecture/ontology/kpi/test_measures.py \
+  business_architecture/ontology/lane/test_lanes.py \
+  business_architecture/ontology/logical-model/test_logical_model.py \
+  business_architecture/ontology/market-data/test_market_data.py \
+  business_architecture/ontology/organization/test_assignments.py \
+  business_architecture/ontology/organization/test_roles.py \
+  business_architecture/ontology/organization/test_vocabulary.py \
+  business_architecture/ontology/party/test_party.py \
+  business_architecture/ontology/party/test_party_lifecycle.py \
+  business_architecture/ontology/party/test_party_systems.py \
+  business_architecture/ontology/placement/test_placement.py \
+  business_architecture/ontology/population/test_population.py \
+  business_architecture/ontology/projection/skill-run/test_skill_run.py \
+  business_architecture/ontology/projection/test_empty_stores.py \
+  business_architecture/ontology/projection/test_logical_models.py \
+  business_architecture/ontology/projection/test_neo4j_spec.py \
+  business_architecture/ontology/projection/test_pipeline.py \
+  business_architecture/ontology/projection/test_subgraph.py \
+  business_architecture/ontology/projection/test_sync_stores.py \
+  business_architecture/ontology/provenance/test_run_shapes.py \
+  business_architecture/ontology/ref-mpc/test_ref_mpc.py \
+  business_architecture/ontology/regression/test_run.py \
+  business_architecture/ontology/release/test_build_catalog.py \
+  business_architecture/ontology/release/test_build_core_2_4.py \
+  business_architecture/ontology/release/test_build_module.py \
+  business_architecture/ontology/release/test_dependents.py \
+  business_architecture/ontology/release/test_frozen_sources.py \
+  business_architecture/ontology/release/test_newest.py \
+  business_architecture/ontology/release/test_next_version.py \
+  business_architecture/ontology/release/test_onboard_example.py \
+  business_architecture/ontology/release/test_update_examples.py \
+  business_architecture/ontology/system/test_systems.py \
+  business_architecture/ontology/technical-graph/test_technical_graph.py \
+  business_architecture/ontology/validation/test_all_module_shapes.py \
+  business_architecture/ontology/validation/test_controlled_values.py \
+  business_architecture/ontology/validation/test_release_package_shapes.py \
+  business_architecture/ontology/value-stream/test_value_streams.py \
+  business_architecture/ontology/viewer/test_horoi.py \
+  business_architecture/ontology/viewer/test_viewer.py \
+  kpi_store/tests/test_compare.py \
+  kpi_store/tests/test_cut.py \
+  kpi_store/tests/test_change.py \
+  kpi_store/tests/test_propose_apply.py \
+  kpi_store/tests/test_reference_item.py \
+  kpi_store/tests/test_new_kpi.py \
+  kpi_store/tests/test_new_kpi_modules.py \
+  kpi_store/tests/test_domain_and_process_map.py \
+  kpi_store/tests/test_core_release.py \
+  kpi_store/tests/test_new_module.py \
+  kpi_store/tests/test_ai_option.py \
+  kpi_store/tests/test_ai_modelling.py \
+  kpi_store/tests/test_discovery.py \
+  kpi_store/tests/test_load_databricks.py \
+  kpi_store/tests/test_metric_view.py \
+  kpi_store/tests/test_notebook.py \
+  kpi_store/tests/test_ontology_view.py \
+  kpi_store/tests/test_report.py \
+  kpi_store/tests/test_settings.py \
+  kpi_store/tests/test_tech_graph.py \
+  kpi_store/tests/test_tech_graph_integration.py \
+  kpi_store/tests/test_questions.py \
+  kpi_store/tests/test_questions_integration.py \
+  kpi_store/tests/test_local_settings.py \
+  kpi_store/tests/test_load_fuseki.py \
+  kpi_store/tests/test_load_neo4j.py \
+  kpi_store/tests/test_copy_enterprise.py \
+  kpi_store/tests/test_sync_check.py \
+  kpi_store/tests/test_setup_check.py \
+  kpi_store/tests/test_runner.py \
+  kpi_store/tests/test_intake_catalogue.py \
+  kpi_store/tests/test_intake_check.py \
+  kpi_store/tests/test_intake_build.py \
+  kpi_store/tests/test_reset.py \
+  kpi_store/tests/test_upgrade.py \
+  scripts/test_check_script.py \
+  scripts/test_check_standalone.py \
+  scripts/test_pre_push_hook.py \
+  scripts/test_doc_snippets.py \
+  scripts/test_docs_html.py \
+  scripts/test_epm_facts.py \
+  scripts/test_modules_guide.py \
+  scripts/test_published_figures.py \
+  scripts/test_memory.py \
+  scripts/test_rehearsal_workspace.py \
   scripts/test_skill_guides.py
 )
 if runs all shard; then
