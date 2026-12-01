@@ -481,5 +481,8 @@ def test_dropped_csv_is_what_the_script_writes(fresh_build):
 
 
 def test_check_sh_runs_this_test():
+    """check.sh runs the batches' tests from batch_suite.py's list (DSBP-DEC-0103)."""
     text = (HERE.parents[2] / "scripts" / "check.sh").read_text(encoding="utf-8")
-    assert "ds_business_process/batches/B27-marketing-drop/test_b27_marketing_drop.py" in text
+    assert "ds_business_process/batches/batch_suite.py tests" in text
+    out = subprocess.run([sys.executable, str(HERE.parent / "batch_suite.py"), "tests"], capture_output=True, check=True)
+    assert "ds_business_process/batches/B27-marketing-drop/test_b27_marketing_drop.py" in out.stdout.decode().split()

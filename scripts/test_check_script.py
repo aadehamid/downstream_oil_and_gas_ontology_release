@@ -74,8 +74,94 @@ def test_every_tracked_test_file_is_run():
     # The skills' tests (skills/<name>/scripts/) run by module name in the script's own section, not by path.
     files = [f for f in files if not f.startswith("skills/")]
     text = _commands()
-    missing = [f for f in files if f not in text]  # by its full path, in a command, not in a comment
+    # A batch's test runs from ds_business_process/batches/batch_suite.py's list, which check.sh reads (DSBP-DEC-0103).
+    assert "ds_business_process/batches/batch_suite.py tests" in text and '"${BATCH_TESTS[@]}"' in text
+    listed = set(_batch_tests())
+    missing = [f for f in files if f not in text and f not in listed]  # by its full path, in a command, not in a comment
     assert files and not missing, missing
+
+
+def _batch_tests():
+    import sys
+    out = subprocess.run([sys.executable, os.path.join(HERE, "..", "ds_business_process", "batches", "batch_suite.py"),
+                          "tests"], capture_output=True, check=True)
+    return out.stdout.decode("utf-8").split()
+
+
+def test_every_batch_folder_s_test_is_listed_in_batch_order():
+    """A new batch adds its test in its own folder and changes no file outside ds_business_process/ (DSBP-DEC-0103)."""
+    import re
+    tests = _batch_tests()
+    numbers = [int(re.match(r"ds_business_process/batches/B(\d+)-", t).group(1)) for t in tests]
+    assert tests and numbers == sorted(numbers)
+    assert tests[0] == "ds_business_process/batches/B3-structure/test_check_expected.py"
+
+
+# CI runs check.sh in parts (DSBP-DEC-0103): --no-suite, and the suite in --suite-shard parts. CHECK_DRY_RUN=1 makes
+# the script print each command it would start, so these tests compare the parts with the whole without running them.
+
+def _dry(*args):
+    env = dict(os.environ, CHECK_DRY_RUN="1")
+    done = subprocess.run([BASH, CHECK, *args], env=env, capture_output=True, text=True, encoding="utf-8")
+    assert done.returncode == 0, done.stderr
+    return [line for line in done.stderr.splitlines() if line.startswith("DRY ")]
+
+
+def _is_suite(line):
+    return "--dist load" in line
+
+
+def _suite_files(line):
+    return [w for w in line.split("--dist load", 1)[1].split() if w.endswith(".py")]
+
+
+def _workflow_shards():
+    """(the shard numbers of the workflow's matrix, the N its command gives): the full lane's parts."""
+    import re
+    import yaml
+    path = os.path.join(HERE, "..", ".github", "workflows", "check.yml")
+    with open(path, encoding="utf-8") as f:
+        jobs = yaml.safe_load(f)["jobs"]
+    job = next(j for j in jobs.values() if "shard" in j.get("strategy", {}).get("matrix", {}))
+    commands = " ".join(step.get("run", "") for step in job["steps"])
+    total = re.search(r"--suite-shard \"?\$\{\{ matrix\.shard \}\}/(\d+)", commands)
+    assert total, commands
+    return job["strategy"]["matrix"]["shard"], int(total.group(1))
+
+
+def test_the_parts_of_ci_run_every_command_of_the_whole_script_once():
+    whole = _dry()
+    suite = [line for line in whole if _is_suite(line)]
+    assert len(suite) == 1
+    assert _dry("--no-suite") == [line for line in whole if not _is_suite(line)]
+    shards, total = _workflow_shards()
+    assert shards == list(range(1, total + 1)) and 4 <= total <= 6
+    parts = []
+    for k in shards:
+        lines = _dry("--suite-shard", f"{k}/{total}")
+        assert len(lines) == 1 and _is_suite(lines[0])
+        assert lines[0].split("--dist load")[0] == suite[0].split("--dist load")[0]
+        parts.append(_suite_files(lines[0]))
+    every = _suite_files(suite[0])
+    flat = [f for part in parts for f in part]
+    assert all(parts) and sorted(flat) == sorted(every) and len(set(flat)) == len(every)
+
+
+def test_the_scoped_check_runs_the_ds_business_process_checks_as_the_whole_script_does():
+    whole, scoped = _dry(), _dry("--dsbp")
+    dsbp = [line for line in whole if "ds_business_process/" in line and "doc_snippets" not in line]
+    assert len(dsbp) == 3 and all(line in scoped for line in dsbp)  # the tests, the graph's summary and its check
+    for words in ("epm_facts.py names", "build_docs_html.py --check", "doc_snippets.py links", "check_standalone.py"):
+        line = next(x for x in whole if words in x and not _is_suite(x))
+        assert line in scoped, words
+    assert not any(_is_suite(x) or "--verify" in x for x in scoped)
+
+
+def test_a_wrong_shard_is_refused():
+    for bad in ("0/5", "6/5", "5", "a/b"):
+        done = subprocess.run([BASH, CHECK, "--suite-shard", bad], env=dict(os.environ, CHECK_DRY_RUN="1"),
+                              capture_output=True, text=True, encoding="utf-8")
+        assert done.returncode == 2, bad
 
 
 def _run_tests_function():
