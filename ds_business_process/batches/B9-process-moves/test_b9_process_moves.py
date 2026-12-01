@@ -7,7 +7,7 @@
   below it sit one level below their parent (check V4). Each moved subtree keeps every process it had.
 * Nothing else differs from B8's core: only the five parent links and the levels of the moved subtrees change.
 * Each moved process's map row gains the move in neutral words after its note, and no other map row changes.
-* The count of processes that cite nothing stays at 22; 47 processes change and 46 join the approved list.
+* The count of processes that cite nothing stays at 19 (22 before B7's part 13); 47 processes change and 46 join the approved list.
 * Checks V2 to V4 and V6 to V8 pass (V1 is left to its pinned test), and the taxonomy gate (DSBP-DEC-0045) holds.
 * The decision is recorded as the owner's, with the one choice that was Claude's.
 * The release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050). This batch's test takes that
@@ -156,8 +156,8 @@ def test_no_other_map_row_changes(b8, built):
 
 
 def test_the_count_that_cites_nothing_does_not_change(b8, built):
-    assert none_count(b8[0]) == 22
-    assert none_count(built[0]) == 22
+    assert none_count(b8[0]) == 19
+    assert none_count(built[0]) == 19
 
 
 def test_the_approved_list_gains_the_changed_processes_only(b8, built):

@@ -29,10 +29,10 @@ Nothing else changes. 47 processes change: 46 change level (the whole subtrees o
 
 ## Result
 
-- The core still holds 556 processes, and 22 still cite nothing.
+- The core still holds 556 processes, and 22 still cite nothing (note of 2026-12-01: 19 since B7's part 13, DSBP-DEC-0078, sourced the three groupings these moves unblocked).
 - Checks V2 to V4 and V6 to V8 pass on the core this batch builds, with the approved list it writes. Check V5 does not change.
 - `check_taxonomy.py` fails only where B7's `taxonomy-known.csv` says.
-- The groupings left behind can now be sourced: Settlements & Accounting, Products Distribution Management and Refined Product Supply Chain Management. Marketing still fails the parent test on New Product & Service Development (DSBP-P-000492), which no move here touches.
+- The groupings left behind can now be sourced: Settlements & Accounting, Products Distribution Management and Refined Product Supply Chain Management (note of 2026-12-01: B7's part 13, DSBP-DEC-0078, sources all three). Marketing still fails the parent test on New Product & Service Development (DSBP-P-000492), which no move here touches.
 
 ## What this does not do, and the follow-ups
 
@@ -46,7 +46,7 @@ The groupings that received a process must pass the parent test again (DSBP-DEC-
 
 Texts on the moved processes and their neighbours that still describe the old positions:
 - Terminal Operations Management's first scope note says the capability sits in the Supply & Trading taxonomy because it supports marketing and distribution supply operations. Its second scope note, Terminal Services' scope note and Terminal Loading's (DSBP-P-000427) set Terminal Services and Terminal Operations Management apart, as the service to customers and the running of the site; Terminal Operations Management is now part of Terminal Services.
-- Products Distribution Management's definition still names terminal operations, and Refined Product Supply Chain Management's still names generating the demand forecast. Both definitions are 1.2's and wait for their sources; the parts that source them write them without the moved work.
+- Products Distribution Management's definition still names terminal operations, and Refined Product Supply Chain Management's still names generating the demand forecast. Both definitions are 1.2's and wait for their sources; the parts that source them write them without the moved work (note of 2026-12-01: B7's part 13, DSBP-DEC-0078, rewrites both without it).
 - Supply & Trading's scope note lists its children and names neither trading compliance nor refined-product demand management, which are now among them.
 - Finance's scope note says a business area's own transaction accounting, such as Supply & Trading's settlements and accounting, stays with that area's processes. Operational Accounting, the commercial side's invoicing, receivables and collections, now sits under Finance. The part that sources Operational Accounting should say how the two fit.
 - Operational Accounting's subtree treats Finance as an outside approver, for example "under Finance-approved policy" and "Finance-approved methodologies" on Manage Cash Application, A/R & Revenue Accounting (DSBP-P-000639), Perform Revenue Accounting (DSBP-P-000645), Manage Accounting, Regulatory Reporting and Compliance (DSBP-P-000651) and Analyze and Calculate Accruals (DSBP-P-000654). The processes are now Finance's own.

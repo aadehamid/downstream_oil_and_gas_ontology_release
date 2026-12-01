@@ -779,3 +779,73 @@ Part 12 changes part 7's row for Finance. Every passage was read on 2026-12-01 w
 
 - "On October 25, 2026, the Issuers redeemed $150 million of the outstanding 9.75% Senior Notes due 2028 that were originally issued in June 2023 (the "2028 Notes") at a cash redemption price of 102.438% of the principal amount" (part of a sentence)
 - Highlights: "Accelerated deleveraging continues with approximately $265 million of debt retirement since July" (a list item)
+
+## Part 13: Supply & Trading's settlement, distribution and product supply groupings
+
+Read on 2026-12-01 in a browser: the BP terms, the NAESB form and the three tariffs as published, and the eight annual reports on EDGAR. Delek US and Delek Logistics count as one company, and so do Valero and Valero Partners Lucas; Sunoco Pipeline is a carrier of Energy Transfer.
+
+### North American Energy Standards Board, Base Contract for Sale and Purchase of Natural Gas (`naesb-base-contract-2006`)
+
+- Section 7.1: "Seller shall invoice Buyer for Gas delivered and received in the preceding Month and for any other applicable charges" (part of a sentence)
+- Section 7.2: "Buyer shall remit the amount due under Section 7.1 in the manner specified in the Base Contract, in immediately available funds" (part of a sentence)
+- Section 7.7: "the parties shall net all undisputed amounts due and owing, and/or past due, arising under the Contract such that the party owing the greater amount shall make a single payment of the net amount to the other party" (part of a sentence)
+
+### BP Global Oil Americas, General Terms and Conditions (`bp-goa-gtc-2020`)
+
+- Section 6.8, Netting of Invoices: "If the Parties agree prior to the Payment Date, they may net invoices for amounts that are due to each other on the same date."
+- Section 6.8: "payments for any claims including demurrage, quantity, quality or any indemnity shall not be included in such netting of invoices" (part of a sentence)
+
+### Repsol Trading, General Terms & Conditions for Sales and Purchases of Crude Oil & Petroleum Products (`repsol-trading-gtc-2017`)
+
+- Clause 3.2.3.1, quoted under part 6: "the Seller may issue and the Buyer shall make payment against a provisional invoice" (part of a sentence)
+
+### Colonial Pipeline Company (`colonial-rules`)
+
+- Item 55(a), Transportation Charges: "Transportation charges will be computed and collected, in United States currency, at the applicable tariff rate" (part of a sentence)
+- Item 55(b): "In the event that an invoice for the charges described in (a) above, or for delivery adjustments under Item 75, is not paid to and received by carrier in full within fifteen (15) days of its date" (part of a sentence)
+
+### Sunoco Pipeline L.P. (`sunoco-tariff`)
+
+- Item 8, Payment of Transportation and Other Charges: "Carrier will invoice Shipper each month for transportation and other lawful charges on petroleum Products delivered to Shipper and/or Consignee during the previous month."
+
+### Valero Partners Lucas, LLC (`vpl-lucas-rules`)
+
+- Item 23, Payment of Transportation and Other Charges: "The Shipper or Consignee shall pay the transportation and all other charges applicable to the shipment" (part of a sentence)
+
+### Marathon Petroleum Corporation (`mpc-10k`)
+
+- Under "Derivatives", with fair value measurements: "We record all derivative instruments at fair value."
+- Revenue note, "Crude Oil and Refined Product Exchanges and Matching Buy/Sell Transactions": "We enter into exchange contracts and matching buy/sell arrangements whereby we agree to deliver a particular quantity and quality of crude oil or refined products at a specified location and date to a particular counterparty and to receive from the same counterparty the same commodity at a specified location on the same or another specified date."
+- Risk factors, on prices: "We also purchase refined products manufactured by others for resale to our customers."
+
+### Valero Energy Corporation (`vlo-10k`)
+
+- Derivatives note: "These derivative instruments are recorded as either assets or liabilities measured at their fair values" (part of a sentence)
+- Business, Marketing Overview: "These sales include products that are manufactured in our refining operations, as well as products purchased or received on exchange from third parties."
+
+### Phillips 66 (`psx-10k`)
+
+- Derivatives note: "Recognition and classification of the gain or loss that results from recording and adjusting a derivative to fair value depends on the purpose for issuing or holding the derivative."
+- Contingencies, Other Contingencies: "We have contingent liabilities resulting from throughput agreements with pipeline and processing companies" (part of a sentence)
+- Business, marketing: "Our wholesale marketing network is supplied by products produced at our refineries or by products purchased from other domestic and international sources."
+- Item 7, on prices: "We also purchase refined products produced by others for sale to our customers."
+
+### PBF Energy Inc. (`pbf-10k`)
+
+- Fair value note: "Derivative instruments are recorded at fair value in the Consolidated Balance Sheets."
+- Revenue note, "Crude Oil and Refined Product Exchanges and Matching Buy/Sell Transactions": "The Company enters into buy/sell arrangements and exchange contracts where it agrees to deliver a specified quantity and quality of crude oil or refined products at a specified location and date to a particular counterparty and to receive from the same counterparty the same commodity at a specified location on the same or another specified date."
+
+### Par Pacific Holdings, Inc. (`parr-10k`)
+
+- Notes to the financial statements: "We enter into refined product and crude oil exchange agreements with other oil companies."
+
+### Delek US Holdings, Inc. (`dk-10k`)
+
+- Business and Properties, El Dorado refinery: "The El Dorado refinery also supplies products to these markets through product exchanges on the Colonial Pipeline."
+- Risk factors: "Our Tyler, El Dorado and Big Spring refineries are substantially dependent upon Delek Logistics' assets and services under several long-term pipeline and terminal, tankage and throughput agreements" (part of a sentence)
+
+### CVR Energy, Inc. (`cvi-10k`)
+
+- Notes to the financial statements: "Non-monetary product exchanges and certain buy/sell transactions which are entered into in the normal course of business are included on a net cost basis" (part of a sentence)
+
+Read and not counted: CVR Energy's transportation and terminalling services agreements with Enable JV (crude oil), Marathon Petroleum's throughput and deficiency agreements with LOOP and LOCAP (crude oil), HF Sinclair's transportation and storage agreements, which its table of obligations names without saying what they carry, and its throughput agreements, under which its Midstream segment bills its customers.

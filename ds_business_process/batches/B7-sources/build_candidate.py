@@ -32,7 +32,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "validation"))
 import dsbp_checks as d  # noqa: E402
 
-DECISION = "DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068 and DSBP-DEC-0071 to DSBP-DEC-0076"
+DECISION = "DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076 and DSBP-DEC-0078"
 CHANGES = HERE / "changes.csv"
 SOURCES = HERE / "sources.csv"
 KINDS = {"sources", "rewrite"}
