@@ -193,12 +193,17 @@ def render(rows: list[dict]) -> tuple[str, str]:
     by_list = Counter(r["listed_in"] for r in rows)
     cited = [r for r in rows if r["cited_by"] != "0"]
     flagged = [r for r in rows if r["flag"]]
+    answers = ("It refuses a new or changed definition that still cites one of the source author's answers at all. "
+               if any(r["status"] == "author's answer" for r in rows) else
+               "It refuses a new or changed definition that cites one of the source author's answers at all; since "
+               "batch B22 (DSBP-DEC-0093) removed the scoped sequences, their only citers, the core cites none and "
+               "the register lists none. ")
     md = ["# Source register", "",
           "The sources DS_Business_Process lists and cites, in one place. `build_source_register.py` writes this page "
           "and `sources.csv` from the lists below and the working core; edit those lists, never this page. Its test "
           "fails when the register is stale, or when the core cites a source that no list holds.", "",
           f"{len(rows)} rows. The working core cites {len(cited)} of them. A row's count of citations is the number "
-          "of things in the core that cite it: processes and other concepts, sequences and properties. The "
+          "of things in the core that cite it: processes and other concepts, and properties. The "
           "standards-by-module rows name a module's standards together, as the survey register lists them. APQC's "
           "process elements, which the core links as a crosswalk by `dcterms:references`, are counted in the survey "
           "register, not here.", "",
@@ -207,8 +212,7 @@ def render(rows: list[dict]) -> tuple[str, str]:
     md += ["", "## Sources to confirm or replace", "",
            f"{len(flagged)} sources. Check V6 asks each new or changed definition for one complete public source, and "
            "it does not count any of these but the paywalled ones; those it counts, though only the publisher's page "
-           "for each was read. It refuses a new or changed definition that still cites one of the source author's "
-           "answers at all. Each keeps its flag while its list records it so.", "",
+           "for each was read. " + answers + "Each keeps its flag while its list records it so.", "",
            "| Key | Title | Status | Citations in the core | Why it is flagged |", "|---|---|---|---|---|"]
     md += [f"| `{r['key']}` | {_cell(r['title'])} | {r['status']} | {r['cited_by']} | {r['flag']} |" for r in flagged]
     md += ["", "The full register, with each source's address, version, access date and note, is `sources.csv`.", ""]

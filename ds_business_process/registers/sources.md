@@ -2,7 +2,7 @@
 
 The sources DS_Business_Process lists and cites, in one place. `build_source_register.py` writes this page and `sources.csv` from the lists below and the working core; edit those lists, never this page. Its test fails when the register is stale, or when the core cites a source that no list holds.
 
-166 rows. The working core cites 137 of them. A row's count of citations is the number of things in the core that cite it: processes and other concepts, sequences and properties. The standards-by-module rows name a module's standards together, as the survey register lists them. APQC's process elements, which the core links as a crosswalk by `dcterms:references`, are counted in the survey register, not here.
+166 rows. The working core cites 137 of them. A row's count of citations is the number of things in the core that cite it: processes and other concepts, and properties. The standards-by-module rows name a module's standards together, as the survey register lists them. APQC's process elements, which the core links as a crosswalk by `dcterms:references`, are counted in the survey register, not here.
 
 | Listed in | Rows |
 |---|---|
@@ -13,7 +13,7 @@ The sources DS_Business_Process lists and cites, in one place. `build_source_reg
 
 ## Sources to confirm or replace
 
-23 sources. Check V6 asks each new or changed definition for one complete public source, and it does not count any of these but the paywalled ones; those it counts, though only the publisher's page for each was read. It refuses a new or changed definition that still cites one of the source author's answers at all. Each keeps its flag while its list records it so.
+23 sources. Check V6 asks each new or changed definition for one complete public source, and it does not count any of these but the paywalled ones; those it counts, though only the publisher's page for each was read. It refuses a new or changed definition that cites one of the source author's answers at all; since batch B22 (DSBP-DEC-0093) removed the scoped sequences, their only citers, the core cites none and the register lists none. Each keeps its flag while its list records it so.
 
 | Key | Title | Status | Citations in the core | Why it is flagged |
 |---|---|---|---|---|

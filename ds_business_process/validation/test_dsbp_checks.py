@@ -1469,3 +1469,14 @@ def test_the_command_line_checks_the_fact_map(tmp_path, baseline, rows, fact_row
     args = ["--candidate", str(cand), "--map", str(mp), "--skip", "V1", "V3", "V4", "V5", "V6", "V7", "V8", "V9"]
     assert d.main(args) == 0
     assert d.main(args + ["--fact-map", str(fm)]) == 1
+
+
+def test_v2_fails_on_a_relationship_no_fact_records(baseline, rows, fact_rows, facts_out):
+    g = copy(facts_out)
+    a, b = sorted(d.processes(g))[:2]
+    assert d.unrecorded_relationships(baseline, g) == []
+    g.add((a, d.DSBP.dependsOnOutputOf, b))
+    want = f"V2: the relationship {d.local_id(str(a))} dependsOnOutputOf {d.local_id(str(b))} has no canonical fact " \
+           "recording it"
+    assert want in d.facts_dispositioned(baseline, fact_rows, g, rows)
+    assert d.unrecorded_relationships(baseline, baseline) == []

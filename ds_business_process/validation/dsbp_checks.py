@@ -398,7 +398,7 @@ def facts_dispositioned(baseline: rdflib.Graph, fact_rows: list[dict], candidate
     IRIs the process map gives the baseline's ends, so the check covers the two ends of every fact the reference keeps
     (skill gap SG-13); a kept fact's direct triple holds. An excluded one has a reason, no new IRI, and is gone, and so
     is the direct triple a fact records. No row names anything else, and no relationship record is left in the old
-    namespace."""
+    namespace. With a candidate, no direct relationship between processes is left without a fact recording it."""
     fails = []
     mapping = old_to_new(rows or [])
     records = {str(t) for t in relationship_records(baseline)}
@@ -457,7 +457,24 @@ def facts_dispositioned(baseline: rdflib.Graph, fact_rows: list[dict], candidate
                        if isinstance(x, URIRef) and str(x).startswith((OLD_FACT, OLD_SEQUENCE))})
         fails += [f"V2: {x} is in the old namespace's fact or sequence path, which the fact map empties" for x in left
                   if x not in seen]
+        fails += unrecorded_relationships(baseline, candidate)
     return fails
+
+
+def unrecorded_relationships(baseline: rdflib.Graph, candidate: rdflib.Graph) -> list[str]:
+    """Part of V2, run with the fact map: every direct triple between two processes with one of the baseline facts'
+    predicates, in either namespace, is recorded by a canonical fact node in the candidate, so no relationship enters
+    the core without a record (DSBP-DEC-0093). Whether that record carries public evidence is for the relationship
+    batch's own check."""
+    names = {str(_direct(baseline, f)[1])[len(str(CORE)):] for f in relationship_records(baseline)
+             if _direct(baseline, f) is not None}
+    procs = processes(candidate)
+    recorded = {(s, _same_predicate(p), o) for f in set(candidate.subjects(RDF.type, CORE.CanonicalFact))
+                | set(candidate.subjects(RDF.type, DSBP.CanonicalFact)) if (t := _direct(candidate, f)) is not None
+                for s, p, o in [t]}
+    return [f"V2: the relationship {local_id(str(s))} {n} {local_id(str(o))} has no canonical fact recording it"
+            for n in sorted(names) for p in (CORE[n], DSBP[n]) for s, o in sorted(candidate.subject_objects(p))
+            if s in procs and o in procs and (s, _same_predicate(p), o) not in recorded]
 
 
 # V3 ---------------------------------------------------------------------------------------------------------------

@@ -2,10 +2,12 @@
 release files were rebuilt (validation first, DSBP-DEC-0011).
 
 * Every one of the 639 canonical facts and 17 scoped sequences left under the old namespace has exactly one
-  disposition, and none is promoted, since none carries public evidence: 209 facts are dropped as one organization's
-  order of work (155 sibling step orders and 30 sequence links across areas, `precedes` or `triggeredBy`) or as a link
-  to the process's own ancestor (7); 430 facts are held for a relationship batch to restore with public evidence; and
-  the 17 sequences are dropped as one organization's scoped orders. A record citing anything else is refused.
+  disposition, and none is promoted, since none carries public evidence: 208 facts are dropped as one organization's
+  order of work (172 step orders between siblings and 30 orders between processes under different parents,
+  `precedes` or `triggeredBy`) or as a link from a process to its own ancestor (6); 431 facts are held for a
+  relationship batch to restore with public evidence, the one link from a process to its own descendant among them;
+  and the 17 sequences are dropped, 9 the source author confirmed as one organization's order and 8 the author's
+  assumption. A record citing anything else is refused.
 * The fact map has exactly one row for each of the baseline's 640 facts and 17 sequences: the 656 this batch excludes,
   each with its disposition and reason, and the one fact batch B8 removed with its moved step. Check V2 passes on it.
 * The built core is B21's without the 656 records and the 639 direct triples the facts record, and nothing else: no
@@ -48,22 +50,28 @@ IGNORE = frozenset({SKOS.notation})
 V5_BEFORE, V5_AFTER = 669, 13
 FACTS, SEQUENCES, BASELINE_FACTS = 639, 17, 640
 # Each record's kind and disposition, and the facts by disposition, predicate and where their ends sit.
-KINDS = {("fact", "dropped"): 209, ("fact", "held"): 430, ("sequence", "dropped"): 17}
+KINDS = {("fact", "dropped"): 208, ("fact", "held"): 431, ("sequence", "dropped"): 17}
+DROPPED = KINDS[("fact", "dropped")] + KINDS[("sequence", "dropped")]
+HELD = KINDS[("fact", "held")]
+OTHER = "different parents"
 BY_PREDICATE = {
-    ("dropped", "precedes", "sibling"): 155, ("dropped", "precedes", "cross-area"): 27,
-    ("dropped", "triggeredBy", "sibling"): 17, ("dropped", "triggeredBy", "cross-area"): 3,
-    ("dropped", "governedBy", "ancestor"): 7,
-    ("held", "dependsOnOutputOf", "cross-area"): 130, ("held", "dependsOnOutputOf", "sibling"): 60,
-    ("held", "informedBy", "cross-area"): 73, ("held", "informedBy", "sibling"): 25,
-    ("held", "enabledBy", "cross-area"): 64, ("held", "enabledBy", "sibling"): 29,
-    ("held", "governedBy", "cross-area"): 15, ("held", "governedBy", "sibling"): 13,
-    ("held", "constrainedBy", "cross-area"): 7, ("held", "constrainedBy", "sibling"): 4,
-    ("held", "assuredBy", "cross-area"): 2, ("held", "assuredBy", "sibling"): 3,
-    ("held", "requires", "cross-area"): 5,
+    ("dropped", "precedes", "sibling"): 155, ("dropped", "precedes", OTHER): 27,
+    ("dropped", "triggeredBy", "sibling"): 17, ("dropped", "triggeredBy", OTHER): 3,
+    ("dropped", "governedBy", "ancestor"): 6, ("held", "governedBy", "descendant"): 1,
+    ("held", "dependsOnOutputOf", OTHER): 130, ("held", "dependsOnOutputOf", "sibling"): 60,
+    ("held", "informedBy", OTHER): 73, ("held", "informedBy", "sibling"): 25,
+    ("held", "enabledBy", OTHER): 64, ("held", "enabledBy", "sibling"): 29,
+    ("held", "governedBy", OTHER): 15, ("held", "governedBy", "sibling"): 13,
+    ("held", "constrainedBy", OTHER): 7, ("held", "constrainedBy", "sibling"): 4,
+    ("held", "assuredBy", OTHER): 2, ("held", "assuredBy", "sibling"): 3,
+    ("held", "requires", OTHER): 5,
 }
+# The sequences by evidence basis and by the source author's answer they cite.
+BASES = {"source-confirmed": 9, "reference-model-assumption": 8}
+SOURCES = {"urn:epm:comment:6115309253": 11, "urn:epm:comment:6116668059": 6}
 # The README's table: each disposition by what it covers.
-TABLE = {"dropped, sibling step order": 172, "dropped, sequence link across areas": 30,
-         "dropped, link to its own ancestor": 7, "dropped, scoped sequence": 17, "held": 430, "promoted": 0}
+TABLE = {"dropped, sibling step order": 172, "dropped, order between processes under different parents": 30,
+         "dropped, link to its own ancestor": 6, "dropped, scoped sequence": 17, "held": HELD, "promoted": 0}
 OLD_HEADER = 3  # the ontology's own IRI and its 2 version IRIs
 
 
@@ -114,6 +122,30 @@ def test_the_rules_decide_each_disposition(built):
             assert t["disposition"] == "dropped", t["record"]
         else:
             assert t["disposition"] == "held", t["record"]
+        if t["disposition"] == "dropped" and t["position"] != "ancestor":
+            assert "no physical or logical necessity was assessed (SG-12)" in t["reason"], t["record"]
+    # SG-11 rejects a link to an ancestor only: the one link from a process to its own descendant is held.
+    down = [t for t in built[7] if t["position"] == "descendant"]
+    assert [(t["subject_label"], t["predicate"], t["object_label"], t["disposition"]) for t in down] == [
+        ("Accounting", "governedBy", "Maintain Trading Accounting Procedures and Guidance", "held")]
+    assert "SG-11 rejects only a link to an ancestor" in down[0]["reason"]
+
+
+def test_the_sequences_cite_the_source_authors_answers(b21, built):
+    seqs = [t for t in built[7] if t["kind"] == "sequence"]
+    assert collections.Counter(t["basis"] for t in seqs) == BASES
+    assert collections.Counter(t["sources"] for t in seqs) == SOURCES
+    g = b21[0]
+    for t in seqs:
+        r = URIRef(t["record"])
+        assert t["basis"] == str(g.value(r, d.DSBP.evidenceBasis)).rsplit("/", 1)[-1]
+        assert t["sources"] == " ".join(sorted(map(str, g.objects(r, DCTERMS.source))))
+        assert t["reason"] == b22.REASONS[("dropped", t["basis"])] and "1.2's source author" in t["reason"]
+    assert all(not t["sources"] and not t["basis"] for t in built[7] if t["kind"] == "fact")
+    for path in (HERE / "build_candidate.py", HERE / "README.md", HERE / "dispositions.csv",
+                 HERE.parents[1] / "migration" / "core-fact-map.csv"):
+        assert "reviewer's comment" not in path.read_text(encoding="utf-8"), path.name
+    assert "reviewer's comment" not in row(b22.DECISION)
 
 
 def test_the_position_is_read_from_the_hierarchy(b21, built):
@@ -122,13 +154,42 @@ def test_the_position_is_read_from_the_hierarchy(b21, built):
     for t in built[7]:
         s, o = by_id[t["subject"]], by_id[t["object"]]
         assert t["subject_label"] == str(g.value(s, SKOS.prefLabel))
-        if t["position"] == "sibling":
+        if t["position"] == "ancestor":
+            assert o in b22.ancestors(g, s)
+        elif t["position"] == "descendant":
+            assert s in b22.ancestors(g, o)
+        elif t["position"] == "sibling":
             assert g.value(s, SKOS.broader) == g.value(o, SKOS.broader)
-        elif t["position"] == "ancestor":
-            assert o in b22.ancestors(g, s) or s in b22.ancestors(g, o)
+            assert o not in b22.ancestors(g, s) and s not in b22.ancestors(g, o)
         else:
+            assert t["position"] == OTHER
             assert g.value(s, SKOS.broader) != g.value(o, SKOS.broader)
             assert o not in b22.ancestors(g, s) and s not in b22.ancestors(g, o)
+
+
+def split(table, order: bool) -> dict:
+    """The records between processes under different parents, ordered or held, by the level both ends sit under:
+    the same third-level process or deeper (3), the same second-level (2), the same top process only (1), or none."""
+    picked = [t for t in table if t["kind"] == "fact" and t["position"] == OTHER
+              and (t["predicate"] in b22.ORDER) == order]
+    return dict(collections.Counter(min(int(t["shared_level"]), 3) for t in picked))
+
+
+def test_the_shared_level_is_read_from_the_hierarchy(b21, built):
+    g = b21[0]
+    by_id = {d.local_id(str(p)): p for p in d.processes(g)}
+
+    def chain(x):
+        out = [x]
+        while (x := g.value(x, SKOS.broader)) is not None:
+            out.append(x)
+        return out[::-1]
+    for t in built[7]:
+        a, b = chain(by_id[t["subject"]]), chain(by_id[t["object"]])
+        n = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
+        assert int(t["shared_level"]) == n, t["record"]
+    assert split(built[7], True) == {3: 25, 2: 2, 1: 1, 0: 2}
+    assert split(built[7], False) == {3: 243, 2: 26, 1: 9, 0: 18}
 
 
 def test_a_record_with_other_evidence_is_refused(b21):
@@ -152,7 +213,7 @@ def test_the_fact_map_has_one_row_for_each_baseline_record(baseline, built):
     assert {r["baseline_iri"] for r in fact_rows} == {str(x) for x in d.relationship_records(baseline)}
     assert all(r["status"] == "excluded" and not r["new_iri"] for r in fact_rows)
     notes = collections.Counter(r["note"].split(":")[0] for r in fact_rows)
-    assert notes == {"dropped": 226, "held": 430, "excluded": 1}
+    assert notes == {"dropped": DROPPED, "held": HELD, "excluded": 1}
     b8 = [r for r in fact_rows if r["note"].startswith("excluded:")]
     assert [r["baseline_iri"] for r in b8] == [d.OLD_FACT + "CM-1-1-4--informedBy--CM-1-1-2-9-1"]
     assert "(DSBP-DEC-0069)" in b8[0]["note"]
@@ -275,14 +336,54 @@ def row(ident: str) -> str:
     return next(line for line in register.splitlines() if line.startswith(f"| {ident} |"))
 
 
-def test_the_readme_states_the_counts():
+def register_figures() -> tuple[int, int, int]:
+    """The source register's rows, cited rows and flagged rows, read from sources.csv."""
+    with (HERE.parents[1] / "registers" / "sources.csv").open(newline="", encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    return len(rows), sum(1 for r in rows if int(r["cited_by"])), sum(1 for r in rows if r["flag"])
+
+
+ANSWERS = len(SOURCES)  # the source author's answers, whose register rows go with the sequences
+
+
+def test_the_readme_states_the_counts(built):
     text = readme()
+    records = FACTS + SEQUENCES
+    order = BY_PREDICATE[("dropped", "precedes", "sibling")] + BY_PREDICATE[("dropped", "triggeredBy", "sibling")]
+    across = BY_PREDICATE[("dropped", "precedes", OTHER)] + BY_PREDICATE[("dropped", "triggeredBy", OTHER)]
+    ancestor = BY_PREDICATE[("dropped", "governedBy", "ancestor")]
     assert figures(r"V5 falls from N to N", text) == [V5_BEFORE, V5_AFTER] * 2
     assert figures(r"the N canonical facts and the N scoped sequences", text) == [FACTS, SEQUENCES] * 2
     assert figures(r"the baseline's N facts and N sequences", text) == [BASELINE_FACTS, SEQUENCES]
     assert figures(r"removes N direct triples", text) == [FACTS]
-    assert figures(r"N facts are held", text) == [KINDS[("fact", "held")]]
+    assert figures(r"N facts are held", text) == [HELD]
     assert figures(r"still has N processes, and N still cite nothing", text) == [556, 19]
+    assert figures(r"one of the N records carries", text) == [records]
+    assert figures(r"the N this batch takes", text) == [records]
+    assert figures(r"Dropped \(N\)", text) == [DROPPED]
+    assert figures(r"Held \(N\)", text) == [HELD]
+    assert figures(r"The N facts held", text) == [HELD]
+    assert figures(r"N between two processes under the same parent, and N between processes under different parents",
+                   text) == [order, across]
+    lv = split(built[7], True)
+    assert figures(r"Of those N orders, N sit under the same third-level process", text) == [across, lv[3]]
+    assert figures(r"N under the same second-level process, N under the same top process only, and N under different "
+                   r"top processes", text) == [lv[2], lv[1], lv[0]]
+    held = split(built[7], False)
+    assert figures(r"Of the N held facts between processes under different parents, N sit", text) == [
+        sum(held.values()), held[3]]
+    assert figures(r"The N `governedBy` facts from a process to its own ancestor", text) == [ancestor]
+    assert figures(r"the N the author confirmed", text) == [BASES["source-confirmed"]]
+    assert figures(r"the N the author assumed", text) == [BASES["reference-model-assumption"]]
+    assert figures(r"N are `source-confirmed`", text) == [BASES["source-confirmed"]]
+    assert figures(r"N are `reference-model-assumption`", text) == [BASES["reference-model-assumption"]]
+    assert figures(r"N of V5's N failures are IRIs", text) == [OLD_HEADER, V5_AFTER]
+    assert figures(r"failing on exactly those N without it", text) == [FACTS]
+    assert figures(r"the source author's N answers", text) == [ANSWERS]
+    n, cited, flagged = register_figures()
+    assert figures(r"from N to N rows, from N to N cited, and from N to N flagged", text) == [
+        n + ANSWERS, n, cited + ANSWERS, cited, flagged + ANSWERS, flagged]
+    assert figures(r"its N properties or the N scope-unit values", text) == [7, 10]
 
 
 def test_the_readmes_table_matches_the_dispositions(built):
@@ -292,8 +393,8 @@ def test_the_readmes_table_matches_the_dispositions(built):
     t = built[7]
     got = {"dropped, sibling step order": sum(1 for x in t if x["predicate"] in {"precedes", "triggeredBy"}
                                               and x["position"] == "sibling"),
-           "dropped, sequence link across areas": sum(1 for x in t if x["predicate"] in {"precedes", "triggeredBy"}
-                                                      and x["position"] == "cross-area"),
+           "dropped, order between processes under different parents": sum(
+               1 for x in t if x["predicate"] in {"precedes", "triggeredBy"} and x["position"] == OTHER),
            "dropped, link to its own ancestor": sum(1 for x in t if x["kind"] == "fact"
                                                     and x["position"] == "ancestor"),
            "dropped, scoped sequence": sum(1 for x in t if x["kind"] == "sequence"),
@@ -308,9 +409,30 @@ def test_the_decision_row_holds_the_rule_and_the_figures():
         decision.endswith(" Decided (delegated under DSBP-DEC-0040).")
     assert figures(r"V5 falls from N to N", decision) == [V5_BEFORE, V5_AFTER]
     assert figures(r"the N canonical facts and the N scoped sequences", decision) == [FACTS, SEQUENCES]
-    assert figures(r"N are dropped", decision) == [KINDS[("fact", "dropped")] + SEQUENCES]
-    assert figures(r"N facts are held", decision) == [KINDS[("fact", "held")]]
+    assert figures(r"N are dropped", decision) == [DROPPED]
+    assert figures(r"The other N facts are held", decision) == [HELD]
     assert figures(r"N processes, N citing nothing", decision) == [556, 19]
+    order = BY_PREDICATE[("dropped", "precedes", "sibling")] + BY_PREDICATE[("dropped", "triggeredBy", "sibling")]
+    across = BY_PREDICATE[("dropped", "precedes", OTHER)] + BY_PREDICATE[("dropped", "triggeredBy", OTHER)]
+    assert figures(r"Of the N records", decision) == [FACTS + SEQUENCES]
+    assert figures(r"the N `precedes` and `triggeredBy` facts \(N step orders between siblings and N orders",
+                   decision) == [order + across, order, across]
+    assert figures(r"the N scoped sequences, as one", decision) == [SEQUENCES]
+    assert figures(r"the N `governedBy` facts from a process to its own ancestor", decision) == [
+        BY_PREDICATE[("dropped", "governedBy", "ancestor")]]
+    assert "the one `governedBy` fact from a process to its own descendant" in decision
+    assert figures(r"N of them confirmed by the author", decision) == [BASES["source-confirmed"]]
+    assert figures(r"and N the author's assumption", decision) == [BASES["reference-model-assumption"]]
+    assert figures(r"the baseline's N facts and N sequences: the N this batch", decision) == [
+        BASELINE_FACTS, SEQUENCES, FACTS + SEQUENCES]
+    assert figures(r"names the N direct triples", decision) == [FACTS]
+    assert figures(r"losing only the N records' IRI failures; the N IRIs left", decision) == [
+        FACTS + SEQUENCES, OLD_HEADER]
+    n, cited, flagged = register_figures()
+    assert figures(r"the N author's answers", decision) == [ANSWERS]
+    assert figures(r"N to N rows, N to N cited, N to N flagged", decision) == [
+        n + ANSWERS, n, cited + ANSWERS, cited, flagged + ANSWERS, flagged]
+    assert "competency question 39" in decision
     assert "cmsg_" not in text and "Yes, move them" in text and "decision card of 2026-12-01" in text
 
 
@@ -319,6 +441,27 @@ def test_build_status_states_the_v5_figure():
     assert figures(r"V5's N company-term failures", status) == [V5_AFTER, V5_AFTER]
     assert figures(r"N before batch B22", status) == [V5_BEFORE, V5_BEFORE]
     assert "--fact-map migration/core-fact-map.csv --removals migration/core-removals.txt" in status
+    assert figures(r"each of the N facts and the N scoped sequences", status) == [FACTS, SEQUENCES]
+    assert figures(r"the baseline's N facts and N sequences", status) == [BASELINE_FACTS, SEQUENCES]
+    assert figures(r"The N facts held", status) == [HELD]
+    assert "competency question 39" in status
+    assert "4. Extend check V2 to the Step 4 facts before any migration runs. (Done 2026-12-01: batch B22" in status
+
+
+def test_the_earlier_batches_notes_state_what_remains():
+    """The dated notes this batch added to the earlier batches' records: 3 old IRIs remain, V5 counts 13, and the
+    records excluded are the 639 facts and 17 sequences."""
+    texts = {p: " ".join(p.read_text(encoding="utf-8").split()) for p in sorted(HERE.parent.glob("B*/*"))
+             if p.parent != HERE and p.suffix in {".md", ".py"}}
+    remain, counts, records = [], [], []
+    for text in texts.values():
+        for note in re.findall(r"batch B22, DSBP-DEC-0093, excludes[^)]*", text):
+            remain += figures(r"so N (?:such IRIs )?remain\b", note)
+            counts += figures(r"V5 counts N", note)
+            records += figures(r"the N canonical facts and the N scoped sequences", note)
+    assert remain == [OLD_HEADER] * 9
+    assert counts == [V5_AFTER] * 4
+    assert records == [FACTS, SEQUENCES] * 8
 
 
 # The taxonomy gate ---------------------------------------------------------------------------------------------------

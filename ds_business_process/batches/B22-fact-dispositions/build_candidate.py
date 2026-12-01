@@ -11,30 +11,36 @@ A fact here is a direct triple between two processes (`DSBP-P-000005 dsbp:preced
 `https://w3id.org/mpc/ontology/fact/` that records it and carries the rows of 1.2's relationship workbook behind it
 (`dsbp:evidenceRow REL-00001`). That workbook is the predecessor's own material, never public evidence. A scoped
 sequence is a node under `https://w3id.org/mpc/ontology/sequence/` saying that, for each instance of a scope unit, part
-of one process happens before part of another; it cites a 1.2 reviewer's comment (`urn:epm:comment:...`).
+of one process happens before part of another; it cites a saved answer of 1.2's source author (`urn:epm:comment:...`)
+and records an evidence basis: `source-confirmed` (the author confirmed it as that organization's order) or
+`reference-model-assumption` (the author's assumption, with no verified company procedure behind it).
 
 The evidence rules (the review of 1.2's Step 4 material, accepted under DSBP-DEC-0040; skill gaps SG-11 to SG-13) say
 a fact enters the reference only when it is restated generically and backed by public evidence: a standard tied to
 operator work, or the public material of 3 or more independent organizations. No fact or sequence here carries such
-evidence: each cites only the workbook or the comment, and no public source has been checked for any pair. So none is
-promoted, and each is excluded from the core, with one of two dispositions:
+evidence: each cites only the workbook or the author's answer, and no public source has been checked for any pair. So
+none is promoted, and each is excluded from the core, with one of two dispositions:
 
-* dropped: one organization's order of work. Every `precedes` and `triggeredBy` fact (the sibling step orders, and the
-  sequence links across areas) and every scoped sequence: taxonomy order implies no sequence, and the reference keeps an
-  order only where a standard, a physical or logical necessity, or 3 or more independent organizations establish it
-  (SG-12). And every fact from a process to its own ancestor, which restates the hierarchy (SG-11).
+* dropped: one organization's order of work. Every `precedes` and `triggeredBy` fact (the step orders between siblings,
+  and the orders between processes under different parents) and every scoped sequence: taxonomy order implies no
+  sequence, and the reference keeps an order only where a standard, a physical or logical necessity, or 3 or more
+  independent organizations establish it (SG-12). Necessity was not assessed for any pair; a later batch may add an
+  order on any of the three grounds. And every fact from a process to its own ancestor, which restates the hierarchy
+  (SG-11). SG-11 covers that direction only, so a fact from a process to its own descendant is held.
 * held: every other fact (`dependsOnOutputOf`, `informedBy`, `enabledBy`, `governedBy`, `constrainedBy`, `assuredBy`,
-  `requires` between processes that are not ancestor and descendant). The relation may well be typical of the industry,
-  but no public evidence is recorded for the pair. A later relationship batch may restore it, with a public source for
-  the pair or 3 or more independent organizations, under a new neutral IRI.
+  `requires` between processes that are not ancestor and descendant, and the one `governedBy` from a process to its own
+  part). The relation may well be typical of the industry, but no public evidence is recorded for the pair. A later
+  relationship batch may restore it, with a public source for the pair or 3 or more independent organizations, under a
+  new neutral IRI.
 
-For each fact the batch removes its node and its direct triple; for each sequence, its node. Nothing else changes: no
-process, label, literal, module term or source record. The relationship vocabulary (the nine predicates, the fact and
-sequence classes and their properties, the scope-unit and evidence-basis lists) stays for the batches that restore
-relationships with public evidence.
+For each fact the batch removes its node and its direct triple; for each sequence, its node. Nothing else changes in
+the core: no process, label, literal, module term or source record. The relationship vocabulary (the nine predicates,
+the fact and sequence classes and their properties, the scope-unit and evidence-basis lists) stays for now, a holding
+position, not a decision: each needs its own disposition on public evidence.
 
 `dispositions.csv` lists each record with its two ends, by neutral ID and label, its predicate, where its ends sit in
-the hierarchy, its rows, its disposition and the reason. `migration/core-fact-map.csv` gets one row for each of the
+the hierarchy and the level of the deepest process both sit under, its rows, a sequence's source and evidence basis,
+its disposition and the reason. `migration/core-fact-map.csv` gets one row for each of the
 baseline's 640 facts and 17 sequences: the 656 this batch excludes and the one fact batch B8 removed with its moved
 step (DSBP-DEC-0069). `migration/core-removals.txt` names each direct triple removed, for check V7, in the baseline's
 local IDs. The approved list gains each removed record and each process whose own statements lose a direct triple.
@@ -72,22 +78,30 @@ def _load(name: str, folder: str):
 B21 = _load("b21_build_candidate", "B21-source-namespace")
 MAP_COLUMNS = B21.MAP_COLUMNS
 DISPOSITION_COLUMNS = ["record", "kind", "subject", "subject_label", "predicate", "object", "object_label", "position",
-                       "rows", "disposition", "reason"]
+                       "shared_level", "rows", "sources", "basis", "disposition", "reason"]
 
 ORDER = {"precedes", "triggeredBy"}  # the predicates that state an order of work
+BASES = {"source-confirmed", "reference-model-assumption"}  # a scoped sequence's evidence basis, as the core records it
+NO_GROUND = ("no standard or 3 or more independent organizations show it, and no physical or logical necessity was "
+             "assessed (SG-12)")
+HELD = ("no public evidence recorded for the pair, only 1.2's workbook rows; a later relationship batch may restore it "
+        "with a public source for the pair or 3 or more independent organizations")
 REASONS = {
-    ("dropped", "sibling"): "one organization's order of two steps under the same parent; taxonomy order implies no "
-                            "sequence, and no standard or 3 or more independent organizations show this one (SG-12)",
-    ("dropped", "cross-area"): "one organization's order of work across two areas, recorded from its own workbook; no "
-                               "standard or 3 or more independent organizations show it (SG-12)",
+    ("dropped", "sibling"): "one organization's order of two steps under the same parent, recorded from 1.2's workbook; "
+                            "taxonomy order implies no sequence, and " + NO_GROUND,
+    ("dropped", "different parents"): "one organization's order of two processes under different parents, recorded "
+                                      "from 1.2's workbook; " + NO_GROUND,
     ("dropped", "ancestor"): "a link from a process to its own ancestor restates the hierarchy (SG-11)",
-    ("dropped", "sequence"): "one organization's scoped order, recorded from a 1.2 reviewer's comment; no standard or 3 "
-                             "or more independent organizations show it (SG-12)",
-    ("held", "sibling"): "no public evidence recorded for the pair, only 1.2's workbook rows; a later relationship "
-                         "batch may restore it with a public source for the pair or 3 or more independent "
-                         "organizations",
+    ("dropped", "source-confirmed"): "an order 1.2's source author confirmed, in a saved answer, as one organization's "
+                                     "scoped order; " + NO_GROUND,
+    ("dropped", "reference-model-assumption"): "an order 1.2's source author adopted, in a saved answer, as a "
+                                               "reference-model assumption, with no verified company procedure or "
+                                               "other evidence behind it; " + NO_GROUND,
+    ("held", "sibling"): HELD,
+    ("held", "different parents"): HELD,
+    ("held", "descendant"): "a process governed by its own part; SG-11 rejects only a link to an ancestor, so no rule "
+                            "drops it, and " + HELD,
 }
-REASONS[("held", "cross-area")] = REASONS[("held", "sibling")]
 B8_NOTE = ("excluded: removed by batch B8 with its moved step, since a fact cannot hold without one of its ends "
            "(DSBP-DEC-0069)")
 
@@ -105,26 +119,46 @@ def ancestors(g: rdflib.Graph, x) -> set:
 
 
 def position(g: rdflib.Graph, s, o) -> str:
-    """Where a fact's two ends sit in the hierarchy: one is the other's ancestor, they share a parent, or neither."""
-    if o in ancestors(g, s) or s in ancestors(g, o):
+    """Where a record's object sits in the hierarchy from its subject: its ancestor, its descendant, a sibling under the
+    same parent, or under a different parent."""
+    if o in ancestors(g, s):
         return "ancestor"
+    if s in ancestors(g, o):
+        return "descendant"
     if g.value(s, SKOS.broader) == g.value(o, SKOS.broader):
         return "sibling"
-    return "cross-area"
+    return "different parents"
+
+
+def shared_level(g: rdflib.Graph, s, o) -> int:
+    """The level of the deepest process both ends sit under, or are, counting the top processes as level 1; 0 when
+    they sit under different top processes."""
+    def chain(x):
+        return [*sorted(ancestors(g, x), key=lambda a: len(ancestors(g, a))), x]  # from the top process down
+    a, b = chain(s), chain(o)
+    n = 0
+    for x, y in zip(a, b):
+        if x != y:
+            break
+        n += 1
+    return n
 
 
 def disposition(g: rdflib.Graph, record: URIRef) -> dict:
     """The record's disposition under the evidence rules, with what it says. Refuses a record that cites anything but
-    the predecessor's own workbook rows or reviewer's comment, since such a record needs a person to weigh its
-    evidence."""
+    the predecessor's own workbook rows or its source author's saved answers, or that the rules do not settle, since
+    such a record needs a person to weigh its evidence."""
     if (record, RDF.type, d.DSBP.ScopedSequence) in g:
         sources = set(g.objects(record, DCTERMS.source))
-        if not all(str(x).startswith("urn:epm:comment:") for x in sources):
-            raise ValueError(f"{record}: a sequence citing {sorted(map(str, sources))} needs its evidence weighed")
+        basis = str(g.value(record, d.DSBP.evidenceBasis) or "").rsplit("/", 1)[-1]
+        if not all(str(x).startswith("urn:epm:comment:") for x in sources) or basis not in BASES:
+            raise ValueError(f"{record}: a sequence citing {sorted(map(str, sources))} on basis {basis!r} needs its "
+                             "evidence weighed")
         s, o = g.value(record, d.DSBP.earlierProcess), g.value(record, d.DSBP.laterProcess)
         return {"kind": "sequence", "subject": s, "predicate": "scoped sequence", "object": o,
                 "position": position(g, s, o), "rows": " ".join(sorted(map(str, g.objects(record, d.DSBP.sourceRow)))),
-                "disposition": "dropped", "reason": REASONS[("dropped", "sequence")]}
+                "sources": " ".join(sorted(map(str, sources))), "basis": basis,
+                "disposition": "dropped", "reason": REASONS[("dropped", basis)]}
     if (record, RDF.type, d.DSBP.CanonicalFact) not in g:
         raise ValueError(f"{record}: not a canonical fact or a scoped sequence")
     if set(g.predicates(record)) - {RDF.type, d.DSBP.factSubject, d.DSBP.factPredicate, d.DSBP.factObject,
@@ -133,10 +167,17 @@ def disposition(g: rdflib.Graph, record: URIRef) -> dict:
     s, p, o = d._direct(g, record)
     pos = position(g, s, o)
     name = str(p)[len(str(d.DSBP)):]
-    kind = "dropped" if pos == "ancestor" or name in ORDER else "held"
+    if pos == "ancestor":
+        kind, key = "dropped", ("dropped", "ancestor")
+    elif name in ORDER:
+        kind, key = "dropped", ("dropped", pos)
+    else:
+        kind, key = "held", ("held", pos)
+    if key not in REASONS:
+        raise ValueError(f"{record}: a {name} fact to the subject's {pos} is not settled by the rules")
     return {"kind": "fact", "subject": s, "predicate": name, "object": o, "position": pos,
-            "rows": " ".join(sorted(map(str, g.objects(record, d.DSBP.evidenceRow)))),
-            "disposition": kind, "reason": REASONS[(kind, pos)]}
+            "rows": " ".join(sorted(map(str, g.objects(record, d.DSBP.evidenceRow)))), "sources": "", "basis": "",
+            "disposition": kind, "reason": REASONS[key]}
 
 
 def apply(g: rdflib.Graph, rows: list[dict], approved: set[str]) -> tuple[list[dict], list[dict], list[str]]:
@@ -152,8 +193,9 @@ def apply(g: rdflib.Graph, rows: list[dict], approved: set[str]) -> tuple[list[d
         table.append({"record": str(r), "kind": x["kind"], "subject": d.local_id(str(x["subject"])),
                       "subject_label": label(g, x["subject"]), "predicate": x["predicate"],
                       "object": d.local_id(str(x["object"])), "object_label": label(g, x["object"]),
-                      "position": x["position"], "rows": x["rows"], "disposition": x["disposition"],
-                      "reason": x["reason"]})
+                      "position": x["position"], "shared_level": shared_level(g, x["subject"], x["object"]),
+                      "rows": x["rows"], "sources": x["sources"], "basis": x["basis"],
+                      "disposition": x["disposition"], "reason": x["reason"]})
         fact_rows.append({"baseline_iri": str(r), "new_iri": "", "status": "excluded",
                           "note": f"{x['disposition']}: {x['reason']} ({DECISION})"})
         changed = {s for s in g.subjects(None, r) if s not in records}
