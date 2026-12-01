@@ -57,4 +57,4 @@ The 12 literal failures left need a new source, a rewording of what the text cla
 - 13 processes change, 9 join the approved list, and 19 processes still cite nothing.
 - A row that does not match B11's core (an unknown process, a passage not found, or found a different number of times than stated) is refused.
 - The release checks pass, and the taxonomy gate holds.
-- The release files equal a fresh build, byte for byte, and B3's old approved list is gone (both taken over from B11's test, and handed on to B13's test, DSBP-DEC-0084, and from it to B14's, DSBP-DEC-0085, and to B15's, DSBP-DEC-0086).
+- The release files equal a fresh build, byte for byte, and B3's old approved list is gone (both taken over from B11's test, and handed on to B13's test, DSBP-DEC-0084, and from it to B14's, DSBP-DEC-0085, and to B15's, DSBP-DEC-0086, and to B16's, DSBP-DEC-0087).

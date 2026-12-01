@@ -17,8 +17,9 @@ release files were rebuilt (validation first, DSBP-DEC-0011).
   already; 556 processes, 19 citing nothing, as before. The README's "Still open" counts are what this batch's core
   holds.
 * Checks V2 to V4 and V6 to V8 pass (V1 is left to its pinned test), and the taxonomy gate (DSBP-DEC-0045) holds.
-* The release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050). This batch's test takes that
-  comparison over from B14's.
+* Batch B16 builds on this batch's result, and its test makes the byte comparison of the release files
+  (DSBP-DEC-0050, DSBP-DEC-0087); this test took it over from B14's and handed it on. It still compares
+  removed-steps.csv with a fresh run of this batch's script.
 """
 from __future__ import annotations
 
@@ -412,38 +413,13 @@ def test_the_core_fails_check_taxonomy_only_where_listed(built, tmp_path):
     assert got == {row["id"]: int(row["count"]) for row in known}
 
 
-# The applied batch: the release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050) -----------
+# removed-steps.csv is what build_candidate.py writes, byte for byte. The release files' comparison is B16's -----------
 
-RELEASE = HERE.parents[1]
-RELEASE_FILES = {"--out": RELEASE / "ontology" / "core" / "core.ttl",
-                 "--map-out": RELEASE / "migration" / "core-process-map.csv",
-                 "--approved-out": RELEASE / "migration" / "core-approved.txt",
-                 "--steps-out": HERE / "removed-steps.csv"}
+OUTPUTS = {"--out": "core.ttl", "--map-out": "core-process-map.csv", "--approved-out": "core-approved.txt",
+           "--steps-out": "removed-steps.csv"}
 
 
-@pytest.fixture(scope="module")
-def fresh_build(tmp_path_factory):
-    out = tmp_path_factory.mktemp("fresh")
-    paths = {flag: out / path.name for flag, path in RELEASE_FILES.items()}
+def test_the_removed_steps_file_is_what_the_script_writes(tmp_path):
     subprocess.run([sys.executable, str(HERE / "build_candidate.py"),
-                    *[x for flag, path in paths.items() for x in (flag, str(path))]], check=True, cwd=HERE)
-    return paths
-
-
-@pytest.mark.parametrize("flag", sorted(RELEASE_FILES))
-def test_the_release_file_is_what_the_script_writes(fresh_build, flag):
-    assert RELEASE_FILES[flag].read_bytes() == fresh_build[flag].read_bytes()
-
-
-def test_the_release_map_has_its_columns_and_unix_line_ends():
-    data = RELEASE_FILES["--map-out"].read_bytes()
-    assert data.splitlines()[0] == b"baseline_iri,new_iri,status,note"
-    assert b"\r" not in data
-
-
-def test_the_release_approved_list_is_the_batch_list(built):
-    assert d.read_approved(RELEASE_FILES["--approved-out"]) == built[2]
-
-
-def test_b3s_approved_list_is_gone():
-    assert not (RELEASE / "migration" / "core-b3-approved.txt").exists()
+                    *[x for flag, name in OUTPUTS.items() for x in (flag, str(tmp_path / name))]], check=True, cwd=HERE)
+    assert (HERE / "removed-steps.csv").read_bytes() == (tmp_path / "removed-steps.csv").read_bytes()
