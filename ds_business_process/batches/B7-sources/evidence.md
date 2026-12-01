@@ -892,3 +892,59 @@ Read on 2026-12-01 in a browser, at https://www.irs.gov/forms-pubs/about-form-72
 
 - Page title: "About Form 720, Quarterly Federal Excise Tax Return"
 - "Use Form 720 and attachments to:" followed by the list items "Report liability by IRS number." and "Pay the excise taxes listed on the form."
+
+## Part 15: the taxes Finance collects on the company's sales, and two groupings that still wait
+
+Part 15 changes part 7's row for Finance and adds no row. Every passage below was read on 2026-12-01 in a browser, in the full text of each company's annual report on Form 10-K for the fiscal year ended December 31, 2025, at the address its key gives in the sources lists, in the notes to the financial statements unless another part is named. The passages under "Read and not counted" record what the search for Market Analysis & Insight and Trading Management found; they support no wording.
+
+### Calumet, Inc. (`clmt-10k`)
+
+- Notes, Excise and Sales Taxes: "The Company assesses, collects and remits excise taxes associated with the sale of certain of its fuel products."
+- Same: "Furthermore, the Company collects and remits sales taxes associated with certain sales of its products to non-exempt customers."
+- Same: "Accordingly, revenue from contracts with customers is net of sales-based taxes that are collected from customers and remitted to taxing authorities."
+
+### Sunoco LP (`sun-10k`)
+
+- Notes, Motor Fuel and Sales Taxes: "Certain motor fuel and sales taxes are collected from customers and remitted to governmental agencies either directly by the Partnership or through suppliers."
+
+### CVR Energy, Inc. (`cvi-10k`)
+
+- Notes, revenue recognition: "Qualifying excise and other taxes collected from customers and remitted to governmental authorities are recorded as a reduction of the transaction price."
+
+### PBF Energy Inc. (`pbf-10k`)
+
+- Notes, revenue recognition: "Excise taxes on sales of refined products that are collected from customers and remitted to various governmental agencies are reported on a net basis."
+
+### Phillips 66 (`psx-10k`)
+
+- Notes, under the heading "Taxes Collected from Customers and Remitted to Governmental Authorities": "Other sales and value-added taxes are recorded net in the “Taxes other than income taxes” line item on our consolidated statement of income."
+- Same heading, the sentence before (part of a sentence): "Excise taxes on sales of refined petroleum products and renewable fuels charged to our customers are presented net of taxes on sales of refined petroleum products and renewable fuels payable to governmental authorities"
+
+### Valero Energy Corporation (`vlo-10k`)
+
+- Notes, Note 1, Revenue Recognition: "We have elected to exclude from the measurement of the transaction price all taxes assessed by government authorities that are both imposed on and concurrent with a specific revenue-producing transaction and collected by us from a customer (e.g., sales tax, use tax, value-added tax, etc.)."
+
+### Delek US Holdings, Inc. (`dk-10k`)
+
+- Notes, Sales, Use and Excise Taxes: "Delek's policy is to exclude from revenue all taxes assessed by a governmental authority, including sales, use and excise taxes, that are both imposed on and concurrent with a specific revenue-producing transaction and collected from a customer."
+
+### Read and not counted: Market Analysis & Insight
+
+The ten annual reports above and in part 13 (Marathon Petroleum, Valero, Phillips 66, Sunoco, CVR Energy, Delek US, PBF, HF Sinclair, Par Pacific and Calumet) were searched for market analysis, market intelligence, market research or market insight, and for analysing markets, consumers, customers or competitors as work. One passage names such work:
+
+- Sunoco LP (`sun-10k`), Risk Factors: "To remain competitive, we must constantly analyze consumer preferences and competitors’ offerings and prices to ensure that we offer a selection of convenience products and services at competitive prices to meet consumer demand." (a page number and a running heading in the text are left out)
+
+One company is not three, so Market Analysis & Insight keeps waiting.
+
+### Read and not counted: Trading Management
+
+The same reports were searched for approving or reviewing trading strategies, and for the policies and limits that govern trading:
+
+- Calumet, Inc. (`clmt-10k`), Item 7A: "All strategies are reviewed on an ongoing basis by our risk management committee, which will add, remove or revise strategies in anticipation of changes in market conditions and/or in risk profiles."
+- Delek US Holdings, Inc. (`dk-10k`), Item 7A, Commodity Derivatives Trading Activities: "From time to time, we enter into active trading positions in a variety of commodity derivatives, which include forward physical contracts, swap contracts, and futures contracts."
+- Marathon Petroleum Corporation (`mpc-10k`), Item 7A: "We closely monitor and hedge our exposure to market risk on a daily basis in accordance with policies approved by our board of directors."
+- Phillips 66 (`psx-10k`), Item 7A: "Our use of derivative instruments is governed by an “Authority Limitations” document approved by our Board of Directors."
+- Valero Energy Corporation (`vlo-10k`), Item 7A: "Our positions in commodity derivative instruments are monitored and managed on a daily basis by our risk control group to ensure compliance with our stated risk management policy that is periodically reviewed with our Board and/or relevant Board committee."
+- Sunoco LP (`sun-10k`), Item 7A: "We may also engage in controlled trading in accordance with specific parameters set forth in a written risk management policy."
+
+Only Calumet names reviewing and revising strategies. Four companies name a policy that governs their derivatives or trading, approved by or reviewed with the board in three (Marathon Petroleum, Phillips 66 and Valero); that is a lead for a later wording, not yet one for Trading Management, whose wording would also have to name its other narrower processes' work.

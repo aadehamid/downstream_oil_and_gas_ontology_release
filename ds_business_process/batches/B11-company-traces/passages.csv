@@ -1,0 +1,81 @@
+id,field,old,new,reason
+DSBP-P-000213,scopeNote,"; MPC-P03 coverage check, business_architecture/business_process/proposals/MPC-P03-transfer-coverage-gaps.md (the decision of 2026-10-18).",; from the coverage check of these transfers (the decision of 2026-10-18).,The predecessor's change-proposal code and working file; the decision date stays and 1.2 keeps both.
+DSBP-P-000296,changeNote,", by MPC-P12 (the decision of 2026-10-26).",", by the decision of 2026-10-26.",The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000402,changeNote,", by MPC-P12 (the decision of 2026-10-26).",", by the decision of 2026-10-26.",The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000403,changeNote,", by MPC-P12 (the decision of 2026-10-26).",", by the decision of 2026-10-26.",The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000404,changeNote,", by MPC-P12 (the decision of 2026-10-26).",", by the decision of 2026-10-26.",The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000405,changeNote,", by MPC-P12 (the decision of 2026-10-26).",", by the decision of 2026-10-26.",The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000407,changeNote,", by MPC-P12 (the decision of 2026-10-26).",", by the decision of 2026-10-26.",The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000408,changeNote,", by MPC-P12 (the decision of 2026-10-26).",", by the decision of 2026-10-26.",The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000409,changeNote,", by MPC-P12 (the decision of 2026-10-26).",", by the decision of 2026-10-26.",The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000410,changeNote,", by MPC-P12 (the decision of 2026-10-26).",", by the decision of 2026-10-26.",The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000412,changeNote,", by MPC-P12 (the decision of 2026-10-26).",", by the decision of 2026-10-26.",The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000413,changeNote,", by MPC-P12 (the decision of 2026-10-26).",", by the decision of 2026-10-26.",The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000414,changeNote,", by MPC-P12 (the decision of 2026-10-26).",", by the decision of 2026-10-26.",The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000415,changeNote,", by MPC-P12 (the decision of 2026-10-26).",", by the decision of 2026-10-26.",The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000417,changeNote,", by MPC-P12 (the decision of 2026-10-26).",", by the decision of 2026-10-26.",The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000418,changeNote,", by MPC-P12 (the decision of 2026-10-26).",", by the decision of 2026-10-26.",The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000419,changeNote,", by MPC-P12 (the decision of 2026-10-26).",", by the decision of 2026-10-26.",The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000420,changeNote,", by MPC-P12 (the decision of 2026-10-26).",", by the decision of 2026-10-26.",The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000422,changeNote,", by MPC-P12 (the decision of 2026-10-26).",", by the decision of 2026-10-26.",The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000423,changeNote,", by MPC-P12 (the decision of 2026-10-26).",", by the decision of 2026-10-26.",The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000424,changeNote,", by MPC-P12 (the decision of 2026-10-26).",", by the decision of 2026-10-26.",The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000425,changeNote,", by MPC-P12 (the decision of 2026-10-26).",", by the decision of 2026-10-26.",The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000636,changeNote,", by MPC-P12 (the decision of 2026-10-26).",", by the decision of 2026-10-26.",The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000656,changeNote,", by MPC-P12 (the decision of 2026-10-26).",", by the decision of 2026-10-26.",The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000347,provenance,"(MPC-P05, environmental credits)",(environmental credits),The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000348,provenance,"(MPC-P05, environmental credits)",(environmental credits),The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000349,provenance,"(MPC-P05, environmental credits)",(environmental credits),The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000347,scopeNote,"Item 1). the decision of 2026-10-18, MPC-P05.",Item 1). The note follows the decision of 2026-10-18.,The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code. The note's company passage waits for a public source.
+DSBP-P-000359,scopeNote,"(the decision of 2026-10-18, MPC-P04).",(the decision of 2026-10-18).,The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code. The note's company citation waits for a public source.
+DSBP-P-000360,scopeNote,"MPC-P03 coverage check, the decision of 2026-10-19.",The note follows the decision of 2026-10-19.,The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code. The note's company passage waits for a public source.
+DSBP-P-000473,scopeNote,"(the decision of 2026-10-18, MPC-P07).",(the decision of 2026-10-18).,The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code. The note's company passage waits for a public source.
+DSBP-P-000657,scopeNote,"(the decision of 2026-10-18, MPC-P08).",(the decision of 2026-10-18).,The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code. The note's company citation waits for a public source.
+DSBP-P-000603,provenance,"(MPC-P10.1, customer onboarding)",(customer onboarding),The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000603,scopeNote,trading counterparties. MPC-P10.1 (the decision of 2026-10-23).,trading counterparties (the decision of 2026-10-23).,The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000688,changeNote,"MPC-P02b populated it with RF 1.2.1 to RF 1.2.5 (the decision of 2026-10-18), and","The decision of 2026-10-18 populated it with RF 1.2.1 to RF 1.2.5, and",The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000688,scopeNote,"(the decision of 2026-10-18, MPC-P02b).",(the decision of 2026-10-18).,The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000690,provenance,"(MPC-P01, fuels logistics)",(fuels logistics),The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000691,provenance,"(MPC-P01, fuels logistics)",(fuels logistics),The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000692,provenance,"(MPC-P01, fuels logistics)",(fuels logistics),The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000693,provenance,"(MPC-P01, fuels logistics)",(fuels logistics),The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000694,provenance,"(MPC-P01, fuels logistics)",(fuels logistics),The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000695,provenance,"(MPC-P01, fuels logistics)",(fuels logistics),The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000696,provenance,"(MPC-P01, fuels logistics)",(fuels logistics),The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000697,provenance,"(MPC-P01, fuels logistics)",(fuels logistics),The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000698,provenance,"(MPC-P01, fuels logistics)",(fuels logistics),The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000699,provenance,"(MPC-P01, fuels logistics)",(fuels logistics),The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000700,provenance,"(MPC-P01, fuels logistics)",(fuels logistics),The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000701,provenance,"(MPC-P01, fuels logistics)",(fuels logistics),The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000702,provenance,"(MPC-P01, fuels logistics)",(fuels logistics),The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000703,provenance,"(MPC-P02b, turnaround coordination)",(turnaround coordination),The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000704,provenance,"(MPC-P02b, turnaround coordination)",(turnaround coordination),The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000705,provenance,"(MPC-P02b, turnaround coordination)",(turnaround coordination),The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000706,provenance,"(MPC-P02b, turnaround coordination)",(turnaround coordination),The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000707,provenance,"(MPC-P02b, turnaround coordination)",(turnaround coordination),The predecessor's change-proposal code; the decision date stays and 1.2 keeps the code.
+DSBP-P-000484,editorialNote,the single BLOCKING finding of step3c-workbook-validate.py,the single blocking finding of 1.2's workbook validation script,The predecessor's script name; the note names it in words and 1.2 keeps the name.
+assuredBy,bibliographicCitation,"step4-decisions.md,","1.2's Step 4 modelling decisions,",The predecessor's working file name; the citation names the record in words and 1.2 keeps the file name.
+cadence,bibliographicCitation,"step4-decisions.md,","1.2's Step 4 modelling decisions,",The predecessor's working file name; the citation names the record in words and 1.2 keeps the file name.
+conceptKind,bibliographicCitation,"step4-decisions.md,","1.2's Step 4 modelling decisions,",The predecessor's working file name; the citation names the record in words and 1.2 keeps the file name.
+constrainedBy,bibliographicCitation,"step4-decisions.md,","1.2's Step 4 modelling decisions,",The predecessor's working file name; the citation names the record in words and 1.2 keeps the file name.
+governanceStatus,bibliographicCitation,"step4-decisions.md,","1.2's Step 4 modelling decisions,",The predecessor's working file name; the citation names the record in words and 1.2 keeps the file name.
+holdReason,bibliographicCitation,"step4-decisions.md,","1.2's Step 4 modelling decisions,",The predecessor's working file name; the citation names the record in words and 1.2 keeps the file name.
+holdStatus,bibliographicCitation,"step4-decisions.md,","1.2's Step 4 modelling decisions,",The predecessor's working file name; the citation names the record in words and 1.2 keeps the file name.
+keyInputFlow,bibliographicCitation,"step4-decisions.md,","1.2's Step 4 modelling decisions,",The predecessor's working file name; the citation names the record in words and 1.2 keeps the file name.
+lifecycleStatus,bibliographicCitation,"step4-decisions.md,","1.2's Step 4 modelling decisions,",The predecessor's working file name; the citation names the record in words and 1.2 keeps the file name.
+operatingMode,bibliographicCitation,"step4-decisions.md,","1.2's Step 4 modelling decisions,",The predecessor's working file name; the citation names the record in words and 1.2 keeps the file name.
+planningLevel,bibliographicCitation,"step4-decisions.md,","1.2's Step 4 modelling decisions,",The predecessor's working file name; the citation names the record in words and 1.2 keeps the file name.
+primaryOutputFlow,bibliographicCitation,"step4-decisions.md,","1.2's Step 4 modelling decisions,",The predecessor's working file name; the citation names the record in words and 1.2 keeps the file name.
+priorPreferredLabel,bibliographicCitation,"step4-decisions.md,","1.2's Step 4 modelling decisions,",The predecessor's working file name; the citation names the record in words and 1.2 keeps the file name.
+requires,bibliographicCitation,"step4-decisions.md,","1.2's Step 4 modelling decisions,",The predecessor's working file name; the citation names the record in words and 1.2 keeps the file name.
+responsibleDomain,bibliographicCitation,"step4-decisions.md,","1.2's Step 4 modelling decisions,",The predecessor's working file name; the citation names the record in words and 1.2 keeps the file name.
+taxonomyLevel,bibliographicCitation,step4-decisions.md:35-37,"1.2's Step 4 modelling decisions, the design deltas adopted from external review","The predecessor's working file name and line numbers; the citation names the record and the section those lines sit in, in words, and 1.2 keeps the file name and lines."
+dependsOnOutputOf,bibliographicCitation,"verb-predicate-mapping-v2.md,","1.2's verb-to-predicate mapping,",The predecessor's working file name; the citation names the record in words and 1.2 keeps the file name.
+enabledBy,bibliographicCitation,"verb-predicate-mapping-v2.md,","1.2's verb-to-predicate mapping,",The predecessor's working file name; the citation names the record in words and 1.2 keeps the file name.
+governedBy,bibliographicCitation,"verb-predicate-mapping-v2.md,","1.2's verb-to-predicate mapping,",The predecessor's working file name; the citation names the record in words and 1.2 keeps the file name.
+informedBy,bibliographicCitation,"verb-predicate-mapping-v2.md,","1.2's verb-to-predicate mapping,",The predecessor's working file name; the citation names the record in words and 1.2 keeps the file name.
+precedes,bibliographicCitation,"verb-predicate-mapping-v2.md,","1.2's verb-to-predicate mapping,",The predecessor's working file name; the citation names the record in words and 1.2 keeps the file name.
+triggeredBy,bibliographicCitation,"verb-predicate-mapping-v2.md,","1.2's verb-to-predicate mapping,",The predecessor's working file name; the citation names the record in words and 1.2 keeps the file name.
+apqcMappingDecision,bibliographicCitation,"ledger-v2.md,","1.2's modelling ledger,",The predecessor's working file name; the citation names the record in words and 1.2 keeps the file name.
+plannedChildNote,bibliographicCitation,"ledger-v2.md,","1.2's modelling ledger,",The predecessor's working file name; the citation names the record in words and 1.2 keeps the file name.
+primaryPurpose,bibliographicCitation,"ledger-v2.md,","1.2's modelling ledger,",The predecessor's working file name; the citation names the record in words and 1.2 keeps the file name.

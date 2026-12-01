@@ -1,0 +1,4 @@
+id,label,field,old,new,reason
+DSBP-P-000698,Manage Marine Fleet,scopeNote,belongs to the sibling Manage Marine Service Agreements and Billing.,belongs to the sibling Manage Marine Transportation Agreements.,The sibling it names is relabeled by this batch.
+DSBP-P-000707,Reconcile Turnaround Costs and Review Performance,scopeNote,belongs to the sibling Monitor Execution and Manage Commercial Impacts;,belongs to the sibling Monitor Turnaround Execution;,The sibling it names is relabeled by this batch.
+DSBP-P-000305,Settlements & Accounting,scopeNote,into each trade to Actualizations;,into each trade to Record Actual Quantities on Trades;,The process it names is relabeled by this batch.
