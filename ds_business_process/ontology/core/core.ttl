@@ -11134,7 +11134,7 @@ Out of scope: Enterprise published forecast (CM-1-1-1-1) | trading forecast inta
     ns1:primaryOutputFlow "Operational location-level demand projections reconciled to the published forecast"@en ;
     ns1:primaryPurpose "Location-level demand projections at the granularity supply operations actually runs on."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
-    ns1:taxonomyLevel 5 .
+    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000392> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/16630> ;
@@ -15927,7 +15927,7 @@ Out of scope: Binding slate, run rate, and production plan (CM-1-1-4, PTC-002) |
     dcterms:source <https://www.eia.gov/outlooks/steo/>,
         <https://www.sciencedirect.com/science/article/pii/S2214716021000129> ;
     skos:altLabel "Operational Product Demand Management"@en ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000522> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000229> ;
     skos:definition "Manage refined-product demand on the supply side — maintaining the operational demand picture the supply chain runs on, forecasting location-level product demand for supply operations, and managing product-exchange volumes as a balancing lever — so supply operations, replenishment, and trading coordination work from one current, operational demand view."@en ;
     skos:editorialNote "Batch 19 (2026-09-20). Concept-type: process — one operational demand cycle. Batch 03 three-way forecast partition implemented: enterprise published forecast (CM-1-1-1-1), trading intake (CM-1-2-1-1-2), operational SCM-context forecasting here. APQC candidate is an unrelated documentation match."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -15950,7 +15950,7 @@ Out of scope: Enterprise published forecast (CM-1-1-1-1) | trading forecast inta
     ns1:primaryOutputFlow "Operational demand picture, location-level forecasts, and exchange-utilization plans"@en ;
     ns1:primaryPurpose "One current operational demand view behind supply operations, replenishment, and trading coordination."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
-    ns1:taxonomyLevel 4 .
+    ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000384> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/16630> ;
@@ -15978,7 +15978,7 @@ Out of scope: Exchange agreement administration and contractual imbalance calcul
     ns1:primaryOutputFlow "Proposed exchange utilization plans communicated to the owning processes"@en ;
     ns1:primaryPurpose "Exchange entitlements pulled at the right place and time — never wasted, never overdrawn."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
-    ns1:taxonomyLevel 5 .
+    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000395> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/19948> ;
@@ -16340,6 +16340,14 @@ Out of scope: The analyses (CM-1-3-1) | research governance (CM-1-3-4-2-3) | reg
     ns1:primaryPurpose "Concept verdicts earned with evidence, not enthusiasm."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
     ns1:taxonomyLevel 5 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000522> a skos:Concept ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000399> ;
+    skos:definition "Marketing sales & operations planning consist of processes that define the go-to-market approach to a level of detail that enables activity planning, forecasting, & performance review against each of the elements (customer offer, sales channel & operations, distribution network)."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000522" ;
+    skos:prefLabel "Marketing & Sales Operations Planning"@en ;
+    ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000575> a skos:Concept ;
     dcterms:provenance "Batch 29 (2026-09-20). Review onboarding wording adopted verbatim; records are requested through governed controls, never owned here. Normalized label 'Set Up Prospect' recorded as alt label and queued for the naming pass. Step 3d naming pass — normalization-only mechanical Batch 6 (2026-09-21): renamed from 'Setup Prospect' to 'Set Up Prospect'. Prior label retained as altLabel."@en ;
@@ -17279,14 +17287,6 @@ Out of scope: Capital expenditure authorization, site acquisition/divestment, an
     skos:prefLabel "New Product & Service Development"@en ;
     ns1:taxonomyLevel 3 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000522> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000399> ;
-    skos:definition "Marketing sales & operations planning consist of processes that define the go-to-market approach to a level of detail that enables activity planning, forecasting, & performance review against each of the elements (customer offer, sales channel & operations, distribution network)."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000522" ;
-    skos:prefLabel "Marketing & Sales Operations Planning"@en ;
-    ns1:taxonomyLevel 3 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000534> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/10428> ;
     dcterms:source <https://w3id.org/mpc/ontology/source/src-apqc-pcf-001>,
@@ -17835,7 +17835,7 @@ Out of scope: Allocation decisions (CM-1-1-2) | order capture and commitment (CM
     ns1:primaryOutputFlow "Current demand-supply picture with recommended actions routed to owners"@en ;
     ns1:primaryPurpose "No demand shortfall or surplus that nobody saw coming."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
-    ns1:taxonomyLevel 5 .
+    ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000386> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/19948> ;
@@ -18251,22 +18251,6 @@ Out of scope: Supply and allocation decisions (Regional Optimization, CM-1-1-2) 
     ns1:dependsOnOutputOf <https://w3id.org/ds-bp/ontology/process/DSBP-P-000109> ;
     ns1:informedBy <https://w3id.org/ds-bp/ontology/process/DSBP-P-000378> ;
     ns1:taxonomyLevel 3 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000229> a skos:Concept ;
-    dcterms:source <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1306965/000162828026017024/shel-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000001> ;
-    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0012; DSBP-DEC-0020)."@en ;
-    skos:definition "Buy, sell, exchange and trade crude oil, feedstocks and refined products, so that the refineries have the crude and feedstocks they run and the products they make reach buyers."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000229" ;
-    skos:prefLabel "Supply & Trading"@en ;
-    skos:scopeNote "Includes crude and feedstock supply, refined product supply, trading, confirmations and risk management, actualization of physical deliveries, settlement and accounting of trades, and the commercial management of product distribution, which are its children in this taxonomy. It decides what is bought, sold and delivered where. Planning volumes and timing belongs to Planning, Scheduling & Optimization, and moving and storing product belongs to Midstream & Logistics. Buying the materials and services the business uses belongs to Procurement & Supply Chain (Goods and Services)."@en ;
-    ns1:priorPreferredLabel "Supply And Trading"@en ;
-    ns1:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000287> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/16385> ;
@@ -18842,6 +18826,22 @@ Out of scope: Primary distribution movements (CM-1-1-3-6) | customer-initiated o
     ns1:primaryPurpose "Run the terminal-to-site delivery operation to demand, within cost and constraints."@en ;
     ns1:responsibleDomain "Commercial & Marketing"@en ;
     ns1:taxonomyLevel 4 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000229> a skos:Concept ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1306965/000162828026017024/shel-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000001> ;
+    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0012; DSBP-DEC-0020)."@en ;
+    skos:definition "Buy, sell, exchange and trade crude oil, feedstocks and refined products, so that the refineries have the crude and feedstocks they run and the products they make reach buyers."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000229" ;
+    skos:prefLabel "Supply & Trading"@en ;
+    skos:scopeNote "Includes crude and feedstock supply, refined product supply, trading, confirmations and risk management, actualization of physical deliveries, settlement and accounting of trades, and the commercial management of product distribution, which are its children in this taxonomy. It decides what is bought, sold and delivered where. Planning volumes and timing belongs to Planning, Scheduling & Optimization, and moving and storing product belongs to Midstream & Logistics. Buying the materials and services the business uses belongs to Procurement & Supply Chain (Goods and Services)."@en ;
+    ns1:priorPreferredLabel "Supply And Trading"@en ;
+    ns1:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000257> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/11522> ;

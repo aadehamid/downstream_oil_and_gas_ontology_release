@@ -1,12 +1,13 @@
 """Tests for batch B9, written before the release files were rebuilt (validation first, DSBP-DEC-0011).
 
 * moves.csv lists the five processes of the owner's four moves, each with its label, its parent in B8's core and
-  its new parent, and is refused when a row breaks its rules.
+  its new parent, and is refused when a row breaks its rules. The new parent of Refined Product Demand Management is
+  Claude's provisional choice, not the owner's.
 * On the core this batch builds, each moved process has its new parent as its one parent, and it and every process
   below it sit one level below their parent (check V4). Each moved subtree keeps every process it had.
 * Nothing else differs from B8's core: only the five parent links and the levels of the moved subtrees change.
 * Each moved process's map row gains the move in neutral words after its note, and no other map row changes.
-* The count of processes that cite nothing stays at 22.
+* The count of processes that cite nothing stays at 22; 47 processes change and 46 join the approved list.
 * Checks V2 to V4 and V6 to V8 pass (V1 is left to its pinned test), and the taxonomy gate (DSBP-DEC-0045) holds.
 * The decision is recorded as the owner's, with the one choice that was Claude's.
 * The release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050). This batch's test takes that
@@ -38,13 +39,14 @@ _spec.loader.exec_module(b9)
 IGNORE = frozenset({SKOS.notation})
 LEVELS = (d.CORE.taxonomyLevel, d.DSBP.taxonomyLevel)
 
-# The owner's four moves (decision card of 2026-12-01, "All four moves"); the fourth moves two processes.
+# The owner's four moves (decision card of 2026-12-01, "All four moves"); the fourth moves two processes. The new
+# parent of DSBP-P-000382 is Claude's provisional choice (delegated under DSBP-DEC-0040), which the owner can redirect.
 EXPECTED = {
     "DSBP-P-000339": ("DSBP-P-000305", "DSBP-P-000229"),
     "DSBP-P-000395": ("DSBP-P-000390", "DSBP-P-000694"),
     "DSBP-P-000632": ("DSBP-P-000399", "DSBP-P-000679"),
     "DSBP-P-000378": ("DSBP-P-000377", "DSBP-P-000400"),
-    "DSBP-P-000382": ("DSBP-P-000377", "DSBP-P-000522"),
+    "DSBP-P-000382": ("DSBP-P-000377", "DSBP-P-000229"),
 }
 
 
@@ -90,7 +92,7 @@ def moved_subtrees(g: rdflib.Graph, moves) -> set[URIRef]:
 
 # The list -----------------------------------------------------------------------------------------------------------
 
-def test_the_list_is_the_owners_four_moves(moves):
+def test_the_list_is_the_four_moves_with_the_one_provisional_parent(moves):
     assert {r["id"]: (r["from"], r["to"]) for r in moves} == EXPECTED
 
 
@@ -116,7 +118,7 @@ def test_each_moved_subtree_sits_one_level_below_its_parent(built, moves):
 def test_the_moved_processes_levels(b8, built):
     assert {cid: (d.level(b8[0], proc(cid)), d.level(built[0], proc(cid))) for cid in EXPECTED} == {
         "DSBP-P-000339": (4, 3), "DSBP-P-000395": (4, 3), "DSBP-P-000632": (3, 2),
-        "DSBP-P-000378": (4, 4), "DSBP-P-000382": (4, 4)}
+        "DSBP-P-000378": (4, 4), "DSBP-P-000382": (4, 3)}
 
 
 def test_each_moved_subtree_keeps_its_processes(b8, built, moves):
@@ -162,6 +164,12 @@ def test_the_approved_list_gains_the_changed_processes_only(b8, built):
     rows = {r["new_iri"]: r for r in built[1] if r["new_iri"]}
     changed = {d.local_id(rows[str(s)]["baseline_iri"]) for s in {t[0] for t in set(b8[0]) ^ set(built[0])}}
     assert built[2] == b8[2] | changed
+    # The figures the README and DSBP-DEC-0077 state: 47 processes change (46 change level, and Supply Network
+    # Participation Analysis changes parent only); 46 join the list, since Terminal Operations Management (CM-1-2-7-2)
+    # was on it already.
+    assert len(changed) == 47
+    assert len(built[2] - b8[2]) == 46
+    assert changed & b8[2] == {"CM-1-2-7-2"}
 
 
 def test_the_built_core_passes_the_release_checks(baseline, built):
@@ -242,15 +250,31 @@ def test_a_move_that_does_not_match_b8s_core_is_refused(b8, moves, field, value,
         b9.check_moves(g, [dict(moves[0], **{field: value})])
 
 
+def test_a_new_parent_inside_another_rows_moved_subtree_is_refused(b8, moves):
+    """Levels are set row by row, so a new parent inside another row's moved subtree would make them depend on the
+    order of the rows. DSBP-P-000340 is below Regulatory & Compliance (DSBP-P-000339), the first row."""
+    g = copy(b8[0])
+    with pytest.raises(ValueError, match="inside the subtree that DSBP-P-000339 moves"):
+        b9.check_moves(g, [moves[0], dict(moves[4], to="DSBP-P-000340")])
+    with pytest.raises(ValueError, match="inside the subtree that DSBP-P-000339 moves"):
+        b9.check_moves(g, [moves[0], dict(moves[4], to="DSBP-P-000339")])
+
+
 # The decision -------------------------------------------------------------------------------------------------------
 
 def test_the_decision_is_recorded_as_the_owners():
+    """The moves are the owner's; the provisional parent and the notes' wording are delegated, and are recorded as
+    decided only once the independent review agrees (DSBP-DEC-0055)."""
     register = (HERE.parents[1] / "registers" / "decision-register.md").read_text(encoding="utf-8")
     row = next(line for line in register.splitlines() if line.startswith(f"| {b9.DECISION} |"))
     decision = row.split(" | ")[2]
-    assert decision.endswith(" Decided (delegated under DSBP-DEC-0040)."), "the decision cell's status sentence"
+    endings = (" Proposed (delegated under DSBP-DEC-0040), pending the independent review.",
+               " Decided (delegated under DSBP-DEC-0040).")
+    assert decision.endswith(endings), "the decision cell's status sentence"
+    if decision.endswith(endings[1]):
+        assert "Independent reviewer (Claude Fable 5.2" in row, "a decided row quotes the independent review"
     assert "decided by the owner" in decision
-    assert "Proposed" not in decision
+    assert "provisional" in decision
     assert 'chose "All four moves"' in row
     assert "decision card in the project thread, 2026-12-01" in row
 

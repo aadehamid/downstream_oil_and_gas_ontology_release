@@ -1,9 +1,10 @@
 """Batch B9: four process-map moves the owner chose, applied on top of batch B8 by script.
 
 The owner chose on 2026-12-01 (decision card "Which process-map moves should I make to unblock the remaining
-groupings?", option "All four moves", DSBP-DEC-0077) to move five processes, with everything below them, to new
-parents. Each grouping they leave has a sourced wording that failed the parent test (DSBP-DEC-0065) only because of
-the process that moves.
+groupings?", option "All four moves", DSBP-DEC-0077) to move five processes, with everything below them, out of their
+groupings. Each grouping they leave has a sourced wording that failed the parent test (DSBP-DEC-0065) only because of
+the process that moves. The owner's moves name the new parent of four of them; the new parent of the fifth, Refined
+Product Demand Management, is Claude's provisional choice, delegated under DSBP-DEC-0040, which the owner can redirect.
 
 `moves.csv` lists each move: the process, its parent in B8's core, and its new parent. This script takes B8's result
 and, for each row:
@@ -84,8 +85,10 @@ def note(r: dict) -> str:
 
 def check_moves(g: rdflib.Graph, moves: list[dict]) -> None:
     """Refuses moves that do not match B8's core: each process has its label and its one parent as listed, the new
-    parent is a process, and no new parent lies inside a moved subtree, which would make a cycle."""
+    parent is a process, and no new parent lies inside a moved subtree: its own, which would make a cycle, or another
+    row's, which would make the levels depend on the order of the rows."""
     procs = d.processes(g)
+    moved = {r["id"]: B8.subtree(g, proc(r["id"])) for r in moves if proc(r["id"]) in procs}
     for r in moves:
         s = proc(r["id"])
         if s not in procs or proc(r["to"]) not in procs:
@@ -97,6 +100,9 @@ def check_moves(g: rdflib.Graph, moves: list[dict]) -> None:
             raise ValueError(f"{r['id']}: B8's core gives parents {parents}, not [{r['from']!r}]")
         if proc(r["to"]) in B8.subtree(g, s):
             raise ValueError(f"{r['id']}: its new parent {r['to']} is below it")
+        inside = sorted(o for o, sub in moved.items() if o != r["id"] and proc(r["to"]) in sub)
+        if inside:
+            raise ValueError(f"{r['id']}: its new parent {r['to']} is inside the subtree that {inside[0]} moves")
 
 
 def _set_levels(g: rdflib.Graph, root: URIRef, level: int) -> set[URIRef]:

@@ -321,4 +321,5 @@ def test_the_core_fails_check_taxonomy_only_where_listed(built, tmp_path):
 
 
 # The applied batch --------------------------------------------------------------------------------------------------
-# Batch B8's script now writes the release files, and its test takes over the byte comparison (DSBP-DEC-0050).
+# Batch B8's script, and then batch B9's, now writes the release files, and B9's test takes over the byte comparison
+# (DSBP-DEC-0050).
