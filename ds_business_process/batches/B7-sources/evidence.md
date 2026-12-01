@@ -1,6 +1,6 @@
 # Batch B7 evidence: the passages behind `changes.csv`
 
-Each row's `evidence` in `changes.csv` paraphrases the passages below. They are quoted word for word from each company's annual report on Form 10-K for the fiscal year ended December 31, 2025, or, for part 2's pipeline scheduling, from three carriers' tariffs on file with FERC (the Federal Energy Regulatory Commission, which regulates interstate oil pipeline rates and rules), or, for part 3, from regulators' pages, or, for part 5, from the pages and a report of the U.S. Energy Information Administration, a state energy agency's guidelines, federal rules and the pages of two ISO standards, or, for part 6, from federal and state rules, a regulator's FAQ, a standard contract form and three companies' published trading terms, each read on 2026-11-29 at the web address in `sources.csv` (new to the core) or in B5's `sources.csv` (already in the core), or, for part 7, from the SEC's rules, the IRS's pages and six refiners' annual reports, read on 2026-11-30 as that part says, or, for part 8, from the EIA's page and five refiners' annual reports, read on 2026-11-30 as that part says, or, for part 9, from three marine carriers' annual reports, one carrier's agreement with its parent and the Coast Guard's rules, read on 2026-11-30 as that part says, or, for part 10, from one refiner's annual report and two refiners' earnings releases filed as exhibits to Form 8-K (the current report a company files with the SEC to announce events such as its quarterly results), read on 2026-12-01 as that part says; a source already in the core by web address only is headed by that address. A tariff passage names its item number. The section of a 10-K passage is not recorded in the parts before part 5; the quoted words find it with a text search of the filing. Most passages in parts 5 and later give it. Most are in Item 1 (Business) or Item 7 (Management's Discussion and Analysis), and a few in the notes to the financial statements. Part 5's passages give their place, since they were read through a tool that saw only the start of each filing (Item 1 and the start of Item 1A); they were checked word for word against the pages on 2026-11-30, and curly apostrophes and quotation marks are copied as the pages have them. A source already in the core keeps the access date its first batch gave it.
+Each row's `evidence` in `changes.csv` paraphrases the passages below. They are quoted word for word from each company's annual report on Form 10-K for the fiscal year ended December 31, 2025, or, for part 2's pipeline scheduling, from three carriers' tariffs on file with FERC (the Federal Energy Regulatory Commission, which regulates interstate oil pipeline rates and rules), or, for part 3, from regulators' pages, or, for part 5, from the pages and a report of the U.S. Energy Information Administration, a state energy agency's guidelines, federal rules and the pages of two ISO standards, or, for part 6, from federal and state rules, a regulator's FAQ, a standard contract form and three companies' published trading terms, each read on 2026-11-29 at the web address in `sources.csv` (new to the core) or in B5's `sources.csv` (already in the core), or, for part 7, from the SEC's rules, the IRS's pages and six refiners' annual reports, read on 2026-11-30 as that part says, or, for part 8, from the EIA's page and five refiners' annual reports, read on 2026-11-30 as that part says, or, for part 9, from three marine carriers' annual reports, one carrier's agreement with its parent and the Coast Guard's rules, read on 2026-11-30 as that part says, or, for part 10, from one refiner's annual report and two refiners' earnings releases filed as exhibits to Form 8-K (the current report a company files with the SEC to announce events such as its quarterly results), read on 2026-12-01 as that part says, or, for part 11, from four companies' annual reports, the Petroleum Marketing Practices Act, and the fleet-card, rewards and distributor pages of three refiners or their card issuers, read on 2026-12-01 as that part says; a source already in the core by web address only is headed by that address. A tariff passage names its item number. The section of a 10-K passage is not recorded in the parts before part 5; the quoted words find it with a text search of the filing. Most passages in parts 5 and later give it. Most are in Item 1 (Business) or Item 7 (Management's Discussion and Analysis), and a few in the notes to the financial statements. Part 5's passages give their place, since they were read through a tool that saw only the start of each filing (Item 1 and the start of Item 1A); they were checked word for word against the pages on 2026-11-30, and curly apostrophes and quotation marks are copied as the pages have them. A source already in the core keeps the access date its first batch gave it.
 
 ## MPLX LP (`mplx-10k`)
 
@@ -680,3 +680,65 @@ Imperial Oil's annual report was downloaded in full as text on 2026-12-01 and se
 - PBF Energy's annual report (`pbf-10k`), MD&A, Other Factors: "The financial impact of planned downtime, such as major turnaround maintenance, is managed through a planning process that considers such things as the margin environment, the availability of resources to perform the needed maintenance and feed logistics," (part of a sentence). This is planning before a turnaround, not comparing its lost margin with plan afterwards.
 - Marathon Petroleum's annual report (`mpc-10k`), MD&A: "Refining planned turnaround costs increased $117 million, or $0.08 per barrel, due to the scope and timing of turnaround activity." This explains a change from the prior year, not a comparison with plan.
 - CVR Energy's annual report (`cvi-10k`), Item 1A: "In addition, our planned turnarounds for facilities and equipment reduce our revenues during the period of time that such assets are not operating and may take longer than anticipated to complete." This names a risk, not a comparison.
+
+## Part 11: selling to branded resellers and the programs behind those sales
+
+Every passage in this part was read on 2026-12-01 with the web-fetch tool, which quotes at most about 125 characters at a time, so a long sentence was read in consecutive pieces. A second read the same day checked each passage word for word against its page, except three that were read once: Marathon Petroleum's part of a sentence on ARCO dealers, Valero's sentence on the purchasers at its terminal racks, and the middle of the Act's definition of a franchise (the second read checked its opening only). The notes to the financial statements were read on EDGAR's rendered pages of each filing's notes (Marathon Petroleum: https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/R15.htm; Valero: https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/R10.htm; Phillips 66: https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/R9.htm), since the tool sees only about the first 100,000 characters of a 10-K's main document. Those pages are part of the same filing, so the passages cite the annual report's key.
+
+### U.S. Congress, Petroleum Marketing Practices Act, 15 U.S.C. 2801 (`pmpa-2801`)
+
+- 15 U.S.C. 2801(1)(A): "The term “franchise” means any contract— (i) between a refiner and a distributor, (ii) between a refiner and a retailer, (iii) between a distributor and another distributor, or (iv) between a distributor and a retailer, under which a refiner or distributor (as the case may be) authorizes or permits a retailer or distributor to use, in connection with the sale, consignment, or distribution of motor fuel, a trademark which is owned or controlled by such refiner or by a refiner which supplies motor fuel to the distributor which authorizes or permits such use."
+- 15 U.S.C. 2801(2): "The term “franchise relationship” means the respective motor fuel marketing or distribution obligations and responsibilities of a franchisor and a franchisee which result from the marketing of motor fuel under a franchise."
+
+### U.S. Congress, Petroleum Marketing Practices Act, 15 U.S.C. 2802 (`pmpa-2802`)
+
+- 15 U.S.C. 2802(b)(2)(A), among the grounds for termination or nonrenewal: "A failure by the franchisee to comply with any provision of the franchise, which provision is both reasonable and of material significance to the franchise relationship, if the franchisor first acquired actual or constructive knowledge of such failure—"
+- 15 U.S.C. 2802(b)(2)(B) and clause (i), the next such ground (part of a sentence): "A failure by the franchisee to exert good faith efforts to carry out the provisions of the franchise, if— (i) the franchisee was apprised by the franchisor in writing of such failure and was afforded a reasonable opportunity to exert good faith efforts to carry out such provisions; and"
+- 15 U.S.C. 2802(c)(10), among the events that are such grounds: "willful adulteration, mislabeling or misbranding of motor fuels or other trademark violations by the franchisee;"
+
+### Marathon Petroleum Corporation, annual report (`mpc-10k`)
+
+- Annual report, Item 1, Refined Product Sales: "Our refined products are sold to independent retailers, wholesale customers, our brand jobbers and direct dealers."
+- Annual report, Item 1, Refining & Marketing (part of a sentence): "through long-term supply contracts with direct dealers who operate locations mainly under the ARCO® brand"
+- Annual report, notes, Summary of Principal Accounting Policies, Revenue Recognition: "The vast majority of our Refining & Marketing and Renewable Diesel contracts contain pricing that is based on the market price for the product at the time of delivery."
+
+### Marathon Petroleum Corporation, fleet cards page (`mpc-fleet`)
+
+- Card Benefits, Business Savings: "Up to 7¢/gallon in fuel-volume rebates* and detailed data to manage fuel expenses"
+
+### Marathon Petroleum Corporation, rewards FAQ (`mpc-rewards`)
+
+- "Why should I sign up for Marathon ARCO Rewards?": "Marathon ARCO Rewards is a free and easy-to-use rewards program that saves you money at the fuel pump and rewards you for purchases at participating Marathon and ARCO stations."
+
+### Valero Energy Corporation, annual report (`vlo-10k`)
+
+- Annual report, Items 1 and 2, Marketing, Wholesale Rack Sales: "The principal purchasers of our products from terminal truck racks are wholesalers, distributors, retailers, and truck-delivered end users throughout the U.S., Canada, the U.K., Ireland, and Latin America." "The remainder is sold to distributors and dealers that are members of the Valero family of brands that operate branded sites in the U.S., Canada, the U.K., Ireland, and Mexico." "These sites are independently owned and are supplied by us under multi-year contracts."
+- Annual report, notes, Note 1, Revenue Recognition: "The transaction price for substantially all of our contracts is generally based on commodity market pricing (i.e., variable consideration)." "Some of our contracts also contain variable consideration in the form of sales incentives to our customers, such as discounts and rebates."
+
+### Valero Energy Corporation, fleet cards page (`vlo-fleet`)
+
+- Cards issued by WEX Bank: "Take control of business fueling expenses and start saving up to 8¢ a gallon" (quoted to the end of its link; the page's punctuation and a footnote mark follow)
+
+### Valero Energy Corporation, branded distributors page (`vlo-distrib`)
+
+- Brand Requirements: "Sites must meet minimum requirements and economic criteria to qualify for Valero branding." High-Impact Brand Advertising: "Television, radio, digital, POP and sports advertising." ValeroPay+: "Keep customers coming back with ValeroPay+." "A simple, secure, and touchless experience with personalized fuel savings that help drive more visits to your store."
+
+### Phillips 66, annual report (`psx-10k`)
+
+- Annual report, Marketing and Specialties, Marketing—United States: "Our wholesale operations utilize a network of marketers operating approximately 5,360 outlets." "In addition, we hold brand-licensing agreements covering approximately 1,460 sites."
+- Annual report, Items 1 and 2, Competition (the start and end of one sentence): "In the M&S segment, competitive factors include product properties," … "advertising and sales promotion, and development of customer loyalty to branded products."
+- Annual report, notes, Summary of Significant Accounting Policies, Revenue Recognition: "The transaction prices of our contracts with customers are either fixed or variable, with variable pricing based upon various market indices."
+
+### Phillips 66 business fleet card, page by WEX Inc. (`psx-fleet`)
+
+- "Save up to 7¢ a gallon when you fill up at over 7,500 Phillips 66®, Conoco® and 76® locations across the U.S."
+
+### Phillips 66 credit card rewards, page by Synchrony (`psx-card`)
+
+- Footnote 1 (part of a sentence): "Rewards are earned on fuel purchases made at participating Phillips 66®, Conoco®, and 76® branded retail locations"
+
+### Sunoco LP (`sun-10k`)
+
+- Item 1, Fuel Distribution Segment, Dealer and Distributor Business: "The supply contracts require, among other things, that the customers maintain the operating standards established by the applicable brand."
+- Item 1, Fuel Distribution Segment: "We continually seek to expand through the addition of new branded dealers, distributors and commission agent locations, new commercial customers and through acquisitions of contracts for existing independently operated sites from other distributors."
+- Read and not counted. Item 1, Competition: "We compete by pricing gasoline competitively, combining our retail gasoline business with convenience stores that provide a wide variety of products, and using advertising and promotional campaigns." The sentence is about Sunoco's retail business, which Retail holds, so it does not count toward advertising here.
