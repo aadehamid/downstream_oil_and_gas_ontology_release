@@ -42,7 +42,7 @@ The rest of the rewrite of 1.2's editorial notes. These are the marks of 1.2's w
 
 The 17 step names left are not notes. 16 are the citations of 16 module properties, which name a document of 1.2 by its title, "1.2's Step 4 modelling decisions" (batch B11's wording); renaming them belongs with the slice that rewrites the core's title and description and introduces 1.2. One is "(Step 3b)" in the definition of the class for an APQC mapping decision, a definition that the batch rewriting class definitions takes. The 4 playbook step references, in one editorial note, one provenance and two scope notes of DSBP-P-000109 and DSBP-P-000118, are left: they name step 7 of a playbook as the holder of an open question on loss-control ownership, and 1.2's records do not say plainly which playbook and which step 7 they mean (its playbook's own section 7 is on how the team works, and its Step 7 built the modules), so naming them in words is not mechanical.
 
-B6's 12 source comments call the predecessor "1.2", and the core does not introduce it yet; the same is true of B11's to B14's new passages and of this batch's. They wait for the slice that rewrites the core's title and description, which names 1.2 there once.
+B6's 12 source comments call the predecessor "1.2", and the core does not introduce it yet; the same is true of B11's to B14's new passages and of this batch's. They wait for the slice that rewrites the core's title and description, which names 1.2 there once. (Note of 2026-12-01: B17, DSBP-DEC-0088, introduces 1.2 in the core's description; the title stays the owner's.)
 
 ## Tests
 
@@ -56,4 +56,4 @@ B6's 12 source comments call the predecessor "1.2", and the core does not introd
 - None joins the approved list and 118 were on it; 556 processes, 19 citing nothing.
 - The "Still open" counts are what the built core holds, read from the README's own lines.
 - Checks V2 to V4 and V6 to V8 pass, and the taxonomy gate holds.
-- The release files and `removed-steps.csv` equal a fresh build, byte for byte, and B3's old approved list is gone (both taken over from B14's test, and handed on to B16's test, DSBP-DEC-0087); `removed-steps.csv` still equals a fresh run here.
+- The release files and `removed-steps.csv` equal a fresh build, byte for byte, and B3's old approved list is gone (both taken over from B14's test, and handed on to B16's test, DSBP-DEC-0087, and from it to B17's, DSBP-DEC-0088); `removed-steps.csv` still equals a fresh run here.

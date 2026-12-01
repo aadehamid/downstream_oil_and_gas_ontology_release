@@ -1218,6 +1218,7 @@ assuredBy
 cadence
 conceptKind
 constrainedBy
+core
 dependsOnOutputOf
 enabledBy
 governanceStatus

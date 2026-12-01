@@ -1,6 +1,6 @@
 # Batch B16: the rewrite of 1.2's editorial notes, part 4, the short forms of 1.2's review batches
 
-Status: applied, DSBP-DEC-0087 (decided, delegated under DSBP-DEC-0040). `build_candidate.py --out --map-out --approved-out --shorthands-out` applies the batch on top of batch B15 and writes the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv`, `../../migration/core-approved.txt` and this folder's `removed-shorthands.csv`. This batch's test takes the byte comparison over from B15's (DSBP-DEC-0050).
+Status: applied, DSBP-DEC-0087 (decided, delegated under DSBP-DEC-0040). `build_candidate.py --out --map-out --approved-out --shorthands-out` applies the batch on top of batch B15 and wrote the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv` and `../../migration/core-approved.txt`, until batch B17's script took over those files on top of this one's result (DSBP-DEC-0088), and writes this folder's `removed-shorthands.csv`. This batch's test took the byte comparison of the release files over from B15's (DSBP-DEC-0050) and handed it on to B17's; it still compares `removed-shorthands.csv` with a fresh run.
 
 ## Why
 
@@ -41,7 +41,7 @@ The rest of the rewrite of 1.2's editorial notes. These are the marks of 1.2's w
 
 The batch citations grow from B15's 566 on 270 because the 220 short forms join them, written out, and because B15's count read "batch" and a number only, not "batches" and a number (18 such citations on B15's core). The option letters stay: each names which option of a question of 1.2's the decision owner or the subject matter expert chose ("Q2 decision (the decision owner, Option A)"), and the options themselves are written only in 1.2, so the letter cannot be named in words by rule.
 
-B6's 12 source comments call the predecessor "1.2", and the core does not introduce it yet; the same is true of B11's to B15's new passages and of this batch's 11 key input flows that say "1.2's review batch". They wait for the slice that rewrites the core's title and description, which names 1.2 there once.
+B6's 12 source comments call the predecessor "1.2", and the core does not introduce it yet; the same is true of B11's to B15's new passages and of this batch's 11 key input flows that say "1.2's review batch". They wait for the slice that rewrites the core's title and description, which names 1.2 there once. (Note of 2026-12-01: B17, DSBP-DEC-0088, names it in the core's description; the title stays the owner's.)
 
 ## Tests
 
@@ -56,4 +56,4 @@ B6's 12 source comments call the predecessor "1.2", and the core does not introd
 - None joins the approved list and 113 were on it; 556 processes, 19 citing nothing.
 - The "Still open" counts are what the built core holds, read from the README's own lines.
 - Checks V2 to V4 and V6 to V8 pass, and the taxonomy gate holds.
-- The release files and `removed-shorthands.csv` equal a fresh build, byte for byte, and B3's old approved list is gone (both taken over from B15's test).
+- The release files and `removed-shorthands.csv` equal a fresh build, byte for byte, and B3's old approved list is gone (both taken over from B15's test, and handed on to B17's test, DSBP-DEC-0088); `removed-shorthands.csv` still equals a fresh run here.
