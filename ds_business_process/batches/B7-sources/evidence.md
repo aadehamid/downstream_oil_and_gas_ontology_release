@@ -717,7 +717,7 @@ Every passage in this part was read on 2026-12-01 with the web-fetch tool, which
 
 ### Valero Energy Corporation, fleet cards page (`vlo-fleet`)
 
-- Cards issued by WEX Bank: "Take control of business fueling expenses and start saving up to 8¢ a gallon" (the page then has a footnote mark)
+- Cards issued by WEX Bank: "Take control of business fueling expenses and start saving up to 8¢ a gallon" (quoted to the end of its link; the page's punctuation and a footnote mark follow)
 
 ### Valero Energy Corporation, branded distributors page (`vlo-distrib`)
 
