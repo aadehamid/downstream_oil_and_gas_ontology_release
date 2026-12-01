@@ -10,7 +10,7 @@ This batch does not name the rules the batches stand for. The cited batches stay
 
 ## What changes
 
-`rules.csv` lists 5 rules. Each is a regular expression applied to every scope note, editorial note, provenance and key input flow of a process, in order, longest list first. Each states how many matches it makes and in how many values, and gives a real passage of B15's core that it must turn into its stated result.
+`rules.csv` lists 5 rules. Each is a regular expression applied to every scope note, editorial note, provenance and key input flow of a process, in order, longest list first, with its replacement and, for key input flows, the same replacement after "1.2's review ". Each states how many matches it makes and in how many values, and gives a real passage of B15's core that it must turn into its stated result.
 
 | Rule | Matches | Was | Now |
 |---|---|---|---|
@@ -20,7 +20,7 @@ This batch does not name the rules the batches stand for. The cited batches stay
 | R4 | 29, in 26 values | "governance, approval, and publication (b11/12 exclusions carried forward)" | "governance, approval, and publication (batches 11/12 exclusions carried forward)" |
 | R5 | 181, in 120 values | "the lease chain (contract b09, actualization b13, settlement ..." | "the lease chain (contract batch 09, actualization batch 13, settlement ..." |
 
-A list keeps its numbers in their order and drops the second and later b's, which some lists carry ("b10/b23") and some do not ("b23/24"). Each process the rules change gets the change note "Revised by batch B16 under DSBP-DEC-0087."
+A list keeps its numbers in their order and drops the second and later b's, which some lists carry ("b10/b23") and some do not ("b23/24"). A key input flow names what flows into a process, and there a bare "(batch 37)" could be read as a batch of product, so in key input flows each rule writes the batch as 1.2's review batch: "Daily reconciled positions (b37)" becomes "Daily reconciled positions (1.2's review batch 37)". 11 of the matches sit in key input flows, in 11 values on 10 processes. Elsewhere the citation sits in a note about 1.2's review, which names it as a batch of that review already ("per the batch 04 decision"). Each process the rules change gets the change note "Revised by batch B16 under DSBP-DEC-0087."
 
 `removed-shorthands.csv` records each of the 220 replaced passages, one row per match with the process, the field, the rule, the batch numbers and the passage. The migration map gives each process's 1.2 IRI.
 
@@ -46,7 +46,8 @@ B6's 12 source comments call the predecessor "1.2", and the core does not introd
 ## Tests
 
 `test_b16_review_shorthands.py` was written before the release files were rebuilt, and failed on them until they were:
-- `rules.csv` is the 5 rules above, 220 matches, each with the pattern and replacement the test writes out itself. A rule with no ID of its own, a pattern that does not compile or matches no short form, a count that is not a whole number of 1 or more, more values than matches, no reason, or an example it does not turn into its stated result, that keeps a short form or changes a number or date, is refused.
+- `rules.csv` is the 5 rules above, 220 matches, each with the pattern and replacement the test writes out itself, and in key input flows that replacement after "1.2's review ". No key input flow keeps a bare batch citation in any letter case; 11 cite 1.2's review batches, in 11 values on 10 processes.
+- The README's counts of what changes (the table, and the matches, batch numbers, values, processes and fields) are what the build has. A rule with no ID of its own, a pattern that does not compile or matches no short form, a count that is not a whole number of 1 or more, more values than matches, no reason, or an example it does not turn into its stated result, that keeps a short form or changes a number or date, is refused.
 - A rule whose matches or values on B15's core are not the ones it states is refused, and so is one that drops a number.
 - On the built core, no literal keeps a short form in either letter case, except DSBP's own batches after the word "batch"; each changed literal equals the old one with the rules applied, written out again in the test, with the same language tag and datatype, and nothing else changed; every number and date is kept.
 - `removed-shorthands.csv` is what the script writes, byte for byte: 220 rows, 278 batch numbers, each passage in its process's field on B15's core and gone from the built core. Every batch number it cites is one of the batches whose labels B14's `removed-labels.csv` keeps.

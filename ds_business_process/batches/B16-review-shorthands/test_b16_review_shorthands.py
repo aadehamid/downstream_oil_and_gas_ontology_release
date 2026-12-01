@@ -59,6 +59,9 @@ PINNED = {
 # A batch in the short form, in either letter case: "b26", "B26", "b23/24".
 ANY_SHORT = re.compile(r"\b[Bb]\d+(?:/[Bb]?\d+)*\b")
 NUMBER = re.compile(r"\d+")
+FLOW_PREFIX = "1.2's review "
+# Matches in key input flows: 11, in 11 values on 10 processes.
+FLOW_MATCHES, FLOW_VALUES, FLOW_PROCESSES = 11, 11, 10
 FIELD = {name: pred for pred, name in b16.FIELDS.items()}
 
 
@@ -99,6 +102,9 @@ def test_the_rules_are_the_slice(rules):
     assert {r["id"]: (int(r["count"]), int(r["values"])) for r in rules} == MATCHES
     assert sum(int(r["count"]) for r in rules) == 220
     assert {r["id"]: (r["pattern"], r["replacement"]) for r in rules} == PINNED
+    # In a key input flow each rule writes the batch as 1.2's review batch, so "(batch 37)" is not read as a batch of
+    # product; written out here too.
+    assert {r["id"]: r["flow_replacement"] for r in rules} == {k: FLOW_PREFIX + v for k, (_, v) in PINNED.items()}
 
 
 def test_each_rules_example_gives_its_result(rules):
@@ -141,12 +147,13 @@ def test_each_changed_literal_is_the_old_one_with_the_rules_applied(b15, built):
                 # Written out here rather than through the script's rewrite(), so a wrong script fails. The whole
                 # literal is compared, its language tag and datatype too.
                 text = new = str(lit)
+                flow = pred == FIELD["keyInputFlow"]
                 for pattern, replacement in PINNED.values():
-                    new = re.sub(pattern, replacement, new)
+                    new = re.sub(pattern, (FLOW_PREFIX if flow else "") + replacement, new)
                 expected.add(Literal(new, lang=lit.language, datatype=lit.datatype))
                 if new != text:
                     n += 1
-                    assert NUMBER.findall(new) == NUMBER.findall(text), d.local_id(str(s))
+                    assert NUMBER.findall(new.replace(FLOW_PREFIX, "")) == NUMBER.findall(text), d.local_id(str(s))
             assert after == expected, (d.local_id(str(s)), str(pred))
     assert n == VALUES
 
@@ -195,6 +202,49 @@ def test_only_the_four_fields_and_change_notes_change_from_b15(b15, built):
     note = Literal(f"Revised by batch B16 under {b16.DECISION}.", lang="en")
     assert added_notes == {(s, SKOS.changeNote, note) for s in changed}
     assert len([t for t in set(g0) - set(g1)]) == VALUES
+
+
+def test_no_key_input_flow_keeps_a_bare_batch_citation(b15, built):
+    # A key input flow names what flows in; "Daily reconciled positions (batch 37)" could be read as a batch of
+    # product, so every batch it cites is written as 1.2's review batch, in any letter case.
+    bare = re.compile(r"(?<!1\.2's review )\bbatch(?:es)? \d", re.I)
+    cited = re.compile(r"1\.2's review batch(?:es)? \d")
+    flows = [(s, str(o)) for s, p, o in texts(built[0]) if p == FIELD["keyInputFlow"]]
+    assert not [(d.local_id(str(s)), t) for s, t in flows if bare.search(t)]
+    hits = [(s, t) for s, t in flows if cited.search(t)]
+    assert (sum(len(cited.findall(t)) for _, t in hits), len(hits), len({s for s, _ in hits})) == (
+        FLOW_MATCHES, FLOW_VALUES, FLOW_PROCESSES)
+    assert not any(cited.search(str(o)) for _, p, o in texts(b15[0]) if p == FIELD["keyInputFlow"])
+
+
+# The README's counts of what changes, outside "Still open", each as its sentence states it.
+WHAT_CHANGES = [
+    (r"220 matches, citing 278 batch numbers, change 147 values on 113 processes: 111 of the matches sit in scope "
+     r"notes, 79 in editorial notes, 19 in provenances and 11 in key input flows\.", None),
+    (r"^`removed-shorthands\.csv` records each of the 220 replaced passages,", None),
+    (r"All 113 were on the approved list", None),
+]
+
+
+def test_the_readme_states_what_changes(shorthands):
+    text = (HERE / "README.md").read_text(encoding="utf-8")
+    for line, _ in WHAT_CHANGES:
+        assert re.search(line, text, re.M), line
+    assert "Daily reconciled positions (1.2's review batch 37)" in text
+    # The table: each rule's matches, and its values where they differ, as the build has them.
+    for rid, (count, values) in MATCHES.items():
+        cell = f"| {rid} | {count} |" if count == values else f"| {rid} | {count}, in {values} values |"
+        assert cell in text, rid
+    fields = {}
+    for row in shorthands:
+        fields[row["field"]] = fields.get(row["field"], 0) + 1
+    numbers = sum(len(row["batches"].split("/")) for row in shorthands)
+    stated = re.search(r"(\d+) matches, citing (\d+) batch numbers, change (\d+) values on (\d+) processes: (\d+) of "
+                       r"the matches sit in scope notes, (\d+) in editorial notes, (\d+) in provenances and (\d+) in "
+                       r"key input flows", text, re.M).groups()
+    assert tuple(map(int, stated)) == (len(shorthands), numbers, VALUES, CHANGED, fields["scopeNote"],
+                                       fields["editorialNote"], fields["provenance"], fields["keyInputFlow"])
+    assert fields["keyInputFlow"] == FLOW_MATCHES
 
 
 def test_the_counts(b15, built):
@@ -340,6 +390,7 @@ def raw():
     ({"example_new": "ions failing the single-lifecycle test (batches 04/07/11/12/15/22 pattern); horizon continuous."},
      "the example gives"),
     ({"replacement": r"batches \1/\2/\3/\4/\5"}, "the example gives"),
+    ({"flow_replacement": r"batches \1/\2/\3/\4/\5/\6"}, "in a key input flow"),
 ])
 def test_a_broken_rule_is_refused(tmp_path, change, message):
     with pytest.raises(ValueError, match=message):

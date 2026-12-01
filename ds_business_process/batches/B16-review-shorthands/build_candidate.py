@@ -13,6 +13,8 @@ a process, longest list first:
 - R3, 3 matches: a list of three;
 - R4, 29 matches: a list of two;
 - R5, 181 matches: one batch.
+In a key input flow, where a bare "(batch 37)" could be read as a batch of product, each rule writes the batch as
+1.2's review batch ("Daily reconciled positions (1.2's review batch 37)"): 11 matches, in 11 values on 10 processes.
 Each rule states how many matches it makes and in how many values, and gives a real passage of B15's core that it must
 turn into its stated result. 220 citations, 278 batch numbers, change 147 values on 113 processes. Every number and
 date stays, and no claim changes: the citations still name the same batches, and each still resolves through batch
@@ -48,7 +50,8 @@ DECISION = "DSBP-DEC-0087"
 RULES = HERE / "rules.csv"
 REMOVED = HERE / "removed-shorthands.csv"
 REMOVED_COLUMNS = ["id", "field", "rule", "batches", "passage"]
-COLUMNS = ["id", "pattern", "replacement", "count", "values", "example_old", "example_new", "reason"]
+COLUMNS = ["id", "pattern", "replacement", "flow_replacement", "count", "values", "example_old", "example_new",
+           "reason"]
 FIELDS = {SKOS.scopeNote: "scopeNote", SKOS.editorialNote: "editorialNote", DCTERMS.provenance: "provenance",
           d.CORE.keyInputFlow: "keyInputFlow"}
 DATE = re.compile(r"20\d\d-\d\d-\d\d")
@@ -57,6 +60,11 @@ SHORT = re.compile(r"\bb\d+(?:/b?\d+)*\b")
 # The same in either letter case, which no result may keep.
 ANY_SHORT = re.compile(r"\b[Bb]\d+(?:/[Bb]?\d+)*\b")
 NUMBER = re.compile(r"\d+")
+# In a key input flow a bare "(batch 37)" could be read as a batch of product, so there a rule writes the batch as
+# 1.2's review batch; this is a citation left bare in a key input flow.
+FLOW = "keyInputFlow"
+FLOW_PREFIX = "1.2's review "
+BARE_IN_FLOW = re.compile(r"(?<!1\.2's review )\bbatch(?:es)? \d")
 
 
 def _load(name: str, folder: str):
@@ -107,13 +115,21 @@ def read_rules(path: Path = RULES) -> list[dict]:
             raise ValueError(f"{r['id']}: the example's result still carries a short form")
         if NUMBER.findall(r["example_old"]) != NUMBER.findall(r["example_new"]):
             raise ValueError(f"{r['id']}: the result must keep the old numbers and dates, in order, and add none")
+        if r["flow_replacement"] != FLOW_PREFIX + r["replacement"]:
+            raise ValueError(f"{r['id']}: in a key input flow the replacement must be {FLOW_PREFIX!r} and the "
+                             f"replacement, not {r['flow_replacement']!r}")
     return rows
 
 
-def rewrite(text: str, rules: list[dict]) -> str:
-    """The text with every rule applied, in order."""
+def replacement(r: dict, field: str) -> str:
+    """The rule's replacement in this field: in a key input flow, the batch written as 1.2's review batch."""
+    return r["flow_replacement"] if field == FLOW else r["replacement"]
+
+
+def rewrite(text: str, rules: list[dict], field: str = "") -> str:
+    """The text with every rule applied, in order, as in the given field."""
     for r in rules:
-        text = r["rx"].sub(r["replacement"], text)
+        text = r["rx"].sub(replacement(r, field), text)
     return text
 
 
@@ -135,10 +151,12 @@ def apply(g: rdflib.Graph, rows: list[dict], rules: list[dict]) -> set[str]:
                     if n:
                         found[r["id"]][0] += n
                         found[r["id"]][1] += 1
-                    text = r["rx"].sub(r["replacement"], text)
+                    text = r["rx"].sub(replacement(r, FIELDS[pred]), text)
                 if text != str(o):
-                    if NUMBER.findall(text) != NUMBER.findall(str(o)):
+                    if NUMBER.findall(text.replace(FLOW_PREFIX, "")) != NUMBER.findall(str(o)):
                         raise ValueError(f"{d.local_id(str(s))}: a rule changed the numbers or dates")
+                    if FIELDS[pred] == FLOW and BARE_IN_FLOW.search(text):
+                        raise ValueError(f"{d.local_id(str(s))}: a key input flow keeps a bare batch citation")
                     edits.append((s, pred, o, text))
     for r in rules:
         if found[r["id"]] != [int(r["count"]), int(r["values"])]:
@@ -168,7 +186,7 @@ def removed_shorthands(g: rdflib.Graph, rules: list[dict]) -> list[dict]:
                     for m in r["rx"].finditer(text):
                         out.append({"id": d.local_id(str(s)), "field": name, "rule": r["id"],
                                     "batches": "/".join(NUMBER.findall(m.group(0))), "passage": m.group(0)})
-                    text = r["rx"].sub(r["replacement"], text)
+                    text = r["rx"].sub(replacement(r, name), text)
     return out
 
 

@@ -9379,7 +9379,7 @@ Out of scope: Financial accounting/reporting and taxonomy (Finance) | procuremen
     ns1:conceptKind <https://w3id.org/mpc/ontology/modules/core/concept-kind/process> ;
     ns1:keyInputFlow "Governed spend data (Finance, Procurement)"@en,
         "allocations (CM-1-3-5-3-5)"@en,
-        "measurement framework (batch 24)"@en ;
+        "measurement framework (1.2's review batch 24)"@en ;
     ns1:operatingMode <https://w3id.org/mpc/ontology/modules/core/operating-mode/periodic> ;
     ns1:primaryOutputFlow "Spend findings with stated cost basis, variances, and efficiency evidence"@en ;
     ns1:primaryPurpose "Knowing where the money actually went before allocating more."@en ;
@@ -12921,8 +12921,8 @@ Out of scope: Tax positions, filings ownership, rulings, and interpretations (Ta
     ns1:conceptKind <https://w3id.org/mpc/ontology/modules/core/concept-kind/process> ;
     ns1:dependsOnOutputOf <https://w3id.org/ds-bp/ontology/process/DSBP-P-000636> ;
     ns1:keyInputFlow "Tax function directions and calendars"@en,
-        "Transaction tax lines (batch 36)"@en,
-        "governed tax master data (batch 31)"@en,
+        "Transaction tax lines (1.2's review batch 36)"@en,
+        "governed tax master data (1.2's review batch 31)"@en,
         "remittance processes"@en ;
     ns1:operatingMode <https://w3id.org/mpc/ontology/modules/core/operating-mode/periodic> ;
     ns1:primaryOutputFlow "Reconciled indirect-tax positions and prepared, evidenced, Tax-approved returns and reports"@en ;
@@ -15731,7 +15731,7 @@ Out of scope: Methodology setting, segmentation, model governance, and accountin
     ns1:keyInputFlow "Aging and loss experience"@en,
         "Finance-approved methodology and delegations"@en,
         "collection statuses"@en,
-        "portfolio and program risk data (batches 34/29)"@en ;
+        "portfolio and program risk data (1.2's review batches 34/29)"@en ;
     ns1:operatingMode <https://w3id.org/mpc/ontology/modules/core/operating-mode/periodic> ;
     ns1:primaryOutputFlow "Determined allowances and recorded write-offs, delivered through close with complete estimation evidence"@en ;
     ns1:primaryPurpose "The receivables on the books are worth what the books say — provably, per the approved model."@en ;
@@ -17961,7 +17961,7 @@ Out of scope: Claim approval (Legal, Compliance) | brand standards (CM-1-3-6-7) 
     ns1:conceptKind <https://w3id.org/mpc/ontology/modules/core/concept-kind/process> ;
     ns1:keyInputFlow "The communications plan (CM-1-3-5-3-6)"@en,
         "claims territory (CM-1-3-3-5-3)"@en,
-        "measurement framework (batch 24)"@en,
+        "measurement framework (1.2's review batch 24)"@en,
         "mix and budgets (CM-1-3-5-3-3/-5)"@en ;
     ns1:operatingMode <https://w3id.org/mpc/ontology/modules/core/operating-mode/event-driven> ;
     ns1:precedes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000531>,
@@ -18134,7 +18134,7 @@ Out of scope: Enterprise regulatory compliance, Tax compliance, SOX design, and 
     ns1:conceptKind <https://w3id.org/mpc/ontology/modules/core/concept-kind/process> ;
     ns1:dependsOnOutputOf <https://w3id.org/ds-bp/ontology/process/DSBP-P-000643>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000644> ;
-    ns1:keyInputFlow "Daily reconciled positions (batch 37)"@en,
+    ns1:keyInputFlow "Daily reconciled positions (1.2's review batch 37)"@en,
         "GL balances"@en,
         "audit requests"@en,
         "control operation records"@en ;
@@ -18168,7 +18168,7 @@ Out of scope: Reported-sales validation (CM-1-3-6-8-1) | agreement terms, interp
     ns1:dependsOnOutputOf <https://w3id.org/ds-bp/ontology/process/DSBP-P-000594> ;
     ns1:enabledBy <https://w3id.org/ds-bp/ontology/process/DSBP-P-000593> ;
     ns1:keyInputFlow "Finance treatment directions"@en,
-        "Validated reported sales (batch 30)"@en,
+        "Validated reported sales (1.2's review batch 30)"@en,
         "audit findings"@en,
         "executed agreements and terms"@en ;
     ns1:operatingMode <https://w3id.org/mpc/ontology/modules/core/operating-mode/periodic> ;
@@ -18197,7 +18197,7 @@ Out of scope: Staffing, technology, capital, and service-level decisions (Their 
     ns1:dependsOnOutputOf <https://w3id.org/ds-bp/ontology/process/DSBP-P-000629> ;
     ns1:keyInputFlow "Delivery, operations, channel, and workforce data"@en,
         "Finance-approved cost methods"@en,
-        "follow-up signals (batch 35)"@en ;
+        "follow-up signals (1.2's review batch 35)"@en ;
     ns1:operatingMode <https://w3id.org/mpc/ontology/modules/core/operating-mode/periodic> ;
     ns1:primaryOutputFlow "The integrated service performance view informing accountable owners"@en ;
     ns1:primaryPurpose "One integrated, evidence-layer view of how the service operation actually performs."@en ;
@@ -20026,7 +20026,7 @@ Out of scope: Price, terms, and rebate determination (their owners) | tax positi
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000611> ;
     ns1:enabledBy <https://w3id.org/ds-bp/ontology/process/DSBP-P-000596>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000597> ;
-    ns1:keyInputFlow "Confirmed channel evidence (batch 33)"@en,
+    ns1:keyInputFlow "Confirmed channel evidence (1.2's review batch 33)"@en,
         "authorized correction instructions"@en,
         "established terms"@en,
         "governed price/discount, tax, and customer master data"@en ;
@@ -20094,7 +20094,7 @@ Out of scope: Credit-memo and correction issuance (CM-1-3-8-1 controlled documen
     ns1:conceptKind <https://w3id.org/mpc/ontology/modules/core/concept-kind/capability> ;
     ns1:enabledBy <https://w3id.org/ds-bp/ontology/process/DSBP-P-000618> ;
     ns1:keyInputFlow "Finance methodology and delegations"@en,
-        "Routed disputes, short-pays, and deductions (batches 35/36/37)"@en,
+        "Routed disputes, short-pays, and deductions (1.2's review batches 35/36/37)"@en,
         "overdue receivables and aging"@en,
         "the governed evidence chain (billing, fulfillment, contracts, tax)"@en ;
     ns1:operatingMode <https://w3id.org/mpc/ontology/modules/core/operating-mode/continuous> ;
@@ -20551,7 +20551,7 @@ Out of scope: Framework definition (batches 23/24 rows) | metrics stewardship (C
     ns1:dependsOnOutputOf <https://w3id.org/ds-bp/ontology/process/DSBP-P-000426>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000562>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000570> ;
-    ns1:keyInputFlow "Measurement frameworks (batches 23/24)"@en,
+    ns1:keyInputFlow "Measurement frameworks (1.2's review batches 23/24)"@en,
         "governed spend and outcome data (Finance, execution processes)"@en,
         "stewarded metrics (CM-1-3-1-6)"@en ;
     ns1:operatingMode <https://w3id.org/mpc/ontology/modules/core/operating-mode/periodic> ;
