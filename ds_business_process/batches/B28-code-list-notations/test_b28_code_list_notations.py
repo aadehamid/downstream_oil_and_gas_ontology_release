@@ -124,6 +124,13 @@ def test_a_value_in_two_schemes_is_refused(b27):
         b28.notations(g)
 
 
+def test_a_value_in_no_scheme_is_refused(b27):
+    g = bare_copy(b27)
+    g.remove((d.DSBP["cadence/daily"], SKOS.inScheme, None))
+    with pytest.raises(ValueError, match="in 0 schemes"):
+        b28.notations(g)
+
+
 def test_a_notation_another_value_of_the_scheme_holds_is_refused(b27):
     g = bare_copy(b27)
     g.add((d.DSBP["cadence/weekly"], SKOS.notation, Literal("cadence/daily")))
@@ -174,6 +181,12 @@ def test_the_built_core_passes_v8(built):
 TAXONOMY = HERE.parents[2] / "skills" / "ontology" / "scripts" / "check_taxonomy.py"
 KNOWN = HERE / "taxonomy-known.csv"
 KNOWN_BEFORE = HERE.parent / "B26-relationship-vocabulary" / "taxonomy-known.csv"
+KNOWN_BEFORE_B26 = HERE.parent / "B22-fact-dispositions" / "taxonomy-known.csv"  # the last list before B26's
+
+
+def known_counts(path: Path) -> dict[str, int]:
+    with path.open(encoding="utf-8") as fh:
+        return {r["id"]: int(r["count"]) for r in csv.DictReader(fh)}
 
 
 def taxonomy_failures(g: rdflib.Graph, tmp_path: Path) -> list[str]:
@@ -235,16 +248,27 @@ def row(ident: str) -> str:
     return next(line for line in register.splitlines() if line.startswith(f"| {ident} |"))
 
 
+def local_path(value: URIRef) -> str:
+    """A code-list value's list and slug, such as `hold-status/no-hold`, under either namespace."""
+    return "/".join(str(value).rsplit("/", 2)[-2:])
+
+
 @pytest.fixture(scope="module")
-def counts(b27, built):
+def counts(baseline, b27, built):
     table = built[7]
     per_list = {}
     for r in table:
         name = r["notation"].split("/")[0]
         per_list[name] = per_list.get(name, 0) + 1
+    bare_before = {local_path(v) for v in code_values(baseline) if (v, SKOS.notation, None) not in baseline}
+    bare_b27 = {local_path(v) for v in code_values(b27[0]) if (v, SKOS.notation, None) not in b27[0]}
+    g = built[0]
     return {"given": len(table), "lists": len(per_list), "per_list": per_list, "apqc": len(APQC),
-            "values": len(code_values(built[0])), "triples": len(set(built[0]) - set(b27[0])),
-            "processes": len(d.processes(built[0]))}
+            "values": len(code_values(g)), "triples": len(set(g) - set(b27[0])),
+            "processes": len(d.processes(g)),
+            "code_lists": len({s for v in code_values(g) for s in g.objects(v, SKOS.inScheme)}),
+            "baseline_bare": len(bare_before), "dropped": len(bare_before - bare_b27),
+            "added": len(bare_b27 - bare_before), "known": known_counts(KNOWN)}
 
 
 def test_the_figures_hold_together(counts):
@@ -253,6 +277,11 @@ def test_the_figures_hold_together(counts):
     assert c["lists"] == len(LISTS)
     assert c["values"] == c["given"] + c["apqc"]
     assert FAILS_BEFORE - FAILS_AFTER == c["given"]
+    assert c["code_lists"] == c["lists"] + 1  # the APQC mapping-decision list is the tenth
+    assert c["baseline_bare"] - c["dropped"] + c["added"] == c["given"]
+    assert known_counts(KNOWN_BEFORE_B26)["TX-1"] == c["baseline_bare"]
+    assert known_counts(KNOWN_BEFORE)["TX-1"] == c["given"]
+    assert sum(c["known"].values()) == FAILS_AFTER
 
 
 LABELS = {"business-domain": "Business domain", "cadence": "Cadence", "concept-kind": "Concept kind",
@@ -264,7 +293,10 @@ def test_the_readme_states_the_rule_and_figures(counts):
     text, c = flat(HERE / "README.md"), counts
     assert figures(r"gives each of the N code-list values that had no notation exactly one", text) == [c["given"]]
     assert figures(r"lists N such failures as TX-1: every value of N of the core's N code lists", text) == [
-        c["given"], c["lists"], c["lists"] + 1]
+        c["given"], c["lists"], c["code_lists"]]
+    assert figures(r"The baseline has N; batch B26 dropped N values and added N", text) == [
+        c["baseline_bare"], c["dropped"], c["added"]]
+    assert figures(r"TX-3's N and TX-4's N stay", text) == [c["known"]["TX-3"], c["known"]["TX-4"]]
     assert "DSBP-DEC-0048" in text and "DSBP-DEC-0091" in text
     assert '`hold-status/no-hold` has the notation "hold-status/no-hold"' in text
     for name, n in c["per_list"].items():
@@ -293,6 +325,9 @@ def test_the_decision_row_holds_the_rule_and_figures(counts):
     assert figures(r"The core gains N triples", decision) == [c["triples"]]
     assert figures(r"falls from N failures to N", decision) == [FAILS_BEFORE, FAILS_AFTER]
     assert figures(r"V5 stays at N", decision) == [V5]
+    assert figures(r"TX-3's N and TX-4's N stay", decision) == [c["known"]["TX-3"], c["known"]["TX-4"]]
+    assert "DSBP-DEC-0048, under which a process concept's one notation is its own neutral ID, which this decision " \
+           "extends to the code-list values" in decision
     assert "its test takes the byte comparison over from B27's" in decision
     assert not re.search(r"\d held", text)
 
@@ -306,6 +341,15 @@ def test_build_status_records_the_batch(counts):
     assert figures(r"the APQC mapping-decision list's N values keep 1.2's codes", status) == [c["apqc"]]
     assert figures(r"batch B28, DSBP-DEC-0100, gives each of the N its neutral ID as its one notation", status) == [
         c["given"]]
+
+
+def test_the_earlier_decision_rows_point_to_this_batch(counts):
+    note = (r"of 2026-12-01: batch B28, DSBP-DEC-0100, gives the N values left after batch B26 their neutral IDs as "
+            r"their notations, each its local path under the new namespace")  # figures() reads a capital N as a figure
+    for ident in ("DSBP-DEC-0048", "DSBP-DEC-0091"):
+        text = row(ident)
+        assert "(Note of 2026-12-01: batch B28, DSBP-DEC-0100, " in text, ident
+        assert figures(note, text) == [counts["given"]], ident
 
 
 def test_the_earlier_batches_dated_notes_state_the_change(counts):
