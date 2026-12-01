@@ -4,7 +4,7 @@ Status: applied, DSBP-DEC-0084 (proposed, delegated under DSBP-DEC-0040, pending
 
 ## Why
 
-BUILD-STATUS names a batch that rewrites 1.2's editorial notes, and names three of its notes: the earlier change that 1.2's intake note gives by its number, for which the stand-alone check lets the core keep an exception; the implementation hold Develop Strategic Business Plan still carries; and, since batch B12, the bare "no PTC" on DSBP-P-000596. Each is a small fix that needs no new source. The rest of the rewrite is large (see "Still open"), so this part takes these three and nothing else.
+BUILD-STATUS names a batch that rewrites 1.2's editorial notes, and names two of its notes: the earlier change that 1.2's intake note gives by its number, for which the stand-alone check lets the core keep an exception; and the implementation hold Develop Strategic Business Plan still carries. Batch B12's README names a third: the bare "no PTC" on DSBP-P-000596. Each is a small fix that needs no new source. The rest of the rewrite is large (see "Still open"), so this part takes these three and nothing else.
 
 ## What changes
 
@@ -12,7 +12,7 @@ BUILD-STATUS names a batch that rewrites 1.2's editorial notes, and names three 
 
 | Process | Field | Was | Now |
 |---|---|---|---|
-| Downstream Operations (DSBP-P-000676) and Enabling Functions (DSBP-P-000677), the two scheme roots | editorial note | "because the post-&num;31 gate requires them on newly approved rows": the gate as it stood after an earlier change of 1.2, given by its number | "because 1.2's approval gate, as an earlier change amended it, requires them on newly approved rows" |
+| Downstream Operations (DSBP-P-000676) and Enabling Functions (DSBP-P-000677), the two scheme roots | editorial note | "because the post-&num;31 gate requires them on newly approved rows": the gate as it stood after an earlier change of 1.2, given by its number | "because 1.2's approval gate, as it stood after an earlier change of 1.2, requires them on newly approved rows" |
 | DSBP-P-000596 | provenance | "(logged, no PTC)": no parked tree change was raised | "(logged, with no parked tree change raised)" |
 | Develop Strategic Business Plan (DSBP-P-000144) | provenance | ended "Parent Commercial Development tombstoned (owl:deprecated) pending that decision.", the enterprise strategy-ownership decision | keeps that sentence and adds: "The owner's decision DSBP-DEC-0026 settled it: this process went under the new Strategy & Business Development area, and Commercial Development stays retired, so batch B13 lifts the hold (DSBP-DEC-0084)." |
 

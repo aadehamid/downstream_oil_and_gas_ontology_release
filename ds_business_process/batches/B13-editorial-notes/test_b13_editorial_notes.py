@@ -11,7 +11,9 @@
 * Check V5 does not change: 1,031 before and after.
 * No IRI changes, no process is added or removed, and no migration-map row changes.
 * Nothing else differs from B12's core: 4 processes change; 3 of them join the approved list, which held DSBP-P-000144
-  already; 556 processes, 19 citing nothing, as before.
+  already; 556 processes, 19 citing nothing, as before. Each changed literal is the old one with only its passage
+  replaced; the hold reason removed is kept word for word in the provenance, which cites the decision that settled it;
+  and the README's "Still open" counts are what this batch's core holds.
 * Checks V2 to V4 and V6 to V8 pass (V1 is left to its pinned test), and the taxonomy gate (DSBP-DEC-0045) holds.
 * The release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050). This batch's test takes that
   comparison over from B12's.
@@ -72,9 +74,13 @@ def built():
     return b13.build()
 
 
+def passages_rows():
+    return b13.read_passages()
+
+
 @pytest.fixture(scope="module")
 def passages():
-    return b13.read_passages()
+    return passages_rows()
 
 
 @pytest.fixture(scope="module")
@@ -164,6 +170,58 @@ def test_only_the_passages_the_hold_and_change_notes_change_from_b12(b12, built)
     for cid in PROCESSES:
         note = Literal(f"Revised by batch B13 under {b13.DECISION}.", lang="en")
         assert note in set(g1.objects(URIRef(d.NEW_PROC + cid), SKOS.changeNote)), cid
+
+
+def test_each_changed_literal_is_the_old_one_with_only_its_passage_replaced(b12, built):
+    g0, g1 = b12[0], built[0]
+    for r in passages_rows():
+        s, field = URIRef(d.NEW_PROC + r["id"]), b13.FIELDS[r["field"]]
+        olds = [str(o) for o in g0.objects(s, field) if r["old"] in str(o)]
+        assert len(olds) == 1, (r["id"], r["field"])
+        expected = olds[0].replace(r["old"], r["new"])
+        before = {str(o) for o in g0.objects(s, field)}
+        after = {str(o) for o in g1.objects(s, field)}
+        assert after == (before - {olds[0]}) | {expected}, (r["id"], r["field"])
+
+
+def test_the_removed_hold_reason_is_kept_in_the_provenance(b12, built):
+    reasons = [str(o) for o in b12[0].objects(HELD, d.CORE.holdReason)]
+    assert reasons
+    provenance = " ".join(str(o) for o in built[0].objects(HELD, DCTERMS.provenance))
+    for reason in reasons:
+        assert reason in provenance
+
+
+def test_the_hold_is_settled_by_the_decision_the_provenance_cites(holds, built):
+    register = (HERE.parents[1] / "registers" / "decision-register.md").read_text(encoding="utf-8")
+    provenance = " ".join(str(o) for o in built[0].objects(HELD, DCTERMS.provenance))
+    for r in holds:
+        assert r["settled_by"] == "DSBP-DEC-0026"
+        assert f"| {r['settled_by']} |" in register
+        assert f"The owner's decision {r['settled_by']} settled it" in provenance
+
+
+STILL_OPEN = {  # the README's "Still open" counts: (pattern, case-insensitive) -> (marks, concepts)
+    (r"\bbatch \d+", True): (1091, 482),
+    (r"\bb\d+\b", False): (239, 113),
+    (r"\bStep \d+[a-z]?\b", False): (123, 121),
+    (r"\bOption [A-Z0-9]\b", False): (29, 25),
+}
+
+
+def test_the_still_open_counts(built):
+    readme = (HERE / "README.md").read_text(encoding="utf-8")
+    for (pattern, nocase), (marks, concepts) in STILL_OPEN.items():
+        rx = re.compile(pattern, re.I if nocase else 0)
+        n, subjects = 0, set()
+        for s, _, o in built[0]:
+            if isinstance(o, Literal):
+                found = rx.findall(str(o))
+                if found:
+                    n += len(found)
+                    subjects.add(s)
+        assert (n, len(subjects)) == (marks, concepts), pattern
+        assert f"{marks:,}" in readme and f"on {concepts:,}" in readme, pattern
 
 
 def test_the_counts(b12, built):

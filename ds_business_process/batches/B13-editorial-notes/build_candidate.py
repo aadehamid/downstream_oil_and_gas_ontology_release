@@ -1,9 +1,9 @@
 """Batch B13: part 1 of the rewrite of 1.2's editorial notes, applied on top of batch B12 by script (DSBP-DEC-0084).
 
-The notes BUILD-STATUS names for this batch, and no others:
+The two notes BUILD-STATUS names for this batch, the "no PTC" that batch B12's README names, and no others:
 - two scheme roots' editorial notes, Downstream Operations and Enabling Functions, name an earlier change of 1.2 by
   its number, written with a number sign; the stand-alone check (scripts/check_standalone.py) lets the core keep it
-  only through an exception. Each now says "1.2's approval gate, as an earlier change amended it", and the exception
+  only through an exception. Each now says "1.2's approval gate, as it stood after an earlier change of 1.2", and the exception
   goes;
 - DSBP-P-000596's provenance says "no PTC", the predecessor's abbreviation for a parked tree change; it is spelled out;
 - Develop Strategic Business Plan (DSBP-P-000144) still carries 1.2's implementation hold, which waited for the
