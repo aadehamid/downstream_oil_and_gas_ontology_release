@@ -10,6 +10,9 @@
 * The count of processes that cite nothing stays at 19 (22 before B7's part 13); 47 processes change and 46 join the approved list.
 * Checks V2 to V4 and V6 to V8 pass (V1 is left to its pinned test), and the taxonomy gate (DSBP-DEC-0045) holds.
 * The decision is recorded as the owner's, with the one choice that was Claude's.
+* Part 2 (DSBP-DEC-0079): followups.csv rewrites the scope-note passages and sets the domain tags the moves left,
+  and nothing else; 30 processes change, 3 of them new to the approved list, and its decision is recorded as
+  delegated.
 * The release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050). This batch's test takes that
   comparison over from B8's.
 """
@@ -61,6 +64,12 @@ def b8():
 
 
 @pytest.fixture(scope="module")
+def moved():
+    """B8's core with the owner's moves, before part 2's follow-ups."""
+    return b9.build_moves()
+
+
+@pytest.fixture(scope="module")
 def built():
     return b9.build()
 
@@ -102,45 +111,45 @@ def test_each_row_matches_b8s_core(b8, moves):
 
 # Before and after ---------------------------------------------------------------------------------------------------
 
-def test_each_moved_process_has_its_new_parent_only(built, moves):
-    g = built[0]
+def test_each_moved_process_has_its_new_parent_only(moved, moves):
+    g = moved[0]
     for r in moves:
         assert list(g.objects(proc(r["id"]), SKOS.broader)) == [proc(r["to"])], r["id"]
 
 
-def test_each_moved_subtree_sits_one_level_below_its_parent(built, moves):
-    g = built[0]
+def test_each_moved_subtree_sits_one_level_below_its_parent(moved, moves):
+    g = moved[0]
     for s in moved_subtrees(g, moves):
         parent = g.value(s, SKOS.broader)
         assert d.level(g, s) == d.level(g, parent) + 1, s
 
 
-def test_the_moved_processes_levels(b8, built):
-    assert {cid: (d.level(b8[0], proc(cid)), d.level(built[0], proc(cid))) for cid in EXPECTED} == {
+def test_the_moved_processes_levels(b8, moved):
+    assert {cid: (d.level(b8[0], proc(cid)), d.level(moved[0], proc(cid))) for cid in EXPECTED} == {
         "DSBP-P-000339": (4, 3), "DSBP-P-000395": (4, 3), "DSBP-P-000632": (3, 2),
         "DSBP-P-000378": (4, 4), "DSBP-P-000382": (4, 3)}
 
 
-def test_each_moved_subtree_keeps_its_processes(b8, built, moves):
+def test_each_moved_subtree_keeps_its_processes(b8, moved, moves):
     for r in moves:
-        assert b9.B8.subtree(built[0], proc(r["id"])) == b9.B8.subtree(b8[0], proc(r["id"])), r["id"]
+        assert b9.B8.subtree(moved[0], proc(r["id"])) == b9.B8.subtree(b8[0], proc(r["id"])), r["id"]
 
 
-def test_nothing_else_changes_from_b8(b8, built, moves):
+def test_nothing_else_changes_from_b8(b8, moved, moves):
     """Only the moved processes' parent links and the levels in the moved subtrees change; the subjects keep every
     other statement, and the core keeps the same subjects."""
-    sub = moved_subtrees(built[0], moves)
-    gone, new = set(b8[0]) - set(built[0]), set(built[0]) - set(b8[0])
+    sub = moved_subtrees(moved[0], moves)
+    gone, new = set(b8[0]) - set(moved[0]), set(moved[0]) - set(b8[0])
     for s, p, o in gone | new:
         assert s in sub and (p in LEVELS or (p == SKOS.broader and d.local_id(str(s)) in EXPECTED)), (s, p, o)
     assert {(s, o) for s, p, o in gone if p == SKOS.broader} == {(proc(i), proc(f)) for i, (f, _) in EXPECTED.items()}
     assert {(s, o) for s, p, o in new if p == SKOS.broader} == {(proc(i), proc(t)) for i, (_, t) in EXPECTED.items()}
-    assert set(built[0].subjects()) == set(b8[0].subjects())
+    assert set(moved[0].subjects()) == set(b8[0].subjects())
 
 
-def test_each_moved_processs_map_row_gains_the_move(b8, built, moves):
+def test_each_moved_processs_map_row_gains_the_move(b8, moved, moves):
     before = {r["new_iri"]: r for r in b8[1] if r["new_iri"]}
-    after = {r["new_iri"]: r for r in built[1] if r["new_iri"]}
+    after = {r["new_iri"]: r for r in moved[1] if r["new_iri"]}
     for r in moves:
         iri = d.NEW_PROC + r["id"]
         old = before[iri]
@@ -148,27 +157,27 @@ def test_each_moved_processs_map_row_gains_the_move(b8, built, moves):
         assert old["status"] == "retained", r["id"]
 
 
-def test_no_other_map_row_changes(b8, built):
+def test_no_other_map_row_changes(b8, moved):
     moved_iris = {d.NEW_PROC + cid for cid in EXPECTED}
     assert [r for r in b8[1] if r["new_iri"] not in moved_iris] == \
-        [r for r in built[1] if r["new_iri"] not in moved_iris]
-    assert len(built[1]) == len(b8[1])
+        [r for r in moved[1] if r["new_iri"] not in moved_iris]
+    assert len(moved[1]) == len(b8[1])
 
 
-def test_the_count_that_cites_nothing_does_not_change(b8, built):
+def test_the_count_that_cites_nothing_does_not_change(b8, moved):
     assert none_count(b8[0]) == 19
-    assert none_count(built[0]) == 19
+    assert none_count(moved[0]) == 19
 
 
-def test_the_approved_list_gains_the_changed_processes_only(b8, built):
-    rows = {r["new_iri"]: r for r in built[1] if r["new_iri"]}
-    changed = {d.local_id(rows[str(s)]["baseline_iri"]) for s in {t[0] for t in set(b8[0]) ^ set(built[0])}}
-    assert built[2] == b8[2] | changed
+def test_the_approved_list_gains_the_changed_processes_only(b8, moved):
+    rows = {r["new_iri"]: r for r in moved[1] if r["new_iri"]}
+    changed = {d.local_id(rows[str(s)]["baseline_iri"]) for s in {t[0] for t in set(b8[0]) ^ set(moved[0])}}
+    assert moved[2] == b8[2] | changed
     # The figures the README and DSBP-DEC-0077 state: 47 processes change (46 change level, and Supply Network
     # Participation Analysis changes parent only); 46 join the list, since Terminal Operations Management (CM-1-2-7-2)
     # was on it already.
     assert len(changed) == 47
-    assert len(built[2] - b8[2]) == 46
+    assert len(moved[2] - b8[2]) == 46
     assert changed & b8[2] == {"CM-1-2-7-2"}
 
 
@@ -260,6 +269,125 @@ def test_a_new_parent_inside_another_rows_moved_subtree_is_refused(b8, moves):
         b9.check_moves(g, [moves[0], dict(moves[4], to="DSBP-P-000339")])
 
 
+# Part 2: the follow-ups the moves left (DSBP-DEC-0079) --------------------------------------------------------------
+
+FOLLOWED = {"DSBP-P-000229": "scopeNote", "DSBP-P-000395": "scopeNote", "DSBP-P-000427": "scopeNote",
+            "DSBP-P-000378": "scopeNote"}
+TAGS = {("DSBP-P-000632", "businessDomain", "marketing", "finance"),
+        ("DSBP-P-000632", "responsibleDomain", "Commercial & Marketing", "Finance"),
+        ("DSBP-P-000378", "businessDomain", "commercial", "marketing")}
+
+
+@pytest.fixture(scope="module")
+def followups():
+    return b9.read_followups()
+
+
+def test_the_followups_are_the_listed_rows(followups):
+    assert {(f["id"], f["field"]) for f in followups if f["change"] == "text"} == set(FOLLOWED.items())
+    assert len([f for f in followups if f["change"] == "text"]) == 6
+    assert {(f["id"], f["field"], f["old"], f["new"]) for f in followups if f["change"] == "tag"} == TAGS
+
+
+def test_each_text_followup_is_applied(moved, built, followups):
+    for f in followups:
+        if f["change"] != "text":
+            continue
+        pred, s = b9.TEXT_FIELDS[f["field"]], proc(f["id"])
+        assert sum(str(o).count(f["old"]) for o in moved[0].objects(s, pred)) == 1, f["id"]
+        assert sum(str(o).count(f["old"]) for o in built[0].objects(s, pred)) == 0, f["id"]
+        assert sum(str(o).count(f["new"]) for o in built[0].objects(s, pred)) == 1, f["id"]
+
+
+def test_only_the_followups_change_from_the_moves(moved, built):
+    """Part 2 changes scope notes, the two domain tags and change notes, nothing else; 30 processes change."""
+    gone, new = set(moved[0]) - set(built[0]), set(built[0]) - set(moved[0])
+    allowed = {SKOS.scopeNote, d.CORE.businessDomain, d.CORE.responsibleDomain}
+    assert {p for _, p, _ in gone} <= allowed
+    assert {p for _, p, _ in new} <= allowed | {SKOS.changeNote}
+    assert {p: sum(1 for _, q, _ in gone if q == p) for p in allowed} == {
+        SKOS.scopeNote: 5, d.CORE.businessDomain: 27, d.CORE.responsibleDomain: 23}
+    changed = {s for s, _, _ in gone | new}
+    assert len(changed) == 30
+    assert {s for s, p, _ in new if p == SKOS.changeNote} == changed
+    assert set(built[0].subjects()) == set(moved[0].subjects())
+    assert built[1] == moved[1]
+
+
+def test_the_moved_subtrees_tags(built):
+    g = built[0]
+    domain = lambda s: str(g.value(s, d.CORE.businessDomain)).rsplit("/", 1)[-1]
+    oa = b9.B8.subtree(g, proc("DSBP-P-000632")) - {proc("DSBP-P-000632")}
+    assert sorted(domain(s) for s in oa).count("finance") == 23
+    assert {domain(s) for s in oa} == {"finance", "cross-functional"}
+    assert {str(g.value(s, d.CORE.responsibleDomain)) for s in oa} == {"Finance", "Cross-functional"}
+    assert {domain(s) for s in b9.B8.subtree(g, proc("DSBP-P-000378"))} == {"marketing"}
+    # Terminal Operations Management keeps its tag: the domain list has no value for Midstream & Logistics, and the
+    # core's other processes there carry none or keep their 1.2 tag, as Terminal Loading does (a judgement call).
+    assert {domain(s) for s in b9.B8.subtree(g, proc("DSBP-P-000395"))} == {"commercial"}
+
+
+def test_the_followups_join_the_approved_list(moved, built):
+    rows = {r["new_iri"]: r for r in built[1] if r["new_iri"]}
+    changed = {d.local_id(rows[str(s)]["baseline_iri"]) for s in {t[0] for t in set(moved[0]) ^ set(built[0])}}
+    assert built[2] == moved[2] | changed
+    # 30 processes change; 3 of them, the processes below Supply Network Participation Analysis, are new to the list.
+    assert len(changed) == 30
+    assert sorted(built[2] - moved[2]) == ["CM-1-2-6-1-1", "CM-1-2-6-1-2", "CM-1-2-6-1-3"]
+
+
+def test_the_count_that_cites_nothing_stays_after_the_followups(built):
+    assert none_count(built[0]) == 19
+
+
+def write_followups(tmp_path, rows):
+    path = tmp_path / "followups.csv"
+    with path.open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=b9.FOLLOWUP_COLUMNS, lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+    return path
+
+
+@pytest.mark.parametrize("field, value, message", [
+    ("id", "CM-1-2-6-1", "not a neutral process ID"),
+    ("change", "move", "unknown change"),
+    ("field", "prefLabel", "unknown change"),
+    ("new", "", "a different new value"),
+    ("reason", " ", "needs its reason"),
+])
+def test_a_broken_followup_row_is_refused(tmp_path, followups, field, value, message):
+    with pytest.raises(ValueError, match=message):
+        b9.read_followups(write_followups(tmp_path, [dict(followups[0], **{field: value})]))
+
+
+def test_two_followup_rows_for_one_value_are_refused(tmp_path, followups):
+    with pytest.raises(ValueError, match="two rows"):
+        b9.read_followups(write_followups(tmp_path, [followups[0], dict(followups[0], new="Other words.")]))
+
+
+@pytest.mark.parametrize("row, message", [
+    ({"label": "Trading"}, "labels it"),
+    ({"old": "words no note holds"}, "occurs 0 times"),
+    ({"id": "DSBP-P-999999"}, "not a process"),
+])
+def test_a_text_followup_that_does_not_match_the_core_is_refused(moved, followups, row, message):
+    g = copy(moved[0])
+    with pytest.raises(ValueError, match=message):
+        b9.apply_followups(g, [dict(r) for r in moved[1]], [dict(followups[0], **row)])
+
+
+@pytest.mark.parametrize("row, message", [
+    ({"new": "midstream"}, "not a concept of the business domain list"),
+    ({"old": "refining"}, "no process at or below it"),
+])
+def test_a_tag_followup_that_does_not_match_the_core_is_refused(moved, followups, row, message):
+    tag = next(f for f in followups if f["change"] == "tag" and f["field"] == "businessDomain")
+    g = copy(moved[0])
+    with pytest.raises(ValueError, match=message):
+        b9.apply_followups(g, [dict(r) for r in moved[1]], [dict(tag, **row)])
+
+
 # The decision -------------------------------------------------------------------------------------------------------
 
 def test_the_decision_is_recorded_as_the_owners():
@@ -277,6 +405,18 @@ def test_the_decision_is_recorded_as_the_owners():
     assert "provisional" in decision
     assert 'chose "All four moves"' in row
     assert "decision card in the project thread, 2026-12-01" in row
+
+
+def test_part_2s_decision_is_recorded_as_delegated():
+    register = (HERE.parents[1] / "registers" / "decision-register.md").read_text(encoding="utf-8")
+    row = next(line for line in register.splitlines() if line.startswith(f"| {b9.FOLLOWUP_DECISION} |"))
+    decision = row.split(" | ")[2]
+    endings = (" Proposed (delegated under DSBP-DEC-0040), pending the independent review.",
+               " Decided (delegated under DSBP-DEC-0040).")
+    assert decision.endswith(endings), "the decision cell's status sentence"
+    if decision.endswith(endings[1]):
+        assert "Independent reviewer (Claude Fable 5.2" in row, "a decided row quotes the independent review"
+    assert "followups.csv" in decision
 
 
 # The taxonomy gate (DSBP-DEC-0045), with B7's list of known failures ------------------------------------------------

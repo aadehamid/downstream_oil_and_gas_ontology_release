@@ -855,3 +855,32 @@ Read on 2026-12-01 in a browser: the BP terms, the NAESB form and the three tari
 - Notes to the financial statements: "Non-monetary product exchanges and certain buy/sell transactions which are entered into in the normal course of business are included on a net cost basis" (part of a sentence)
 
 Read and not counted: CVR Energy's transportation and terminalling services agreements with Enable JV (crude oil), Marathon Petroleum's throughput and deficiency agreements with LOOP and LOCAP (crude oil), HF Sinclair's transportation and storage agreements, which its table of obligations names without saying what they carry, and its throughput agreements, under which its Midstream segment bills its customers.
+
+## Part 14: Finance's customer accounting, after batch B9's moves
+
+Part 14 changes part 7's row for Finance, and the scope note of part 1's row for Terminal Services; it adds no row. Every passage below was read on 2026-12-01 in a browser, on EDGAR's rendered pages of each filing's notes to the financial statements (Marathon Petroleum: https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/R15.htm; Valero: https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/R10.htm; Phillips 66: https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/R9.htm and R15.htm; Sunoco: https://www.sec.gov/Archives/edgar/data/1552275/000155227526000021/R10.htm), each fetched whole and searched, so no sentence was read in pieces. The rendered pages belong to the annual reports the core already cites, so each is cited by its annual report's key.
+
+### Marathon Petroleum Corporation, annual report (`mpc-10k`)
+
+- Notes, Summary of Principal Accounting Policies, Revenue Recognition: "We recognize revenue based on consideration specified in contracts or agreements with customers when we satisfy our performance obligations by transferring control over products or services to a customer."
+- Same: "Payment terms require customers to pay shortly after delivery and do not contain significant financing components."
+- Same, Accounts Receivable and Allowance for Expected Credit Loss: "Our receivables primarily consist of customer accounts receivable." "Customer receivables are recorded at the invoiced amounts and generally do not bear interest."
+- Same: "Allowances for expected credit loss are generally recorded when it becomes probable the receivable will not be collected and are booked to bad debt expense." "We review the allowance quarterly and past-due balances over 150 days are reviewed individually for collectability."
+
+### Valero Energy Corporation, annual report (`vlo-10k`)
+
+- Notes, Note 1, Receivables: "Trade receivables are carried at amortized cost, which is the original invoice amount adjusted for cash collections, write-offs, and foreign exchange."
+- Same, Revenue Recognition: "Revenues are recognized when we satisfy our performance obligation to transfer products to our customers, which typically occurs at a point in time upon shipment or delivery of the products, and for an amount that reflects the transaction price that is allocated to the performance obligation."
+- Same: "Payment terms for our customers vary by type of customer and method of delivery; however, the payment is typically due in full within two to ten days from the date of invoice."
+
+### Phillips 66, annual report (`psx-10k`)
+
+- Notes, Summary of Significant Accounting Policies, Revenue Recognition: "The related revenue is recognized at a point in time when control passes to the customer, which is when title and the risk of ownership pass to the customer and physical delivery of goods occurs, either immediately or within a fixed delivery schedule that is reasonable and customary in the industry."
+- Same: "The payment terms with our customers vary based on the product or service provided, but usually are 30 days or less."
+- Notes, Credit Losses: "Our activities include timely account reconciliations, dispute resolution and payment confirmations." "We may employ collection agencies and legal counsel to pursue recovery of defaulted receivables."
+- Same (part of a sentence): "we reported $9,771 million and $11,033 million of accounts and notes receivable, net of allowances of $68 million and $70 million, respectively."
+
+### Sunoco LP (`sun-10k`)
+
+- Notes, Summary of Significant Accounting Policies: "We maintain allowances for expected credit losses based on the best estimate of the amount of expected credit losses in existing accounts receivable." "Credit losses are recorded against the allowance when accounts are deemed uncollectible."
+- Same, Revenue Recognition: "Revenue is recognized under the motor fuel contracts at the point in time the customer takes control of the fuel." "The customer is invoiced the agreed-upon price with most payment terms ranging less than 30 days."

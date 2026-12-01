@@ -13,8 +13,13 @@ and, for each row:
   parent (check V4);
 - adds to the process's migration-map row, after its note, the move in neutral words. Its IRI and status do not
   change: the concept lives on under the same IRI.
-Nothing else changes. Scope notes that still describe a moved process's old position are listed in README.md for
-a follow-up; they are not rewritten here.
+The moves change nothing else. Part 2 of the batch (DSBP-DEC-0079) then applies `followups.csv`, the follow-ups the
+moves left: the scope notes that still described a moved process's old position, and the domain tags of two moved
+subtrees. A `text` row replaces one passage of one of a process's scope notes or of its definition, a passage that
+must occur exactly once there; a `tag` row sets a domain tag (`businessDomain`, or the deprecated literal
+`responsibleDomain`) from one value to another on the process and every process below it that carries the old value.
+Each process a row changes gets a change note naming DSBP-DEC-0079. `read_followups` refuses a row that breaks these
+rules, and `apply_followups` refuses one that does not match the core.
 
 It writes the working core, the migration map and the approved list, and the tests fail when a committed file differs
 by one byte from a fresh run (DSBP-DEC-0050). `read_moves` refuses a list that breaks these rules.
@@ -37,6 +42,12 @@ import dsbp_checks as d  # noqa: E402
 DECISION = "DSBP-DEC-0077"
 MOVES = HERE / "moves.csv"
 MOVE_COLUMNS = ["id", "label", "from", "to", "reason"]
+FOLLOWUP_DECISION = "DSBP-DEC-0079"
+FOLLOWUPS = HERE / "followups.csv"
+FOLLOWUP_COLUMNS = ["id", "label", "change", "field", "old", "new", "reason"]
+TEXT_FIELDS = {"scopeNote": SKOS.scopeNote, "definition": SKOS.definition}
+TAG_FIELDS = {"businessDomain": d.CORE.businessDomain, "responsibleDomain": d.CORE.responsibleDomain}
+DOMAIN = str(d.CORE) + "business-domain/"
 
 
 def _load(name: str, folder: str):
@@ -143,9 +154,83 @@ def apply(g: rdflib.Graph, rows: list[dict], moves: list[dict]) -> set[str]:
     return {d.local_id(by_new[str(s)]["baseline_iri"]) for s in changed}
 
 
-def build() -> tuple[rdflib.Graph, list[dict], set[str]]:
+def read_followups(path: Path = FOLLOWUPS) -> list[dict]:
+    """The follow-ups, refused when a row names an ID that is not a neutral process ID, an unknown change or field,
+    an empty or unchanged value, no reason, or repeats another row, so that a typo cannot be applied silently."""
+    with path.open(newline="", encoding="utf-8") as fh:
+        reader = csv.DictReader(fh)
+        if reader.fieldnames != FOLLOWUP_COLUMNS:
+            raise ValueError(f"{path.name}: the columns are {reader.fieldnames}, not {FOLLOWUP_COLUMNS}")
+        rows = list(reader)
+    seen = set()
+    for r in rows:
+        if not d.NEW_ID.fullmatch(r["id"]):
+            raise ValueError(f"{r['id']!r} is not a neutral process ID")
+        fields = {"text": TEXT_FIELDS, "tag": TAG_FIELDS}.get(r["change"])
+        if fields is None or r["field"] not in fields:
+            raise ValueError(f"{r['id']}: unknown change {r['change']!r} or field {r['field']!r}")
+        if not r["old"] or not r["new"] or r["old"] == r["new"]:
+            raise ValueError(f"{r['id']}: a follow-up needs an old and a different new value")
+        if not r["reason"].strip():
+            raise ValueError(f"{r['id']}: a follow-up needs its reason")
+        key = (r["id"], r["field"], r["old"])
+        if key in seen:
+            raise ValueError(f"{r['id']}: two rows change the same value")
+        seen.add(key)
+    return rows
+
+
+def _tag_value(field: str, value: str):
+    return URIRef(DOMAIN + value) if field == "businessDomain" else Literal(value, lang="en")
+
+
+def apply_followups(g: rdflib.Graph, rows: list[dict], followups: list[dict]) -> set[str]:
+    """Applies the follow-ups to g in place; returns what check V3 must approve: each process a row changes, by its
+    1.2 local ID."""
+    procs = d.processes(g)
+    by_new = {r["new_iri"]: r for r in rows if r["new_iri"]}
+    changed: set[URIRef] = set()
+    for f in followups:
+        s = proc(f["id"])
+        if s not in procs:
+            raise ValueError(f"{f['id']}: not a process in the core the moves build")
+        if str(g.value(s, SKOS.prefLabel)) != f["label"]:
+            raise ValueError(f"{f['id']}: the core labels it {g.value(s, SKOS.prefLabel)!r}, not {f['label']!r}")
+        if f["change"] == "text":
+            pred = TEXT_FIELDS[f["field"]]
+            hits = [o for o in g.objects(s, pred) for _ in range(str(o).count(f["old"]))]
+            if len(hits) != 1:
+                raise ValueError(f"{f['id']}: the passage occurs {len(hits)} times in its {f['field']}, not once")
+            o = hits[0]
+            g.remove((s, pred, o))
+            g.add((s, pred, Literal(str(o).replace(f["old"], f["new"]), lang=o.language, datatype=o.datatype)))
+            changed.add(s)
+        else:
+            pred, old, new = TAG_FIELDS[f["field"]], _tag_value(f["field"], f["old"]), _tag_value(f["field"], f["new"])
+            if f["field"] == "businessDomain" and (new, SKOS.inScheme, d.CORE.BusinessDomain) not in g:
+                raise ValueError(f"{f['id']}: {f['new']!r} is not a concept of the business domain list")
+            hit = sorted(n for n in B8.subtree(g, s) if (n, pred, old) in g)
+            if not hit:
+                raise ValueError(f"{f['id']}: no process at or below it carries {f['field']} {f['old']!r}")
+            for n in hit:
+                g.remove((n, pred, old))
+                g.add((n, pred, new))
+            changed |= set(hit)
+    for s in changed:
+        g.add((s, SKOS.changeNote, Literal(f"Revised by batch B9 under {FOLLOWUP_DECISION}.", lang="en")))
+    return {d.local_id(by_new[str(s)]["baseline_iri"]) for s in changed}
+
+
+def build_moves() -> tuple[rdflib.Graph, list[dict], set[str]]:
+    """B8's result with the owner's moves (DSBP-DEC-0077), before the follow-ups."""
     g, rows, approved = B8.build()
     approved |= apply(g, rows, read_moves())
+    return g, rows, approved
+
+
+def build() -> tuple[rdflib.Graph, list[dict], set[str]]:
+    g, rows, approved = build_moves()
+    approved |= apply_followups(g, rows, read_followups())
     return g, rows, approved
 
 
