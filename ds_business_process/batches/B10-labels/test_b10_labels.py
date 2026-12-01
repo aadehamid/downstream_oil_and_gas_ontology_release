@@ -38,7 +38,7 @@ _spec.loader.exec_module(b10)
 IGNORE = frozenset({SKOS.notation})
 
 EXPECTED = {
-    "DSBP-P-000693": ("Measure Pipeline Throughput and Bill Transportation", "Bill Pipeline Throughput"),
+    "DSBP-P-000693": ("Measure Pipeline Throughput and Bill Transportation", "Bill Pipeline Transportation Services"),
     "DSBP-P-000696": ("Account for Terminal Throughput and Bill Services", "Bill Terminal Services"),
     "DSBP-P-000699": ("Manage Marine Service Agreements and Billing", "Manage Marine Transportation Agreements"),
     "DSBP-P-000692": ("Schedule and Operate Pipeline Movements", "Schedule Pipeline Shipments"),
@@ -107,7 +107,8 @@ def test_each_relabeled_processs_map_row_is_marked(b9, built):
     for cid in EXPECTED:
         b, a = before[d.NEW_PROC + cid], after[d.NEW_PROC + cid]
         assert a["baseline_iri"] == b["baseline_iri"] and a["new_iri"] == b["new_iri"]
-        assert a["status"] == ("relabeled" if b["status"] == "retained" else b["status"])
+        assert b["status"] == "retained", cid
+        assert a["status"] == "relabeled", cid
         assert a["note"] == (f"{b['note']}; relabeled (DSBP-DEC-0081)" if b["note"] else "relabeled (DSBP-DEC-0081)")
 
 
@@ -124,11 +125,11 @@ def test_each_note_passage_is_replaced(built, notes):
         assert r["old"] not in text and text.count(r["new"]) == 1, r["id"]
 
 
-def test_no_note_still_names_a_relabeled_process_by_its_old_label(built):
+def test_no_text_still_names_a_relabeled_process_by_its_old_label(built):
     """Old labels long enough to be unambiguous; Actualizations is still the 1.2 name its narrower process's 1.2
     texts use, which the batch that rewrites 1.2's notes takes up."""
     g = built[0]
-    texts = [str(o) for s in d.processes(g) for p in (SKOS.scopeNote, SKOS.definition) for o in g.objects(s, p)]
+    texts = [str(o) for _, p, o in g if isinstance(o, Literal) and p != d.CORE.priorPreferredLabel]
     for cid, (old, _) in EXPECTED.items():
         if cid != "DSBP-P-000295":
             assert not [t for t in texts if old in t], old

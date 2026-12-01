@@ -773,7 +773,7 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
     skos:definition "Apply the tariff or contract fee to the volumes moved through the pipeline, and bill for that throughput and for any shortfall against committed volumes."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000693" ;
-    skos:prefLabel "Bill Pipeline Throughput"@en ;
+    skos:prefLabel "Bill Pipeline Transportation Services"@en ;
     ns1:priorPreferredLabel "Measure Pipeline Throughput and Bill Transportation"@en ;
     ns1:taxonomyLevel 3 .
 
