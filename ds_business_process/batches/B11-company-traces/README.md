@@ -55,7 +55,7 @@ The 32 literal failures left need a new source, a rewording of what the text cla
 
 ## Still open
 
-The new citations call the predecessor "1.2", which the core does not introduce. The slice that rewrites the core's title and description names it there once. (Note of 2026-12-01: B17, DSBP-DEC-0088, introduces 1.2 in the core's description; the title stays the owner's.)
+The new citations call the predecessor "1.2", which the core does not introduce. The slice that rewrites the core's title and description names it there once. (Note of 2026-12-01: B17, DSBP-DEC-0088, introduces 1.2 in the core's description; the title stays the owner's. Note of 2026-12-01: B19 applies the title the owner chose, DSBP-DEC-0090.)
 
 ## Tests
 
