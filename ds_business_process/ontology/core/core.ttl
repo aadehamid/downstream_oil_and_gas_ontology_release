@@ -18551,7 +18551,7 @@ Out of scope: Promotional pricing (CM-1-3-3-2, CM-1-3-6-3) | rebates (CM-1-3-6-4
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000549" ;
     skos:prefLabel "Marketing & Sales Operations Management"@en ;
-    skos:scopeNote "Setting the brand, pricing, channel and marketing communications strategies belongs to Strategy and Offer Design & Development, and planning them to Marketing & Sales Operations Planning; this process carries them out in the market. Taking and filling orders, customer credit and collections belong to Order Management. Selling at the company's own retail sites, with their site prices and promotions, belongs to Retail."@en ;
+    skos:scopeNote "Setting the brand, pricing, channel and marketing communications strategies belongs to Strategy and Offer Design & Development, and planning the sales, advertising and promotions that follow from them to Marketing & Sales Operations Planning; this process carries the plans out in the market. Taking and filling orders and customer credit belong to Order Management, and invoicing customers and collecting what they owe to Operational Accounting. Selling at the company's own retail sites, with their site prices and promotions, belongs to Retail."@en ;
     ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000550> a skos:Concept ;

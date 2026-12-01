@@ -693,6 +693,7 @@ Every passage in this part was read on 2026-12-01 with the web-fetch tool, which
 ### U.S. Congress, Petroleum Marketing Practices Act, 15 U.S.C. 2802 (`pmpa-2802`)
 
 - 15 U.S.C. 2802(b)(2)(A), among the grounds for termination or nonrenewal: "A failure by the franchisee to comply with any provision of the franchise, which provision is both reasonable and of material significance to the franchise relationship, if the franchisor first acquired actual or constructive knowledge of such failure—"
+- 15 U.S.C. 2802(b)(2)(B) and clause (i), the next such ground (part of a sentence): "A failure by the franchisee to exert good faith efforts to carry out the provisions of the franchise, if— (i) the franchisee was apprised by the franchisor in writing of such failure and was afforded a reasonable opportunity to exert good faith efforts to carry out such provisions; and"
 - 15 U.S.C. 2802(c)(10), among the events that are such grounds: "willful adulteration, mislabeling or misbranding of motor fuels or other trademark violations by the franchisee;"
 
 ### Marathon Petroleum Corporation, annual report (`mpc-10k`)
@@ -725,7 +726,7 @@ Every passage in this part was read on 2026-12-01 with the web-fetch tool, which
 ### Phillips 66, annual report (`psx-10k`)
 
 - Annual report, Marketing and Specialties, Marketing—United States: "Our wholesale operations utilize a network of marketers operating approximately 5,360 outlets." "In addition, we hold brand-licensing agreements covering approximately 1,460 sites."
-- Annual report, Item 1, Competition (the start and end of one sentence): "In the M&S segment, competitive factors include product properties," … "advertising and sales promotion, and development of customer loyalty to branded products."
+- Annual report, Items 1 and 2, Competition (the start and end of one sentence): "In the M&S segment, competitive factors include product properties," … "advertising and sales promotion, and development of customer loyalty to branded products."
 - Annual report, notes, Summary of Significant Accounting Policies, Revenue Recognition: "The transaction prices of our contracts with customers are either fixed or variable, with variable pricing based upon various market indices."
 
 ### Phillips 66 business fleet card, page by WEX Inc. (`psx-fleet`)
@@ -734,10 +735,10 @@ Every passage in this part was read on 2026-12-01 with the web-fetch tool, which
 
 ### Phillips 66 credit card rewards, page by Synchrony (`psx-card`)
 
-- Footnote 1: "Rewards are earned on fuel purchases made at participating Phillips 66®, Conoco®, and 76® branded retail locations."
+- Footnote 1 (part of a sentence): "Rewards are earned on fuel purchases made at participating Phillips 66®, Conoco®, and 76® branded retail locations"
 
 ### Sunoco LP (`sun-10k`)
 
 - Item 1, Fuel Distribution Segment, Dealer and Distributor Business: "The supply contracts require, among other things, that the customers maintain the operating standards established by the applicable brand."
 - Item 1, Fuel Distribution Segment: "We continually seek to expand through the addition of new branded dealers, distributors and commission agent locations, new commercial customers and through acquisitions of contracts for existing independently operated sites from other distributors."
-- Item 1, Competition (the start and end of one sentence): "We compete by pricing gasoline competitively," … "and using advertising and promotional campaigns."
+- Read and not counted. Item 1, Competition: "We compete by pricing gasoline competitively, combining our retail gasoline business with convenience stores that provide a wide variety of products, and using advertising and promotional campaigns." The sentence is about Sunoco's retail business, which Retail holds, so it does not count toward advertising here.
