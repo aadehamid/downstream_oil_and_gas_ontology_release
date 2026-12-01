@@ -5,7 +5,7 @@ cite no source, because they cited only the private workbook, or nothing even in
 and applies changes.csv, with the new sources in sources.csv (part 1: DSBP-DEC-0062; part 2: DSBP-DEC-0063; part 3: DSBP-DEC-0064; part 4, which adds no row: DSBP-DEC-0065; part 5: DSBP-DEC-0067; part 6: DSBP-DEC-0068; part 7: DSBP-DEC-0071; part 8: DSBP-DEC-0072; part 9: DSBP-DEC-0073; part 10: DSBP-DEC-0074; part 11: DSBP-DEC-0075; part 12, which changes part 7's row: DSBP-DEC-0076; part 13: DSBP-DEC-0078; part 14, which changes the rows of parts 1 and 7: DSBP-DEC-0079; part 15, which changes part 7's row: DSBP-DEC-0080). It wrote the working core, the
 migration map and the approved list, and its tests failed when a committed file differed by one byte from a fresh run
 (DSBP-DEC-0050), until batch B8's script took over those files on top of this one's result (DSBP-DEC-0069); batch B9's script
-wrote them next (DSBP-DEC-0077), and batch B10's now does (DSBP-DEC-0081).
+wrote them next (DSBP-DEC-0077), batch B10's next (DSBP-DEC-0081), and batch B11's now does (DSBP-DEC-0082).
 
 What a row of changes.csv does, by its `change`:
 - sources: cites the row's sources and leaves the definition as it is, since the sources say what it says;

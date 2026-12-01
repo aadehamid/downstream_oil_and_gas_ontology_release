@@ -12,8 +12,9 @@ For each row this script:
 `notes.csv` then replaces, in the scope notes that name a relabeled process by its old label, that one passage, which
 must occur exactly once there. Each process a row changes gets the same change note.
 
-It writes the working core, the migration map and the approved list, and the tests fail when a committed file differs
-by one byte from a fresh run (DSBP-DEC-0050). `read_labels` and `read_notes` refuse a list that breaks these rules,
+Batch B11 (DSBP-DEC-0082) builds on this result and writes the working core, the migration map and the approved list;
+its test makes the byte comparison (DSBP-DEC-0050). This script can still write the three files, for a look at B10's
+result on its own. `read_labels` and `read_notes` refuse a list that breaks these rules,
 and `apply` refuses a row that does not match B9's core.
 """
 from __future__ import annotations

@@ -414,12 +414,13 @@ Out of scope: Confirmation documents (CM-1-2-2-2-2) | contract and legal documen
     ns1:taxonomyLevel 5 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000348> a skos:Concept ;
-    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (MPC-P05, environmental credits); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
+    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (environmental credits); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
     dcterms:source <https://ww2.arb.ca.gov/our-work/programs/low-carbon-fuel-standard/about>,
         <https://www.epa.gov/renewable-fuel-standard/overview-renewable-fuel-standard-program>,
         <https://www.epa.gov/renewable-fuel-standard/renewable-identification-numbers-rins-under-renewable-fuel-standard-program> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000347> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
     skos:definition "Run the lifecycle of the compliance credits of each fuel program, such as RINs under the United States' Renewable Fuel Standard or credits under a low carbon fuel standard: determine the compliance obligation, generate credits with qualifying fuel, buy, sell and transfer them, and retire them to show compliance."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000348" ;
@@ -428,12 +429,13 @@ Out of scope: Confirmation documents (CM-1-2-2-2-2) | contract and legal documen
     ns1:taxonomyLevel 5 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000349> a skos:Concept ;
-    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (MPC-P05, environmental credits); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
+    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (environmental credits); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
     dcterms:source <https://www.irs.gov/credits-deductions/clean-fuel-production-credit>,
         <https://www.irs.gov/forms-pubs/about-form-7218>,
         <https://www.irs.gov/newsroom/frequently-asked-questions-about-applying-for-registration-for-the-clean-fuel-production-credit-under-ss-45z> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000347> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
     skos:definition "Run the lifecycle of a clean-fuel production tax credit, such as the United States' Section 45Z credit: be registered as a producer when the fuel is produced, determine the credit for the qualifying fuel produced and sold from the fuel's emissions factor, and claim it with the income tax return."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000349" ;
@@ -560,8 +562,9 @@ Out of scope: Engineering standards and integrity methodology (enterprise engine
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000484> a skos:Concept ;
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/16852> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000478> ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en ;
     skos:definition "Developing a program to promote the objectives, values, products and services of the company to its employees by treating them as potential customers, in order to extend company client base, increase employee engagement or to foster brand advocacy."@en ;
-    skos:editorialNote "Batch 02 (2026-09-18), bundled fix. Row was approved in the earlier change pre-intake pass with an empty scope_note and has been the single BLOCKING finding of step3c-workbook-validate.py since an earlier change. Only the missing scope_note was added; the approved definition, status, and all other fields are unchanged. Boundaries asserted here are drawn from existing taxonomy siblings and the locked Legal & Corp Comm decision, not from new research. Phase 1 fields remain empty, consistent with this row staying on the PRE_INTAKE_APPROVED allowlist for the later backfill pass."@en ;
+    skos:editorialNote "Batch 02 (2026-09-18), bundled fix. Row was approved in the earlier change pre-intake pass with an empty scope_note and has been the single blocking finding of 1.2's workbook validation script since an earlier change. Only the missing scope_note was added; the approved definition, status, and all other fields are unchanged. Boundaries asserted here are drawn from existing taxonomy siblings and the locked Legal & Corp Comm decision, not from new research. Phase 1 fields remain empty, consistent with this row staying on the PRE_INTAKE_APPROVED allowlist for the later backfill pass."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000484" ;
     skos:prefLabel "Define Internal Marketing Communications Strategy"@en ;
@@ -621,13 +624,14 @@ Out of scope: Delegation of authority approval (DoA governance owners) | process
     ns1:taxonomyLevel 5 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000603> a skos:Concept ;
-    dcterms:provenance "Added in core 2.3.0 from the process map at commit c351ef0, by the decision of 2026-10-23 (MPC-P10.1, customer onboarding); definition and scope note from the map's description (the decision of 2026-10-23)."@en ;
+    dcterms:provenance "Added in core 2.3.0 from the process map at commit c351ef0, by the decision of 2026-10-23 (customer onboarding); definition and scope note from the map's description (the decision of 2026-10-23)."@en ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000596> ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en ;
     skos:definition "Coordinate the onboarding of a new customer of any type, from the setup request to a customer that is set up in every system that uses it."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000603" ;
     skos:prefLabel "Coordinate Customer Onboarding"@en ;
-    skos:scopeNote "It captures the setup request, starts the credit, KYC and contract checks through the processes that own them (Establish Credit Limit & Risk Code, CM 1.3.7.4.2; KYC Process, CM 1.3.7.4.6; Establish Commercial Terms & Contracts, CM 1.3.7.2.1), requests the governed master record from Maintain Customer Master Data (CM 1.3.7.1.1), and confirms that the customer is set up in the systems that use it. It decides none of those outcomes: each owning process decides its own. Setup Prospect (CM 1.3.6.6.1) stays the onboarding of card-program members, and Create New Counterparty (CM 1.2.1.2.1) that of trading counterparties. MPC-P10.1 (the decision of 2026-10-23)."@en ;
+    skos:scopeNote "It captures the setup request, starts the credit, KYC and contract checks through the processes that own them (Establish Credit Limit & Risk Code, CM 1.3.7.4.2; KYC Process, CM 1.3.7.4.6; Establish Commercial Terms & Contracts, CM 1.3.7.2.1), requests the governed master record from Maintain Customer Master Data (CM 1.3.7.1.1), and confirms that the customer is set up in the systems that use it. It decides none of those outcomes: each owning process decides its own. Setup Prospect (CM 1.3.6.6.1) stays the onboarding of card-program members, and Create New Counterparty (CM 1.2.1.2.1) that of trading counterparties (the decision of 2026-10-23)."@en ;
     ns1:taxonomyLevel 5 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000631> a skos:Concept ;
@@ -733,12 +737,13 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
     ns1:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000691> a skos:Concept ;
-    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (MPC-P01, fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
+    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
     dcterms:source <https://www.sec.gov/Archives/edgar/data/1506307/000150630726000011/kmi-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000690> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
     skos:definition "Set up and maintain the transportation service agreements, committed volumes and tariff rates for the provider's pipelines."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000691" ;
@@ -746,13 +751,14 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
     ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000692> a skos:Concept ;
-    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (MPC-P01, fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
+    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
     dcterms:source <https://commoncarrier.energytransfer.com/InfoPost/CommonCarriers/resources/SPLPNR/Tariffs/SPLP_FERC_195.19.0.pdf>,
         <https://www.colpipe.com/wp-content/uploads/2025/02/FERC-98.66.1.pdf>,
         <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm>,
         <https://www.valero.com/sites/default/files/valero-documents/2026-01/Valero%20Partners%20Lucas%20LLC%20FERC%20No.%204.1.0%20Rules%20%26%20Regulations.pdf> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000690> ;
     skos:changeNote "Revised by batch B10 under DSBP-DEC-0081."@en,
+        "Revised by batch B11 under DSBP-DEC-0082."@en,
         "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
     skos:definition "Take the shippers' nominations and schedule each month's shipments through the pipeline, such as in batches, and allocate capacity among shippers when they offer more than it can move."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -762,13 +768,14 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
     ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000693> a skos:Concept ;
-    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (MPC-P01, fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
+    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
     dcterms:source <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1506307/000150630726000011/kmi-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000690> ;
     skos:changeNote "Revised by batch B10 under DSBP-DEC-0081."@en,
+        "Revised by batch B11 under DSBP-DEC-0082."@en,
         "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
     skos:definition "Apply the tariff or contract fee to the volumes moved through the pipeline, and bill for that throughput and for any shortfall against committed volumes."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -778,12 +785,13 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
     ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000695> a skos:Concept ;
-    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (MPC-P01, fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
+    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
     dcterms:source <https://www.sec.gov/Archives/edgar/data/1176334/000117633426000012/mmlp-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000694> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
     skos:definition "Set up and maintain the terminal service agreements, with the committed throughput and the fees each sets."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000695" ;
@@ -791,13 +799,14 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
     ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000696> a skos:Concept ;
-    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (MPC-P01, fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
+    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
     dcterms:source <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1176334/000117633426000012/mmlp-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000694> ;
     skos:changeNote "Revised by batch B10 under DSBP-DEC-0081."@en,
+        "Revised by batch B11 under DSBP-DEC-0082."@en,
         "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
     skos:definition "Bill the fees due under each terminal agreement, such as fees for receipts, deliveries and throughput, or a minimum fee or deficiency payment."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -807,7 +816,7 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
     ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000698> a skos:Concept ;
-    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (MPC-P01, fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
+    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
     dcterms:source <https://www.ecfr.gov/current/title-46/chapter-I/subchapter-D/part-31/subpart-31.10/section-31.10-21>,
         <https://www.ecfr.gov/current/title-46/chapter-I/subchapter-M/part-137/subpart-C>,
         <https://www.sec.gov/Archives/edgar/data/1022321/000102232126000008/gel-20251231.htm>,
@@ -816,6 +825,7 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
         <https://www.sec.gov/Archives/edgar/data/56047/000119312526054016/kex-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000697> ;
     skos:changeNote "Revised by batch B10 under DSBP-DEC-0081."@en,
+        "Revised by batch B11 under DSBP-DEC-0082."@en,
         "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
     skos:definition "Manage the fleet of vessels, such as towboats and tank barges, for the movements customers contract for: have each vessel's drydock and internal structural examinations made at the intervals that rules such as the U.S. Coast Guard's set, the drydock examination with the vessel out of the water, and do the fleet's other work, such as dispatching and directing the vessels, and taking them out of service for inspections, maintenance and repairs."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -826,12 +836,13 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
     ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000699> a skos:Concept ;
-    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (MPC-P01, fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
+    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
     dcterms:source <https://www.sec.gov/Archives/edgar/data/1506307/000150630726000011/kmi-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/56047/000119312526054016/kex-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000697> ;
     skos:changeNote "Revised by batch B10 under DSBP-DEC-0081."@en,
+        "Revised by batch B11 under DSBP-DEC-0082."@en,
         "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
     skos:definition "Set up and maintain the marine transportation agreements, such as term contracts, spot contracts and charters."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -841,12 +852,13 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
     ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000701> a skos:Concept ;
-    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (MPC-P01, fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
+    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
     dcterms:source <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1176334/000117633426000012/mmlp-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000700> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
     skos:definition "Set up and maintain the storage agreements, the storage capacity each commits, and the fees for it."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000701" ;
@@ -854,13 +866,14 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
     ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000702> a skos:Concept ;
-    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (MPC-P01, fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
+    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
     dcterms:source <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1176334/000117633426000012/mmlp-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000700> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
     skos:definition "Bill the storage fees due under each storage agreement, such as a fee for the capacity held whether or not it is used."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000702" ;
@@ -868,13 +881,14 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
     ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000703> a skos:Concept ;
-    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (MPC-P02b, turnaround coordination); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
+    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (turnaround coordination); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
     dcterms:source <https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000688> ;
     skos:changeNote "Revised by batch B10 under DSBP-DEC-0081."@en,
+        "Revised by batch B11 under DSBP-DEC-0082."@en,
         "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
     skos:definition "Plan the scope of each turnaround: the refinery units it shuts down."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -885,11 +899,12 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
     ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000704> a skos:Concept ;
-    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (MPC-P02b, turnaround coordination); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
+    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (turnaround coordination); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
     dcterms:source <https://www.eia.gov/analysis/requests/2007/SROOG200701.pdf>,
         <https://www.energy.ca.gov/sites/default/files/2024-05/SBX1-2_Refinery_Maintenance_Guidelines_ada.pdf> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000688> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
     skos:definition "Set the timing of each turnaround and plan the supply around it: the crude oil the lower runs need, the product purchases and inventory that cover the lost production, and the intermediate feedstocks stored or bought for the units that keep running."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000704" ;
@@ -897,11 +912,12 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
     ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000705> a skos:Concept ;
-    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (MPC-P02b, turnaround coordination); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
+    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (turnaround coordination); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
     dcterms:source <https://www.eia.gov/analysis/requests/2007/SROOG200701.pdf>,
         <https://www.energy.ca.gov/sites/default/files/2024-05/SBX1-2_Refinery_Maintenance_Guidelines_ada.pdf> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000688> ;
     skos:changeNote "Revised by batch B10 under DSBP-DEC-0081."@en,
+        "Revised by batch B11 under DSBP-DEC-0082."@en,
         "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
     skos:definition "Track the turnaround against its planned dates, and revise what is reported on it when a change affects it, such as commencing the work, delays in the receipt of repair components, rescheduling the event, or securing contracts that affect the inventory and supply estimates."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -912,11 +928,12 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
     ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000706> a skos:Concept ;
-    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (MPC-P02b, turnaround coordination); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
+    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (turnaround coordination); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
     dcterms:source <https://www.eia.gov/analysis/requests/2007/SROOG200701.pdf>,
         <https://www.energy.ca.gov/sites/default/files/2024-05/SBX1-2_Refinery_Maintenance_Guidelines_ada.pdf> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000688> ;
     skos:changeNote "Revised by batch B10 under DSBP-DEC-0081."@en,
+        "Revised by batch B11 under DSBP-DEC-0082."@en,
         "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
     skos:definition "Estimate the date each unit the turnaround shuts down returns to service at its scheduled production rates, and update it as the work and the restart proceed."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -926,13 +943,14 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
     ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000707> a skos:Concept ;
-    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (MPC-P02b, turnaround coordination); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
+    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (turnaround coordination); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
     dcterms:source <https://www.eia.gov/analysis/requests/2007/SROOG200701.pdf>,
         <https://www.sec.gov/Archives/edgar/data/1694426/000162828026028089/dk-ex991earningsreleasex03.htm>,
         <https://www.sec.gov/Archives/edgar/data/49938/000004993826000009/imo-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/821483/000082148324000018/a20240630991earningsreleas.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000688> ;
     skos:changeNote "Revised by batch B10 under DSBP-DEC-0081."@en,
+        "Revised by batch B11 under DSBP-DEC-0082."@en,
         "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
     skos:definition "Compare a completed turnaround's actual cost with its budget, and its actual timing with its schedule."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -5031,7 +5049,7 @@ Out of scope: Leases, capital projects, construction, landlord contracts, buildi
 
 ns1:apqcMappingDecision a owl:ObjectProperty ;
     rdfs:label "APQC mapping decision"@en ;
-    dcterms:bibliographicCitation "ledger-v2.md, apqcDecision"@en ;
+    dcterms:bibliographicCitation "1.2's modelling ledger, apqcDecision"@en ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
     skos:definition "The recorded outcome of aligning the concept with the APQC Process Classification Framework, taken from the APQC mapping decision list. An audit trail, not a mapping."@en .
@@ -5045,14 +5063,14 @@ ns1:businessDomain a owl:ObjectProperty ;
 
 ns1:cadence a owl:ObjectProperty ;
     rdfs:label "cadence"@en ;
-    dcterms:bibliographicCitation "step4-decisions.md, Q6 (approved 2026-09-22)"@en ;
+    dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, Q6 (approved 2026-09-22)"@en ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
     skos:definition "How often a periodic process runs, taken from the cadence list. Absent when the source states no cadence."@en .
 
 ns1:conceptKind a owl:ObjectProperty ;
     rdfs:label "concept kind"@en ;
-    dcterms:bibliographicCitation "step4-decisions.md, Q8 (approved 2026-09-22)"@en ;
+    dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, Q8 (approved 2026-09-22)"@en ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
     skos:definition "What kind of thing the concept is, taken from the concept kind list. Consumers asking for all processes leave out structural anchors."@en .
@@ -5100,28 +5118,28 @@ ns1:factSubject a owl:ObjectProperty ;
 
 ns1:governanceStatus a owl:ObjectProperty ;
     rdfs:label "governance status"@en ;
-    dcterms:bibliographicCitation "step4-decisions.md, Q9 revision (approved 2026-09-22)"@en ;
+    dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, Q9 revision (approved 2026-09-22)"@en ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
     skos:definition "How far the concept has moved through governance, taken from the governance status list. Independent of lifecycle and hold status."@en .
 
 ns1:holdReason a owl:DatatypeProperty ;
     rdfs:label "hold reason"@en ;
-    dcterms:bibliographicCitation "step4-decisions.md, Q9 revision (approved 2026-09-22)"@en ;
+    dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, Q9 revision (approved 2026-09-22)"@en ;
     rdfs:domain skos:Concept ;
     rdfs:range rdf:langString ;
     skos:definition "Why the concept is held, in words."@en .
 
 ns1:holdStatus a owl:ObjectProperty ;
     rdfs:label "hold status"@en ;
-    dcterms:bibliographicCitation "step4-decisions.md, Q9 revision (approved 2026-09-22)"@en ;
+    dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, Q9 revision (approved 2026-09-22)"@en ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
     skos:definition "Whether work on the concept is held, and why in kind, taken from the hold status list."@en .
 
 ns1:keyInputFlow a owl:DatatypeProperty ;
     rdfs:label "key input flow"@en ;
-    dcterms:bibliographicCitation "step4-decisions.md, Q5 (approved 2026-09-22)"@en ;
+    dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, Q5 (approved 2026-09-22)"@en ;
     rdfs:domain skos:Concept ;
     rdfs:range rdf:langString ;
     skos:definition "The name of one key input the process consumes, as a governed flow value. Not a node."@en .
@@ -5135,7 +5153,7 @@ ns1:laterProcess a owl:FunctionalProperty,
 
 ns1:lifecycleStatus a owl:ObjectProperty ;
     rdfs:label "lifecycle status"@en ;
-    dcterms:bibliographicCitation "step4-decisions.md, Q9 revision (approved 2026-09-22)"@en ;
+    dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, Q9 revision (approved 2026-09-22)"@en ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
     skos:definition "Where the concept is in its life, taken from the lifecycle status list. Deprecated and retired concepts also carry owl:deprecated true."@en .
@@ -5149,14 +5167,14 @@ ns1:linksToAncestor a owl:DatatypeProperty,
 
 ns1:operatingMode a owl:ObjectProperty ;
     rdfs:label "operating mode"@en ;
-    dcterms:bibliographicCitation "step4-decisions.md, Q6 (approved 2026-09-22)"@en ;
+    dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, Q6 (approved 2026-09-22)"@en ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
     skos:definition "Whether the process runs on events, periodically or continuously, taken from the operating mode list."@en .
 
 ns1:plannedChildNote a owl:AnnotationProperty ;
     rdfs:label "planned child note"@en ;
-    dcterms:bibliographicCitation "ledger-v2.md, parkedChildren"@en ;
+    dcterms:bibliographicCitation "1.2's modelling ledger, parkedChildren"@en ;
     rdfs:range rdf:langString ;
     skos:definition "A child process the source author plans but has not yet modeled."@en .
 
@@ -5176,28 +5194,28 @@ ns1:plannedOutput a owl:DatatypeProperty ;
 
 ns1:planningLevel a owl:ObjectProperty ;
     rdfs:label "planning level"@en ;
-    dcterms:bibliographicCitation "step4-decisions.md, Q6 (approved 2026-09-22)"@en ;
+    dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, Q6 (approved 2026-09-22)"@en ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
     skos:definition "The planning horizon the process works at, taken from the planning level list."@en .
 
 ns1:primaryOutputFlow a owl:DatatypeProperty ;
     rdfs:label "primary output flow"@en ;
-    dcterms:bibliographicCitation "step4-decisions.md, Q5 (approved 2026-09-22)"@en ;
+    dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, Q5 (approved 2026-09-22)"@en ;
     rdfs:domain skos:Concept ;
     rdfs:range rdf:langString ;
     skos:definition "The name of the main thing the process produces, as a governed flow value. Not a node: information objects are minted only when a use case needs one."@en .
 
 ns1:primaryPurpose a owl:DatatypeProperty ;
     rdfs:label "primary purpose"@en ;
-    dcterms:bibliographicCitation "ledger-v2.md, primaryPurpose"@en ;
+    dcterms:bibliographicCitation "1.2's modelling ledger, primaryPurpose"@en ;
     rdfs:domain skos:Concept ;
     rdfs:range rdf:langString ;
     skos:definition "Why the process exists, in one statement from the source author."@en .
 
 ns1:priorPreferredLabel a owl:AnnotationProperty ;
     rdfs:label "prior preferred label"@en ;
-    dcterms:bibliographicCitation "step4-decisions.md, Q10 (approved 2026-09-22)"@en ;
+    dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, Q10 (approved 2026-09-22)"@en ;
     rdfs:range rdf:langString ;
     skos:definition "A former preferred label kept as migration history. Not a search alias: generic, ambiguous, overstating or scoped former names go here, never to skos:altLabel."@en .
 
@@ -5210,7 +5228,7 @@ ns1:refinesSequence a owl:FunctionalProperty,
 
 ns1:responsibleDomain a owl:DatatypeProperty ;
     rdfs:label "responsible domain"@en ;
-    dcterms:bibliographicCitation "step4-decisions.md, Q7 (approved 2026-09-22)"@en ;
+    dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, Q7 (approved 2026-09-22)"@en ;
     rdfs:domain skos:Concept ;
     rdfs:range rdf:langString ;
     owl:deprecated true ;
@@ -5238,7 +5256,7 @@ ns1:sourceRow a owl:DatatypeProperty ;
 
 ns1:taxonomyLevel a owl:DatatypeProperty ;
     rdfs:label "taxonomy level"@en ;
-    dcterms:bibliographicCitation "step4-decisions.md:35-37"@en ;
+    dcterms:bibliographicCitation "1.2's Step 4 modelling decisions"@en ;
     rdfs:domain skos:Concept ;
     rdfs:range xsd:integer ;
     skos:definition "The concept's current rendered depth in the process taxonomy, 0 for the roots. Derived metadata: never a basis for security, KPI ownership, criticality or domain assignment."@en .
@@ -8555,7 +8573,7 @@ Out of scope: Bank operation and cash management (Treasury/banking) | receivable
     ns1:taxonomyLevel 5 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000347> a skos:Concept ;
-    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (MPC-P05, environmental credits); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
+    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (environmental credits); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
     dcterms:source <https://ww2.arb.ca.gov/our-work/programs/low-carbon-fuel-standard/about>,
         <https://ww2.arb.ca.gov/sites/default/files/2025-08/2025_lcfs_fro_oal-approved_unofficial_08112025.pdf>,
         <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1454>,
@@ -8565,12 +8583,13 @@ Out of scope: Bank operation and cash management (Treasury/banking) | receivable
         <https://www.irs.gov/credits-deductions/clean-fuel-production-credit>,
         <https://www.irs.gov/forms-pubs/about-form-7218> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000339> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
     skos:definition "Manage the environmental compliance credits a company generates, buys, sells and retires, and the clean-fuel production tax credits it earns and claims, and keep the records of credit transactions that each program requires, on which a program such as the Renewable Fuel Standard requires annual attest engagement procedures."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000347" ;
     skos:prefLabel "Manage Environmental Credits and Clean-Fuel Incentives"@en ;
-    skos:scopeNote "The instruments are not interchangeable. Compliance credits (RINs under the Renewable Fuel Standard, LCFS credits) are obtained and used against a compliance obligation; the clean-fuel production credit (Section 45Z) is a federal income tax credit claimed on a tax return, so it has its own lifecycle. MPC's renewable diesel generates RINs, 45Z tax credits and LCFS credits (MPC FY2025 Form 10-K, Item 1). the decision of 2026-10-18, MPC-P05."@en ;
+    skos:scopeNote "The instruments are not interchangeable. Compliance credits (RINs under the Renewable Fuel Standard, LCFS credits) are obtained and used against a compliance obligation; the clean-fuel production credit (Section 45Z) is a federal income tax credit claimed on a tax return, so it has its own lifecycle. MPC's renewable diesel generates RINs, 45Z tax credits and LCFS credits (MPC FY2025 Form 10-K, Item 1). The note follows the decision of 2026-10-18."@en ;
     ns1:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000351> a skos:Concept ;
@@ -9581,8 +9600,9 @@ Out of scope: Policy, limit, and closure decisions (their processes) | accountin
         <https://www.irs.gov/publications/p510> ;
     skos:altLabel "Determine Transaction Taxability"@en ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000633> ;
-    skos:changeNote "Revised by batch B9 under DSBP-DEC-0079."@en,
-        "core 2.4.0 (2026-10-26): renamed from 'Determine Taxability' to 'Determine Invoice Taxability', the name the process map gives it from commit 4906666, by MPC-P12 (the decision of 2026-10-26). The old name, which other processes shared, is kept as the prior preferred label."@en ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "Revised by batch B9 under DSBP-DEC-0079."@en,
+        "core 2.4.0 (2026-10-26): renamed from 'Determine Taxability' to 'Determine Invoice Taxability', the name the process map gives it from commit 4906666, by the decision of 2026-10-26. The old name, which other processes shared, is kept as the prior preferred label."@en ;
     skos:definition "Determine the taxes applicable to each billed transaction. Apply tax determination rules through effective-dated tax master data, transaction attributes, product tax classes, origin/destination or jurisdiction logic, customer tax status, exemption evidence, and other Tax-approved rules. Produce the tax lines the invoice carries, including federal and state fuel excise treatment where applicable."@en ;
     skos:editorialNote "Batch 36 (2026-09-21). Review tax-application wording and hold-don't-guess exception rule adopted verbatim; duplicate-name normalization queued per review ('Determine Transaction Taxability' here, recorded as alt label; compliance-side label reserved for CM-1-3-8-4-5); SRC-IRS-P510-001 scoped to federal fuel-excise context only."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -9609,8 +9629,9 @@ Out of scope: Tax positions, interpretations, and law-change responses (Tax func
     dcterms:source <https://w3id.org/mpc/ontology/source/src-apqc-pcf-001> ;
     skos:altLabel "Determine Taxability for Tax Compliance and Reporting"@en ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000651> ;
-    skos:changeNote "Revised by batch B9 under DSBP-DEC-0079."@en,
-        "core 2.4.0 (2026-10-26): renamed from 'Determine Taxability' to 'Determine Taxability for Reporting', the name the process map gives it from commit 4906666, by MPC-P12 (the decision of 2026-10-26). The old name, which other processes shared, is kept as the prior preferred label."@en ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "Revised by batch B9 under DSBP-DEC-0079."@en,
+        "core 2.4.0 (2026-10-26): renamed from 'Determine Taxability' to 'Determine Taxability for Reporting', the name the process map gives it from commit 4906666, by the decision of 2026-10-26. The old name, which other processes shared, is kept as the prior preferred label."@en ;
     skos:definition "Assess and prepare taxability-treatment recommendations for Tax approval, including new or changed product, channel, jurisdiction, exemption, and exception classes; evaluate reporting/remittance implications; and coordinate approved treatment changes into governed tax data and procedures."@en ;
     skos:editorialNote "Batch 39 (2026-09-21). Review recast adopted verbatim — this process assesses and prepares recommendations for Tax approval; its output is a Tax-approved treatment record. The batch 36 reserved label 'Determine Taxability for Tax Compliance and Reporting' recorded as alt label, completing the duplicate-name normalization queue. Review preferred an 'informs'/'requires: Tax approval' relation — 'informs' is vocabulary-missing and 'Tax approval' is not a taxonomy concept (b10/b23 precedent): recorded here verbatim, with the scope note carrying the Tax-approval gate and the enables-relation meaning governed submission of Tax-approved changes only."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -9766,12 +9787,13 @@ Out of scope: Employment status, classification, compensation, ratings, promotio
     ns1:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000697> a skos:Concept ;
-    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (MPC-P01, fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
+    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
     dcterms:source <https://www.sec.gov/Archives/edgar/data/1506307/000150630726000011/kmi-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/56047/000119312526054016/kex-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000682> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
     skos:definition "Provide marine transportation by vessel, such as tankers and tank barges moved by towboats, of cargoes such as crude oil and refined products."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000697" ;
@@ -9780,13 +9802,14 @@ Out of scope: Employment status, classification, compensation, ratings, promotio
     ns1:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000700> a skos:Concept ;
-    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (MPC-P01, fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
+    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
     dcterms:source <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1176334/000117633426000012/mmlp-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000682> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
     skos:definition "Provide storage services, such as tank storage of crude oil and refined products."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000700" ;
@@ -10475,11 +10498,12 @@ Out of scope: Selecting and approving the production plan, owned by Refinery Pla
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000213> a skos:Concept ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000684> ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en ;
     skos:definition "Refinery scheduling covering daily execution planning, production scheduling, and energy & utility management."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000213" ;
     skos:prefLabel "Refinery Production Planning and Scheduling"@en ;
-    skos:scopeNote "Inter-refinery transfers of intermediate products (IRT) run through existing steps, not a separate process: regional targets that include refinery transfers (CM 1.1.2.9.1); the IRT optimization case (CM 1.1.5.5.4); physical distribution scheduling, which nominates, loads, tracks, discharges and reconciles each movement (CM 1.1.3.6.1 to CM 1.1.3.6.4); inventory measurement and reconciliation (CM 1.1.3.7.4, CM 1.1.3.7.5); actual transfer volumes and costs for backcasting (CM 1.1.5.1.2.1, CM 1.1.5.1.2.5); and settlement of intermediates (CM 1.2.4.1.18). Losses and gains on each transfer are reconciled in CM 1.1.3.7.13 (the decision of 2026-10-19). The quality of a transferred intermediate is managed as feed to the receiving refinery (CM 1.2.5.1, the decision of 2026-10-19); MPC-P03 coverage check, business_architecture/business_process/proposals/MPC-P03-transfer-coverage-gaps.md (the decision of 2026-10-18)."@en ;
+    skos:scopeNote "Inter-refinery transfers of intermediate products (IRT) run through existing steps, not a separate process: regional targets that include refinery transfers (CM 1.1.2.9.1); the IRT optimization case (CM 1.1.5.5.4); physical distribution scheduling, which nominates, loads, tracks, discharges and reconciles each movement (CM 1.1.3.6.1 to CM 1.1.3.6.4); inventory measurement and reconciliation (CM 1.1.3.7.4, CM 1.1.3.7.5); actual transfer volumes and costs for backcasting (CM 1.1.5.1.2.1, CM 1.1.5.1.2.5); and settlement of intermediates (CM 1.2.4.1.18). Losses and gains on each transfer are reconciled in CM 1.1.3.7.13 (the decision of 2026-10-19). The quality of a transferred intermediate is managed as feed to the receiving refinery (CM 1.2.5.1, the decision of 2026-10-19); the decision of 2026-10-18 checked that coverage."@en ;
     ns1:priorPreferredLabel "Refinery Scheduling"@en ;
     ns1:taxonomyLevel 2 .
 
@@ -11217,7 +11241,8 @@ Out of scope: Operational utilization (CM-1-2-6-2-2) | futures-exchange trading 
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/10195> ;
     dcterms:source <https://www.eia.gov/petroleum/marketing/monthly/> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000401> ;
-    skos:changeNote "core 2.4.0 (2026-10-26): renamed from 'Source & Collect Information' to 'Source & Collect Information for Market Analysis', the name the process map gives it from commit 4906666, by MPC-P12 (the decision of 2026-10-26). The old name, which other processes shared, is kept as the prior preferred label."@en ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "core 2.4.0 (2026-10-26): renamed from 'Source & Collect Information' to 'Source & Collect Information for Market Analysis', the name the process map gives it from commit 4906666, by the decision of 2026-10-26. The old name, which other processes shared, is kept as the prior preferred label."@en ;
     skos:definition "Source and collect the market data the market-analysis cycle needs — government statistics, licensed market data, industry publications, and internal sales and channel data — qualifying sources, respecting licensing terms, and organizing collected data for analysis."@en ;
     skos:editorialNote "Batch 21 (2026-09-20). Sourcing step of the shared analysis lifecycle, market instance. Licensed data used within its terms — the licensing owner question stands (batch 12). APQC candidate is a WEAK account-data match."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -11244,7 +11269,8 @@ Out of scope: Analysis (CM-1-3-1-1-3) | vendor licensing ownership (batch 12 fol
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/19521> ;
     dcterms:source <https://w3id.org/mpc/ontology/source/src-apqc-pcf-001> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000401> ;
-    skos:changeNote "core 2.4.0 (2026-10-26): renamed from 'Define Analysis Objectives & Scope' to 'Define Analysis Objectives & Scope for Market Analysis', the name the process map gives it from commit 4906666, by MPC-P12 (the decision of 2026-10-26). The old name, which other processes shared, is kept as the prior preferred label."@en ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "core 2.4.0 (2026-10-26): renamed from 'Define Analysis Objectives & Scope' to 'Define Analysis Objectives & Scope for Market Analysis', the name the process map gives it from commit 4906666, by the decision of 2026-10-26. The old name, which other processes shared, is kept as the prior preferred label."@en ;
     skos:definition "Define each market-analysis cycle's objectives, questions, scope, and method with the consuming stakeholders — which markets, products, channels, and periods, answering which decisions — so analysis effort lands on the questions strategy and planning actually need answered."@en ;
     skos:editorialNote "Batch 21 (2026-09-20). Framing step of the shared lifecycle, market instance — the lifecycle's first step per the normalized order. APQC 'Define objectives' scored STRONG at 3b but NO SOURCE — honored; generic-step match, comparative only."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -11273,7 +11299,8 @@ Out of scope: The supported decisions (consumers) | analysis execution (CM-1-3-1
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/10195> ;
     dcterms:source <https://w3id.org/mpc/ontology/source/src-apqc-pcf-001> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000406> ;
-    skos:changeNote "core 2.4.0 (2026-10-26): renamed from 'Source & Collect Information' to 'Source & Collect Information for Company Analysis', the name the process map gives it from commit 4906666, by MPC-P12 (the decision of 2026-10-26). The old name, which other processes shared, is kept as the prior preferred label."@en ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "core 2.4.0 (2026-10-26): renamed from 'Source & Collect Information' to 'Source & Collect Information for Company Analysis', the name the process map gives it from commit 4906666, by the decision of 2026-10-26. The old name, which other processes shared, is kept as the prior preferred label."@en ;
     skos:definition "Source and collect the data the company-analysis cycle needs — governed internal financial, volume, share, and capability data, and the external benchmarks to compare against — respecting the data owners' controls and organizing the data for analysis."@en ;
     skos:editorialNote "Batch 21 (2026-09-20). Shared lifecycle step, company instance — consumes governed data, never produces it. APQC candidate is a WEAK account-data match."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -11299,7 +11326,8 @@ Out of scope: Internal data production (accountable owners) | analysis (CM-1-3-1
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/19521> ;
     dcterms:source <https://w3id.org/mpc/ontology/source/src-apqc-pcf-001> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000406> ;
-    skos:changeNote "core 2.4.0 (2026-10-26): renamed from 'Define Analysis Objectives & Scope' to 'Define Analysis Objectives & Scope for Company Analysis', the name the process map gives it from commit 4906666, by MPC-P12 (the decision of 2026-10-26). The old name, which other processes shared, is kept as the prior preferred label."@en ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "core 2.4.0 (2026-10-26): renamed from 'Define Analysis Objectives & Scope' to 'Define Analysis Objectives & Scope for Company Analysis', the name the process map gives it from commit 4906666, by the decision of 2026-10-26. The old name, which other processes shared, is kept as the prior preferred label."@en ;
     skos:definition "Define each company-analysis cycle's objectives, questions, scope, and method with the consuming stakeholders — which businesses, markets, capabilities, and periods, answering which strategic questions — so self-analysis lands where strategy needs it."@en ;
     skos:editorialNote "Batch 21 (2026-09-20). Shared lifecycle step, company instance — first step per the normalized order. APQC 'Define objectives' STRONG/NO SOURCE — honored."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -11328,7 +11356,8 @@ Out of scope: Supported decisions (consumers) | analysis (CM-1-3-1-2-3) | collec
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/19521> ;
     dcterms:source <https://w3id.org/mpc/ontology/source/src-apqc-pcf-001> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000411> ;
-    skos:changeNote "core 2.4.0 (2026-10-26): renamed from 'Define Analysis Objectives & Scope' to 'Define Analysis Objectives & Scope for Consumer Analysis', the name the process map gives it from commit 4906666, by MPC-P12 (the decision of 2026-10-26). The old name, which other processes shared, is kept as the prior preferred label."@en ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "core 2.4.0 (2026-10-26): renamed from 'Define Analysis Objectives & Scope' to 'Define Analysis Objectives & Scope for Consumer Analysis', the name the process map gives it from commit 4906666, by the decision of 2026-10-26. The old name, which other processes shared, is kept as the prior preferred label."@en ;
     skos:definition "Define each consumer-analysis cycle's objectives, questions, scope, and method with the consuming stakeholders — which segments, behaviors, journeys, and markets, answering which proposition and experience questions — so consumer research answers real decisions."@en ;
     skos:editorialNote "Batch 21 (2026-09-20). Shared lifecycle step, consumer instance — first step per the normalized order. APQC 'Define objectives' STRONG/NO SOURCE — honored."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -11356,7 +11385,8 @@ Out of scope: Supported decisions (consumers) | analysis (CM-1-3-1-3-3) | fieldw
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/19521> ;
     dcterms:source <https://w3id.org/mpc/ontology/source/src-apqc-pcf-001> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000416> ;
-    skos:changeNote "core 2.4.0 (2026-10-26): renamed from 'Define Analysis Objectives & Scope' to 'Define Analysis Objectives & Scope for Customer And Marketer Analysis', the name the process map gives it from commit 4906666, by MPC-P12 (the decision of 2026-10-26). The old name, which other processes shared, is kept as the prior preferred label."@en ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "core 2.4.0 (2026-10-26): renamed from 'Define Analysis Objectives & Scope' to 'Define Analysis Objectives & Scope for Customer And Marketer Analysis', the name the process map gives it from commit 4906666, by the decision of 2026-10-26. The old name, which other processes shared, is kept as the prior preferred label."@en ;
     skos:definition "Define each customer-and-marketer analysis cycle's objectives, questions, scope, and method with the consuming stakeholders — which segments, channels, marketers, and periods, answering which proposition and channel questions."@en ;
     skos:editorialNote "Batch 21 (2026-09-20). Shared lifecycle step, customer/marketer instance — first step per the normalized order. APQC 'Define objectives' STRONG/NO SOURCE — honored."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -11384,7 +11414,8 @@ Out of scope: Supported decisions (consumers) | analysis (CM-1-3-1-4-3) | collec
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/10195> ;
     dcterms:source <https://w3id.org/mpc/ontology/source/src-apqc-pcf-001> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000421> ;
-    skos:changeNote "core 2.4.0 (2026-10-26): renamed from 'Source & Collect Information' to 'Source & Collect Information for Competitor Analysis', the name the process map gives it from commit 4906666, by MPC-P12 (the decision of 2026-10-26). The old name, which other processes shared, is kept as the prior preferred label."@en ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "core 2.4.0 (2026-10-26): renamed from 'Source & Collect Information' to 'Source & Collect Information for Competitor Analysis', the name the process map gives it from commit 4906666, by the decision of 2026-10-26. The old name, which other processes shared, is kept as the prior preferred label."@en ;
     skos:definition "Source and collect competitor information from legitimate sources — public filings and disclosures, licensed market data, observable market conduct, and published network and pricing information — recording provenance, and never through anti-competitive exchange or illegitimate means."@en ;
     skos:editorialNote "Batch 21 (2026-09-20). Shared lifecycle step, competitor instance, with the legitimacy screen: provenance recorded, improper offers refused and reported, legality questions referred to Legal/Compliance (batch 16 compliance architecture; review prohibition applied verbatim). APQC candidate is a WEAK account-data match."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -11411,7 +11442,8 @@ Out of scope: Analysis (CM-1-3-1-5-3) | competition-law ownership (Legal, compli
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/19521> ;
     dcterms:source <https://w3id.org/mpc/ontology/source/src-apqc-pcf-001> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000421> ;
-    skos:changeNote "core 2.4.0 (2026-10-26): renamed from 'Define Analysis Objectives & Scope' to 'Define Analysis Objectives & Scope for Competitor Analysis', the name the process map gives it from commit 4906666, by MPC-P12 (the decision of 2026-10-26). The old name, which other processes shared, is kept as the prior preferred label."@en ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "core 2.4.0 (2026-10-26): renamed from 'Define Analysis Objectives & Scope' to 'Define Analysis Objectives & Scope for Competitor Analysis', the name the process map gives it from commit 4906666, by the decision of 2026-10-26. The old name, which other processes shared, is kept as the prior preferred label."@en ;
     skos:definition "Define each competitor-analysis cycle's objectives, questions, scope, and method with the consuming stakeholders — which competitors, markets, and dimensions, answering which strategic and response questions."@en ;
     skos:editorialNote "Batch 21 (2026-09-20). Shared lifecycle step, competitor instance — first step per the normalized order. APQC 'Define objectives' STRONG/NO SOURCE — honored."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -12679,13 +12711,14 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     ns1:taxonomyLevel 5 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000690> a skos:Concept ;
-    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (MPC-P01, fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
+    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
     dcterms:source <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1506307/000150630726000011/kmi-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000682> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
     skos:definition "Provide pipeline transportation of crude oil and refined products under transportation agreements and tariffs."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000690" ;
@@ -13860,13 +13893,14 @@ Out of scope: Intake (CM-1-2-4-4-3) | negotiation (CM-1-2-4-4-6) | underlying ph
         <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/821483/000082148326000005/parr-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000229> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
     skos:definition "Arrange the supply of the crude oil and other feedstocks the refineries process, crude oil bought under term contracts and on the spot market: work out and recommend which crude oils to seek, among those each refinery can process, by their price, and request their purchase; have the crude oil delivered to each refinery; and manage the price risk of the feedstock bought before it is processed."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000359" ;
     skos:prefLabel "Crude/Feed Supply Chain Management"@en ;
     skos:scopeNote "Concluding the purchases, sales and exchanges is Trading Management's: this process works out and requests what the refineries need (Coordinate Feedstock Trading), and the trading processes decide and execute the deal, as they do the hedges that manage the price risk. The crude and feedstock intake in the binding plan is Refinery Planning and Optimization's: this process recommends the crude oils to seek and the procurement slate, which feed the plan without setting it."@en,
-        "Renewable feedstocks for renewable diesel, such as refined soybean oil (MPC FY2025 Form 10-K, renewable diesel section), run through the same processes as other feedstocks; the one control they add is the traceability and carbon-intensity evidence their credits depend on (CM 1.2.5.1.5, the decision of 2026-10-19). Renewable fuel production stays outside the current scope (the decision of 2026-10-18, MPC-P04)."@en ;
+        "Renewable feedstocks for renewable diesel, such as refined soybean oil (MPC FY2025 Form 10-K, renewable diesel section), run through the same processes as other feedstocks; the one control they add is the traceability and carbon-intensity evidence their credits depend on (CM 1.2.5.1.5, the decision of 2026-10-19). Renewable fuel production stays outside the current scope (the decision of 2026-10-18)."@en ;
     ns1:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000361> a skos:Concept ;
@@ -14145,7 +14179,8 @@ Out of scope: Carrier contracts for supply/trading movements (CM-1-2-1-2-9) | or
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/10195> ;
     dcterms:source <https://w3id.org/mpc/ontology/source/src-apqc-pcf-001> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000411> ;
-    skos:changeNote "core 2.4.0 (2026-10-26): renamed from 'Source & Collect Information' to 'Source & Collect Information for Consumer Analysis', the name the process map gives it from commit 4906666, by MPC-P12 (the decision of 2026-10-26). The old name, which other processes shared, is kept as the prior preferred label."@en ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "core 2.4.0 (2026-10-26): renamed from 'Source & Collect Information' to 'Source & Collect Information for Consumer Analysis', the name the process map gives it from commit 4906666, by the decision of 2026-10-26. The old name, which other processes shared, is kept as the prior preferred label."@en ;
     skos:definition "Source and collect the consumer data the analysis cycle needs — research studies, panels, transaction and loyalty data, and demographic and market data — within consent, privacy, and licensing constraints, and organize it for analysis."@en ;
     skos:editorialNote "Batch 21 (2026-09-20). Shared lifecycle step, consumer instance — consent basis recorded with the data; the cluster's shared personal-data governance statement governs sourcing. APQC candidate is a WEAK account-data match."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -14173,7 +14208,8 @@ Out of scope: Privacy framework ownership (governance owners) | analysis (CM-1-3
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/10195> ;
     dcterms:source <https://w3id.org/mpc/ontology/source/src-apqc-pcf-001> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000416> ;
-    skos:changeNote "core 2.4.0 (2026-10-26): renamed from 'Source & Collect Information' to 'Source & Collect Information for Customer And Marketer Analysis', the name the process map gives it from commit 4906666, by MPC-P12 (the decision of 2026-10-26). The old name, which other processes shared, is kept as the prior preferred label."@en ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "core 2.4.0 (2026-10-26): renamed from 'Source & Collect Information' to 'Source & Collect Information for Customer And Marketer Analysis', the name the process map gives it from commit 4906666, by the decision of 2026-10-26. The old name, which other processes shared, is kept as the prior preferred label."@en ;
     skos:definition "Source and collect customer and marketer data for the analysis cycle — volumes, margins, service and relationship records, marketer network data, and external context — under the applicable data controls, organized for analysis."@en ;
     skos:editorialNote "Batch 21 (2026-09-20). Shared lifecycle step, customer/marketer instance. APQC candidate is a WEAK account-data match."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -15380,13 +15416,14 @@ Out of scope: Technical platform monitoring (IT) | infrastructure decisions (The
     ns1:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000694> a skos:Concept ;
-    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (MPC-P01, fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
+    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
     dcterms:source <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1176334/000117633426000012/mmlp-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000682> ;
-    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0049)."@en,
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0049)."@en,
         "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080."@en ;
     skos:definition "Provide the receipt, storage, throughput and delivery of products at terminals, with related services such as blending."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -16083,7 +16120,8 @@ Out of scope: Refining-, Midstream-, centrally-, and third-party-operated assets
     dcterms:source <https://w3id.org/mpc/ontology/source/src-apqc-pcf-001>,
         <https://www.eia.gov/petroleum/marketing/monthly/> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000401> ;
-    skos:changeNote "core 2.4.0 (2026-10-26): renamed from 'Analyze Data' to 'Analyze Market Data', the name the process map gives it from commit 4906666, by MPC-P12 (the decision of 2026-10-26). The old name, which other processes shared, is kept as the prior preferred label."@en ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "core 2.4.0 (2026-10-26): renamed from 'Analyze Data' to 'Analyze Market Data', the name the process map gives it from commit 4906666, by the decision of 2026-10-26. The old name, which other processes shared, is kept as the prior preferred label."@en ;
     skos:definition "Analyze the collected market data against the defined objectives — market sizing, demand and supply balance, channel and margin structure, trend and scenario analysis — producing evidenced analytical results with their assumptions and confidence stated."@en ;
     skos:editorialNote "Batch 21 (2026-09-20). Analysis step of the shared lifecycle, market instance. APQC 'Analyze data' scored STRONG at 3b but NO SOURCE — honored; generic-step match."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -16109,7 +16147,8 @@ Out of scope: Decisions (consumers) | forecast production (CM-1-1-1-1) | documen
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/20962> ;
     dcterms:source <https://w3id.org/mpc/ontology/source/src-apqc-pcf-001> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000406> ;
-    skos:changeNote "core 2.4.0 (2026-10-26): renamed from 'Analyze Data' to 'Analyze Company Data', the name the process map gives it from commit 4906666, by MPC-P12 (the decision of 2026-10-26). The old name, which other processes shared, is kept as the prior preferred label."@en ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "core 2.4.0 (2026-10-26): renamed from 'Analyze Data' to 'Analyze Company Data', the name the process map gives it from commit 4906666, by the decision of 2026-10-26. The old name, which other processes shared, is kept as the prior preferred label."@en ;
     skos:definition "Analyze the company's position against the defined objectives — share and share-trend analysis, portfolio and asset-position assessment, capability strengths and gaps, and performance versus market and benchmarks — producing evidenced results with assumptions and confidence stated."@en ;
     skos:editorialNote "Batch 21 (2026-09-20). Shared lifecycle step, company instance; comparability assumptions stated with results (review qualifier). APQC 'Analyze data' STRONG/NO SOURCE — honored."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -16135,7 +16174,8 @@ Out of scope: Decisions (consumers) | financial production (CM-1-2-4-2) | docume
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/20962> ;
     dcterms:source <https://w3id.org/mpc/ontology/source/src-apqc-pcf-001> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000411> ;
-    skos:changeNote "core 2.4.0 (2026-10-26): renamed from 'Analyze Data' to 'Analyze Consumer Data', the name the process map gives it from commit 4906666, by MPC-P12 (the decision of 2026-10-26). The old name, which other processes shared, is kept as the prior preferred label."@en ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "core 2.4.0 (2026-10-26): renamed from 'Analyze Data' to 'Analyze Consumer Data', the name the process map gives it from commit 4906666, by the decision of 2026-10-26. The old name, which other processes shared, is kept as the prior preferred label."@en ;
     skos:definition "Analyze consumer data against the defined objectives — segmentation and segment dynamics, needs and preference analysis, behavior and journey analysis, and experience drivers — producing evidenced results with assumptions and confidence stated, within the privacy constraints the data carries."@en ;
     skos:editorialNote "Batch 21 (2026-09-20). Shared lifecycle step, consumer instance; the marketing-segmentation lens of the batch 19 four-lens rule. APQC 'Analyze data' STRONG/NO SOURCE — honored."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -16161,7 +16201,8 @@ Out of scope: Decisions (consumers) | other segmentation lenses (CM-1-2-6-1-1, c
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/20962> ;
     dcterms:source <https://w3id.org/mpc/ontology/source/src-apqc-pcf-001> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000421> ;
-    skos:changeNote "core 2.4.0 (2026-10-26): renamed from 'Analyze Data' to 'Analyze Competitor Data', the name the process map gives it from commit 4906666, by MPC-P12 (the decision of 2026-10-26). The old name, which other processes shared, is kept as the prior preferred label."@en ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "core 2.4.0 (2026-10-26): renamed from 'Analyze Data' to 'Analyze Competitor Data', the name the process map gives it from commit 4906666, by the decision of 2026-10-26. The old name, which other processes shared, is kept as the prior preferred label."@en ;
     skos:definition "Analyze competitor information against the defined objectives — position and share assessment, conduct and strategy inference, capability and economics estimation, and likely-response analysis — producing evidenced results that state what is known, inferred, and assumed."@en ;
     skos:editorialNote "Batch 21 (2026-09-20). Shared lifecycle step, competitor instance; fact/inference/assumption separation is the quality rule. APQC 'Analyze data' STRONG/NO SOURCE — honored."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -16597,13 +16638,14 @@ Out of scope: The request/case experience (CM-1-3-7-5) | prices, credits, tax ou
     dcterms:provenance "R1 Refining reclassification (2026-09-22): new Candidate architecture node — structural placement approved; initially unpopulated; coordination-only. Review trigger: R2 evidence package / refinery maintenance and turnaround operating model."@en ;
     dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000684> ;
-    skos:changeNote "core 2.2.0 (2026-10-22): no longer a Candidate node. MPC-P02b populated it with RF 1.2.1 to RF 1.2.5 (the decision of 2026-10-18), and the decision of 2026-10-19, item 2, answered its ownership question for the map's scope: it owns the commercial and planning side of turnarounds; maintenance strategy, inspection and turnaround execution stay outside the map, with the refinery maintenance function (the decision of 2026-10-22)."@en ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "core 2.2.0 (2026-10-22): no longer a Candidate node. The decision of 2026-10-18 populated it with RF 1.2.1 to RF 1.2.5, and the decision of 2026-10-19, item 2, answered its ownership question for the map's scope: it owns the commercial and planning side of turnarounds; maintenance strategy, inspection and turnaround execution stay outside the map, with the refinery maintenance function (the decision of 2026-10-22)."@en ;
     skos:definition "The Refining capability that coordinates refinery availability, asset-condition and integrity inputs, maintenance and turnaround windows, production-plan impacts, readiness, and recovery interfaces so refinery performance objectives can be planned and managed against approved maintenance, integrity, and turnaround commitments."@en ;
     skos:editorialNote "Source note (SRC-OSHA-PSM-001): process-safety management boundary: coordination interfaces with maintenance/turnaround windows and integrity inputs; excludes PSM policy ownership and maintenance/turnaround execution"@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000688" ;
     skos:prefLabel "Refinery Asset Reliability and Turnaround Coordination"@en ;
-    skos:scopeNote "Coordinate the commercial and planning side of planned maintenance and turnarounds across the refining system: what goes down and when, how supply, inventory and the plan cover it, how the restart is assumed, and what it cost against plan. Physical maintenance execution is outside the current scope unless separately approved (the decision of 2026-10-18, MPC-P02b)."@en,
+    skos:scopeNote "Coordinate the commercial and planning side of planned maintenance and turnarounds across the refining system: what goes down and when, how supply, inventory and the plan cover it, how the restart is assumed, and what it cost against plan. Physical maintenance execution is outside the current scope unless separately approved (the decision of 2026-10-18)."@en,
         """Coordinates the refinery-operating impact of asset reliability, inspections, integrity findings, planned maintenance, and turnaround work, including availability assumptions, outage-window integration, production-plan and schedule impacts, readiness dependencies, return-to-service coordination, and escalation of material risks or constraints.
 
 Does not own maintenance strategy, engineering design authority, inspection execution, process-safety policy, work permits, contractor management, capital approval, or maintenance/turnaround execution unless separately assigned by the enterprise operating model."""@en ;
@@ -16613,14 +16655,14 @@ Does not own maintenance strategy, engineering design authority, inspection exec
 
 ns1:assuredBy a owl:ObjectProperty ;
     rdfs:label "assured by"@en ;
-    dcterms:bibliographicCitation "step4-decisions.md, assured-by definition (2026-09-26)"@en ;
+    dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, assured-by definition (2026-09-26)"@en ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
     skos:definition "The object, an assurance activity, performs a defined governance, compliance, quality, review, control-testing or equivalent oversight role over the subject. Not operational support, supply, documentation, evidence, balancing, fulfillment, feeding or mere necessity."@en .
 
 ns1:requires a owl:ObjectProperty ;
     rdfs:label "requires"@en ;
-    dcterms:bibliographicCitation "step4-decisions.md, requires definition (2026-09-25)"@en ;
+    dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, requires definition (2026-09-25)"@en ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
     skos:definition "The subject cannot validly start, proceed or reach its controlled state without the object, its completed control or its required condition. Not inferred merely because the object later uses related information."@en .
@@ -17019,7 +17061,8 @@ Out of scope: Binding slate and run-rate decision (CM-1-1-4, PTC-002) | crude ev
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/14095> ;
     dcterms:source <https://w3id.org/mpc/ontology/source/src-apqc-pcf-001> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000401> ;
-    skos:changeNote "core 2.4.0 (2026-10-26): renamed from 'Document Findings' to 'Document Findings of Market Analysis', the name the process map gives it from commit 4906666, by MPC-P12 (the decision of 2026-10-26). The old name, which other processes shared, is kept as the prior preferred label."@en ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "core 2.4.0 (2026-10-26): renamed from 'Document Findings' to 'Document Findings of Market Analysis', the name the process map gives it from commit 4906666, by the decision of 2026-10-26. The old name, which other processes shared, is kept as the prior preferred label."@en ;
     skos:definition "Document and distribute the market-analysis findings — governed findings records with their evidence, assumptions, and confidence — to the consuming strategy, planning, and insight processes, maintaining the findings library so analysis is reusable and auditable."@en ;
     skos:editorialNote "Batch 21 (2026-09-20). Documentation step of the shared lifecycle, market instance; the shared evidence-lineage statement (review) applies. APQC 'Document trade' is a false lexical match."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -17044,7 +17087,8 @@ Out of scope: Analysis (CM-1-3-1-1-3) | consumer decisions | records-retention p
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/14095> ;
     dcterms:source <https://w3id.org/mpc/ontology/source/src-apqc-pcf-001> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000406> ;
-    skos:changeNote "core 2.4.0 (2026-10-26): renamed from 'Document Findings' to 'Document Findings of Company Analysis', the name the process map gives it from commit 4906666, by MPC-P12 (the decision of 2026-10-26). The old name, which other processes shared, is kept as the prior preferred label."@en ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "core 2.4.0 (2026-10-26): renamed from 'Document Findings' to 'Document Findings of Company Analysis', the name the process map gives it from commit 4906666, by the decision of 2026-10-26. The old name, which other processes shared, is kept as the prior preferred label."@en ;
     skos:definition "Document and distribute the company-analysis findings — governed records with evidence, assumptions, and confidence — to strategy, planning, and Marketing Insight and Metrics Stewardship, maintaining the findings library."@en ;
     skos:editorialNote "Batch 21 (2026-09-20). Shared lifecycle step, company instance; internal-assessment classification respected; shared evidence-lineage statement applies. APQC 'Document trade' is a false match."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -17069,7 +17113,8 @@ Out of scope: Analysis (CM-1-3-1-2-3) | decisions (consumers) | retention policy
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/14095> ;
     dcterms:source <https://w3id.org/mpc/ontology/source/src-apqc-pcf-001> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000411> ;
-    skos:changeNote "core 2.4.0 (2026-10-26): renamed from 'Document Findings' to 'Document Findings of Consumer Analysis', the name the process map gives it from commit 4906666, by MPC-P12 (the decision of 2026-10-26). The old name, which other processes shared, is kept as the prior preferred label."@en ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "core 2.4.0 (2026-10-26): renamed from 'Document Findings' to 'Document Findings of Consumer Analysis', the name the process map gives it from commit 4906666, by the decision of 2026-10-26. The old name, which other processes shared, is kept as the prior preferred label."@en ;
     skos:definition "Document and distribute consumer-analysis findings — governed records with evidence, assumptions, and confidence, respecting the privacy classification of underlying data — to proposition, experience, and planning consumers and Marketing Insight and Metrics Stewardship, maintaining the findings library."@en ;
     skos:editorialNote "Batch 21 (2026-09-20). Shared lifecycle step, consumer instance; review default: aggregate/de-identified publication unless a specific approved use case authorizes controlled individual-level access; shared evidence-lineage statement applies. APQC 'Document trade' is a false match."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -17094,7 +17139,8 @@ Out of scope: Analysis (CM-1-3-1-3-3) | decisions (consumers) | privacy framewor
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/20962> ;
     dcterms:source <https://w3id.org/mpc/ontology/source/src-apqc-pcf-001> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000416> ;
-    skos:changeNote "core 2.4.0 (2026-10-26): renamed from 'Analyze Data' to 'Analyze Customer and Marketer Data', the name the process map gives it from commit 4906666, by MPC-P12 (the decision of 2026-10-26). The old name, which other processes shared, is kept as the prior preferred label."@en ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "core 2.4.0 (2026-10-26): renamed from 'Analyze Data' to 'Analyze Customer and Marketer Data', the name the process map gives it from commit 4906666, by the decision of 2026-10-26. The old name, which other processes shared, is kept as the prior preferred label."@en ;
     skos:definition "Analyze customer and marketer data against the defined objectives — needs and segment analysis, channel and counterparty economics, performance and share-of-wallet, and relationship health — producing evidenced results with assumptions and confidence stated."@en ;
     skos:editorialNote "Batch 21 (2026-09-20). Shared lifecycle step, customer/marketer instance; consumes batch 19 cost-to-serve as governed input; relationship health is an analytical signal, never account-management execution (review boundary protecting the future CM-1-3-6 branch). APQC 'Analyze data' STRONG/NO SOURCE — honored."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -17122,7 +17168,8 @@ Out of scope: Decisions (consumers) | cost-to-serve production (CM-1-2-6-1-3) | 
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/14095> ;
     dcterms:source <https://w3id.org/mpc/ontology/source/src-apqc-pcf-001> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000416> ;
-    skos:changeNote "core 2.4.0 (2026-10-26): renamed from 'Document Findings' to 'Document Findings of Customer And Marketer Analysis', the name the process map gives it from commit 4906666, by MPC-P12 (the decision of 2026-10-26). The old name, which other processes shared, is kept as the prior preferred label."@en ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "core 2.4.0 (2026-10-26): renamed from 'Document Findings' to 'Document Findings of Customer And Marketer Analysis', the name the process map gives it from commit 4906666, by the decision of 2026-10-26. The old name, which other processes shared, is kept as the prior preferred label."@en ;
     skos:definition "Document and distribute customer-and-marketer findings — governed records with evidence, assumptions, and confidence, handled per commercial-sensitivity classification — to proposition, channel, and sales consumers and Marketing Insight and Metrics Stewardship, maintaining the findings library."@en ;
     skos:editorialNote "Batch 21 (2026-09-20). Shared lifecycle step, customer/marketer instance; counterparty confidentiality respected; shared evidence-lineage statement applies. APQC 'Document trade' is a false match."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -17147,7 +17194,8 @@ Out of scope: Analysis (CM-1-3-1-4-3) | decisions (consumers) | retention policy
     dcterms:references <https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2/element/14095> ;
     dcterms:source <https://w3id.org/mpc/ontology/source/src-apqc-pcf-001> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000421> ;
-    skos:changeNote "core 2.4.0 (2026-10-26): renamed from 'Document Findings' to 'Document Findings of Competitor Analysis', the name the process map gives it from commit 4906666, by MPC-P12 (the decision of 2026-10-26). The old name, which other processes shared, is kept as the prior preferred label."@en ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "core 2.4.0 (2026-10-26): renamed from 'Document Findings' to 'Document Findings of Competitor Analysis', the name the process map gives it from commit 4906666, by the decision of 2026-10-26. The old name, which other processes shared, is kept as the prior preferred label."@en ;
     skos:definition "Document and distribute competitor-analysis findings — governed records separating fact, inference, and assumption, handled per sensitivity classification — to strategy, planning, and pricing consumers and Marketing Insight and Metrics Stewardship, maintaining the findings library."@en ;
     skos:editorialNote "Batch 21 (2026-09-20). Shared lifecycle step, competitor instance; shared evidence-lineage statement applies, including competition-sensitivity classification. APQC 'Document trade' is a false match."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -19655,7 +19703,8 @@ Out of scope: Trading decisions and pre-trade checks (CM-1-2-1-3-1) | commercial
     skos:altLabel "Deal Actualization"@en,
         "Movement Actualization"@en ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000295> ;
-    skos:changeNote "core 2.4.0 (2026-10-26): renamed from 'Actualizations' to 'Perform Actualizations', the name the process map gives it from commit 4906666, by MPC-P12 (the decision of 2026-10-26). The old name, which other processes shared, is kept as the prior preferred label."@en ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "core 2.4.0 (2026-10-26): renamed from 'Actualizations' to 'Perform Actualizations', the name the process map gives it from commit 4906666, by the decision of 2026-10-26. The old name, which other processes shared, is kept as the prior preferred label."@en ;
     skos:definition "Update trading deal, movement, and entitlement records with contractually applicable actual quantities, qualities, dates, statuses, and charge determinants from execution, custody-transfer, registry, and other agreed evidence, replacing planned or estimated values so settlement, economic P&L, risk, and downstream reporting use controlled actuals."@en ;
     skos:editorialNote "Batch 13 (2026-09-19). 'Actualization' is energy-trading (ETRM/CTRM) practice terminology: replacing planned or estimated deal and movement values with measured actuals. Concept-type: process per the batch 08 variant test — one per-movement lifecycle discipline applied across mode variants, like Trade Capture. 'Entitlement' covers commingled stock, exchanges, storage, and instrument arrangements where the commercial fact is not a uniquely identifiable physical parcel. Q2 decision (the decision owner, batch 13): charge-determinant actualization, not universal cost actualization — Actualizations records the verified operational and contractual facts needed to determine charges (actual quantity, quality, duration, route, capacity use, tariff/fee basis, dates, loss/gain treatment, and other rate inputs); Settlements applies rates, calculates settlement amounts, invoices, pays or receives, accrues, nets, and resolves financial disputes. Trading-record versus stock-record boundary: the same custody-transfer documents feed this process (trading deal, movement, and entitlement records) and the SCM inventory processes (physical stock and scheduling records); each updates its own record. Measurement authority: API MPMS (tank gauging Ch. 3; marine cargo Ch. 17; lease-tank custody transfer Ch. 18). 'P&L' prose convention per batch 12. APQC 19948 is an unrelated candidate."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -20180,7 +20229,7 @@ Out of scope: Physical scheduling, dispatch, loading, transport, delivery, and c
 
 ns1:constrainedBy a owl:ObjectProperty ;
     rdfs:label "constrained by"@en ;
-    dcterms:bibliographicCitation "step4-decisions.md, constrained-by definition (2026-09-26)"@en ;
+    dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, constrained-by definition (2026-09-26)"@en ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
     skos:definition "The subject activity, decision or outcome is bounded by the object, its binding constraint source. Advice, broad association, ownership, sequencing and optional considerations are excluded."@en .
@@ -20904,7 +20953,7 @@ ns1:ScopeUnits a skos:ConceptScheme ;
 
 ns1:triggeredBy a owl:ObjectProperty ;
     rdfs:label "triggered by"@en ;
-    dcterms:bibliographicCitation "verb-predicate-mapping-v2.md, Triggers (2026-09-26)"@en ;
+    dcterms:bibliographicCitation "1.2's verb-to-predicate mapping, Triggers (2026-09-26)"@en ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
     skos:definition "The subject activity is initiated or materially invoked by a defined event, exception, monitoring outcome, change, referral, detection or handoff that the object activity generates, detects, manages or records."@en .
@@ -21119,7 +21168,7 @@ Out of scope: Trade execution as an act of purchasing or selling (authorized tra
 
 ns1:governedBy a owl:ObjectProperty ;
     rdfs:label "governed by"@en ;
-    dcterms:bibliographicCitation "verb-predicate-mapping-v2.md, Governed-by (2026-09-25)"@en ;
+    dcterms:bibliographicCitation "1.2's verb-to-predicate mapping, Governed-by (2026-09-25)"@en ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
     skos:definition "The subject process operates within a policy, authority, control framework, delegation, limit or approved rule owned by the object process."@en .
@@ -21226,7 +21275,7 @@ Out of scope: Supply, production, inventory, and allocation decisions (Regional 
 
 ns1:enabledBy a owl:ObjectProperty ;
     rdfs:label "enabled by"@en ;
-    dcterms:bibliographicCitation "verb-predicate-mapping-v2.md, Answer 3 and Enablement definition (approved 2026-09-26)"@en ;
+    dcterms:bibliographicCitation "1.2's verb-to-predicate mapping, Answer 3 and Enablement definition (approved 2026-09-26)"@en ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
     skos:definition "The object process supplies a maintained, governed or operationally necessary capability or input base that makes the subject process able to perform its stated function. Advice, information passed along, ordinary sequence and the parent-child hierarchy are not enablement."@en .
@@ -21239,7 +21288,7 @@ ns1:enabledBy a owl:ObjectProperty ;
 
 ns1:informedBy a owl:ObjectProperty ;
     rdfs:label "informed by"@en ;
-    dcterms:bibliographicCitation "verb-predicate-mapping-v2.md, Answer 2 (approved 2026-09-26)"@en ;
+    dcterms:bibliographicCitation "1.2's verb-to-predicate mapping, Answer 2 (approved 2026-09-26)"@en ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
     skos:definition "The subject process takes information from the object process: an informational dependency, kept distinct from depending on an output. A mutual pair records two-way information flow and is not a contradiction."@en .
@@ -21259,14 +21308,14 @@ ns1:informedBy a owl:ObjectProperty ;
 
 ns1:precedes a owl:ObjectProperty ;
     rdfs:label "precedes"@en ;
-    dcterms:bibliographicCitation "the decision of 2026-10-12; verb-predicate-mapping-v2.md, canonical direction table"@en ;
+    dcterms:bibliographicCitation "the decision of 2026-10-12; 1.2's verb-to-predicate mapping, canonical direction table"@en ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
     skos:definition "The whole subject process completes before the object process begins."@en .
 
 ns1:dependsOnOutputOf a owl:ObjectProperty ;
     rdfs:label "depends on output of"@en ;
-    dcterms:bibliographicCitation "verb-predicate-mapping-v2.md, Answer 1 (approved 2026-09-26)"@en ;
+    dcterms:bibliographicCitation "1.2's verb-to-predicate mapping, Answer 1 (approved 2026-09-26)"@en ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
     skos:definition "The subject process consumes an output of the object process. A process is not an input; its output is. Stored from consumer to producer."@en .
