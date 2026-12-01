@@ -745,12 +745,12 @@ Every passage in this part was read on 2026-12-01 with the web-fetch tool, which
 
 ## Part 12: Finance's cash, liquidity and debt
 
-Part 12 changes part 7's row for Finance. Every passage was read on 2026-12-01 with the web-fetch tool, which quotes at most about 125 characters at a time, so a long sentence was read in consecutive pieces and joined; where the tool skipped words, the gap is marked "…". The refiners' liquidity sections in Item 7 of their 10-Ks lie beyond what the tool reads, so the passages come from their earnings releases and current reports on Form 8-K, which are short enough to read in full.
+Part 12 changes part 7's row for Finance. Every passage was read on 2026-12-01 with the web-fetch tool, which quotes at most about 125 characters at a time, so a long sentence was read in consecutive pieces and joined; where the tool skipped words, the gap is marked "…". The refiners' liquidity sections in Item 7 of their 10-Ks lie beyond what the tool reads, so the passages come from their earnings releases and current reports on Form 8-K, which are short enough to read in full. In `sources.csv`, a Form 8-K's issue date is the date it was filed with the SEC; PBF's report is dated 2026-09-30 and CVR Energy's release 2026-11-19, a day before each was filed.
 
 ### U.S. Securities and Exchange Commission, Regulation S-K Item 303 (`sec-regsk-303`)
 
 - Item 303(b)(1), Liquidity and capital resources: "Analyze the registrant's ability to generate and obtain adequate amounts of cash to meet its requirements and its plans for cash in the short-term (i.e., the next 12 months from the most recent fiscal period end required to be presented) and separately in the long-term (i.e., beyond the next 12 months)."
-- Item 303(b)(1)(i), Liquidity: "Also identify and separately describe internal and external sources of liquidity, and briefly discuss any material unused sources of liquid assets."
+- Item 303(b)(1)(i), Liquidity: "Also identify and separately describe internal and external sources of liquidity, and briefly discuss any material unused sources of liquid assets." "If a material deficiency is identified, indicate the course of action that the registrant has taken or proposes to take to remedy the deficiency."
 - Item 303(b)(1)(ii), Capital resources: "Describe the registrant's material cash requirements, including commitments for capital expenditures, as of the end of the latest fiscal period, the anticipated source of funds needed to satisfy such cash requirements and the general purpose of such requirements." "The discussion must consider changes among equity, debt, and any off-balance sheet financing arrangements."
 
 ### Marathon Petroleum Corporation, third-quarter 2026 earnings release (`mpc-8k-q3-2026`)
@@ -773,9 +773,9 @@ Part 12 changes part 7's row for Finance. Every passage was read on 2026-12-01 w
 ### CVR Energy, Inc., release on pricing its senior secured notes (`cvi-8k-notes-2026`)
 
 - "The Company intends to use the net proceeds from the Offering, together with cash on hand and the net proceeds from other related financing transactions, to fund the previously announced acquisition of the St. Paul Park, Minnesota and Mandan, North Dakota refineries and related marketing business … redeem the Company's outstanding 5.750% Senior Notes due 2028 (the "2028 Notes") and pay related fees and expenses."
-- (the start of the sentence was not returned) "… the Company is seeking to enter into a new senior secured term loan B facility in an aggregate principal amount of $1.0 billion and to amend its existing senior secured asset-based revolving credit facility to increase aggregate commitments from $550 million to $1.1 billion."
+- "In addition, the Company is seeking to enter into a new senior secured term loan B facility in an aggregate principal amount of $1.0 billion and to amend its existing senior secured asset-based revolving credit facility to increase aggregate commitments from $550 million to $1.1 billion."
 
 ### Calumet, Inc., third-quarter 2026 earnings release (`clmt-8k-q3-2026`)
 
-- "On October 25, 2026, the Issuers redeemed $150 million of the outstanding 9.75% Senior Notes due 2028 at a cash redemption price of 102.438% of the principal amount" (part of a sentence)
+- "On October 25, 2026, the Issuers redeemed $150 million of the outstanding 9.75% Senior Notes due 2028 that were originally issued in June 2023 (the "2028 Notes") at a cash redemption price of 102.438% of the principal amount" (part of a sentence)
 - Highlights: "Accelerated deleveraging continues with approximately $265 million of debt retirement since July" (a list item)
