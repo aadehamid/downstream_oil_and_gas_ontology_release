@@ -1536,3 +1536,193 @@ def test_v2_fails_on_a_relationship_no_fact_records(baseline, rows, fact_rows, f
            "recording it"
     assert want in d.facts_dispositioned(baseline, fact_rows, g, rows)
     assert d.unrecorded_relationships(baseline, baseline) == []
+
+
+# A module after the core (batch B29, DSBP-DEC-0102) ----------------------------------------------------------------
+
+LANE_NS = d.module_namespace("lane")
+OLD_LANE_SOURCE = URIRef(d.OLD_SOURCE + "office-lanes")
+
+
+@pytest.fixture(scope="session")
+def lane_baseline() -> rdflib.Graph:
+    return d.load(d.MODULE_BASELINES["lane"])
+
+
+@pytest.fixture(scope="session")
+def core_process_rows() -> list[dict]:
+    return d.read_map(Path(__file__).resolve().parents[1] / "migration" / "core-process-map.csv")
+
+
+@pytest.fixture(scope="session")
+def lane_rows(lane_baseline, core_process_rows) -> list[dict]:
+    """The lane baseline's map built by hand: each term moved with its local path, the internal list excluded, and each
+    placement on the new IRI the core's process map gives its process."""
+    to_new = d.old_to_new(core_process_rows)
+    out = [{"baseline_iri": str(t), "new_iri": str(d._same_predicate(t)), "status": "retained", "note": ""}
+           for t in sorted(d.module_terms(lane_baseline, LANE_NS), key=str)]
+    out.append({"baseline_iri": str(OLD_LANE_SOURCE), "new_iri": "", "status": "excluded", "note": "internal"})
+    out += [{"baseline_iri": str(s), "new_iri": to_new[str(s)], "status": "retained", "note": ""}
+            for s in sorted(lane_baseline.subjects(LANE_NS.officeLane, None), key=str)]
+    return out
+
+
+@pytest.fixture(scope="session")
+def lane_candidate(lane_baseline, lane_rows) -> rdflib.Graph:
+    """The lane baseline moved: terms and placements at their new IRIs, the header under the new namespace, the internal
+    list and its citations gone, and nothing else changed."""
+    moves = {r["baseline_iri"]: r["new_iri"] for r in lane_rows if r["new_iri"]}
+    old_header, new_header = URIRef(str(LANE_NS).rstrip("/")), URIRef(f"{d.DSBP}modules/lane")
+    out = rdflib.Graph()
+    for s, p, o in lane_baseline:
+        if s == OLD_LANE_SOURCE or o == OLD_LANE_SOURCE:
+            continue
+        if s == old_header:
+            if p in (RDF.type, DCTERMS.description):
+                out.add((new_header, p, o))
+            continue
+        out.add(tuple(URIRef(moves.get(str(x), str(d._same_predicate(x)))) if isinstance(x, URIRef) else x
+                      for x in (s, p, o)))
+    return out
+
+
+def test_a_lane_term_moves_like_a_core_term():
+    assert d._same_predicate(LANE_NS.officeLane) == d.DSBP.officeLane
+    assert d._same_predicate(URIRef(f"{LANE_NS}lane/front-office")) == URIRef(f"{d.DSBP}lane/front-office")
+    assert d._same_predicate(d.CORE.holdStatus) == d.DSBP.holdStatus
+    assert d.module_terms(d.load(d.MODULE_BASELINES["lane"]), LANE_NS)
+    assert d._same_predicate(URIRef(str(LANE_NS).rstrip("/"))) == URIRef(str(LANE_NS).rstrip("/"))
+
+
+def test_v2_passes_on_the_moved_lane_module(lane_baseline, lane_rows, lane_candidate, core_process_rows):
+    assert d.module_moved(lane_baseline, lane_rows, lane_candidate, core_process_rows, LANE_NS) == []
+
+
+def test_v2_fails_when_a_lane_term_has_no_row_or_an_extra_row(lane_baseline, lane_rows, lane_candidate,
+                                                             core_process_rows):
+    fails = d.module_moved(lane_baseline, lane_rows[1:], lane_candidate, core_process_rows, LANE_NS)
+    assert any("has 0 rows in the term map" in f for f in fails)
+    extra = lane_rows + [{"baseline_iri": "https://example.org/x", "new_iri": "", "status": "excluded", "note": "x"}]
+    fails = d.module_moved(lane_baseline, extra, lane_candidate, core_process_rows, LANE_NS)
+    assert any("neither a term, a source record nor a placed process" in f for f in fails)
+
+
+def test_v2_fails_when_a_placement_goes_to_another_process(lane_baseline, lane_rows, lane_candidate,
+                                                          core_process_rows):
+    rows = [dict(r) for r in lane_rows]
+    placement = next(r for r in rows if r["baseline_iri"].startswith(d.OLD_PROC))
+    placement["new_iri"] = f"{d.NEW_PROC}DSBP-P-000001"
+    fails = d.module_moved(lane_baseline, rows, lane_candidate, core_process_rows, LANE_NS)
+    assert any("not to" in f and "the new IRI the core's process map gives it" in f for f in fails)
+
+
+def test_v2_fails_when_a_placement_is_dropped_moved_to_another_lane_or_added(lane_baseline, lane_rows, lane_candidate,
+                                                                            core_process_rows):
+    placement = next(r for r in lane_rows if r["baseline_iri"].startswith(d.OLD_PROC))
+    new = URIRef(placement["new_iri"])
+    dropped = copy(lane_candidate)
+    dropped.remove((new, None, None))
+    assert any("does not carry the baseline's statements" in f
+               for f in d.module_moved(lane_baseline, lane_rows, dropped, core_process_rows, LANE_NS))
+    other = copy(lane_candidate)
+    other.set((new, d.DSBP.officeLane, URIRef(f"{d.DSBP}lane/operations")))
+    if (new, d.DSBP.officeLane, URIRef(f"{d.DSBP}lane/operations")) in lane_candidate:
+        other.set((new, d.DSBP.officeLane, URIRef(f"{d.DSBP}lane/back-office")))
+    assert any("does not carry the baseline's statements" in f
+               for f in d.module_moved(lane_baseline, lane_rows, other, core_process_rows, LANE_NS))
+    added = copy(lane_candidate)
+    added.add((URIRef(f"{d.NEW_PROC}DSBP-P-000001"), d.DSBP.officeLane, URIRef(f"{d.DSBP}lane/operations")))
+    assert any("which no row of the module map pairs" in f
+               for f in d.module_moved(lane_baseline, lane_rows, added, core_process_rows, LANE_NS))
+
+
+def test_v2_fails_when_an_old_placement_term_source_or_header_is_left(lane_baseline, lane_rows, lane_candidate,
+                                                                     core_process_rows):
+    old_proc = next(r["baseline_iri"] for r in lane_rows if r["baseline_iri"].startswith(d.OLD_PROC))
+    for extra, want in (((URIRef(old_proc), d.DSBP.officeLane, URIRef(f"{d.DSBP}lane/operations")),
+                         "its old IRI is still in the candidate"),
+                        ((LANE_NS.officeLane, RDF.type, OWL.ObjectProperty), "its old IRI is still in the candidate"),
+                        ((OLD_LANE_SOURCE, RDF.type, DCTERMS.BibliographicResource), "old IRI is still in the candidate"),
+                        ((URIRef(str(LANE_NS).rstrip("/")), RDF.type, OWL.Ontology), "under an old module namespace")):
+        bad = copy(lane_candidate)
+        bad.add(extra)
+        fails = d.module_moved(lane_baseline, lane_rows, bad, core_process_rows, LANE_NS)
+        assert any(want in f for f in fails), extra
+
+
+def test_v3_in_module_mode_passes_a_move_and_fails_an_unapproved_change(lane_baseline, lane_rows, lane_candidate):
+    placements = d.split_module_rows(lane_rows, LANE_NS)[2]
+    header = {str(LANE_NS).rstrip("/"), f"{d.DSBP}modules/lane", str(OLD_LANE_SOURCE)}
+    lanes = {str(d._same_predicate(t)) for t in d.module_terms(lane_baseline, LANE_NS)}
+    assert d.only_approved_changed(lane_baseline, lane_candidate, placements, header | lanes, module=True) == []
+    assert d.only_approved_changed(lane_baseline, lane_candidate, placements, header, module=True)  # lanes lost a source
+    bad = copy(lane_candidate)
+    bad.set((d.DSBP.OfficeLane, RDFS.label, Literal("changed", lang="en")))
+    fails = d.only_approved_changed(lane_baseline, bad, placements, header | (lanes - {str(d.DSBP.OfficeLane)}),
+                                    module=True)
+    assert any("OfficeLane" in f for f in fails)
+
+
+def test_v6_in_module_mode_reads_a_lane_definition_against_its_old_iri(lane_baseline, lane_rows, lane_candidate):
+    placements = d.split_module_rows(lane_rows, LANE_NS)[2]
+    assert d.evidence(lane_baseline, lane_candidate, placements, LANE_NS) == []
+    assert d.evidence(lane_baseline, lane_candidate, placements)  # read against the core's namespace, all look new
+    bad = copy(lane_candidate)
+    front = URIRef(f"{d.DSBP}lane/front-office")
+    bad.set((front, SKOS.definition, Literal("Changed.", lang="en")))
+    assert any("front-office" in f for f in d.evidence(lane_baseline, bad, placements, LANE_NS))
+
+
+def test_v4_runs_the_module_shapes_over_the_module_and_its_closure(tmp_path, lane_candidate):
+    shapes = tmp_path / "s-shapes.ttl"
+    shapes.write_text("@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n"
+                      f"<urn:s> a sh:NodeShape ; sh:targetSubjectsOf <{d.DSBP}officeLane> ; sh:property [ sh:path "
+                      "skos:prefLabel ; sh:minCount 1 ] .\n", encoding="utf-8")
+    assert d.structure(lane_candidate, shapes)  # the processes' labels are in the core, not the module
+    assert d.structure(lane_candidate, shapes, d.load(d.WORKING_CORE)) == []
+
+
+def _q(tmp_path: Path, query: str, answer: str | None) -> tuple[Path, Path]:
+    qs, ans = tmp_path / "queries", tmp_path / "answers"
+    qs.mkdir(parents=True, exist_ok=True)
+    ans.mkdir(parents=True, exist_ok=True)
+    (qs / "q.rq").write_text(query, encoding="utf-8")
+    if answer is not None:
+        (ans / "q.csv").write_text(answer, encoding="utf-8")
+    return qs, ans
+
+
+def test_v9_passes_when_a_query_returns_its_answer_and_fails_otherwise(tmp_path, lane_candidate):
+    query = f"SELECT ?p WHERE {{ ?p <{d.DSBP}officeLane> <{d.DSBP}lane/front-office> }}"
+    right = f"p\n{d.NEW_PROC}DSBP-P-000230\n"
+    assert d.competency_questions(lane_candidate, *_q(tmp_path / "a", query, right)) == []
+    assert any("returns 1 rows, not the 2" in f for f in d.competency_questions(
+        lane_candidate, *_q(tmp_path / "b", query, right + f"{d.NEW_PROC}DSBP-P-000001\n")))
+    assert any("has no answer file" in f for f in d.competency_questions(lane_candidate, *_q(tmp_path / "c", query, None)))
+    assert any("records no rows" in f for f in d.competency_questions(lane_candidate, *_q(tmp_path / "d", query, "p\n")))
+    assert any("does not run" in f for f in d.competency_questions(lane_candidate, *_q(tmp_path / "e", "SELECT nope",
+                                                                                         right)))
+    assert any("returns the variables" in f for f in d.competency_questions(
+        lane_candidate, *_q(tmp_path / "f", query, f"x\n{d.NEW_PROC}DSBP-P-000230\n")))
+    qs, ans = _q(tmp_path / "g", query, right)
+    (ans / "orphan.csv").write_text(right, encoding="utf-8")
+    assert any("has no query" in f for f in d.competency_questions(lane_candidate, qs, ans))
+
+
+def test_the_command_line_needs_a_term_map_for_a_module(tmp_path):
+    with pytest.raises(SystemExit):
+        d.main(["--module", "lane", "--candidate", str(d.MODULE_BASELINES["lane"]), "--map", str(tmp_path / "m.csv")])
+
+
+def test_v9_fails_on_the_command_line_without_queries(tmp_path, capsys, lane_rows, lane_candidate):
+    c, m, t = tmp_path / "lane.ttl", tmp_path / "core-map.csv", tmp_path / "lane-map.csv"
+    lane_candidate.serialize(c, format="turtle")
+    shutil.copy(Path(__file__).resolve().parents[1] / "migration" / "core-process-map.csv", m)
+    with t.open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=["baseline_iri", "new_iri", "status", "note"])
+        w.writeheader()
+        w.writerows(lane_rows)
+    args = ["--module", "lane", "--candidate", str(c), "--map", str(m), "--term-map", str(t)]
+    assert d.main(args + ["--skip", "V1", "V3", "V4", "V5", "V6", "V7", "V8"]) == 1
+    assert "V2: pass" in capsys.readouterr().out
+    assert d.main(args + ["--skip", "V1", "V3", "V4", "V5", "V6", "V7", "V8", "V9"]) == 0

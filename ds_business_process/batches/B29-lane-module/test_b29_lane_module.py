@@ -1,0 +1,536 @@
+"""Tests for batch B29, the lane module brought across through new-module.md, written before the module was built
+(validation first, DSBP-DEC-0011).
+
+The owner chose "Same shape, new home" (decision card of 2026-12-01): keep the office-lane property and its 4 lanes,
+re-point the 7 processes they place, and deprecate nothing. The tests L-1 to L-7 come from the module research
+(`research/modules/lane.md`, section 6); each is shown failing on a broken copy.
+
+* L-1 no IRI under https://w3id.org/mpc/ and no company term in the module, its shapes or its manifest.
+* L-2 exactly 7 placements, each on a process of the working core, each paired one to one with its baseline placement.
+* L-3 each placed process keeps its lane.
+* L-4 no descendant of a placed process has a lane (no inheritance), found by following the parent links.
+* L-5 each lane has one label, one notation, one definition and a complete public source with a recorded quotation,
+  and cites no internal source.
+* L-6 the shapes conform on the module and the working core, and reject a process in two lanes.
+* L-7 question 9's queries return the lanes and counts the baseline's queries return, moved through the maps.
+* The module passes checks V1 to V9 in module mode; the module adds no failure to check_taxonomy.py.
+* The README, the decision row, BUILD-STATUS and the source register state the figures, each computed from the data.
+* The written files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050), and scripts/check.sh runs this test.
+"""
+from __future__ import annotations
+
+import csv
+import importlib.util
+import json
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+import rdflib
+from rdflib import Literal, URIRef
+from rdflib.namespace import DCTERMS, RDF, SKOS
+
+HERE = Path(__file__).resolve().parent
+DSBP_ROOT = HERE.parents[1]
+REPO = HERE.parents[2]
+sys.path.insert(0, str(DSBP_ROOT / "validation"))
+import dsbp_checks as d  # noqa: E402
+
+_spec = importlib.util.spec_from_file_location("b29_build_candidate", HERE / "build_candidate.py")
+b29 = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(b29)
+
+OLD_NS = d.module_namespace("lane")
+OLD_QUERIES = REPO / "business_architecture" / "ontology" / "regression" / "queries"
+LANES = {"front-office": "Front Office", "middle-office": "Middle Office", "back-office": "Back Office",
+         "operations": "Operations"}
+PLACED = {"DSBP-P-000230": "front-office", "DSBP-P-000263": "middle-office", "DSBP-P-000295": "operations",
+          "DSBP-P-000305": "back-office", "DSBP-P-000359": "operations", "DSBP-P-000377": "operations",
+          "DSBP-P-000390": "operations"}
+CCRO = URIRef("https://www.sec.gov/Archives/edgar/data/67646/000119312503054119/dex991.htm")
+QUOTES = {
+    "front-office": "The front office (the trading group and any other party that can commit the company to a "
+                    "transaction) executes the company’s risk taking and risk mitigation strategies.",
+    "middle-office": "The middle office is responsible for maintaining the overall control environment and assessing "
+                     "compliance with the risk policy.",
+    "back-office": "Back-office functions include processes in support of the front office such as accounting, "
+                   "invoicing, dispute resolution, check-outs, actualization, accounts receivable, accounts payable, "
+                   "tax reporting, financial reporting (including disclosures), and contract administration.",
+    "operations": "The logistics process comprises of scheduling the movement of a physical commodity from point A to "
+                  "point B.",
+}
+TAXONOMY = REPO / "skills" / "ontology" / "scripts" / "check_taxonomy.py"
+CORE_TAXONOMY_FAILS = 4  # B28's taxonomy-known.csv: TX-3's 2 and TX-4's 2
+
+
+@pytest.fixture(scope="module")
+def baseline():
+    return d.load(d.MODULE_BASELINES["lane"])
+
+
+@pytest.fixture(scope="module")
+def core():
+    return d.load(d.WORKING_CORE)
+
+
+@pytest.fixture(scope="module")
+def outputs():
+    return b29.build()
+
+
+@pytest.fixture(scope="module")
+def module(outputs):
+    g = rdflib.Graph()
+    g.parse(data=outputs["module"], format="turtle")
+    return g
+
+
+@pytest.fixture(scope="module")
+def shapes(outputs):
+    g = rdflib.Graph()
+    g.parse(data=outputs["shapes"], format="turtle")
+    return g
+
+
+@pytest.fixture(scope="module")
+def map_rows(outputs):
+    return list(csv.DictReader(outputs["map"].splitlines()))
+
+
+@pytest.fixture(scope="module")
+def process_rows():
+    return d.read_map(DSBP_ROOT / "migration" / "core-process-map.csv")
+
+
+def copy(g: rdflib.Graph) -> rdflib.Graph:
+    out = rdflib.Graph()
+    for t in g:
+        out.add(t)
+    return out
+
+
+def lane(slug: str) -> URIRef:
+    return URIRef(f"{d.DSBP}lane/{slug}")
+
+
+def proc(ident: str) -> URIRef:
+    return URIRef(f"{d.NEW_PROC}{ident}")
+
+
+# L-1: no old namespace or company name ----------------------------------------------------------------------------
+
+def l1(module: rdflib.Graph, texts: list[str]) -> list[str]:
+    fails = [f"old namespace in {t[:40]!r}" for t in texts if "w3id.org/mpc" in t]
+    fails += [str(x) for t in module for x in t if isinstance(x, URIRef) and "w3id.org/mpc" in str(x)]
+    return fails + d.company_neutral(module)
+
+
+def test_l1_no_old_namespace_or_company_name(module, outputs):
+    assert l1(module, [outputs["module"], outputs["shapes"], outputs["manifest"]]) == []
+
+
+def test_l1_fails_on_a_copy_with_the_old_title(module, outputs):
+    bad = copy(module)
+    bad.add((b29.ONTOLOGY, DCTERMS.title, Literal("MPC Lane Module", lang="en")))
+    assert any("'MPC'" in f for f in l1(bad, []))
+    assert l1(module, [outputs["manifest"].replace(b29.ONTOLOGY, str(OLD_NS).rstrip("/"))])
+
+
+# L-2: 7 placements, paired one to one -----------------------------------------------------------------------------
+
+def l2(module: rdflib.Graph, core: rdflib.Graph, map_rows: list[dict], baseline: rdflib.Graph) -> list[str]:
+    fails = []
+    placed = sorted(module.subjects(d.DSBP.officeLane, None), key=str)
+    if len(placed) != 7 or len(set(placed)) != 7:
+        fails.append(f"{len(placed)} placements, not 7")
+    procs = d.processes(core)
+    fails += [f"{p} is not a process of the working core" for p in placed if p not in procs]
+    rows = [r for r in map_rows if r["baseline_iri"].startswith(d.OLD_PROC)]
+    olds = {str(s) for s in baseline.subjects(OLD_NS.officeLane, None)}
+    if sorted(r["baseline_iri"] for r in rows) != sorted(olds):
+        fails.append("the map's placement rows are not the baseline's placements, one each")
+    if sorted(r["new_iri"] for r in rows) != sorted(map(str, placed)):
+        fails.append("the map's placement rows are not the module's placements, one each")
+    return fails
+
+
+def test_l2_seven_placements_paired_one_to_one(module, core, map_rows, baseline, process_rows):
+    assert l2(module, core, map_rows, baseline) == []
+    assert d.placements_moved(baseline, d.split_module_rows(map_rows, OLD_NS)[2], module, process_rows) == []
+    assert {str(p) for p in module.subjects(d.DSBP.officeLane, None)} == {str(proc(p)) for p in PLACED}
+
+
+def test_l2_fails_on_a_copy_with_one_placement_dropped(module, core, map_rows, baseline, process_rows):
+    bad = copy(module)
+    bad.remove((proc("DSBP-P-000390"), None, None))
+    assert "6 placements, not 7" in l2(bad, core, map_rows, baseline)
+    assert d.placements_moved(baseline, d.split_module_rows(map_rows, OLD_NS)[2], bad, process_rows)
+
+
+# L-3: each process keeps its lane ---------------------------------------------------------------------------------
+
+def l3(module: rdflib.Graph, baseline: rdflib.Graph, process_rows: list[dict]) -> list[str]:
+    to_new = d.old_to_new(process_rows)
+    want = {to_new[str(s)]: str(o).rsplit("/", 1)[1] for s, o in baseline.subject_objects(OLD_NS.officeLane)}
+    got = {str(s): str(o).rsplit("/", 1)[1] for s, o in module.subject_objects(d.DSBP.officeLane)}
+    return [] if want == got else [f"lanes differ: {sorted(set(want.items()) ^ set(got.items()))}"]
+
+
+def test_l3_each_process_keeps_its_lane(module, baseline, process_rows):
+    assert l3(module, baseline, process_rows) == []
+    counts = {}
+    for _, o in module.subject_objects(d.DSBP.officeLane):
+        counts[str(o).rsplit("/", 1)[1]] = counts.get(str(o).rsplit("/", 1)[1], 0) + 1
+    assert counts == {"front-office": 1, "middle-office": 1, "back-office": 1, "operations": 4}
+
+
+def test_l3_fails_on_a_copy_with_two_lanes_swapped(module, baseline, process_rows):
+    bad = copy(module)
+    bad.set((proc("DSBP-P-000230"), d.DSBP.officeLane, lane("back-office")))
+    bad.set((proc("DSBP-P-000305"), d.DSBP.officeLane, lane("front-office")))
+    assert l3(bad, baseline, process_rows)
+
+
+# L-4: no inheritance ----------------------------------------------------------------------------------------------
+
+def descendants(core: rdflib.Graph, top: URIRef) -> set:
+    """Every process below ``top``, by following skos:broader links, never by a code prefix (generalization.md,
+    rule 11)."""
+    out, todo = set(), [top]
+    while todo:
+        x = todo.pop()
+        for child in core.subjects(SKOS.broader, x):
+            if child not in out:
+                out.add(child)
+                todo.append(child)
+    return out
+
+
+def l4(module: rdflib.Graph, core: rdflib.Graph) -> list[str]:
+    placed = set(module.subjects(d.DSBP.officeLane, None))
+    return [f"{c} inherits a lane from {p}" for p in sorted(placed, key=str) for c in sorted(descendants(core, p), key=str)
+            if (c, d.DSBP.officeLane, None) in module]
+
+
+def test_l4_no_descendant_has_a_lane(module, core):
+    assert l4(module, core) == []
+    assert sum(len(descendants(core, proc(p))) for p in PLACED) > 0  # the check reads real subtrees
+
+
+def test_l4_fails_on_a_copy_that_gives_a_child_a_lane(module, core):
+    child = sorted(core.subjects(SKOS.broader, proc("DSBP-P-000305")), key=str)[0]
+    bad = copy(module)
+    bad.add((child, d.DSBP.officeLane, lane("back-office")))
+    assert l4(bad, core)
+
+
+# L-5: each lane's label, notation, definition and public source ---------------------------------------------------
+
+def read_quotes() -> dict:
+    with (HERE / "quotes.csv").open(newline="", encoding="utf-8") as fh:
+        return {r["lane"]: r for r in csv.DictReader(fh)}
+
+
+def read_sources() -> dict:
+    with (HERE / "sources.csv").open(newline="", encoding="utf-8") as fh:
+        return {r["key"]: r for r in csv.DictReader(fh)}
+
+
+def l5(module: rdflib.Graph) -> list[str]:
+    fails = []
+    quotes, sources = read_quotes(), read_sources()
+    for slug, label in LANES.items():
+        c = lane(slug)
+        for p in (SKOS.prefLabel, SKOS.notation, SKOS.definition):
+            if len(list(module.objects(c, p))) != 1:
+                fails.append(f"{slug} has {len(list(module.objects(c, p)))} {d.local_id(str(p))}")
+        if list(module.objects(c, SKOS.prefLabel)) != [Literal(label, lang="en")]:
+            fails.append(f"{slug}'s label changed")
+        cited = list(module.objects(c, DCTERMS.source))
+        public = [s for s in cited if not d._public(module, s)]
+        if not public:
+            fails.append(f"{slug} cites no complete public source")
+        q = quotes.get(slug)
+        if q is None or sources[q["source"]]["url"] not in map(str, public) or not q["quote"].strip():
+            fails.append(f"{slug} has no recorded quotation from a source it cites")
+        internal = [s for s in cited if str(s).startswith(d.OLD_SOURCE) or d.INTERNAL_IRI.search(str(s))]
+        fails += [f"{slug} cites the internal source {s}" for s in internal]
+    return fails
+
+
+def test_l5_each_lane_has_its_label_notation_definition_and_public_source(module):
+    assert l5(module) == []
+
+
+def test_l5_fails_on_a_copy_without_the_ccro_source(module):
+    bad = copy(module)
+    bad.remove((None, DCTERMS.source, CCRO))
+    assert len(l5(bad)) == 2 * len(LANES)
+
+
+def test_the_quotations_are_pinned_in_full():
+    quotes = read_quotes()
+    assert {k: r["quote"] for k, r in quotes.items()} == QUOTES
+    assert {r["source"] for r in quotes.values()} == {"ccro-gc-2002"}
+    assert read_sources()["ccro-gc-2002"]["url"] == str(CCRO)
+    for r in quotes.values():
+        assert r["section"].strip() and "2026-12-01" in r["how_read"]
+
+
+# L-6: the shapes ----------------------------------------------------------------------------------------------------
+
+def shacl(module: rdflib.Graph, core: rdflib.Graph, shapes: rdflib.Graph):
+    import pyshacl
+    ok, report, _ = pyshacl.validate(module + core, shacl_graph=shapes, inference="none")
+    SH = rdflib.Namespace("http://www.w3.org/ns/shacl#")
+    results = [(report.value(r, SH.focusNode), str(report.value(r, SH.resultMessage)), report.value(r, SH.resultSeverity))
+               for r in report.subjects(RDF.type, SH.ValidationResult)]
+    return ok, results
+
+
+def test_l6_the_shapes_conform_on_the_module_and_the_core(module, core, shapes):
+    assert shacl(module, core, shapes) == (True, [])
+    assert len(set(shapes.subjects(RDF.type, rdflib.Namespace("http://www.w3.org/ns/shacl#").NodeShape))) == 3
+
+
+def test_l6_the_shapes_reject_a_process_in_two_lanes(module, core, shapes):
+    bad = copy(module)
+    bad.add((proc("DSBP-P-000230"), d.DSBP.officeLane, lane("middle-office")))
+    ok, results = shacl(bad, core, shapes)
+    SH = rdflib.Namespace("http://www.w3.org/ns/shacl#")
+    assert not ok
+    assert results == [(proc("DSBP-P-000230"), "A process sits in at most one office lane.", SH.Violation)]
+
+
+# L-7: question 9's answers ----------------------------------------------------------------------------------------
+
+def baseline_answer(baseline: rdflib.Graph, name: str, map_rows: list[dict], process_rows: list[dict]) -> list:
+    """The baseline query on 1.2's lane release and core 2.4.0, each IRI moved through the module's map and the
+    core's process map, as the test reads them (not through the build's own function)."""
+    moves = {r["baseline_iri"]: r["new_iri"] for r in map_rows + process_rows if r.get("new_iri")}
+    result = (baseline + d.load(d.BASELINE_CORE)).query((OLD_QUERIES / f"{name}.rq").read_text(encoding="utf-8"))
+    return sorted(tuple(moves.get(str(v), str(v)) for v in row) for row in result)
+
+
+@pytest.mark.parametrize("name", b29.QUERIES)
+def test_l7_the_queries_return_the_baselines_lanes_and_counts(module, core, baseline, outputs, map_rows, process_rows,
+                                                              name):
+    want = baseline_answer(baseline, name, map_rows, process_rows)
+    got = sorted(tuple(str(v) for v in row) for row in (module + core).query(outputs[f"query:{name}"]))
+    assert got == want
+    assert list(csv.reader(outputs[f"answer:{name}"].splitlines()))[1:] == [list(r) for r in want]
+
+
+def test_l7_v9_passes_on_the_module_and_fails_on_a_copy_without_a_lane(module, core, tmp_path):
+    queries, answers = DSBP_ROOT / "regression" / "queries", DSBP_ROOT / "regression" / "answers"
+    assert d.competency_questions(module + core, queries, answers) == []
+    bad = copy(module)
+    bad.remove((lane("middle-office"), None, None))
+    fails = d.competency_questions(bad + core, queries, answers)
+    assert [f for f in fails if "q09b-thin-lanes" in f]
+
+
+# The module checks --------------------------------------------------------------------------------------------------
+
+def java_works() -> bool:
+    if shutil.which("java") is None:
+        return False
+    try:
+        return subprocess.run(["java", "-version"], capture_output=True, timeout=60).returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+
+
+LANE_DIR = DSBP_ROOT / "ontology" / "lane"
+MIGRATION = DSBP_ROOT / "migration"
+
+
+def module_args() -> list[str]:
+    return ["--module", "lane", "--candidate", str(LANE_DIR / "lane.ttl"),
+            "--map", str(MIGRATION / "core-process-map.csv"), "--term-map", str(MIGRATION / "lane-term-map.csv"),
+            "--approved", str(MIGRATION / "lane-approved.txt"), "--shapes", str(LANE_DIR / "lane-shapes.ttl"),
+            "--queries", str(DSBP_ROOT / "regression" / "queries"),
+            "--answers", str(DSBP_ROOT / "regression" / "answers")]
+
+
+def test_the_module_passes_checks_v1_to_v9(capsys):
+    skip = [] if java_works() and importlib.util.find_spec("owlready2") else ["--skip", "V8"]
+    assert d.main(module_args() + skip) == 0
+    out = capsys.readouterr().out
+    for cid in ("V1", "V2", "V3", "V4", "V5", "V6", "V7", "V9"):
+        assert f"{cid}: pass" in out
+
+
+def test_the_map_has_one_row_per_term_source_and_placement(map_rows, baseline):
+    terms, sources, placements, other = d.split_module_rows(map_rows, OLD_NS)
+    assert len(terms) == len(d.module_terms(baseline, OLD_NS)) == 7
+    assert len(sources) == len(d.source_records(baseline)) == 1
+    assert len(placements) == len(set(baseline.subjects(OLD_NS.officeLane, None))) == len(PLACED)
+    assert other == []
+    assert [r["status"] for r in sources] == ["excluded"]
+    assert {r["status"] for r in terms + placements} == {"retained"}
+    assert not [r for r in map_rows if r["status"] == "deprecated"]
+
+
+def test_nothing_else_changes(module, baseline, map_rows, process_rows):
+    """Every baseline statement is in the module, its IRIs moved, except the header, the internal list and the three
+    rewritten citations; the module adds only the header, the CCRO record and its citations."""
+    moves = {r["baseline_iri"]: r["new_iri"] for r in map_rows + process_rows if r.get("new_iri")}
+
+    def mv(x):
+        if isinstance(x, URIRef):
+            return URIRef(moves.get(str(x), str(d._same_predicate(x))))
+        return x
+    before = {(mv(s), mv(p), mv(o)) for s, p, o in baseline
+              if s not in (b29.OLD_ONTOLOGY, b29.OLD_SOURCE) and o != b29.OLD_SOURCE
+              and p != DCTERMS.bibliographicCitation}
+    after = {t for t in module if t[0] not in (b29.ONTOLOGY, CCRO) and t[2] != CCRO
+             and t[1] != DCTERMS.bibliographicCitation}
+    assert before == after
+    cited = set(module.subjects(DCTERMS.source, CCRO))
+    assert cited == {lane(s) for s in LANES} | {d.DSBP.OfficeLane, d.DSBP.OfficeLanes}
+
+
+def taxonomy_failures(paths: list[Path]) -> list[str]:
+    out = subprocess.run([sys.executable, str(TAXONOMY), f"--code-property={DCTERMS.identifier}", *map(str, paths)],
+                         capture_output=True, text=True)
+    return [line for line in out.stdout.splitlines() if line.startswith("FAIL ")]
+
+
+def test_the_module_adds_no_taxonomy_failure():
+    assert len(taxonomy_failures([d.WORKING_CORE])) == CORE_TAXONOMY_FAILS
+    assert taxonomy_failures([d.WORKING_CORE, LANE_DIR / "lane.ttl"]) == taxonomy_failures([d.WORKING_CORE])
+
+
+def test_the_manifest_names_the_core_and_hashes_its_files(outputs):
+    m = json.loads(outputs["manifest"])
+    assert m["ontology_iri"] == str(b29.ONTOLOGY) and m["release_candidate"] is True and m["approved_by"] is None
+    assert m["requires"]["core"]["path"] == "ds_business_process/ontology/core/core.ttl"
+    assert set(m["files"]) == {"lane.ttl", "lane-shapes.ttl"}
+    assert m["decisions"] == [b29.DECISION]
+
+
+# The record: every figure computed from the data --------------------------------------------------------------------
+
+NUM = r"(?<![\d,])(\d[\d,]*)(?![\d,])"
+
+
+def figures(pattern: str, text: str) -> list[int]:
+    found = re.findall(pattern.replace("N", NUM), text)
+    return [int(x.replace(",", "")) for m in found for x in (m if isinstance(m, tuple) else (m,))]
+
+
+def flat(path: Path) -> str:
+    return " ".join(path.read_text(encoding="utf-8").split())
+
+
+def row(ident: str) -> str:
+    register = (DSBP_ROOT / "registers" / "decision-register.md").read_text(encoding="utf-8")
+    return next(line for line in register.splitlines() if line.startswith(f"| {ident} |"))
+
+
+@pytest.fixture(scope="module")
+def counts(module, map_rows, baseline, process_rows, outputs):
+    files = list(csv.DictReader(outputs["files"].splitlines()))
+    placed_new = {r["new_iri"] for r in map_rows if r["baseline_iri"].startswith(d.OLD_PROC)}
+    statuses = [r["status"] for r in process_rows if r["new_iri"] in placed_new]
+    return {"terms": len(d.module_terms(baseline, OLD_NS)), "lanes": len(LANES),
+            "placements": len(placed_new), "rows": len(map_rows), "files": len(files),
+            "migrated": sum(r["status"] == "migrated" for r in files),
+            "pending": sum(r["status"] == "pending" for r in files),
+            "retained": statuses.count("retained"), "relabeled": statuses.count("relabeled"),
+            "operations": sum(1 for _, o in module.subject_objects(d.DSBP.officeLane) if str(o).endswith("operations"))}
+
+
+def test_the_files_map_holds_every_lane_file_of_the_baseline(outputs):
+    rows = list(csv.DictReader(outputs["files"].splitlines()))
+    for r in rows:
+        assert (REPO / r["path"]).is_file(), r["path"]
+        assert r["status"] in {"migrated", "pending"}
+        assert bool(r["new_path"]) == (r["status"] == "migrated")
+        if r["new_path"]:
+            assert (REPO / r["new_path"]).is_file() or r["new_path"].endswith("test_b29_lane_module.py")
+    on_disk = sorted(p.relative_to(REPO).as_posix() for p in (REPO / "business_architecture").rglob("*")
+                     if p.is_file() and "lane" in p.relative_to(REPO).as_posix().lower())
+    assert sorted(r["path"] for r in rows) == on_disk
+
+
+def test_the_readme_states_the_figures(counts):
+    text, c = flat(HERE / "README.md"), counts
+    assert '"Same shape, new home"' in text and '"Generic lane pattern now"' in text
+    assert ("Keep the office-lane property and its 4 lanes, re-point the 7 processes they place, and deprecate "
+            "nothing.") in text
+    assert figures(r"Its N terms move to", text) == [c["terms"]]
+    assert figures(r"The N placements move to", text) == [c["placements"]]
+    assert figures(r"The core keeps all N processes: N retained and N relabeled", text) == [
+        c["placements"], c["retained"], c["relabeled"]]
+    assert figures(r"with the module's N rows: N migrated and N pending", text) == [c["files"], c["migrated"],
+                                                                                     c["pending"]]
+    assert figures(r"the map has N rows", text) == [c["rows"]]
+    for slug in PLACED.values():
+        assert slug.replace("-", " ") in text
+    for p in PLACED:
+        assert f"| {p} |" in text
+
+
+def test_the_decision_row_holds_the_choice_and_figures(counts):
+    text, c = row(b29.DECISION), counts
+    cells = text.split(" | ")
+    assert cells[2].endswith(" Proposed (delegated under DSBP-DEC-0040), pending the independent review.") or \
+        cells[2].endswith(" Decided (delegated under DSBP-DEC-0040).")
+    owner = cells[3]
+    assert owner.startswith('Owner, on the decision card of 2026-12-01 in the project thread: chose "Same shape, new '
+                            'home" to the question "How should the lane module come across to the new namespace?"')
+    assert ('"Keep the office-lane property and its 4 lanes, re-point the 7 processes they place, and deprecate '
+            'nothing."') in owner
+    assert owner.endswith("Applying it: delegated under DSBP-DEC-0040.")
+    assert figures(r"moves the module's N terms", cells[2]) == [c["terms"]]
+    assert figures(r"re-points its N placements", cells[2]) == [c["placements"]]
+    assert figures(r"`migration/lane-term-map.csv` has N rows", cells[2]) == [c["rows"]]
+    assert figures(r"`migration/files.csv` starts with the module's N rows, N migrated and N pending", cells[2]) == [
+        c["files"], c["migrated"], c["pending"]]
+    assert not re.search(r"\d held", text)
+
+
+def test_build_status_records_the_batch(counts):
+    status = flat(DSBP_ROOT / "BUILD-STATUS.md")
+    assert "lane started: B29 applied as a candidate (DSBP-DEC-0102, " in status
+    assert figures(r"the module's N terms move to the new namespace and its N placements are re-pointed",
+                   status) == [counts["terms"], counts["placements"]]
+
+
+def test_the_source_register_lists_the_ccro_paper_with_its_citations(module):
+    with (DSBP_ROOT / "registers" / "sources.csv").open(newline="", encoding="utf-8") as fh:
+        rows = {r["key"]: r for r in csv.DictReader(fh)}
+    assert int(rows["ccro-gc-2002"]["cited_by"]) == len(set(module.subjects(DCTERMS.source, CCRO)))
+
+
+# The applied batch: the files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050) ------------------
+
+@pytest.fixture(scope="module")
+def fresh(tmp_path_factory):
+    out = tmp_path_factory.mktemp("fresh")
+    subprocess.run([sys.executable, str(HERE / "build_candidate.py"), "--out-dir", str(out)], check=True, cwd=HERE)
+    return out
+
+
+@pytest.mark.parametrize("key", sorted(b29.OUT))
+def test_the_written_file_is_what_the_script_writes(fresh, key):
+    path = b29.OUT[key]
+    assert path.read_bytes() == (fresh / path.relative_to(DSBP_ROOT)).read_bytes()
+    assert b"\r" not in path.read_bytes()
+
+
+def test_the_manifest_hashes_match_the_written_files():
+    import hashlib
+    m = json.loads((LANE_DIR / "manifest.json").read_text(encoding="utf-8"))
+    for name, want in m["files"].items():
+        assert hashlib.sha256((LANE_DIR / name).read_bytes()).hexdigest() == want
+
+
+def test_check_sh_runs_this_test():
+    text = (REPO / "scripts" / "check.sh").read_text(encoding="utf-8")
+    assert "ds_business_process/batches/B29-lane-module/test_b29_lane_module.py" in text

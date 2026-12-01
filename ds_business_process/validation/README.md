@@ -12,7 +12,9 @@
 | V6 | Every new or changed definition, on any subject, cites a public source with title, publisher, URL, version or issue date, and access date, none blank, and cites no internal source beside it (see "How a source is recorded" below). An IRI this project minted is not a URL. The internal workbook never counts, in any case or in the identifier; a `urn:` source IRI is internal, while a `urn:` identifier such as an ISBN is allowed | A missing access date; the workbook given as the source, alone or beside a public one; a new class with no source |
 | V7 | The baseline's process-to-process statements (core properties and `skos:related`) still hold under the new IRIs, for approved concepts too. A statement may go only when one end is excluded or the batch lists it in `--removals` (since batch B22, `../migration/core-removals.txt`, DSBP-DEC-0093) | One statement deleted |
 | V8 | The HermiT reasoner finds the candidate consistent. `owl:imports` is left out, so the reasoner reads the candidate alone, and a file it cannot load is a failure, not a crash | Two disjoint classes sharing a member |
-| V9 | The competency questions still return their expected answers | Not built yet; it comes with batch B1. Until then it counts as a failure unless `--skip V9` is given |
+| V9 | Given `--queries` and `--answers` (since batch B29, DSBP-DEC-0102: `../regression/queries/` and `../regression/answers/`), each competency question's query, run on the candidate (for a module, with the working core it requires), returns exactly the rows its answer file records, in any order. The answers are what 1.2's queries return on 1.2's releases, moved through the maps. Question 9 is the first with a query; the others follow with their modules. Without the two folders V9 counts as a failure unless `--skip V9` is given | A query with no answer file, an answer file with no query, an answer of no rows, a query that does not run, other variables, a row missing or added |
+
+A module after the core is checked with `--module <name>` (since batch B29, DSBP-DEC-0102): the baseline is that module's 1.2 release, the candidate is the module's own file, `--core` names the working core it requires, and `--term-map` is the module's map, with one row for each of its terms, each source record it names under the old source namespace, and each process it places. V2 then checks that each term moves with its local path, the module segment dropped (`.../modules/lane/officeLane` becomes `dsbp:officeLane`), that each source record is kept or excluded as for the core, and that each placement moves to the new IRI the core's process map gives its process, with the baseline's statements and nothing more, and that no IRI is left under an old module namespace. V3 compares the module's subjects, V4 runs the module's shapes over the module and the core together, and V5, V6 and V8 read the module. V7 has nothing to compare, since a module holds no statement between two processes of the core. The tests show each module check failing: a term with no row, a row for something else, a placement on another process, dropped, moved to another lane or added, an old IRI left beside the new one, an unapproved change, a changed definition with no public source, and shapes that need the core.
 
 ## Run them
 
@@ -21,6 +23,11 @@ From the repository root:
 ```bash skip reason="illustration: the angle brackets stand for your own files"
 uv run --with rdflib --with pyshacl --with owlready2 python ds_business_process/validation/dsbp_checks.py \
     --candidate <candidate.ttl> --map <migration-map.csv> --approved <approved.txt> [--term-map <term-map.csv>] [--source-map <source-map.csv>] [--shapes <shapes.ttl>]
+uv run --with rdflib --with pyshacl --with owlready2 python ds_business_process/validation/dsbp_checks.py --module lane \
+    --candidate ds_business_process/ontology/lane/lane.ttl --map ds_business_process/migration/core-process-map.csv \
+    --term-map ds_business_process/migration/lane-term-map.csv --approved ds_business_process/migration/lane-approved.txt \
+    --shapes ds_business_process/ontology/lane/lane-shapes.ttl --queries ds_business_process/regression/queries \
+    --answers ds_business_process/regression/answers
 uv run --with rdflib --with pyshacl --with owlready2 --with pytest python -m pytest ds_business_process/validation
 ```
 
