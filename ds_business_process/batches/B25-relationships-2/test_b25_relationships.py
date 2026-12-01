@@ -57,7 +57,7 @@ SUPPORT = {"DSBP-F-000002": set()}
 NEW_SOURCES = {"pilot-titan-terms", "maverik-xfleet", "fleetcor-caseys-mc", "wex-exxonmobil-universal"}
 QUOTES = {
     "DSBP-F-000002": [
-        "is provided to Customer under this Card, which shall be exclusively provided by Pilot.",
+        "any credit is provided to Customer under this Card, which shall be exclusively provided by Pilot.",
         "Pilot may in its sole discretion extend credit through this program to Customer and Signer",
         "Account Users can make purchases on the Account up to the credit limit that is assigned by Issuer.",
         "suspend an Account or refuse to authorize any Transaction",
@@ -128,6 +128,8 @@ def test_one_row_for_each_restored_fact_with_its_ends_sources_and_quotes(restore
         counted = len(b25.counted_companies(r))
         assert counted >= b25.MIN_COMPANIES
         assert figures(r"N independent companies", r["term_check"]) == [counted]
+        assert "each itself issues, authorizes and extends credit on the fuel card" in r["term_check"]
+        assert "three of the four texts share ancestry" in r["term_check"]
     assert KEPT[3] not in {r["baseline_iri"] for r in restored}
     assert KEPT[3] in b25.B24.held_facts()
     assert KEPT[3] not in {r["baseline_iri"] for r in b25.B24.read_restored()}
@@ -315,6 +317,7 @@ NUM = r"(?<![\d,])(\d[\d,]*)(?![\d,])"
 DISPOSITIONS = HERE.parent / "B22-fact-dispositions" / "dispositions.csv"
 REGISTER = HERE.parents[1] / "registers" / "sources.csv"
 LISTED_IN = "batches/B25-relationships-2/sources.csv"
+SHARED_CLAUSE = "plus the outstanding balance (including Transactions authorized but not yet posted)"
 
 
 def figures(pattern: str, text: str) -> list[int]:
@@ -351,11 +354,15 @@ def counts(built, restored):
     assert restored_ids <= {r["record"] for r in held}
     companies = {len(b25.counted_companies(r)) for r in restored}
     assert len(companies) == 1
+    # the sources whose quoted terms hold the refusal clause Pilot, Maverik and WEX Bank share
+    parts = [part for r in restored for part in r["evidence"].split(" || ")]
+    assert len(parts) == len(NEW_SOURCES)
     return {
         "held": len(held),
         "restored": len(restored),
         "stay": len(held) - len(restored_ids),
         "companies": companies.pop(),
+        "shared": sum(SHARED_CLAUSE in part for part in parts), "texts": len(parts),
         "rows": len(register), "cited": sum(int(r["cited_by"]) > 0 for r in register),
         "new_rows": len(new), "new_cited": sum(int(r["cited_by"]) > 0 for r in new),
         "processes": len(procs), "uncited": sum((p, DCTERMS.source, None) not in g for p in procs),
@@ -397,6 +404,9 @@ def test_the_readme_states_the_facts_and_figures(counts):
                    r"the N sources", text) == [c["restored"], c["restored"], c["restored"], c["new_rows"]]
     assert figures(r"Restoring N fact ahead of the rest of Marketing", text) == [c["restored"]]
     assert "The author chose to restore it" in text
+    assert figures(r"so N of the N texts share ancestry", text) == [c["shared"], c["texts"]]
+    assert "each itself issues, authorizes and extends credit on the fuel card" in text
+    assert "only Pilot and Maverik would remain" in text
     for k in NEW_SOURCES:
         assert k in text
 
