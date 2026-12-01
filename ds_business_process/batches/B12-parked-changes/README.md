@@ -1,6 +1,6 @@
 # Batch B12: the predecessor's parked-tree-change codes leave the core's texts
 
-Status: applied, DSBP-DEC-0083 (proposed, delegated under DSBP-DEC-0040, pending the independent review). `build_candidate.py --out --map-out --approved-out` applies the batch on top of batch B11 and writes the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv` and `../../migration/core-approved.txt`. This batch's test takes the byte comparison over from B11's (DSBP-DEC-0050).
+Status: applied, DSBP-DEC-0083 (decided, delegated under DSBP-DEC-0040). `build_candidate.py --out --map-out --approved-out` applies the batch on top of batch B11 and writes the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv` and `../../migration/core-approved.txt`. This batch's test takes the byte comparison over from B11's (DSBP-DEC-0050).
 
 ## Why
 
@@ -14,7 +14,7 @@ After batch B11, check V5 (company neutrality) fails on 1,051 places in the core
 |---|---|---|
 | PTC-001 | the change, accepted 2026-09-18, that moved nodes out of Refinery Planning: the budget node to Finance, the site-risk node to Refining, and a strategy node that still waits for a home | 1.2's change that moved nodes out of Refinery Planning; "that change" once it is named in the same passage |
 | PTC-001-B | the open decision on who owns enterprise strategy | the enterprise strategy-ownership decision |
-| PTC-002 | the decision of 2026-09-18 that Refinery Planning decides the crude slate and run rate and Supply & Trading only advises | the slate and run-rate decision |
+| PTC-002 | the decision of 2026-09-18 that Refinery Planning decides the crude slate and run rate and Supply & Trading only advises | the slate and run-rate decision; in DSBP-P-000369's scope note, whose exclusion already names that decision, "1.2's ruling on it" |
 | the predecessor's log of parked tree changes | the file each PTC was raised in | dropped, since "Parked by 1.2's change ..." and "Raised as a parked tree change in 1.2" already say where |
 | the predecessor's process-map file | what the PTC-001 node was checked against | 1.2's process map |
 | the PTC-001 tree proposal | the file that approved the new Finance node's placement | 1.2's tree proposal for that change; "that tree proposal" the second time |

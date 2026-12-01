@@ -10,7 +10,8 @@ change in words:
   Planning", or "that change" once it has been named;
 - PTC-001-B, the open decision on who owns enterprise strategy, as "the enterprise strategy-ownership decision";
 - PTC-002, the decision of 2026-09-18 that Refinery Planning decides the slate and run rate and Supply & Trading
-  advises, as "the slate and run-rate decision";
+  advises, as "the slate and run-rate decision", or "1.2's ruling on it" where a scope note's exclusion
+  already names that decision;
 - the working files as "1.2's process map" and "1.2's tree proposal for that change", or drops them where the code's
   wording already says where the change was raised.
 Each row replaces one passage, which must occur exactly `count` times in the row's field of the row's subject, all in
