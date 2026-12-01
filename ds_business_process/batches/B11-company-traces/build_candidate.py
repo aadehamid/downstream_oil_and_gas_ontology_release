@@ -3,8 +3,8 @@
 
 Check V5 (company neutrality) fails on 1,127 places in B10's core. This batch takes the slice that needs no new source
 and no rewording of what a text claims: passages that cite the predecessor's own working records by code or file
-name. `passages.csv` lists 75 of them:
-- the predecessor's change-proposal codes (MPC-Pnn) in the provenance, change notes and scope notes of 48 processes;
+name. `passages.csv` lists 80 of them:
+- the predecessor's change-proposal codes (MPC-Pnn) in the provenance, change notes and scope notes of 51 processes;
   each passage keeps the date of the decision it cites, and drops the code;
 - one script name in an editorial note, which the new passage names in words;
 - the predecessor's working file names in the citations (`dcterms:bibliographicCitation`) of 25 module properties,
