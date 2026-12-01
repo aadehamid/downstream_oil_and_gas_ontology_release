@@ -10,7 +10,10 @@ V1  baseline_untouched      every KPI Store 1.2 release manifest in the recorded
 V2  nothing_lost            every baseline process IRI has exactly one row in the migration map, with a known status;
                             each living concept has its own neutral new ID (DSBP-P-000123) and is in the candidate,
                             and its old IRI is gone; a deprecated row is owl:deprecated in the candidate and no other
-                            row is; an excluded concept has no new IRI and is gone from the candidate
+                            row is; an excluded concept has no new IRI and is gone from the candidate; with --term-map,
+                            every module term (property, class, code list, code-list value) has exactly one row, a
+                            kept one moves to the new namespace with its local path and types (DSBP-DEC-0091), and
+                            none is left or minted in the old module namespace
 V3  only_approved_changed   a concept that differs from the baseline, is excluded, or is new, is on the approved list;
                             so is any other subject (a class, a property, the ontology header) whose statements differ;
                             a blank node is compared by its content and count, so a change inside one counts, and
@@ -41,8 +44,8 @@ V9  competency questions    not built yet; see README.md. It counts as a failure
 Usage, from the repository root:
 
     uv run --with rdflib --with pyshacl --with owlready2 python ds_business_process/validation/dsbp_checks.py \\
-        --candidate <candidate.ttl> --map <migration-map.csv> --approved <approved.txt> [--shapes <shapes.ttl>] \\
-        [--removals <removals.txt>] [--ignore skos:notation ...]
+        --candidate <candidate.ttl> --map <migration-map.csv> --approved <approved.txt> [--term-map <term-map.csv>] \\
+        [--shapes <shapes.ttl>] [--removals <removals.txt>] [--ignore skos:notation ...]
 """
 from __future__ import annotations
 
@@ -240,6 +243,59 @@ def nothing_lost(baseline: rdflib.Graph, rows: list[dict], candidate: rdflib.Gra
               for x, n in sorted(news.items()) if n > 1]
     extra = set(seen) - set(map(str, processes(baseline)))
     fails += [f"V2: map row {x} is not a baseline process" for x in sorted(extra)]
+    return fails
+
+
+def module_terms(g: rdflib.Graph) -> set[URIRef]:
+    """The module's own terms under the old module namespace: every subject there with an rdf:type, such as a
+    property, a class, a code list's scheme or one of its values. The ontology header's version IRIs have no type and
+    stay with the header."""
+    return {s for s in g.subjects(RDF.type, None) if isinstance(s, URIRef) and str(s).startswith(str(CORE))}
+
+
+def moved_iri(old: str) -> str:
+    """Where a module term moves (DSBP-DEC-0091): the new namespace, with the same local path, as V3 and V7 read it."""
+    return str(_same_predicate(URIRef(old)))
+
+
+def terms_moved(baseline: rdflib.Graph, term_rows: list[dict], candidate: rdflib.Graph | None = None) -> list[str]:
+    """Part of V2, run when a term map is given: every module term of the baseline has exactly one row; a kept one
+    moves to the new namespace with its local path and its types, and its old IRI is gone; an excluded one has a
+    reason, no new IRI, and is gone; no row names anything else, and no term is left or minted in the old module
+    namespace."""
+    fails = []
+    terms = {str(t) for t in module_terms(baseline)}
+    seen: dict[str, int] = {}
+    for r in term_rows:
+        old = r["baseline_iri"]
+        seen[old] = seen.get(old, 0) + 1
+        if r["status"] not in STATUSES:
+            fails.append(f"V2: term {old} has unknown status {r['status']!r}")
+        if r["status"] in KEEPS_IRI:
+            if r.get("new_iri", "") != moved_iri(old):
+                fails.append(f"V2: term {old} is {r['status']} but its new IRI {r.get('new_iri', '')!r} is not "
+                             f"{moved_iri(old)} (DSBP-DEC-0091)")
+            elif candidate is not None:
+                want = set(baseline.objects(URIRef(old), RDF.type))
+                got = {_same_predicate(t) for t in candidate.objects(URIRef(r["new_iri"]), RDF.type)}
+                if {_same_predicate(t) for t in want} != got:
+                    fails.append(f"V2: term {local_id(old)} is {r['status']} but its new IRI does not carry its "
+                                 f"types in the candidate")
+        if r["status"] == "excluded":
+            if not r.get("note", "").strip():
+                fails.append(f"V2: term {old} is excluded with no reason in the note column")
+            if r.get("new_iri", "").strip():
+                fails.append(f"V2: term {old} is excluded but still has a new IRI")
+        o = URIRef(old)
+        if candidate is not None and ((o, None, None) in candidate or (None, None, o) in candidate
+                                      or (None, o, None) in candidate):
+            fails.append(f"V2: term {old} has a row in the term map but its old IRI is still in the candidate")
+    fails += [f"V2: term {t} has {seen.get(t, 0)} rows in the term map; it needs exactly one"
+              for t in sorted(terms) if seen.get(t, 0) != 1]
+    fails += [f"V2: term map row {x} is not a module term of the baseline" for x in sorted(set(seen) - terms)]
+    if candidate is not None:
+        fails += [f"V2: {t} is a term in the old module namespace, which the term map moves"
+                  for t in sorted(map(str, module_terms(candidate))) if t not in seen]
     return fails
 
 
@@ -708,6 +764,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--candidate", type=Path, required=True)
     ap.add_argument("--map", type=Path, required=True)
     ap.add_argument("--approved", type=Path)
+    ap.add_argument("--term-map", type=Path,
+                    help="the module terms' map (migration/core-term-map.csv); V2 then checks their move too")
     ap.add_argument("--shapes", type=Path)
     ap.add_argument("--removals", type=Path, help="approved removals of statements, one `S P O` per line (V7)")
     ap.add_argument("--baseline", type=Path, default=BASELINE_CORE)
@@ -722,7 +780,8 @@ def main(argv: list[str] | None = None) -> int:
     ignore = frozenset(expand(x) for x in a.ignore)
     checks = {
         "V1": lambda: baseline_untouched(),
-        "V2": lambda: nothing_lost(baseline, rows, candidate),
+        "V2": lambda: nothing_lost(baseline, rows, candidate) + (
+            terms_moved(baseline, read_map(a.term_map), candidate) if a.term_map else []),
         "V3": lambda: only_approved_changed(baseline, candidate, rows, approved, ignore),
         "V4": lambda: structure(candidate, a.shapes),
         "V5": lambda: company_neutral(candidate),

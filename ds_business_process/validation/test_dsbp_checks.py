@@ -1173,3 +1173,86 @@ def test_v5_treats_a_minted_iri_in_any_scheme_as_minted(tmp_path):
     g = rdflib.Graph()
     g.add((URIRef(d.NEW_PROC + "DSBP-P-000001"), DCTERMS.source, URIRef("ftp://w3id.org/mpc/source/x")))
     assert any("w3id.org/mpc" in f for f in d.company_neutral(g, terms, tmp_path / "none.csv"))
+
+
+# V2, the module terms' move (DSBP-DEC-0091) -------------------------------------------------------------------------
+
+@pytest.fixture(scope="session")
+def term_rows(baseline) -> list[dict]:
+    return [{"baseline_iri": str(t), "new_iri": d.moved_iri(str(t)), "status": "retained", "note": ""}
+            for t in sorted(d.module_terms(baseline), key=str)]
+
+
+@pytest.fixture(scope="session")
+def moved(candidate, term_rows) -> rdflib.Graph:
+    """The identity candidate with every module term moved to the new namespace, and nothing else changed."""
+    m = {URIRef(r["baseline_iri"]): URIRef(r["new_iri"]) for r in term_rows}
+    out = rdflib.Graph()
+    for s, p, o in candidate:
+        out.add((m.get(s, s), m.get(p, p), m.get(o, o)))
+    return out
+
+
+def test_the_module_terms_are_the_typed_subjects_under_the_old_module_namespace(baseline):
+    terms = d.module_terms(baseline)
+    assert len(terms) == 104
+    assert URIRef(str(d.CORE) + "2.4.0") not in terms           # the header's version IRI stays with the header
+    assert d.CORE.holdStatus in terms and d.CORE.HoldStatus in terms
+    assert d.moved_iri(str(d.CORE) + "hold-status/no-hold") == "https://w3id.org/ds-bp/ontology/hold-status/no-hold"
+
+
+def test_v2_passes_on_the_terms_moved_and_the_other_checks_see_no_change(baseline, rows, term_rows, moved):
+    assert d.terms_moved(baseline, term_rows, moved) == []
+    assert d.nothing_lost(baseline, rows, moved) == []
+    assert d.only_approved_changed(baseline, moved, rows, set()) == []
+    assert d.relationships_kept(baseline, moved, rows) == []
+
+
+def test_v2_fails_when_a_term_has_no_row_two_rows_or_a_row_for_something_else(baseline, term_rows):
+    extra = {"baseline_iri": d.NEW_PROC + "DSBP-P-000001", "new_iri": "", "status": "retained", "note": ""}
+    fails = d.terms_moved(baseline, term_rows[1:] + [term_rows[2], extra])
+    assert f"V2: term {term_rows[0]['baseline_iri']} has 0 rows in the term map; it needs exactly one" in fails
+    assert f"V2: term {term_rows[2]['baseline_iri']} has 2 rows in the term map; it needs exactly one" in fails
+    assert any("is not a module term of the baseline" in f for f in fails)
+
+
+def test_v2_fails_when_a_term_gets_another_name_or_loses_its_type(baseline, term_rows, moved):
+    renamed = [dict(r) for r in term_rows]
+    renamed[0]["new_iri"] = "https://w3id.org/ds-bp/ontology/DSBP-X-000001"
+    assert any("(DSBP-DEC-0091)" in f for f in d.terms_moved(baseline, renamed))
+    g = copy(moved)
+    new = URIRef(term_rows[0]["new_iri"])
+    g.remove((new, RDF.type, None))
+    assert any("does not carry its types" in f for f in d.terms_moved(baseline, term_rows, g))
+
+
+def test_v2_fails_when_an_old_term_iri_is_left_or_a_term_is_minted_in_the_old_namespace(baseline, term_rows, moved):
+    g = copy(moved)
+    s = sorted(d.processes(g), key=str)[0]
+    g.add((s, URIRef(term_rows[0]["baseline_iri"]), Literal("x")))      # the old property, used again
+    assert any("its old IRI is still in the candidate" in f for f in d.terms_moved(baseline, term_rows, g))
+    g = copy(moved)
+    g.add((d.CORE.newTerm, RDF.type, OWL.ObjectProperty))
+    assert "V2: https://w3id.org/mpc/ontology/modules/core/newTerm is a term in the old module namespace, which the " \
+           "term map moves" in d.terms_moved(baseline, term_rows, g)
+
+
+def test_v2_fails_on_an_exclusion_with_no_reason_or_a_new_iri(baseline, term_rows):
+    broken = [dict(r) for r in term_rows]
+    broken[0].update(status="excluded")
+    fails = d.terms_moved(baseline, broken)
+    assert any("excluded with no reason" in f for f in fails)
+    assert any("excluded but still has a new IRI" in f for f in fails)
+
+
+def test_the_command_line_checks_the_term_map(tmp_path, baseline, rows, term_rows, moved):
+    cand, mp, tm = tmp_path / "c.ttl", tmp_path / "m.csv", tmp_path / "t.csv"
+    moved.serialize(cand, format="turtle")
+    for path, data in ((mp, rows), (tm, term_rows[1:])):
+        with path.open("w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, fieldnames=["baseline_iri", "new_iri", "status", "note"])
+            w.writeheader()
+            w.writerows(data)
+    args = ["--candidate", str(cand), "--map", str(mp), "--skip", "V1", "V3", "V4", "V5", "V6", "V7", "V8", "V9"]
+    assert d.main(args) == 0
+    assert d.main(args + ["--term-map", str(tm)]) == 1

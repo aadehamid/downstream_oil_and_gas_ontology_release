@@ -1,6 +1,6 @@
 # Batch B18: the literals that say "KPI Store"
 
-Status: applied, DSBP-DEC-0089 (decided, delegated under DSBP-DEC-0040). The batch changes no text of the core: batch B17's script still writes the release files, and B17's test still compares them byte for byte. `classify.py` writes `kpi-store-literals.csv` from the core, and this batch's test checks the file against a fresh run.
+Status: applied, DSBP-DEC-0089 (decided, delegated under DSBP-DEC-0040). The batch changes no text of the core: batch B17's script still writes the release files, and B17's test still compares them byte for byte. (Note of 2026-12-01: batch B19's script took the release files and their byte comparison over, DSBP-DEC-0090, and batch B20's took them over from B19's, DSBP-DEC-0091.) `classify.py` writes `kpi-store-literals.csv` from the core, and this batch's test checks the file against a fresh run.
 
 ## Why
 
