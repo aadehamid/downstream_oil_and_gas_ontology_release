@@ -1,6 +1,6 @@
 # Batch B11: the predecessor's working traces leave the core's texts
 
-Status: applied, DSBP-DEC-0082 (proposed, delegated under DSBP-DEC-0040, pending the independent review). `build_candidate.py --out --map-out --approved-out` applies the batch on top of batch B10 and wrote the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv` and `../../migration/core-approved.txt`, until batch B12's script took over those files on top of this one's result (DSBP-DEC-0083). This batch's test took the byte comparison over from B10's (DSBP-DEC-0050) and handed it on to B12's.
+Status: applied, DSBP-DEC-0082 (decided, delegated under DSBP-DEC-0040). `build_candidate.py --out --map-out --approved-out` applies the batch on top of batch B10 and wrote the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv` and `../../migration/core-approved.txt`, until batch B12's script took over those files on top of this one's result (DSBP-DEC-0083). This batch's test took the byte comparison over from B10's (DSBP-DEC-0050) and handed it on to B12's.
 
 ## Why
 
