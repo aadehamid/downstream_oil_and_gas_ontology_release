@@ -300,7 +300,7 @@ def test_build_status_states_the_v5_figure():
     status = (HERE.parents[1] / "BUILD-STATUS.md").read_text(encoding="utf-8")
     assert figures(r"V5's N company-term failures", status) == [V5_AFTER, V5_AFTER]
     assert figures(r"N before batch B21", status) == [V5_BEFORE, V5_BEFORE]
-    assert figures(r"proposed\): the N source records left", status) == [MOVED]
+    assert figures(r"(?:proposed|decided)\): the N source records left", status) == [MOVED]
     assert figures(r"moves the N source records", status) == [MOVED]
     assert figures(r"N APQC crosswalk records, N public works", status) == [
         DISPOSITIONS["crosswalk only"], DISPOSITIONS["public work with no public copy found yet"]]

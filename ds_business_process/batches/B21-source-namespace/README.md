@@ -1,6 +1,6 @@
 # Batch B21: the source records move to the new namespace
 
-Status: applied, DSBP-DEC-0092. Moving the predecessor's IRIs to the new namespace is the owner's decision, on the decision card of 2026-12-01 (option "Yes, move them"); how this batch does it, with the dispositions, is proposed, delegated under DSBP-DEC-0040, pending the independent review. `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out` applies the batch on top of batch B20 and writes the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv`, `../../migration/core-approved.txt`, `../../migration/core-term-map.csv` and, new, `../../migration/core-source-map.csv`. This batch's test takes the byte comparison over from B20's (DSBP-DEC-0050).
+Status: applied, DSBP-DEC-0092. Moving the predecessor's IRIs to the new namespace is the owner's decision, on the decision card of 2026-12-01 (option "Yes, move them"); how this batch does it, with the dispositions, is decided, delegated under DSBP-DEC-0040. `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out` applies the batch on top of batch B20 and writes the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv`, `../../migration/core-approved.txt`, `../../migration/core-term-map.csv` and, new, `../../migration/core-source-map.csv`. This batch's test takes the byte comparison over from B20's (DSBP-DEC-0050).
 
 ## Why
 
