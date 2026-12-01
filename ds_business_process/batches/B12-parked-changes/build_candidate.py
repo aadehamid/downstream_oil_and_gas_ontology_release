@@ -20,9 +20,10 @@ recurs in one scope note, and a count keeps the list short without widening the 
 gets the change note "Revised by batch B12 under DSBP-DEC-0083.". No IRI and no migration-map row changes: a process's
 map row already carries its 1.2 IRI, and 1.2's own text keeps the code.
 
-It writes the working core, the migration map and the approved list, and the tests fail when a committed file differs
-by one byte from a fresh run (DSBP-DEC-0050). `read_passages` refuses a list that breaks these rules, and `apply`
-refuses a row that does not match B11's core.
+Batch B13 (DSBP-DEC-0084) builds on this result and writes the working core, the migration map and the approved list;
+its test makes the byte comparison (DSBP-DEC-0050). This script can still write the three files, for a look at B12's
+result on its own. `read_passages` refuses a list that breaks these rules, and `apply` refuses a row that does not
+match B11's core.
 """
 from __future__ import annotations
 

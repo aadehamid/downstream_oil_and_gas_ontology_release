@@ -55,4 +55,4 @@ Still open:
 - Only labels, prior labels, change notes and those scope notes change from B9's core; 11 processes change and join the approved list; 19 still cite nothing.
 - A row that does not match B9's core (a wrong label, an unknown process, a new label another process has, a note passage not found once) is refused.
 - The release checks pass, and the taxonomy gate holds.
-- The release files equal a fresh build, byte for byte, and B3's old approved list is gone (both taken over from B9's test, and handed on to B11's test, DSBP-DEC-0082, and from it to B12's, DSBP-DEC-0083).
+- The release files equal a fresh build, byte for byte, and B3's old approved list is gone (both taken over from B9's test, and handed on to B11's test, DSBP-DEC-0082, and from it to B12's, DSBP-DEC-0083, and to B13's, DSBP-DEC-0084).
