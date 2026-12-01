@@ -2,12 +2,12 @@
 
 The sources DS_Business_Process lists and cites, in one place. `build_source_register.py` writes this page and `sources.csv` from the lists below and the working core; edit those lists, never this page. Its test fails when the register is stale, or when the core cites a source that no list holds.
 
-148 rows. The working core cites 119 of them. A row's count of citations is the number of things in the core that cite it: processes and other concepts, sequences and properties. The standards-by-module rows name a module's standards together, as the survey register lists them. APQC's process elements, which the core links as a crosswalk by `dcterms:references`, are counted in the survey register, not here.
+151 rows. The working core cites 122 of them. A row's count of citations is the number of things in the core that cite it: processes and other concepts, sequences and properties. The standards-by-module rows name a module's standards together, as the survey register lists them. APQC's process elements, which the core links as a crosswalk by `dcterms:references`, are counted in the survey register, not here.
 
 | Listed in | Rows |
 |---|---|
 | `batches/B5-definitions/sources.csv` | 27 |
-| `batches/B7-sources/sources.csv` | 42 |
+| `batches/B7-sources/sources.csv` | 45 |
 | `batches/B6-sources/register.csv` | 47 |
 | `foundations/survey-register.md` | 30 |
 | `ontology/core/core.ttl` | 2 |

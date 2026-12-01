@@ -657,3 +657,25 @@ In the part of the filing the tool read (Item 1 and the start of Item 1A); the p
 - Heading: "Drydock examination, internal structural examination, cargo tank internal examination, and underwater survey intervals—TB/ALL."
 - (a): "Except as provided in paragraphs (b) through (g) of this section, each tank vessel must undergo drydock, internal structural, and cargo tank internal examinations as follows:"
 - (b): "all wing voids, rakes, cofferdams, and other void spaces on tank barges must be opened and checked from on-deck for the presence of water or cargo indicating hull damage or cargo tank leakage." (part of a sentence)
+
+## Part 10: reviewing a completed turnaround against its plan
+
+Imperial Oil's annual report was downloaded in full as text on 2026-12-01 and searched, so its passage is copied from that text. The earnings releases of Delek US and Par Pacific were opened the same day with the web-fetch tool, which quotes at most about 125 characters at a time; Delek US's chief executive's sentence was also read with a direct-quote request. The EIA's 2007 report is in the core from part 5, and its sentence on turnaround slippage is quoted there (§2.4).
+
+### Imperial Oil Limited (`imo-10k`)
+
+- Item 11, Executive Compensation, 2025 business performance, Downstream and Chemical operations performance: "Executed turnaround activities at all three refineries ahead of schedule and below budget." (a list item)
+
+### Delek US Holdings, Inc., first quarter 2026 earnings release (`dk-8k-2026q1`)
+
+- Highlights: "Completed the Big Spring Refinery turnaround safely, within budget and on time" (a list item)
+- Chief executive's statement: "A key highlight of the quarter was the successful completion of our Big Spring refinery turnaround, which was executed safely, on time, and on budget."
+
+### Par Pacific Holdings, Inc., second quarter 2024 earnings release (`parr-8k-2024q2`)
+
+- Highlights: "Executed Billings turnaround on time and on budget" (a list item)
+
+### Read and not counted
+
+- PBF Energy's annual report (`pbf-10k`), MD&A, Other Factors: "The financial impact of planned downtime, such as major turnaround maintenance, is managed through a planning process that considers such things as the margin environment, the availability of resources to perform the needed maintenance and feed logistics," (part of a sentence). This is planning before a turnaround, not comparing its lost margin with plan afterwards.
+- CVR Energy's annual report (`cvi-10k`), Item 1A: "In addition, our planned turnarounds for facilities and equipment reduce our revenues during the period of time that such assets are not operating and may take longer than anticipated to complete." This names a risk, not a comparison.
