@@ -62,7 +62,8 @@ dsbp:OfficeLane a owl:Class ;
     rdfs:label "office lane"@en ;
     dcterms:bibliographicCitation "1.2's list of the office lanes; the decision of 2026-10-19"@en ;
     dcterms:source <https://www.sec.gov/Archives/edgar/data/67646/000119312503054119/dex991.htm> ;
-    skos:definition "One of the four office lanes of the trading organization."@en .
+    skos:definition "One of the four office lanes of the trading organization."@en ;
+    skos:note "The cited white paper of the Committee of Chief Risk Officers (2002) names three offices, front, middle and back, and no operations office. It lists logistics, the scheduling of physical movements, under the front office, and actualization under the back office. It is a supporting source only, below the evidence rule, and it does not support a set of four lanes. The four lanes are kept as 1.2 has them by the owner's choice recorded in DSBP-DEC-0102; a source that meets the evidence rule is owed."@en .
 
 <https://w3id.org/ds-bp/ontology/lane/operations> a skos:Concept,
         dsbp:OfficeLane ;
@@ -70,6 +71,7 @@ dsbp:OfficeLane a owl:Class ;
     skos:definition "Physical supply chain execution supporting the traded book: scheduling, movement actualization, feedstock and product inventory management, transportation, and terminal operations."@en ;
     skos:inScheme dsbp:OfficeLanes ;
     skos:notation "operations"^^xsd:string ;
+    skos:note "The cited white paper of the Committee of Chief Risk Officers (2002) has no operations office. It describes logistics as a process and lists it, with scheduling and nominations, under the front office, and it gives actualization to the back office, so by the paper DSBP-P-000295, which records actual quantities on trades, would sit in the back office. The lane and its placements are kept as 1.2 has them by the owner's choice recorded in DSBP-DEC-0102; a source that meets the evidence rule is owed."@en ;
     skos:prefLabel "Operations"@en ;
     skos:topConceptOf dsbp:OfficeLanes .
 
@@ -87,5 +89,6 @@ dsbp:OfficeLanes a skos:ConceptScheme ;
     skos:hasTopConcept <https://w3id.org/ds-bp/ontology/lane/back-office>,
         <https://w3id.org/ds-bp/ontology/lane/front-office>,
         <https://w3id.org/ds-bp/ontology/lane/middle-office>,
-        <https://w3id.org/ds-bp/ontology/lane/operations> .
+        <https://w3id.org/ds-bp/ontology/lane/operations> ;
+    skos:note "The cited white paper of the Committee of Chief Risk Officers (2002) names three offices, front, middle and back, and no operations office. It lists logistics, the scheduling of physical movements, under the front office, and actualization under the back office. It is a supporting source only, below the evidence rule, and it does not support a set of four lanes. The four lanes are kept as 1.2 has them by the owner's choice recorded in DSBP-DEC-0102; a source that meets the evidence rule is owed."@en .
 

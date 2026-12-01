@@ -49,15 +49,16 @@ V8  logic                   the candidate, without its owl:imports, is consisten
 V9  competency_questions    with --queries and --answers, each competency question's query, run on the candidate (and,
                             for a module, the working core it requires), returns exactly the rows its answer file
                             records; a query with no answer file, an answer file with no query, an answer of no rows
-                            and a query that does not run fail. Without them it fails, unless skipped: an unbuilt check
-                            never reads as a pass
+                            and a query that does not run fail. A module runs only the queries its manifest lists
+                            under `questions`. Without --queries and --answers it fails, unless skipped: an unbuilt
+                            check never reads as a pass
 
 A module after the core (new-module.md) is checked with --module <name>: the baseline is that module's 1.2 release
 (MODULE_BASELINES), the candidate is the module's own file, and --core names the working core it requires. --map is
 still the core's process map; --term-map is the module's map, with one row for each of its terms, for each source
 record it names under the old source namespace, and for each process it places (a placement row pairs the placed
 process's old IRI with the new IRI the core's process map gives it). V2 then checks the module's terms, sources and
-placements (module_moved); V3 compares the module's subjects; V4 runs the module's shapes over the module and the
+placements (module_moved), and that each retained term keeps its label, definition, notation and scheme; V3 compares the module's subjects; V4 runs the module's shapes over the module and the
 core together; V5, V6 and V8 read the module; V7 has nothing to compare, since a module holds no process-to-process
 statement of the core.
 
@@ -578,6 +579,27 @@ def placements_moved(baseline: rdflib.Graph, placement_rows: list[dict], candida
     return fails
 
 
+# What a retained module term keeps: its label, definition, notation and scheme (DSBP-DEC-0102, review round 1).
+KEPT = (SKOS.prefLabel, SKOS.definition, SKOS.notation, SKOS.inScheme)
+
+
+def terms_kept(baseline: rdflib.Graph, term_rows: list[dict], candidate: rdflib.Graph) -> list[str]:
+    """Part of V2 for a module: each retained term has, at its new IRI, the baseline's label, definition, notation and
+    scheme, the scheme moved with the module's terms. V3 cannot see these, since its approved list names every term
+    whose citation a module batch rewrites."""
+    fails = []
+    for r in term_rows:
+        if r["status"] != "retained" or not r.get("new_iri"):
+            continue
+        old, new = URIRef(r["baseline_iri"]), URIRef(r["new_iri"])
+        for p in KEPT:
+            want = {_same_predicate(o) if isinstance(o, URIRef) else o for o in baseline.objects(old, p)}
+            if want != set(candidate.objects(new, p)):
+                fails.append(f"V2: term {local_id(str(new))} is retained but its {local_id(str(p))} differs from the "
+                             f"baseline")
+    return fails
+
+
 def module_moved(baseline: rdflib.Graph, term_rows: list[dict], candidate: rdflib.Graph, process_rows: list[dict],
                  ns: rdflib.Namespace) -> list[str]:
     """V2 for a module after the core: its terms (terms_moved, under the module's old namespace), the source records it
@@ -585,6 +607,7 @@ def module_moved(baseline: rdflib.Graph, term_rows: list[dict], candidate: rdfli
     of the module's map; a row that names none of these fails."""
     terms, sources, placements, other = split_module_rows(term_rows, ns)
     fails = terms_moved(baseline, terms, candidate, ns)
+    fails += terms_kept(baseline, terms, candidate)
     fails += sources_moved(baseline, sources, candidate)
     fails += placements_moved(baseline, placements, candidate, process_rows)
     fails += [f"V2: module map row {r['baseline_iri']} is neither a term, a source record nor a placed process of the "
@@ -1086,16 +1109,21 @@ def answer_rows(graph: rdflib.Graph, query: str) -> tuple[list[str], list[tuple]
     return names, [tuple(_cell(r[v]) for v in result.vars) for r in result]
 
 
-def competency_questions(graph: rdflib.Graph, queries: Path, answers: Path) -> list[str]:
+def competency_questions(graph: rdflib.Graph, queries: Path, answers: Path, only: list[str] | None = None) -> list[str]:
     """Each `*.rq` under ``queries`` has an answer file of the same name under ``answers`` (`.csv`: a header of the
     query's variables, then one row per expected result, values as IRIs or literal text), and the query run on the
     graph returns exactly those rows, in any order. A query with no answer, an answer with no query, an answer of no
-    rows (it would prove nothing) and a query that does not run fail."""
+    rows (it would prove nothing) and a query that does not run fail. ``only`` names the queries a module's manifest
+    lists for its questions: only those run, each must exist, and the folder's other files belong to other modules."""
     fails = []
     qs = {p.stem: p for p in sorted(queries.glob("*.rq"))}
     ans = {p.stem: p for p in sorted(answers.glob("*.csv"))}
+    if only is not None:
+        fails += [f"V9: query {n} is listed but has no query file" for n in only if n not in qs]
+        qs = {n: p for n, p in qs.items() if n in only}
+        ans = {n: p for n, p in ans.items() if n in only}
     if not qs:
-        return [f"V9: no competency-question query under {queries}"]
+        return fails or [f"V9: no competency-question query under {queries}"]
     fails += [f"V9: answer {n}.csv has no query" for n in sorted(set(ans) - set(qs))]
     for name, path in qs.items():
         if name not in ans:
@@ -1131,6 +1159,16 @@ def expand(name: str) -> URIRef:
     if not sep or prefix not in _PREFIXES:
         raise ValueError(f"--ignore {name!r}: give a full IRI or one of {', '.join(sorted(_PREFIXES))}:<name>")
     return URIRef(_PREFIXES[prefix] + rest)
+
+
+def module_questions(candidate: Path) -> list[str] | None:
+    """The queries a module's manifest lists for its competency questions (`questions`: question number to query
+    names), so that V9 in module mode runs only those; None when the module has no manifest or lists none."""
+    manifest = candidate.parent / "manifest.json"
+    if not manifest.exists():
+        return None
+    questions = json.loads(manifest.read_text(encoding="utf-8")).get("questions")
+    return None if not questions else sorted(n for names in questions.values() for n in names)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -1171,7 +1209,9 @@ def main(argv: list[str] | None = None) -> int:
     def v9() -> list[str]:
         if not (a.queries and a.answers):
             return ["V9: no competency-question queries and answers given (--queries, --answers)"]
-        return competency_questions(candidate + load(a.core) if a.module else candidate, a.queries, a.answers)
+        if not a.module:
+            return competency_questions(candidate, a.queries, a.answers)
+        return competency_questions(candidate + load(a.core), a.queries, a.answers, module_questions(a.candidate))
 
     if a.module:
         ns = module_namespace(a.module)

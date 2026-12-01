@@ -1726,3 +1726,52 @@ def test_v9_fails_on_the_command_line_without_queries(tmp_path, capsys, lane_row
     assert d.main(args + ["--skip", "V1", "V3", "V4", "V5", "V6", "V7", "V8"]) == 1
     assert "V2: pass" in capsys.readouterr().out
     assert d.main(args + ["--skip", "V1", "V3", "V4", "V5", "V6", "V7", "V8", "V9"]) == 0
+
+
+# Review fixes for batch B29 (DSBP-DEC-0102) ------------------------------------------------------------------------
+
+@pytest.mark.parametrize("predicate, value", [
+    (SKOS.prefLabel, Literal("Front Desk", lang="en")),
+    (SKOS.definition, Literal("Changed.", lang="en")),
+    (SKOS.notation, Literal("front")),
+    (SKOS.inScheme, URIRef(f"{d.DSBP}OtherLanes")),
+])
+def test_v2_fails_when_a_retained_module_term_changes_its_label_definition_notation_or_scheme(
+        lane_baseline, lane_rows, lane_candidate, core_process_rows, predicate, value):
+    front = URIRef(f"{d.DSBP}lane/front-office")
+    bad = copy(lane_candidate)
+    bad.set((front, predicate, value))
+    fails = d.module_moved(lane_baseline, lane_rows, bad, core_process_rows, LANE_NS)
+    assert any("front-office" in f and "differs from the baseline" in f for f in fails), fails
+
+
+def test_v9_runs_only_the_listed_queries(tmp_path, lane_candidate):
+    query = f"SELECT ?p WHERE {{ ?p <{d.DSBP}officeLane> <{d.DSBP}lane/front-office> }}"
+    qs, ans = _q(tmp_path, query, f"p\n{d.NEW_PROC}DSBP-P-000230\n")
+    (qs / "other.rq").write_text("SELECT nope", encoding="utf-8")  # another module's query, not listed
+    assert d.competency_questions(lane_candidate, qs, ans, only=["q"]) == []
+    assert d.competency_questions(lane_candidate, qs, ans)  # unlisted, the broken query runs and fails
+    assert any("is listed but has no query" in f for f in d.competency_questions(lane_candidate, qs, ans,
+                                                                                    only=["q", "missing"]))
+
+
+def test_the_command_line_reads_the_modules_questions_from_its_manifest(tmp_path, capsys, lane_rows, lane_candidate):
+    folder = tmp_path / "lane"
+    folder.mkdir()
+    c, m, t = folder / "lane.ttl", tmp_path / "core-map.csv", tmp_path / "lane-map.csv"
+    lane_candidate.serialize(c, format="turtle")
+    shutil.copy(Path(__file__).resolve().parents[1] / "migration" / "core-process-map.csv", m)
+    with t.open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=["baseline_iri", "new_iri", "status", "note"])
+        w.writeheader()
+        w.writerows(lane_rows)
+    query = f"SELECT ?p WHERE {{ ?p <{d.DSBP}officeLane> <{d.DSBP}lane/front-office> }}"
+    qs, ans = _q(tmp_path / "cq", query, f"p\n{d.NEW_PROC}DSBP-P-000230\n")
+    (qs / "other.rq").write_text("SELECT nope", encoding="utf-8")
+    args = ["--module", "lane", "--candidate", str(c), "--map", str(m), "--term-map", str(t), "--queries", str(qs),
+            "--answers", str(ans), "--skip", "V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8"]
+    assert d.main(args) == 1  # no manifest: every query runs, the other module's too
+    (folder / "manifest.json").write_text(json.dumps({"questions": {"9": ["q"]}}), encoding="utf-8")
+    capsys.readouterr()
+    assert d.main(args) == 0
+    assert "V9: pass" in capsys.readouterr().out

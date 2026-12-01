@@ -388,10 +388,48 @@ def test_nothing_else_changes(module, baseline, map_rows, process_rows):
               if s not in (b29.OLD_ONTOLOGY, b29.OLD_SOURCE) and o != b29.OLD_SOURCE
               and p != DCTERMS.bibliographicCitation}
     after = {t for t in module if t[0] not in (b29.ONTOLOGY, CCRO) and t[2] != CCRO
-             and t[1] != DCTERMS.bibliographicCitation}
+             and t[1] not in (DCTERMS.bibliographicCitation, SKOS.note)}
     assert before == after
+    assert not list(baseline.triples((None, SKOS.note, None)))
     cited = set(module.subjects(DCTERMS.source, CCRO))
     assert cited == {lane(s) for s in LANES} | {d.DSBP.OfficeLane, d.DSBP.OfficeLanes}
+
+
+def test_the_notes_say_what_the_paper_does_and_does_not_support(module):
+    """Review round 1, B2: the class, the code list and the operations lane each carry a note on the paper's three
+    offices, logistics in the front office and actualization in the back office."""
+    notes = {s: str(o) for s, o in module.subject_objects(SKOS.note)}
+    assert set(notes) == {d.DSBP.OfficeLane, d.DSBP.OfficeLanes, lane("operations")}
+    for note in notes.values():
+        assert "three offices" in note or "no operations office" in note
+        assert "front office" in note and "back office" in note and "actualization" in note
+        assert "the owner's choice recorded in DSBP-DEC-0102" in note and "is owed" in note
+    assert "DSBP-P-000295" in notes[lane("operations")] and "below the evidence rule" in notes[d.DSBP.OfficeLane]
+
+
+def test_the_ccro_paper_is_a_supporting_source_only():
+    """Review round 1, B1: the CCRO row has tier 4, as in 1.2's pricing, market data and risk evidence (DP-10)."""
+    assert read_sources()["ccro-gc-2002"]["tier"] == "4"
+    assert "supporting only" in read_sources()["ccro-gc-2002"]["kind"]
+    with (DSBP_ROOT / "registers" / "sources.csv").open(newline="", encoding="utf-8") as fh:
+        assert {r["key"]: r for r in csv.DictReader(fh)}["ccro-gc-2002"]["tier"] == "4"
+
+
+def read_definition_terms() -> list[dict]:
+    with (HERE / "definition-terms.csv").open(newline="", encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
+
+
+def test_each_lanes_definition_terms_are_checked_against_the_paper(module):
+    """Review round 1, M5: every term of each lane's definition, and whether the paper names it for that lane."""
+    rows = read_definition_terms()
+    assert {r["lane"] for r in rows} == set(LANES)
+    for r in rows:
+        assert r["named_by_paper"] in {"yes", "no", "another office"}, r
+        definition = str(module.value(lane(r["lane"]), SKOS.definition)).lower()
+        assert all(w.strip(",") in definition for w in r["term"].lower().split() if len(w) > 3), r["term"]
+        if r["named_by_paper"] != "no":
+            assert r["where"].strip() and r["passage"].strip(), r
 
 
 def taxonomy_failures(paths: list[Path]) -> list[str]:
@@ -411,7 +449,11 @@ def test_the_manifest_names_the_core_and_hashes_its_files(outputs):
     assert m["ontology_iri"] == str(b29.ONTOLOGY) and m["release_candidate"] is True and m["approved_by"] is None
     assert m["requires"]["core"]["path"] == "ds_business_process/ontology/core/core.ttl"
     assert set(m["files"]) == {"lane.ttl", "lane-shapes.ttl"}
+    assert "quotes.csv" not in m["files"] and "not CC BY 4.0" in m["quotations"]
     assert m["decisions"] == [b29.DECISION]
+    assert m["questions"] == {"9": list(b29.QUERIES)}
+    assert m["ontology_iri_status"].startswith("provisional")
+    assert "tier 4" in m["evidence"] and "below the evidence rule" in m["evidence"]
 
 
 # The record: every figure computed from the data --------------------------------------------------------------------
@@ -436,24 +478,42 @@ def row(ident: str) -> str:
 @pytest.fixture(scope="module")
 def counts(module, map_rows, baseline, process_rows, outputs):
     files = list(csv.DictReader(outputs["files"].splitlines()))
+    basis = [r["basis"] for r in files]
     placed_new = {r["new_iri"] for r in map_rows if r["baseline_iri"].startswith(d.OLD_PROC)}
     statuses = [r["status"] for r in process_rows if r["new_iri"] in placed_new]
     return {"terms": len(d.module_terms(baseline, OLD_NS)), "lanes": len(LANES),
             "placements": len(placed_new), "rows": len(map_rows), "files": len(files),
-            "migrated": sum(r["status"] == "migrated" for r in files),
-            "pending": sum(r["status"] == "pending" for r in files),
+            "generalized": sum(r["disposition"] == "migrate-generalized" for r in files),
+            "superseded": sum(r["disposition"] == "superseded" for r in files),
+            "built": sum(b.endswith("(built by batch B29)") for b in basis),
+            "later": sum("not built by batch B29" in b for b in basis),
+            "history": basis.count("pending owner (HC-3)"),
+            "named": sum(r["named_by_paper"] == "yes" for r in read_definition_terms()),
+            "unnamed": sum(r["named_by_paper"] == "no" for r in read_definition_terms()),
+            "elsewhere": sum(r["named_by_paper"] == "another office" for r in read_definition_terms()),
             "retained": statuses.count("retained"), "relabeled": statuses.count("relabeled"),
             "operations": sum(1 for _, o in module.subject_objects(d.DSBP.officeLane) if str(o).endswith("operations"))}
 
 
+DRAFT_COLUMNS = ["path", "disposition", "kind", "target_path", "reason", "basis", "company_terms", "env_names",
+                 "old_ns_iris", "credential_like"]  # the header of the full files map's draft (wave 1)
+
+
 def test_the_files_map_holds_every_lane_file_of_the_baseline(outputs):
+    """Review round 1, B3: the module's rows in the draft's columns and disposition values, none pending; each row
+    built by this batch names a target that exists, and the release history waits for the owner's card HC-3."""
+    assert outputs["files"].splitlines()[0].split(",") == DRAFT_COLUMNS
+    assert b29.OUT["files"].name == "lane-files.csv" and not (DSBP_ROOT / "migration" / "files.csv").exists()
     rows = list(csv.DictReader(outputs["files"].splitlines()))
     for r in rows:
         assert (REPO / r["path"]).is_file(), r["path"]
-        assert r["status"] in {"migrated", "pending"}
-        assert bool(r["new_path"]) == (r["status"] == "migrated")
-        if r["new_path"]:
-            assert (REPO / r["new_path"]).is_file() or r["new_path"].endswith("test_b29_lane_module.py")
+        assert r["disposition"] in {"migrate-as-is", "migrate-generalized", "superseded", "exclude"}, r
+        assert "pending" not in r["disposition"]
+        if r["basis"].endswith("(built by batch B29)"):
+            assert (REPO / r["target_path"]).is_file(), r["target_path"]
+        history = "/previous/" in r["path"] or r["path"].endswith("releases/lane/CHANGELOG.md")
+        assert (r["basis"] == "pending owner (HC-3)") == history, r["path"]
+        assert bool(r["target_path"]) != history and (r["kind"] == "excluded") == history
     on_disk = sorted(p.relative_to(REPO).as_posix() for p in (REPO / "business_architecture").rglob("*")
                      if p.is_file() and "lane" in p.relative_to(REPO).as_posix().lower())
     assert sorted(r["path"] for r in rows) == on_disk
@@ -468,8 +528,17 @@ def test_the_readme_states_the_figures(counts):
     assert figures(r"The N placements move to", text) == [c["placements"]]
     assert figures(r"The core keeps all N processes: N retained and N relabeled", text) == [
         c["placements"], c["retained"], c["relabeled"]]
-    assert figures(r"with the module's N rows: N migrated and N pending", text) == [c["files"], c["migrated"],
-                                                                                     c["pending"]]
+    assert figures(r"holds the module's N rows: N migrate-generalized and N superseded", text) == [
+        c["files"], c["generalized"], c["superseded"]]
+    assert figures(r"N rows name what this batch built, N wait for the module's first release, and N are 1.2's "
+                   r"release history", text) == [c["built"], c["later"], c["history"]]
+    assert figures(r"Of the N terms in the lanes' definitions, the paper names N for the lane, N for another office, "
+                   r"and N not at all", text) == [c["named"] + c["elsewhere"] + c["unnamed"], c["named"],
+                                                   c["elsewhere"], c["unnamed"]]
+    for r in read_definition_terms():
+        assert f"| {r['term']} |" in text
+    assert "below the evidence rule" in text and "Evidence owed for each lane" in text
+    assert "ecfr-17-23-600" in text and "Item 7A" in text
     assert figures(r"the map has N rows", text) == [c["rows"]]
     for slug in PLACED.values():
         assert slug.replace("-", " ") in text
@@ -491,8 +560,11 @@ def test_the_decision_row_holds_the_choice_and_figures(counts):
     assert figures(r"moves the module's N terms", cells[2]) == [c["terms"]]
     assert figures(r"re-points its N placements", cells[2]) == [c["placements"]]
     assert figures(r"`migration/lane-term-map.csv` has N rows", cells[2]) == [c["rows"]]
-    assert figures(r"`migration/files.csv` starts with the module's N rows, N migrated and N pending", cells[2]) == [
-        c["files"], c["migrated"], c["pending"]]
+    assert figures(r"`migration/lane-files.csv` holds the module's N rows: N migrate-generalized and N superseded",
+                   cells[2]) == [c["files"], c["generalized"], c["superseded"]]
+    assert figures(r"N of them wait for the owner's card HC-3", cells[2]) == [c["history"]]
+    assert "below the evidence rule" in cells[2] and "Same shape, new home" in cells[2]
+    assert "three offices" in cells[2] and "DSBP-P-000295" in cells[2] and "provisional" in cells[2]
     assert not re.search(r"\d held", text)
 
 
@@ -501,6 +573,8 @@ def test_build_status_records_the_batch(counts):
     assert "lane started: B29 applied as a candidate (DSBP-DEC-0102, " in status
     assert figures(r"the module's N terms move to the new namespace and its N placements are re-pointed",
                    status) == [counts["terms"], counts["placements"]]
+    assert "`migration/lane-files.csv`" in status and "`migration/files.csv` starts" not in status
+    assert "below the evidence rule" in status
 
 
 def test_the_source_register_lists_the_ccro_paper_with_its_citations(module):

@@ -1,8 +1,8 @@
 # Batch B29: the lane module, the first module after the core
 
-This batch brings 1.2's lane module across to the new namespace, through the ontology skill's `references/new-module.md`. It is the first of the 11 modules after the core, and the smallest, so it proves the path once: the module's map, namespace, manifest, shapes and checks, and its rows in the files map.
+This batch brings 1.2's lane module across to the new namespace, through the ontology skill's `references/new-module.md`. It is the first of the 11 modules after the core, and the smallest, so it proves the path once: the module's map, namespace, manifest, shapes and checks, and its rows of the files map.
 
-Status: applied as a candidate, DSBP-DEC-0102 (proposed, delegated under DSBP-DEC-0040, pending the independent review). There is no release: the module's 1.0.0 waits for the owner's approval (`new-module.md`, rule 4). `build_candidate.py` writes the module, its shapes and manifest under `../../ontology/lane/`, the module's map, its approved list and the files map under `../../migration/`, and competency question 9's queries and answers under `../../regression/`.
+Status: applied as a candidate, DSBP-DEC-0102 (proposed, delegated under DSBP-DEC-0040, pending the independent review). There is no release: the module's 1.0.0 waits for the owner's approval (`new-module.md`, rule 4). `build_candidate.py` writes the module, its shapes and manifest under `../../ontology/lane/`, the module's map, its approved list and its files map under `../../migration/`, and competency question 9's queries and answers under `../../regression/`.
 
 ## The owner's choice
 
@@ -36,15 +36,17 @@ The core keeps all 7 processes: 6 retained and 1 relabeled (DSBP-P-000295, DSBP-
 The company content leaves the module:
 
 - The title "MPC Lane Module" becomes "Downstream Oil and Gas Business Process Ontology: Lane", the core's title with the module's name.
-- The module's own IRI becomes `https://w3id.org/ds-bp/ontology/modules/lane`. The core's own IRI is still 1.2's and waits for the release; the release batch settles both.
+- The module's own IRI becomes `https://w3id.org/ds-bp/ontology/modules/lane`, for now. It is provisional: the core's own IRI is still 1.2's and waits for the release, and the release batch settles both.
 - 1.2's internal list of the lanes, which each lane cited, leaves; the map excludes its record. Each lane now cites the CCRO white paper below.
 - The three citations that named 1.2's working files name them in words, each date kept.
 
-The module also states CC BY 4.0 in `dcterms:rights` (DSBP-DEC-0009). No label, definition, notation, lane or placement changes, and nothing is deprecated.
+The module also states CC BY 4.0 in `dcterms:rights` (DSBP-DEC-0009). No label, definition, notation, lane or placement changes, and nothing is deprecated. The class, the code list and the operations lane gain a note on what the paper supports, below.
 
-## The public source for each lane
+## The supporting source for each lane
 
-Each lane cites one public source: the Committee of Chief Risk Officers' white paper "Governance and Controls" (Volume 2 of 6, 19 November 2002), as filed at the SEC. The CCRO is a sector body, so the count of independent companies per lane is 0. `quotes.csv` holds each lane's passage word for word:
+Each lane rests on one supporting paper, below the evidence rule, and is kept by the owner's "Same shape, new home" choice. The paper is the Committee of Chief Risk Officers' white paper "Governance and Controls" (Volume 2 of 6, 19 November 2002), as filed at the SEC. The CCRO is an industry body, and 1.2's pricing, market data and risk evidence gives this paper tier 4 (DP-10), so it supports a lane and does not establish one. `sources.csv` gives it tier 4, and so does the source register. No MPC filing, peer filing or tier 1 to 3 source has been cited for any lane, and the count of independent companies per lane is 0.
+
+`quotes.csv` holds each lane's passage word for word:
 
 | Lane | Section | Passage |
 |---|---|---|
@@ -53,16 +55,74 @@ Each lane cites one public source: the Committee of Chief Risk Officers' white p
 | Back Office | 3.3 | "Back-office functions include processes in support of the front office such as accounting, invoicing, dispute resolution, check-outs, actualization, ..." |
 | Operations | II, 1.1.6 | "The logistics process comprises of scheduling the movement of a physical commodity from point A to point B." |
 
-Two points of the paper differ from 1.2's lanes, and both stay as 1.2 has them, since the owner chose to keep the 4 lanes: the paper gives scheduling and nominations to the front office and actualization to the back office, while 1.2's Operations lane holds scheduling and movement actualization. The paper names three offices; the fourth lane rests on its logistics section only.
+### What the paper does not support
+
+The paper differs from 1.2's lanes in three ways. The module keeps the lanes as 1.2 has them, by the owner's choice, and a note on the class, the code list and the operations lane says so:
+
+1. **It names three offices.** Front, middle and back office; there is no operations office. The fourth lane rests on the paper's logistics section, which describes a process, not an office.
+2. **Logistics sits in the front office.** The paper gives scheduling and nominations to the front office, while 1.2's Operations lane holds scheduling and transportation.
+3. **Actualization is back office.** The paper lists actualization among the back office's functions, so by the paper DSBP-P-000295, which records actual quantities on trades, would sit in the back office. It sits in operations, as in 1.2.
+
+### Each definition term against the paper
+
+`definition-terms.csv` checks each term of each lane's definition against the paper. Of the 26 terms in the lanes' definitions, the paper names 14 for the lane, 6 for another office, and 6 not at all:
+
+| Lane | Term | Named by the paper | Where |
+|---|---|---|---|
+| Front Office | trading and deal execution | yes | Section I, 3.1 Front Office |
+| Front Office | forecasting | no | only demand reforecasting, under logistics (Section II, 1.1.6) |
+| Front Office | pre-trade analysis | no | - |
+| Front Office | bidding strategy | no | - |
+| Front Office | customer/counterparty engagement | yes | Section II, 1.1.2 (front office) |
+| Middle Office | monitors market risk | yes | Section II, 1.3.3 Risk Control and Analysis |
+| Middle Office | monitors credit risk | another office | Section I, 2.4.2: corporate risk management, not the middle office |
+| Middle Office | monitors exposure | yes | Section I, 3.2 Middle Office |
+| Middle Office | validates captured trades | yes | Section I, 3.2 Middle Office |
+| Middle Office | calculates P&L | yes | Section II, 1.3.3 Risk Control and Analysis |
+| Middle Office | manages confirmations | yes | Section II, 1.2.2 Confirmation |
+| Middle Office | scenario modelling | another office | Section I, 2.4: corporate risk management, not the middle office |
+| Middle Office | enforces risk limits, controls, and compliance | yes | Section I, 3.2 Middle Office |
+| Back Office | settlements | yes | Section II, 1.4.2 Settlements |
+| Back Office | invoicing | yes | Section I, 3.3 Back Office |
+| Back Office | netting | yes | Section II, 1.4.1 Actualization |
+| Back Office | accounting | yes | Section I, 3.3 Back Office |
+| Back Office | sub-ledger management | yes | the paper's later sections (reconciliation) |
+| Back Office | regulatory reporting | no | only tax and financial reporting, Section I, 3.3 |
+| Back Office | dispute resolution | yes | Section I, 3.3 Back Office |
+| Back Office | record-keeping | another office | Section I, 3.2: records are kept by the middle office |
+| Operations | scheduling | another office | Section I, 3.1: the front office |
+| Operations | movement actualization | another office | Section II, 1.4.1: the back office |
+| Operations | feedstock and product inventory management | no | - |
+| Operations | transportation | another office | Section II, 1.1.6 Logistics: the front office |
+| Operations | terminal operations | no | - |
+
+The definitions are unchanged, as the owner's choice keeps them; the terms marked "no" or "another office" are owed evidence (below).
+
+### The paper's licence
+
+The CCRO licenses the paper for internal, non-commercial and educational reproduction only, reserves all other rights and requires attribution. The quotations are the CCRO's text, quoted for citation with attribution, not under the module's CC BY 4.0. `quotes.csv` stays in this batch folder and out of the released package; the manifest lists only `lane.ttl` and `lane-shapes.ttl` and says so.
 
 The two refiners' 10-K passages that the module research names (each company's risk group monitoring its positions daily) were not re-opened: the fetch tool stops before Item 7A of each filing. They are not cited.
 
 ## What stays open
 
+- **Evidence owed for each lane.** Each lane needs a source that meets the evidence rule: an MPC filing, a peer's SEC filing or a tier 1 to 3 source. Two leads: the CFTC's risk management program rule for swap dealers (`ecfr-17-23-600`, tier 1, already in the register), which asks for a risk unit independent of the trading unit, close to the middle office; and the refiners' Item 7A passages on their risk groups. The terms the paper does not name for their lane, in the table above, are owed too. The operations lane, and DSBP-P-000295 in it, need it most.
+- **The module IRI.** `https://w3id.org/ds-bp/ontology/modules/lane` is provisional, and the manifest says so; the release batch settles it with the core's own IRI.
 - **The pin to the core.** `new-module.md`, rule 5, asks for `dcterms:requires` with a version. The core has no release, so the manifest names the working core by path and the module states no `dcterms:requires`. The release batch adds both (skill gap SG-34).
 - **The code-list shape.** `check_code_lists.py` reports that no shape pins `dsbp:officeLane`'s values to their list; 1.2's shape checks the class instead. Left for Step 9.
 - **The notations.** The lanes keep 1.2's notations, such as "front_office", as the APQC values keep theirs (DSBP-DEC-0100); whether they take their local paths is open.
-- **The files map.** `migration/files.csv` starts here, with the module's 23 rows: 10 migrated and 13 pending (the guide, the changelogs, the catalog and the JSON-LD wait for the release; 1.2's internal list and its earlier release wait for the owner's list of excluded rows).
+- **The files map.** `migration/lane-files.csv` holds the module's 23 rows: 10 migrate-generalized and 13 superseded, in the columns and disposition values of the full files map's draft (wave 1), with no row pending. 11 rows name what this batch built, 5 wait for the module's first release, and 7 are 1.2's release history: the lane change log and the 6 files of release 1.0.0, superseded with no successor, which wait for the owner's card HC-3. The builder of the full files map, which GOAL.md's done line 5 asks for, takes these rows.
+
+### Where the targets differ from the draft
+
+| File | The draft's target | B29's target |
+|---|---|---|
+| `lane/shapes.ttl` and release 1.1.0's `shapes.ttl` | ontology/lane/source/shapes.ttl and ontology/lane/shapes.ttl | `ontology/lane/lane-shapes.ttl`, the name `new-module.md` gives |
+| the two question 9 queries | `validation/regression/queries/` | `regression/queries/`, beside the core's queries and answers |
+| `lane/lanes.ttl`, `vocabulary.ttl`, `build_lanes.py`, `test_lanes.py` | migrated under `ontology/lane/source/` | superseded: their statements are in `lane.ttl`, and the batch script and test build and check them |
+| `business_process/office_lanes.json` | migrated as it is, to `process-authority/office_lanes.json` | superseded by `lane.ttl`, which holds its lanes and definitions |
+| `lane/README.md` and `README.html` | `ontology/lane/source/README.*` | `ontology/lane/README.*`, written with the release |
+| the lane change log and release 1.0.0 | basis HC-2 | basis "pending owner (HC-3)" |
 
 ## Tests
 
@@ -72,8 +132,9 @@ The two refiners' 10-K passages that the module research names (each company's r
 - L-2: exactly 7 placements, each on a process of the working core, paired one to one with its baseline placement in the map. Fails on a copy with one placement dropped.
 - L-3: each process keeps its lane (1 front, 1 middle, 1 back, 4 operations). Fails on a copy with two lanes swapped.
 - L-4: no descendant of a placed process has a lane. Fails on a copy that gives a child of DSBP-P-000305 a lane.
-- L-5: each lane has one label, one notation, one definition and a public source with a quotation, and cites no internal source. Fails on a copy without the CCRO source.
+- L-5: each lane has one label, one notation, one definition and a public source with a quotation, and cites no internal source. Fails on a copy without the CCRO source. L-5 checks that a source is cited, not that it meets the evidence rule; the gap is recorded above, in the notes and in the manifest, and a test pins the paper at tier 4.
 - L-6: the shapes conform on the module and the core together, and reject a process in two lanes.
 - L-7: the queries for question 9 return the same lanes and counts as the baseline's. Fails on a copy with one lane deleted.
-- The module passes checks V1 to V9 in module mode, V9 with question 9; the map has 15 rows; the module adds no failure to `check_taxonomy.py` beside the core's known 4.
+- The module passes checks V1 to V9 in module mode, V9 with the questions its manifest lists; the map has 15 rows; check V2 fails a retained term whose label, definition, notation or scheme differs from the baseline; the module adds no failure to `check_taxonomy.py` beside the core's known 4.
+- The notes sit on the class, the code list and the operations lane, and every definition term is in `definition-terms.csv`.
 - The README, the decision row and BUILD-STATUS state the figures, each computed from the data, and the written files are what the script writes, byte for byte.
