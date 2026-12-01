@@ -249,7 +249,9 @@ def nothing_lost(baseline: rdflib.Graph, rows: list[dict], candidate: rdflib.Gra
 def module_terms(g: rdflib.Graph) -> set[URIRef]:
     """The module's own terms under the old module namespace: every subject there with an rdf:type, such as a
     property, a class, a code list's scheme or one of its values. The ontology header's version IRIs have no type and
-    stay with the header."""
+    stay with the header. The ontology's own IRI (`.../modules/core`, typed as owl:Ontology and as the processes'
+    skos:ConceptScheme) is not under the namespace, which ends in a slash, so it is not a module term either: it stays
+    for the release batch."""
     return {s for s in g.subjects(RDF.type, None) if isinstance(s, URIRef) and str(s).startswith(str(CORE))}
 
 
