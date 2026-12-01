@@ -1,0 +1,418 @@
+"""Tests for batch B22, every canonical fact and scoped sequence gets a disposition on its evidence, written before the
+release files were rebuilt (validation first, DSBP-DEC-0011).
+
+* Every one of the 639 canonical facts and 17 scoped sequences left under the old namespace has exactly one
+  disposition, and none is promoted, since none carries public evidence: 209 facts are dropped as one organization's
+  order of work (155 sibling step orders and 30 sequence links across areas, `precedes` or `triggeredBy`) or as a link
+  to the process's own ancestor (7); 430 facts are held for a relationship batch to restore with public evidence; and
+  the 17 sequences are dropped as one organization's scoped orders. A record citing anything else is refused.
+* The fact map has exactly one row for each of the baseline's 640 facts and 17 sequences: the 656 this batch excludes,
+  each with its disposition and reason, and the one fact batch B8 removed with its moved step. Check V2 passes on it.
+* The built core is B21's without the 656 records and the 639 direct triples the facts record, and nothing else: no
+  other triple is lost or added, and every literal left is B21's. No IRI is left in the old namespace's fact or
+  sequence path; what stays under the old namespace is the ontology's own IRI and its 2 version IRIs.
+* Check V5 falls from 669 to 13, losing exactly the 656 records' IRI failures and gaining none.
+* The process map, the term map and the source map are B21's. The approved list is B21's plus each removed record and
+  each process whose own statements lose a direct triple. The removals list names the 639 direct triples, each a
+  statement of the baseline; check V7 passes with it and fails on exactly those 639 without it.
+* Checks V2 (with the term, source and fact maps) to V4 and V6 to V8 pass (V1 is left to its pinned test), and the
+  taxonomy gate (DSBP-DEC-0045) holds with B21's known failures, unchanged.
+* The release files and `dispositions.csv` are what build_candidate.py writes, byte for byte (DSBP-DEC-0050). This
+  batch's test takes that comparison over from B21's, and adds the fact map and the removals list.
+"""
+from __future__ import annotations
+
+import collections
+import csv
+import importlib.util
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+import rdflib
+from rdflib import RDF, Literal, URIRef
+from rdflib.namespace import DCTERMS, SKOS
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1] / "validation"))
+import dsbp_checks as d  # noqa: E402
+
+_spec = importlib.util.spec_from_file_location("b22_build_candidate", HERE / "build_candidate.py")
+b22 = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(b22)
+
+IGNORE = frozenset({SKOS.notation})
+V5_BEFORE, V5_AFTER = 669, 13
+FACTS, SEQUENCES, BASELINE_FACTS = 639, 17, 640
+# Each record's kind and disposition, and the facts by disposition, predicate and where their ends sit.
+KINDS = {("fact", "dropped"): 209, ("fact", "held"): 430, ("sequence", "dropped"): 17}
+BY_PREDICATE = {
+    ("dropped", "precedes", "sibling"): 155, ("dropped", "precedes", "cross-area"): 27,
+    ("dropped", "triggeredBy", "sibling"): 17, ("dropped", "triggeredBy", "cross-area"): 3,
+    ("dropped", "governedBy", "ancestor"): 7,
+    ("held", "dependsOnOutputOf", "cross-area"): 130, ("held", "dependsOnOutputOf", "sibling"): 60,
+    ("held", "informedBy", "cross-area"): 73, ("held", "informedBy", "sibling"): 25,
+    ("held", "enabledBy", "cross-area"): 64, ("held", "enabledBy", "sibling"): 29,
+    ("held", "governedBy", "cross-area"): 15, ("held", "governedBy", "sibling"): 13,
+    ("held", "constrainedBy", "cross-area"): 7, ("held", "constrainedBy", "sibling"): 4,
+    ("held", "assuredBy", "cross-area"): 2, ("held", "assuredBy", "sibling"): 3,
+    ("held", "requires", "cross-area"): 5,
+}
+# The README's table: each disposition by what it covers.
+TABLE = {"dropped, sibling step order": 172, "dropped, sequence link across areas": 30,
+         "dropped, link to its own ancestor": 7, "dropped, scoped sequence": 17, "held": 430, "promoted": 0}
+OLD_HEADER = 3  # the ontology's own IRI and its 2 version IRIs
+
+
+def none_count(g: rdflib.Graph) -> int:
+    return sum(1 for s in d.processes(g) if not any(g.objects(s, DCTERMS.source)))
+
+
+@pytest.fixture(scope="module")
+def baseline():
+    return d.load(d.BASELINE_CORE)
+
+
+@pytest.fixture(scope="module")
+def b21():
+    return b22.B21.build()
+
+
+@pytest.fixture(scope="module")
+def built():
+    return b22.build()
+
+
+def copy(g: rdflib.Graph) -> rdflib.Graph:
+    out = rdflib.Graph()
+    for t in g:
+        out.add(t)
+    return out
+
+
+# Every record gets one disposition ----------------------------------------------------------------------------------
+
+def test_every_record_left_has_one_disposition_and_none_is_promoted(b21, built):
+    records = d.relationship_records(b21[0])
+    assert sum(1 for r in records if str(r).startswith(d.OLD_FACT)) == FACTS
+    assert sum(1 for r in records if str(r).startswith(d.OLD_SEQUENCE)) == SEQUENCES
+    table = built[7]
+    assert sorted(t["record"] for t in table) == sorted(map(str, records))
+    assert collections.Counter((t["kind"], t["disposition"]) for t in table) == KINDS
+    facts = [t for t in table if t["kind"] == "fact"]
+    assert collections.Counter((t["disposition"], t["predicate"], t["position"]) for t in facts) == BY_PREDICATE
+    assert all(t["rows"] and all(re.fullmatch(r"REL-\d{5}", x) for x in t["rows"].split()) for t in table)
+    assert all(t["reason"] for t in table)
+
+
+def test_the_rules_decide_each_disposition(built):
+    for t in built[7]:
+        if t["kind"] == "sequence" or t["position"] == "ancestor" or t["predicate"] in {"precedes", "triggeredBy"}:
+            assert t["disposition"] == "dropped", t["record"]
+        else:
+            assert t["disposition"] == "held", t["record"]
+
+
+def test_the_position_is_read_from_the_hierarchy(b21, built):
+    g = b21[0]
+    by_id = {d.local_id(str(p)): p for p in d.processes(g)}
+    for t in built[7]:
+        s, o = by_id[t["subject"]], by_id[t["object"]]
+        assert t["subject_label"] == str(g.value(s, SKOS.prefLabel))
+        if t["position"] == "sibling":
+            assert g.value(s, SKOS.broader) == g.value(o, SKOS.broader)
+        elif t["position"] == "ancestor":
+            assert o in b22.ancestors(g, s) or s in b22.ancestors(g, o)
+        else:
+            assert g.value(s, SKOS.broader) != g.value(o, SKOS.broader)
+            assert o not in b22.ancestors(g, s) and s not in b22.ancestors(g, o)
+
+
+def test_a_record_with_other_evidence_is_refused(b21):
+    g = copy(b21[0])
+    fact = sorted(x for x in d.relationship_records(g) if str(x).startswith(d.OLD_FACT))[0]
+    g.add((fact, DCTERMS.source, URIRef("https://www.example.org/a-standard")))
+    with pytest.raises(ValueError, match="evidence weighed"):
+        b22.disposition(g, fact)
+    g = copy(b21[0])
+    seq = sorted(x for x in d.relationship_records(g) if str(x).startswith(d.OLD_SEQUENCE))[0]
+    g.add((seq, DCTERMS.source, URIRef("https://www.example.org/a-standard")))
+    with pytest.raises(ValueError, match="evidence weighed"):
+        b22.disposition(g, seq)
+
+
+# The fact map ---------------------------------------------------------------------------------------------------
+
+def test_the_fact_map_has_one_row_for_each_baseline_record(baseline, built):
+    g, rows, fact_rows = built[0], built[1], built[5]
+    assert len(fact_rows) == BASELINE_FACTS + SEQUENCES
+    assert {r["baseline_iri"] for r in fact_rows} == {str(x) for x in d.relationship_records(baseline)}
+    assert all(r["status"] == "excluded" and not r["new_iri"] for r in fact_rows)
+    notes = collections.Counter(r["note"].split(":")[0] for r in fact_rows)
+    assert notes == {"dropped": 226, "held": 430, "excluded": 1}
+    b8 = [r for r in fact_rows if r["note"].startswith("excluded:")]
+    assert [r["baseline_iri"] for r in b8] == [d.OLD_FACT + "CM-1-1-4--informedBy--CM-1-1-2-9-1"]
+    assert "(DSBP-DEC-0069)" in b8[0]["note"]
+    assert d.facts_dispositioned(baseline, fact_rows, g, rows) == []
+
+
+# The core loses the records and their direct triples, and nothing else ---------------------------------------------
+
+def test_only_the_records_and_their_direct_triples_go(b21, built):
+    before, after = set(b21[0]), set(built[0])
+    assert after <= before
+    records = d.relationship_records(b21[0])
+    direct = {d._direct(b21[0], r) for r in records if str(r).startswith(d.OLD_FACT)}
+    assert len(direct) == FACTS
+    gone = {t for t in before if t[0] in records or t[2] in records} | direct
+    assert before - after == gone
+
+
+def test_every_literal_left_is_b21s(b21, built):
+    records = d.relationship_records(b21[0])
+    want = collections.Counter(o for s, p, o in b21[0] if isinstance(o, Literal) and s not in records)
+    got = collections.Counter(o for s, p, o in built[0] if isinstance(o, Literal))
+    assert got == want
+
+
+def test_no_iri_is_left_in_the_fact_or_sequence_path(built):
+    g = built[0]
+    left = {x for t in g for x in t if isinstance(x, URIRef) and str(x).startswith((d.OLD_FACT, d.OLD_SEQUENCE))}
+    assert left == set()
+    old = {x for t in g for x in t if isinstance(x, URIRef) and str(x).startswith("https://w3id.org/mpc/")}
+    assert len(old) == OLD_HEADER and all(str(x).startswith(str(d.CORE)[:-1]) for x in old)
+
+
+def test_v5_loses_only_the_records_iri_failures(b21, built):
+    before, after = d.company_neutral(b21[0]), d.company_neutral(built[0])
+    assert (len(before), len(after)) == (V5_BEFORE, V5_AFTER)
+    assert set(after) <= set(before)
+    lost = set(before) - set(after)
+    assert len(lost) == FACTS + SEQUENCES
+    assert all(re.fullmatch(r"V5: the IRI https://w3id\.org/mpc/ontology/(fact|sequence)/\S+ contains 'MPC'", f)
+               for f in lost)
+
+
+def test_no_process_map_term_or_source_row_changes_and_the_approvals_are_the_changes(b21, built):
+    g, rows, approved, term_rows, source_rows = built[:5]
+    assert (rows, term_rows, source_rows) == (b21[1], b21[3], b21[4])
+    assert len(d.processes(g)) == 556 and none_count(g) == 19
+    records = {str(r) for r in d.relationship_records(b21[0])}
+    new_to_old = {r["new_iri"]: r["baseline_iri"] for r in rows if r.get("new_iri")}
+    subjects = {d.local_id(new_to_old[str(d._direct(b21[0], URIRef(r))[0])]) for r in records
+                if r.startswith(d.OLD_FACT)}
+    assert approved == b21[2] | records | subjects
+
+
+def test_the_removals_are_the_direct_triples_in_the_baselines_ids(baseline, built):
+    removals = built[6]
+    assert len(removals) == len(set(removals)) == FACTS
+    base = {f"{d.local_id(str(s))} {d.local_id(str(p))} {d.local_id(str(o))}" for s, p, o in baseline
+            if str(p).startswith(str(d.CORE))}
+    assert set(removals) <= base
+
+
+def test_the_built_core_passes_the_release_checks(baseline, built):
+    g, rows, approved, term_rows, source_rows, fact_rows, removals = built[:7]
+    assert d.nothing_lost(baseline, rows, g) == []
+    assert d.terms_moved(baseline, term_rows, g) == []
+    assert d.sources_moved(baseline, source_rows, g) == []
+    assert d.facts_dispositioned(baseline, fact_rows, g, rows) == []
+    assert d.only_approved_changed(baseline, g, rows, approved, IGNORE) == []
+    assert d.structure(g) == []
+    assert d.evidence(baseline, g, rows) == []
+    assert d.relationships_kept(baseline, g, rows, set(removals)) == []
+    gone = d.relationships_kept(baseline, g, rows)
+    assert len(gone) == FACTS and {f[len("V7: "):-len(" is gone")] for f in gone} == set(removals)
+
+
+def java_works() -> bool:
+    if shutil.which("java") is None:
+        return False
+    try:
+        return subprocess.run(["java", "-version"], capture_output=True, timeout=60).returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+
+
+def test_the_built_core_passes_v8(built):
+    pytest.importorskip("owlready2")
+    if not java_works():
+        pytest.skip("HermiT needs Java")
+    assert d.logic(built[0]) == []
+
+
+def test_this_batchs_files_name_no_company_system():
+    """The owner's rule: no company system name anywhere in the release, the migration map included."""
+    terms = [(t, rx) for t, rx, kind in d.read_terms() if kind == "system"]
+    for path in sorted(HERE.iterdir()) + [HERE.parents[1] / "migration" / "core-fact-map.csv",
+                                          HERE.parents[1] / "migration" / "core-removals.txt"]:
+        if path.is_file() and path.suffix in {".md", ".csv", ".py", ".txt"}:
+            text = path.read_text(encoding="utf-8")
+            assert [t for t, rx in terms if rx.search(text)] == [], path.name
+
+
+# The records state the figures --------------------------------------------------------------------------------------
+
+NUM = r"(?<![\d,])(\d[\d,]*)(?![\d,])"
+
+
+def figures(pattern: str, text: str) -> list[int]:
+    """Every figure the pattern finds, read as a whole number on word boundaries, so a digit put in front fails."""
+    found = re.findall(pattern.replace("N", NUM), text)
+    return [int(x.replace(",", "")) for m in found for x in (m if isinstance(m, tuple) else (m,))]
+
+
+def readme() -> str:
+    return (HERE / "README.md").read_text(encoding="utf-8")
+
+
+def row(ident: str) -> str:
+    register = (HERE.parents[1] / "registers" / "decision-register.md").read_text(encoding="utf-8")
+    return next(line for line in register.splitlines() if line.startswith(f"| {ident} |"))
+
+
+def test_the_readme_states_the_counts():
+    text = readme()
+    assert figures(r"V5 falls from N to N", text) == [V5_BEFORE, V5_AFTER] * 2
+    assert figures(r"the N canonical facts and the N scoped sequences", text) == [FACTS, SEQUENCES] * 2
+    assert figures(r"the baseline's N facts and N sequences", text) == [BASELINE_FACTS, SEQUENCES]
+    assert figures(r"removes N direct triples", text) == [FACTS]
+    assert figures(r"N facts are held", text) == [KINDS[("fact", "held")]]
+    assert figures(r"still has N processes, and N still cite nothing", text) == [556, 19]
+
+
+def test_the_readmes_table_matches_the_dispositions(built):
+    rows = [line for line in readme().splitlines() if line.startswith("| ") and "|" in line[2:]]
+    table = {c[0]: int(c[1]) for c in ([x.strip() for x in r.strip("|").split("|")] for r in rows) if c[0] in TABLE}
+    assert table == TABLE
+    t = built[7]
+    got = {"dropped, sibling step order": sum(1 for x in t if x["predicate"] in {"precedes", "triggeredBy"}
+                                              and x["position"] == "sibling"),
+           "dropped, sequence link across areas": sum(1 for x in t if x["predicate"] in {"precedes", "triggeredBy"}
+                                                      and x["position"] == "cross-area"),
+           "dropped, link to its own ancestor": sum(1 for x in t if x["kind"] == "fact"
+                                                    and x["position"] == "ancestor"),
+           "dropped, scoped sequence": sum(1 for x in t if x["kind"] == "sequence"),
+           "held": sum(1 for x in t if x["disposition"] == "held"), "promoted": 0}
+    assert got == TABLE
+
+
+def test_the_decision_row_holds_the_rule_and_the_figures():
+    text = row(b22.DECISION)
+    decision = text.split(" | ")[2]
+    assert decision.endswith(" Proposed (delegated under DSBP-DEC-0040), pending the independent review.") or \
+        decision.endswith(" Decided (delegated under DSBP-DEC-0040).")
+    assert figures(r"V5 falls from N to N", decision) == [V5_BEFORE, V5_AFTER]
+    assert figures(r"the N canonical facts and the N scoped sequences", decision) == [FACTS, SEQUENCES]
+    assert figures(r"N are dropped", decision) == [KINDS[("fact", "dropped")] + SEQUENCES]
+    assert figures(r"N facts are held", decision) == [KINDS[("fact", "held")]]
+    assert figures(r"N processes, N citing nothing", decision) == [556, 19]
+    assert "cmsg_" not in text and "Yes, move them" in text and "decision card of 2026-12-01" in text
+
+
+def test_build_status_states_the_v5_figure():
+    status = (HERE.parents[1] / "BUILD-STATUS.md").read_text(encoding="utf-8")
+    assert figures(r"V5's N company-term failures", status) == [V5_AFTER, V5_AFTER]
+    assert figures(r"N before batch B22", status) == [V5_BEFORE, V5_BEFORE]
+    assert "--fact-map migration/core-fact-map.csv --removals migration/core-removals.txt" in status
+
+
+# The taxonomy gate ---------------------------------------------------------------------------------------------------
+
+TAXONOMY = HERE.parents[2] / "skills" / "ontology" / "scripts" / "check_taxonomy.py"
+KNOWN = HERE / "taxonomy-known.csv"
+DSBP = "https://w3id.org/ds-bp/ontology/"
+CODE_PROPERTIES = (DSBP + "evidenceRow", DSBP + "sourceRow", str(DCTERMS.identifier))
+
+
+def taxonomy_failures(graph: rdflib.Graph, tmp_path) -> list[str]:
+    path = tmp_path / "candidate.ttl"
+    graph.serialize(path, format="turtle")
+    out = subprocess.run([sys.executable, str(TAXONOMY), *(f"--code-property={c}" for c in CODE_PROPERTIES), str(path)],
+                         capture_output=True, text=True)
+    fails = [line[len("FAIL "):] for line in out.stdout.splitlines() if line.startswith("FAIL ")]
+    assert out.returncode == (1 if fails else 0), out.stderr
+    return fails
+
+
+def test_the_core_fails_check_taxonomy_only_where_listed(built, tmp_path):
+    with KNOWN.open(encoding="utf-8") as fh:
+        known = list(csv.DictReader(fh))
+    got = {r["id"]: 0 for r in known}
+    unlisted = []
+    for failure in taxonomy_failures(built[0], tmp_path):
+        hits = [r["id"] for r in known if re.fullmatch(r["pattern"], failure)]
+        if len(hits) == 1:
+            got[hits[0]] += 1
+        else:
+            unlisted.append(failure)
+    assert unlisted == []
+    assert got == {r["id"]: int(r["count"]) for r in known}
+
+
+def test_the_known_list_is_b21s():
+    assert KNOWN.read_bytes() == (HERE.parent / "B21-source-namespace" / "taxonomy-known.csv").read_bytes()
+
+
+# The applied batch: the release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050) -----------
+
+RELEASE = HERE.parents[1]
+RELEASE_FILES = {"--out": RELEASE / "ontology" / "core" / "core.ttl",
+                 "--map-out": RELEASE / "migration" / "core-process-map.csv",
+                 "--approved-out": RELEASE / "migration" / "core-approved.txt",
+                 "--term-map-out": RELEASE / "migration" / "core-term-map.csv",
+                 "--source-map-out": RELEASE / "migration" / "core-source-map.csv",
+                 "--fact-map-out": RELEASE / "migration" / "core-fact-map.csv",
+                 "--removals-out": RELEASE / "migration" / "core-removals.txt",
+                 "--dispositions-out": HERE / "dispositions.csv"}
+
+
+@pytest.fixture(scope="module")
+def fresh_build(tmp_path_factory):
+    out = tmp_path_factory.mktemp("fresh")
+    paths = {flag: out / path.name for flag, path in RELEASE_FILES.items()}
+    subprocess.run([sys.executable, str(HERE / "build_candidate.py"),
+                    *[x for flag, path in paths.items() for x in (flag, str(path))]], check=True, cwd=HERE)
+    return paths
+
+
+@pytest.mark.parametrize("flag", sorted(RELEASE_FILES))
+def test_the_release_file_is_what_the_script_writes(fresh_build, flag):
+    assert RELEASE_FILES[flag].read_bytes() == fresh_build[flag].read_bytes()
+
+
+@pytest.mark.parametrize("flag", ["--map-out", "--term-map-out", "--source-map-out", "--fact-map-out"])
+def test_the_release_maps_have_their_columns_and_unix_line_ends(flag):
+    data = RELEASE_FILES[flag].read_bytes()
+    assert data.splitlines()[0] == b"baseline_iri,new_iri,status,note"
+    assert b"\r" not in data
+
+
+def test_the_release_approved_list_is_the_batch_list(built):
+    assert d.read_approved(RELEASE_FILES["--approved-out"]) == built[2]
+
+
+def test_the_release_removals_are_the_batch_list(built):
+    assert d.read_removals(RELEASE_FILES["--removals-out"]) == set(built[6])
+
+
+def test_the_release_maps_pass_v2(baseline):
+    core = d.load(RELEASE_FILES["--out"])
+    rows = d.read_map(RELEASE_FILES["--map-out"])
+    assert d.terms_moved(baseline, d.read_map(RELEASE_FILES["--term-map-out"]), core) == []
+    assert d.sources_moved(baseline, d.read_map(RELEASE_FILES["--source-map-out"]), core) == []
+    assert d.facts_dispositioned(baseline, d.read_map(RELEASE_FILES["--fact-map-out"]), core, rows) == []
+
+
+def test_the_core_is_still_written_with_the_dsbp_prefix():
+    text = RELEASE_FILES["--out"].read_text(encoding="utf-8")
+    assert f"@prefix dsbp: <{DSBP}> ." in text.splitlines()
+    assert not re.search(r"^@prefix ns\d+:", text, re.MULTILINE)
+
+
+def test_b3s_approved_list_is_gone():
+    assert not (RELEASE / "migration" / "core-b3-approved.txt").exists()

@@ -22,8 +22,9 @@ so the map accounts for all 302: the 256 this batch moves (status `retained`), t
 addresses (status `modified`, since B6 rewrote their records from the page it read, DSBP-DEC-0054), and the private
 workbook B6 removed (status `excluded`, DSBP-DEC-0002).
 
-Left for their own batches: the 639 canonical facts and the 17 scoped sequences, which stay under the old namespace; and
-the ontology's own IRI and its version IRIs, which the release settles.
+Left for their own batches: the 639 canonical facts and the 17 scoped sequences, which stay under the old namespace
+(note of 2026-12-01: batch B22, DSBP-DEC-0093, excludes them on their evidence); and the ontology's own IRI and its
+version IRIs, which the release settles.
 
 It writes the working core, the migration map, the approved list, the term map and the source map, and the tests fail
 when a committed file differs by one byte from a fresh run (DSBP-DEC-0050).

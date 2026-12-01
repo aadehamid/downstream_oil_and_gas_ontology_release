@@ -1351,3 +1351,121 @@ def test_the_command_line_checks_the_source_map(tmp_path, baseline, rows, source
     args = ["--candidate", str(cand), "--map", str(mp), "--skip", "V1", "V3", "V4", "V5", "V6", "V7", "V8", "V9"]
     assert d.main(args) == 0
     assert d.main(args + ["--source-map", str(sm)]) == 1
+
+
+# V2, the canonical facts' and scoped sequences' dispositions (DSBP-DEC-0093) ---------------------------------------
+
+def _without_facts(g: rdflib.Graph) -> rdflib.Graph:
+    """The graph with every relationship record and every fact's direct triple removed, and nothing else changed."""
+    out = copy(g)
+    for r in d.relationship_records(g):
+        direct = d._direct(g, r)
+        if direct is not None:
+            out.remove(direct)
+        out.remove((r, None, None))
+        out.remove((None, None, r))
+    return out
+
+
+@pytest.fixture(scope="session")
+def fact_rows(baseline) -> list[dict]:
+    return [{"baseline_iri": str(t), "new_iri": "", "status": "excluded", "note": "held: test"}
+            for t in sorted(d.relationship_records(baseline), key=str)]
+
+
+@pytest.fixture(scope="session")
+def facts_out(candidate) -> rdflib.Graph:
+    return _without_facts(candidate)
+
+
+def a_fact(baseline) -> URIRef:
+    return sorted(x for x in d.relationship_records(baseline) if str(x).startswith(d.OLD_FACT))[0]
+
+
+def test_the_relationship_records_are_the_facts_and_sequences_under_the_old_namespace(baseline):
+    records = d.relationship_records(baseline)
+    assert len(records) == 657
+    assert sum(1 for r in records if str(r).startswith(d.OLD_FACT)) == 640
+    assert sum(1 for r in records if str(r).startswith(d.OLD_SEQUENCE)) == 17
+    s, p, o = d._direct(baseline, a_fact(baseline))
+    assert (s, p, o) in baseline and p == d.CORE.precedes
+
+
+def test_v2_passes_when_every_fact_is_excluded_with_its_direct_triple(baseline, rows, fact_rows, facts_out):
+    assert d.facts_dispositioned(baseline, fact_rows, facts_out, rows) == []
+    assert d.nothing_lost(baseline, rows, facts_out) == []
+
+
+def test_v2_fails_when_an_excluded_facts_direct_triple_stays(baseline, rows, candidate, fact_rows):
+    g = copy(candidate)
+    for r in d.relationship_records(candidate):
+        g.remove((r, None, None))
+    fails = d.facts_dispositioned(baseline, fact_rows, g, rows)
+    assert any("is excluded but its direct triple is still in the candidate" in f for f in fails)
+    assert not any("old IRI is still in the candidate" in f for f in fails)
+
+
+def test_v2_checks_the_ends_and_the_direct_triple_of_a_kept_fact(baseline, rows, candidate, fact_rows, facts_out):
+    fact = a_fact(baseline)
+    new = URIRef("https://w3id.org/ds-bp/ontology/fact/F-000001")
+    kept = [dict(r) for r in fact_rows]
+    i = next(k for k, r in enumerate(kept) if r["baseline_iri"] == str(fact))
+    kept[i].update(status="retained", new_iri=str(new), note="promoted: test")
+    old_fact = next(x for x in d.relationship_records(candidate) if x == fact)
+    g = copy(facts_out)
+    for p, o in candidate.predicate_objects(old_fact):
+        g.add((new, d._same_predicate(p), o))
+    g.add(d._direct(candidate, old_fact))
+    assert d.facts_dispositioned(baseline, kept, g, rows) == []
+    wrong = copy(g)
+    wrong.remove((new, d.DSBP.factObject, None))
+    wrong.add((new, d.DSBP.factObject, URIRef(d.NEW_PROC + "DSBP-P-999999")))
+    assert any("its factObject is not the new IRI" in f for f in d.facts_dispositioned(baseline, kept, wrong, rows))
+    gone = copy(g)
+    gone.remove(d._direct(candidate, old_fact))
+    assert any("its direct triple is gone" in f for f in d.facts_dispositioned(baseline, kept, gone, rows))
+    kept[i]["new_iri"] = d.OLD_FACT + "elsewhere"
+    assert any("is not in the new namespace" in f for f in d.facts_dispositioned(baseline, kept))
+
+
+def test_v2_fails_when_a_fact_has_no_row_two_rows_a_row_for_something_else_or_a_bad_status(baseline, fact_rows):
+    extra = {"baseline_iri": d.NEW_PROC + "DSBP-P-000001", "new_iri": "", "status": "excluded", "note": "x"}
+    odd = dict(fact_rows[3], status="modified")
+    fails = d.facts_dispositioned(baseline, fact_rows[1:3] + [fact_rows[2], odd, extra] + fact_rows[4:])
+    assert f"V2: fact {fact_rows[0]['baseline_iri']} has 0 rows in the fact map; it needs exactly one" in fails
+    assert f"V2: fact {fact_rows[2]['baseline_iri']} has 2 rows in the fact map; it needs exactly one" in fails
+    assert any("is not a canonical fact or scoped sequence of the baseline" in f for f in fails)
+    assert any("a fact is retained or excluded" in f for f in fails)
+
+
+def test_v2_fails_when_an_old_fact_iri_is_left_or_one_is_minted_in_the_old_namespace(baseline, rows, fact_rows,
+                                                                                     facts_out):
+    g = copy(facts_out)
+    g.add((URIRef(fact_rows[0]["baseline_iri"]), RDFS.comment, Literal("x")))
+    assert any("its old IRI is still in the candidate" in f
+               for f in d.facts_dispositioned(baseline, fact_rows, g, rows))
+    g = copy(facts_out)
+    g.add((URIRef(d.OLD_SEQUENCE + "a-new-one"), RDFS.comment, Literal("x")))
+    assert "V2: https://w3id.org/mpc/ontology/sequence/a-new-one is in the old namespace's fact or sequence path, " \
+           "which the fact map empties" in d.facts_dispositioned(baseline, fact_rows, g, rows)
+
+
+def test_v2_fails_on_a_fact_exclusion_with_no_reason_or_a_new_iri(baseline, fact_rows):
+    broken = [dict(r) for r in fact_rows]
+    broken[0].update(note="", new_iri="https://w3id.org/ds-bp/ontology/fact/x")
+    fails = d.facts_dispositioned(baseline, broken)
+    assert any("excluded with no reason" in f for f in fails)
+    assert any("excluded but still has a new IRI" in f for f in fails)
+
+
+def test_the_command_line_checks_the_fact_map(tmp_path, baseline, rows, fact_rows, facts_out):
+    cand, mp, fm = tmp_path / "c.ttl", tmp_path / "m.csv", tmp_path / "f.csv"
+    facts_out.serialize(cand, format="turtle")
+    for path, data in ((mp, rows), (fm, fact_rows[1:])):
+        with path.open("w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, fieldnames=["baseline_iri", "new_iri", "status", "note"])
+            w.writeheader()
+            w.writerows(data)
+    args = ["--candidate", str(cand), "--map", str(mp), "--skip", "V1", "V3", "V4", "V5", "V6", "V7", "V8", "V9"]
+    assert d.main(args) == 0
+    assert d.main(args + ["--fact-map", str(fm)]) == 1

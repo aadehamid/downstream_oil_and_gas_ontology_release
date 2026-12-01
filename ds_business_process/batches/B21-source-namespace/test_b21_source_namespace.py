@@ -17,8 +17,8 @@
 * No process, process-map row, approved-list entry or term-map row changes; 556 processes, 19 citing nothing.
 * Checks V2 (with the term map and the source map) to V4 and V6 to V8 pass (V1 is left to its pinned test), and the
   taxonomy gate (DSBP-DEC-0045) holds, with the source's known failure now read under the new namespace.
-* The release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050). This batch's test takes that
-  comparison over from B20's, and adds the source map.
+* The release files were what build_candidate.py writes, byte for byte (DSBP-DEC-0050), until batch B22's test took
+  that comparison over (DSBP-DEC-0093). This batch's test had taken it over from B20's, and added the source map.
 """
 from __future__ import annotations
 
@@ -279,7 +279,8 @@ def test_the_decision_row_holds_the_rule_and_the_figures():
 
 def test_build_status_states_the_v5_figure():
     status = (HERE.parents[1] / "BUILD-STATUS.md").read_text(encoding="utf-8")
-    assert figures(r"V5's N company-term failures", status) == [V5_AFTER, V5_AFTER]
+    # Since batch B22 (DSBP-DEC-0093), BUILD-STATUS gives V5's count after B22, and B21's as "before batch B22".
+    assert figures(r"N before batch B22", status) == [V5_AFTER, V5_AFTER]
     assert figures(r"N before batch B21", status) == [V5_BEFORE, V5_BEFORE]
 
 
@@ -330,54 +331,3 @@ def test_the_known_list_differs_from_b20s_only_in_the_sources_namespace_and_reas
         r"|source/apqc", r"|ds-bp/ontology/source/apqc")
     assert mine["TX-4"]["count"] == b20["TX-4"]["count"] == "2"
     assert mine["TX-4"]["reason"].startswith(b20["TX-4"]["reason"]) and "(DSBP-DEC-0092)" in mine["TX-4"]["reason"]
-
-
-# The applied batch: the release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050) -----------
-
-RELEASE = HERE.parents[1]
-RELEASE_FILES = {"--out": RELEASE / "ontology" / "core" / "core.ttl",
-                 "--map-out": RELEASE / "migration" / "core-process-map.csv",
-                 "--approved-out": RELEASE / "migration" / "core-approved.txt",
-                 "--term-map-out": RELEASE / "migration" / "core-term-map.csv",
-                 "--source-map-out": RELEASE / "migration" / "core-source-map.csv"}
-
-
-@pytest.fixture(scope="module")
-def fresh_build(tmp_path_factory):
-    out = tmp_path_factory.mktemp("fresh")
-    paths = {flag: out / path.name for flag, path in RELEASE_FILES.items()}
-    subprocess.run([sys.executable, str(HERE / "build_candidate.py"),
-                    *[x for flag, path in paths.items() for x in (flag, str(path))]], check=True, cwd=HERE)
-    return paths
-
-
-@pytest.mark.parametrize("flag", sorted(RELEASE_FILES))
-def test_the_release_file_is_what_the_script_writes(fresh_build, flag):
-    assert RELEASE_FILES[flag].read_bytes() == fresh_build[flag].read_bytes()
-
-
-@pytest.mark.parametrize("flag", ["--map-out", "--term-map-out", "--source-map-out"])
-def test_the_release_maps_have_their_columns_and_unix_line_ends(flag):
-    data = RELEASE_FILES[flag].read_bytes()
-    assert data.splitlines()[0] == b"baseline_iri,new_iri,status,note"
-    assert b"\r" not in data
-
-
-def test_the_release_approved_list_is_the_batch_list(built):
-    assert d.read_approved(RELEASE_FILES["--approved-out"]) == built[2]
-
-
-def test_the_release_maps_pass_v2(baseline):
-    core = d.load(RELEASE_FILES["--out"])
-    assert d.terms_moved(baseline, d.read_map(RELEASE_FILES["--term-map-out"]), core) == []
-    assert d.sources_moved(baseline, d.read_map(RELEASE_FILES["--source-map-out"]), core) == []
-
-
-def test_the_core_is_still_written_with_the_dsbp_prefix():
-    text = RELEASE_FILES["--out"].read_text(encoding="utf-8")
-    assert f"@prefix dsbp: <{DSBP}> ." in text.splitlines()
-    assert not re.search(r"^@prefix ns\d+:", text, re.MULTILINE)
-
-
-def test_b3s_approved_list_is_gone():
-    assert not (RELEASE / "migration" / "core-b3-approved.txt").exists()

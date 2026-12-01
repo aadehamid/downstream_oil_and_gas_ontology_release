@@ -1,6 +1,6 @@
 # Batch B21: the source records move to the new namespace
 
-Status: applied, DSBP-DEC-0092. Moving the predecessor's IRIs to the new namespace is the owner's decision, on the decision card of 2026-12-01 (option "Yes, move them"); how this batch does it, with the dispositions, is proposed, delegated under DSBP-DEC-0040, pending the independent review. `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out` applies the batch on top of batch B20 and writes the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv`, `../../migration/core-approved.txt`, `../../migration/core-term-map.csv` and, new, `../../migration/core-source-map.csv`. This batch's test takes the byte comparison over from B20's (DSBP-DEC-0050).
+Status: applied, DSBP-DEC-0092. Moving the predecessor's IRIs to the new namespace is the owner's decision, on the decision card of 2026-12-01 (option "Yes, move them"); how this batch does it, with the dispositions, is proposed, delegated under DSBP-DEC-0040, pending the independent review. `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out` applies the batch on top of batch B20 and wrote the working core, `../../ontology/core/core.ttl`, with `../../migration/core-process-map.csv`, `../../migration/core-approved.txt`, `../../migration/core-term-map.csv` and, new, `../../migration/core-source-map.csv`, until batch B22's script took over those files on top of this one's result (DSBP-DEC-0093). This batch's test took the byte comparison over from B20's (DSBP-DEC-0050) and handed it on to B22's (note of 2026-12-01).
 
 ## Why
 
@@ -44,7 +44,7 @@ V5 falls from 925 to 669: the 256 records' IRI failures go, and none is new.
 
 ## Still open
 
-- 659 of V5's 669 failures are IRIs under the old namespace: the 639 canonical facts and the 17 scoped sequences, which wait for their own batches (the facts next, each kept or dropped on its evidence), and the ontology's own IRI and its 2 version IRIs, which the release settles. The other 10 are the reference-model assumption's definition and 9 failures on 7 scope notes, as B19's README says.
+- 659 of V5's 669 failures are IRIs under the old namespace: the 639 canonical facts and the 17 scoped sequences, which wait for their own batches (the facts next, each kept or dropped on its evidence), and the ontology's own IRI and its 2 version IRIs, which the release settles. (Note of 2026-12-01: batch B22, DSBP-DEC-0093, excludes the facts and the sequences on their evidence, so 3 such IRIs remain and V5 counts 13 failures.) The other 10 are the reference-model assumption's definition and 9 failures on 7 scope notes, as B19's README says.
 - The EIA glossary record that nothing cites: merge it into the record the core cites, or drop it.
 - A public copy of CCRO's risk standards and of FASB's credit-loss update (B6's not-found sources).
 
@@ -59,4 +59,4 @@ V5 falls from 925 to 669: the 256 records' IRI failures go, and none is new.
 - No process, process-map row, approval or term-map row changes; 556 processes, 19 citing nothing.
 - Checks V2 (with the term map and the source map) to V4 and V6 to V8 pass, V8 with the reasoner when Java is installed. The taxonomy gate holds, with this batch's `taxonomy-known.csv`, which differs from B20's only in TX-4: the source's plain issue date, now read under the new namespace.
 - The README, the decision row and BUILD-STATUS state these figures.
-- The release files, the source map among them, equal a fresh build, byte for byte, the core is still written with the `dsbp:` prefix, and B3's old approved list is gone (taken over from B20's test).
+- The release files, the source map among them, equal a fresh build, byte for byte, the core is still written with the `dsbp:` prefix, and B3's old approved list is gone (taken over from B20's test, and handed on to B22's test, DSBP-DEC-0093).
