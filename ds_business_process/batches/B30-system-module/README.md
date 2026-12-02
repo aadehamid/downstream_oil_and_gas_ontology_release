@@ -4,7 +4,7 @@ This batch brings 1.2's system module across to the new namespace, through the o
 
 Round 1 of the independent review (`/mnt/project-files/ds_business_process/reviews/B30/round1.md`, kept outside the repository) asked for the changes this README now records: ERP held, SCADA out of the levels, the ISA-95 wording, the structural terms' evidence stated, and the shape described as what it does.
 
-Status: applied as a candidate, DSBP-DEC-0105 (proposed, delegated under DSBP-DEC-0040, pending the independent review). There is no release: the module's 1.0.0 waits for the owner's approval (`new-module.md`, rule 4). `build_candidate.py` writes the module, its shapes, manifest and change log under `../../ontology/system/`, the module's map, its approved list and its files map under `../../migration/`, and competency questions 6 and 69's queries and answers under `../../regression/`.
+Status: applied as a candidate, DSBP-DEC-0105 (decided, delegated under DSBP-DEC-0040, after two review rounds and two quick checks; the reviews are in `/mnt/project-files/ds_business_process/reviews/B30/`). There is no release: the module's 1.0.0 waits for the owner's approval (`new-module.md`, rule 4). `build_candidate.py` writes the module, its shapes, manifest and change log under `../../ontology/system/`, the module's map, its approved list and its files map under `../../migration/`, and competency questions 6 and 69's queries and answers under `../../regression/`.
 
 ## The decision it applies
 
