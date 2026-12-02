@@ -1,5 +1,6 @@
 """Batch B48: the refining depth the owner approved on 2026-12-02, hydrocarbon accounting and inspection, applied on top
-of batch B37 by script (DSBP-DEC-0128).
+of batch B47 by script (DSBP-DEC-0128). It was built and reviewed on batch B37 and chained on B47, the last core batch
+before it, when it was integrated on 2026-12-02; B37's script still lends it its readers and rules.
 
 An outside industry review of 2026-12-02 found Refining thin: no process for hydrocarbon loss and yield accounting, and
 none for risk-based inspection and corrosion work. The owner approved adding them ("All as recommended", item 3 of the
@@ -25,9 +26,10 @@ core holds is cited as it is.
 It refuses what B37's script refuses for new processes and appended scope notes, and also a row whose ID is outside
 the block, repeated or already held.
 
-The migration, term, source and fact maps and the removals list are B37's: a new process has no baseline concept, so
-no map row. The approved list gains the 6 new IDs, the existing processes whose scope notes this batch extends and the
-new source records. Its test fails when a written file differs by one byte from a fresh run (DSBP-DEC-0050).
+The migration, term, source and fact maps and the removals list are the core below's: a new process has no baseline
+concept, so no map row. The approved list gains the 6 new IDs, the existing processes whose scope notes this batch
+extends and the new source records. Its test fails when a written file differs by one byte from a fresh run
+(DSBP-DEC-0050).
 """
 from __future__ import annotations
 
@@ -77,6 +79,8 @@ def _load(name: str, folder: str):
 
 
 B37 = _load("b37_build_candidate", "B37-core-c2-processes")
+# The core batch below this one. Re-chaining the batch on another changes this line only.
+BELOW = _load("b47_build_candidate", "B47-handoff-chain")
 B36 = B37.B36
 B5 = B37.B5
 MAP_COLUMNS = B37.MAP_COLUMNS
@@ -155,12 +159,12 @@ def _cite(g: rdflib.Graph, node: URIRef, eid: str, evidence: dict[str, dict], so
     key = evidence[eid]["source_key"]
     if key in sources:
         if URIRef(sources[key]["url"]) in before:
-            raise ValueError(f"{key}: {sources[key]['url']} is already in B37's core; cite it as it is")
+            raise ValueError(f"{key}: {sources[key]['url']} is already in the core below; cite it as it is")
         return B5.cite(g, node, sources[key])
     if key in EXISTING:
         iri = EXISTING[key]
         if URIRef(iri) not in before or g.value(URIRef(iri), d.DSBP.accessDate) is None:
-            raise ValueError(f"{key}: {iri} is not a source of B37's core with an access date")
+            raise ValueError(f"{key}: {iri} is not a source of the core below with an access date")
         g.add((node, DCTERMS.source, URIRef(iri)))
         return iri
     raise ValueError(f"{eid}: its source {key!r} is neither a key of sources.csv nor one the core holds")
@@ -169,7 +173,7 @@ def _cite(g: rdflib.Graph, node: URIRef, eid: str, evidence: dict[str, dict], so
 def _existing(g: rdflib.Graph, procs: set, target: str, label: str) -> URIRef:
     s = URIRef(d.NEW_PROC + target)
     if s not in procs or str(g.value(s, SKOS.prefLabel)) != label:
-        raise ValueError(f"{target}: not a process of B37's core labelled {label!r}")
+        raise ValueError(f"{target}: not a process of the core below labelled {label!r}")
     return s
 
 
@@ -192,8 +196,8 @@ def apply(g: rdflib.Graph, rows: list[dict], expected: list[dict], evidence: dic
         elif parent in procs:
             plevel, scheme = d.level(g, parent), g.value(parent, SKOS.inScheme)
         else:
-            raise ValueError(f"{r['key']}: its parent {r['new_parent']} is neither a process of B37's core nor a key "
-                             f"of this file")
+            raise ValueError(f"{r['key']}: its parent {r['new_parent']} is neither a process of the core below "
+                             f"nor a key of this file")
         if int(r["expected_level"]) != plevel + 1:
             raise ValueError(f"{r['key']}: level {r['expected_level']} under a level-{plevel} parent")
         if r["new_label"].casefold() in labels:
@@ -247,9 +251,9 @@ def apply(g: rdflib.Graph, rows: list[dict], expected: list[dict], evidence: dic
 
 
 def build() -> tuple:
-    """B37's core with the 6 refining processes added and the scope notes the boundaries need; B37's maps and removals
-    list, and its approved list with what this batch adds."""
-    g, rows, approved, term_rows, source_rows, fact_rows, removals, _ = B37.build()
+    """The core below with the 6 refining processes added and the scope notes the boundaries need; its maps and
+    removals list, and its approved list with what this batch adds."""
+    g, rows, approved, term_rows, source_rows, fact_rows, removals, *_ = BELOW.build()
     added, table = apply(g, rows, read_expected(), read_evidence(), read_sources(), read_scope_notes())
     return g, rows, approved | added, term_rows, source_rows, fact_rows, removals, table
 
@@ -275,7 +279,7 @@ if __name__ == "__main__":
             w.writerows(data)
     a.approved_out.write_text("".join(f"{x}\n" for x in sorted(approved)), encoding="utf-8", newline="\n")
     # The removals are check V7's: direct triples between processes. This batch removes none, so the list and its
-    # header are B37's.
+    # header are the core below's.
     a.removals_out.write_text("# Direct triples batch B22 removes and batches B24 and B25 do not restore, as `subject "
                               "predicate object` in the baseline's local IDs, for check V7 (DSBP-DEC-0093, DSBP-DEC-0095, "
                               "DSBP-DEC-0096)\n" + "".join(f"{x}\n" for x in removals), encoding="utf-8", newline="\n")

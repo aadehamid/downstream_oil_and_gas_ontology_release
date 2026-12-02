@@ -1,6 +1,6 @@
 # Batch B48: the refining depth the owner approved, hydrocarbon accounting and inspection
 
-Status: applied to the working core, DSBP-DEC-0128 (decided). The independent review approved it in round 2, after one fix commit answered round 1's four blocking findings. `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B37 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B37's (DSBP-DEC-0050).
+Status: applied to the working core, DSBP-DEC-0128 (decided). The independent review approved it in round 2, after one fix commit answered round 1's four blocking findings. `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B47 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B47's (DSBP-DEC-0050). (Note of 2026-12-02: the batch was built and reviewed on batch B37, whose test it took the comparison from; on integration it was chained on B47, the last core batch before it, so the figures below are on B47's core.)
 
 ## Why
 
@@ -19,7 +19,7 @@ The core gains 6 processes. Parallel batches build at the same time, so the IDs 
 | I-INSP | DSBP-P-000844 | Inspect and Test Process Equipment | DSBP-P-000739 | 4 |
 | I-DMR | DSBP-P-000845 | Review Damage Mechanisms | DSBP-P-000739 | 4 |
 
-Each new process is a `skos:Concept` in its parent's scheme, with its label, its definition, its scope note, its neutral ID as its one notation (DSBP-DEC-0048), its level as `dsbp:taxonomyLevel`, one `skos:broader` link to its parent, the change note "Added by batch B48 under DSBP-DEC-0128." and a `dcterms:source` for each source its rows of `evidence.csv` name. A new process has no baseline concept, so the migration, term, source and fact maps and the removals list are B37's. The approved list for check V3 gains the 6 new IDs and the 9 new source records; the 7 existing processes below were on it already.
+Each new process is a `skos:Concept` in its parent's scheme, with its label, its definition, its scope note, its neutral ID as its one notation (DSBP-DEC-0048), its level as `dsbp:taxonomyLevel`, one `skos:broader` link to its parent, the change note "Added by batch B48 under DSBP-DEC-0128." and a `dcterms:source` for each source its rows of `evidence.csv` name. A new process has no baseline concept, so the migration, term, source and fact maps and the removals list are the core below's. The approved list for check V3 gains the 6 new IDs and the 9 new source records; the 7 existing processes below were on it already.
 
 ### Where they sit, and why there
 
@@ -66,11 +66,11 @@ No ISO text is quoted or cited.
 - Storage tank inspection at terminals, and the operation of storage tanks, belong to the operations balance sweep's proposed Operate and Maintain Storage Tanks, still awaiting the owner's card. The refinery's tanks are process equipment under 29 CFR 1910.119(j)(1)(i) and are inspected under Inspect and Test Process Equipment; terminal tanks belong to Manage Site Assets (Tank, Rack, Etc.), which its scope note names.
 - Fitness-for-service assessment (API 579) and the inspection of pressure-relieving devices (API RP 576) have no process of their own: OSHA's directive names both, but the inspection of relief devices is already in Inspect and Test Process Equipment, and no passage read describes a fitness-for-service process.
 - The network's loss-control owner stays open, as boundary 2 says.
-- Freezing: `../frozen.sha256` is not rewritten. Batch B37 has not merged yet, and `batch_suite.py freeze` asks that a batch be frozen only after it merges and the full check passes. The integrator re-freezes when the chain merges.
+- Freezing: `../frozen.sha256` is not rewritten. Batch B37 has not merged yet, and `batch_suite.py freeze` asks that a batch be frozen only after it merges and the full check passes. The integrator re-freezes when the chain merges. (Note of 2026-12-02: the integration on B47 re-freezes the batches along the chain, B48 the newest.)
 
 ## Result
 
-- The core holds 586 processes, up from 580.
+- The core holds 604 processes, up from 598.
 - The core gains 137 triples and loses 0: 72 on the 6 new processes, 51 on the 9 new source records and 14 on the 7 existing processes (a scope note and a change note each).
 - Checks V2 (with the term, source and fact maps) to V4 and V6 to V8 pass, and V5 stays at 3. `check_taxonomy.py` fails only where B28's `taxonomy-known.csv` says: 4 failures, TX-3's 2 and TX-4's 2.
 
@@ -84,7 +84,7 @@ No ISO text is quoted or cited.
 - Each boundary is written on both sides; the 7 existing processes gain one scope note and one change note each, and nothing else.
 - The measure links name only this batch's processes.
 - An ID outside the block, a repeated ID, an ID the migration map holds, a parent that is not a process, a wrong level, a label another process holds, an evidence ID of another key, an evidence row its process does not list, a source in no list, a new source the core already holds, an existing process under a wrong label, a new process with no scope note, an evidence row with no passage and an unknown scope-note mode are refused, each with a tamper test.
-- Nothing else changes: the core is B37's plus the triples above, and the maps and the removals list are B37's.
+- Nothing else changes: the core is the one below's (B47's since the integration) plus the triples above, and the maps and the removals list are the one below's.
 - Checks V2 to V4 and V6 to V8 pass, V5 stays at 3, and the taxonomy gate holds with B28's list.
-- The README, the decision row, BUILD-STATUS and the dated notes in B37's README state the figures, each computed from the data.
+- The README, the decision row, BUILD-STATUS and the dated notes in B47's README state the figures, each computed from the data.
 - The release files are what `build_candidate.py` writes, byte for byte, and `scripts/check.sh` runs this test.
