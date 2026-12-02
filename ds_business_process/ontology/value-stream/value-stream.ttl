@@ -133,7 +133,7 @@ dsbp:sequence a owl:DatatypeProperty ;
 <https://w3id.org/ds-bp/ontology/stream/crude-to-customer> a dsbp:ValueStream ;
     dcterms:source <https://www.eia.gov/energyexplained/diesel-fuel/factors-affecting-diesel-prices.php>,
         <https://www.eia.gov/energyexplained/gasoline/factors-affecting-gasoline-prices.php> ;
-    skos:definition "The physical chain from crude oil to a customer: crude oil is bought for a refinery, refined into petroleum products, moved by pipeline, terminal and truck, and sold at wholesale or retail. Its stages follow the components into which the U.S. Energy Information Administration splits the retail price of gasoline and diesel fuel: the cost of crude oil, refining, and distribution and marketing."@en ;
+    skos:definition "The physical chain from crude oil to a customer: crude oil is bought for a refinery, refined into petroleum products, moved by pipeline, terminal and truck, and sold to resellers and at retail. Its stages follow the components into which the U.S. Energy Information Administration splits the retail price of gasoline and diesel fuel: the cost of crude oil, refining, and distribution and marketing."@en ;
     skos:notation "vs-crude-to-customer"^^xsd:string ;
     skos:note "Evidence class I (interpretation): the stages and their order read EIA's components of the retail fuel price as stages of work, and each stage is realized only by processes the core keeps (decision pack 2, MV-S-1)."@en ;
     skos:prefLabel "Crude to Customer"@en ;
@@ -141,7 +141,7 @@ dsbp:sequence a owl:DatatypeProperty ;
         <https://w3id.org/ds-bp/ontology/stage/distribution>,
         <https://w3id.org/ds-bp/ontology/stage/marketing-and-sale>,
         <https://w3id.org/ds-bp/ontology/stage/refining> ;
-    dsbp:outcome "Refined products delivered to wholesale and retail customers"^^xsd:string ;
+    dsbp:outcome "Refined products sold to resellers and to the public at retail outlets"^^xsd:string ;
     dsbp:trigger "Crude oil is bought for a refinery"^^xsd:string ;
     dsbp:usesCapabilityInStream <https://w3id.org/ds-bp/ontology/capability/channel-pricing-sales>,
         <https://w3id.org/ds-bp/ontology/capability/crude-oil-refining>,
@@ -196,7 +196,10 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     skos:definition "A capability the value stream's stages use."@en .
 
 <https://w3id.org/ds-bp/ontology/capability/planning-optimization> a dsbp:Capability ;
-    skos:definition "Cross-stage value chain planning and optimization capability; owns the Planning & Optimization data product line."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm> ;
+    skos:definition "Cross-stage value chain planning and optimization capability."@en ;
     skos:notation "cap-planning-optimization"^^xsd:string ;
     skos:prefLabel "Planning and Optimization"@en ;
     dsbp:alignsToProcessGroup <https://w3id.org/ds-bp/ontology/process/DSBP-P-000002> .
@@ -224,7 +227,7 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
 
 <https://w3id.org/ds-bp/ontology/stage/crude-acquisition> a dsbp:Stage ;
     dcterms:source <https://www.eia.gov/energyexplained/diesel-fuel/factors-affecting-diesel-prices.php> ;
-    skos:definition "Buying the crude oil and other feedstocks a refinery runs."@en ;
+    skos:definition "Buying the crude oil a refinery runs."@en ;
     skos:notation "stg-crude-acquisition"^^xsd:string ;
     skos:prefLabel "Crude Acquisition"@en ;
     dsbp:hasProcess <https://w3id.org/ds-bp/ontology/value-stream-process/acquire-crude-oil> ;
@@ -261,7 +264,7 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
 
 <https://w3id.org/ds-bp/ontology/stage/marketing-and-sale> a dsbp:Stage ;
     dcterms:source <https://www.eia.gov/energyexplained/gasoline/factors-affecting-gasoline-prices.php> ;
-    skos:definition "Selling refined products to wholesale customers and at retail outlets, some owned and operated by refiners and others by independent businesses."@en ;
+    skos:definition "Selling refined products at retail outlets, some owned and operated by refiners, and to independent businesses that buy from refiners and marketers for resale to the public."@en ;
     skos:notation "stg-marketing-and-sale"^^xsd:string ;
     skos:prefLabel "Marketing and Sale"@en ;
     dsbp:hasProcess <https://w3id.org/ds-bp/ontology/value-stream-process/sell-refined-products> ;
@@ -386,7 +389,7 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/acquire-crude-oil> a dsbp:ValueStreamProcess ;
     dcterms:source <https://www.eia.gov/energyexplained/diesel-fuel/factors-affecting-diesel-prices.php> ;
-    skos:definition "Buy the crude oil and other feedstocks a refinery runs and arrange their delivery to it."@en ;
+    skos:definition "Buy the crude oil a refinery runs."@en ;
     skos:notation "p-acquire-crude-oil"^^xsd:string ;
     skos:prefLabel "Acquire Crude Oil"@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000359> ;
@@ -792,7 +795,7 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/sell-refined-products> a dsbp:ValueStreamProcess ;
     dcterms:source <https://www.eia.gov/energyexplained/gasoline/factors-affecting-gasoline-prices.php> ;
-    skos:definition "Sell refined products to wholesale customers and to consumers at retail outlets."@en ;
+    skos:definition "Sell refined products to the public at retail outlets and to independent businesses that resell them."@en ;
     skos:notation "p-sell-refined-products"^^xsd:string ;
     skos:prefLabel "Sell Refined Products"@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000549>,

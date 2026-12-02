@@ -311,7 +311,8 @@ def test_v6_reads_a_source_record_the_core_holds(module, core, baseline, map_row
     assert (b34.EIA_REFINING, RDF.type, DCTERMS.BibliographicResource) in core
     assert (b34.EIA_REFINING, None, None) not in module
     alone = d.evidence(baseline, module, map_rows, OLD_NS)
-    assert alone and all("refining-crude-oil-the-refining-process" in f for f in alone)
+    assert any("refining-crude-oil-the-refining-process" in f for f in alone)
+    assert all("refining-crude-oil-the-refining-process" in f or "-20251231.htm" in f for f in alone)
     assert d.evidence(baseline, module, map_rows, OLD_NS, module + core) == []
 
 
@@ -346,7 +347,7 @@ def test_vs7_owed_links_are_out_and_listed(module, outputs, baseline):
     assert vs7(module) == []
     owed = json.loads(outputs["manifest"])["owed"]
     assert set(owed) == {"kpi", "data-product"}
-    assert "6 held measure links" in owed["kpi"] and "12 scope notes" in owed["data-product"]
+    assert "six measure links that wait for it" in owed["kpi"] and "12 scope notes" in owed["data-product"]
     assert len(b34.DATA_PRODUCT_NOTES) == 12 == sum(
         1 for s, _ in baseline.subject_objects(SKOS.scopeNote) if d.local_id(str(s)) in b34.DATA_PRODUCT_NOTES)
     assert len(list(module.subject_objects(SKOS.scopeNote))) == 1
@@ -470,7 +471,8 @@ def test_the_map_has_one_row_per_term_and_source(map_rows, baseline):
     held = [r for r in terms if r["status"] == "excluded" and "held:" in r["note"]]
     assert len(held) == 6 and all("/measure-link/" in r["baseline_iri"] for r in held)
     modified = {d.local_id(r["baseline_iri"]) for r in terms if r["status"] == "modified"}
-    assert modified == {"measure", "commercial-hydrocarbon-lifecycle", "order-to-cash", "retail-sales-payment"}
+    assert modified == {"measure", "commercial-hydrocarbon-lifecycle", "order-to-cash", "retail-sales-payment",
+                        "planning-optimization"}
 
 
 def test_nothing_else_changes(module, baseline, map_rows, process_rows):
@@ -488,7 +490,9 @@ def test_nothing_else_changes(module, baseline, map_rows, process_rows):
               and not (s == V.measure and p == RDFS.range)}
     added = c2c_subjects() | set(b34.EIA_TITLES) | {b34.ONTOLOGY}
     after = {t for t in module if t[0] not in added and t[1] not in rewritten + (SKOS.note,)
-             and not (t[1] == DCTERMS.source and t[2] in b34.EIA_TITLES)}
+             and not (t[1] == DCTERMS.source and t[2] in b34.EIA_TITLES)
+             and not (t[0] == dsbp("capability/planning-optimization") and t[1] == DCTERMS.source
+                      and t[2] in b34.PLANNING_SOURCES)}
     assert before == after
     # The rewritten statements: one per subject still, except the 12 scope notes that leave.
     for p in (SKOS.prefLabel, SKOS.definition, DCTERMS.bibliographicCitation):
@@ -497,10 +501,54 @@ def test_nothing_else_changes(module, baseline, map_rows, process_rows):
     changed_defs = {s for s in module.subjects(SKOS.definition, None) if s not in added and
                     module.value(s, SKOS.definition) != baseline.value(
                         next(o for o in baseline.subjects(SKOS.definition, None) if mv(o) == s), SKOS.definition)}
-    assert changed_defs == {dsbp("value-stream-process/retail-sales-payment")}
+    assert changed_defs == {dsbp("value-stream-process/retail-sales-payment"), dsbp("capability/planning-optimization")}
+    # No kept definition or note names one of 1.2's company data products or data product lines.
+    named_line = re.compile(r"\b(?!A\b)[A-Z]\w*(?: (?:&|and|[A-Z]\w*))* data product( line)?\b")
+    for s, p, o in module:
+        if p in (SKOS.definition, SKOS.scopeNote, SKOS.note):
+            assert not named_line.search(str(o)), (s, o)
+    assert named_line.search(b34.PLANNING_DEF_OLD)
     notes = set(module.subjects(SKOS.note, None))
     assert notes == {dsbp("stream/commercial-hydrocarbon-lifecycle"), dsbp("stream/order-to-cash"),
                      dsbp("stream/crude-to-customer")}
+
+
+def labels_follow_the_rule(module, baseline, map_rows) -> list[str]:
+    """Each relabeled term's label is 1.2's label rewritten by rule, or MV-S-5's name; each retained one is 1.2's."""
+    fails = []
+    for r in map_rows:
+        if r["status"] == "excluded":
+            continue
+        old = baseline.value(URIRef(r["baseline_iri"]), SKOS.prefLabel)
+        if old is None:
+            continue
+        want = b34.BACKCASTING_LABEL if r["baseline_iri"].endswith("/" + b34.BACKCASTING) else b34.relabel(str(old))
+        if str(module.value(URIRef(r["new_iri"]), SKOS.prefLabel)) != want:
+            fails.append(r["new_iri"])
+    return fails
+
+
+def test_labels_follow_the_rule(module, baseline, map_rows):
+    assert labels_follow_the_rule(module, baseline, map_rows) == []
+    bad = copy(module)
+    target = dsbp("capability/planning-optimization")
+    bad.set((target, SKOS.prefLabel, Literal("Anything", lang="en")))
+    assert labels_follow_the_rule(bad, baseline, map_rows) == [str(target)]
+
+
+def test_the_shapes_hold_no_orphan_nodes(shapes):
+    """Every blank node hangs from a named shape, and no shape names a kpi or data-product term not yet built."""
+    named = {s for s in shapes.subjects() if isinstance(s, URIRef)}
+    reached, todo = set(), list(named)
+    while todo:
+        x = todo.pop()
+        for o in shapes.objects(x, None):
+            if isinstance(o, rdflib.BNode) and o not in reached:
+                reached.add(o)
+                todo.append(o)
+    assert {s for s in shapes.subjects() if isinstance(s, rdflib.BNode)} <= reached
+    for t in ("measureKind", "kpiCandidate", "DataProduct", "DataProductLine"):
+        assert (None, None, dsbp(t)) not in shapes
 
 
 def test_the_citations_name_no_working_file(module):
