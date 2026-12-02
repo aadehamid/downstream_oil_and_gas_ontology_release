@@ -2,7 +2,7 @@
 
 This batch adds the six finance and tax processes the owner approved on the additions card, links the transaction-tax processes to the new enterprise tax process, and fixes the wording that the additions make stale.
 
-Status: applied to the working core, DSBP-DEC-0115 (proposed, delegated under DSBP-DEC-0040, pending the independent review). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B28 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B28's (DSBP-DEC-0050).
+Status: applied to the working core, DSBP-DEC-0115 (decided, delegated under DSBP-DEC-0040, after two review rounds and a quick check; the placement of File Energy Statistics Reports stays proposed until the owner answers). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B28 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B28's (DSBP-DEC-0050).
 
 ## Why
 
