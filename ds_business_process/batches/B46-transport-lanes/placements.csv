@@ -27,5 +27,5 @@ DSBP-P-000398,"Manage Site Assets (Tank, Rack, Etc.)",terminal-transfer,placed,t
 DSBP-P-000427,Terminal Loading,terminal-transfer,placed,the label names the terminal; its definition controls lifting at the loading rack
 DSBP-P-000428,Set Up and Maintain Terminal Customer Authorization,terminal-transfer,placed,the label names the terminal; it authorizes who may lift at the rack
 DSBP-P-000430,Manage Terminal Lifting Allocation,terminal-transfer,placed,the label names the terminal; it enforces how much each customer may lift
-DSBP-P-000431,Capture Terminal Sales Deal,,excluded,"the label names the terminal, but the process records a sales deal (rack and spot sales and their pricing), a commercial record, not a transfer"
+DSBP-P-000431,Capture Terminal Sales Deal,,excluded,"it records a sale of product whose delivery point is a terminal (rack and spot sales and their pricing): a sales record, not a terminal service, a transfer or a control on lifting"
 DSBP-P-000556,Manage Sales Pipeline,,excluded,"""pipeline"" here is the list of sales opportunities, not a transport pipeline"

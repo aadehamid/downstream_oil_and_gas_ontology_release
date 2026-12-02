@@ -7,6 +7,7 @@
 
 shp:Mode a sh:NodeShape ;
     sh:class dsbp:TransportMode ;
+    sh:in shp:Mode-values ;
     sh:message "The transport mode of a process is one of the values of the transport modes code list." ;
     sh:targetObjectsOf dsbp:transportMode .
 
@@ -21,6 +22,9 @@ shp:PlacedProcess a sh:NodeShape ;
     sh:property shp:PlacedProcess-broader,
         shp:PlacedProcess-prefLabel ;
     sh:targetSubjectsOf dsbp:transportMode .
+
+shp:Mode-values rdf:first <https://w3id.org/ds-bp/ontology/transport-mode/pipeline> ;
+    rdf:rest ( <https://w3id.org/ds-bp/ontology/transport-mode/marine> <https://w3id.org/ds-bp/ontology/transport-mode/rail> <https://w3id.org/ds-bp/ontology/transport-mode/truck> <https://w3id.org/ds-bp/ontology/transport-mode/terminal-transfer> ) .
 
 shp:ModeConcept-definition sh:datatype rdf:langString ;
     sh:maxCount 1 ;

@@ -211,7 +211,7 @@ def t4(definitions: dict[str, str], terms: list[dict], evidence: dict[str, str])
         elif r["passage_words"] not in passage:
             fails.append(f"{r['concept']}: {r['passage_words']!r} is not in {r['evidence_id']}'s passage")
     for concept, text in definitions.items():
-        covered = " ".join(r["term"] for r in terms if r["concept"] == concept).lower()
+        covered = {w.lower() for r in terms if r["concept"] == concept for w in re.findall(r"[A-Za-z/-]+", r["term"])}
         for word in re.findall(r"[A-Za-z/-]+", text):
             if word.lower() not in STOP and word.lower() not in covered:
                 fails.append(f"{concept}: the word {word!r} of its definition is in no checked term")
@@ -328,6 +328,14 @@ def test_t7_shapes_conform(module, outputs, core, tmp_path):
 def test_t7_shapes_reject_a_value_off_the_list_and_a_value_with_no_notation(module, outputs, core, tmp_path):
     bad = copy(module)
     bad.add((proc("DSBP-P-000311"), d.DSBP.transportMode, URIRef(f"{d.DSBP}lane/operations")))
+    assert shapes_fails(bad, outputs["shapes"], core, tmp_path)
+    bad = copy(module)
+    bad.add((mode("air"), RDF.type, d.DSBP.TransportMode))
+    bad.add((mode("air"), SKOS.inScheme, d.DSBP.TransportModes))
+    bad.add((mode("air"), SKOS.prefLabel, Literal("Air", lang="en")))
+    bad.add((mode("air"), SKOS.notation, Literal("air", datatype=rdflib.namespace.XSD.string)))
+    bad.add((mode("air"), SKOS.definition, Literal("Transport by aircraft.", lang="en")))
+    bad.add((proc("DSBP-P-000311"), d.DSBP.transportMode, mode("air")))
     assert shapes_fails(bad, outputs["shapes"], core, tmp_path)
     bad = copy(module)
     bad.remove((mode("rail"), SKOS.notation, None))

@@ -104,10 +104,10 @@ dsbp:transportMode a owl:ObjectProperty ;
     dcterms:title "49 CFR 177.800, Purpose and scope of this part and responsibility for compliance and training (Carriage by public highway)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
-<https://www.eia.gov/tools/glossary/index.php?id=B> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "web page as read on the access date"@en ;
-    dcterms:publisher "U.S. Energy Information Administration"@en ;
-    dcterms:title "EIA Glossary, B"@en ;
+<https://www.ecfr.gov/current/title-49/section-195.2> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 195.2 as last amended 2025-05-20, per eCFR's versions of title 49"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "49 CFR 195.2, Definitions (Transportation of hazardous liquids by pipeline)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/tools/glossary/index.php?id=T> a dcterms:BibliographicResource ;
@@ -120,12 +120,14 @@ dsbp:transportMode a owl:ObjectProperty ;
         dsbp:TransportMode ;
     dcterms:source <https://www.ecfr.gov/current/title-26/chapter-I/subchapter-D/part-48/subpart-H/subject-group-ECFRfec64af5287e9f1/section-48.4081-1>,
         <https://www.ecfr.gov/current/title-49/section-174.1>,
-        <https://www.eia.gov/dnav/pet/pet_pnp_caprec_dcu_nus_a.htm> ;
+        <https://www.eia.gov/dnav/pet/pet_pnp_caprec_dcu_nus_a.htm>,
+        <https://www.eia.gov/tools/glossary/index.php?id=B> ;
     skos:altLabel "Tank car"@en ;
-    skos:definition "Transport of crude oil or petroleum products in or on rail cars, such as tank cars: equipment suitable for ground transportation, not in the bulk transfer/terminal system."@en ;
+    skos:definition "Transport of crude oil or petroleum products in or on rail cars, such as tank cars."@en ;
     skos:inScheme dsbp:TransportModes ;
     skos:notation "rail"^^xsd:string ;
     skos:prefLabel "Rail"@en ;
+    skos:scopeNote "Under the U.S. fuel excise tax rules (26 CFR 48.4081-1), taxable fuel (gasoline, diesel fuel and kerosene) in a tank car, rail car, trailer or truck is not in the bulk transfer/terminal system."@en ;
     skos:topConceptOf dsbp:TransportModes .
 
 <https://w3id.org/ds-bp/ontology/transport-mode/truck> a skos:Concept,
@@ -133,14 +135,21 @@ dsbp:transportMode a owl:ObjectProperty ;
     dcterms:source <https://www.ecfr.gov/current/title-26/chapter-I/subchapter-D/part-48/subpart-H/subject-group-ECFRfec64af5287e9f1/section-48.4081-1>,
         <https://www.ecfr.gov/current/title-49/section-177.800>,
         <https://www.ecfr.gov/current/title-49/section-195.1>,
-        <https://www.eia.gov/dnav/pet/pet_pnp_caprec_dcu_nus_a.htm> ;
-    skos:altLabel "Motor vehicle"@en,
-        "Tank truck"@en ;
-    skos:definition "Transport of crude oil or petroleum products by motor vehicle, such as tank trucks, by private, common, or contract carriers: equipment suitable for ground transportation, not in the bulk transfer/terminal system."@en ;
+        <https://www.eia.gov/dnav/pet/pet_pnp_caprec_dcu_nus_a.htm>,
+        <https://www.eia.gov/tools/glossary/index.php?id=B> ;
+    skos:altLabel "Tank truck"@en ;
+    skos:definition "Transport of crude oil or petroleum products by motor vehicle, such as tank trucks, by private, common, or contract carriers."@en ;
     skos:inScheme dsbp:TransportModes ;
     skos:notation "truck"^^xsd:string ;
     skos:prefLabel "Truck"@en ;
+    skos:scopeNote "Under the U.S. fuel excise tax rules (26 CFR 48.4081-1), taxable fuel (gasoline, diesel fuel and kerosene) in a tank car, rail car, trailer or truck is not in the bulk transfer/terminal system."@en ;
     skos:topConceptOf dsbp:TransportModes .
+
+<https://www.eia.gov/tools/glossary/index.php?id=B> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "web page as read on the access date"@en ;
+    dcterms:publisher "U.S. Energy Information Administration"@en ;
+    dcterms:title "EIA Glossary, B"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/TblDefs/pet_pnp_caprec_tbldef2.asp> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
@@ -170,11 +179,11 @@ dsbp:TransportMode a owl:Class ;
         <https://www.eia.gov/dnav/pet/pet_pnp_caprec_dcu_nus_a.htm> ;
     skos:altLabel "Tanker and barge"@en,
         "Vessel"@en ;
-    skos:definition "Transport of crude oil or petroleum products by vessel: tankers and barges, vessels that transport crude oil or petroleum products. One of the two means of bulk transfer, any transfer by pipeline or vessel."@en ;
+    skos:definition "Transport of crude oil or petroleum products by vessel: tankers and barges, vessels that transport crude oil or petroleum products."@en ;
     skos:inScheme dsbp:TransportModes ;
     skos:notation "marine"^^xsd:string ;
     skos:prefLabel "Marine"@en ;
-    skos:scopeNote "The U.S. Energy Information Administration reports refinery receipts of crude oil by tanker and by barge as two methods of transportation, and 40 CFR 60.501 names receipt by ship or barge; the value covers both, as the core's processes for vessel and barge actualization and settlement do."@en ;
+    skos:scopeNote "The U.S. Energy Information Administration reports refinery receipts of crude oil by tanker and by barge as two methods of transportation; the value covers both, as the core's processes for vessel and barge actualization and settlement do, and its label follows the core's Marine Transportation Services. Under the U.S. fuel excise tax rules (26 CFR 48.4081-1), a bulk transfer is any transfer of taxable fuel (gasoline, diesel fuel and kerosene) by pipeline or vessel, so pipeline and marine are the two modes of bulk transfer there."@en ;
     skos:topConceptOf dsbp:TransportModes .
 
 <https://www.ecfr.gov/current/title-49/section-195.1> a dcterms:BibliographicResource ;
@@ -201,18 +210,20 @@ dsbp:TransportModes a skos:ConceptScheme ;
         <https://w3id.org/ds-bp/ontology/transport-mode/rail>,
         <https://w3id.org/ds-bp/ontology/transport-mode/terminal-transfer>,
         <https://w3id.org/ds-bp/ontology/transport-mode/truck> ;
-    skos:note "The values are not declared disjoint, and a process may have more than one. The four methods are those by which the U.S. Energy Information Administration counts refinery receipts of crude oil, with its tanker and barge kept together as marine."@en .
+    skos:note "The values are not declared disjoint, and a process may have more than one. The four methods are those by which the U.S. Energy Information Administration counts refinery receipts of crude oil, with its tanker and barge kept together as marine. A process is placed only where its label names a mode, so some processes that are specific to one mode by their definitions carry none, such as the road-delivery fleet and secondary distribution (truck) and the lifting forecasts and nominations at terminals; no mode on a process does not mean it is not specific to one."@en .
 
 <https://w3id.org/ds-bp/ontology/transport-mode/pipeline> a skos:Concept,
         dsbp:TransportMode ;
     dcterms:source <https://www.ecfr.gov/current/title-26/chapter-I/subchapter-D/part-48/subpart-H/subject-group-ECFRfec64af5287e9f1/section-48.4081-1>,
         <https://www.ecfr.gov/current/title-49/section-195.1>,
+        <https://www.ecfr.gov/current/title-49/section-195.2>,
         <https://www.eia.gov/dnav/pet/TblDefs/pet_pnp_caprec_tbldef2.asp>,
         <https://www.eia.gov/dnav/pet/pet_pnp_caprec_dcu_nus_a.htm> ;
-    skos:definition "Transport of crude oil and petroleum products through crude oil and product pipelines, including interstate, intrastate, and intracompany pipelines: the pipeline facilities and the transportation of hazardous liquids associated with those facilities. One of the two means of bulk transfer, any transfer by pipeline or vessel."@en ;
+    skos:definition "Transport of crude oil and petroleum products through crude oil and product pipelines, including interstate, intrastate, and intracompany pipelines: the pipeline facilities and the transportation of hazardous liquids associated with those facilities, hazardous liquids being petroleum, which includes crude oil, and petroleum products."@en ;
     skos:inScheme dsbp:TransportModes ;
     skos:notation "pipeline"^^xsd:string ;
     skos:prefLabel "Pipeline"@en ;
+    skos:scopeNote "Under the U.S. fuel excise tax rules (26 CFR 48.4081-1), a bulk transfer is any transfer of taxable fuel (gasoline, diesel fuel and kerosene) by pipeline or vessel, so pipeline and marine are the two modes of bulk transfer there."@en ;
     skos:topConceptOf dsbp:TransportModes .
 
 <https://w3id.org/ds-bp/ontology/transport-mode/terminal-transfer> a skos:Concept,
@@ -223,11 +234,10 @@ dsbp:TransportModes a skos:ConceptScheme ;
         <https://www.ecfr.gov/current/title-49/section-195.1>,
         <https://www.eia.gov/tools/glossary/index.php?id=B>,
         <https://www.eia.gov/tools/glossary/index.php?id=T> ;
-    skos:altLabel "Rack loading"@en ;
-    skos:definition "The transfer of crude oil or petroleum products at a terminal: receipt by tanker, barge, or pipeline into storage, transfer between non-pipeline modes of transportation or between a non-pipeline mode and a pipeline, and delivery at a rack into a means of transport other than a pipeline or vessel, such as delivery tank trucks."@en ;
+    skos:definition "The transfer of crude oil or petroleum products at a terminal: receipt by tanker, barge, or pipeline into storage, transfer between non-pipeline modes of transportation or between a non-pipeline mode and a pipeline, and delivery of gasoline, diesel fuel or kerosene at a rack into a means of transport other than a pipeline or vessel, such as delivery tank trucks."@en ;
     skos:inScheme dsbp:TransportModes ;
     skos:notation "terminal_transfer"^^xsd:string ;
     skos:prefLabel "Terminal Transfer"@en ;
-    skos:scopeNote "Not a means of carriage but the place where crude oil or products change mode, enter storage or leave it. The U.S. Energy Information Administration's bulk terminal (a total bulk storage capacity of 50,000 barrels or more, or receipt by tanker, barge, or pipeline) and bulk station (less than 50,000 barrels, receipt by tank car or truck) are both such places. The party module's terminal site type names the facility; this value names the transfer done there."@en ;
+    skos:scopeNote "Not a means of carriage but the transfer done at the place where crude oil or products change mode, enter storage or leave it. The U.S. Energy Information Administration's bulk terminal (a total bulk storage capacity of 50,000 barrels or more, or receipt by tanker, barge, or pipeline) and bulk station (less than 50,000 barrels, receipt by tank car or truck) are both such places. The party module's terminal site type names the facility; this value names the transfer done there."@en ;
     skos:topConceptOf dsbp:TransportModes .
 

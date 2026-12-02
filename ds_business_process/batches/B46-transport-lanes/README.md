@@ -21,7 +21,9 @@ An outside reviewer found that the lane module covers office lanes, not transpor
 | `dsbp:transport-mode/truck` | value | Truck |
 | `dsbp:transport-mode/terminal-transfer` | value | Terminal Transfer |
 
-The four methods are the ones by which the U.S. Energy Information Administration (EIA) counts refinery receipts of crude oil: pipeline, tanker, barge, tank cars (rail) and trucks. The module keeps tanker and barge together as marine, and its scope note says the EIA counts them apart. The core's own processes do the same: Perform Vessel & Barge Actualization and Settle Vessels & Barge.
+The four methods are the ones by which the U.S. Energy Information Administration (EIA) counts refinery receipts of crude oil: pipeline, tanker, barge, tank cars (rail) and trucks. The module keeps tanker and barge together as marine, and its scope note says the EIA counts them apart. The label "Marine" follows the core's own Marine Transportation Services. The core's own processes do the same: Perform Vessel & Barge Actualization and Settle Vessels & Barge.
+
+The fuel excise tax rules of 26 CFR 48.4081-1 speak of bulk transfer (of taxable fuel, by pipeline or vessel) and of tank cars and trucks outside the bulk transfer/terminal system. Those are tax terms limited to gasoline, diesel fuel and kerosene, so the module gives them in scope notes with that limit, not in the definitions (review round 1, B1).
 
 The terminal transfer is not a means of carriage. It is the place where crude oil or products change mode, go into storage or leave it. Two federal rules describe it. PHMSA's 49 CFR 195.1(b)(9)(ii) speaks of facilities at a terminal that "transfer hazardous liquid or carbon dioxide between non-pipeline modes of transportation or between a non-pipeline mode and a pipeline". The IRS's 26 CFR 48.4081-1 defines a terminal as "supplied by pipeline or vessel" with product "removed at a rack", and a rack as "a mechanism capable of delivering taxable fuel into a means of transport other than a pipeline or vessel". The party module's terminal site type names the facility; this value names the transfer done there.
 
@@ -29,27 +31,28 @@ The values are not declared disjoint, and a process may have more than one, thou
 
 ## The evidence
 
-Each definition cites tier 1 sources only, and the evidence rule asks for no more: 11 sources, 19 passages, all read on 2026-12-02.
+Each definition cites tier 1 sources only, and the evidence rule asks for no more: 12 sources, 21 passages, all read on 2026-12-02.
 
 | Source | Publisher | Supports |
 |---|---|---|
 | 49 CFR 195.1 | PHMSA (eCFR) | pipeline; tank truck and tank car as non-pipeline modes; terminal transfer |
+| 49 CFR 195.2 | PHMSA (eCFR) | hazardous liquids include petroleum (crude oil among it) and petroleum products |
 | 49 CFR 174.1 | PHMSA (eCFR) | rail: "in or on rail cars" |
 | 49 CFR 176.1 | PHMSA (eCFR) | marine: "by vessel" |
 | 49 CFR 177.800 | PHMSA (eCFR) | truck: "by private, common, or contract carriers by motor vehicle" |
 | 33 CFR 154.100 | U.S. Coast Guard (eCFR) | terminal transfer to or from a vessel |
 | 40 CFR 60.501 | EPA (eCFR) | terminal receipt "by pipeline, ship or barge"; the loading rack fills "delivery tank trucks" |
-| 26 CFR 48.4081-1 | IRS (eCFR) | bulk transfer "by pipeline or vessel"; tank car and truck outside the bulk transfer/terminal system; terminal and rack |
+| 26 CFR 48.4081-1 | IRS (eCFR) | terminal and rack; in scope notes only, the tax rules' bulk transfer of taxable fuel by pipeline or vessel, and taxable fuel in tank cars and trucks outside the bulk transfer/terminal system |
 | Refinery receipts of crude oil by method of transportation | EIA | the five methods: pipeline, tanker, barge, tank cars (rail), trucks |
 | Its table definitions | EIA | pipeline; tanker and barge |
-| Glossary, B | EIA | bulk terminal and bulk station |
+| Glossary, B | EIA | bulk terminal and bulk station; petroleum products received by tank car or truck |
 | Glossary, T | EIA | tank farm: terminal operators store crude oil |
 
-26 CFR 48.4081-1 is the record batch B32 already lists. The module repeats B32's record word for word, so the source register holds one row for that address. The other 10 are listed in `sources.csv`.
+26 CFR 48.4081-1 is the record batch B32 already lists. The module repeats B32's record word for word, so the source register holds one row for that address. The other 11 are listed in `sources.csv`.
 
 `evidence.csv` holds each passage word for word, with where it sits in its source. The EIA table's passage is its title and row headings, joined by "...". The eCFR sections were read in full through eCFR's own versioner API (the text of 2026-11-27), and each section's version is from eCFR's versions list.
 
-`term-check.csv` checks each definition term by term. Each row names a term that stands word for word in the definition, an evidence row, and the words of that row's passage that back it. The test also checks that every content word of each definition sits inside some checked term. There are 44 rows covering the 5 values, the class and the code list. The property's definition states the module's rule ("only the node whose label names a mode has one"). That is a modelling rule, not an industry claim, so it is not term-checked. It cites the EIA table and 49 CFR 195.1 for the idea of a method of transportation.
+`term-check.csv` checks each definition term by term. Each row names a term that stands word for word in the definition, an evidence row, and the words of that row's passage that back it. The test also checks that every content word of each definition sits inside some checked term. There are 40 rows covering the 5 values, the class and the code list. The property's definition states the module's rule ("only the node whose label names a mode has one"). That is a modelling rule, not an industry claim, so it is not term-checked. It cites the EIA table and 49 CFR 195.1 for the idea of a method of transportation.
 
 ## The placements
 
@@ -59,6 +62,8 @@ A process is placed in a mode when its label names that mode. This is the same r
 |---|---|
 | DSBP-P-000431 Capture Terminal Sales Deal | It records a sales deal (rack and spot sales and their pricing). That is a commercial record, not a transfer. |
 | DSBP-P-000556 Manage Sales Pipeline | Here "pipeline" means the list of sales opportunities, not a transport pipeline. |
+
+The label rule leaves out some processes that are specific to one mode by their definitions, though their labels name none: Manage Fleet (Own/Third Party) (DSBP-P-000397, the road-delivery fleet) and the secondary distribution processes (DSBP-P-000123, 000125, 000126 and 000127, delivery from terminals by vehicle), which are truck work; Process Customer Lifting Forecasts and Nominations (DSBP-P-000429), at terminals; and Administer Scheduled Shipment Loading (DSBP-P-000106), at refineries and terminals. The code list's note says so, so that no mode on a process is not read as "not specific to a mode". Placing them by definition is a later choice. Terminal Operations Management (DSBP-P-000395) is placed in terminal transfer, though its definition also covers the distribution fleet at the terminals.
 
 Processes that cover every mode at once, such as Plan & Execute Nominations, Manage Carrier Contracts and Crude/Feed Transportation Management, name no single mode in their labels and are not placed. Placing them in all four modes would add nothing.
 
@@ -91,7 +96,7 @@ The module has no 1.2 predecessor, so the checks' module mode (`dsbp_checks.py -
 - **T-9:** the written files are a fresh build, byte for byte, and the manifest's hashes match.
 - **T-10:** the decision row cites the owner's answer and states the figures.
 
-Each check has a test that shows it failing on a broken copy. The tests were committed before the build (DSBP-DEC-0011).
+T-1 to T-5 and T-7 each have a test that shows the check failing on a broken copy; T-6, T-8, T-9 and T-10 do not, as in batch B29. The tests were committed before the build (DSBP-DEC-0011).
 
 The module adds no competency question. The locked list has none about transport modes, so V9 has nothing to run, and the manifest lists no questions.
 
@@ -100,4 +105,5 @@ The module adds no competency question. The locked list has none about transport
 - **The module IRI.** `https://w3id.org/ds-bp/ontology/modules/transport-mode` is provisional, like every module's. The release batch settles it.
 - **The pin to the core.** The manifest names the working core by path, as the lane module's does (SG-34).
 - **DSBP-P-000295's office lane**, waiting for the owner's card.
+- **The processes the label rule leaves out**, listed above.
 - **A competency question** for transport modes, if the owner wants one in the locked list.

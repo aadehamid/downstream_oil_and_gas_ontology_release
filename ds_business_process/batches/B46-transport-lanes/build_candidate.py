@@ -29,6 +29,7 @@ import sys
 from pathlib import Path
 
 import rdflib
+import rdflib.collection
 from rdflib import Literal, URIRef
 from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS, XSD
 
@@ -65,7 +66,10 @@ SCHEME_DEFINITION = ("The methods of transportation of crude oil and petroleum p
                      "truck, and the transfer between them at a terminal.")
 SCHEME_NOTE = ("The values are not declared disjoint, and a process may have more than one. The four methods are those "
                "by which the U.S. Energy Information Administration counts refinery receipts of crude oil, with its "
-               "tanker and barge kept together as marine.")
+               "tanker and barge kept together as marine. A process is placed only where its label names a mode, so "
+               "some processes that are specific to one mode by their definitions carry none, such as the road-delivery "
+               "fleet and secondary distribution (truck) and the lifting forecasts and nominations at terminals; no "
+               "mode on a process does not mean it is not specific to one.")
 PROPERTY_DEFINITION = ("The method of transportation, or the transfer between methods at a terminal, that a process is "
                        "specific to. Only the node whose label names a mode has one; its children do not inherit it.")
 PROPERTY_SOURCES = ("eia-receipts-by-method", "ecfr-49-195-1")
@@ -201,6 +205,8 @@ def build_shapes() -> rdflib.Graph:
     g.add((mode_shape, RDF.type, SH.NodeShape))
     g.add((mode_shape, SH.targetObjectsOf, d.DSBP.transportMode))
     g.add((mode_shape, SH["class"], d.DSBP.TransportMode))
+    values = rdflib.collection.Collection(g, SHAPES_NS["Mode-values"], [value(m["slug"]) for m in modes()])
+    g.add((mode_shape, SH["in"], values.uri))
     g.add((mode_shape, SH.message, Literal("The transport mode of a process is one of the values of the transport "
                                            "modes code list.")))
     concept = SHAPES_NS.ModeConcept
