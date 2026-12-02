@@ -40,7 +40,7 @@ Each new source gets a record (`dcterms:BibliographicResource` with title, publi
 
 The source register (`../../registers/sources.md`) grows from 170 to 174 rows, and the core cites 145 of them, up from 141.
 
-The core gains 31 triples: 1 direct triple, 9 on the 1 node and 21 on the 4 source records. It still has 556 processes, 19 citing nothing. With B24's fact and this one restored, 429 held facts are left in B22's `dispositions.csv`, which this batch does not change: a fact's state is read from it together with B24's and this batch's `restored.csv`.
+The core gains 31 triples: 1 direct triple, 9 on the 1 node and 21 on the 4 source records. It still has 556 processes, 19 citing nothing. With B24's fact and this one restored, 429 held facts are left in B22's `dispositions.csv`, which this batch does not change: a fact's state is read from it together with B24's and this batch's `restored.csv`. (Note of 2026-12-01: batch B27, DSBP-DEC-0098, drops 179 untested Marketing facts on the owner's sample rule; 250 of B22's facts still wait for a restoring batch; a fact's state is then read with B27's `dropped.csv` too.)
 
 ## Result
 

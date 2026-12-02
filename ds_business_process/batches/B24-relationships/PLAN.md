@@ -11,7 +11,9 @@ so 429 of B22's facts remain out of the core: Loyalty and Cards Management
 governedBy Manage Credit & Risk, from group 5, on four card programs'
 published terms. A group 4 fact, Determine Bad Debt Allowance
 dependsOnOutputOf Manage Receivables Collections, was read and stays held;
-B25's README gives both.)
+B25's README gives both. Note of 2026-12-01: batch B27, DSBP-DEC-0098,
+drops 179 untested Marketing facts on the owner's sample rule; 250 of
+B22's facts still wait for a restoring batch.)
 
 ## What is held, and why
 
@@ -317,7 +319,10 @@ to them.
 - Expectation: most of these facts will stay held. They describe one
   company's design of its marketing work, which the evidence rules do not
   accept. The plan is to test a sample of 20 first, and to propose
-  dropping the group if fewer than 5 find evidence.
+  dropping the group if fewer than 5 find evidence. (Note of 2026-12-01:
+  the owner chose this rule. The sample found public evidence for 1 of 20
+  facts, and batch B27, DSBP-DEC-0098, drops the group's untested facts;
+  B27's README gives the sample and its caveat.)
 - CQ 39: high by count, low by likelihood.
 
 ### 6. The cross-area links between Supply & Trading and Planning, Scheduling & Optimization (20 facts)

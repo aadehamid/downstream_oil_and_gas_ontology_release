@@ -2077,13 +2077,16 @@ https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.
 https://www.sec.gov/Archives/edgar/data/1510295/000151029526000069/mpcq32026earningsrelease.htm
 https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm
 https://www.sec.gov/Archives/edgar/data/1534504/000153450426000033/pbf-20260930.htm
+https://www.sec.gov/Archives/edgar/data/1534504/000153450426000041/pbf-20260930.htm
 https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm
 https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm
 https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231xex1056.htm
 https://www.sec.gov/Archives/edgar/data/1552275/000155227526000021/sun-20251231.htm
+https://www.sec.gov/Archives/edgar/data/1552275/000155227526000096/sun-20260930.htm
 https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm
 https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm
 https://www.sec.gov/Archives/edgar/data/1694426/000162828026028089/dk-ex991earningsreleasex03.htm
+https://www.sec.gov/Archives/edgar/data/1694426/000162828026071515/dk-20260930.htm
 https://www.sec.gov/Archives/edgar/data/1842279/000184227923000092/opal_naesbbaseagreementxmm.htm
 https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm
 https://www.sec.gov/Archives/edgar/data/1915657/000191565726000071/dinoex99109-30x2026.htm
