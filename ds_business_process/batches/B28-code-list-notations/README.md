@@ -2,7 +2,7 @@
 
 This batch gives each of the 36 code-list values that had no notation exactly one: its neutral ID. The rule joins two decisions already recorded, so the batch applies it under the delegation of DSBP-DEC-0040.
 
-Status: applied to the working core, DSBP-DEC-0100 (decided, delegated under DSBP-DEC-0040). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B27 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B27's (DSBP-DEC-0050).
+Status: applied to the working core, DSBP-DEC-0100 (decided, delegated under DSBP-DEC-0040). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B27 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B27's (DSBP-DEC-0050). (Note of 2026-12-02: batch B36's test takes the release files over, DSBP-DEC-0111; this batch's script still builds the core B36 builds on.)
 
 ## Why
 
@@ -51,4 +51,4 @@ The script refuses a value whose IRI is not a list and a slug under the namespac
 - The core is B27's plus the 36 notation triples; the maps, the approved list and the removals list are B27's.
 - V5 stays at 3; checks V2 (with the term, source and fact maps) to V4 and V6 to V8 pass; the taxonomy gate holds with this batch's list, which is B26's less exactly the TX-1 row.
 - The README, the decision row, BUILD-STATUS and the dated notes in B20's, B26's and B27's records state the rule and the figures, each computed from the data.
-- The release files are what `build_candidate.py` writes, byte for byte, and `scripts/check.sh` runs this test.
+- The release files are what `build_candidate.py` writes, byte for byte, and `scripts/check.sh` runs this test. (Note of 2026-12-02: batch B36's test compares the release files now, DSBP-DEC-0111.)

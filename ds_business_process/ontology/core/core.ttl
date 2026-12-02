@@ -1869,14 +1869,16 @@ Out of scope: Real-time utility balancing, dispatch, process control, and flarin
         "Manage and Support Emission Trading"@en ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000225> ;
     skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
-        "Revised by batch B15 under DSBP-DEC-0086."@en ;
+        "Revised by batch B15 under DSBP-DEC-0086."@en,
+        "Scope note extended by batch B36 under DSBP-DEC-0111."@en ;
     skos:definition "Manage the refinery's emissions-allowance and credit position from the planning side — tracking emissions against allowances by program and period, forecasting surplus or shortfall from the production and energy plans, and supporting allowance purchase, sale, and banking decisions — so compliance obligations are met at the best economic outcome."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000228" ;
     skos:prefLabel "Manage and Support Emissions Trading"@en ;
     skos:scopeNote """Covers allowance position management per emissions-trading program mechanics: maintaining the position by program, forecasting surplus and shortfall from schedule and energy plans, preparing the economic case for trades and banking, incorporating allowance prices into scheduling and energy decisions, and supporting compliance true-up. Excludes regulatory emissions monitoring and reporting, owned by EHS & Government Reporting under its locked rule; excludes trade negotiation and execution, owned by the trading function (Supply And Trading where modeled); excludes the financial accounting treatment of allowances and credits, owned by Finance. 'Support' in the label reflects this advisory position: the node prepares and supports the decisions without executing trades or filing reports. Manage and Support Emissions Trading (CM-1-1-7-3-3) provides the emissions-allowance position and forecasts that inform Optimize Internal vs. External Energy Sources (CM-1-1-7-3-1).
 In scope: Maintain the allowance and credit position by program | forecast surplus and shortfall from plans | prepare the economic case for trades and banking | support compliance true-up and reflect allowance cost in decisions
-Out of scope: Regulatory emissions monitoring and reporting (EHS & Government Reporting) | trade negotiation and execution (trading function) | financial accounting of allowances and credits (Finance) | emissions-reduction capital projects (Refining, engineering)"""@en ;
+Out of scope: Regulatory emissions monitoring and reporting (EHS & Government Reporting) | trade negotiation and execution (trading function) | financial accounting of allowances and credits (Finance) | emissions-reduction capital projects (Refining, engineering)"""@en,
+        "Regulatory emissions monitoring belongs to Manage Air Emissions and Greenhouse Gases, under Environment, Health & Safety, and filing the emission reports to Regulatory Reporting."@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
     dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/commercial> ;
     dsbp:cadence <https://w3id.org/ds-bp/ontology/cadence/monthly> ;
@@ -5563,7 +5565,8 @@ Out of scope: Contract record administration (CM-1-2-1-2-10) | capacity deal cap
     dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119>,
         <https://www.energyinst.org/technical/publications/topics/hydrocarbon-management/hm-32.-guide-to-hydrocarbon-management-at-petroleum-product-marketing-and-distribution-terminals> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000395> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en ;
+    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+        "Scope note extended by batch B36 under DSBP-DEC-0111."@en ;
     skos:definition "Operate the safety programs at company-managed terminal and fleet operations — hazardous-materials handling safety, staff safety training and procedures, and contractor safety qualification and control — executing the enterprise EHS framework at site level, so people and operations at company-managed facilities are protected and compliant."@en ;
     skos:editorialNote "1.2's intake review of 2026-09-20. Q3 decision with the decision owner's incident split: the site executes response, gathers facts, notifies, and executes corrective actions; EHS governs investigation method, assesses reportability, and reports — execution versus accountability. Process-safety phrasing conditioned: applicable regimes (such as OSHA PSM where regulated substances meet threshold conditions) are executed within the enterprise EHS/process-safety framework; jurisdiction-specific. Executes-within-policy (batch 07/11/15 pattern). APQC 'Manage materials master lists' is a false lexical match."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -5571,7 +5574,8 @@ Out of scope: Contract record administration (CM-1-2-1-2-10) | capacity deal cap
     skos:prefLabel "Manage Safety (Materials, Staff, Contractor)"@en ;
     skos:scopeNote """Covers line-management safety execution at company-managed sites: hazardous-materials handling and storage safety procedures for the products handled; staff safety training, competence, and procedure compliance; contractor safety qualification, induction, and work control; site safety inspections and observations; participating in site incident response, fact gathering, initial notification, and corrective-action execution, and providing required incident information to EHS for governed investigation, reportability assessment, and regulatory reporting. Where an operation is subject to applicable process-safety regulations or standards — such as OSHA PSM in the United States where regulated substances meet threshold conditions — the site executes applicable operating controls within the enterprise EHS/process-safety framework. Executes-within-framework: EHS & Government Reporting owns safety policy, the EHS management framework, investigation governance, reportability assessment, regulatory reporting, and filings under its locked rule; this process operates the programs at site level and feeds it. Excludes EHS policy, framework, investigation governance, reportability assessment, and regulatory reporting (EHS & Government Reporting, locked rule); separately established emergency-response ownership; third-party site safety (their operators); fleet transport-safety compliance administration (CM-1-2-7-2-2).
 In scope: Operate hazardous-materials handling safety procedures | run staff safety training and procedure compliance | qualify, induct, and control contractors | participate in incident response and provide required incident information to EHS
-Out of scope: EHS policy, investigation governance, reportability assessment, and regulatory reporting (EHS & Government Reporting, locked rule) | separately established emergency-response ownership | third-party site safety (their operators) | fleet transport-safety administration (CM-1-2-7-2-2)"""@en ;
+Out of scope: EHS policy, investigation governance, reportability assessment, and regulatory reporting (EHS & Government Reporting, locked rule) | separately established emergency-response ownership | third-party site safety (their operators) | fleet transport-safety administration (CM-1-2-7-2-2)"""@en,
+        "Training the operators of a process that process-safety rules cover belongs to Train Process Operators, and the safety of contractors working on or next to such a process to Manage Contractor Process Safety, both under Manage Process Safety, whose program this process executes where a site holds such a process; the occupational health and safety management system and the injury and illness records belong to Manage Occupational Health and Safety."@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
     dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/commercial> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
@@ -11917,12 +11921,212 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     dcterms:source <https://www.epa.gov/ghgreporting/learn-about-greenhouse-gas-reporting-program-ghgrp>,
         <https://www.osha.gov/recordkeeping> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000678> ;
-    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0045)."@en ;
+    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0045)."@en,
+        "Scope note extended by batch B36 under DSBP-DEC-0111."@en ;
     skos:definition "Prepare, check and file the environmental, health and safety reports that the law requires the company to submit to government agencies, such as greenhouse gas emissions reports and records of work-related injuries and illnesses, so that the company meets those obligations completely and on time."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000715" ;
     skos:prefLabel "Regulatory Reporting"@en ;
-    skos:scopeNote "Covers environmental, health and safety reports to regulators only. Financial and tax filings belong to Finance."@en ;
+    skos:scopeNote "Covers environmental, health and safety reports to regulators only. Financial and tax filings belong to Finance."@en,
+        "Keeping the records of work-related injuries and illnesses belongs to Manage Occupational Health and Safety, and calculating greenhouse gas emissions to Manage Air Emissions and Greenhouse Gases; this process prepares, checks and files the reports from them. The immediate notice of a discharge or release that a rule requires within hours of its discovery is given as part of the response, under Prevent and Respond to Spills and Releases. This process files the written and periodic reports, with their content supplied by the process that owns the work, pipeline accident reports among them."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000717> a skos:Concept ;
+    dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000716> ;
+    skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
+    skos:definition "Compile, before any process hazard analysis, the written information on the hazards of the chemicals in a covered process, the technology of the process and the equipment in it, so that the people who operate it can identify and understand its hazards."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000717" ;
+    skos:prefLabel "Compile Process Safety Information"@en ;
+    skos:scopeNote "One element of the process safety program, as in OSHA 29 CFR 1910.119(d) where it applies."@en ;
+    dsbp:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000718> a skos:Concept ;
+    dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000716> ;
+    skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
+    skos:definition "Identify, evaluate and control the hazards of each covered process through a documented hazard analysis suited to its complexity, resolve and document the team's recommendations, and update and revalidate the analysis at set intervals, such as at least every five years under OSHA PSM."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000718" ;
+    skos:prefLabel "Perform Process Hazard Analysis"@en ;
+    skos:scopeNote "One element of the process safety program, as in OSHA 29 CFR 1910.119(e) where it applies."@en ;
+    dsbp:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000719> a skos:Concept ;
+    dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000716> ;
+    skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
+    skos:definition "Write and put into use operating procedures that give clear instructions for safely conducting each operating phase of a covered process, from initial startup through normal, temporary and emergency operation to shutdown and restart, with its operating limits, the consequences of deviating from them and the steps to correct or avoid a deviation."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000719" ;
+    skos:prefLabel "Develop Process Operating Procedures"@en ;
+    skos:scopeNote "One element of the process safety program, as in OSHA 29 CFR 1910.119(f) where it applies."@en ;
+    dsbp:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000720> a skos:Concept ;
+    dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000716> ;
+    skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
+    skos:definition "Train each employee who operates a covered process, before they are assigned to it, in an overview of the process and its operating procedures, with emphasis on its specific safety and health hazards, emergency operations including shutdown, and safe work practices."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000720" ;
+    skos:prefLabel "Train Process Operators"@en ;
+    skos:scopeNote "One element of the process safety program, as in OSHA 29 CFR 1910.119(g) where it applies. Safety training of staff at company-managed terminal and fleet sites belongs to Manage Safety (Materials, Staff, Contractor)."@en ;
+    dsbp:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000721> a skos:Concept ;
+    dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000716> ;
+    skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
+    skos:definition "Control the safety of contractors who do maintenance or repair, turnaround, major renovation or specialty work on or next to a covered process: evaluate their safety performance when selecting them, tell them the known hazards and the emergency plan, control their entry to process areas, and evaluate how they perform."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000721" ;
+    skos:prefLabel "Manage Contractor Process Safety"@en ;
+    skos:scopeNote "One element of the process safety program, as in OSHA 29 CFR 1910.119(h) where it applies. Contractor safety qualification and control at company-managed terminal and fleet sites belong to Manage Safety (Materials, Staff, Contractor)."@en ;
+    dsbp:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000722> a skos:Concept ;
+    dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000716> ;
+    skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
+    skos:definition "Confirm, before hazardous chemicals are introduced into a new facility or one modified enough to change its process safety information, that it is built as designed, its procedures are in place and adequate, its operators are trained and, for a new facility, its hazards are analysed."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000722" ;
+    skos:prefLabel "Perform Pre-Startup Safety Review"@en ;
+    skos:scopeNote "One element of the process safety program, as in OSHA 29 CFR 1910.119(i) where it applies."@en ;
+    dsbp:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000723> a skos:Concept ;
+    dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000716> ;
+    skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
+    skos:definition "Maintain the on-going integrity of process equipment, such as pressure vessels and storage tanks, piping, relief and vent systems, emergency shutdown systems, controls and pumps, through written procedures, inspections and tests, and the correction of deficiencies before further use or in a safe and timely manner."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000723" ;
+    skos:prefLabel "Maintain Mechanical Integrity"@en ;
+    skos:scopeNote "One element of the process safety program, as in OSHA 29 CFR 1910.119(j) where it applies. Refinery Asset Reliability and Turnaround Coordination schedules the windows its inspections and repairs need; doing the maintenance work is not part of this process."@en ;
+    dsbp:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000724> a skos:Concept ;
+    dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000716> ;
+    skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
+    skos:definition "Issue a permit for each hot work operation on or near a covered process, recording that fire prevention and protection requirements are in place, the dates authorized and the object worked on."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000724" ;
+    skos:prefLabel "Control Hot Work"@en ;
+    skos:scopeNote "One element of the process safety program, as in OSHA 29 CFR 1910.119(k) where it applies."@en ;
+    dsbp:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000725> a skos:Concept ;
+    dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000716> ;
+    skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
+    skos:definition "Manage, through written procedures, changes to process chemicals, technology, equipment, procedures and facilities that affect a covered process, other than replacements in kind, addressing before each change its technical basis, its impact on safety and health, the operating procedures it changes, the time it needs and its authorization."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000725" ;
+    skos:prefLabel "Manage Process Change"@en ;
+    skos:scopeNote "One element of the process safety program, as in OSHA 29 CFR 1910.119(l) where it applies."@en ;
+    dsbp:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000726> a skos:Concept ;
+    dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000716> ;
+    skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
+    skos:definition "Investigate each incident that resulted in, or could reasonably have resulted in, a catastrophic release of a hazardous chemical, and resolve and document the findings and recommendations."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000726" ;
+    skos:prefLabel "Investigate Process Safety Incidents"@en ;
+    skos:scopeNote "One element of the process safety program, as in OSHA 29 CFR 1910.119(m) where it applies."@en ;
+    dsbp:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000727> a skos:Concept ;
+    dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000716> ;
+    skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
+    skos:definition "Establish and put into use an emergency action plan for the entire plant, including procedures for handling small releases."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000727" ;
+    skos:prefLabel "Plan Process Emergency Response"@en ;
+    skos:scopeNote "One element of the process safety program, as in OSHA 29 CFR 1910.119(n) where it applies. Plans for discharges of oil and other substances to the environment belong to Prevent and Respond to Spills and Releases; this process plans for the people at the plant."@en ;
+    dsbp:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000728> a skos:Concept ;
+    dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000716> ;
+    skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
+    skos:definition "Evaluate at set intervals, such as at least every three years under OSHA PSM, whether the process safety procedures and practices are adequate and being followed, certify the result, respond to each finding and document that deficiencies are corrected."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000728" ;
+    skos:prefLabel "Audit Process Safety Compliance"@en ;
+    skos:scopeNote "One element of the process safety program, as in OSHA 29 CFR 1910.119(o) where it applies."@en ;
+    dsbp:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000729> a skos:Concept ;
+    dcterms:source <https://api.org/-/media/files/ehs/climate-change/ipieca_sustainability-guide-2020.pdf>,
+        <https://www.ecfr.gov/current/title-29/section-1904.0>,
+        <https://www.ecfr.gov/current/title-29/section-1904.4>,
+        <https://www.iso.org/standard/45001> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000678> ;
+    skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
+    skos:definition "Record work-related fatalities, injuries and illnesses as the law requires, such as OSHA's recordkeeping rule in the United States, and measure the workforce's injury rates, such as the total recordable injury rate per million hours worked, so that the company can manage the occupational health and safety of its workers."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000729" ;
+    skos:prefLabel "Manage Occupational Health and Safety"@en ;
+    skos:scopeNote "Covers the injury and illness records, the injury rates and the occupational health and safety management of the workforce. Process safety (catastrophic chemical releases) belongs to Manage Process Safety. Keeping the records of work-related injuries and illnesses is part of this process; preparing and filing injury and illness reports with a regulator belongs to Regulatory Reporting. Site safety execution at terminals stays with Manage Safety (Materials, Staff, Contractor). Hours worked are recorded here only as the base of the injury rates."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000730> a skos:Concept ;
+    dcterms:source <https://www.ecfr.gov/current/title-40/section-60.100a>,
+        <https://www.ecfr.gov/current/title-40/section-63.640>,
+        <https://www.ecfr.gov/current/title-40/section-63.658>,
+        <https://www.ecfr.gov/current/title-40/section-63.670>,
+        <https://www.ecfr.gov/current/title-40/section-70.1>,
+        <https://www.ecfr.gov/current/title-40/section-98.1>,
+        <https://www.ecfr.gov/current/title-40/section-98.250>,
+        <https://www.ecfr.gov/current/title-40/section-98.252> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000678> ;
+    skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
+    skos:definition "Monitor, calculate and control the air pollutants and greenhouse gases that the company's facilities emit, from sources such as process heaters, catalytic cracking and coking units, flares, storage tanks and sulfur recovery plants, so that each source stays within its operating permit and the emission standards that apply, including flare operating limits and fenceline monitoring where rules require them."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000730" ;
+    skos:prefLabel "Manage Air Emissions and Greenhouse Gases"@en ;
+    skos:scopeNote "Covers emission monitoring, calculation and control, permit conditions, flare operation and fenceline monitoring, including the regulatory emissions monitoring that Manage and Support Emissions Trading leaves to Environment, Health & Safety. Calculating greenhouse gas emissions is part of this process; filing the emission reports belongs to Regulatory Reporting; the allowance and credit position belongs to Manage and Support Emissions Trading and to Manage Environmental Credits and Clean-Fuel Incentives. Releases of oil or chemicals to land and water belong to Prevent and Respond to Spills and Releases."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000731> a skos:Concept ;
+    dcterms:source <https://www.ecfr.gov/current/title-40/section-110.6>,
+        <https://www.ecfr.gov/current/title-40/section-112.1>,
+        <https://www.ecfr.gov/current/title-40/section-112.20>,
+        <https://www.ecfr.gov/current/title-40/section-280.40>,
+        <https://www.ecfr.gov/current/title-40/section-280.50>,
+        <https://www.ecfr.gov/current/title-40/section-280.60>,
+        <https://www.ecfr.gov/current/title-49/section-194.1>,
+        <https://www.ecfr.gov/current/title-49/section-194.101> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000678> ;
+    skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
+    skos:definition "Prevent discharges of oil and other regulated substances from tanks, containers, piping and pipelines, detect releases, notify the authorities as soon as a discharge is known, and plan for and carry out the response to a release, such as under spill prevention and response plans and underground storage tank rules in the United States."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000731" ;
+    skos:prefLabel "Prevent and Respond to Spills and Releases"@en ;
+    skos:scopeNote "Covers spill prevention plans, release detection, immediate release notification, response plans for facilities and onshore pipelines, and the response to a confirmed release. The immediate notice of a discharge or release that a rule requires within hours of its discovery is part of the response here; written follow-up and periodic reports are filed by Regulatory Reporting. Process-safety releases of hazardous chemicals are investigated under Manage Process Safety, and emergency planning for the people at a plant belongs to Plan Process Emergency Response; this process plans for discharges to the environment. Pipeline accident reports are filed by Regulatory Reporting, with their content from the pipeline integrity work, which is not part of this process; the condition of terminal tanks is coordinated by Manage Site Assets (Tank, Rack, Etc.)."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000732> a skos:Concept ;
+    dcterms:source <https://api.org/-/media/files/ehs/climate-change/ipieca_sustainability-guide-2020.pdf>,
+        <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-refining-and-marketing.pdf>,
+        <https://www.ecfr.gov/current/title-40/section-122.1>,
+        <https://www.ecfr.gov/current/title-40/section-261.1>,
+        <https://www.ecfr.gov/current/title-40/section-262.10>,
+        <https://www.ecfr.gov/current/title-40/section-419.10> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000678> ;
+    skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
+    skos:definition "Manage the water the company's facilities withdraw, consume and discharge, keeping wastewater discharges within their discharge permits and effluent limits, and identify, handle and send for disposal or recycling the solid and hazardous wastes they generate, as rules such as the Clean Water Act permit program and the Resource Conservation and Recovery Act require in the United States."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000732" ;
+    skos:prefLabel "Manage Water and Waste"@en ;
+    skos:scopeNote "Covers water withdrawal, consumption and recycling, wastewater discharge permits, and the generation, handling and recycling of solid and hazardous waste. Oil spills belong to Prevent and Respond to Spills and Releases."@en ;
     dsbp:taxonomyLevel 2 .
 
 dsbp:requires a owl:ObjectProperty ;
@@ -11976,6 +12180,13 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:publisher "National Institute of Standards and Technology"@en ;
     dcterms:title "NIST CSWP 29, The NIST Cybersecurity Framework (CSF) 2.0"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
+
+<https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-refining-and-marketing.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "July 2025 proposed amendments (exposure draft supplement; not yet approved)"@en ;
+    dcterms:issued "2025-07"^^xsd:gYearMonth ;
+    dcterms:publisher "IFRS Foundation (ISSB)"@en ;
+    dcterms:title "Proposed amendments: Oil & Gas – Refining & Marketing SASB Standard"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://marathonarcorewards.com/faq> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
@@ -12233,31 +12444,6 @@ Out of scope: Regulatory compliance programs (EHS, fuels, trade — their functi
     dsbp:primaryPurpose "Commercial obligations across the network verifiably reported and settled on an accurate basis."@en ;
     dsbp:responsibleDomain "Commercial & Marketing"@en ;
     dsbp:taxonomyLevel 4 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000678> a skos:Concept ;
-    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10522> ;
-    dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119>,
-        <https://www.epa.gov/ghgreporting/learn-about-greenhouse-gas-reporting-program-ghgrp>,
-        <https://www.epa.gov/sites/default/files/2020-03/documents/caa112_rmp_factsheet_march_2020_final.pdf>,
-        <https://www.iso.org/standard/45001>,
-        <https://www.osha.gov/recordkeeping>,
-        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
-    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0027; DSBP-DEC-0029)."@en,
-        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;
-    skos:definition "Protect people from the hazards of the company's operations and keep those operations within environmental law: manage process safety to prevent or limit catastrophic releases of hazardous chemicals; manage occupational health and safety; comply with environmental laws and permits; plan for and respond to emergencies; investigate incidents that caused, or could have caused, a catastrophic release, and act on their findings; and file the environmental, health and safety reports the law requires."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000678" ;
-    skos:prefLabel "Environment, Health & Safety"@en ;
-    skos:scopeNote "This domain governs EHS management, environmental and safety compliance, required regulator-facing reporting, and the enterprise coordination of incidents, releases, investigations, corrective actions, and emergency response. It does not replace operational ownership: operating sites, asset owners, maintenance, logistics, product stewardship, and business functions remain accountable for safely executing their work, preventing and containing events, and completing assigned corrective actions. Legal & External Affairs advises on legal privilege, enforcement exposure, disclosure, litigation hold, regulator strategy, and approved internal and external communications when those dimensions arise. Enterprise Risk Management sets the common way risks are assessed and reported across the company; the process-safety and other EHS risks themselves are managed here."@en ;
-    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/rejected> ;
-    dsbp:priorPreferredLabel "EHS & Gov Reporting"@en ;
-    dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000687> a skos:Concept ;
     dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001> ;
@@ -13094,6 +13280,12 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "API 653 Aboveground Storage Tank Inspector (certification program for API Standard 653)"@en ;
     rdfs:comment "The certification page that cites API Standard 653, not the standard. The page was read on 2026-11-28; the work itself was not."@en .
 
+<https://www.api.org/~/media/files/oil-and-natural-gas/refining/process%20safety/rp-754-fact-sheet.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "fact sheet dated September 2021; RP 754 third edition published August 2021"@en ;
+    dcterms:publisher "American Petroleum Institute"@en ;
+    dcterms:title "Fact Sheet: Recommended Practice 754, Process Safety Indicators for the Refining and Petrochemical Industries"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
 <https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-I/section-23.500> a dcterms:BibliographicResource ;
     dcterms:hasVersion "section 23.500 as last amended 2021-02-04, per eCFR's versions of title 17; latest citation in its source note 86 FR 225, 2021-01-05"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
@@ -13130,11 +13322,143 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "17 CFR 240.13a-1, Requirements of annual reports"@en ;
     dsbp:accessDate "2026-11-30"^^xsd:date .
 
+<https://www.ecfr.gov/current/title-29/section-1904.0> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 1904.0 as last amended 2017-05-03, per eCFR's versions of title 29"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "29 CFR 1904.0, Purpose (Recording and reporting occupational injuries and illnesses)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-29/section-1904.4> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 1904.4 as last amended 2017-05-03, per eCFR's versions of title 29"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "29 CFR 1904.4, Recording criteria"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1464> a dcterms:BibliographicResource ;
     dcterms:hasVersion "section 80.1464 as last amended 2025-03-14, per eCFR's versions of title 40; its source note cites only 75 FR 14863, 2010-03-26, the original rule, and sends the reader to the List of CFR Sections Affected for later amendments"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
     dcterms:title "40 CFR 80.1464, What are the attest engagement requirements under the RFS program?"@en ;
     dsbp:accessDate "2026-11-30"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-40/section-110.6> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 110.6: no amendment in eCFR's versions of title 40, whose earliest version of it is dated 2016-12-28"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "40 CFR 110.6, Notice (Discharge of oil)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-40/section-112.1> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 112.1: no amendment in eCFR's versions of title 40, whose earliest version of it is dated 2016-12-28"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "40 CFR 112.1, General applicability (Oil pollution prevention)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-40/section-112.20> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 112.20: no amendment in eCFR's versions of title 40, whose earliest version of it is dated 2016-12-28"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "40 CFR 112.20, Facility response plans"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-40/section-122.1> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 122.1 as last amended 2019-06-12, per eCFR's versions of title 40"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "40 CFR 122.1, Purpose and scope (NPDES)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-40/section-261.1> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 261.1 as last amended 2023-12-07, per eCFR's versions of title 40"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "40 CFR 261.1, Purpose and scope (Identification and listing of hazardous waste)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-40/section-262.10> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 262.10 as last amended 2023-12-07, per eCFR's versions of title 40"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "40 CFR 262.10, Purpose, scope, and applicability (Standards applicable to generators of hazardous waste)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-40/section-280.40> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 280.40: no amendment in eCFR's versions of title 40, whose earliest version of it is dated 2016-12-31"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "40 CFR 280.40, General requirements for all UST systems (release detection)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-40/section-280.50> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 280.50: no amendment in eCFR's versions of title 40, whose earliest version of it is dated 2016-12-31"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "40 CFR 280.50, Reporting of suspected releases"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-40/section-280.60> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 280.60: no amendment in eCFR's versions of title 40, whose earliest version of it is dated 2016-12-31"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "40 CFR 280.60, General (Release response and corrective action for UST systems)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-40/section-419.10> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 419.10: no amendment in eCFR's versions of title 40, whose earliest version of it is dated 2016-01-04"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "40 CFR 419.10, Applicability; description of the topping subcategory (Petroleum refining point source category)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-40/section-60.100a> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 60.100a: no amendment in eCFR's versions of title 40, whose earliest version of it is dated 2016-10-31"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "40 CFR 60.100a, Applicability, designation of affected facility, and reconstruction (Subpart Ja, petroleum refineries)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-40/section-63.640> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 63.640 as last amended 2020-02-04, per eCFR's versions of title 40"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "40 CFR 63.640, Applicability and designation of affected source (Subpart CC, petroleum refineries)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-40/section-63.658> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 63.658 as last amended 2018-11-26, per eCFR's versions of title 40"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "40 CFR 63.658, Fenceline monitoring provisions"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-40/section-63.670> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 63.670 as last amended 2024-04-04, per eCFR's versions of title 40"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "40 CFR 63.670, Requirements for flare control devices"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-40/section-68.1> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 68.1: no amendment in eCFR's versions of title 40, whose earliest version of it is dated 2016-12-12"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "40 CFR 68.1, Scope (Chemical accident prevention provisions)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-40/section-68.10> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 68.10 as last amended 2024-05-10, per eCFR's versions of title 40"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "40 CFR 68.10, Applicability (Chemical accident prevention provisions)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-40/section-70.1> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 70.1: no amendment in eCFR's versions of title 40, whose earliest version of it is dated 2016-12-12"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "40 CFR 70.1, Program overview (State operating permit programs)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-40/section-98.1> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 98.1 as last amended 2025-01-01, per eCFR's versions of title 40"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "40 CFR 98.1, Purpose and scope (Mandatory greenhouse gas reporting)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-40/section-98.250> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 98.250 as last amended 2025-01-01, per eCFR's versions of title 40"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "40 CFR 98.250, Definition of source category (Subpart Y, petroleum refineries)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-40/section-98.252> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 98.252 as last amended 2025-01-01, per eCFR's versions of title 40"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "40 CFR 98.252, GHGs to report (Subpart Y)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-46/chapter-I/subchapter-D/part-31/subpart-31.10/section-31.10-21> a dcterms:BibliographicResource ;
     dcterms:hasVersion "section 31.10-21: no amendment in eCFR's versions of title 46, part 31, whose earliest version of it is dated 2016-10-31"@en ;
@@ -13147,6 +13471,18 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
     dcterms:title "46 CFR Part 137, Subpart C: sections 137.300, Intervals for drydock and internal structural examinations, and 137.330, Scope of the drydock examination (towing vessels)"@en ;
     dsbp:accessDate "2026-11-30"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-49/section-194.1> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 194.1: no amendment in eCFR's versions of title 49, whose earliest version of it is dated 2016-12-19"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "49 CFR 194.1, Purpose (Response plans for onshore oil pipelines)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-49/section-194.101> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 194.101: no amendment in eCFR's versions of title 49, whose earliest version of it is dated 2016-12-19"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "49 CFR 194.101, Operators required to submit plans"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/energyexplained/oil-and-petroleum-products/> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date (no date shown)"@en ;
@@ -13223,13 +13559,6 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:issued "2025-08"^^xsd:gYearMonth ;
     dcterms:publisher "International Organization for Standardization"@en ;
     dcterms:title "ISO 30414:2025, Human resource management: Requirements and recommendations for human capital reporting and disclosure"@en ;
-    dsbp:accessDate "2026-11-29"^^xsd:date .
-
-<https://www.iso.org/standard/45001> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "edition 1 (confirmed 2024)"@en ;
-    dcterms:issued "2018-03"^^xsd:gYearMonth ;
-    dcterms:publisher "International Organization for Standardization"@en ;
-    dcterms:title "ISO 45001:2018, Occupational health and safety management systems: Requirements with guidance for use"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
 <https://www.iso.org/standard/72642.html> a dcterms:BibliographicResource ;
@@ -13424,6 +13753,12 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:publisher "WEX Inc. (issuer of Phillips 66's business fleet card)"@en ;
     dcterms:title "Phillips 66, Conoco, 76 Business Fleet Card"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
+
+<https://api.org/-/media/files/ehs/climate-change/ipieca_sustainability-guide-2020.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "4th edition, 2020"@en ;
+    dcterms:publisher "Ipieca / API / IOGP"@en ;
+    dcterms:title "Sustainability reporting guidance for the oil and gas industry"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://bp.com/content/dam/bp/business-sites/en/global/bp-supply-trading-and-shipping/documents/goa-gtc-2020.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "2020 Edition version 1.1"@en ;
@@ -14081,6 +14416,13 @@ Out of scope: IP ownership, registration, legal protection, and rights enforceme
     dcterms:hasVersion "last reviewed or updated 2026-09-05"@en ;
     dcterms:publisher "Internal Revenue Service"@en ;
     dcterms:title "About Form 7218, Clean Fuel Production Credit"@en ;
+    dsbp:accessDate "2026-11-29"^^xsd:date .
+
+<https://www.iso.org/standard/45001> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "edition 1 (confirmed 2024)"@en ;
+    dcterms:issued "2018-03"^^xsd:gYearMonth ;
+    dcterms:publisher "International Organization for Standardization"@en ;
+    dcterms:title "ISO 45001:2018, Occupational health and safety management systems: Requirements with guidance for use"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
 <https://www.iso.org/standard/65694.html> a dcterms:BibliographicResource ;
@@ -15844,6 +16186,7 @@ Out of scope: Price, terms, and rebate determination (their owners) | tax positi
     dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000684> ;
     skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "Scope note extended by batch B36 under DSBP-DEC-0111."@en,
         "core 2.2.0 (2026-10-22): no longer a Candidate node. The decision of 2026-10-18 populated it with RF 1.2.1 to RF 1.2.5, and the decision of 2026-10-19, item 2, answered its ownership question for the map's scope: it owns the commercial and planning side of turnarounds; maintenance strategy, inspection and turnaround execution stay outside the map, with the refinery maintenance function (the decision of 2026-10-22)."@en ;
     skos:definition "The Refining capability that coordinates refinery availability, asset-condition and integrity inputs, maintenance and turnaround windows, production-plan impacts, readiness, and recovery interfaces so refinery performance objectives can be planned and managed against approved maintenance, integrity, and turnaround commitments."@en ;
     skos:editorialNote "Source note (SRC-OSHA-PSM-001): process-safety management boundary: coordination interfaces with maintenance/turnaround windows and integrity inputs; excludes PSM policy ownership and maintenance/turnaround execution"@en ;
@@ -15853,7 +16196,8 @@ Out of scope: Price, terms, and rebate determination (their owners) | tax positi
     skos:scopeNote "Coordinate the commercial and planning side of planned maintenance and turnarounds across the refining system: what goes down and when, how supply, inventory and the plan cover it, how the restart is assumed, and what it cost against plan. Physical maintenance execution is outside the current scope unless separately approved (the decision of 2026-10-18)."@en,
         """Coordinates the refinery-operating impact of asset reliability, inspections, integrity findings, planned maintenance, and turnaround work, including availability assumptions, outage-window integration, production-plan and schedule impacts, readiness dependencies, return-to-service coordination, and escalation of material risks or constraints.
 
-Does not own maintenance strategy, engineering design authority, inspection execution, process-safety policy, work permits, contractor management, capital approval, or maintenance/turnaround execution unless separately assigned by the enterprise operating model."""@en ;
+Does not own maintenance strategy, engineering design authority, inspection execution, process-safety policy, work permits, contractor management, capital approval, or maintenance/turnaround execution unless separately assigned by the enterprise operating model."""@en,
+        "Maintain Mechanical Integrity, under Manage Process Safety, sets the integrity program for process equipment; this process schedules the inspection and maintenance windows that program needs, and does not do the maintenance work."@en ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/capability> ;
     dsbp:primaryPurpose "Coordinate the refinery-operating impact of asset reliability, integrity findings, planned maintenance, and turnaround work — availability assumptions, outage-window integration, production-plan and schedule impacts, readiness dependencies, return-to-service coordination, and escalation of material risks or constraints — against approved maintenance, integrity, and turnaround commitments."@en ;
     dsbp:taxonomyLevel 2 .
@@ -15897,14 +16241,6 @@ Does not own maintenance strategy, engineering design authority, inspection exec
     dcterms:identifier "20962" ;
     dcterms:isPartOf <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2> ;
     dcterms:title "APQC Downstream Petroleum PCF v7.2.2, element 20962"@en .
-
-<https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "section 1910.119 as last amended 2023-01-13, per eCFR's versions of title 29"@en ;
-    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
-    dcterms:rights "EHS/process-safety scope and boundary evidence"@en ;
-    dcterms:title "29 CFR 1910.119, Process safety management of highly hazardous chemicals"@en ;
-    rdfs:comment "1.2 gave no URL; this is the regulation's eCFR page"@en ;
-    dsbp:accessDate "2026-11-28"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-79> a dcterms:BibliographicResource ;
     dcterms:hasVersion "part 79 as last amended 2024-11-08, per eCFR's versions of title 40, part 79"@en ;
@@ -16195,6 +16531,31 @@ Out of scope: The customer-request experience (CM-1-3-7-5) | employment policy, 
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/structural-anchor> ;
     dsbp:primaryPurpose "Anchor the operating side of the enterprise downstream taxonomy — a navigation root grouping Commercial & Marketing, Refining, and in-scope Midstream activities."@en ;
     dsbp:taxonomyLevel 0 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000678> a skos:Concept ;
+    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10522> ;
+    dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119>,
+        <https://www.epa.gov/ghgreporting/learn-about-greenhouse-gas-reporting-program-ghgrp>,
+        <https://www.epa.gov/sites/default/files/2020-03/documents/caa112_rmp_factsheet_march_2020_final.pdf>,
+        <https://www.iso.org/standard/45001>,
+        <https://www.osha.gov/recordkeeping>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
+    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0027; DSBP-DEC-0029)."@en,
+        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;
+    skos:definition "Protect people from the hazards of the company's operations and keep those operations within environmental law: manage process safety to prevent or limit catastrophic releases of hazardous chemicals; manage occupational health and safety; comply with environmental laws and permits; plan for and respond to emergencies; investigate incidents that caused, or could have caused, a catastrophic release, and act on their findings; and file the environmental, health and safety reports the law requires."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000678" ;
+    skos:prefLabel "Environment, Health & Safety"@en ;
+    skos:scopeNote "This domain governs EHS management, environmental and safety compliance, required regulator-facing reporting, and the enterprise coordination of incidents, releases, investigations, corrective actions, and emergency response. It does not replace operational ownership: operating sites, asset owners, maintenance, logistics, product stewardship, and business functions remain accountable for safely executing their work, preventing and containing events, and completing assigned corrective actions. Legal & External Affairs advises on legal privilege, enforcement exposure, disclosure, litigation hold, regulator strategy, and approved internal and external communications when those dimensions arise. Enterprise Risk Management sets the common way risks are assessed and reported across the company; the process-safety and other EHS risks themselves are managed here."@en ;
+    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/rejected> ;
+    dsbp:priorPreferredLabel "EHS & Gov Reporting"@en ;
+    dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10147> a dcterms:BibliographicResource ;
     dcterms:identifier "10147" ;
@@ -16921,6 +17282,20 @@ Out of scope: Enterprise accounting policy, valuation policy, material technical
     dsbp:responsibleDomain "Finance-enabled Supply & Trading"@en ;
     dsbp:taxonomyLevel 4 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000716> a skos:Concept ;
+    dcterms:source <https://www.api.org/~/media/files/oil-and-natural-gas/refining/process%20safety/rp-754-fact-sheet.pdf>,
+        <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119>,
+        <https://www.ecfr.gov/current/title-40/section-68.1>,
+        <https://www.ecfr.gov/current/title-40/section-68.10> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000678> ;
+    skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
+    skos:definition "Prevent or minimize the consequences of catastrophic releases of toxic, reactive, flammable or explosive chemicals from the processes that handle them, through a written program covering process safety information, hazard analysis, operating procedures, training, contractors, pre-startup review, mechanical integrity, hot work, management of change, incident investigation, emergency planning and compliance audits, such as OSHA's process safety management standard and EPA's risk management program in the United States where they apply; and track process safety performance with leading and lagging indicators."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000716" ;
+    skos:prefLabel "Manage Process Safety"@en ;
+    skos:scopeNote "Covers the process safety program for the processes the applicable rules cover, and its indicators. Its twelve children are the program's elements. Operating sites and asset owners still run their processes safely (see the scope note of Environment, Health & Safety); this process sets and assures the program. Occupational injury and illness belong to Manage Occupational Health and Safety; filing reports with regulators belongs to Regulatory Reporting. Manage Safety (Materials, Staff, Contractor) runs site safety at company-managed terminal and fleet sites and executes this program's controls where such a site holds a process the rules cover."@en ;
+    dsbp:taxonomyLevel 2 .
+
 <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19521> a dcterms:BibliographicResource ;
     dcterms:identifier "19521" ;
     dcterms:isPartOf <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2> ;
@@ -17149,6 +17524,14 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     dcterms:rights "Measurement practice evidence; evidence only, not text to copy"@en ;
     dcterms:title "API Publications Catalog 2025: Petroleum Measurement (Manual of Petroleum Measurement Standards)"@en ;
     rdfs:comment "The page is API's catalog listing of the MPMS chapters, not the manual; it confirms the chapters and their editions only. The page was read on 2026-11-28; the work itself was not."@en .
+
+<https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 1910.119 as last amended 2023-01-13, per eCFR's versions of title 29"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:rights "EHS/process-safety scope and boundary evidence"@en ;
+    dcterms:title "29 CFR 1910.119, Process safety management of highly hazardous chemicals"@en ;
+    rdfs:comment "1.2 gave no URL; this is the regulation's eCFR page"@en ;
+    dsbp:accessDate "2026-11-28"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000306> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19948> ;

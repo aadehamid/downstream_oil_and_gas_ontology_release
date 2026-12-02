@@ -1,0 +1,41 @@
+key,term,evidence,verdict
+C1-PS-PSI,compile the written information,E-1910.119(d),backed
+C1-PS-PSI,before any process hazard analysis,E-1910.119(d),backed
+C1-PS-PSI,"on the hazards of the chemicals, the technology of the process and the equipment in it",E-1910.119(d),backed
+C1-PS-PSI,so that the people who operate it can identify and understand its hazards,E-1910.119(d),backed
+C1-PS-PSI,keep current,E-1910.119(d),"not backed: the paragraph quoted requires the compilation, not its updating; dropped from the definition"
+C1-PS-PHA,"identify, evaluate and control the hazards of each covered process",E-1910.119(e)(1),backed
+C1-PS-PHA,a documented hazard analysis suited to its complexity,E-1910.119(e)(1); E-1910.119(e)(5),backed
+C1-PS-PHA,resolve and document the team's recommendations,E-1910.119(e)(5),backed
+C1-PS-PHA,"update and revalidate the analysis at set intervals, such as at least every five years",E-1910.119(e)(6),backed
+C1-PS-OP,write and put into use operating procedures that give clear instructions for safely conducting each covered process,E-1910.119(f)(1),backed
+C1-PS-OP,"each operating phase, from initial startup through normal, temporary and emergency operation to shutdown and restart",E-1910.119(f)(1),backed
+C1-PS-OP,"its operating limits, the consequences of deviating from them and the steps to correct or avoid a deviation",E-1910.119(f)(1),backed
+C1-PS-TRN,"train each employee who operates a covered process, before they are assigned to it",E-1910.119(g)(1)(i),backed
+C1-PS-TRN,an overview of the process and its operating procedures,E-1910.119(g)(1)(i),backed
+C1-PS-TRN,"specific safety and health hazards, emergency operations including shutdown, and safe work practices",E-1910.119(g)(1)(i),backed
+C1-PS-CON,"contractors who do maintenance or repair, turnaround, major renovation or specialty work on or next to a covered process",E-1910.119(h)(1),backed
+C1-PS-CON,evaluate their safety performance when selecting them,E-1910.119(h)(2),backed
+C1-PS-CON,tell them the known hazards and the emergency plan,E-1910.119(h)(2),backed
+C1-PS-CON,"control their entry to process areas, and evaluate how they perform",E-1910.119(h)(2),backed
+C1-PS-PSSR,a new facility or one modified enough to change its process safety information,E-1910.119(i)(1),backed
+C1-PS-PSSR,before hazardous chemicals are introduced,E-1910.119(i)(2),backed
+C1-PS-PSSR,built as designed; procedures in place and adequate; operators trained,E-1910.119(i)(2),backed
+C1-PS-PSSR,its hazards are analysed,E-1910.119(i)(2),"backed for new facilities only: the paragraph asks it of new facilities, so the definition now says 'for a new facility'"
+C1-PS-MI,"process equipment, such as pressure vessels and storage tanks, piping, relief and vent systems, emergency shutdown systems, controls and pumps",E-1910.119(j)(1),backed
+C1-PS-MI,maintain the on-going integrity of process equipment through written procedures,E-1910.119(j)(2),backed; the draft's 'keep fit for service' is replaced by the rule's 'on-going integrity'
+C1-PS-MI,inspections and tests,E-1910.119(j)(4)(i),backed
+C1-PS-MI,the correction of deficiencies before further use or in a safe and timely manner,E-1910.119(j)(5),backed; the rule's second branch is added
+C1-PS-HW,issue a permit for each hot work operation on or near a covered process,E-1910.119(k)(1),backed
+C1-PS-HW,"recording that fire prevention and protection requirements are in place, the dates authorized and the object worked on",E-1910.119(k)(2),backed
+C1-PS-MOC,"manage, through written procedures, changes to process chemicals, technology, equipment, procedures and facilities that affect a covered process, other than replacements in kind",E-1910.119(l)(1),backed; the draft's 'review and authorize' is replaced by the rule's 'manage'
+C1-PS-MOC,"before each change, its technical basis, its impact on safety and health, the operating procedures it changes, the time it needs and its authorization",E-1910.119(l)(2),"backed; the time the change needs, the rule's fourth consideration, is added"
+C1-PS-II,"investigate each incident that resulted in, or could reasonably have resulted in, a catastrophic release of a hazardous chemical",E-1910.119(m)(1),backed
+C1-PS-II,resolve and document the findings and recommendations,E-1910.119(m)(5),backed
+C1-PS-EP,establish and put into use an emergency action plan for the entire plant,E-1910.119(n),backed
+C1-PS-EP,including procedures for handling small releases,E-1910.119(n),backed
+C1-PS-CA,"evaluate at set intervals, such as at least every three years, whether the procedures and practices are adequate and being followed, and certify the result",E-1910.119(o)(1),backed
+C1-PS-CA,respond to each finding and document that deficiencies are corrected,E-1910.119(o)(4),backed
+C1-OHS,"record work-related fatalities, injuries and illnesses as the law requires",E-1904.0; E-1904.4(a),backed
+C1-OHS,"measure the workforce's injury rates, such as the total recordable injury rate per million hours worked",KPI-WA40,backed
+C1-OHS,"identify workplace hazards, assess and control the risks; so that workplace injuries and illnesses are reduced",E-ISO45001,"not backed: these rested on ISO 45001's catalogue page alone, which is cited by link and title only; dropped from the definition"
