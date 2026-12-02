@@ -1,6 +1,6 @@
 # Batch B49: the Renewable Fuels area
 
-Status: applied to the working core, DSBP-DEC-0129 (proposed, pending the independent review). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B37 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B37's (DSBP-DEC-0050).
+Status: applied to the working core, DSBP-DEC-0129 (decided: the owner approved the batch's open question on 2026-12-02 at 22:38 UTC, and the independent review approved it). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B37 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B37's (DSBP-DEC-0050).
 
 ## Why
 
@@ -58,9 +58,9 @@ Each changed existing process gains one change note: "Scope note revised by batc
 4. Records: the pathway process names the moved records process below it, and the moved process's new sentence names the pathway process.
 5. Sales: the area's note sends selling the renewable fuels to the processes that sell the other refined products, under Commercial & Marketing, and delivering them to Midstream & Logistics. This is a modeling call: one company (Phillips 66) markets them from its renewables segment, and the core does not split sales by product. It is written on this side only, since those processes name no product and adding a renewable-fuel sentence to them would single one product out.
 
-## The open question to the owner
+## The question put to the owner
 
-Two parts of the batch go beyond the three topics the owner named (feedstock, pretreatment and carbon-intensity credits): Produce Renewable Fuels, and the move of DSBP-P-000365. The batch's thread put them to the owner on a decision card on 2026-12-02, with "Add production, move records" recommended, and the batch builds that answer. The other answers were "Add production, records stay" and "Only the three approved". If the owner picks another, the batch undoes more than one row. "Records stay" drops the move, the moved process's change note, map note and new sentence, and the pathway process's sentence naming it. "Only the three approved" also drops Produce Renewable Fuels and rewords what names it: the area's definition ("Make renewable fuels") and note, the notes of the pretreatment and pathway processes, Operate Refinery Process Units' new sentence and Crude/Feed Supply Chain Management's dated sentence.
+Two parts of the batch go beyond the three topics the owner named (feedstock, pretreatment and carbon-intensity credits): Produce Renewable Fuels, and the move of DSBP-P-000365. The batch's thread put them to the owner on a decision card on 2026-12-02, with "Add production, move records" recommended, and the batch builds that answer. The other answers were "Add production, records stay" and "Only the three approved". The owner answered "Yes" on 2026-12-02 at 22:38 UTC, so the batch stands as built. Had the owner picked another, the batch would have undone more than one row. "Records stay" drops the move, the moved process's change note, map note and new sentence, and the pathway process's sentence naming it. "Only the three approved" also drops Produce Renewable Fuels and rewords what names it: the area's definition ("Make renewable fuels") and note, the notes of the pretreatment and pathway processes, Operate Refinery Process Units' new sentence and Crude/Feed Supply Chain Management's dated sentence.
 
 ## What this does not do
 
