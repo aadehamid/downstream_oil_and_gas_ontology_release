@@ -121,7 +121,8 @@ DSBP-P-000575,Set Up Prospect,onboarding coordination model,DSBP-P-000584,scopeN
 DSBP-P-000575,Set Up Prospect,"rule: never grants credit, bypasses KYC, or writes master data",DSBP-P-000584,scopeNote,"set-up never grants credit, bypasses KYC, or writes directly into governed master data"
 DSBP-P-000575,Set Up Prospect,personal-data governance,DSBP-P-000584,scopeNote,Personal data handled here is governed under the enterprise personal-data governance framework
 DSBP-P-000575,Set Up Prospect,boundary: marketing acquisition campaigns,DSBP-P-000584,scopeNote,marketing acquisition campaigns
-DSBP-P-000575,Set Up Prospect,definition: open the account from the application,DSBP-P-000584,definition,"take the application and open the account through the owning credit, identity, and master-data controls"
+DSBP-P-000575,Set Up Prospect,definition: open the account from the application,DSBP-P-000584,definition,open the account from the customer's application
+DSBP-P-000575,Set Up Prospect,actor: prospective program members and cardholders,DSBP-P-000584,scopeNote,onboarding prospective program members and cardholders
 DSBP-P-000575,Set Up Prospect,input: applications,DSBP-P-000584,keyInputFlow,Applications
 DSBP-P-000575,Set Up Prospect,input: credit and KYC outcomes,DSBP-P-000584,keyInputFlow,credit and KYC outcomes
 DSBP-P-000575,Set Up Prospect,label kept,DSBP-P-000584,altLabel,Set Up Prospect
@@ -134,6 +135,10 @@ DSBP-P-000578,Manage Additional Card Services,service transactions bill through 
 DSBP-P-000578,Manage Additional Card Services,rule: no obligations beyond executed agreements,DSBP-P-000584,scopeNote,create no obligations beyond executed agreements
 DSBP-P-000578,Manage Additional Card Services,new service types approved by program governance,DSBP-P-000584,scopeNote,new service types are approved through program governance before offering
 DSBP-P-000578,Manage Additional Card Services,boundary: partner's own service delivery,DSBP-P-000584,scopeNote,the partner's own service delivery
+DSBP-P-000578,Manage Additional Card Services,service-level issue resolution,DSBP-P-000584,scopeNote,service-level issue resolution at program level
+DSBP-P-000578,Manage Additional Card Services,service scope follows program terms,DSBP-P-000584,scopeNote,Service scope offered to customers follows approved program terms
+DSBP-P-000578,Manage Additional Card Services,boundary: invoicing execution,DSBP-P-000584,scopeNote,invoicing execution (DSBP-P-000633)
+DSBP-P-000578,Manage Additional Card Services,operating mode: continuous,DSBP-P-000584,scopeNote,additional card services run continuously while a customer is enrolled
 DSBP-P-000578,Manage Additional Card Services,definition: additional services through the card,DSBP-P-000584,definition,add the additional services offered through the card
 DSBP-P-000578,Manage Additional Card Services,input: executed partner agreements,DSBP-P-000584,keyInputFlow,executed partner agreements
 DSBP-P-000578,Manage Additional Card Services,input: service transaction data,DSBP-P-000584,keyInputFlow,service transaction data
@@ -145,7 +150,10 @@ DSBP-P-000587,"Analyze, Report, and Confirm Card Transactions",customer and inte
 DSBP-P-000587,"Analyze, Report, and Confirm Card Transactions",feeds billing and reimbursement,DSBP-P-000580,scopeNote,confirmed transaction sets feed billing and reimbursement (DSBP-P-000582)
 DSBP-P-000587,"Analyze, Report, and Confirm Card Transactions","measurement qualifier: evidence-layer, KPI Store routing",DSBP-P-000580,scopeNote,metrics produced here are evidence-layer transaction measures; any nomination toward enterprise KPIs routes through the KPI Store
 DSBP-P-000587,"Analyze, Report, and Confirm Card Transactions",boundary: pricing analysis,DSBP-P-000580,scopeNote,pricing analysis
-DSBP-P-000587,"Analyze, Report, and Confirm Card Transactions",definition: confirm and report transactions,DSBP-P-000580,definition,validate and confirm captured transactions for billing cycles and report transaction data to customers
+DSBP-P-000587,"Analyze, Report, and Confirm Card Transactions",definition: report transactions to customers,DSBP-P-000580,definition,give customers their transaction data and reports
+DSBP-P-000587,"Analyze, Report, and Confirm Card Transactions",anomaly identification and routing,DSBP-P-000580,scopeNote,anomaly identification and routing
+DSBP-P-000587,"Analyze, Report, and Confirm Card Transactions",boundary: invoicing execution,DSBP-P-000580,scopeNote,invoicing execution (DSBP-P-000633)
+DSBP-P-000587,"Analyze, Report, and Confirm Card Transactions",operating mode: periodic,DSBP-P-000580,scopeNote,"Transaction confirmation runs periodically, per billing cycle"
 DSBP-P-000587,"Analyze, Report, and Confirm Card Transactions",input: expected-pattern baselines,DSBP-P-000580,keyInputFlow,expected-pattern baselines
 DSBP-P-000587,"Analyze, Report, and Confirm Card Transactions",input: captured transaction data,DSBP-P-000580,keyInputFlow,Captured transaction data
 DSBP-P-000587,"Analyze, Report, and Confirm Card Transactions",label kept,DSBP-P-000580,altLabel,"Analyze, Report, and Confirm Card Transactions"
@@ -172,7 +180,8 @@ DSBP-P-000586,Manage Card Delinquency and Collections Referral,reinstatement aft
 DSBP-P-000586,Manage Card Delinquency and Collections Referral,"boundary: allowance, impairment, write-offs with Finance",DSBP-P-000585,scopeNote,"bad-debt allowance, impairment, write-off decisions, and their financial treatment remain with Finance"
 DSBP-P-000586,Manage Card Delinquency and Collections Referral,boundary: collections with Manage Receivables Resolution,DSBP-P-000585,scopeNote,"collection strategy, disputed debt, and recovery operations remain with Manage Receivables Resolution (DSBP-P-000646)"
 DSBP-P-000586,Manage Card Delinquency and Collections Referral,rule: never decides write-offs,DSBP-P-000585,scopeNote,"it never decides write-offs, sets allowances, or conducts collections"
-DSBP-P-000586,Manage Card Delinquency and Collections Referral,definition: past-due accounts suspended and referred,DSBP-P-000585,definition,"act on past-due accounts at program level by suspending cards or accounts, referring delinquent accounts to collections"
+DSBP-P-000586,Manage Card Delinquency and Collections Referral,definition: past-due accounts suspended and referred,DSBP-P-000585,definition,act on past-due accounts by suspending cards or accounts and referring them to collections
+DSBP-P-000586,Manage Card Delinquency and Collections Referral,operating mode: periodic,DSBP-P-000585,scopeNote,delinquency monitoring runs periodically
 DSBP-P-000586,Manage Card Delinquency and Collections Referral,input: delinquency and payment data,DSBP-P-000585,keyInputFlow,Delinquency and payment data
 DSBP-P-000586,Manage Card Delinquency and Collections Referral,label kept,DSBP-P-000585,altLabel,Manage Card Delinquency and Collections Referral
 DSBP-P-000586,Manage Card Delinquency and Collections Referral,alternative label kept,DSBP-P-000585,altLabel,Manage Bad Debt
@@ -185,7 +194,51 @@ DSBP-P-000583,Manage Reimbursement,status tracking and reconciliation,DSBP-P-000
 DSBP-P-000583,Manage Reimbursement,payment-authority rule,DSBP-P-000582,scopeNote,"it never moves funds, which remains with Finance/Treasury execution"
 DSBP-P-000583,Manage Reimbursement,customer credits in invoice form,DSBP-P-000582,scopeNote,Customer credits that take invoice form execute through Manage Customer Invoicing and Billing controls
 DSBP-P-000583,Manage Reimbursement,claim disputes and escalation,DSBP-P-000582,scopeNote,Claim disputes are resolved at program level against program terms; unresolved disputes escalate per the applicable agreements
-DSBP-P-000583,Manage Reimbursement,"definition: rebates, credits, reimbursements",DSBP-P-000582,definition,"administer the rebates, credits, and other reimbursements owed under the program's terms"
+DSBP-P-000583,Manage Reimbursement,definition: rebates and credits,DSBP-P-000582,definition,administer the rebates and credits owed to customers under the program's terms
+DSBP-P-000583,Manage Reimbursement,operating mode: event-driven,DSBP-P-000582,scopeNote,reimbursement runs as claims arrive (event-driven)
 DSBP-P-000583,Manage Reimbursement,input: claims,DSBP-P-000582,keyInputFlow,Claims
 DSBP-P-000583,Manage Reimbursement,input: delegations of authority,DSBP-P-000582,keyInputFlow,delegations of authority
 DSBP-P-000583,Manage Reimbursement,label kept,DSBP-P-000582,altLabel,Manage Reimbursement
+DSBP-P-000466,Define Pricing Measurement Framework,"in scope: Define pricing measures, baselines, targets, responsibilities, data sources, and review cadence",DSBP-P-000460,scopeNote,"Define offer, pricing, channel, network, communications, and operating-model measures, baselines, targets, responsibilities, data sources, and review cadence"
+DSBP-P-000466,Define Pricing Measurement Framework,out of scope: performance measurement (CM-1-3-3-2-3),DSBP-P-000460,scopeNote,"Analyze Pricing Performance, DSBP-P-000464"
+DSBP-P-000472,Define Channel Measurement Framework,"in scope: Define channel measures, baselines, targets, responsibilities, data sources, and review cadence",DSBP-P-000460,scopeNote,"Define offer, pricing, channel, network, communications, and operating-model measures, baselines, targets, responsibilities, data sources, and review cadence"
+DSBP-P-000472,Define Channel Measurement Framework,measure: throughput (definition),DSBP-P-000460,scopeNote,"Channel measures span coverage, throughput"
+DSBP-P-000477,Define Network Measurement Framework,"in scope: Define network measures, baselines, targets, responsibilities, data sources, and review cadence",DSBP-P-000460,scopeNote,"Define offer, pricing, channel, network, communications, and operating-model measures, baselines, targets, responsibilities, data sources, and review cadence"
+DSBP-P-000477,Define Network Measurement Framework,measure: throughput (definition),DSBP-P-000460,scopeNote,"Network measures span coverage against targets, throughput"
+DSBP-P-000485,Define Marketing Communications Measurement Framework,"in scope: Define communications measures, baselines, targets, responsibilities, data sources, and review cadence",DSBP-P-000460,scopeNote,"Define offer, pricing, channel, network, communications, and operating-model measures, baselines, targets, responsibilities, data sources, and review cadence"
+DSBP-P-000491,Define Operating Model Measurement Framework,"in scope: Define operating-model measures, baselines, targets, responsibilities, data sources, and review cadence",DSBP-P-000460,scopeNote,"Define offer, pricing, channel, network, communications, and operating-model measures, baselines, targets, responsibilities, data sources, and review cadence"
+DSBP-P-000562,Measure & report,in scope: Execute approved sales-performance measures under the frameworks,DSBP-P-000545,scopeNote,execute approved sales-performance measures
+DSBP-P-000562,Measure & report,"in scope: produce evidence-layer pursuit, conversion, account, and serving views with variance findings",DSBP-P-000545,scopeNote,"producing evidence-layer pursuit, conversion, account, and serving views and variance findings"
+DSBP-P-000562,Measure & report,in scope: route candidate KPI proposals through the KPI Store,DSBP-P-000545,scopeNote,routing candidate KPI proposals through the KPI Store
+DSBP-P-000562,Measure & report,out of scope: KPI publication (KPI Store),DSBP-P-000545,scopeNote,rather than publishing enterprise KPIs
+DSBP-P-000528,Integrated Marketing Planning (Advertising),in scope: Consolidate campaign advertising and media needs into one integrated plan,DSBP-P-000529,scopeNote,consolidating campaign-level advertising and media needs into one integrated advertising plan
+DSBP-P-000528,Integrated Marketing Planning (Advertising),in scope: maintain the integrated calendar and budget envelope under delegated authority,DSBP-P-000529,scopeNote,maintaining the integrated advertising calendar and budget envelope under the applicable delegation of authority
+DSBP-P-000528,Integrated Marketing Planning (Advertising),in scope: prioritize and resolve cross-campaign conflicts within the approved envelope,DSBP-P-000529,scopeNote,"resolving conflicts across campaigns, brands, and channels within the approved envelope"
+DSBP-P-000528,Integrated Marketing Planning (Advertising),in scope: issue the plan through procurement and execution controls,DSBP-P-000529,scopeNote,through the procurement and execution controls
+DSBP-P-000528,Integrated Marketing Planning (Advertising),out of scope: Media/advertising strategy (CM-1-3-3-5-1/-3),DSBP-P-000529,scopeNote,"It implements the approved media strategy (Define Media Strategy, DSBP-P-000479) and advertising strategy"
+DSBP-P-000528,Integrated Marketing Planning (Advertising),"out of scope: buying/placement execution (Procurement, CM-1-3-6-5)",DSBP-P-000529,scopeNote,"media buying commitment (Procurement, authorized process)"
+DSBP-P-000528,Integrated Marketing Planning (Advertising),"out of scope: claim approval (Legal, Compliance)",DSBP-P-000529,scopeNote,"claim/disclosure approval (Legal, Compliance)"
+DSBP-P-000528,Integrated Marketing Planning (Advertising),"out of scope: budget approval/new funding (Finance, management)",DSBP-P-000529,scopeNote,"budget approval and new funding (Finance, management authorities)"
+DSBP-P-000542,Create Promotional Event Calendar,"in scope: synchronize iteratively with communications, advertising, supply, and forecast inputs",DSBP-P-000544,scopeNote,"synchronize with communications, advertising, supply, and forecast inputs"
+DSBP-P-000542,Create Promotional Event Calendar,in scope: maintain the calendar,DSBP-P-000544,scopeNote,maintaining the calendar as events change
+DSBP-P-000542,Create Promotional Event Calendar,out of scope: Event execution (CM-1-3-6-5),DSBP-P-000544,scopeNote,event execution (DSBP-P-000570)
+DSBP-P-000543,Create Point Of Purchase (Pop) Promotional Calendar,in scope: Schedule POP promotional activity by site cluster and period,DSBP-P-000544,scopeNote,schedule readiness-confirmed promotional events and POP activity by site cluster and period
+DSBP-P-000543,Create Point Of Purchase (Pop) Promotional Calendar,in scope: coordinate material and display readiness,DSBP-P-000544,scopeNote,coordinates material and display readiness
+DSBP-P-000543,Create Point Of Purchase (Pop) Promotional Calendar,in scope: maintain the calendar within the POS boundaries,DSBP-P-000544,scopeNote,The POS exclusions apply
+DSBP-P-000543,Create Point Of Purchase (Pop) Promotional Calendar,out of scope: POS execution/merchandising (CM-1-3-6-5/-7),DSBP-P-000544,scopeNote,POS execution and merchandising (DSBP-P-000570)
+DSBP-P-000543,Create Point Of Purchase (Pop) Promotional Calendar,boundary: brand standards (CM-1-3-6-7),DSBP-P-000544,scopeNote,brand standards ownership (DSBP-P-000590)
+DSBP-P-000533,Develop / Update Marketing Mix Model,in scope: state assumptions and confidence,DSBP-P-000536,scopeNote,states its assumptions and confidence
+DSBP-P-000535,Define Resource Allocation / Budgets,in scope: maintain allocations as plans change,DSBP-P-000536,scopeNote,maintains allocations as plans change
+DSBP-P-000535,Define Resource Allocation / Budgets,operating mode: periodic,DSBP-P-000536,scopeNote,"Allocation runs periodically, within the planning cycle"
+DSBP-P-000575,Set Up Prospect,in scope: Application capture and completeness validation,DSBP-P-000584,scopeNote,capturing applications and validating completeness
+DSBP-P-000575,Set Up Prospect,"in scope: initiation of Credit, KYC, Compliance, Master Data, contract, and program-eligibility controls",DSBP-P-000584,scopeNote,"initiating the Credit, KYC, Compliance, Master Data, contract, and program-eligibility controls"
+DSBP-P-000575,Set Up Prospect,in scope: requests for governed record creation,DSBP-P-000584,scopeNote,"requesting governed customer, member, and card-account records"
+DSBP-P-000575,Set Up Prospect,out of scope: Credit decisions and limit setting (CM-1-3-7-4),DSBP-P-000584,scopeNote,Credit and limit decisions
+DSBP-P-000575,Set Up Prospect,out of scope: master-data record ownership and writes outside governed submission (CM-1-3-7-1),DSBP-P-000584,scopeNote,master-data writes outside governed submission
+DSBP-P-000578,Manage Additional Card Services,in scope: Service enrollment administration,DSBP-P-000584,scopeNote,administering enrollments in supplementary services
+DSBP-P-000578,Manage Additional Card Services,in scope: service transaction capture and routing to billing coordination,DSBP-P-000584,scopeNote,"capturing service transactions, which bill through the same program billing-coordination boundary"
+DSBP-P-000587,"Analyze, Report, and Confirm Card Transactions",in scope: Transaction validation and completeness confirmation,DSBP-P-000580,scopeNote,validating captured transactions for completeness and accuracy
+DSBP-P-000587,"Analyze, Report, and Confirm Card Transactions",in scope: billing-cycle transaction confirmation,DSBP-P-000580,scopeNote,confirming transaction sets for billing cycles
+DSBP-P-000577,Manage Fraudulent Transactions,"in scope: dispute, fraud-claim, and chargeback initiation and coordination through the applicable acquirer, issuer, processor, O2C, or legal processes",DSBP-P-000580,scopeNote,"dispute, fraud-claim, and chargeback initiation and coordination"
+DSBP-P-000586,Manage Card Delinquency and Collections Referral,out of scope: credit limit decisions (CM-1-3-7-4),DSBP-P-000585,scopeNote,Customer credit limits and risk codes
+DSBP-P-000583,Manage Reimbursement,out of scope: invoice and credit-memo issuance outside CM-1-3-8-1 controls,DSBP-P-000582,scopeNote,"Invoice creation, distribution, correction, reversal, credit memos"

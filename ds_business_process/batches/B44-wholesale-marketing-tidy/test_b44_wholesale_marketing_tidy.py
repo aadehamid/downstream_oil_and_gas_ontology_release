@@ -105,8 +105,13 @@ def test_each_merged_process_leaves_and_its_survivor_stays(b28, built):
 def test_each_survivor_takes_the_merged_process_s_sources_inputs_and_labels(b28, built):
     before, g, gone_to = b28[0], built[0], built[7]
     for gone, into in gone_to.items():
-        for p in (DCTERMS.source, DCTERMS.references, d.DSBP.keyInputFlow):
+        for p in (DCTERMS.source, DCTERMS.references):
             assert set(before.objects(iri(gone), p)) <= set(g.objects(iri(into), p)), (gone, p)
+        # Inputs: all but those the text changes take away, which name the survivor's own merged parts.
+        removed = {r["old"] for r in b44.read_csv("text-changes.csv")
+                   if r["process"] == into and r["predicate"] == "keyInputFlow" and r["op"] == "remove"}
+        kept = {o for o in before.objects(iri(gone), d.DSBP.keyInputFlow) if str(o) not in removed}
+        assert kept <= set(g.objects(iri(into), d.DSBP.keyInputFlow)), gone
         names = set(before.objects(iri(gone), SKOS.prefLabel)) | set(before.objects(iri(gone), SKOS.altLabel))
         assert names <= set(g.objects(iri(into), SKOS.altLabel)), gone
         assert Literal(b44.REVISED_NOTE, lang="en") in set(g.objects(iri(into), SKOS.changeNote))
@@ -230,15 +235,52 @@ def test_a_text_change_not_found_once_is_refused(b28):
 # Cross-references and evidence ------------------------------------------------------------------------------------------
 
 def test_no_other_process_names_a_merged_process_by_its_label(b28, built):
+    """Preferred and alternative labels both: a text that names a merged process by either must be its survivor's own
+    "formerly" sentence."""
     before, g, gone_to = b28[0], built[0], built[7]
-    labels = {str(before.value(iri(gone), SKOS.prefLabel)): gone for gone in gone_to}
+    labels = {str(o): gone for gone in gone_to
+              for o in list(before.objects(iri(gone), SKOS.prefLabel)) + list(before.objects(iri(gone), SKOS.altLabel))}
+    formerly = {gone: str(before.value(iri(gone), SKOS.prefLabel)) for gone in gone_to}
     for s in d.processes(g):
         for p in (SKOS.definition, SKOS.scopeNote):
             for o in g.objects(s, p):
                 for label, gone in labels.items():
                     if label in str(o):
                         assert d.local_id(str(s)) == gone_to[gone], (s, label)
-                        assert f"formerly {label}, {gone}" in str(o), (s, label)
+                        assert f"formerly {formerly[gone]}, {gone}" in str(o), (s, label)
+
+
+def strip_codes(text: str) -> str:
+    """An item's words without its bracketed references, case and spacing ignored."""
+    return " ".join(re.sub(r"\s*\([^)]*\)", "", text).lower().split())
+
+
+def test_every_scope_item_of_a_merged_process_is_accounted_for(b28, built, fidelity):
+    """The fidelity table's completeness guard: each item of a merged process's in-scope and out-of-scope lists is in
+    its survivor's definition or scope note, word for word without its bracketed codes, or the table has a row for it
+    (its item reads "in scope: ..." or "out of scope: ...")."""
+    before, g, gone_to = b28[0], built[0], built[7]
+    listed = {(r["removed"], r["item"]) for r in fidelity}
+    for gone, into in gone_to.items():
+        held = strip_codes(" ".join(str(o) for p in (SKOS.definition, SKOS.scopeNote) for o in g.objects(iri(into), p)))
+        note = str(before.value(iri(gone), SKOS.scopeNote))
+        for line in note.split("\n")[1:]:
+            kind, _, items = line.partition(": ")
+            for item in items.split(" | "):
+                assert strip_codes(item) in held or (gone, f"{kind.lower()}: {item}") in listed, (gone, kind, item)
+
+
+def test_no_survivor_takes_its_own_merged_parts_as_inputs(b28, built):
+    """A survivor's inputs name none of the processes merged into it, by their old codes, nor itself."""
+    rows, gone_to = b28[1], built[7]
+    code = {r["new_iri"]: d.local_id(r["baseline_iri"]) for r in rows if r.get("new_iri")}
+    for into in set(gone_to.values()):
+        mine = {code[str(iri(x))] for x in [into] + [k for k, v in gone_to.items() if v == into]}
+        for o in built[0].objects(iri(into), d.DSBP.keyInputFlow):
+            cited = set(re.findall(r"CM-[\d-]+\d", str(o)))
+            assert not cited & mine, (into, str(o))
+        inputs = [str(o).lower() for o in built[0].objects(iri(into), d.DSBP.keyInputFlow)]
+        assert len(inputs) == len(set(inputs)), into
 
 
 def test_the_card_survivors_cite_the_four_card_operators_terms(built):

@@ -123,8 +123,8 @@ PREDICATES = {"prefLabel": SKOS.prefLabel, "altLabel": SKOS.altLabel, "definitio
 
 def apply_text(g: rdflib.Graph, rows: list[dict]) -> None:
     """Each row changes one statement of one process: ``set`` replaces every value of the predicate, ``add`` adds one,
-    ``replace`` changes the old text, found exactly once in the one value, to the new, and ``append`` adds text to the
-    end of the one value."""
+    ``remove`` takes away the one value equal to the old text, ``replace`` changes the old text, found exactly once in
+    the one value (of several, the one that holds it), to the new, and ``append`` adds text to the end of the one value."""
     for r in rows:
         s, p = iri(r["process"]), PREDICATES[r["predicate"]]
         values = list(g.objects(s, p))
@@ -133,7 +133,16 @@ def apply_text(g: rdflib.Graph, rows: list[dict]) -> None:
             g.add((s, p, _term(r)))
         elif r["op"] == "add":
             g.add((s, p, _term(r)))
+        elif r["op"] == "remove":
+            gone = [o for o in values if str(o) == unescape(r["old"])]
+            if len(gone) != 1:
+                raise ValueError(f"{r['process']} {r['predicate']}: {r['old'][:60]!r} is found {len(gone)} times; "
+                                 f"it must be found once")
+            g.remove((s, p, gone[0]))
         elif r["op"] in ("replace", "append"):
+            if r["op"] == "replace" and len(values) > 1:
+                # A replacement on a predicate with several values edits the one value that holds the old text.
+                values = [v for v in values if unescape(r["old"]) in str(v)] or values
             if len(values) != 1:
                 raise ValueError(f"{r['process']} {r['predicate']}: {len(values)} values; a text edit needs one")
             text, old = str(values[0]), unescape(r["old"])
