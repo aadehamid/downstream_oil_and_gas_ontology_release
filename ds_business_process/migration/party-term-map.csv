@@ -1,0 +1,680 @@
+baseline_iri,new_iri,status,note
+https://w3id.org/mpc/ontology/modules/party/Address,https://w3id.org/ds-bp/ontology/Address,retained,Generic entity model; maps to OMG Commons / FIBO / ORG / IOF where given.
+https://w3id.org/mpc/ontology/modules/party/Agreement,https://w3id.org/ds-bp/ontology/Agreement,retained,Generic entity model; maps to OMG Commons / FIBO / ORG / IOF where given.
+https://w3id.org/mpc/ontology/modules/party/Brand,https://w3id.org/ds-bp/ontology/Brand,modified,"definition names the franchise, the new label of the brand-license agreement type, and the statute's sense of a trademark"
+https://w3id.org/mpc/ontology/modules/party/ContactPoint,https://w3id.org/ds-bp/ontology/ContactPoint,retained,Generic entity model; maps to OMG Commons / FIBO / ORG / IOF where given.
+https://w3id.org/mpc/ontology/modules/party/CustomerAccount,https://w3id.org/ds-bp/ontology/CustomerAccount,modified,"definition drops the company-code assignment, whose property is held; cites FIBO's Account, which it matches closely; its scope note names the buyer role, the new label of sold-to"
+https://w3id.org/mpc/ontology/modules/party/CustomerClass,https://w3id.org/ds-bp/ontology/CustomerClass,retained,Generic entity model; maps to OMG Commons / FIBO / ORG / IOF where given.
+https://w3id.org/mpc/ontology/modules/party/CustomerSourcing,,excluded,"One company's system landscape or business lines (DSBP-DEC-0006; decision pack 1, decision 2)."
+https://w3id.org/mpc/ontology/modules/party/CustomerSystem,,excluded,"One company's system landscape or business lines (DSBP-DEC-0006; decision pack 1, decision 2)."
+https://w3id.org/mpc/ontology/modules/party/DataFlow,,excluded,"One company's system landscape or business lines (DSBP-DEC-0006; decision pack 1, decision 2)."
+https://w3id.org/mpc/ontology/modules/party/ExternalIdentifier,https://w3id.org/ds-bp/ontology/ExternalIdentifier,retained,Generic entity model; maps to OMG Commons / FIBO / ORG / IOF where given.
+https://w3id.org/mpc/ontology/modules/party/LineOfBusiness,,excluded,"One company's system landscape or business lines (DSBP-DEC-0006; decision pack 1, decision 2)."
+https://w3id.org/mpc/ontology/modules/party/Organization,https://w3id.org/ds-bp/ontology/Organization,retained,Generic entity model; maps to OMG Commons / FIBO / ORG / IOF where given.
+https://w3id.org/mpc/ontology/modules/party/Party,https://w3id.org/ds-bp/ontology/Party,retained,Generic entity model; maps to OMG Commons / FIBO / ORG / IOF where given.
+https://w3id.org/mpc/ontology/modules/party/PartyRelationship,https://w3id.org/ds-bp/ontology/PartyRelationship,retained,Generic entity model; maps to OMG Commons / FIBO / ORG / IOF where given.
+https://w3id.org/mpc/ontology/modules/party/PartyRole,https://w3id.org/ds-bp/ontology/PartyRole,retained,Generic entity model; maps to OMG Commons / FIBO / ORG / IOF where given.
+https://w3id.org/mpc/ontology/modules/party/PartyTransactionAssociation,https://w3id.org/ds-bp/ontology/PartyTransactionAssociation,retained,Generic entity model; maps to OMG Commons / FIBO / ORG / IOF where given.
+https://w3id.org/mpc/ontology/modules/party/Person,https://w3id.org/ds-bp/ontology/Person,retained,Generic entity model; maps to OMG Commons / FIBO / ORG / IOF where given.
+https://w3id.org/mpc/ontology/modules/party/Product,https://w3id.org/ds-bp/ontology/Product,retained,"definition unchanged; its scope note no longer names one company's annual report or 1.2's working file (the research proposed a new definition; kept, since the repository still has no product module, decision pack 2, ORG-S-6)"
+https://w3id.org/mpc/ontology/modules/party/Site,https://w3id.org/ds-bp/ontology/Site,modified,"definition drops the airport location and the pipeline delivery point, both held; cites the public definitions of its site types"
+https://w3id.org/mpc/ontology/modules/party/SiteBrandAssignment,https://w3id.org/ds-bp/ontology/SiteBrandAssignment,retained,Generic entity model; maps to OMG Commons / FIBO / ORG / IOF where given.
+https://w3id.org/mpc/ontology/modules/party/SystemAttribute,,excluded,"One company's system landscape or business lines (DSBP-DEC-0006; decision pack 1, decision 2)."
+https://w3id.org/mpc/ontology/modules/party/SystemRecord,,excluded,"One company's system landscape or business lines (DSBP-DEC-0006; decision pack 1, decision 2)."
+https://w3id.org/mpc/ontology/modules/party/accountFacet,https://w3id.org/ds-bp/ontology/accountFacet,retained,"kept unchanged: its facets (brand status, contract type, product line, segment, geography, delivery tier) name no one company's values"
+https://w3id.org/mpc/ontology/modules/party/accountStatus,https://w3id.org/ds-bp/ontology/accountStatus,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/address-usage,https://w3id.org/ds-bp/ontology/address-usage,retained,Generic code list.
+https://w3id.org/mpc/ontology/modules/party/address-usage/billing,https://w3id.org/ds-bp/ontology/address-usage/billing,retained,Generic code-list value.
+https://w3id.org/mpc/ontology/modules/party/address-usage/mailing,https://w3id.org/ds-bp/ontology/address-usage/mailing,retained,Generic code-list value.
+https://w3id.org/mpc/ontology/modules/party/address-usage/operating-location,https://w3id.org/ds-bp/ontology/address-usage/operating-location,retained,Generic code-list value.
+https://w3id.org/mpc/ontology/modules/party/address-usage/registered-office,https://w3id.org/ds-bp/ontology/address-usage/registered-office,retained,Generic code-list value.
+https://w3id.org/mpc/ontology/modules/party/addressUsage,https://w3id.org/ds-bp/ontology/addressUsage,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/agreement-type,https://w3id.org/ds-bp/ontology/agreement-type,retained,Generic code list.
+https://w3id.org/mpc/ontology/modules/party/agreement-type/brand-license,https://w3id.org/ds-bp/ontology/agreement-type/brand-license,modified,"label Franchise, the Petroleum Marketing Practices Act's term for the same agreements; 1.2's label kept as an alternative label"
+https://w3id.org/mpc/ontology/modules/party/agreement-type/consignment-commission,https://w3id.org/ds-bp/ontology/agreement-type/consignment-commission,retained,"PMPA names ""sale, consignment, or distribution"" of motor fuel; Phillips 66 and Sunoco name consignment or commission agents."
+https://w3id.org/mpc/ontology/modules/party/agreement-type/exchange-buy-sell,https://w3id.org/ds-bp/ontology/agreement-type/exchange-buy-sell,retained,"Valero, HF Sinclair, Delek US."
+https://w3id.org/mpc/ontology/modules/party/agreement-type/fleet-card-program,,excluded,held: No source read at 3 companies.
+https://w3id.org/mpc/ontology/modules/party/agreement-type/fuel-supply,https://w3id.org/ds-bp/ontology/agreement-type/fuel-supply,retained,PMPA franchise covers branded supply; 5 to 6 companies name branded and unbranded supply.
+https://w3id.org/mpc/ontology/modules/party/agreement-type/offtake,,excluded,held: No source read at 3 companies.
+https://w3id.org/mpc/ontology/modules/party/agreement-type/throughput-storage,https://w3id.org/ds-bp/ontology/agreement-type/throughput-storage,retained,"26 CFR 48.4081-1: a position holder ""has a contractual agreement with the terminal operator for the use of storage facilities and terminaling services""."
+https://w3id.org/mpc/ontology/modules/party/agreementType,https://w3id.org/ds-bp/ontology/agreementType,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/appliesTo,https://w3id.org/ds-bp/ontology/appliesTo,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/assignsBrand,https://w3id.org/ds-bp/ontology/assignsBrand,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/atSite,https://w3id.org/ds-bp/ontology/atSite,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/attribute-category,,excluded,"One company's code list (systems, tiers, sourcings, attributes, dealer codes, lines of business, classes of trade)."
+https://w3id.org/mpc/ontology/modules/party/attribute-category/create,,excluded,Value of an excluded company code list.
+https://w3id.org/mpc/ontology/modules/party/attribute-category/enrich,,excluded,Value of an excluded company code list.
+https://w3id.org/mpc/ontology/modules/party/attribute/dealer-master/create/mdg-sap-customer-id,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/dealer-master/create/territory-manager,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/dealer-master/enrich/businessassociateid,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/dealer-master/enrich/corporationname,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/dealer-master/enrich/createdatetime,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/dealer-master/enrich/createuserid,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/dealer-master/enrich/dbaname,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/dealer-master/enrich/housenumber,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/dealer-master/enrich/legacycustomernumber,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/dealer-master/enrich/mailingaddrline1,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/dealer-master/enrich/mailingaddrline2,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/dealer-master/enrich/mailingcity,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/dealer-master/enrich/mailingstate,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/dealer-master/enrich/mailingzipcode,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/dealer-master/enrich/newcustomer,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/dealer-master/enrich/repcustmasterid,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/dealer-master/enrich/taxid,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/dealer-master/enrich/updatedatetime,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/dealer-master/enrich/updateuserid,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/polaris/create/address-line-1,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/polaris/create/address-line-2,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/polaris/create/address-line-3,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/polaris/create/city,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/polaris/create/description,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/polaris/create/fax,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/polaris/create/inactive-indicator-flag,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/polaris/create/sap-customer-no,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/polaris/create/state-province-id,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/polaris/create/tax-identification,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/polaris/create/work-phone,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/polaris/create/zip-code,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/polaris/enrich/affiliate-company-flag,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/polaris/enrich/alias,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/polaris/enrich/cr-incentive-flag,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/polaris/enrich/credit-limit,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/polaris/enrich/entity-identification,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/polaris/enrich/id,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/polaris/enrich/joint-tariff-flag,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/polaris/enrich/mpa-flag,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/polaris/enrich/name-legal-name,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/polaris/enrich/user-id,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/polaris/enrich/user-note,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/polaris/enrich/user-update-date,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/polaris/enrich/vendor-number,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/create/abbreviation,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/create/address,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/create/alpha-code,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/create/contract-display-name,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/create/fein,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/create/invoice-display-name,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/create/name,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/create/office-name,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/create/sap-customer-number,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/abbreviation-extension,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/account-code,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/accounts-payable-contact,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/action,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/annual-license-number,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/ar-number,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/banking-details,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/basis,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/broker-account-number,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/broker-fee-in-usd,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/broker-fee-uom,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/broker-reconcile-method,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/building-name,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/business-associate-id,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/business-associate-name,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/calculation-date,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/class-of-trade,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/comments,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/commodities,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/contract-administrator,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/contract-coversheet,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/correspondence-tab,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/currency,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/customer-portal-setup,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/customer-status,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/data-profile,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/days-after-the-invoice-frequency-and-date,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/deal,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/deal-type,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/deferred,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/delivery-method,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/department,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/description,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/domestic-foreign,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/ecofirm-batch-id,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/email,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/exclude-from-inhouse-rules,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/exempt-type,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/exemption,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/fax-number,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/financial-uom,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/first-name-middle-initial,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/follow-up-method,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/from-date-to-date,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/invoice-frequency,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/invoice-type,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/invoicing-configuration,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/is-cash-broker,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/last-legal-name,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/last-name,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/legacy-id,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/license,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/license-type,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/limit-bol,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/line-of-business,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/locale-id,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/maximum-of-bol,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/movement-type,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/multiple-internal-ba-s,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/name-2-legal-name,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/net-out-contact,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/net-out-customer,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/net-out-frequency-calculation-date,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/office-abbreviation,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/office-address-line-1-2,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/office-address-type,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/office-city,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/office-country,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/office-name,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/office-postal-code,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/office-state,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/origin-location-destination-location,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/pager,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/parent-business-associate-creation,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/payment-term,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/payment-type,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/per-carrier,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/per-load,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/per-movement,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/permanent-license-number,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/phone-number,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/pidx-supplier-id,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/postal-code-range,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/postal-route,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/primary-contact,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/print,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/print-frequency,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/print-hold-status,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/printing-frequency-type,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/product,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/provision-currency,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/provision-precision,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/provision-uom,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/relationship,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/relationships,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/removal-of-special-characters-w-n-abbr,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/revision-date,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/revision-user,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/rfs-accountant,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/sap-net-out-profit-cntr,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/sap-vendor,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/scac,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/single-acct-period,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/site-nbr,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/supplier-id,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/taboot,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/tabs-seller-id,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/tax-class-attribute,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/tax-entity,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/tds-seller-id,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/term,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/territory-manager-code-attribute,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/tid-nbr,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/title,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/trader-contact,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/trader-manager,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/trading-qty-term,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/trading-schd-qty-term,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/trading-uom,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/trans-id,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/transaction-type,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/update-parent-ba-on-trading-ba,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/rightangle/enrich/use-regards,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/create/account-manager,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/create/account-name,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/create/business-segment,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/create/collection-specialist,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/create/company-type,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/create/credit-block,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/create/credit-monitor-desk-code,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/create/credit-type,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/create/financial-statement,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/create/financial-statement-request-frequency,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/account-status,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/accounttype,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/address-search,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/alternative-phone,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/approved-customer-id,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/bad-debt,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/bloomberg-api-flag,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/bloomberg-api-last-updated-start-finish,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/business-type,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/cik,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/class-of-trade,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/community-access,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/credit-company-description,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/credit-monitor,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/credit-monitor-old,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/credit-parent-account,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/customer-class,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/established-date,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/holdordind,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/industry,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/mailing-city,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/mailing-country,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/mailing-state-province,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/mailing-street,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/mailing-zip-postal-code,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/mktg-director-manager,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/mpc-diesel-volume,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/mpc-gas-volume,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/peer-group,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/phone,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/physical-city,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/physical-search,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/physical-state-province,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/physical-street,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/physical-zip-postal-code,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/private-equity,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/product-description,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/region,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/region-manager,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/sales-manager,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/ticker-symbol,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/watch-list,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/website,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/salesforce/enrich/year-started,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-mdg/create/authorization-group,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-mdg/create/bp-role-auth-group,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-mdg/create/business-partner-id-group,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-mdg/create/city,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-mdg/create/identification-number,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-mdg/create/name-legal-name,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-mdg/create/postal-code,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-mdg/create/region,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-mdg/create/tax-number,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-mdg/enrich/address,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-mdg/enrich/address-usage,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-mdg/enrich/authorization-group,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-mdg/enrich/bp-role-collections-management,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-mdg/enrich/bp-role-customer,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-mdg/enrich/bp-role-fi-customer,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-mdg/enrich/bp-role-sap-credit-management,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-mdg/enrich/bp-type,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-mdg/enrich/common-data,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-mdg/enrich/contact-person,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-mdg/enrich/date-founded,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-mdg/enrich/district,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-mdg/enrich/erp-customer,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-mdg/enrich/fax,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-mdg/enrich/financial-service-data,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-mdg/enrich/identification-numbers-zbaid,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-mdg/enrich/language,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-mdg/enrich/legal-entity,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-mdg/enrich/organization-data,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-mdg/enrich/partner-description,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-mdg/enrich/partner-id,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-mdg/enrich/relationship-category,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-mdg/enrich/street-3,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-mdg/enrich/tax-numbers,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-mdg/enrich/telephone,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-mdg/enrich/title,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-s4hana/create/business-partner-group,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-s4hana/create/business-partner-role,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-s4hana/enrich/authorization-group,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-s4hana/enrich/bp-role-auth-group,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-s4hana/enrich/city,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-s4hana/enrich/customer-group,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-s4hana/enrich/identification-number,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-s4hana/enrich/name-legal-name,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-s4hana/enrich/postal-code,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-s4hana/enrich/region,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attribute/sap-s4hana/enrich/tax-number,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/attributeCategory,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
+https://w3id.org/mpc/ontology/modules/party/authorizesBrandAtSite,https://w3id.org/ds-bp/ontology/authorizesBrandAtSite,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/carries,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
+https://w3id.org/mpc/ontology/modules/party/class-of-trade,,excluded,Dealer tank wagon moves to the customer-class list (EIA); multi-site throughput is one company's.
+https://w3id.org/mpc/ontology/modules/party/class-of-trade/dtw,,excluded,Value of an excluded company code list.
+https://w3id.org/mpc/ontology/modules/party/class-of-trade/mst,,excluded,Value of an excluded company code list.
+https://w3id.org/mpc/ontology/modules/party/classValue,https://w3id.org/ds-bp/ontology/classValue,modified,definition names the two sales-type groupings that replace 1.2's four groups
+https://w3id.org/mpc/ontology/modules/party/classifiedAs,https://w3id.org/ds-bp/ontology/classifiedAs,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/companyCode,,excluded,"held: Names a field of one ERP product (""company code""). A generic ""booking legal entity"" link needs a source; held (H-8)."
+https://w3id.org/mpc/ontology/modules/party/contact-type,https://w3id.org/ds-bp/ontology/contact-type,retained,Generic code list.
+https://w3id.org/mpc/ontology/modules/party/contact-type/email,https://w3id.org/ds-bp/ontology/contact-type/email,retained,Generic code-list value.
+https://w3id.org/mpc/ontology/modules/party/contact-type/fax,https://w3id.org/ds-bp/ontology/contact-type/fax,retained,Generic code-list value.
+https://w3id.org/mpc/ontology/modules/party/contact-type/telephone,https://w3id.org/ds-bp/ontology/contact-type/telephone,retained,Generic code-list value.
+https://w3id.org/mpc/ontology/modules/party/contactType,https://w3id.org/ds-bp/ontology/contactType,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/correspondsTo,,excluded,"held: it links the business lifecycle stages to the system stages, which are held"
+https://w3id.org/mpc/ontology/modules/party/coversBrand,https://w3id.org/ds-bp/ontology/coversBrand,modified,"definition names the franchise, the new label of the brand-license agreement type"
+https://w3id.org/mpc/ontology/modules/party/creditTerms,https://w3id.org/ds-bp/ontology/creditTerms,retained,"kept unchanged; its definition still names the credit roll-up relationship type, which is held, and changes when that type returns or leaves"
+https://w3id.org/mpc/ontology/modules/party/customer-class,https://w3id.org/ds-bp/ontology/customer-class,modified,the code list's definition no longer names one company's classification and measure; it groups the classes by EIA's two sales types
+https://w3id.org/mpc/ontology/modules/party/customer-class/asphalt-bitumen-buyer,,excluded,held: No public source read names an asphalt buyer class at 3 companies; product scheme carries asphalt.
+https://w3id.org/mpc/ontology/modules/party/customer-class/brand-attached-resellers,,excluded,"One company's grouping; replaced by EIA sales types (sales for resale, sales to end users)."
+https://w3id.org/mpc/ontology/modules/party/customer-class/branded-jobber,https://w3id.org/ds-bp/ontology/customer-class/branded-jobber,modified,label Branded distributor: a distributor that is a franchisee under the Petroleum Marketing Practices Act; drops 1.2's company classification code
+https://w3id.org/mpc/ontology/modules/party/customer-class/commercial-industrial-end-user,https://w3id.org/ds-bp/ontology/customer-class/commercial-industrial-end-user,modified,"definition drops the usual pattern, which named the held fleet-card agreement type; sits under EIA's sales to end users"
+https://w3id.org/mpc/ontology/modules/party/customer-class/crude-oil-customer,,excluded,held: One company only; crude sales to other refiners need 3 sources.
+https://w3id.org/mpc/ontology/modules/party/customer-class/direct-dealer,https://w3id.org/ds-bp/ontology/customer-class/direct-dealer,modified,label Branded retailer: a retailer that is a franchisee under the Petroleum Marketing Practices Act; drops 1.2's company classification code
+https://w3id.org/mpc/ontology/modules/party/customer-class/end-users-specialty,,excluded,One company's grouping; replaced by EIA sales types.
+https://w3id.org/mpc/ontology/modules/party/customer-class/exchange-trading-counterparty,,excluded,"A role, not a customer class: replaced by the party role exchange counterparty."
+https://w3id.org/mpc/ontology/modules/party/customer-class/export-customer,,excluded,held: One company only (project evidence); returns with a third source.
+https://w3id.org/mpc/ontology/modules/party/customer-class/forecast-driven-customer,,excluded,One company's planning facet; no public source.
+https://w3id.org/mpc/ontology/modules/party/customer-class/independent-retailer,https://w3id.org/ds-bp/ontology/customer-class/independent-retailer,modified,"label Unbranded retailer: EIA's retailer, not a franchisee of a supplier's brand; drops 1.2's company classification code"
+https://w3id.org/mpc/ontology/modules/party/customer-class/pipeline-customer,,excluded,"A role, not a customer class: replaced by the party role shipper."
+https://w3id.org/mpc/ontology/modules/party/customer-class/spot-market-buyer,,excluded,held: One company only (project evidence); returns with a third source.
+https://w3id.org/mpc/ontology/modules/party/customer-class/terminal-rack-customer,https://w3id.org/ds-bp/ontology/customer-class/terminal-rack-customer,modified,label Rack customer: EIA's rack sales (title transfers at a terminal)
+https://w3id.org/mpc/ontology/modules/party/customer-class/trading-counterparties,,excluded,One company's grouping; trading counterparties are a party role.
+https://w3id.org/mpc/ontology/modules/party/customer-class/unbranded-customer,https://w3id.org/ds-bp/ontology/customer-class/unbranded-customer,modified,"label Unbranded reseller: EIA's reseller, buying without a brand; 1.2's class also took in commercial end users and high-volume retailers, which have their own classes; drops 1.2's company classification code"
+https://w3id.org/mpc/ontology/modules/party/customer-class/wholesale-marketing,https://w3id.org/ds-bp/ontology/customer-class/wholesale-marketing,modified,"label Bulk customer: EIA's bulk sales (larger than a truckload); 1.2 mixed bulk, term and spot, domestic and export; drops 1.2's company classification code"
+https://w3id.org/mpc/ontology/modules/party/customer-class/wholesale-unbranded,,excluded,One company's grouping; replaced by EIA sales types.
+https://w3id.org/mpc/ontology/modules/party/customer-systems,,excluded,"One company's code list (systems, tiers, sourcings, attributes, dealer codes, lines of business, classes of trade)."
+https://w3id.org/mpc/ontology/modules/party/customerRole,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
+https://w3id.org/mpc/ontology/modules/party/dealer-class,,excluded,"One company's code list (systems, tiers, sourcings, attributes, dealer codes, lines of business, classes of trade)."
+https://w3id.org/mpc/ontology/modules/party/dealer-class/2,,excluded,Value of an excluded company code list.
+https://w3id.org/mpc/ontology/modules/party/dealer-class/4,,excluded,Value of an excluded company code list.
+https://w3id.org/mpc/ontology/modules/party/dealer-class/9,,excluded,Value of an excluded company code list.
+https://w3id.org/mpc/ontology/modules/party/describes,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
+https://w3id.org/mpc/ontology/modules/party/evidenceInput,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
+https://w3id.org/mpc/ontology/modules/party/exercisedWithin,https://w3id.org/ds-bp/ontology/exercisedWithin,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/feeds,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
+https://w3id.org/mpc/ontology/modules/party/flow/customer-portal--profisee,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/dealer-master--credit-card-summary,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/dealer-master--prm,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/dealer-master--rightangle,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/dealer-master--salesforce,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/dealer-master--sap-mdg,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/dealer-master--sap-s4hana,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/drop-tank--profisee,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/dtn-file-server--profisee,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/emk3--profisee,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/federal-health--profisee,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/fuelfacs--tasdm,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/gas-buddy--profisee,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/kittyhawk--gravitate,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/kittyhawk--magic,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/kittyhawk--profisee,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/kittyhawk--rcms,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/magic--salesforce,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/polaris--sap-s4hana,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/profisee--data-products-idp,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/quorum--profisee,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/rightangle--allocation-manager,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/rightangle--dealer-master,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/rightangle--gravitate,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/rightangle--kittyhawk,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/rightangle--sap-mdg,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/rightangle--terminal-download,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/rightangle--tfr,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/salesforce--dealer-master,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/salesforce--sap-mdg,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/sap-mdg--dealer-master,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/sap-mdg--magic,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/sap-mdg--polaris,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/sap-mdg--quorum,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/sap-mdg--rightangle,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/sap-mdg--sap-s4hana,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/sap-mdg--sirion,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/sap-mdg--star,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/sap-mdg--terminal-download,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/sap-s4hana--bridger-insight,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/station-pos--dealer-master,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/station-pos--street-price-aggregator,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/street-price-aggregator--prm,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/tax-image-silo--rightangle,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/terminal-download--fuelfacs,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/terminal-upload--kittyhawk,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/tfr--tmis,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/flow/tmt--profisee,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/forAccount,https://w3id.org/ds-bp/ontology/forAccount,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/framedBy,https://w3id.org/ds-bp/ontology/framedBy,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/fromRole,https://w3id.org/ds-bp/ontology/fromRole,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/fromSystem,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
+https://w3id.org/mpc/ontology/modules/party/governedBy,,excluded,"renamed: the core already declares dsbp:governedBy with another meaning, so the property is dsbp:worksUnderAgreement, a new term with the same definition and a public source (decision pack 2, TECH-Q-5)"
+https://w3id.org/mpc/ontology/modules/party/identifiedBy,https://w3id.org/ds-bp/ontology/identifiedBy,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/identifier-type,https://w3id.org/ds-bp/ontology/identifier-type,retained,Generic code list.
+https://w3id.org/mpc/ontology/modules/party/identifier-type/industry-code,https://w3id.org/ds-bp/ontology/identifier-type/industry-code,retained,Structural.
+https://w3id.org/mpc/ontology/modules/party/identifier-type/legacy-identifier,https://w3id.org/ds-bp/ontology/identifier-type/legacy-identifier,retained,Structural.
+https://w3id.org/mpc/ontology/modules/party/identifier-type/public-company-identifier,https://w3id.org/ds-bp/ontology/identifier-type/public-company-identifier,retained,Structural; FIBO PartyRoleIdentifier family.
+https://w3id.org/mpc/ontology/modules/party/identifier-type/sap-ship-to-number,,excluded,One ERP product's number range.
+https://w3id.org/mpc/ontology/modules/party/identifier-type/tax-identifier,https://w3id.org/ds-bp/ontology/identifier-type/tax-identifier,retained,FIBO TaxIdentifier.
+https://w3id.org/mpc/ontology/modules/party/identifierType,https://w3id.org/ds-bp/ontology/identifierType,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/implements,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
+https://w3id.org/mpc/ontology/modules/party/inSystem,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
+https://w3id.org/mpc/ontology/modules/party/issuer,https://w3id.org/ds-bp/ontology/issuer,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/legalName,https://w3id.org/ds-bp/ontology/legalName,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/lifecycle-stage,https://w3id.org/ds-bp/ontology/lifecycle-stage,retained,Generic code list.
+https://w3id.org/mpc/ontology/modules/party/lifecycle-stage/offboarding,https://w3id.org/ds-bp/ontology/lifecycle-stage/offboarding,retained,Business lifecycle stage; its stageProcess links re-pointed (all retained).
+https://w3id.org/mpc/ontology/modules/party/lifecycle-stage/onboarding,https://w3id.org/ds-bp/ontology/lifecycle-stage/onboarding,retained,Business lifecycle stage; its stageProcess links re-pointed (all retained).
+https://w3id.org/mpc/ontology/modules/party/lifecycle-stage/payment-management,https://w3id.org/ds-bp/ontology/lifecycle-stage/payment-management,retained,Business lifecycle stage; its stageProcess links re-pointed (all retained).
+https://w3id.org/mpc/ontology/modules/party/lifecycle-stage/prospect,https://w3id.org/ds-bp/ontology/lifecycle-stage/prospect,retained,Business lifecycle stage; its stageProcess links re-pointed (all retained).
+https://w3id.org/mpc/ontology/modules/party/lifecycle-stage/relationship-management,https://w3id.org/ds-bp/ontology/lifecycle-stage/relationship-management,retained,Business lifecycle stage; its stageProcess links re-pointed (all retained).
+https://w3id.org/mpc/ontology/modules/party/lifecycle-stage/risk-management,https://w3id.org/ds-bp/ontology/lifecycle-stage/risk-management,retained,Business lifecycle stage; its stageProcess links re-pointed (all retained).
+https://w3id.org/mpc/ontology/modules/party/line-of-business,,excluded,"One company's code list (systems, tiers, sourcings, attributes, dealer codes, lines of business, classes of trade)."
+https://w3id.org/mpc/ontology/modules/party/line-of-business/asphalt,,excluded,"One company's line of business (decision pack 1, decision 2)."
+https://w3id.org/mpc/ontology/modules/party/line-of-business/brand,,excluded,"One company's line of business (decision pack 1, decision 2)."
+https://w3id.org/mpc/ontology/modules/party/line-of-business/cardlock,,excluded,"One company's line of business (decision pack 1, decision 2)."
+https://w3id.org/mpc/ontology/modules/party/line-of-business/misc,,excluded,"One company's line of business (decision pack 1, decision 2)."
+https://w3id.org/mpc/ontology/modules/party/line-of-business/petrochemicals,,excluded,"One company's line of business (decision pack 1, decision 2)."
+https://w3id.org/mpc/ontology/modules/party/line-of-business/pipeline-ls,,excluded,"One company's line of business (decision pack 1, decision 2)."
+https://w3id.org/mpc/ontology/modules/party/line-of-business/producers,,excluded,"One company's line of business (decision pack 1, decision 2)."
+https://w3id.org/mpc/ontology/modules/party/line-of-business/renewable-fuels,,excluded,"One company's line of business (decision pack 1, decision 2)."
+https://w3id.org/mpc/ontology/modules/party/line-of-business/sdp,,excluded,"One company's line of business (decision pack 1, decision 2)."
+https://w3id.org/mpc/ontology/modules/party/line-of-business/unbranded,,excluded,"One company's line of business (decision pack 1, decision 2)."
+https://w3id.org/mpc/ontology/modules/party/locatedAt,https://w3id.org/ds-bp/ontology/locatedAt,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/managedUnder,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
+https://w3id.org/mpc/ontology/modules/party/mpcClassification,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
+https://w3id.org/mpc/ontology/modules/party/operating-model,https://w3id.org/ds-bp/ontology/operating-model,retained,Generic code list.
+https://w3id.org/mpc/ontology/modules/party/operating-model/coco,https://w3id.org/ds-bp/ontology/operating-model/coco,retained,"kept as 1.2 has it; the research proposed spelling the acronym out from the OECD Competition Committee's 2013 report, which this batch did not open, so the relabel is owed"
+https://w3id.org/mpc/ontology/modules/party/operating-model/codo,https://w3id.org/ds-bp/ontology/operating-model/codo,retained,"kept as 1.2 has it; the research proposed spelling the acronym out from the OECD Competition Committee's 2013 report, which this batch did not open, so the relabel is owed"
+https://w3id.org/mpc/ontology/modules/party/operating-model/dodo,https://w3id.org/ds-bp/ontology/operating-model/dodo,retained,"kept as 1.2 has it; the research proposed spelling the acronym out from the OECD Competition Committee's 2013 report, which this batch did not open, so the relabel is owed"
+https://w3id.org/mpc/ontology/modules/party/operatingModel,https://w3id.org/ds-bp/ontology/operatingModel,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/participatesIn,https://w3id.org/ds-bp/ontology/participatesIn,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/party-role,https://w3id.org/ds-bp/ontology/party-role,retained,Generic code list.
+https://w3id.org/mpc/ontology/modules/party/party-role/bill-to,https://w3id.org/ds-bp/ontology/party-role/bill-to,relabeled,"label Invoicee, UN/EDIFACT code IV (GS1 EANCOM 3035); definition unchanged (DSBP-DEC-0059)"
+https://w3id.org/mpc/ontology/modules/party/party-role/carrier,https://w3id.org/ds-bp/ontology/party-role/carrier,retained,kept unchanged; cites the public definition of the same role
+https://w3id.org/mpc/ontology/modules/party/party-role/consignee,https://w3id.org/ds-bp/ontology/party-role/consignee,retained,kept unchanged; cites the public definition of the same role
+https://w3id.org/mpc/ontology/modules/party/party-role/dealer,https://w3id.org/ds-bp/ontology/party-role/dealer,modified,"label Retailer, the Petroleum Marketing Practices Act's and EIA's term; 1.2 tied the role to a branded site and a direct agreement, and the brand now comes from the franchise, so the role covers unbranded retailers too"
+https://w3id.org/mpc/ontology/modules/party/party-role/exchange-counterparty,https://w3id.org/ds-bp/ontology/party-role/exchange-counterparty,retained,"Valero, HF Sinclair and Delek US name product exchanges with other companies (project research, supply-trading.md, DSBP-P-000377 passages)."
+https://w3id.org/mpc/ontology/modules/party/party-role/jobber,https://w3id.org/ds-bp/ontology/party-role/jobber,modified,"label Distributor, the Petroleum Marketing Practices Act's term (EIA's reseller); 1.2 tied the role to branded fuel, which now comes from the franchise"
+https://w3id.org/mpc/ontology/modules/party/party-role/loading-authorized-party,https://w3id.org/ds-bp/ontology/party-role/loading-authorized-party,retained,"DSBP-DEC-0060: six companies' terminal agreements; altLabel ""party with loading privileges"" (the sources' words). UN/EDIFACT LP ""loading party"" is close but differs (loads when other than carrier)."
+https://w3id.org/mpc/ontology/modules/party/party-role/payer,https://w3id.org/ds-bp/ontology/party-role/payer,retained,kept unchanged; cites the public definition of the same role
+https://w3id.org/mpc/ontology/modules/party/party-role/position-holder,https://w3id.org/ds-bp/ontology/party-role/position-holder,retained,kept unchanged; cites the public definition of the same role
+https://w3id.org/mpc/ontology/modules/party/party-role/sold-to,https://w3id.org/ds-bp/ontology/party-role/sold-to,relabeled,"label Buyer, UN/EDIFACT code BY (GS1 EANCOM 3035); definition unchanged; the scope note naming one company's systems leaves (DSBP-DEC-0059)"
+https://w3id.org/mpc/ontology/modules/party/party-role/sub-jobber,,excluded,"held: Only one peer names sub-jobbers (Global Partners, as recorded in project evidence); returns when a third source is found."
+https://w3id.org/mpc/ontology/modules/party/party-role/supplier,https://w3id.org/ds-bp/ontology/party-role/supplier,modified,"definition widened to goods or services, as UN/EDIFACT's supplier (SU); it takes in 1.2's vendor, which had the same referents (decision pack 2, ORG-S-4)"
+https://w3id.org/mpc/ontology/modules/party/party-role/surety,https://w3id.org/ds-bp/ontology/party-role/surety,relabeled,"label Guarantor, FIBO's term for the same role; definition unchanged"
+https://w3id.org/mpc/ontology/modules/party/party-role/throughput-holder,https://w3id.org/ds-bp/ontology/party-role/throughput-holder,modified,"label Shipper, UN/EDIFACT's shipper (GS1 EANCOM 3035, DEQ); 1.2 mixed transport and storage, and a party that stores product in a terminal now holds the position-holder role (decision pack 2, ORG-S-5)"
+https://w3id.org/mpc/ontology/modules/party/party-role/vendor,,excluded,"merged into supplier, its successor (https://w3id.org/ds-bp/ontology/party-role/supplier): UN/EDIFACT's supplier (SU) covers goods and services, so the two have the same referents (decision pack 2, ORG-S-4)"
+https://w3id.org/mpc/ontology/modules/party/party-type,https://w3id.org/ds-bp/ontology/party-type,retained,Generic code list.
+https://w3id.org/mpc/ontology/modules/party/party-type/organization,https://w3id.org/ds-bp/ontology/party-type/organization,retained,Generic code-list value.
+https://w3id.org/mpc/ontology/modules/party/party-type/person,https://w3id.org/ds-bp/ontology/party-type/person,retained,Generic code-list value.
+https://w3id.org/mpc/ontology/modules/party/partyStatus,https://w3id.org/ds-bp/ontology/partyStatus,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/partyType,https://w3id.org/ds-bp/ontology/partyType,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/paymentTerms,https://w3id.org/ds-bp/ontology/paymentTerms,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/pidxProductFamily,https://w3id.org/ds-bp/ontology/pidxProductFamily,retained,"PIDX mapping kept (decision pack 1, decision 2)."
+https://w3id.org/mpc/ontology/modules/party/plays,https://w3id.org/ds-bp/ontology/plays,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/product,https://w3id.org/ds-bp/ontology/product,modified,the code list's definition no longer names one company's annual report; its values are defined from EIA's glossary and the IRS's list of gasoline blendstocks
+https://w3id.org/mpc/ontology/modules/party/product/anode-grade-coke,,excluded,"held: No public definition read yet (EIA glossary, ASTM or 3+ peers' product lists); one company's 10-K only."
+https://w3id.org/mpc/ontology/modules/party/product/asphalt,,excluded,"held: No public definition read yet (EIA glossary, ASTM or 3+ peers' product lists); one company's 10-K only."
+https://w3id.org/mpc/ontology/modules/party/product/asphalt-cement,,excluded,"held: No public definition read yet (EIA glossary, ASTM or 3+ peers' product lists); one company's 10-K only."
+https://w3id.org/mpc/ontology/modules/party/product/benzene,,excluded,"held: No public definition read yet (EIA glossary, ASTM or 3+ peers' product lists); one company's 10-K only."
+https://w3id.org/mpc/ontology/modules/party/product/blend-grade-gasoline,https://w3id.org/ds-bp/ontology/product/blend-grade-gasoline,modified,drops one company's annual report as its source and the note that named it; definition from EIA's RBOB
+https://w3id.org/mpc/ontology/modules/party/product/butane,https://w3id.org/ds-bp/ontology/product/butane,modified,"drops one company's annual report as its source and the note that named it; the IRS lists it among gasoline blendstocks; its parent, NGLs and petrochemicals, is held, so it becomes a top value of the list"
+https://w3id.org/mpc/ontology/modules/party/product/cumene,,excluded,"held: No public definition read yet (EIA glossary, ASTM or 3+ peers' product lists); one company's 10-K only."
+https://w3id.org/mpc/ontology/modules/party/product/distillates,https://w3id.org/ds-bp/ontology/product/distillates,modified,drops one company's annual report as its source and the note that named it; definition from EIA's distillate fuel oil
+https://w3id.org/mpc/ontology/modules/party/product/emulsified-asphalt,,excluded,"held: No public definition read yet (EIA glossary, ASTM or 3+ peers' product lists); one company's 10-K only."
+https://w3id.org/mpc/ontology/modules/party/product/fuel-grade-coke,,excluded,"held: No public definition read yet (EIA glossary, ASTM or 3+ peers' product lists); one company's 10-K only."
+https://w3id.org/mpc/ontology/modules/party/product/gasoline,https://w3id.org/ds-bp/ontology/product/gasoline,modified,drops one company's annual report as its source and the note that named it; definition from EIA's finished motor gasoline
+https://w3id.org/mpc/ontology/modules/party/product/heavy-fuel-oil,https://w3id.org/ds-bp/ontology/product/heavy-fuel-oil,modified,drops one company's annual report as its source and the note that named it; definition from EIA's residual fuel oil
+https://w3id.org/mpc/ontology/modules/party/product/industrial-asphalt,,excluded,"held: No public definition read yet (EIA glossary, ASTM or 3+ peers' product lists); one company's 10-K only."
+https://w3id.org/mpc/ontology/modules/party/product/jet-fuel,https://w3id.org/ds-bp/ontology/product/jet-fuel,modified,drops one company's annual report as its source and the note that named it; definition from EIA's kerosene-type jet fuel
+https://w3id.org/mpc/ontology/modules/party/product/kerosene,https://w3id.org/ds-bp/ontology/product/kerosene,modified,drops one company's annual report as its source and the note that named it; definition from EIA
+https://w3id.org/mpc/ontology/modules/party/product/ngls-and-petrochemicals,,excluded,"held: No public definition read yet (EIA glossary, ASTM or 3+ peers' product lists); one company's 10-K only."
+https://w3id.org/mpc/ontology/modules/party/product/no-1-fuel-oil,https://w3id.org/ds-bp/ontology/product/no-1-fuel-oil,modified,drops one company's annual report as its source and the note that named it; definition from EIA's No. 1 distillate
+https://w3id.org/mpc/ontology/modules/party/product/no-2-fuel-oil,https://w3id.org/ds-bp/ontology/product/no-2-fuel-oil,modified,drops one company's annual report as its source and the note that named it; definition from EIA
+https://w3id.org/mpc/ontology/modules/party/product/polymer-modified-asphalt,,excluded,"held: No public definition read yet (EIA glossary, ASTM or 3+ peers' product lists); one company's 10-K only."
+https://w3id.org/mpc/ontology/modules/party/product/propane,https://w3id.org/ds-bp/ontology/product/propane,modified,drops one company's annual report as its source and the note that named it; definition from EIA's consumer-grade propane
+https://w3id.org/mpc/ontology/modules/party/product/propylene,,excluded,"held: No public definition read yet (EIA glossary, ASTM or 3+ peers' product lists); one company's 10-K only."
+https://w3id.org/mpc/ontology/modules/party/product/reformulated-gasoline,https://w3id.org/ds-bp/ontology/product/reformulated-gasoline,modified,drops one company's annual report as its source and the note that named it; definition from EIA
+https://w3id.org/mpc/ontology/modules/party/product/renewable-diesel,,excluded,"held: No public definition read yet (EIA glossary, ASTM or 3+ peers' product lists); one company's 10-K only."
+https://w3id.org/mpc/ontology/modules/party/product/roofing-flux,,excluded,"held: No public definition read yet (EIA glossary, ASTM or 3+ peers' product lists); one company's 10-K only."
+https://w3id.org/mpc/ontology/modules/party/product/toluene,https://w3id.org/ds-bp/ontology/product/toluene,modified,"drops one company's annual report as its source and the note that named it; the IRS lists it among gasoline blendstocks; its parent, NGLs and petrochemicals, is held, so it becomes a top value of the list"
+https://w3id.org/mpc/ontology/modules/party/product/ulsd,https://w3id.org/ds-bp/ontology/product/ulsd,modified,drops one company's annual report as its source and the note that named it; definition from EIA
+https://w3id.org/mpc/ontology/modules/party/product/xylene,https://w3id.org/ds-bp/ontology/product/xylene,modified,"drops one company's annual report as its source and the note that named it; the IRS lists it among gasoline blendstocks; its parent, NGLs and petrochemicals, is held, so it becomes a top value of the list"
+https://w3id.org/mpc/ontology/modules/party/reachableAt,https://w3id.org/ds-bp/ontology/reachableAt,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/relationship-type,https://w3id.org/ds-bp/ontology/relationship-type,retained,Generic code list.
+https://w3id.org/mpc/ontology/modules/party/relationship-type/contact-for,https://w3id.org/ds-bp/ontology/relationship-type/contact-for,retained,Structural.
+https://w3id.org/mpc/ontology/modules/party/relationship-type/credit-roll-up,,excluded,held: A credit practice; needs a public source naming it (CQ 23).
+https://w3id.org/mpc/ontology/modules/party/relationship-type/grouped-under,,excluded,Exists for one company's sub-jobber settlement.
+https://w3id.org/mpc/ontology/modules/party/relationship-type/guarantor-of,https://w3id.org/ds-bp/ontology/relationship-type/guarantor-of,retained,FIBO Guarantor.
+https://w3id.org/mpc/ontology/modules/party/relationship-type/parent-of,https://w3id.org/ds-bp/ontology/relationship-type/parent-of,retained,"Commons Situation (control, ownership)."
+https://w3id.org/mpc/ontology/modules/party/relationship-type/supplies,https://w3id.org/ds-bp/ontology/relationship-type/supplies,retained,UN/EDIFACT SU.
+https://w3id.org/mpc/ontology/modules/party/relationshipType,https://w3id.org/ds-bp/ontology/relationshipType,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/roleType,https://w3id.org/ds-bp/ontology/roleType,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/scopedToProduct,https://w3id.org/ds-bp/ontology/scopedToProduct,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/settlementDetails,https://w3id.org/ds-bp/ontology/settlementDetails,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/shared-attribute,,excluded,"One company's code list (systems, tiers, sourcings, attributes, dealer codes, lines of business, classes of trade)."
+https://w3id.org/mpc/ontology/modules/party/shared-attribute/bp-role-group,,excluded,Value of an excluded company code list.
+https://w3id.org/mpc/ontology/modules/party/shared-attribute/business-associate-id,,excluded,Value of an excluded company code list.
+https://w3id.org/mpc/ontology/modules/party/shared-attribute/class-of-trade,,excluded,Value of an excluded company code list.
+https://w3id.org/mpc/ontology/modules/party/shared-attribute/credit,,excluded,Value of an excluded company code list.
+https://w3id.org/mpc/ontology/modules/party/shared-attribute/legal-name,,excluded,Value of an excluded company code list.
+https://w3id.org/mpc/ontology/modules/party/shared-attribute/sap-customer-number,,excluded,Value of an excluded company code list.
+https://w3id.org/mpc/ontology/modules/party/shared-attribute/status,,excluded,Value of an excluded company code list.
+https://w3id.org/mpc/ontology/modules/party/shared-attribute/tax-id,,excluded,Value of an excluded company code list.
+https://w3id.org/mpc/ontology/modules/party/shared-attribute/territory-manager,,excluded,Value of an excluded company code list.
+https://w3id.org/mpc/ontology/modules/party/sharedAttribute,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
+https://w3id.org/mpc/ontology/modules/party/site-type,https://w3id.org/ds-bp/ontology/site-type,retained,Generic code list.
+https://w3id.org/mpc/ontology/modules/party/site-type/airport-location,,excluded,held: No source read; returns with one.
+https://w3id.org/mpc/ontology/modules/party/site-type/bulk-plant,https://w3id.org/ds-bp/ontology/site-type/bulk-plant,retained,kept unchanged; cites the public definition of a bulk gasoline plant
+https://w3id.org/mpc/ontology/modules/party/site-type/cardlock,https://w3id.org/ds-bp/ontology/site-type/cardlock,retained,kept unchanged; cites three independent companies that run cardlock networks
+https://w3id.org/mpc/ontology/modules/party/site-type/pipeline-delivery-point,,excluded,held: No source read; tariffs name delivery points (to read).
+https://w3id.org/mpc/ontology/modules/party/site-type/station,https://w3id.org/ds-bp/ontology/site-type/station,modified,definition from EIA's retail outlet and EPA's gasoline dispensing facility; drops the link to 1.2's company dealer class
+https://w3id.org/mpc/ontology/modules/party/site-type/terminal,https://w3id.org/ds-bp/ontology/site-type/terminal,retained,kept unchanged; cites the public definition of a terminal
+https://w3id.org/mpc/ontology/modules/party/siteIdentifiedBy,https://w3id.org/ds-bp/ontology/siteIdentifiedBy,modified,definition no longer names one ERP product's ship-to number
+https://w3id.org/mpc/ontology/modules/party/siteType,https://w3id.org/ds-bp/ontology/siteType,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/sourcedConcept,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
+https://w3id.org/mpc/ontology/modules/party/sourcing-kind,,excluded,"One company's code list (systems, tiers, sourcings, attributes, dealer codes, lines of business, classes of trade)."
+https://w3id.org/mpc/ontology/modules/party/sourcing-kind/origin,,excluded,Value of an excluded company code list.
+https://w3id.org/mpc/ontology/modules/party/sourcing-kind/setup,,excluded,Value of an excluded company code list.
+https://w3id.org/mpc/ontology/modules/party/sourcing-kind/source,,excluded,Value of an excluded company code list.
+https://w3id.org/mpc/ontology/modules/party/sourcing/asphalt-marketing-system--source--customer-class--asphalt-bitumen-buyer,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/sourcing/brand-credit-card-system--source--party-role--dealer,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/sourcing/corp-vetting--source--party-role--surety,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/sourcing/corp-vetting--source--party-role--vendor,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/sourcing/dealer-master--origin--party-role--jobber,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/sourcing/dealer-master--origin--site-type--station,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/sourcing/eis--source--customer-class--forecast-driven-customer,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/sourcing/flowcal--source--customer-class--pipeline-customer,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/sourcing/fuelfacs--source--customer-class--terminal-rack-customer,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/sourcing/lenel-onguard--source--party-type--person,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/sourcing/polaris--setup--line-of-business--pipeline-ls,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/sourcing/rightangle--setup--line-of-business--asphalt,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/sourcing/rightangle--setup--line-of-business--brand,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/sourcing/rightangle--setup--line-of-business--petrochemicals,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/sourcing/rightangle--setup--line-of-business--sdp,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/sourcing/rightangle--setup--line-of-business--unbranded,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/sourcing/salesforce--origin--party-role--sold-to,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/sourcing/salesforce--setup--line-of-business--asphalt,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/sourcing/salesforce--setup--line-of-business--brand,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/sourcing/salesforce--setup--line-of-business--unbranded,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/sourcing/sap-mdg--origin--customer-class--direct-dealer,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/sourcing/terminal-audit-system--source--customer-class--terminal-rack-customer,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/sourcing/terminal-download--source--customer-class--exchange-trading-counterparty,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/sourcing/terminal-margin-ranking-system--source--customer-class--wholesale-marketing,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/sourcing/terminal-margin-ranking-system--source--line-of-business--brand,,excluded,One company's system landscape (DSBP-DEC-0006).
+https://w3id.org/mpc/ontology/modules/party/sourcingKind,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
+https://w3id.org/mpc/ontology/modules/party/sourcingSystem,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
+https://w3id.org/mpc/ontology/modules/party/stageProcess,https://w3id.org/ds-bp/ontology/stageProcess,retained,property kept unchanged; its 19 links are re-pointed to the processes' new IRIs in the core's process map
+https://w3id.org/mpc/ontology/modules/party/stageSystem,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
+https://w3id.org/mpc/ontology/modules/party/suppliedByTerminal,https://w3id.org/ds-bp/ontology/suppliedByTerminal,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/suppliedFrom,https://w3id.org/ds-bp/ontology/suppliedFrom,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/system-stage,,excluded,"held: each stage's definition names one company's systems, and no public source for a generic set of record stages was read; returns with one (the research proposed rewriting them)"
+https://w3id.org/mpc/ontology/modules/party/system-stage/execute,,excluded,"held: each stage's definition names one company's systems, and no public source for a generic set of record stages was read; returns with one (the research proposed rewriting them)"
+https://w3id.org/mpc/ontology/modules/party/system-stage/master,,excluded,"held: each stage's definition names one company's systems, and no public source for a generic set of record stages was read; returns with one (the research proposed rewriting them)"
+https://w3id.org/mpc/ontology/modules/party/system-stage/prospect,,excluded,"held: each stage's definition names one company's systems, and no public source for a generic set of record stages was read; returns with one (the research proposed rewriting them)"
+https://w3id.org/mpc/ontology/modules/party/system-stage/record,,excluded,"held: each stage's definition names one company's systems, and no public source for a generic set of record stages was read; returns with one (the research proposed rewriting them)"
+https://w3id.org/mpc/ontology/modules/party/system-stage/settle,,excluded,"held: each stage's definition names one company's systems, and no public source for a generic set of record stages was read; returns with one (the research proposed rewriting them)"
+https://w3id.org/mpc/ontology/modules/party/system-tier,,excluded,"One company's code list (systems, tiers, sourcings, attributes, dealer codes, lines of business, classes of trade)."
+https://w3id.org/mpc/ontology/modules/party/system-tier/core,,excluded,Value of an excluded company code list.
+https://w3id.org/mpc/ontology/modules/party/system-tier/downstream,,excluded,Value of an excluded company code list.
+https://w3id.org/mpc/ontology/modules/party/system-tier/enrich,,excluded,Value of an excluded company code list.
+https://w3id.org/mpc/ontology/modules/party/system-tier/integration,,excluded,Value of an excluded company code list.
+https://w3id.org/mpc/ontology/modules/party/system-tier/landscape,,excluded,Value of an excluded company code list.
+https://w3id.org/mpc/ontology/modules/party/system/allocation-manager,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/asphalt-marketing-system,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/brand-credit-card-system,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/bridger-insight,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/corp-vetting,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/credit-card-summary,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/customer-portal,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/data-products-idp,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/dealer-master,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/drop-tank,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/dtn-file-server,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/eis,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/emk3,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/enterprise-data-lake,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/federal-health,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/flowcal,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/fuelfacs,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/gas-buddy,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/gravitate,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/information-steward,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/kittyhawk,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/lenel-onguard,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/magic,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/mcs,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/msmis,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/onesource,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/polaris,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/prm,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/profisee,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/quorum,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/rcms,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/rightangle,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/salesforce,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/sap-mdg,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/sap-s4hana,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/sirion,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/star,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/station-pos,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/street-price-aggregator,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/tasdm,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/tax-image-silo,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/terminal-audit-system,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/terminal-download,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/terminal-margin-ranking-system,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/terminal-upload,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/terminaling-throughputs,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/tfr,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/tmis,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/tmt,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/system/xref,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
+https://w3id.org/mpc/ontology/modules/party/systemOfRecordFor,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
+https://w3id.org/mpc/ontology/modules/party/systemTier,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
+https://w3id.org/mpc/ontology/modules/party/toRole,https://w3id.org/ds-bp/ontology/toRole,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/toSystem,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
+https://w3id.org/mpc/ontology/modules/party/transaction-kind,https://w3id.org/ds-bp/ontology/transaction-kind,retained,Generic code list.
+https://w3id.org/mpc/ontology/modules/party/transaction-kind/case,,excluded,"A CRM product's work item, not a commercial transaction."
+https://w3id.org/mpc/ontology/modules/party/transaction-kind/invoice,https://w3id.org/ds-bp/ontology/transaction-kind/invoice,retained,Generic code-list value.
+https://w3id.org/mpc/ontology/modules/party/transaction-kind/order,https://w3id.org/ds-bp/ontology/transaction-kind/order,retained,Generic code-list value.
+https://w3id.org/mpc/ontology/modules/party/transaction-kind/payment,https://w3id.org/ds-bp/ontology/transaction-kind/payment,retained,Generic code-list value.
+https://w3id.org/mpc/ontology/modules/party/transaction-kind/ticket-bol,https://w3id.org/ds-bp/ontology/transaction-kind/ticket-bol,retained,Generic code-list value.
+https://w3id.org/mpc/ontology/modules/party/transaction-kind/trade,https://w3id.org/ds-bp/ontology/transaction-kind/trade,retained,Generic code-list value.
+https://w3id.org/mpc/ontology/modules/party/transaction-kind/transfer,https://w3id.org/ds-bp/ontology/transaction-kind/transfer,retained,Generic code-list value.
+https://w3id.org/mpc/ontology/modules/party/transactionKind,https://w3id.org/ds-bp/ontology/transactionKind,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/transactionReference,https://w3id.org/ds-bp/ontology/transactionReference,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/transactsThrough,https://w3id.org/ds-bp/ontology/transactsThrough,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/validFrom,https://w3id.org/ds-bp/ontology/validFrom,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/validTo,https://w3id.org/ds-bp/ontology/validTo,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/source/decision-owner-customer-inputs,,excluded,Company input or a source about one company.
+https://w3id.org/mpc/ontology/source/decision-owner-customer-inputs-2026-10-27,,excluded,Company input or a source about one company.
+https://w3id.org/mpc/ontology/source/drop-tank-points-release-2018-04-23,,excluded,Company input or a source about one company.
+https://w3id.org/mpc/ontology/source/phmsa-marathon-pipeline-noa-2024-09-26,,excluded,Company input or a source about one company.
+https://w3id.org/mpc/ontology/source/sme-review-2026-10-24-systems,,excluded,Company input or a source about one company.
+https://w3id.org/mpc/ontology/source/vendor-dtn-refined-fuels,,excluded,Vendor page moves with its product to the system module as the citation of a labelled example.
+https://w3id.org/mpc/ontology/source/vendor-emk3-senergy,,excluded,Vendor page moves with its product to the system module as the citation of a labelled example.
+https://w3id.org/mpc/ontology/source/vendor-gasbuddy-about,,excluded,Vendor page moves with its product to the system module as the citation of a labelled example.
+https://w3id.org/mpc/ontology/source/vendor-gravitate,,excluded,Vendor page moves with its product to the system module as the citation of a labelled example.
+https://w3id.org/mpc/ontology/source/vendor-ion-rightangle,,excluded,Vendor page moves with its product to the system module as the citation of a labelled example.
+https://w3id.org/mpc/ontology/source/vendor-lenels2-onguard,,excluded,Vendor page moves with its product to the system module as the citation of a labelled example.
+https://w3id.org/mpc/ontology/source/vendor-lexisnexis-bridger-insight-xg,,excluded,Vendor page moves with its product to the system module as the citation of a labelled example.
+https://w3id.org/mpc/ontology/source/vendor-profisee-platform,,excluded,Vendor page moves with its product to the system module as the citation of a labelled example.
+https://w3id.org/mpc/ontology/source/vendor-quorum-flowcal,,excluded,Vendor page moves with its product to the system module as the citation of a labelled example.
+https://w3id.org/mpc/ontology/source/vendor-quorum-software,,excluded,Vendor page moves with its product to the system module as the citation of a labelled example.
+https://w3id.org/mpc/ontology/source/vendor-salesforce,,excluded,Vendor page moves with its product to the system module as the citation of a labelled example.
+https://w3id.org/mpc/ontology/source/vendor-sap-information-steward,,excluded,Vendor page moves with its product to the system module as the citation of a labelled example.
+https://w3id.org/mpc/ontology/source/vendor-sap-mdg,,excluded,Vendor page moves with its product to the system module as the citation of a labelled example.
+https://w3id.org/mpc/ontology/source/vendor-sap-s4hana-help,,excluded,Vendor page moves with its product to the system module as the citation of a labelled example.
+https://w3id.org/mpc/ontology/source/vendor-sirion,,excluded,Vendor page moves with its product to the system module as the citation of a labelled example.
+https://w3id.org/mpc/ontology/source/vendor-thomson-reuters-onesource-determination,,excluded,Vendor page moves with its product to the system module as the citation of a labelled example.

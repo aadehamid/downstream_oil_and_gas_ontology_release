@@ -1,0 +1,353 @@
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shp: <https://w3id.org/ds-bp/ontology/modules/party/shapes/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shp: sh:declare [ sh:namespace "https://w3id.org/ds-bp/ontology/"^^xsd:anyURI ;
+            sh:prefix "dsbp" ] .
+
+shp:Address a sh:NodeShape ;
+    sh:property [ sh:minCount 1 ;
+            sh:node shp:InAddressUsage ;
+            sh:path dsbp:addressUsage ],
+        [ sh:datatype xsd:date ;
+            sh:lessThanOrEquals dsbp:validTo ;
+            sh:maxCount 1 ;
+            sh:path dsbp:validFrom ] ;
+    sh:targetClass dsbp:Address .
+
+shp:Agreement a sh:NodeShape ;
+    sh:property [ sh:minCount 1 ;
+            sh:node shp:InAgreementType ;
+            sh:path dsbp:agreementType ],
+        [ sh:class dsbp:Product ;
+            sh:path dsbp:scopedToProduct ],
+        [ sh:class dsbp:Brand ;
+            sh:path dsbp:coversBrand ],
+        [ sh:class dsbp:SiteBrandAssignment ;
+            sh:path dsbp:authorizesBrandAtSite ],
+        [ sh:datatype xsd:date ;
+            sh:lessThanOrEquals dsbp:validTo ;
+            sh:maxCount 1 ;
+            sh:path dsbp:validFrom ] ;
+    sh:targetClass dsbp:Agreement .
+
+shp:ContactPoint a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:node shp:InContactType ;
+            sh:path dsbp:contactType ],
+        [ sh:datatype xsd:date ;
+            sh:lessThanOrEquals dsbp:validTo ;
+            sh:maxCount 1 ;
+            sh:path dsbp:validFrom ] ;
+    sh:targetClass dsbp:ContactPoint .
+
+shp:CustomerAccount a sh:NodeShape ;
+    sh:property [ sh:class dsbp:Party ;
+            sh:message "A customer account belongs to at least one party." ;
+            sh:minCount 1 ;
+            sh:path [ sh:inversePath dsbp:transactsThrough ] ],
+        [ sh:class dsbp:CustomerClass ;
+            sh:path dsbp:classifiedAs ],
+        [ sh:class dsbp:Agreement ;
+            sh:path dsbp:framedBy ],
+        [ sh:class dsbp:Site ;
+            sh:path dsbp:suppliedFrom ],
+        [ sh:datatype xsd:date ;
+            sh:lessThanOrEquals dsbp:validTo ;
+            sh:maxCount 1 ;
+            sh:path dsbp:validFrom ] ;
+    sh:targetClass dsbp:CustomerAccount .
+
+shp:CustomerClass a sh:NodeShape ;
+    sh:property [ sh:class dsbp:CustomerAccount ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path [ sh:inversePath dsbp:classifiedAs ] ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:node shp:InCustomerClass ;
+            sh:path dsbp:classValue ],
+        [ sh:datatype xsd:date ;
+            sh:lessThanOrEquals dsbp:validTo ;
+            sh:maxCount 1 ;
+            sh:message "A customer class is assigned from a start date." ;
+            sh:minCount 1 ;
+            sh:path dsbp:validFrom ] ;
+    sh:targetClass dsbp:CustomerClass .
+
+shp:Decided-lifecycle-stage-offboarding a sh:NodeShape ;
+    sh:property [ sh:in ( <https://w3id.org/ds-bp/ontology/process/DSBP-P-000623> <https://w3id.org/ds-bp/ontology/process/DSBP-P-000597> ) ;
+            sh:maxCount 2 ;
+            sh:message "lifecycle-stage/offboarding has exactly the processes the decision of 2026-10-21 decides." ;
+            sh:minCount 2 ;
+            sh:path dsbp:stageProcess ] ;
+    sh:targetNode <https://w3id.org/ds-bp/ontology/lifecycle-stage/offboarding> .
+
+shp:Decided-lifecycle-stage-onboarding a sh:NodeShape ;
+    sh:property [ sh:in ( <https://w3id.org/ds-bp/ontology/process/DSBP-P-000624> <https://w3id.org/ds-bp/ontology/process/DSBP-P-000620> <https://w3id.org/ds-bp/ontology/process/DSBP-P-000597> <https://w3id.org/ds-bp/ontology/process/DSBP-P-000605> <https://w3id.org/ds-bp/ontology/process/DSBP-P-000603> ) ;
+            sh:maxCount 5 ;
+            sh:message "lifecycle-stage/onboarding has exactly the processes the decision of 2026-10-21 and the decision of 2026-10-23 decide." ;
+            sh:minCount 5 ;
+            sh:path dsbp:stageProcess ] ;
+    sh:targetNode <https://w3id.org/ds-bp/ontology/lifecycle-stage/onboarding> .
+
+shp:Decided-lifecycle-stage-payment-management a sh:NodeShape ;
+    sh:property [ sh:in ( <https://w3id.org/ds-bp/ontology/process/DSBP-P-000640> <https://w3id.org/ds-bp/ontology/process/DSBP-P-000642> <https://w3id.org/ds-bp/ontology/process/DSBP-P-000648> ) ;
+            sh:maxCount 3 ;
+            sh:message "lifecycle-stage/payment-management has exactly the processes the decision of 2026-10-21 decides." ;
+            sh:minCount 3 ;
+            sh:path dsbp:stageProcess ] ;
+    sh:targetNode <https://w3id.org/ds-bp/ontology/lifecycle-stage/payment-management> .
+
+shp:Decided-lifecycle-stage-prospect a sh:NodeShape ;
+    sh:property [ sh:in ( <https://w3id.org/ds-bp/ontology/process/DSBP-P-000556> <https://w3id.org/ds-bp/ontology/process/DSBP-P-000575> <https://w3id.org/ds-bp/ontology/process/DSBP-P-000620> ) ;
+            sh:maxCount 3 ;
+            sh:message "lifecycle-stage/prospect has exactly the processes the decision of 2026-10-21 decides." ;
+            sh:minCount 3 ;
+            sh:path dsbp:stageProcess ] ;
+    sh:targetNode <https://w3id.org/ds-bp/ontology/lifecycle-stage/prospect> .
+
+shp:Decided-lifecycle-stage-relationship-management a sh:NodeShape ;
+    sh:property [ sh:in ( <https://w3id.org/ds-bp/ontology/process/DSBP-P-000557> <https://w3id.org/ds-bp/ontology/process/DSBP-P-000630> <https://w3id.org/ds-bp/ontology/process/DSBP-P-000610> <https://w3id.org/ds-bp/ontology/process/DSBP-P-000620> ) ;
+            sh:maxCount 4 ;
+            sh:message "lifecycle-stage/relationship-management has exactly the processes the decision of 2026-10-21 decides." ;
+            sh:minCount 4 ;
+            sh:path dsbp:stageProcess ] ;
+    sh:targetNode <https://w3id.org/ds-bp/ontology/lifecycle-stage/relationship-management> .
+
+shp:Decided-lifecycle-stage-risk-management a sh:NodeShape ;
+    sh:property [ sh:in ( <https://w3id.org/ds-bp/ontology/process/DSBP-P-000621> <https://w3id.org/ds-bp/ontology/process/DSBP-P-000622> ) ;
+            sh:maxCount 2 ;
+            sh:message "lifecycle-stage/risk-management has exactly the processes the decision of 2026-10-21 decides." ;
+            sh:minCount 2 ;
+            sh:path dsbp:stageProcess ] ;
+    sh:targetNode <https://w3id.org/ds-bp/ontology/lifecycle-stage/risk-management> .
+
+shp:ExternalIdentifier a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:node shp:InIdentifierType ;
+            sh:path dsbp:identifierType ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path dsbp:issuer ] ;
+    sh:targetClass dsbp:ExternalIdentifier .
+
+shp:LifecycleStage a sh:NodeShape ;
+    sh:property [ sh:hasValue dsbp:lifecycle-stage ;
+            sh:message "Only a business lifecycle stage is done by processes." ;
+            sh:path skos:inScheme ],
+        [ sh:nodeKind sh:IRI ;
+            sh:path dsbp:stageProcess ;
+            sh:pattern "^https://w3id.org/ds-bp/ontology/process/DSBP-P-" ] ;
+    sh:targetSubjectsOf dsbp:stageProcess .
+
+shp:NoCustomerSubclass a sh:NodeShape ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+            sh:message "Only person and organization are kinds of party. A customer, or any role, is a party role, not a subclass of party." ;
+            sh:select """
+            SELECT $this WHERE {
+                $this <http://www.w3.org/2000/01/rdf-schema#subClassOf>+ <https://w3id.org/ds-bp/ontology/Party> .
+                FILTER ($this NOT IN (<https://w3id.org/ds-bp/ontology/Party>,
+                                      <https://w3id.org/ds-bp/ontology/Person>,
+                                      <https://w3id.org/ds-bp/ontology/Organization>))
+            }""" ] ;
+    sh:targetSubjectsOf rdfs:subClassOf .
+
+shp:OrganizationType a sh:NodeShape ;
+    sh:property [ sh:hasValue <https://w3id.org/ds-bp/ontology/party-type/organization> ;
+            sh:path dsbp:partyType ] ;
+    sh:targetClass dsbp:Organization .
+
+shp:Party a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path dsbp:legalName ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:node shp:InPartyType ;
+            sh:path dsbp:partyType ],
+        [ sh:datatype xsd:date ;
+            sh:lessThanOrEquals dsbp:validTo ;
+            sh:maxCount 1 ;
+            sh:path dsbp:validFrom ],
+        [ sh:class dsbp:PartyRole ;
+            sh:minCount 0 ;
+            sh:path dsbp:plays ] ;
+    sh:targetClass dsbp:Party ;
+    sh:xone ( [ sh:class dsbp:Person ] [ sh:class dsbp:Organization ] ) .
+
+shp:PartyRelationship a sh:NodeShape ;
+    sh:property [ sh:class dsbp:PartyRole ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path dsbp:fromRole ],
+        [ sh:class dsbp:PartyRole ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path dsbp:toRole ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:node shp:InRelationshipType ;
+            sh:path dsbp:relationshipType ],
+        [ sh:datatype xsd:date ;
+            sh:lessThanOrEquals dsbp:validTo ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path dsbp:validFrom ] ;
+    sh:targetClass dsbp:PartyRelationship .
+
+shp:PartyRole a sh:NodeShape ;
+    sh:property [ sh:class dsbp:Party ;
+            sh:maxCount 1 ;
+            sh:message "A party role is held by exactly one party." ;
+            sh:minCount 1 ;
+            sh:path [ sh:inversePath dsbp:plays ] ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:node shp:InPartyRole ;
+            sh:path dsbp:roleType ],
+        [ sh:datatype xsd:date ;
+            sh:lessThanOrEquals dsbp:validTo ;
+            sh:maxCount 1 ;
+            sh:message "A party role is held from a start date, and does not end before it starts." ;
+            sh:minCount 1 ;
+            sh:path dsbp:validFrom ],
+        [ sh:datatype xsd:date ;
+            sh:maxCount 1 ;
+            sh:path dsbp:validTo ],
+        [ sh:class dsbp:Site ;
+            sh:path dsbp:atSite ],
+        [ sh:class dsbp:Agreement ;
+            sh:minCount 0 ;
+            sh:path dsbp:worksUnderAgreement ] ;
+    sh:targetClass dsbp:PartyRole .
+
+shp:PartyTransactionAssociation a sh:NodeShape ;
+    sh:or ( [ sh:minCount 1 ;
+                sh:path [ sh:inversePath dsbp:participatesIn ] ] [ sh:minCount 1 ;
+                sh:path dsbp:forAccount ] ) ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:node shp:InTransactionKind ;
+            sh:path dsbp:transactionKind ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path dsbp:transactionReference ],
+        [ sh:class dsbp:CustomerAccount ;
+            sh:maxCount 1 ;
+            sh:path dsbp:forAccount ] ;
+    sh:targetClass dsbp:PartyTransactionAssociation .
+
+shp:PersonType a sh:NodeShape ;
+    sh:property [ sh:hasValue <https://w3id.org/ds-bp/ontology/party-type/person> ;
+            sh:path dsbp:partyType ] ;
+    sh:targetClass dsbp:Person .
+
+shp:Product a sh:NodeShape ;
+    sh:property [ sh:hasValue dsbp:product ;
+            sh:path skos:inScheme ],
+        [ sh:datatype rdf:langString ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path skos:prefLabel ],
+        [ sh:datatype rdf:langString ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path skos:definition ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 2 ;
+            sh:message "A PIDX product family is one capital letter; a product has at most two." ;
+            sh:minCount 0 ;
+            sh:path dsbp:pidxProductFamily ;
+            sh:pattern "^[A-Z]$" ] ;
+    sh:targetClass dsbp:Product .
+
+shp:Site a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:node shp:InSiteType ;
+            sh:path dsbp:siteType ],
+        [ sh:maxCount 1 ;
+            sh:node shp:InOperatingModel ;
+            sh:path dsbp:operatingModel ],
+        [ sh:class dsbp:Site ;
+            sh:path dsbp:suppliedByTerminal ],
+        [ sh:class dsbp:ExternalIdentifier ;
+            sh:minCount 0 ;
+            sh:path dsbp:siteIdentifiedBy ] ;
+    sh:targetClass dsbp:Site .
+
+shp:SiteBrandAssignment a sh:NodeShape ;
+    sh:property [ sh:class dsbp:Brand ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path dsbp:assignsBrand ],
+        [ sh:class dsbp:Site ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path dsbp:appliesTo ],
+        [ sh:class dsbp:Agreement ;
+            sh:message "A site brand assignment is made under an agreement." ;
+            sh:minCount 1 ;
+            sh:path [ sh:inversePath dsbp:authorizesBrandAtSite ] ],
+        [ sh:datatype xsd:date ;
+            sh:lessThanOrEquals dsbp:validTo ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path dsbp:validFrom ] ;
+    sh:targetClass dsbp:SiteBrandAssignment .
+
+shp:InAddressUsage a sh:NodeShape ;
+    sh:property [ sh:hasValue dsbp:address-usage ;
+            sh:path skos:inScheme ] .
+
+shp:InAgreementType a sh:NodeShape ;
+    sh:property [ sh:hasValue dsbp:agreement-type ;
+            sh:path skos:inScheme ] .
+
+shp:InContactType a sh:NodeShape ;
+    sh:property [ sh:hasValue dsbp:contact-type ;
+            sh:path skos:inScheme ] .
+
+shp:InCustomerClass a sh:NodeShape ;
+    sh:property [ sh:hasValue dsbp:customer-class ;
+            sh:path skos:inScheme ],
+        [ sh:message "A customer class assignment names a class, never one of the two sales-type groupings." ;
+            sh:minCount 1 ;
+            sh:path skos:broader ] .
+
+shp:InIdentifierType a sh:NodeShape ;
+    sh:property [ sh:hasValue dsbp:identifier-type ;
+            sh:path skos:inScheme ] .
+
+shp:InOperatingModel a sh:NodeShape ;
+    sh:property [ sh:hasValue dsbp:operating-model ;
+            sh:path skos:inScheme ] .
+
+shp:InPartyRole a sh:NodeShape ;
+    sh:property [ sh:hasValue dsbp:party-role ;
+            sh:path skos:inScheme ] .
+
+shp:InPartyType a sh:NodeShape ;
+    sh:property [ sh:hasValue dsbp:party-type ;
+            sh:path skos:inScheme ] .
+
+shp:InRelationshipType a sh:NodeShape ;
+    sh:property [ sh:hasValue dsbp:relationship-type ;
+            sh:path skos:inScheme ] .
+
+shp:InSiteType a sh:NodeShape ;
+    sh:property [ sh:hasValue dsbp:site-type ;
+            sh:path skos:inScheme ] .
+
+shp:InTransactionKind a sh:NodeShape ;
+    sh:property [ sh:hasValue dsbp:transaction-kind ;
+            sh:path skos:inScheme ] .
+

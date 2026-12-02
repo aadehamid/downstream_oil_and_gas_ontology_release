@@ -310,7 +310,6 @@ def p5(module: rdflib.Graph, baseline: rdflib.Graph) -> list[str]:
 
 def test_p5_each_change_has_a_public_source_and_a_quotation(module, baseline):
     assert p5(module, baseline) == []
-    assert len(changed_terms(module, baseline)) == counts_of(module, baseline)["changed"]
 
 
 def test_p5_fails_on_a_copy_without_the_glossary(module, baseline):
@@ -682,11 +681,6 @@ def flat(path: Path) -> str:
 def row(ident: str) -> str:
     register = (DSBP_ROOT / "registers" / "decision-register.md").read_text(encoding="utf-8")
     return next(line for line in register.splitlines() if line.startswith(f"| {ident} |"))
-
-
-def counts_of(module: rdflib.Graph, baseline: rdflib.Graph) -> dict:
-    out = {"changed": len(changed_terms(module, baseline))}
-    return out
 
 
 @pytest.fixture(scope="module")

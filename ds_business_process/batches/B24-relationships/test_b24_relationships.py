@@ -311,10 +311,11 @@ LISTED_IN = "batches/B24-relationships/sources.csv"
 # adds 4, which cite no row of this batch's or an earlier list; batch B26, DSBP-DEC-0097, adds 2 more, which do not either)
 # batch B29, DSBP-DEC-0102, adds 1, which the lane module cites, not the core; batch B36, DSBP-DEC-0111, adds 27, and
 # its citations of two earlier rows, already cited, change no count here; batch B37, DSBP-DEC-0112, adds 16, and
-# cites 8 earlier rows, all already cited
+# cites 8 earlier rows, all already cited; batch B32, DSBP-DEC-0107, adds 11, which the party module cites, not the core
 LATER = {"batches/B25-relationships-2/sources.csv", "batches/B26-relationship-vocabulary/sources.csv",
          "batches/B29-lane-module/sources.csv", "batches/B30-system-module/sources.csv",
-         "batches/B36-ehs-processes/sources.csv", "batches/B37-core-c2-processes/sources.csv"}
+         "batches/B32-party-module/sources.csv", "batches/B36-ehs-processes/sources.csv",
+         "batches/B37-core-c2-processes/sources.csv"}
 # rows that a later part of batch B7 added to its own list after this batch: part 16, DSBP-DEC-0099, adds 3, and
 # the change that cites them alters no other row's count
 LATER_KEYS = {"pbf-10q-q3-2026", "dk-10q-q3-2026", "sun-10q-q3-2026"}

@@ -1,0 +1,51 @@
+{
+  "module": "party",
+  "version": "1.0.0",
+  "release_candidate": true,
+  "released": false,
+  "ontology_iri": "https://w3id.org/ds-bp/ontology/modules/party",
+  "ontology_iri_status": "provisional: the release batch settles it with the core's own IRI, and changes the module, the shapes prefix and the approved list together",
+  "requires": {
+    "core": {
+      "path": "ds_business_process/ontology/core/core.ttl",
+      "version": "the working core; no release yet, so no version or checksum to pin"
+    }
+  },
+  "baseline": {
+    "module": "party",
+    "version": "2.1.0",
+    "path": "business_architecture/ontology/releases/party/2.1.0/party.ttl"
+  },
+  "decisions": [
+    "DSBP-DEC-0107"
+  ],
+  "questions": {
+    "19": [
+      "q19-party-vs-account"
+    ],
+    "20": [
+      "q20-roles-one-party"
+    ],
+    "21": [
+      "q21a-roles-are-dated",
+      "q21b-ship-to-is-a-site"
+    ],
+    "22": [
+      "q22-loading-authorized-party"
+    ],
+    "23": [
+      "q23-where-credit-sits"
+    ],
+    "25": [
+      "q25-measure-binding"
+    ]
+  },
+  "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary or FIBO, or three independent companies for the cardlock",
+  "quotations": "the passages each term cites are in batch B32's quotes.csv, which stays out of the package: they are the sources' text, quoted for citation, not CC BY 4.0",
+  "triples": 1187,
+  "approved_by": null,
+  "files": {
+    "party-shapes.ttl": "25c773b19e488baa25a722cc29aaa73f736e758abc3a1acee01b2f39786f796c",
+    "party.ttl": "189ae07e450ee227f28293483064251827fee4e30c04a8b5fddad00f6d95421b"
+  }
+}

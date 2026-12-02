@@ -343,6 +343,7 @@ def register_figures() -> tuple[int, int, int]:
     later = {"batches/B24-relationships/sources.csv", "batches/B25-relationships-2/sources.csv",
              "batches/B26-relationship-vocabulary/sources.csv", "batches/B29-lane-module/sources.csv",
              "batches/B30-system-module/sources.csv",  # batch B30, DSBP-DEC-0105, adds 13
+             "batches/B32-party-module/sources.csv",  # batch B32, DSBP-DEC-0107, adds 11, cited by the party module
              "batches/B36-ehs-processes/sources.csv",  # batch B36, DSBP-DEC-0111, adds 27
              "batches/B37-core-c2-processes/sources.csv"}  # batch B37, DSBP-DEC-0112, adds 16
     with (HERE.parents[1] / "registers" / "sources.csv").open(newline="", encoding="utf-8") as fh:
