@@ -364,6 +364,16 @@ def test_the_shapes_reject_a_role_type_without_a_definition_or_source(module, sh
     assert not shacl(bad, shapes)[0]
 
 
+
+def test_the_shapes_reject_a_unit_type_whose_name_is_not_english(module, shapes):
+    """The PR reviewer's finding: the unit type shape says "exactly one English name", as the role shape does, so it
+    asks for the language tag "en" too."""
+    bad = copy(module)
+    t = unit("risk-management-unit")
+    bad.set((t, SKOS.prefLabel, Literal("unité de gestion des risques", lang="fr")))
+    ok, results = shacl(bad, shapes)
+    assert not ok and results == [(t, "A unit type has exactly one English name.")]
+
 # O-6 and O-11: each role type and unit type, its definition and its public source --------------------------------
 
 def sources_by_key() -> dict:
@@ -460,6 +470,28 @@ def stem(word: str) -> str:
     return word[:5]
 
 
+# Words a checked phrase may hold that its passage need not: function words, and the head nouns a type's kind supplies.
+STOPWORDS = {"a", "an", "the", "of", "in", "on", "to", "and", "or", "for", "by", "with", "at", "as", "is", "be", "it",
+             "its", "that", "which", "who", "from", "into", "any", "each", "such"}
+KIND_NOUNS = {"person", "persons", "individual", "team", "unit"}
+
+
+def root(word: str) -> str:
+    """A word with one ending (-ing, -ed, -es, -e, -s) taken off, on its first 5 letters, so that "signs" meets
+    "signing" and "gauge" meets "gauging"."""
+    for end in ("ing", "ed", "es", "e", "s"):
+        if word.endswith(end) and len(word) >= len(end) + 3:
+            word = word[:-len(end)]
+            break
+    return word[:5]
+
+
+def not_in_passage(phrase: str, passage: str) -> list[str]:
+    """The phrase's own content words (not a function word or a kind's head noun) that its passage does not hold."""
+    held = {root(w) for w in words(passage)}
+    return [w for w in words(phrase) if w not in STOPWORDS | KIND_NOUNS and root(w) not in held]
+
+
 def uncovered(definition: str, phrases: list[str]) -> list[str]:
     """The content words of a definition (more than 3 letters, not a connecting word) that no checked phrase holds,
     compared on their first 5 letters, so that inflections match."""
@@ -473,7 +505,10 @@ def definition_term_fails(module: rdflib.Graph, rows: list[dict], quotes: list[d
     passage names: "defined term" only where the passage is in a section the term's row of role-types.csv names as
     defining it (defined_at), and a passage in a subsection of it needs the defining lead-in quoted too; otherwise the
     actor's words are in the passage or in its quoted lead-in (a passage at a section the row's section starts with),
-    and where the actor is not the term itself the definition names that actor too."""
+    and where the actor is not the term itself the definition names that actor too. Each phrase's own content words are in
+    its passage too, not only the quote_words the row picks (the PR reviewer's finding on "on the employer's behalf"):
+    a word the passage lacks passes only when the row lists it in unquoted_words with a reason, and the term's scope
+    note names it, so the reader is told (as for "the organization", which stands for 17 CFR 23.600's "registrant")."""
     fails = []
     types = {b["slug"]: b for b in built_rows()}
     if {r["term"] for r in rows} != set(types):
@@ -496,6 +531,15 @@ def definition_term_fails(module: rdflib.Graph, rows: list[dict], quotes: list[d
             continue
         if not set(words(r["quote_words"])) <= set(words(q[0]["quote"])):
             fails.append(f"{r['term']}: {r['quote_words']!r} is not in its passage")
+        missing, allowed = not_in_passage(r["phrase"], q[0]["quote"]), words(r.get("unquoted_words") or "")
+        scope = words(str(module.value(term_iri(b), SKOS.scopeNote) or ""))
+        if [w for w in missing if w not in allowed]:
+            fails.append(f"{r['term']}: {r['phrase']!r} holds {[w for w in missing if w not in allowed]}, "
+                         "which its passage does not")
+        if allowed and (sorted(allowed) != sorted(missing) or not (r.get("reason") or "").strip()
+                        or not set(allowed) <= set(scope)):
+            fails.append(f"{r['term']}: {r['phrase']!r} lists unquoted words {allowed} without a reason, the scope "
+                         "note's word or the need")
         lead = [x["quote"] for x in quotes if x["term"] == r["term"] and x["source"] == r["source"]
                 and x["section"] != r["section"] and r["section"].startswith(x["section"])]
         if r["actor"] == "defined term":
@@ -521,7 +565,7 @@ def test_each_definition_term_is_checked_against_its_passage(module):
 def test_the_definition_term_check_fails_on_a_duty_read_as_a_definition(module):
     """Review round 1, finding 1: a duty the rule gives someone else is not the term's definition."""
     rows = read("definition-terms.csv") + [
-        {"term": "credit-analyst", "phrase": "credit data", "source": "ecfr-17-23-600", "section": "(c)(4)(ii)(B)",
+        {"term": "credit-analyst", "phrase": "credit", "source": "ecfr-17-23-600", "section": "(c)(4)(ii)(B)",
          "quote_words": "counterparty credit limits", "actor": "defined term", "actor_is_term": "yes"}]
     quotes = read("quotes.csv") + [
         {"term": "credit-analyst", "source": "ecfr-17-23-600", "section": "(c)(4)(ii)(B)",
@@ -548,6 +592,29 @@ def test_the_definition_term_check_fails_on_a_clause_added_to_a_definition(modul
     assert definition_term_fails(bad, read("definition-terms.csv"), read("quotes.csv")) == [
         "credit-analyst: no checked phrase holds ['monitors', 'reports', 'violations', 'counterparty', 'limits', "
         "'independently', 'business', 'trading']"]
+
+
+def test_the_definition_term_check_fails_on_a_phrase_word_its_passage_lacks(module):
+    """The PR reviewer's finding: "on the employer's behalf" rested on the quote_words "employer shall investigate",
+    which (m)(1) holds, though (m)(1) has no "behalf". A phrase's own content words must be in its passage."""
+    rows = [r | ({"phrase": "which the employer shall investigate on the employer's behalf"}
+                 if r["phrase"] == "which the employer shall investigate" else {}) for r in read("definition-terms.csv")]
+    bad = copy(module)
+    t = unit("incident-investigation-team")
+    bad.set((t, SKOS.definition, Literal(str(module.value(t, SKOS.definition)).replace(
+        "which the employer shall investigate", "which the employer shall investigate on the employer's behalf"),
+        lang="en")))
+    assert definition_term_fails(bad, rows, read("quotes.csv")) == [
+        "incident-investigation-team: \"which the employer shall investigate on the employer's behalf\" holds "
+        "['behalf'], which its passage does not"]
+    rows = [r | ({"unquoted_words": "", "reason": ""} if r["term"] == "business-trading-unit" else {})
+            for r in read("definition-terms.csv")]
+    assert definition_term_fails(module, rows, read("quotes.csv")) == [
+        "business-trading-unit: 'on behalf of the organization' holds ['organization'], which its passage does not"]
+    rows = [r | ({"reason": ""} if r["term"] == "business-trading-unit" else {}) for r in read("definition-terms.csv")]
+    assert definition_term_fails(module, rows, read("quotes.csv")) == [
+        "business-trading-unit: 'on behalf of the organization' lists unquoted words ['organization'] without a "
+        "reason, the scope note's word or the need"]
 
 
 def test_the_definition_term_check_fails_without_the_lead_in(module):
@@ -650,7 +717,9 @@ def test_o12_no_typical_raci_row_yet_and_each_owed_row_names_its_decision(module
 
 def o12(rows: list[dict], core: rdflib.Graph) -> list[str]:
     """Each owed row names its roles by role-types.csv's slugs (a held one too, which the row then waits for), or a
-    party role the party module builds; an ORG-S-2 row targets a process of the core, an ORG-S-7 row one not yet in it."""
+    party role the party module builds; each row targets a process of the core. An ORG-S-7 row's process came into the
+    core with the process safety and control room processes (batches B36 and B37), after this batch's decision, so the
+    row says its link is owed to a follow-up batch (the PR reviewer's finding)."""
     fails = []
     slugs = {r["slug"] for r in read("role-types.csv")}
     for r in rows:
@@ -658,13 +727,12 @@ def o12(rows: list[dict], core: rdflib.Graph) -> list[str]:
         if r["responsible"].endswith("built by the party module)"):
             names = re.split(r"[;,] ?| ", r["accountable"] + " " + r["consulted_informed"].replace("I:", ""))
         fails += [f"{r['duty']}: {who} is not a role or unit type" for who in names if who and who not in slugs]
-        if r["decision"] == "ORG-S-2":
-            if proc(r["target"]) not in d.processes(core):
-                fails.append(f"{r['duty']}: {r['target']} is not a process of the core")
-            if "3 or more downstream companies" not in r["enters_when"]:
-                fails.append(f"{r['duty']}: does not wait for 3 or more companies")
-        elif "not yet in the core" not in r["target"]:
-            fails.append(f"{r['duty']}: an ORG-S-7 row's process is not yet in the core")
+        if proc(r["target"]) not in d.processes(core):
+            fails.append(f"{r['duty']}: {r['target']} is not a process of the core")
+        if r["decision"] == "ORG-S-2" and "3 or more downstream companies" not in r["enters_when"]:
+            fails.append(f"{r['duty']}: does not wait for 3 or more companies")
+        if r["decision"] == "ORG-S-7" and "owed to a follow-up batch" not in r["enters_when"]:
+            fails.append(f"{r['duty']}: does not say its link is owed to a follow-up batch")
         if r["decision"] == "ORG-S-2" and any(w in slugs - {b["slug"] for b in built_rows()} for w in names) \
                 and "held" not in r["enters_when"]:
             fails.append(f"{r['duty']}: names a held role type but does not wait for it")
@@ -676,6 +744,18 @@ def test_o12_fails_on_an_owed_row_with_an_unknown_team(core):
     bad = [r | ({"responsible": "no-such-team"} if r["responsible"] == "process-hazard-analysis-team" else {})
            for r in rows]
     assert o12(bad, core) == ["perform a process hazard analysis: no-such-team is not a role or unit type"]
+
+
+def test_o12_fails_on_an_owed_row_whose_process_is_not_in_the_core(core):
+    rows = read("owed-raci.csv")
+    bad = [r | ({"target": "core process for 29 CFR 1910.119(m), not yet in the core"}
+                if r["responsible"] == "incident-investigation-team" else {}) for r in rows]
+    assert o12(bad, core) == ["investigate a process safety incident: core process for 29 CFR 1910.119(m), not yet in "
+                              "the core is not a process of the core"]
+    bad = [r | ({"enters_when": "the core batch adds the process safety processes"}
+                if r["responsible"] == "incident-investigation-team" else {}) for r in rows]
+    assert o12(bad, core) == ["investigate a process safety incident: does not say its link is owed to a follow-up "
+                              "batch"]
 
 
 # The naming rule (stand-in pack 2, TECH-Q5) and the role families --------------------------------------------------
