@@ -754,7 +754,8 @@ Out of scope: Day-to-day feedstock position management (Manage Feedstock Invento
     skos:altLabel "Batch-Tracked Inventory Management"@en,
         "Lot Traceability Management"@en ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000109> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en ;
+    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+        "Scope note extended by batch B37 under DSBP-DEC-0112."@en ;
     skos:definition "Manage inventory that must be tracked by lot or batch identity — such as specialty products, additives, and quality-certified stock — preserving batch identity, certificates, and traceability from receipt through storage to issue."@en ;
     skos:editorialNote "1.2's intake review of 2026-09-19. The lot/batch-versus-fungible split is the organizing boundary with CM-1-1-3-7-7: identity-preserved stock here, entitlement-tracked fungible stock there — modeled as arrangements or control requirements, not permanent asset classifications. Relevant to specialty and additive lines where certificates and recall traceability are required."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -762,7 +763,8 @@ Out of scope: Day-to-day feedstock position management (Manage Feedstock Invento
     skos:prefLabel "Manage Lot/Batch Inventory"@en ;
     skos:scopeNote """Covers lot- and batch-level stock control where identity must survive storage and movement: assigning and preserving batch identity in stock records, holding certificates of analysis and quality status against each lot, applying lot-selection rules at issue, and supporting recall and claims traceability. Distinct from fungible bulk stock managed as commingled entitlements (CM-1-1-3-7-7), where batch identity is deliberately not preserved. Excludes laboratory testing and certificate generation, owned by the operating asset's quality function; excludes batch production and blending execution, owned by Refining. Manage Lot/Batch Inventory (CM-1-1-3-7-10) supplies lot/batch stock records, identities, and quality status that Perform Inventory Reconciliation (CM-1-1-3-7-5) consumes in its defined work.
 In scope: Assign and preserve lot/batch identity in stock records | hold quality certificates and status by lot | apply lot-selection rules at issue | maintain lot traceability for recall and claims
-Out of scope: Laboratory testing and certification (operating asset quality function) | batch production and blending execution (Refining) | fungible bulk entitlement tracking (CM-1-1-3-7-7)"""@en ;
+Out of scope: Laboratory testing and certification (operating asset quality function) | batch production and blending execution (Refining) | fungible bulk entitlement tracking (CM-1-1-3-7-7)"""@en,
+        "For the fuels a refinery blends, the laboratory testing, the certificates of analysis and the blending execution belong to Blend and Certify Finished Fuels."@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
     dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/commercial> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
@@ -1560,7 +1562,8 @@ Out of scope: Selecting and approving the production plan, owned by Refinery Pla
     dcterms:source <https://www.scielo.br/j/bjce/a/GMRKZJGQ5HPqWRPfwKxnWTq/> ;
     skos:altLabel "Issue Production-Schedule Instructions"@en ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000214> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en ;
+    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+        "Scope note extended by batch B37 under DSBP-DEC-0112."@en ;
     skos:definition "Maintain and issue the approved daily production-schedule instructions — dated campaign commitments, production and movement requirements, product priorities, planning assumptions, and approved schedule changes — so the refinery's operating teams receive a current, traceable scheduling basis."@en ;
     skos:editorialNote "1.2's intake review of 2026-09-19. Rewritten at the subject matter expert's direction before approval: the original draft named feed rates, operating modes, unit targets, and blend targets, which collide with the locked Refining boundary — instructions here are schedule-level commitments and requirements, never unit-level operating parameters. 'Execution instructions' in the label is read as the scheduling instruction set that provides the approved basis for refinery execution. APQC: no meaningful candidate."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -1568,7 +1571,8 @@ Out of scope: Selecting and approving the production plan, owned by Refinery Pla
     skos:prefLabel "Update Refinery Execution Instructions"@en ;
     skos:scopeNote """Covers consolidation, versioning, communication, and controlled revision of the approved scheduling instruction set. It may communicate schedule-level requirements and constraints to refinery operations, but does not prescribe unit feed rates, operating modes, operating procedures, tank or transfer line-ups, blend execution, process-control settings, or other detailed execution methods — those remain within Refining. Excludes changing the monthly plan, owned by Refinery Planning and Optimization (CM-1-1-4); material schedule deviations flow through Manage Production Schedule Exceptions (CM-1-1-7-2-4).
 In scope: Consolidate approved schedule decisions into the instruction set | version and communicate instruction updates | control revisions on approved schedule changes | confirm instructions reflect the current approved schedule
-Out of scope: Unit feed rates, operating modes, and process-control settings (Refining) | operating procedures, line-ups, and blend execution (Refining) | monthly plan changes (CM-1-1-4) | schedule exception decisions (CM-1-1-7-2-4)"""@en ;
+Out of scope: Unit feed rates, operating modes, and process-control settings (Refining) | operating procedures, line-ups, and blend execution (Refining) | monthly plan changes (CM-1-1-4) | schedule exception decisions (CM-1-1-7-2-4)"""@en,
+        "The execution that remains within Refining is carried out under Operate Refinery Process Units, and blend execution under Blend and Certify Finished Fuels."@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-candidate> ;
     dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/commercial> ;
     dsbp:cadence <https://w3id.org/ds-bp/ontology/cadence/daily> ;
@@ -1698,7 +1702,8 @@ Out of scope: Dated schedule construction (CM-1-1-7-2-3) | plan-period product m
     skos:altLabel "Build Production Schedule"@en,
         "Sequencing Plan Development"@en ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000218> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en ;
+    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+        "Scope note extended by batch B37 under DSBP-DEC-0112."@en ;
     skos:definition "Build the dated production schedule and sequencing plan for the scheduling horizon — assigning campaigns, schedule-level unit commitments, blends, and movements to dates and sequences within the approved plan, the production wheel, and current constraints — producing the schedule that provides the approved basis for refinery execution."@en ;
     skos:editorialNote "1.2's intake review of 2026-09-19. 'Schedule-level unit commitments' used at the subject matter expert's direction in place of 'unit operations' to preserve the boundary: the schedule commits what a unit should produce and when, never how it is operated. The scheduling-layer output per SNF/BJCE practice; the operations layer is Refining's per the locked rule. APQC 10223 'Create materials plan' is a WEAK generic candidate; comparative evidence only."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -1706,7 +1711,8 @@ Out of scope: Dated schedule construction (CM-1-1-7-2-3) | plan-period product m
     skos:prefLabel "Create Production Scheduling and Sequencing Plan"@en ;
     skos:scopeNote """Covers constructing and refreshing the dated schedule: sequencing within wheel and transition rules, scheduling blends and movements at schedule level, validating feasibility against constraints and outage windows, and publishing the schedule. Excludes unit-operation scheduling and tank and transfer line-ups, owned by Refining per the locked rule; excludes daily instruction updates (CM-1-1-7-1-1); excludes the plan targets themselves (CM-1-1-4).
 In scope: Sequence campaigns, schedule-level unit commitments, blends, and movements to dates | validate feasibility against constraints and outage windows | publish and refresh the dated schedule | reconcile the schedule to the approved plan
-Out of scope: Unit-operation scheduling and line-ups (Refining) | daily instruction issuance (CM-1-1-7-1-1) | monthly plan targets (CM-1-1-4)"""@en ;
+Out of scope: Unit-operation scheduling and line-ups (Refining) | daily instruction issuance (CM-1-1-7-1-1) | monthly plan targets (CM-1-1-4)"""@en,
+        "The unit operation and the tank and transfer line-ups that Refining owns are carried out under Operate Refinery Process Units, and the scheduled blends under Blend and Certify Finished Fuels."@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
     dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/commercial> ;
     dsbp:cadence <https://w3id.org/ds-bp/ontology/cadence/weekly> ;
@@ -11590,23 +11596,6 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/rejected> ;
     dsbp:taxonomyLevel 1 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000681> a skos:Concept ;
-    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/18948> ;
-    dcterms:source <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
-    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0029)."@en ;
-    skos:definition "Give the business legal advice and representation, keep its corporate governance and records as corporate secretary, and manage its relations with governments and its communications, so that the business acts within the law and speaks with one voice."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000681" ;
-    skos:prefLabel "Legal & External Affairs"@en ;
-    skos:scopeNote "Includes legal advice, corporate governance and the corporate secretary, government affairs, and communications. It advises Environment, Health & Safety on legal privilege, enforcement exposure, disclosure, litigation holds, regulator strategy and approved internal and external communications when an incident raises them."@en ;
-    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/rejected> ;
-    dsbp:priorPreferredLabel "Legal & Corp Comm"@en ;
-    dsbp:taxonomyLevel 1 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000686> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10215> ;
     dcterms:source <https://supplierdiversity.phillips66.com/>,
@@ -12000,12 +11989,14 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000723> a skos:Concept ;
     dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000716> ;
-    skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
+    skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en,
+        "Scope note extended by batch B37 under DSBP-DEC-0112."@en ;
     skos:definition "Maintain the on-going integrity of process equipment, such as pressure vessels and storage tanks, piping, relief and vent systems, emergency shutdown systems, controls and pumps, through written procedures, inspections and tests, and the correction of equipment deficiencies outside acceptable limits before further use, or in a safe and timely manner when necessary means are taken to assure safe operation."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000723" ;
     skos:prefLabel "Maintain Mechanical Integrity"@en ;
-    skos:scopeNote "One element of the process safety program, as in OSHA 29 CFR 1910.119(j) where it applies. Refinery Asset Reliability and Turnaround Coordination schedules the windows its inspections and repairs need; doing the maintenance work is not part of this process."@en ;
+    skos:scopeNote "One element of the process safety program, as in OSHA 29 CFR 1910.119(j) where it applies. Refinery Asset Reliability and Turnaround Coordination schedules the windows its inspections and repairs need; doing the maintenance work is not part of this process."@en,
+        "That maintenance work, with the inspections and tests, is carried out under Manage Equipment Reliability and Maintenance."@en ;
     dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000724> a skos:Concept ;
@@ -12107,12 +12098,14 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
         <https://www.ecfr.gov/current/title-49/section-194.1>,
         <https://www.ecfr.gov/current/title-49/section-194.101> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000678> ;
-    skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
+    skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en,
+        "Scope note extended by batch B37 under DSBP-DEC-0112."@en ;
     skos:definition "Prevent discharges of oil into or upon the navigable waters of the United States or adjoining shorelines from the aboveground containers and completely buried tanks of the non-transportation-related facilities that store, refine, transfer or distribute it; detect releases from the tanks and connected underground piping of underground storage tank systems, where the piping routinely contains product; immediately notify the National Response Center as soon as the person in charge has knowledge of a discharge of oil in violation of section 311(b)(3) of the Act, as 40 CFR 110.6 requires; report the discovery of released regulated substances at an underground storage tank site or in the surrounding area to the implementing agency within 24 hours or another reasonable period it specifies; respond to a confirmed release from a petroleum or hazardous substance underground storage tank system, other than tanks that 40 CFR 280.10(b) excludes and systems subject to RCRA Subtitle C corrective action; and prepare and submit a facility response plan for each non-transportation-related onshore facility that, because of its location, could reasonably be expected to cause substantial harm to the environment by discharging oil into or on the navigable waters or adjoining shorelines, and response plans for oil discharged from onshore oil pipelines, such as under 40 CFR parts 110, 112 and 280 and 49 CFR part 194 in the United States."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000731" ;
     skos:prefLabel "Prevent and Respond to Spills and Releases"@en ;
-    skos:scopeNote "Covers spill prevention, release detection, the immediate notice of a discharge or release, and the response plans for facilities and onshore oil pipelines. The immediate notice of a discharge or release that a rule requires within hours of its discovery is part of the response here; written follow-up and periodic reports are filed by Regulatory Reporting. At company-managed terminal and fleet sites, the site's incident response, including initial notification at the site, is carried out by Manage Safety (Materials, Staff, Contractor). Process-safety releases of hazardous chemicals are investigated under Manage Process Safety, and emergency planning for the people at a plant belongs to Plan Process Emergency Response; this process plans for discharges to the environment. Pipeline accident reports are filed by Regulatory Reporting, with their content from the pipeline integrity work, which is not part of this process, and neither is preventing discharges from pipelines; the condition of terminal tanks is coordinated by Manage Site Assets (Tank, Rack, Etc.)."@en ;
+    skos:scopeNote "Covers spill prevention, release detection, the immediate notice of a discharge or release, and the response plans for facilities and onshore oil pipelines. The immediate notice of a discharge or release that a rule requires within hours of its discovery is part of the response here; written follow-up and periodic reports are filed by Regulatory Reporting. At company-managed terminal and fleet sites, the site's incident response, including initial notification at the site, is carried out by Manage Safety (Materials, Staff, Contractor). Process-safety releases of hazardous chemicals are investigated under Manage Process Safety, and emergency planning for the people at a plant belongs to Plan Process Emergency Response; this process plans for discharges to the environment. Pipeline accident reports are filed by Regulatory Reporting, with their content from the pipeline integrity work, which is not part of this process, and neither is preventing discharges from pipelines; the condition of terminal tanks is coordinated by Manage Site Assets (Tank, Rack, Etc.)."@en,
+        "The pipeline integrity work is Manage Pipeline Integrity's."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000732> a skos:Concept ;
@@ -12130,6 +12123,99 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     skos:prefLabel "Manage Water and Waste"@en ;
     skos:scopeNote "Covers water withdrawal, consumption and discharge, wastewater discharge permits, and the generation, handling and recycling of solid and hazardous waste. Oil spills belong to Prevent and Respond to Spills and Releases."@en ;
     dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000733> a skos:Concept ;
+    dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119>,
+        <https://www.ecfr.gov/current/title-40/section-60.100a>,
+        <https://www.ecfr.gov/current/title-40/section-98.250>,
+        <https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000684> ;
+    skos:changeNote "Added by batch B37 under DSBP-DEC-0112."@en ;
+    skos:definition "Run the refinery's processing units, such as atmospheric and vacuum distillation, catalytic cracking, hydrocracking, catalytic reforming and coking units, that separate, convert and treat crude oil, by written operating procedures, which process safety rules such as OSHA's require for covered processes, and within the operating limits those procedures cover."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000733" ;
+    skos:prefLabel "Operate Refinery Process Units"@en ;
+    skos:scopeNote "Covers running the units shift by shift: unit feed rates and operating modes, tank and transfer line-ups, and the response to abnormal conditions. The utility systems Refining operates and controls (boilers, cogeneration, steam, fuel gas) are run here too, as Energy & Utility Management's scope note says. Writing the operating procedures belongs to Develop Process Operating Procedures; the dated schedule and its daily instructions come from Create Production Scheduling and Sequencing Plan and Update Refinery Execution Instructions, under Refinery Production Planning and Scheduling; blending the fuels belongs to Blend and Certify Finished Fuels; inspecting and maintaining the equipment belongs to Manage Equipment Reliability and Maintenance."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000734> a skos:Concept ;
+    dcterms:source <https://store.astm.org/d0975-25.html>,
+        <https://store.astm.org/d1655-25.html>,
+        <https://store.astm.org/d4814-25.html>,
+        <https://www.ecfr.gov/current/title-16/section-306.5>,
+        <https://www.ecfr.gov/current/title-40/section-1090.1>,
+        <https://www.ecfr.gov/current/title-40/section-1090.1310>,
+        <https://www.ecfr.gov/current/title-40/section-80.1406>,
+        <https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000684> ;
+    skos:changeNote "Added by batch B37 under DSBP-DEC-0112."@en ;
+    skos:definition "Combine streams from the processing units and blendstocks into gasoline, diesel, jet fuel and other fuels at the refinery, then sample and test each batch and certify that it meets its product specification and the fuel quality standards that apply, such as ASTM fuel specifications and EPA's fuel quality rules in the United States; EPA's rules require certain measurements of gasoline and diesel batches to be made before a batch leaves the refinery."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000734" ;
+    skos:prefLabel "Blend and Certify Finished Fuels"@en ;
+    skos:scopeNote "Covers recipe execution, blend quality (for example octane, vapor pressure and sulfur), batch sampling and testing, certificates of analysis and the automotive fuel rating determined before the fuel is transferred. Blending outside refinery process units, for example ethanol at a terminal rack, stays in Midstream & Logistics under Terminal Services. Blend scheduling belongs to Create Production Scheduling and Sequencing Plan; the renewable volume obligation and its credits belong to Manage RINs Reporting and Manage Environmental Credits and Clean-Fuel Incentives; fuel quality reports to regulators belong to Regulatory Reporting; holding each lot's certificate and quality status in the stock records belongs to Manage Lot/Batch Inventory. Lubricant blending belongs to Lubricants & Specialties."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000735> a skos:Concept ;
+    dcterms:source <https://www.api.org/products-and-services/standards/important-standards-announcements/recommended-practice-1160>,
+        <https://www.ecfr.gov/current/title-49/section-195.452>,
+        <https://www.ecfr.gov/current/title-49/section-195.50>,
+        <https://www.ecfr.gov/current/title-49/section-195.54> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000690> ;
+    skos:changeNote "Added by batch B37 under DSBP-DEC-0112."@en ;
+    skos:definition "Identify the pipeline segments that could affect high consequence areas, assess the pipeline's integrity, analyse the results together with all other available information, set criteria for remedial actions to address the integrity issues the assessments and analysis raise, identify preventive and mitigative measures to protect high consequence areas, and measure how well the program works, as integrity management rules such as PHMSA's for hazardous liquid pipelines require in the United States."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000735" ;
+    skos:prefLabel "Manage Pipeline Integrity"@en ;
+    skos:scopeNote "Covers the written integrity management program and its assessments, analysis, criteria for remediation and measures of the program's effectiveness for the company's pipelines. Pipeline accident reports, such as those 49 CFR 195.50 and 195.54 require in the United States, are filed by Regulatory Reporting, with their content from this process; response plans for onshore pipelines belong to Prevent and Respond to Spills and Releases. Day-to-day operation and routine maintenance belong to Operate Pipeline Systems. The integrity of refinery process equipment belongs to Maintain Mechanical Integrity."@en ;
+    dsbp:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000737> a skos:Concept ;
+    dcterms:source <https://www.ecfr.gov/current/title-49/section-195.446> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000736> ;
+    skos:changeNote "Added by batch B37 under DSBP-DEC-0112."@en ;
+    skos:definition "Monitor and control the pipeline from a control room through a SCADA system, under written control room management procedures that define the controllers' roles and responsibilities in normal, abnormal and emergency operating conditions."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000737" ;
+    skos:prefLabel "Manage Pipeline Control Room"@en ;
+    skos:scopeNote "Covers the control room and its controllers. Its procedures are part of the pipeline's manual of written procedures, under Operate Pipeline Systems."@en ;
+    dsbp:taxonomyLevel 4 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000738> a skos:Concept ;
+    dcterms:source <https://www.ecfr.gov/current/title-17/section-229.103>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000681> ;
+    skos:changeNote "Added by batch B37 under DSBP-DEC-0112."@en ;
+    skos:definition "Handle the lawsuits and other legal proceedings that arise from the company's operations and to which it is a party, including proceedings by governmental authorities, and describe the material pending proceedings in the company's public reports where securities rules require it, such as Item 103 of the SEC's Regulation S-K in the United States."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000738" ;
+    skos:prefLabel "Manage Legal and Regulatory Proceedings"@en ;
+    skos:scopeNote "Covers formal legal proceedings once a matter becomes a lawsuit, a claim before a court or agency, or a government investigation. Commercial disputes handled in the business, such as confirmation, actualization, settlement and receivables disputes and delay compensation claims, stay in their processes until they become legal proceedings, as their scope notes say. The advice to Environment, Health & Safety on enforcement exposure and litigation holds that Legal & External Affairs' scope note names is given here."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000739> a skos:Concept ;
+    dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119>,
+        <https://www.energy.ca.gov/sites/default/files/2024-05/SBX1-2_Refinery_Maintenance_Guidelines_ada.pdf>,
+        <https://www.iso.org/standard/64076.html>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000688> ;
+    skos:changeNote "Added by batch B37 under DSBP-DEC-0112."@en ;
+    skos:definition "Plan and carry out the inspection and the planned and unplanned maintenance of refinery equipment, including turnarounds."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000739" ;
+    skos:prefLabel "Manage Equipment Reliability and Maintenance"@en ;
+    skos:scopeNote "Covers maintenance planning and execution, the inspections and tests of the equipment, and the work done during turnarounds. Refinery Asset Reliability and Turnaround Coordination keeps coordinating the windows, the plan impacts and the restart; Maintain Mechanical Integrity sets what must be inspected and tested on the process equipment the process safety rules cover, and this process does that work. Running the units belongs to Operate Refinery Process Units; maintenance at terminals belongs to Manage Site Assets (Tank, Rack, Etc.)."@en ;
+    dsbp:taxonomyLevel 3 .
 
 dsbp:requires a owl:ObjectProperty ;
     rdfs:label "requires"@en ;
@@ -12215,6 +12301,24 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:rights "US GAAP revenue-recognition context under Topic 606, including the five-step model, contracts with customers, performance obligations, transaction price, allocation, and recognition upon satisfaction of obligations. The source does not determine entity-specific policy elections, contract/accounting judgments, tax treatment, financial reporting conclusions, disclosure, internal authority, or process ownership; these remain Finance/Accounting determinations."@en ;
     dcterms:title "Accounting Standards Update No. 2014-09, Revenue from Contracts with Customers (Topic 606)"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
+
+<https://store.astm.org/d0975-25.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "D975-25 as listed on the ASTM store on the access date; a later revision may exist"@en ;
+    dcterms:publisher "ASTM International"@en ;
+    dcterms:title "ASTM D975-25, Standard Specification for Diesel Fuel (abstract and scope)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://store.astm.org/d1655-25.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "D1655-25 as listed on the ASTM store on the access date; a later revision may exist"@en ;
+    dcterms:publisher "ASTM International"@en ;
+    dcterms:title "ASTM D1655-25, Standard Specification for Aviation Turbine Fuels (abstract and scope)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://store.astm.org/d4814-25.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "D4814-25 as listed on the ASTM store on the access date; a later revision may exist"@en ;
+    dcterms:publisher "ASTM International"@en ;
+    dcterms:title "ASTM D4814-25, Standard Specification for Automotive Spark-Ignition Engine Fuel (abstract and scope)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://supplierdiversity.phillips66.com/> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
@@ -12447,6 +12551,23 @@ Out of scope: Regulatory compliance programs (EHS, fuels, trade — their functi
     dsbp:responsibleDomain "Commercial & Marketing"@en ;
     dsbp:taxonomyLevel 4 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000681> a skos:Concept ;
+    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/18948> ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
+    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0029)."@en ;
+    skos:definition "Give the business legal advice and representation, keep its corporate governance and records as corporate secretary, and manage its relations with governments and its communications, so that the business acts within the law and speaks with one voice."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000681" ;
+    skos:prefLabel "Legal & External Affairs"@en ;
+    skos:scopeNote "Includes legal advice, corporate governance and the corporate secretary, government affairs, and communications. It advises Environment, Health & Safety on legal privilege, enforcement exposure, disclosure, litigation holds, regulator strategy and approved internal and external communications when an incident raises them."@en ;
+    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/rejected> ;
+    dsbp:priorPreferredLabel "Legal & Corp Comm"@en ;
+    dsbp:taxonomyLevel 1 .
+
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000687> a skos:Concept ;
     dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000679> ;
@@ -12495,6 +12616,18 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     skos:prefLabel "Enterprise Risk Management"@en ;
     skos:scopeNote "Sets the common way risks are assessed and reported across the company, and coordinates site business risk (Coordinate Site Business Risk Management). The process-safety and other EHS risks themselves are managed in Environment, Health & Safety, and cybersecurity risk in Information Technology."@en ;
     dsbp:taxonomyLevel 1 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000736> a skos:Concept ;
+    dcterms:source <https://www.ecfr.gov/current/title-49/section-195.401>,
+        <https://www.ecfr.gov/current/title-49/section-195.402> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000690> ;
+    skos:changeNote "Added by batch B37 under DSBP-DEC-0112."@en ;
+    skos:definition "Operate and maintain the company's pipeline systems by written procedures for normal operations and maintenance and for handling abnormal operations and emergencies, at a level of safety no lower than those procedures and the operation and maintenance rules that apply, such as PHMSA's in the United States, require."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000736" ;
+    skos:prefLabel "Operate Pipeline Systems"@en ;
+    skos:scopeNote "Covers pumping, line operation and routine maintenance of the company's pipelines, by the manual of written procedures. Scheduling the shipments belongs to Schedule Pipeline Shipments; the integrity program belongs to Manage Pipeline Integrity; agreements, tariffs and billing stay with the other processes of Pipeline Transportation Services. Monitoring and controlling the pipeline from the control room is Manage Pipeline Control Room, part of this process."@en ;
+    dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10003> a dcterms:BibliographicResource ;
     dcterms:identifier "10003" ;
@@ -13282,6 +13415,12 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "API 653 Aboveground Storage Tank Inspector (certification program for API Standard 653)"@en ;
     rdfs:comment "The certification page that cites API Standard 653, not the standard. The page was read on 2026-11-28; the work itself was not."@en .
 
+<https://www.api.org/products-and-services/standards/important-standards-announcements/recommended-practice-1160> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "RP 1160 third edition; page as read on the access date"@en ;
+    dcterms:publisher "American Petroleum Institute"@en ;
+    dcterms:title "API Recommended Practice 1160, 3rd Edition (announcement page)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
 <https://www.api.org/~/media/files/oil-and-natural-gas/refining/process%20safety/rp-754-fact-sheet.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "fact sheet dated September 2021; RP 754 third edition published August 2021"@en ;
     dcterms:publisher "American Petroleum Institute"@en ;
@@ -13293,6 +13432,12 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:publisher "U.S. Bureau of Labor Statistics"@en ;
     dcterms:title "How To Compute a Firm's Incidence Rate for Safety Management"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-16/section-306.5> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 306.5: no amendment in eCFR's versions of title 16, whose earliest version of it is dated 2016-12-22"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "16 CFR 306.5, Automotive fuel rating"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-I/section-23.500> a dcterms:BibliographicResource ;
     dcterms:hasVersion "section 23.500 as last amended 2021-02-04, per eCFR's versions of title 17; latest citation in its source note 86 FR 225, 2021-01-05"@en ;
@@ -13330,6 +13475,12 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "17 CFR 240.13a-1, Requirements of annual reports"@en ;
     dsbp:accessDate "2026-11-30"^^xsd:date .
 
+<https://www.ecfr.gov/current/title-17/section-229.103> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 229.103 as last amended 2020-11-09, per eCFR's versions of title 17"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "17 CFR 229.103, (Item 103) Legal proceedings"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
 <https://www.ecfr.gov/current/title-29/section-1904.0> a dcterms:BibliographicResource ;
     dcterms:hasVersion "section 1904.0 as last amended 2017-05-03, per eCFR's versions of title 29"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
@@ -13347,6 +13498,18 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
     dcterms:title "40 CFR 80.1464, What are the attest engagement requirements under the RFS program?"@en ;
     dsbp:accessDate "2026-11-30"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-40/section-1090.1> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 1090.1 as last amended 2025-07-01, per eCFR's versions of title 40"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "40 CFR 1090.1, Applicability and relationship to other parts (Fuels, fuel additives, and regulated blendstocks)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-40/section-1090.1310> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 1090.1310 as last amended 2026-06-15, per eCFR's versions of title 40"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "40 CFR 1090.1310, Testing to demonstrate compliance with standards"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/section-110.6> a dcterms:BibliographicResource ;
     dcterms:hasVersion "section 110.6: no amendment in eCFR's versions of title 40, whose earliest version of it is dated 2016-12-28"@en ;
@@ -13408,12 +13571,6 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "40 CFR 419.10, Applicability; description of the topping subcategory (Petroleum refining point source category)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
-<https://www.ecfr.gov/current/title-40/section-60.100a> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "section 60.100a: no amendment in eCFR's versions of title 40, whose earliest version of it is dated 2016-10-31"@en ;
-    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
-    dcterms:title "40 CFR 60.100a, Applicability, designation of affected facility, and reconstruction (Subpart Ja, petroleum refineries)"@en ;
-    dsbp:accessDate "2026-12-02"^^xsd:date .
-
 <https://www.ecfr.gov/current/title-40/section-63.640> a dcterms:BibliographicResource ;
     dcterms:hasVersion "section 63.640 as last amended 2020-02-04, per eCFR's versions of title 40"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
@@ -13450,16 +13607,16 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "40 CFR 70.1, Program overview (State operating permit programs)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
+<https://www.ecfr.gov/current/title-40/section-80.1406> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 80.1406 as last amended 2023-09-11, per eCFR's versions of title 40"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "40 CFR 80.1406, Obligated party responsibilities (Renewable Fuel Standard)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
 <https://www.ecfr.gov/current/title-40/section-98.1> a dcterms:BibliographicResource ;
     dcterms:hasVersion "section 98.1 as last amended 2025-01-01, per eCFR's versions of title 40"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
     dcterms:title "40 CFR 98.1, Purpose and scope (Mandatory greenhouse gas reporting)"@en ;
-    dsbp:accessDate "2026-12-02"^^xsd:date .
-
-<https://www.ecfr.gov/current/title-40/section-98.250> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "section 98.250 as last amended 2025-01-01, per eCFR's versions of title 40"@en ;
-    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
-    dcterms:title "40 CFR 98.250, Definition of source category (Subpart Y, petroleum refineries)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/section-98.252> a dcterms:BibliographicResource ;
@@ -13492,6 +13649,30 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "49 CFR 194.101, Operators required to submit plans"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
+<https://www.ecfr.gov/current/title-49/section-195.446> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 195.446 as last amended 2017-05-31, per eCFR's versions of title 49"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "49 CFR 195.446, Control room management"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-49/section-195.452> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 195.452 as last amended 2023-08-01, per eCFR's versions of title 49"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "49 CFR 195.452, Pipeline integrity management in high consequence areas"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-49/section-195.50> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 195.50 as last amended 2025-10-02, per eCFR's versions of title 49"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "49 CFR 195.50, Reporting accidents"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-49/section-195.54> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 195.54 as last amended 2026-01-10, per eCFR's versions of title 49"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "49 CFR 195.54, Accident reports"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
 <https://www.eia.gov/energyexplained/oil-and-petroleum-products/> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date (no date shown)"@en ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
@@ -13503,12 +13684,6 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:issued "2024-06-20"^^xsd:date ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:title "Refining crude oil: inputs and outputs (Oil and petroleum products explained)"@en ;
-    dsbp:accessDate "2026-11-29"^^xsd:date .
-
-<https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "web page as read on the access date"@en ;
-    dcterms:publisher "U.S. Energy Information Administration"@en ;
-    dcterms:title "Refining crude oil: the refining process (Oil and petroleum products explained)"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
 <https://www.eia.gov/tools/glossary/index.php?id=L> a dcterms:BibliographicResource ;
@@ -13568,6 +13743,12 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:publisher "International Organization for Standardization"@en ;
     dcterms:title "ISO 30414:2025, Human resource management: Requirements and recommendations for human capital reporting and disclosure"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
+
+<https://www.iso.org/standard/64076.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "edition 3, 2016-09"@en ;
+    dcterms:publisher "International Organization for Standardization"@en ;
+    dcterms:title "ISO 14224:2016, Petroleum, petrochemical and natural gas industries: Collection and exchange of reliability and maintenance data for equipment (catalogue page)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.iso.org/standard/72642.html> a dcterms:BibliographicResource ;
     dcterms:hasVersion "edition 4"@en ;
@@ -14026,23 +14207,6 @@ Out of scope: IP ownership, registration, legal protection, and rights enforceme
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-candidate> ;
     dsbp:taxonomyLevel 1 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000684> a skos:Concept ;
-    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19948> ;
-    dcterms:source <https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-inputs-and-outputs.php>,
-        <https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php>,
-        <https://www.eia.gov/tools/glossary/index.php?id=R> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000676> ;
-    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0030)."@en,
-        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;
-    skos:definition "Operate petroleum refineries that convert crude oil and other feedstocks, such as unfinished oils and natural gas liquids, into petroleum products, such as gasoline, distillates, jet fuel and asphalt, and into feedstocks for making chemicals, by separating, converting and treating them, and by combining streams from the processing units to make products such as gasoline."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000684" ;
-    skos:prefLabel "Refining"@en ;
-    skos:scopeNote "Encompasses refinery production operations and the planning, execution, and recovery activities required to maintain refinery assets, reliability, integrity, safety, and operating availability, including major maintenance and turnarounds."@en,
-        "Where a company has Lubricants & Specialties or Petrochemicals as processes of their own, making base oils and finished lubricants, and making chemicals, synthetic rubber and plastics, belong there; Refining supplies them the distillate and residue streams and the petrochemical feedstocks they start from."@en ;
-    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-candidate> ;
-    dsbp:taxonomyLevel 1 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000697> a skos:Concept ;
     dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
     dcterms:source <https://www.sec.gov/Archives/edgar/data/1506307/000150630726000011/kmi-20251231.htm>,
@@ -14390,6 +14554,30 @@ Out of scope: IP ownership, registration, legal protection, and rights enforceme
     dcterms:title "40 CFR 80.1454, What are the recordkeeping requirements under the RFS program?"@en ;
     dsbp:accessDate "2026-11-30"^^xsd:date .
 
+<https://www.ecfr.gov/current/title-40/section-60.100a> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 60.100a: no amendment in eCFR's versions of title 40, whose earliest version of it is dated 2016-10-31"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "40 CFR 60.100a, Applicability, designation of affected facility, and reconstruction (Subpart Ja, petroleum refineries)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-40/section-98.250> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 98.250 as last amended 2025-01-01, per eCFR's versions of title 40"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "40 CFR 98.250, Definition of source category (Subpart Y, petroleum refineries)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-49/section-195.401> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 195.401 as last amended 2020-07-01, per eCFR's versions of title 49"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "49 CFR 195.401, General requirements (Operation and maintenance)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-49/section-195.402> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 195.402 as last amended 2023-08-01, per eCFR's versions of title 49"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "49 CFR 195.402, Procedural manual for operations, maintenance, and emergencies"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
 <https://www.eia.gov/tools/glossary/index.php?id=R> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
@@ -14598,7 +14786,8 @@ Out of scope: Unit-operation scheduling, line-ups, and execution (Refining) | da
     skos:altLabel "Energy & Utilities Optimization"@en,
         "Refinery Energy Economics"@en ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000213> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en ;
+    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+        "Scope note extended by batch B37 under DSBP-DEC-0112."@en ;
     skos:definition "Optimize energy, utility, and emissions-allowance economics within refinery planning and scheduling by setting sourcing strategies, economic targets, and allowance-position recommendations that inform the production schedule."@en ;
     skos:editorialNote "1.2's intake review of 2026-09-19. Q2 decision (the decision owner, Option A, narrowed): defined explicitly as the economic and scheduling layer of energy and utilities — the bare label could suggest ownership of utility systems, which belong to Refining. EHS reports (locked rule); the trading function executes; Finance records the accounting treatment of allowances and credits. Whether energy contracting is centralized or delegated to site commercial teams is a follow-up noted in batch 06 of the process-map work. APQC: no meaningful candidate."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -14606,7 +14795,8 @@ Out of scope: Unit-operation scheduling, line-ups, and execution (Refining) | da
     skos:prefLabel "Energy & Utility Management"@en ;
     skos:scopeNote """Covers planning- and scheduling-level energy economics: evaluating internal generation versus purchased-energy options; incorporating energy, utility, and carbon costs into refinery planning and production scheduling; establishing economic operating targets and constraints for schedule development; maintaining an emissions-allowance and credit position; and preparing recommendations for allowance banking, purchase, or sale. Refining operates and controls utility systems, including boilers, cogeneration, steam, fuel-gas, power-distribution, and energy-recovery equipment. EHS & Government Reporting owns regulatory emissions monitoring, calculation, submission, and reporting under its locked rule. The relevant commercial or trading function owns energy contracting and allowance-trade negotiation and execution. Energy & Utility Management (CM-1-1-7-3) provides energy and utility economic targets and recommendations that inform schedule development by Production Scheduling (CM-1-1-7-2).
 In scope: Evaluate internal generation versus purchased-energy options | incorporate energy, utility, and carbon costs into planning and scheduling | establish economic operating targets and constraints for schedule development | maintain the emissions-allowance and credit position and prepare banking, purchase, and sale recommendations
-Out of scope: Utility system operation and control (Refining) | regulatory emissions monitoring and reporting (EHS & Government Reporting) | energy contracting and allowance-trade execution (commercial and trading owner) | financial accounting treatment of allowances and credits (Finance)"""@en ;
+Out of scope: Utility system operation and control (Refining) | regulatory emissions monitoring and reporting (EHS & Government Reporting) | energy contracting and allowance-trade execution (commercial and trading owner) | financial accounting treatment of allowances and credits (Finance)"""@en,
+        "The utility systems Refining operates and controls are run under Operate Refinery Process Units."@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-candidate> ;
     dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/commercial> ;
     dsbp:cadence <https://w3id.org/ds-bp/ontology/cadence/monthly> ;
@@ -15104,22 +15294,6 @@ Out of scope: Staffing, technology, capital, and service-level decisions (Their 
     dsbp:responsibleDomain "Commercial & Marketing"@en ;
     dsbp:taxonomyLevel 4 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000690> a skos:Concept ;
-    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
-    dcterms:source <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1506307/000150630726000011/kmi-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000682> ;
-    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
-        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;
-    skos:definition "Provide pipeline transportation of crude oil and refined products under transportation agreements and tariffs."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000690" ;
-    skos:prefLabel "Pipeline Transportation Services"@en ;
-    skos:scopeNote "The shipper's side is CM 1.2.7.1.2 Manage Product Transport Agreements, CM 1.1.3.6.1 Plan & Execute Nominations, CM 1.2.3.1.1 Perform Pipeline Actualization and CM 1.2.4.1.12 Settle Pipelines."@en ;
-    dsbp:taxonomyLevel 2 .
-
 <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10103> a dcterms:BibliographicResource ;
     dcterms:identifier "10103" ;
     dcterms:isPartOf <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2> ;
@@ -15237,11 +15411,10 @@ Out of scope: Staffing, technology, capital, and service-level decisions (Their 
     dcterms:title "17 CFR Part 180, Prohibition Against Manipulation"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
 
-<https://www.energy.ca.gov/sites/default/files/2024-05/SBX1-2_Refinery_Maintenance_Guidelines_ada.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "first edition"@en ;
-    dcterms:issued "2024-05"^^xsd:gYearMonth ;
-    dcterms:publisher "California Energy Commission"@en ;
-    dcterms:title "Senate Bill X1-2: California Refinery Maintenance Guidelines, First Edition"@en ;
+<https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "web page as read on the access date"@en ;
+    dcterms:publisher "U.S. Energy Information Administration"@en ;
+    dcterms:title "Refining crude oil: the refining process (Oil and petroleum products explained)"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
 <https://www.epa.gov/emissions-trading> a dcterms:BibliographicResource ;
@@ -15888,6 +16061,23 @@ Out of scope: Credit-memo and correction issuance (CM-1-3-8-1 controlled documen
     dsbp:priorPreferredLabel "Midstream"@en ;
     dsbp:taxonomyLevel 1 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000684> a skos:Concept ;
+    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19948> ;
+    dcterms:source <https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-inputs-and-outputs.php>,
+        <https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php>,
+        <https://www.eia.gov/tools/glossary/index.php?id=R> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000676> ;
+    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0030)."@en,
+        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;
+    skos:definition "Operate petroleum refineries that convert crude oil and other feedstocks, such as unfinished oils and natural gas liquids, into petroleum products, such as gasoline, distillates, jet fuel and asphalt, and into feedstocks for making chemicals, by separating, converting and treating them, and by combining streams from the processing units to make products such as gasoline."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000684" ;
+    skos:prefLabel "Refining"@en ;
+    skos:scopeNote "Encompasses refinery production operations and the planning, execution, and recovery activities required to maintain refinery assets, reliability, integrity, safety, and operating availability, including major maintenance and turnarounds."@en,
+        "Where a company has Lubricants & Specialties or Petrochemicals as processes of their own, making base oils and finished lubricants, and making chemicals, synthetic rubber and plastics, belong there; Refining supplies them the distillate and residue streams and the petrochemical feedstocks they start from."@en ;
+    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-candidate> ;
+    dsbp:taxonomyLevel 1 .
+
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000694> a skos:Concept ;
     dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
     dcterms:source <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm>,
@@ -15897,12 +16087,14 @@ Out of scope: Credit-memo and correction issuance (CM-1-3-8-1 controlled documen
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000682> ;
     skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
         "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0049)."@en,
+        "Scope note extended by batch B37 under DSBP-DEC-0112."@en,
         "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;
     skos:definition "Provide the receipt, storage, throughput and delivery of products at terminals, with related services such as blending."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000694" ;
     skos:prefLabel "Terminal Services"@en ;
-    skos:scopeNote "This is the terminal's service to its customers and the running of the terminals that provide it. Terminal Operations Management, part of this process, runs the site, with its safety, fleet, tanks and racks, where the company's marketing and distribution business is the designated operator; Terminal Loading, also part of it, controls who may lift product and how much."@en ;
+    skos:scopeNote "Blending at a terminal includes the sampling and testing of the blended fuel that fuel quality rules require of the blender, such as EPA's fuel quality rules in the United States."@en,
+        "This is the terminal's service to its customers and the running of the terminals that provide it. Terminal Operations Management, part of this process, runs the site, with its safety, fleet, tanks and racks, where the company's marketing and distribution business is the designated operator; Terminal Loading, also part of it, controls who may lift product and how much."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10058> a dcterms:BibliographicResource ;
@@ -16196,25 +16388,23 @@ Out of scope: Price, terms, and rebate determination (their owners) | tax positi
     dsbp:responsibleDomain "Finance"@en ;
     dsbp:taxonomyLevel 3 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000688> a skos:Concept ;
-    dcterms:provenance "R1 Refining reclassification (2026-09-22): new Candidate architecture node — structural placement approved; initially unpopulated; coordination-only. Review trigger: R2 evidence package / refinery maintenance and turnaround operating model."@en ;
-    dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000684> ;
-    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
-        "Scope note extended by batch B36 under DSBP-DEC-0111."@en,
-        "core 2.2.0 (2026-10-22): no longer a Candidate node. The decision of 2026-10-18 populated it with RF 1.2.1 to RF 1.2.5, and the decision of 2026-10-19, item 2, answered its ownership question for the map's scope: it owns the commercial and planning side of turnarounds; maintenance strategy, inspection and turnaround execution stay outside the map, with the refinery maintenance function (the decision of 2026-10-22)."@en ;
-    skos:definition "The Refining capability that coordinates refinery availability, asset-condition and integrity inputs, maintenance and turnaround windows, production-plan impacts, readiness, and recovery interfaces so refinery performance objectives can be planned and managed against approved maintenance, integrity, and turnaround commitments."@en ;
-    skos:editorialNote "Source note (SRC-OSHA-PSM-001): process-safety management boundary: coordination interfaces with maintenance/turnaround windows and integrity inputs; excludes PSM policy ownership and maintenance/turnaround execution"@en ;
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000690> a skos:Concept ;
+    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
+    dcterms:source <https://www.ecfr.gov/current/title-49/section-195.401>,
+        <https://www.ecfr.gov/current/title-49/section-195.402>,
+        <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1506307/000150630726000011/kmi-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000682> ;
+    skos:changeNote "Definition and scope note revised by batch B37 under DSBP-DEC-0112."@en,
+        "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;
+    skos:definition "Provide pipeline transportation of crude oil and refined products under transportation agreements and tariffs, and operate and maintain the pipeline systems that carry them."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000688" ;
-    skos:prefLabel "Refinery Asset Reliability and Turnaround Coordination"@en ;
-    skos:scopeNote "Coordinate the commercial and planning side of planned maintenance and turnarounds across the refining system: what goes down and when, how supply, inventory and the plan cover it, how the restart is assumed, and what it cost against plan. Physical maintenance execution is outside the current scope unless separately approved (the decision of 2026-10-18)."@en,
-        """Coordinates the refinery-operating impact of asset reliability, inspections, integrity findings, planned maintenance, and turnaround work, including availability assumptions, outage-window integration, production-plan and schedule impacts, readiness dependencies, return-to-service coordination, and escalation of material risks or constraints.
-
-Does not own maintenance strategy, engineering design authority, inspection execution, process-safety policy, work permits, contractor management, capital approval, or maintenance/turnaround execution unless separately assigned by the enterprise operating model."""@en,
-        "Maintain Mechanical Integrity, under Manage Process Safety, sets the integrity program for process equipment; this process schedules the integrity program's inspection and maintenance windows."@en ;
-    dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/capability> ;
-    dsbp:primaryPurpose "Coordinate the refinery-operating impact of asset reliability, integrity findings, planned maintenance, and turnaround work — availability assumptions, outage-window integration, production-plan and schedule impacts, readiness dependencies, return-to-service coordination, and escalation of material risks or constraints — against approved maintenance, integrity, and turnaround commitments."@en ;
+    skos:notation "DSBP-P-000690" ;
+    skos:prefLabel "Pipeline Transportation Services"@en ;
+    skos:scopeNote "Covers the carrier's side: agreements and tariffs, shipment scheduling, billing, and the operation, maintenance and integrity of the pipelines. The shipper's side is CM 1.2.7.1.2 Manage Product Transport Agreements, CM 1.1.3.6.1 Plan & Execute Nominations, CM 1.2.3.1.1 Perform Pipeline Actualization and CM 1.2.4.1.12 Settle Pipelines."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10106> a dcterms:BibliographicResource ;
@@ -16263,6 +16453,13 @@ Does not own maintenance strategy, engineering design authority, inspection exec
     dcterms:rights "US federal regulatory-gate context for determining whether a motor-vehicle fuel or fuel additive may require EPA registration/testing under 40 CFR Part 79 before introduction into US commerce. Applicability depends on product classification, intended use, regulated-party role, composition, market, and other facts. Other EPA, state, federal, non-US, product-stewardship, tax, quality, labeling, and environmental requirements may apply. Regulatory classification, submission, testing obligations, and legal sufficiency are determined by accountable Regulatory, Legal, Quality, and Product Stewardship functions. RFS-related registration (§80.1450) is a separate regime. Does not determine internal process design. Evidence only, not text to copy."@en ;
     dcterms:title "40 CFR Part 79, Registration of Fuels and Fuel Additives"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
+
+<https://www.energy.ca.gov/sites/default/files/2024-05/SBX1-2_Refinery_Maintenance_Guidelines_ada.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "first edition"@en ;
+    dcterms:issued "2024-05"^^xsd:gYearMonth ;
+    dcterms:publisher "California Energy Commission"@en ;
+    dcterms:title "Senate Bill X1-2: California Refinery Maintenance Guidelines, First Edition"@en ;
+    dsbp:accessDate "2026-11-29"^^xsd:date .
 
 <https://www.irs.gov/publications/p510> a dcterms:BibliographicResource ;
     dcterms:hasVersion "revised December 2025"@en ;
@@ -16572,6 +16769,33 @@ Out of scope: The customer-request experience (CM-1-3-7-5) | employment policy, 
     dsbp:priorPreferredLabel "EHS & Gov Reporting"@en ;
     dsbp:taxonomyLevel 1 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000688> a skos:Concept ;
+    dcterms:provenance "R1 Refining reclassification (2026-09-22): new Candidate architecture node — structural placement approved; initially unpopulated; coordination-only. Review trigger: R2 evidence package / refinery maintenance and turnaround operating model."@en ;
+    dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119>,
+        <https://www.energy.ca.gov/sites/default/files/2024-05/SBX1-2_Refinery_Maintenance_Guidelines_ada.pdf>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000684> ;
+    skos:changeNote "Definition and scope note revised by batch B37 under DSBP-DEC-0112."@en,
+        "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "Scope note extended by batch B36 under DSBP-DEC-0111."@en,
+        "core 2.2.0 (2026-10-22): no longer a Candidate node. The decision of 2026-10-18 populated it with RF 1.2.1 to RF 1.2.5, and the decision of 2026-10-19, item 2, answered its ownership question for the map's scope: it owns the commercial and planning side of turnarounds; maintenance strategy, inspection and turnaround execution stay outside the map, with the refinery maintenance function (the decision of 2026-10-22)."@en ;
+    skos:definition "The Refining capability that coordinates refinery availability, asset-condition and integrity inputs, maintenance and turnaround windows, production-plan impacts, readiness, and recovery interfaces, and that inspects and maintains refinery equipment, so refinery performance objectives can be planned and managed against approved maintenance, integrity, and turnaround commitments."@en ;
+    skos:editorialNote "Source note (SRC-OSHA-PSM-001): process-safety management boundary: coordination interfaces with maintenance/turnaround windows and integrity inputs; excludes PSM policy ownership and maintenance/turnaround execution. Since 2026-12-02, maintenance and turnaround execution is no longer excluded: the owner's approval of that date assigned it to this process, under Manage Equipment Reliability and Maintenance; PSM policy ownership stays excluded."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000688" ;
+    skos:prefLabel "Refinery Asset Reliability and Turnaround Coordination"@en ;
+    skos:scopeNote "Coordinates the commercial and planning side of planned maintenance and turnarounds across the refining system: what goes down and when, how supply, inventory and the plan cover it, how the restart is assumed, and what it cost against plan. Inspecting and maintaining the equipment, including the work done during turnarounds, is carried out under Manage Equipment Reliability and Maintenance, added with the owner's approval of 2026-12-02, which is the separate approval that the decision of 2026-10-18 required. The process safety integrity program for covered process equipment is set by Maintain Mechanical Integrity."@en,
+        """Coordinates the refinery-operating impact of asset reliability, inspections, integrity findings, planned maintenance, and turnaround work, including availability assumptions, outage-window integration, production-plan and schedule impacts, readiness dependencies, return-to-service coordination, and escalation of material risks or constraints.
+
+Does not own maintenance strategy, engineering design authority, inspection execution, process-safety policy, work permits, contractor management, capital approval, or maintenance/turnaround execution unless separately assigned by the enterprise operating model.
+
+Since 2026-12-02, the owner's approval of that date, which added Manage Equipment Reliability and Maintenance under this process, is that separate assignment for inspection execution and maintenance and turnaround execution, which are carried out under it."""@en ;
+    dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/capability> ;
+    dsbp:primaryPurpose "Coordinate the refinery-operating impact of asset reliability, integrity findings, planned maintenance, and turnaround work — availability assumptions, outage-window integration, production-plan and schedule impacts, readiness dependencies, return-to-service coordination, and escalation of material risks or constraints — against approved maintenance, integrity, and turnaround commitments. Since 2026-12-02, by the owner's approval of that date, it also inspects and maintains refinery equipment, under Manage Equipment Reliability and Maintenance."@en ;
+    dsbp:taxonomyLevel 2 .
+
 <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10147> a dcterms:BibliographicResource ;
     dcterms:identifier "10147" ;
     dcterms:isPartOf <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2> ;
@@ -16785,13 +17009,6 @@ Out of scope: Accounting policy, elections, and interpretations (Finance) | tax 
     dcterms:issued "2026-02-23"^^xsd:date ;
     dcterms:publisher "Martin Midstream Partners L.P."@en ;
     dcterms:title "Martin Midstream Partners L.P., Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    dsbp:accessDate "2026-11-29"^^xsd:date .
-
-<https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001628280-26-012664"@en ;
-    dcterms:issued "2026-02-27"^^xsd:date ;
-    dcterms:publisher "Delek US Holdings, Inc."@en ;
-    dcterms:title "Delek US Holdings, Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> a dcterms:BibliographicResource ;
@@ -17328,6 +17545,13 @@ Out of scope: Enterprise accounting policy, valuation policy, material technical
     dcterms:title "Valero Energy Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
     dsbp:accessDate "2026-11-24"^^xsd:date .
 
+<https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001628280-26-012664"@en ;
+    dcterms:issued "2026-02-27"^^xsd:date ;
+    dcterms:publisher "Delek US Holdings, Inc."@en ;
+    dcterms:title "Delek US Holdings, Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    dsbp:accessDate "2026-11-29"^^xsd:date .
+
 <https://w3id.org/ds-bp/ontology/business-domain/cross-functional> a skos:Concept ;
     skos:definition "Shared by two or more domains; the process's note names them."@en ;
     skos:inScheme dsbp:BusinessDomain ;
@@ -17396,12 +17620,6 @@ dsbp:BusinessDomain a skos:ConceptScheme ;
     dcterms:rights "US refined-product marketing price, volume, and channel statistics for market, customer, and competitor analysis context at aggregate levels. US-only coverage; survey categories are EIA's, not the enterprise's segmentation; not evidence about individual competitors, customer behavior, consumer preferences, internal marketing design, or non-US markets; does not determine internal analysis design or ownership. Evidence only, not text to copy."@en ;
     dcterms:title "Petroleum Marketing Monthly"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
-
-<https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001534504-26-000010"@en ;
-    dcterms:publisher "PBF Energy Inc."@en ;
-    dcterms:title "PBF Energy Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    dsbp:accessDate "2026-11-24"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000279> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20711> ;
@@ -17499,12 +17717,6 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     dcterms:isPartOf <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2> ;
     dcterms:title "APQC Downstream Petroleum PCF v7.2.2, element 19948"@en .
 
-<https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001534701-26-000006"@en ;
-    dcterms:publisher "Phillips 66"@en ;
-    dcterms:title "Phillips 66, Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    dsbp:accessDate "2026-11-24"^^xsd:date .
-
 <https://w3id.org/ds-bp/ontology/cadence/weekly> a skos:Concept ;
     skos:definition "Once a week."@en ;
     skos:inScheme dsbp:Cadence ;
@@ -17540,14 +17752,6 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     dcterms:title "API Publications Catalog 2025: Petroleum Measurement (Manual of Petroleum Measurement Standards)"@en ;
     rdfs:comment "The page is API's catalog listing of the MPMS chapters, not the manual; it confirms the chapters and their editions only. The page was read on 2026-11-28; the work itself was not."@en .
 
-<https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "section 1910.119 as last amended 2023-01-13, per eCFR's versions of title 29"@en ;
-    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
-    dcterms:rights "EHS/process-safety scope and boundary evidence"@en ;
-    dcterms:title "29 CFR 1910.119, Process safety management of highly hazardous chemicals"@en ;
-    rdfs:comment "1.2 gave no URL; this is the regulation's eCFR page"@en ;
-    dsbp:accessDate "2026-11-28"^^xsd:date .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000306> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19948> ;
     dcterms:source <https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm>,
@@ -17575,6 +17779,26 @@ Out of scope: Actualization (CM-1-2-3-1) | AR/AP booking, cash application, accr
     dsbp:primaryPurpose "Close every trading transaction financially on verified actuals and contractual terms, with a controlled and evidenced trail from actual to authorized settlement instruction."@en ;
     dsbp:responsibleDomain "Commercial & Marketing"@en ;
     dsbp:taxonomyLevel 4 .
+
+<https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001534504-26-000010"@en ;
+    dcterms:publisher "PBF Energy Inc."@en ;
+    dcterms:title "PBF Energy Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    dsbp:accessDate "2026-11-24"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 1910.119 as last amended 2023-01-13, per eCFR's versions of title 29"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:rights "EHS/process-safety scope and boundary evidence"@en ;
+    dcterms:title "29 CFR 1910.119, Process safety management of highly hazardous chemicals"@en ;
+    rdfs:comment "1.2 gave no URL; this is the regulation's eCFR page"@en ;
+    dsbp:accessDate "2026-11-28"^^xsd:date .
+
+<https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001534701-26-000006"@en ;
+    dcterms:publisher "Phillips 66"@en ;
+    dcterms:title "Phillips 66, Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    dsbp:accessDate "2026-11-24"^^xsd:date .
 
 <https://www.sciencedirect.com/science/article/pii/S2214716021000129> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Vol. 8, 2021"@en ;

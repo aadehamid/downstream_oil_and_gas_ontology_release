@@ -241,8 +241,9 @@ def test_refinery_asset_reliability_s_texts_of_1_2_record_the_assignment(b36, bu
 def test_the_blending_definition_says_no_more_than_its_passages(built):
     definition = str(built[0].value(proc(nid("C2-BLEND")), SKOS.definition))
     assert "renewable" not in definition
-    assert definition.endswith("which require certain measurements of each gasoline and diesel batch to be made "
-                               "before the batch leaves the refinery.")
+    assert definition.endswith("; EPA's rules require certain measurements of gasoline and diesel batches to be made "
+                               "before a batch leaves the refinery.")
+    assert "each gasoline" not in definition
     assert definition.count("leaves the refinery") == 1
     row = next(r for r in rows_of("evidence.csv") if r["evidence_id"] == "E-1090.1310")
     assert row["passage"].endswith(" ...") and "closing ellipsis" in row["claim"]

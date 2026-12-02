@@ -7,7 +7,7 @@ C2-UNITS,"separate, convert and treat crude oil",EIA-refining,backed
 C2-UNITS,and other feedstocks; into intermediate and finished streams,,not backed: no passage of this process names them; they leave (Refining's own definition names the other feedstocks)
 C2-UNITS,by the units' written operating procedures and within their operating limits,E-1910.119(f)(1),"not backed: the rule requires written operating procedures for each covered process, not for every unit, and says the procedures address operating limits; reworded to name the rule and its covered processes"
 C2-UNITS,"by written operating procedures, which process safety rules such as OSHA's require for covered processes",E-1910.119(f)(1),backed
-C2-UNITS,and within the operating limits those procedures set,E-1910.119(f)(1),backed
+C2-UNITS,and within the operating limits those procedures cover,E-1910.119(f)(1),backed
 C2-UNITS,to the approved production schedule,,"not backed: the research rested it on the core's own scope notes, not on evidence; it leaves, and the scope note names the schedule's processes"
 C2-BLEND,combine streams from the processing units,EIA-blend,backed
 C2-BLEND,purchased blendstocks,K-pbf-blend;K-dk-blend;E-1090.1(a),"not backed: two companies name blending components and the rule names regulated blendstocks, but none says purchased; reworded to ""blendstocks"""
@@ -19,7 +19,7 @@ C2-BLEND,sample and test each batch,E-1090.1(a);E-1090.1310;ASTM-D1655,backed
 C2-BLEND,certify that it meets its product specification,E-1090.1310;ASTM-D1655;ASTM-D4814;ASTM-D975,backed
 C2-BLEND,the fuel quality standards that apply,E-1090.1(a),backed
 C2-BLEND,certify ... before it leaves the refinery,E-1090.1310,"not backed: the rule sets that timing for the measurements of paragraph (b) on gasoline and diesel batches, not for the certification, jet fuel or other fuels; the timing now stands only in the clause on those measurements"
-C2-BLEND,which require certain measurements of each gasoline and diesel batch to be made before the batch leaves the refinery,E-1090.1310;E-1090.1(a),backed
+C2-BLEND,EPA's rules require certain measurements of gasoline and diesel batches to be made before a batch leaves the refinery,E-1090.1310;E-1090.1(a),backed
 C2-PIPEINT,identify the pipeline segments that could affect high consequence areas,E-195.452(a);E-195.452(f),backed
 C2-PIPEINT,assess the pipeline's integrity,E-195.452(f),backed
 C2-PIPEINT,analyse the results together with all other available information,E-195.452(f),backed
