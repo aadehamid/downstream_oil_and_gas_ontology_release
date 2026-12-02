@@ -1,0 +1,38 @@
+key,term,evidence,verdict
+H-BAL,compare the refinery's total output with its input for each period,E-EIA-gain;E-EIA-loss;E-EIA-io,backed
+H-BAL,as part of its hydrocarbon accounting,E-HM31-bal;E-PBF-bal,backed
+H-BAL,"processing gain, the volumetric amount by which total output is greater than input",E-EIA-gain;E-EIA-io,backed
+H-BAL,"processing loss, by which total output is less than input",E-EIA-loss,backed
+H-BAL,lower or a higher specific gravity than the crude oil processed,E-EIA-gain;E-EIA-loss,backed
+H-BAL,mass balance (the research's draft),,not backed: no quoted passage names a mass balance; left out
+H-YIELD,refinery yield of each finished product,E-EIA-yield,backed
+H-YIELD,"the input of crude oil, hydrogen and other hydrocarbons and the net input of unfinished oils",E-EIA-yield;E-EIA-yield-calc,backed
+H-YIELD,net production of the product divided by that input,E-EIA-yield-calc,backed
+H-YIELD,"EIA's own calculation for finished motor gasoline, finished aviation gasoline and distillate fuel oil",E-EIA-yield-calc,backed
+H-YIELD,report the yields in the refinery's yield statements,E-PBF-yield;E-HM31-yield,backed (one refiner's filing and the Energy Institute's guide)
+H-YIELD,compare actual with planned yields (the research's draft),,not backed: no quoted passage; left to the parent's actualization against the schedule
+H-LOSS,account for and control the refinery's hydrocarbon losses,E-HM31-loss,backed
+H-LOSS,through its hydrocarbon measurement and accounting,E-HM31-loss,backed
+H-LOSS,errors and inaccuracies of the measurements that affect the accounts (yield) figures,E-HM31-err,backed
+H-LOSS,apparent and physical losses (the research's draft),,not backed for refineries: Energy Institute HM 32 draws it for terminals only; left out
+H-LOSS,unaccounted loss as a measured percentage,,not backed: vendor evidence only (the KPI module holds this measure); left out
+I-RBI,"develop, implement and maintain a risk-based inspection program",E-API580,backed
+I-RBI,for pressure-containing equipment,E-API580,backed
+I-RBI,plans its inspection,E-API580,backed
+I-RBI,identifying damage mechanisms and failure modes,E-API580-pof,backed
+I-RBI,probability of failure and consequence of failure,E-API580-pof,backed
+I-RBI,frequencies consistent with applicable manufacturers' recommendations and good engineering practices,E-1910.119(j)(4)(iii);E-5189.1(j)(2)(B),backed
+I-RBI,more frequent where prior operating experience shows it necessary,E-1910.119(j)(4)(iii);E-5189.1(j)(2)(B),backed
+I-RBI,at refineries,E-HFC-rbi,"one refiner's example; the process rests on API RP 580, a tier 1 source"
+I-INSP,perform inspections and tests on process equipment,E-1910.119(j)(4)(i);E-68.73(d),backed
+I-INSP,"pressure vessels and storage tanks, piping systems and relief and vent systems and devices",E-1910.119(j)(1),backed
+I-INSP,procedures that follow recognized and generally accepted good engineering practices,E-1910.119(j)(4)(ii);E-68.73(d);E-5189.1(j)(2)(A),backed
+I-INSP,API 510 for pressure vessels,E-NEP-510,backed
+I-INSP,API 570 for piping,E-NEP-570,backed
+I-INSP,"document each inspection and test with its date, the person who performed it, the equipment, a description and the results",E-1910.119(j)(4)(iv),backed
+I-INSP,thickness measurement locations and corrosion rates (the research's draft),,not backed: the quoted passages name none; left out
+I-DMR,for each refinery process for which a damage mechanism exists,E-5189.1(k)(1),backed
+I-DMR,"the mechanical, chemical, physical or other processes that result in equipment or material degradation",E-5189.1(c)-dm,backed
+I-DMR,"such as corrosion, cracking and embrittlement",E-5189.1(k)(9);E-CSB-sulf,backed
+I-DMR,determine that the materials of construction are appropriate for their application and resistant to them,E-5189.1(k)(8),backed
+I-DMR,California's refinery process safety rule requires this damage mechanism review,E-5189.1(k)(1);E-CSB-rec,backed

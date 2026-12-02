@@ -1,0 +1,5 @@
+measure_key,measure_name,process_notation,process_label,process_level,primary,match_type,kpi_status,link_reason
+processing-gain,Refinery processing gain,DSBP-P-000840,Reconcile Refinery Material Balance,5,yes,exact,ready,"The material balance accounts for the processing gain, EIA's measure of how far total output exceeds input; the KPI module's link to Perform Production Accounting moves down to this child."
+refinery-yield,Refinery yield,DSBP-P-000841,Account for Refinery Yields,5,yes,exact,ready,This process calculates refinery yield by EIA's definition; the KPI module's link to Perform Production Accounting moves down to this child.
+unaccounted-hydrocarbon-loss,Refinery unaccounted hydrocarbon loss,DSBP-P-000842,Control Refinery Hydrocarbon Losses,5,yes,exact,held,"The measure is held in the KPI module (vendor evidence only); when it is released, it measures this process."
+safety-critical-inspection-completion,Safety-critical equipment inspection completion,DSBP-P-000844,Inspect and Test Process Equipment,4,no,related,ready,"The inspections it counts are carried out here; its primary link stays with Maintain Mechanical Integrity, which sets what is due."
