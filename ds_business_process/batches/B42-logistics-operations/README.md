@@ -1,6 +1,6 @@
 # Batch B42: logistics operations additions, with trims T12, T13 and T27 (DSBP-DEC-0117)
 
-Proposed (delegated under DSBP-DEC-0040), pending the independent review.
+Decided (delegated under DSBP-DEC-0040), after the independent review (`reviews/B42/` in the project files: round 1, round 2 and a quick check).
 
 ## What the owner approved
 
