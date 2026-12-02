@@ -563,6 +563,20 @@ def test_the_decision_row_holds_the_figures(counts):
     assert not re.search(r"\d held", text)
 
 
+INTEGRATION_CHECKED = "After 025c42a, only the record of this review and the wording below changed."
+
+
+@pytest.mark.parametrize("ident", ["DSBP-DEC-0126", "DSBP-DEC-0127", "DSBP-DEC-0128", "DSBP-DEC-0130"])
+def test_the_four_rows_record_the_quick_check_of_the_integration(ident):
+    """The rows of B46, B47, B48 and B50 end with the quick check of the integrated chain, quoted, and say that only
+    the record of that review and the wording below changed after it."""
+    owner = row(ident).removesuffix(" |").split(" | ")[3]
+    assert owner.endswith(INTEGRATION_CHECKED)
+    assert "reviews/rev5/quick-integration.md" in owner
+    assert ('"I agree with DSBP-DEC-0126, DSBP-DEC-0127, DSBP-DEC-0128 and DSBP-DEC-0130 as integrated at 025c42a: '
+            'the core gains exactly the triples the two reviewed core batches added') in owner
+
+
 def test_build_status_records_the_batch(counts):
     status = flat(HERE.parents[1] / "BUILD-STATUS.md")
     assert "B48 applied on top (DSBP-DEC-0128, " in status

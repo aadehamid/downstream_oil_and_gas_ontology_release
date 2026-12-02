@@ -307,14 +307,26 @@ def test_t6_nothing_about_a_core_process_but_its_mode(module, core):
     assert extra == []
 
 
-def test_t6_no_core_file_changes():
-    """No commit of this batch changes a core file. Since the integration on the B40 chain (DSBP-DEC-0126), later core
-    batches change the core after b4ddd6d, so the test reads the batch's own commits, not a diff against that base."""
-    out = subprocess.run(["git", "log", "--format=%h %s", "--grep=^DSBP B46", "--", "ds_business_process/ontology/core",
-                          "ds_business_process/migration"], cwd=REPO, capture_output=True, text=True)
-    if out.returncode != 0:
-        pytest.skip("git or the history is not available")
-    assert out.stdout.split() == []
+def t6_paths(written: list[Path]) -> list[str]:
+    """The files a build wrote, relative to the release folder, that are not the module's own."""
+    own = Path("ontology") / b46.MODULE
+    return sorted(p.as_posix() for p in written if p.parent != own)
+
+
+def test_t6_no_core_file_changes(core, tmp_path):
+    """The build writes the module's own three files and nothing else, so no file of the core or the migration folder
+    changes through this batch; and building the module leaves the core it reads as it was. The test reads the build
+    itself, not the history, which a squash merge rewrites (DSBP-DEC-0126, the quick check of 025c42a)."""
+    assert {p.relative_to(DSBP_ROOT).parent for p in b46.OUT.values()} == {Path("ontology") / b46.MODULE}
+    subprocess.run([sys.executable, str(HERE / "build_candidate.py"), "--out-dir", str(tmp_path)], check=True, cwd=HERE)
+    written = [p.relative_to(tmp_path) for p in tmp_path.rglob("*") if p.is_file()]
+    assert len(written) == len(b46.OUT)
+    assert t6_paths(written) == []
+    assert t6_paths([Path("ontology/core/core.ttl"), Path("migration/core-approved.txt")]) == [
+        "migration/core-approved.txt", "ontology/core/core.ttl"]
+    before = copy(core)
+    b46.build_module(before)
+    assert set(before) == set(core)
 
 
 # T-7 ---------------------------------------------------------------------------------------------------------------

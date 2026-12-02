@@ -77,7 +77,7 @@ No ISO text is quoted or cited.
 ## Tests
 
 `test_b48_refining_depth.py`:
-- The 6 processes get their block's IDs, labels, parents, levels, schemes, notations, change notes, definitions and scope notes, and cite exactly the sources their evidence rows name; every evidence row is listed by its process; the new source records carry what check V6 asks, and the 3 held ones are unchanged.
+- The 6 processes get their block's IDs, labels, parents, levels, schemes, notations, change notes, definitions and scope notes, and cite exactly the sources their evidence rows name; every evidence row is listed by its process; the new source records carry what check V6 asks, and the 3 existing ones are unchanged.
 - The parents already name the work their children detail.
 - The term check covers all 6 definitions, every backed term is in its definition, no term it marks not backed is, and the drafts' unbacked clauses (a mass balance, apparent and physical losses, thickness locations, corrosion rates, remaining life, unaccounted loss) are in none. Every term rests on a tier 1 row or three companies.
 - No ISO text and no company term of the register is in a literal the batch adds.
