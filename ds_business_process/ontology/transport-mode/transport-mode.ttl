@@ -217,9 +217,8 @@ dsbp:TransportModes a skos:ConceptScheme ;
     dcterms:source <https://www.ecfr.gov/current/title-26/chapter-I/subchapter-D/part-48/subpart-H/subject-group-ECFRfec64af5287e9f1/section-48.4081-1>,
         <https://www.ecfr.gov/current/title-49/section-195.1>,
         <https://www.ecfr.gov/current/title-49/section-195.2>,
-        <https://www.eia.gov/dnav/pet/TblDefs/pet_pnp_caprec_tbldef2.asp>,
-        <https://www.eia.gov/dnav/pet/pet_pnp_caprec_dcu_nus_a.htm> ;
-    skos:definition "Transport of crude oil and petroleum products through crude oil and product pipelines, including interstate, intrastate, and intracompany pipelines: the pipeline facilities and the transportation of hazardous liquids associated with those facilities, hazardous liquids being petroleum, which includes crude oil, and petroleum products."@en ;
+        <https://www.eia.gov/dnav/pet/TblDefs/pet_pnp_caprec_tbldef2.asp> ;
+    skos:definition "Transport of crude oil and petroleum products through crude oil and product pipelines, including interstate, intrastate, and intracompany pipelines: the pipeline facilities and the transportation of hazardous liquids associated with those facilities, hazardous liquids including petroleum, which includes crude oil, and petroleum products."@en ;
     skos:inScheme dsbp:TransportModes ;
     skos:notation "pipeline"^^xsd:string ;
     skos:prefLabel "Pipeline"@en ;

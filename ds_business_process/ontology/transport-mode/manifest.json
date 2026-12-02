@@ -17,11 +17,11 @@
     "DSBP-DEC-0126"
   ],
   "questions": {},
-  "evidence": "12 tier 1 sources (federal regulations read through eCFR, and the EIA's tables and glossary), 21 quoted passages in batch B46's evidence.csv",
-  "triples": 187,
+  "evidence": "12 tier 1 sources (federal regulations read through eCFR, and the EIA's tables and glossary), 20 quoted passages in batch B46's evidence.csv",
+  "triples": 186,
   "approved_by": null,
   "files": {
     "transport-mode-shapes.ttl": "be4e12a352531dc6d1af9704dc0c8b5cd4a8c0fe30591b5ffb240b0be3639147",
-    "transport-mode.ttl": "df90f26fdb892e112e3201269809da60d71a2b9475f6a98ee6519b4305c1ef87"
+    "transport-mode.ttl": "4e019056f7abf1794b8811c20039c6d491a2c4c1f00b4df4887410b2a4983e52"
   }
 }

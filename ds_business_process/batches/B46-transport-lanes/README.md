@@ -31,7 +31,7 @@ The values are not declared disjoint, and a process may have more than one, thou
 
 ## The evidence
 
-Each definition cites tier 1 sources only, and the evidence rule asks for no more: 12 sources, 21 passages, all read on 2026-12-02.
+Each definition cites tier 1 sources only, and the evidence rule asks for no more: 12 sources, 20 passages, all read on 2026-12-02.
 
 | Source | Publisher | Supports |
 |---|---|---|
@@ -41,7 +41,7 @@ Each definition cites tier 1 sources only, and the evidence rule asks for no mor
 | 49 CFR 176.1 | PHMSA (eCFR) | marine: "by vessel" |
 | 49 CFR 177.800 | PHMSA (eCFR) | truck: "by private, common, or contract carriers by motor vehicle" |
 | 33 CFR 154.100 | U.S. Coast Guard (eCFR) | terminal transfer to or from a vessel |
-| 40 CFR 60.501 | EPA (eCFR) | terminal receipt "by pipeline, ship or barge"; the loading rack fills "delivery tank trucks" |
+| 40 CFR 60.501 | EPA (eCFR) | the loading rack fills "delivery tank trucks" |
 | 26 CFR 48.4081-1 | IRS (eCFR) | terminal and rack; in scope notes only, the tax rules' bulk transfer of taxable fuel by pipeline or vessel, and taxable fuel in tank cars and trucks outside the bulk transfer/terminal system |
 | Refinery receipts of crude oil by method of transportation | EIA | the five methods: pipeline, tanker, barge, tank cars (rail), trucks |
 | Its table definitions | EIA | pipeline; tanker and barge |
@@ -60,7 +60,7 @@ A process is placed in a mode when its label names that mode. This is the same r
 
 | Process | Why it is not placed |
 |---|---|
-| DSBP-P-000431 Capture Terminal Sales Deal | It records a sales deal (rack and spot sales and their pricing). That is a commercial record, not a transfer. |
+| DSBP-P-000431 Capture Terminal Sales Deal | It records a sale of product whose delivery point is a terminal (rack and spot sales and their pricing): a sales record, not a terminal service, a transfer or a control on lifting. |
 | DSBP-P-000556 Manage Sales Pipeline | Here "pipeline" means the list of sales opportunities, not a transport pipeline. |
 
 The label rule leaves out some processes that are specific to one mode by their definitions, though their labels name none: Manage Fleet (Own/Third Party) (DSBP-P-000397, the road-delivery fleet) and the secondary distribution processes (DSBP-P-000123, 000125, 000126 and 000127, delivery from terminals by vehicle), which are truck work; Process Customer Lifting Forecasts and Nominations (DSBP-P-000429), at terminals; and Administer Scheduled Shipment Loading (DSBP-P-000106), at refineries and terminals. The code list's note says so, so that no mode on a process is not read as "not specific to a mode". Placing them by definition is a later choice. Terminal Operations Management (DSBP-P-000395) is placed in terminal transfer, though its definition also covers the distribution fleet at the terminals.
@@ -95,8 +95,9 @@ The module has no 1.2 predecessor, so the checks' module mode (`dsbp_checks.py -
 - **T-8, check V8:** HermiT finds the module consistent.
 - **T-9:** the written files are a fresh build, byte for byte, and the manifest's hashes match.
 - **T-10:** the decision row cites the owner's answer and states the figures.
+- **T-11:** a scope note that names a tax term of 26 CFR 48.4081-1 also names its taxable-fuel limit, and no definition names one.
 
-T-1 to T-5 and T-7 each have a test that shows the check failing on a broken copy; T-6, T-8, T-9 and T-10 do not, as in batch B29. The tests were committed before the build (DSBP-DEC-0011).
+T-1 to T-5, T-7 and T-11 each have a test that shows the check failing on a broken copy; T-6, T-8, T-9 and T-10 do not, as in batch B29. The tests were committed before the build (DSBP-DEC-0011).
 
 The module adds no competency question. The locked list has none about transport modes, so V9 has nothing to run, and the manifest lists no questions.
 
@@ -106,4 +107,5 @@ The module adds no competency question. The locked list has none about transport
 - **The pin to the core.** The manifest names the working core by path, as the lane module's does (SG-34).
 - **DSBP-P-000295's office lane**, waiting for the owner's card.
 - **The processes the label rule leaves out**, listed above.
+- **Rack loading of other products.** Both rack passages (26 CFR 48.4081-1 and 40 CFR 60.501) are about gasoline, diesel fuel and kerosene, so the Terminal Transfer definition names only those at the rack. A source for loading other products at a rack, such as fuel oil, asphalt or LPG, is owed.
 - **A competency question** for transport modes, if the owner wants one in the locked list.

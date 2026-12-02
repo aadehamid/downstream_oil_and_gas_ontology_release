@@ -3,7 +3,7 @@ pipeline,Transport of crude oil and petroleum products,E-eia-pipeline,transport 
 pipeline,crude oil and product pipelines,E-eia-pipeline,Crude oil and product pipelines
 pipeline,"including interstate, intrastate, and intracompany pipelines",E-eia-pipeline,"including interstate, intrastate, and intracompany pipelines"
 pipeline,the pipeline facilities and the transportation of hazardous liquids associated with those facilities,E-195.1(a),pipeline facilities and the transportation of hazardous liquids or carbon dioxide associated with those facilities
-pipeline,hazardous liquids being petroleum,E-195.2-hazardous-liquid,"Hazardous liquid means petroleum, petroleum products"
+pipeline,hazardous liquids including petroleum,E-195.2-hazardous-liquid,"Hazardous liquid means petroleum, petroleum products"
 pipeline,which includes crude oil,E-195.2-petroleum,Petroleum means crude oil
 pipeline,and petroleum products,E-195.2-hazardous-liquid,"Hazardous liquid means petroleum, petroleum products"
 marine,Transport of crude oil or petroleum products,E-eia-tanker-barge,transport crude oil or petroleum products

@@ -21,6 +21,7 @@ core, V5, V6 and V8) and the batch's own checks:
   notation.
 * T-8 HermiT finds the module consistent (V8).
 * T-9 the written files are what build_candidate.py writes, byte for byte, and the manifest's hashes match them.
+* T-11 a scope note that names a tax term of 26 CFR 48.4081-1 also names its limit, taxable fuel.
 * T-10 the decision row DSBP-DEC-0126 cites the owner's answer of 2026-12-02 and states the figures computed here.
 """
 from __future__ import annotations
@@ -374,3 +375,30 @@ def test_t10_decision_row_cites_the_owner_and_the_figures():
     c = b46.counts()
     assert f"{c['placements']} placements" in row
     assert f"{c['excluded']} processes" in row
+
+
+# T-11 --------------------------------------------------------------------------------------------------------------
+
+TAX_TERMS = ("bulk transfer", "bulk transfer/terminal system")
+
+
+def t11(module: rdflib.Graph) -> list[str]:
+    fails = []
+    for slug in MODES:
+        for note in module.objects(mode(slug), SKOS.scopeNote):
+            text = str(note)
+            if any(t in text for t in TAX_TERMS) and "taxable fuel (gasoline, diesel fuel and kerosene)" not in text:
+                fails.append(f"{slug}: a scope note names a tax term without its taxable-fuel limit")
+        if any(t in str(module.value(mode(slug), SKOS.definition)) for t in TAX_TERMS):
+            fails.append(f"{slug}: its definition names a tax term")
+    return fails
+
+
+def test_t11_tax_terms_keep_their_limit(module):
+    assert t11(module) == []
+
+
+def test_t11_fails_on_a_note_without_the_limit(module):
+    bad = copy(module)
+    bad.set((mode("truck"), SKOS.scopeNote, Literal("A truck is not in the bulk transfer/terminal system.", lang="en")))
+    assert t11(bad)
