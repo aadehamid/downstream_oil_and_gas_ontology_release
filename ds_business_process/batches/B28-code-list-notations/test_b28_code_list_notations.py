@@ -13,8 +13,9 @@ rebuilt (validation first, DSBP-DEC-0011).
   failures fall from 40 to 4.
 * The README, the decision row, BUILD-STATUS and the dated notes in B20's, B26's and B27's records state the rule and the
   figures, each computed from the data.
-* The release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050). This batch's test takes that
-  comparison over from B27's.
+* The release files were what build_candidate.py writes, byte for byte (DSBP-DEC-0050), until batch B42's test took
+  that comparison over (DSBP-DEC-0117). This batch's test had taken it over from B27's; it still checks the release
+  files' columns, line ends, prefix and maps, which hold for each later batch.
 """
 from __future__ import annotations
 
@@ -364,7 +365,8 @@ def test_the_earlier_batches_dated_notes_state_the_change(counts):
            "comparing `dropped.csv`.)" in b27
 
 
-# The applied batch: the release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050) -----------
+# The applied batch: the release files were what build_candidate.py writes, byte for byte (DSBP-DEC-0050), until
+# batch B42's test took that comparison over (DSBP-DEC-0117) -------------------------------------------------------
 
 RELEASE = HERE.parents[1]
 RELEASE_FILES = {"--out": RELEASE / "ontology" / "core" / "core.ttl",
@@ -376,29 +378,11 @@ RELEASE_FILES = {"--out": RELEASE / "ontology" / "core" / "core.ttl",
                  "--removals-out": RELEASE / "migration" / "core-removals.txt"}
 
 
-@pytest.fixture(scope="module")
-def fresh_build(tmp_path_factory):
-    out = tmp_path_factory.mktemp("fresh")
-    paths = {flag: out / path.name for flag, path in RELEASE_FILES.items()}
-    subprocess.run([sys.executable, str(HERE / "build_candidate.py"),
-                    *[x for flag, path in paths.items() for x in (flag, str(path))]], check=True, cwd=HERE)
-    return paths
-
-
-@pytest.mark.parametrize("flag", sorted(RELEASE_FILES))
-def test_the_release_file_is_what_the_script_writes(fresh_build, flag):
-    assert RELEASE_FILES[flag].read_bytes() == fresh_build[flag].read_bytes()
-
-
 @pytest.mark.parametrize("flag", ["--map-out", "--term-map-out", "--source-map-out", "--fact-map-out"])
 def test_the_release_maps_have_their_columns_and_unix_line_ends(flag):
     data = RELEASE_FILES[flag].read_bytes()
     assert data.splitlines()[0] == b"baseline_iri,new_iri,status,note"
     assert b"\r" not in data
-
-
-def test_the_release_approved_list_is_the_batch_list(built):
-    assert d.read_approved(RELEASE_FILES["--approved-out"]) == built[2]
 
 
 def test_the_release_removals_are_the_batch_list(built):
