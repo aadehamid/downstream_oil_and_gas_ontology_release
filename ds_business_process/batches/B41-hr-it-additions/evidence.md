@@ -109,5 +109,6 @@ The United Steelworkers is a party to the bargaining, not a regulator. Its pages
 
 ### Oil Workers Reach New Deal, 2026-06-29 (`usw-nobp-2026-deal`)
 
+- "The national pattern agreement sets wages and benefits and other terms for members of more than 200 USW bargaining units that are part of the National Oil Bargaining Program (NOBP)."
 - "Employers that participate in NOBP agree to accept the terms negotiated at the national level in the local agreements."
 - "As a result, the new four-year deal will take effect at each facility as individual USW locals ratify new contracts."

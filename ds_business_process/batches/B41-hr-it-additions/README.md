@@ -14,8 +14,8 @@ SEC rules make every refiner describe its human capital (Regulation S-K Item 101
 |---|---|---|---|---|
 | E-H1 | Recruit Employees | 2 | Human Resources (DSBP-P-000680) | Regulation S-K Item 101 and 5 refiners |
 | E-H2 | Train and Develop Employees | 2 | Human Resources | Regulation S-K Item 101 and 6 refiners |
-| E-H3 | Set Pay and Benefits | 2 | Human Resources | 5 refiners |
-| E-H4 | Manage Employee and Labor Relations | 2 | Human Resources | 5 refiners; the union's pages for the pattern |
+| E-H3 | Set Pay and Benefits | 2 | Human Resources | 5 refiners; the scope note's payroll boundary repeats Human Resources' own scope note |
+| E-H4 | Manage Employee and Labor Relations | 2 | Human Resources | 5 refiners; the scope note's pattern rests on the union's pages and one refiner's filing (PBF Energy's) |
 | E-H5 | Report on the Workforce | 2 | Human Resources | Regulation S-K Item 101; 1 refiner's headcount as an example |
 | E-I1 | Manage Cybersecurity Risk | 2 | Information Technology (DSBP-P-000708) | Regulation S-K Item 106 and 5 refiners |
 | E-I1a | Secure Operational Technology | 3 | Manage Cybersecurity Risk | TSA's directive SD Pipeline-2021-02G and 3 refiners |

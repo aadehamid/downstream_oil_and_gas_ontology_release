@@ -203,6 +203,7 @@ def test_no_new_process_names_a_company_its_sources_name(built):
             if "Form 10-K" in src["title"] or src["tier"] == "2":
                 names.add(re.split(r",| Corporation| Inc| Energy| Holdings", src["publisher"])[0].strip())
     assert {"Phillips 66", "Valero", "Delek US", "United Steelworkers"} <= names
+    names |= {"Delek", "Sinclair", "PBF", "Marathon", "USW", "Steelworkers"}  # the short forms the filings use
     for t in built[7]:
         s = URIRef(d.NEW_PROC + t["id"])
         for p in (SKOS.prefLabel, SKOS.definition, SKOS.scopeNote):
