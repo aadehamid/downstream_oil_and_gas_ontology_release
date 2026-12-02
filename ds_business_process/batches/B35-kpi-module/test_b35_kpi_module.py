@@ -1,0 +1,736 @@
+"""Tests for batch B35, the kpi module built from downstream industry evidence (DSBP-DEC-0110), written before the
+module was built (validation first, DSBP-DEC-0011). Each rule has a test on the module and a test that a broken copy
+fails it.
+
+* K-1 no IRI under https://w3id.org/mpc/ and no company term in the module, its shapes or its manifest.
+* K-2 every ready measure of the research table is in the module, at a neutral ID, and nothing else is: the measure
+  the current SASB text does not support, the accounting measures decision pack 4 keeps out (W7-F) and the five
+  maintenance measures whose only evidence was ISO text (SRC-1, decision pack 5) are absent.
+* K-3 each measure has exactly one nature and one or more roles, the research's, each with its reason; a typical KPI
+  states its direction, and a market measure is never a typical KPI (DSBP-DEC-0038, 0039).
+* K-4 each code-list value has a label, a definition, the question that assigns it, and a public source.
+* K-5 each measure is a measure of exactly one process of the working core (the owner's ruling of 2026-12-02); K-2's
+  re-homed links are applied; each link that waits for a missing process has a waiting note and one row in
+  `pending-repoint.csv`, and the release gate fails while a row remains (decision pack 4, K-1).
+* K-6 the shapes conform on the module and the working core, and reject a base measure with parts, a ratio with two
+  numerators, a measure in two processes, a component shortcut that disagrees with its records, a market KPI, a KPI
+  with no direction and a classification with no reason.
+* K-7 one name has one meaning (TECH-Q5): no term is declared twice across the core, the lane module and this one,
+  and no label is shared with them.
+* K-8 every source a measure cites is a complete public record here or in the core, and rests on an evidence row
+  checked word for word, or on search snippets only where no row was checked.
+* The module passes checks V1 to V9 in module mode; the term map moves the 1.2 measures that keep their meaning to
+  their neutral IDs and excludes the rest with a reason.
+* The README, the decision row and BUILD-STATUS state the figures, each computed from the data; the change log opens
+  by naming its predecessor and the map (HC-3).
+* The written files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050), and scripts/check.sh runs
+  this test.
+"""
+from __future__ import annotations
+
+import csv
+import hashlib
+import importlib.util
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+import rdflib
+from rdflib import BNode, Literal, URIRef
+from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS
+
+HERE = Path(__file__).resolve().parent
+DSBP_ROOT = HERE.parents[1]
+REPO = HERE.parents[2]
+sys.path.insert(0, str(DSBP_ROOT / "validation"))
+import dsbp_checks as d  # noqa: E402
+
+_spec = importlib.util.spec_from_file_location("b35_build_candidate", HERE / "build_candidate.py")
+b35 = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(b35)
+
+DS = d.DSBP
+OLD_NS = d.module_namespace("kpi")
+KPI_DIR = DSBP_ROOT / "ontology" / "kpi"
+NATURE = rdflib.Namespace(f"{DS}measure-nature/")
+ROLE = rdflib.Namespace(f"{DS}measure-role/")
+SASB = {"https://d3flraxduht3gu.cloudfront.net/latest_standards/oil-and-gas-refining-and-marketing-standard_en-gb.pdf",
+        "https://d3flraxduht3gu.cloudfront.net/latest_standards/oil-and-gas-midstream-standard_en-gb.pdf"}
+KEPT_OUT = {"spill-volume-sensitive-locations", "commodity-derivative-gain-loss", "commodity-derivative-fair-value",
+            "lifo-reserve", "inventory-lcm-adjustment", "time-between-failures", "time-to-repair", "failure-event-count",
+            "corrective-maintenance-time", "preventive-maintenance-time"}
+ISO_HOSTS = ("iso.org", "standards.iteh.ai", "webstore.ansi.org")
+CHECKED = {"verified", "corrected"}
+
+
+def read_csv(path: Path) -> list[dict]:
+    with path.open(newline="", encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
+
+
+@pytest.fixture(scope="module")
+def outputs():
+    return b35.build()
+
+
+@pytest.fixture(scope="module")
+def module(outputs):
+    return rdflib.Graph().parse(data=outputs["module"], format="turtle")
+
+
+@pytest.fixture(scope="module")
+def shapes(outputs):
+    return rdflib.Graph().parse(data=outputs["shapes"], format="turtle")
+
+
+@pytest.fixture(scope="module")
+def core():
+    return d.load(d.WORKING_CORE)
+
+
+@pytest.fixture(scope="module")
+def lane():
+    return d.load(DSBP_ROOT / "ontology" / "lane" / "lane.ttl")
+
+
+@pytest.fixture(scope="module")
+def baseline():
+    return d.load(d.MODULE_BASELINES["kpi"])
+
+
+@pytest.fixture(scope="module")
+def research():
+    """The research table's ready measures, as the batch copied it, with nothing the batch changed."""
+    return [r for r in read_csv(HERE / "inputs" / "measures.csv") if r["status"] == "ready"]
+
+
+@pytest.fixture(scope="module")
+def ids():
+    return {r["key"]: r["notation"] for r in read_csv(HERE / "inputs" / "measure-ids.csv")}
+
+
+@pytest.fixture(scope="module")
+def pending(outputs):
+    return list(csv.DictReader(outputs["pending"].splitlines()))
+
+
+@pytest.fixture(scope="module")
+def map_rows(outputs):
+    return list(csv.DictReader(outputs["map"].splitlines()))
+
+
+def copy(g: rdflib.Graph) -> rdflib.Graph:
+    out = rdflib.Graph()
+    for t in g:
+        out.add(t)
+    return out
+
+
+def measures(g: rdflib.Graph) -> dict[str, URIRef]:
+    return {str(g.value(m, SKOS.notation)): m for m in g.subjects(RDF.type, DS.MeasureDefinition)}
+
+
+def by_key(g: rdflib.Graph, ids: dict[str, str]) -> dict[str, URIRef]:
+    ms = measures(g)
+    return {k: ms[n] for k, n in ids.items() if n in ms}
+
+
+def slug(iri) -> str:
+    return str(iri).rsplit("/", 1)[-1]
+
+
+# K-1: no old namespace or company name ----------------------------------------------------------------------------
+
+def k1(module: rdflib.Graph, texts: list[str]) -> list[str]:
+    fails = [f"old namespace in {t[:40]!r}" for t in texts if "w3id.org/mpc" in t]
+    fails += [str(x) for t in module for x in t if isinstance(x, URIRef) and "w3id.org/mpc" in str(x)]
+    return fails + d.company_neutral(module)
+
+
+def test_k1_no_old_namespace_or_company_name(module, outputs):
+    assert k1(module, [outputs["module"], outputs["shapes"], outputs["manifest"]]) == []
+
+
+def test_k1_fails_on_a_copy_with_a_company_name(module, outputs):
+    broken = copy(module)
+    m = next(iter(measures(broken).values()))
+    broken.add((m, SKOS.scopeNote, Literal("As Marathon Petroleum reports it.", lang="en")))
+    assert k1(broken, [outputs["module"]])
+    assert k1(module, [outputs["module"].replace(str(DS), "https://w3id.org/mpc/ontology/", 1)])
+
+
+# K-2: the measures are the research's ready ones, at neutral IDs ---------------------------------------------------
+
+def k2(module: rdflib.Graph, research: list[dict], ids: dict[str, str]) -> list[str]:
+    want = {r["key"] for r in research} - KEPT_OUT
+    fails = [f"{k} has no neutral ID" for k in sorted(want - set(ids))]
+    got = by_key(module, ids)
+    # An ID once given stays in measure-ids.csv when its measure leaves the ready list, so it is never given again.
+    fails += [f"{k} is in the module but is not a ready measure the module keeps" for k in sorted(set(got) - want)]
+    fails += [f"{k} is not in the module" for k in sorted(want - set(got))]
+    names = {r["key"]: r["name"] for r in research}
+    for k, m in got.items():
+        if str(m) != f"{DS}measure/{ids[k]}":
+            fails.append(f"{k}: IRI {m} is not its neutral ID")
+        if str(module.value(m, SKOS.prefLabel)) != names.get(k):
+            fails.append(f"{k}: label {module.value(m, SKOS.prefLabel)!r} is not the research's")
+    if len(measures(module)) != len(want):
+        fails.append(f"the module has {len(measures(module))} measures, not {len(want)}")
+    labels = {str(module.value(m, SKOS.prefLabel)).lower() for m in measures(module).values()}
+    fails += [f"{x!r} is in the module" for x in sorted(labels) if re.search(
+        r"derivatives?\b.*(gain|loss|fair value)|fair value|lifo|lower-of-cost|sensitive locations", x)]
+    return fails
+
+
+def test_k2_every_ready_measure_is_in_the_module_at_a_neutral_id(module, research, ids):
+    assert k2(module, research, ids) == []
+    notations = sorted(ids.values())
+    assert notations == [f"DSBP-M-{i:06d}" for i in range(1, len(notations) + 1)]
+    assert len(measures(module)) == 166
+
+
+def test_k2_fails_on_a_copy_missing_a_measure_or_with_a_kept_out_one(module, research, ids):
+    broken = copy(module)
+    m = by_key(broken, ids)["crude-unit-utilization"]
+    for t in list(broken.triples((m, None, None))):
+        broken.remove(t)
+    assert k2(broken, research, ids)
+    broken = copy(module)
+    extra = URIRef(f"{DS}measure/DSBP-M-999999")
+    broken.add((extra, RDF.type, DS.MeasureDefinition))
+    broken.add((extra, SKOS.notation, Literal("DSBP-M-999999")))
+    broken.add((extra, SKOS.prefLabel, Literal("Commodity derivative fair value by hierarchy level", lang="en")))
+    assert k2(broken, research, ids)
+
+
+def test_k2_sasb_measures_rest_on_the_current_text(module, ids):
+    """Decision pack 3, W1: the eight measures cite the current SASB standard (version 2023-12), whose passages this
+    batch opened; the ninth, whose definition the text does not support, is held."""
+    got = by_key(module, ids)
+    for key in b35.SASB_ROWS:
+        assert SASB & {str(s) for s in module.objects(got[key], DCTERMS.source)}, key
+    quotes = {r["id"]: r for r in read_csv(HERE / "quotes.csv")}
+    for ev, _, _ in b35.SASB_ROWS.values():
+        assert quotes[ev]["url"] in SASB and quotes[ev]["verdict"] == "verified"
+    assert "spill-volume-sensitive-locations" not in ids
+    assert "federal" not in str(module.value(got["pipeline-regulatory-legal-losses"], SKOS.definition))
+
+
+def test_k2_no_iso_text_backs_a_measure(module, outputs):
+    """Decision pack 5, SRC-1: no ISO text a distributor hosts is kept or cited; HC-6 (owner, "Link only, no
+    quotes"): an iso.org row keeps its link and title only and backs no measure."""
+    quotes = read_csv(HERE / "quotes.csv")
+    assert not b35.SRC1_EXCLUDED & {q["id"] for q in quotes}
+    for q in quotes:
+        if any(h in q["url"] for h in ISO_HOSTS):
+            assert q["id"] in b35.HC6_LINK_ONLY and not q["passage"] and q["verdict"] == "link only (HC-6)", q["id"]
+    cited = {str(o) for o in module.objects(None, DCTERMS.source)}
+    assert not [u for u in cited if any(h in u for h in ISO_HOSTS)]
+    assert not any(h in outputs["module"] for h in ISO_HOSTS)
+
+
+def test_k2_c2s7_links_are_applied(module, ids, pending):
+    """Decision pack 5, C2-S-7: the SCADA measure loses its Regulatory Reporting link and waits for the control-room
+    process; the maintenance loss waits for the maintenance process and, as a secondary link, for the units process."""
+    got = by_key(module, ids)
+    scada, loss = got["scada-safety-point-exceptions"], got["maintenance-production-loss"]
+    assert URIRef(d.NEW_PROC + "DSBP-P-000715") not in set(module.objects(scada, DS.informsProcess))
+    waits = {(p["measure_key"], p["link"], p["gap_process"]) for p in pending}
+    assert ("scada-safety-point-exceptions", "isMeasureOf", "Manage Pipeline Control Room") in waits
+    assert ("maintenance-production-loss", "isMeasureOf", "Manage Equipment Reliability and Maintenance") in waits
+    assert ("maintenance-production-loss", "informsProcess", "Operate Refinery Process Units") in waits
+    assert URIRef(d.NEW_PROC + "DSBP-P-000706") in set(module.objects(loss, DS.informsProcess))
+
+
+# K-3: one nature, roles, a reason for each ------------------------------------------------------------------------
+
+ROLE_OF = {"input": "input", "analysis": "analysis", "decision support": "decision-support", "benchmark": "benchmark",
+           "typical KPI": "typical-kpi"}
+DIRECTION_OF = {"higher": "higher-is-better", "lower": "lower-is-better", "within range": "within-range"}
+
+
+def k3(module: rdflib.Graph, research: list[dict], ids: dict[str, str]) -> list[str]:
+    fails = []
+    got = by_key(module, ids)
+    for r in research:
+        m = got.get(r["key"])
+        if m is None:
+            continue
+        natures = set(module.objects(m, DS.measureNature))
+        roles = set(module.objects(m, DS.measureRole))
+        if natures != {NATURE[r["nature"]]}:
+            fails.append(f"{r['key']}: nature {sorted(map(slug, natures))} is not the research's {r['nature']}")
+        want = {ROLE[ROLE_OF[x.strip()]] for x in r["roles"].split(";") if x.strip()}
+        if roles != want or not roles:
+            fails.append(f"{r['key']}: roles {sorted(map(slug, roles))} are not the research's")
+        records = {}
+        for a in module.objects(m, DS.hasClassification):
+            records.setdefault(module.value(a, DS.classificationValue), []).append(
+                str(module.value(a, DS.classificationReason) or ""))
+        for v in natures | roles:
+            if len(records.get(v, [])) != 1 or len(records[v][0]) < 10:
+                fails.append(f"{r['key']}: {slug(v)} has no single reason")
+        fails += [f"{r['key']}: a reason for {slug(v)}, which it does not have" for v in set(records) - natures - roles]
+        direction = module.value(m, DS.directionOfBetter)
+        if ROLE["typical-kpi"] in roles:
+            if direction is None or slug(direction) != DIRECTION_OF[r["direction"]]:
+                fails.append(f"{r['key']}: a typical KPI without the research's direction")
+            if NATURE.market in natures:
+                fails.append(f"{r['key']}: a market measure with the typical-KPI role")
+    return fails
+
+
+def test_k3_each_measure_has_one_nature_its_roles_and_a_reason_for_each(module, research, ids):
+    assert k3(module, research, ids) == []
+    kpis = {m for m in module.subjects(DS.measureRole, ROLE["typical-kpi"])}
+    assert len(kpis) == 15
+    natures = {slug(n): sum(1 for _ in module.subjects(DS.measureNature, n)) for n in set(module.objects(None, DS.measureNature))}
+    assert natures == {"operational": 115, "financial": 19, "observation": 13, "market": 12, "risk": 6, "forecast": 1}
+
+
+def test_k3_fails_on_a_copy_with_a_wrong_nature_a_lost_reason_or_a_market_kpi(module, research, ids):
+    got = by_key(module, ids)
+    broken = copy(module)
+    m = got["crude-unit-utilization"]
+    broken.remove((m, DS.measureNature, NATURE.operational))
+    broken.add((m, DS.measureNature, NATURE.financial))
+    assert k3(broken, research, ids)
+    broken = copy(module)
+    a = next(a for a in broken.objects(m, DS.hasClassification)
+             if broken.value(a, DS.classificationValue) == ROLE["typical-kpi"])
+    broken.remove((a, DS.classificationReason, None))
+    assert k3(broken, research, ids)
+    broken = copy(module)
+    crack = got["crack-spread"]
+    broken.add((crack, DS.measureRole, ROLE["typical-kpi"]))
+    assert any("market measure" in f or "roles" in f for f in k3(broken, research, ids))
+
+
+def test_k3_the_reasons_name_no_working_notes(module):
+    reasons = [str(o) for o in module.objects(None, DS.classificationReason)]
+    assert not [x for x in reasons if "kpi.md" in x or "gap-fill" in x]
+    assert not [x for x in reasons if x[:1].islower()]
+
+
+# K-4: the code lists -----------------------------------------------------------------------------------------------
+
+SCHEMES = {"MeasureNature": 7, "MeasureRole": 5, "Direction": 3, "ConstructionKind": 4, "Additivity": 3,
+           "ComponentRole": 7}
+
+
+def k4(module: rdflib.Graph, core: rdflib.Graph) -> list[str]:
+    fails = []
+    for scheme, n in SCHEMES.items():
+        values = set(module.subjects(SKOS.inScheme, DS[scheme]))
+        if len(values) != n:
+            fails.append(f"{scheme} has {len(values)} values, not {n}")
+        for v in values:
+            for p in (SKOS.prefLabel, SKOS.definition, SKOS.notation):
+                if len(set(module.objects(v, p))) != 1:
+                    fails.append(f"{slug(v)} lacks one {slug(p)}")
+            if scheme in ("MeasureNature", "MeasureRole"):
+                if not module.value(v, DS.classificationTest):
+                    fails.append(f"{slug(v)} has no assignment test")
+                srcs = set(module.objects(v, DCTERMS.source))
+                if not srcs or any(d._public(module + core, s) for s in srcs):
+                    fails.append(f"{slug(v)} has no complete public source")
+    return fails
+
+
+def test_k4_each_code_list_value_is_defined_with_its_test_and_source(module, core):
+    assert k4(module, core) == []
+    labels = {slug(v): str(module.value(v, SKOS.prefLabel)) for v in module.subjects(SKOS.inScheme, DS.MeasureNature)}
+    assert labels["operational"] == "Operational metric"  # the core's "Operational" is a planning level (K-7)
+
+
+def test_k4_fails_on_a_copy_without_a_test_or_a_value(module, core):
+    broken = copy(module)
+    broken.remove((NATURE.risk, DS.classificationTest, None))
+    assert k4(broken, core)
+    broken = copy(module)
+    broken.remove((NATURE["data-quality"], SKOS.inScheme, None))
+    assert k4(broken, core)
+
+
+# K-5: each measure in its process; waiting links ------------------------------------------------------------------
+
+def k5(module: rdflib.Graph, core: rdflib.Graph, pending: list[dict]) -> list[str]:
+    fails = []
+    procs = {p for p in core.subjects(DS.taxonomyLevel, None)}
+    notes: dict[str, list[str]] = {}
+    for n, m in measures(module).items():
+        links = list(module.objects(m, DS.isMeasureOf))
+        if len(links) != 1 or links[0] not in procs:
+            fails.append(f"{n}: {len(links)} is-measure-of links, or one to no process of the core")
+        fails += [f"{n}: informs {slug(p)}, which is no process" for p in module.objects(m, DS.informsProcess)
+                  if p not in procs]
+        notes[n] = [str(x) for x in module.objects(m, SKOS.editorialNote) if str(x).startswith("Waiting link")]
+    rows: dict[str, list[dict]] = {}
+    for p in pending:
+        rows.setdefault(p["measure"], []).append(p)
+        m = measures(module).get(p["measure"])
+        if m is None:
+            fails.append(f"pending row for {p['measure']}, which is no measure")
+            continue
+        if p["current_process"]:
+            prop = DS.isMeasureOf if p["link"] == "isMeasureOf" else DS.informsProcess
+            if (m, prop, URIRef(d.NEW_PROC + p["current_process"])) not in module:
+                fails.append(f"{p['measure']}: its pending row's link to {p['current_process']} is not in the module")
+        if not any(f'"{p["gap_process"]}"' in x for x in notes[p["measure"]]):
+            fails.append(f"{p['measure']}: no waiting note names {p['gap_process']}")
+    for n, xs in notes.items():
+        if len(xs) != len(rows.get(n, [])):
+            fails.append(f"{n}: {len(xs)} waiting notes but {len(rows.get(n, []))} pending rows")
+    return fails
+
+
+def release_blocked(pending: list[dict], declined: set[str] = frozenset()) -> list[str]:
+    """Decision pack 4, K-1: the release fails while a waiting link remains, unless the owner declined its process."""
+    return [f"{p['measure']} waits for {p['gap_process']}" for p in pending if p["gap_process"] not in declined]
+
+
+def test_k5_each_measure_is_a_measure_of_one_core_process(module, core, pending):
+    assert k5(module, core, pending) == []
+    assert len(pending) == 90 and len({p["measure"] for p in pending}) == 82
+    assert {(p["proposed_level"], p["proposed_parent"]) for p in pending} >= {("L2", "Refining")}
+    assert len({p["gap_process"] for p in pending}) == 26
+    names = {p["gap_process"].casefold(): p["gap_process"] for p in pending}
+    assert len(names) == len({p["gap_process"] for p in pending}), "one missing process under two names"
+    assert all(p["proposed_level"] in {"L2", "L3", "L4", "L5"} for p in pending)
+
+
+def test_k5_fails_on_a_copy_with_two_processes_or_a_lost_waiting_note(module, core, pending, ids):
+    broken = copy(module)
+    m = by_key(broken, ids)["crude-unit-utilization"]
+    broken.add((m, DS.isMeasureOf, URIRef(d.NEW_PROC + "DSBP-P-000688")))
+    assert k5(broken, core, pending)
+    broken = copy(module)
+    n = pending[0]["measure"]
+    m = measures(broken)[n]
+    for x in list(broken.objects(m, SKOS.editorialNote)):
+        broken.remove((m, SKOS.editorialNote, x))
+    assert k5(broken, core, pending)
+
+
+def test_k5_the_release_gate_fails_while_a_link_waits(pending, outputs):
+    assert release_blocked(pending)
+    assert release_blocked(pending, {p["gap_process"] for p in pending}) == []
+    m = json.loads(outputs["manifest"])
+    assert "pending-repoint.csv" in m["release_gate"] and "declined" in m["release_gate"]
+
+
+def test_k5_k2_links_are_applied(module, ids):
+    """Decision pack 4, K-2: the re-homed links, the toxic releases measure on Regulatory Reporting only, and every
+    retail measure on Retail with no waiting note."""
+    got = by_key(module, ids)
+    p = lambda n: URIRef(d.NEW_PROC + n)  # noqa: E731
+    assert set(module.objects(got["severe-vehicle-crash-rate"], DS.isMeasureOf)) == {p("DSBP-P-000397")}
+    assert set(module.objects(got["equipment-availability"], DS.isMeasureOf)) == {p("DSBP-P-000688")}
+    assert set(module.objects(got["refinery-downtime"], DS.isMeasureOf)) == {p("DSBP-P-000688")}
+    assert set(module.objects(got["tri-releases"], DS.isMeasureOf)) == {p("DSBP-P-000715")}
+    assert p("DSBP-P-000678") not in set(module.objects(got["tri-releases"], DS.informsProcess))
+    for key in ("same-store-fuel-volume", "merchandise-margin-percent", "underground-storage-tanks",
+                "fuel-gallons-per-store", "gdf-monthly-throughput"):
+        assert set(module.objects(got[key], DS.isMeasureOf)) == {p("DSBP-P-000714")}, key
+        assert not [x for x in module.objects(got[key], SKOS.editorialNote) if "Operate retail sites" in str(x)]
+
+
+# K-6: the shapes --------------------------------------------------------------------------------------------------
+
+def conforms(module: rdflib.Graph, core: rdflib.Graph, shapes: rdflib.Graph) -> bool:
+    import pyshacl
+    ok, _, _ = pyshacl.validate(module + core, shacl_graph=shapes, inference="none")
+    return ok
+
+
+def test_k6_the_shapes_conform_on_the_module_and_the_core(module, core, shapes):
+    assert conforms(module, core, shapes)
+
+
+def _break(module: rdflib.Graph, ids: dict[str, str], how: str) -> rdflib.Graph:
+    g = copy(module)
+    got = by_key(g, ids)
+    util, gross = got["crude-unit-utilization"], got["crude-unit-gross-input"]
+    if how == "base-with-part":
+        n = BNode()
+        g.add((gross, DS.hasComponent, n))
+        g.add((n, DS.componentRole, URIRef(f"{DS}component-role/addend")))
+        g.add((n, DS.componentLabel, Literal("x")))
+    elif how == "two-numerators":
+        n = BNode()
+        g.add((util, DS.hasComponent, n))
+        g.add((n, DS.componentRole, URIRef(f"{DS}component-role/numerator")))
+        g.add((n, DS.componentLabel, Literal("x")))
+    elif how == "two-processes":
+        g.add((util, DS.isMeasureOf, URIRef(d.NEW_PROC + "DSBP-P-000688")))
+    elif how == "shortcut":
+        g.add((util, DS.hasComponentMeasure, got["refinery-yield"]))
+    elif how == "market-kpi":
+        g.add((got["crack-spread"], DS.measureRole, ROLE["typical-kpi"]))
+    elif how == "no-direction":
+        g.remove((util, DS.directionOfBetter, None))
+    elif how == "no-reason":
+        a = next(iter(g.objects(util, DS.hasClassification)))
+        g.remove((a, DS.classificationReason, None))
+    return g
+
+
+@pytest.mark.parametrize("how", ["base-with-part", "two-numerators", "two-processes", "shortcut", "market-kpi",
+                                 "no-direction", "no-reason"])
+def test_k6_the_shapes_reject_a_broken_copy(module, core, shapes, ids, how):
+    assert not conforms(_break(module, ids, how), core, shapes)
+
+
+# K-7: one name, one meaning ---------------------------------------------------------------------------------------
+
+DECLARED = (OWL.Class, OWL.ObjectProperty, OWL.DatatypeProperty, OWL.AnnotationProperty, SKOS.ConceptScheme,
+            SKOS.Concept)
+
+
+def k7(module: rdflib.Graph, others: list[rdflib.Graph]) -> list[str]:
+    def declared(g):
+        return {s for t in DECLARED for s in g.subjects(RDF.type, t) if isinstance(s, URIRef)}
+
+    def labels(g):
+        return {(str(o).lower(), o.language) for p in (SKOS.prefLabel, RDFS.label) for o in g.objects(None, p)}
+
+    fails = []
+    mine = declared(module)
+    for g in others:
+        fails += [f"{slug(s)} is declared again" for s in sorted(mine & declared(g))]
+        fails += [f"label {x!r} is used by another module" for x, _ in sorted(labels(module) & labels(g))]
+    seen: dict[str, URIRef] = {}
+    for s, o in module.subject_objects(SKOS.prefLabel):
+        if seen.setdefault(str(o).lower(), s) != s:
+            fails.append(f"label {str(o)!r} names two things")
+    return fails
+
+
+def test_k7_no_term_is_declared_twice_and_no_label_names_two_things(module, core, lane):
+    assert k7(module, [core, lane]) == []
+
+
+def test_k7_fails_on_a_copy_that_declares_a_core_term_or_reuses_a_label(module, core, lane, ids):
+    broken = copy(module)
+    broken.add((DS.taxonomyLevel, RDF.type, OWL.DatatypeProperty))
+    assert k7(broken, [core, lane])
+    broken = copy(module)
+    broken.add((NATURE.operational, SKOS.prefLabel, Literal("Operational", lang="en")))
+    assert k7(broken, [core, lane])
+
+
+# K-8: sources and evidence ----------------------------------------------------------------------------------------
+
+def k8(module: rdflib.Graph, core: rdflib.Graph, research: list[dict], ids: dict[str, str]) -> list[str]:
+    quotes = {r["id"]: r for r in read_csv(HERE / "quotes.csv")}
+    fails = []
+    got = by_key(module, ids)
+    for r in research:
+        m = got.get(r["key"])
+        if m is None:
+            continue
+        cited = {str(s) for s in module.objects(m, DCTERMS.source)}
+        evid = b35.evidence_ids(r["evidence"]) + ([b35.SASB_ROWS[r["key"]][0]] if r["key"] in b35.SASB_ROWS else [])
+        rows = [quotes[i] for i in evid if i in quotes]
+        checked = [q for q in rows if q["verdict"] in CHECKED]
+        earlier = [q for q in rows if b35.opened_earlier(q)]
+        allowed = {q["url"] for q in (checked or earlier or [q for q in rows if q["verdict"] == "snippet"])}
+        if not cited:
+            fails.append(f"{r['key']} cites no source")
+        fails += [f"{r['key']} cites {u}, which none of its usable evidence rows is from" for u in cited - allowed]
+        fails += [f"{r['key']}: {u} is not a complete public record" for u in cited
+                  if d._public(module + core, URIRef(u))]
+    return fails
+
+
+def test_k8_every_cited_source_is_complete_and_rests_on_checked_evidence(module, core, research, ids):
+    assert k8(module, core, research, ids) == []
+    snippet_only = {"minimum-volume-commitment", "third-party-purchase-volume", "futures-open-interest"}
+    quotes = {r["id"]: r for r in read_csv(HERE / "quotes.csv")}
+    for r in research:
+        if r["key"] in snippet_only:
+            assert not [i for i in b35.evidence_ids(r["evidence"]) if quotes.get(i, {}).get("verdict") in CHECKED]
+
+
+def test_k8_fails_on_a_copy_citing_a_failed_row_or_an_incomplete_record(module, core, research, ids):
+    quotes = read_csv(HERE / "quotes.csv")
+    failed = next(q for q in quotes if q["verdict"] == "failed")
+    broken = copy(module)
+    m = by_key(broken, ids)["crude-unit-utilization"]
+    broken.add((m, DCTERMS.source, URIRef(failed["url"] + "#not-cited")))
+    assert k8(broken, core, research, ids)
+    broken = copy(module)
+    src = next(s for s in broken.objects(m, DCTERMS.source) if (s, DCTERMS.title, None) in broken)
+    broken.remove((src, d.DSBP.accessDate, None))
+    assert k8(broken, core, research, ids)
+
+
+def test_k8_one_source_has_one_record(module, core, lane):
+    described = {s for g in (core, lane) for s in g.subjects(DCTERMS.title, None)}
+    assert not {s for s in module.subjects(DCTERMS.title, None)} & described
+    listed = {r["url"] for r in read_csv(HERE / "sources.csv")}
+    here = {str(s) for s in module.subjects(RDF.type, DCTERMS.BibliographicResource)}
+    assert here == listed & {str(o) for o in module.objects(None, DCTERMS.source)}
+    assert not listed - {str(o) for o in module.objects(None, DCTERMS.source)}, "sources.csv lists an uncited source"
+
+
+def test_the_source_register_lists_the_batch_sources():
+    with (DSBP_ROOT / "registers" / "sources.csv").open(newline="", encoding="utf-8") as fh:
+        rows = {r["address"]: r for r in csv.DictReader(fh)}
+    for r in read_csv(HERE / "sources.csv"):
+        assert rows[r["url"]]["listed_in"] == "batches/B35-kpi-module/sources.csv", r["url"]
+
+
+# The checks and the map -------------------------------------------------------------------------------------------
+
+def java_works() -> bool:
+    import shutil
+    if not shutil.which("java"):
+        return False
+    try:
+        return subprocess.run(["java", "-version"], capture_output=True, timeout=60).returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+
+
+def module_args() -> list[str]:
+    mig = DSBP_ROOT / "migration"
+    return ["--module", "kpi", "--candidate", str(KPI_DIR / "kpi.ttl"), "--map", str(mig / "core-process-map.csv"),
+            "--term-map", str(mig / "kpi-term-map.csv"), "--approved", str(mig / "kpi-approved.txt"),
+            "--shapes", str(KPI_DIR / "kpi-shapes.ttl"), "--queries", str(DSBP_ROOT / "regression" / "queries"),
+            "--answers", str(DSBP_ROOT / "regression" / "answers")]
+
+
+def test_the_module_passes_checks_v1_to_v9(capsys):
+    skip = [] if java_works() and importlib.util.find_spec("owlready2") else ["--skip", "V8"]
+    assert d.main(module_args() + skip) == 0
+    out = capsys.readouterr().out
+    for cid in ("V1", "V2", "V3", "V4", "V5", "V6", "V7", "V9"):
+        assert f"{cid}: pass" in out
+
+
+def test_the_map_moves_the_measures_that_keep_their_meaning(map_rows, baseline, ids):
+    terms = {str(t) for t in d.module_terms(baseline, OLD_NS)}
+    assert sorted(r["baseline_iri"] for r in map_rows if r["baseline_iri"] in terms) == sorted(terms)
+    legacy = {r["old_measure"]: r["new_measure"] for r in read_csv(HERE / "inputs" / "legacy-map.csv")}
+    moved = {slug(r["baseline_iri"]): r for r in map_rows if "/measure/" in r["baseline_iri"] and r["new_iri"]}
+    assert set(moved) == b35.KEEPS_MEANING
+    for old, r in moved.items():
+        assert r["new_iri"] == f"{DS}measure/{ids[legacy[old]]}"
+    for r in map_rows:
+        if r["status"] == "excluded":
+            assert r["note"].strip() and not r["new_iri"]
+
+
+def test_check_v2_accepts_only_a_neutral_id_for_a_moved_measure():
+    old = str(OLD_NS) + "measure/crack-spreads"
+    assert d.new_iri_allowed(old, f"{DS}measure/DSBP-M-000032")
+    assert d.new_iri_allowed(old, d.moved_iri(old))
+    assert not d.new_iri_allowed(old, f"{DS}measure/crack-spread")
+    assert not d.new_iri_allowed(str(OLD_NS) + "grain", f"{DS}measure/DSBP-M-000032")
+
+
+def test_the_change_log_names_its_predecessor_and_the_map(outputs):
+    lines = outputs["changelog"].splitlines()
+    first = next(x for x in lines[1:] if x.strip())
+    assert first.startswith("Predecessor: the kpi module of KPI Store 1.2, release 1.3.0")
+    assert "migration/kpi-term-map.csv" in first
+
+
+def test_the_manifest_names_the_core_and_hashes_its_files(outputs):
+    m = json.loads(outputs["manifest"])
+    assert m["ontology_iri"] == str(b35.ONTOLOGY) and m["release_candidate"] is True and m["approved_by"] is None
+    assert m["ontology_iri_status"].startswith("provisional")
+    assert set(m["files"]) == {"kpi.ttl", "kpi-shapes.ttl"} and "not CC BY 4.0" in m["quotations"]
+    assert m["decisions"] == [b35.DECISION]
+
+
+# The record: every figure computed from the data --------------------------------------------------------------------
+
+NUM = r"(?<![\d,])(\d[\d,]*)(?![\d,])"
+
+
+def figures(pattern: str, text: str) -> list[int]:
+    found = re.findall(pattern.replace("N", NUM), text)
+    return [int(x.replace(",", "")) for m in found for x in (m if isinstance(m, tuple) else (m,))]
+
+
+def flat(path: Path) -> str:
+    return " ".join(path.read_text(encoding="utf-8").split())
+
+
+def row(ident: str) -> str:
+    register = (DSBP_ROOT / "registers" / "decision-register.md").read_text(encoding="utf-8")
+    return next(line for line in register.splitlines() if line.startswith(f"| {ident} |"))
+
+
+@pytest.fixture(scope="module")
+def counts(module, pending, map_rows):
+    m = json.loads((KPI_DIR / "manifest.json").read_text(encoding="utf-8"))["measures"]
+    return {**m, "rows": len(map_rows), "missing": len({p["gap_process"] for p in pending})}
+
+
+def test_the_readme_states_the_figures(counts):
+    text, c = flat(HERE / "README.md"), counts
+    assert figures(r"builds N measures", text) == [c["ready"]]
+    assert figures(r"N play the typical-KPI role", text) == [c["typical_kpi"]]
+    assert figures(r"N operational, N financial, N observation, N market, N risk and N forecast", text) == [
+        c["nature_operational"], c["nature_financial"], c["nature_observation"], c["nature_market"],
+        c["nature_risk"], c["nature_forecast"]]
+    assert figures(r"N links of N measures wait for a process", text) == [c["waiting_links"], c["measures_waiting"]]
+    assert figures(r"N missing processes", text) == [c["missing"]]
+    assert figures(r"the map has N rows", text) == [c["rows"]]
+    for k in ("K-1", "K-2", "W7-F", "SASB", "Deviations", "Owed"):
+        assert k in text
+
+
+def test_the_decision_row_holds_the_figures(counts):
+    text, c = row(b35.DECISION), counts
+    cells = text.split(" | ")
+    assert cells[2].endswith(" Proposed (delegated under DSBP-DEC-0040), pending the independent review.") or \
+        cells[2].endswith(" Decided (delegated under DSBP-DEC-0040).")
+    assert figures(r"builds N measures", cells[2]) == [c["ready"]]
+    assert figures(r"N play the typical-KPI role", cells[2]) == [c["typical_kpi"]]
+    assert figures(r"N links of N measures wait", cells[2]) == [c["waiting_links"], c["measures_waiting"]]
+    owner = cells[3]
+    assert "KPI is a role" in owner or "Keep KPI a role" in owner
+    assert owner.endswith("Applying it: delegated under DSBP-DEC-0040.") or \
+        ("Applying it: delegated under DSBP-DEC-0040. Independent reviewer (Claude Fable 5.2):" in owner
+         and owner.endswith("only the status of this decision changed, here, in B35's README and in BUILD-STATUS."))
+    assert not re.search(r"\d held", text)
+
+
+def test_build_status_records_the_batch(counts):
+    status = flat(DSBP_ROOT / "BUILD-STATUS.md")
+    assert "kpi started: B35 applied as a candidate (DSBP-DEC-0110, " in status
+    assert figures(r"B35 applied as a candidate \(DSBP-DEC-0110, [^)]*\): N measures", status) == [counts["ready"]]
+
+
+# The applied batch: the files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050) ------------------
+
+@pytest.fixture(scope="module")
+def fresh(tmp_path_factory):
+    out = tmp_path_factory.mktemp("fresh")
+    subprocess.run([sys.executable, str(HERE / "build_candidate.py"), "--out-dir", str(out)], check=True, cwd=HERE)
+    return out
+
+
+@pytest.mark.parametrize("key", sorted(b35.OUT))
+def test_the_written_file_is_what_the_script_writes(fresh, key):
+    path = b35.OUT[key]
+    assert path.read_bytes() == (fresh / path.relative_to(DSBP_ROOT)).read_bytes()
+    assert b"\r" not in path.read_bytes()
+
+
+def test_the_manifest_hashes_match_the_written_files():
+    m = json.loads((KPI_DIR / "manifest.json").read_text(encoding="utf-8"))
+    for name, want in m["files"].items():
+        assert hashlib.sha256((KPI_DIR / name).read_bytes()).hexdigest() == want
+
+
+def test_check_sh_runs_this_test():
+    text = (REPO / "scripts" / "check.sh").read_text(encoding="utf-8")
+    assert "ds_business_process/batches/B35-kpi-module/test_b35_kpi_module.py" in text
