@@ -658,8 +658,8 @@ def test_the_readme_states_the_figures(counts):
         assert f"| {ident} |" in text
 
 
-# The fix that moved SCADA's link to Manage Pipeline Control Room (2026-12-02), before its quick check.
-PENDING_SCADA_FIX = "that commit awaits its quick check, and the agreements quoted above do not cover it."
+# The fix that moved SCADA's link to Manage Pipeline Control Room (2026-12-02), after its quick check.
+SCADA_FIX_CHECKED = "After 1742cc9, only the record of this review changed."
 
 
 def test_the_decision_row_holds_the_figures(counts):
@@ -680,16 +680,16 @@ def test_the_decision_row_holds_the_figures(counts):
          and "After 2571f15, only the record of this review changed." in owner
          and (owner.endswith("and the module is unchanged.")
               or owner.endswith("After 09132fc, only the record of this review changed.")
-              or owner.endswith(PENDING_SCADA_FIX)))
-    if owner.endswith("After 09132fc, only the record of this review changed.") or owner.endswith(PENDING_SCADA_FIX):
+              or owner.endswith(SCADA_FIX_CHECKED)))
+    if owner.endswith("After 09132fc, only the record of this review changed.") or owner.endswith(SCADA_FIX_CHECKED):
         assert "027b3ac (batch B32) changed B30's build script" in owner
         assert "from 136 items to 60, under decision pack 8, Part 8" in owner
         assert ("I agree with DSBP-DEC-0105 and DSBP-DEC-0107 at bcb0828: the rebased commits carry the reviewed changes, V2 "
              "now fails an excluded term that comes back, the system approved list lost only excluded terms, and the "
              "rows and BUILD-STATUS agree apart from one sentence owed in the 0105 row.") in owner
-    if owner.endswith(PENDING_SCADA_FIX):
+    if owner.endswith(SCADA_FIX_CHECKED):
         assert "After 09132fc, only the record of this review changed, until" in owner
-        assert "moves it to DSBP-P-000737" in owner
+        assert "moves it to DSBP-P-000737" in owner and "Quick check of 1742cc9" in owner
     assert not re.search(r"\d held", text)
 
 
