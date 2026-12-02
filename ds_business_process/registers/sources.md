@@ -1,14 +1,15 @@
 # Source register
 
-The sources DS_Business_Process lists and cites, in one place. `build_source_register.py` writes this page and `sources.csv` from the lists below and the working core; edit those lists, never this page. Its test fails when the register is stale, or when the core cites a source that no list holds.
+The sources DS_Business_Process lists and cites, in one place. `build_source_register.py` writes this page and `sources.csv` from the lists below and the working release, the core and the modules after it; edit those lists, never this page. Its test fails when the register is stale, or when the working release cites a source that no list holds.
 
-179 rows. The working core cites 150 of them. A row's count of citations is the number of things in the core that cite it: processes and other concepts, and properties. The standards-by-module rows name a module's standards together, as the survey register lists them. APQC's process elements, which the core links as a crosswalk by `dcterms:references`, are counted in the survey register, not here.
+180 rows. The working release cites 151 of them. A row's count of citations is the number of things in the working release that cite it: processes and other concepts, and properties. The standards-by-module rows name a module's standards together, as the survey register lists them. APQC's process elements, which the core links as a crosswalk by `dcterms:references`, are counted in the survey register, not here.
 
 | Listed in | Rows |
 |---|---|
 | `batches/B24-relationships/sources.csv` | 4 |
 | `batches/B25-relationships-2/sources.csv` | 4 |
 | `batches/B26-relationship-vocabulary/sources.csv` | 2 |
+| `batches/B29-lane-module/sources.csv` | 1 |
 | `batches/B5-definitions/sources.csv` | 27 |
 | `batches/B7-sources/sources.csv` | 65 |
 | `batches/B6-sources/register.csv` | 47 |
@@ -18,7 +19,7 @@ The sources DS_Business_Process lists and cites, in one place. `build_source_reg
 
 23 sources. Check V6 asks each new or changed definition for one complete public source, and it does not count any of these but the paywalled ones; those it counts, though only the publisher's page for each was read. It refuses a new or changed definition that cites one of the source author's answers at all; since batch B22 (DSBP-DEC-0093) removed the scoped sequences, their only citers, the core cites none and the register lists none. Each keeps its flag while its list records it so.
 
-| Key | Title | Status | Citations in the core | Why it is flagged |
+| Key | Title | Status | Citations | Why it is flagged |
 |---|---|---|---|---|
 | `src-ei-hm32-001` | HM 32. Guide to hydrocarbon management at petroleum product marketing and distribution terminals | verified-paywalled | 33 | Its text is sold or for members, so only the publisher's page for it was read; check V6 counts it, but the claims it is cited for were not read in it |
 | `src-ascm-cscp-001` | CSCP Exam Content Manual | unverified | 25 | Its page refused an automated read, so the core gives it no access date; check V6 does not count it as the public source a new or changed definition needs |

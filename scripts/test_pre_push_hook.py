@@ -70,3 +70,41 @@ def test_a_push_that_deletes_one_branch_and_sends_another_runs_the_check(repo):
     lines = f"(delete) {ZEROS} refs/heads/old {'b' * 40}\nrefs/heads/new {'d' * 40} refs/heads/new {ZEROS}\n"
     assert push(repo, lines, code=2).returncode == 2
     assert (repo / "scripts" / "ran.txt").exists()
+
+
+def _commit(repo, name):
+    env = dict(CLEAN_ENV, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@example.invalid", GIT_COMMITTER_NAME="t",
+               GIT_COMMITTER_EMAIL="t@example.invalid")
+    path = repo / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(name + "\n", encoding="utf-8")
+    subprocess.run(["git", "add", "-A"], cwd=repo, check=True, env=env)
+    subprocess.run(["git", "commit", "-q", "-m", name], cwd=repo, check=True, env=env)
+    return subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo, check=True, env=env, capture_output=True,
+                          text=True).stdout.strip()
+
+
+@pytest.mark.parametrize("name, ran", [("ds_business_process/batches/B9-x/a.csv", "dsbp.txt"),
+                                       ("kpi_store/a.py", "ran.txt")])
+def test_a_push_of_ds_business_process_changes_only_runs_the_scoped_check(repo, name, ran):
+    """DSBP-DEC-0103: scripts/lane.sh picks the lane from the remote's commit to the pushed one."""
+    shutil.copy(os.path.join(HERE, "lane.sh"), repo / "scripts" / "lane.sh")
+    (repo / "scripts" / "check-dsbp.sh").write_text('echo ran > "$(dirname "$0")/dsbp.txt"\n', encoding="utf-8",
+                                                     newline="\n")
+    base = _commit(repo, "README.md")
+    head = _commit(repo, name)
+    assert push(repo, f"refs/heads/topic {head} refs/heads/topic {base}\n").returncode == 0
+    assert sorted(p.name for p in (repo / "scripts").glob("*.txt")) == [ran]
+
+
+@pytest.mark.parametrize("end", ["\r\n", "\r\r\n"])   # the second as Python's text mode on Windows writes the first
+def test_a_line_that_ends_in_cr_lf_still_takes_the_scoped_check(repo, end):
+    """On Windows a program's text output ends its lines in "\r\n"; the hook read the "\r" into the remote's commit,
+    lane.sh then could not list the change, and the push took the full check."""
+    shutil.copy(os.path.join(HERE, "lane.sh"), repo / "scripts" / "lane.sh")
+    (repo / "scripts" / "check-dsbp.sh").write_text('echo ran > "$(dirname "$0")/dsbp.txt"\n', encoding="utf-8",
+                                                     newline="\n")
+    base = _commit(repo, "README.md")
+    head = _commit(repo, "ds_business_process/batches/B9-x/a.csv")
+    assert push(repo, f"refs/heads/topic {head} refs/heads/topic {base}{end}").returncode == 0
+    assert sorted(p.name for p in (repo / "scripts").glob("*.txt")) == ["dsbp.txt"]

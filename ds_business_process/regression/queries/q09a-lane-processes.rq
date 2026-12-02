@@ -1,0 +1,6 @@
+# Q9 Which processes sit in each office lane?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?lane ?process WHERE {
+  ?process dsbp:officeLane ?lane .
+}

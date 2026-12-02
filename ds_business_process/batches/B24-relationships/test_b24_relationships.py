@@ -309,7 +309,9 @@ REGISTER = HERE.parents[1] / "registers" / "sources.csv"
 LISTED_IN = "batches/B24-relationships/sources.csv"
 # the register as this batch left it: the rows a later batch's list added are left out (batch B25, DSBP-DEC-0096,
 # adds 4, which cite no row of this batch's or an earlier list; batch B26, DSBP-DEC-0097, adds 2 more, which do not either)
-LATER = {"batches/B25-relationships-2/sources.csv", "batches/B26-relationship-vocabulary/sources.csv"}
+# batch B29, DSBP-DEC-0102, adds 1, which the lane module cites, not the core
+LATER = {"batches/B25-relationships-2/sources.csv", "batches/B26-relationship-vocabulary/sources.csv",
+         "batches/B29-lane-module/sources.csv"}
 # rows that a later part of batch B7 added to its own list after this batch: part 16, DSBP-DEC-0099, adds 3, and
 # the change that cites them alters no other row's count
 LATER_KEYS = {"pbf-10q-q3-2026", "dk-10q-q3-2026", "sun-10q-q3-2026"}

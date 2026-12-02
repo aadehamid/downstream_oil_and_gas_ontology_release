@@ -1,0 +1,27 @@
+lane,term,named_by_paper,where,passage
+front-office,trading and deal execution,yes,"Section I, 3.1 Front Office","deal execution—buying, selling, and hedging of physical commodities"
+front-office,forecasting,no,"only demand reforecasting, under logistics (Section II, 1.1.6)",Demand is reforecast if applicable
+front-office,pre-trade analysis,no,,
+front-office,bidding strategy,no,,
+front-office,customer/counterparty engagement,yes,"Section II, 1.1.2 (front office)",Satisfy customer needs.
+middle-office,monitors market risk,yes,"Section II, 1.3.3 Risk Control and Analysis",Market risk is best measured as value at risk using probability analysis.
+middle-office,monitors credit risk,yes,"Section I, 3.2 Middle Office, in some organizations; otherwise corporate risk management (Section I, 2.4.2)","In some organizations, the middle office may also perform the role of corporate risk management and/or the credit function discussed in section I-2.4.2 above."
+middle-office,monitors exposure,yes,"Section I, 3.2 Middle Office","Provide daily report of risk exposures (e.g., P&L positions and change drivers) to the ROC."
+middle-office,validates captured trades,yes,"Section I, 3.2 Middle Office",Validate all transaction details to the relevant risk management systems.
+middle-office,calculates P&L,yes,"Section II, 1.3.3 Risk Control and Analysis",P&L should be calculated daily.
+middle-office,manages confirmations,yes,"Section II, 1.2.2 Confirmation",the middle office's confirmation group should electronically generate a standard confirmation
+middle-office,scenario modelling,yes,"Section I, 3.2 Middle Office (stress testing); Section II, 1.3.3 (simulations under stress)",Perform periodic back-testing and stress testing
+middle-office,"enforces risk limits, controls, and compliance",yes,"Section I, 3.2 Middle Office","Monitor compliance with policies, guidelines, and limits; report violations."
+back-office,settlements,yes,"Section II, 1.4.2 Settlements",The settlement process performed by the back office
+back-office,invoicing,yes,"Section I, 3.3 Back Office",Invoice counterparties.
+back-office,netting,yes,"Section II, 1.4.1 Actualization",Settlement statements should be netted where possible
+back-office,accounting,yes,"Section I, 3.3 Back Office",Perform financial accounting and compliance.
+back-office,sub-ledger management,yes,"Section II, 1.4.3 Reconciliation",A monthly reconciliation of the A/R and A/P sub-ledgers and GL should be performed
+back-office,regulatory reporting,no,"only tax and financial reporting, Section I, 3.3; Section II, 1.4.4 asks for disclosures defined by regulators, not regulatory reporting","as defined by various regulatory agencies (e.g., SEC, FASB, FERC)"
+back-office,dispute resolution,yes,"Section I, 3.3 Back Office",Resolve billing disputes.
+back-office,record-keeping,another office,"Section I, 3.2: records are kept by the middle office",Maintain appropriate transaction detail and acknowledgement records.
+operations,scheduling,another office,"Section I, 3.1: the front office",performs other transaction support such as scheduling and nominations
+operations,movement actualization,another office,"Section II, 1.4.1: the back office",Actualization is the process of truing up any volumetric or pricing estimates
+operations,feedstock and product inventory management,no,,
+operations,transportation,another office,"Section II, 1.1.6 Logistics: the front office",The scheduler then performs an analysis of the transportation means
+operations,terminal operations,no,,

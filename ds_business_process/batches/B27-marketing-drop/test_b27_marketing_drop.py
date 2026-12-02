@@ -14,8 +14,9 @@ were rebuilt (validation first, DSBP-DEC-0011).
   (DSBP-DEC-0045) holds with B26's `taxonomy-known.csv`.
 * The README, the decision row, BUILD-STATUS and the dated notes in the earlier batches' records state the facts and
   figures, each computed from the data.
-* The release files and `dropped.csv` are what build_candidate.py writes, byte for byte (DSBP-DEC-0050). This batch's
-  test takes that comparison over from B26's.
+* The release files were what build_candidate.py writes, byte for byte (DSBP-DEC-0050), until batch B28's test took
+  that comparison over (DSBP-DEC-0100). This batch's test had taken it over from B26's, and it still compares
+  `dropped.csv`, this batch's own record.
 """
 from __future__ import annotations
 
@@ -29,7 +30,6 @@ import sys
 from pathlib import Path
 
 import pytest
-from rdflib import URIRef
 from rdflib.namespace import DCTERMS, SKOS
 
 HERE = Path(__file__).resolve().parent
@@ -460,78 +460,29 @@ def test_the_core_fails_check_taxonomy_only_where_b26s_list_says(built, tmp_path
     assert got == {r["id"]: int(r["count"]) for r in known}
 
 
-# The applied batch: the release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050) -----------
+# The batch's own record: dropped.csv is what build_candidate.py writes, byte for byte (DSBP-DEC-0050); batch B28's
+# test compares the release files (DSBP-DEC-0100) ------------------------------------------------------------------
 
-RELEASE = HERE.parents[1]
-RELEASE_FILES = {"--out": RELEASE / "ontology" / "core" / "core.ttl",
-                 "--map-out": RELEASE / "migration" / "core-process-map.csv",
-                 "--approved-out": RELEASE / "migration" / "core-approved.txt",
-                 "--term-map-out": RELEASE / "migration" / "core-term-map.csv",
-                 "--source-map-out": RELEASE / "migration" / "core-source-map.csv",
-                 "--fact-map-out": RELEASE / "migration" / "core-fact-map.csv",
-                 "--removals-out": RELEASE / "migration" / "core-removals.txt",
-                 "--dropped-out": HERE / "dropped.csv"}
+OUTPUTS = ["--out", "--map-out", "--approved-out", "--term-map-out", "--source-map-out", "--fact-map-out",
+           "--removals-out", "--dropped-out"]
 
 
 @pytest.fixture(scope="module")
 def fresh_build(tmp_path_factory):
     out = tmp_path_factory.mktemp("fresh")
-    paths = {flag: out / path.name for flag, path in RELEASE_FILES.items()}
+    paths = {flag: out / flag.strip("-") for flag in OUTPUTS}
     subprocess.run([sys.executable, str(HERE / "build_candidate.py"),
                     *[x for flag, path in paths.items() for x in (flag, str(path))]], check=True, cwd=HERE)
     return paths
 
 
-@pytest.mark.parametrize("flag", sorted(RELEASE_FILES))
-def test_the_release_file_is_what_the_script_writes(fresh_build, flag):
-    assert RELEASE_FILES[flag].read_bytes() == fresh_build[flag].read_bytes()
-
-
-@pytest.mark.parametrize("flag", ["--map-out", "--term-map-out", "--source-map-out", "--fact-map-out"])
-def test_the_release_maps_have_their_columns_and_unix_line_ends(flag):
-    data = RELEASE_FILES[flag].read_bytes()
-    assert data.splitlines()[0] == b"baseline_iri,new_iri,status,note"
-    assert b"\r" not in data
-
-
-def test_the_release_approved_list_is_the_batch_list(built):
-    assert d.read_approved(RELEASE_FILES["--approved-out"]) == built[2]
-
-
-def test_the_release_removals_are_the_batch_list(built):
-    assert d.read_removals(RELEASE_FILES["--removals-out"]) == set(built[6])
-
-
-def test_the_release_maps_pass_v2(baseline):
-    core = d.load(RELEASE_FILES["--out"])
-    rows = d.read_map(RELEASE_FILES["--map-out"])
-    assert d.terms_moved(baseline, d.read_map(RELEASE_FILES["--term-map-out"]), core) == []
-    assert d.sources_moved(baseline, d.read_map(RELEASE_FILES["--source-map-out"]), core) == []
-    assert d.facts_dispositioned(baseline, d.read_map(RELEASE_FILES["--fact-map-out"]), core, rows) == []
-
-
-def test_the_release_core_holds_no_excluded_or_re_pointed_source_under_the_new_namespace():
-    """Taken over from B26's test (DSBP-DEC-0092): no source the source map excludes or re-points to a web address is
-    in the core under the new source namespace."""
-    core = d.load(RELEASE_FILES["--out"])
-    rows = [r for r in d.read_map(RELEASE_FILES["--source-map-out"]) if r["status"] != "retained"]
-    assert rows
-    held = {str(x) for t in core for x in t if isinstance(x, URIRef)}
-    assert not {d.moved_source_iri(r["baseline_iri"]) for r in rows} & held
-
-
-def test_the_core_is_still_written_with_the_dsbp_prefix():
-    text = RELEASE_FILES["--out"].read_text(encoding="utf-8")
-    assert f"@prefix dsbp: <{d.DSBP}> ." in text.splitlines()
-    assert not re.search(r"^@prefix ns\d+:", text, re.MULTILINE)
-
-
-def test_no_term_b26_dropped_is_named_in_the_release_core():
-    """Taken over from B26's test (DSBP-DEC-0097)."""
-    text = RELEASE_FILES["--out"].read_text(encoding="utf-8")
-    assert not re.search(r"\b(ScopedSequence|evidenceRow|sourceRow|ScopeUnits)\b", text)
+def test_dropped_csv_is_what_the_script_writes(fresh_build):
+    assert (HERE / "dropped.csv").read_bytes() == fresh_build["--dropped-out"].read_bytes()
 
 
 def test_check_sh_runs_this_test():
+    """check.sh runs the batches' tests from batch_suite.py's list (DSBP-DEC-0103)."""
     text = (HERE.parents[2] / "scripts" / "check.sh").read_text(encoding="utf-8")
-    assert "ds_business_process/batches/B27-marketing-drop/test_b27_marketing_drop.py" in text
+    assert "ds_business_process/batches/batch_suite.py tests" in text
+    out = subprocess.run([sys.executable, str(HERE.parent / "batch_suite.py"), "tests"], capture_output=True, check=True)
+    assert "ds_business_process/batches/B27-marketing-drop/test_b27_marketing_drop.py" in out.stdout.decode().split()

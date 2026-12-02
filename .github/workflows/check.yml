@@ -1,11 +1,23 @@
-# Runs on every pull request, and every job that runs must pass. The stores job is left out of every pull request
-# while the DS_Business_Process ontology is being built: the stores are loaded once, from the completed ontology,
-# before the release (DSBP-DEC-0101, which replaces DSBP-DEC-0066's rule; at the sign-in job). A run started by hand
-# always runs it.
-# check: the release's check script, scripts/check.sh, on Linux and on Windows under Git Bash. The job sets no
-#   encoding variable, so on Windows Python reads text as cp1252 unless the code names UTF-8, as on most machines.
-# check-plain-account: the same check script on Windows as an account without administrator rights meets it: no
-#   symbolic link can be made, and no py launcher is on PATH. It gets no secret.
+# Runs on every pull request and when started by hand, and every job that runs must pass; the job done says so in one
+# place. The stores job is left out of every pull request while the DS_Business_Process ontology is being built: the
+# stores are loaded once, from the completed ontology, before the release (DSBP-DEC-0101, which replaces DSBP-DEC-0066's
+# rule; at the sign-in job). A run started by hand runs it only when its input stores is on (DSBP-DEC-0103); it is off
+# by default, so a run started for the full check loads nothing.
+# scope: picks the lane with the base branch's scripts/lane.sh (DSBP-DEC-0103). A pull request whose changed files are
+#   all under ds_business_process/, none of them the frozen batches' machinery, takes the fast lane: check-dsbp.sh, the
+#   DS_Business_Process tests (a frozen batch's test left out only while every file it reads is unchanged), the
+#   consistency graph, the suite's tests that read the DS_Business_Process documents and the checks that read the
+#   whole tree. Any other pull request and a run started by hand take the full lane: every check of scripts/check.sh,
+#   with its test suite split into parts. Start one by hand at the end of each wave and before the release.
+# check: on Linux and on Windows under Git Bash, the fast lane's script, or in the full lane scripts/check.sh
+#   --no-suite and the other scripts of the release. The job sets no encoding variable, so on Windows Python reads
+#   text as cp1252 unless the code names UTF-8, as on most machines.
+# check-suite: the full lane only. The test suite of scripts/check.sh in 5 parts on each system. scripts/check.sh
+#   --suite-shard K/5 runs part K; scripts/test_check_script.py checks that the parts and check --no-suite together
+#   run every command of scripts/check.sh once.
+# check-plain-account: on Windows as an account without administrator rights meets it: no symbolic link can be made,
+#   and no py launcher is on PATH. The whole check script in the full lane, the fast lane's script in the fast lane.
+#   It gets no secret.
 # sign-in: says whether this run has the three secrets of the rehearsal Databricks workspace.
 # stores: the whole chain of the stores runbook on Windows, as a person runs it, against servers the job starts on the
 #   runner and against the rehearsal Databricks workspace. It has three parts, which run side by side.
@@ -21,13 +33,55 @@ name: check
 on:
   pull_request:
   workflow_dispatch:
+    inputs:
+      stores:
+        description: "Load the stores (the stores job). Leave off until the ontology is complete (DSBP-DEC-0101)."
+        type: boolean
+        default: false
 concurrency:
-  group: check-${{ github.ref }}
+  group: check-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 permissions:
   contents: read
 jobs:
+  # The lane (DSBP-DEC-0103): scripts/lane.sh says which. A pull request takes the fast lane only when every file it
+  # changes, adds, deletes or renames (both names) is under ds_business_process/ and none is a file straight in
+  # ds_business_process/batches/ (frozen.sha256, batch_suite.py, conftest.py). When Git cannot list the files, the run
+  # takes the full lane. The job runs lane.sh as it stands on the base branch, so a pull request cannot pick its own
+  # lane with a changed lane.sh. scripts/test_lane.py tests it and this step.
+  scope:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      lane: ${{ steps.lane.outputs.lane }}
+    steps:
+      - uses: actions/checkout@v5
+        if: github.event_name == 'pull_request'
+        with:
+          fetch-depth: 0
+      - name: which lane
+        id: lane
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          lane=full
+          if [ "$EVENT" = "pull_request" ]; then
+            # The base branch's lane.sh, never the pull request's own, which could pick the fast lane for a change
+            # the full lane must check. A change to lane.sh is outside ds_business_process/, so the base's rule sends
+            # it to the full lane. With no lane.sh on the base, the lane is full.
+            if git cat-file -e "$BASE:scripts/lane.sh" 2>/dev/null; then
+              lane="$(git show "$BASE:scripts/lane.sh" | bash -s -- "$BASE" "$HEAD")" || lane=full
+            fi
+            [ "$lane" = "dsbp" ] || lane=full
+            echo "changed files:"; git diff --name-only --no-renames "$BASE"..."$HEAD" | head -n 50 || true
+          fi
+          echo "lane: $lane"
+          echo "lane=$lane" >> "$GITHUB_OUTPUT"
+
   check:
+    needs: scope
     strategy:
       fail-fast: false
       matrix:
@@ -62,14 +116,21 @@ jobs:
           echo "Git Bash:"; python "$script"
           echo "PowerShell:"; pwsh -NoProfile -NonInteractive -Command "python '$script'; exit \$LASTEXITCODE"
           echo "cmd:"; MSYS_NO_PATHCONV=1 cmd /d /c "python $script"
-      - name: check.sh
+      - name: check-dsbp.sh (fast lane)
+        if: needs.scope.outputs.lane == 'dsbp'
         env:
           PYTEST_ADDOPTS: -rs   # name each skipped test and why, so a skip on one system is seen
-        run: bash scripts/check.sh
+        run: bash scripts/check-dsbp.sh
+      - name: check.sh --no-suite (full lane; the job check-suite runs the suite)
+        if: needs.scope.outputs.lane != 'dsbp'
+        env:
+          PYTEST_ADDOPTS: -rs   # name each skipped test and why, so a skip on one system is seen
+        run: bash scripts/check.sh --no-suite
       # The notebook and the modules it reaches run in Databricks, on the Python of the compute. Serverless compute of
       # environment version 1 has Python 3.10, older than any Python the check script itself accepts, and the first
       # real run failed there. So their tests run again here on Python 3.10, which uv fetches.
       - name: the notebook's side on Python 3.10
+        if: needs.scope.outputs.lane != 'dsbp'
         run: bash scripts/check-notebook-side.sh 3.10
       # The runbook has the reader unpack the zip and commit the folder to Git before any change. The runner zips every
       # file of a plain folder and the tracked files of a Git folder, and both must be one zip, also where Git for
@@ -79,13 +140,40 @@ jobs:
       # check.sh leaves out the tests that ask whether the tree still equals the release as shipped. This branch is
       # the release as shipped, so they must pass here. One system is enough: they compare files, not behaviour.
       - name: check-pinned.sh
-        if: matrix.os == 'ubuntu-24.04'
+        if: matrix.os == 'ubuntu-24.04' && needs.scope.outputs.lane != 'dsbp'
         run: bash scripts/check-pinned.sh
+
+  # The full lane's test suite, in 5 parts on each system (DSBP-DEC-0103). Each part fails when one of its tests fails.
+  # The suite took 26 to 61 minutes on Ubuntu as one run.
+  check-suite:
+    name: check suite (${{ matrix.os }}, part ${{ matrix.shard }} of 5)
+    needs: scope
+    if: needs.scope.outputs.lane != 'dsbp'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+        shard: [1, 2, 3, 4, 5]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v7
+      - name: check.sh --suite-shard
+        env:
+          PYTEST_ADDOPTS: -rs   # name each skipped test and why, so a skip on one system is seen
+        run: bash scripts/check.sh --suite-shard "${{ matrix.shard }}/5"
 
   # The first real run of the release was on a Windows laptop without administrator rights, with a Python from a
   # virtual environment. Two things differ there from the runner of the job above, and the check script failed on
   # both: the account cannot make a symbolic link (WinError 1314), and `py` is not on PATH. This job makes the runner
-  # the same in both ways and runs the check script again.
+  # the same in both ways and runs the check script again (the fast lane's script on a fast-lane pull request).
   #   links  The runner is an administrator, so Windows would let it make a link. scripts/no-links/sitecustomize.py
   #          makes os.symlink fail in every Python that inherits PYTHONPATH and KPI_CHECK_NO_LINKS. A Python that a
   #          test starts with a clean environment is not reached, so this proves less than a real plain account.
@@ -95,6 +183,7 @@ jobs:
   # document test fails a block that does, so a passing check here means that nothing needed it. It gets no secret.
   check-plain-account:
     name: check (no links, no py)
+    needs: scope
     runs-on: windows-2025
     # This job took 43 to 63 minutes on recent runs, and 60 minutes once cancelled a run, so it gets the same limit.
     timeout-minutes: 180
@@ -152,13 +241,21 @@ jobs:
             echo "::error::the Python of uv run made a link, so the simulation is not on"; exit 1
           fi
           echo "no Python of this job makes a link"
-      - name: check.sh
+      - name: check.sh (full lane) or check-dsbp.sh (fast lane)
         env:
           KPI_CHECK_NO_LINKS: "1"
           PYTHONPATH: ${{ github.workspace }}/scripts/no-links
           PYTEST_ADDOPTS: -rs   # name each skipped test and why: the next step reads those lines
-        run: bash scripts/check.sh 2>&1 | tee "$RUNNER_TEMP/check.log"
+          LANE: ${{ needs.scope.outputs.lane }}
+        run: |
+          if [ "$LANE" = "dsbp" ]; then script=scripts/check-dsbp.sh; else script=scripts/check.sh; fi
+          bash "$script" 2>&1 | tee "$RUNNER_TEMP/check.log"
+      # The fast lane runs none of the tests that make a link, so it reads only the last line.
+      - name: the fast lane's log ends as it should
+        if: needs.scope.outputs.lane == 'dsbp'
+        run: grep -q '^the scoped DS_Business_Process checks passed' "$RUNNER_TEMP/check.log" || { echo "::error::no pass line"; exit 1; }
       - name: the log shows that tests were skipped for the link
+        if: needs.scope.outputs.lane != 'dsbp'
         run: |
           links="$(grep -c 'does not let the test make a link\|cannot make a symbolic link\|cannot make a link' "$RUNNER_TEMP/check.log" || true)"
           echo "skips for a link: $links"
@@ -180,18 +277,19 @@ jobs:
     steps:
       # The stores are loaded once, from the completed ontology, into every store, as a gate before the release
       # (DSBP-DEC-0101, the owner's direction of 2026-12-01). So while the ontology is being built, the stores job
-      # does not run on a pull request, whatever files it changes; it runs on a run of the workflow started by hand,
-      # as before the release. The job check still runs scripts/check.sh, with every DS_Business_Process test, on
-      # every pull request, on Linux and on Windows.
+      # does not run on a pull request, whatever files it changes. It runs on a run of the workflow started by hand
+      # with the input stores on, as before the release; a run started by hand for the full check leaves the input off
+      # and loads nothing (DSBP-DEC-0103, which changes DSBP-DEC-0101's rule that a hand-started run always loads).
       - name: does this run load the stores
         id: scope
         env:
           EVENT: ${{ github.event_name }}
+          STORES: ${{ github.event.inputs.stores }}
         run: |
-          if [ "$EVENT" != "pull_request" ]; then
+          if [ "$EVENT" = "workflow_dispatch" ] && [ "$STORES" = "true" ]; then
             echo "stores=on" >> "$GITHUB_OUTPUT"
           else
-            echo "::notice::The stores are loaded once, from the completed ontology, before the release, so the stores job is skipped on pull requests while it is built (DSBP-DEC-0101). Start the workflow by hand to run it."
+            echo "::notice::The stores are loaded once, from the completed ontology, before the release (DSBP-DEC-0101). This run loads nothing: start the workflow by hand with the input stores on to load them (DSBP-DEC-0103)."
             echo "stores=off" >> "$GITHUB_OUTPUT"
           fi
       - name: are the three Databricks secrets there
@@ -849,3 +947,29 @@ jobs:
           done
           echo "=== what Git reports as changed in the checkout"
           git status --porcelain --untracked-files=all | head -n 50
+
+  # One place that says whether the checks passed (DSBP-DEC-0103). GitHub reads a skipped job as passed, so when scope
+  # failed, the jobs after it would be skipped and look green. This job fails unless scope, check, the plain account's
+  # check and sign-in succeeded, in the full lane every part of the suite, and the stores job succeeded or was skipped.
+  # A cancelled run, such as one a newer push replaced, skips it, so the run shows as cancelled, not failed; but when a
+  # job before it failed, it runs and fails, also in a cancelled run.
+  done:
+    if: ${{ !cancelled() || failure() }}
+    needs: [scope, check, check-suite, check-plain-account, sign-in, stores]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: scope and the lane's jobs succeeded
+        env:
+          LANE: ${{ needs.scope.outputs.lane }}
+          SCOPE: ${{ needs.scope.result }}
+          CHECK: ${{ needs.check.result }}
+          SUITE: ${{ needs.check-suite.result }}
+          PLAIN: ${{ needs.check-plain-account.result }}
+          SIGNIN: ${{ needs.sign-in.result }}
+          STORES: ${{ needs.stores.result }}
+        run: |
+          echo "lane=$LANE scope=$SCOPE check=$CHECK check-suite=$SUITE check-plain-account=$PLAIN sign-in=$SIGNIN stores=$STORES"
+          [ "$SCOPE" = "success" ] && [ "$CHECK" = "success" ] && [ "$PLAIN" = "success" ] && [ "$SIGNIN" = "success" ] || exit 1
+          [ "$STORES" = "success" ] || [ "$STORES" = "skipped" ] || exit 1
+          if [ "$LANE" = "dsbp" ]; then [ "$SUITE" = "skipped" ] || exit 1; else [ "$SUITE" = "success" ] || exit 1; fi

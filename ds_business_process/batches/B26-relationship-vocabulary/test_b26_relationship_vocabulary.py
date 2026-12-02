@@ -317,8 +317,9 @@ def test_the_built_core_passes_v8(built):
 NUM = r"(?<![\d,])(\d[\d,]*)(?![\d,])"
 REGISTER = HERE.parents[1] / "registers" / "sources.csv"
 # rows that a later part of batch B7 added to its own list after this batch: part 16, DSBP-DEC-0099, adds 3, and
-# the change that cites them alters no other row's count
-LATER_KEYS = {"pbf-10q-q3-2026", "dk-10q-q3-2026", "sun-10q-q3-2026"}
+# the change that cites them alters no other row's count; batch B29, DSBP-DEC-0102, adds 1 cited by the lane module,
+# not by the core
+LATER_KEYS = {"pbf-10q-q3-2026", "dk-10q-q3-2026", "sun-10q-q3-2026", "ccro-gc-2002"}
 LISTED_IN = "batches/B26-relationship-vocabulary/sources.csv"
 
 

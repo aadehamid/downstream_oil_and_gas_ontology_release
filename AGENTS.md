@@ -15,4 +15,7 @@ For coding agents working in this repository: Claude Code, Codex, Cursor, Gemini
 
 ## Checks
 
-Run `scripts/check.sh` before you push. It runs every test, the memory tests among them.
+- Before you push a change whose files are all under `ds_business_process/`, run `scripts/check-dsbp.sh`. It is the per-PR check of such a change, and CI runs it on such a pull request (DSBP-DEC-0103). The pre-push hook picks it by itself for such a push (`scripts/lane.sh`).
+- Before you push any other change, run `scripts/check.sh`. It runs every test, the memory tests among them.
+- CI runs the full `scripts/check.sh`, split into parts, on every other pull request and on a run started by hand. Start one by hand at the end of each wave and before the release, with the input `stores` off unless the stores are to be loaded (DSBP-DEC-0101).
+- Push the fixes of a review round together, in one push. Each push restarts CI.

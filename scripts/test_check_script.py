@@ -4,6 +4,8 @@ import os
 import shutil
 import subprocess
 
+import pytest
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 CHECK = os.path.join(HERE, "check.sh")
 # The bash on PATH. On Windows a program started by the bare name "bash" is looked for in the system folder first,
@@ -74,8 +76,171 @@ def test_every_tracked_test_file_is_run():
     # The skills' tests (skills/<name>/scripts/) run by module name in the script's own section, not by path.
     files = [f for f in files if not f.startswith("skills/")]
     text = _commands()
-    missing = [f for f in files if f not in text]  # by its full path, in a command, not in a comment
+    # A batch's test runs from ds_business_process/batches/batch_suite.py's list, which check.sh reads (DSBP-DEC-0103).
+    assert "ds_business_process/batches/batch_suite.py tests" in text and '"${BATCH_TESTS[@]}"' in text
+    listed = set(_batch_tests())
+    missing = [f for f in files if f not in text and f not in listed]  # by its full path, in a command, not in a comment
     assert files and not missing, missing
+
+
+def _batch_tests():
+    import sys
+    out = subprocess.run([sys.executable, os.path.join(HERE, "..", "ds_business_process", "batches", "batch_suite.py"),
+                          "tests"], capture_output=True, check=True)
+    return out.stdout.decode("utf-8").split()
+
+
+def test_every_batch_folder_s_test_is_listed_in_batch_order():
+    """A new batch adds its test in its own folder and changes no file outside ds_business_process/ (DSBP-DEC-0103)."""
+    import re
+    tests = _batch_tests()
+    numbers = [int(re.match(r"ds_business_process/batches/B(\d+)-", t).group(1)) for t in tests]
+    assert tests and numbers == sorted(numbers)
+    assert tests[0] == "ds_business_process/batches/B3-structure/test_check_expected.py"
+
+
+# CI runs check.sh in parts (DSBP-DEC-0103): --no-suite, and the suite in --suite-shard parts. CHECK_DRY_RUN=1 makes
+# the script print each command it would start, so these tests compare the parts with the whole without running them.
+
+def _dry(*args):
+    env = dict(os.environ, CHECK_DRY_RUN="1")
+    done = subprocess.run([BASH, CHECK, *args], env=env, capture_output=True, text=True, encoding="utf-8")
+    assert done.returncode == 0, done.stderr
+    return [line for line in done.stderr.splitlines() if line.startswith("DRY ")]
+
+
+def _is_suite(line):
+    """The command that runs SUITE, or a part of it: a parallel pytest run of whole files outside ds_business_process/."""
+    command = line.split(" :: ", 1)[1]
+    return "--dist load" in command and "::" not in command and "ds_business_process/" not in command
+
+
+def _serial(line):
+    """A command without the scoped check's pytest-xdist options."""
+    for words in (" --with pytest-xdist==3.8.0", " -n auto --maxprocesses=8 --dist load"):
+        line = line.replace(words, "")
+    return line
+
+
+def _suite_files(line):
+    return [w for w in line.split("--dist load", 1)[1].split() if w.endswith(".py")]
+
+
+def _workflow_shards():
+    """(the shard numbers of the workflow's matrix, the N its command gives): the full lane's parts."""
+    import re
+    import yaml
+    path = os.path.join(HERE, "..", ".github", "workflows", "check.yml")
+    with open(path, encoding="utf-8") as f:
+        jobs = yaml.safe_load(f)["jobs"]
+    job = next(j for j in jobs.values() if "shard" in j.get("strategy", {}).get("matrix", {}))
+    commands = " ".join(step.get("run", "") for step in job["steps"])
+    total = re.search(r"--suite-shard \"?\$\{\{ matrix\.shard \}\}/(\d+)", commands)
+    assert total, commands
+    return job["strategy"]["matrix"]["shard"], int(total.group(1))
+
+
+def test_the_parts_of_ci_run_every_command_of_the_whole_script_once():
+    whole = _dry()
+    suite = [line for line in whole if _is_suite(line)]
+    assert len(suite) == 1
+    assert _dry("--no-suite") == [line for line in whole if not _is_suite(line)]
+    shards, total = _workflow_shards()
+    assert shards == list(range(1, total + 1)) and 4 <= total <= 6
+    parts = []
+    for k in shards:
+        lines = _dry("--suite-shard", f"{k}/{total}")
+        assert len(lines) == 1 and _is_suite(lines[0])
+        assert lines[0].split("--dist load")[0] == suite[0].split("--dist load")[0]
+        parts.append(_suite_files(lines[0]))
+    every = _suite_files(suite[0])
+    flat = [f for part in parts for f in part]
+    assert all(parts) and sorted(flat) == sorted(every) and len(set(flat)) == len(every)
+
+
+def test_the_scoped_check_runs_the_ds_business_process_checks_as_the_whole_script_does():
+    whole, scoped = _dry(), _dry("--dsbp")
+    dsbp = [line for line in whole if "ds_business_process/" in line and "doc_snippets" not in line]
+    # the tests (spread over the processors in the scoped check), the graph's summary and its check
+    assert len(dsbp) == 3 and all(line in [_serial(x) for x in scoped] for line in dsbp)
+    for words in ("epm_facts.py names", "build_docs_html.py --check", "doc_snippets.py links", "check_standalone.py"):
+        line = next(x for x in whole if words in x and not _is_suite(x))
+        assert line in scoped, words
+    assert not any(_is_suite(x) or "--verify" in x for x in scoped)
+    # the pinned check V1 on the real releases
+    assert any("EPM_PINNED_ONLY=1" in x and x.endswith("test_v1_passes_on_the_real_releases") for x in scoped)
+
+
+# The tests of SUITE that read the real DS_Business_Process documents along with the rest of the tree. A change to
+# ds_business_process/ only can make them fail, so the scoped check runs them (DSBP-DEC-0103).
+DSBP_READERS = [
+    "scripts/test_doc_snippets.py::test_every_markdown_document_of_the_tree_is_in_scope",
+    "scripts/test_doc_snippets.py::test_the_hand_written_pages_of_the_tree_are_in_scope_and_the_generated_ones_are_not",
+    "scripts/test_doc_snippets.py::test_every_block_of_the_tree_has_a_valid_tag",
+    "scripts/test_doc_snippets.py::test_every_block_that_no_test_runs_is_in_the_table_and_the_table_names_no_other",
+    "scripts/test_doc_snippets.py::test_this_tree_s_documents_hold_no_broken_link",
+    "scripts/test_docs_html.py",
+    "scripts/test_check_standalone.py",
+    "business_architecture/ontology/kpi/test_measures.py::Privacy::test_no_person_name_from_the_measure_list_is_in_the_repo",
+]
+
+
+def test_the_scoped_check_runs_the_suite_tests_that_read_the_ds_business_process_documents():
+    whole, scoped = _dry(), _dry("--dsbp")
+    every = _suite_files(next(x for x in whole if _is_suite(x)))
+    line = next(x for x in scoped if "scripts/test_check_script.py" in x)
+    assert line.split()[-len(DSBP_READERS):] == DSBP_READERS
+    # the tests of scripts/lane.sh and of the workflow's scope job: a change could otherwise break the choice of the
+    # lane and pass in the lane it picked
+    assert "scripts/test_lane.py" in line.split()
+    assert all(r.split("::")[0] in every for r in DSBP_READERS)
+
+
+def _done_job():
+    import yaml
+    path = os.path.join(HERE, "..", ".github", "workflows", "check.yml")
+    with open(path, encoding="utf-8") as f:
+        jobs = yaml.safe_load(f)["jobs"]
+    return jobs, jobs["done"]
+
+
+def test_the_done_job_needs_every_other_job_and_runs_unless_the_run_was_cancelled_with_no_failure():
+    """A run that a newer push cancels shows as cancelled, not failed; a job that failed still fails done, also in a
+    cancelled run, and a job skipped because one before it failed fails done too (failure() covers every ancestor)."""
+    jobs, done = _done_job()
+    assert sorted(done["needs"]) == sorted(name for name in jobs if name != "done")
+    assert done["if"] == "${{ !cancelled() || failure() }}"
+
+
+def _aggregate(**results):
+    _, done = _done_job()
+    step = done["steps"][0]
+    names = {"LANE": "full", "SCOPE": "success", "CHECK": "success", "SUITE": "success", "PLAIN": "success",
+             "SIGNIN": "success", "STORES": "skipped"}
+    names.update(results)
+    assert set(names) == set(step["env"]), sorted(step["env"])
+    env = dict(os.environ, **names)
+    return subprocess.run([BASH, "-c", step["run"]], env=env, capture_output=True, text=True,
+                          encoding="utf-8").returncode
+
+
+@pytest.mark.parametrize("bad", ["failure", "cancelled", "skipped"])
+def test_the_done_job_fails_unless_every_needed_job_succeeded(bad):
+    assert _aggregate() == 0
+    assert _aggregate(LANE="dsbp", SUITE="skipped") == 0
+    for job in ("SCOPE", "CHECK", "SUITE", "PLAIN", "SIGNIN"):
+        assert _aggregate(**{job: bad}) == 1, job
+    assert _aggregate(LANE="dsbp", SUITE="skipped", CHECK=bad) == 1
+    assert _aggregate(STORES="success") == 0
+    if bad != "skipped":
+        assert _aggregate(STORES=bad) == 1
+
+
+def test_a_wrong_shard_is_refused():
+    for bad in ("0/5", "6/5", "5", "a/b"):
+        done = subprocess.run([BASH, CHECK, "--suite-shard", bad], env=dict(os.environ, CHECK_DRY_RUN="1"),
+                              capture_output=True, text=True, encoding="utf-8")
+        assert done.returncode == 2, bad
 
 
 def _run_tests_function():

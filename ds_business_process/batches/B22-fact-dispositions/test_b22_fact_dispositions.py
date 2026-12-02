@@ -341,7 +341,7 @@ def register_figures() -> tuple[int, int, int]:
     """The source register's rows, cited rows and flagged rows, read from sources.csv, as this batch left it: the rows
     a later batch's list added are left out (batch B24, DSBP-DEC-0095, adds 4, and batch B25, DSBP-DEC-0096, 4 more)."""
     later = {"batches/B24-relationships/sources.csv", "batches/B25-relationships-2/sources.csv",
-             "batches/B26-relationship-vocabulary/sources.csv"}
+             "batches/B26-relationship-vocabulary/sources.csv", "batches/B29-lane-module/sources.csv"}
     with (HERE.parents[1] / "registers" / "sources.csv").open(newline="", encoding="utf-8") as fh:
         rows = [r for r in csv.DictReader(fh) if r["listed_in"] not in later and r["key"] not in LATER_KEYS]
     return len(rows), sum(1 for r in rows if int(r["cited_by"])), sum(1 for r in rows if r["flag"])

@@ -1,0 +1,8 @@
+lane,process
+https://w3id.org/ds-bp/ontology/lane/back-office,https://w3id.org/ds-bp/ontology/process/DSBP-P-000305
+https://w3id.org/ds-bp/ontology/lane/front-office,https://w3id.org/ds-bp/ontology/process/DSBP-P-000230
+https://w3id.org/ds-bp/ontology/lane/middle-office,https://w3id.org/ds-bp/ontology/process/DSBP-P-000263
+https://w3id.org/ds-bp/ontology/lane/operations,https://w3id.org/ds-bp/ontology/process/DSBP-P-000295
+https://w3id.org/ds-bp/ontology/lane/operations,https://w3id.org/ds-bp/ontology/process/DSBP-P-000359
+https://w3id.org/ds-bp/ontology/lane/operations,https://w3id.org/ds-bp/ontology/process/DSBP-P-000377
+https://w3id.org/ds-bp/ontology/lane/operations,https://w3id.org/ds-bp/ontology/process/DSBP-P-000390

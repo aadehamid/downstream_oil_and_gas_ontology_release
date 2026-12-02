@@ -8,7 +8,19 @@
 #
 # This script proves your copy is valid. It leaves out the tests in scripts/pinned-tests.txt, which ask whether your
 # copy still equals the release as shipped. scripts/check-pinned.sh runs those, and you may ignore it after you change
-# anything. When you add a module or a test, add it here too: HOW-TO-UPDATE.md says where.
+# anything. When you add a module or a test, add it here too: HOW-TO-UPDATE.md says where. A batch of DS_Business_Process
+# adds its test in its own folder instead: ds_business_process/batches/batch_suite.py lists those (DSBP-DEC-0103).
+#
+# With no option it runs every check. CI splits the same checks into parts (DSBP-DEC-0103):
+#   --no-suite          every check but the test suite of the ontology and the scripts (SUITE below)
+#   --suite-shard K/N   only part K of N of that suite: the files at places K, K+N, K+2N, ... of SUITE
+#   --dsbp              the scoped check of a change to ds_business_process/ only (scripts/check-dsbp.sh): the
+#                       DS_Business_Process tests with DSBP_FROZEN=1 on every processor, the consistency graph, this
+#                       script's own tests and those of scripts/lane.sh, the tests of SUITE that read the
+#                       DS_Business_Process documents (DSBP_READERS), check V1 on the real releases, and the checks
+#                       that read the whole tree. It leaves out the release builders and the rest of SUITE.
+# --no-suite and every shard together run what the script runs with no option. CHECK_DRY_RUN=1 prints each command
+# that `run` or `run_tests` would start, on stderr, and starts none; scripts/test_check_script.py reads it.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
@@ -28,8 +40,11 @@ for candidate in python3 python py; do
   if "$candidate" -c 'import sys; sys.exit(sys.version_info < (3, 11))' >/dev/null 2>&1; then PYTHON="$candidate"; break; fi
 done
 [ -n "$PYTHON" ] || { echo "no Python 3.11 or later was found: tried python3, python and py" >&2; exit 1; }
-run() { echo "--- $*"; "$@"; }
+DRY="${CHECK_DRY_RUN:-}"
+dry() { local here; here="$(pwd)"; echo "DRY ${here#"$ROOT"} :: $*" >&2; }
+run() { [ -z "${DRY:-}" ] || { dry "$@"; return 0; }; echo "--- $*"; "$@"; }
 run_tests() {  # unittest exits 0 on zero tests; a test command must have run at least one
+  [ -z "${DRY:-}" ] || { dry "$@"; return 0; }
   # "|| rc=$?" keeps a failed command from ending the script before its output is printed.
   echo "--- $*"; local out rc=0; out="$("$@" 2>&1)" || rc=$?; printf '%s\n' "$out"
   [ "$rc" -eq 0 ] && grep -qE '^Ran [1-9][0-9]* tests? ' <<<"$out"
@@ -43,8 +58,25 @@ run_tests() {  # unittest exits 0 on zero tests; a test command must have run at
 # the gate was tested with.
 with_deps() { uv run -q --no-project --with pytest==9.2.0 --with pytest-xdist==3.8.0 --with rdflib==7.6.0 --with pyshacl==0.40.2 --with owlrl==7.6.2 --with openpyxl==3.1.5 --with jsonschema==4.26.0 --with markdown-it-py==4.3.0 --with pyyaml==6.0.3 --with sqlglot==30.31.0 --with pyoxigraph==0.5.13 --with neo4j==6.4.1 --with kgcl-schema==0.7.0 --with pip==26.3 "$@"; }
 
+MODE=all SHARD_K=0 SHARD_N=0
+case "${1:-}" in
+  "") ;;
+  --no-suite|--dsbp) MODE="${1#--}" ;;
+  --suite-shard)
+    MODE=shard
+    if [[ "${2:-}" =~ ^([1-9][0-9]*)/([1-9][0-9]*)$ ]]; then SHARD_K="${BASH_REMATCH[1]}"; SHARD_N="${BASH_REMATCH[2]}"; fi
+    [ "$SHARD_K" -ge 1 ] && [ "$SHARD_K" -le "$SHARD_N" ] || { echo "--suite-shard takes K/N with 1 <= K <= N" >&2; exit 2; } ;;
+  *) echo "usage: scripts/check.sh [--no-suite | --suite-shard K/N | --dsbp]" >&2; exit 2 ;;
+esac
+runs() {  # whether this run's mode is one of the modes named
+  local m; for m in "$@"; do [ "$m" = "$MODE" ] && return 0; done; return 1
+}
+# The full check rebuilds every batch. Only the scoped check leaves out a frozen batch's rebuild (DSBP-DEC-0103).
+if [ "$MODE" = dsbp ]; then export DSBP_FROZEN="${DSBP_FROZEN:-1}"; else unset DSBP_FROZEN; fi
+
 # Snapshot the tree, so a check that writes a file is caught.
 snapshot() {
+  [ -z "$DRY" ] || { echo dry; return 0; }
   "$PYTHON" - <<'PY'
 import hashlib, os
 h = hashlib.sha256()
@@ -61,6 +93,7 @@ PY
 before="$(snapshot)"
 
 ONT=business_architecture/ontology
+if runs all no-suite; then
 # The core package and each module's package must equal a fresh build (the newest set).
 CORE_BUILDER="$(cd $ONT/release && "$PYTHON" -c 'import newest; print(newest.core_builder())')"
 (cd $ONT/release && run with_deps python "$CORE_BUILDER.py" --verify)
@@ -97,39 +130,33 @@ CORE_BUILDER="$(cd $ONT/release && "$PYTHON" -c 'import newest; print(newest.cor
 (cd $ONT/party && run with_deps python build_party.py --verify)
 # The projection's checked, serialised inputs must match the manifest.
 (cd $ONT/projection && run with_deps python pipeline.py build --verify)
+fi
 # DS_Business_Process's release checks (V1 to V9) and their tests. V8's reasoner needs owlready2 and a working Java:
 # without Java, the V8 tests that run the reasoner are skipped (pytest counts them as skipped), and the rest still run.
-run uv run -q --no-project --with pytest==9.2.0 --with rdflib==7.6.0 --with pyshacl==0.40.2 --with owlready2==0.51 \
-  python -m pytest -q -p no:cacheprovider --rootdir "$ROOT" --confcutdir "$ROOT" ds_business_process/validation/test_dsbp_checks.py \
-  ds_business_process/batches/B3-structure/test_check_expected.py ds_business_process/batches/B5-definitions/test_build_candidate.py \
-  ds_business_process/batches/B6-sources/test_b6_sources.py ds_business_process/batches/B7-sources/test_b7_sources.py \
-  ds_business_process/batches/B8-planning-cycle/test_b8_planning_cycle.py \
-  ds_business_process/batches/B9-process-moves/test_b9_process_moves.py \
-  ds_business_process/batches/B10-labels/test_b10_labels.py \
-  ds_business_process/batches/B11-company-traces/test_b11_company_traces.py \
-  ds_business_process/batches/B12-parked-changes/test_b12_parked_changes.py \
-  ds_business_process/batches/B13-editorial-notes/test_b13_editorial_notes.py \
-  ds_business_process/batches/B14-batch-numbers/test_b14_batch_numbers.py \
-  ds_business_process/batches/B15-step-names/test_b15_step_names.py \
-  ds_business_process/batches/B16-review-shorthands/test_b16_review_shorthands.py \
-  ds_business_process/batches/B17-core-header/test_b17_core_header.py \
-  ds_business_process/batches/B18-kpi-store-literals/test_b18_kpi_store_literals.py \
-  ds_business_process/batches/B19-core-title/test_b19_core_title.py \
-  ds_business_process/batches/B20-module-namespace/test_b20_module_namespace.py \
-  ds_business_process/batches/B21-source-namespace/test_b21_source_namespace.py \
-  ds_business_process/batches/B22-fact-dispositions/test_b22_fact_dispositions.py \
-  ds_business_process/batches/B23-scope-note-examples/test_b23_scope_note_examples.py \
-  ds_business_process/batches/B24-relationships/test_b24_relationships.py \
-  ds_business_process/batches/B25-relationships-2/test_b25_relationships.py \
-  ds_business_process/batches/B26-relationship-vocabulary/test_b26_relationship_vocabulary.py \
-  ds_business_process/batches/B27-marketing-drop/test_b27_marketing_drop.py \
-  ds_business_process/validation/test_dsbp_graph.py ds_business_process/registers/test_source_register.py
+# Each batch's test is in its own folder, and ds_business_process/batches/batch_suite.py lists them in batch order
+# (DSBP-DEC-0103). test_batch_suite.py tests that list and the frozen batches.
+if runs all no-suite dsbp; then
+  batch_list="$("$PYTHON" ds_business_process/batches/batch_suite.py tests | tr -d '\r')"
+  [ -n "$batch_list" ] || { echo "ds_business_process/batches/batch_suite.py found no batch test" >&2; exit 1; }
+  BATCH_TESTS=(); while IFS= read -r t; do BATCH_TESTS+=("$t"); done <<<"$batch_list"
+  # The scoped check spreads the tests over the processors (pytest-xdist); the full check runs them one at a time.
+  uv_xdist=() pytest_xdist=()
+  if [ "$MODE" = dsbp ]; then
+    uv_xdist=(--with pytest-xdist==3.8.0) pytest_xdist=(-n "${CHECK_WORKERS:-auto}" --maxprocesses=8 --dist load)
+  fi
+  run uv run -q --no-project --with pytest==9.2.0 ${uv_xdist[@]+"${uv_xdist[@]}"} --with rdflib==7.6.0 --with pyshacl==0.40.2 --with owlready2==0.51 \
+    python -m pytest -q -p no:cacheprovider ${pytest_xdist[@]+"${pytest_xdist[@]}"} --rootdir "$ROOT" --confcutdir "$ROOT" ds_business_process/validation/test_dsbp_checks.py \
+    "${BATCH_TESTS[@]}" \
+    ds_business_process/validation/test_dsbp_graph.py ds_business_process/registers/test_source_register.py \
+    ds_business_process/batches/test_batch_suite.py
 # The consistency graph of the DS_Business_Process documents (DSBP-DEC-0051). Any place where they disagree fails
 # this script.
 run "$PYTHON" ds_business_process/validation/dsbp_graph.py summary
 run "$PYTHON" ds_business_process/validation/dsbp_graph.py check
-# Every test file of the ontology and the scripts, in parallel (test_check_script.py checks the list is complete).
-run with_deps python -m pytest -q -p no:cacheprovider --rootdir "$ROOT" --confcutdir "$ROOT" -n "${CHECK_WORKERS:-auto}" --maxprocesses=8 --dist load \
+fi
+# Every test file of the ontology and the scripts (SUITE), in parallel. test_check_script.py checks that the list is
+# complete, and that the parts CI runs with --suite-shard hold each file once.
+SUITE=(
   business_architecture/business_process/test_business_process.py \
   business_architecture/ontology/apqc/test_apqc_elements.py \
   business_architecture/ontology/authority/test_source_tiers.py \
@@ -215,6 +242,7 @@ run with_deps python -m pytest -q -p no:cacheprovider --rootdir "$ROOT" --confcu
   scripts/test_check_script.py \
   scripts/test_check_standalone.py \
   scripts/test_pre_push_hook.py \
+  scripts/test_lane.py \
   scripts/test_doc_snippets.py \
   scripts/test_docs_html.py \
   scripts/test_epm_facts.py \
@@ -223,6 +251,31 @@ run with_deps python -m pytest -q -p no:cacheprovider --rootdir "$ROOT" --confcu
   scripts/test_memory.py \
   scripts/test_rehearsal_workspace.py \
   scripts/test_skill_guides.py
+)
+# The tests of SUITE that read the real DS_Business_Process documents, with the rest of the tree (the privacy test
+# reads every tracked file). The scoped check runs
+# them too (DSBP-DEC-0103); scripts/test_check_script.py names them.
+DSBP_READERS=(
+  scripts/test_doc_snippets.py::test_every_markdown_document_of_the_tree_is_in_scope
+  scripts/test_doc_snippets.py::test_the_hand_written_pages_of_the_tree_are_in_scope_and_the_generated_ones_are_not
+  scripts/test_doc_snippets.py::test_every_block_of_the_tree_has_a_valid_tag
+  scripts/test_doc_snippets.py::test_every_block_that_no_test_runs_is_in_the_table_and_the_table_names_no_other
+  scripts/test_doc_snippets.py::test_this_tree_s_documents_hold_no_broken_link
+  scripts/test_docs_html.py
+  scripts/test_check_standalone.py
+  business_architecture/ontology/kpi/test_measures.py::Privacy::test_no_person_name_from_the_measure_list_is_in_the_repo
+)
+if runs all shard; then
+  suite=("${SUITE[@]}")
+  if [ "$MODE" = shard ]; then
+    [ "$SHARD_N" -le "${#SUITE[@]}" ] || { echo "--suite-shard: more parts than the suite's ${#SUITE[@]} files" >&2; exit 2; }
+    suite=()
+    for i in "${!SUITE[@]}"; do [ $(( i % SHARD_N )) -ne $(( SHARD_K - 1 )) ] || suite+=("${SUITE[$i]}"); done
+  fi
+  run with_deps python -m pytest -q -p no:cacheprovider --rootdir "$ROOT" --confcutdir "$ROOT" -n "${CHECK_WORKERS:-auto}" --maxprocesses=8 --dist load \
+    "${suite[@]}"
+fi
+if runs all no-suite; then
 # The bundled skills' own checks, each with the dependencies its own check names (the list is written at the cut from
 # one table, the same one the cut's skills-tests row runs). A test command that found no test is a failure.
 # Inside uv run the program is python, never python3: the environment uv makes on Windows holds python.exe only, so
@@ -236,26 +289,60 @@ run with_deps python -m pytest -q -p no:cacheprovider --rootdir "$ROOT" --confcu
 run with_deps python scripts/epm_facts.py counts >/dev/null
 run with_deps python scripts/epm_facts.py modules >/dev/null
 run with_deps python scripts/epm_facts.py coverage >/dev/null
+fi
+# No tracked file names the decision owner.
+if runs all no-suite dsbp; then
+  run with_deps python scripts/epm_facts.py names
+fi
+if runs dsbp; then
+  # This script's own tests (among them, that every tracked test file runs and that the parts of CI run every check),
+  # the tests of the lane's choice and of the workflow's scope and done jobs, and the tests of SUITE that read the
+  # DS_Business_Process documents.
+  run with_deps python -m pytest -q -p no:cacheprovider -n "${CHECK_WORKERS:-auto}" --maxprocesses=8 --dist load \
+    --rootdir "$ROOT" --confcutdir "$ROOT" scripts/test_check_script.py scripts/test_lane.py "${DSBP_READERS[@]}"
+  # Check V1 on the real releases, which check.sh leaves to scripts/check-pinned.sh: a change to
+  # registers/baseline-manifests.csv is a change to ds_business_process/ only.
+  run env EPM_PINNED_ONLY=1 uv run -q --no-project --with pytest==9.2.0 --with rdflib==7.6.0 --with pyshacl==0.40.2 \
+    --with owlready2==0.51 python -m pytest -q -p no:cacheprovider --rootdir "$ROOT" --confcutdir "$ROOT" \
+    ds_business_process/validation/test_dsbp_checks.py::test_v1_passes_on_the_real_releases
+fi
+if runs all no-suite dsbp; then
 # The generated pages must equal a fresh build of their Markdown.
 run with_deps python scripts/build_docs_html.py --check
 # Every code block in the Markdown documents and in the HTML pages written by hand is run, compared, parsed or skipped for a stated reason, and the last
 # line counts them. scripts/DOC-SNIPPETS.md explains the tags. The cut adds --strict --all-contexts. On a release that
 # is not the one the examples describe (after a correction or a new version) it runs no block and says so.
-run with_deps python scripts/doc_snippets.py check
+if runs dsbp; then
+  # The scoped check runs the code blocks of the DS_Business_Process documents only, and checks the tags, files and
+  # parses of every other document without running them.
+  dsbp_docs="$(find ds_business_process -type f \( -name '*.md' -o -name '*.html' \) -not -path '*/__pycache__/*' | LC_ALL=C sort)"
+  DSBP_DOCS=(); while IFS= read -r d; do DSBP_DOCS+=("$d"); done <<<"$dsbp_docs"
+  run with_deps python scripts/doc_snippets.py check "${DSBP_DOCS[@]}"
+  run with_deps python scripts/doc_snippets.py check --static
+else
+  run with_deps python scripts/doc_snippets.py check
+fi
 # Every relative link in a Markdown document or an HTML page points at a file or a folder of the tree.
 run "$PYTHON" scripts/doc_snippets.py links
 # The tree refers to nothing outside itself. scripts/standalone-pending.txt lists the paths not yet clean.
 run "$PYTHON" scripts/check_standalone.py
+fi
 
 # The last load's report. A stale report means the stores are behind the packages, not that the ontology is invalid.
-if ! EPM_PINNED_ONLY=1 with_deps python -m pytest -q -p no:cacheprovider --rootdir "$ROOT" --confcutdir "$ROOT" business_architecture/ontology/projection/test_pipeline.py \
+if runs all no-suite && [ -z "$DRY" ] && ! EPM_PINNED_ONLY=1 with_deps python -m pytest -q -p no:cacheprovider --rootdir "$ROOT" --confcutdir "$ROOT" business_architecture/ontology/projection/test_pipeline.py \
     -k test_the_step_5_report_describes_the_current_inputs_and_passed >/dev/null 2>&1; then
   echo "note: projection-report.json describes an earlier build. Project into Neo4j again when you want the stores current (HOW-TO-UPDATE.md)."
 fi
 
+[ -z "$DRY" ] || exit 0
 after="$(snapshot)"
 if [ "$before" != "$after" ]; then
   echo "the checks changed the tree; they must only read it" >&2
   exit 1
 fi
-echo "all checks passed"
+case "$MODE" in
+  all) echo "all checks passed" ;;
+  no-suite) echo "all checks but the test suite passed; scripts/check.sh --suite-shard K/N runs the suite" ;;
+  shard) echo "part $SHARD_K of $SHARD_N of the test suite passed" ;;
+  dsbp) echo "the scoped DS_Business_Process checks passed; the full check is scripts/check.sh" ;;
+esac
