@@ -1,6 +1,6 @@
 # Batch B49: the Renewable Fuels area
 
-Status: applied to the working core, DSBP-DEC-0129 (decided: the owner approved the batch's open question on 2026-12-02 at 22:38 UTC, and the independent review approved it). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B37 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B37's (DSBP-DEC-0050).
+Status: applied to the working core, DSBP-DEC-0129 (decided: the owner approved the batch's open question on 2026-12-02 at 22:38 UTC, and the independent review approved it). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B48 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B48's (DSBP-DEC-0050). (Note of 2026-12-02: the batch was built and reviewed on batch B37, whose test it took the comparison from; on integration it was chained on B48, the last core batch before it, so the figures below are on B48's core.)
 
 ## Why
 
@@ -71,9 +71,9 @@ Two parts of the batch go beyond the three topics the owner named (feedstock, pr
 
 ## Result
 
-- The core holds 585 processes, up from 580.
+- The core holds 609 processes, up from 604.
 - The core gains 109 triples and loses 3: 75 on the 5 new processes, 21 on the 4 new source records and 13 on the 5 existing processes. The 3 that leave are DSBP-P-000365's old parent link and level, and Crude/Feed Supply Chain Management's old note, which returns with its dated sentence.
-- The migration map changes in one row, DSBP-P-000365's note. The term, source and fact maps and the removals list are B37's. The approved list for check V3 gains the 5 new IDs, the 4 new source records and the existing processes this batch changes.
+- The migration map changes in one row, DSBP-P-000365's note. The term, source and fact maps and the removals list are the core below's. The approved list for check V3 gains the 5 new IDs, the 4 new source records and the existing processes this batch changes.
 - Checks V2 (with the term, source and fact maps) to V4 and V6 to V7 pass, and V5 stays at 3. V8 needs Java and runs in CI. `check_taxonomy.py` fails only where B28's `taxonomy-known.csv` says: 4 failures, TX-3's 2 and TX-4's 2.
 
 ## Tests
@@ -85,5 +85,5 @@ Two parts of the batch go beyond the three topics the owner named (feedstock, pr
 - The term check covers all 5 definitions, each term rests on rows of its own process, each term's rows hold a tier 1 row or three companies, and every verdict is "backed"; no definition names impurities, hedging or the joint venture partners. No new definition, scope note or amended note names a company or a company's plant: the companies are evidence, cited in the sources.
 - An ID outside the block or held by the core, a parent that is not a process, a wrong level, a label another process holds, an evidence column that misses a row, a source in no list, a new source the core already holds, an existing process under a wrong label, an amended text the core does not hold, a move from a wrong parent, a new process with no scope note, and a scope-note mode other than new or append are refused, each with a tamper test.
 - Nothing else changes; checks V2 to V4 and V6 to V8 pass, V5 stays at 3, and the taxonomy gate holds with B28's list.
-- The README, the decision row, BUILD-STATUS, DSBP-DEC-0023's superseded note and B37's dated notes state what the batch did.
+- The README, the decision row, BUILD-STATUS, DSBP-DEC-0023's superseded note and B48's dated notes state what the batch did.
 - The release files are what `build_candidate.py` writes, byte for byte, and `scripts/check.sh` runs this test.

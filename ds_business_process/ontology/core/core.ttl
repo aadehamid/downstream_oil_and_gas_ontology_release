@@ -4575,12 +4575,14 @@ Out of scope: Regulatory notification and proceedings (Legal & Corporate Communi
         <https://www.irs.gov/newsroom/frequently-asked-questions-about-applying-for-registration-for-the-clean-fuel-production-credit-under-ss-45z> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000347> ;
     skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "Scope note extended by batch B49 under DSBP-DEC-0129."@en,
         "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;
     skos:definition "Run the lifecycle of a clean-fuel production tax credit, such as the United States' Section 45Z credit: be registered as a producer when the fuel is produced, determine the credit for the qualifying fuel produced and sold from the fuel's emissions factor, and claim it with the income tax return."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000349" ;
     skos:prefLabel "Manage Clean-Fuel Production Tax Credits"@en ;
-    skos:scopeNote "The credit is not retired against an obligation (Internal Revenue Service, \"Clean Fuel Production Credit\")."@en ;
+    skos:scopeNote "Registering as a producer of clean fuel belongs to Certify Renewable Fuel Pathways and Carbon Intensity, under Renewable Fuels; this process relies on that registration when it determines and claims the credit."@en,
+        "The credit is not retired against an obligation (Internal Revenue Service, \"Clean Fuel Production Credit\")."@en ;
     dsbp:taxonomyLevel 5 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000351> a skos:Concept ;
@@ -4913,15 +4915,18 @@ Out of scope: Binding production slate (CM-1-1-4, the slate and run-rate decisio
     dcterms:source <https://ww2.arb.ca.gov/sites/default/files/2025-08/2025_lcfs_fro_oal-approved_unofficial_08112025.pdf>,
         <https://ww2.arb.ca.gov/sites/default/files/2026-07/2026.7.14%20LCFS%20FAQ.pdf>,
         <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1454> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000360> ;
-    skos:changeNote "Revised by batch B23 under DSBP-DEC-0094."@en,
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000864> ;
+    skos:changeNote "Moved by batch B49 under DSBP-DEC-0129."@en,
+        "Revised by batch B23 under DSBP-DEC-0094."@en,
+        "Scope note extended by batch B49 under DSBP-DEC-0129."@en,
         "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;
     skos:definition "Keep the records of the renewable feedstock that credits from fuel made with it rest on, as each program requires, such as the United States' Renewable Fuel Standard or a low carbon fuel standard: the type and quantity of feedstock used, where it was produced or collected, the data behind the fuel pathway's carbon intensity and, where the program asks for it, evidence of the feedstock's chain of custody."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000365" ;
     skos:prefLabel "Manage Renewable Feedstock Traceability and Carbon-Intensity Evidence"@en ;
-    skos:scopeNote "The rules set the minimum evidence: feedstock type and quantity, and for waste oils, fats and greases the amounts purchased and where they were collected (40 CFR 80.1454(b)(3)(vi) and (j)); LCFS feedstock sustainability attestations and chain-of-custody documentation (CARB, section 95488.9(g)); and, for the Section 45Z credit, feedstock produced or grown in the United States, Mexico or Canada and records of the primary feedstock (proposed section 1.45Z-4(f)(1) and (g)(1)). Feeds environmental credit and clean-fuel incentive management (CM 1.2.4.3.8); the decision of 2026-10-19."@en ;
-    dsbp:taxonomyLevel 5 .
+    skos:scopeNote "Sits under Certify Renewable Fuel Pathways and Carbon Intensity, in Renewable Fuels, since the records it keeps are those the producer's registrations and fuel pathways rest on; sourcing the feedstocks belongs to Source Renewable Feedstocks."@en,
+        "The rules set the minimum evidence: feedstock type and quantity, and for waste oils, fats and greases the amounts purchased and where they were collected (40 CFR 80.1454(b)(3)(vi) and (j)); LCFS feedstock sustainability attestations and chain-of-custody documentation (CARB, section 95488.9(g)); and, for the Section 45Z credit, feedstock produced or grown in the United States, Mexico or Canada and records of the primary feedstock (proposed section 1.45Z-4(f)(1) and (g)(1)). Feeds environmental credit and clean-fuel incentive management (CM 1.2.4.3.8); the decision of 2026-10-19."@en ;
+    dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000367> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19527> ;
@@ -11857,12 +11862,14 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
         <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000684> ;
-    skos:changeNote "Added by batch B37 under DSBP-DEC-0112."@en ;
+    skos:changeNote "Added by batch B37 under DSBP-DEC-0112."@en,
+        "Scope note extended by batch B49 under DSBP-DEC-0129."@en ;
     skos:definition "Run the refinery's processing units, such as atmospheric and vacuum distillation, catalytic cracking, hydrocracking, catalytic reforming and coking units, that separate, convert and treat crude oil, by written operating procedures, which process safety rules such as OSHA's require for covered processes, and within the operating limits those procedures cover."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000733" ;
     skos:prefLabel "Operate Refinery Process Units"@en ;
-    skos:scopeNote "Covers running the units shift by shift: unit feed rates and operating modes, tank and transfer line-ups, and the response to abnormal conditions. The utility systems Refining operates and controls (boilers, cogeneration, steam, fuel gas) are run here too, as Energy & Utility Management's scope note says. Writing the operating procedures belongs to Develop Process Operating Procedures; the dated schedule and its daily instructions come from Create Production Scheduling and Sequencing Plan and Update Refinery Execution Instructions, under Refinery Production Planning and Scheduling; blending the fuels belongs to Blend and Certify Finished Fuels; inspecting and maintaining the equipment belongs to Manage Equipment Reliability and Maintenance."@en ;
+    skos:scopeNote "Covers running the units shift by shift: unit feed rates and operating modes, tank and transfer line-ups, and the response to abnormal conditions. The utility systems Refining operates and controls (boilers, cogeneration, steam, fuel gas) are run here too, as Energy & Utility Management's scope note says. Writing the operating procedures belongs to Develop Process Operating Procedures; the dated schedule and its daily instructions come from Create Production Scheduling and Sequencing Plan and Update Refinery Execution Instructions, under Refinery Production Planning and Scheduling; blending the fuels belongs to Blend and Certify Finished Fuels; inspecting and maintaining the equipment belongs to Manage Equipment Reliability and Maintenance."@en,
+        "Renewable feedstock co-processed with petroleum feedstocks in these units is run here; making renewable fuel in renewable diesel units belongs to Produce Renewable Fuels, under Renewable Fuels."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000735> a skos:Concept ;
@@ -12201,6 +12208,54 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     skos:prefLabel "Review Damage Mechanisms"@en ;
     skos:scopeNote "Covers the review, for each refinery process, of the damage mechanisms that can degrade its equipment (corrosion, cracking, embrittlement and the like) and of the operating conditions that could accelerate them, and its recommendations. Its reports are an input to Perform Process Hazard Analysis: California's rule has the analysis address the damage mechanism review reports that apply to the process units, and makes the review available to the analysis team. Plan Risk-Based Inspection uses the mechanisms it finds; Maintain Mechanical Integrity keeps the integrity program they inform."@en ;
     dsbp:taxonomyLevel 4 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000861> a skos:Concept ;
+    dcterms:source <https://ww2.arb.ca.gov/sites/default/files/2025-08/2025_lcfs_fro_oal-approved_unofficial_08112025.pdf>,
+        <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1426>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000860> ;
+    skos:changeNote "Added by batch B49 under DSBP-DEC-0129."@en ;
+    skos:definition "Arrange the supply of the renewable feedstocks that are converted into renewable fuels, such as soybean oil and other vegetable oils, used cooking oil, animal fats such as tallow, and distillers corn oil: feedstocks of the kinds that the fuel pathways of the credit programs name."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000861" ;
+    skos:prefLabel "Source Renewable Feedstocks"@en ;
+    skos:scopeNote "Waste feedstocks, such as animal fats, used cooking oils and inedible distillers corn oils, can be preferred for their lower carbon intensity scores where the credit programs reward them. A company may also secure feedstock through a joint venture that processes oilseeds and supplies their oil to it. Feedstock bought for co-processing in a petroleum refinery is sourced here too. Keeping the feedstock records that the credits rest on belongs to Manage Renewable Feedstock Traceability and Carbon-Intensity Evidence; crude oil and the other feedstocks of the petroleum refineries belong to Crude/Feed Supply Chain Management; concluding purchases and hedges under trading contracts stays with Trading Management."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000862> a skos:Concept ;
+    dcterms:source <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1426>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000860> ;
+    skos:changeNote "Added by batch B49 under DSBP-DEC-0129."@en ;
+    skos:definition "Pretreat waste and renewable feedstocks before they are converted into fuel: in a pretreatment unit or process at plants that make renewable diesel, and, for biodiesel, by esterification ahead of transesterification."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000862" ;
+    skos:prefLabel "Pretreat Renewable Feedstocks"@en ;
+    skos:scopeNote "One pretreatment unit can supply several renewable diesel units, giving them flexibility in the feedstocks they run. Sourcing the feedstocks belongs to Source Renewable Feedstocks; converting them belongs to Produce Renewable Fuels."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000863> a skos:Concept ;
+    dcterms:source <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1426>,
+        <https://www.eia.gov/energyexplained/biofuels/biodiesel-rd-other-basics.php>,
+        <https://www.eia.gov/tools/glossary/?id=renewable>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000860> ;
+    skos:changeNote "Added by batch B49 under DSBP-DEC-0129."@en ;
+    skos:definition "Convert renewable feedstocks into renewable fuels: renewable diesel, renewable jet fuel and renewable naphtha by hydrotreating vegetable oils, animal fats and recycled greases, and biodiesel by transesterification, at a dedicated plant or at a petroleum refinery converted to renewable diesel production."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000863" ;
+    skos:prefLabel "Produce Renewable Fuels"@en ;
+    skos:scopeNote "Covers running the units that make renewable fuels, such as hydroprocessing and isomerization, and the renewable diesel units of a refinery converted to renewable diesel production. Renewable feedstock co-processed with petroleum feedstocks in a petroleum refinery's own units is run by Operate Refinery Process Units, under Refining. Certifying each fuel's pathway belongs to Certify Renewable Fuel Pathways and Carbon Intensity."@en ;
+    dsbp:taxonomyLevel 2 .
 
 dsbp:responsibleDomain a owl:DatatypeProperty ;
     rdfs:label "responsible domain"@en ;
@@ -12836,6 +12891,20 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     skos:notation "DSBP-P-000820" ;
     skos:prefLabel "Market and Distribute Lubricants and Specialties"@en ;
     skos:scopeNote "Includes selling directly to customers and through distributors, and engine oil licensing to industry marks. Making base oils and blending and packaging finished products are not part of this process. Fuels marketing belongs to Commercial & Marketing."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000864> a skos:Concept ;
+    dcterms:source <https://ww2.arb.ca.gov/sites/default/files/2025-08/2025_lcfs_fro_oal-approved_unofficial_08112025.pdf>,
+        <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1426>,
+        <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1450>,
+        <https://www.irs.gov/credits-deductions/clean-fuel-production-credit> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000860> ;
+    skos:changeNote "Added by batch B49 under DSBP-DEC-0129."@en ;
+    skos:definition "Establish the registrations and certifications on which a renewable fuel's credits rest, for each plant that makes it: register the producer and the facility with EPA under the Renewable Fuel Standard, describing the fuels it intends to produce and listing the feedstocks it intends to use, with an independent third-party engineering review; apply for fuel pathway carbon intensity certification under a low carbon fuel standard, with the pathway's carbon intensity calculated with the program's model and, for renewable diesel, from site-specific data and validated by an accredited verification body; and register as a producer of clean fuel before claiming a clean-fuel production tax credit, whose amount rests on the fuel's emissions factor."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000864" ;
+    skos:prefLabel "Certify Renewable Fuel Pathways and Carbon Intensity"@en ;
+    skos:scopeNote "Covers the producer's side of the credit programs for each plant and fuel pathway: registration with EPA and its engineering review; a low carbon fuel standard's fuel pathway application, validation and certification, for example California's Tier 1 pathways for renewable diesel made by hydrotreating oilseed crop-derived oils, rendered animal fat, distiller's corn oil, distiller's sorghum oil or used cooking oil (17 CCR 95488.1(c)(3)); and registration as a producer for the Section 45Z credit. It covers renewable fuel co-processed in a petroleum refinery as well, for which EPA's table of fuel pathways names pathways of its own, and keeping each registration and pathway current, as with EPA's registration updates (40 CFR 80.1450(d)) and California's annual Fuel Pathway Report (17 CCR 95488.10(a)). The feedstock records each pathway rests on belong to Manage Renewable Feedstock Traceability and Carbon-Intensity Evidence, below this process. Generating, buying, selling and retiring the credits, and claiming the tax credit, belong to Manage Environmental Credits and Clean-Fuel Incentives, under Supply & Trading."@en ;
     dsbp:taxonomyLevel 2 .
 
 dsbp:requires a owl:ObjectProperty ;
@@ -13717,6 +13786,12 @@ dsbp:requires a owl:ObjectProperty ;
     dcterms:title "40 CFR 68.73, Mechanical integrity (Chemical accident prevention provisions, Program 3)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
+<https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1450> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 80.1450 as last amended 2026-06-15, per eCFR's versions of title 40"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "40 CFR 80.1450, What are the registration requirements under the RFS program?"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1464> a dcterms:BibliographicResource ;
     dcterms:hasVersion "section 80.1464 as last amended 2025-03-14, per eCFR's versions of title 40; its source note cites only 75 FR 14863, 2010-03-26, the original rule, and sends the reader to the List of CFR Sections Affected for later amendments"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
@@ -14219,13 +14294,15 @@ Out of scope: Plan-period supply and disposition optimization (Regional Optimiza
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000339> ;
     skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
         "Revised by batch B23 under DSBP-DEC-0094."@en,
+        "Scope note extended by batch B49 under DSBP-DEC-0129."@en,
         "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;
     skos:definition "Manage the environmental compliance credits a company generates, buys, sells and retires, and the clean-fuel production tax credits it earns and claims, and keep the records of credit transactions that each program requires, on which a program such as the Renewable Fuel Standard requires annual attest engagement procedures."@en ;
     skos:example "MPC's FY2025 Form 10-K (Item 1, Renewable Diesel) says: \"The produced renewable diesel generates federal RINs, 45Z tax credits and LCFS credits when sold in California or similar markets\"."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000347" ;
     skos:prefLabel "Manage Environmental Credits and Clean-Fuel Incentives"@en ;
-    skos:scopeNote "The instruments are not interchangeable. Compliance credits (RINs under the Renewable Fuel Standard, LCFS credits) are obtained and used against a compliance obligation; the clean-fuel production credit (Section 45Z) is a federal income tax credit claimed on a tax return, so it has its own lifecycle. The note follows the decision of 2026-10-18."@en ;
+    skos:scopeNote "A renewable fuel producer's registrations and fuel pathway certifications, on which its credits rest, belong to Certify Renewable Fuel Pathways and Carbon Intensity, under Renewable Fuels; generating credits with the fuel a certified pathway covers, and claiming the tax credit, stay here."@en,
+        "The instruments are not interchangeable. Compliance credits (RINs under the Renewable Fuel Standard, LCFS credits) are obtained and used against a compliance obligation; the clean-fuel production credit (Section 45Z) is a federal income tax credit claimed on a tax return, so it has its own lifecycle. The note follows the decision of 2026-10-18."@en ;
     dsbp:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000374> a skos:Concept ;
@@ -14706,13 +14783,6 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "Low Carbon Fuel Standard: About"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
-<https://ww2.arb.ca.gov/sites/default/files/2025-08/2025_lcfs_fro_oal-approved_unofficial_08112025.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "unofficial text of the 2025 amendments, as approved by the Office of Administrative Law, August 2025"@en ;
-    dcterms:issued "2025-08"^^xsd:gYearMonth ;
-    dcterms:publisher "California Air Resources Board"@en ;
-    dcterms:title "17 CCR 95491.1, Recordkeeping and Auditing, in the Low Carbon Fuel Standard regulation (unofficial text with the 2025 amendments)"@en ;
-    dsbp:accessDate "2026-11-30"^^xsd:date .
-
 <https://www.api.org/products-and-services/engine-oil> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
     dcterms:publisher "American Petroleum Institute"@en ;
@@ -14817,6 +14887,13 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "49 CFR 195.402, Procedural manual for operations, maintenance, and emergencies"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
+<https://www.eia.gov/energyexplained/biofuels/biodiesel-rd-other-basics.php> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "last updated 2024-02-26"@en ;
+    dcterms:issued "2024-02-26"^^xsd:date ;
+    dcterms:publisher "U.S. Energy Information Administration"@en ;
+    dcterms:title "Biofuels explained: Biodiesel, renewable diesel, and other biofuels"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
 <https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-inputs-and-outputs.php> a dcterms:BibliographicResource ;
     dcterms:hasVersion "last updated 2024-06-20"@en ;
     dcterms:issued "2024-06-20"^^xsd:date ;
@@ -14828,6 +14905,12 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:hasVersion "OMB No. 1905-0165, expires 2029-07-31"@en ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:title "Form EIA-810, Monthly Refinery Report, Instructions"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.eia.gov/tools/glossary/?id=renewable> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "web page as read on the access date"@en ;
+    dcterms:publisher "U.S. Energy Information Administration"@en ;
+    dcterms:title "Glossary: renewable (terms related to renewable fuels)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/tools/glossary/index.php?id=R> a dcterms:BibliographicResource ;
@@ -14866,12 +14949,6 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:publisher "Internal Revenue Service"@en ;
     dcterms:title "Understanding employment taxes"@en ;
     dsbp:accessDate "2026-11-30"^^xsd:date .
-
-<https://www.irs.gov/credits-deductions/clean-fuel-production-credit> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "last reviewed or updated 2026-03-16"@en ;
-    dcterms:publisher "Internal Revenue Service"@en ;
-    dcterms:title "Clean Fuel Production Credit"@en ;
-    dsbp:accessDate "2026-11-29"^^xsd:date .
 
 <https://www.irs.gov/forms-pubs/about-form-1120> a dcterms:BibliographicResource ;
     dcterms:hasVersion "last reviewed or updated 2026-08-19"@en ;
@@ -15864,6 +15941,12 @@ Out of scope: Staffing, technology, capital, and service-level decisions (Their 
     dcterms:title "Oil Market Report"@en ;
     rdfs:comment "The page refused an automated read on 2026-11-28; 1.2 recorded reading it on 2026-09-19"@en .
 
+<https://www.irs.gov/credits-deductions/clean-fuel-production-credit> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "last reviewed or updated 2026-03-16"@en ;
+    dcterms:publisher "Internal Revenue Service"@en ;
+    dcterms:title "Clean Fuel Production Credit"@en ;
+    dsbp:accessDate "2026-11-29"^^xsd:date .
+
 <https://www.irs.gov/forms-pubs/about-form-720> a dcterms:BibliographicResource ;
     dcterms:hasVersion "last reviewed or updated 2026-10-19"@en ;
     dcterms:publisher "Internal Revenue Service"@en ;
@@ -16022,14 +16105,47 @@ Out of scope: Primary distribution movements (CM-1-1-3-6) | customer-initiated o
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000229> ;
     skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
         "Revised by batch B23 under DSBP-DEC-0094."@en,
+        "Scope note revised by batch B49 under DSBP-DEC-0129."@en,
         "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;
     skos:definition "Arrange the supply of the crude oil and other feedstocks the refineries process, crude oil bought under term contracts and on the spot market: work out and recommend which crude oils to seek, among those each refinery can process, by their price, and request their purchase; have the crude oil delivered to each refinery; and manage the price risk of the feedstock bought before it is processed."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000359" ;
     skos:prefLabel "Crude/Feed Supply Chain Management"@en ;
     skos:scopeNote "Concluding the purchases, sales and exchanges is Trading Management's: this process works out and requests what the refineries need (Coordinate Feedstock Trading), and the trading processes decide and execute the deal, as they do the hedges that manage the price risk. The crude and feedstock intake in the binding plan is Refinery Planning and Optimization's: this process recommends the crude oils to seek and the procurement slate, which feed the plan without setting it."@en,
-        "Renewable feedstocks for renewable diesel run through the same processes as other feedstocks; the one control they add is the traceability and carbon-intensity evidence their credits depend on (CM 1.2.5.1.5, the decision of 2026-10-19). Renewable fuel production stays outside the current scope (the decision of 2026-10-18)."@en ;
+        "Renewable feedstocks for renewable diesel run through the same processes as other feedstocks; the one control they add is the traceability and carbon-intensity evidence their credits depend on (CM 1.2.5.1.5, the decision of 2026-10-19). Renewable fuel production stays outside the current scope (the decision of 2026-10-18). Note of 2026-12-02: the owner's answer of that date gives renewable fuels an area of their own (DSBP-DEC-0129). It supersedes this note's first clause and its second sentence, with the decision of 2026-10-18 that sentence names: sourcing renewable feedstocks, including those co-processed in a petroleum refinery, belongs to Source Renewable Feedstocks and producing renewable fuel to Produce Renewable Fuels, under Renewable Fuels, where the traceability process this note names now sits; this process keeps crude oil and the other feedstocks the petroleum refineries process."@en ;
     dsbp:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000360> a skos:Concept ;
+    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/17498> ;
+    dcterms:source <https://egon.cheme.cmu.edu/Papers/Su_IntegratedRefineryPlanning.pdf>,
+        <https://www.spr.doe.gov/reports/docs/crudeoilassaymanual.pdf> ;
+    skos:altLabel "Feedstock Quality & Slate Development"@en ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000359> ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "Revised by batch B12 under DSBP-DEC-0083."@en,
+        "Revised by batch B14 under DSBP-DEC-0085."@en,
+        "Revised by batch B23 under DSBP-DEC-0094."@en ;
+    skos:definition "The capability to keep feedstock selection running on trustworthy quality and economic information — maintaining validated crude and feedstock quality data, reviewing the integrity of the evaluation models that consume it, and developing the quality-screened term and spot procurement slates that feed the feedstock recommendation and trading execution."@en ;
+    skos:editorialNote "1.2's intake review of 2026-09-20. Concept-type: capability per the batch 11/12/15 test — data stewardship, model review, and slate development are heterogeneous concurrent functions. The slate and run-rate decision is honored: production slate decided by CM-1-1-4; procurement slates recommended here. The L4 label understates the slate-development content; naming-pass note recorded. APQC: no meaningful candidate."@en ;
+    skos:example "MPC's FY2025 Form 10-K (Item 1) says: \"The transportation links that connect our refineries allow the movement of intermediate products between refineries to optimize operations, produce higher margin products and efficiently utilize our processing capacity.\""@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000360" ;
+    skos:prefLabel "Crude/Feed Quality Management"@en ;
+    skos:scopeNote """Covers the feedstock quality-information capability: crude and feedstock assay and quality-data stewardship (CM-1-2-5-1-1); integrity review of the LP and evaluation model representations that consume that data (CM-1-2-5-1-2); and development of the term (CM-1-2-5-1-3) and spot (CM-1-2-5-1-4) procurement slates, quality-screened against refinery capability. Under the slate and run-rate decision (Option 1, closed), the binding production slate and run rate are set by Refinery Planning and Optimization (CM-1-1-4); this cluster's slates are procurement recommendations. Crude and feedstock evaluation — suitability and economic value of individual crudes — is owned by Evaluate Crude & Feedstock (CM-1-1-4-7-2, batch 02). Excludes the binding production slate (CM-1-1-4, the slate and run-rate decision); crude evaluation conclusions (CM-1-1-4-7-2); trade execution (CM-1-2-1-3); enterprise master-data governance (batch 05 exclusion); laboratory testing operations (Refining/laboratory functions). Crude/Feed Quality Management (CM-1-2-5-1) provides quality-screened term and spot procurement recommendations and quality considerations to inform Coordinate Feedstock Trading (CM-1-2-5-2-1); the recipient retains its own decisions.
+In scope: Steward validated crude and feedstock quality data | review evaluation-model input integrity | develop quality-screened term and spot procurement slates | feed the feedstock recommendation and trading execution
+Out of scope: Binding production slate and run rate (CM-1-1-4, the slate and run-rate decision) | crude evaluation (CM-1-1-4-7-2) | trade execution (CM-1-2-1-3) | enterprise master-data governance (batch 05 exclusion) | laboratory testing (Refining/laboratory)"""@en,
+        "Manage the quality of the crude oil and other feedstocks a refinery runs, including intermediate products it receives as feed from another refinery. The note follows the decision of 2026-10-19."@en ;
+    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
+    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/commercial> ;
+    dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/capability> ;
+    dsbp:keyInputFlow "Crude assays and quality data"@en,
+        "market availability and pricing"@en,
+        "refinery capability and constraint data (CM-1-1-4)"@en ;
+    dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/continuous> ;
+    dsbp:primaryOutputFlow "Validated quality data, model-integrity findings, and term/spot procurement slates"@en ;
+    dsbp:primaryPurpose "Make every feedstock decision run on validated quality data, sound models, and quality-screened procurement options."@en ;
+    dsbp:responsibleDomain "Commercial & Marketing"@en ;
+    dsbp:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000401> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10106> ;
@@ -16542,6 +16658,24 @@ Out of scope: Credit-memo and correction issuance (CM-1-3-8-1 controlled documen
         "This is the terminal's service to its customers and the running of the terminals that provide it. Terminal Operations Management, part of this process, runs the site, with its safety, fleet, tanks and racks, where the company's marketing and distribution business is the designated operator; Terminal Loading, also part of it, controls who may lift product and how much."@en ;
     dsbp:taxonomyLevel 2 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000860> a skos:Concept ;
+    dcterms:source <https://ww2.arb.ca.gov/sites/default/files/2025-08/2025_lcfs_fro_oal-approved_unofficial_08112025.pdf>,
+        <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1426>,
+        <https://www.eia.gov/energyexplained/biofuels/biodiesel-rd-other-basics.php>,
+        <https://www.eia.gov/tools/glossary/?id=renewable>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000676> ;
+    skos:changeNote "Added by batch B49 under DSBP-DEC-0129."@en ;
+    skos:definition "Make renewable fuels, such as renewable diesel, renewable jet fuel, renewable naphtha and biodiesel, from vegetable oils, animal fats and recycled greases, at dedicated plants or at petroleum refineries converted to renewable diesel production, and establish the program eligibility and carbon intensity on which the fuels' credits rest."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000860" ;
+    skos:prefLabel "Renewable Fuels"@en ;
+    skos:scopeNote "Includes sourcing and pretreating renewable feedstocks, converting them into fuel, and the registrations and carbon-intensity certifications that the credit programs require of a producer and on which its fuel's credits rest. A company may make the fuels alone or through a joint venture. Running the credits themselves, generating, buying, selling and retiring them and claiming the tax credit, belongs to Manage Environmental Credits and Clean-Fuel Incentives, under Supply & Trading, where a refiner that makes no renewable fuel also meets its obligation; trading renewable fuels and credits stays with Trading Management, and selling the fuels runs through the processes that sell the other refined products, under Commercial & Marketing, and delivering them through Midstream & Logistics. Renewable feedstock co-processed with petroleum feedstocks in a petroleum refinery's own units is run by Operate Refinery Process Units, under Refining; its feedstock is sourced under Source Renewable Feedstocks and its pathway registered under Certify Renewable Fuel Pathways and Carbon Intensity. Fuel ethanol production is not modeled here yet. A company without this business leaves this area empty."@en ;
+    dsbp:taxonomyLevel 1 .
+
 <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10058> a dcterms:BibliographicResource ;
     dcterms:identifier "10058" ;
     dcterms:isPartOf <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2> ;
@@ -16669,38 +16803,6 @@ Out of scope: Deal capture and capture corrections (CM-1-2-1-3) | master agreeme
     dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/event-driven> ;
     dsbp:primaryOutputFlow "matched, evidenced trade confirmations"@en ;
     dsbp:primaryPurpose "Establish timely, retained evidence that the organization and counterparty agree — or have a controlled, visible disagreement — on the applicable trade terms."@en ;
-    dsbp:responsibleDomain "Commercial & Marketing"@en ;
-    dsbp:taxonomyLevel 4 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000360> a skos:Concept ;
-    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/17498> ;
-    dcterms:source <https://egon.cheme.cmu.edu/Papers/Su_IntegratedRefineryPlanning.pdf>,
-        <https://www.spr.doe.gov/reports/docs/crudeoilassaymanual.pdf> ;
-    skos:altLabel "Feedstock Quality & Slate Development"@en ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000359> ;
-    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
-        "Revised by batch B12 under DSBP-DEC-0083."@en,
-        "Revised by batch B14 under DSBP-DEC-0085."@en,
-        "Revised by batch B23 under DSBP-DEC-0094."@en ;
-    skos:definition "The capability to keep feedstock selection running on trustworthy quality and economic information — maintaining validated crude and feedstock quality data, reviewing the integrity of the evaluation models that consume it, and developing the quality-screened term and spot procurement slates that feed the feedstock recommendation and trading execution."@en ;
-    skos:editorialNote "1.2's intake review of 2026-09-20. Concept-type: capability per the batch 11/12/15 test — data stewardship, model review, and slate development are heterogeneous concurrent functions. The slate and run-rate decision is honored: production slate decided by CM-1-1-4; procurement slates recommended here. The L4 label understates the slate-development content; naming-pass note recorded. APQC: no meaningful candidate."@en ;
-    skos:example "MPC's FY2025 Form 10-K (Item 1) says: \"The transportation links that connect our refineries allow the movement of intermediate products between refineries to optimize operations, produce higher margin products and efficiently utilize our processing capacity.\""@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000360" ;
-    skos:prefLabel "Crude/Feed Quality Management"@en ;
-    skos:scopeNote """Covers the feedstock quality-information capability: crude and feedstock assay and quality-data stewardship (CM-1-2-5-1-1); integrity review of the LP and evaluation model representations that consume that data (CM-1-2-5-1-2); and development of the term (CM-1-2-5-1-3) and spot (CM-1-2-5-1-4) procurement slates, quality-screened against refinery capability. Under the slate and run-rate decision (Option 1, closed), the binding production slate and run rate are set by Refinery Planning and Optimization (CM-1-1-4); this cluster's slates are procurement recommendations. Crude and feedstock evaluation — suitability and economic value of individual crudes — is owned by Evaluate Crude & Feedstock (CM-1-1-4-7-2, batch 02). Excludes the binding production slate (CM-1-1-4, the slate and run-rate decision); crude evaluation conclusions (CM-1-1-4-7-2); trade execution (CM-1-2-1-3); enterprise master-data governance (batch 05 exclusion); laboratory testing operations (Refining/laboratory functions). Crude/Feed Quality Management (CM-1-2-5-1) provides quality-screened term and spot procurement recommendations and quality considerations to inform Coordinate Feedstock Trading (CM-1-2-5-2-1); the recipient retains its own decisions.
-In scope: Steward validated crude and feedstock quality data | review evaluation-model input integrity | develop quality-screened term and spot procurement slates | feed the feedstock recommendation and trading execution
-Out of scope: Binding production slate and run rate (CM-1-1-4, the slate and run-rate decision) | crude evaluation (CM-1-1-4-7-2) | trade execution (CM-1-2-1-3) | enterprise master-data governance (batch 05 exclusion) | laboratory testing (Refining/laboratory)"""@en,
-        "Manage the quality of the crude oil and other feedstocks a refinery runs, including intermediate products it receives as feed from another refinery. The note follows the decision of 2026-10-19."@en ;
-    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
-    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/commercial> ;
-    dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/capability> ;
-    dsbp:keyInputFlow "Crude assays and quality data"@en,
-        "market availability and pricing"@en,
-        "refinery capability and constraint data (CM-1-1-4)"@en ;
-    dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/continuous> ;
-    dsbp:primaryOutputFlow "Validated quality data, model-integrity findings, and term/spot procurement slates"@en ;
-    dsbp:primaryPurpose "Make every feedstock decision run on validated quality data, sound models, and quality-screened procurement options."@en ;
     dsbp:responsibleDomain "Commercial & Marketing"@en ;
     dsbp:taxonomyLevel 4 .
 
@@ -16918,12 +17020,25 @@ Out of scope: Price, terms, and rebate determination (their owners) | tax positi
     dcterms:isPartOf <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2> ;
     dcterms:title "APQC Downstream Petroleum PCF v7.2.2, element 20962"@en .
 
+<https://ww2.arb.ca.gov/sites/default/files/2025-08/2025_lcfs_fro_oal-approved_unofficial_08112025.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "unofficial text of the 2025 amendments, as approved by the Office of Administrative Law, August 2025"@en ;
+    dcterms:issued "2025-08"^^xsd:gYearMonth ;
+    dcterms:publisher "California Air Resources Board"@en ;
+    dcterms:title "17 CCR 95491.1, Recordkeeping and Auditing, in the Low Carbon Fuel Standard regulation (unofficial text with the 2025 amendments)"@en ;
+    dsbp:accessDate "2026-11-30"^^xsd:date .
+
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-79> a dcterms:BibliographicResource ;
     dcterms:hasVersion "part 79 as last amended 2024-11-08, per eCFR's versions of title 40, part 79"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
     dcterms:rights "US federal regulatory-gate context for determining whether a motor-vehicle fuel or fuel additive may require EPA registration/testing under 40 CFR Part 79 before introduction into US commerce. Applicability depends on product classification, intended use, regulated-party role, composition, market, and other facts. Other EPA, state, federal, non-US, product-stewardship, tax, quality, labeling, and environmental requirements may apply. Regulatory classification, submission, testing obligations, and legal sufficiency are determined by accountable Regulatory, Legal, Quality, and Product Stewardship functions. RFS-related registration (§80.1450) is a separate regime. Does not determine internal process design. Evidence only, not text to copy."@en ;
     dcterms:title "40 CFR Part 79, Registration of Fuels and Fuel Additives"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1426> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 80.1426 as last amended 2026-06-15, per eCFR's versions of title 40"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "40 CFR 80.1426, How are RINs generated and assigned to batches of renewable fuel?"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.energy.ca.gov/sites/default/files/2024-05/SBX1-2_Refinery_Maintenance_Guidelines_ada.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "first edition"@en ;
@@ -17197,24 +17312,6 @@ Out of scope: The customer-request experience (CM-1-3-7-5) | employment policy, 
     dsbp:responsibleDomain "Commercial & Marketing"@en ;
     dsbp:taxonomyLevel 4 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000676> a skos:Concept ;
-    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19948> ;
-    dcterms:source <https://www.w3.org/TR/skos-reference/> ;
-    skos:changeNote "Revised by batch B13 under DSBP-DEC-0084."@en,
-        "Revised by batch B14 under DSBP-DEC-0085."@en,
-        "core 2.2.0 (2026-10-22): APQC mapping decision corrected from Review link to Rejected. Element 19948, Analyze internal operations (APQC 1.1.3.2), was the top-scoring candidate; the scheme root is not an analysis of internal operations, and its definition review linked no element (the decision of 2026-10-19, the decision of 2026-10-22)."@en ;
-    skos:definition "The operating businesses and value-chain domains in scope for the enterprise's downstream oil and gas model: Commercial & Marketing, Refining, and the Midstream transportation, terminaling, storage, and bulk-logistics activities that support downstream supply, distribution, and delivery of hydrocarbon feedstocks and refined products."@en ;
-    skos:editorialNote "1.2's intake review of 2026-09-21. Scheme root approved per the structural-anchor review decision (definition + scope note; no horizon, domain, or relationships; no decision authority). concept_type_check 'not-process' approved under the SCHEME_ROOT_APPROVED gate amendment (option A, the decision owner); primary_purpose and reference_sources populated because 1.2's approval gate, as it stood after an earlier change of 1.2, requires them on newly approved rows. Midstream scope wording per review: in-scope Midstream activities support the downstream model; no categorical industry claim."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000676" ;
-    skos:prefLabel "Downstream Operations"@en ;
-    skos:scopeNote "Scheme root, not a process or capability: groups the operating business domains in scope for the downstream enterprise model: Commercial & Marketing, Refining, and Midstream activities where they support downstream supply, terminaling, storage, transportation, distribution, and delivery. It carries no activities, processes, authority, ownership, controls, assets, or decision rights of its own. Functions that enable, govern, or provide enterprise services to these operating domains are grouped under the sibling root Enabling Functions. This root does not assert that all industry Midstream activity is downstream; it defines the Midstream scope included in this enterprise taxonomy."@en ;
-    skos:topConceptOf <https://w3id.org/mpc/ontology/modules/core> ;
-    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/rejected> ;
-    dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/structural-anchor> ;
-    dsbp:primaryPurpose "Anchor the operating side of the enterprise downstream taxonomy — a navigation root grouping Commercial & Marketing, Refining, and in-scope Midstream activities."@en ;
-    dsbp:taxonomyLevel 0 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000678> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10522> ;
     dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119>,
@@ -17330,13 +17427,6 @@ Since 2026-12-02, the owner's approval of that date, which added Manage Equipmen
     dcterms:rights "Applies to US CFTC-regulated swap-data reporting. Supports terminology and the creation-data/continuation-data distinction only; does not establish that every trade, product, legal entity, or jurisdiction is reportable to an SDR or determine internal ownership of reporting controls. Evidence only, not text to copy."@en ;
     dcterms:title "Data Recordkeeping (Dodd-Frank rulemaking: 17 CFR Part 45, Swap Data Recordkeeping and Reporting Requirements)"@en ;
     rdfs:comment "The CFTC rulemaking page that lists the Part 45 rules, not the rule text. The page was read on 2026-11-28; the work itself was not."@en .
-
-<https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001376139-26-000014"@en ;
-    dcterms:issued "2026-02-18"^^xsd:date ;
-    dcterms:publisher "CVR Energy, Inc."@en ;
-    dcterms:title "CVR Energy, Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    dsbp:accessDate "2026-11-29"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1506307/000150630726000011/kmi-20251231.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001506307-26-000011"@en ;
@@ -17491,6 +17581,24 @@ Out of scope: Accounting policy, elections, and interpretations (Finance) | tax 
     dsbp:responsibleDomain "Cross-functional"@en ;
     dsbp:taxonomyLevel 3 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000676> a skos:Concept ;
+    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19948> ;
+    dcterms:source <https://www.w3.org/TR/skos-reference/> ;
+    skos:changeNote "Revised by batch B13 under DSBP-DEC-0084."@en,
+        "Revised by batch B14 under DSBP-DEC-0085."@en,
+        "core 2.2.0 (2026-10-22): APQC mapping decision corrected from Review link to Rejected. Element 19948, Analyze internal operations (APQC 1.1.3.2), was the top-scoring candidate; the scheme root is not an analysis of internal operations, and its definition review linked no element (the decision of 2026-10-19, the decision of 2026-10-22)."@en ;
+    skos:definition "The operating businesses and value-chain domains in scope for the enterprise's downstream oil and gas model: Commercial & Marketing, Refining, and the Midstream transportation, terminaling, storage, and bulk-logistics activities that support downstream supply, distribution, and delivery of hydrocarbon feedstocks and refined products."@en ;
+    skos:editorialNote "1.2's intake review of 2026-09-21. Scheme root approved per the structural-anchor review decision (definition + scope note; no horizon, domain, or relationships; no decision authority). concept_type_check 'not-process' approved under the SCHEME_ROOT_APPROVED gate amendment (option A, the decision owner); primary_purpose and reference_sources populated because 1.2's approval gate, as it stood after an earlier change of 1.2, requires them on newly approved rows. Midstream scope wording per review: in-scope Midstream activities support the downstream model; no categorical industry claim."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000676" ;
+    skos:prefLabel "Downstream Operations"@en ;
+    skos:scopeNote "Scheme root, not a process or capability: groups the operating business domains in scope for the downstream enterprise model: Commercial & Marketing, Refining, and Midstream activities where they support downstream supply, terminaling, storage, transportation, distribution, and delivery. It carries no activities, processes, authority, ownership, controls, assets, or decision rights of its own. Functions that enable, govern, or provide enterprise services to these operating domains are grouped under the sibling root Enabling Functions. This root does not assert that all industry Midstream activity is downstream; it defines the Midstream scope included in this enterprise taxonomy."@en ;
+    skos:topConceptOf <https://w3id.org/mpc/ontology/modules/core> ;
+    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/rejected> ;
+    dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/structural-anchor> ;
+    dsbp:primaryPurpose "Anchor the operating side of the enterprise downstream taxonomy — a navigation root grouping Commercial & Marketing, Refining, and in-scope Midstream activities."@en ;
+    dsbp:taxonomyLevel 0 .
+
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000772> a skos:Concept ;
     dcterms:source <https://www.irs.gov/businesses/small-businesses-self-employed/understanding-employment-taxes>,
         <https://www.irs.gov/forms-pubs/about-form-1120>,
@@ -17556,6 +17664,13 @@ Out of scope: Accounting policy, elections, and interpretations (Finance) | tax 
     dcterms:issued "2026-02-23"^^xsd:date ;
     dcterms:publisher "Martin Midstream Partners L.P."@en ;
     dcterms:title "Martin Midstream Partners L.P., Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    dsbp:accessDate "2026-11-29"^^xsd:date .
+
+<https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001376139-26-000014"@en ;
+    dcterms:issued "2026-02-18"^^xsd:date ;
+    dcterms:publisher "CVR Energy, Inc."@en ;
+    dcterms:title "CVR Energy, Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000147> a skos:Concept ;
@@ -18151,12 +18266,6 @@ dsbp:BusinessDomain a skos:ConceptScheme ;
     dcterms:title "Petroleum Marketing Monthly"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
 
-<https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001915657-26-000016"@en ;
-    dcterms:publisher "HF Sinclair Corporation"@en ;
-    dcterms:title "HF Sinclair Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    dsbp:accessDate "2026-11-24"^^xsd:date .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000279> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20711> ;
     dcterms:source <https://w3id.org/ds-bp/ontology/source/src-ccro-002a>,
@@ -18289,6 +18398,12 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     dcterms:title "Delek US Holdings, Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
+<https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001915657-26-000016"@en ;
+    dcterms:publisher "HF Sinclair Corporation"@en ;
+    dcterms:title "HF Sinclair Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    dsbp:accessDate "2026-11-24"^^xsd:date .
+
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000306> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19948> ;
     dcterms:source <https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm>,
@@ -18332,12 +18447,6 @@ Out of scope: Actualization (CM-1-2-3-1) | AR/AP booking, cash application, accr
     dcterms:title "Integrated planning of downstream petroleum supply chain: a multi-objective stochastic approach"@en ;
     rdfs:comment "The page refused an automated read on 2026-11-28; 1.2 recorded reading it on 2026-09-19"@en .
 
-<https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001628280-26-011499"@en ;
-    dcterms:publisher "Valero Energy Corporation"@en ;
-    dcterms:title "Valero Energy Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    dsbp:accessDate "2026-11-24"^^xsd:date .
-
 <https://w3id.org/ds-bp/ontology/concept-kind/capability> a skos:Concept ;
     skos:definition "An ability the organization has, realized by processes. A classification value, not core:BusinessCapability."@en ;
     skos:inScheme dsbp:ConceptKind ;
@@ -18356,18 +18465,18 @@ Out of scope: Actualization (CM-1-2-3-1) | AR/AP booking, cash application, accr
     dcterms:title "CSCP Exam Content Manual"@en ;
     rdfs:comment "The page refused an automated read on 2026-11-28; 1.2 recorded reading it on 2026-09-18"@en .
 
-<https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001510295-26-000009"@en ;
-    dcterms:publisher "Marathon Petroleum Corporation"@en ;
-    dcterms:title "Marathon Petroleum Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    dsbp:accessDate "2026-11-24"^^xsd:date .
-
 <https://w3id.org/ds-bp/ontology/business-domain/finance> a skos:Concept ;
     skos:definition "The finance domain."@en ;
     skos:inScheme dsbp:BusinessDomain ;
     skos:notation "business-domain/finance" ;
     skos:prefLabel "Finance"@en ;
     skos:topConceptOf dsbp:BusinessDomain .
+
+<https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001628280-26-011499"@en ;
+    dcterms:publisher "Valero Energy Corporation"@en ;
+    dcterms:title "Valero Energy Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    dsbp:accessDate "2026-11-24"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001534504-26-000010"@en ;
@@ -18381,6 +18490,12 @@ Out of scope: Actualization (CM-1-2-3-1) | AR/AP booking, cash application, accr
     skos:notation "planning-level/strategic" ;
     skos:prefLabel "Strategic"@en ;
     skos:topConceptOf dsbp:PlanningLevel .
+
+<https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001510295-26-000009"@en ;
+    dcterms:publisher "Marathon Petroleum Corporation"@en ;
+    dcterms:title "Marathon Petroleum Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    dsbp:accessDate "2026-11-24"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001534701-26-000006"@en ;

@@ -1,6 +1,6 @@
 # Batch B48: the refining depth the owner approved, hydrocarbon accounting and inspection
 
-Status: applied to the working core, DSBP-DEC-0128 (decided). The independent review approved it in round 2, after one fix commit answered round 1's four blocking findings. `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B47 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B47's (DSBP-DEC-0050). (Note of 2026-12-02: the batch was built and reviewed on batch B37, whose test it took the comparison from; on integration it was chained on B47, the last core batch before it, so the figures below are on B47's core.)
+Status: applied to the working core, DSBP-DEC-0128 (decided). The independent review approved it in round 2, after one fix commit answered round 1's four blocking findings. `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B47 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B47's (DSBP-DEC-0050). (Note of 2026-12-02: batch B49's test takes the release files over, DSBP-DEC-0129; this batch's script still builds the core B49 builds on.) (Note of 2026-12-02: the batch was built and reviewed on batch B37, whose test it took the comparison from; on integration it was chained on B47, the last core batch before it, so the figures below are on B47's core.)
 
 ## Why
 
@@ -87,4 +87,4 @@ No ISO text is quoted or cited.
 - Nothing else changes: the core is the one below's (B47's since the integration) plus the triples above, and the maps and the removals list are the one below's.
 - Checks V2 to V4 and V6 to V8 pass, V5 stays at 3, and the taxonomy gate holds with B28's list.
 - The README, the decision row, BUILD-STATUS and the dated notes in B47's README state the figures, each computed from the data.
-- The release files are what `build_candidate.py` writes, byte for byte, and `scripts/check.sh` runs this test.
+- The release files are what `build_candidate.py` writes, byte for byte, and `scripts/check.sh` runs this test. (Note of 2026-12-02: batch B49's test compares the release files now, DSBP-DEC-0129.)

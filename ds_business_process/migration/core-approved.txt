@@ -1237,6 +1237,11 @@ DSBP-P-000842
 DSBP-P-000843
 DSBP-P-000844
 DSBP-P-000845
+DSBP-P-000860
+DSBP-P-000861
+DSBP-P-000862
+DSBP-P-000863
+DSBP-P-000864
 L0-downstream-operations
 L0-enabling-functions
 L1-ehs-gov-reporting
@@ -2078,6 +2083,8 @@ https://www.ecfr.gov/current/title-29/section-1904.4
 https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119
 https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-68/subpart-D/section-68.73
 https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-79
+https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1426
+https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1450
 https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1452
 https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1454
 https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1464
@@ -2116,6 +2123,7 @@ https://www.ecfr.gov/current/title-49/section-195.50
 https://www.ecfr.gov/current/title-49/section-195.54
 https://www.eia.gov/analysis/requests/2007/SROOG200701.pdf
 https://www.eia.gov/dnav/pet/TblDefs/pet_pnp_refp2_tbldef2.asp
+https://www.eia.gov/energyexplained/biofuels/biodiesel-rd-other-basics.php
 https://www.eia.gov/energyexplained/oil-and-petroleum-products/
 https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-inputs-and-outputs.php
 https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php
@@ -2124,6 +2132,7 @@ https://www.eia.gov/outlooks/steo/
 https://www.eia.gov/petroleum/marketing/monthly/
 https://www.eia.gov/survey/form/eia_810/instructions.pdf
 https://www.eia.gov/tools/glossary/
+https://www.eia.gov/tools/glossary/?id=renewable
 https://www.eia.gov/tools/glossary/index.php?id=L
 https://www.eia.gov/tools/glossary/index.php?id=P
 https://www.eia.gov/tools/glossary/index.php?id=R

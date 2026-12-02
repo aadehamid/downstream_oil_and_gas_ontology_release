@@ -1,4 +1,6 @@
-"""Batch B49: the Renewable Fuels area, applied on top of batch B37 by script (DSBP-DEC-0129).
+"""Batch B49: the Renewable Fuels area, applied on top of batch B48 by script (DSBP-DEC-0129). It was built and reviewed
+on batch B37 and chained on B48, the last core batch before it, when it was integrated on 2026-12-02; B37's script
+still lends it its readers and rules.
 
 The owner's answer of 2026-12-02 (17:44 UTC, "All as recommended", item 4) gives renewable fuels an area of their own
 for feedstock, pretreatment and carbon-intensity credits, which supersedes DSBP-DEC-0023 (a product line, not an
@@ -21,9 +23,9 @@ DSBP-P-000860 to DSBP-P-000879; the script refuses an ID outside it, or one the 
 
 A new process is built as B37 builds one. A move replaces the process's one parent link, sets its level and the levels
 below it (check V4), adds a change note and adds "moved from (old) to (new) (DSBP-DEC-0129)" to its migration-map row,
-as batch B9 does. The term, source and fact maps and the removals list are B37's. The approved list gains the new
-IDs, the existing processes this batch changes and the new source records. Its test fails when a written file differs
-by one byte from a fresh run (DSBP-DEC-0050).
+as batch B9 does. The term, source and fact maps and the removals list are the core below's. The approved list gains the
+new IDs, the existing processes this batch changes and the new source records. Its test fails when a written file
+differs by one byte from a fresh run (DSBP-DEC-0050).
 """
 from __future__ import annotations
 
@@ -74,6 +76,8 @@ def _load(name: str, folder: str):
 
 
 B37 = _load("b37_build_candidate", "B37-core-c2-processes")
+# The core batch below this one. Re-chaining the batch on another changes this line only.
+BELOW = _load("b48_build_candidate", "B48-refining-depth")
 B36 = B37.B36
 B5 = B37.B5
 MAP_COLUMNS = B37.MAP_COLUMNS
@@ -150,14 +154,14 @@ def _cite(g: rdflib.Graph, node: URIRef, row: dict, sources: dict[str, dict], be
     key = row["source_key"]
     if key in sources:
         if URIRef(sources[key]["url"]) in before:
-            raise ValueError(f"{key}: {sources[key]['url']} is already in B37's core; cite it as it is")
+            raise ValueError(f"{key}: {sources[key]['url']} is already in the core below; cite it as it is")
         if row["source_url"] != sources[key]["url"]:
             raise ValueError(f"{row['evidence_id']}: its address is not its source's")
         return B5.cite(g, node, sources[key])
     if key in EXISTING:
         iri = EXISTING[key]
         if URIRef(iri) not in before or g.value(URIRef(iri), d.DSBP.accessDate) is None:
-            raise ValueError(f"{key}: {iri} is not a source of B37's core with an access date")
+            raise ValueError(f"{key}: {iri} is not a source of the core below with an access date")
         if row["source_url"] != iri:
             raise ValueError(f"{row['evidence_id']}: its address is not its source's")
         g.add((node, DCTERMS.source, URIRef(iri)))
@@ -168,7 +172,7 @@ def _cite(g: rdflib.Graph, node: URIRef, row: dict, sources: dict[str, dict], be
 def _existing(g: rdflib.Graph, procs: set, target: str, label: str) -> URIRef:
     s = URIRef(d.NEW_PROC + target)
     if s not in procs or str(g.value(s, SKOS.prefLabel)) != label:
-        raise ValueError(f"{target}: not a process of B37's core labelled {label!r}")
+        raise ValueError(f"{target}: not a process of the core below labelled {label!r}")
     return s
 
 
@@ -212,8 +216,8 @@ def apply(g: rdflib.Graph, rows: list[dict], expected: list[dict], evidence: dic
             parent = URIRef(d.NEW_PROC + r["new_parent"])
             plevel = d.level(g, parent)
         else:
-            raise ValueError(f"{r['key']}: its parent {r['new_parent']} is neither a process of B37's core nor a key "
-                             f"of this file")
+            raise ValueError(f"{r['key']}: its parent {r['new_parent']} is neither a process of the core below "
+                             f"nor a key of this file")
         scheme = g.value(parent, SKOS.inScheme)
         if int(r["expected_level"]) != plevel + 1:
             raise ValueError(f"{r['key']}: level {r['expected_level']} under a level-{plevel} parent")
@@ -256,14 +260,14 @@ def apply(g: rdflib.Graph, rows: list[dict], expected: list[dict], evidence: dic
         s = _existing(g, procs, m["id"], m["label"])
         parents = [d.local_id(str(p)) for p in g.objects(s, SKOS.broader)]
         if parents != [m["from"]]:
-            raise ValueError(f"{m['id']}: B37's core gives parents {parents}, not [{m['from']!r}]")
+            raise ValueError(f"{m['id']}: the core below gives parents {parents}, not [{m['from']!r}]")
         to = ids.get(m["to"], m["to"])
         if URIRef(d.NEW_PROC + to) not in procs and m["to"] not in ids:
             raise ValueError(f"{m['id']}: its new parent {m['to']} is neither a process nor a key of this file")
         g.remove((s, SKOS.broader, URIRef(d.NEW_PROC + m["from"])))
         g.add((s, SKOS.broader, URIRef(d.NEW_PROC + to)))
-        B37_level = d.level(g, URIRef(d.NEW_PROC + to))
-        _set_levels(g, s, B37_level + 1)
+        parent_level = d.level(g, URIRef(d.NEW_PROC + to))
+        _set_levels(g, s, parent_level + 1)
         g.add((s, SKOS.changeNote, Literal(MOVED_NOTE, lang="en")))
         row = by_new[str(s)]
         moved = f"moved from {m['from']} to {to} ({DECISION})"
@@ -283,7 +287,8 @@ def apply(g: rdflib.Graph, rows: list[dict], expected: list[dict], evidence: dic
         s = _existing(g, procs, a["target"], a["label"])
         prop, old = B37.AMENDABLE[a["property"]], Literal(a["old"], lang="en")
         if (s, prop, old) not in g:
-            raise ValueError(f"{a['target']}: no {a['property']} of B37's core reads as the old text this row gives")
+            raise ValueError(f"{a['target']}: no {a['property']} of the core below reads as the old text this "
+                             f"row gives")
         g.remove((s, prop, old))
         g.add((s, prop, Literal(a["new"], lang="en")))
         modes.setdefault(s, set()).add("amend")
@@ -312,10 +317,10 @@ def _set_levels(g: rdflib.Graph, root: URIRef, level: int) -> None:
 
 
 def build() -> tuple:
-    """B37's core with the Renewable Fuels area and its four processes added, one process moved into it and the
-    boundary notes written; B37's term, source and fact maps and removals list; the migration map with the move noted;
+    """The core below with the Renewable Fuels area and its four processes added, one process moved into it and the
+    boundary notes written; its term, source and fact maps and removals list; the migration map with the move noted;
     the approved list with what this batch adds."""
-    g, rows, approved, term_rows, source_rows, fact_rows, removals, _ = B37.build()
+    g, rows, approved, term_rows, source_rows, fact_rows, removals, *_ = BELOW.build()
     added, table = apply(g, rows, read_expected(), read_evidence(), read_sources(), read_scope_notes(),
                          read_amendments(), read_moves())
     return g, rows, approved | added, term_rows, source_rows, fact_rows, removals, table

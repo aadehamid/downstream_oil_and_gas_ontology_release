@@ -9,12 +9,13 @@
   both sides; each existing process changes only as the files say.
 * The term check covers every definition, each term rests on rows of its own process, and every verdict is "backed".
 * Bad input is refused, each case with a tamper test.
-* Nothing else changes: the core is B37's with the triples above; the term, source and fact maps and the removals list
-  are B37's, and the process map differs only in the moved process's note.
+* Nothing else changes: the core is the one below's (B48's since the integration of 2026-12-02) with the triples
+  above; the term, source and fact maps and the removals list are the one below's, and the process map differs only in
+  the moved process's note.
 * Checks V2 to V4 and V6 to V8 pass, V5 stays at 3, and the taxonomy gate holds with B28's list.
 * The README, the decision row, BUILD-STATUS and the superseded DSBP-DEC-0023 state what the batch did.
 * The release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050). This batch's test takes that
-  comparison over from B37's.
+  comparison over from B48's, since its integration of 2026-12-02; it was built taking it over from B37's.
 """
 from __future__ import annotations
 
@@ -71,8 +72,8 @@ def baseline():
 
 
 @pytest.fixture(scope="module")
-def b37():
-    return b49.B37.build()
+def below():
+    return b49.BELOW.build()
 
 
 @pytest.fixture(scope="module")
@@ -80,11 +81,11 @@ def built():
     return b49.build()
 
 
-def fresh(b37) -> tuple[rdflib.Graph, list[dict]]:
+def fresh(below) -> tuple[rdflib.Graph, list[dict]]:
     g = rdflib.Graph()
-    for t in b37[0]:
+    for t in below[0]:
         g.add(t)
-    return g, copy.deepcopy(b37[1])
+    return g, copy.deepcopy(below[1])
 
 
 def inputs():
@@ -137,15 +138,15 @@ def test_every_evidence_row_names_its_source_s_address():
         assert e["tier"] in {"1", "2"} and (e["tier"] == "2") == bool(e["company"]), e["evidence_id"]
 
 
-def test_the_new_source_records_are_complete_and_the_held_ones_unchanged(b37, built):
+def test_the_new_source_records_are_complete_and_the_held_ones_unchanged(below, built):
     for r in rows_of("sources.csv"):
         s = URIRef(r["url"])
-        assert (s, RDF.type, DCTERMS.BibliographicResource) not in b37[0]
+        assert (s, RDF.type, DCTERMS.BibliographicResource) not in below[0]
         for p in (DCTERMS.title, DCTERMS.publisher, DCTERMS.hasVersion, d.DSBP.accessDate):
             assert built[0].value(s, p) is not None, (r["key"], p)
     for iri in b49.EXISTING.values():
         s = URIRef(iri)
-        assert set(b37[0].predicate_objects(s)) == set(built[0].predicate_objects(s))
+        assert set(below[0].predicate_objects(s)) == set(built[0].predicate_objects(s))
 
 
 def test_each_process_rests_on_tier_1_or_three_companies():
@@ -164,8 +165,8 @@ def test_the_pretreatment_rests_on_three_companies_and_epa():
 
 # The move and the existing processes ---------------------------------------------------------------------------------
 
-def test_the_feedstock_records_process_moves_with_its_words_unchanged(b37, built):
-    before, after = b37[0], built[0]
+def test_the_feedstock_records_process_moves_with_its_words_unchanged(below, built):
+    before, after = below[0], built[0]
     s = proc(MOVED)
     assert [d.local_id(str(o)) for o in before.objects(s, SKOS.broader)] == ["DSBP-P-000360"]
     assert [d.local_id(str(o)) for o in after.objects(s, SKOS.broader)] == [nid("R-CI")]
@@ -177,13 +178,13 @@ def test_the_feedstock_records_process_moves_with_its_words_unchanged(b37, built
     assert row["note"].endswith(f"; moved from DSBP-P-000360 to {nid('R-CI')} (DSBP-DEC-0129)")
     assert row["status"] == "retained"
     others = [r for r in built[1] if r["new_iri"] != str(s)]
-    assert others == [r for r in b37[1] if r["new_iri"] != str(s)]
+    assert others == [r for r in below[1] if r["new_iri"] != str(s)]
 
 
-def test_the_crude_supply_note_keeps_its_words_and_gains_a_dated_sentence(b37, built):
+def test_the_crude_supply_note_keeps_its_words_and_gains_a_dated_sentence(below, built):
     a = rows_of("amendments.csv")[0]
     s = proc(a["target"])
-    assert Literal(a["old"], lang="en") in set(b37[0].objects(s, SKOS.scopeNote))
+    assert Literal(a["old"], lang="en") in set(below[0].objects(s, SKOS.scopeNote))
     assert Literal(a["new"], lang="en") in set(built[0].objects(s, SKOS.scopeNote))
     assert a["new"].startswith(a["old"] + " Note of 2026-12-02: ")
     assert "DSBP-DEC-0129" in a["new"] and "Source Renewable Feedstocks" in a["new"]
@@ -225,8 +226,8 @@ def test_every_process_a_note_names_is_in_the_core(built):
         assert name in labels or all(part in labels for part in name.split(" and ")), name
 
 
-def test_the_existing_processes_change_only_as_the_files_say(b37, built):
-    before, after = b37[0], built[0]
+def test_the_existing_processes_change_only_as_the_files_say(below, built):
+    before, after = below[0], built[0]
     for target in APPENDED + AMENDED:
         s = proc(target)
         gained = set(after.predicate_objects(s)) - set(before.predicate_objects(s))
@@ -275,17 +276,17 @@ def test_no_new_text_names_a_company():
 
 # Refusals -------------------------------------------------------------------------------------------------------------
 
-def tamper(b37, **changes):
+def tamper(below, **changes):
     names = ("expected", "evidence", "sources", "notes", "amendments", "moves")
     parts = dict(zip(names, map(copy.deepcopy, inputs())))
     for name, fn in changes.items():
         fn(parts[name])
-    g, rows = fresh(b37)
+    g, rows = fresh(below)
     return b49.apply(g, rows, *(parts[n] for n in names))
 
 
-def test_the_untampered_inputs_apply(b37):
-    approved, table = tamper(b37)
+def test_the_untampered_inputs_apply(below):
+    approved, table = tamper(below)
     assert len(table) == len(IDS)
 
 
@@ -304,72 +305,72 @@ def test_an_id_outside_the_block_is_refused(tmp_path):
         b49.read_expected(write_rows(tmp_path / "expected-changes.csv", rows))
 
 
-def test_an_id_the_core_holds_is_refused(b37):
+def test_an_id_the_core_holds_is_refused(below):
     with pytest.raises(ValueError, match="already holds it"):
         def held(rows):
             rows[0]["neutral_id"] = "DSBP-P-000365"
-        tamper(b37, expected=held)
+        tamper(below, expected=held)
 
 
-def test_a_parent_that_is_not_a_process_is_refused(b37):
+def test_a_parent_that_is_not_a_process_is_refused(below):
     with pytest.raises(ValueError, match="neither a process"):
-        tamper(b37, expected=lambda rows: rows[0].update(new_parent="DSBP-P-999999"))
+        tamper(below, expected=lambda rows: rows[0].update(new_parent="DSBP-P-999999"))
 
 
-def test_a_wrong_level_is_refused(b37):
+def test_a_wrong_level_is_refused(below):
     with pytest.raises(ValueError, match="under a level-"):
-        tamper(b37, expected=lambda rows: rows[1].update(expected_level="3"))
+        tamper(below, expected=lambda rows: rows[1].update(expected_level="3"))
 
 
-def test_a_label_another_process_holds_is_refused(b37):
+def test_a_label_another_process_holds_is_refused(below):
     with pytest.raises(ValueError, match="already a process's label"):
-        tamper(b37, expected=lambda rows: rows[1].update(new_label="Refining"))
+        tamper(below, expected=lambda rows: rows[1].update(new_label="Refining"))
 
 
-def test_an_evidence_column_that_misses_a_row_is_refused(b37):
+def test_an_evidence_column_that_misses_a_row_is_refused(below):
     with pytest.raises(ValueError, match="does not name exactly its rows"):
-        tamper(b37, expected=lambda rows: rows[1].update(evidence=rows[1]["evidence"].split(";", 1)[1]))
+        tamper(below, expected=lambda rows: rows[1].update(evidence=rows[1]["evidence"].split(";", 1)[1]))
 
 
-def test_a_source_in_no_list_is_refused(b37):
+def test_a_source_in_no_list_is_refused(below):
     def stray(ev):
         next(iter(ev.values()))["source_key"] = "nowhere"
     with pytest.raises(ValueError, match="neither a key of sources.csv nor one the core holds"):
-        tamper(b37, evidence=stray)
+        tamper(below, evidence=stray)
 
 
-def test_a_new_source_the_core_already_holds_is_refused(b37):
+def test_a_new_source_the_core_already_holds_is_refused(below):
     def held(src):
         src["ecfr-40-80-1426"]["url"] = b49.EXISTING["irs-45z"]
-    with pytest.raises(ValueError, match="already in B37's core"):
-        tamper(b37, sources=held)
+    with pytest.raises(ValueError, match="already in the core below"):
+        tamper(below, sources=held)
 
 
-def test_an_existing_process_under_a_wrong_label_is_refused(b37):
+def test_an_existing_process_under_a_wrong_label_is_refused(below):
     def wrong(notes):
         next(n for n in notes if n["mode"] == "append")["label"] = "Something Else"
-    with pytest.raises(ValueError, match="not a process of B37's core labelled"):
-        tamper(b37, notes=wrong)
+    with pytest.raises(ValueError, match="not a process of the core below labelled"):
+        tamper(below, notes=wrong)
 
 
-def test_an_amended_text_the_core_does_not_hold_is_refused(b37):
+def test_an_amended_text_the_core_does_not_hold_is_refused(below):
     def wrong(rows):
         rows[0]["old"] = "Not the core's note."
         rows[0]["new"] = "Not the core's note. Note of 2026-12-02: more."
     with pytest.raises(ValueError, match="reads as the old text"):
-        tamper(b37, amendments=wrong)
+        tamper(below, amendments=wrong)
 
 
-def test_a_move_from_a_wrong_parent_is_refused(b37):
+def test_a_move_from_a_wrong_parent_is_refused(below):
     with pytest.raises(ValueError, match="gives parents"):
-        tamper(b37, moves=lambda rows: rows[0].update({"from": "DSBP-P-000359"}))
+        tamper(below, moves=lambda rows: rows[0].update({"from": "DSBP-P-000359"}))
 
 
-def test_a_new_process_with_no_scope_note_is_refused(b37):
+def test_a_new_process_with_no_scope_note_is_refused(below):
     def drop(notes):
         notes[:] = [n for n in notes if n["target"] != "R-PRE"]
     with pytest.raises(ValueError, match="a new process with no scope note"):
-        tamper(b37, notes=drop)
+        tamper(below, notes=drop)
 
 
 def test_a_replacing_scope_note_is_refused(tmp_path):
@@ -382,8 +383,8 @@ def test_a_replacing_scope_note_is_refused(tmp_path):
 # Nothing else changes, and the checks pass ----------------------------------------------------------------------------
 
 @pytest.fixture(scope="module")
-def counts(b37, built):
-    before, after = set(b37[0]), set(built[0])
+def counts(below, built):
+    before, after = set(below[0]), set(built[0])
     added, removed = after - before, before - after
     new_procs = {proc(nid(k)) for k in IDS}
     new_sources = {URIRef(r["url"]) for r in rows_of("sources.csv")}
@@ -393,19 +394,19 @@ def counts(b37, built):
             "on_sources": sum(1 for t in added if t[0] in new_sources),
             "on_existing": sum(1 for t in added if t[0] not in new_procs | new_sources),
             "existing": len(existing), "sources": len(new_sources),
-            "processes_before": len(d.processes(b37[0])), "processes": len(d.processes(built[0])),
+            "processes_before": len(d.processes(below[0])), "processes": len(d.processes(built[0])),
             "evidence": len(rows_of("evidence.csv")), "cited_existing": len(b49.EXISTING)}
 
 
-def test_nothing_else_changes(b37, built, counts):
+def test_nothing_else_changes(below, built, counts):
     # The move drops a parent link and a level; the amendment drops the old note.
     assert counts["removed"] == 2 + len(AMENDED)
     assert counts["added"] == counts["on_procs"] + counts["on_sources"] + counts["on_existing"]
     assert counts["existing"] == len(set(APPENDED + AMENDED))
     for i in (3, 4, 5, 6):
-        assert built[i] == b37[i], i
-    assert built[2] - b37[2] == {nid(k) for k in IDS} | {r["url"] for r in rows_of("sources.csv")} | set(
-        APPENDED + AMENDED) - b37[2]
+        assert built[i] == below[i], i
+    assert built[2] - below[2] == {nid(k) for k in IDS} | {r["url"] for r in rows_of("sources.csv")} | set(
+        APPENDED + AMENDED) - below[2]
 
 
 def test_the_built_core_passes_the_release_checks(baseline, built):
@@ -516,10 +517,12 @@ def test_build_status_records_the_batch(counts):
         counts["processes"]]
 
 
-def test_b37s_readme_notes_the_handover():
-    b37 = flat(HERE.parent / "B37-core-c2-processes" / "README.md")
-    assert "(Note of 2026-12-02: batch B49's test takes the release files over, DSBP-DEC-0129;" in b37
-    assert "(Note of 2026-12-02: batch B49's test compares the release files now, DSBP-DEC-0129.)" in b37
+def test_b48s_records_hand_the_release_files_over():
+    readme = flat(HERE.parent / "B48-refining-depth" / "README.md")
+    assert "(Note of 2026-12-02: batch B49's test takes the release files over, DSBP-DEC-0129;" in readme
+    assert "(Note of 2026-12-02: batch B49's test compares the release files now, DSBP-DEC-0129.)" in readme
+    test = (HERE.parent / "B48-refining-depth" / "test_b48_refining_depth.py").read_text(encoding="utf-8")
+    assert not re.search(r"^RELEASE_FILES = ", test, re.MULTILINE)
 
 
 def test_no_file_of_the_batch_holds_a_number_sign_before_digits():
@@ -578,7 +581,7 @@ def test_the_release_maps_pass_v2(baseline):
 
 
 def test_the_release_core_holds_no_excluded_or_re_pointed_source_under_the_new_namespace():
-    """Taken over from B37's test, which took it from B36's (DSBP-DEC-0092)."""
+    """Taken over from B48's test, which took it through B47's, B40's, B43's, B41's and B37's (DSBP-DEC-0092)."""
     core = d.load(RELEASE_FILES["--out"])
     rows = [r for r in d.read_map(RELEASE_FILES["--source-map-out"]) if r["status"] != "retained"]
     assert rows
@@ -593,7 +596,7 @@ def test_the_core_is_still_written_with_the_dsbp_prefix():
 
 
 def test_no_term_b26_dropped_is_named_in_the_release_core():
-    """Taken over from B37's test, which took it from B36's (DSBP-DEC-0097)."""
+    """Taken over from B48's test, which took it through B47's, B40's, B43's, B41's and B37's (DSBP-DEC-0097)."""
     text = RELEASE_FILES["--out"].read_text(encoding="utf-8")
     assert not re.search(r"\b(ScopedSequence|evidenceRow|sourceRow|ScopeUnits)\b", text)
 
