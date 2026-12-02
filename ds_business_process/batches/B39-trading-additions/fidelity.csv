@@ -60,7 +60,7 @@ removed,kind,words,survivor_field
 000298,boundary,truck dispatch,scopeNote
 000299,mode,Rail,scopeNote
 000299,evidence,"railcar bills of lading and shipping documents, scale weights, gauging and inspection records",scopeNote
-000299,rule,"scale weight, gauging or mass balance according to commodity, equipment, carrier practice and contract",scopeNote
+000299,rule,"weight-, volume- or mass-balance-based (scale weight, gauging or mass balance) according to commodity, equipment, carrier practice and contract",scopeNote
 000299,step,per railcar and shipment,scopeNote
 000299,charge,rail freight and accessorial charge determinants,scopeNote
 000299,check,origin-versus-destination discrepancies,scopeNote
@@ -169,3 +169,7 @@ removed,kind,words,survivor_field
 000343,rule,regulatory reporting controls that are complete and functioning,definition
 000343,rule,controls that operate as designed,definition
 000321,term,freight-agreement terms,scopeNote
+000312,step,actualized terminal transactions (transaction-level actuals),scopeNote
+000321,rule,where that process is in scope,scopeNote
+000343,rule,under the policies and procedures maintained by Develop Compliance Policies & Procedures (CM-1-2-4-3-1),scopeNote
+000343,step,for assessment and tracking of the applicable response,scopeNote

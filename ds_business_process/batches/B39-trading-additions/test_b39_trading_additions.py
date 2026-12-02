@@ -90,19 +90,22 @@ def test_each_distinctive_item_stands_in_its_survivor(built, f):
     assert f["words"].casefold() in text.casefold()
 
 
-# Every content word of a removed process's definition and scope note stands in its survivor, or is on the reviewed
-# allow-list content-words.csv with the reason it is not a loss (round 1 review of B39, finding 12).
+# Every content word (three letters or more) of a removed process's definition and scope note stands in its survivor's
+# written fields, or is on the reviewed allow-list content-words.csv with the reason it is not a loss (round 1 review
+# of B39, finding 12). The test proves each quoted phrase of a reason stands in the survivor; whether the reason follows
+# is for the reviewer to read.
 CONTENT_WORDS = rows("content-words.csv")
 STOP = frozenset("""this that with from into which their they them these those when where what while also each other only
 such than then there have been being were will would should could shall must does done more most some same over under
 upon onto between before after about against within without through across along among both either neither every
-process processes including includes include""".split())
-SURVIVOR_TEXT = (SKOS.definition, SKOS.scopeNote, SKOS.prefLabel, SKOS.altLabel, SKOS.example, d.DSBP.primaryPurpose,
-                 d.DSBP.primaryOutputFlow, d.DSBP.keyInputFlow)
+process processes including includes include and the for are its not but any all per may can has own was one two via who how why yet nor off out use set""".split())
+# The survivor's written fields only: alternative labels, examples and key inputs are carried from the removed process
+# by the merge, so they would pass its own words (round 2 review of B39, S4).
+SURVIVOR_TEXT = (SKOS.definition, SKOS.scopeNote, SKOS.prefLabel, d.DSBP.primaryPurpose, d.DSBP.primaryOutputFlow)
 
 
 def content_words(text: str) -> set[str]:
-    return {w for w in re.findall(r"[a-z][a-z-]*", text.casefold()) if len(w) >= 4 and w not in STOP}
+    return {w for w in re.findall(r"[a-z][a-z-]*", text.casefold()) if len(w) >= 3 and w not in STOP}
 
 
 def survivor_text(g: rdflib.Graph, ident: str) -> str:
@@ -264,8 +267,6 @@ def test_the_short_runs_and_dotted_codes_are_re_pointed():
 def test_history_is_left_as_written(before, built):
     g0, g = before[0], built[0]
     for s in d.processes(g):
-        if str(s).rsplit("-", 1)[1] in {m["survivor"] for m in MERGES}:
-            continue
         for p in (*b39.HISTORY, SKOS.changeNote):
             assert set(g0.objects(s, p)) <= set(g.objects(s, p)), (s, p)
 

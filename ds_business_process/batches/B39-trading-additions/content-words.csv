@@ -2,9 +2,7 @@ removed,word,why
 000311,claims,"boundary pointer: demurrage claims stay excluded as ""demurrage, detention, despatch and delay compensation (CM-1-2-4-4)"""
 000311,preparing,"the survivor's in-scope list says ""prepare and submit authorized payment ... instructions"""
 000312,arrangements,"terminal and storage agreements stand as ""terminal and storage agreement rates"""
-000312,commercial,"boundary wording; ""terminal contracting"" stands as ""carrier and terminal contracting"""
 000312,preparing,"the survivor's in-scope list says ""prepare and submit authorized payment ... instructions"""
-000312,transaction-level,"the survivor validates against ""the charge determinants and contractual bases recorded at actualization"", which hold the transaction-level actuals"
 000320,invoice,"inflection: the survivor says ""invoices"""
 000320,preparing,"the survivor's in-scope list says ""prepare and submit authorized payment ... instructions"""
 000320,trucking,"inflection: the survivor says ""Truck"" and ""truck movements"""
@@ -12,7 +10,7 @@ removed,word,why
 000321,preparing,"the survivor's in-scope list says ""prepare and submit authorized payment ... instructions"""
 000321,voyage-charge,"stands as ""agreed voyage-service charges"" and ""voyage-cost determinants"""
 000321,voyage-related,"stands as ""agreed voyage-service charges"""
-000313,batch,"editorial pointer to an earlier batch, kept in the removed process's history notes carried to the survivor"
+000313,batch,"editorial pointer to an earlier batch's decision, which the migration map and that batch's record keep"
 000313,derived,"synonym: the survivor says quantities ""may come from"" the same sources"
 000313,iso-cleared,"stands as ""non-ISO-cleared"" and ""ISO/RTO-cleared"" (tokenized differently)"
 000313,note,editorial pointer to an earlier batch
@@ -20,6 +18,7 @@ removed,word,why
 000316,finished,"the product line stands as ""refined products"" with its own product-versus-intermediate boundary"
 000316,finished-product,"the product line stands as ""refined products"" inside the same process now"
 000316,index-based,"synonym: the survivor says ""index pricing"""
+000316,intermediate,"inflection: the survivor says ""refinery intermediates"""
 000316,mode,"boundary pointer to the mode processes, now ""Settle Transportation and Storage Charges (CM-1-2-4-1-12)"""
 000316,preparing,"the survivor's in-scope list says ""prepare and submit authorized payment ... instructions"""
 000316,qualities,"stands as ""quality adjustments"" and ""contractually defined quality adjustments"""
@@ -29,8 +28,10 @@ removed,word,why
 000317,organization,general word
 000317,preparing,"the survivor's in-scope list says ""prepare and submit authorized payment ... instructions"""
 000317,require,"synonym: ""need no distinct regulated, market-channel or logistics-service process"""
+000317,row,"synonym: ""a dedicated process is proposed through taxonomy governance"""
 000317,rows,the named settlement rows are listed by name in the survivor's scope note
 000317,sibling,"synonym: ""no named settlement process owns its commercial settlement"""
+000317,unlisted,"synonym: other commodities settle here ""only if no named settlement process owns its commercial settlement"""
 000318,assembling,"synonym: ""applying ... to actualized volumes"""
 000318,index-based,"synonym: the survivor says ""index pricing"""
 000318,mode,"boundary pointer to the mode processes, now ""Settle Transportation and Storage Charges (CM-1-2-4-1-12)"""
@@ -45,10 +46,7 @@ removed,word,why
 000298,trucks,"boundary pointer to the old truck settlement process, now ""Settle Transportation and Storage Charges, CM-1-2-4-1-12"""
 000299,determinations,"stands as ""scale weights, gauging"""
 000299,loaded,"stands as ""load-versus-delivery"", ""bill of lading"" and ""load- and discharge-port"""
-000299,mass-balance-based,"stands as ""scale weight, gauging or mass balance"""
 000299,received,"stands as ""origin-versus-destination discrepancies"" and per-railcar quantities"
-000299,volume-,"stands as ""gauging"" (volume measurement) in ""scale weight, gauging or mass balance"""
-000299,weight-,"stands as ""scale weight"""
 000300,defined,general word
 000300,determines,"inflection: the survivor says ""to determine potential demurrage"""
 000300,following,"synonym: ""under marine cargo measurement practice"""
@@ -65,19 +63,17 @@ removed,word,why
 000301,operator,"inflection: the survivor says ""terminal operators"""
 000301,recognize,"inflection: the survivor says ""recognized"""
 000301,recognizing,"inflection: the survivor says ""recognized"""
-000290,batch,"editorial pointer to an earlier batch, kept in the removed process's history notes carried to the survivor"
+000290,batch,"editorial pointer to an earlier batch's decision, which the migration map and that batch's record keep"
 000290,inherits,editorial pointer to an earlier batch
 000290,itself,general word
 000290,producing,synonym: the survivor's monthly report stage states its outputs
-000343,applicable,general word
 000343,compliance-control,"stands as ""compliance-supporting controls"""
 000343,external-rule,"stands as ""External law and market rules are monitored by Monitor External Trading Compliance"""
 000343,internal-policy,"stands as ""internal compliance policies"" (the policy-adherence facet is now part of this process)"
 000343,monitors,"inflection: the survivor says ""monitor"" and ""monitoring"""
 000343,node,"synonym: ""neither process tests or owns the other's framework"""
 000343,policy-adherence,"stands as the ""people adherence"" facet"
-000343,response,"synonym: Manage Exceptions handles the referral ""either opening a case or updating an existing case"""
-000343,tracking,synonym: the referral opens or updates a case under Manage Exceptions
+000343,trade,"a word of the removed process's own label (Monitor Internal Trade Controls), which is the survivor's alternative label"
 000343,trade-control,"stands as ""internally implemented controls"" and ""control failure or design gap"""
 000343,verifying,"inflection: the survivor says ""verify required approvals are evidenced"""
 000353,captured,"synonym: receipt-stage observations are ""recorded"""
@@ -94,8 +90,11 @@ removed,word,why
 000358,processing,"inflection: the survivor says ""process"""
 000242,a-driven,"tokenizing artefact of M&A-driven; the survivor says ""driven by a merger, acquisition, divestiture"""
 000242,activity,"boundary pointer to the old M&A process, now ""Process Counterparty Changes from Corporate Events (CM-1-2-1-2-4)"""
+000242,existing,"a word of the removed process's own label (Manage Existing Counterparty), which is the survivor's alternative label"
+000242,novate,"a word of the label Terminate/Novate Counterparty, merged into the same survivor; ""novation"" stands throughout"
 000242,ongoing,synonym: the maintenance stage of the survivor
 000242,path,"general word: ""needs to operate"""
+000242,terminate,"a word of the label Terminate/Novate Counterparty, merged into the same survivor; ""termination"" stands in the survivor"
 000242,themselves,general word
 000243,cluster,"editorial: ""Settlements (CM-1-2-4-1)"" stands without the word cluster"
 000243,controlled,"synonym: ""one control objective"""
@@ -107,5 +106,6 @@ removed,word,why
 000384,owned,general word
 000384,owner,"the agreement owner is now this same process, the agreement facet"
 000384,product-exchange,"stands as ""product exchange agreements"" and ""product exchange arrangements"""
+000384,refined,"a word of the removed process's own label (Manage Refined Product Exchanges), which is the survivor's alternative label"
 000384,relevant,general word
 000384,uses,"inflection: the survivor says ""use"" and ""utilization"""
