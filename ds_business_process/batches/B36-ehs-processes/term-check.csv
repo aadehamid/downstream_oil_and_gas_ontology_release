@@ -68,7 +68,7 @@ C1-AIR,air pollutants,E-63.640(a); E-98.1(a),not backed: the rows say 'emissions
 C1-AIR,emission standards that apply; flare operating limits,E-60.100a(a); E-63.670(b),not backed as words: the rows say 'the provisions of this subpart' and 'a pilot flame present'; reworded to the rows' own words
 C1-SPILL,prevent discharges of oil,E-112.1(a)(1),backed
 C1-SPILL,"from the aboveground containers and buried tanks of the facilities that store, refine, transfer or distribute it",E-112.1(b),"backed: 'storing, processing, refining, transferring, distributing' and 'Any aboveground container; ... Any completely buried tank'"
-C1-SPILL,detect releases from the tanks and connected underground piping of UST systems,E-280.40(a),backed
+C1-SPILL,detect releases from the tanks and connected underground piping of underground storage tank systems,E-280.40(a),backed
 C1-SPILL,notify the authorities as soon as a discharge of oil or a release of regulated substances is known,E-110.6; E-280.50,"backed: the notice to the National Response Center for oil, and the 24-hour report of 'released regulated substances'"
 C1-SPILL,prepare and submit response plans for oil discharged from a facility or from onshore oil pipelines,E-112.20(a); E-194.1; E-194.101(a),backed
 C1-SPILL,"such as under 40 CFR parts 110, 112 and 280 and 49 CFR part 194",E-110.6; E-112.1(a)(1); E-280.40(a); E-194.1,backed: the parts the rows quote

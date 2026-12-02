@@ -12108,7 +12108,7 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
         <https://www.ecfr.gov/current/title-49/section-194.101> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000678> ;
     skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
-    skos:definition "Prevent discharges of oil from the aboveground containers and buried tanks of the facilities that store, refine, transfer or distribute it, detect releases from the tanks and connected underground piping of UST systems, notify the authorities as soon as a discharge of oil or a release of regulated substances is known, and prepare and submit response plans for oil discharged from a facility or from onshore oil pipelines, such as under 40 CFR parts 110, 112 and 280 and 49 CFR part 194 in the United States."@en ;
+    skos:definition "Prevent discharges of oil from the aboveground containers and buried tanks of the facilities that store, refine, transfer or distribute it, detect releases from the tanks and connected underground piping of underground storage tank systems, notify the authorities as soon as a discharge of oil or a release of regulated substances is known, and prepare and submit response plans for oil discharged from a facility or from onshore oil pipelines, such as under 40 CFR parts 110, 112 and 280 and 49 CFR part 194 in the United States."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000731" ;
     skos:prefLabel "Prevent and Respond to Spills and Releases"@en ;
