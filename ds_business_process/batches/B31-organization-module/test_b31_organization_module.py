@@ -1259,6 +1259,7 @@ def test_build_status_names_each_skill_gap_by_its_register_id():
     status = flat(DSBP_ROOT / "BUILD-STATUS.md")
     named = dict(status_gap_batches(status))
     assert all(named.get(n) == {"B31"} for n in range(45, 50))
+    assert f"`registers/skill-gaps.csv` ({len(gaps)} rows;" in status
     assert gap_batch_fails(status, gaps) == []
 
 
