@@ -144,6 +144,7 @@ dsbp:seriesOf a owl:ObjectProperty ;
 <https://w3id.org/ds-bp/ontology/benchmark/ice-brent-futures> a skos:Concept,
         dsbp:Benchmark ;
     dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp>,
+        <https://www.eia.gov/todayinenergy/detail.php?id=24692>,
         <https://www.ice.com/products/219/Brent-Crude-Futures>,
         <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> ;
     skos:definition "The ICE Brent Crude futures contract, a deliverable contract based on exchange of futures for physical with an option to cash settle, on Brent, a blended North Sea crude stream that serves as a marker for pricing a number of other crude streams."@en ;
@@ -349,11 +350,23 @@ dsbp:seriesOf a owl:ObjectProperty ;
     dcterms:title "Low Carbon Fuel Standard: About"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
+<https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude.contractSpecs.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "web page as read on the access date" ;
+    dcterms:publisher "CME Group"@en ;
+    dcterms:title "Crude Oil Futures - Contract Specs"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
 <https://www.cmegroup.com/markets/energy/refined-products/heating-oil.contractSpecs.html> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date" ;
     dcterms:publisher "CME Group"@en ;
     dcterms:title "NY Harbor ULSD Futures Contract Specs"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
+
+<https://www.cmegroup.com/markets/energy/refined-products/rbob-gasoline.contractSpecs.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "web page as read on the access date" ;
+    dcterms:publisher "CME Group"@en ;
+    dcterms:title "RBOB Gasoline Futures - Contract Specs"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.cmegroup.com/newsletters/fresh-from-the-trading-room/2026-07-14.html> a dcterms:BibliographicResource ;
     dcterms:hasVersion "newsletter of 2026-07-14" ;
@@ -386,7 +399,8 @@ dsbp:PriceSpread a owl:Class ;
 <https://w3id.org/ds-bp/ontology/benchmark/nymex-ny-harbor-ulsd> a skos:Concept,
         dsbp:Benchmark ;
     dcterms:source <https://www.cmegroup.com/articles/2024/trading-crack-spreads.html>,
-        <https://www.cmegroup.com/markets/energy/refined-products/heating-oil.contractSpecs.html> ;
+        <https://www.cmegroup.com/markets/energy/refined-products/heating-oil.contractSpecs.html>,
+        <https://www.eia.gov/finance/markets/products/financial_markets.php> ;
     skos:definition "The NYMEX NY Harbor ULSD futures contract (ticker HO), the diesel leg of the NYMEX 3:2:1 crack spread, quoted in U.S. dollars and cents per gallon."@en ;
     skos:inScheme dsbp:Series ;
     skos:notation "nymex-ny-harbor-ulsd"^^xsd:string ;
@@ -397,7 +411,9 @@ dsbp:PriceSpread a owl:Class ;
 
 <https://w3id.org/ds-bp/ontology/benchmark/nymex-rbob> a skos:Concept,
         dsbp:Benchmark ;
-    dcterms:source <https://www.cmegroup.com/articles/2024/trading-crack-spreads.html> ;
+    dcterms:source <https://www.cmegroup.com/articles/2024/trading-crack-spreads.html>,
+        <https://www.cmegroup.com/markets/energy/refined-products/rbob-gasoline.contractSpecs.html>,
+        <https://www.eia.gov/finance/markets/products/financial_markets.php> ;
     skos:definition "The NYMEX RBOB Gasoline futures contract, the gasoline leg of the NYMEX 3:2:1 crack spread."@en ;
     skos:inScheme dsbp:Series ;
     skos:notation "nymex-rbob"^^xsd:string ;
@@ -408,7 +424,9 @@ dsbp:PriceSpread a owl:Class ;
 
 <https://w3id.org/ds-bp/ontology/benchmark/nymex-wti> a skos:Concept,
         dsbp:Benchmark ;
-    dcterms:source <https://www.cmegroup.com/articles/2024/trading-crack-spreads.html> ;
+    dcterms:source <https://www.cmegroup.com/articles/2024/trading-crack-spreads.html>,
+        <https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude.contractSpecs.html>,
+        <https://www.eia.gov/todayinenergy/detail.php?id=24692> ;
     skos:definition "The NYMEX WTI Crude Oil futures contract, the crude leg of the NYMEX 3:2:1 crack spread."@en ;
     skos:inScheme dsbp:Series ;
     skos:notation "nymex-wti"^^xsd:string ;
@@ -460,6 +478,19 @@ dsbp:PriceSpread a owl:Class ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:title "Henry Hub Natural Gas Spot Price (Dollars per Million Btu)"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
+
+<https://www.eia.gov/finance/markets/products/financial_markets.php> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "web page as read on the access date" ;
+    dcterms:publisher "U.S. Energy Information Administration"@en ;
+    dcterms:title "What drives crude oil prices: Financial markets (petroleum products)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.eia.gov/todayinenergy/detail.php?id=24692> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "article of 2016-01-26" ;
+    dcterms:issued "2016-01-26"^^xsd:date ;
+    dcterms:publisher "U.S. Energy Information Administration"@en ;
+    dcterms:title "Changing contract expiration dates will affect crude oil futures comparisons (Today in Energy)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
 
 dsbp:BenchmarkSeries a owl:Class ;
     rdfs:label "crack spread"@en ;
@@ -537,7 +568,8 @@ dsbp:MarketObservation a owl:Class ;
 
 <https://w3id.org/ds-bp/ontology/price-basis/futures-settlement> a skos:Concept ;
     dcterms:source <https://www.ice.com/products/219/Brent-Crude-Futures> ;
-    skos:definition "The price an exchange sets each trading day for a futures contract, from the trades in a stated settlement period."@en ;
+    skos:definition "The price at which a futures contract settles at the end of a trading day, as the exchange that lists it determines it."@en ;
+    skos:example "ICE Brent Crude futures: 'The weighted average price of trades during a two minute settlement period from 19:28:00, London time.'"@en ;
     skos:inScheme dsbp:PriceBasis ;
     skos:notation "futures-settlement" ;
     skos:prefLabel "Futures settlement"@en ;

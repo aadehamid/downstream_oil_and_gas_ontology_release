@@ -143,7 +143,7 @@ RETAINED = {
     "BenchmarkKind": ["eia-spot-definitions", "dk-10k"],
     "benchmark-kind/crude-marker": ["eia-spot-definitions", "dk-10k", "dino-10k"],
     "benchmark-kind/product-benchmark": ["dk-10k", "mpc-10k", "pbf-10k"],
-    "benchmark/nymex-wti": ["cme-trading-crack-spreads-2024"],
+    "benchmark/nymex-wti": ["cme-trading-crack-spreads-2024", "cme-cl-contract-specs", "eia-tie-2016-01-26"],
     "leg/crack-nymex-3-2-1--nymex-ny-harbor-ulsd": [],
     "leg/crack-nymex-3-2-1--nymex-rbob": [],
     "leg/crack-nymex-3-2-1--nymex-wti": [],
@@ -208,11 +208,11 @@ MODIFIED = {
               "delivery terms the exchange sets; the delivery point of each contract is owed to a later batch."),
     "benchmark/nymex-rbob": dict(
         definition="The NYMEX RBOB Gasoline futures contract, the gasoline leg of the NYMEX 3:2:1 crack spread.",
-        sources=["cme-trading-crack-spreads-2024"]),
+        sources=["cme-trading-crack-spreads-2024", "cme-rb-contract-specs", "eia-financial-markets"]),
     "benchmark/nymex-ny-harbor-ulsd": dict(
         definition="The NYMEX NY Harbor ULSD futures contract (ticker HO), the diesel leg of the NYMEX 3:2:1 crack "
                    "spread, quoted in U.S. dollars and cents per gallon.",
-        sources=["cme-trading-crack-spreads-2024", "cme-ho-contract-specs"]),
+        sources=["cme-trading-crack-spreads-2024", "cme-ho-contract-specs", "eia-financial-markets"]),
     "benchmark/wti": dict(
         label="WTI Cushing crude, spot",
         definition="The spot price of West Texas Intermediate crude oil at Cushing, Oklahoma, a crude stream that "
@@ -379,13 +379,15 @@ NEW_PROPERTIES = {
                            "The version or dated edition of the methodology or contract specification under which the "
                            "price was set.", OBSERVATION_SOURCES, T("MarketObservation"), XSD.string),
 }
+FUTURES_SETTLEMENT_EXAMPLE = ("ICE Brent Crude futures: 'The weighted average price of trades during a two minute "
+                              "settlement period from 19:28:00, London time.'")
 PRICE_BASIS = {
     "spot": ("Spot",
              "The price for a one-time open market transaction for immediate delivery of a specific quantity of "
              "product at a specific location.", ["eia-spot-definitions"]),
     "futures-settlement": ("Futures settlement",
-                           "The price an exchange sets each trading day for a futures contract, from the trades in a "
-                           "stated settlement period.", ["ice-brent-futures"]),
+                           "The price at which a futures contract settles at the end of a trading day, as the "
+                           "exchange that lists it determines it.", ["ice-brent-futures"]),
     "rack": ("Rack",
              "The price of a rack sale: a wholesale truckload sale or smaller of petroleum products where title "
              "transfers at a terminal.", ["eia-pmm-glossary"]),
@@ -416,7 +418,8 @@ NEW_PRICES = {
         definition="The ICE Brent Crude futures contract, a deliverable contract based on exchange of futures for "
                    "physical with an option to cash settle, on Brent, a blended North Sea crude stream that serves as "
                    "a marker for pricing a number of other crude streams.",
-        sources=["ice-brent-futures", "eia-spot-definitions", "dk-10k"], basis=FUTURES, kind=CRUDE_MARKER),
+        sources=["ice-brent-futures", "eia-spot-definitions", "dk-10k", "eia-tie-2016-01-26"], basis=FUTURES,
+        kind=CRUDE_MARKER),
     "price/henry-hub-natural-gas": dict(
         types=[T("MarketPrice"), SKOS.Concept], label="Henry Hub natural gas spot price",
         definition="The spot price of natural gas at the Henry Hub, stated in dollars per million British thermal "
@@ -731,6 +734,8 @@ def build_module(baseline: rdflib.Graph, core: rdflib.Graph) -> rdflib.Graph:
         g.add((scheme, DCTERMS.source, src(kk)))
     for slug, (label, definition, keys) in PRICE_BASIS.items():
         concept(g, T(f"price-basis/{slug}"), label, definition, scheme, slug, keys)
+    # Decision pack 8, MD-2: one exchange's rule is an example of the basis, not its definition.
+    g.add((FUTURES, SKOS.example, Literal(FUTURES_SETTLEMENT_EXAMPLE, lang=EN)))
     for slug, (label, definition) in NEW_LOCATIONS.items():
         concept(g, T(f"region/{slug}"), label, definition, T("MarketRegions"), slug,
                 LOCATION_SOURCES.get(slug, ["eia-spot-definitions"]))
@@ -863,7 +868,7 @@ def build_shapes() -> rdflib.Graph:
     g.add((closed, SH.closed, Literal(True)))
     ign = nb()
     Collection(g, ign, [RDF.type, SKOS.prefLabel, SKOS.notation, SKOS.definition, SKOS.inScheme, SKOS.topConceptOf,
-                        DCTERMS.source])
+                        DCTERMS.source, SKOS.example])  # an attributed example, never a value (decision pack 8, MD-2)
     g.add((closed, SH.ignoredProperties, ign))
     in_lists = nb()
     a1, a2 = nb(), nb()
@@ -1176,6 +1181,13 @@ def manifest(module_text: bytes, shapes_text: bytes, triples: int) -> str:
                                 "definition (the grade link goes in the integration module)",
                  "futures delivery points": "the delivery point of each futures contract; only spot prices name a "
                                             "pricing location in 1.0",
+                 "futures contract terms": "the NYMEX WTI (CL) and RBOB (RB) contract specifications and the NYMEX "
+                                           "settlement rules, for each NYMEX contract's own terms; the specification "
+                                           "pages were read for unit and quotation only, and the rulebook chapters "
+                                           "did not open (decision pack 8, MD-1)",
+                 "futures settlement definition": "a tier-1 definition of a futures settlement price, such as the CFTC "
+                                                  "glossary's entry, which refused automated reads on 2026-12-02; "
+                                                  "ICE's rule is quoted only as an example (decision pack 8, MD-2)",
                  "held terms": "each held price, location and property returns as a new term when a tier-1 source or a "
                                "third company is found (see the map's notes)"},
         "baseline": {"module": MODULE, "version": "1.1.0",

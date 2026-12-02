@@ -624,7 +624,12 @@ def test_the_decision_row_holds_the_status_and_figures(counts):
     assert owner.startswith("Delegated under DSBP-DEC-0040") or owner.startswith("Stand-in")
     assert owner.endswith("Applying it: delegated under DSBP-DEC-0040.") or \
         ("Independent reviewer (Claude Fable 5.2):" in owner
-         and owner.endswith("only the status of this decision changed, here, in B33's README and in BUILD-STATUS."))
+         and (owner.endswith("only the status of this decision changed, here, in B33's README and in BUILD-STATUS.")
+              or "in BUILD-STATUS. Note of 2026-12-02: the fix for decision pack 8 (MD-1 and MD-2)" in owner))
+    # Decision pack 8: the two calls on exchanges are the stand-in's, recorded in its words.
+    for code in ("MD-1", "MD-2"):
+        assert f"{code}, decided by stand-in under DSBP-DEC-0104 (decision pack 8)" in text
+    assert "Two judgement calls" not in text
     assert figures(r"[Oo]f the module's N terms, N retained and N modified move to", cells[2]) == [
         c["terms"], c["retained_terms"], c["modified_terms"]]
     assert figures(r"the other N are excluded", cells[2]) == [c["excluded_terms"]]
@@ -670,3 +675,51 @@ def test_the_manifest_hashes_match_the_written_files():
 def test_check_sh_runs_this_test():
     text = (REPO / "scripts" / "check.sh").read_text(encoding="utf-8")
     assert "ds_business_process/batches/B33-market-data-module/test_b33_market_data_module.py" in text
+
+
+# Decision pack 8 (MD-1 and MD-2) --------------------------------------------------------------------------------------
+
+FUTURES_CONTRACTS = {"benchmark/nymex-wti": "cme-cl-contract-specs", "benchmark/nymex-rbob": "cme-rb-contract-specs",
+                     "benchmark/nymex-ny-harbor-ulsd": "cme-ho-contract-specs",
+                     "benchmark/ice-brent-futures": "ice-brent-futures"}
+TIER_1_FOR_FUTURES = {"benchmark/nymex-wti": "eia-tie-2016-01-26", "benchmark/ice-brent-futures": "eia-tie-2016-01-26",
+                      "benchmark/nymex-rbob": "eia-financial-markets",
+                      "benchmark/nymex-ny-harbor-ulsd": "eia-financial-markets"}
+
+
+def test_md1_each_future_has_its_exchange_page_and_a_tier_1_source(module):
+    """MD-1: the contract's own page for its terms, and a tier-1 source (or 3 companies) that it belongs."""
+    keys = b33.quote_keys()
+    tiers = {r["key"]: r["tier"] for r in read_csv(HERE / "sources.csv")}
+    for path, spec in FUTURES_CONTRACTS.items():
+        tier_1 = TIER_1_FOR_FUTURES[path]
+        for k in (spec, tier_1):
+            assert (T(path), DCTERMS.source, b33.src(k)) in module, (path, k)
+            assert k in keys.get(path, set()), (path, k)
+        assert tiers[tier_1] == "1"
+    for r in read_csv(HERE / "sources.csv"):
+        if r["kind"].startswith("exchange contract specification"):
+            assert r["kind"].endswith("defining source for this contract's terms only (decision pack 8, MD-1)")
+
+
+def test_md1_no_future_is_held_so_the_3_2_1_keeps_its_legs(module):
+    assert not set(FUTURES_CONTRACTS) & HELD
+    legs = {module.value(leg, N.benchmark) for leg in module.objects(NYMEX_321, N.leg)}
+    assert legs == {T("benchmark/nymex-wti"), T("benchmark/nymex-rbob"), T("benchmark/nymex-ny-harbor-ulsd")}
+
+
+def test_md2_futures_settlement_is_narrowed_with_ice_as_an_example(module):
+    basis = T("price-basis/futures-settlement")
+    assert str(module.value(basis, SKOS.definition)) == ("The price at which a futures contract settles at the end of a "
+                                                          "trading day, as the exchange that lists it determines it.")
+    assert [str(x) for x in module.objects(basis, SKOS.example)] == [
+        "ICE Brent Crude futures: 'The weighted average price of trades during a two minute settlement period from "
+        "19:28:00, London time.'"]
+    assert (basis, DCTERMS.source, b33.src("ice-brent-futures")) in module
+
+
+def test_md1_md2_the_manifest_lists_what_is_owed(outputs):
+    owed = json.loads(outputs["manifest"])["owed"]
+    assert "NYMEX WTI (CL) and RBOB (RB) contract specifications" in owed["futures contract terms"]
+    assert "NYMEX settlement rules" in owed["futures contract terms"]
+    assert "CFTC glossary" in owed["futures settlement definition"]

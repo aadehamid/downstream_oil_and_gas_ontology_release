@@ -15,6 +15,8 @@
     "kpi": "the range of priceOf and seriesOf and every link from a market price or a crack spread to a measure wait for the kpi module (batch B35), which 1.2's module required",
     "question 67": "two of its fields, the commodity with its specification and the marker a differential is set against, have no property yet; they are stated only in each price's definition (the grade link goes in the integration module)",
     "futures delivery points": "the delivery point of each futures contract; only spot prices name a pricing location in 1.0",
+    "futures contract terms": "the NYMEX WTI (CL) and RBOB (RB) contract specifications and the NYMEX settlement rules, for each NYMEX contract's own terms; the specification pages were read for unit and quotation only, and the rulebook chapters did not open (decision pack 8, MD-1)",
+    "futures settlement definition": "a tier-1 definition of a futures settlement price, such as the CFTC glossary's entry, which refused automated reads on 2026-12-02; ICE's rule is quoted only as an example (decision pack 8, MD-2)",
     "held terms": "each held price, location and property returns as a new term when a tier-1 source or a third company is found (see the map's notes)"
   },
   "baseline": {
@@ -38,10 +40,10 @@
   },
   "example": "ds_business_process/batches/B33-market-data-module/example-observations.ttl: test data for the market-observation shape, never in the package (new-module.md rule 9)",
   "quotations": "the passages the module's terms rest on are in batch B33's quotes.csv, which stays out of the package: they are their publishers' text, quoted for citation, not CC BY 4.0",
-  "triples": 629,
+  "triples": 657,
   "approved_by": null,
   "files": {
-    "market-data-shapes.ttl": "2a1525daa64ae5f41ad4503f8cf4acdad638443c14b585ba1318dcb30d13bc8c",
-    "market-data.ttl": "ff894fcc148ac9c59ead9e73433d523c52a78c7807eb373cdd83f286183ab7fb"
+    "market-data-shapes.ttl": "17e0f56bf209f53cca75850e2991657944dc28d9aff79f0a95019784ec841915",
+    "market-data.ttl": "52aecd4418903bd160d9bfa9ad158ed6c9a76487c8cc98c18d9a2c447fe95cb0"
   }
 }

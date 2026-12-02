@@ -122,7 +122,7 @@ shp:Region a sh:NodeShape ;
     sh:or ( [ sh:not [ sh:or ( [ sh:property [ sh:hasValue dsbp:MarketRegions ;
                                             sh:path skos:inScheme ] ] [ sh:property [ sh:hasValue dsbp:PriceBasis ;
                                             sh:path skos:inScheme ] ] ) ] ] [ sh:closed true ;
-                sh:ignoredProperties ( rdf:type skos:prefLabel skos:notation skos:definition skos:inScheme skos:topConceptOf dcterms:source ) ] ) ;
+                sh:ignoredProperties ( rdf:type skos:prefLabel skos:notation skos:definition skos:inScheme skos:topConceptOf dcterms:source skos:example ) ] ) ;
     sh:targetSubjectsOf skos:inScheme .
 
 shp:Series a sh:NodeShape ;

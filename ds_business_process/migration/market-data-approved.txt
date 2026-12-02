@@ -180,13 +180,17 @@ https://w3id.org/mpc/ontology/source/mpc-performance-measures-evidence
 https://ww2.arb.ca.gov/our-work/programs/low-carbon-fuel-standard/about
 https://www.argusmedia.com/-/media/Files/methodology/argus-us-products.ashx
 https://www.cmegroup.com/articles/2024/trading-crack-spreads.html
+https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude.contractSpecs.html
 https://www.cmegroup.com/markets/energy/refined-products/heating-oil.contractSpecs.html
+https://www.cmegroup.com/markets/energy/refined-products/rbob-gasoline.contractSpecs.html
 https://www.cmegroup.com/newsletters/fresh-from-the-trading-room/2026-07-14.html
 https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-A/section-80.2
 https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1425
 https://www.eia.gov/dnav/ng/hist/rngwhhdd.htm
 https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp
+https://www.eia.gov/finance/markets/products/financial_markets.php
 https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf
+https://www.eia.gov/todayinenergy/detail.php?id=24692
 https://www.epa.gov/renewable-fuel-standard/overview-renewable-fuel-standard-program
 https://www.ice.com/products/219/Brent-Crude-Futures
 https://www.iosco.org/library/pubdocs/pdf/IOSCOPD391.pdf
