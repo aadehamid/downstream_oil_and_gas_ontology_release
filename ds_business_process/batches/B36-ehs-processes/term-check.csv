@@ -73,7 +73,8 @@ C1-SPILL,notify the authorities as soon as a discharge of oil or a release of re
 C1-SPILL,prepare and submit response plans for oil discharged from a facility or from onshore oil pipelines,E-112.20(a); E-194.1; E-194.101(a),backed
 C1-SPILL,"such as under 40 CFR parts 110, 112 and 280 and 49 CFR part 194",E-110.6; E-112.1(a)(1); E-280.40(a); E-194.1,backed: the parts the rows quote
 C1-SPILL,prevent discharges of oil and other regulated substances from ... pipelines,E-194.1; E-194.101(a); E-280.50,"not backed: the pipeline rows are about response plans, and the rows for other regulated substances about detecting and reporting them; part 112 backs prevention for oil only. The two terms move to the detect, notify and plan clauses"
-C1-SPILL,carry out the response to a release,E-280.60,not backed: E-280.60 has no entry in the research's reading log; dropped until the research thread confirms it
+C1-SPILL,carry out the response to a release,E-280.60,not backed as words: the passage says 'in response to a confirmed release from the UST system'; reworded to the passage's words in the next row
+C1-SPILL,respond to a confirmed release from an underground storage tank system,E-280.60,"backed: 'in response to a confirmed release from the UST system, comply with the requirements of this subpart', from the page opened on 2026-12-02"
 C1-WW,"the water the company's facilities withdraw, consume",KPI-WA19; KPI-WA22; KPI-WA20,"backed by the SASB exposure draft and Ipieca's guidance, not by a regulator"
 C1-WW,"and discharge, holding a permit for each discharge of pollutants from a point source",E-122.1(b)(1),backed
 C1-WW,"such as the discharges of facilities that produce petroleum products, under the petroleum refining point source category",E-419.10,backed by the passage and the section's title

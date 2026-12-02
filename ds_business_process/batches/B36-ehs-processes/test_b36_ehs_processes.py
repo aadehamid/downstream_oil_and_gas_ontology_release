@@ -255,6 +255,7 @@ def test_the_new_sentences_claim_only_what_the_evidence_backs(built):
     assert prevent.startswith("Prevent discharges of oil ") and "pipeline" not in prevent and "regulated" not in prevent
     assert "carry out" not in spill
     assert "UST" not in spill and "connected underground piping of underground storage tank systems" in spill
+    assert "respond to a confirmed release from an underground storage tank system" in spill
 
 
 def test_the_four_existing_processes_gain_a_scope_note_and_a_change_note_only(b28, built):
