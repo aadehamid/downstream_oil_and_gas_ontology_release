@@ -14,7 +14,7 @@ stand-in's decisions MV-S-1 to MV-S-6 (decision pack 2). It:
   and Backcasting" to "Performance Management and Plan-versus-Actual Analysis" (MV-S-5);
 * drops the two internal source records (1.2's slide decks and taxonomy file) that every stream, stage, capability and
   process cited, and the free-text `sourceDomain` (a stream's area follows from the core processes it realizes);
-* leaves out, as owed to later batches, the measure links (6 held for the kpi batch, 1 excluded under decision pack 1,
+* leaves out, as owed to later batches, the measure links (six that wait for the kpi batch, one excluded under decision pack 1,
   decision 4), the `produces` and `consumes` links to data products and the scope notes that name a data product
   (the data-product batch), and the range of `measure` (the kpi batch);
 * adds the Crude to Customer value stream (MV-S-1): four stages from EIA's breakdown of the retail fuel price, each
@@ -119,6 +119,15 @@ RETAIL_DEF_NEW = ("Execute the final sale to the end consumer at branded retail 
                   "sites, they make the sale and set the pump price; for the brand owner this process is an external "
                   "interface, not one it performs.")
 BACKCASTING = "performance-management-backcasting"
+PLANNING_DEF_OLD = ("Cross-stage value chain planning and optimization capability; owns the Planning & Optimization "
+                    "data product line.")
+PLANNING_DEF_NEW = "Cross-stage value chain planning and optimization capability."
+# The 10-Ks the core's DSBP-P-000002 (Planning, Scheduling and Optimization) cites: three refiners describe the
+# planning and optimization the capability names, and the clause on 1.2's data product line leaves.
+PLANNING_SOURCES = [URIRef(u) for u in (
+    "https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm",
+    "https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm",
+    "https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm")]
 BACKCASTING_LABEL = "Performance Management and Plan-versus-Actual Analysis"  # MV-S-5
 SCHEMA = "business_architecture/schema/value_stream.schema.json"
 STREAM_NOTE = ("Evidence class I (interpretation): each value-stream process realizes processes the core keeps, whose "
@@ -140,22 +149,21 @@ NEW_CAPABILITY = {"slug": "crude-oil-refining", "label": "Crude Oil Refining", "
                   "aligns": ["DSBP-P-000684"], "sources": [EIA_REFINING]}
 C2C = {"slug": "crude-to-customer", "label": "Crude to Customer", "notation": "vs-crude-to-customer",
        "definition": "The physical chain from crude oil to a customer: crude oil is bought for a refinery, refined into "
-                     "petroleum products, moved by pipeline, terminal and truck, and sold at wholesale or retail. Its "
+                     "petroleum products, moved by pipeline, terminal and truck, and sold to resellers and at retail. Its "
                      "stages follow the components into which the U.S. Energy Information Administration splits the "
                      "retail price of gasoline and diesel fuel: the cost of crude oil, refining, and distribution and "
                      "marketing.",
        "trigger": "Crude oil is bought for a refinery",
-       "outcome": "Refined products delivered to wholesale and retail customers",
+       "outcome": "Refined products sold to resellers and to the public at retail outlets",
        "note": "Evidence class I (interpretation): the stages and their order read EIA's components of the retail fuel "
                "price as stages of work, and each stage is realized only by processes the core keeps (decision pack 2, "
                "MV-S-1).",
        "sources": [EIA_GASOLINE, EIA_DIESEL]}
 C2C_STAGES = [
     {"slug": "crude-acquisition", "label": "Crude Acquisition", "notation": "stg-crude-acquisition",
-     "definition": "Buying the crude oil and other feedstocks a refinery runs.", "sources": [EIA_DIESEL],
+     "definition": "Buying the crude oil a refinery runs.", "sources": [EIA_DIESEL],
      "process": {"slug": "acquire-crude-oil", "label": "Acquire Crude Oil", "notation": "p-acquire-crude-oil",
-                 "definition": "Buy the crude oil and other feedstocks a refinery runs and arrange their delivery to "
-                               "it.",
+                 "definition": "Buy the crude oil a refinery runs.",
                  "realizes": ["DSBP-P-000359"], "capability": "deal-capture-contracting", "sources": [EIA_DIESEL]}},
     {"slug": "refining", "label": "Refining", "notation": "stg-refining",
      "definition": "Converting crude oil into petroleum products by separation, conversion and treatment.",
@@ -175,12 +183,13 @@ C2C_STAGES = [
                  "realizes": ["DSBP-P-000390", "DSBP-P-000690", "DSBP-P-000694", "DSBP-P-000700"],
                  "capability": "terminal-transport-execution", "sources": [EIA_GASOLINE, EIA_REFINING]}},
     {"slug": "marketing-and-sale", "label": "Marketing and Sale", "notation": "stg-marketing-and-sale",
-     "definition": "Selling refined products to wholesale customers and at retail outlets, some owned and operated by "
-                   "refiners and others by independent businesses.",
+     "definition": "Selling refined products at retail outlets, some owned and operated by refiners, and to independent "
+                   "businesses that buy from refiners and marketers for resale to the public.",
      "sources": [EIA_GASOLINE],
      "process": {"slug": "sell-refined-products", "label": "Sell Refined Products",
                  "notation": "p-sell-refined-products",
-                 "definition": "Sell refined products to wholesale customers and to consumers at retail outlets.",
+                 "definition": "Sell refined products to the public at retail outlets and to independent businesses that resell "
+                               "them.",
                  "realizes": ["DSBP-P-000549", "DSBP-P-000714"], "capability": "channel-pricing-sales",
                  "sources": [EIA_GASOLINE]}},
 ]
@@ -269,6 +278,10 @@ def build_module(baseline: rdflib.Graph, rows: list[dict], core: rdflib.Graph) -
             o = Literal(citation(str(o)), lang=o.language, datatype=o.datatype)
         elif p == SKOS.scopeNote and str(o) == CREDIT_NOTE_OLD:
             o = Literal(CREDIT_NOTE_NEW, lang=o.language)
+        elif p == SKOS.definition and str(o) == PLANNING_DEF_OLD:
+            o = Literal(PLANNING_DEF_NEW, lang=o.language)
+            for src in PLANNING_SOURCES:
+                g.add((move(s), DCTERMS.source, src))
         elif p == SKOS.definition and str(o) == RETAIL_DEF_OLD:
             o = Literal(RETAIL_DEF_NEW, lang=o.language)
             g.add((move(s), DCTERMS.source, EIA_GASOLINE))
@@ -357,8 +370,17 @@ def build_shapes() -> rdflib.Graph:
         path = old.value(node, SH.path)
         if path in (V.sourceDomain,):
             drop.add(node)
+    # The blank nodes the left-out parts hang from (the designation shape's paths, the sh:or lists) leave with them.
+    roots = {designation, *drop, *old.objects(None, SH["or"])}
+    gone, todo = set(), list(roots)
+    while todo:
+        x = todo.pop()
+        if x in gone:
+            continue
+        gone.add(x)
+        todo += [o for o in old.objects(x, None) if isinstance(o, rdflib.BNode)]
     for s, p, o in old:
-        if s == designation or (p == SH.property and o in drop) or s in drop:
+        if s in gone or (p == SH.property and o in drop):
             continue
         if (s, SH.path, DCTERMS.source) in old and p == SH.maxCount:
             continue
@@ -413,6 +435,11 @@ def term_rows(baseline: rdflib.Graph) -> list[dict]:
             status = "modified"
             note = ("value-stream process; '&' written as 'and', and its definition's applicability clause loses one "
                     "company's name and 1.2's decision code, and cites EIA's gasoline page")
+        elif local == "planning-optimization":
+            status = "modified"
+            note = ("capability; '&' written as 'and', and its definition loses the clause on 1.2's Planning and "
+                    "Optimization data product line; it cites the three refiners' 10-Ks that the core's DSBP-P-000002 "
+                    "cites")
         elif local == BACKCASTING:
             status, note = "relabeled", f"capability; renamed '{BACKCASTING_LABEL}' (decision pack 2, MV-S-5)"
         elif labels and relabel(labels[0]) != labels[0]:
@@ -420,6 +447,17 @@ def term_rows(baseline: rdflib.Graph) -> list[dict]:
         else:
             status, note = "retained", "kept as 1.2 has it"
         kind = local_kind(baseline, term)
+        extras = []
+        if local in DATA_PRODUCT_NOTES and (term, SKOS.scopeNote, None) in baseline:
+            extras.append("its scope note, which named 1.2's company data products, is owed to the data-product batch")
+        if any(str(o) == CREDIT_NOTE_OLD for o in baseline.objects(term, SKOS.scopeNote)):
+            extras.append("its scope note names the core's processes DSBP-P-000620 and DSBP-P-000621 in place of "
+                          "1.2's process codes")
+        if any(citation(str(o)) != str(o) for o in baseline.objects(term, DCTERMS.bibliographicCitation)):
+            extras.append("its citation names 1.2's working files and decision codes in words")
+        if extras and status == "retained":
+            note = "label and definition kept as 1.2 has them"
+        note = "; ".join([note, *extras])
         if kind in ("value stream", "stage", "capability", "value-stream process") and "internal source" not in note:
             note += "; its internal source is dropped"
         if kind == "value-stream process":
@@ -556,7 +594,7 @@ def baseline_answers(baseline: rdflib.Graph, rows: list[dict], name: str, module
 
 
 OWED = {
-    "kpi": "the range of measure (the kpi module's measure class) and 6 held measure links: crack spreads twice, "
+    "kpi": "the range of measure (the kpi module's measure class) and six measure links that wait for it: crack spreads twice, "
            "refining margin per barrel twice, refining operating expense per barrel and turnaround cost per barrel "
            "(decision pack 2: 5 re-pointed when the kpi batch lands, turnaround cost stays held)",
     "data-product": "the produces and consumes links of 1.2's value-stream processes and the 12 scope notes that name "

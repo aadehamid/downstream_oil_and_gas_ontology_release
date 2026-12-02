@@ -53,6 +53,8 @@ FACTS = {"DSBP-F-000001": ("DSBP-P-000611", "governedBy", "DSBP-P-000618",
 KEPT = ("DSBP-P-000613", "governedBy", "DSBP-P-000618",
         "https://w3id.org/mpc/ontology/fact/CM-1-3-7-3-2--governedBy--CM-1-3-7-4", "CM-1-3-7-3-2 governedBy CM-1-3-7-4")
 PSX = "https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm"
+# Citations of the same filing that a later module adds: batch B34, DSBP-DEC-0109, cites it once (planning-optimization).
+LATER_PSX_CITES = 1
 SOURCES = {"DSBP-F-000001": ["vlo-gtc-2014", "wfs-gtc-na", "husky-gtc-2021", "ngl-10k", PSX]}
 COMPANIES = {"DSBP-F-000001": ["Valero Energy", "World Fuel Services", "Cenovus Energy", "NGL Energy Partners",
                                "Phillips 66"]}
@@ -311,7 +313,8 @@ LISTED_IN = "batches/B24-relationships/sources.csv"
 # adds 4, which cite no row of this batch's or an earlier list; batch B26, DSBP-DEC-0097, adds 2 more, which do not either)
 # batch B29, DSBP-DEC-0102, adds 1, which the lane module cites, not the core
 LATER = {"batches/B25-relationships-2/sources.csv", "batches/B26-relationship-vocabulary/sources.csv",
-         "batches/B29-lane-module/sources.csv"}
+         "batches/B29-lane-module/sources.csv",
+         "batches/B34-value-stream-module/sources.csv"}
 # rows that a later part of batch B7 added to its own list after this batch: part 16, DSBP-DEC-0099, adds 3, and
 # the change that cites them alters no other row's count
 LATER_KEYS = {"pbf-10q-q3-2026", "dk-10q-q3-2026", "sun-10q-q3-2026"}
@@ -364,7 +367,8 @@ def counts(built, restored):
         "cq39": sum(r["predicate"] in CQ39 for r in held),
         "rows": len(register), "cited": sum(int(r["cited_by"]) > 0 for r in register),
         "new_rows": len(new), "new_cited": sum(int(r["cited_by"]) > 0 for r in new),
-        "psx": int(psx["cited_by"]), "psx_new": sum(PSX in b24.source_keys(r) for r in restored),
+        # a later module's citations of the same filing are left out (batch B34, DSBP-DEC-0109, cites it once)
+        "psx": int(psx["cited_by"]) - LATER_PSX_CITES, "psx_new": sum(PSX in b24.source_keys(r) for r in restored),
         "processes": len(procs), "uncited": sum((p, DCTERMS.source, None) not in g for p in procs),
         "nodes": len(set(g.subjects(RDF.type, d.DSBP.CanonicalFact))),
         "directs": sum(1 for s, p, o in g if s in procs and o in procs and p in {d.DSBP[x] for x in b24.HELD}),

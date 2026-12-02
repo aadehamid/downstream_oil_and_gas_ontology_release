@@ -126,15 +126,3 @@ shp:ValueStreamProcess a sh:NodeShape ;
             sh:path dsbp:measureLink ] ;
     sh:targetClass dsbp:ValueStreamProcess .
 
-[] sh:maxCount 0 ;
-    sh:path dsbp:measureKind .
-
-[] sh:maxCount 0 ;
-    sh:path dsbp:kpiCandidate .
-
-[] rdf:first [ sh:class dsbp:DataProduct ] ;
-    rdf:rest ( [ sh:class dsbp:DataProductLine ] ) .
-
-[] rdf:first [ sh:class dsbp:DataProduct ] ;
-    rdf:rest ( [ sh:class dsbp:DataProductLine ] ) .
-
