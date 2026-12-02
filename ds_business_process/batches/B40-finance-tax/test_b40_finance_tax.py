@@ -160,6 +160,8 @@ def test_the_new_sources_have_their_records(built):
 
 
 def test_the_scope_notes_name_processes_that_exist(built):
+    """Each name in the list is a process and is named by a batch text. The other way round, a name added to a note
+    later and missing from the list, is not checked: the review has to catch it."""
     g = built[0]
     names = ("Settlements", "Perform Margining", "Manage Collateral", "Financial Planning and Performance Management",
              "Accounting", "Settlements & Accounting", "Operational Accounting", "Human Resources", "Manage Taxes",
@@ -441,6 +443,7 @@ def test_the_decision_row_records_the_batch():
     register = (HERE.parents[1] / "registers" / "decision-register.md").read_text(encoding="utf-8")
     row = next(line for line in register.splitlines() if line.startswith("| DSBP-DEC-0115 |"))
     assert "batch B40" in row
+    assert "the placement and Finance's clause stay Proposed until the owner answers" in row
     assert '"Add the 29 ready ones now"' in row
     assert f"The core grows from {len(d.processes(b40.BELOW.build()[0]))} processes to " \
            f"{len(d.processes(b40.build()[0]))}" in row
@@ -449,7 +452,9 @@ def test_the_decision_row_records_the_batch():
 
 
 def test_build_status_records_the_batch():
-    assert "B40 (the finance and tax additions)" in flat(HERE.parents[1] / "BUILD-STATUS.md")
+    status = flat(HERE.parents[1] / "BUILD-STATUS.md")
+    assert "B40 (the finance and tax additions)" in status
+    assert "the placement of File Energy Statistics Reports waits on the owner's answer" in status
 
 
 # The applied batch: the release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050) -----------
