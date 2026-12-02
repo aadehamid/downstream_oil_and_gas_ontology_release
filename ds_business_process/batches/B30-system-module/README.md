@@ -4,7 +4,7 @@ This batch brings 1.2's system module across to the new namespace, through the o
 
 Round 1 of the independent review (`/mnt/project-files/ds_business_process/reviews/B30/round1.md`, kept outside the repository) asked for the changes this README now records: ERP held, SCADA out of the levels, the ISA-95 wording, the structural terms' evidence stated, and the shape described as what it does.
 
-Status: applied as a candidate, DSBP-DEC-0105 (decided, delegated under DSBP-DEC-0040, after two review rounds and two quick checks; the reviews are in `/mnt/project-files/ds_business_process/reviews/B30/`). The fix for decision pack 7 (the kinds' path and the office capability, below) came after that approval and awaits a quick check. There is no release: the module's 1.0.0 waits for the owner's approval (`new-module.md`, rule 4). `build_candidate.py` writes the module, its shapes, manifest and change log under `../../ontology/system/`, the module's map, its approved list and its files map under `../../migration/`, and competency questions 6 and 69's queries and answers under `../../regression/`.
+Status: applied as a candidate, DSBP-DEC-0105 (decided, delegated under DSBP-DEC-0040, after two review rounds and two quick checks; the reviews are in `/mnt/project-files/ds_business_process/reviews/B30/`). The fix for decision pack 7 (the kinds' path and the office capability, below) came after that approval, in 2571f15. Quick check of 2571f15 (Claude Fable 5.2, 2026-12-02): approved, with four smaller findings left as they are (listed in the README): "I agree with DSBP-DEC-0105 at 2571f15: the eight cherry-picks carry the reviewed changes, the fix applies TECH-S-1 and TECH-S-2 of decision pack 7 as written, and no check is weakened." There is no release: the module's 1.0.0 waits for the owner's approval (`new-module.md`, rule 4). `build_candidate.py` writes the module, its shapes, manifest and change log under `../../ontology/system/`, the module's map, its approved list and its files map under `../../migration/`, and competency questions 6 and 69's queries and answers under `../../regression/`.
 
 ## The decision it applies
 
@@ -106,6 +106,13 @@ The stand-in answered the two questions this batch left open (decision pack 7, 2
 
 - **TECH-S-1, decided by stand-in under DSBP-DEC-0104: the kinds' path is `system-kind/`.** In 1.2 the data-product, placement and system modules each put a code list under a bare `kind/`; the flat namespace drops the module segment, so `kind/` would hold three unrelated lists (TECH-Q-5, rule 4). The two kinds move to `dsbp:system-kind/application` and `dsbp:system-kind/office-tool`, and their map rows stay "retained", with the note that the local path was renamed by meaning. Check V2 reads the rename from `RENAMED_PATHS` in `validation/dsbp_checks.py`, and the batch test fails on any term of the core or a built module under a bare `kind/`.
 - **TECH-S-2, decided by stand-in under DSBP-DEC-0104: the office capability is held, not merged.** Rule 2 joins terms with the same name and meaning; a kind classifies a system, while a capability says what it does. No source defines the capability, so it is held, and the office products' map rows stay excluded, typed by the kind.
+
+### The quick check's smaller findings, left as they are
+
+- The check that no term sits under a bare `kind/` lives in B30's test, so the data-product and placement batches must carry it, or it moves into `validation/dsbp_checks.py` later.
+- The rebuilt commits before 2571f15 fail `test_check_sh_runs_this_test`, since that test still looked for B30's own line in `scripts/check.sh` until 2571f15.
+- `system-kind/document` in `migration/system-approved.txt` is harmless: it is the moved IRI of the excluded kind "document", which the module does not declare.
+- The status text of the README and the decision row is pinned by the batch test, so a change to it needs the test changed too.
 
 ## The files map
 

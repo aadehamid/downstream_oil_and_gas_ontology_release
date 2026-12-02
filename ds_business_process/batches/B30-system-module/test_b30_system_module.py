@@ -672,7 +672,8 @@ def test_the_decision_row_holds_the_figures(counts):
     owner = cells[3]
     assert owner.endswith("Applying it: delegated under DSBP-DEC-0040.") or \
         ("Independent reviewer (Claude Fable 5.2):" in owner and "DSBP-DEC-0104" in owner
-         and owner.endswith("awaits a quick check."))
+         and "I agree with DSBP-DEC-0105 at 2571f15:" in owner
+         and owner.endswith("After 2571f15, only the record of this review changed."))
     assert not re.search(r"\d held", text)
 
 
