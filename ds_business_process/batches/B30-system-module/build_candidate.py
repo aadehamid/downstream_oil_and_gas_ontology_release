@@ -107,12 +107,14 @@ STRUCTURAL = {
                    ["archimate-3-2-secondary"]),
     "SystemCapability": ("system capability",
                          "A kind of work that a system does, named by the activity and not by any product or "
-                         "technology, such as process control or enterprise resource planning. A system may have "
+                         "technology, such as process control or laboratory informatics. A system may have "
                          "several capabilities. Off-the-shelf products appear only as labelled examples.",
                          ["isa-95-overview", "archimate-3-2-secondary"]),
     "SystemCapabilities": ("system capabilities",
-                           "The code list of system capabilities. A capability sits under the ISA-95 level that a "
-                           "cited source places it at; a capability no source places at a level is a top concept.",
+                           "The code list of system capabilities, with the three levels of the ISA-95 model, as "
+                           "ISA's overview of the standard describes them, that group some of them. A capability "
+                           "sits under a level only where a cited source places it there; the others are top "
+                           "concepts.",
                            ["isa-95-overview"]),
     "systemCapability": ("system capability",
                          "A capability that the system provides, from the system-capability code list. Used in a "
@@ -126,17 +128,23 @@ STRUCTURAL = {
                          ["archimate-3-2-secondary"]),
 }
 
+# The structural terms pack 1, decision 3 keeps whose only source is the secondary copy of ArchiMate 3.2 (tier 3):
+# kept by that decision, with a tier 1 source owed (the independent review of B30, round 1).
+SOURCE_OWED = {"SystemKind", "systemKind", "systemCapability", "capabilityUsedIn"}
+
 # The three ISA-95 levels that group capabilities: (slug, label, notation, definition, sources).
 LEVELS = [
     ("isa-95-level-2", "Monitoring and supervising control (ISA-95 Level 2)", "isa-95-level-2",
-     "The ISA-95 level of the systems that monitor and supervise physical processes, such as programmable logic "
-     "controllers (PLCs), distributed control systems (DCSs) and other control devices.", ["isa-95-overview"]),
+     "The level of the ISA-95 model, as ISA's overview of the standard describes it, of the monitoring and "
+     "supervising of physical processes, through programmable logic controllers (PLCs), distributed control systems "
+     "(DCSs) and other control devices.", ["isa-95-overview"]),
     ("isa-95-level-3", "Manufacturing operations management (ISA-95 Level 3)", "isa-95-level-3",
-     "The ISA-95 level of the systems that manage manufacturing operations, such as manufacturing execution systems "
-     "(MES) and supervisory control and data acquisition (SCADA).", ["isa-95-overview"]),
+     "The level of the ISA-95 model, as ISA's overview of the standard describes it, of the systems that manage "
+     "manufacturing operations, such as manufacturing execution systems (MES).", ["isa-95-overview"]),
     ("isa-95-level-4", "Business planning and logistics (ISA-95 Level 4)", "isa-95-level-4",
-     "The ISA-95 level of all the activities related to running a business, which includes enterprise resource "
-     "planning (ERP) systems.", ["isa-95-overview"]),
+     "The level of the ISA-95 model, as ISA's overview of the standard describes it, of all the activities related "
+     "to running a business, which the overview says includes enterprise resource planning (ERP) systems.",
+     ["isa-95-overview"]),
 ]
 
 # The capabilities: (slug, label, alt label or None, level slug or None, definition, sources).
@@ -146,12 +154,12 @@ CAPABILITIES = [
      "systems (DCSs) and other control devices. In a distributed control system, control is achieved by intelligence "
      "distributed about the process, rather than by a single central unit.", ["isa-95-overview", "nist-dcs"]),
     ("supervisory-control-and-data-acquisition", "Supervisory control and data acquisition", "SCADA",
-     "isa-95-level-3",
-     "Gathers and processes data and applies operational controls over long distances, as on pipeline systems, and "
-     "so manages operations spread over a wide area.", ["nist-scada", "isa-95-overview", "ecfr-49-195-446"]),
+     None,
+     "Gathers and processes data and applies operational controls over long distances, as on pipeline systems.",
+     ["nist-scada", "ecfr-49-195-446"]),
     ("manufacturing-execution", "Manufacturing execution", "MES", "isa-95-level-3",
-     "Manages manufacturing operations at the level between the control of physical processes and the running of "
-     "the business; manufacturing execution systems (MES) are the systems ISA-95 names at this level.",
+     "Manages manufacturing operations, as manufacturing execution systems (MES) do at Level 3 of the ISA-95 model, "
+     "as ISA's overview of the standard describes it.",
      ["isa-95-overview"]),
     ("data-historian", "Data historian", None, None,
      "Stores data in a centralized database that supports data analysis using statistical process control "
@@ -164,9 +172,6 @@ CAPABILITIES = [
      "Runs the loading rack operations of a terminal: it identifies the vehicle, customer and product, takes the "
      "meter reading and product temperature for each delivery, corrects the metered volume to a net volume at 60 °F, "
      "and prints the bill of lading.", ["cdfa-ctep-5521-07"]),
-    ("enterprise-resource-planning", "Enterprise resource planning", "ERP", "isa-95-level-4",
-     "Supports the activities related to running a business, at the level above manufacturing operations; enterprise "
-     "resource planning (ERP) systems are the systems ISA-95 names at this level.", ["isa-95-overview"]),
     ("sanctions-screening", "Sanctions screening", None, None,
      "Checks the names of customers and other parties, by software, against government sanctions lists, such as "
      "the list of Specially Designated Nationals (SDN) that the U.S. Treasury publishes in formats a database can "
@@ -179,8 +184,7 @@ CAPABILITIES = [
 
 # Off-the-shelf products as labelled examples: capability slug, source key, product name (DSBP-DEC-0034).
 EXAMPLES = [("data-historian", "aveva-pi-system", "AVEVA PI System"),
-            ("sanctions-screening", "lexisnexis-bridger-insight-xg", "LexisNexis Bridger Insight XG"),
-            ("enterprise-resource-planning", "sap-s4hana", "SAP S/4HANA")]
+            ("sanctions-screening", "lexisnexis-bridger-insight-xg", "LexisNexis Bridger Insight XG")]
 
 # 1.2's vendor records that move to their public pages, because their products stay as examples.
 SOURCE_MOVES = {"vendor-aveva-pi-system": "aveva-pi-system",
@@ -242,7 +246,8 @@ def links() -> list[dict]:
 def check_inputs(core: rdflib.Graph, rows: list[dict]) -> None:
     """Refuse a link to a process that is not in the working core or that the core's map does not keep (a process a
     later core batch added, such as DSBP-P-000714 Retail, has no map row), a capability or link whose quotation names a source
-    it does not cite, a held capability in the module, and a tier other than 1 behind a definition."""
+    it does not cite, a held capability in the module, a definition with no tier 1 source (outside SOURCE_OWED) and a
+    vendor page behind a definition."""
     kept = {r["new_iri"] for r in rows if r["status"] in d.KEEPS_IRI}
     mapped = {r["new_iri"] for r in rows if r.get("new_iri")}
     procs = d.processes(core)
@@ -255,9 +260,11 @@ def check_inputs(core: rdflib.Graph, rows: list[dict]) -> None:
     for term, keys in cited.items():
         if not any(q["term"] == term and q["source"] in keys for q in read_csv("quotes.csv")):
             raise ValueError(f"{term}: no quotation from a source it cites")
-        for k in keys:
-            if sources()[k]["tier"] != "1":
-                raise ValueError(f"{term}: cites {k}, which is not tier 1")
+        tiers = {sources()[k]["tier"] for k in keys}
+        if "vendor example only" in tiers:
+            raise ValueError(f"{term}: cites a vendor page, which supports an example only")
+        if "1" not in tiers and term not in SOURCE_OWED:
+            raise ValueError(f"{term}: cites no tier 1 source")
     for link in links():
         p = URIRef(d.NEW_PROC + link["process"])
         if p not in procs or (str(p) not in kept and str(p) in mapped):
@@ -636,7 +643,13 @@ def manifest(module_text: bytes, shapes_text: bytes, triples: int) -> str:
         "questions": QUESTIONS,
         "evidence": "each capability's definition and each capability-to-process link rests on a tier 1 source "
                     "(a standard, a sector standards body or a regulator), quoted in batch B30's quotes.csv and "
-                    "links.csv; vendor pages support labelled examples only",
+                    "links.csv; the ISA-95 levels and placements rest on ISA's overview page of the standard, not "
+                    "on the standard's text; SystemKind, systemKind, systemCapability and capabilityUsedIn cite "
+                    "only a secondary copy of ArchiMate 3.2 (tier 3) and the two kinds keep 1.2's definitions with "
+                    "no source, all six kept by decision pack 1, decision 3, with a tier 1 source owed; terminal "
+                    "automation rests on one product's type-approval certificate, with a second source owed; "
+                    "vendor pages support labelled examples only, and the shapes reject a page that is an example "
+                    "and also a cited source",
         "triples": triples,
         "approved_by": None,
         "files": {f"{MODULE}-shapes.ttl": hashlib.sha256(shapes_text).hexdigest(),

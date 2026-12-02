@@ -2,6 +2,8 @@
 
 This batch brings 1.2's system module across to the new namespace, through the ontology skill's `references/new-module.md`, the path batch B29 proved on the lane module. In 1.2 the module listed one company's systems; here it becomes a list of system capabilities, each defined from a public source, with no members.
 
+Round 1 of the independent review (`/mnt/project-files/ds_business_process/reviews/B30/round1.md`, kept outside the repository) asked for the changes this README now records: ERP held, SCADA out of the levels, the ISA-95 wording, the structural terms' evidence stated, and the shape described as what it does.
+
 Status: applied as a candidate, DSBP-DEC-0105 (proposed, delegated under DSBP-DEC-0040, pending the independent review). There is no release: the module's 1.0.0 waits for the owner's approval (`new-module.md`, rule 4). `build_candidate.py` writes the module, its shapes, manifest and change log under `../../ontology/system/`, the module's map, its approved list and its files map under `../../migration/`, and competency questions 6 and 69's queries and answers under `../../regression/`.
 
 ## The decision it applies
@@ -17,36 +19,37 @@ The baseline is 1.2's release `business_architecture/ontology/releases/system/1.
 | `system:System` | `dsbp:System` | modified: a new definition from NIST, and no members |
 | `system:SystemKind` | `dsbp:SystemKind` | modified: the kinds without "document" |
 | `system:systemKind` | `dsbp:systemKind` | modified: its range is the two kinds left |
-| `system:kind/application` | `dsbp:kind/application` | retained |
-| `system:kind/office-tool` | `dsbp:kind/office-tool` | retained |
+| `system:kind/application` | `dsbp:kind/application` | retained, with 1.2's definition and no source |
+| `system:kind/office-tool` | `dsbp:kind/office-tool` | retained, with 1.2's definition and no source |
 
 The 49 systems leave: 16 off-the-shelf products, 28 systems built or run by the company and 5 working documents. Each off-the-shelf product's row names the capability it would exemplify. The company's systems and documents are company layer (pack 1, decision 3; DSBP-DEC-0006, 0007 and 0034). The terms that only served the list of systems leave too: the code list of systems, the document kind, `namedBy` and `supports`, whose meaning (a named system supports a process) the capability links replace.
 
 Of its 25 source records, 2 move: the vendor pages of the AVEVA PI System and of LexisNexis Bridger Insight XG, each re-opened on 2026-12-02 and now cited only by the product's example. The others are internal or name the company's systems, and leave.
 
-The links go too: all 306 of 1.2's supports links leave. The stand-in counted 285 that pointed at processes already out of the core; the other 21 were leads, not evidence, and were rebuilt only where a public source ties the capability to the process.
+The links go too: all 306 of 1.2's supports links leave. The stand-in counted 285 that pointed at processes already out of the core; the other 21 were leads, not evidence. 1 of the 21 came back on a public source, LexisNexis Bridger Insight's link to the KYC process, now sanctions screening to DSBP-P-000624; the other 3 links below are new. The other 20 leads were not searched one by one; they stay leads, listed by the baseline's `supports` statements on retained processes.
 
 The module's own IRI is `https://w3id.org/ds-bp/ontology/modules/system`, for now. It is provisional, as the lane module's is: the release batch settles it with the core's own IRI. The title becomes "Downstream Oil and Gas Business Process Ontology: System". The module states CC BY 4.0 in `dcterms:rights` (DSBP-DEC-0009).
 
 ## What is new
 
-The module adds 9 capabilities, 4 of them under 3 ISA-95 levels, 4 capability-to-process links and 3 off-the-shelf products as labelled examples. The structural terms are new: `SystemCapability`, the code list `SystemCapabilities`, `systemCapability` (a system has a capability, for a company's own layer) and `capabilityUsedIn` (a capability is used in a process of the core).
+The module adds 8 capabilities, 2 of them under 3 ISA-95 levels, 4 capability-to-process links and 2 off-the-shelf products as labelled examples. The structural terms are new: `SystemCapability`, the code list `SystemCapabilities`, `systemCapability` (a system has a capability, for a company's own layer) and `capabilityUsedIn` (a capability is used in a process of the core).
 
 The names follow the naming rule. The value-stream module (batch B34) already uses `dsbp:Capability` for a business capability, which means something else, so the system module names its terms `SystemCapability` and `system-capability/<slug>`. A subclass link between the two would add a dependency between modules; it is listed for the integration module.
 
 | Capability | ISA-95 level | Defined from |
 |---|---|---|
-| Process control | Level 2 | NIST glossary (DCS, from SP 800-82r3) and ISA-95 |
-| Supervisory control and data acquisition (SCADA) | Level 3 | NIST glossary (SCADA, from SP 800-82r3), 49 CFR 195.446 and ISA-95 |
-| Manufacturing execution (MES) | Level 3 | ISA-95 |
-| Enterprise resource planning (ERP) | Level 4 | ISA-95 |
+| Process control | Level 2 | NIST glossary (DCS, from SP 800-82r3) and ISA's overview of ISA-95 |
+| Manufacturing execution (MES) | Level 3 | ISA's overview of ISA-95 |
+| Supervisory control and data acquisition (SCADA) | none | NIST glossary (SCADA, from SP 800-82r3); 49 CFR 195.446 supports its link only |
 | Data historian | none | NIST glossary (Data Historian, from SP 800-82r3) |
 | Laboratory informatics | none | ASTM E1578-18 |
 | Terminal automation | none | California Type Evaluation Program certificate 5521-07 |
 | Sanctions screening | none | OFAC's SDN list FAQs |
-| Retail point of sale | none | Conexxus POS/Back Office standards page |
+| Retail point of sale and back office | none | Conexxus POS/Back Office standards page |
 
-A capability sits under an ISA-95 level only where the ISA-95 page places it; ISA's text puts SCADA at Level 3. The others are top concepts of the list.
+The levels and placements come from ISA's overview page of the standard, not from the text of ANSI/ISA-95.00.01, which was not opened; the definitions say "as ISA's overview of the standard describes it". A capability sits under a level only where that page places it. The page puts SCADA at Level 3 in one sentence, while its own Level 2 heading, "Monitoring and supervising control", covers supervisory control, so SCADA is a top concept rather than resting a placement on that sentence. The code list holds the 3 levels beside the capabilities, so a query for its members returns 11 concepts, of which 8 are capabilities.
+
+The eCFR section is a source of the SCADA concept only because it supports SCADA's link to pipeline transportation; the definition rests on NIST.
 
 `quotes.csv` holds each term's passage word for word, from pages re-opened on 2026-12-02, with how each was read. The `System` definition comes from NIST's glossary, which takes it from 44 U.S.C. 3502.
 
@@ -59,20 +62,20 @@ Each link rests on a public source that ties the capability to the process's wor
 | Terminal automation | DSBP-P-000427 | Terminal Loading | CDFA certificate 5521-07, page 2 | "The terminal automation system is comprised of two versions of loading rack terminal operations." |
 | SCADA | DSBP-P-000690 | Pipeline Transportation Services | 49 CFR 195.446(a) | "This section applies to each operator of a pipeline facility with a controller working in a control room who monitors and controls all or part of a pipeline facility through a SCADA system." |
 | Sanctions screening | DSBP-P-000624 | Perform KYC Due Diligence | OFAC FAQ 23 | "Is your customer located in the same general area as the SDN or another entry on one of OFAC's sanctions lists?" |
-| Retail point of sale | DSBP-P-000714 | Retail | Conexxus, document categories, Site | "A retail site is a physical location in which products and services are offered for sale to the public." |
+| Retail point of sale and back office | DSBP-P-000714 | Retail | Conexxus, document categories, Site | "A retail site is a physical location in which products and services are offered for sale to the public." |
 
-DSBP-P-000714 is a newer core process with no row in the core's process map, so the build checks a linked process against the working core and the map's exclusions instead. ERP has no link: its source places it at a level, but names no downstream process.
-
+DSBP-P-000714 is a newer core process with no row in the core's process map, so the build checks a linked process against the working core and the map's exclusions instead. 
 ### Products as examples
 
-The examples are the AVEVA PI System on data historian, LexisNexis Bridger Insight XG on sanctions screening and SAP S/4HANA on enterprise resource planning. Each page has tier "vendor example only" in `sources.csv` (TECH-Q-4), and a shape rejects any such page cited as a source.
+The examples are the AVEVA PI System on data historian and LexisNexis Bridger Insight XG on sanctions screening; SAP S/4HANA leaves with ERP and returns as its example when ERP is sourced. Each page has tier "vendor example only" in `sources.csv` (TECH-Q-4). The module holds no tiers, so the shipped shape checks what it can see: a page that is a product's example is never also a cited source. A vendor page that is nobody's example would pass the shape; the batch test catches it from `sources.csv`.
 
 ## The held capabilities
 
-13 capabilities are held: out of 1.0 until a source meets the evidence rule, each with its search and leads in `held.csv` (TECH-Q-6). A fourteenth was merged.
+14 capabilities are held: out of 1.0 until a source meets the evidence rule, each with its search and leads in `held.csv` (TECH-Q-6). A fifteenth was merged. The searches the `searched` column names are the technical research of 2026-12-01, which sits in the project's research files, not in the repository. This batch opened nothing new for fuel pricing or market price data, two of TECH-Q-6's first six.
 
 | Capability | Status | Why |
 |---|---|---|
+| Enterprise resource planning (ERP) | held | ISA's overview places ERP at Level 4 but does not say what it is or does; NIST's glossary gives the abbreviation only |
 | Energy or commodity trading and risk management (ETRM/CTRM) | held | only vendor pages; the analyst glossary pages were blocked from the cloud |
 | Refinery planning (linear programming) | held | only vendor pages |
 | Refinery scheduling | held | only vendor pages |
@@ -93,6 +96,8 @@ The examples are the AVEVA PI System on data historian, LexisNexis Bridger Insig
 - **Levels, not six groups.** Pack 1 names six groups aligned to ISA-95. The module uses only the three ISA-95 levels the ISA page defines, and places a capability in one only where the page does; a group no source defines would be a modelling interpretation.
 - **Office tools.** Pack 1 asks for an "office and collaboration software" capability with no process links. The retained kind value "office tool" already means general office software, so a capability with the same meaning would break the naming rule (TECH-Q-5, rule 2: same meaning means one term). The kind stays and the capability is merged into it.
 - **Retail point of sale is in.** Pack 1 lists it among the unsourced capabilities; the Conexxus standards page now sources it.
+- **The example-only shape.** TECH-Q-4 asks for a shape on the tier. The module holds no tiers, so the shape rejects a page that is an example and a source; the test checks the tier from `sources.csv`.
+- **ERP is held.** Pack 1 names enterprise business as a group; the only source found names ERP without defining it (SG-39's test).
 - **Reporting is held, unsearched.** It is in pack 1's list but not in the technical research's nine, so this batch records it as a gap rather than drop it.
 
 ## The files map
@@ -118,7 +123,13 @@ The examples are the AVEVA PI System on data historian, LexisNexis Bridger Insig
 
 - **The held capabilities**, above, for the coverage table.
 - **The module IRI and the pin to the core**, as for the lane module (SG-34).
-- **The ArchiMate source.** The structural terms cite a secondary copy of ArchiMate 3.2's definitions (goodea.eu); The Open Group's own page needs a sign-in. A reviewer may judge the tier.
+- **A tier 1 source for six structural terms.** `SystemKind`, `systemKind`, `systemCapability` and `capabilityUsedIn` cite only a secondary copy of ArchiMate 3.2's definitions (goodea.eu), registered at tier 3; The Open Group's own page needs a sign-in. The passage quoted for the two kind terms defines an application component, which does not support a list of kinds. The kinds application and office tool keep 1.2's definitions with no source. All six are kept by pack 1, decision 3, with a tier 1 source owed; NIST's glossary defines "application" as "A software program hosted by an information system" (from SP 800-137), a lead.
+- **A second source for terminal automation.** Its definition comes from one product's type-approval certificate, a regulator's document; the features it lists may be that product's. A second source is owed (pack 1 names ILTA).
+- **The kinds' path.** The kinds keep 1.2's bare `kind/` path, while the capabilities use `system-capability/`. `system-kind/` would say what they are kinds of (TECH-Q-5, rule 4); a rename is cheaper before the release. Left for the stand-in.
+- **The office merge.** A kind and a capability are different things, so "held: no public source" would also fit the office capability. Left for the stand-in to confirm.
+- **Two shape gaps.** No shape asks a level for a label, definition and source, or stops a capability from being both under a level and a top concept; the batch test checks both.
+- **The cross-module test.** On this branch it sees the core and the lane module only; the claim that value-stream uses `dsbp:Capability` is checked when the modules meet.
+- **The stand-in's decision record.** The build script and test cite it by its number, 0104 in the register's series, which the build thread adds to the register.
 - **A link between `SystemCapability` and value-stream's `Capability`**, for the integration module.
 
 ## Tests
@@ -127,10 +138,10 @@ The examples are the AVEVA PI System on data historian, LexisNexis Bridger Insig
 
 - S-1: no `w3id.org/mpc` IRI and no company term in the module, its shapes, manifest or change log.
 - S-2: `System` has no members, and the kinds are application and office tool only.
-- S-3: each term has a label, a definition and a tier 1 public source, with a passage from that source in `quotes.csv`.
+- S-3: each capability, level and structural term has a label, a definition and a public source, a tier 1 source among them except the four structural terms kept with one owed, no vendor page, and a passage from a cited source in `quotes.csv`. The two kinds are retained terms and are not checked here.
 - S-4: the capabilities and their levels are exactly those of the build's data, and no held capability is in the module.
 - S-5: each capability-to-process link is in `links.csv`, on a process of the working core.
-- S-6: each product is a labelled example on its vendor's page, which no definition cites.
+- S-6: each product is a labelled example on its vendor's page, and no vendor page in `sources.csv` is cited as a source.
 - S-7: the shapes conform on the module and the core together, and reject a vendor page cited as a source, a company system typed as a working document, a link to something that is not a process, and an example with no page record.
 - S-8: questions 6 and 69 return what `links.csv` and the examples give.
 - S-9: one map row per baseline term and source; the module passes checks V1 to V9 in module mode; no IRI it declares is declared by the core or another module.

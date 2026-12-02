@@ -9,10 +9,11 @@ below is shown failing on a broken copy.
 
 * S-1 no IRI under https://w3id.org/mpc/ and no company term in the module, its shapes or its manifest.
 * S-2 the System class has no members, and the system-kind list holds application and office tool only.
-* S-3 each capability and each structural term has one label, one definition and a complete public source, each source
-  tier 1, with a passage quoted word for word in quotes.csv from a source it cites; no internal source.
-* S-4 the capability list is exactly the 9 sourced capabilities under the 3 ISA-95 levels that a source places them
-  at; every held capability is in held.csv with its reason and none is in the module.
+* S-3 each capability, level and structural term has one label, one definition and a complete public source, a tier 1
+  source among them (except the four structural terms kept with a tier 1 source owed), no vendor page, with a passage
+  quoted word for word in quotes.csv from a source it cites; no internal source.
+* S-4 the capability list is exactly the 8 sourced capabilities, 2 under the ISA-95 levels that ISA's overview places
+  them at and the rest top concepts; every held capability is in held.csv with its reason and none is in the module.
 * S-5 the 4 capability-to-process links, each to a process of the working core, each with a passage in links.csv from a
   source the capability cites.
 * S-6 each off-the-shelf product is a labelled example on its vendor's page, which no definition cites.
@@ -57,16 +58,17 @@ CAP = "https://w3id.org/ds-bp/ontology/system-capability/"
 SYSTEM_DIR = DSBP_ROOT / "ontology" / "system"
 MIGRATION = DSBP_ROOT / "migration"
 LEVELS = {"isa-95-level-2", "isa-95-level-3", "isa-95-level-4"}
-CAPABILITIES = {"process-control": "isa-95-level-2", "supervisory-control-and-data-acquisition": "isa-95-level-3",
-                "manufacturing-execution": "isa-95-level-3", "enterprise-resource-planning": "isa-95-level-4",
+CAPABILITIES = {"process-control": "isa-95-level-2", "supervisory-control-and-data-acquisition": None,
+                "manufacturing-execution": "isa-95-level-3",
                 "data-historian": None, "laboratory-informatics": None, "terminal-automation": None,
                 "sanctions-screening": None, "retail-point-of-sale": None}
 LINKS = {("terminal-automation", "DSBP-P-000427"), ("supervisory-control-and-data-acquisition", "DSBP-P-000690"),
          ("sanctions-screening", "DSBP-P-000624"), ("retail-point-of-sale", "DSBP-P-000714")}
 EXAMPLES = {("data-historian", "https://www.aveva.com/en/products/aveva-pi-system/"),
             ("sanctions-screening",
-             "https://lexisnexisrisk.com/en-us/business-services/products/bridger-insight-xg"),
-            ("enterprise-resource-planning", "https://www.sap.com/products/erp/s4hana.html")}
+             "https://lexisnexisrisk.com/en-us/business-services/products/bridger-insight-xg")}
+# Kept by decision pack 1, decision 3 on a tier 3 source (a secondary copy of ArchiMate 3.2), with a tier 1 source owed.
+SOURCE_OWED = {"SystemKind", "systemKind", "systemCapability", "capabilityUsedIn"}
 STRUCTURAL = ["System", "SystemKind", "systemKind", "SystemCapability", "SystemCapabilities", "systemCapability",
               "capabilityUsedIn"]
 TAXONOMY = REPO / "skills" / "ontology" / "scripts" / "check_taxonomy.py"
@@ -201,7 +203,10 @@ def s3(module: rdflib.Graph) -> list[str]:
         if None in keys:
             fails.append(f"{key} cites a source sources.csv does not list")
             continue
-        fails += [f"{key} cites {k}, which is not tier 1" for k in sorted(keys) if srcs[k]["tier"] != "1"]
+        tiers = {srcs[k]["tier"] for k in keys}
+        fails += [f"{key} cites {k}, a vendor page" for k in sorted(keys) if srcs[k]["tier"] == "vendor example only"]
+        if "1" not in tiers and key not in SOURCE_OWED:
+            fails.append(f"{key} cites no tier 1 source")
         if not [q for q in quotes if q["term"] == key and q["source"] in keys and q["quote"].strip()]:
             fails.append(f"{key} has no quoted passage from a source it cites")
         fails += [f"{key} cites the internal source {s}" for s in cited
@@ -220,9 +225,12 @@ def test_s3_fails_on_a_copy_without_sources_or_with_a_vendor_source(module):
     bad = copy(module)
     bad.remove((cap("terminal-automation"), DCTERMS.source, None))
     bad.add((cap("data-historian"), DCTERMS.source, URIRef("https://www.aveva.com/en/products/aveva-pi-system/")))
+    bad.remove((cap("laboratory-informatics"), DCTERMS.source, None))
+    bad.add((cap("laboratory-informatics"), DCTERMS.source, URIRef("https://www.goodea.eu/archimate/reference/")))
     fails = s3(bad)
     assert any(f.startswith("terminal-automation cites no") for f in fails)
-    assert any("aveva-pi-system, which is not tier 1" in f for f in fails)
+    assert any("aveva-pi-system, a vendor page" in f for f in fails)
+    assert "laboratory-informatics cites no tier 1 source" in fails
 
 
 # S-4: the capability list --------------------------------------------------------------------------------------------
@@ -249,10 +257,10 @@ def s4(module: rdflib.Graph) -> list[str]:
     return fails
 
 
-def test_s4_the_capability_list_is_the_sourced_nine_under_three_levels(module):
+def test_s4_the_capability_list_is_the_sourced_eight_and_three_levels(module):
     assert s4(module) == []
     held = {r["capability"]: r["status"] for r in read("held.csv")}
-    assert len([s for s in held.values() if s == "held"]) == 13
+    assert len([s for s in held.values() if s == "held"]) == 14
     assert held["office-and-collaboration-software"] == "merged"
     for slug in ("energy-trading-and-risk-management", "refinery-planning", "refinery-scheduling",
                  "supply-and-distribution-planning", "fuel-pricing", "market-price-data-management",
@@ -329,6 +337,8 @@ def s6(module: rdflib.Graph) -> list[str]:
             fails.append(f"{page} is cited as a source")
         if not module.value(URIRef(page), RDFS.label):
             fails.append(f"{page} does not name its product")
+    fails += [f"{url} is a vendor page cited as a source" for url, r in sorted(srcs.items())
+              if r["tier"] == "vendor example only" and (None, DCTERMS.source, URIRef(url)) in module]
     return fails
 
 
@@ -338,7 +348,7 @@ def test_s6_products_are_labelled_examples_only(module):
 
 def test_s6_fails_on_a_copy_that_cites_a_vendor_page(module):
     bad = copy(module)
-    bad.add((cap("enterprise-resource-planning"), DCTERMS.source, URIRef("https://www.sap.com/products/erp/s4hana.html")))
+    bad.add((cap("process-control"), DCTERMS.source, URIRef("https://www.aveva.com/en/products/aveva-pi-system/")))
     assert any("is cited as a source" in f for f in s6(bad))
 
 
@@ -360,9 +370,9 @@ def test_s7_the_shapes_conform_on_the_module_and_the_core(module, core, shapes):
 def test_s7_the_shapes_reject_a_vendor_page_cited_as_a_source(module, core, shapes):
     """TECH-Q-4 (pack 2): a page of the "vendor example only" tier supports an example, never a definition."""
     bad = copy(module)
-    bad.add((cap("enterprise-resource-planning"), DCTERMS.source, URIRef("https://www.sap.com/products/erp/s4hana.html")))
+    bad.add((cap("process-control"), DCTERMS.source, URIRef("https://www.aveva.com/en/products/aveva-pi-system/")))
     ok, results = shacl(bad + core, shapes)
-    assert not ok and (URIRef("https://www.sap.com/products/erp/s4hana.html"), None) in [
+    assert not ok and (URIRef("https://www.aveva.com/en/products/aveva-pi-system/"), None) in [
         (f, None) for f, _ in results]
 
 
@@ -399,8 +409,7 @@ def expected(name: str) -> list[tuple]:
               "supervisory-control-and-data-acquisition": "Supervisory control and data acquisition",
               "sanctions-screening": "Sanctions screening",
               "retail-point-of-sale": "Retail point of sale and back office"}
-    products = {"data-historian": "AVEVA PI System", "sanctions-screening": "LexisNexis Bridger Insight XG",
-                "enterprise-resource-planning": "SAP S/4HANA"}
+    products = {"data-historian": "AVEVA PI System", "sanctions-screening": "LexisNexis Bridger Insight XG"}
     if name == "q06a-systems-for-process":
         return sorted((d.NEW_PROC + p, CAP + c, labels[c]) for c, p in LINKS)
     if name == "q06b-processes-for-system":
@@ -474,7 +483,7 @@ def test_s9_the_map_has_one_row_per_term_and_source(map_rows, baseline):
         "kind/application": "retained", "kind/office-tool": "retained"}
     assert sum(k.startswith("system/") for k, v in status.items() if v == "excluded") == 49
     kept = {r["new_iri"] for r in srcs if r["status"] != "excluded"}
-    assert kept == {e for _, e in EXAMPLES if "sap.com" not in e} and len(kept) == 2
+    assert kept == {e for _, e in EXAMPLES} and len(kept) == 2
     assert {r["status"] for r in srcs} == {"retained", "excluded"}
     assert not [r for r in map_rows if r["status"] == "deprecated"]
     assert all(r["note"].strip() for r in map_rows)

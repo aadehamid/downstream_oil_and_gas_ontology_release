@@ -41,7 +41,6 @@ https://w3id.org/ds-bp/ontology/source/vendor-sap-s4hana-help
 https://w3id.org/ds-bp/ontology/source/vendor-sirion
 https://w3id.org/ds-bp/ontology/supports
 https://w3id.org/ds-bp/ontology/system-capability/data-historian
-https://w3id.org/ds-bp/ontology/system-capability/enterprise-resource-planning
 https://w3id.org/ds-bp/ontology/system-capability/isa-95-level-2
 https://w3id.org/ds-bp/ontology/system-capability/isa-95-level-3
 https://w3id.org/ds-bp/ontology/system-capability/isa-95-level-4
@@ -135,4 +134,3 @@ https://www.conexxus.org/ourwork/posback-office-standards
 https://www.ecfr.gov/api/versioner/v1/full/2026-11-01/title-49.xml?part=195&section=195.446
 https://www.goodea.eu/archimate/reference/
 https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard
-https://www.sap.com/products/erp/s4hana.html

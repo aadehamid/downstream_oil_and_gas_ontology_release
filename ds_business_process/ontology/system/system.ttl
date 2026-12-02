@@ -18,23 +18,12 @@ dsbp:capabilityUsedIn a owl:ObjectProperty ;
     dcterms:rights "Licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/."@en ;
     dcterms:title "Downstream Oil and Gas Business Process Ontology: System"@en .
 
-cap:enterprise-resource-planning a skos:Concept,
-        dsbp:SystemCapability ;
-    dcterms:source <https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard> ;
-    skos:altLabel "ERP"@en ;
-    skos:broader cap:isa-95-level-4 ;
-    skos:definition "Supports the activities related to running a business, at the level above manufacturing operations; enterprise resource planning (ERP) systems are the systems ISA-95 names at this level."@en ;
-    skos:example <https://www.sap.com/products/erp/s4hana.html> ;
-    skos:inScheme dsbp:SystemCapabilities ;
-    skos:notation "enterprise-resource-planning"^^xsd:string ;
-    skos:prefLabel "Enterprise resource planning"@en .
-
 cap:manufacturing-execution a skos:Concept,
         dsbp:SystemCapability ;
     dcterms:source <https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard> ;
     skos:altLabel "MES"@en ;
     skos:broader cap:isa-95-level-3 ;
-    skos:definition "Manages manufacturing operations at the level between the control of physical processes and the running of the business; manufacturing execution systems (MES) are the systems ISA-95 names at this level."@en ;
+    skos:definition "Manages manufacturing operations, as manufacturing execution systems (MES) do at Level 3 of the ISA-95 model, as ISA's overview of the standard describes it."@en ;
     skos:inScheme dsbp:SystemCapabilities ;
     skos:notation "manufacturing-execution"^^xsd:string ;
     skos:prefLabel "Manufacturing execution"@en .
@@ -48,19 +37,6 @@ cap:process-control a skos:Concept,
     skos:inScheme dsbp:SystemCapabilities ;
     skos:notation "process-control"^^xsd:string ;
     skos:prefLabel "Process control"@en .
-
-cap:supervisory-control-and-data-acquisition a skos:Concept,
-        dsbp:SystemCapability ;
-    dcterms:source <https://csrc.nist.gov/glossary/term/supervisory_control_and_data_acquisition>,
-        <https://www.ecfr.gov/api/versioner/v1/full/2026-11-01/title-49.xml?part=195&section=195.446>,
-        <https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard> ;
-    skos:altLabel "SCADA"@en ;
-    skos:broader cap:isa-95-level-3 ;
-    skos:definition "Gathers and processes data and applies operational controls over long distances, as on pipeline systems, and so manages operations spread over a wide area."@en ;
-    skos:inScheme dsbp:SystemCapabilities ;
-    skos:notation "supervisory-control-and-data-acquisition"^^xsd:string ;
-    skos:prefLabel "Supervisory control and data acquisition"@en ;
-    dsbp:capabilityUsedIn <https://w3id.org/ds-bp/ontology/process/DSBP-P-000690> .
 
 dsbp:systemCapability a owl:ObjectProperty ;
     rdfs:label "system capability"@en ;
@@ -143,6 +119,14 @@ cap:data-historian a skos:Concept,
     skos:prefLabel "Data historian"@en ;
     skos:topConceptOf dsbp:SystemCapabilities .
 
+cap:isa-95-level-4 a skos:Concept ;
+    dcterms:source <https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard> ;
+    skos:definition "The level of the ISA-95 model, as ISA's overview of the standard describes it, of all the activities related to running a business, which the overview says includes enterprise resource planning (ERP) systems."@en ;
+    skos:inScheme dsbp:SystemCapabilities ;
+    skos:notation "isa-95-level-4"^^xsd:string ;
+    skos:prefLabel "Business planning and logistics (ISA-95 Level 4)"@en ;
+    skos:topConceptOf dsbp:SystemCapabilities .
+
 cap:laboratory-informatics a skos:Concept,
         dsbp:SystemCapability ;
     dcterms:source <https://store.astm.org/e1578-18.html> ;
@@ -172,6 +156,18 @@ cap:sanctions-screening a skos:Concept,
     skos:prefLabel "Sanctions screening"@en ;
     skos:topConceptOf dsbp:SystemCapabilities ;
     dsbp:capabilityUsedIn <https://w3id.org/ds-bp/ontology/process/DSBP-P-000624> .
+
+cap:supervisory-control-and-data-acquisition a skos:Concept,
+        dsbp:SystemCapability ;
+    dcterms:source <https://csrc.nist.gov/glossary/term/supervisory_control_and_data_acquisition>,
+        <https://www.ecfr.gov/api/versioner/v1/full/2026-11-01/title-49.xml?part=195&section=195.446> ;
+    skos:altLabel "SCADA"@en ;
+    skos:definition "Gathers and processes data and applies operational controls over long distances, as on pipeline systems."@en ;
+    skos:inScheme dsbp:SystemCapabilities ;
+    skos:notation "supervisory-control-and-data-acquisition"^^xsd:string ;
+    skos:prefLabel "Supervisory control and data acquisition"@en ;
+    skos:topConceptOf dsbp:SystemCapabilities ;
+    dsbp:capabilityUsedIn <https://w3id.org/ds-bp/ontology/process/DSBP-P-000690> .
 
 cap:terminal-automation a skos:Concept,
         dsbp:SystemCapability ;
@@ -209,13 +205,6 @@ cap:terminal-automation a skos:Concept,
     dcterms:title "49 CFR 195.446 Control room management"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
-<https://www.sap.com/products/erp/s4hana.html> a dcterms:BibliographicResource ;
-    rdfs:label "SAP S/4HANA"@en ;
-    dcterms:hasVersion "undated product page"@en ;
-    dcterms:publisher "SAP"@en ;
-    dcterms:title "SAP S/4HANA Cloud Public Edition"@en ;
-    dsbp:accessDate "2026-12-02"^^xsd:date .
-
 dsbp:System a owl:Class ;
     rdfs:label "system"@en ;
     dcterms:source <https://csrc.nist.gov/glossary/term/information_system> ;
@@ -223,23 +212,15 @@ dsbp:System a owl:Class ;
 
 cap:isa-95-level-2 a skos:Concept ;
     dcterms:source <https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard> ;
-    skos:definition "The ISA-95 level of the systems that monitor and supervise physical processes, such as programmable logic controllers (PLCs), distributed control systems (DCSs) and other control devices."@en ;
+    skos:definition "The level of the ISA-95 model, as ISA's overview of the standard describes it, of the monitoring and supervising of physical processes, through programmable logic controllers (PLCs), distributed control systems (DCSs) and other control devices."@en ;
     skos:inScheme dsbp:SystemCapabilities ;
     skos:notation "isa-95-level-2"^^xsd:string ;
     skos:prefLabel "Monitoring and supervising control (ISA-95 Level 2)"@en ;
     skos:topConceptOf dsbp:SystemCapabilities .
 
-cap:isa-95-level-4 a skos:Concept ;
-    dcterms:source <https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard> ;
-    skos:definition "The ISA-95 level of all the activities related to running a business, which includes enterprise resource planning (ERP) systems."@en ;
-    skos:inScheme dsbp:SystemCapabilities ;
-    skos:notation "isa-95-level-4"^^xsd:string ;
-    skos:prefLabel "Business planning and logistics (ISA-95 Level 4)"@en ;
-    skos:topConceptOf dsbp:SystemCapabilities .
-
 cap:isa-95-level-3 a skos:Concept ;
     dcterms:source <https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard> ;
-    skos:definition "The ISA-95 level of the systems that manage manufacturing operations, such as manufacturing execution systems (MES) and supervisory control and data acquisition (SCADA)."@en ;
+    skos:definition "The level of the ISA-95 model, as ISA's overview of the standard describes it, of the systems that manage manufacturing operations, such as manufacturing execution systems (MES)."@en ;
     skos:inScheme dsbp:SystemCapabilities ;
     skos:notation "isa-95-level-3"^^xsd:string ;
     skos:prefLabel "Manufacturing operations management (ISA-95 Level 3)"@en ;
@@ -268,12 +249,12 @@ dsbp:SystemCapability a owl:Class ;
     rdfs:label "system capability"@en ;
     dcterms:source <https://www.goodea.eu/archimate/reference/>,
         <https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard> ;
-    skos:definition "A kind of work that a system does, named by the activity and not by any product or technology, such as process control or enterprise resource planning. A system may have several capabilities. Off-the-shelf products appear only as labelled examples."@en .
+    skos:definition "A kind of work that a system does, named by the activity and not by any product or technology, such as process control or laboratory informatics. A system may have several capabilities. Off-the-shelf products appear only as labelled examples."@en .
 
 dsbp:SystemCapabilities a skos:ConceptScheme ;
     rdfs:label "system capabilities"@en ;
     dcterms:source <https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard> ;
-    skos:definition "The code list of system capabilities. A capability sits under the ISA-95 level that a cited source places it at; a capability no source places at a level is a top concept."@en ;
+    skos:definition "The code list of system capabilities, with the three levels of the ISA-95 model, as ISA's overview of the standard describes them, that group some of them. A capability sits under a level only where a cited source places it there; the others are top concepts."@en ;
     skos:hasTopConcept cap:data-historian,
         cap:isa-95-level-2,
         cap:isa-95-level-3,
@@ -281,5 +262,6 @@ dsbp:SystemCapabilities a skos:ConceptScheme ;
         cap:laboratory-informatics,
         cap:retail-point-of-sale,
         cap:sanctions-screening,
+        cap:supervisory-control-and-data-acquisition,
         cap:terminal-automation .
 
