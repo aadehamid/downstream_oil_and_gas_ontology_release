@@ -115,10 +115,9 @@ def test_a_pytest_setting_under_ds_business_process_takes_the_full_lane(repo, na
     assert lane(repo, write(name)) == "full"
 
 
-def test_the_lane_does_not_depend_on_the_user_s_quote_path_setting(repo, tmp_path):
+def test_the_lane_does_not_depend_on_the_user_s_quote_path_setting(repo, tmp_path_factory):
     """With core.quotePath=false in the user's own settings, Git would print a non-ASCII name as it is."""
-    home = tmp_path / "home"
-    home.mkdir()
+    home = tmp_path_factory.mktemp("home")  # outside the repository, so its .gitconfig is not committed
     (home / ".gitconfig").write_text("[core]\n\tquotePath = false\n", encoding="utf-8")
     old = dict(ENV)
     ENV.update(HOME=str(home), XDG_CONFIG_HOME=str(home))
