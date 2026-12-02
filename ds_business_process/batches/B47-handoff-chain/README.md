@@ -27,7 +27,7 @@ For the fact the core gains:
 
 The rule's record is already in the core (batch B37) and is cited under its address. The approved list gains the node. The process, term, source and fact maps and the removals list do not change: the fact is new, so none of 1.2's facts is restored.
 
-The core gains 9 triples: 1 direct triple and 8 on the fact node. Nothing is removed. It holds 580 processes and 3 fact nodes, up from 2. V5 stays at 3, the three company names the core keeps on purpose. The taxonomy gate still reports 4 failures, TX-3's and TX-4's, as B28's list says. The batch adds no source, so V5 stays at 3 with it in the core. The script now refuses a regulator-or-standard fact that rests on no tier-1 source, by the tier in this batch's list or in the source register.
+The core gains 9 triples: 1 direct triple and 8 on the fact node. Nothing is removed. It holds 580 processes and 3 fact nodes, up from 2. V5 stays at 3, the three company names the core keeps on purpose. The taxonomy gate still reports 4 failures, TX-3's and TX-4's, as B28's list says. The script now refuses a regulator-or-standard fact that rests on no tier-1 source, by the tier in this batch's list or in the source register.
 
 ## Held for the owner: the plan, the schedule and blending
 
@@ -40,7 +40,7 @@ The core gains 9 triples: 1 direct triple and 8 on the fact node. Nothing is rem
 
 The independent review's first round found both problems, and the owner has been asked whether to count NIST's contractor report as ISA-95 evidence. If the owner does, both links can go in marked as resting on a tier 2 restatement; a reading consistent with the core's boundaries maps Production Scheduling to Level 4's basic plant production schedule and runs the handoff to blending through Daily Execution Planning. If not, they wait for the standard's own text or 3 refiners' filings. Either way, competency question 39's graph part, which follows `dependsOnOutputOf`, `triggeredBy` and `informedBy` from a changed process, still finds nothing from Refinery Planning and Optimization: `requires` is not one of its predicates.
 
-On the chapter's standing: it says its material "is taken from" Annex D and Section 5.1 of ANSI/ISA-S95.00.01-2000, which does not promise the standard's words throughout; it is counted tier 1 here only on the chapter's own claim, and no fact in the core rests on it. Its authors are at NIST and Purdue University, and NIST's publications portal serves the file; no issue date is recorded, since the saved text prints none.
+On the chapter's standing: it says its material "is taken from" Annex D and Section 5.1 of ANSI/ISA-S95.00.01-2000, which does not promise the standard's words throughout; it is counted tier 1 here only on the chapter's own claim, and no fact in the core rests on it. That tier is unsettled until the owner answers: the script's tier check would let DSBP-F-000011 through on the chapter, so that link is held by judgement, not by the script. Before either link is revived, the owner should also say whether quoting ANSI/ISA text through the chapter is acceptable, as ISO and IEC text is never quoted. Its authors are at NIST and Purdue University, and NIST's publications portal serves the file; no issue date is recorded, since the saved text prints none.
 
 ## Limits of DSBP-F-000012
 

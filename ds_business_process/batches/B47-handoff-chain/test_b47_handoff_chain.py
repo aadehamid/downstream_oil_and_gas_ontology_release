@@ -471,7 +471,7 @@ def test_the_readme_states_the_facts_and_figures(counts):
         c["added"], c["direct"], c["on_nodes"]]
     assert figures(r"It holds N processes and N fact nodes, up from N", text) == [
         c["processes"], c["facts"], c["facts_before"]]
-    assert figures(r"V5 stays at N", text) == [V5, V5]
+    assert figures(r"V5 stays at N", text) == [V5]
     assert figures(r"N failures, TX-3's", text) == [TAXONOMY_FAILS]
 
 
