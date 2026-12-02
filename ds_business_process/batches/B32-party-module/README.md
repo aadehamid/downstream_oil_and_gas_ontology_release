@@ -2,7 +2,7 @@
 
 This batch brings 1.2's party module across to the new namespace, through the ontology skill's `references/new-module.md`, as batch B29 brought the lane module. The party module says who the business deals with: a party (a person or an organization), the roles it plays (buyer, carrier, shipper and so on), its customer accounts and classes, its sites, the brands and agreements it works under, and the products it buys. It is the second module after the core.
 
-Status: applied as a candidate, DSBP-DEC-0107 (Proposed (delegated under DSBP-DEC-0040), pending the independent review). There is no release: the module's 1.0.0 waits for the owner's approval (`new-module.md`, rule 4). `build_candidate.py` writes the module, its shapes and manifest under `../../ontology/party/`, the module's map, its approved list and its files map under `../../migration/`, the queries and answers of competency questions 19 to 23 and 25 under `../../regression/`, and the two must-be-empty queries under `negative-queries/`.
+Status: applied as a candidate, DSBP-DEC-0107 (Decided (delegated under DSBP-DEC-0040)). There is no release: the module's 1.0.0 waits for the owner's approval (`new-module.md`, rule 4). `build_candidate.py` writes the module, its shapes and manifest under `../../ontology/party/`, the module's map, its approved list and its files map under `../../migration/`, the queries and answers of competency questions 19 to 23 and 25 under `../../regression/`, and the two must-be-empty queries under `negative-queries/`.
 
 ## Where the decisions come from
 
