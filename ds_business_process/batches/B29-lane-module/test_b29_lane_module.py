@@ -485,8 +485,9 @@ def counts(module, map_rows, baseline, process_rows, outputs):
             "placements": len(placed_new), "rows": len(map_rows), "files": len(files),
             "generalized": sum(r["disposition"] == "migrate-generalized" for r in files),
             "superseded": sum(r["disposition"] == "superseded" for r in files),
+            "as_is": sum(r["disposition"] == "migrate-as-is" for r in files),
             "built": sum(b.endswith("(built by batch B29)") for b in basis),
-            "later": sum("not built by batch B29" in b for b in basis),
+            "later": sum("written with the module's first release" in b for b in basis),
             "history": basis.count("pending owner (HC-3)"),
             "named": sum(r["named_by_paper"] == "yes" for r in read_definition_terms()),
             "unnamed": sum(r["named_by_paper"] == "no" for r in read_definition_terms()),
@@ -513,7 +514,12 @@ def test_the_files_map_holds_every_lane_file_of_the_baseline(outputs):
             assert (REPO / r["target_path"]).is_file(), r["target_path"]
         history = "/previous/" in r["path"] or r["path"].endswith("releases/lane/CHANGELOG.md")
         assert (r["basis"] == "pending owner (HC-3)") == history, r["path"]
-        assert bool(r["target_path"]) != history and (r["kind"] == "excluded") == history
+        assert bool(r["target_path"]) != history and (r["kind"] == "excluded") == (r["disposition"] == "superseded")
+    # Review round 2, N2: the process authority's list of the lanes migrates as it is, as the draft has it.
+    lanes_json = next(r for r in rows if r["path"].endswith("business_process/office_lanes.json"))
+    assert (lanes_json["disposition"], lanes_json["kind"], lanes_json["target_path"]) == (
+        "migrate-as-is", "as-is", "ds_business_process/process-authority/office_lanes.json")
+    assert "not built by batch B29" in lanes_json["basis"] and "three migrating files read it" in lanes_json["basis"]
     on_disk = sorted(p.relative_to(REPO).as_posix() for p in (REPO / "business_architecture").rglob("*")
                      if p.is_file() and "lane" in p.relative_to(REPO).as_posix().lower())
     assert sorted(r["path"] for r in rows) == on_disk
@@ -528,10 +534,12 @@ def test_the_readme_states_the_figures(counts):
     assert figures(r"The N placements move to", text) == [c["placements"]]
     assert figures(r"The core keeps all N processes: N retained and N relabeled", text) == [
         c["placements"], c["retained"], c["relabeled"]]
-    assert figures(r"holds the module's N rows: N migrate-generalized and N superseded", text) == [
-        c["files"], c["generalized"], c["superseded"]]
-    assert figures(r"N rows name what this batch built, N wait for the module's first release, and N are 1.2's "
-                   r"release history", text) == [c["built"], c["later"], c["history"]]
+    assert figures(r"holds the module's N rows: N migrate-generalized, N superseded and N migrate-as-is", text) == [
+        c["files"], c["generalized"], c["superseded"], c["as_is"]]
+    assert figures(r"N rows name what this batch built, N wait for the module's first release, N migrates as it is "
+                   r"with the process authority, and N are 1.2's release history", text) == [
+        c["built"], c["later"], c["as_is"], c["history"]]
+    assert "The count columns" in text
     assert figures(r"Of the N terms in the lanes' definitions, the paper names N for the lane, N for another office, "
                    r"and N not at all", text) == [c["named"] + c["elsewhere"] + c["unnamed"], c["named"],
                                                    c["elsewhere"], c["unnamed"]]
@@ -539,6 +547,7 @@ def test_the_readme_states_the_figures(counts):
         assert f"| {r['term']} |" in text
     assert "below the evidence rule" in text and "Evidence owed for each lane" in text
     assert "ecfr-17-23-600" in text and "Item 7A" in text
+    assert "three or more independent companies" in text and "went to the owner in the project thread on 2026-12-01" in text
     assert figures(r"the map has N rows", text) == [c["rows"]]
     for slug in PLACED.values():
         assert slug.replace("-", " ") in text
@@ -560,8 +569,8 @@ def test_the_decision_row_holds_the_choice_and_figures(counts):
     assert figures(r"moves the module's N terms", cells[2]) == [c["terms"]]
     assert figures(r"re-points its N placements", cells[2]) == [c["placements"]]
     assert figures(r"`migration/lane-term-map.csv` has N rows", cells[2]) == [c["rows"]]
-    assert figures(r"`migration/lane-files.csv` holds the module's N rows: N migrate-generalized and N superseded",
-                   cells[2]) == [c["files"], c["generalized"], c["superseded"]]
+    assert figures(r"`migration/lane-files.csv` holds the module's N rows: N migrate-generalized, N superseded and "
+                   r"N migrate-as-is", cells[2]) == [c["files"], c["generalized"], c["superseded"], c["as_is"]]
     assert figures(r"N of them wait for the owner's card HC-3", cells[2]) == [c["history"]]
     assert "below the evidence rule" in cells[2] and "Same shape, new home" in cells[2]
     assert "three offices" in cells[2] and "DSBP-P-000295" in cells[2] and "provisional" in cells[2]
@@ -575,6 +584,7 @@ def test_build_status_records_the_batch(counts):
                    status) == [counts["terms"], counts["placements"]]
     assert "`migration/lane-files.csv`" in status and "`migration/files.csv` starts" not in status
     assert "below the evidence rule" in status
+    assert "went to the owner in the project thread on 2026-12-01" in status
 
 
 def test_the_source_register_lists_the_ccro_paper_with_its_citations(module):

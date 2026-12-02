@@ -1745,6 +1745,24 @@ def test_v2_fails_when_a_retained_module_term_changes_its_label_definition_notat
     assert any("front-office" in f and "differs from the baseline" in f for f in fails), fails
 
 
+@pytest.mark.parametrize("term, predicate, value", [
+    ("officeLane", RDFS.label, Literal("lane of the office", lang="en")),
+    ("OfficeLane", RDFS.label, Literal("Desk", lang="en")),
+    ("lane/front-office", SKOS.topConceptOf, URIRef(f"{d.DSBP}OtherLanes")),
+    ("officeLane", RDFS.range, URIRef(f"{d.DSBP}OtherLane")),
+])
+def test_v2_fails_when_a_retained_module_term_changes_its_rdfs_label_top_concept_or_range(
+        lane_baseline, lane_rows, lane_candidate, core_process_rows, term, predicate, value):
+    """Review round 2, N1: the property, the class and the code list carry their label in rdfs:label; a lane names its
+    list in skos:topConceptOf; the property names its class in rdfs:range."""
+    subject = URIRef(f"{d.DSBP}{term}")
+    assert list(lane_candidate.objects(subject, predicate))
+    bad = copy(lane_candidate)
+    bad.set((subject, predicate, value))
+    fails = d.module_moved(lane_baseline, lane_rows, bad, core_process_rows, LANE_NS)
+    assert any(f"term {term.split('/')[-1]} " in f and d.local_id(str(predicate)) in f for f in fails), fails
+
+
 def test_v9_runs_only_the_listed_queries(tmp_path, lane_candidate):
     query = f"SELECT ?p WHERE {{ ?p <{d.DSBP}officeLane> <{d.DSBP}lane/front-office> }}"
     qs, ans = _q(tmp_path, query, f"p\n{d.NEW_PROC}DSBP-P-000230\n")

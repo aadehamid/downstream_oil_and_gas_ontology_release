@@ -225,7 +225,8 @@ def file_rows() -> list[dict]:
     """The lane rows of the files map, in the columns of the full files map's draft (wave 1): each of 1.2's 23 files
     about the lane module, with what batch B29 built for it. The builder of the full files map
     takes these rows' targets; the count columns are its own and stay empty here. A file whose content the module now
-    holds is superseded, with the module file as its successor; the release history waits for the owner's card HC-3."""
+    holds is superseded, with kind "excluded" as the draft has it and the module file as its successor in target_path;
+    the release history waits for the owner's card HC-3."""
     ba = "business_architecture"
     lane = "ds_business_process/ontology/lane"
     batch = "ds_business_process/batches/B29-lane-module"
@@ -233,22 +234,25 @@ def file_rows() -> list[dict]:
     later = f"{DECISION}; not built by batch B29: written with the module's first release (Step 10)"
     history = "pending owner (HC-3)"
     rows = [
-        (f"{ba}/business_process/office_lanes.json", "superseded", "rebuilt", f"{lane}/lane.ttl",
-         "1.2's internal list of the lanes; its 4 lanes and their definitions are in the module, which cites a public "
-         "source instead", built),
+        (f"{ba}/business_process/office_lanes.json", "migrate-as-is", "as-is",
+         "ds_business_process/process-authority/office_lanes.json",
+         "1.2's list of the lanes, part of the process authority; the module holds its 4 lanes and their definitions "
+         "and cites a public source instead",
+         f"{DECISION}; not built by batch B29: it migrates as it is, as the draft has it, since three migrating files "
+         "read it (business_process/test_business_process.py, HOW-TO-UPDATE.md and kpi-intake/pick-lists.json)"),
         (f"{ba}/ontology/lane/README.html", "migrate-generalized", "rebuilt", f"{lane}/README.html",
          "the module's guide, regenerated from the Markdown", later),
         (f"{ba}/ontology/lane/README.md", "migrate-generalized", "generalized", f"{lane}/README.md",
          "the module's guide", later),
-        (f"{ba}/ontology/lane/build_lanes.py", "superseded", "rebuilt", f"{batch}/build_candidate.py",
+        (f"{ba}/ontology/lane/build_lanes.py", "superseded", "excluded", f"{batch}/build_candidate.py",
          "the batch script builds the module from 1.2's release", built),
-        (f"{ba}/ontology/lane/lanes.ttl", "superseded", "rebuilt", f"{lane}/lane.ttl",
+        (f"{ba}/ontology/lane/lanes.ttl", "superseded", "excluded", f"{lane}/lane.ttl",
          "its placements are in the module", built),
-        (f"{ba}/ontology/lane/shapes.ttl", "superseded", "rebuilt", f"{lane}/lane-shapes.ttl",
+        (f"{ba}/ontology/lane/shapes.ttl", "superseded", "excluded", f"{lane}/lane-shapes.ttl",
          "the same 3 shapes, in the module's shapes file", built),
-        (f"{ba}/ontology/lane/test_lanes.py", "superseded", "rebuilt", f"{batch}/test_b29_lane_module.py",
+        (f"{ba}/ontology/lane/test_lanes.py", "superseded", "excluded", f"{batch}/test_b29_lane_module.py",
          "the batch test checks the placements, inheritance and shapes", built),
-        (f"{ba}/ontology/lane/vocabulary.ttl", "superseded", "rebuilt", f"{lane}/lane.ttl",
+        (f"{ba}/ontology/lane/vocabulary.ttl", "superseded", "excluded", f"{lane}/lane.ttl",
          "its terms are in the module", built),
         (f"{ba}/ontology/regression/queries/q09a-lane-processes.rq", "migrate-generalized", "generalized",
          "ds_business_process/regression/queries/q09a-lane-processes.rq", "the new prefix", built),

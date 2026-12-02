@@ -580,12 +580,12 @@ def placements_moved(baseline: rdflib.Graph, placement_rows: list[dict], candida
 
 
 # What a retained module term keeps: its label, definition, notation and scheme (DSBP-DEC-0102, review round 1).
-KEPT = (SKOS.prefLabel, SKOS.definition, SKOS.notation, SKOS.inScheme)
+KEPT = (SKOS.prefLabel, RDFS.label, SKOS.definition, SKOS.notation, SKOS.inScheme, SKOS.topConceptOf, RDFS.range)
 
 
 def terms_kept(baseline: rdflib.Graph, term_rows: list[dict], candidate: rdflib.Graph) -> list[str]:
-    """Part of V2 for a module: each retained term has, at its new IRI, the baseline's label, definition, notation and
-    scheme, the scheme moved with the module's terms. V3 cannot see these, since its approved list names every term
+    """Part of V2 for a module: each retained term has, at its new IRI, the baseline's labels (skos:prefLabel and
+    rdfs:label), definition, notation, scheme, top-concept link and range, each IRI moved with the module's terms. V3 cannot see these, since its approved list names every term
     whose citation a module batch rewrites."""
     fails = []
     for r in term_rows:
