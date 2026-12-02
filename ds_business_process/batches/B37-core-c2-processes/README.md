@@ -1,6 +1,6 @@
 # Batch B37: the 7 operations, legal and maintenance processes the owner approved
 
-Status: applied to the working core, DSBP-DEC-0112 (proposed, pending the independent review). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B36 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B36's (DSBP-DEC-0050).
+Status: applied to the working core, DSBP-DEC-0112 (decided). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B36 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B36's (DSBP-DEC-0050).
 
 ## Why
 
@@ -80,7 +80,7 @@ The research left five questions on C2 for the stand-in, who decided them in dec
 
 Owed, for a later batch:
 
-- Prevent and Respond to Spills and Releases (DSBP-P-000731): 49 CFR 195.52(a) as an evidence row and a source, and a clause naming the pipeline accident notice in its note.
+- Prevent and Respond to Spills and Releases (DSBP-P-000731): 49 CFR 195.52(a) as an evidence row and a source, and a clause naming the pipeline accident notice in its note and in its definition, since batch B36's final definition names its notices by rule, the National Response Center notice of 40 CFR 110.6 and the 24-hour report for underground storage tanks, and the one-hour pipeline notice is in neither (the quick check of 5d5df64, note 1).
 - Blend and Certify Finished Fuels: paragraphs (b)(1) and (b)(2) of 40 CFR 1090.1310, quoted, so that the definition can name the measurements (sulfur, and vapor pressure for summer gasoline); the scope of ASTM D1655, quoted to "Jet A and Jet A-1 aviation turbine fuel", so that a tier 1 passage names jet fuel; and 40 CFR 1090.1310(d) or (e), which name the blending manufacturer, to back "the blender" in Terminal Services' sentence, the stand-in's words.
 - Manage Equipment Reliability and Maintenance and 000688's widening: a second and third company's 10-K naming the inspection of refinery equipment, beside PBF Energy's; the tier 1 rows are about the process equipment the process safety rule covers.
 - 000688's new note does not say that the windows it coordinates include the integrity program's inspections, which batch B36's removed sentence said; Maintain Mechanical Integrity's note still says so.
