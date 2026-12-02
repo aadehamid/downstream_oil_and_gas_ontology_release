@@ -500,9 +500,9 @@ m:DSBP-M-000008 a skos:Concept,
     dsbp:directionOfBetter <https://w3id.org/ds-bp/ontology/direction/higher-is-better> ;
     dsbp:hasClassification [ dsbp:classificationReason "A ratio of times: available time over calendar time."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
-        [ dsbp:classificationReason "One company reports it. Named variant: a benchmarking firm's operational availability, which one company defines for its refineries; three companies report it. One company sets a target on a benchmarking firm operational availability, a third company for the named variant."@en ;
+        [ dsbp:classificationReason "A benchmarking firm's mechanical availability is the refining benchmark name, and one company reports it; operational availability is a named variant, which one company defines for its refineries and another targets."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/benchmark> ],
-        [ dsbp:classificationReason "4 refiners report or target it as a headline result: two companies report mechanical availability, one company reports operational availability, and one company targets it in pay."@en ;
+        [ dsbp:classificationReason "Four refiners report or target it as a headline result: two report mechanical availability, one reports operational availability, and one targets it in pay."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/typical-kpi> ] ;
     dsbp:hasComponent [ dsbp:componentLabel "available time" ;
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/numerator> ],
@@ -618,7 +618,7 @@ m:DSBP-M-000016 a skos:Concept,
         <https://www.energystar.gov/industrial_plants/earn-recognition/plant-certification/how-to-apply>,
         <https://www.hydrocarbonengineering.com/special-reports/05022015/Benchmarking-methodologies-193>,
         <https://www.valero.com/sites/default/files/valero-documents/2026-08/2026%20GPR%20FINAL%20Digital.pdf> ;
-    skos:definition "A refinery's actual energy use compared with a standard energy use for its configuration. A proprietary benchmark: named, with its owner and a 'defined by' link; no method is shipped."@en ;
+    skos:definition "A refinery's actual energy use compared with a standard energy use for its configuration. A proprietary benchmark: its method is not public."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000016" ;
     skos:prefLabel "Energy intensity index"@en ;
@@ -628,7 +628,7 @@ m:DSBP-M-000016 a skos:Concept,
     dsbp:directionOfBetter <https://w3id.org/ds-bp/ontology/direction/lower-is-better> ;
     dsbp:hasClassification [ dsbp:classificationReason "Compares physical energy use (ENERGY STAR)."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
-        [ dsbp:classificationReason "ENERGY STAR certifies refineries in the top quartile of it within their size class; two companies report against it. The typical-KPI role was dropped: only 2 companies verified."@en ;
+        [ dsbp:classificationReason "ENERGY STAR certifies refineries in the top quartile of it within their size class; two companies report against it."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/benchmark> ] ;
     dsbp:informsProcess process:DSBP-P-000684 ;
     dsbp:isMeasureOf process:DSBP-P-000227 ;
@@ -649,7 +649,7 @@ m:DSBP-M-000017 a skos:Concept,
     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/ratio> ;
     dsbp:hasClassification [ dsbp:classificationReason "A ratio of physical quantities (Ipieca)."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
-        [ dsbp:classificationReason "Ipieca, API and IOGP define energy intensity as energy use over a normalization factor such as production; one company reports energy per barrel. Not a typical KPI: two companies use the energy intensity index instead."@en ;
+        [ dsbp:classificationReason "Ipieca, API and IOGP define energy intensity as energy use over a normalization factor such as production; one company reports energy per barrel. Not a typical KPI: no standard presents it as one."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
     dsbp:hasComponent [ dsbp:componentMeasure m:DSBP-M-000059 ;
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/numerator> ],
@@ -863,7 +863,7 @@ m:DSBP-M-000028 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ],
         [ dsbp:classificationReason "Three companies set reduction targets on it; two companies report it."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/typical-kpi> ] ;
-    dsbp:hasComponent [ rdfs:comment "and scope2"@en ;
+    dsbp:hasComponent [ rdfs:comment "Scope 1, with Scope 2 where the company includes it"@en ;
             dsbp:componentMeasure m:DSBP-M-000026 ;
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/numerator> ],
         [ dsbp:componentLabel "refinery activity (variant)" ;
@@ -924,7 +924,7 @@ m:DSBP-M-000033 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/market> ],
         [ dsbp:classificationReason "Explains margin."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ],
-        [ dsbp:classificationReason "Drives which crudes to buy (one company light-heavy differential, one company tracks differentials)."@en ;
+        [ dsbp:classificationReason "Drives which crudes to buy; one company reports a light-heavy differential and another tracks differentials."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/decision-support> ] ;
     dsbp:hasComponent [ rdfs:comment "grade A"@en ;
             dsbp:componentMeasure m:DSBP-M-000029 ;
@@ -939,7 +939,7 @@ m:DSBP-M-000033 a skos:Concept,
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/market> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis>,
         <https://w3id.org/ds-bp/ontology/measure-role/decision-support> ;
-    dsbp:publicFormula [ dcterms:source <https://www.eia.gov/todayinenergy/detail.php?id=7110> ;
+    dsbp:publicFormula [ dcterms:source <https://www.sec.gov/Archives/edgar/data/1534504/000153450422000007/pbf-20211231.htm> ;
             dsbp:expression "price of benchmark grade - price of other grade" ] ;
     dsbp:unitOfMeasure "US dollars per barrel" .
 
@@ -1159,7 +1159,7 @@ m:DSBP-M-000045 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/financial> ],
         [ dsbp:classificationReason "Explains retail fuel contribution."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ],
-        [ dsbp:classificationReason "Three companies report it as the headline fuel result each quarter; two companies too."@en ;
+        [ dsbp:classificationReason "Three companies report it as the headline fuel result each quarter."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/typical-kpi> ] ;
     dsbp:hasComponent [ dsbp:componentLabel "retail fuel margin" ;
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/numerator> ],
@@ -1992,7 +1992,7 @@ m:DSBP-M-000090 a skos:Concept,
     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/ratio> ;
     dsbp:hasClassification [ dsbp:classificationReason "A rate of events over hours (SASB EM-RM-320a.1)."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
-        [ dsbp:classificationReason "SASB EM-RM-320a.1 asks for it; Ipieca defines a near miss; five companies report or define it. ISSB proposes to drop the rate. Analysis role only: ISSB's reason for dropping it is that its criteria are preparer-determined."@en ;
+        [ dsbp:classificationReason "SASB EM-RM-320a.1 asks for it, and Ipieca defines a near miss. ISSB proposes to drop the rate, since its criteria are set by each preparer, so it plays the analysis role only."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
     dsbp:hasComponent [ dsbp:componentLabel "near miss count" ;
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/numerator> ],
@@ -2061,7 +2061,7 @@ m:DSBP-M-000095 a skos:Concept,
     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/ratio> ;
     dsbp:hasClassification [ dsbp:classificationReason "A ratio of event counts (SASB EM-MD-540a.1)."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
-        [ dsbp:classificationReason "SASB EM-MD-540a.1 asks for the percentage significant; four companies report it."@en ;
+        [ dsbp:classificationReason "SASB EM-MD-540a.1 asks for the percentage that is significant."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
     dsbp:hasComponent [ dsbp:componentMeasure m:DSBP-M-000094 ;
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/numerator> ],
@@ -2197,7 +2197,7 @@ m:DSBP-M-000101 a skos:Concept,
     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/base> ;
     dsbp:hasClassification [ dsbp:classificationReason "A count of events (SASB EM-MD-540a)."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
-        [ dsbp:classificationReason "Rail logistics safety. The metric code is in the current SASB standard."@en ;
+        [ dsbp:classificationReason "Rail logistics safety."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
     dsbp:informsProcess process:DSBP-P-000682,
         process:DSBP-P-000715 ;
@@ -2245,7 +2245,7 @@ m:DSBP-M-000104 a skos:Concept,
     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/ratio> ;
     dsbp:hasClassification [ dsbp:classificationReason "A ratio of physical quantities (SASB EM-MD-110a.1)."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
-        [ dsbp:classificationReason "Methane share in midstream and terminal operations. The metric code is in the current SASB standard."@en ;
+        [ dsbp:classificationReason "Methane share in midstream and terminal operations."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
     dsbp:hasComponent [ dsbp:componentMeasure m:DSBP-M-000103 ;
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/numerator> ],
@@ -2272,7 +2272,7 @@ m:DSBP-M-000105 a skos:Concept,
     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/ratio> ;
     dsbp:hasClassification [ dsbp:classificationReason "It states exposure of emissions to carbon regulation (SASB EM-RM-110a.1)."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/risk> ],
-        [ dsbp:classificationReason "Regulatory cost exposure. The metric code is in the current SASB standard."@en ;
+        [ dsbp:classificationReason "Regulatory cost exposure."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
     dsbp:hasComponent [ dsbp:componentLabel "regulated Scope 1 emissions" ;
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/numerator> ],
@@ -2668,7 +2668,7 @@ m:DSBP-M-000125 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
     dsbp:hasComponent [ dsbp:componentMeasure m:DSBP-M-000124 ;
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/numerator> ],
-        [ rdfs:comment "hazardous"@en ;
+        [ rdfs:comment "hazardous waste only"@en ;
             dsbp:componentMeasure m:DSBP-M-000123 ;
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/denominator> ] ;
     dsbp:hasComponentMeasure m:DSBP-M-000123,
@@ -2680,7 +2680,8 @@ m:DSBP-M-000125 a skos:Concept,
 
 m:DSBP-M-000126 a skos:Concept,
         dsbp:MeasureDefinition ;
-    dcterms:source <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-refining-and-marketing.pdf> ;
+    dcterms:source <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-refining-and-marketing.pdf>,
+        <https://www.idemitsu.com/en/sustainability/comparative_table/sasb/index.html> ;
     skos:definition "The number of underground storage tank systems a company uses to store regulated substances."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000126" ;
@@ -2691,7 +2692,7 @@ m:DSBP-M-000126 a skos:Concept,
     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/base> ;
     dsbp:hasClassification [ dsbp:classificationReason "A count of assets (SASB EM-RM-150a.2)."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
-        [ dsbp:classificationReason "The base for UST release rates. The metric code is in the current SASB standard."@en ;
+        [ dsbp:classificationReason "The base for UST release rates."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
     dsbp:isMeasureOf process:DSBP-P-000714 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
@@ -2734,7 +2735,7 @@ m:DSBP-M-000128 a skos:Concept,
     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/aggregate> ;
     dsbp:hasClassification [ dsbp:classificationReason "A money amount (SASB EM-RM-520a.1)."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/financial> ],
-        [ dsbp:classificationReason "Trading conduct risk. The metric code is in the current SASB standard."@en ;
+        [ dsbp:classificationReason "Trading conduct risk."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ],
         [ dsbp:classificationReason "SASB EM-RM-520a.1 defines it the same way for every company."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/benchmark> ] ;
@@ -2759,7 +2760,7 @@ m:DSBP-M-000129 a skos:Concept,
     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/aggregate> ;
     dsbp:hasClassification [ dsbp:classificationReason "A money amount (SASB EM-MD-520a.1)."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/financial> ],
-        [ dsbp:classificationReason "Regulatory risk in logistics. The metric code is in the current SASB standard."@en ;
+        [ dsbp:classificationReason "Regulatory risk in logistics."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ],
         [ dsbp:classificationReason "SASB EM-MD-520a.1 defines it the same way for every company."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/benchmark> ] ;
@@ -2850,7 +2851,7 @@ m:DSBP-M-000133 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
     dsbp:hasComponent [ dsbp:componentLabel "retail fuel gallons sold" ;
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/numerator> ],
-        [ rdfs:comment "average"@en ;
+        [ rdfs:comment "average over the period"@en ;
             dsbp:componentMeasure m:DSBP-M-000132 ;
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/denominator> ] ;
     dsbp:hasComponentMeasure m:DSBP-M-000132 ;
@@ -2878,7 +2879,7 @@ m:DSBP-M-000136 a skos:Concept,
     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/base> ;
     dsbp:hasClassification [ dsbp:classificationReason "An intensive property of a material got by a test (40 CFR 1090.905)."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/observation> ],
-        [ dsbp:classificationReason "Conformance to specification; 40 CFR 1090.905 requires batch results for sulfur, benzene and vapor pressure. Further properties (cetane, flash point, density, distillation, marine fuel) enter as their own measures when their specification and test method are cited."@en ;
+        [ dsbp:classificationReason "Conformance to specification; 40 CFR 1090.905 requires batch results for sulfur, benzene and vapor pressure."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ],
         [ dsbp:classificationReason "To compliance averages and credits."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
@@ -2905,7 +2906,7 @@ m:DSBP-M-000137 a skos:Concept,
     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/derived> ;
     dsbp:hasClassification [ dsbp:classificationReason "A volume-weighted average of tested sulfur values (40 CFR 1090.205)."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/observation> ],
-        [ dsbp:classificationReason "Compliance with the Tier 3 standard (one company names it)."@en ;
+        [ dsbp:classificationReason "Compliance with the Tier 3 annual average sulfur standard."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ],
         [ dsbp:classificationReason "To sulfur credits."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
@@ -2956,6 +2957,7 @@ m:DSBP-M-000139 a skos:Concept,
         dsbp:MeasureDefinition ;
     dcterms:source <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-H/section-1090.700> ;
     skos:definition "Gasoline volume multiplied by its sulfur content, summed over a year, which sets a refiner's sulfur credit or deficit position."@en ;
+    skos:editorialNote "Its formula (sum of batch volume x batch sulfur content (40 CFR 1090.700)) is owed a quote of the equation in 40 CFR 1090.700; until then the module gives none."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000139" ;
     skos:prefLabel "Compliance sulfur value"@en ;
@@ -2970,8 +2972,6 @@ m:DSBP-M-000139 a skos:Concept,
     dsbp:isMeasureOf process:DSBP-P-000715 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/input> ;
-    dsbp:publicFormula [ dcterms:source <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-H/section-1090.700> ;
-            dsbp:expression "sum of batch volume x batch sulfur content (40 CFR 1090.700)" ] ;
     dsbp:unitOfMeasure "ppm-gallons" .
 
 m:DSBP-M-000140 a skos:Concept,
@@ -3132,10 +3132,11 @@ m:DSBP-M-000149 a skos:Concept,
         <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/R45.htm>,
         <https://www.sec.gov/Archives/edgar/data/88121/000008812125000017/R20.htm> ;
     skos:definition "The federal tax credit per gallon for producing low-emission transportation fuel, scaled by the fuel's emissions factor."@en ;
+    skos:editorialNote "Its formula (applicable amount per gallon x emissions factor x gallons produced (IRS, Section 45Z)) is owed a quote of the equation in 26 U.S.C. 45Z; until then the module gives none."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000149" ;
     skos:prefLabel "Clean fuel production credit"@en ;
-    skos:scopeNote "The IRS states the credit covers fuel produced domestically and sold between January 1, 2025 and December 31, 2029. Deprecated after 1.0 when the statute lapses."@en ;
+    skos:scopeNote "The IRS states the credit covers fuel produced domestically and sold between January 1, 2025 and December 31, 2029."@en ;
     skos:topConceptOf dsbp:Measures ;
     dsbp:additivity <https://w3id.org/ds-bp/ontology/additivity/additive> ;
     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/derived> ;
@@ -3149,8 +3150,6 @@ m:DSBP-M-000149 a skos:Concept,
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/financial> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis>,
         <https://w3id.org/ds-bp/ontology/measure-role/input> ;
-    dsbp:publicFormula [ dcterms:source <https://www.irs.gov/credits-deductions/clean-fuel-production-credit> ;
-            dsbp:expression "applicable amount per gallon x emissions factor x gallons produced (IRS, Section 45Z)" ] ;
     dsbp:unitOfMeasure "US dollars" .
 
 m:DSBP-M-000150 a skos:Concept,
@@ -3245,7 +3244,7 @@ m:DSBP-M-000154 a skos:Concept,
     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/base> ;
     dsbp:hasClassification [ dsbp:classificationReason "A quantity of time (EIA)."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
-        [ dsbp:classificationReason "Explains lost throughput and utilization; EIA separates scheduled downtime and planned turnarounds from unplanned outages; four companies report planned against unplanned downtime."@en ;
+        [ dsbp:classificationReason "Explains lost throughput and utilization; EIA separates scheduled downtime and planned turnarounds from unplanned outages."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
     dsbp:informsProcess process:DSBP-P-000705,
         process:DSBP-P-000706 ;
@@ -3290,7 +3289,7 @@ m:DSBP-M-000156 a skos:Concept,
     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/aggregate> ;
     dsbp:hasClassification [ dsbp:classificationReason "A money amount (FERC account 240)."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/financial> ],
-        [ dsbp:classificationReason "Logistics cost and revenue; FERC sets an account for it; four companies report it."@en ;
+        [ dsbp:classificationReason "Logistics cost and revenue; FERC sets an account for it."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
     dsbp:informsProcess process:DSBP-P-000351,
         process:DSBP-P-000357 ;
@@ -3321,7 +3320,7 @@ m:DSBP-M-000157 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
         [ dsbp:classificationReason "Share of capacity under contract."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ],
-        [ dsbp:classificationReason "Sets shipping and deficiency payments; seven companies report it."@en ;
+        [ dsbp:classificationReason "Sets shipping volumes and deficiency payments; six companies report it."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/decision-support> ] ;
     dsbp:informsProcess process:DSBP-P-000695 ;
     dsbp:isMeasureOf process:DSBP-P-000691 ;
@@ -3351,7 +3350,7 @@ m:DSBP-M-000158 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
         [ dsbp:classificationReason "Supply sourcing."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ],
-        [ dsbp:classificationReason "To marketing margin. Six companies report it."@en ;
+        [ dsbp:classificationReason "To marketing margin. Five companies report it."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
     dsbp:informsProcess process:DSBP-P-000296 ;
     dsbp:isMeasureOf process:DSBP-P-000255 ;
@@ -3872,6 +3871,12 @@ m:DSBP-M-000171 a skos:Concept,
     dcterms:title "Working and Net Available Shell Storage Capacity"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
+<https://www.eia.gov/todayinenergy/detail.php?id=7110> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2012-07-16" ;
+    dcterms:publisher "U.S. Energy Information Administration"@en ;
+    dcterms:title "Crude oils have different quality characteristics (Today in Energy)"@en ;
+    dsbp:accessDate "2026-12-01"^^xsd:date .
+
 <https://www.eia.gov/tools/glossary/index.php?id=Processing%20gain> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accessed 2026-12-02" ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
@@ -4251,7 +4256,7 @@ m:DSBP-M-000010 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/financial> ],
         [ dsbp:classificationReason "Compared with the crack spread to explain results."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ],
-        [ dsbp:classificationReason "Seven refiners publish it as a headline result."@en ;
+        [ dsbp:classificationReason "Five refiners publish it as a headline result."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/typical-kpi> ] ;
     dsbp:hasComponent [ dsbp:componentMeasure m:DSBP-M-000009 ;
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/numerator> ],
@@ -4347,6 +4352,12 @@ m:DSBP-M-000014 a skos:Concept,
     dcterms:title "40 CFR 1090.205 Sulfur standards"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
+<https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-H/section-1090.700> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026" ;
+    dcterms:publisher "U.S. EPA (eCFR, 40 CFR part 1090)"@en ;
+    dcterms:title "40 CFR 1090.700 Compliance with average standards"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-H/section-1090.715> a dcterms:BibliographicResource ;
     dcterms:hasVersion "eCFR current, up to date as of 11/30/2026" ;
     dcterms:publisher "U.S. EPA (eCFR, 40 CFR part 1090)"@en ;
@@ -4424,12 +4435,6 @@ m:DSBP-M-000014 a skos:Concept,
     dcterms:publisher "U.S. Energy Information Administration (Today in Energy)"@en ;
     dcterms:title "EIA now publishes additional U.S. biofuel and distillate forecasts"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
-
-<https://www.eia.gov/todayinenergy/detail.php?id=7110> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2012-07-16" ;
-    dcterms:publisher "U.S. Energy Information Administration"@en ;
-    dcterms:title "Crude oils have different quality characteristics (Today in Energy)"@en ;
-    dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.eia.gov/tools/glossary/index.php?id=petroleum> a dcterms:BibliographicResource ;
     dcterms:hasVersion "undated on page" ;
@@ -4509,12 +4514,6 @@ m:DSBP-M-000014 a skos:Concept,
     dcterms:title "American Midstream Partners Form 10-K FY2018"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
-<https://www.sec.gov/Archives/edgar/data/1534504/000153450422000007/pbf-20211231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "FY2021 10-K" ;
-    dcterms:publisher "PBF Energy Inc."@en ;
-    dcterms:title "PBF Energy Form 10-K FY2021 (glossary)"@en ;
-    dsbp:accessDate "2026-12-01"^^xsd:date .
-
 <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000038/mplx-20260630.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "2026-11-03" ;
     dcterms:publisher "MPLX LP"@en ;
@@ -4575,7 +4574,7 @@ m:DSBP-M-000005 a skos:Concept,
     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/derived> ;
     dsbp:hasClassification [ dsbp:classificationReason "A physical volume produced (EIA)."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
-        [ dsbp:classificationReason "Clean product volume by refinery, as 1.2's distribution planners used it."@en ;
+        [ dsbp:classificationReason "Clean product volume by refinery, the supply that distribution moves."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ],
         [ dsbp:classificationReason "The numerator of refinery yield."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
@@ -4700,15 +4699,15 @@ m:DSBP-M-000032 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ],
         [ dsbp:classificationReason "Four companies define it in their filings, and one company names its Gulf Coast 3-2-1 crack as its market indicator."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/benchmark> ] ;
-    dsbp:hasComponent [ rdfs:comment "gasoline, coefficient 2"@en ;
+    dsbp:hasComponent [ rdfs:comment "gasoline"@en ;
             dsbp:coefficient 2.0 ;
             dsbp:componentMeasure m:DSBP-M-000030 ;
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/addend> ],
-        [ rdfs:comment "distillate, 1"@en ;
+        [ rdfs:comment "distillate"@en ;
             dsbp:coefficient 1.0 ;
             dsbp:componentMeasure m:DSBP-M-000030 ;
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/addend> ],
-        [ rdfs:comment "3"@en ;
+        [ rdfs:comment "crude oil"@en ;
             dsbp:coefficient 3.0 ;
             dsbp:componentMeasure m:DSBP-M-000029 ;
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/subtrahend> ] ;
@@ -4743,7 +4742,7 @@ m:DSBP-M-000037 a skos:Concept,
     dsbp:directionOfBetter <https://w3id.org/ds-bp/ontology/direction/within-range> ;
     dsbp:hasClassification [ dsbp:classificationReason "A physical volume held (EIA)."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
-        [ dsbp:classificationReason "Actual against planned inventory, the 1.2 planners' diagnostic. Stock location (refinery, bulk terminal, pipeline, tank farm) is a dimension (EIA)."@en ;
+        [ dsbp:classificationReason "Actual inventory compared with planned. Stock location (refinery, bulk terminal, pipeline, tank farm) is a dimension (EIA)."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ],
         [ dsbp:classificationReason "Numerator of days of supply."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
@@ -5036,7 +5035,7 @@ m:DSBP-M-000079 a skos:Concept,
     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/aggregate> ;
     dsbp:hasClassification [ dsbp:classificationReason "A money amount (SASB EM-RM-410a.2)."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/financial> ],
-        [ dsbp:classificationReason "Transition revenue. The metric code is in the current SASB standard."@en ;
+        [ dsbp:classificationReason "Transition revenue."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
     dsbp:informsProcess process:DSBP-P-000645 ;
     dsbp:isMeasureOf process:DSBP-P-000607 ;
@@ -5049,25 +5048,23 @@ m:DSBP-M-000087 a skos:Concept,
     dcterms:source <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-midstream.pdf>,
         <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-refining-and-marketing.pdf>,
         <https://www.bls.gov/opub/hom/cfoi/calculation.htm> ;
-    skos:definition "The number of employees and contract workers who died from work-related injuries or illness in a period."@en ;
+    skos:definition "The number of workers who died from work-related injuries in a period."@en ;
     skos:editorialNote "Waiting link: it is a measure of DSBP-P-000678, the nearest existing process, until the core adds \"Manage Occupational Health and Safety\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000087" ;
     skos:prefLabel "Work-related fatalities"@en ;
+    skos:scopeNote "BLS counts fatal work injuries. The ISSB's July 2025 proposal for the SASB standard would ask for the count for employees and contract workers, illness included."@en ;
     skos:topConceptOf dsbp:Measures ;
     dsbp:additivity <https://w3id.org/ds-bp/ontology/additivity/additive> ;
     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/base> ;
-    dsbp:hasClassification [ dsbp:classificationReason "A count of people (SASB EM-RM-320a.1)."@en ;
+    dsbp:hasClassification [ dsbp:classificationReason "A count of people: the fatal work injuries that are the numerator of the fatality rate (BLS)."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
-        [ dsbp:classificationReason "SASB asks for it for employees and non-employee workers. The metric code is in the current SASB standard."@en ;
-            dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ],
         [ dsbp:classificationReason "Numerator of the fatality rate."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
     dsbp:informsProcess process:DSBP-P-000715 ;
     dsbp:isMeasureOf process:DSBP-P-000678 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
-    dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis>,
-        <https://w3id.org/ds-bp/ontology/measure-role/input> ;
+    dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/input> ;
     dsbp:unitOfMeasure "count" .
 
 m:DSBP-M-000093 a skos:Concept,
@@ -5084,7 +5081,7 @@ m:DSBP-M-000093 a skos:Concept,
     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/base> ;
     dsbp:hasClassification [ dsbp:classificationReason "A count of events (49 CFR 195.50)."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
-        [ dsbp:classificationReason "SASB EM-MD-540a.1 asks for it; four companies report it."@en ;
+        [ dsbp:classificationReason "SASB EM-MD-540a.1 asks for it."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ],
         [ dsbp:classificationReason "To PHMSA rates."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
@@ -5153,7 +5150,7 @@ m:DSBP-M-000103 a skos:Concept,
     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/aggregate> ;
     dsbp:hasClassification [ dsbp:classificationReason "A physical quantity released (SASB EM-MD-110a.1)."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
-        [ dsbp:classificationReason "Methane share in midstream and terminal operations. The metric code is in the current SASB standard."@en ;
+        [ dsbp:classificationReason "Methane share in midstream and terminal operations."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
     dsbp:informsProcess process:DSBP-P-000715 ;
     dsbp:isMeasureOf process:DSBP-P-000678 ;
@@ -5248,7 +5245,7 @@ m:DSBP-M-000134 a skos:Concept,
     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/base> ;
     dsbp:hasClassification [ dsbp:classificationReason "An intensive property of a material got by a test (40 CFR 1090.905)."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/observation> ],
-        [ dsbp:classificationReason "Conformance to specification; 40 CFR 1090.905 requires batch results for sulfur, benzene and vapor pressure. Further properties (cetane, flash point, density, distillation, marine fuel) enter as their own measures when their specification and test method are cited."@en ;
+        [ dsbp:classificationReason "Conformance to specification; 40 CFR 1090.905 requires batch results for sulfur, benzene and vapor pressure."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ],
         [ dsbp:classificationReason "To compliance averages and credits."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
@@ -5274,7 +5271,7 @@ m:DSBP-M-000135 a skos:Concept,
     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/base> ;
     dsbp:hasClassification [ dsbp:classificationReason "An intensive property of a material got by a test (40 CFR 1090.905)."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/observation> ],
-        [ dsbp:classificationReason "Conformance to specification; 40 CFR 1090.905 requires batch results for sulfur, benzene and vapor pressure. Further properties (cetane, flash point, density, distillation, marine fuel) enter as their own measures when their specification and test method are cited."@en ;
+        [ dsbp:classificationReason "Conformance to specification; 40 CFR 1090.905 requires batch results for sulfur, benzene and vapor pressure."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ],
         [ dsbp:classificationReason "To compliance averages and credits."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
@@ -5360,12 +5357,6 @@ m:DSBP-M-000152 a skos:Concept,
     dcterms:title "30 CFR 250.1202 Liquid hydrocarbon measurement"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
-<https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-H/section-1090.700> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026" ;
-    dcterms:publisher "U.S. EPA (eCFR, 40 CFR part 1090)"@en ;
-    dcterms:title "40 CFR 1090.700 Compliance with average standards"@en ;
-    dsbp:accessDate "2026-12-02"^^xsd:date .
-
 <https://www.ecfr.gov/current/title-40/section-63.658> a dcterms:BibliographicResource ;
     dcterms:hasVersion "eCFR current, displayed up to date as of 11/30/2026" ;
     dcterms:publisher "EPA, eCFR"@en ;
@@ -5418,6 +5409,12 @@ m:DSBP-M-000152 a skos:Concept,
     dcterms:hasVersion "10-K for FY2017" ;
     dcterms:publisher "CVR Refining, LP"@en ;
     dcterms:title "CVR Refining, LP Form 10-K FY2017"@en ;
+    dsbp:accessDate "2026-12-01"^^xsd:date .
+
+<https://www.sec.gov/Archives/edgar/data/1534504/000153450422000007/pbf-20211231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "FY2021 10-K" ;
+    dcterms:publisher "PBF Energy Inc."@en ;
+    dcterms:title "PBF Energy Form 10-K FY2021 (glossary)"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1573516/000157351626000090/musa-20251231.htm> a dcterms:BibliographicResource ;
@@ -5804,12 +5801,6 @@ m:DSBP-M-000119 a skos:Concept,
     dcterms:title "ANSI/API RP-754 Process Safety Performance Indicators for the Refining & Petrochemical Industries – Webinar Part 1"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
-<https://www.idemitsu.com/en/sustainability/comparative_table/sasb/index.html> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "web page, accessed 2026-12-02" ;
-    dcterms:publisher "Idemitsu Kosan"@en ;
-    dcterms:title "SASB comparison table"@en ;
-    dsbp:accessDate "2026-12-02"^^xsd:date .
-
 <https://www.ifrs.org/content/dam/ifrs/project/climate-related-disclosures/industry/extractives-and-minerals-processing/issb-exposure-draft-2022-2-b13-oil-and-gas-refining-and-marketing.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "ED/2022/S2, March 2022 (SASB text with markup)" ;
     dcterms:publisher "IFRS Foundation (ISSB)"@en ;
@@ -5841,6 +5832,12 @@ dsbp:ConstructionKind a skos:ConceptScheme ;
     skos:notation "direction/higher-is-better" ;
     skos:prefLabel "Higher is better"@en ;
     skos:topConceptOf dsbp:Direction .
+
+<https://www.idemitsu.com/en/sustainability/comparative_table/sasb/index.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "web page, accessed 2026-12-02" ;
+    dcterms:publisher "Idemitsu Kosan"@en ;
+    dcterms:title "SASB comparison table"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000003/mpcq42025earningsrelease.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "2026-02-03" ;
@@ -6033,6 +6030,7 @@ m:DSBP-M-000022 a skos:Concept,
 <https://w3id.org/ds-bp/ontology/measure-nature/market> a skos:Concept ;
     dcterms:source <https://www.iosco.org/library/pubdocs/pdf/IOSCOPD391.pdf> ;
     skos:definition "A price, a price spread or another statistic formed by a market as a whole, such as open interest, not by one company's activity."@en ;
+    skos:editorialNote "Its anchor, IOSCO's principles for oil price reporting agencies, covers prices. The words \"or another statistic formed by a market as a whole, such as open interest\" rest on the CFTC's Commitments of Traders explanatory notes, read as search-result excerpts only; a quote from the opened page is owed."@en ;
     skos:inScheme dsbp:MeasureNature ;
     skos:notation "measure-nature/market" ;
     skos:prefLabel "Market"@en ;

@@ -123,10 +123,13 @@ ADDED_EVIDENCE = {
     "refining-margin": ["B35-R1a", "B35-R1d", "B35-R2c", "B35-R2d", "B35-R4a", "B35-R4d"],
     "refining-margin-per-barrel": ["B35-R1b", "B35-R1c", "B35-R2a", "B35-R2b", "B35-R4a", "B35-R4b"],
     "crude-unit-utilization": ["B35-U2a", "B35-U2b"],
+    "underground-storage-tanks": ["WA36"],
 }
 # A role whose evidence falls below the rule leaves the measure (decision pack 2): crude unit utilization's typical-KPI
 # role has two companies' headline reports quoted (one opened page failed, one company reports no rate).
-ROLE_DROPS = {"crude-unit-utilization": {"typical KPI"}}
+# The fatality count's analysis role rested on the proposal's text alone, and proposal text alone never makes a role
+# (decision pack 3, W1, rule 3).
+ROLE_DROPS = {"crude-unit-utilization": {"typical KPI"}, "work-related-fatalities": {"analysis"}}
 # The construction kind and parts where the research's own definitions say otherwise: a price as revenue over volume is
 # one ratio; a sum of different measures is derived, not an aggregate of one input; a volume-weighted average
 # multiplies its parts; the complexity index weights each unit's capacity and divides by crude capacity.
@@ -141,9 +144,20 @@ COMPONENT_FIXES = {
     "tier3-pse-rate": "numerator: Tier 3 event count (safe operating limit excursions, demands on safety systems and "
                       "others); denominator: total-work-hours",
     "water-consumed": "minuend: water-withdrawn; subtrahend: water discharged",
+    "hazardous-waste-recycled-share": "numerator: hazardous-waste-recycled; denominator: waste-generated (hazardous "
+                                      "waste only)",
+    "fuel-gallons-per-store": "numerator: retail fuel gallons sold; denominator: retail-site-count (average over "
+                              "the period)",
+    "ghg-emissions-intensity": "numerator: scope1-ghg-emissions (Scope 1, with Scope 2 where the company includes "
+                               "it); denominator: refinery activity (variant)",
+    "crack-spread": "addend: product-spot-price (gasoline, coefficient 2); addend: product-spot-price (distillate, 1); "
+                    "subtrahend: crude-oil-spot-price (crude oil, 3)",
 }
 # Scope notes the module adds: 1.2's not-to-be-confused-with pairs say in a scope note how the two differ.
-SCOPE_NOTES = {"crack-spread": "Not a company's refining margin: a crack spread is computed from benchmark market "
+SCOPE_NOTES = {"work-related-fatalities": "BLS counts fatal work injuries. The ISSB's July 2025 proposal for the SASB "
+                                          "standard would ask for the count for employees and contract workers, "
+                                          "illness included.",
+               "crack-spread": "Not a company's refining margin: a crack spread is computed from benchmark market "
                                "prices for a standard yield, while a refining margin is one company's own result from "
                                "the crude and products it actually bought and sold."}
 # The evidence rule (DSBP-DEC-0062, KPI-S-7): a measure rests on a tier 1 row or on rows from three or more independent
@@ -151,47 +165,79 @@ SCOPE_NOTES = {"crack-spread": "Not a company's refining margin: a crack spread 
 # more companies' headline reports. A partnership counts with its parent.
 KPI_STANDARDS = re.compile(r"SASB|ISSB|IFRS|American Petroleum Institute|\bAPI\b|IOGP|Ipieca|CCPS|PHMSA|OSHA|"
                            r"Bureau of Labor")
-PARENT = {"MPLX": "Marathon Petroleum", "Andeavor": "Marathon Petroleum", "Phillips 66 Partners": "Phillips 66",
-          "Holly": "HF Sinclair", "Delek Logistics": "Delek", "Shell Midstream": "Shell", "Dansk Shell": "Shell",
-          "Sunoco Logistics": "Energy Transfer"}
+PARENT = {"MPLX": "Marathon Petroleum", "Andeavor": "Marathon Petroleum", "Western Refining": "Marathon Petroleum",
+          "Phillips 66 Partners": "Phillips 66", "Holly": "HF Sinclair", "Delek Logistics": "Delek",
+          "Shell Midstream": "Shell", "A/S Dansk Shell": "Shell", "Sunoco Logistics": "Energy Transfer",
+          "Sunoco LP": "Energy Transfer", "CVR Refining": "CVR", "Magellan Midstream": "ONEOK"}
+# A third party's write-up of a company's call is a lead, not the company's own words (the owner's evidence rule of
+# 2026-12-02), so it counts for no company.
+THIRD_PARTY_REPORTS = ("Yahoo Finance", "The Motley Fool")
 
 
-def company_of(publisher: str) -> str:
-    """A publisher's company, so that two filings of one company, or of a partnership and its parent, count once."""
-    name = re.sub(r"\s*\(.*?\)", "", publisher).strip()
-    name = re.split(r",| Inc\b| Corp| LP\b| L\.P\.| plc\b| Holdings| Energy\b| Partners| Logistics\b| US\b| /",
-                    name)[0].strip()
+def company_of(publisher: str) -> str | None:
+    """A publisher's company, so that two filings of one company, or of a partnership and its parent, or of a company
+    and one it later merged into, count once. None for a third party's report of a company's words."""
+    if publisher.startswith(THIRD_PARTY_REPORTS):
+        return None
     for k, v in PARENT.items():
         if publisher.startswith(k):
             return v
+    name = re.sub(r"\s*\(.*?\)", "", publisher).strip()
+    name = re.split(r",| Inc\b| Corp| LP\b| L\.P\.| plc\b| Holdings| Energy\b| Partners| Logistics\b| US\b| /",
+                    name)[0].strip()
     return {"Valero": "Valero", "Delek US": "Delek"}.get(name, name)
 
 
+def companies(rows: list[dict]) -> set[str]:
+    """The independent companies whose own words the rows quote: company-tier rows only."""
+    return {c for q in rows if q["tier"] == "company" and (c := company_of(q["publisher"]))}
+
+
 def evidence_rule(r: dict, rows: list[dict]) -> list[str]:
-    tier1 = [q for q in rows if q["tier"] in ("tier1", "1")]
-    companies = {company_of(q["publisher"]) for q in rows if q["tier"] in ("company", "2")}
+    tier1 = [q for q in rows if q["tier"] == "tier1"]
+    n = len(companies(rows))
     out = []
-    if not tier1 and len(companies) < 3:
-        out.append(f"{r['key']} rests on no tier 1 row and on {len(companies)} companies")
+    if not tier1 and n < 3:
+        out.append(f"{r['key']} rests on no tier 1 row and on {n} companies")
     roles = {x.strip() for x in r["roles"].split(";")}
-    if "typical KPI" in roles and len(companies) < 3 and not any(KPI_STANDARDS.search(q["publisher"]) for q in tier1):
-        out.append(f"{r['key']}: its typical-KPI role rests on {len(companies)} companies and no standard")
+    if "typical KPI" in roles and n < 3 and not any(KPI_STANDARDS.search(q["publisher"]) for q in tier1):
+        out.append(f"{r['key']}: its typical-KPI role rests on {n} companies and no standard")
     return out
 
 
-# The row that states each public formula; the build fails if the measure does not cite it.
+def w1_problems(r: dict, rows: list[dict]) -> list[str]:
+    """Decision pack 3, W1: a measure whose only tier 1 rows are the ISSB's proposal needs the current SASB text (a
+    B35-S row) or a company row that quotes the current metric code; else it is held."""
+    tier1 = [q for q in rows if q["tier"] == "tier1"]
+    proposal = [q for q in tier1 if "ISSB" in q["publisher"] and "propos" in q["version"].lower()]
+    if not tier1 or len(proposal) < len(tier1):
+        return []
+    confirmed = [q for q in rows if q["tier"] == "company" and re.search(r"EM-(?:RM|MD)-\d{3}a\.\d", q["passage"])]
+    return [] if confirmed else [f"{r['key']} rests on the ISSB's proposal alone (decision pack 3, W1)"]
+
+
+def check_text_fixes() -> None:
+    """Each whole-phrase rewrite must match the research's text, so that a fix cannot silently do nothing."""
+    text = "\n".join(v for r in read("measures.csv") for v in r.values() if v)
+    if dead := [old for old, _ in TEXT_FIXES if old not in text]:
+        raise ValueError(f"TEXT_FIXES entries that match nothing: {dead}")
+
+
 FORMULA_SOURCE = {
     "crude-unit-utilization": "A3", "refinery-net-production": "A9", "refinery-yield": "A5", "processing-gain": "A7",
     "tier1-pse-rate": "B3", "tier2-pse-rate": "B3", "total-recordable-incident-rate": "B6", "dart-rate": "B7",
-    "crack-spread": "D2", "crude-quality-differential": "D5", "location-price-differential": "D7",
+    "crack-spread": "D2", "crude-quality-differential": "D11", "location-price-differential": "D7",
     "days-of-supply": "C7", "refiner-acquisition-cost": "WB5", "net-imports": "WB51",
     "refiner-product-sales-price": "WB45", "pipeline-transport-work": "WC11", "renewable-volume-obligation": "WC17",
     "advanced-biofuels-market-share": "B35-S1", "fatality-rate": "WC32", "fenceline-benzene-delta-c": "WC24",
-    "water-consumed": "WA23", "water-recycled-rate": "WA27", "compliance-sulfur-value": "WE4", "octane-rating": "WE23",
-    "clean-fuel-production-credit": "WF16", "meter-factor": "WI31", "gdf-monthly-throughput": "WJ4",
+    "water-consumed": "WA23", "water-recycled-rate": "WA27", "octane-rating": "WE23",
+    "meter-factor": "WI31", "gdf-monthly-throughput": "WJ4",
     "gross-product-worth": "WJ14", "crude-days-forward-cover": "WJ15", "transport-work-by-mode": "B35-S8",
     "rack-vapor-emission-rate": "E-60.502(a)(b)",
 }
+# Formulas no quoted row states in full (review round 2): the regulation's equation is owed a quote, so the module
+# writes no formula for them yet.
+FORMULA_OWED = {"compliance-sulfur-value": "40 CFR 1090.700", "clean-fuel-production-credit": "26 U.S.C. 45Z"}
 SASB_HELD = {"spill-volume-sensitive-locations": (
     "Held by batch B35 (decision pack 3, W1): the current SASB Midstream standard, version 2023-12, EM-MD-160a.4, asks "
     "for spill volume in the Arctic and at sites of high biodiversity significance, not in sensitive locations or water "
@@ -204,7 +250,11 @@ SRC1_EXCLUDED = {"WJ7", "WJ8", "WJ9", "WJ10", "WJ11", "WJ12", "WG24", "WG25", "W
 HC6_LINK_ONLY = {"B33", "WE29", "WE30", "WE32", "WG33"}
 # Two SASB measures whose definitions said other than the current text: "federal" is not in EM-MD-520a.1, and
 # EM-RM-520a.1 asks for monetary losses, price gouging included.
-DEFINITION_FIXES = {"price-manipulation-legal-losses": (
+DEFINITION_FIXES = {
+    "work-related-fatalities": "The number of workers who died from work-related injuries in a period.",
+    "energy-intensity-index": "A refinery's actual energy use compared with a standard energy use for its "
+                              "configuration. A proprietary benchmark: its method is not public.",
+    "price-manipulation-legal-losses": (
     "Monetary losses in a period from legal proceedings about price gouging, price fixing or price manipulation."),
     "pipeline-regulatory-legal-losses": (
     "Monetary losses in a period from legal proceedings about pipeline and storage regulation related to competitive "
@@ -276,20 +326,72 @@ LABEL = re.compile(r"(?:[Dd]ecision pack \d+(?: addendum)?(?:, (?:decision \d+|[
                    r"|\bW\d(?:-[A-Z])?\b|\bTECH-Q-?\d\b|\bC\d-S-\d\b)")
 WORKING = re.compile(r"not quoted here|before the build|before release|held if none|no longer cited|cited by name only"
                      r"|[Nn]eeds (?:one|the current)|could not be opened|snippets?\b|gap-fill|sweep|\bISO \d|scope note"
-                     r" names|SASB text read from|settled by the owner", re.I)
+                     r" names|SASB text read from|settled by the owner|metric code is in|was dropped|\bverified\b|is shipped"
+                     r"|[Dd]eprecated after|1\.2(?:'s)? (?:\w+ )?planners|Further properties", re.I)
 NUMBER = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten"}
 # Whole-phrase rewrites, applied before the general rules, where those would leave a sentence that misleads.
 TEXT_FIXES = [
     ("; the scope note names each company's variant.", "; each company states its own."),
     ("; the scope note names each.", "."),
-    ("Seven refiners publish it as a headline result", "Refiners publish it as a headline result"),
     ("A ratio of times (ISO 22400-2 lists availability as a KPI, B34).", "A ratio of times: available time over "
      "calendar time."),
     ("Money (seven refiners define it as a non-GAAP measure: kpi.md section 3, gap-fill; A39).",
      "Money: refiners define it as a non-GAAP measure."),
     ("Money (A24 to A28).", "Money: a cost in the income statement."),
+    ("A proprietary benchmark: named, with its owner and a 'defined by' link; no method is shipped.",
+     "A proprietary benchmark: its method is not public."),
     ("Money (A32 to A34).", "Money: a cost in the income statement."),
 ]
+
+
+# Reasons written by hand where the research's sentence, once its working notes and uncited counts leave, would say
+# too little or more than the cited rows show (review round 2). (measure, nature or role) -> reason.
+REASON_FIXES = {
+    ("refining-margin-per-barrel", "typical-kpi"): "Five refiners publish it as a headline result.",
+    ("refinery-energy-intensity", "analysis"): (
+        "Ipieca, API and IOGP define energy intensity as energy use over a normalization factor such as production; "
+        "one company reports energy per barrel. Not a typical KPI: no standard presents it as one."),
+    ("near-miss-frequency-rate", "analysis"): (
+        "SASB EM-RM-320a.1 asks for it, and Ipieca defines a near miss. ISSB proposes to drop the rate, since its "
+        "criteria are set by each preparer, so it plays the analysis role only."),
+    ("pipeline-reportable-accidents", "analysis"): "SASB EM-MD-540a.1 asks for it.",
+    ("pipeline-significant-share", "analysis"): "SASB EM-MD-540a.1 asks for the percentage that is significant.",
+    ("gasoline-sulfur-annual-average", "analysis"): "Compliance with the Tier 3 annual average sulfur standard.",
+    ("refinery-downtime", "analysis"): (
+        "Explains lost throughput and utilization; EIA separates scheduled downtime and planned turnarounds from "
+        "unplanned outages."),
+    ("demurrage", "analysis"): "Logistics cost and revenue; FERC sets an account for it.",
+    ("minimum-volume-commitment", "decision-support"): (
+        "Sets shipping volumes and deficiency payments; six companies report it."),
+    ("third-party-purchase-volume", "input"): "To marketing margin. Five companies report it.",
+    ("work-related-fatalities", "operational"): (
+        "A count of people: the fatal work injuries that are the numerator of the fatality rate (BLS)."),
+    ("refinery-net-production", "analysis"): "Clean product volume by refinery, the supply that distribution moves.",
+    ("product-inventory", "analysis"): (
+        "Actual inventory compared with planned. Stock location (refinery, bulk terminal, pipeline, tank farm) is a "
+        "dimension (EIA)."),
+    ("equipment-availability", "benchmark"): (
+        "A benchmarking firm's mechanical availability is the refining benchmark name, and one company reports it; "
+        "operational availability is a named variant, which one company defines for its refineries and another "
+        "targets."),
+    ("equipment-availability", "typical-kpi"): (
+        "Four refiners report or target it as a headline result: two report mechanical availability, one reports "
+        "operational availability, and one targets it in pay."),
+    ("crude-quality-differential", "decision-support"): (
+        "Drives which crudes to buy; one company reports a light-heavy differential and another tracks "
+        "differentials."),
+    ("retail-fuel-margin-per-gallon", "typical-kpi"): (
+        "Three companies report it as the headline fuel result each quarter."),
+}
+# A count of companies in a reason may not exceed the independent companies the measure cites.
+_REASON_COUNT = re.compile(r"(?<!not )(?<![Nn]ot just )\b(one|two|three|four|five|six|seven|eight|nine|ten|\d+) "
+                           r"(?:\w+ )?(?:compan(?:y|ies)|refiners|operators|retailers)\b", re.I)
+
+
+def count_problems(key: str, text: str, n: int) -> list[str]:
+    words = {v: k for k, v in NUMBER.items()}
+    return [f"{key}: {m.group(0)!r} is more than the {n} companies it cites" for m in _REASON_COUNT.finditer(text)
+            if (words.get(m.group(1).lower()) or int(m.group(1))) > n]
 
 
 _COUNT = r"(one company|(?:two|three|four|five|six|seven|eight|nine|ten|\d+) companies)"
@@ -714,6 +816,7 @@ def components(r: dict, keys: dict[str, str]) -> list[dict]:
         m = re.search(r"(?:coefficient )?(\d+)$", qual.split(",")[-1].strip()) if qual else None
         if m and r["key"] == "crack-spread":
             coef = int(m.group(1))
+            qual = re.sub(r",?\s*(?:coefficient )?\d+$", "", qual).strip()  # the coefficient has its own property
         rec = {"role": role, "qualifier": qual, "coefficient": coef}
         if name.strip() in keys and name.strip() != r["key"]:
             rec["measure"] = keys[name.strip()]
@@ -800,6 +903,12 @@ def build_module(quotes: dict[str, dict], core: rdflib.Graph) -> tuple[rdflib.Gr
             g.add((c, DCTERMS.source, src(v[4] if tested else source)))
             if tested:
                 g.add((c, DS.classificationTest, Literal(v[3], lang="en")))
+            if c == DS["measure-nature/market"]:
+                g.add((c, SKOS.editorialNote, Literal(
+                    "Its anchor, IOSCO's principles for oil price reporting agencies, covers prices. The words \"or "
+                    "another statistic formed by a market as a whole, such as open interest\" rest on the CFTC's "
+                    "Commitments of Traders explanatory notes, read as search-result excerpts only; a quote from the "
+                    "opened page is owed.", lang="en")))
         return sc
 
     scheme_path = {"MeasureNature": "measure-nature", "MeasureRole": "measure-role", "Direction": "direction",
@@ -862,6 +971,8 @@ def build_module(quotes: dict[str, dict], core: rdflib.Graph) -> tuple[rdflib.Gr
                   if "/measure/" in str(s)}
     link_rows = [x for x in links() if x["measure_key"] in keys]
     pending = []
+    used: set[tuple[str, str]] = set()
+    problems: list[str] = []
     for r in rows:
         s = m_iri(keys[r["key"]])
         g.add((s, RDF.type, DS.MeasureDefinition))
@@ -882,7 +993,7 @@ def build_module(quotes: dict[str, dict], core: rdflib.Graph) -> tuple[rdflib.Gr
         g.add((s, DS.unitOfMeasure, Literal(r["unit"])))
         if r["key"] in SCOPE_NOTES:
             g.add((s, SKOS.scopeNote, Literal(SCOPE_NOTES[r["key"]], lang="en")))
-        if broken := evidence_rule(r, cited(r, quotes)):
+        if broken := evidence_rule(r, cited(r, quotes)) + w1_problems(r, cited(r, quotes)):
             raise ValueError("; ".join(broken))
         for q in cited(r, quotes):
             g.add((s, DCTERMS.source, src(q["id"])))
@@ -900,8 +1011,14 @@ def build_module(quotes: dict[str, dict], core: rdflib.Graph) -> tuple[rdflib.Gr
         a = BNode(f"{keys[r['key']]}-nature")  # named blank nodes, so the written file is the same on every run
         g.add((s, DS.hasClassification, a))
         g.add((a, DS.classificationValue, nat))
-        g.add((a, DS.classificationReason, Literal(neutral(r["nature_reason"]), lang="en")))
+        reason = REASON_FIXES.get((r["key"], r["nature"])) or neutral(r["nature_reason"])
+        used.add((r["key"], r["nature"]))
+        problems += count_problems(r["key"], reason, len(companies(cited(r, quotes))))
+        g.add((a, DS.classificationReason, Literal(reason, lang="en")))
         for role, reason in sorted(role_reasons(r).items()):
+            reason = REASON_FIXES.get((r["key"], role)) or reason
+            used.add((r["key"], role))
+            problems += count_problems(r["key"], reason, len(companies(cited(r, quotes))))
             rv = DS[f"measure-role/{role}"]
             g.add((s, DS.measureRole, rv))
             a = BNode(f"{keys[r['key']]}-role-{role}")
@@ -927,7 +1044,11 @@ def build_module(quotes: dict[str, dict], core: rdflib.Graph) -> tuple[rdflib.Gr
                 g.add((n, DS.componentLabel, Literal(c["label"])))
             if c["coefficient"] is not None:
                 g.add((n, DS.coefficient, Literal(c["coefficient"], datatype=XSD.decimal)))
-        if r["formula"]:
+        if r["key"] in FORMULA_OWED:
+            g.add((s, SKOS.editorialNote, Literal(
+                f"Its formula ({r['formula']}) is owed a quote of the equation in {FORMULA_OWED[r['key']]}; until then "
+                "the module gives none.", lang="en")))
+        elif r["formula"]:
             f = BNode(f"{keys[r['key']]}-formula")
             g.add((s, DS.publicFormula, f))
             g.add((f, DS.expression, Literal(r["formula"])))
@@ -970,6 +1091,10 @@ def build_module(quotes: dict[str, dict], core: rdflib.Graph) -> tuple[rdflib.Gr
             g.add((m_iri(keys[sa["key"]]), DS.notToBeConfusedWith, m_iri(keys[sb["key"]])))
     if problems := module_text_problems(g):
         raise ValueError("the module's own text: " + "; ".join(problems[:20]))
+    if unused := set(REASON_FIXES) - used:
+        raise ValueError(f"REASON_FIXES entries that match no classification: {sorted(unused)}")
+    if problems:
+        raise ValueError("; ".join(problems))
     return g, pending
 
 
@@ -1279,6 +1404,23 @@ def pending_row(p: dict, table: dict[str, dict]) -> dict:
     return {**p, "proposed_id": e["id"], "proposed_level": e["level"], "proposed_parent": e["parent"], "proposal": ""}
 
 
+def with_parent_status(rows: list[dict], core: rdflib.Graph) -> list[dict]:
+    """Where each missing process's parent is: in the core, among the missing processes of this file, or proposed
+    elsewhere in the research and in neither yet; a "(proposed ID)" in the parent's name moves to the status."""
+    core_labels = {str(o) for s, _ in core.subject_objects(DS.taxonomyLevel) for o in core.objects(s, SKOS.prefLabel)}
+    missing = {r["gap_process"] for r in rows}
+    out = []
+    for r in rows:
+        parent, proposed = r["proposed_parent"], ""
+        if m := re.fullmatch(r"(.*?) \(proposed ([^)]+)\)", parent):
+            parent, proposed = m.group(1), m.group(2)
+        status = ("" if not parent else "core" if parent in core_labels else "missing, in this file"
+                  if parent in missing else "proposed elsewhere" + (f" ({proposed})" if proposed else "")
+                  + ", in neither the core nor this file")
+        out.append({**r, "proposed_parent": parent, "parent_status": status})
+    return out
+
+
 HEADERS = {"q13c-measure-natures": ["nature", "measures"], "q27b-typical-kpis": ["notation", "direction"],
            "q32b-crack-is-not": ["other"], "q33b-measure-of-process": ["notation", "process"],
            "q33c-waiting-links": ["notation"], "q34b-measure-components": ["notation", "part", "role"]}
@@ -1349,6 +1491,7 @@ def changelog(c: dict) -> str:
 
 
 def build() -> dict:
+    check_text_fixes()
     quotes = read_quotes()
     core = d.load(d.WORKING_CORE)
     base = load_baseline()
@@ -1374,9 +1517,11 @@ def build() -> dict:
                                     for x in links() if x["measure_key"] in ids
                                     and x["measure_key"] in {r["key"] for r in rows})),
            "pending": dict_csv(["measure", "measure_key", "link", "current_process", "gap_process", "proposed_id",
-                                "proposed_level", "proposed_parent", "proposal"],
-                               sorted((pending_row(p, gaps) for p in pending),
-                                      key=lambda p: (p["measure"], p["link"], p["current_process"], p["gap_process"])))}
+                                "proposed_level", "proposed_parent", "parent_status", "proposal"],
+                               with_parent_status(sorted(
+                                   (pending_row(p, gaps) for p in pending),
+                                   key=lambda p: (p["measure"], p["link"], p["current_process"], p["gap_process"])),
+                                   core))}
     answers = expected_answers(pending)
     for q in QUERIES:
         out[f"query:{q}"] = QUERY_TEXT[q] + "\n"

@@ -164,11 +164,33 @@ def test_k1_fails_on_a_copy_with_a_company_name(module, outputs):
     broken.add((m, SKOS.scopeNote, Literal("As Marathon Petroleum reports it.", lang="en")))
     assert k1(broken, [outputs["module"]])
     for note in ("As Valero reports it.", "Valero reports it (A38).", "Needs one quote before the build.",
-                 "Held under decision pack 3, W1."):
+                 "Held under decision pack 3, W1.", "The metric code is in the current SASB standard.",
+                 "The typical-KPI role was dropped: only 2 companies verified.", "Deprecated after 1.0.",
+                 "As 1.2's distribution planners used it."):
         broken = copy(module)
         broken.add((m, SKOS.scopeNote, Literal(note, lang="en")))
         assert k1(broken, [outputs["module"]]), note
     assert k1(module, [outputs["module"].replace(str(DS), "https://w3id.org/mpc/ontology/", 1)])
+
+
+def test_k1_the_name_check_catches_every_company_the_evidence_quotes():
+    """Review round 2: the module's name check rests on a list; every company whose words a row quotes is on it."""
+    for q in read_csv(HERE / "quotes.csv"):
+        if q["tier"] == "company" and b35.company_of(q["publisher"]):
+            name = re.sub(r"\s*\(.*?\)", "", q["publisher"]).strip()
+            assert b35.text_problems(f"As {name} reports it."), name
+
+
+def test_k1_company_of_counts_independent_companies_once():
+    assert b35.company_of("A/S Dansk Shell") == b35.company_of("Shell plc") == "Shell"
+    assert b35.company_of("CVR Refining, LP (SEC EDGAR)") == b35.company_of("CVR Energy, Inc.")
+    assert b35.company_of("Sunoco LP (via SEC EDGAR)") == "Energy Transfer"
+    assert b35.company_of("MPLX LP (via SEC EDGAR)") == b35.company_of("Marathon Petroleum Corporation")
+    assert b35.company_of("Yahoo Finance (reporting CrossAmerica call)") is None
+    assert b35.company_of("The Motley Fool (transcript)") is None
+    rows = [{"tier": "industry body", "publisher": "APQC"}, {"tier": "company", "publisher": "Valero Energy"},
+            {"tier": "company", "publisher": "Valero Energy Corporation (via SEC EDGAR)"}]
+    assert b35.companies(rows) == {"Valero"}
 
 
 # K-2: the measures are the research's ready ones, at neutral IDs ---------------------------------------------------
@@ -441,6 +463,18 @@ def test_k5_each_measure_is_a_measure_of_one_core_process(module, core, pending)
         if p["proposed_parent"] in levels:
             assert int(p["proposed_level"][1:]) == levels[p["proposed_parent"]] + 1, p
     assert len({p["gap_process"] for p in pending if p["gap_process"] not in b35.NO_PROPOSAL}) == 25
+    # Each parent says where it is; the re-pointing script needs it.
+    core_labels = {str(lab) for s, _ in core.subject_objects(DS.taxonomyLevel) for lab in core.objects(s, SKOS.prefLabel)}
+    gaps = {p["gap_process"] for p in pending}
+    for p in pending:
+        if p["gap_process"] in b35.NO_PROPOSAL:
+            assert not p["parent_status"], p
+        elif p["proposed_parent"] in core_labels:
+            assert p["parent_status"] == "core", p
+        elif p["proposed_parent"] in gaps:
+            assert p["parent_status"] == "missing, in this file", p
+        else:
+            assert p["parent_status"].startswith("proposed elsewhere") and "(" not in p["proposed_parent"], p
 
 
 def test_k5_fails_on_a_copy_with_two_processes_or_a_lost_waiting_note(module, core, pending, ids):
@@ -659,6 +693,63 @@ def test_k8_fails_on_a_copy_citing_a_failed_row_or_an_incomplete_record(module, 
     assert any("formula" in x for x in k8(broken, core, research, ids))
 
 
+def reason_counts(module: rdflib.Graph) -> list[str]:
+    """A count of companies in a measure's text may not exceed the independent companies whose rows it cites."""
+    by_url: dict[str, list[dict]] = {}
+    for q in read_csv(HERE / "quotes.csv"):
+        by_url.setdefault(q["url"], []).append(q)
+    fails = []
+    for n, m in measures(module).items():
+        rows = [q for s in module.objects(m, DCTERMS.source) for q in by_url.get(str(s), [])]
+        k = len(b35.companies(rows))
+        texts = [str(module.value(a, DS.classificationReason)) for a in module.objects(m, DS.hasClassification)]
+        fails += [x for t in texts for x in b35.count_problems(n, t, k)]
+    return fails
+
+
+def test_k8_no_reason_claims_more_companies_than_it_cites(module):
+    assert reason_counts(module) == []
+
+
+def test_k8_fails_on_a_copy_whose_reason_claims_more_companies(module, ids):
+    broken = copy(module)
+    m = by_key(broken, ids)["demurrage"]
+    a = next(iter(broken.objects(m, DS.hasClassification)))
+    broken.set((a, DS.classificationReason, Literal("Four companies report it.", lang="en")))
+    assert reason_counts(broken)
+    assert not b35.count_problems("x", "Not one company's result.", 0)
+
+
+def w1(module: rdflib.Graph) -> list[str]:
+    by_url: dict[str, list[dict]] = {}
+    for q in read_csv(HERE / "quotes.csv"):
+        by_url.setdefault(q["url"], []).append(q)
+    fails = []
+    for n, m in measures(module).items():
+        rows = [q for s in module.objects(m, DCTERMS.source) for q in by_url.get(str(s), [])]
+        fails += b35.w1_problems({"key": n}, rows)
+    return fails
+
+
+def test_k8_no_measure_rests_on_the_issb_proposal_alone(module):
+    """Decision pack 3, W1, computed rather than listed (review round 2)."""
+    assert w1(module) == []
+
+
+def test_k8_fails_on_a_copy_resting_on_the_proposal_alone(module, ids):
+    broken = copy(module)
+    m = by_key(broken, ids)["underground-storage-tanks"]
+    broken.remove((m, DCTERMS.source, URIRef("https://www.idemitsu.com/en/sustainability/comparative_table/sasb/"
+                                            "index.html")))
+    assert w1(broken)
+
+
+def test_the_build_fails_on_a_fix_that_matches_nothing(monkeypatch):
+    monkeypatch.setattr(b35, "TEXT_FIXES", [*b35.TEXT_FIXES, ("words the research never wrote", "x")])
+    with pytest.raises(ValueError, match="match nothing"):
+        b35.check_text_fixes()
+
+
 def test_k8_one_source_has_one_record(module, core, lane):
     described = {s for g in (core, lane) for s in g.subjects(DCTERMS.title, None)}
     assert not {s for s in module.subjects(DCTERMS.title, None)} & described
@@ -789,7 +880,7 @@ def test_the_decision_row_holds_the_figures(counts):
     owner = cells[3]
     assert "KPI is a role" in owner or "Keep KPI a role" in owner
     assert owner.endswith("Applying it: delegated under DSBP-DEC-0040.") or \
-        ("Applying it: delegated under DSBP-DEC-0040. Independent reviewer (Claude Fable 5.2):" in owner
+        ("Applying it: delegated under DSBP-DEC-0040. Independent reviewer:" in owner
          and owner.endswith("only the status of this decision changed, here, in B35's README and in BUILD-STATUS."))
     assert not re.search(r"\d held", text)
 

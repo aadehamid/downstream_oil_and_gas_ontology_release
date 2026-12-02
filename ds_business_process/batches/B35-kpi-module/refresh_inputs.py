@@ -44,8 +44,12 @@ SAME_SOURCE = {
         "https://www.energystar.gov/buildings/facility-owners-and-managers/industrial-plants/measure-track-and-benchmark/"
         "energy-star-energy-10",
 }
-TIER = {"tier1": "1", "1": "1", "company": "2", "2": "2", "practitioner": "4", "vendor": "4"}
+# One tier vocabulary in quotes.csv (review round 2): the research's words, with its category table's numeric tiers
+# mapped onto them. Its tier 2 rows are an industry body, a standards owner's page or a reproduction, not companies.
+QUOTE_TIER = {"1": "tier1", "2": "industry body"}
+TIER = {"tier1": "1", "company": "2", "industry body": "3", "practitioner": "4", "vendor": "4"}
 KIND = {"1": "standard, regulator or government statistics", "2": "company filing or publication",
+        "3": "industry body, standards owner's page or reproduction",
         "4": "practitioner or vendor source (supporting only)"}
 SASB_RM = "https://d3flraxduht3gu.cloudfront.net/latest_standards/oil-and-gas-refining-and-marketing-standard_en-gb.pdf"
 SASB_MD = "https://d3flraxduht3gu.cloudfront.net/latest_standards/oil-and-gas-midstream-standard_en-gb.pdf"
@@ -62,7 +66,7 @@ OWN = [
      "completely non-additive, such as ratios."),
     ("apqc-pcf8", "https://www.apqc.org/resource-library/resource-collection/pcf-version-80-process-definitions-and-"
      "key-measures-collection", "PCF Version 8.0 Process Definitions and Key Measures Collection", "APQC",
-     "last updated 2026-03-24", "2", "The documents also provide key performance indicators (KPIs) that APQC "
+     "last updated 2026-03-24", "industry body", "The documents also provide key performance indicators (KPIs) that APQC "
      "recommends for measuring and tracking the performance of each process group."),
     ("B35-S1", SASB_RM, RM_TITLE, SASB_PUB, "Version 2023-12", "tier1", "2.1 Market share shall be calculated as "
      "revenue from these products divided by the size of the total addressable market."),
@@ -127,7 +131,7 @@ def main(research: Path, copy: bool = True) -> None:
         checked = e["verify_verdict"] in ("verified", "corrected")
         row = {"id": i, "url": e["final_url"] or e["source_url"], "title": e["title"], "publisher": e["publisher"],
                "version": e["date_or_version"], "access_date": e["access_date"], "verdict": e["verify_verdict"],
-               "tier": e["tier"], "passage": e["verified_passage"] if checked and e["verified_passage"]
+               "tier": QUOTE_TIER.get(e["tier"], e["tier"]), "passage": e["verified_passage"] if checked and e["verified_passage"]
                else e["passage"], "read_method": e["read_method"] or e["read_mode"]}
         if i in HC6_LINK_ONLY:
             row.update(passage="", verdict="link only (HC-6)")
