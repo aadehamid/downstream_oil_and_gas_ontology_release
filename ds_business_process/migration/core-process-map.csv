@@ -458,24 +458,24 @@ https://w3id.org/mpc/ontology/process/CM-1-3-3-1,https://w3id.org/ds-bp/ontology
 https://w3id.org/mpc/ontology/process/CM-1-3-3-1-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000457,retained,notation CM 1.3.3.1.1
 https://w3id.org/mpc/ontology/process/CM-1-3-3-1-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000458,retained,notation CM 1.3.3.1.2
 https://w3id.org/mpc/ontology/process/CM-1-3-3-1-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000459,retained,notation CM 1.3.3.1.3
-https://w3id.org/mpc/ontology/process/CM-1-3-3-1-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000460,retained,notation CM 1.3.3.1.4
+https://w3id.org/mpc/ontology/process/CM-1-3-3-1-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000460,modified,"notation CM 1.3.3.1.4; widened by batch B44, DSBP-DEC-0119, to take in DSBP-P-000466 (Define Pricing Measurement Framework), DSBP-P-000472 (Define Channel Measurement Framework), DSBP-P-000477 (Define Network Measurement Framework), DSBP-P-000485 (Define Marketing Communications Measurement Framework), DSBP-P-000491 (Define Operating Model Measurement Framework)"
 https://w3id.org/mpc/ontology/process/CM-1-3-3-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000461,retained,notation CM 1.3.3.2
 https://w3id.org/mpc/ontology/process/CM-1-3-3-2-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000462,retained,notation CM 1.3.3.2.1
 https://w3id.org/mpc/ontology/process/CM-1-3-3-2-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000463,retained,notation CM 1.3.3.2.2
 https://w3id.org/mpc/ontology/process/CM-1-3-3-2-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000464,retained,notation CM 1.3.3.2.3
 https://w3id.org/mpc/ontology/process/CM-1-3-3-2-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000465,retained,notation CM 1.3.3.2.4
-https://w3id.org/mpc/ontology/process/CM-1-3-3-2-5,https://w3id.org/ds-bp/ontology/process/DSBP-P-000466,retained,notation CM 1.3.3.2.5
+https://w3id.org/mpc/ontology/process/CM-1-3-3-2-5,,excluded,"notation CM 1.3.3.2.5; merged by batch B44 into DSBP-P-000460 (Define Marketing Measurement Framework), DSBP-DEC-0119: the same work as its survivor, split by a dimension or duplicated; its distinctive content is in the survivor (batch B44's fidelity.csv)"
 https://w3id.org/mpc/ontology/process/CM-1-3-3-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000467,retained,notation CM 1.3.3.3
 https://w3id.org/mpc/ontology/process/CM-1-3-3-3-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000468,retained,notation CM 1.3.3.3.1
 https://w3id.org/mpc/ontology/process/CM-1-3-3-3-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000469,retained,notation CM 1.3.3.3.2
 https://w3id.org/mpc/ontology/process/CM-1-3-3-3-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000470,retained,notation CM 1.3.3.3.3
 https://w3id.org/mpc/ontology/process/CM-1-3-3-3-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000471,retained,notation CM 1.3.3.3.4
-https://w3id.org/mpc/ontology/process/CM-1-3-3-3-5,https://w3id.org/ds-bp/ontology/process/DSBP-P-000472,retained,notation CM 1.3.3.3.5
+https://w3id.org/mpc/ontology/process/CM-1-3-3-3-5,,excluded,"notation CM 1.3.3.3.5; merged by batch B44 into DSBP-P-000460 (Define Marketing Measurement Framework), DSBP-DEC-0119: the same work as its survivor, split by a dimension or duplicated; its distinctive content is in the survivor (batch B44's fidelity.csv)"
 https://w3id.org/mpc/ontology/process/CM-1-3-3-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000473,retained,notation CM 1.3.3.4
 https://w3id.org/mpc/ontology/process/CM-1-3-3-4-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000474,retained,notation CM 1.3.3.4.1
 https://w3id.org/mpc/ontology/process/CM-1-3-3-4-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000475,retained,notation CM 1.3.3.4.2
 https://w3id.org/mpc/ontology/process/CM-1-3-3-4-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000476,retained,notation CM 1.3.3.4.3
-https://w3id.org/mpc/ontology/process/CM-1-3-3-4-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000477,retained,notation CM 1.3.3.4.4
+https://w3id.org/mpc/ontology/process/CM-1-3-3-4-4,,excluded,"notation CM 1.3.3.4.4; merged by batch B44 into DSBP-P-000460 (Define Marketing Measurement Framework), DSBP-DEC-0119: the same work as its survivor, split by a dimension or duplicated; its distinctive content is in the survivor (batch B44's fidelity.csv)"
 https://w3id.org/mpc/ontology/process/CM-1-3-3-5,https://w3id.org/ds-bp/ontology/process/DSBP-P-000478,retained,notation CM 1.3.3.5
 https://w3id.org/mpc/ontology/process/CM-1-3-3-5-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000479,retained,notation CM 1.3.3.5.1
 https://w3id.org/mpc/ontology/process/CM-1-3-3-5-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000480,retained,notation CM 1.3.3.5.2
@@ -483,13 +483,13 @@ https://w3id.org/mpc/ontology/process/CM-1-3-3-5-3,https://w3id.org/ds-bp/ontolo
 https://w3id.org/mpc/ontology/process/CM-1-3-3-5-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000482,retained,notation CM 1.3.3.5.4
 https://w3id.org/mpc/ontology/process/CM-1-3-3-5-5,https://w3id.org/ds-bp/ontology/process/DSBP-P-000483,retained,notation CM 1.3.3.5.5
 https://w3id.org/mpc/ontology/process/CM-1-3-3-5-6,https://w3id.org/ds-bp/ontology/process/DSBP-P-000484,retained,notation CM 1.3.3.5.6
-https://w3id.org/mpc/ontology/process/CM-1-3-3-5-7,https://w3id.org/ds-bp/ontology/process/DSBP-P-000485,retained,notation CM 1.3.3.5.7
+https://w3id.org/mpc/ontology/process/CM-1-3-3-5-7,,excluded,"notation CM 1.3.3.5.7; merged by batch B44 into DSBP-P-000460 (Define Marketing Measurement Framework), DSBP-DEC-0119: the same work as its survivor, split by a dimension or duplicated; its distinctive content is in the survivor (batch B44's fidelity.csv)"
 https://w3id.org/mpc/ontology/process/CM-1-3-3-6,https://w3id.org/ds-bp/ontology/process/DSBP-P-000486,retained,notation CM 1.3.3.6
 https://w3id.org/mpc/ontology/process/CM-1-3-3-6-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000487,retained,notation CM 1.3.3.6.1
 https://w3id.org/mpc/ontology/process/CM-1-3-3-6-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000488,retained,notation CM 1.3.3.6.2
 https://w3id.org/mpc/ontology/process/CM-1-3-3-6-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000489,retained,notation CM 1.3.3.6.3
 https://w3id.org/mpc/ontology/process/CM-1-3-3-6-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000490,retained,notation CM 1.3.3.6.4
-https://w3id.org/mpc/ontology/process/CM-1-3-3-6-5,https://w3id.org/ds-bp/ontology/process/DSBP-P-000491,retained,notation CM 1.3.3.6.5
+https://w3id.org/mpc/ontology/process/CM-1-3-3-6-5,,excluded,"notation CM 1.3.3.6.5; merged by batch B44 into DSBP-P-000460 (Define Marketing Measurement Framework), DSBP-DEC-0119: the same work as its survivor, split by a dimension or duplicated; its distinctive content is in the survivor (batch B44's fidelity.csv)"
 https://w3id.org/mpc/ontology/process/CM-1-3-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000492,retained,notation CM 1.3.4
 https://w3id.org/mpc/ontology/process/CM-1-3-4-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000493,retained,notation CM 1.3.4.1
 https://w3id.org/mpc/ontology/process/CM-1-3-4-1-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000494,retained,notation CM 1.3.4.1.1
@@ -526,24 +526,24 @@ https://w3id.org/mpc/ontology/process/CM-1-3-5-1-1,https://w3id.org/ds-bp/ontolo
 https://w3id.org/mpc/ontology/process/CM-1-3-5-1-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000525,retained,notation CM 1.3.5.1.2
 https://w3id.org/mpc/ontology/process/CM-1-3-5-1-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000526,retained,notation CM 1.3.5.1.3
 https://w3id.org/mpc/ontology/process/CM-1-3-5-1-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000527,retained,notation CM 1.3.5.1.4
-https://w3id.org/mpc/ontology/process/CM-1-3-5-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000528,retained,notation CM 1.3.5.2
-https://w3id.org/mpc/ontology/process/CM-1-3-5-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000529,retained,notation CM 1.3.5.3
+https://w3id.org/mpc/ontology/process/CM-1-3-5-2,,excluded,"notation CM 1.3.5.2; merged by batch B44 into DSBP-P-000529 (Marketing Communications Planning), DSBP-DEC-0119: the same work as its survivor, split by a dimension or duplicated; its distinctive content is in the survivor (batch B44's fidelity.csv)"
+https://w3id.org/mpc/ontology/process/CM-1-3-5-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000529,modified,"notation CM 1.3.5.3; widened by batch B44, DSBP-DEC-0119, to take in DSBP-P-000528 (Integrated Marketing Planning (Advertising))"
 https://w3id.org/mpc/ontology/process/CM-1-3-5-3-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000530,retained,notation CM 1.3.5.3.1
 https://w3id.org/mpc/ontology/process/CM-1-3-5-3-10,https://w3id.org/ds-bp/ontology/process/DSBP-P-000531,retained,notation CM 1.3.5.3.10
 https://w3id.org/mpc/ontology/process/CM-1-3-5-3-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000532,retained,notation CM 1.3.5.3.2
-https://w3id.org/mpc/ontology/process/CM-1-3-5-3-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000533,retained,notation CM 1.3.5.3.3
+https://w3id.org/mpc/ontology/process/CM-1-3-5-3-3,,excluded,"notation CM 1.3.5.3.3; merged by batch B44 into DSBP-P-000536 (Define Communications Mix, Budgets and Plan), DSBP-DEC-0119: the same work as its survivor, split by a dimension or duplicated; its distinctive content is in the survivor (batch B44's fidelity.csv)"
 https://w3id.org/mpc/ontology/process/CM-1-3-5-3-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000534,retained,notation CM 1.3.5.3.4
-https://w3id.org/mpc/ontology/process/CM-1-3-5-3-5,https://w3id.org/ds-bp/ontology/process/DSBP-P-000535,retained,notation CM 1.3.5.3.5
-https://w3id.org/mpc/ontology/process/CM-1-3-5-3-6,https://w3id.org/ds-bp/ontology/process/DSBP-P-000536,retained,notation CM 1.3.5.3.6
+https://w3id.org/mpc/ontology/process/CM-1-3-5-3-5,,excluded,"notation CM 1.3.5.3.5; merged by batch B44 into DSBP-P-000536 (Define Communications Mix, Budgets and Plan), DSBP-DEC-0119: the same work as its survivor, split by a dimension or duplicated; its distinctive content is in the survivor (batch B44's fidelity.csv)"
+https://w3id.org/mpc/ontology/process/CM-1-3-5-3-6,https://w3id.org/ds-bp/ontology/process/DSBP-P-000536,modified,"notation CM 1.3.5.3.6; widened by batch B44, DSBP-DEC-0119, to take in DSBP-P-000533 (Develop / Update Marketing Mix Model), DSBP-P-000535 (Define Resource Allocation / Budgets)"
 https://w3id.org/mpc/ontology/process/CM-1-3-5-3-7,https://w3id.org/ds-bp/ontology/process/DSBP-P-000537,retained,notation CM 1.3.5.3.7
 https://w3id.org/mpc/ontology/process/CM-1-3-5-3-8,https://w3id.org/ds-bp/ontology/process/DSBP-P-000538,retained,notation CM 1.3.5.3.8
 https://w3id.org/mpc/ontology/process/CM-1-3-5-3-9,https://w3id.org/ds-bp/ontology/process/DSBP-P-000539,retained,notation CM 1.3.5.3.9
 https://w3id.org/mpc/ontology/process/CM-1-3-5-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000540,retained,notation CM 1.3.5.4
 https://w3id.org/mpc/ontology/process/CM-1-3-5-4-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000541,retained,notation CM 1.3.5.4.1
-https://w3id.org/mpc/ontology/process/CM-1-3-5-4-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000542,retained,notation CM 1.3.5.4.2
-https://w3id.org/mpc/ontology/process/CM-1-3-5-4-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000543,retained,notation CM 1.3.5.4.3
-https://w3id.org/mpc/ontology/process/CM-1-3-5-4-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000544,retained,notation CM 1.3.5.4.4
-https://w3id.org/mpc/ontology/process/CM-1-3-5-5,https://w3id.org/ds-bp/ontology/process/DSBP-P-000545,retained,notation CM 1.3.5.5
+https://w3id.org/mpc/ontology/process/CM-1-3-5-4-2,,excluded,"notation CM 1.3.5.4.2; merged by batch B44 into DSBP-P-000544 (Create Promotional and Site Marketing Calendar), DSBP-DEC-0119: the same work as its survivor, split by a dimension or duplicated; its distinctive content is in the survivor (batch B44's fidelity.csv)"
+https://w3id.org/mpc/ontology/process/CM-1-3-5-4-3,,excluded,"notation CM 1.3.5.4.3; merged by batch B44 into DSBP-P-000544 (Create Promotional and Site Marketing Calendar), DSBP-DEC-0119: the same work as its survivor, split by a dimension or duplicated; its distinctive content is in the survivor (batch B44's fidelity.csv)"
+https://w3id.org/mpc/ontology/process/CM-1-3-5-4-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000544,modified,"notation CM 1.3.5.4.4; widened by batch B44, DSBP-DEC-0119, to take in DSBP-P-000542 (Create Promotional Event Calendar), DSBP-P-000543 (Create Point Of Purchase (Pop) Promotional Calendar)"
+https://w3id.org/mpc/ontology/process/CM-1-3-5-5,https://w3id.org/ds-bp/ontology/process/DSBP-P-000545,modified,"notation CM 1.3.5.5; widened by batch B44, DSBP-DEC-0119, to take in DSBP-P-000562 (Measure & report)"
 https://w3id.org/mpc/ontology/process/CM-1-3-5-5-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000546,retained,notation CM 1.3.5.5.1
 https://w3id.org/mpc/ontology/process/CM-1-3-5-5-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000547,retained,notation CM 1.3.5.5.2
 https://w3id.org/mpc/ontology/process/CM-1-3-5-5-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000548,retained,notation CM 1.3.5.5.3
@@ -560,7 +560,7 @@ https://w3id.org/mpc/ontology/process/CM-1-3-6-2-3,https://w3id.org/ds-bp/ontolo
 https://w3id.org/mpc/ontology/process/CM-1-3-6-2-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000559,retained,notation CM 1.3.6.2.4
 https://w3id.org/mpc/ontology/process/CM-1-3-6-2-5,https://w3id.org/ds-bp/ontology/process/DSBP-P-000560,retained,notation CM 1.3.6.2.5
 https://w3id.org/mpc/ontology/process/CM-1-3-6-2-6,https://w3id.org/ds-bp/ontology/process/DSBP-P-000561,retained,notation CM 1.3.6.2.6
-https://w3id.org/mpc/ontology/process/CM-1-3-6-2-7,https://w3id.org/ds-bp/ontology/process/DSBP-P-000562,retained,notation CM 1.3.6.2.7
+https://w3id.org/mpc/ontology/process/CM-1-3-6-2-7,,excluded,"notation CM 1.3.6.2.7; merged by batch B44 into DSBP-P-000545 (Marketing Performance Analysis), DSBP-DEC-0119: the same work as its survivor, split by a dimension or duplicated; its distinctive content is in the survivor (batch B44's fidelity.csv)"
 https://w3id.org/mpc/ontology/process/CM-1-3-6-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000563,retained,notation CM 1.3.6.3
 https://w3id.org/mpc/ontology/process/CM-1-3-6-3-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000564,retained,notation CM 1.3.6.3.1
 https://w3id.org/mpc/ontology/process/CM-1-3-6-3-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000565,retained,notation CM 1.3.6.3.2
@@ -573,19 +573,19 @@ https://w3id.org/mpc/ontology/process/CM-1-3-6-5-1,https://w3id.org/ds-bp/ontolo
 https://w3id.org/mpc/ontology/process/CM-1-3-6-5-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000572,retained,notation CM 1.3.6.5.2
 https://w3id.org/mpc/ontology/process/CM-1-3-6-5-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000573,retained,notation CM 1.3.6.5.3
 https://w3id.org/mpc/ontology/process/CM-1-3-6-6,https://w3id.org/ds-bp/ontology/process/DSBP-P-000574,retained,notation CM 1.3.6.6
-https://w3id.org/mpc/ontology/process/CM-1-3-6-6-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000575,retained,notation CM 1.3.6.6.1
+https://w3id.org/mpc/ontology/process/CM-1-3-6-6-1,,excluded,"notation CM 1.3.6.6.1; merged by batch B44 into DSBP-P-000584 (Set Up and Administer Card Accounts), DSBP-DEC-0119: the same work as its survivor, split by a dimension or duplicated; its distinctive content is in the survivor (batch B44's fidelity.csv)"
 https://w3id.org/mpc/ontology/process/CM-1-3-6-6-10,https://w3id.org/ds-bp/ontology/process/DSBP-P-000576,retained,notation CM 1.3.6.6.10
-https://w3id.org/mpc/ontology/process/CM-1-3-6-6-11,https://w3id.org/ds-bp/ontology/process/DSBP-P-000577,retained,notation CM 1.3.6.6.11
-https://w3id.org/mpc/ontology/process/CM-1-3-6-6-12,https://w3id.org/ds-bp/ontology/process/DSBP-P-000578,retained,notation CM 1.3.6.6.12
+https://w3id.org/mpc/ontology/process/CM-1-3-6-6-11,,excluded,"notation CM 1.3.6.6.11; merged by batch B44 into DSBP-P-000580 (Manage Card Transactions and Fraud), DSBP-DEC-0119: the same work as its survivor, split by a dimension or duplicated; its distinctive content is in the survivor (batch B44's fidelity.csv)"
+https://w3id.org/mpc/ontology/process/CM-1-3-6-6-12,,excluded,"notation CM 1.3.6.6.12; merged by batch B44 into DSBP-P-000584 (Set Up and Administer Card Accounts), DSBP-DEC-0119: the same work as its survivor, split by a dimension or duplicated; its distinctive content is in the survivor (batch B44's fidelity.csv)"
 https://w3id.org/mpc/ontology/process/CM-1-3-6-6-13,https://w3id.org/ds-bp/ontology/process/DSBP-P-000579,retained,notation CM 1.3.6.6.13
-https://w3id.org/mpc/ontology/process/CM-1-3-6-6-14,https://w3id.org/ds-bp/ontology/process/DSBP-P-000580,retained,notation CM 1.3.6.6.14
+https://w3id.org/mpc/ontology/process/CM-1-3-6-6-14,https://w3id.org/ds-bp/ontology/process/DSBP-P-000580,modified,"notation CM 1.3.6.6.14; widened by batch B44, DSBP-DEC-0119, to take in DSBP-P-000577 (Manage Fraudulent Transactions), DSBP-P-000587 (Analyze, Report, and Confirm Card Transactions)"
 https://w3id.org/mpc/ontology/process/CM-1-3-6-6-15,https://w3id.org/ds-bp/ontology/process/DSBP-P-000581,retained,notation CM 1.3.6.6.15
-https://w3id.org/mpc/ontology/process/CM-1-3-6-6-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000582,retained,notation CM 1.3.6.6.2
-https://w3id.org/mpc/ontology/process/CM-1-3-6-6-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000583,retained,notation CM 1.3.6.6.3
-https://w3id.org/mpc/ontology/process/CM-1-3-6-6-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000584,retained,notation CM 1.3.6.6.4
-https://w3id.org/mpc/ontology/process/CM-1-3-6-6-5,https://w3id.org/ds-bp/ontology/process/DSBP-P-000585,retained,notation CM 1.3.6.6.5
-https://w3id.org/mpc/ontology/process/CM-1-3-6-6-6,https://w3id.org/ds-bp/ontology/process/DSBP-P-000586,retained,notation CM 1.3.6.6.6
-https://w3id.org/mpc/ontology/process/CM-1-3-6-6-7,https://w3id.org/ds-bp/ontology/process/DSBP-P-000587,retained,notation CM 1.3.6.6.7
+https://w3id.org/mpc/ontology/process/CM-1-3-6-6-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000582,modified,"notation CM 1.3.6.6.2; widened by batch B44, DSBP-DEC-0119, to take in DSBP-P-000583 (Manage Reimbursement)"
+https://w3id.org/mpc/ontology/process/CM-1-3-6-6-3,,excluded,"notation CM 1.3.6.6.3; merged by batch B44 into DSBP-P-000582 (Bill and Reimburse Card Programs), DSBP-DEC-0119: the same work as its survivor, split by a dimension or duplicated; its distinctive content is in the survivor (batch B44's fidelity.csv)"
+https://w3id.org/mpc/ontology/process/CM-1-3-6-6-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000584,modified,"notation CM 1.3.6.6.4; widened by batch B44, DSBP-DEC-0119, to take in DSBP-P-000575 (Set Up Prospect), DSBP-P-000578 (Manage Additional Card Services)"
+https://w3id.org/mpc/ontology/process/CM-1-3-6-6-5,https://w3id.org/ds-bp/ontology/process/DSBP-P-000585,modified,"notation CM 1.3.6.6.5; widened by batch B44, DSBP-DEC-0119, to take in DSBP-P-000586 (Manage Card Delinquency and Collections Referral)"
+https://w3id.org/mpc/ontology/process/CM-1-3-6-6-6,,excluded,"notation CM 1.3.6.6.6; merged by batch B44 into DSBP-P-000585 (Manage Card Limits and Delinquency), DSBP-DEC-0119: the same work as its survivor, split by a dimension or duplicated; its distinctive content is in the survivor (batch B44's fidelity.csv)"
+https://w3id.org/mpc/ontology/process/CM-1-3-6-6-7,,excluded,"notation CM 1.3.6.6.7; merged by batch B44 into DSBP-P-000580 (Manage Card Transactions and Fraud), DSBP-DEC-0119: the same work as its survivor, split by a dimension or duplicated; its distinctive content is in the survivor (batch B44's fidelity.csv)"
 https://w3id.org/mpc/ontology/process/CM-1-3-6-6-8,https://w3id.org/ds-bp/ontology/process/DSBP-P-000588,retained,notation CM 1.3.6.6.8
 https://w3id.org/mpc/ontology/process/CM-1-3-6-6-9,https://w3id.org/ds-bp/ontology/process/DSBP-P-000589,retained,notation CM 1.3.6.6.9
 https://w3id.org/mpc/ontology/process/CM-1-3-6-7,https://w3id.org/ds-bp/ontology/process/DSBP-P-000590,retained,notation CM 1.3.6.7

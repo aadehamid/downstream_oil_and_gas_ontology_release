@@ -2,7 +2,7 @@
 
 This batch gives each of the 36 code-list values that had no notation exactly one: its neutral ID. The rule joins two decisions already recorded, so the batch applies it under the delegation of DSBP-DEC-0040.
 
-Status: applied to the working core, DSBP-DEC-0100 (decided, delegated under DSBP-DEC-0040). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B27 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B27's (DSBP-DEC-0050).
+Status: applied to the working core, DSBP-DEC-0100 (decided, delegated under DSBP-DEC-0040). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B27 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B27's (DSBP-DEC-0050). (Note of 2026-12-02: batch B44's test takes the release files over, DSBP-DEC-0119.)
 
 ## Why
 
