@@ -91,6 +91,26 @@ def intended_note(r: dict) -> Literal:
                    f"process \"{r['gap_process']}\", and the owner chose to keep this link ({DECISION}).", lang="en")
 
 
+def repoint_reason(d: dict) -> str:
+    """The links table's reason for a re-pointed row: the research gave its reason against the stand-in, so it no
+    longer fits."""
+    if d.get("basis") == "owner":
+        return (f"The owner chose {d['new_process']} for \"{d['gap_process']}\", the process this link waited for, "
+                f"since its work covers it ({DECISION}).")
+    return f"The core now holds \"{d['gap_process']}\" ({d['new_process']}), the process this link waited for ({DECISION})."
+
+
+def declined_reason(d: dict) -> str:
+    return (f"The core has no process \"{d['gap_process']}\", and the owner chose to keep this link at the nearest "
+            f"existing process ({DECISION}).")
+
+
+def still_waiting_note(gap: str, primary: str) -> Literal:
+    """B35's note on a secondary link that waits with no current process, naming the measure's primary as it now is."""
+    return Literal(f"Waiting link: it will also inform \"{gap}\" when the core adds it; until then its one link to "
+                   f"{primary} is its is-measure-of link ({DECISION}).", lang="en")
+
+
 def apply(module: rdflib.Graph, pending: list[dict], links: list[dict], core: rdflib.Graph):
     """Re-point the waiting links whose new process is a process of `core`; mark the declined ones. Returns the new
     module, the rows still pending, the new links rows and a report: one row per waiting link, with what happened."""
@@ -121,16 +141,25 @@ def apply(module: rdflib.Graph, pending: list[dict], links: list[dict], core: rd
                 g.remove(old)
             g.add((m, prop(r["link"]), b35.p_iri(d["new_process"])))
             g.remove((m, SKOS.editorialNote, waiting_note(g, m, r["gap_process"])))
-            row.update(process=d["new_process"], match="exact", waits_for="")
+            row.update(process=d["new_process"], match="exact", waits_for="", reason=repoint_reason(d))
             report.append({**key_dict(r), "outcome": "re-pointed", "process": d["new_process"]})
         elif kind == "declined":
             g.remove((m, SKOS.editorialNote, waiting_note(g, m, r["gap_process"])))
             g.add((m, SKOS.editorialNote, intended_note(r)))
-            row.update(match="parent-rollup", waits_for="")
+            row.update(match="parent-rollup", waits_for="", reason=declined_reason(d))
             report.append({**key_dict(r), "outcome": "declined", "process": r["current_process"]})
         else:
             remaining.append(r)
             report.append({**key_dict(r), "outcome": "waiting", "process": r["current_process"]})
+    # A secondary link still waiting with no current process: its note names the primary, which may have moved.
+    moved = {b35.m_iri(r["measure"]) for r in report if r["outcome"] == "re-pointed" and r["link"] == "isMeasureOf"}
+    for r in remaining:
+        m = b35.m_iri(r["measure"])
+        if r["current_process"] or m not in moved:
+            continue
+        g.remove((m, SKOS.editorialNote, waiting_note(g, m, r["gap_process"])))
+        primary = str(g.value(m, DS.isMeasureOf)).rsplit("/", 1)[-1]
+        g.add((m, SKOS.editorialNote, still_waiting_note(r["gap_process"], primary)))
     # A secondary link that now lands on the measure's own process folds into the primary link (as B35 folds them).
     for m, p in list(g.subject_objects(DS.isMeasureOf)):
         if (m, DS.informsProcess, p) in g:

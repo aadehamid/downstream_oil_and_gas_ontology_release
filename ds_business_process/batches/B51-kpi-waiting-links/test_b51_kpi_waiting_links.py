@@ -2,12 +2,15 @@
 first, DSBP-DEC-0011). The expected changes are `repoints.csv`, `held.csv` and `declined.csv`, which the owner approved
 on 2026-12-02 as `proposals/kpi-waiting-links/expected-changes.csv` in the project's files.
 
-* W-1 the three tables give each of B35's 90 waiting links exactly one decision: 80 re-points, 6 held, 4 declined.
+* W-1 the three tables give each of B35's 90 waiting links exactly one decision: 80 re-points, 4 declined, and
+  the rest left waiting.
 * W-2 each re-point's new process carries, in the core at b047fd9, the name the link waits for, but for the 2 links
   the owner sent to Manage Legal and Regulatory Proceedings; a held row's process is not in that core yet; a declined
   row's process is in neither core.
 * W-3 on the core the links will land on (B35's working core plus the fixture from b047fd9) the step re-points 80,
-  declines 4 and leaves 6 waiting, and the links that change are exactly the tables' rows.
+  declines 4 and leaves 6 waiting, and the links and notes that change are exactly the tables' rows; each changed
+  row of the links table gives the reason for its new process; a note still waiting names the measure's current
+  process, not a stand-in it has left; a secondary link that lands on the primary's process folds into it.
 * W-4 after the step, B35's own K-5 rule holds: each measure is a measure of one process of the core, each informs
   link points at one, and each remaining waiting note has its pending row; no informs link repeats the measure's own
   process; no waiting note names a process the core holds; the release gate lists only the held rows.
@@ -180,6 +183,14 @@ def test_w3_changed_links_are_the_tables_rows(module35, applied):
     assert removed == {(b35.m_iri(r["measure"]), b51.prop(r["link"]), b35.p_iri(r["current_process"]))
                        for r in rep if r["current_process"]}
     assert added == {(b35.m_iri(r["measure"]), b51.prop(r["link"]), b35.p_iri(r["new_process"])) for r in rep}
+    # The notes that change are exactly the decided rows' waiting notes and the declined rows' new notes.
+    decided = [r for r in read("repoints.csv") + read("declined.csv")]
+    want_removed = {(b35.m_iri(r["measure"]), str(b51.waiting_note(module35, b35.m_iri(r["measure"]), r["gap_process"])))
+                    for r in decided}
+    want_added = {(b35.m_iri(r["measure"]), str(b51.intended_note(r))) for r in read("declined.csv")}
+    notes = lambda g: {(s, str(o)) for s, o in g.subject_objects(SKOS.editorialNote)}
+    assert notes(module35) - notes(new) == want_removed
+    assert notes(new) - notes(module35) == want_added
     # Nothing but the links and their notes changes.
     others = lambda g: {t for t in g if t[1] not in (DS.isMeasureOf, DS.informsProcess, SKOS.editorialNote)}
     assert isomorphic(rdflib.Graph().__iadd__(others(module35)), rdflib.Graph().__iadd__(others(new)))
@@ -312,3 +323,55 @@ def test_w8_build_answers_come_from_the_links_table_not_the_module(outputs35, la
     from_links = sorted((x["notation"], str(b35.p_iri(x["process"])))
                         for x in rows_of(out["links"]) if x["link"] == "isMeasureOf")
     assert [tuple(r.values()) for r in rows_of(out["answer:q33b-measure-of-process"])] == from_links
+
+
+def test_w3_a_note_still_waiting_names_the_current_primary(module35, pending35, links35, landing):
+    """With Audit Process Safety Compliance (000728) missing, M-000085's primary moves from 000678 to 000716, and the
+    note that still waits for 000728 must name 000716, not the stand-in it left."""
+    lacking = rdflib.Graph()
+    gone = b35.p_iri("DSBP-P-000728")
+    for t in landing:
+        if t[0] != gone:
+            lacking.add(t)
+    new, remaining, _, _ = b51.apply(module35, pending35, links35, lacking)
+    m = b35.m_iri("DSBP-M-000085")
+    assert (m, DS.isMeasureOf, b35.p_iri("DSBP-P-000716")) in new
+    waiting = [str(n) for n in new.objects(m, SKOS.editorialNote) if str(n).startswith("Waiting link")]
+    assert len(waiting) == 1 and '"Audit Process Safety Compliance"' in waiting[0]
+    assert "DSBP-P-000716" in waiting[0] and "DSBP-P-000678" not in waiting[0], waiting[0]
+    assert b35.text_problems(waiting[0]) == []
+    assert t35.k5(new, lacking, remaining) == []
+
+
+def test_w3_changed_rows_give_the_reason_for_the_new_process(outputs35, landing):
+    out = b51.build(outputs35, landing)
+    before = {(x["notation"], x["link"], x["waits_for"]): x for x in rows_of(outputs35["links"]) if x["match"] == "gap"}
+    after = rows_of(out["links"])
+    for r in read("repoints.csv"):
+        row = next(x for x in after if (x["notation"], x["link"], x["process"]) == (r["measure"], r["link"],
+                                                                                   r["new_process"]))
+        assert row["reason"] == b51.repoint_reason(r), row
+        assert row["reason"] != before[b51.key(r)]["reason"]
+    for r in read("declined.csv"):
+        row = next(x for x in after if (x["notation"], x["link"], x["process"]) == (r["measure"], r["link"],
+                                                                                   r["current_process"])
+                   and x["match"] == "parent-rollup")
+        assert row["reason"] == b51.declined_reason(r), row
+
+
+def test_w3_a_secondary_link_on_the_new_primary_folds(module35, pending35, links35, landing):
+    """M-000003's primary waits for Operate Refinery Process Units (000733). Give it a secondary link to 000733 too:
+    after the step the secondary link and its links row are gone, and the primary stays."""
+    m = b35.m_iri("DSBP-M-000003")
+    target = b35.p_iri("DSBP-P-000733")
+    broken = rdflib.Graph()
+    for t in module35:
+        broken.add(t)
+    broken.add((m, DS.informsProcess, target))
+    extra = {"notation": "DSBP-M-000003", "measure_key": "crude-unit-utilization", "link": "informsProcess",
+             "process": "DSBP-P-000733", "match": "exact", "reason": "test", "waits_for": ""}
+    new, _, links, _ = b51.apply(broken, pending35, links35 + [extra], landing)
+    assert (m, DS.isMeasureOf, target) in new
+    assert (m, DS.informsProcess, target) not in new
+    assert extra not in links and not [x for x in links if (x["notation"], x["link"], x["process"]) == (
+        "DSBP-M-000003", "informsProcess", "DSBP-P-000733")]

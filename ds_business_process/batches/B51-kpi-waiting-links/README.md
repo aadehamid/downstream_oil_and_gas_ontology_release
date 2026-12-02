@@ -18,7 +18,7 @@ By link type, 74 of the 90 are a measure's one `isMeasureOf` link and 16 are `in
 
 ## How it runs
 
-- `apply(module, pending, links, core)` re-points a row only when its new process is a process of the core it is given. Otherwise the row stays waiting. It changes only the measure-to-process links and their notes. A secondary link that ends up on the measure's own process folds into the primary link, as B35 folds them; none does today.
+- `apply(module, pending, links, core)` re-points a row only when its new process is a process of the core it is given. Otherwise the row stays waiting. It changes only the measure-to-process links and their notes. A secondary link that ends up on the measure's own process folds into the primary link, as B35 folds them; none does today. A secondary link still waiting with no current process gets its note rewritten when the primary moves, so the note names the process the measure now points at.
 - `build(outputs, core)` takes B35's `build()` outputs. It returns them with the module, pending rows, links table, manifest, change log and the answers of queries q33b and q33c brought up to date. The q33b answer is computed from the links table, not the module, so check V9 still compares the module with its inputs.
 - `python build_candidate.py` runs the step on this branch's working core and prints what it would do. It writes nothing. On B35's branch the core predates the processes, so only the 4 declined rows would change there.
 
@@ -29,7 +29,10 @@ The tests run against B35's working core plus the 16 target processes as the cor
 - every waiting link has exactly one decision;
 - each new process carries the name the link waits for, apart from the owner's two;
 - the counts are 80 re-pointed, 4 declined and 6 waiting;
-- the links that change are exactly the tables' rows, and nothing else in the module changes;
+- the links and notes that change are exactly the tables' rows, and nothing else in the module changes;
+- each changed row of the links table gives the reason for its new process, since the research's reason was written against the stand-in;
+- a note still waiting names the measure's current primary, not a stand-in it has left;
+- a secondary link that lands on the primary's process folds into it;
 - B35's own rule K-5 holds afterwards;
 - no informs link repeats the primary link;
 - no waiting note names a process the core holds;
