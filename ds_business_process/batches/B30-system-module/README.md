@@ -49,7 +49,7 @@ The names follow the naming rule. The value-stream module (batch B34) already us
 
 The levels and placements come from ISA's overview page of the standard, not from the text of ANSI/ISA-95.00.01, which was not opened; the definitions say "as ISA's overview of the standard describes it". A capability sits under a level only where that page places it. The page puts SCADA at Level 3 in one sentence, while its own Level 2 heading, "Monitoring and supervising control", covers supervisory control, so SCADA is a top concept rather than resting a placement on that sentence. The code list holds the 3 levels beside the capabilities, so a query for its members returns 11 concepts, of which 8 are capabilities.
 
-The eCFR section is a source of the SCADA concept only because it supports SCADA's link to pipeline transportation; the definition rests on NIST.
+The eCFR section is a source of the SCADA concept only because it supports SCADA's link to Manage Pipeline Control Room; the definition rests on NIST.
 
 `quotes.csv` holds each term's passage word for word, from pages re-opened on 2026-12-02, with how each was read. The `System` definition comes from NIST's glossary, which takes it from 44 U.S.C. 3502.
 
@@ -60,11 +60,11 @@ Each link rests on a public source that ties the capability to the process's wor
 | Capability | Process | Label | Source | Passage |
 |---|---|---|---|---|
 | Terminal automation | DSBP-P-000427 | Terminal Loading | CDFA certificate 5521-07, page 2 | "The terminal automation system is comprised of two versions of loading rack terminal operations." |
-| SCADA | DSBP-P-000690 | Pipeline Transportation Services | 49 CFR 195.446(a) | "This section applies to each operator of a pipeline facility with a controller working in a control room who monitors and controls all or part of a pipeline facility through a SCADA system." |
+| SCADA | DSBP-P-000737 | Manage Pipeline Control Room | 49 CFR 195.446(a) | "This section applies to each operator of a pipeline facility with a controller working in a control room who monitors and controls all or part of a pipeline facility through a SCADA system." |
 | Sanctions screening | DSBP-P-000624 | Perform KYC Due Diligence | OFAC FAQ 23 | "Is your customer located in the same general area as the SDN or another entry on one of OFAC's sanctions lists?" |
 | Retail point of sale and back office | DSBP-P-000714 | Retail | Conexxus, document categories, Site | "A retail site is a physical location in which products and services are offered for sale to the public." |
 
-DSBP-P-000714 is a newer core process with no row in the core's process map, so the build checks a linked process against the working core and the map's exclusions instead. 
+DSBP-P-000714 and DSBP-P-000737 are newer core processes with no row in the core's process map, so the build checks a linked process against the working core and the map's exclusions instead. SCADA's link went to Pipeline Transportation Services (DSBP-P-000690) until 2026-12-02, when the bug-finding review of the pull request found that batch B37's Manage Pipeline Control Room is defined by the same paragraph of 49 CFR 195.446 and that the link, which children do not inherit, left that process out of question 6's answers; the 000690 link had no evidence of its own, so the link moved. That commit awaits its quick check. 
 ### Products as examples
 
 The examples are the AVEVA PI System on data historian and LexisNexis Bridger Insight XG on sanctions screening; SAP S/4HANA leaves with ERP and returns as its example when ERP is sourced. Each page has tier "vendor example only" in `sources.csv` (TECH-Q-4). The module holds no tiers, so the shipped shape checks what it can see: a page that is a product's example is never also a cited source. A vendor page that is nobody's example would pass the shape; the batch test catches it from `sources.csv`.

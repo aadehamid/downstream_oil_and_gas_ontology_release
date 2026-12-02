@@ -1,7 +1,8 @@
 key,term,evidence,verdict
 C2-UNITS,run the refinery's processing units,K-pbf-operate;K-dk-own;K-psx-units;K-pbf-units;E-1910.119(f)(1),backed
 C2-UNITS,"atmospheric and vacuum distillation, catalytic cracking, hydrocracking",EIA-refining,backed
-C2-UNITS,catalytic reforming and coking units,E-98.250(c);E-60.100a(a),backed
+C2-UNITS,catalytic reforming,E-98.250(c),backed
+C2-UNITS,coking units,E-98.250(c);E-60.100a(a),backed
 C2-UNITS,alkylation; hydrotreating,K-psx-units;K-dk-operate,"not backed: two companies name alkylation and one hydrotreating, and no tier 1 passage names either; both leave the examples"
 C2-UNITS,"separate, convert and treat crude oil",EIA-refining,backed
 C2-UNITS,and other feedstocks; into intermediate and finished streams,,not backed: no passage of this process names them; they leave (Refining's own definition names the other feedstocks)
@@ -12,17 +13,20 @@ C2-UNITS,to the approved production schedule,,"not backed: the research rested i
 C2-BLEND,combine streams from the processing units,EIA-blend,backed
 C2-BLEND,purchased blendstocks,K-pbf-blend;K-dk-blend;E-1090.1(a),"not backed: two companies name blending components and the rule names regulated blendstocks, but none says purchased; reworded to ""blendstocks"""
 C2-BLEND,including renewable fuels,E-80.1406(b);K-psx-blend;K-dk-blend,"not backed: 40 CFR 80.1406(b) sets an obligation to show the renewable volume obligation is met and names no blending or refinery; one company says it blends renewable fuels; Delek's entry names blending with oxygenates such as ethanol and not at the refinery; it leaves, and the scope note sends the obligation to the RINs and credits processes"
-C2-BLEND,"gasoline, diesel, jet fuel and other fuels",ASTM-D4814;ASTM-D975;ASTM-D1655;K-pbf-blend,backed
+C2-BLEND,"gasoline, diesel, jet fuel and other fuels",ASTM-D4814;ASTM-D975;ASTM-D1655;K-pbf-blend,"not backed: jet fuel is named by one company's 10-K (PBF Energy) and by no quoted tier 1 passage, since the quoted passage of ASTM D1655 does not name the fuels it covers; jet fuel leaves, and the scope of ASTM D1655 is owed"
+C2-BLEND,"gasoline, diesel and other fuels",ASTM-D4814;ASTM-D975;E-1090.1(a),backed
 C2-BLEND,finished (fuels),K-dk-blend,"not backed: one company; it leaves the definition, and the owner's label keeps it"
 C2-BLEND,at the refinery,EIA-blend,backed
-C2-BLEND,sample and test each batch,E-1090.1(a);E-1090.1310;ASTM-D1655,backed
+C2-BLEND,sample and test each batch,E-1090.1(a);E-1090.1310;ASTM-D1655,"not backed: 40 CFR 1090.1310(a) asks for testing as needed to certify fuel, paragraph (b) names measurements on a given batch, and ASTM D1655 says the fuels shall be sampled and tested appropriately; none says that each batch is sampled and tested; reworded to paragraph (a)'s words"
+C2-BLEND,sample and test the fuel as needed to certify,E-1090.1(a);E-1090.1310;ASTM-D1655,backed
 C2-BLEND,certify that it meets its product specification,E-1090.1310;ASTM-D1655;ASTM-D4814;ASTM-D975,backed
 C2-BLEND,the fuel quality standards that apply,E-1090.1(a),backed
 C2-BLEND,certify ... before it leaves the refinery,E-1090.1310,"not backed: the rule sets that timing for the measurements of paragraph (b) on gasoline and diesel batches, not for the certification, jet fuel or other fuels; the timing now stands only in the clause on those measurements"
 C2-BLEND,EPA's rules require certain measurements of gasoline and diesel batches to be made before a batch leaves the refinery,E-1090.1310;E-1090.1(a),backed
 C2-PIPEINT,identify the pipeline segments that could affect high consequence areas,E-195.452(a);E-195.452(f),backed
 C2-PIPEINT,assess the pipeline's integrity,E-195.452(f),backed
-C2-PIPEINT,analyse the results together with all other available information,E-195.452(f),backed
+C2-PIPEINT,analyse the results together with all other available information,E-195.452(f),"not backed: paragraph (f)(3) asks for an analysis that integrates all available information about the integrity of the entire pipeline and the consequences of a failure, not an analysis of the results with other information; reworded to its words"
+C2-PIPEINT,carry out an analysis that integrates all available information about the integrity of the entire pipeline and the consequences of a failure,E-195.452(f),backed
 C2-PIPEINT,repair or mitigate the threats found,E-195.452(f),"not backed: paragraph (f) asks for criteria for remedial actions, not the repair itself, and does not say threats; reworded to its words"
 C2-PIPEINT,set criteria for remedial actions to address the integrity issues the assessments and analysis raise,E-195.452(f),backed
 C2-PIPEINT,take preventive and mitigative measures,E-195.452(f),"not backed: paragraph (f) asks for the identification of the measures, not for taking them; reworded to its words"
@@ -46,11 +50,13 @@ C2-LEGAL,that arise from the company's operations and to which it is a party,K-p
 C2-LEGAL,assess their likely outcome so that legal reserves can be set,K-psx-reserves,"not backed: one company, as the research said; it leaves"
 C2-LEGAL,describe the material pending proceedings in the company's public reports,E-229.103(a),backed
 C2-MAINT,plan and carry out,K-dk-maint;K-psx-maint;K-pbf-turnaround,backed
-C2-MAINT,the inspection,E-1910.119(j)(4)(i);K-pbf-turnaround,backed
-C2-MAINT,the planned and unplanned maintenance of refinery equipment,CEC-maint;KPI-WJ6;K-dk-maint;K-psx-maint,backed
+C2-MAINT,the inspection of process equipment,E-1910.119(j)(4)(i),backed
+C2-MAINT,the planned and unplanned maintenance of refinery equipment,CEC-maint;KPI-WJ6;K-dk-maint;K-psx-maint,"not backed: the California Energy Commission's guidelines and the 10-Ks name the refineries' planned and unplanned maintenance, not refinery equipment, and 29 CFR 1910.119 names process equipment; reworded"
+C2-MAINT,the refinery's planned and unplanned maintenance,CEC-maint;KPI-WJ6;K-dk-maint;K-psx-maint,backed
 C2-MAINT,including turnarounds,CEC-maint;K-pbf-turnaround;K-psx-maint,backed
 C2-MAINT,preventive and corrective maintenance,ISO-14224,"not backed: it rested on ISO 14224's catalogue page alone, cited by link and title only; reworded to ""planned and unplanned maintenance"" (decision pack 5, Part 4)"
 C2-MAINT,"record equipment, failure and maintenance data, such as failure events and down time",ISO-14224,"not backed: it rested on ISO 14224's catalogue page alone; it leaves (decision pack 5, Part 4)"
 C2-MAINT,to manage the equipment's reliability and availability,ISO-14224,"not backed: it rested on ISO 14224's catalogue page alone; it leaves, and the owner's label keeps ""Reliability"" (decision pack 5, Part 4)"
-DSBP-P-000688,and that inspects and maintains refinery equipment,E-1910.119(j)(2);E-1910.119(j)(4)(i);CEC-maint;K-pbf-turnaround;K-dk-maint;K-psx-maint,backed
+DSBP-P-000688,and that inspects and maintains refinery equipment,E-1910.119(j)(2);E-1910.119(j)(4)(i);CEC-maint;K-pbf-turnaround;K-dk-maint;K-psx-maint,"not backed: 29 CFR 1910.119(j)(2) and (j)(4)(i) name process equipment, not refinery equipment, and the California Energy Commission's guidelines name planned and unplanned maintenance, not inspection; reworded to the rule's words"
+DSBP-P-000688,and that inspects and maintains process equipment,E-1910.119(j)(2);E-1910.119(j)(4)(i),backed
 DSBP-P-000690,and operate and maintain the pipeline systems that carry them,E-195.401(a);E-195.402(a),backed

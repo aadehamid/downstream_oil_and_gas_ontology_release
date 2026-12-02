@@ -153,7 +153,7 @@ cap:supervisory-control-and-data-acquisition a skos:Concept,
     skos:notation "supervisory-control-and-data-acquisition"^^xsd:string ;
     skos:prefLabel "Supervisory control and data acquisition"@en ;
     skos:topConceptOf dsbp:SystemCapabilities ;
-    dsbp:capabilityUsedIn <https://w3id.org/ds-bp/ontology/process/DSBP-P-000690> .
+    dsbp:capabilityUsedIn <https://w3id.org/ds-bp/ontology/process/DSBP-P-000737> .
 
 cap:terminal-automation a skos:Concept,
         dsbp:SystemCapability ;

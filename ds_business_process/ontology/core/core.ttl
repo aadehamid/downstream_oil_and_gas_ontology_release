@@ -764,7 +764,7 @@ Out of scope: Day-to-day feedstock position management (Manage Feedstock Invento
     skos:scopeNote """Covers lot- and batch-level stock control where identity must survive storage and movement: assigning and preserving batch identity in stock records, holding certificates of analysis and quality status against each lot, applying lot-selection rules at issue, and supporting recall and claims traceability. Distinct from fungible bulk stock managed as commingled entitlements (CM-1-1-3-7-7), where batch identity is deliberately not preserved. Excludes laboratory testing and certificate generation, owned by the operating asset's quality function; excludes batch production and blending execution, owned by Refining. Manage Lot/Batch Inventory (CM-1-1-3-7-10) supplies lot/batch stock records, identities, and quality status that Perform Inventory Reconciliation (CM-1-1-3-7-5) consumes in its defined work.
 In scope: Assign and preserve lot/batch identity in stock records | hold quality certificates and status by lot | apply lot-selection rules at issue | maintain lot traceability for recall and claims
 Out of scope: Laboratory testing and certification (operating asset quality function) | batch production and blending execution (Refining) | fungible bulk entitlement tracking (CM-1-1-3-7-7)"""@en,
-        "For the fuels a refinery blends, the laboratory testing, the certificates of analysis and the blending execution belong to Blend and Certify Finished Fuels."@en ;
+        "For the fuels a refinery blends, the laboratory testing, the certification and the blending execution belong to Blend and Certify Finished Fuels."@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
     dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/commercial> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
@@ -12155,11 +12155,11 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
         <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000684> ;
     skos:changeNote "Added by batch B37 under DSBP-DEC-0112."@en ;
-    skos:definition "Combine streams from the processing units and blendstocks into gasoline, diesel, jet fuel and other fuels at the refinery, then sample and test each batch and certify that it meets its product specification and the fuel quality standards that apply, such as ASTM fuel specifications and EPA's fuel quality rules in the United States; EPA's rules require certain measurements of gasoline and diesel batches to be made before a batch leaves the refinery."@en ;
+    skos:definition "Combine streams from the processing units and blendstocks into gasoline, diesel and other fuels at the refinery, then sample and test the fuel as needed to certify that it meets its product specification and the fuel quality standards that apply, such as ASTM fuel specifications and EPA's fuel quality rules in the United States; EPA's rules require certain measurements of gasoline and diesel batches to be made before a batch leaves the refinery."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000734" ;
     skos:prefLabel "Blend and Certify Finished Fuels"@en ;
-    skos:scopeNote "Covers recipe execution, blend quality (for example octane, vapor pressure and sulfur), batch sampling and testing, certificates of analysis and the automotive fuel rating determined before the fuel is transferred. Blending outside refinery process units, for example ethanol at a terminal rack, stays in Midstream & Logistics under Terminal Services. Blend scheduling belongs to Create Production Scheduling and Sequencing Plan; the renewable volume obligation and its credits belong to Manage RINs Reporting and Manage Environmental Credits and Clean-Fuel Incentives; fuel quality reports to regulators belong to Regulatory Reporting; holding each lot's certificate and quality status in the stock records belongs to Manage Lot/Batch Inventory. Lubricant blending belongs to Lubricants & Specialties."@en ;
+    skos:scopeNote "Covers recipe execution, blend quality (for example octane level and vapor pressure), the sampling and testing of the fuel, and the automotive fuel rating determined before the fuel is transferred. Blending outside refinery process units, for example ethanol at a terminal rack, stays in Midstream & Logistics under Terminal Services. Blend scheduling belongs to Create Production Scheduling and Sequencing Plan; the renewable volume obligation and its credits belong to Manage RINs Reporting and Manage Environmental Credits and Clean-Fuel Incentives; fuel quality reports to regulators belong to Regulatory Reporting; holding each lot's certificate and quality status in the stock records belongs to Manage Lot/Batch Inventory. Lubricant blending belongs to Lubricants & Specialties."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000735> a skos:Concept ;
@@ -12169,7 +12169,7 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
         <https://www.ecfr.gov/current/title-49/section-195.54> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000690> ;
     skos:changeNote "Added by batch B37 under DSBP-DEC-0112."@en ;
-    skos:definition "Identify the pipeline segments that could affect high consequence areas, assess the pipeline's integrity, analyse the results together with all other available information, set criteria for remedial actions to address the integrity issues the assessments and analysis raise, identify preventive and mitigative measures to protect high consequence areas, and measure how well the program works, as integrity management rules such as PHMSA's for hazardous liquid pipelines require in the United States."@en ;
+    skos:definition "Identify the pipeline segments that could affect high consequence areas, assess the pipeline's integrity, carry out an analysis that integrates all available information about the integrity of the entire pipeline and the consequences of a failure, set criteria for remedial actions to address the integrity issues the assessments and analysis raise, identify preventive and mitigative measures to protect high consequence areas, and measure how well the program works, as integrity management rules such as PHMSA's for hazardous liquid pipelines require in the United States."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000735" ;
     skos:prefLabel "Manage Pipeline Integrity"@en ;
@@ -12210,7 +12210,7 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
         <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000688> ;
     skos:changeNote "Added by batch B37 under DSBP-DEC-0112."@en ;
-    skos:definition "Plan and carry out the inspection and the planned and unplanned maintenance of refinery equipment, including turnarounds."@en ;
+    skos:definition "Plan and carry out the inspection of process equipment and the refinery's planned and unplanned maintenance, including turnarounds."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000739" ;
     skos:prefLabel "Manage Equipment Reliability and Maintenance"@en ;
@@ -16781,7 +16781,7 @@ Out of scope: The customer-request experience (CM-1-3-7-5) | employment policy, 
         "Revised by batch B11 under DSBP-DEC-0082."@en,
         "Scope note extended by batch B36 under DSBP-DEC-0111."@en,
         "core 2.2.0 (2026-10-22): no longer a Candidate node. The decision of 2026-10-18 populated it with RF 1.2.1 to RF 1.2.5, and the decision of 2026-10-19, item 2, answered its ownership question for the map's scope: it owns the commercial and planning side of turnarounds; maintenance strategy, inspection and turnaround execution stay outside the map, with the refinery maintenance function (the decision of 2026-10-22)."@en ;
-    skos:definition "The Refining capability that coordinates refinery availability, asset-condition and integrity inputs, maintenance and turnaround windows, production-plan impacts, readiness, and recovery interfaces, and that inspects and maintains refinery equipment, so refinery performance objectives can be planned and managed against approved maintenance, integrity, and turnaround commitments."@en ;
+    skos:definition "The Refining capability that coordinates refinery availability, asset-condition and integrity inputs, maintenance and turnaround windows, production-plan impacts, readiness, and recovery interfaces, and that inspects and maintains process equipment, so refinery performance objectives can be planned and managed against approved maintenance, integrity, and turnaround commitments."@en ;
     skos:editorialNote "Source note (SRC-OSHA-PSM-001): process-safety management boundary: coordination interfaces with maintenance/turnaround windows and integrity inputs; excludes PSM policy ownership and maintenance/turnaround execution. Since 2026-12-02, maintenance and turnaround execution is no longer excluded: the owner's approval of that date assigned it to this process, under Manage Equipment Reliability and Maintenance; PSM policy ownership stays excluded."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000688" ;
@@ -16793,7 +16793,7 @@ Does not own maintenance strategy, engineering design authority, inspection exec
 
 Since 2026-12-02, the owner's approval of that date, which added Manage Equipment Reliability and Maintenance under this process, is that separate assignment for inspection execution and maintenance and turnaround execution, which are carried out under it."""@en ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/capability> ;
-    dsbp:primaryPurpose "Coordinate the refinery-operating impact of asset reliability, integrity findings, planned maintenance, and turnaround work — availability assumptions, outage-window integration, production-plan and schedule impacts, readiness dependencies, return-to-service coordination, and escalation of material risks or constraints — against approved maintenance, integrity, and turnaround commitments. Since 2026-12-02, by the owner's approval of that date, it also inspects and maintains refinery equipment, under Manage Equipment Reliability and Maintenance."@en ;
+    dsbp:primaryPurpose "Coordinate the refinery-operating impact of asset reliability, integrity findings, planned maintenance, and turnaround work — availability assumptions, outage-window integration, production-plan and schedule impacts, readiness dependencies, return-to-service coordination, and escalation of material risks or constraints — against approved maintenance, integrity, and turnaround commitments. Since 2026-12-02, by the owner's approval of that date, it also inspects and maintains process equipment, under Manage Equipment Reliability and Maintenance."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10147> a dcterms:BibliographicResource ;

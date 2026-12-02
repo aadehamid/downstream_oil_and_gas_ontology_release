@@ -62,7 +62,7 @@ CAPABILITIES = {"process-control": "isa-95-level-2", "supervisory-control-and-da
                 "manufacturing-execution": "isa-95-level-3",
                 "data-historian": None, "laboratory-informatics": None, "terminal-automation": None,
                 "sanctions-screening": None, "retail-point-of-sale": None}
-LINKS = {("terminal-automation", "DSBP-P-000427"), ("supervisory-control-and-data-acquisition", "DSBP-P-000690"),
+LINKS = {("terminal-automation", "DSBP-P-000427"), ("supervisory-control-and-data-acquisition", "DSBP-P-000737"),
          ("sanctions-screening", "DSBP-P-000624"), ("retail-point-of-sale", "DSBP-P-000714")}
 EXAMPLES = {("data-historian", "https://www.aveva.com/en/products/aveva-pi-system/"),
             ("sanctions-screening",
@@ -658,6 +658,10 @@ def test_the_readme_states_the_figures(counts):
         assert f"| {ident} |" in text
 
 
+# The fix that moved SCADA's link to Manage Pipeline Control Room (2026-12-02), before its quick check.
+PENDING_SCADA_FIX = "that commit awaits its quick check, and the agreements quoted above do not cover it."
+
+
 def test_the_decision_row_holds_the_figures(counts):
     text, c = row(b30.DECISION), counts
     cells = text.split(" | ")
@@ -675,13 +679,17 @@ def test_the_decision_row_holds_the_figures(counts):
          and "I agree with DSBP-DEC-0105 at 2571f15:" in owner
          and "After 2571f15, only the record of this review changed." in owner
          and (owner.endswith("and the module is unchanged.")
-              or owner.endswith("After 09132fc, only the record of this review changed.")))
-    if owner.endswith("After 09132fc, only the record of this review changed."):
+              or owner.endswith("After 09132fc, only the record of this review changed.")
+              or owner.endswith(PENDING_SCADA_FIX)))
+    if owner.endswith("After 09132fc, only the record of this review changed.") or owner.endswith(PENDING_SCADA_FIX):
         assert "027b3ac (batch B32) changed B30's build script" in owner
         assert "from 136 items to 60, under decision pack 8, Part 8" in owner
         assert ("I agree with DSBP-DEC-0105 and DSBP-DEC-0107 at bcb0828: the rebased commits carry the reviewed changes, V2 "
              "now fails an excluded term that comes back, the system approved list lost only excluded terms, and the "
              "rows and BUILD-STATUS agree apart from one sentence owed in the 0105 row.") in owner
+    if owner.endswith(PENDING_SCADA_FIX):
+        assert "After 09132fc, only the record of this review changed, until" in owner
+        assert "moves it to DSBP-P-000737" in owner
     assert not re.search(r"\d held", text)
 
 

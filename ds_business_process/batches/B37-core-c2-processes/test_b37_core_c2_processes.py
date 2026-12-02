@@ -171,7 +171,7 @@ PIPELINE_NOTE = ("Covers the carrier's side: agreements and tariffs, shipment sc
                  "maintenance and integrity of the pipelines. ")
 REFINERY = ("The Refining capability that coordinates refinery availability, asset-condition and integrity inputs, "
             "maintenance and turnaround windows, production-plan impacts, readiness, and recovery interfaces, and that "
-            "inspects and maintains refinery equipment, so refinery performance objectives can be planned and managed "
+            "inspects and maintains process equipment, so refinery performance objectives can be planned and managed "
             "against approved maintenance, integrity, and turnaround commitments.")
 REFINERY_NOTE = ("Coordinates the commercial and planning side of planned maintenance and turnarounds across the "
                  "refining system: what goes down and when, how supply, inventory and the plan cover it, how the "
@@ -245,6 +245,12 @@ def test_the_blending_definition_says_no_more_than_its_passages(built):
                                "before a batch leaves the refinery.")
     assert "each gasoline" not in definition
     assert definition.count("leaves the refinery") == 1
+    # 40 CFR 1090.1310(a) tests "as needed to certify fuel"; no quoted tier 1 passage names jet fuel, sulfur or
+    # certificates of analysis (the PR verdict of 2026-12-02).
+    assert "sample and test the fuel as needed to certify" in definition
+    note = str(built[0].value(proc(nid("C2-BLEND")), SKOS.scopeNote))
+    for words in ("each batch", "jet fuel", "sulfur", "certificates of analysis"):
+        assert words not in definition and words not in note, words
     row = next(r for r in rows_of("evidence.csv") if r["evidence_id"] == "E-1090.1310")
     assert row["passage"].endswith(" ...") and "closing ellipsis" in row["claim"]
 
@@ -253,8 +259,10 @@ def test_the_pipeline_integrity_definition_uses_paragraph_f_s_verbs(built):
     definition = str(built[0].value(proc(nid("C2-PIPEINT")), SKOS.definition))
     assert "set criteria for remedial actions" in definition
     assert "identify preventive and mitigative measures" in definition
-    for words in ("repair", "threats", "take preventive"):
+    for words in ("repair", "threats", "take preventive", "together with"):
         assert words not in definition
+    assert ("an analysis that integrates all available information about the integrity of the entire pipeline and "
+            "the consequences of a failure") in definition
     passage = next(r for r in rows_of("evidence.csv") if r["evidence_id"] == "E-195.452(f)")["passage"]
     assert "Criteria for remedial actions" in passage and "Identification of preventive and mitigative measures" in passage
 
@@ -292,6 +300,16 @@ def test_the_maintenance_definition_is_worded_from_the_regulator_and_the_10ks(bu
     assert "planned and unplanned maintenance" in definition
     for term in ("preventive", "corrective", "failure", "down time", "availability"):
         assert term not in definition
+    # 29 CFR 1910.119 names process equipment; the regulator's guidelines name maintenance, not inspection.
+    assert "the inspection of process equipment" in definition and "refinery equipment" not in definition
+    assert "refinery equipment" not in str(built[0].value(proc("DSBP-P-000688"), SKOS.definition))
+
+
+def test_catalytic_reforming_rests_on_40_cfr_98_250_alone():
+    (row,) = [r for r in rows_of("term-check.csv") if r["term"] == "catalytic reforming"]
+    assert row["evidence"] == "E-98.250(c)"
+    nsps = next(r for r in rows_of("evidence.csv") if r["evidence_id"] == "E-60.100a(a)")
+    assert "reforming" not in nsps["term"] and "reforming" not in nsps["passage"]
 
 
 def test_the_term_check_covers_every_definition_and_drops_what_is_not_backed(built):
