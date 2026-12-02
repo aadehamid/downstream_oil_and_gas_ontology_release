@@ -375,3 +375,12 @@ def test_w3_a_secondary_link_on_the_new_primary_folds(module35, pending35, links
     assert (m, DS.informsProcess, target) not in new
     assert extra not in links and not [x for x in links if (x["notation"], x["link"], x["process"]) == (
         "DSBP-M-000003", "informsProcess", "DSBP-P-000733")]
+
+
+def test_w5_no_count_stands_before_the_word_held_in_this_batchs_files():
+    """The consistency graph reads a count before "held" as a count of held questions (dsbp_graph.CQ_HELD), so this
+    batch's own files never put one there (round 1 of the review)."""
+    pattern = __import__("re").compile(r"\b\d+ (?:are )?held\b")
+    found = [f"{p.name}: {m.group(0)!r}" for p in sorted(HERE.rglob("*")) if p.is_file() and p.suffix in {
+        ".md", ".py", ".csv", ".ttl"} for m in pattern.finditer(p.read_text(encoding="utf-8"))]
+    assert found == []

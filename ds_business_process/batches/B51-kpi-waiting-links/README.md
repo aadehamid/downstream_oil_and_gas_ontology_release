@@ -38,6 +38,7 @@ The tests run against B35's working core plus the 16 target processes as the cor
 - no waiting note names a process the core holds;
 - the release gate lists only the held rows;
 - the new notes pass B35's text rule;
+- no file of this batch puts a count directly before the word "held", which the consistency graph would read as a count of held questions;
 - broken tables fail (a link with no decision, a link in two tables, a wrong current process), and a re-point to a process the core lacks stays waiting;
 - on B35's own core, only the rows that core can take are re-pointed;
 - a second run changes nothing;
