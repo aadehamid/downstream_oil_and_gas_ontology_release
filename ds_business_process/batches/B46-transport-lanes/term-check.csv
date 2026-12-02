@@ -1,0 +1,43 @@
+concept,term,evidence_id,passage_words
+pipeline,Transport of crude oil and petroleum products,E-eia-pipeline,transport crude oil and petroleum products
+pipeline,crude oil and product pipelines,E-eia-pipeline,Crude oil and product pipelines
+pipeline,"including interstate, intrastate, and intracompany pipelines",E-eia-pipeline,"including interstate, intrastate, and intracompany pipelines"
+pipeline,the pipeline facilities and the transportation of hazardous liquids associated with those facilities,E-195.1(a),pipeline facilities and the transportation of hazardous liquids or carbon dioxide associated with those facilities
+pipeline,"bulk transfer, any transfer by pipeline or vessel",E-4081-bulk-transfer,Bulk transfer means any transfer of taxable fuel by pipeline or vessel
+pipeline,One of the two means,E-4081-bulk-transfer,by pipeline or vessel
+marine,Transport of crude oil or petroleum products,E-eia-tanker-barge,transport crude oil or petroleum products
+marine,by vessel,E-176.1,by vessel
+marine,tankers and barges,E-eia-methods,Tanker ... Barge
+marine,vessels that transport crude oil or petroleum products,E-eia-tanker-barge,Vessels that transport crude oil or petroleum products
+marine,"bulk transfer, any transfer by pipeline or vessel",E-4081-bulk-transfer,Bulk transfer means any transfer of taxable fuel by pipeline or vessel
+marine,One of the two means,E-4081-bulk-transfer,by pipeline or vessel
+rail,Transport of crude oil,E-eia-methods,Refinery Receipts of Crude Oil by Method of Transportation ... Pipeline ... Tanker ... Barge ... Tank Cars (Rail)
+rail,petroleum products,E-4081-system,"Taxable fuel in the fuel supply tank of any engine, or in any tank car, rail car"
+rail,petroleum products,E-4081-taxable-fuel,"Taxable fuel means gasoline, diesel fuel, and kerosene."
+rail,in or on rail cars,E-174.1,in or on rail cars
+rail,such as tank cars,E-eia-methods,Tank Cars (Rail)
+rail,"equipment suitable for ground transportation, not in the bulk transfer/terminal system",E-4081-system,or other equipment suitable for ground transportation is not in the bulk transfer/terminal system
+truck,Transport of crude oil,E-eia-methods,Refinery Receipts of Crude Oil by Method of Transportation ... Pipeline ... Tanker ... Barge ... Tank Cars (Rail) ... Trucks
+truck,petroleum products,E-4081-system,"trailer, truck"
+truck,petroleum products,E-4081-taxable-fuel,"Taxable fuel means gasoline, diesel fuel, and kerosene."
+truck,by motor vehicle,E-177.800(a),by motor vehicle
+truck,such as tank trucks,E-195.1(b)(9),tank truck
+truck,"by private, common, or contract carriers",E-177.800(a),"by private, common, or contract carriers"
+truck,"equipment suitable for ground transportation, not in the bulk transfer/terminal system",E-4081-system,or other equipment suitable for ground transportation is not in the bulk transfer/terminal system
+terminal-transfer,crude oil,E-eia-tank-farm,terminal operators (except refineries) to store crude oil
+terminal-transfer,petroleum products,E-eia-bulk-terminal,storage and/or marketing of petroleum products
+terminal-transfer,at a terminal,E-195.1(b)(9),materials transportation terminal
+terminal-transfer,"receipt by tanker, barge, or pipeline",E-eia-bulk-terminal,"receives petroleum products by tanker, barge, or pipeline"
+terminal-transfer,into storage,E-4081-terminal,storage and distribution facility that is supplied by pipeline or vessel
+terminal-transfer,transfer between non-pipeline modes of transportation or between a non-pipeline mode and a pipeline,E-195.1(b)(9),transfer hazardous liquid or carbon dioxide between non-pipeline modes of transportation or between a non-pipeline mode and a pipeline
+terminal-transfer,delivery at a rack into a means of transport other than a pipeline or vessel,E-4081-rack,Rack means a mechanism capable of delivering taxable fuel into a means of transport other than a pipeline or vessel
+terminal-transfer,delivery at a rack,E-4081-terminal,may be removed at a rack
+terminal-transfer,such as delivery tank trucks,E-60.501-rack,necessary to fill delivery tank trucks
+TransportMode,A method of transportation,E-eia-methods,by Method of Transportation
+TransportMode,crude oil,E-eia-methods,Crude Oil
+TransportMode,petroleum products,E-eia-pipeline,crude oil and petroleum products
+TransportMode,the transfer between methods at a terminal,E-195.1(b)(9),materials transportation terminal if the facilities are used exclusively to transfer hazardous liquid or carbon dioxide between non-pipeline modes of transportation
+TransportModes,The methods of transportation,E-eia-methods,by Method of Transportation
+TransportModes,"pipeline, marine, rail and truck",E-eia-methods,Pipeline ... Tanker ... Barge ... Tank Cars (Rail) ... Trucks
+TransportModes,crude oil and petroleum products,E-eia-pipeline,crude oil and petroleum products
+TransportModes,the transfer between them at a terminal,E-195.1(b)(9),materials transportation terminal if the facilities are used exclusively to transfer hazardous liquid or carbon dioxide between non-pipeline modes of transportation
