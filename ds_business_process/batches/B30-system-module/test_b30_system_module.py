@@ -675,8 +675,8 @@ def test_the_decision_row_holds_the_figures(counts):
          and "I agree with DSBP-DEC-0105 at 2571f15:" in owner
          and "After 2571f15, only the record of this review changed." in owner
          and (owner.endswith("and the module is unchanged.")
-              or owner.endswith("A quick check of the next commit follows.")))
-    if owner.endswith("A quick check of the next commit follows."):
+              or owner.endswith("After 09132fc, only the record of this review changed.")))
+    if owner.endswith("After 09132fc, only the record of this review changed."):
         assert "027b3ac (batch B32) changed B30's build script" in owner
         assert "from 136 items to 60, under decision pack 8, Part 8" in owner
         assert ("I agree with DSBP-DEC-0105 and DSBP-DEC-0107 at bcb0828: the rebased commits carry the reviewed changes, V2 "
