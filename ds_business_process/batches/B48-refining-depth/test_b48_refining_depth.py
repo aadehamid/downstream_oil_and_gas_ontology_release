@@ -575,6 +575,8 @@ RECORD_CHECKED = ("After 2de1c6f, only the record of this review, B46's T-6 test
                   "after 025c42a, and the frozen list changed: new hashes, four more read entries (the core's "
                   "approved list, removals list, source map and term map), and a wider list of the files whose "
                   "change makes T-6 rerun (the migration folder, the core and the other modules' files).")
+FIX_CHECKED = ("After 3eb16b1, only the record of this review, in these four rows and in B48's test of them, "
+               "and the frozen hashes changed.")
 
 
 @pytest.mark.parametrize("ident", ["DSBP-DEC-0126", "DSBP-DEC-0127", "DSBP-DEC-0128", "DSBP-DEC-0130"])
@@ -589,7 +591,11 @@ def test_the_four_rows_record_the_quick_checks_of_the_integration(ident):
     assert "reviews/rev5/quick2-codex.md" in owner
     assert ('"I agree with DSBP-DEC-0126, DSBP-DEC-0127, DSBP-DEC-0128 and DSBP-DEC-0130 as recorded at 2de1c6f: '
             "I checked the supplied patch's four approval quotations") in owner
-    assert owner.endswith(RECORD_CHECKED)
+    assert RECORD_CHECKED + " The quick check of 2de1c6f..69ec544 (Codex GPT 6.1 Sol, 2026-12-02, " in owner
+    assert "reviews/rev5/quick4-codex.md" in owner
+    assert ('"I agree with DSBP-DEC-0126, DSBP-DEC-0127, DSBP-DEC-0128 and DSBP-DEC-0130 as recorded at 3eb16b1: '
+            'the supplied fix resolves the remaining Minor finding within the stated review scope."') in owner
+    assert owner.endswith(FIX_CHECKED)
 
 
 def test_build_status_records_the_batch(counts):
