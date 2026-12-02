@@ -948,9 +948,7 @@ https://w3id.org/ds-bp/ontology/assignment/CM-1-1-6-3--informed--cci-director--3
 https://w3id.org/ds-bp/ontology/assignment/CM-1-1-6-3--responsible--distribution-backcaster--55c70563
 https://w3id.org/ds-bp/ontology/modules/organization
 https://w3id.org/ds-bp/ontology/role-family/commercial-and-marketing
-https://w3id.org/ds-bp/ontology/role-family/environment-health-and-safety
 https://w3id.org/ds-bp/ontology/role-family/midstream-and-logistics
-https://w3id.org/ds-bp/ontology/role-family/procurement-and-supply-chain
 https://w3id.org/ds-bp/ontology/role-type/chief-compliance-officer
 https://w3id.org/ds-bp/ontology/role-type/compliance-officer
 https://w3id.org/ds-bp/ontology/role-type/credit-analyst

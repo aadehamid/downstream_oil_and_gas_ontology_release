@@ -82,11 +82,11 @@ TITLE = "Downstream Oil and Gas Business Process Ontology: Organization"
 DESCRIPTION = ("The organization pattern of the ontology: the RACI pattern, which gives one role type one RACI level on "
                "one process of the core, the RACI levels, the control of one legal entity by another, and the role "
                "types and organizational unit types a downstream company has, each defined from a public occupational "
-               "standard or regulation. A company's own posts, job titles and RACI rows belong to its company layer. "
+               "standard, a regulation or government guidance. A company's own posts, job titles and RACI rows belong to its company layer. "
                "Generalized from the organization module of KPI Store 1.2, which this module's notes call \"1.2\"; the "
                "migration map pairs each of its terms with its new IRI or the reason it left.")
-RIGHTS = ("Licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0), "
-          "https://creativecommons.org/licenses/by/4.0/.")
+# Decision pack 2, H-4: a pre-release statement now; the CC BY 4.0 grant waits for the release (listed in OWED).
+RIGHTS = "Pre-release working copy. On release this module is licensed under CC BY 4.0."
 # The citations that named 1.2's working files, each rewritten in words with its dates kept (generalization.md, rule 6).
 CITATIONS = {
     "ontology-playbook.md, Step 5 (cite a source and an as-of date for each fact); the decision of 2026-10-13":
@@ -105,13 +105,12 @@ CITATIONS = {
 }
 RACI_LABEL = "RACI levels"  # the scheme's; the property raciLevel keeps "RACI level"
 # The core's L1 area each role family sits on (decision pack 1, decision 1: role families are the L1 area names). A
-# role type joins a family only through a process of the core its work matches (role-types.csv, family_basis), and that
-# process must sit in the family's area; an area with no such role type has no family yet.
+# role type joins a family only through a process of the core below the L1 area whose definition covers its work
+# (role-types.csv, family_basis), and that process must sit in the family's area; an area with no such role type has no
+# family yet. The match is this module's reading of the two definitions, and each family's scope note says so.
 FAMILIES = {
     "commercial-and-marketing": "DSBP-P-000001",
-    "environment-health-and-safety": "DSBP-P-000678",
     "midstream-and-logistics": "DSBP-P-000682",
-    "procurement-and-supply-chain": "DSBP-P-000686",
 }
 # What the module owes, stated in the manifest and README (review round 1, findings 3 and 11).
 OWED = [
@@ -122,6 +121,11 @@ OWED = [
     "the third part of question 60, the processes with no RACI yet, which 1.2's query q04a answers once typical RACI "
     "rows land",
     "the typical RACI rows of owed-raci.csv, and the held role types",
+    "check V8 on the module as written: its reasoner (HermiT) stops on asOf's range xsd:date, kept from 1.2, since "
+    "xsd:date is outside OWL 2's datatype map; the batch test runs V8 on a copy without that one range, and a change "
+    "of the range or of the checker is a separate decision",
+    "the CC BY 4.0 grant, which waits for the release (decision pack 2, H-4); until then the module says it is a "
+    "pre-release working copy",
 ]
 ASSIGNED_ROLE_NOTE = ("In this ontology the role is a role type of the reference (an org:Role), or a company's own post in "
                       "its company layer; it is never a person.")
@@ -129,7 +133,7 @@ W3C_ORG = "w3c-org-2014"
 SCHEMES = {
     "role type": (d.DSBP.RoleTypes, "Role types",
                   "The kinds of role a person or other agent can take in a downstream company, each defined from a "
-                  "public occupational standard or regulation: the abstract role, not a position in one company or the "
+                  "public occupational standard, a regulation or government guidance: the abstract role, not a position in one company or the "
                   "person holding it."),
     "unit type": (d.DSBP.OrganizationalUnitTypes, "Organizational unit types",
                   "The kinds of organizational unit a downstream company has, each named by a public regulation that "
@@ -286,6 +290,8 @@ def build_module(baseline: rdflib.Graph, core: rdflib.Graph) -> rdflib.Graph:
         if not rows or core.value(proc(area), d.DSBP.taxonomyLevel) != Literal(1):
             raise ValueError(f"role family {slug}: no member, or {area} is not an L1 area of the core")
         for r in rows:
+            if core.value(proc(r["family_basis"]), d.DSBP.taxonomyLevel) == Literal(1):
+                raise ValueError(f"{r['slug']}: {r['family_basis']} is an area, not a process in it")
             if area_of(core, proc(r["family_basis"])) != proc(area):
                 raise ValueError(f"{r['slug']}: its process {r['family_basis']} is not under {area}")
         members = [term_iri(r) for r in rows]
@@ -295,7 +301,8 @@ def build_module(baseline: rdflib.Graph, core: rdflib.Graph) -> rdflib.Graph:
         g.add((f, RDF.type, SKOS.Collection))
         g.add((f, SKOS.prefLabel, Literal(f"{name} roles", lang="en")))
         g.add((f, SKOS.scopeNote, Literal(f"The role types whose work matches a process of the core's area {name}, "
-                                          f"each with that process: {basis}.", lang="en")))
+                                          f"each with that process: {basis}. Each match is this module's reading of "
+                                          "the role type's definition and the process's.", lang="en")))
         g.add((f, DCTERMS.subject, proc(area)))
         for m in members:
             g.add((f, SKOS.member, m))
@@ -545,7 +552,7 @@ def changelog() -> str:
         "`https://w3id.org/ds-bp/ontology/`; the RACI list is relabeled \"RACI levels\"; sourceRoleText leaves "
         "(ORG-S-1).\n"
         "- 1.2's company role titles and RACI rows leave for the company layer; role types and organizational unit "
-        "types, each from a public occupational standard or regulation, and role families on the core's areas are "
+        "types, each from a public occupational standard, a regulation or government guidance, and role families on the core's areas are "
         "added.\n"
         "- No typical RACI row yet: the rows owed are listed in batch B31's `owed-raci.csv` (ORG-S-2, ORG-S-7).\n")
 
@@ -566,9 +573,9 @@ def manifest(module_text: bytes, shapes_text: bytes, triples: int) -> str:
         "decisions": [DECISION],
         "questions": {"60": [QUERY]},
         "owed": OWED,
-        "evidence": "each role type and unit type rests on a tier 1 public source, an occupational standard (O*NET) "
-                    "or a regulation, whose passages are recorded word for word; the RACI pattern and the control "
-                    "relationship keep 1.2's definitions",
+        "evidence": "each role type and unit type rests on a tier 1 public source, an occupational standard (O*NET), "
+                    "a regulation or government guidance (the UK data roles), whose passages are recorded word for "
+                    "word; the RACI pattern and the control relationship keep 1.2's definitions",
         "quotations": "the passages each term rests on are in batch B31's quotes.csv, which stays out of the package",
         "triples": triples,
         "approved_by": None,

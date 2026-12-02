@@ -28,14 +28,16 @@
     "a skos:closeMatch from ControlRelationship to the situation of the OMG Commons Parties and Situations ontology (decision pack 1, decision 1), with a quoted public source, not opened in batch B31",
     "a public source for the RACI pattern (ResponsibilityAssignment and its properties), such as ISA-95 or B2MML, not opened in batch B31; the pattern keeps 1.2's definitions and citations",
     "the third part of question 60, the processes with no RACI yet, which 1.2's query q04a answers once typical RACI rows land",
-    "the typical RACI rows of owed-raci.csv, and the held role types"
+    "the typical RACI rows of owed-raci.csv, and the held role types",
+    "check V8 on the module as written: its reasoner (HermiT) stops on asOf's range xsd:date, kept from 1.2, since xsd:date is outside OWL 2's datatype map; the batch test runs V8 on a copy without that one range, and a change of the range or of the checker is a separate decision",
+    "the CC BY 4.0 grant, which waits for the release (decision pack 2, H-4); until then the module says it is a pre-release working copy"
   ],
-  "evidence": "each role type and unit type rests on a tier 1 public source, an occupational standard (O*NET) or a regulation, whose passages are recorded word for word; the RACI pattern and the control relationship keep 1.2's definitions",
+  "evidence": "each role type and unit type rests on a tier 1 public source, an occupational standard (O*NET), a regulation or government guidance (the UK data roles), whose passages are recorded word for word; the RACI pattern and the control relationship keep 1.2's definitions",
   "quotations": "the passages each term rests on are in batch B31's quotes.csv, which stays out of the package",
-  "triples": 384,
+  "triples": 371,
   "approved_by": null,
   "files": {
     "organization-shapes.ttl": "c9f27cf3fa1a87769d015c6e5ed8aca6ed78da8b0d89967ae65e5e77de90ea11",
-    "organization.ttl": "03bd0d05f1100af1e2e365f288b3bbc1970fd44ac82dbb3634bc46f73b7fde31"
+    "organization.ttl": "aac41e64df7e9df91b4d3b982c72f51235308b8e00ea72652de5ef30a088f596"
   }
 }

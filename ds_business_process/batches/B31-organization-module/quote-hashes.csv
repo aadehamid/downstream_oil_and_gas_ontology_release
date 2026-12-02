@@ -1,4 +1,5 @@
 term,source,section,sha256
+governing-body,ecfr-17-23-600,(a)(4),c263b72b4b299a68c70f6cde10737947521f5149619fabbeeaae036986c0a515
 governing-body,ecfr-17-23-600,(a)(4)(2),78eca9f94f2baf477cd45c586edc3ef98a631c164fb0998f5c16fe4e65a88c47
 governing-body,ecfr-17-23-600,(a)(4)(1),0b1f41a26a4569703ac2fa583b04d492b55985ff2b7ed12fb5d0263c4374d67a
 governing-body,ecfr-17-23-600,(a)(4)(4),ea5921e3f5fc97fe99930842f6e8e50fbdac5793f4b157d9100c5ade124e2d2f
@@ -7,6 +8,7 @@ senior-management,ecfr-17-23-600,(a)(6),915d54079fa23a92fa89e4d668f0b124875de229
 senior-management,ecfr-17-23-600,(c)(1)(i),92b9e6870351c5858d339547af081934aba743ca76c1fb65595502a64025a1c4
 chief-compliance-officer,ecfr-17-3-3,(a),47757be5f28b16a58d203abfe8c1cbbc7cc13314eb1d586c9ec4d01185588c34
 chief-compliance-officer,ecfr-17-3-3,(a)(1),fd684f6aa9aabcc4d68b374588ff4d19a8b10642d04d8e032691f937bdb5c929
+chief-compliance-officer,ecfr-17-3-3,(d),3af602516e03a03b0e4f20cf6edbbda966a2c6bfbcbd2c71089e6b4657141320
 chief-compliance-officer,ecfr-17-3-3,(d)(1),10484b162837193956b69dfbed5e396686e39a1ec2d2d9367f2b002d7658ef8e
 chief-compliance-officer,ecfr-17-3-3,(d)(6),f4cae62f3b3021aa12ea3ef7cac509571f973c214dfcad327e082a5cad463f19
 credit-analyst,onet-13-2041-00,description,a80face19733b3365b54b30cef5eaea33453fbcc33e652c3382ecd0191e69a1c
