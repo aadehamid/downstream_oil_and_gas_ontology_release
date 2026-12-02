@@ -2,7 +2,7 @@
 
 This batch adds 8 processes below two L1 areas that had none: 5 under Human Resources and 3 under Information Technology. It builds the ready rows of batch C6 from the balance sweep (`wave1/balance/COMBINED.md`, section 2, rows 11 to 18). The owner chose to add the ready rows on the additions card of 2026-12-02 02:19 UTC ("Add the 29 ready ones now").
 
-Status: applied to the working core, DSBP-DEC-0116 (decided, delegated under DSBP-DEC-0040, after two independent review rounds and a quick check). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B37 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B37's (DSBP-DEC-0050). (Note of 2026-12-02: the batch was built and reviewed on batch B28; on integration it was chained on B37, the last core batch before it in merge order, so the figures below are on B37's core of 580 processes.)
+Status: applied to the working core, DSBP-DEC-0116 (decided, delegated under DSBP-DEC-0040, after two independent review rounds and a quick check). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B37 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B37's (DSBP-DEC-0050). (Note of 2026-12-02: batch B43's test takes the release files over, DSBP-DEC-0118; this batch's script still builds the core B43 builds on.) (Note of 2026-12-02: the batch was built and reviewed on batch B28; on integration it was chained on B37, the last core batch before it in merge order, so the figures below are on B37's core of 580 processes.)
 
 ## Why
 
@@ -52,4 +52,4 @@ Checks V2 (with the term, source and fact maps) to V4 and V6 to V8 pass. V5 stay
 - The core is B37's plus the new processes and sources, and nothing else; the maps and the removals list are B37's.
 - V5 stays at 3; checks V2 to V4 and V6 to V8 pass; the taxonomy gate holds with B28's list.
 - The README, the decision row and BUILD-STATUS state the figures, computed from the data.
-- The release files are what `build_candidate.py` writes, byte for byte, and `scripts/check.sh` runs this test.
+- The release files are what `build_candidate.py` writes, byte for byte, and `scripts/check.sh` runs this test. (Note of 2026-12-02: batch B43's test compares the release files now, DSBP-DEC-0118.)

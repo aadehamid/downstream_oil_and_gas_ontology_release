@@ -16,7 +16,7 @@
   No new label, definition or note names a company or brand.
 * The README, the decision row and BUILD-STATUS record the batch.
 * The release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050). This batch's test takes that
-  comparison over from B28's.
+  comparison over from B41's.
 """
 from __future__ import annotations
 
@@ -385,9 +385,12 @@ def test_build_status_records_the_batch():
     assert "B43" in flat(HERE.parents[1] / "BUILD-STATUS.md")
 
 
-def test_b28s_record_says_this_batch_takes_the_release_files():
-    text = flat(HERE.parent / "B28-code-list-notations" / "README.md")
-    assert "(Note of 2026-12-02: batch B43's test takes the release files over, DSBP-DEC-0118.)" in text
+def test_b41s_record_says_this_batch_takes_the_release_files():
+    text = flat(HERE.parent / "B41-hr-it-additions" / "README.md")
+    assert "(Note of 2026-12-02: batch B43's test takes the release files over, DSBP-DEC-0118;" in text
+    assert "(Note of 2026-12-02: batch B43's test compares the release files now, DSBP-DEC-0118.)" in text
+    test = (HERE.parent / "B41-hr-it-additions" / "test_b41_hr_it_additions.py").read_text(encoding="utf-8")
+    assert "RELEASE_FILES = {" not in test
 
 
 # The applied batch: the release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050) -----------
@@ -440,7 +443,7 @@ def test_the_release_maps_pass_v2(baseline):
 
 
 def test_the_release_core_holds_no_excluded_or_re_pointed_source_under_the_new_namespace():
-    """Taken over from B28's test (DSBP-DEC-0092)."""
+    """Taken over from B41's test, which took it through B37's, B36's and B28's (DSBP-DEC-0092)."""
     core = d.load(RELEASE_FILES["--out"])
     rows = [r for r in d.read_map(RELEASE_FILES["--source-map-out"]) if r["status"] != "retained"]
     assert rows
@@ -455,7 +458,7 @@ def test_the_core_is_still_written_with_the_dsbp_prefix():
 
 
 def test_no_term_b26_dropped_is_named_in_the_release_core():
-    """Taken over from B28's test (DSBP-DEC-0097)."""
+    """Taken over from B41's test, which took it through B37's, B36's and B28's (DSBP-DEC-0097)."""
     text = RELEASE_FILES["--out"].read_text(encoding="utf-8")
     assert not re.search(r"\b(ScopedSequence|evidenceRow|sourceRow|ScopeUnits)\b", text)
 

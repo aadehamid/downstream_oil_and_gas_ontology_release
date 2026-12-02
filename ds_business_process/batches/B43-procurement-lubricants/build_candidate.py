@@ -45,7 +45,8 @@ sys.path.insert(0, str(HERE.parents[1] / "validation"))
 import dsbp_checks as d  # noqa: E402
 
 DECISION = "DSBP-DEC-0118"
-PREVIOUS = "B28-code-list-notations"  # the core batch this one applies on; re-chaining changes this line only
+PREVIOUS = "B41-hr-it-additions"  # the core batch this one applies on; re-chaining changes this line only
+# (built on B28; chained on B41, the last core batch before it in merge order, when integrated on 2026-12-02)
 CHANGES = HERE / "expected-changes.csv"
 SOURCES = HERE / "sources.csv"
 CHANGE_NOTE = f"Added by batch B43 under {DECISION}."

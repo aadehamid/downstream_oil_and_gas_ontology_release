@@ -11576,23 +11576,6 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     dsbp:responsibleDomain "Commercial & Marketing"@en ;
     dsbp:taxonomyLevel 5 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000686> a skos:Concept ;
-    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10215> ;
-    dcterms:source <https://supplierdiversity.phillips66.com/>,
-        <https://www.marathonpetroleum.com/content/documents/Responsibility/Sustainability_Report/2025_sections/Engage_Staekholders.pdf>,
-        <https://www.valero.com/about/valero-suppliers> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
-    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0012)."@en ;
-    skos:definition "Source, buy and manage the supply of the materials, equipment and services the business uses, such as chemicals, catalysts, maintenance materials and contracted services, and manage the suppliers that provide them, so that operations have what they need at an acceptable cost and risk."@en ;
-    skos:editorialNote "The split between buying goods and services and buying crude and products is DSBP-DEC-0012's."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000686" ;
-    skos:prefLabel "Procurement & Supply Chain (Goods and Services)"@en ;
-    skos:scopeNote "Includes supplier selection and contracting, purchasing, category management, supplier performance and risk, and materials management. It does not buy or sell crude oil, feedstocks or refined products, which belongs to Supply & Trading."@en ;
-    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
-    dsbp:priorPreferredLabel "Supply Chain Mgmt."@en ;
-    dsbp:taxonomyLevel 1 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000691> a skos:Concept ;
     dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
     dcterms:source <https://www.sec.gov/Archives/edgar/data/1506307/000150630726000011/kmi-20251231.htm>,
@@ -11826,21 +11809,6 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     skos:notation "DSBP-P-000709" ;
     skos:prefLabel "Business Process Excellence"@en ;
     skos:scopeNote "Includes process architecture and ownership, process measurement and improvement, and business transformation programs. Information Technology supplies and runs the technology those processes use."@en ;
-    dsbp:taxonomyLevel 1 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000712> a skos:Concept ;
-    dcterms:source <https://www.eia.gov/tools/glossary/index.php?id=L>,
-        <https://www.sec.gov/Archives/edgar/data/1306965/000162828026017024/shel-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/2013745/000201374526000007/clmt-20251231x10k.htm>,
-        <https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000676> ;
-    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0030)."@en ;
-    skos:definition "Make base oils, and the finished lubricating oils, waxes, white oils, solvents and other specialty products made from refinery streams, and blend, package, sell and deliver them, so that customers receive products to their specification."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000712" ;
-    skos:prefLabel "Lubricants & Specialties"@en ;
-    skos:scopeNote "Includes base oil and finished lubricant manufacture, blending and packaging, specialty products such as waxes, white oils and solvents, and their marketing and delivery. Fuels made in the same refinery belong to Refining. A company without this business leaves this process empty."@en ;
     dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000713> a skos:Concept ;
@@ -12291,6 +12259,45 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     skos:scopeNote "Responding to the physical results of an incident, such as a fire or a release, is emergency response under Environment, Health & Safety, such as Plan Process Emergency Response and Prevent and Respond to Spills and Releases; this process handles the incident in the information and control systems."@en ;
     dsbp:taxonomyLevel 3 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000821> a skos:Concept ;
+    dcterms:source <https://www.api.org/products-and-services/engine-oil> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000820> ;
+    skos:changeNote "Added by batch B43 under DSBP-DEC-0118."@en ;
+    skos:definition "Obtain and keep the licence to display an industry program's quality marks on the company's engine oils, such as the API Engine Oil Quality Marks, by meeting the program's requirements and answering its testing of oils bought in the market."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000821" ;
+    skos:prefLabel "License Engine Oils to Industry Marks"@en ;
+    skos:scopeNote "Covers the marketer's side of a voluntary licensing and certification program: meeting its performance requirements and its rules for using the marks, and correcting what the program's testing of oils bought in the market finds. The program runs the licensing, the market sampling and the enforcement; vehicle and engine manufacturers, technical societies and trade associations set the performance requirements and test methods."@en ;
+    dsbp:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000822> a skos:Concept ;
+    dcterms:source <https://careers.hfsinclair.com/job/El-Dorado-Strategic-Sourcing-Specialist-KS-67042/1439850200/>,
+        <https://supplierdiversity.phillips66.com/>,
+        <https://www.mpcsupplierrelations.com/>,
+        <https://www.valero.com/about/valero-suppliers> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000686> ;
+    skos:changeNote "Added by batch B43 under DSBP-DEC-0118."@en ;
+    skos:definition "Select suppliers and agree contracts with them for the goods and services the business uses, such as chemicals, catalysts, equipment, maintenance materials and contracted services, so that the business's needs are met."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000822" ;
+    skos:prefLabel "Source and Contract Goods and Services"@en ;
+    skos:scopeNote "Includes selecting suppliers and agreeing purchase contracts with them. Buying and selling crude oil, feedstocks and refined products belongs to Supply & Trading."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000823> a skos:Concept ;
+    dcterms:source <https://careers.hfsinclair.com/job/El-Dorado-Strategic-Sourcing-Specialist-KS-67042/1439850200/>,
+        <https://supplierdiversity.phillips66.com/>,
+        <https://www.mpcsupplierrelations.com/> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000686> ;
+    skos:changeNote "Added by batch B43 under DSBP-DEC-0118."@en ;
+    skos:definition "Qualify suppliers and contractors against the business's requirements, such as safety."@en ;
+    skos:editorialNote "Batch B43 found reviewing supplier performance, holding suppliers to their contracts, checking financial standing and developing a diverse supplier base each named by fewer than three of the companies read; each joins the definition when three companies name it (DSBP-DEC-0118)."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000823" ;
+    skos:prefLabel "Manage Suppliers and Contractors"@en ;
+    skos:scopeNote "Includes setting the criteria suppliers and contractors must meet. Controlling contractors' safety while they work on a site belongs to that site's safety processes, such as Manage Safety (Materials, Staff, Contractor) at terminals, and to Environment, Health & Safety, where Manage Contractor Process Safety also evaluates a contractor's safety performance and programs when selecting it for work on or next to a covered process."@en ;
+    dsbp:taxonomyLevel 2 .
+
 dsbp:requires a owl:ObjectProperty ;
     rdfs:label "requires"@en ;
     dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, requires definition (2026-09-25)"@en ;
@@ -12350,6 +12357,13 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:title "Proposed amendments: Oil & Gas – Refining & Marketing SASB Standard"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
+<https://investor.hfsinclair.com/investor-relations/press-releases/press-releases-details/2026/HF-Sinclair-Reports-2026-Third-Quarter-Results-and-Announces-Regular-Cash-Dividend/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "earnings release"@en ;
+    dcterms:issued "2026-10-28"^^xsd:date ;
+    dcterms:publisher "HF Sinclair Corporation"@en ;
+    dcterms:title "HF Sinclair Reports 2026 Third Quarter Results and Announces Regular Cash Dividend"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
 <https://marathonarcorewards.com/faq> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
     dcterms:publisher "Marathon Petroleum Corporation"@en ;
@@ -12393,12 +12407,6 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:publisher "ASTM International"@en ;
     dcterms:title "ASTM D4814-25, Standard Specification for Automotive Spark-Ignition Engine Fuel (abstract and scope)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
-
-<https://supplierdiversity.phillips66.com/> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "web page as read on the access date"@en ;
-    dcterms:publisher "Phillips 66"@en ;
-    dcterms:title "Phillips 66 Supplier Diversity"@en ;
-    dsbp:accessDate "2026-11-24"^^xsd:date .
 
 <https://usw.org/industries/oil-and-petroleum/national-oil-bargaining-program/> a dcterms:BibliographicResource ;
     dcterms:hasVersion "page as read on the access date"@en ;
@@ -12718,6 +12726,21 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     skos:scopeNote "Sets the common way risks are assessed and reported across the company, and coordinates site business risk (Coordinate Site Business Risk Management). The process-safety and other EHS risks themselves are managed in Environment, Health & Safety, and cybersecurity risk in Information Technology."@en ;
     dsbp:taxonomyLevel 1 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000712> a skos:Concept ;
+    dcterms:source <https://www.eia.gov/tools/glossary/index.php?id=L>,
+        <https://www.sec.gov/Archives/edgar/data/1306965/000162828026017024/shel-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/2013745/000201374526000007/clmt-20251231x10k.htm>,
+        <https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000676> ;
+    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0030)."@en ;
+    skos:definition "Make base oils, and the finished lubricating oils, waxes, white oils, solvents and other specialty products made from refinery streams, and blend, package, sell and deliver them, so that customers receive products to their specification."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000712" ;
+    skos:prefLabel "Lubricants & Specialties"@en ;
+    skos:scopeNote "Includes base oil and finished lubricant manufacture, blending and packaging, specialty products such as waxes, white oils and solvents, and their marketing and delivery. Fuels made in the same refinery belong to Refining. A company without this business leaves this process empty."@en ;
+    dsbp:taxonomyLevel 1 .
+
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000736> a skos:Concept ;
     dcterms:source <https://www.ecfr.gov/current/title-49/section-195.401>,
         <https://www.ecfr.gov/current/title-49/section-195.402> ;
@@ -12729,6 +12752,20 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     skos:prefLabel "Operate Pipeline Systems"@en ;
     skos:scopeNote "Covers pumping, line operation and routine maintenance of the company's pipelines, by the manual of written procedures. Scheduling the shipments belongs to Schedule Pipeline Shipments; the integrity program belongs to Manage Pipeline Integrity; agreements, tariffs and billing stay with the other processes of Pipeline Transportation Services. Monitoring and controlling the pipeline from the control room is Manage Pipeline Control Room, part of this process."@en ;
     dsbp:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000820> a skos:Concept ;
+    dcterms:source <https://investor.hfsinclair.com/investor-relations/press-releases/press-releases-details/2026/HF-Sinclair-Reports-2026-Third-Quarter-Results-and-Announces-Regular-Cash-Dividend/>,
+        <https://www.api.org/products-and-services/engine-oil>,
+        <https://www.chevron.com/worldwide/netherlands>,
+        <https://www.phillips66lubricants.com/news/phillips-66-lubricants-launches-versatrans-ulv-atf/> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000712> ;
+    skos:changeNote "Added by batch B43 under DSBP-DEC-0118."@en ;
+    skos:definition "Sell lubricants and specialty products to customers, directly or through distributors, and keep the engine oil licences that the products' labels claim."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000820" ;
+    skos:prefLabel "Market and Distribute Lubricants and Specialties"@en ;
+    skos:scopeNote "Includes selling directly to customers and through distributors, and engine oil licensing to industry marks. Making base oils and blending and packaging finished products are not part of this process. Fuels marketing belongs to Commercial & Marketing."@en ;
+    dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10003> a dcterms:BibliographicResource ;
     dcterms:identifier "10003" ;
@@ -13534,6 +13571,12 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "How To Compute a Firm's Incidence Rate for Safety Management"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
+<https://www.chevron.com/worldwide/netherlands> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "web page as read on the access date"@en ;
+    dcterms:publisher "Chevron Corporation"@en ;
+    dcterms:title "Netherlands Highlights of Operations"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
 <https://www.ecfr.gov/current/title-16/section-306.5> a dcterms:BibliographicResource ;
     dcterms:hasVersion "section 306.5: no amendment in eCFR's versions of title 16, whose earliest version of it is dated 2016-12-22"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
@@ -13891,6 +13934,13 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     rdfs:comment "The page lists the versions; the standards' text is for members or for sale. Version 4.1 of 2026-09-25 is now the latest; 1.2's claims rest on 4.0"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
 
+<https://www.phillips66lubricants.com/news/phillips-66-lubricants-launches-versatrans-ulv-atf/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "news release"@en ;
+    dcterms:issued "2022-09-29"^^xsd:date ;
+    dcterms:publisher "Phillips 66"@en ;
+    dcterms:title "Phillips 66 Lubricants Launches VersaTrans ULV ATF"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
 <https://www.sec.gov/Archives/edgar/data/1022321/000102232126000008/gel-20251231.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001022321-26-000008"@en ;
     dcterms:issued "2026-02-18"^^xsd:date ;
@@ -14014,12 +14064,6 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "Security Directive Pipeline-2021-01G: Enhancing Pipeline Cybersecurity, with transmittal memo"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
-<https://www.valero.com/about/valero-suppliers> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "web page as read on the access date"@en ;
-    dcterms:publisher "Valero Energy Corporation"@en ;
-    dcterms:title "Valero Suppliers"@en ;
-    dsbp:accessDate "2026-11-24"^^xsd:date .
-
 <https://www.valero.com/node/35> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
     dcterms:publisher "Valero Energy Corporation"@en ;
@@ -14063,6 +14107,13 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:publisher "BP (BP Global Oil Americas)"@en ;
     dcterms:title "BP Global Oil Americas General Terms and Conditions for Purchases and Sales of Crude Oil, Refined Petroleum, and Related Products"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
+
+<https://careers.hfsinclair.com/job/El-Dorado-Strategic-Sourcing-Specialist-KS-67042/1439850200/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "posting as read on the access date"@en ;
+    dcterms:issued "2026-11-11"^^xsd:date ;
+    dcterms:publisher "HF Sinclair Corporation"@en ;
+    dcterms:title "Strategic Sourcing Specialist, El Dorado, KS (job posting)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://commoncarrier.energytransfer.com/InfoPost/CommonCarriers/resources/SPLPNR/Tariffs/SPLP_FERC_195.19.0.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "F.E.R.C. No. 195.19.0, effective 2026-07-01"@en ;
@@ -14307,6 +14358,23 @@ Out of scope: IP ownership, registration, legal protection, and rights enforceme
     skos:prefLabel "Finance"@en ;
     skos:scopeNote "Environmental, health and safety reports to regulators belong to Regulatory Reporting. Human Resources provides the employee, time, compensation and deduction inputs to payroll; Finance or a designated payroll service withholds, deposits and reports the employment taxes on the wages. Operational Accounting, part of this process, invoices the customers of the company's marketing sales and accounts for what they owe and pay. Billing the customers of the company's pipeline, terminal, storage and marine services belongs to those services' processes in Midstream & Logistics. Settling Supply & Trading's purchases, sales and trades, and accounting for that activity, belong to Settlements & Accounting, whose records the financial statements draw on. Applying the taxes on Supply & Trading's purchases, sales and trades, and recording them, belong to Manage Taxes, and settling the invoices that carry them to Settlements & Accounting. Where Operational Accounting's narrower processes name Finance as approving a policy, a method or a calendar, they mean the parts of Finance outside Operational Accounting."@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-candidate> ;
+    dsbp:taxonomyLevel 1 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000686> a skos:Concept ;
+    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10215> ;
+    dcterms:source <https://supplierdiversity.phillips66.com/>,
+        <https://www.marathonpetroleum.com/content/documents/Responsibility/Sustainability_Report/2025_sections/Engage_Staekholders.pdf>,
+        <https://www.valero.com/about/valero-suppliers> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
+    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0012)."@en ;
+    skos:definition "Source, buy and manage the supply of the materials, equipment and services the business uses, such as chemicals, catalysts, maintenance materials and contracted services, and manage the suppliers that provide them, so that operations have what they need at an acceptable cost and risk."@en ;
+    skos:editorialNote "The split between buying goods and services and buying crude and products is DSBP-DEC-0012's."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000686" ;
+    skos:prefLabel "Procurement & Supply Chain (Goods and Services)"@en ;
+    skos:scopeNote "Includes supplier selection and contracting, purchasing, category management, supplier performance and risk, and materials management. It does not buy or sell crude oil, feedstocks or refined products, which belongs to Supply & Trading."@en ;
+    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
+    dsbp:priorPreferredLabel "Supply Chain Mgmt."@en ;
     dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000697> a skos:Concept ;
@@ -14616,6 +14684,12 @@ Out of scope: IP ownership, registration, legal protection, and rights enforceme
     dcterms:title "17 CCR 95491.1, Recordkeeping and Auditing, in the Low Carbon Fuel Standard regulation (unofficial text with the 2025 amendments)"@en ;
     dsbp:accessDate "2026-11-30"^^xsd:date .
 
+<https://www.api.org/products-and-services/engine-oil> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "web page as read on the access date"@en ;
+    dcterms:publisher "American Petroleum Institute"@en ;
+    dcterms:title "Engine Oil Licensing & Certification System (EOLCS)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
 <https://www.caseysfleetcard.com/content/dam/legal/terms-conditions/2023-tc/caseys/mc/NAPCASEMC202302NS.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "document code NAPCASEMC202302NS"@en ;
     dcterms:publisher "FLEETCOR Technologies Operating Company, LLC, which extends the credit; the card is issued by Regions Bank"@en ;
@@ -14759,6 +14833,12 @@ Out of scope: IP ownership, registration, legal protection, and rights enforceme
     dcterms:title "17 CFR 229.106, (Item 106) Cybersecurity (Regulation S-K)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
+<https://www.mpcsupplierrelations.com/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "web page as read on the access date"@en ;
+    dcterms:publisher "Marathon Petroleum Corporation"@en ;
+    dcterms:title "Supply Chain"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
 <https://www.osha.gov/recordkeeping> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
     dcterms:publisher "Occupational Safety and Health Administration"@en ;
@@ -14818,6 +14898,12 @@ Out of scope: IP ownership, registration, legal protection, and rights enforceme
     dcterms:title "Security Directive Pipeline-2021-02G: Pipeline Cybersecurity Mitigation Actions, Contingency Planning, and Testing, with transmittal memo"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
+<https://www.valero.com/about/valero-suppliers> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "web page as read on the access date"@en ;
+    dcterms:publisher "Valero Energy Corporation"@en ;
+    dcterms:title "Valero Suppliers"@en ;
+    dsbp:accessDate "2026-11-24"^^xsd:date .
+
 <https://www.valero.com/sites/default/files/valero-documents/2026-01/Valero%20Partners%20Lucas%20LLC%20FERC%20No.%204.1.0%20Rules%20%26%20Regulations.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "F.E.R.C. No. 4.1.0, effective 2020-03-01"@en ;
     dcterms:issued "2020-01-30"^^xsd:date ;
@@ -14836,6 +14922,12 @@ Out of scope: IP ownership, registration, legal protection, and rights enforceme
     dcterms:publisher "World Fuel Services, Inc., for itself and its subsidiaries and affiliates"@en ;
     dcterms:title "Refined Products General Terms and Conditions (North America)"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
+
+<https://supplierdiversity.phillips66.com/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "web page as read on the access date"@en ;
+    dcterms:publisher "Phillips 66"@en ;
+    dcterms:title "Phillips 66 Supplier Diversity"@en ;
+    dsbp:accessDate "2026-11-24"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/concept-kind/structural-anchor> a skos:Concept ;
     skos:definition "A navigation or grouping node, such as an L0 root, an empty stub or a tombstone. Not work anyone performs."@en ;

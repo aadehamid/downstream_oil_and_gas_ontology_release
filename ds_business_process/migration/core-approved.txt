@@ -1220,6 +1220,10 @@ DSBP-P-000784
 DSBP-P-000785
 DSBP-P-000786
 DSBP-P-000787
+DSBP-P-000820
+DSBP-P-000821
+DSBP-P-000822
+DSBP-P-000823
 L0-downstream-operations
 L0-enabling-functions
 L1-ehs-gov-reporting
@@ -1266,11 +1270,13 @@ holdStatus
 https://api.org/-/media/files/ehs/climate-change/ipieca_sustainability-guide-2020.pdf
 https://asc.fasb.org/
 https://bp.com/content/dam/bp/business-sites/en/global/bp-supply-trading-and-shipping/documents/goa-gtc-2020.pdf
+https://careers.hfsinclair.com/job/El-Dorado-Strategic-Sourcing-Specialist-KS-67042/1439850200/
 https://commoncarrier.energytransfer.com/InfoPost/CommonCarriers/resources/SPLPNR/Tariffs/SPLP_FERC_195.19.0.pdf
 https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final
 https://doi.org/10.1007/978-3-319-42421-7_3
 https://egon.cheme.cmu.edu/Papers/Su_IntegratedRefineryPlanning.pdf
 https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-refining-and-marketing.pdf
+https://investor.hfsinclair.com/investor-relations/press-releases/press-releases-details/2026/HF-Sinclair-Reports-2026-Third-Quarter-Results-and-Announces-Regular-Cash-Dividend/
 https://marathonarcorewards.com/faq
 https://marathonfuel.com/fleet-cards
 https://maverik.com/xfleet-business-account-agreement/
@@ -2024,6 +2030,7 @@ https://ww2.arb.ca.gov/our-work/programs/low-carbon-fuel-standard/about
 https://ww2.arb.ca.gov/sites/default/files/2025-08/2025_lcfs_fro_oal-approved_unofficial_08112025.pdf
 https://ww2.arb.ca.gov/sites/default/files/2026-07/2026.7.14%20LCFS%20FAQ.pdf
 https://www.api.org/-/media/files/publications/2025-catalog/03_measurement_2025.pdf
+https://www.api.org/products-and-services/engine-oil
 https://www.api.org/products-and-services/individual-certification-programs/certifications/api653
 https://www.api.org/products-and-services/standards/important-standards-announcements/recommended-practice-1160
 https://www.api.org/~/media/files/oil-and-natural-gas/refining/process%20safety/rp-754-fact-sheet.pdf
@@ -2037,6 +2044,7 @@ https://www.cenovus.com/-/media/Project/WWW/docs/operations/Products-and-service
 https://www.cftc.gov/LawRegulation/DoddFrankAct/Rulemakings/DF_17_Recordkeeping/index.htm
 https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm
 https://www.chevron.com/-/media/chevron/operations/documents/supply-and-trading-us-domestic-crude-supplement.pdf
+https://www.chevron.com/worldwide/netherlands
 https://www.colpipe.com/wp-content/uploads/2025/02/FERC-98.66.1.pdf
 https://www.consumerfinance.gov/rules-policy/regulations/1002/
 https://www.ecfr.gov/current/title-16/section-306.5
@@ -2135,9 +2143,11 @@ https://www.law.cornell.edu/cfr/text/17/229.303
 https://www.law.cornell.edu/uscode/text/15/2801
 https://www.law.cornell.edu/uscode/text/15/2802
 https://www.marathonpetroleum.com/content/documents/Responsibility/Sustainability_Report/2025_sections/Engage_Staekholders.pdf
+https://www.mpcsupplierrelations.com/
 https://www.naesb.org/wgq/imp.asp
 https://www.osha.gov/recordkeeping
 https://www.pcisecuritystandards.org/standards/pci-dss/
+https://www.phillips66lubricants.com/news/phillips-66-lubricants-launches-versatrans-ulv-atf/
 https://www.repsol.com/content/dam/repsol-corporate/es/productos-y-servicios/productos/oil-gas-trading/trading-general-terms-conditions-sales-purchases-crude-oil-petroleum-products.pdf
 https://www.scielo.br/j/bjce/a/GMRKZJGQ5HPqWRPfwKxnWTq/
 https://www.sciencedirect.com/science/article/pii/S2214716021000129
