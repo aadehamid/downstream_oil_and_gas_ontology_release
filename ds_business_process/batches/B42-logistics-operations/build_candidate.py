@@ -45,6 +45,10 @@ DECISION = "DSBP-DEC-0117"
 BATCH = "B42"
 PREVIOUS = "B28-code-list-notations"  # the batch this one builds on; the integrator re-chains in merge order
 ID_RANGE = range(795, 810)  # DSBP-P-000795 to DSBP-P-000809, reserved for this batch (integrator, 2026-12-02 02:27 UTC)
+# The changes to existing processes the owner's cards approve; any other is refused. The move is card HC-8's; the
+# merges and renames are trims T12 and T13, approved on the card of 2026-12-02 02:20 UTC.
+APPROVED = {"move": {"DSBP-P-000397"}, "merge": {"DSBP-P-000115", "DSBP-P-000116"},
+            "rename": {"DSBP-P-000110", "DSBP-P-000121"}}
 ADDED = f"Added by batch {BATCH} under {DECISION}."
 REVISED = f"Revised by batch {BATCH} under {DECISION}."
 IRI_VALUED = {"dcterms:source", "dcterms:references"}
@@ -114,6 +118,8 @@ class Batch:
         for r in self.expected:
             if r["change"] not in known:
                 raise ValueError(f"{r['key'] or r['baseline_id']}: change {r['change']!r} is not one of {sorted(known)}")
+            if r["change"] != "new" and r["baseline_id"] not in APPROVED[r["change"]]:
+                raise ValueError(f"{r['baseline_id']}: a {r['change']} no card approves")
             if r["decision"] != DECISION:
                 raise ValueError(f"{r['key'] or r['baseline_id']}: decision {r['decision']!r} is not {DECISION}")
         self.ids = {r["key"]: f"DSBP-P-{n:06d}" for r, n in zip(news, ID_RANGE)}
@@ -220,6 +226,9 @@ def apply_edit(g: rdflib.Graph, e: dict, b: Batch) -> set[str]:
         hits = [o for o in values if e["old"] in str(o)]
         if len(hits) != 1:
             raise ValueError(f"{e['id']} {e['predicate']}: {len(hits)} values hold {e['old']!r}")
+        if str(hits[0]).count(e["old"]) != 1:
+            raise ValueError(f"{e['id']} {e['predicate']}: {e['old']!r} occurs {str(hits[0]).count(e['old'])} times "
+                             f"in its value; a passage must name one place")
         g.remove((s, p, hits[0]))
         g.add((s, p, Literal(str(hits[0]).replace(e["old"], e["new"]), lang=hits[0].language)))
     return set()

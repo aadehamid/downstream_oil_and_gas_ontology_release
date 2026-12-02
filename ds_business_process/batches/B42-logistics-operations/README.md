@@ -9,7 +9,7 @@ Proposed (delegated under DSBP-DEC-0040), pending the independent review.
   21 to 27 (`wave1/balance/COMBINED.md`, section 2), the logistics operations area, batch C7.
 * The card of 02:20 UTC, "Merges and lifts; moves one by one". This batch carries trims T12 and T13, both merges or
   renames inside one area. It builds no move of its own.
-* Card HC-8 of 02:21 UTC, "Move it under truck transport": the one move this batch makes, Manage Fleet (Own/Third Party)
+* Card HC-8 of 02:21 UTC, "Move it under truck transport": the one move this batch makes (trim T27 of the sweep), Manage Fleet (Own/Third Party)
   under the new Truck Transportation Services, keeping every specific term of the process.
 * The owner's fidelity rule of 02:21 UTC: each merge carries every removed process's downstream-specific content into
   the process that stays, shown in the fidelity table below and checked by the batch test.
@@ -44,16 +44,17 @@ It also:
   rows turn `excluded`, each with a note naming DSBP-P-000110, and their labels stay as alternative labels;
 * renames Manage Inventory Re-brands, DSBP-P-000121, to Re-designate Inventory (trim T13), since the rule that
   governs the documents, 40 CFR 1090.1110(a)(2) with 1090.1010, calls the product's stated kind its designation;
-  converting unbranded stock to branded stock stays in its scope note as one kind of re-designation. T13 was listed as
+  converting unbranded stock to branded stock, which the industry calls a re-brand, stays in its scope note as a
+  commercial re-designation, and "Inventory Re-brand" is an alternative label. T13 was listed as
   a merge or rename; this batch reads it as a rename, a delegated label change on that evidence, for the stand-in to
   confirm;
-* applies 54 rows of `edits.csv` on 11 processes: the survivor's merged texts, the re-designation wording in its
+* applies 60 rows of `edits.csv` on 11 processes: the survivor's merged texts, the re-designation wording in its
   neighbours' notes, the fleet passages Terminal Operations Management and its neighbours no longer hold, and Q-OM-1's
   and Q-OM-2's sentences.
 
 The batch adds 14 new source records (13 eCFR sections and API's booklet "Mechanical Integrity: Fixed Equipment
 Standards & Recommended Practices", which describes API Standard 653), all tier 1, each with its version and access
-date. The 39 quotations in `evidence.csv`, from 7 refiners' annual reports and the regulators' and API's pages, were
+date. The 41 quotations in `evidence.csv`, from 7 refiners' annual reports and the regulators' and API's pages, were
 each matched word for word on the page that was opened; the refiners' words come from their own 10-K filings on
 sec.gov (the owner's card HC-7). No ISO text is quoted. Each new process meets the evidence rule: every one has a
 tier-1 rule or standard, and each is also named by 3 or more refiners: 6 for rail transport, 3 for the railcar fleet,
@@ -86,7 +87,7 @@ merged process's map row points to its survivor.
 | DSBP-P-000115 Develop Intermediates Inventory Policy | review cadence tied to unit campaigns and turnarounds | DSBP-P-000110 skos:scopeNote: "review cadence tied to unit campaigns and turnarounds" |
 | DSBP-P-000115 Develop Intermediates Inventory Policy | boundary: production decisions that generate intermediates | DSBP-P-000110 skos:scopeNote: "the production decisions that generate intermediates, owned by Refinery Planning and Optimization" |
 | DSBP-P-000115 Develop Intermediates Inventory Policy | boundary: intermediate tank and transfer operation | DSBP-P-000110 skos:scopeNote: "physical tank, transfer, storage and terminal operation" |
-| DSBP-P-000115 Develop Intermediates Inventory Policy | purpose: decouple conversion and blending | DSBP-P-000110 skos:definition: "conversion and blending operations" |
+| DSBP-P-000115 Develop Intermediates Inventory Policy | purpose: decouple conversion and blending | DSBP-P-000110 skos:definition: "conversion and blending operations are decoupled" |
 | DSBP-P-000115 Develop Intermediates Inventory Policy | label | DSBP-P-000110 skos:altLabel: "Develop Intermediates Inventory Policy" |
 | DSBP-P-000115 Develop Intermediates Inventory Policy | alternative label | DSBP-P-000110 skos:altLabel: "Intermediates & Blendstock Inventory Policy" |
 | DSBP-P-000115 Develop Intermediates Inventory Policy | input: blending requirements | DSBP-P-000110 dsbp:keyInputFlow: "blending requirements" |
@@ -104,7 +105,7 @@ merged process's map row points to its survivor.
 | DSBP-P-000116 Develop Finished Product Inventory Policy | boundary: Plan Finished Goods Inventory plans within the policy | DSBP-P-000110 skos:scopeNote: "Plan Finished Goods Inventory plans within" |
 | DSBP-P-000116 Develop Finished Product Inventory Policy | boundary: Manage Inventory Replenishment operates within the policy | DSBP-P-000110 skos:scopeNote: "within which Manage Inventory Replenishment operates" |
 | DSBP-P-000116 Develop Finished Product Inventory Policy | boundary: sales and offer decisions | DSBP-P-000110 skos:scopeNote: "sales and offer decisions" |
-| DSBP-P-000116 Develop Finished Product Inventory Policy | network-wide scope, customer supply reliability | DSBP-P-000110 skos:definition: "customer supply" |
+| DSBP-P-000116 Develop Finished Product Inventory Policy | network-wide scope, customer supply reliability | DSBP-P-000110 skos:definition: "customer supply reliability" |
 | DSBP-P-000116 Develop Finished Product Inventory Policy | brand segregation | DSBP-P-000110 skos:definition: "brand segregation" |
 | DSBP-P-000116 Develop Finished Product Inventory Policy | label | DSBP-P-000110 skos:altLabel: "Develop Finished Product Inventory Policy" |
 | DSBP-P-000116 Develop Finished Product Inventory Policy | alternative label | DSBP-P-000110 skos:altLabel: "Finished Goods Inventory Policy" |
@@ -126,7 +127,7 @@ merged process's map row points to its survivor.
 | DSBP-P-000110 Develop Crude/Feedstock Inventory Policy | alternative label | DSBP-P-000110 skos:altLabel: "Crude & Feedstock Inventory Policy" |
 | DSBP-P-000121 Manage Inventory Re-brands | old label | DSBP-P-000121 dsbp:priorPreferredLabel: "Manage Inventory Re-brands" |
 | DSBP-P-000121 Manage Inventory Re-brands | converting unbranded stock to branded through additive treatment | DSBP-P-000121 skos:definition: "converting unbranded stock to branded through additive treatment" |
-| DSBP-P-000121 Manage Inventory Re-brands | branded and unbranded as a kind of re-designation | DSBP-P-000121 skos:scopeNote: "Converting unbranded stock to branded stock is one kind of re-designation" |
+| DSBP-P-000121 Manage Inventory Re-brands | branded and unbranded as a kind of re-designation | DSBP-P-000121 skos:scopeNote: "is a commercial re-designation" |
 | DSBP-P-000121 Manage Inventory Re-brands | regulation: designation under 40 CFR 1090.1010 | DSBP-P-000121 skos:scopeNote: "40 CFR 1090.1010" |
 | DSBP-P-000121 Manage Inventory Re-brands | physical work by the operating asset | DSBP-P-000121 skos:scopeNote: "additive injection, blending, laboratory testing" |
 | DSBP-P-000395 Terminal Operations Management | fleet management (CM-1-2-7-2-2) | DSBP-P-000395 skos:scopeNote: "Fleet management (Manage Fleet (Own/Third Party)) belongs to Truck Transportation Services" |
@@ -134,9 +135,26 @@ merged process's map row points to its survivor.
 | DSBP-P-000395 Terminal Operations Management | fleet and asset condition data | DSBP-P-000397 dsbp:keyInputFlow: "vehicle condition and compliance data" |
 | DSBP-P-000395 Terminal Operations Management | road-delivery fleet | DSBP-P-000397 skos:definition: "road-delivery fleet" |
 | DSBP-P-000395 Terminal Operations Management | fleet safety and compliance | DSBP-P-000397 dsbp:primaryPurpose: "A safe, compliant, available fleet" |
+| DSBP-P-000115 Develop Intermediates Inventory Policy | purpose: without trapping excess working capital | DSBP-P-000110 skos:definition: "without trapping excess working capital" |
+| DSBP-P-000115 Develop Intermediates Inventory Policy | open follow-up: operational accountability for intermediates | DSBP-P-000110 skos:editorialNote: "Operational accountability for intermediates, Refining or the planning domains" |
+| DSBP-P-000116 Develop Finished Product Inventory Policy | boundary fixed with Plan Finished Goods Inventory (2026-09-18) | DSBP-P-000110 skos:editorialNote: "The boundary with Plan Finished Goods Inventory was fixed on 2026-09-18" |
+| DSBP-P-000121 Manage Inventory Re-brands | industry term: re-brand | DSBP-P-000121 skos:altLabel: "Inventory Re-brand" |
+| DSBP-P-000121 Manage Inventory Re-brands | industry term: re-brand, as converting unbranded to branded stock | DSBP-P-000121 skos:scopeNote: "which the industry calls a re-brand" |
+| DSBP-P-000395 Terminal Operations Management | operational accountability for the fleet | DSBP-P-000798 skos:scopeNote: "manages them under its own accountability" |
 
 ## Left for the integrator
 
+* Load Products at the Loading Rack sits where the sweep's ready row placed it, under Terminal Operations Management,
+  so it covers racks at terminals the marketing and distribution business operates; its scope note says that a
+  midstream or logistics operator runs its own racks within Terminal Services. Most of the rack evidence is from
+  refiners' logistics and midstream segments. Whether the process should sit one level up, under Terminal Services, so
+  that it covers every operator's racks, is a placement question for the stand-in.
+* Five held relationship facts in `migration/core-fact-map.csv` have an end at a merged process (four at Develop
+  Finished Product Inventory Policy, one at Develop Intermediates Inventory Policy). A relationship batch that restores
+  one re-points that end to DSBP-P-000110.
+* Rail scheduling: Rail Transportation Services' scope note sends it to Planning, Scheduling & Optimization, while
+  Perform Railcar Actualization and Settle Rail send rail contracting and fleet management to "logistics processes".
+  Rail contracting has no process of its own yet.
 * Pointers to C1 and C2 processes not yet in the core: Operate and Maintain Storage Tanks' boundary with spill
   prevention (C1) and refinery unit operations (C2, the tank line-up); Load Products at the Loading Rack's boundary with
   blending and certifying fuels (C2); Manage Safety (DSBP-P-000396), whose scope should point at C1's occupational

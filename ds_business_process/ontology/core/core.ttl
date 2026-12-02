@@ -736,8 +736,8 @@ Out of scope: Physical discharge operation (terminal operator: Midstream or thir
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000109> ;
     skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
         "Revised by batch B42 under DSBP-DEC-0117."@en ;
-    skos:definition "Establish and maintain the policy governing inventories of each material class: crude oil and feedstocks, intermediates and blendstocks held between process units and blending, and finished products across refineries and the distribution network. For each class it sets target and minimum operating levels, safety and strategic stock, tankage, quality and brand segregation rules, and review triggers, so that feedstock supply to refineries, conversion and blending operations, and customer supply are protected at an efficient working-capital cost."@en ;
-    skos:editorialNote "1.2's intake review of 2026-09-19 split this policy into three sibling processes by material class, following the physical flow (feedstock, intermediates, finished product); they are merged here, since each ran the same activity for one class, and the class is now a dimension of this process. 'Intermediates' is read as unfinished refinery streams and blend components held between processing and blending; 'finished product' is preferred in text, with 'finished goods' carried as an alternative label. APQC 10346 is a weak delivery-service-policy candidate and 16801 a finished-goods candidate; comparative evidence only."@en ;
+    skos:definition "Establish and maintain the policy governing inventories of each material class: crude oil and feedstocks, intermediates and blendstocks held between process units and blending, and finished products across refineries and the distribution network. It sets, as each class needs, target and minimum operating levels, safety and strategic stock, tankage, quality and brand segregation rules, and review triggers, so that feedstock supply to refineries is protected, conversion and blending operations are decoupled without trapping excess working capital, and customer supply reliability is protected, at an efficient working-capital cost."@en ;
+    skos:editorialNote "1.2's intake review of 2026-09-19 split this policy into three sibling processes by material class, following the physical flow (feedstock, intermediates, finished product); they are merged here, since each ran the same activity for one class, and the class is now a dimension of this process. 'Intermediates' is read as unfinished refinery streams and blend components held between processing and blending; 'finished product' is preferred in text, with 'finished goods' carried as an alternative label. APQC 10346 is a weak delivery-service-policy candidate and 16801 a finished-goods candidate; comparative evidence only. Operational accountability for intermediates, Refining or the planning domains, was left as a follow-up in 1.2's process-map work. The boundary with Plan Finished Goods Inventory was fixed on 2026-09-18 after a subject matter expert reviewed the documents: the policy here, the plan-period target decision there."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000110" ;
     skos:prefLabel "Develop Inventory Policy"@en ;
@@ -986,7 +986,8 @@ Out of scope: Shared facility operation (Midstream or third-party operator) | ex
     dcterms:source <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-L/section-1090.1110>,
         <https://www.eia.gov/tools/glossary/>,
         <https://www.energyinst.org/technical/publications/topics/hydrocarbon-management/hm-32.-guide-to-hydrocarbon-management-at-petroleum-product-marketing-and-distribution-terminals> ;
-    skos:altLabel "Inventory Reclassification"@en,
+    skos:altLabel "Inventory Re-brand"@en,
+        "Inventory Reclassification"@en,
         "Product Re-designation"@en ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000109> ;
     skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
@@ -999,7 +1000,7 @@ Out of scope: Shared facility operation (Midstream or third-party operator) | ex
     skos:scopeNote """Covers the decision and record-keeping process of re-designating stock: verifying the product qualifies for the target designation, authorizing the re-designation, updating inventory and quality records, and tracking re-designated volumes and reasons, subject to specification, contractual, tax, and inventory-accounting rules. The physical work — additive injection, blending, laboratory testing — is executed by the operating asset (Midstream terminals or Refining). Excludes brand strategy and consumer brand management, owned by Marketing; excludes off-spec and contaminated-product incident handling, which is an event-driven quality matter, not routine re-designation.
 In scope: Verify stock qualifies for the target designation | authorize and record re-designations | update inventory, quality, and documentation records | track re-designated volumes and reasons
 Out of scope: Physical additive injection, blending, and testing (Midstream, Refining) | brand strategy and brand management (Marketing) | off-spec and contaminated-product incident handling (event-driven quality process, not routine re-designation)"""@en,
-        "In the United States, the product transfer documents that go with each transfer of custody or title of gasoline state its designation under 40 CFR 1090.1010 (40 CFR 1090.1110). Converting unbranded stock to branded stock is one kind of re-designation."@en ;
+        "In the United States, the product transfer documents that go with each transfer of custody or title of gasoline state its designation under 40 CFR 1090.1010 (40 CFR 1090.1110), so a regrade that changes that designation changes the documents. Converting unbranded stock to branded stock, which the industry calls a re-brand, is a commercial re-designation: brand is not a designation under that rule."@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-source> ;
     dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/commercial> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
@@ -11905,22 +11906,23 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000796" ;
     skos:prefLabel "Manage Railcar Fleet"@en ;
-    skos:scopeNote "Covers owned and leased tank cars. Loading and unloading them belongs to Load and Unload Rail Tank Cars, and settling railcar lease and fleet costs follows the governing agreements through the settlement processes."@en ;
+    skos:scopeNote "Covers owned and leased tank cars, and their lease and fleet costs under the governing agreements. Loading and unloading them belongs to Load and Unload Rail Tank Cars, and settling rail freight and accessorial charges to Settle Rail."@en ;
     dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000797> a skos:Concept ;
-    dcterms:source <https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-174/subpart-C/section-174.67>,
+    dcterms:source <https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-173/subpart-B/section-173.31>,
+        <https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-174/subpart-C/section-174.67>,
         <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/821483/000082148326000005/parr-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000795> ;
     skos:changeNote "Added by batch B42 under DSBP-DEC-0117."@en ;
-    skos:definition "Load and unload rail tank cars at rail terminals and refinery rail facilities by hazmat employees instructed in the work, with the cars braked and blocked and the track secured against other rail equipment during the transfer."@en ;
+    skos:definition "Load and unload rail tank cars at rail terminals and refinery rail facilities by hazmat employees responsible for the work, with access to the track secured against other rail equipment and the cars' hand brakes set and wheels blocked during the transfer."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000797" ;
     skos:prefLabel "Load and Unload Rail Tank Cars"@en ;
-    skos:scopeNote "In the United States, 49 CFR 174.67 sets the rules for tank car unloading at transloading operations. Loading railcars at a terminal's loading rack belongs to Load Products at the Loading Rack."@en ;
+    skos:scopeNote "Covers tank cars spotted on track at rail terminals, transloading operations and refinery rail facilities. In the United States, 49 CFR 173.31(g) sets the rules for securing tank cars placed for loading or unloading, and 49 CFR 174.67 adds those for unloading at transloading operations. Loading railcars at a terminal's loading rack, where the rack serves trucks and railcars alike, belongs to Load Products at the Loading Rack."@en ;
     dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000799> a skos:Concept ;
@@ -11937,7 +11939,7 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000799" ;
     skos:prefLabel "Transfer Cargo at Marine Docks"@en ;
-    skos:scopeNote "Includes transfers at a refinery's own marine docks. The vessel's side of the transfer belongs to the carrier, in Marine Transportation Services. In the United States, 33 CFR part 154 applies to each facility able to transfer oil or hazardous materials in bulk to or from a vessel of 250 barrels or more. Recording vessel and barge movements against deals belongs to Perform Vessel & Barge Actualization in Supply & Trading."@en ;
+    skos:scopeNote "Includes transfers at a refinery's own marine docks. The vessel's side of the transfer belongs to the carrier, in Marine Transportation Services. In the United States, 33 CFR part 154 applies to each facility able to transfer oil or hazardous materials in bulk to or from a vessel with a total capacity of 250 barrels or more. Recording vessel and barge movements against deals belongs to Perform Vessel & Barge Actualization in Supply & Trading."@en ;
     dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000800> a skos:Concept ;
@@ -11969,11 +11971,11 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
         <https://www.sec.gov/Archives/edgar/data/821483/000082148326000005/parr-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000395> ;
     skos:changeNote "Added by batch B42 under DSBP-DEC-0117."@en ;
-    skos:definition "Load refined products into tank trucks, and into railcars where the rack serves them, at the terminal loading rack: keep the vehicle's engine stopped while loading unless it drives the pump, collect the vapors the load displaces in the vapor collection system, meet the rack's emission limits and management practices, and give the product transfer documents with each load."@en ;
+    skos:definition "Load refined products into tank trucks, and into railcars where the rack serves them, at the terminal loading rack: keep the vehicle's engine stopped while loading unless it drives the pump and, for gasoline, collect the vapors the load displaces in the vapor collection system, meet the rack's emission limits and management practices, and give the product transfer documents with each load."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000801" ;
     skos:prefLabel "Load Products at the Loading Rack"@en ;
-    skos:scopeNote "Terminal Loading decides who may lift product and how much; this process loads within those limits. The condition and availability of the rack's equipment is coordinated by Manage Site Assets (Tank, Rack, Etc.). In the United States, 40 CFR part 60 subpart XX and part 63 subpart BBBBBB set the vapor collection and emission rules for gasoline loading at bulk gasoline terminals, and 40 CFR 1090.1110 the product transfer documents. A refinery's own truck rack follows the same rules and belongs to the refinery's operations."@en ;
+    skos:scopeNote "Terminal Loading decides who may lift product and how much; this process loads within those limits. The condition and availability of the rack's equipment is coordinated by Manage Site Assets (Tank, Rack, Etc.). In the United States, 40 CFR part 60 subpart XX and part 63 subpart BBBBBB set the vapor collection and emission rules for gasoline loading at bulk gasoline terminals, and 40 CFR 1090.1110 the product transfer documents. This process covers racks at terminals the company's marketing and distribution business operates; a rack at a terminal that a midstream or logistics business operates is run by that operator within Terminal Services, and a refinery's own truck rack follows the same rules and belongs to the refinery's operations."@en ;
     dsbp:taxonomyLevel 4 .
 
 dsbp:requires a owl:ObjectProperty ;
@@ -12373,7 +12375,7 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000798" ;
     skos:prefLabel "Truck Transportation Services"@en ;
-    skos:scopeNote "Includes Manage Fleet (Own/Third Party), which keeps the fleet's vehicles, drivers and carriers qualified, safe and compliant. Covers trucking crude oil to pipelines or refineries as well as refined products. Route, load and delivery-window scheduling and dispatch belong to Secondary Distribution Management; loading at a terminal's rack belongs to Load Products at the Loading Rack; recording truck movements against deals and settling truck charges belong to Perform Truck Actualization and Settle Trucks in Supply & Trading."@en ;
+    skos:scopeNote "Includes Manage Fleet (Own/Third Party), which keeps the fleet's vehicles, drivers and carriers qualified, safe and compliant. Covers trucking crude oil to pipelines or refineries as well as refined products. Route, load and delivery-window scheduling and dispatch belong to Secondary Distribution Management; loading at a terminal's rack belongs to Load Products at the Loading Rack; recording truck movements against deals and settling truck charges belong to Perform Truck Actualization and Settle Trucks in Supply & Trading. Where the fleet's vehicles are operated by a midstream, logistics or third-party business, that operator manages them under its own accountability."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10003> a dcterms:BibliographicResource ;
@@ -14177,12 +14179,6 @@ Out of scope: IP ownership, registration, legal protection, and rights enforceme
     dcterms:title "40 CFR 1090.1110, PTD requirements for gasoline, gasoline additives, and gasoline regulated blendstocks"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
-<https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-173/subpart-B/section-173.31> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "section 173.31 as last amended 2021-01-21, per eCFR's versions of title 49"@en ;
-    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
-    dcterms:title "49 CFR 173.31, Use of tank cars"@en ;
-    dsbp:accessDate "2026-12-02"^^xsd:date .
-
 <https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-174/subpart-C/section-174.67> a dcterms:BibliographicResource ;
     dcterms:hasVersion "section 174.67 as last amended 2026-09-03, per eCFR's versions of title 49"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
@@ -14629,6 +14625,7 @@ Out of scope: Contract record and lifecycle administration (CM-1-2-1-2) | legal 
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19948> ;
     dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119>,
         <https://www.energyinst.org/technical/publications/topics/hydrocarbon-management/hm-32.-guide-to-hydrocarbon-management-at-petroleum-product-marketing-and-distribution-terminals> ;
+    skos:altLabel "Company-Managed Terminal Operations"@en ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000694> ;
     skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
         "Revised by batch B42 under DSBP-DEC-0117."@en,
@@ -14639,7 +14636,7 @@ Out of scope: Contract record and lifecycle administration (CM-1-2-1-2) | legal 
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000395" ;
     skos:prefLabel "Terminal Operations Management"@en ;
-    skos:scopeNote """Covers the management of company-managed marketing and distribution terminal operations under the Q2 reading: site safety management (CM-1-2-7-2-1), site asset management (CM-1-2-7-2-3) and loading products at the rack, applied where the Marketing/Distribution business is the designated operating entity. Asset ownership alone does not determine scope: this capability applies only where the Marketing/Distribution business is operationally accountable for the site — Refining-operated, Midstream-operated, third-party-operated, and centrally operated assets remain with their designated operating domains or providers, and where the company owns but does not operate a facility, its interest is held through agreements (CM-1-2-7-1-3), source-point coordination (CM-1-2-6-3-1), storage administration (CM-1-1-3-7-11), and settlement (CM-1-2-4-1-14). The capability is located in Terminal Services, under Midstream & Logistics; its operational delivery may sit in a dedicated terminal operations, distribution operations, fleet, Midstream, engineering, or shared-services organization, depending on asset ownership and operating accountability. Scheduling remains with its owners (CM-1-1-3-6, CM-1-1-3-8, batch 05); EHS policy, regulatory reporting, and filings with EHS & Government Reporting under its locked rule. Excludes Refining-, Midstream-, centrally-, and third-party-operated assets (their designated operators, locked rules); movement and delivery scheduling (CM-1-1-3-6, CM-1-1-3-8); EHS policy and regulatory reporting (EHS & Government Reporting, locked rule); storage/terminal commercial agreements (CM-1-2-7-1-3).
+    skos:scopeNote """Covers the management of company-managed marketing and distribution terminal operations under the Q2 reading: site safety management (CM-1-2-7-2-1), site asset management (CM-1-2-7-2-3) and loading products at the rack, applied where the Marketing/Distribution business is the designated operating entity. Asset ownership alone does not determine scope: this capability applies only where the Marketing/Distribution business is operationally accountable for the site — Refining-operated, Midstream-operated, third-party-operated, and centrally operated assets remain with their designated operating domains or providers, and where the company owns but does not operate a facility, its interest is held through agreements (CM-1-2-7-1-3), source-point coordination (CM-1-2-6-3-1), storage administration (CM-1-1-3-7-11), and settlement (CM-1-2-4-1-14). The capability is located in Terminal Services, under Midstream & Logistics; its operational delivery may sit in a dedicated terminal operations, distribution operations, Midstream, engineering, or shared-services organization, depending on asset ownership and operating accountability. Scheduling remains with its owners (CM-1-1-3-6, CM-1-1-3-8, batch 05); EHS policy, regulatory reporting, and filings with EHS & Government Reporting under its locked rule. Excludes Refining-, Midstream-, centrally-, and third-party-operated assets (their designated operators, locked rules); movement and delivery scheduling (CM-1-1-3-6, CM-1-1-3-8); EHS policy and regulatory reporting (EHS & Government Reporting, locked rule); storage/terminal commercial agreements (CM-1-2-7-1-3).
 In scope: Operate site safety programs within the enterprise EHS framework at company-managed sites | load products at the rack | manage site-asset integrity coordination and availability | keep company-managed operations safe, compliant, and available
 Out of scope: Refining-, Midstream-, centrally-, and third-party-operated assets (designated operators, locked rules) | movement and delivery scheduling (CM-1-1-3-6, CM-1-1-3-8) | EHS policy and regulatory reporting (EHS & Government Reporting, locked rule) | storage/terminal agreements (CM-1-2-7-1-3)"""@en,
         "It is part of Terminal Services, beside Terminal Loading, which controls who may lift product and how much; this capability runs the site, its loading rack and its assets. Fleet management (Manage Fleet (Own/Third Party)) belongs to Truck Transportation Services."@en ;
@@ -15054,6 +15051,12 @@ Out of scope: Staffing, technology, capital, and service-level decisions (Their 
     dcterms:rights "US market-conduct and anti-manipulation surveillance context for CFTC-jurisdictional markets. Does not cover FERC-jurisdictional conduct (18 CFR 1c), exchange-specific rules, or non-US regimes; does not prescribe internal surveillance design or organizational ownership; not a substitute for legal advice or interpretation. Evidence only, not text to copy."@en ;
     dcterms:title "17 CFR Part 180, Prohibition Against Manipulation"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-173/subpart-B/section-173.31> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 173.31 as last amended 2021-01-21, per eCFR's versions of title 49"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "49 CFR 173.31, Use of tank cars"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.energy.ca.gov/sites/default/files/2024-05/SBX1-2_Refinery_Maintenance_Guidelines_ada.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "first edition"@en ;
@@ -16000,7 +16003,7 @@ Does not own maintenance strategy, engineering design authority, inspection exec
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000694" ;
     skos:prefLabel "Terminal Services"@en ;
-    skos:scopeNote "Includes transfers at a refinery's own marine docks; the vessel's side of the transfer belongs to the carrier."@en,
+    skos:scopeNote "Includes transfers of crude oil, feedstocks and refined products between vessels and the shore at marine docks, a refinery's own docks among them; the vessel's side of the transfer belongs to the carrier."@en,
         "This is the terminal's service to its customers and the running of the terminals that provide it. Terminal Operations Management, part of this process, runs the site, with its safety, tanks and racks, where the company's marketing and distribution business is the designated operator; Terminal Loading, also part of it, controls who may lift product and how much."@en ;
     dsbp:taxonomyLevel 2 .
 

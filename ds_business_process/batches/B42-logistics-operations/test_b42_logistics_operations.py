@@ -221,6 +221,29 @@ def test_manage_fleet_moves_under_truck_transport_with_its_texts_unchanged(befor
     assert row["note"].endswith("; moved from DSBP-P-000395 to DSBP-P-000798 (DSBP-DEC-0117)")
 
 
+def test_the_only_changes_to_existing_processes_are_the_approved_ones():
+    rows = [r for r in read("expected-changes.csv") if r["change"] != "new"]
+    got = {k: {r["baseline_id"] for r in rows if r["change"] == k} for k in ("move", "merge", "rename")}
+    assert got == b42.APPROVED == {"move": {MOVED}, "merge": set(MERGED), "rename": set(RENAMED)}
+
+
+def test_a_move_no_card_approves_is_refused(tmp_path):
+    folder = tmp_path / "b"
+    shutil.copytree(HERE, folder, ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache"))
+    path = folder / "expected-changes.csv"
+    path.write_text(path.read_text(encoding="utf-8") + ",DSBP-P-000398,move,,OM-TRUCK,3,DSBP-DEC-0117,none,\n",
+                    encoding="utf-8")
+    with pytest.raises(ValueError, match="DSBP-P-000398: a move no card approves"):
+        b42.Batch(folder)
+
+
+def test_an_edit_whose_passage_occurs_twice_in_its_value_is_refused(before):
+    e = {"id": "DSBP-P-000121", "label": "Manage Inventory Re-brands", "predicate": "skos:scopeNote",
+         "old": "routine re-branding", "new": "routine re-designation"}
+    with pytest.raises(ValueError, match="occurs 2 times"):
+        b42.apply_edit(copy(before[0]), e, b42.Batch())
+
+
 # The merge (T12) and the fidelity table ------------------------------------------------------------------------------
 
 def fidelity_misses(g: rdflib.Graph, rows: list[dict], before_rows: list[dict]) -> list[str]:
@@ -312,7 +335,7 @@ def test_the_renamed_processes_keep_their_old_labels(before, built, ident):
 
 def test_no_text_keeps_the_merged_or_renamed_labels_except_as_alternative_or_prior_labels(built):
     g = built[0]
-    gone = ["Develop Intermediates Inventory Policy", "Develop Finished Product Inventory Policy",
+    gone = ["Develop Crude/Feedstock Inventory Policy", "Develop Intermediates Inventory Policy", "Develop Finished Product Inventory Policy",
             "Manage Inventory Re-brands", "CM-1-1-3-7-2", "CM-1-1-3-7-3", "CM-1-1-3-7-1/-2/-3"]
     for s, p, o in g:
         if isinstance(o, Literal) and p not in (SKOS.altLabel, d.DSBP.priorPreferredLabel):
