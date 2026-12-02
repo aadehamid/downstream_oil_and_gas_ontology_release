@@ -1212,6 +1212,14 @@ DSBP-P-000736
 DSBP-P-000737
 DSBP-P-000738
 DSBP-P-000739
+DSBP-P-000780
+DSBP-P-000781
+DSBP-P-000782
+DSBP-P-000783
+DSBP-P-000784
+DSBP-P-000785
+DSBP-P-000786
+DSBP-P-000787
 L0-downstream-operations
 L0-enabling-functions
 L1-ehs-gov-reporting
@@ -1275,6 +1283,8 @@ https://store.astm.org/d1655-25.html
 https://store.astm.org/d4814-25.html
 https://supplierdiversity.phillips66.com/
 https://uscode.house.gov/view.xhtml?path=/prelim@title15/chapter55&edition=prelim
+https://usw.org/industries/oil-and-petroleum/national-oil-bargaining-program/
+https://usw.org/news/oil-workers-reach-new-deal/
 https://w3id.org/ds-bp/ontology/CanonicalFact
 https://w3id.org/ds-bp/ontology/EvidenceBases
 https://w3id.org/ds-bp/ontology/ScopeUnits
@@ -2120,6 +2130,7 @@ https://www.iso.org/standard/64076.html
 https://www.iso.org/standard/65694.html
 https://www.iso.org/standard/72642.html
 https://www.law.cornell.edu/cfr/text/17/229.101
+https://www.law.cornell.edu/cfr/text/17/229.106
 https://www.law.cornell.edu/cfr/text/17/229.303
 https://www.law.cornell.edu/uscode/text/15/2801
 https://www.law.cornell.edu/uscode/text/15/2802
@@ -2169,6 +2180,8 @@ https://www.sec.gov/Archives/edgar/data/821483/000082148326000005/parr-20251231.
 https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/cvx-20251231.htm
 https://www.spr.doe.gov/reports/docs/crudeoilassaymanual.pdf
 https://www.synchrony.com/phillips66
+https://www.tsa.gov/sites/default/files/signed_security-directive-pipeline-2021-01g-and-transmittal-memo_508c.pdf
+https://www.tsa.gov/sites/default/files/signed_security_directive_pipeline-2021-02g_and_transmittal_memo_508c.pdf
 https://www.uspto.gov/trademarks/basics
 https://www.valero.com/about/valero-suppliers
 https://www.valero.com/node/35

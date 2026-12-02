@@ -1,5 +1,6 @@
-"""Batch B41 (C6): new Human Resources and Information Technology processes, applied on top of batch B28 by script
-(DSBP-DEC-0116).
+"""Batch B41 (C6): new Human Resources and Information Technology processes, applied on top of batch B37 by script
+(DSBP-DEC-0116). It was built on batch B28 and chained on B37, the last core batch before it in merge order, when
+it was integrated.
 
 The balance sweep found Human Resources and Information Technology with no process below their L1, though SEC rules
 and the refiners' annual reports name the work (wave 1, COMBINED.md, rows 11 to 18). The owner chose to add the ready
@@ -22,7 +23,7 @@ whose label another concept already has, whose ID the core already holds or that
 no source or a source whose work was not read.
 
 It writes the working core, the migration map, the approved list, the term map, the source map, the fact map and the
-removals list. The maps and the removals list are B28's: a new concept has no 1.2 predecessor, so no map row. The
+removals list. The maps and the removals list are B37's: a new concept has no 1.2 predecessor, so no map row. The
 approved list gains the new IDs and the new sources' web addresses (check V3). Its test fails when a written file
 differs by one byte from a fresh run (DSBP-DEC-0050).
 """
@@ -60,7 +61,7 @@ def _load(name: str, folder: str):
     return mod
 
 
-PREVIOUS = _load("b28_build_candidate", "B28-code-list-notations")
+PREVIOUS = _load("b37_build_candidate", "B37-core-c2-processes")
 B5 = _load("b5_build_candidate", "B5-definitions")
 MAP_COLUMNS = PREVIOUS.MAP_COLUMNS
 
@@ -196,7 +197,7 @@ def apply(g: rdflib.Graph, changes: list[dict], sources: dict[str, dict]) -> tup
 
 
 def build() -> tuple:
-    """B28's core with this batch's concepts added, B28's maps and removals list, and B28's approved list with the new
+    """B37's core with this batch's concepts added, B37's maps and removals list, and B37's approved list with the new
     IDs and sources added. The last item is the table of the new concepts."""
     g, rows, approved, term_rows, source_rows, fact_rows, removals, _ = PREVIOUS.build()
     added, table = apply(g, read_changes(), read_sources())
@@ -223,7 +224,7 @@ if __name__ == "__main__":
             w.writeheader()
             w.writerows(data)
     a.approved_out.write_text("".join(f"{x}\n" for x in sorted(approved)), encoding="utf-8", newline="\n")
-    # The removals are check V7's. This batch removes none, so the list and its header are B28's.
+    # The removals are check V7's. This batch removes none, so the list and its header are B37's.
     a.removals_out.write_text("# Direct triples batch B22 removes and batches B24 and B25 do not restore, as `subject "
                               "predicate object` in the baseline's local IDs, for check V7 (DSBP-DEC-0093, DSBP-DEC-0095, "
                               "DSBP-DEC-0096)\n" + "".join(f"{x}\n" for x in removals), encoding="utf-8", newline="\n")

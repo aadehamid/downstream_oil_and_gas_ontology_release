@@ -8,12 +8,12 @@ files were rebuilt (validation first, DSBP-DEC-0011).
   parent's scheme and at least one complete public source; its IDs are the first of its reserved range, in order.
 * Each row cites a tier 1 source or 3 or more companies and no ISO page, and every source it cites is quoted in
   evidence.md.
-* Nothing else changes: the core is B28's plus the new processes and sources, and the maps, the removals list and the
-  approved list's other entries are B28's.
+* Nothing else changes: the core is B37's plus the new processes and sources, and the maps, the removals list and the
+  approved list's other entries are B37's.
 * Check V5 stays at 3; checks V2 to V4 and V6 to V8 pass, and the taxonomy gate holds with B28's list.
 * The README, the decision row and BUILD-STATUS state the figures, each computed from the data.
 * The release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050). This batch's test takes that
-  comparison over from B28's.
+  comparison over from B37's.
 """
 from __future__ import annotations
 
@@ -42,7 +42,7 @@ IGNORE = frozenset({SKOS.notation})
 V5 = 3
 ADDED, HR, IT = 8, 5, 3
 NEW_SOURCES = 5
-PROCESSES_BEFORE = 556
+PROCESSES_BEFORE = 580  # B37's core; 556 on B28, which this batch was built on
 HR_ID, IT_ID = "DSBP-P-000680", "DSBP-P-000708"
 
 
@@ -349,7 +349,7 @@ def test_the_decision_row_states_the_figures(counts):
     assert figures(r"the 2025 annual reports of N refiners", decision) == [c["all_refiners"]]
     assert figures(r"V5 stays at N", decision) == [V5]
     assert "\"Add the 29 ready ones now\"" in text
-    assert "its test takes the byte comparison over from B28's" in decision.replace("This batch's", "its")
+    assert "its test takes the byte comparison over from B37's" in decision.replace("This batch's", "its")
     assert not re.search(r"\d held", text)
 
 
@@ -361,10 +361,11 @@ def test_build_status_records_the_batch(counts):
     assert figures(r"so the core has N processes", status) == [c["processes"]]
 
 
-def test_b28s_records_hand_the_release_files_over():
-    readme = flat(HERE.parent / "B28-code-list-notations" / "README.md")
-    assert readme.count("(Note of 2026-12-02: batch B41's test takes the") == 2
-    test = (HERE.parent / "B28-code-list-notations" / "test_b28_code_list_notations.py").read_text(encoding="utf-8")
+def test_b37s_records_hand_the_release_files_over():
+    readme = flat(HERE.parent / "B37-core-c2-processes" / "README.md")
+    assert "(Note of 2026-12-02: batch B41's test takes the release files over, DSBP-DEC-0116;" in readme
+    assert "(Note of 2026-12-02: batch B41's test compares the release files now, DSBP-DEC-0116.)" in readme
+    test = (HERE.parent / "B37-core-c2-processes" / "test_b37_core_c2_processes.py").read_text(encoding="utf-8")
     assert "RELEASE_FILES" not in test
 
 
@@ -418,8 +419,8 @@ def test_the_release_maps_pass_v2(baseline):
 
 
 def test_the_release_core_holds_no_excluded_or_re_pointed_source_under_the_new_namespace():
-    """Taken over from B28's test, which took it from B27's (DSBP-DEC-0092): no source the source map excludes or
-    re-points to a web address is in the core under the new source namespace."""
+    """Taken over from B37's test, which took it through B36's and B28's from B27's (DSBP-DEC-0092): no source the
+    source map excludes or re-points to a web address is in the core under the new source namespace."""
     core = d.load(RELEASE_FILES["--out"])
     rows = [r for r in d.read_map(RELEASE_FILES["--source-map-out"]) if r["status"] != "retained"]
     assert rows
@@ -434,7 +435,7 @@ def test_the_core_is_still_written_with_the_dsbp_prefix():
 
 
 def test_no_term_b26_dropped_is_named_in_the_release_core():
-    """Taken over from B28's test, which took it from B27's (DSBP-DEC-0097)."""
+    """Taken over from B37's test, which took it through B36's and B28's from B27's (DSBP-DEC-0097)."""
     text = RELEASE_FILES["--out"].read_text(encoding="utf-8")
     assert not re.search(r"\b(ScopedSequence|evidenceRow|sourceRow|ScopeUnits)\b", text)
 

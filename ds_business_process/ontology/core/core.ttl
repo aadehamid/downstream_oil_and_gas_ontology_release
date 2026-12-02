@@ -11576,26 +11576,6 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     dsbp:responsibleDomain "Commercial & Marketing"@en ;
     dsbp:taxonomyLevel 5 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000680> a skos:Concept ;
-    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20958> ;
-    dcterms:source <https://www.iso.org/standard/30414>,
-        <https://www.law.cornell.edu/cfr/text/17/229.101>,
-        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;
-    skos:definition "Attract, develop and retain the company's workforce: recruit employees, train and develop them, plan succession, set their pay and benefits, and report on the workforce as disclosure rules require."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000680" ;
-    skos:prefLabel "Human Resources"@en ;
-    skos:scopeNote "Human Resources provides authorized employee, time, attendance, compensation, and deduction inputs to payroll; Finance or a designated payroll service owns pay calculation, payment execution, withholding/remittance, payroll accounting, and financial control. Human Resources supplies the workforce content of the annual report's human capital description; Finance's statutory reporting files the report."@en ;
-    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/rejected> ;
-    dsbp:taxonomyLevel 1 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000686> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10215> ;
     dcterms:source <https://supplierdiversity.phillips66.com/>,
@@ -11835,20 +11815,6 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     skos:prefLabel "Reconcile Turnaround Costs and Review Performance"@en ;
     skos:scopeNote "Tracking the turnaround against its planned dates while the work runs, and revising what is reported on it, belongs to the sibling Monitor Turnaround Execution; this process compares the completed turnaround with its plan. Accounting for turnaround costs in the financial statements belongs to Finance."@en ;
     dsbp:taxonomyLevel 3 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000708> a skos:Concept ;
-    dcterms:source <https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final>,
-        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/789460/000078946026000015/wkc-20251231.htm> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
-    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0017)."@en ;
-    skos:definition "Plan, build, run and secure the applications, data and infrastructure the business works with, and manage their cybersecurity risk, so that operations and decisions rest on systems and data that are available, accurate and protected."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000708" ;
-    skos:prefLabel "Information Technology"@en ;
-    skos:scopeNote "Includes IT strategy, applications, data, infrastructure and the management of cybersecurity risk. Defining and improving business processes is Business Process Excellence; this area supplies the technology they use. Enterprise Risk Management sets the common way risks are assessed and reported; cybersecurity risk itself is managed here."@en ;
-    dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000709> a skos:Concept ;
     dcterms:source <https://www.hfsinclair.com/about-us/leadership/default.aspx>,
@@ -12217,6 +12183,114 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     skos:scopeNote "Covers maintenance planning and execution, the inspections and tests of the equipment, and the work done during turnarounds. Refinery Asset Reliability and Turnaround Coordination keeps coordinating the windows, the plan impacts and the restart; Maintain Mechanical Integrity sets what must be inspected and tested on the process equipment the process safety rules cover, and this process does that work. Running the units belongs to Operate Refinery Process Units; maintenance at terminals belongs to Manage Site Assets (Tank, Rack, Etc.)."@en ;
     dsbp:taxonomyLevel 3 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000780> a skos:Concept ;
+    dcterms:source <https://www.law.cornell.edu/cfr/text/17/229.101>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000680> ;
+    skos:changeNote "Added by batch B41 under DSBP-DEC-0116."@en ;
+    skos:definition "Attract and hire the people the business needs."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000780" ;
+    skos:prefLabel "Recruit Employees"@en ;
+    skos:scopeNote "Includes attracting candidates and hiring them. Training new employees is Train and Develop Employees; setting their pay is Set Pay and Benefits."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000781> a skos:Concept ;
+    dcterms:source <https://www.law.cornell.edu/cfr/text/17/229.101>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000680> ;
+    skos:changeNote "Added by batch B41 under DSBP-DEC-0116."@en ;
+    skos:definition "Train employees, develop their skills and careers, and plan succession for key roles."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000781" ;
+    skos:prefLabel "Train and Develop Employees"@en ;
+    skos:scopeNote "Training that a safety rule requires of the people who operate a process or a pipeline, such as process safety training (Train Process Operators, under Manage Process Safety) and pipeline operator qualification, belongs to Environment, Health & Safety and to the pipeline processes; this process runs the rest of the training and development program."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000782> a skos:Concept ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000680> ;
+    skos:changeNote "Added by batch B41 under DSBP-DEC-0116."@en ;
+    skos:definition "Set employees' pay and benefits and keep them competitive."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000782" ;
+    skos:prefLabel "Set Pay and Benefits"@en ;
+    skos:scopeNote "Finance, or a payroll service it designates, calculates and pays wages, withholds and remits payroll taxes and accounts for payroll; this process supplies the authorized pay, time, attendance and deduction inputs."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000783> a skos:Concept ;
+    dcterms:source <https://usw.org/industries/oil-and-petroleum/national-oil-bargaining-program/>,
+        <https://usw.org/news/oil-workers-reach-new-deal/>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000680> ;
+    skos:changeNote "Added by batch B41 under DSBP-DEC-0116."@en ;
+    skos:definition "Manage relations with employees and the unions that represent them, including negotiating and applying collective bargaining agreements."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000783" ;
+    skos:prefLabel "Manage Employee and Labor Relations"@en ;
+    skos:scopeNote "In U.S. refining, many local agreements take the terms of a national pattern agreement and are then ratified locally. Pay and benefits outside the agreements are Set Pay and Benefits; workplace safety is Environment, Health & Safety."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000784> a skos:Concept ;
+    dcterms:source <https://www.law.cornell.edu/cfr/text/17/229.101>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000680> ;
+    skos:changeNote "Added by batch B41 under DSBP-DEC-0116."@en ;
+    skos:definition "Measure the workforce and report it as disclosure rules require, such as the number of employees and the measures or objectives that address attracting, developing and retaining them."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000784" ;
+    skos:prefLabel "Report on the Workforce"@en ;
+    skos:scopeNote "Human Resources supplies the workforce content of the annual report's human capital description; Finance's statutory reporting files the report."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000786> a skos:Concept ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm>,
+        <https://www.tsa.gov/sites/default/files/signed_security_directive_pipeline-2021-02g_and_transmittal_memo_508c.pdf> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000785> ;
+    skos:changeNote "Added by batch B41 under DSBP-DEC-0116."@en ;
+    skos:definition "Protect the operational technology that monitors and controls physical operations, such as industrial control, distributed control and supervisory control and data acquisition systems, by separating it from business networks, controlling access to it, and assessing and auditing its security."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000786" ;
+    skos:prefLabel "Secure Operational Technology"@en ;
+    skos:scopeNote "Pipeline operators that the Transportation Security Administration designates as critical must do this under its security directive. Refiners' cybersecurity programs cover their operational technology as well as their information technology. Operating supervisory control and data acquisition systems belongs to Manage Pipeline Control Room; this process secures them."@en ;
+    dsbp:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000787> a skos:Concept ;
+    dcterms:source <https://www.law.cornell.edu/cfr/text/17/229.106>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.tsa.gov/sites/default/files/signed_security-directive-pipeline-2021-01g-and-transmittal-memo_508c.pdf>,
+        <https://www.tsa.gov/sites/default/files/signed_security_directive_pipeline-2021-02g_and_transmittal_memo_508c.pdf> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000785> ;
+    skos:changeNote "Added by batch B41 under DSBP-DEC-0116."@en ;
+    skos:definition "Detect, contain and recover from cybersecurity incidents under an incident response plan, and report them to management, the board and the authorities that require it."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000787" ;
+    skos:prefLabel "Respond to Cybersecurity Incidents"@en ;
+    skos:scopeNote "Responding to the physical results of an incident, such as a fire or a release, is emergency response under Environment, Health & Safety, such as Plan Process Emergency Response and Prevent and Respond to Spills and Releases; this process handles the incident in the information and control systems."@en ;
+    dsbp:taxonomyLevel 3 .
+
 dsbp:requires a owl:ObjectProperty ;
     rdfs:label "requires"@en ;
     dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, requires definition (2026-09-25)"@en ;
@@ -12325,6 +12399,19 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:publisher "Phillips 66"@en ;
     dcterms:title "Phillips 66 Supplier Diversity"@en ;
     dsbp:accessDate "2026-11-24"^^xsd:date .
+
+<https://usw.org/industries/oil-and-petroleum/national-oil-bargaining-program/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "page as read on the access date"@en ;
+    dcterms:publisher "United Steelworkers"@en ;
+    dcterms:title "An Introduction to the National Oil Bargaining Program"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://usw.org/news/oil-workers-reach-new-deal/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "news article"@en ;
+    dcterms:issued "2026-06-29"^^xsd:date ;
+    dcterms:publisher "United Steelworkers"@en ;
+    dcterms:title "Oil Workers Reach New Deal"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/business-domain/it-services> a skos:Concept ;
     skos:definition "The IT services that support the commercial and marketing processes (CM 1.4)."@en ;
@@ -12592,6 +12679,20 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dsbp:primaryPurpose "Maintain the governed framework by which enterprise and business-unit financial plans and budgets are built, consolidated, challenged, published, and held to account."@en ;
     dsbp:responsibleDomain "Finance"@en ;
     dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000708> a skos:Concept ;
+    dcterms:source <https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/789460/000078946026000015/wkc-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
+    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0017)."@en ;
+    skos:definition "Plan, build, run and secure the applications, data and infrastructure the business works with, and manage their cybersecurity risk, so that operations and decisions rest on systems and data that are available, accurate and protected."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000708" ;
+    skos:prefLabel "Information Technology"@en ;
+    skos:scopeNote "Includes IT strategy, applications, data, infrastructure and the management of cybersecurity risk. Defining and improving business processes is Business Process Excellence; this area supplies the technology they use. Enterprise Risk Management sets the common way risks are assessed and reported; cybersecurity risk itself is managed here."@en ;
+    dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000710> a skos:Concept ;
     dcterms:source <https://www.hfsinclair.com/about-us/leadership/default.aspx>,
@@ -13757,12 +13858,6 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "ISO 690:2021, Information and documentation: Guidelines for bibliographic references and citations to information resources"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
 
-<https://www.law.cornell.edu/cfr/text/17/229.101> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "current text as read on the access date"@en ;
-    dcterms:publisher "U.S. Securities and Exchange Commission (CFR text via Cornell LII)"@en ;
-    dcterms:title "17 CFR 229.101, Description of business (Regulation S-K, Item 101)"@en ;
-    dsbp:accessDate "2026-11-29"^^xsd:date .
-
 <https://www.law.cornell.edu/cfr/text/17/229.303> a dcterms:BibliographicResource ;
     dcterms:hasVersion "current text as read on the access date"@en ;
     dcterms:publisher "U.S. Securities and Exchange Commission (CFR text via Cornell LII)"@en ;
@@ -13911,6 +14006,13 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:publisher "Synchrony (issuer of Phillips 66's branded credit card)"@en ;
     dcterms:title "Phillips 66 Credit Card Rewards Program"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
+
+<https://www.tsa.gov/sites/default/files/signed_security-directive-pipeline-2021-01g-and-transmittal-memo_508c.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "SD Pipeline-2021-01G, effective 2026-01-16 to 2027-01-15"@en ;
+    dcterms:issued "2026-01-09"^^xsd:date ;
+    dcterms:publisher "Transportation Security Administration"@en ;
+    dcterms:title "Security Directive Pipeline-2021-01G: Enhancing Pipeline Cybersecurity, with transmittal memo"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.valero.com/about/valero-suppliers> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
@@ -14236,6 +14338,22 @@ Out of scope: IP ownership, registration, legal protection, and rights enforceme
     skos:notation "DSBP-P-000700" ;
     skos:prefLabel "Storage Services"@en ;
     skos:scopeNote "The customer's side is CM 1.2.7.1.3 Negotiate Storage / Throughput Agreements, CM 1.1.3.7.11 Manage Third Party Storage, CM 1.2.3.1.5 Perform Terminal/Storage Actualization and CM 1.2.4.1.14 Settle Terminal/Storage."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000785> a skos:Concept ;
+    dcterms:source <https://www.law.cornell.edu/cfr/text/17/229.106>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000708> ;
+    skos:changeNote "Added by batch B41 under DSBP-DEC-0116."@en ;
+    skos:definition "Identify, assess and manage the risks that cyber threats pose to the company's information and operational technology, report them to management and the board, and respond to incidents."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000785" ;
+    skos:prefLabel "Manage Cybersecurity Risk"@en ;
+    skos:scopeNote "Enterprise Risk Management sets the common way risks are assessed and reported; this process applies it to cyber threats. Securing operational technology and responding to incidents are its parts."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10136> a dcterms:BibliographicResource ;
@@ -14635,6 +14753,12 @@ Out of scope: IP ownership, registration, legal protection, and rights enforceme
     dcterms:title "ISO 31000:2018, Risk management: Guidelines"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
 
+<https://www.law.cornell.edu/cfr/text/17/229.106> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "current text as read on the access date"@en ;
+    dcterms:publisher "U.S. Securities and Exchange Commission (CFR text via Cornell LII)"@en ;
+    dcterms:title "17 CFR 229.106, (Item 106) Cybersecurity (Regulation S-K)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
 <https://www.osha.gov/recordkeeping> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
     dcterms:publisher "Occupational Safety and Health Administration"@en ;
@@ -14686,6 +14810,13 @@ Out of scope: IP ownership, registration, legal protection, and rights enforceme
     dcterms:rights "Crude assay content, characterization structure, and test-method context. SPR procedures do not establish the enterprise's assay-governance process, quality-data ownership, refinery-model approach, commercial assay convention, or contract-quality terms; implementation-level work cites contractual assay clauses, refinery lab standards, inspector procedures, and applicable API/ASTM methods. Evidence only, not text to copy."@en ;
     dcterms:title "Strategic Petroleum Reserve Crude Oil Assay Manual"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
+
+<https://www.tsa.gov/sites/default/files/signed_security_directive_pipeline-2021-02g_and_transmittal_memo_508c.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "SD Pipeline-2021-02G, effective 2026-05-03 to 2027-05-02"@en ;
+    dcterms:issued "2026-05-01"^^xsd:date ;
+    dcterms:publisher "Transportation Security Administration"@en ;
+    dcterms:title "Security Directive Pipeline-2021-02G: Pipeline Cybersecurity Mitigation Actions, Contingency Planning, and Testing, with transmittal memo"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.valero.com/sites/default/files/valero-documents/2026-01/Valero%20Partners%20Lucas%20LLC%20FERC%20No.%204.1.0%20Rules%20%26%20Regulations.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "F.E.R.C. No. 4.1.0, effective 2020-03-01"@en ;
@@ -16139,6 +16270,12 @@ Out of scope: Credit-memo and correction issuance (CM-1-3-8-1 controlled documen
     dcterms:title "Refinery Outages: Description and Potential Impact on Petroleum Product Prices"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
+<https://www.law.cornell.edu/cfr/text/17/229.101> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "current text as read on the access date"@en ;
+    dcterms:publisher "U.S. Securities and Exchange Commission (CFR text via Cornell LII)"@en ;
+    dcterms:title "17 CFR 229.101, Description of business (Regulation S-K, Item 101)"@en ;
+    dsbp:accessDate "2026-11-29"^^xsd:date .
+
 <https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001376139-26-000014"@en ;
     dcterms:issued "2026-02-18"^^xsd:date ;
@@ -16387,6 +16524,26 @@ Out of scope: Price, terms, and rebate determination (their owners) | tax positi
     dsbp:primaryPurpose "Every delivery becomes an accurate, evidenced bill, correctable only by controlled document events."@en ;
     dsbp:responsibleDomain "Finance"@en ;
     dsbp:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000680> a skos:Concept ;
+    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20958> ;
+    dcterms:source <https://www.iso.org/standard/30414>,
+        <https://www.law.cornell.edu/cfr/text/17/229.101>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
+    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;
+    skos:definition "Attract, develop and retain the company's workforce: recruit employees, train and develop them, plan succession, set their pay and benefits, and report on the workforce as disclosure rules require."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000680" ;
+    skos:prefLabel "Human Resources"@en ;
+    skos:scopeNote "Human Resources provides authorized employee, time, attendance, compensation, and deduction inputs to payroll; Finance or a designated payroll service owns pay calculation, payment execution, withholding/remittance, payroll accounting, and financial control. Human Resources supplies the workforce content of the annual report's human capital description; Finance's statutory reporting files the report."@en ;
+    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/rejected> ;
+    dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000690> a skos:Concept ;
     dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
@@ -17011,12 +17168,6 @@ Out of scope: Accounting policy, elections, and interpretations (Finance) | tax 
     dcterms:title "Martin Midstream Partners L.P., Form 10-K for the fiscal year ended December 31, 2025"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
-<https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001915657-26-000016"@en ;
-    dcterms:publisher "HF Sinclair Corporation"@en ;
-    dcterms:title "HF Sinclair Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    dsbp:accessDate "2026-11-24"^^xsd:date .
-
 dsbp:CanonicalFact a owl:Class ;
     rdfs:label "canonical fact"@en ;
     dcterms:source <https://www.w3.org/TR/swbp-n-aryRelations/> ;
@@ -17539,19 +17690,6 @@ Out of scope: Enterprise accounting policy, valuation policy, material technical
     dcterms:title "Advertising and Marketing"@en ;
     rdfs:comment "The FTC's business-guidance hub, which links to its sub-topics, not one work. The page was read on 2026-11-28; the work itself was not."@en .
 
-<https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001628280-26-011499"@en ;
-    dcterms:publisher "Valero Energy Corporation"@en ;
-    dcterms:title "Valero Energy Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    dsbp:accessDate "2026-11-24"^^xsd:date .
-
-<https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001628280-26-012664"@en ;
-    dcterms:issued "2026-02-27"^^xsd:date ;
-    dcterms:publisher "Delek US Holdings, Inc."@en ;
-    dcterms:title "Delek US Holdings, Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    dsbp:accessDate "2026-11-29"^^xsd:date .
-
 <https://w3id.org/ds-bp/ontology/business-domain/cross-functional> a skos:Concept ;
     skos:definition "Shared by two or more domains; the process's note names them."@en ;
     skos:inScheme dsbp:BusinessDomain ;
@@ -17594,6 +17732,12 @@ Out of scope: Plan-period inventory targets in the regional plan (Plan Finished 
     dcterms:hasVersion "accession 0001552000-26-000009"@en ;
     dcterms:publisher "MPLX LP"@en ;
     dcterms:title "MPLX LP, Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    dsbp:accessDate "2026-11-24"^^xsd:date .
+
+<https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001915657-26-000016"@en ;
+    dcterms:publisher "HF Sinclair Corporation"@en ;
+    dcterms:title "HF Sinclair Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
     dsbp:accessDate "2026-11-24"^^xsd:date .
 
 dsbp:BusinessDomain a skos:ConceptScheme ;
@@ -17717,18 +17861,19 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     dcterms:isPartOf <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2> ;
     dcterms:title "APQC Downstream Petroleum PCF v7.2.2, element 19948"@en .
 
+<https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001628280-26-012664"@en ;
+    dcterms:issued "2026-02-27"^^xsd:date ;
+    dcterms:publisher "Delek US Holdings, Inc."@en ;
+    dcterms:title "Delek US Holdings, Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    dsbp:accessDate "2026-11-29"^^xsd:date .
+
 <https://w3id.org/ds-bp/ontology/cadence/weekly> a skos:Concept ;
     skos:definition "Once a week."@en ;
     skos:inScheme dsbp:Cadence ;
     skos:notation "cadence/weekly" ;
     skos:prefLabel "Weekly"@en ;
     skos:topConceptOf dsbp:Cadence .
-
-<https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001510295-26-000009"@en ;
-    dcterms:publisher "Marathon Petroleum Corporation"@en ;
-    dcterms:title "Marathon Petroleum Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    dsbp:accessDate "2026-11-24"^^xsd:date .
 
 <https://uscode.house.gov/view.xhtml?path=/prelim@title15/chapter55&edition=prelim> a dcterms:BibliographicResource ;
     dcterms:hasVersion "current codification"@en ;
@@ -17780,10 +17925,10 @@ Out of scope: Actualization (CM-1-2-3-1) | AR/AP booking, cash application, accr
     dsbp:responsibleDomain "Commercial & Marketing"@en ;
     dsbp:taxonomyLevel 4 .
 
-<https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001534504-26-000010"@en ;
-    dcterms:publisher "PBF Energy Inc."@en ;
-    dcterms:title "PBF Energy Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
+<https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001628280-26-011499"@en ;
+    dcterms:publisher "Valero Energy Corporation"@en ;
+    dcterms:title "Valero Energy Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
     dsbp:accessDate "2026-11-24"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119> a dcterms:BibliographicResource ;
@@ -17793,12 +17938,6 @@ Out of scope: Actualization (CM-1-2-3-1) | AR/AP booking, cash application, accr
     dcterms:title "29 CFR 1910.119, Process safety management of highly hazardous chemicals"@en ;
     rdfs:comment "1.2 gave no URL; this is the regulation's eCFR page"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
-
-<https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001534701-26-000006"@en ;
-    dcterms:publisher "Phillips 66"@en ;
-    dcterms:title "Phillips 66, Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    dsbp:accessDate "2026-11-24"^^xsd:date .
 
 <https://www.sciencedirect.com/science/article/pii/S2214716021000129> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Vol. 8, 2021"@en ;
@@ -17814,6 +17953,12 @@ Out of scope: Actualization (CM-1-2-3-1) | AR/AP booking, cash application, accr
     skos:prefLabel "Capability"@en ;
     skos:topConceptOf dsbp:ConceptKind .
 
+<https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001510295-26-000009"@en ;
+    dcterms:publisher "Marathon Petroleum Corporation"@en ;
+    dcterms:title "Marathon Petroleum Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    dsbp:accessDate "2026-11-24"^^xsd:date .
+
 <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11743> a dcterms:BibliographicResource ;
     dcterms:identifier "11743" ;
     dcterms:isPartOf <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2> ;
@@ -17825,12 +17970,24 @@ Out of scope: Actualization (CM-1-2-3-1) | AR/AP booking, cash application, accr
     dcterms:title "CSCP Exam Content Manual"@en ;
     rdfs:comment "The page refused an automated read on 2026-11-28; 1.2 recorded reading it on 2026-09-18"@en .
 
+<https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001534701-26-000006"@en ;
+    dcterms:publisher "Phillips 66"@en ;
+    dcterms:title "Phillips 66, Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    dsbp:accessDate "2026-11-24"^^xsd:date .
+
 <https://w3id.org/ds-bp/ontology/business-domain/finance> a skos:Concept ;
     skos:definition "The finance domain."@en ;
     skos:inScheme dsbp:BusinessDomain ;
     skos:notation "business-domain/finance" ;
     skos:prefLabel "Finance"@en ;
     skos:topConceptOf dsbp:BusinessDomain .
+
+<https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001534504-26-000010"@en ;
+    dcterms:publisher "PBF Energy Inc."@en ;
+    dcterms:title "PBF Energy Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    dsbp:accessDate "2026-11-24"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/planning-level/strategic> a skos:Concept ;
     skos:definition "Long-horizon direction setting."@en ;
