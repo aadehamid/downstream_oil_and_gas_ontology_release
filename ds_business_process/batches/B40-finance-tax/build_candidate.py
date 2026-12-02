@@ -112,8 +112,8 @@ def read_wording(path: Path = WORDING) -> list[dict]:
     for r in rows:
         if r["field"] not in FIELDS or r["mode"] not in MODES:
             raise ValueError(f"{r['id']}: unknown field {r['field']!r} or mode {r['mode']!r}")
-        if (r["mode"] == "substitute") != bool(r["old"]):
-            raise ValueError(f"{r['id']}: only a substitution names the text it replaces")
+        if (r["mode"] in ("substitute", "replace")) != bool(r["old"]):
+            raise ValueError(f"{r['id']}: a substitution or a replacement names the text it replaces, and only they do")
         if r["mode"] == "append" and r["field"] != "scopeNote":
             raise ValueError(f"{r['id']}: only a scope note is appended")
         if not r["new"].strip() or not r["reason"].strip():
@@ -123,9 +123,14 @@ def read_wording(path: Path = WORDING) -> list[dict]:
 
 def read_links(path: Path = LINKS) -> list[dict]:
     rows = _rows(path)
+    seen = set()
     for r in rows:
         if r["predicate"] != "skos:related" or not r["reason"].strip():
             raise ValueError(f"{r['subject']} {r['object']}: only skos:related, with a reason, is linked here")
+        pair = frozenset((r["subject"], r["object"]))
+        if pair in seen:
+            raise ValueError(f"{r['subject']} {r['object']}: the link is listed twice")
+        seen.add(pair)
     return rows
 
 
@@ -252,6 +257,8 @@ def reword(g: rdflib.Graph, wording: list[dict], own: dict[str, dict], earlier: 
             g.remove((s, p, hits[0]))
             g.add((s, p, Literal(str(hits[0]).replace(r["old"], r["new"]), lang=hits[0].language)))
         elif r["mode"] == "replace":
+            if [str(o) for o in g.objects(s, p)] != [r["old"]]:
+                raise ValueError(f"{r['id']}: its {r['field']} is not the one text the row replaces")
             g.remove((s, p, None))
             g.add((s, p, Literal(r["new"], lang="en")))
         else:
@@ -274,6 +281,8 @@ def link(g: rdflib.Graph, links: list[dict], new_nodes: dict[str, URIRef]) -> se
         a, b = concept(g, r["subject"], new_nodes), concept(g, r["object"], new_nodes)
         if a == b:
             raise ValueError(f"{r['subject']}: a process is not related to itself")
+        if (a, SKOS.related, b) in g or (b, SKOS.related, a) in g:
+            raise ValueError(f"{r['subject']} {r['object']}: the core already links them")
         g.add((a, SKOS.related, b))
         g.add((b, SKOS.related, a))
         approved |= {d.local_id(str(a)), d.local_id(str(b))}

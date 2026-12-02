@@ -23,12 +23,12 @@ The core grows from 556 processes to 562. Each new process has a label, a defini
 
 `evidence.md` quotes each passage, term by term. Three sources are new to the core (`sources.csv`): Form 637, 26 U.S.C. 4081 and the EIA-810 instructions, each opened on 2026-12-02. The rest were quoted by batch B7 (parts 7, 12, 14, 15 and 16) for Finance's own definition, which these processes split up; no 10-K passage was read on a third-party mirror.
 
-Where the drafts went beyond the passages, the definitions were narrowed: "close the books" and "explain the variances" had no passage and left; "each month" is an example, since three of the six refiners name it; File Energy Statistics Reports covers refinery reports only, as the stand-in asked, and names the pipeline report in its scope note as an example that joins when its own form is read.
+Where the drafts went beyond the passages, the definitions were narrowed: "close the books" and "explain the variances" had no passage and left; "each month" is an example, since three of the six refiners name it, and so is "personnel", which two name beside the capital and other resources that the rest allocate; File Energy Statistics Reports covers refinery reports only, as the stand-in asked, and names the pipeline report in its scope note as an example that joins when its own form is read.
 
 ## The stand-in's calls applied (decision pack 7)
 
 - **X-1.** The tax process is "Manage Enterprise Taxes", not "Manage Taxes", which is DSBP-P-000329's label (transaction-tax accounting in Supply & Trading). Motor fuel excise sits under it (row 7); commercial gap G6 under DSBP-P-000344 is not built.
-- **Part 9, E-Q1.** File Energy Statistics Reports is an L2 under Finance, not an L3 under a new grouping, and Finance's definition gains the clause "and file the statistical reports on its refinery operations that energy agencies require", citing the EIA-810 instructions. Part 9 calls the placement the owner's, with this recommendation, and says the parent follows the owner's additions answer; this batch follows the recommendation, and the integrator may raise it with the owner.
+- **Part 9, E-Q1.** File Energy Statistics Reports is an L2 under Finance, not an L3 under a new grouping, and Finance's definition gains the clause "and file the statistical reports on its refinery operations that energy agencies require", citing the EIA-810 instructions. Part 9 calls the placement the owner's, with this recommendation, and says the parent follows the owner's additions answer; this batch follows the recommendation, and the owner was asked on a card in this batch's thread (2026-12-02). If the owner picks another parent, the row and Finance's clause change and nothing else does.
 - **Part 9, wording fix.** The three texts Part 9 names no longer name "EHS & Government Reporting", which no process is called: Enabling Functions (DSBP-P-000677, definition: now "Environment, Health & Safety", the label of DSBP-P-000678), Forecast Renewables (DSBP-P-000234, scope note) and Regulatory & Compliance (DSBP-P-000339, scope note), which now name Regulatory Reporting for environmental, health and safety reports and Finance for financial and tax filings.
 
 ## Links and the other wording changes (trims card, T28)
@@ -36,6 +36,8 @@ Where the drafts went beyond the passages, the definitions were narrowed: "close
 - **H-6, option A.** The six transaction-tax processes stay where they are and are related, with `skos:related` both ways, to Manage Enterprise Taxes: Manage Taxes (DSBP-P-000329), Manage Tax Compliance (DSBP-P-000344), Maintain Tax Master Data (DSBP-P-000600), Determine Invoice Taxability (DSBP-P-000636), Reconcile And Report Indirect Tax (DSBP-P-000655) and Determine Taxability for Reporting (DSBP-P-000656). These are the core's only `skos:related` links. A `skos:related` link is not one of the baseline facts' predicates, so check V2 asks no canonical fact for it.
 - **H-9.** Operational Accounting (DSBP-P-000632) loses its unsourced definition ("the ledger like capability leveraged by the users") and takes the words Finance's definition already gives this work, on the passages of B7 part 14 (Marathon Petroleum, Valero, Phillips 66, Sunoco). Its scope note gains its boundaries with the new processes.
 - Finance's scope note gains the boundaries of its two new tax and reporting processes.
+- Finance's definition gains two sets of words its new children need, so that it contains their work (review round 1): "register for" the excise taxes (Form 637) and "disclosure controls and procedures" beside internal control (17 CFR 240.13a-15(a), already cited).
+- Regulatory & Compliance's scope note gave tax returns two owners once its filings went to Finance; both mentions of "the enterprise Tax function" there now name Finance and Manage Enterprise Taxes (review round 1).
 
 Each changed process gets the change note "Revised by batch B40 under DSBP-DEC-0115.". `wording.csv` holds each change, with its reason; `links.csv` holds the links.
 
@@ -45,7 +47,7 @@ Each changed process gets the change note "Revised by batch B40 under DSBP-DEC-0
 - Row 9, Plan Capital Spending, waits for its three quotes.
 - Other texts still name "EHS & Government Reporting"; decision pack 7 names only three, and two of the others are scope notes that batches C1 and C7 also change. They are left for the integrator: DSBP-P-000225 (scopeNote), DSBP-P-000228 (scopeNote), DSBP-P-000258 (scopeNote), DSBP-P-000303 (editorialNote), DSBP-P-000303 (scopeNote), DSBP-P-000324 (scopeNote), DSBP-P-000345 (scopeNote), DSBP-P-000395 (scopeNote), DSBP-P-000396 (scopeNote) and DSBP-P-000677 (editorialNote). The test lists them from the data.
 - Enabling Functions' definition still lists 1.2's function names ("Supply Chain Management", "Shared Services", "Process Excellence & IT", "Legal & Corporate Communications"), which the round 2 renames (DSBP-DEC-0012 to 0030) changed. That is a wording fix outside this batch's scope, also left for the integrator.
-- Several transaction-tax texts still say "the enterprise Tax function"; the links now point to the process that does that work.
+- Several transaction-tax texts other than Regulatory & Compliance's still say "the enterprise Tax function"; the links now point to the process that does that work.
 
 ## For the integrator
 

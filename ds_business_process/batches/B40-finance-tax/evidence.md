@@ -15,11 +15,11 @@ Opened at https://www.irs.gov/pub/irs-pdf/f637.pdf on 2026-12-02. The form's act
 - Privacy Act and Paperwork Reduction Act Notice: "Section 4101 requires certain persons to register for excise taxes on fuel, as imposed by sections 4041 and 4081."
 - Section A, line 1a: "Are you filing, or will you be required to file, Form 720, Quarterly Federal Excise Tax Return?"
 
-Supports: Manage Fuel Excise Taxes and Registrations (register for the fuel activities of refining, operating a terminal, blending and holding a position); Manage Enterprise Taxes ("register for ... the excise taxes it owes").
+Supports: Manage Fuel Excise Taxes and Registrations (register for the fuel activities of refining, operating a terminal, blending and holding taxable fuel in a terminal as its position holder); Manage Enterprise Taxes and Finance ("register for, report and pay the excise taxes it owes").
 
 ### 26 U.S.C. 4081, Imposition of tax, text via Cornell LII (`usc-26-4081`)
 
-Opened at https://www.law.cornell.edu/uscode/text/26/4081 on 2026-12-02 (the section's text, scoped to the statute; its notes end at Pub. L. 118-63 of 2024-05-16).
+Opened at https://www.law.cornell.edu/uscode/text/26/4081 on 2026-12-02 (Cornell LII reproduces the U.S. Code; batch B7 already cites one LII page, Regulation S-K Item 303; the section's text, scoped to the statute; its notes end at Pub. L. 118-63 of 2024-05-16).
 
 - (a)(1)(A): "There is hereby imposed a tax at the rate specified in paragraph (2) on—" followed by the clauses "(i) the removal of a taxable fuel from any refinery," "(ii) the removal of a taxable fuel from any terminal," and "(iii) the entry into the United States of any taxable fuel for consumption, use, or warehousing, and" (a lead-in and three list items)
 - (b)(1): "There is hereby imposed a tax at the rate determined under subsection (a) on taxable fuel removed or sold by the blender thereof."
@@ -51,7 +51,7 @@ B7 part 12 (`sec-regsk-303`, Regulation S-K Item 303(b)(1)): "Analyze the regist
 
 ### Report Financial Results and Maintain Internal Control
 
-B7 part 7: 17 CFR 240.13a-15(a), "must maintain disclosure controls and procedures (as defined in paragraph (e) of this section) and" ... "internal control over financial reporting (as defined in paragraph (f) of this section)."; 240.13a-15(f), "to provide reasonable assurance regarding the reliability of financial reporting and the preparation of financial statements for external purposes in accordance with generally accepted accounting principles" (part of a sentence); 240.13a-1, "shall file an annual report on the appropriate form" (part of a sentence); 240.13a-13(a), "shall file a quarterly report on Form 10-Q" (part of a sentence). The enabling sweep's draft began "Close the books"; no passage in hand says so, so the definition leaves it out and the scope note gives the close to the recording processes, as their own definitions do.
+B7 part 7: 17 CFR 240.13a-15(a), "must maintain disclosure controls and procedures (as defined in paragraph (e) of this section) and" ... "internal control over financial reporting (as defined in paragraph (f) of this section)."; 240.13a-15(f), "to provide reasonable assurance regarding the reliability of financial reporting and the preparation of financial statements for external purposes in accordance with generally accepted accounting principles" (part of a sentence); 240.13a-1, "shall file an annual report on the appropriate form" (part of a sentence); 240.13a-13(a), "shall file a quarterly report on Form 10-Q" (part of a sentence). The enabling sweep's draft began "Close the books"; no passage in hand says so, so the definition leaves it out and the scope note gives the close to the recording processes, as their own definitions do. Finance's definition gains "disclosure controls and procedures" from 240.13a-15(a), so that it contains this child's work.
 
 ### Manage Enterprise Taxes
 
@@ -72,7 +72,7 @@ B7 part 7, the segment notes of the 2025 Form 10-Ks that batch B8 read from the 
 - CVR Energy: "Segment operating income (loss) is also used to analyze performance against the budget and the Company’s competitors."
 - HF Sinclair: "The CODM uses segment Income from operations to allocate resources to each segment predominantly in the annual budgeting and forecasting process."
 
-Term by term: comparing actual results with the budget or forecast, five companies (Marathon Petroleum, Valero, Phillips 66, Delek US, CVR Energy); monthly, three (Valero, Phillips 66, Delek US), so "such as each month" is an example; allocating capital and personnel, three (Marathon Petroleum, Phillips 66, Delek US, the last as "operating and capital resources"). "Explain the variances", in the sweep's draft, has no passage, so the definition says "review".
+Term by term: comparing actual results with the budget or forecast, five companies (Marathon Petroleum, Valero, Phillips 66, Delek US, CVR Energy); monthly, three (Valero, Phillips 66, Delek US), so "such as each month" is an example; allocating capital, three (Marathon Petroleum, Phillips 66, Delek US, the last as "operating and capital resources"), and resources beyond capital, three (Marathon Petroleum and Phillips 66 as "personnel", Delek US as "operating ... resources", and HF Sinclair's "allocate resources"); "personnel" itself, two, so it is the example. "Explain the variances", in the sweep's draft, has no passage, so the definition says "review".
 
 ### Operational Accounting (rewritten definition)
 

@@ -165,10 +165,12 @@ def test_the_scope_notes_name_processes_that_exist(built):
              "Accounting", "Settlements & Accounting", "Operational Accounting", "Human Resources", "Manage Taxes",
              "Manage Tax Compliance", "Plan Budgets", "Develop Strategic Business Plan", "Perform Production Accounting",
              "Regulatory Reporting", "Finance", "Manage Enterprise Taxes", "File Energy Statistics Reports",
-             "Report Financial Results and Maintain Internal Control")
+             "Report Financial Results and Maintain Internal Control", "Inventory Management")
     procs = d.processes(g)
+    texts = " ".join([r["scope_note"] for r in b40.read_expected()] + [r["new"] for r in b40.read_wording()])
     for name in names:
         assert len([s for s in labelled(g, name) if s in procs]) == 1, name
+        assert name in texts, f"{name} is named by no text of the batch; the list is stale"
 
 
 # Links and wording ----------------------------------------------------------------------------------------------------
@@ -286,6 +288,70 @@ def test_a_wording_row_whose_label_or_text_does_not_match_is_refused(below):
         run(below, wording=[{**rows[0], "old": "words that are not there"}])
 
 
+def test_a_replacement_whose_old_text_does_not_match_is_refused(below):
+    row = next(r for r in b40.read_wording() if r["mode"] == "replace")
+    with pytest.raises(ValueError, match="not the one text the row replaces"):
+        run(below, wording=[{**row, "old": "a definition another batch wrote"}])
+
+
+@pytest.mark.parametrize("change, message", [
+    ({"mode": "append", "field": "definition", "old": ""}, "only a scope note is appended"),
+    ({"mode": "append", "old": "some text"}, "names the text it replaces"),
+    ({"mode": "replace", "old": ""}, "names the text it replaces"),
+    ({"mode": "rewrite"}, "unknown field"),
+])
+def test_a_wording_row_with_a_bad_mode_is_refused(tmp_path, change, message):
+    rows = b40.read_wording()
+    path = tmp_path / "w.csv"
+    with path.open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows([{**rows[1], **change}])
+    with pytest.raises(ValueError, match=message):
+        b40.read_wording(path)
+
+
+def test_a_duplicate_key_or_link_is_refused(tmp_path):
+    rows = b40.read_expected()
+    path = tmp_path / "x.csv"
+    with path.open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows([rows[0], {**rows[1], "key": rows[0]["key"]}])
+    with pytest.raises(ValueError):
+        b40.read_expected(path)
+    links = b40.read_links()
+    path = tmp_path / "l.csv"
+    with path.open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(links[0]))
+        w.writeheader()
+        w.writerows([links[0], {**links[0], "subject": links[0]["object"], "object": links[0]["subject"]}])
+    with pytest.raises(ValueError, match="listed twice"):
+        b40.read_links(path)
+
+
+def test_a_link_to_an_unknown_process_or_one_already_in_the_core_is_refused(below):
+    links = b40.read_links()
+    with pytest.raises(ValueError):
+        run(below, links=[{**links[0], "object": "DSBP-P-999999"}])
+    g = rdflib.Graph()
+    for t in below[0]:
+        g.add(t)
+    a, b = URIRef(d.NEW_PROC + links[0]["object"]), URIRef(P + "000344")
+    g.add((a, SKOS.related, b))
+    with pytest.raises(ValueError, match="already links them"):
+        b40.link(g, [{**links[0], "subject": links[0]["object"], "object": "DSBP-P-000344"}], {})
+
+
+def test_finance_contains_registration_and_disclosure_controls(built):
+    g = built[0]
+    finance = URIRef(P + "000679")
+    definition = str(g.value(finance, SKOS.definition))
+    assert "register for, report and pay the excise taxes it owes" in definition
+    assert "maintain disclosure controls and procedures, and internal control over financial reporting" in definition
+    assert URIRef("https://www.irs.gov/pub/irs-pdf/f637.pdf") in set(g.objects(finance, DCTERMS.source))
+
+
 def test_a_changed_definition_with_no_source_is_refused(below):
     g = rdflib.Graph()
     for t in below[0]:
@@ -376,6 +442,8 @@ def test_the_decision_row_records_the_batch():
     row = next(line for line in register.splitlines() if line.startswith("| DSBP-DEC-0115 |"))
     assert "batch B40" in row
     assert '"Add the 29 ready ones now"' in row
+    assert f"The core grows from {len(d.processes(b40.BELOW.build()[0]))} processes to " \
+           f"{len(d.processes(b40.build()[0]))}" in row
     assert ("Proposed (delegated under DSBP-DEC-0040), pending the independent review" in row
             or "After that commit, only the status of this decision changed" in row)
 
