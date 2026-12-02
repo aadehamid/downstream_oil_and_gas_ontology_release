@@ -108,18 +108,18 @@ https://w3id.org/mpc/ontology/process/CM-1-1-3-6-2,https://w3id.org/ds-bp/ontolo
 https://w3id.org/mpc/ontology/process/CM-1-1-3-6-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000107,retained,notation CM 1.1.3.6.3
 https://w3id.org/mpc/ontology/process/CM-1-1-3-6-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000108,retained,notation CM 1.1.3.6.4
 https://w3id.org/mpc/ontology/process/CM-1-1-3-7,https://w3id.org/ds-bp/ontology/process/DSBP-P-000109,retained,notation CM 1.1.3.7
-https://w3id.org/mpc/ontology/process/CM-1-1-3-7-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000110,retained,notation CM 1.1.3.7.1
+https://w3id.org/mpc/ontology/process/CM-1-1-3-7-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000110,relabeled,notation CM 1.1.3.7.1
 https://w3id.org/mpc/ontology/process/CM-1-1-3-7-10,https://w3id.org/ds-bp/ontology/process/DSBP-P-000111,retained,notation CM 1.1.3.7.10
 https://w3id.org/mpc/ontology/process/CM-1-1-3-7-11,https://w3id.org/ds-bp/ontology/process/DSBP-P-000112,retained,notation CM 1.1.3.7.11
 https://w3id.org/mpc/ontology/process/CM-1-1-3-7-12,https://w3id.org/ds-bp/ontology/process/DSBP-P-000113,retained,notation CM 1.1.3.7.12
 https://w3id.org/mpc/ontology/process/CM-1-1-3-7-13,https://w3id.org/ds-bp/ontology/process/DSBP-P-000114,retained,notation CM 1.1.3.7.13
-https://w3id.org/mpc/ontology/process/CM-1-1-3-7-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000115,retained,notation CM 1.1.3.7.2
-https://w3id.org/mpc/ontology/process/CM-1-1-3-7-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000116,retained,notation CM 1.1.3.7.3
+https://w3id.org/mpc/ontology/process/CM-1-1-3-7-2,,excluded,"DSBP-DEC-0117: merged into DSBP-P-000110 (Develop Inventory Policy), whose scope note names this process's material class as one value of its material-class dimension"
+https://w3id.org/mpc/ontology/process/CM-1-1-3-7-3,,excluded,"DSBP-DEC-0117: merged into DSBP-P-000110 (Develop Inventory Policy), whose scope note names this process's material class as one value of its material-class dimension"
 https://w3id.org/mpc/ontology/process/CM-1-1-3-7-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000117,retained,notation CM 1.1.3.7.4
 https://w3id.org/mpc/ontology/process/CM-1-1-3-7-5,https://w3id.org/ds-bp/ontology/process/DSBP-P-000118,retained,notation CM 1.1.3.7.5
 https://w3id.org/mpc/ontology/process/CM-1-1-3-7-6,https://w3id.org/ds-bp/ontology/process/DSBP-P-000119,retained,notation CM 1.1.3.7.6
 https://w3id.org/mpc/ontology/process/CM-1-1-3-7-7,https://w3id.org/ds-bp/ontology/process/DSBP-P-000120,retained,notation CM 1.1.3.7.7
-https://w3id.org/mpc/ontology/process/CM-1-1-3-7-8,https://w3id.org/ds-bp/ontology/process/DSBP-P-000121,retained,notation CM 1.1.3.7.8
+https://w3id.org/mpc/ontology/process/CM-1-1-3-7-8,https://w3id.org/ds-bp/ontology/process/DSBP-P-000121,relabeled,notation CM 1.1.3.7.8
 https://w3id.org/mpc/ontology/process/CM-1-1-3-7-9,https://w3id.org/ds-bp/ontology/process/DSBP-P-000122,retained,notation CM 1.1.3.7.9
 https://w3id.org/mpc/ontology/process/CM-1-1-3-8,https://w3id.org/ds-bp/ontology/process/DSBP-P-000123,retained,notation CM 1.1.3.8
 https://w3id.org/mpc/ontology/process/CM-1-1-3-8-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000124,retained,notation CM 1.1.3.8.1
@@ -395,7 +395,7 @@ https://w3id.org/mpc/ontology/process/CM-1-2-7-1-2,https://w3id.org/ds-bp/ontolo
 https://w3id.org/mpc/ontology/process/CM-1-2-7-1-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000394,retained,notation CM 1.2.7.1.3
 https://w3id.org/mpc/ontology/process/CM-1-2-7-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000395,retained,notation CM 1.2.7.2; moved from DSBP-P-000390 to DSBP-P-000694 (DSBP-DEC-0077)
 https://w3id.org/mpc/ontology/process/CM-1-2-7-2-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000396,retained,notation CM 1.2.7.2.1
-https://w3id.org/mpc/ontology/process/CM-1-2-7-2-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000397,retained,notation CM 1.2.7.2.2
+https://w3id.org/mpc/ontology/process/CM-1-2-7-2-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000397,modified,notation CM 1.2.7.2.2; moved from DSBP-P-000395 to DSBP-P-000798 (DSBP-DEC-0117)
 https://w3id.org/mpc/ontology/process/CM-1-2-7-2-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000398,retained,notation CM 1.2.7.2.3
 https://w3id.org/mpc/ontology/process/CM-1-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000399,retained,notation CM 1.3
 https://w3id.org/mpc/ontology/process/CM-1-3-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000400,retained,notation CM 1.3.1

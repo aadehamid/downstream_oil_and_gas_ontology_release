@@ -321,6 +321,7 @@ REGISTER = HERE.parents[1] / "registers" / "sources.csv"
 # not by the core
 LATER_KEYS = {"pbf-10q-q3-2026", "dk-10q-q3-2026", "sun-10q-q3-2026", "ccro-gc-2002"}
 LISTED_IN = "batches/B26-relationship-vocabulary/sources.csv"
+LATER = {"batches/B42-logistics-operations/sources.csv"}  # a later batch's list, whose rows this batch's figures leave out
 
 
 def figures(pattern: str, text: str) -> list[int]:
@@ -342,7 +343,7 @@ def row(ident: str) -> str:
 @pytest.fixture(scope="module")
 def counts(b25, built, terms):
     with REGISTER.open(newline="", encoding="utf-8") as fh:
-        register = [r for r in csv.DictReader(fh) if r["key"] not in LATER_KEYS]
+        register = [r for r in csv.DictReader(fh) if r["key"] not in LATER_KEYS and r["listed_in"] not in LATER]
     new = [r for r in register if r["listed_in"] == LISTED_IN]
     g = built[0]
     procs = d.processes(g)

@@ -218,6 +218,7 @@ def test_manage_fleet_moves_under_truck_transport_with_its_texts_unchanged(befor
     assert keep <= now
     row = next(r for r in built[1] if r["new_iri"] == str(s))
     assert row["status"] == "modified"
+    assert row["note"].endswith("; moved from DSBP-P-000395 to DSBP-P-000798 (DSBP-DEC-0117)")
 
 
 # The merge (T12) and the fidelity table ------------------------------------------------------------------------------
