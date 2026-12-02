@@ -324,9 +324,9 @@ def test_the_readme_states_the_figures(counts):
     text, c = flat(HERE / "README.md"), counts
     assert figures(r"N processes leave the core: N lifted and N merged", text) == [c["removed"], LIFTED, MERGED]
     assert figures(r"from N processes to N", text) == [c["before"], c["after"]]
-    assert figures(r"T18 N, T19 N, T20 N and T21 N", text) == list(PER_TRIM.values())
+    assert figures(r"T18: N; T19: N; T20: N; T21: N", text) == list(PER_TRIM.values())
     assert figures(r"into N survivors", text) == [c["survivors"]]
-    assert figures(r"N facts that wait for evidence have an end", text) == [c["held_facts"]]
+    assert figures(r"N facts? that waits? for evidence ha(?:s|ve) an end", text) == [c["held_facts"]]
 
 
 def test_the_decision_row_states_the_figures(counts):
