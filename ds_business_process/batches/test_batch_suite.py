@@ -66,8 +66,8 @@ def test_a_changed_file_unfreezes_its_batch_and_every_later_one():
 
 
 def test_the_batch_that_holds_release_files_is_the_newest():
-    """The core chain is not in number order (B37, B41, B43, B40): the batch whose test compares the release files
-    ends the chain, is never frozen, and none of its tests is listed as one that may be left out."""
+    """The core chain is not in number order (B37, B41, B43, B40, B47, B48): the batch whose test compares the release
+    files ends the chain, is never frozen, and none of its tests is listed as one that may be left out."""
     release = s.release_batch()
     assert release and s.newest() == release == s.chain()[-1].name
     m = s.read_manifest()
@@ -84,6 +84,8 @@ def test_each_batch_on_the_core_chain_names_the_one_below_it():
     assert "B41-hr-it-additions" in s.chained_on(names["B43-procurement-lubricants"])
     assert "B43-procurement-lubricants" in s.chained_on(names["B40-finance-tax"])
     assert "B37-core-c2-processes" in s.chained_on(names["B41-hr-it-additions"])
+    assert "B40-finance-tax" in s.chained_on(names["B47-handoff-chain"])
+    assert "B47-handoff-chain" in s.chained_on(names["B48-refining-depth"])
 
 
 def test_a_change_to_a_batch_up_the_core_chain_marks_the_ones_built_on_it_as_changed():
