@@ -325,9 +325,9 @@ def test_the_control_shape_rejects_an_as_of_value_that_is_not_a_date(module, sha
     assert not ok and (c, "A control relationship states the date it held.") in results
 
 
-# OWL 2's datatype map (OWL 2 Structural Specification, section 4.1): a datatype property's range outside it stops the
-# reasoner of check V8 (HermiT). 1.2's range xsd:date on asOf is the one such range; it is kept (semantic identity),
-# and V8 runs on a copy without it, as the manifest's owed list says.
+# OWL 2's datatype map (OWL 2 Structural Specification, Second Edition, 11 December 2012, section 4): a datatype
+# property's range outside it stops the reasoner of check V8 (HermiT). 1.2's range xsd:date on asOf is the one such
+# range; it is kept (semantic identity), and V8 runs on a copy without it, as the manifest's owed list says.
 OWL2_DATATYPES = {XSD[x] for x in (
     "decimal", "integer", "nonNegativeInteger", "nonPositiveInteger", "positiveInteger", "negativeInteger", "long", "int",
     "short", "byte", "unsignedLong", "unsignedInt", "unsignedShort", "unsignedByte", "double", "float", "string",
@@ -804,19 +804,31 @@ def module_args() -> list[str]:
             "--answers", str(DSBP_ROOT / "regression" / "answers")]
 
 
-def test_the_module_passes_checks_v1_to_v9(capsys, module, core):
-    """V1 to V7 and V9 on the module as written; V8 on a copy without asOf's range xsd:date, which HermiT cannot read
-    (OWL 2 has no xsd:date), where Java works."""
+def test_the_module_passes_checks_v1_to_v9(capsys):
+    """V1 to V7 and V9 on the module as written; V8 is the next test."""
     assert d.main(module_args() + ["--skip", "V8"]) == 0
     out = capsys.readouterr().out
-    if java_works() and importlib.util.find_spec("owlready2"):
-        g = core + module
-        assert d.logic(g)[0].startswith("V8: the reasoner could not run")
-        for t in outside_owl2(module):
-            g.remove(t)
-        assert d.logic(g) == []
     for cid in ("V1", "V2", "V3", "V4", "V5", "V6", "V7", "V9"):
         assert f"{cid}: pass" in out
+
+
+@pytest.mark.skipif(not (java_works() and importlib.util.find_spec("owlready2")),
+                    reason="check V8's reasoner needs owlready2 and a working Java")
+def test_v8_stops_on_the_module_as_written_and_passes_without_the_date_range(module, core):
+    """HermiT cannot read asOf's range xsd:date (OWL 2 has no xsd:date): V8 stops on the module as written and passes
+    on a copy without the ranges outside OWL 2's datatype map (review round 2's quick check, point 3)."""
+    g = core + module
+    assert d.logic(g)[0].startswith("V8: the reasoner could not run")
+    for t in outside_owl2(module):
+        g.remove(t)
+    assert d.logic(g) == []
+
+
+def test_the_records_say_v8_does_not_pass_on_the_module_as_written():
+    status = flat(DSBP_ROOT / "BUILD-STATUS.md").split("organization started: B31")[1].split("; the other")[0]
+    for text in (flat(HERE / "README.md"), row(b31.DECISION), status):
+        assert "V1 to V7 and V9" in text and "V8" in text and "V1 to V9 pass" not in text
+        assert "passes checks V1 to V9" not in text
 
 
 def test_v2_fails_a_retained_term_whose_definition_changed(baseline, map_rows, module, process_rows):
@@ -1083,6 +1095,7 @@ ROW_FIGURES = [
     (r"adds N role types and N unit types", ["roles", "units"]),
     (r"The N terms resting on 17 CFR 23\.600", ["on_2360"]),
     (r"There are N role families", ["families"]),
+    (r"the other N areas have none yet", ["no_family_areas"]),
     (r"N role types are held", ["held"]),
     (r"N passages from N sources", ["passages", "sources"]),
     (r"N typical RACI rows are owed, N on 17 CFR 23\.600 alone \(ORG-S-2\), N on 29 CFR 1910\.119 and N on 49 CFR "
