@@ -1,0 +1,53 @@
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shp: <https://w3id.org/ds-bp/ontology/modules/transport-mode/shapes/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shp:Mode a sh:NodeShape ;
+    sh:class dsbp:TransportMode ;
+    sh:message "The transport mode of a process is one of the values of the transport modes code list." ;
+    sh:targetObjectsOf dsbp:transportMode .
+
+shp:ModeConcept a sh:NodeShape ;
+    sh:property shp:ModeConcept-definition,
+        shp:ModeConcept-inScheme,
+        shp:ModeConcept-notation,
+        shp:ModeConcept-prefLabel ;
+    sh:targetClass dsbp:TransportMode .
+
+shp:PlacedProcess a sh:NodeShape ;
+    sh:property shp:PlacedProcess-broader,
+        shp:PlacedProcess-prefLabel ;
+    sh:targetSubjectsOf dsbp:transportMode .
+
+shp:ModeConcept-definition sh:datatype rdf:langString ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path skos:definition .
+
+shp:ModeConcept-inScheme sh:hasValue dsbp:TransportModes ;
+    sh:maxCount 1 ;
+    sh:message "A transport mode is in the transport modes code list, and only there." ;
+    sh:minCount 1 ;
+    sh:path skos:inScheme .
+
+shp:ModeConcept-notation sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path skos:notation .
+
+shp:ModeConcept-prefLabel sh:datatype rdf:langString ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path skos:prefLabel .
+
+shp:PlacedProcess-broader sh:message "A process placed in a transport mode sits in the core's hierarchy." ;
+    sh:minCount 1 ;
+    sh:path skos:broader .
+
+shp:PlacedProcess-prefLabel sh:message "A process placed in a transport mode is a labelled process of the core." ;
+    sh:minCount 1 ;
+    sh:path skos:prefLabel .
+

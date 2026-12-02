@@ -41,3 +41,5 @@ TransportModes,The methods of transportation,E-eia-methods,by Method of Transpor
 TransportModes,"pipeline, marine, rail and truck",E-eia-methods,Pipeline ... Tanker ... Barge ... Tank Cars (Rail) ... Trucks
 TransportModes,crude oil and petroleum products,E-eia-pipeline,crude oil and petroleum products
 TransportModes,the transfer between them at a terminal,E-195.1(b)(9),materials transportation terminal if the facilities are used exclusively to transfer hazardous liquid or carbon dioxide between non-pipeline modes of transportation
+TransportMode,crude oil or petroleum products move,E-eia-tanker-barge,Vessels that transport crude oil or petroleum products. Data are reported for movements
+terminal-transfer,"receipt by tanker, barge, or pipeline",E-154.100(a),"transferring oil or hazardous materials, in bulk, to or from a vessel"
