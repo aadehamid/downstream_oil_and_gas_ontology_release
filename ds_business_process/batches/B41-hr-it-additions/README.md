@@ -2,7 +2,7 @@
 
 This batch adds 8 processes below two L1 areas that had none: 5 under Human Resources and 3 under Information Technology. It builds the ready rows of batch C6 from the balance sweep (`wave1/balance/COMBINED.md`, section 2, rows 11 to 18). The owner chose to add the ready rows on the additions card of 2026-12-02 02:19 UTC ("Add the 29 ready ones now").
 
-Status: proposed, DSBP-DEC-0116 (delegated under DSBP-DEC-0040), pending the independent review. `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B28 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B28's (DSBP-DEC-0050).
+Status: applied to the working core, DSBP-DEC-0116 (decided, delegated under DSBP-DEC-0040, after two independent review rounds and a quick check). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B28 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B28's (DSBP-DEC-0050).
 
 ## Why
 
