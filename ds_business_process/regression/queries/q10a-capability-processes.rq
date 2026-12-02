@@ -1,0 +1,5 @@
+# Q10 Which processes realize capability C? (value-stream processes that use C, and the process-map processes they realize)
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+SELECT ?capability ?step ?process WHERE {
+  ?step dsbp:usesCapability ?capability ; dsbp:realizes ?process .
+}

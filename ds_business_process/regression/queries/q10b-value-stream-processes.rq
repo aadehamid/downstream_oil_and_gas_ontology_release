@@ -1,0 +1,5 @@
+# Q10 Which process-map processes participate in value stream V?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+SELECT DISTINCT ?stream ?process WHERE {
+  ?stream dsbp:hasStage/dsbp:hasProcess/dsbp:realizes ?process .
+}
