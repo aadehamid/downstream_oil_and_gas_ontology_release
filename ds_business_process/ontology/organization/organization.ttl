@@ -227,7 +227,7 @@ dsbp:raciLevel a owl:ObjectProperty ;
 <https://w3id.org/ds-bp/ontology/unit-type/incident-investigation-team> a skos:Concept,
         dsbp:OrganizationalUnitType ;
     dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119> ;
-    skos:definition "A team that investigates, on the employer's behalf, an incident which resulted in, or could reasonably have resulted in, a catastrophic release of a highly hazardous chemical, and that consists of at least one person knowledgeable in the process involved, including a contract employee if the incident involved work of the contractor, and other persons with appropriate knowledge and experience."@en ;
+    skos:definition "A team that is established and consists of at least one person knowledgeable in the process involved, including a contract employee if the incident involved work of the contractor, and other persons with appropriate knowledge and experience to thoroughly investigate and analyze the incident, where the incident is one which resulted in, or could reasonably have resulted in, a catastrophic release of highly hazardous chemical in the workplace, and which the employer shall investigate."@en ;
     skos:inScheme dsbp:OrganizationalUnitTypes ;
     skos:notation "unit-type/incident-investigation-team" ;
     skos:prefLabel "incident investigation team"@en ;
@@ -237,7 +237,7 @@ dsbp:raciLevel a owl:ObjectProperty ;
 <https://w3id.org/ds-bp/ontology/unit-type/process-hazard-analysis-team> a skos:Concept,
         dsbp:OrganizationalUnitType ;
     dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119> ;
-    skos:definition "A team with expertise in engineering and process operations that performs a process hazard analysis, including at least one employee who has experience and knowledge specific to the process being evaluated and one member knowledgeable in the analysis methodology being used."@en ;
+    skos:definition "A team with expertise in engineering and process operations that performs a process hazard analysis, including at least one employee who has experience and knowledge specific to the process being evaluated and one member knowledgeable in the specific process hazard analysis methodology being used."@en ;
     skos:inScheme dsbp:OrganizationalUnitTypes ;
     skos:notation "unit-type/process-hazard-analysis-team" ;
     skos:prefLabel "process hazard analysis team"@en ;
@@ -247,7 +247,7 @@ dsbp:raciLevel a owl:ObjectProperty ;
 <https://w3id.org/ds-bp/ontology/unit-type/risk-management-unit> a skos:Concept,
         dsbp:OrganizationalUnitType ;
     dcterms:source <https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-J/section-23.600> ;
-    skos:definition "A unit with sufficient authority, qualified personnel and financial, operational and other resources to carry out the risk management program, which reports directly to senior management and is independent from the business trading unit."@en ;
+    skos:definition "A unit that has sufficient authority, qualified personnel and financial, operational and other resources to carry out the risk management program, that reports directly to senior management, and that is independent from the business trading unit."@en ;
     skos:inScheme dsbp:OrganizationalUnitTypes ;
     skos:notation "unit-type/risk-management-unit" ;
     skos:prefLabel "risk management unit"@en ;

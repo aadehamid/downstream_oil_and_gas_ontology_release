@@ -327,9 +327,10 @@ def test_the_control_shape_rejects_an_as_of_value_that_is_not_a_date(module, sha
     assert not ok and (c, "A control relationship states the date it held.") in results
 
 
-# OWL 2's datatype map (OWL 2 Structural Specification, Second Edition, 11 December 2012, section 4): a datatype
-# property's range outside it stops the reasoner of check V8 (HermiT). 1.2's range xsd:date on asOf is the one such
-# range; it is kept (semantic identity), and V8 runs on a copy without it, as the manifest's owed list says.
+# OWL 2's datatype map (OWL 2 Structural Specification, Second Edition, 11 December 2012, section 4). 1.2's range
+# xsd:date on asOf is the module's one range outside it, and it is kept (semantic identity). Check V8 reads such a range
+# as rdfs:Literal for the reasoner (validation/dsbp_checks.py, NOT_OWL2_DATATYPES; batch B32, DSBP-DEC-0107), so V8 runs
+# on the module as written; whether that reading settles the range is owed, as the manifest's owed list says.
 OWL2_DATATYPES = {XSD[x] for x in (
     "decimal", "integer", "nonNegativeInteger", "nonPositiveInteger", "positiveInteger", "negativeInteger", "long", "int",
     "short", "byte", "unsignedLong", "unsignedInt", "unsignedShort", "unsignedByte", "double", "float", "string",

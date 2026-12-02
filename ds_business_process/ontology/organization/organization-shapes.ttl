@@ -103,6 +103,7 @@ shp:Role a sh:NodeShape ;
 
 shp:UnitType a sh:NodeShape ;
     sh:property [ sh:datatype rdf:langString ;
+            sh:languageIn ( "en" ) ;
             sh:maxCount 1 ;
             sh:message "A unit type has exactly one English name." ;
             sh:minCount 1 ;
