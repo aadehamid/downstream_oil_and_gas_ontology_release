@@ -27,7 +27,7 @@ The script refuses a parent that is neither in the core nor an earlier row, a le
 
 ## Evidence
 
-`evidence.csv` holds 35 passages, each read word for word on 2026-12-02 from the page it cites, opened with a fetch of the whole page on the company's or the body's own site. Company words count only when read there (the owner's card of 2026-12-02 on company words). Each row of `expected-changes.csv` lists its clauses, and each passage names the clauses it supports, so the rule is checked clause by clause: every clause rests on API, a standards body, or on three companies. Passages marked `not-claimed` hold work that only two of the companies read name; the definitions leave that work out.
+`evidence.csv` holds 35 passages, each read word for word on 2026-12-02 from the page it cites, opened with a fetch of the whole page on the company's or the body's own site. Company words count only when read there (the owner's card of 2026-12-02 on company words). Each row of `expected-changes.csv` lists its clauses, and each passage names the clauses it supports, so the rule is checked clause by clause: every clause rests on API, a standards body, or on three companies. Passages marked `not-claimed` hold work that fewer than three of the companies read name; the definitions leave that work out.
 
 | Clause | What it says | Basis |
 |---|---|---|
@@ -40,7 +40,7 @@ The script refuses a parent that is neither in the core nor an earlier row, a le
 | E-P1/contract | agrees contracts with them | Valero ("contracts with suppliers"), Marathon Petroleum ("sourcing, and contracting strategies"), HF Sinclair ("Prepare, negotiate, and manage procurement agreements") |
 | E-P1/goods-services | for the goods and services the business uses | Valero, Phillips 66 ("buy materials and services"), Marathon Petroleum ("goods and services being provided") |
 | E-P1/needs | so that the business's needs are met | Phillips 66 ("meet the needs of our business"), Marathon Petroleum ("understand business needs"), HF Sinclair ("Understands business requirements") |
-| E-P2/qualify | qualifies suppliers against the business's requirements | Phillips 66 ("All suppliers must meet the following criteria:"), Marathon Petroleum (as for E-P1/select), HF Sinclair ("supplier qualification") |
+| E-P2/qualify | qualifies suppliers against the business's requirements | Phillips 66 ("All suppliers must meet the following criteria:"), Marathon Petroleum ("seeks to work with Suppliers that have the following values, qualities, and capabilities"), HF Sinclair ("supplier qualification") |
 | E-P2/safety | such as safety | Phillips 66 ("Outstanding Safety Rating"), Marathon Petroleum ("Possess robust safety programs"), HF Sinclair ("criteria including safety") |
 | E-P2/contractors | contractors as well as suppliers | Marathon Petroleum ("vendors, consultants, and contractors (collectively, “Suppliers”)"), Phillips 66 ("contractor selection"), HF Sinclair ("track contractor performance") |
 
