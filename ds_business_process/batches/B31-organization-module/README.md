@@ -119,7 +119,11 @@ Check V2's module mode takes the organization baseline (`MODULE_BASELINES` in `v
 
 ## Skill gaps
 
-SG-45 to SG-49 in `registers/skill-gaps.csv`. SG-44 is reserved for batch B40, which is being built in parallel on the core, so this batch's gaps start at SG-45. They are: which layer keeps a role's source text, evidence from a rule that binds a neighbouring industry, job postings as evidence, the Accountable-role question in a reference layer, and a date range that both the taxonomy check and an OWL 2 reasoner accept.
+SG-45 to SG-49 in `registers/skill-gaps.csv`. SG-44 is batch B40's, reserved for it while it was built in parallel on the core, so this batch's gaps start at SG-45. They are: which layer keeps a role's source text, evidence from a rule that binds a neighbouring industry, job postings as evidence, the Accountable-role question in a reference layer, and a date range that both the taxonomy check and an OWL 2 reasoner accept.
+
+## Reviews
+
+The independent reviewer's rounds are in `reviews/B31/` in the project files: round 1 and round 2 requested changes, and the quick checks of d9e1923 and bb4de46 approved the batch, as DSBP-DEC-0106 records. On integration, the quick check of a8276ad (`quick-integration.md`) requested one change, the skill-gap IDs of batches B30 and B32 in BUILD-STATUS, taken up with five smaller points in 6d1ea88, and the quick check of 8ce8cac (`quick-integration2.md`) approved it: "I agree with DSBP-DEC-0106 as integrated at 8ce8cac: the organization module's nine built files are byte-identical to a fresh run of `build_candidate.py`, the approved list names no excluded term and check V3 passes on it, check V8 passes on the module as written by DSBP-DEC-0107's reading with the decision on `asOf`'s range stated as owed, the skill gaps of batches B30, B31 and B32 carry their register IDs in every record, and the tests of B30, B31, B32 and B37, the validator's tests and `dsbp_graph.py check` pass." After 8ce8cac, only the rebase and the record of this review changed.
 
 ## Left open
 

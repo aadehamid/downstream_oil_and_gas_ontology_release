@@ -1157,7 +1157,8 @@ def test_the_decision_row_holds_the_figures(counts):
                             "pack 2, ORG-S-1 to ORG-S-9")
     assert owner.endswith("Applying it: delegated under DSBP-DEC-0040.") or \
         ("Independent reviewer (DSBP-DEC-0055):" in owner
-         and owner.endswith("only the status of this decision changed, here, in B31's README and in BUILD-STATUS."))
+         and owner.endswith("only the status of this decision changed, here, in B31's README and in BUILD-STATUS.")) or \
+        owner.endswith(INTEGRATION_CHECKED)
     assert not re.search(r"\d held", text)
 
 
@@ -1268,3 +1269,23 @@ def test_the_skill_gap_test_fails_on_a_renamed_gap():
     bad = status.replace("SG-37, naming new terms", "SG-45, naming new terms")
     assert bad != status
     assert gap_batch_fails(bad, gaps) == ["SG-45 is named 2 times", "SG-45 is not a gap of B30"]
+
+
+INTEGRATION_CHECKED = "After 8ce8cac, only the rebase and the record of this review changed."
+INTEGRATION_QUOTE = ('"I agree with DSBP-DEC-0106 as integrated at 8ce8cac: the organization module\'s nine built files are '
+                     'byte-identical to a fresh run of `build_candidate.py`')
+# Each reviewed commit and its commit after the rebase onto 3d03902 (the integration's commit map).
+COMMIT_MAP = {"64fac88": "46771ba", "54e5662": "7d1f349", "48c1c36": "6e37cce", "5a92639": "e901fdf",
+              "d9e1923": "986901f", "e1da0b7": "5c3bff0", "bb4de46": "0c7ad0b", "8d4ca33": "46d93bb"}
+
+
+def test_the_row_records_the_quick_check_of_the_integration():
+    """The row ends with the approved quick check of the integration, quoted, says that only the rebase and the record
+    of that review changed after it, and maps each reviewed commit to its commit in this branch."""
+    owner = row(b31.DECISION).split(" | ")[3]
+    assert owner.endswith(INTEGRATION_CHECKED)
+    assert INTEGRATION_QUOTE in owner
+    assert "rebased onto b4ddd6d and onto 3d03902" in owner
+    for old, new in COMMIT_MAP.items():
+        assert f"{old} as {new}" in owner
+    assert INTEGRATION_QUOTE in flat(HERE / "README.md") and INTEGRATION_CHECKED in flat(HERE / "README.md")
