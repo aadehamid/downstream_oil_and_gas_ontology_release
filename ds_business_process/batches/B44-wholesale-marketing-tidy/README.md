@@ -2,7 +2,7 @@
 
 This batch merges 17 processes into 9 survivors, renames 7 processes, moves one, and adds one: Manage Branded Fuel Supply Agreements with Distributors and Dealers (DSBP-P-000810). It updates 18 cross-references: other processes that named a merged or renamed process by its old label, listed a merged process as one of their steps, or now hold or border a moved or new process. The core goes from 556 processes to 540.
 
-Status: applied to the working core, DSBP-DEC-0119 (proposed, delegated under DSBP-DEC-0040, pending the independent review). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B28 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B28's (DSBP-DEC-0050).
+Status: applied to the working core, DSBP-DEC-0119 (decided, delegated under DSBP-DEC-0040). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B28 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B28's (DSBP-DEC-0050).
 
 ## Approval
 
