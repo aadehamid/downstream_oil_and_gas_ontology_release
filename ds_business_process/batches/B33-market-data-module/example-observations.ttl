@@ -1,0 +1,13 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix ex: <https://example.org/market-observation/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ice-brent-2026-11-30 a dsbp:MarketObservation ;
+    dcterms:source <https://www.ice.com/products/219/Brent-Crude-Futures> ;
+    dsbp:assessedFor "2026-11-30T19:30:00+00:00"^^xsd:dateTime ;
+    dsbp:deliveryPeriod "March 2027 contract month" ;
+    dsbp:methodologyVersion "ICE Futures Europe, Brent Crude Futures specification, as read on 2026-12-02" ;
+    dsbp:observationOf <https://w3id.org/ds-bp/ontology/benchmark/ice-brent-futures> ;
+    dsbp:priceUnit "US dollars and cents per barrel" .
+

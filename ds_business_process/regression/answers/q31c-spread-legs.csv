@@ -1,0 +1,4 @@
+spread,price,barrels
+https://w3id.org/ds-bp/ontology/series/crack-nymex-3-2-1,https://w3id.org/ds-bp/ontology/benchmark/nymex-ny-harbor-ulsd,1
+https://w3id.org/ds-bp/ontology/series/crack-nymex-3-2-1,https://w3id.org/ds-bp/ontology/benchmark/nymex-rbob,2
+https://w3id.org/ds-bp/ontology/series/crack-nymex-3-2-1,https://w3id.org/ds-bp/ontology/benchmark/nymex-wti,3

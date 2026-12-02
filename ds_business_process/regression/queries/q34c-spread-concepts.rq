@@ -1,0 +1,8 @@
+# Q34 Which domain concepts does a spread quantify, without the formula's values? Each leg's benchmark price, with its benchmark kind and, where it has one, its pricing location.
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?spread ?price ?kind ?location WHERE {
+  ?spread dsbp:leg/dsbp:benchmark ?price .
+  ?price dsbp:benchmarkKind ?kind .
+  OPTIONAL { ?price dsbp:region ?location }
+}

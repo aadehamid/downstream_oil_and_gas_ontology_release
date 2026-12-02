@@ -326,10 +326,11 @@ def test_l7_the_queries_return_the_baselines_lanes_and_counts(module, core, base
 
 def test_l7_v9_passes_on_the_module_and_fails_on_a_copy_without_a_lane(module, core, tmp_path):
     queries, answers = DSBP_ROOT / "regression" / "queries", DSBP_ROOT / "regression" / "answers"
-    assert d.competency_questions(module + core, queries, answers) == []
+    # The shared folder also holds other modules' queries (batch B33): run only the lane's own (SG-36).
+    assert d.competency_questions(module + core, queries, answers, only=list(b29.QUERIES)) == []
     bad = copy(module)
     bad.remove((lane("middle-office"), None, None))
-    fails = d.competency_questions(bad + core, queries, answers)
+    fails = d.competency_questions(bad + core, queries, answers, only=list(b29.QUERIES))
     assert [f for f in fails if "q09b-thin-lanes" in f]
 
 

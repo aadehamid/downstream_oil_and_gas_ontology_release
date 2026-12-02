@@ -1,0 +1,44 @@
+{
+  "module": "market-data",
+  "version": "1.0.0",
+  "release_candidate": true,
+  "released": false,
+  "ontology_iri": "https://w3id.org/ds-bp/ontology/modules/market-data",
+  "ontology_iri_status": "provisional: the release batch settles it with the core's own IRI, and changes the module, the shapes prefix and the approved list together",
+  "requires": {
+    "core": {
+      "path": "ds_business_process/ontology/core/core.ttl",
+      "version": "the working core; no release yet, so no version or checksum to pin"
+    }
+  },
+  "owed": {
+    "kpi": "the range of priceOf and seriesOf and every link from a market price or a crack spread to a measure wait for the kpi module (batch B35), which 1.2's module required"
+  },
+  "baseline": {
+    "module": "market-data",
+    "version": "1.1.0",
+    "path": "business_architecture/ontology/releases/market-data/1.1.0/market-data.ttl"
+  },
+  "decisions": [
+    "DSBP-DEC-0108"
+  ],
+  "questions": {
+    "31": [
+      "q31c-spread-legs"
+    ],
+    "34": [
+      "q34c-spread-concepts"
+    ],
+    "67": [
+      "q67-observation-fields"
+    ]
+  },
+  "example": "ds_business_process/batches/B33-market-data-module/example-observations.ttl: test data for the market-observation shape, never in the package (new-module.md rule 9)",
+  "quotations": "the passages the module's terms rest on are in batch B33's quotes.csv, which stays out of the package: they are their publishers' text, quoted for citation, not CC BY 4.0",
+  "triples": 703,
+  "approved_by": null,
+  "files": {
+    "market-data-shapes.ttl": "7b854f383d7fab4451204d1be1d89f3099b7ff35e7f5fbf618113236040d1039",
+    "market-data.ttl": "04c358d1dcd6c3deb51b3217ade1bcd4b683a961f0588bfa19b0e0eb2601febd"
+  }
+}

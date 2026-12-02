@@ -1,0 +1,7 @@
+# Q31 When are two published spreads the same, and when different? A crack spread is set apart by its legs: the price each leg uses and its barrels.
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?spread ?price ?barrels WHERE {
+  ?spread a dsbp:BenchmarkSeries ; dsbp:leg ?leg .
+  ?leg dsbp:benchmark ?price ; dsbp:barrels ?barrels .
+}

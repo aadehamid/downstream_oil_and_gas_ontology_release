@@ -1,0 +1,6 @@
+# Q67 What must a market observation carry? The fields whose domain is the market observation; the commodity, its location and its marker come through the market price it observes.
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?field WHERE {
+  ?field rdfs:domain dsbp:MarketObservation .
+}
