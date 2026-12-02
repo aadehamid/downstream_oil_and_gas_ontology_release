@@ -621,6 +621,18 @@ def module_moved(baseline: rdflib.Graph, term_rows: list[dict], candidate: rdfli
     rowed = {r["baseline_iri"] for r in terms}
     left = sorted({str(x) for t in candidate for x in t if isinstance(x, URIRef) and str(x).startswith(OLD_MODULES)})
     fails += [f"V2: {x} is under an old module namespace" for x in left if x not in rowed]
+    # An excluded term or source record must not come back under the new namespace, even carried over whole, which
+    # V3 cannot see; and its row must say why it is excluded, since V3 approves its removal by that row alone
+    # (decision pack 8, Part 8, under DSBP-DEC-0104; batch B32's quick check, findings 1 and 2).
+    used = {x for t in candidate for x in t if isinstance(x, URIRef)}
+    for r in terms + sources:
+        if r["status"] != "excluded":
+            continue
+        moved = _same_predicate(URIRef(r["baseline_iri"]))
+        if moved in used:
+            fails.append(f"V2: {r['baseline_iri']} is excluded, but its new IRI {moved} is in the candidate")
+        if not (r.get("note") or "").strip():
+            fails.append(f"V2: {r['baseline_iri']} is excluded with no note saying why")
     return fails
 
 

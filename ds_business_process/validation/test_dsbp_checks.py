@@ -1644,6 +1644,26 @@ def test_v2_passes_on_the_moved_lane_module(lane_baseline, lane_rows, lane_candi
     assert d.module_moved(lane_baseline, lane_rows, lane_candidate, core_process_rows, LANE_NS) == []
 
 
+def test_v2_fails_when_an_excluded_term_comes_back_or_has_no_reason(lane_baseline, lane_rows, lane_candidate,
+                                                                    core_process_rows):
+    """An excluded term or source record carried over whole under the new namespace passes V3, so V2 fails it; and an
+    excluded row needs a note, since V3 approves the removal by that row alone (batch B32's quick check, findings 1
+    and 2; decision pack 8, Part 8, under DSBP-DEC-0104)."""
+    back = copy(lane_candidate)
+    for p, o in lane_baseline.predicate_objects(OLD_LANE_SOURCE):
+        back.add((d._same_predicate(OLD_LANE_SOURCE), p, o))
+    assert any("is excluded, but its new IRI" in f
+               for f in d.module_moved(lane_baseline, lane_rows, back, core_process_rows, LANE_NS))
+    silent = [dict(r, note="") if r["status"] == "excluded" else r for r in lane_rows]
+    assert any("is excluded with no note saying why" in f
+               for f in d.module_moved(lane_baseline, silent, lane_candidate, core_process_rows, LANE_NS))
+    flipped = [dict(r, status="excluded", new_iri="") if r["baseline_iri"] == str(LANE_NS.OfficeLane) else r
+               for r in lane_rows]
+    fails = d.module_moved(lane_baseline, flipped, lane_candidate, core_process_rows, LANE_NS)
+    assert any("is excluded with no note saying why" in f for f in fails)
+    assert any("is excluded, but its new IRI" in f for f in fails)
+
+
 def test_v2_fails_when_a_lane_term_has_no_row_or_an_extra_row(lane_baseline, lane_rows, lane_candidate,
                                                              core_process_rows):
     fails = d.module_moved(lane_baseline, lane_rows[1:], lane_candidate, core_process_rows, LANE_NS)

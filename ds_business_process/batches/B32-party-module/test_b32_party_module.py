@@ -723,6 +723,20 @@ def test_the_approved_list_holds_only_items_with_a_reason(outputs, map_rows, mod
     assert len(approved) == len(set(approved))
 
 
+def test_v2_fails_an_excluded_term_carried_over_whole(module, baseline, map_rows, process_rows):
+    """`feeds`, excluded, put back with all of 1.2's statements under the new namespace: V3 sees no change, so V2
+    fails it (batch B32's quick check, finding 2)."""
+    old = URIRef(str(OLD_NS) + "feeds")
+    assert next(r for r in map_rows if r["baseline_iri"] == str(old))["status"] == "excluded"
+    assert d.module_moved(baseline, map_rows, module, process_rows, OLD_NS) == []
+    bad = copy(module)
+    for p, o in baseline.predicate_objects(old):
+        bad.add((d._same_predicate(old), d._same_predicate(p) if isinstance(p, URIRef) else p,
+                 d._same_predicate(o) if isinstance(o, URIRef) else o))
+    assert [f for f in d.module_moved(baseline, map_rows, bad, process_rows, OLD_NS) if "feeds" in f] == [
+        f"V2: {old} is excluded, but its new IRI {d.DSBP}feeds is in the candidate"]
+
+
 def test_no_excluded_term_is_on_the_approved_list_under_the_new_namespace(outputs, map_rows):
     """Decision pack 8, Part 8 (under DSBP-DEC-0104): an excluded 1.2 term, such as a flow named after a system, a
     property named after one company or party's `feeds`, is approved by its map row, never listed under the new
@@ -844,12 +858,15 @@ def test_the_decision_row_holds_the_figures(counts):
     assert figures(r"`migration/party-files.csv` holds the module's N rows", cells[2]) == [c["files"]]
     assert "decided by stand-in" in cells[3] and "decision pack 2" in cells[3]
     assert cells[3].endswith("Applying it: delegated under DSBP-DEC-0040.") or \
-        ("Applying it: delegated under DSBP-DEC-0040. Independent reviewer:" in cells[3]
+        ("Applying it: delegated under DSBP-DEC-0040. Independent reviewer (Claude Fable 5.2):" in cells[3]
          and (cells[3].endswith("only the status of this decision changed, here, in B32's README and in BUILD-STATUS.")
-              or cells[3].endswith("The pack 8 fix awaits a quick check.")))
-    if cells[3].endswith("The pack 8 fix awaits a quick check."):
+              or cells[3].endswith("A quick check of the follow-up commit follows.")))
+    if cells[3].endswith("A quick check of the follow-up commit follows."):
         assert "Part 8 check, decided by stand-in under DSBP-DEC-0104 (decision pack 8)" in cells[3]
         assert "6806013 (the reviewed commit) is " in cells[3]
+        assert ("Quick check of ca027d3 (2026-12-02) approved it: \"I agree with DSBP-DEC-0107 at ca027d3: the five "
+                "cherry-picks carry the reviewed changes, the approved list names no excluded term, and check V3 with "
+                "B32's own tests still fails a wrongly removed term.\"") in cells[3]
     assert not re.search(r"\d held", text)
 
 
