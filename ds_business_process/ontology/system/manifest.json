@@ -1,0 +1,38 @@
+{
+  "module": "system",
+  "version": "1.0.0",
+  "release_candidate": true,
+  "released": false,
+  "ontology_iri": "https://w3id.org/ds-bp/ontology/modules/system",
+  "ontology_iri_status": "provisional: the release batch settles it with the core's own IRI, and changes the module, the shapes prefix and the approved list together",
+  "requires": {
+    "core": {
+      "path": "ds_business_process/ontology/core/core.ttl",
+      "version": "the working core; no release yet, so no version or checksum to pin"
+    }
+  },
+  "baseline": {
+    "module": "system",
+    "version": "1.5.0",
+    "path": "business_architecture/ontology/releases/system/1.5.0/system.ttl"
+  },
+  "decisions": [
+    "DSBP-DEC-0105"
+  ],
+  "questions": {
+    "6": [
+      "q06a-systems-for-process",
+      "q06b-processes-for-system"
+    ],
+    "69": [
+      "q69-capability-examples"
+    ]
+  },
+  "evidence": "each capability's definition and each capability-to-process link rests on a tier 1 source (a standard, a sector standards body or a regulator), quoted in batch B30's quotes.csv and links.csv; the ISA-95 levels and placements rest on ISA's overview page of the standard, not on the standard's text; SystemKind, systemKind, systemCapability and capabilityUsedIn cite only a secondary copy of ArchiMate 3.2 (tier 3) and the two kinds keep 1.2's definitions with no source, all six kept by decision pack 1, decision 3, with a tier 1 source owed; the kinds sit under system-kind/, renamed from 1.2's bare kind/ by meaning (TECH-Q-5, rule 4; decision pack 7); capabilities with no source that meets the evidence rule are held, office and collaboration software among them (decision pack 7), and listed in batch B30's held.csv; terminal automation rests on one product's type-approval certificate, with a second source owed; vendor pages support labelled examples only, and the shapes reject a page that is an example and also a cited source",
+  "triples": 225,
+  "approved_by": null,
+  "files": {
+    "system-shapes.ttl": "73968be801d725ca9c2f1f015f9c037f5dc0c25b2ceb0778984be633a86c52b7",
+    "system.ttl": "c48eed0022ce17c8450a110e6d31482ced83c3996005c818627e99372387f989"
+  }
+}

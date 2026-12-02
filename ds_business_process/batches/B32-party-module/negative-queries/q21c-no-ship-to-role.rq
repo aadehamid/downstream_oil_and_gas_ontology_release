@@ -1,0 +1,7 @@
+# Q21 (must be none) a Ship-To role in the party-role list
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?role WHERE {
+  ?role skos:inScheme dsbp:party-role ; skos:prefLabel ?label .
+  FILTER(REGEX(LCASE(STR(?label)), "ship[- ]?to"))
+}

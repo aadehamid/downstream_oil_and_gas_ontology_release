@@ -1,0 +1,8 @@
+# Q21 Is Ship-to a role or a location? (a site: the site's note says so, and the receiving party holds the Consignee role)
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?note WHERE {
+  dsbp:Site skos:scopeNote ?note .
+  <https://w3id.org/ds-bp/ontology/party-role/consignee> skos:inScheme dsbp:party-role .
+  FILTER(CONTAINS(LCASE(STR(?note)), "ship-to is a site"))
+}

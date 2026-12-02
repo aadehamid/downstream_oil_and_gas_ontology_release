@@ -1,0 +1,267 @@
+@prefix cap: <https://w3id.org/ds-bp/ontology/system-capability/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dsbp:capabilityUsedIn a owl:ObjectProperty ;
+    rdfs:label "capability used in"@en ;
+    dcterms:source <https://www.goodea.eu/archimate/reference/> ;
+    rdfs:domain dsbp:SystemCapability ;
+    rdfs:range skos:Concept ;
+    skos:definition "A process of the core in whose work a system with the capability is used, as a cited public source ties the capability to that work. The link states a typical use that the source supports, not that every company uses the capability there; a process's children do not inherit it."@en .
+
+<https://w3id.org/ds-bp/ontology/modules/system> a owl:Ontology ;
+    dcterms:description "The class of systems a company runs, with no members in this reference layer, the kinds of system, and the code list of system capabilities: kinds of work a system does, named without a product, some grouped under the ISA-95 level a source places them at, some linked to the processes of the core a public source ties them to, and some with an off-the-shelf product as a labelled example. Generalized from the system module of KPI Store 1.2, which this module's notes call \"1.2\"; the migration map pairs each of its terms with its new IRI or the reason it was excluded."@en ;
+    dcterms:rights "Licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/."@en ;
+    dcterms:title "Downstream Oil and Gas Business Process Ontology: System"@en .
+
+cap:manufacturing-execution a skos:Concept,
+        dsbp:SystemCapability ;
+    dcterms:source <https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard> ;
+    skos:altLabel "MES"@en ;
+    skos:broader cap:isa-95-level-3 ;
+    skos:definition "Manages manufacturing operations, as manufacturing execution systems (MES) do at Level 3 of the ISA-95 model, as ISA's overview of the standard describes it."@en ;
+    skos:inScheme dsbp:SystemCapabilities ;
+    skos:notation "manufacturing-execution"^^xsd:string ;
+    skos:prefLabel "Manufacturing execution"@en .
+
+cap:process-control a skos:Concept,
+        dsbp:SystemCapability ;
+    dcterms:source <https://csrc.nist.gov/glossary/term/distributed_control_system>,
+        <https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard> ;
+    skos:broader cap:isa-95-level-2 ;
+    skos:definition "Monitors and supervises physical processes through programmable logic controllers (PLCs), distributed control systems (DCSs) and other control devices. In a distributed control system, control is achieved by intelligence distributed about the process, rather than by a single central unit."@en ;
+    skos:inScheme dsbp:SystemCapabilities ;
+    skos:notation "process-control"^^xsd:string ;
+    skos:prefLabel "Process control"@en .
+
+dsbp:systemCapability a owl:ObjectProperty ;
+    rdfs:label "system capability"@en ;
+    dcterms:source <https://www.goodea.eu/archimate/reference/> ;
+    rdfs:domain dsbp:System ;
+    rdfs:range dsbp:SystemCapability ;
+    skos:definition "A capability that the system provides, from the system-capability code list. Used in a company layer, where a company records its own systems."@en .
+
+dsbp:systemKind a owl:ObjectProperty ;
+    rdfs:label "system kind"@en ;
+    dcterms:source <https://www.goodea.eu/archimate/reference/> ;
+    rdfs:domain dsbp:System ;
+    rdfs:range skos:Concept ;
+    skos:definition "The kind of a system, from the system-kind code list: an application or an office tool."@en .
+
+<https://csrc.nist.gov/glossary/term/data_historian> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "definition from NIST SP 800-82r3"@en ;
+    dcterms:publisher "National Institute of Standards and Technology (NIST), Computer Security Resource Center"@en ;
+    dcterms:title "Data Historian - Glossary"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://csrc.nist.gov/glossary/term/distributed_control_system> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "definition from NIST SP 800-82r3"@en ;
+    dcterms:publisher "National Institute of Standards and Technology (NIST), Computer Security Resource Center"@en ;
+    dcterms:title "Distributed Control System (DCS) - Glossary"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://csrc.nist.gov/glossary/term/information_system> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "definition from FIPS 200 and 44 U.S.C. 3502; note from NIST SP 800-12 Rev. 1"@en ;
+    dcterms:publisher "National Institute of Standards and Technology (NIST), Computer Security Resource Center"@en ;
+    dcterms:title "information system - Glossary"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://csrc.nist.gov/glossary/term/supervisory_control_and_data_acquisition> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "definition from NIST SP 800-82r3"@en ;
+    dcterms:publisher "National Institute of Standards and Technology (NIST), Computer Security Resource Center"@en ;
+    dcterms:title "supervisory control and data acquisition - Glossary"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://lexisnexisrisk.com/en-us/business-services/products/bridger-insight-xg> a dcterms:BibliographicResource ;
+    rdfs:label "LexisNexis Bridger Insight XG"@en ;
+    dcterms:hasVersion "undated product page"@en ;
+    dcterms:publisher "LexisNexis Risk Solutions"@en ;
+    dcterms:title "Bridger Insight XG: Automate Compliance Screening"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://ofac.treasury.gov/faqs/topic/1631> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "FAQ 19 released 2018-05-03, FAQ 23 released 2002-09-10"@en ;
+    dcterms:publisher "Office of Foreign Assets Control (OFAC), U.S. Department of the Treasury"@en ;
+    dcterms:title "Specially Designated Nationals (SDNs) and the SDN List (frequently asked questions)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://store.astm.org/e1578-18.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "E1578-18 (the page marks this edition historical; page last updated 2026-01-15)"@en ;
+    dcterms:publisher "ASTM International"@en ;
+    dcterms:title "ASTM E1578-18 Standard Guide for Laboratory Informatics"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+cap:data-historian a skos:Concept,
+        dsbp:SystemCapability ;
+    dcterms:source <https://csrc.nist.gov/glossary/term/data_historian> ;
+    skos:definition "Stores data in a centralized database that supports data analysis using statistical process control techniques."@en ;
+    skos:example <https://www.aveva.com/en/products/aveva-pi-system/> ;
+    skos:inScheme dsbp:SystemCapabilities ;
+    skos:notation "data-historian"^^xsd:string ;
+    skos:prefLabel "Data historian"@en ;
+    skos:topConceptOf dsbp:SystemCapabilities .
+
+cap:isa-95-level-4 a skos:Concept ;
+    dcterms:source <https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard> ;
+    skos:definition "The level of the ISA-95 model, as ISA's overview of the standard describes it, of all the activities related to running a business, which the overview says includes enterprise resource planning (ERP) systems."@en ;
+    skos:inScheme dsbp:SystemCapabilities ;
+    skos:notation "isa-95-level-4"^^xsd:string ;
+    skos:prefLabel "Business planning and logistics (ISA-95 Level 4)"@en ;
+    skos:topConceptOf dsbp:SystemCapabilities .
+
+cap:laboratory-informatics a skos:Concept,
+        dsbp:SystemCapability ;
+    dcterms:source <https://store.astm.org/e1578-18.html> ;
+    skos:definition "Collects, stores, processes, analyzes, reports and archives the data and information of a laboratory and its supporting processes. Laboratory information management systems (LIMS) are among its primary tools."@en ;
+    skos:inScheme dsbp:SystemCapabilities ;
+    skos:notation "laboratory-informatics"^^xsd:string ;
+    skos:prefLabel "Laboratory informatics"@en ;
+    skos:topConceptOf dsbp:SystemCapabilities .
+
+cap:retail-point-of-sale a skos:Concept,
+        dsbp:SystemCapability ;
+    dcterms:source <https://www.conexxus.org/ourwork/posback-office-standards> ;
+    skos:definition "Enables and records the sales transactions between a retail site and its customers, on the forecourt and in the store, and, through the back office, configures the point of sale and reports sales, fuel inventory and methods of payment at the site."@en ;
+    skos:inScheme dsbp:SystemCapabilities ;
+    skos:notation "retail-point-of-sale"^^xsd:string ;
+    skos:prefLabel "Retail point of sale and back office"@en ;
+    skos:topConceptOf dsbp:SystemCapabilities ;
+    dsbp:capabilityUsedIn <https://w3id.org/ds-bp/ontology/process/DSBP-P-000714> .
+
+cap:sanctions-screening a skos:Concept,
+        dsbp:SystemCapability ;
+    dcterms:source <https://ofac.treasury.gov/faqs/topic/1631> ;
+    skos:definition "Checks the names of customers and other parties, by software, against government sanctions lists, such as the list of Specially Designated Nationals (SDN) that the U.S. Treasury publishes in formats a database can load, so that a possible match is researched further."@en ;
+    skos:example <https://lexisnexisrisk.com/en-us/business-services/products/bridger-insight-xg> ;
+    skos:inScheme dsbp:SystemCapabilities ;
+    skos:notation "sanctions-screening"^^xsd:string ;
+    skos:prefLabel "Sanctions screening"@en ;
+    skos:topConceptOf dsbp:SystemCapabilities ;
+    dsbp:capabilityUsedIn <https://w3id.org/ds-bp/ontology/process/DSBP-P-000624> .
+
+cap:supervisory-control-and-data-acquisition a skos:Concept,
+        dsbp:SystemCapability ;
+    dcterms:source <https://csrc.nist.gov/glossary/term/supervisory_control_and_data_acquisition>,
+        <https://www.ecfr.gov/api/versioner/v1/full/2026-11-01/title-49.xml?part=195&section=195.446> ;
+    skos:altLabel "SCADA"@en ;
+    skos:definition "Gathers and processes data and applies operational controls over long distances, as on pipeline systems."@en ;
+    skos:inScheme dsbp:SystemCapabilities ;
+    skos:notation "supervisory-control-and-data-acquisition"^^xsd:string ;
+    skos:prefLabel "Supervisory control and data acquisition"@en ;
+    skos:topConceptOf dsbp:SystemCapabilities ;
+    dsbp:capabilityUsedIn <https://w3id.org/ds-bp/ontology/process/DSBP-P-000737> .
+
+cap:terminal-automation a skos:Concept,
+        dsbp:SystemCapability ;
+    dcterms:source <https://www.cdfa.ca.gov/dms/programs/ctep/CTEPApprovals/PDF2007/5521-07.pdf> ;
+    skos:definition "Runs the loading rack operations of a terminal: it identifies the vehicle, customer and product, takes the meter reading and product temperature for each delivery, corrects the metered volume to a net volume at 60 °F, and prints the bill of lading."@en ;
+    skos:inScheme dsbp:SystemCapabilities ;
+    skos:notation "terminal-automation"^^xsd:string ;
+    skos:prefLabel "Terminal automation"@en ;
+    skos:topConceptOf dsbp:SystemCapabilities ;
+    dsbp:capabilityUsedIn <https://w3id.org/ds-bp/ontology/process/DSBP-P-000427> .
+
+<https://w3id.org/ds-bp/ontology/system-kind/application> a skos:Concept ;
+    skos:definition "A software application, database, dashboard or integration that the business runs."@en ;
+    skos:inScheme dsbp:SystemKind ;
+    skos:notation "application" ;
+    skos:prefLabel "Application"@en ;
+    skos:topConceptOf dsbp:SystemKind .
+
+<https://w3id.org/ds-bp/ontology/system-kind/office-tool> a skos:Concept ;
+    skos:definition "General office software, such as e-mail, chat, slides or spreadsheets."@en ;
+    skos:inScheme dsbp:SystemKind ;
+    skos:notation "office-tool" ;
+    skos:prefLabel "Office tool"@en ;
+    skos:topConceptOf dsbp:SystemKind .
+
+<https://www.aveva.com/en/products/aveva-pi-system/> a dcterms:BibliographicResource ;
+    rdfs:label "AVEVA PI System"@en ;
+    dcterms:hasVersion "undated product page"@en ;
+    dcterms:publisher "AVEVA"@en ;
+    dcterms:title "AVEVA PI System"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.cdfa.ca.gov/dms/programs/ctep/CTEPApprovals/PDF2007/5521-07.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Certificate 5521-07"@en ;
+    dcterms:issued "2007-05-22"^^xsd:date ;
+    dcterms:publisher "California Department of Food and Agriculture, Division of Measurement Standards"@en ;
+    dcterms:title "California Type Evaluation Program Certificate of Approval 5521-07, Terminal Automation System"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.conexxus.org/ourwork/posback-office-standards> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "undated web page"@en ;
+    dcterms:publisher "Conexxus"@en ;
+    dcterms:title "POS/Back Office Standards"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/api/versioner/v1/full/2026-11-01/title-49.xml?part=195&section=195.446> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "text as of 2026-11-01"@en ;
+    dcterms:publisher "Office of the Federal Register and Government Publishing Office, Electronic Code of Federal Regulations (eCFR)"@en ;
+    dcterms:title "49 CFR 195.446 Control room management"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+dsbp:System a owl:Class ;
+    rdfs:label "system"@en ;
+    dcterms:source <https://csrc.nist.gov/glossary/term/information_system> ;
+    skos:definition "A discrete set of information resources organized for the collection, processing, maintenance, use, sharing, dissemination or disposition of information, industrial and process control systems included. The reference layer has no members: a company adds its own systems in its own layer, each typed by its kind and by the capabilities it provides."@en .
+
+cap:isa-95-level-2 a skos:Concept ;
+    dcterms:source <https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard> ;
+    skos:definition "The level of the ISA-95 model, as ISA's overview of the standard describes it, of the monitoring and supervising of physical processes, through programmable logic controllers (PLCs), distributed control systems (DCSs) and other control devices."@en ;
+    skos:inScheme dsbp:SystemCapabilities ;
+    skos:notation "isa-95-level-2"^^xsd:string ;
+    skos:prefLabel "Monitoring and supervising control (ISA-95 Level 2)"@en ;
+    skos:topConceptOf dsbp:SystemCapabilities .
+
+cap:isa-95-level-3 a skos:Concept ;
+    dcterms:source <https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard> ;
+    skos:definition "The level of the ISA-95 model, as ISA's overview of the standard describes it, of the systems that manage manufacturing operations, such as manufacturing execution systems (MES)."@en ;
+    skos:inScheme dsbp:SystemCapabilities ;
+    skos:notation "isa-95-level-3"^^xsd:string ;
+    skos:prefLabel "Manufacturing operations management (ISA-95 Level 3)"@en ;
+    skos:topConceptOf dsbp:SystemCapabilities .
+
+dsbp:SystemKind a skos:ConceptScheme ;
+    rdfs:label "system kind"@en ;
+    dcterms:source <https://www.goodea.eu/archimate/reference/> ;
+    skos:definition "The kinds of system a company records in its own layer: an application or an office tool."@en ;
+    skos:hasTopConcept <https://w3id.org/ds-bp/ontology/system-kind/application>,
+        <https://w3id.org/ds-bp/ontology/system-kind/office-tool> .
+
+<https://www.goodea.eu/archimate/reference/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "ArchiMate 3.2"@en ;
+    dcterms:publisher "Goodea"@en ;
+    dcterms:title "ArchiMate 3.2 reference (a secondary copy of the specification's element and relationship definitions)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "the page lists ANSI/ISA-95.00.01-2025 (Part 1, IEC 62264-1 modified)"@en ;
+    dcterms:publisher "International Society of Automation (ISA)"@en ;
+    dcterms:title "ISA-95 Series of Standards: Enterprise-Control System Integration"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+dsbp:SystemCapability a owl:Class ;
+    rdfs:label "system capability"@en ;
+    dcterms:source <https://www.goodea.eu/archimate/reference/>,
+        <https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard> ;
+    skos:definition "A kind of work that a system does, named by the activity and not by any product or technology, such as process control or laboratory informatics. A system may have several capabilities. Off-the-shelf products appear only as labelled examples."@en .
+
+dsbp:SystemCapabilities a skos:ConceptScheme ;
+    rdfs:label "system capabilities"@en ;
+    dcterms:source <https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard> ;
+    skos:definition "The code list of system capabilities, with Levels 2, 3 and 4 of the ISA-95 model, as ISA's overview of the standard describes them, that group some of them. A capability sits under a level only where a cited source places it there; the others are top concepts."@en ;
+    skos:hasTopConcept cap:data-historian,
+        cap:isa-95-level-2,
+        cap:isa-95-level-3,
+        cap:isa-95-level-4,
+        cap:laboratory-informatics,
+        cap:retail-point-of-sale,
+        cap:sanctions-screening,
+        cap:supervisory-control-and-data-acquisition,
+        cap:terminal-automation .
+

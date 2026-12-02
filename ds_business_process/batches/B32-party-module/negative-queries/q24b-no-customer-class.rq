@@ -1,0 +1,7 @@
+# Q24 (must be none) a class of party other than person and organization, such as a second "Customer" class
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?class WHERE {
+  ?class rdfs:subClassOf dsbp:Party .
+  FILTER(?class NOT IN (dsbp:Person, dsbp:Organization))
+}

@@ -1205,6 +1205,13 @@ DSBP-P-000729
 DSBP-P-000730
 DSBP-P-000731
 DSBP-P-000732
+DSBP-P-000733
+DSBP-P-000734
+DSBP-P-000735
+DSBP-P-000736
+DSBP-P-000737
+DSBP-P-000738
+DSBP-P-000739
 L0-downstream-operations
 L0-enabling-functions
 L1-ehs-gov-reporting
@@ -1263,6 +1270,9 @@ https://ofac.treasury.gov/
 https://pilotcompany.com/file/titan-fuel-card-terms-and-conditions
 https://snf.no/media/2uvkatl3/r29_08.pdf
 https://storage.fasb.org/ASU%202014-09_Section%20A.pdf
+https://store.astm.org/d0975-25.html
+https://store.astm.org/d1655-25.html
+https://store.astm.org/d4814-25.html
 https://supplierdiversity.phillips66.com/
 https://uscode.house.gov/view.xhtml?path=/prelim@title15/chapter55&edition=prelim
 https://w3id.org/ds-bp/ontology/CanonicalFact
@@ -2005,6 +2015,7 @@ https://ww2.arb.ca.gov/sites/default/files/2025-08/2025_lcfs_fro_oal-approved_un
 https://ww2.arb.ca.gov/sites/default/files/2026-07/2026.7.14%20LCFS%20FAQ.pdf
 https://www.api.org/-/media/files/publications/2025-catalog/03_measurement_2025.pdf
 https://www.api.org/products-and-services/individual-certification-programs/certifications/api653
+https://www.api.org/products-and-services/standards/important-standards-announcements/recommended-practice-1160
 https://www.api.org/~/media/files/oil-and-natural-gas/refining/process%20safety/rp-754-fact-sheet.pdf
 https://www.ascm.org/globalassets/ascm_website_assets/docs/ecm/ecm-cscp.pdf
 https://www.bimco.org/contractual-affairs/bimco-contracts/contracts/laytime-definitions-for-charter-parties-2013/
@@ -2018,6 +2029,7 @@ https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.ht
 https://www.chevron.com/-/media/chevron/operations/documents/supply-and-trading-us-domestic-crude-supplement.pdf
 https://www.colpipe.com/wp-content/uploads/2025/02/FERC-98.66.1.pdf
 https://www.consumerfinance.gov/rules-policy/regulations/1002/
+https://www.ecfr.gov/current/title-16/section-306.5
 https://www.ecfr.gov/current/title-17/chapter-I/part-180
 https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-I/section-23.500
 https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-I/section-23.501
@@ -2025,6 +2037,7 @@ https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-J/section-23.600
 https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFR03b318d46549873/section-240.13a-13
 https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFR03b318d46549873/section-240.13a-15
 https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFRdddb497e986c071/section-240.13a-1
+https://www.ecfr.gov/current/title-17/section-229.103
 https://www.ecfr.gov/current/title-29/section-1904.0
 https://www.ecfr.gov/current/title-29/section-1904.4
 https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119
@@ -2032,6 +2045,8 @@ https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-79
 https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1452
 https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1454
 https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1464
+https://www.ecfr.gov/current/title-40/section-1090.1
+https://www.ecfr.gov/current/title-40/section-1090.1310
 https://www.ecfr.gov/current/title-40/section-110.6
 https://www.ecfr.gov/current/title-40/section-112.1
 https://www.ecfr.gov/current/title-40/section-112.20
@@ -2049,6 +2064,7 @@ https://www.ecfr.gov/current/title-40/section-63.670
 https://www.ecfr.gov/current/title-40/section-68.1
 https://www.ecfr.gov/current/title-40/section-68.10
 https://www.ecfr.gov/current/title-40/section-70.1
+https://www.ecfr.gov/current/title-40/section-80.1406
 https://www.ecfr.gov/current/title-40/section-98.1
 https://www.ecfr.gov/current/title-40/section-98.250
 https://www.ecfr.gov/current/title-40/section-98.252
@@ -2056,6 +2072,12 @@ https://www.ecfr.gov/current/title-46/chapter-I/subchapter-D/part-31/subpart-31.
 https://www.ecfr.gov/current/title-46/chapter-I/subchapter-M/part-137/subpart-C
 https://www.ecfr.gov/current/title-49/section-194.1
 https://www.ecfr.gov/current/title-49/section-194.101
+https://www.ecfr.gov/current/title-49/section-195.401
+https://www.ecfr.gov/current/title-49/section-195.402
+https://www.ecfr.gov/current/title-49/section-195.446
+https://www.ecfr.gov/current/title-49/section-195.452
+https://www.ecfr.gov/current/title-49/section-195.50
+https://www.ecfr.gov/current/title-49/section-195.54
 https://www.eia.gov/analysis/requests/2007/SROOG200701.pdf
 https://www.eia.gov/energyexplained/oil-and-petroleum-products/
 https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-inputs-and-outputs.php
@@ -2094,6 +2116,7 @@ https://www.irs.gov/publications/p510
 https://www.isda.org/book-taxonomy/mas-and-user-guides/
 https://www.iso.org/standard/30414
 https://www.iso.org/standard/45001
+https://www.iso.org/standard/64076.html
 https://www.iso.org/standard/65694.html
 https://www.iso.org/standard/72642.html
 https://www.law.cornell.edu/cfr/text/17/229.101

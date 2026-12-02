@@ -1,0 +1,2 @@
+definition,note
+"A function one party performs in a business context, held from a start date to an end date. Customer roles and other roles sit side by side on the same party. Its role type comes from a governed list; a new role type needs a governance decision.","A role is a node, not a subclass of party: one party can hold many roles at once, each for its own period (1.2's ontology playbook, Step 5)."

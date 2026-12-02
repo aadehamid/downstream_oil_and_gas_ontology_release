@@ -22,7 +22,7 @@ from pathlib import Path
 import pytest
 import rdflib
 from rdflib import Literal, URIRef
-from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS
+from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS, XSD
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import dsbp_checks as d  # noqa: E402
@@ -279,6 +279,43 @@ def test_v8_runs_on_the_baseline(baseline):
     if not java_works():
         pytest.skip("HermiT needs Java")
     assert d.logic(baseline) == []
+
+
+def test_v8_reads_an_xsd_date_range_and_still_finds_a_contradiction():
+    """HermiT refuses xsd:date, which the OWL 2 datatype map leaves out (batch B32's validFrom). V8 reads such a
+    range as rdfs:Literal, so the check runs and still finds a contradiction elsewhere."""
+    pytest.importorskip("owlready2")
+    if not java_works():
+        pytest.skip("HermiT needs Java")
+    ex = rdflib.Namespace("https://example.org/v#")
+    g = rdflib.Graph()
+    g.add((URIRef("https://example.org/v"), RDF.type, OWL.Ontology))
+    g.add((ex.validFrom, RDF.type, OWL.DatatypeProperty))
+    g.add((ex.validFrom, RDFS.range, XSD.date))
+    for c in (ex.A, ex.B):
+        g.add((c, RDF.type, OWL.Class))
+    g.add((ex.A, OWL.disjointWith, ex.B))
+    g.add((ex.x, RDF.type, OWL.NamedIndividual))
+    g.add((ex.x, RDF.type, ex.A))
+    assert d.logic(g) == []
+    g.add((ex.x, RDF.type, ex.B))
+    assert d.logic(g) == ["V8: the reasoner found the candidate inconsistent"]
+    assert XSD.date in d.NOT_OWL2_DATATYPES and XSD.dateTime not in d.NOT_OWL2_DATATYPES
+
+
+def test_v8_reads_the_two_duration_subtypes():
+    """xsd:yearMonthDuration and xsd:dayTimeDuration are outside the OWL 2 datatype map too: a range in either runs."""
+    pytest.importorskip("owlready2")
+    if not java_works():
+        pytest.skip("HermiT needs Java")
+    ex = rdflib.Namespace("https://example.org/w#")
+    for dt in (XSD.yearMonthDuration, XSD.dayTimeDuration):
+        assert dt in d.NOT_OWL2_DATATYPES
+        g = rdflib.Graph()
+        g.add((URIRef("https://example.org/w"), RDF.type, OWL.Ontology))
+        g.add((ex.prop, RDF.type, OWL.DatatypeProperty))
+        g.add((ex.prop, RDFS.range, dt))
+        assert d.logic(g) == [], dt
 
 
 def test_v8_finds_an_unsatisfiable_class():
@@ -1594,8 +1631,37 @@ def test_a_lane_term_moves_like_a_core_term():
     assert d._same_predicate(URIRef(str(LANE_NS).rstrip("/"))) == URIRef(str(LANE_NS).rstrip("/"))
 
 
+def test_a_renamed_path_takes_its_new_prefix():
+    system = d.module_namespace("system")
+    assert d._same_predicate(URIRef(f"{system}kind/office-tool")) == URIRef(f"{d.DSBP}system-kind/office-tool")
+    assert d._same_predicate(system.systemKind) == d.DSBP.systemKind
+    assert d._same_predicate(URIRef(f"{LANE_NS}kind/x")) == URIRef(f"{d.DSBP}kind/x")
+    assert d._unmoved(f"{d.DSBP}system-kind/office-tool", system) == f"{system}kind/office-tool"
+    assert d._unmoved(f"{d.DSBP}lane/front-office", LANE_NS) == f"{LANE_NS}lane/front-office"
+
+
 def test_v2_passes_on_the_moved_lane_module(lane_baseline, lane_rows, lane_candidate, core_process_rows):
     assert d.module_moved(lane_baseline, lane_rows, lane_candidate, core_process_rows, LANE_NS) == []
+
+
+def test_v2_fails_when_an_excluded_term_comes_back_or_has_no_reason(lane_baseline, lane_rows, lane_candidate,
+                                                                    core_process_rows):
+    """An excluded term or source record carried over whole under the new namespace passes V3, so V2 fails it; and an
+    excluded row needs a note, since V3 approves the removal by that row alone (batch B32's quick check, findings 1
+    and 2; decision pack 8, Part 8, under DSBP-DEC-0104)."""
+    back = copy(lane_candidate)
+    for p, o in lane_baseline.predicate_objects(OLD_LANE_SOURCE):
+        back.add((d._same_predicate(OLD_LANE_SOURCE), p, o))
+    assert any("is excluded, but its new IRI" in f
+               for f in d.module_moved(lane_baseline, lane_rows, back, core_process_rows, LANE_NS))
+    silent = [dict(r, note="") if r["status"] == "excluded" else r for r in lane_rows]
+    assert any("is excluded with no note saying why" in f
+               for f in d.module_moved(lane_baseline, silent, lane_candidate, core_process_rows, LANE_NS))
+    flipped = [dict(r, status="excluded", new_iri="") if r["baseline_iri"] == str(LANE_NS.OfficeLane) else r
+               for r in lane_rows]
+    fails = d.module_moved(lane_baseline, flipped, lane_candidate, core_process_rows, LANE_NS)
+    assert any("is excluded with no note saying why" in f for f in fails)
+    assert any("is excluded, but its new IRI" in f for f in fails)
 
 
 def test_v2_fails_when_a_lane_term_has_no_row_or_an_extra_row(lane_baseline, lane_rows, lane_candidate,
@@ -1661,6 +1727,60 @@ def test_v3_in_module_mode_passes_a_move_and_fails_an_unapproved_change(lane_bas
     fails = d.only_approved_changed(lane_baseline, bad, placements, header | (lanes - {str(d.DSBP.OfficeLane)}),
                                     module=True)
     assert any("OfficeLane" in f for f in fails)
+
+
+def test_v3_in_module_mode_approves_a_removed_term_by_its_map_row(lane_baseline, lane_rows, lane_candidate):
+    """A term or source record the module's map excludes, and the candidate removes, needs no line on the approved
+    list (decision pack 8, Part 8, under DSBP-DEC-0104); a removed one the map keeps still fails."""
+    placements = d.split_module_rows(lane_rows, LANE_NS)[2]
+    header = {str(LANE_NS).rstrip("/"), f"{d.DSBP}modules/lane"}
+    lanes = {str(d._same_predicate(t)) for t in d.module_terms(lane_baseline, LANE_NS)}
+    excluded = frozenset(r["baseline_iri"] for r in lane_rows if r["status"] == "excluded")
+    assert str(OLD_LANE_SOURCE) in excluded
+    assert any("office-lanes" in f for f in d.only_approved_changed(lane_baseline, lane_candidate, placements,
+                                                                    header | lanes, module=True))
+    assert d.only_approved_changed(lane_baseline, lane_candidate, placements, header | lanes, module=True,
+                                   excluded=excluded) == []
+    bad = copy(lane_candidate)
+    bad.remove((d.DSBP.OfficeLanes, None, None))
+    fails = d.only_approved_changed(lane_baseline, bad, placements, header | (lanes - {str(d.DSBP.OfficeLanes)}),
+                                    module=True, excluded=excluded)
+    assert any("OfficeLanes" in f for f in fails)
+
+
+def test_no_approved_list_names_an_excluded_term_under_the_new_namespace():
+    """An approved list that named an excluded 1.2 term under the new namespace would read as if the reference held
+    it (decision pack 8, Part 8, under DSBP-DEC-0104). Every module's approved list is read: each module that
+    MODULE_BASELINES names."""
+    migration = Path(d.__file__).resolve().parents[1] / "migration"
+    checked = []
+    for name in sorted(d.MODULE_BASELINES):
+        path, term_map = migration / f"{name}-approved.txt", migration / f"{name}-term-map.csv"
+        moved = {d.moved_iri(r["baseline_iri"]) for r in d.read_map(term_map) if r["status"] == "excluded"}
+        moved = {x for x in moved if x.startswith(str(d.DSBP))}
+        assert d.read_approved(path) & moved == set(), path.name
+        checked.append(name)
+    assert {"lane", "party"} <= set(checked)
+
+
+def test_the_system_and_party_lists_hold_no_old_iri_and_no_vendor_path():
+    """V3 approves by the map each removal map_approved_removals names (excluded rows, source records re-pointed to
+    another IRI, the 1.2 header), so the system and party approved lists hold no 1.2 IRI and no vendor path, and V3
+    still passes on both modules (batch B32's stack check, minor 2)."""
+    migration = Path(d.__file__).resolve().parents[1] / "migration"
+    for name in ("system", "party"):
+        lines = sorted(d.read_approved(migration / f"{name}-approved.txt"))
+        assert not [x for x in lines if x.startswith("https://w3id.org/mpc/") or "vendor" in x], name
+        ns = d.module_namespace(name)
+        rows = d.read_map(migration / f"{name}-term-map.csv")
+        removals = d.map_approved_removals(rows, ns)
+        assert str(ns).rstrip("/") in removals
+        baseline = d.load(d.MODULE_BASELINES[name])
+        candidate = d.load(Path(d.__file__).resolve().parents[1] / "ontology" / name / f"{name}.ttl")
+        placements = d.split_module_rows(rows, ns)[2]
+        assert d.only_approved_changed(baseline, candidate, placements, set(lines), module=True,
+                                       excluded=removals) == []
+        assert d.only_approved_changed(baseline, candidate, placements, set(lines), module=True)  # the map is needed
 
 
 def test_v6_in_module_mode_reads_a_lane_definition_against_its_old_iri(lane_baseline, lane_rows, lane_candidate):

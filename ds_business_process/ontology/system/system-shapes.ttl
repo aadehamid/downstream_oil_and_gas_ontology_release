@@ -1,0 +1,125 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shp: <https://w3id.org/ds-bp/ontology/modules/system/shapes/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shp:CitedSource a sh:NodeShape ;
+    sh:message "A vendor's page given as a product's example is never cited as a source." ;
+    sh:property shp:CitedSource-example ;
+    sh:targetObjectsOf dcterms:source .
+
+shp:System a sh:NodeShape ;
+    sh:message "A system has one English name, one kind (an application or an office tool) and only system capabilities as its capabilities." ;
+    sh:property shp:System-prefLabel,
+        shp:System-systemCapability,
+        shp:System-systemKind ;
+    sh:targetClass dsbp:System .
+
+shp:SystemCapability a sh:NodeShape ;
+    sh:message "A system capability has one English name, one notation, one definition with a source, sits in the capability list, and is used only in processes of the core." ;
+    sh:property shp:SystemCapability-broader,
+        shp:SystemCapability-capabilityUsedIn,
+        shp:SystemCapability-definition,
+        shp:SystemCapability-example,
+        shp:SystemCapability-inScheme,
+        shp:SystemCapability-notation,
+        shp:SystemCapability-prefLabel,
+        shp:SystemCapability-source ;
+    sh:targetClass dsbp:SystemCapability .
+
+shp:CitedSource-example a sh:PropertyShape ;
+    sh:maxCount 0 ;
+    sh:path [ sh:inversePath skos:example ] .
+
+shp:Example a sh:NodeShape ;
+    sh:message "A product given as an example names the product and its vendor's page, with the page's title, publisher and access date." ;
+    sh:property shp:Example-accessDate,
+        shp:Example-label,
+        shp:Example-publisher,
+        shp:Example-title .
+
+shp:Example-accessDate a sh:PropertyShape ;
+    sh:datatype xsd:date ;
+    sh:minCount 1 ;
+    sh:path dsbp:accessDate .
+
+shp:Example-label a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path rdfs:label .
+
+shp:Example-publisher a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path dcterms:publisher .
+
+shp:Example-title a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path dcterms:title .
+
+shp:System-prefLabel a sh:PropertyShape ;
+    sh:datatype rdf:langString ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path skos:prefLabel .
+
+shp:System-systemCapability a sh:PropertyShape ;
+    sh:class dsbp:SystemCapability ;
+    sh:path dsbp:systemCapability .
+
+shp:System-systemKind a sh:PropertyShape ;
+    sh:in ( <https://w3id.org/ds-bp/ontology/system-kind/application> <https://w3id.org/ds-bp/ontology/system-kind/office-tool> ) ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path dsbp:systemKind .
+
+shp:SystemCapability-broader a sh:PropertyShape ;
+    sh:in ( <https://w3id.org/ds-bp/ontology/system-capability/isa-95-level-2> <https://w3id.org/ds-bp/ontology/system-capability/isa-95-level-3> <https://w3id.org/ds-bp/ontology/system-capability/isa-95-level-4> ) ;
+    sh:maxCount 1 ;
+    sh:path skos:broader .
+
+shp:SystemCapability-capabilityUsedIn a sh:PropertyShape ;
+    sh:class skos:Concept ;
+    sh:nodeKind sh:IRI ;
+    sh:path dsbp:capabilityUsedIn ;
+    sh:pattern "^https://w3id\\.org/ds-bp/ontology/process/DSBP-P-[0-9]{6}$" .
+
+shp:SystemCapability-definition a sh:PropertyShape ;
+    sh:datatype rdf:langString ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path skos:definition .
+
+shp:SystemCapability-example a sh:PropertyShape ;
+    sh:class dcterms:BibliographicResource ;
+    sh:node shp:Example ;
+    sh:nodeKind sh:IRI ;
+    sh:path skos:example .
+
+shp:SystemCapability-inScheme a sh:PropertyShape ;
+    sh:hasValue dsbp:SystemCapabilities ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path skos:inScheme .
+
+shp:SystemCapability-notation a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path skos:notation .
+
+shp:SystemCapability-prefLabel a sh:PropertyShape ;
+    sh:datatype rdf:langString ;
+    sh:languageIn ( "en" ) ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path skos:prefLabel .
+
+shp:SystemCapability-source a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:path dcterms:source .
+

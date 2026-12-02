@@ -58,8 +58,8 @@ A module after the core (new-module.md) is checked with --module <name>: the bas
 still the core's process map; --term-map is the module's map, with one row for each of its terms, for each source
 record it names under the old source namespace, and for each process it places (a placement row pairs the placed
 process's old IRI with the new IRI the core's process map gives it). V2 then checks the module's terms, sources and
-placements (module_moved), and that each retained term keeps its labels (skos:prefLabel, rdfs:label), definition, notation, scheme, top-concept link and range; V3 compares the module's subjects; V4 runs the module's shapes over the module and the
-core together; V5, V6 and V8 read the module; V7 has nothing to compare, since a module holds no process-to-process
+placements (module_moved), and that each retained term keeps its labels (skos:prefLabel, rdfs:label), definition, notation, scheme, top-concept link and range; V3 compares the module's subjects, approving by its map row each excluded term or re-pointed source record the module removes, and the 1.2 header; V4 runs the
+module's shapes over the module and the core together; V5, V6 and V8 read the module; V7 has nothing to compare, since a module holds no process-to-process
 statement of the core.
 
 Usage, from the repository root:
@@ -96,7 +96,9 @@ ROOT = Path(__file__).resolve().parents[2]
 RELEASES = ROOT / "business_architecture" / "ontology" / "releases"
 BASELINE_CORE = RELEASES / "core" / "2.4.0" / "core.ttl"
 # The 1.2 release each migrated module starts from (generalization.md, rule 1); V1 guards each one's manifest.
-MODULE_BASELINES = {"lane": RELEASES / "lane" / "1.1.0" / "lane.ttl"}
+MODULE_BASELINES = {"lane": RELEASES / "lane" / "1.1.0" / "lane.ttl",
+                    "party": RELEASES / "party" / "2.1.0" / "party.ttl",
+                    "system": RELEASES / "system" / "1.5.0" / "system.ttl"}
 WORKING_CORE = Path(__file__).resolve().parents[1] / "ontology" / "core" / "core.ttl"
 TERMS = Path(__file__).resolve().parents[1] / "registers" / "company-terms.csv"
 ALLOWED = Path(__file__).resolve().parents[1] / "registers" / "company-terms-allowed.csv"
@@ -108,6 +110,10 @@ CORE = rdflib.Namespace(OLD_MODULES + "core/")
 # A term under any old module namespace, `.../modules/<module>/<local path>`, moves to the new namespace with its local
 # path (DSBP-DEC-0091 for the core; DSBP-DEC-0102 for the lane module).
 OLD_MODULE_TERM = re.compile(re.escape(OLD_MODULES) + r"([a-z][a-z-]*)/(.+)")
+# A local path a decision renames by meaning as the module segment is dropped (TECH-Q-5, rule 4): {(module, old path
+# prefix): new prefix}. 1.2's system module keeps its kinds under a bare `kind/`, which two other 1.2 modules also
+# use, so they move to `system-kind/` (decision pack 7, TECH-S-1; DSBP-DEC-0105).
+RENAMED_PATHS = {("system", "kind/"): "system-kind/"}
 
 
 def module_namespace(name: str) -> rdflib.Namespace:
@@ -615,6 +621,18 @@ def module_moved(baseline: rdflib.Graph, term_rows: list[dict], candidate: rdfli
     rowed = {r["baseline_iri"] for r in terms}
     left = sorted({str(x) for t in candidate for x in t if isinstance(x, URIRef) and str(x).startswith(OLD_MODULES)})
     fails += [f"V2: {x} is under an old module namespace" for x in left if x not in rowed]
+    # An excluded term or source record must not come back under the new namespace, even carried over whole, which
+    # V3 cannot see; and its row must say why it is excluded, since V3 approves its removal by that row alone
+    # (decision pack 8, Part 8, under DSBP-DEC-0104; batch B32's quick check, findings 1 and 2).
+    used = {x for t in candidate for x in t if isinstance(x, URIRef)}
+    for r in terms + sources:
+        if r["status"] != "excluded":
+            continue
+        moved = _same_predicate(URIRef(r["baseline_iri"]))
+        if moved in used:
+            fails.append(f"V2: {r['baseline_iri']} is excluded, but its new IRI {moved} is in the candidate")
+        if not (r.get("note") or "").strip():
+            fails.append(f"V2: {r['baseline_iri']} is excluded with no note saying why")
     return fails
 
 
@@ -622,10 +640,15 @@ def module_moved(baseline: rdflib.Graph, term_rows: list[dict], candidate: rdfli
 def _same_predicate(p: URIRef) -> URIRef:
     """A module term or a source record moved from the old namespace to the new one with its local path is the same
     IRI for V3 and V7 (DSBP-DEC-0091, DSBP-DEC-0092). A term of any 1.2 module moves the same way: the module segment
-    is dropped, so `.../modules/lane/officeLane` is `dsbp:officeLane` (DSBP-DEC-0102)."""
+    is dropped, so `.../modules/lane/officeLane` is `dsbp:officeLane` (DSBP-DEC-0102). A path in RENAMED_PATHS takes
+    its new prefix: `.../modules/system/kind/application` is `dsbp:system-kind/application`."""
     m = OLD_MODULE_TERM.fullmatch(str(p))
     if m:
-        return URIRef(str(DSBP) + m.group(2))
+        module, local = m.group(1), m.group(2)
+        for (renamed, prefix), to in RENAMED_PATHS.items():
+            if module == renamed and local.startswith(prefix):
+                local = to + local[len(prefix):]
+        return URIRef(str(DSBP) + local)
     if str(p).startswith(OLD_SOURCE):
         return URIRef(NEW_SOURCE + str(p)[len(OLD_SOURCE):])
     return p
@@ -714,13 +737,29 @@ def _others(g: rdflib.Graph, mapping: dict[str, str], ignore: frozenset,
     return out
 
 
+def map_approved_removals(term_rows: list[dict], ns: rdflib.Namespace) -> frozenset:
+    """The old IRIs whose removal at the moved IRI a module's map approves, so that its approved list names no 1.2 IRI
+    (decision pack 8, Part 8, under DSBP-DEC-0104; batch B32's stack check, minor 2): each term or source record the
+    map excludes, each source record it re-points to another IRI, such as a vendor's own page, and the 1.2 module's
+    ontology header, whose statements V3 compares on the new header instead."""
+    out = {r["baseline_iri"] for r in term_rows if r["status"] == "excluded"}
+    out |= {r["baseline_iri"] for r in term_rows if r["baseline_iri"].startswith(OLD_SOURCE) and r.get("new_iri")
+            and r["new_iri"] != str(_same_predicate(URIRef(r["baseline_iri"])))}
+    return frozenset(out | {str(ns).rstrip("/")})
+
+
 def only_approved_changed(baseline: rdflib.Graph, candidate: rdflib.Graph, rows: list[dict],
-                          approved: set[str], ignore: frozenset = frozenset(), module: bool = False) -> list[str]:
+                          approved: set[str], ignore: frozenset = frozenset(), module: bool = False,
+                          excluded: frozenset = frozenset()) -> list[str]:
     """``ignore`` names predicates that a batch changes on every concept by an approved rule, such as
     skos:notation, which the ID batch moves to the migration map (DSBP-DEC-0031). With ``module``, ``rows`` are a
     module's placement rows, and the placed processes' new IRIs are compared through their rows, not as other
-    subjects, since the processes themselves live in the core."""
+    subjects, since the processes themselves live in the core. ``excluded`` names the old IRIs whose removal the
+    module's map approves (map_approved_removals): a term or source record among them that the candidate no longer
+    holds at its moved IRI is approved by its map row, so the approved list never names it, under the new namespace
+    or the old (decision pack 8, Part 8, under DSBP-DEC-0104)."""
     mapping = old_to_new(rows)
+    gone = {_same_predicate(URIRef(x)) for x in excluded}
     fails = []
     for r in rows:
         if r["status"] == "excluded" and local_id(r["baseline_iri"]) not in approved:
@@ -750,6 +789,8 @@ def only_approved_changed(baseline: rdflib.Graph, candidate: rdflib.Graph, rows:
         names = {local_id(str(s)), str(s)}
         if str(s).startswith(NEW_SOURCE) and not after.get(s):
             names.add(OLD_SOURCE + str(s)[len(NEW_SOURCE):])
+        if s in gone and not after.get(s):
+            continue
         if before.get(s, set()) != after.get(s, set()) and not names & approved:
             fails.append(f"V3: {s} is not a process, changed, and is not on the approved list "
                          f"({len(before.get(s, set()) - after.get(s, set()))} statements removed, "
@@ -1006,6 +1047,17 @@ def _public(g: rdflib.Graph, src: URIRef) -> list[str]:
     return missing
 
 
+def _unmoved(iri: str, ns: rdflib.Namespace) -> str:
+    """The old module namespace's IRI that _same_predicate moves to ``iri``, a renamed path (RENAMED_PATHS) included."""
+    if not iri.startswith(str(DSBP)):
+        return iri
+    local, module = iri[len(str(DSBP)):], str(ns)[len(OLD_MODULES):].rstrip("/")
+    for (renamed, prefix), to in RENAMED_PATHS.items():
+        if module == renamed and local.startswith(to):
+            local = prefix + local[len(to):]
+    return str(ns) + local
+
+
 def evidence(baseline: rdflib.Graph, candidate: rdflib.Graph, rows: list[dict],
              ns: rdflib.Namespace = CORE) -> list[str]:
     back = {r["new_iri"]: r["baseline_iri"] for r in rows if r.get("new_iri")}
@@ -1013,7 +1065,7 @@ def evidence(baseline: rdflib.Graph, candidate: rdflib.Graph, rows: list[dict],
     for s in sorted(set(candidate.subjects(SKOS.definition, None)), key=str):
         new_defs = set(candidate.objects(s, SKOS.definition))
         # The same concept in the baseline: by the map, under the same IRI, or moved from the old module namespace.
-        olds = [back.get(str(s)), str(s), str(s).replace(str(DSBP), str(ns), 1)]
+        olds = [back.get(str(s)), str(s), _unmoved(str(s), ns)]
         if any(o and set(baseline.objects(URIRef(o), SKOS.definition)) == new_defs for o in olds):
             continue  # definition unchanged: the predecessor's provenance stands
         problems = [(src, _public(candidate, src)) for src in candidate.objects(s, DCTERMS.source)]
@@ -1058,6 +1110,11 @@ def relationships_kept(baseline: rdflib.Graph, candidate: rdflib.Graph, rows: li
 
 
 # V8 ---------------------------------------------------------------------------------------------------------------
+# Datatypes XML Schema defines that the OWL 2 datatype map leaves out, which HermiT therefore refuses (V8).
+NOT_OWL2_DATATYPES = {XSD.date, XSD.time, XSD.gYear, XSD.gYearMonth, XSD.gMonth, XSD.gMonthDay, XSD.gDay,
+                      XSD.duration, XSD.yearMonthDuration, XSD.dayTimeDuration}
+
+
 def logic(candidate: rdflib.Graph) -> list[str]:
     try:
         import owlready2
@@ -1065,8 +1122,14 @@ def logic(candidate: rdflib.Graph) -> list[str]:
         return ["V8: owlready2 is not installed, so the reasoner did not run"]
     g = rdflib.Graph()
     for t in candidate.triples((None, None, None)):
-        if t[1] != OWL.imports:  # the reasoner reads this file alone; an import would fetch from the web or fail
-            g.add(t)
+        if t[1] == OWL.imports:  # the reasoner reads this file alone; an import would fetch from the web or fail
+            continue
+        if t[1] == RDFS.range and t[2] in NOT_OWL2_DATATYPES:
+            # HermiT refuses a datatype outside the OWL 2 datatype map, such as xsd:date (the party module's validFrom,
+            # batch B32). The reasoner reads such a range as rdfs:Literal: a weaker axiom, so it can miss a clash of
+            # date values but never reports a false one.
+            t = (t[0], t[1], RDFS.Literal)
+        g.add(t)
     with tempfile.TemporaryDirectory() as tmp:
         nt = Path(tmp) / "candidate.nt"
         g.serialize(nt, format="nt", encoding="utf-8")
@@ -1218,10 +1281,12 @@ def main(argv: list[str] | None = None) -> int:
         core = load(a.core)
         term_rows = read_map(a.term_map)
         placements = split_module_rows(term_rows, ns)[2]
+        excluded = map_approved_removals(term_rows, ns)
         checks = {
             "V1": lambda: baseline_untouched(),
             "V2": lambda: module_moved(baseline, term_rows, candidate, rows, ns),
-            "V3": lambda: only_approved_changed(baseline, candidate, placements, approved, ignore, module=True),
+            "V3": lambda: only_approved_changed(baseline, candidate, placements, approved, ignore, module=True,
+                                                excluded=excluded),
             "V4": lambda: structure(candidate, a.shapes, core),
             "V5": lambda: company_neutral(candidate),
             "V6": lambda: evidence(baseline, candidate, placements, ns),

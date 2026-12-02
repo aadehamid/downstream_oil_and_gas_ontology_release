@@ -1,0 +1,6 @@
+# Q6 Which processes depend on capability S? (here, terminal automation)
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?process WHERE {
+  ?capability skos:prefLabel "Terminal automation"@en ; dsbp:capabilityUsedIn ?process .
+}

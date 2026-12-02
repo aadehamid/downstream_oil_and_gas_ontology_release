@@ -1,0 +1,22 @@
+role,label
+https://w3id.org/ds-bp/ontology/party-role/bill-to,Invoicee
+https://w3id.org/ds-bp/ontology/party-role/carrier,Carrier
+https://w3id.org/ds-bp/ontology/party-role/consignee,Consignee
+https://w3id.org/ds-bp/ontology/party-role/consignor,Consignor
+https://w3id.org/ds-bp/ontology/party-role/dealer,Retailer
+https://w3id.org/ds-bp/ontology/party-role/delivery-party,Delivery Party
+https://w3id.org/ds-bp/ontology/party-role/exchange-counterparty,Exchange Counterparty
+https://w3id.org/ds-bp/ontology/party-role/franchisee,Franchisee
+https://w3id.org/ds-bp/ontology/party-role/franchisor,Franchisor
+https://w3id.org/ds-bp/ontology/party-role/importer,Importer
+https://w3id.org/ds-bp/ontology/party-role/jobber,Distributor
+https://w3id.org/ds-bp/ontology/party-role/loading-authorized-party,Loading-Authorized Party
+https://w3id.org/ds-bp/ontology/party-role/payer,Payer
+https://w3id.org/ds-bp/ontology/party-role/position-holder,Position Holder
+https://w3id.org/ds-bp/ontology/party-role/refiner,Refiner
+https://w3id.org/ds-bp/ontology/party-role/seller,Seller
+https://w3id.org/ds-bp/ontology/party-role/sold-to,Buyer
+https://w3id.org/ds-bp/ontology/party-role/supplier,Supplier
+https://w3id.org/ds-bp/ontology/party-role/surety,Guarantor
+https://w3id.org/ds-bp/ontology/party-role/terminal-operator,Terminal Operator
+https://w3id.org/ds-bp/ontology/party-role/throughput-holder,Shipper
