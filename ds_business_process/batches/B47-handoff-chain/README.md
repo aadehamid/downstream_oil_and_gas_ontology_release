@@ -1,6 +1,6 @@
 # Batch B47: the main handoff chain, from certified fuel to shipment loading
 
-Status: applied to the working core, DSBP-DEC-0127 (proposed, pending the independent review and the owner's answer on the two held links). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B37 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B37's (DSBP-DEC-0050).
+Status: applied to the working core, DSBP-DEC-0127 (decided, delegated under DSBP-DEC-0040; the two held links wait for the owner's answer). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B37 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B37's (DSBP-DEC-0050).
 
 ## Why
 
