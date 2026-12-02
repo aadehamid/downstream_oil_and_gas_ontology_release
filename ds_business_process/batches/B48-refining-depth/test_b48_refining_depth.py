@@ -563,18 +563,31 @@ def test_the_decision_row_holds_the_figures(counts):
     assert not re.search(r"\d held", text)
 
 
-INTEGRATION_CHECKED = "After 025c42a, only the record of this review and the wording below changed."
+INTEGRATION_CHECKED = ("After 025c42a, only these changed: the record of this review; B46's T-6 test, "
+                       'rewritten to run the build into a scratch folder instead of reading commit '
+                       'subjects; the owner\'s choice "Hold both links for now", recorded in row '
+                       "DSBP-DEC-0127 and B47's README; the wording fixes in B48's README, in B46's "
+                       'evidence.csv and in row DSBP-DEC-0128 ("the owner\'s approval"); and '
+                       "BUILD-STATUS's sentence on the two links on hold.")
+RECORD_CHECKED = ("After 2de1c6f, only the record of this review, B46's T-6 test (now checking the "
+                  "build's exact output paths and that no tracked file of the core, the migration "
+                  'folder or another module changes), the sentence above that names what changed '
+                  "after 025c42a, and the frozen batches' hashes changed.")
 
 
 @pytest.mark.parametrize("ident", ["DSBP-DEC-0126", "DSBP-DEC-0127", "DSBP-DEC-0128", "DSBP-DEC-0130"])
-def test_the_four_rows_record_the_quick_check_of_the_integration(ident):
-    """The rows of B46, B47, B48 and B50 end with the quick check of the integrated chain, quoted, and say that only
-    the record of that review and the wording below changed after it."""
+def test_the_four_rows_record_the_quick_checks_of_the_integration(ident):
+    """The rows of B46, B47, B48 and B50 quote the quick check of the integrated chain at 025c42a and name what changed
+    after it, then quote the quick check of 2de1c6f and end by naming what changed after that."""
     owner = row(ident).removesuffix(" |").split(" | ")[3]
-    assert owner.endswith(INTEGRATION_CHECKED)
     assert "reviews/rev5/quick-integration.md" in owner
     assert ('"I agree with DSBP-DEC-0126, DSBP-DEC-0127, DSBP-DEC-0128 and DSBP-DEC-0130 as integrated at 025c42a: '
             'the core gains exactly the triples the two reviewed core batches added') in owner
+    assert INTEGRATION_CHECKED + " The quick check of 025c42a..2de1c6f (Codex GPT 6.1 Sol, 2026-12-02, " in owner
+    assert "reviews/rev5/quick2-codex.md" in owner
+    assert ('"I agree with DSBP-DEC-0126, DSBP-DEC-0127, DSBP-DEC-0128 and DSBP-DEC-0130 as recorded at 2de1c6f: '
+            "I checked the supplied patch's four approval quotations") in owner
+    assert owner.endswith(RECORD_CHECKED)
 
 
 def test_build_status_records_the_batch(counts):

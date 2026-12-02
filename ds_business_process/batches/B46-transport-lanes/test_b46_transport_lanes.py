@@ -307,23 +307,32 @@ def test_t6_nothing_about_a_core_process_but_its_mode(module, core):
     assert extra == []
 
 
-def t6_paths(written: list[Path]) -> list[str]:
-    """The files a build wrote, relative to the release folder, that are not the module's own."""
-    own = Path("ontology") / b46.MODULE
-    return sorted(p.as_posix() for p in written if p.parent != own)
+T6_OUTPUTS = {Path("ontology") / "transport-mode" / name
+              for name in ("transport-mode.ttl", "transport-mode-shapes.ttl", "manifest.json")}
+
+
+def t6_guarded() -> dict[str, str]:
+    """The SHA-256 of every tracked file of the core, the migration folder and every module folder but this batch's."""
+    folders = ["ontology/core", "migration"] + sorted(
+        f"ontology/{p.name}" for p in (DSBP_ROOT / "ontology").iterdir() if p.is_dir() and p.name != b46.MODULE)
+    out = subprocess.run(["git", "ls-files", "-z", "--", *folders], cwd=DSBP_ROOT, capture_output=True)
+    if out.returncode != 0:
+        pytest.skip("git is not available to list the tracked files")
+    names = [n for n in out.stdout.decode("utf-8").split("\0") if n]
+    return {n: hashlib.sha256((DSBP_ROOT / n).read_bytes()).hexdigest() for n in names}
 
 
 def test_t6_no_core_file_changes(core, tmp_path):
-    """The build writes the module's own three files and nothing else, so no file of the core or the migration folder
-    changes through this batch; and building the module leaves the core it reads as it was. The test reads the build
-    itself, not the history, which a squash merge rewrites (DSBP-DEC-0126, the quick check of 025c42a)."""
-    assert {p.relative_to(DSBP_ROOT).parent for p in b46.OUT.values()} == {Path("ontology") / b46.MODULE}
+    """The build writes exactly the module's three named files and nothing else: no tracked file of the core, the
+    migration folder or another module changes while it runs, and building the module leaves the core it reads as it
+    was. The test reads the build itself, not the history, which a squash merge rewrites (DSBP-DEC-0126, the quick
+    checks of 025c42a and 2de1c6f)."""
+    assert {p.relative_to(DSBP_ROOT) for p in b46.OUT.values()} == T6_OUTPUTS
+    guarded = t6_guarded()
+    assert any(n.startswith("ontology/core/") for n in guarded) and any(n.startswith("migration/") for n in guarded)
     subprocess.run([sys.executable, str(HERE / "build_candidate.py"), "--out-dir", str(tmp_path)], check=True, cwd=HERE)
-    written = [p.relative_to(tmp_path) for p in tmp_path.rglob("*") if p.is_file()]
-    assert len(written) == len(b46.OUT)
-    assert t6_paths(written) == []
-    assert t6_paths([Path("ontology/core/core.ttl"), Path("migration/core-approved.txt")]) == [
-        "migration/core-approved.txt", "ontology/core/core.ttl"]
+    assert {p.relative_to(tmp_path) for p in tmp_path.rglob("*") if p.is_file()} == T6_OUTPUTS
+    assert t6_guarded() == guarded
     before = copy(core)
     b46.build_module(before)
     assert set(before) == set(core)
