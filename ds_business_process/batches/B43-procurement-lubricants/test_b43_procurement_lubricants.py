@@ -93,8 +93,8 @@ def test_the_file_lists_the_four_rows_in_order():
 
 def test_each_row_becomes_a_process_with_the_next_free_ids(previous, built):
     g, table = built[0], built[7]
-    first = b43.next_number(previous[0])
-    assert first == 716  # on B28's core, whose highest neutral ID is DSBP-P-000715
+    first = b43.RANGE[0]
+    assert b43.RANGE == (820, 834)  # the integrator's reserved range for C10
     assert [d.local_id(t["iri"]) for t in table] == [f"DSBP-P-{first + i:06d}" for i in range(ADDED)]
     new = {t["key"]: URIRef(t["iri"]) for t in table}
     for r in changes():
@@ -149,6 +149,18 @@ def tampered(field: str, value: str, key: str = "E-P1") -> list[dict]:
 def test_a_wrong_row_is_refused(previous, rows, message):
     with pytest.raises(ValueError, match=re.escape(message)):
         b43.apply(fresh(previous), rows, sources())
+
+
+def test_more_rows_than_the_range_holds_are_refused(previous, monkeypatch):
+    monkeypatch.setattr(b43, "RANGE", (820, 822))
+    with pytest.raises(ValueError, match="range ends at DSBP-P-000822"):
+        b43.apply(fresh(previous), changes(), sources())
+
+
+def test_an_id_the_core_already_uses_is_refused(previous, monkeypatch):
+    monkeypatch.setattr(b43, "RANGE", (715, 730))
+    with pytest.raises(ValueError, match="DSBP-P-000715 is already a process"):
+        b43.apply(fresh(previous), changes(), sources())
 
 
 @pytest.mark.parametrize("field", ["title", "publisher", "version", "access_date"])
@@ -309,7 +321,7 @@ def row(ident: str) -> str:
 def test_the_readme_names_each_new_process_and_its_id(built):
     text = flat(HERE / "README.md")
     for t, r in zip(built[7], changes()):
-        assert f"{d.local_id(t['iri'])} {r['new_label']}" in text
+        assert f"| {d.local_id(t['iri'])} | {r['new_label']} |" in text
     assert "Add the 29 ready ones now" in text
     assert "DSBP-DEC-0118" in text
     for held in ("Manufacture Base Oils", "Manage Insurance and Risk Transfer",
