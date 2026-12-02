@@ -121,9 +121,9 @@ OWED = [
     "the third part of question 60, the processes with no RACI yet, which 1.2's query q04a answers once typical RACI "
     "rows land",
     "the typical RACI rows of owed-raci.csv, and the held role types",
-    "check V8 on the module as written: asOf keeps 1.2's range xsd:date, which is outside OWL 2's datatype map; since "
-    "batch B32 (DSBP-DEC-0107) V8's reasoner reads such a range as rdfs:Literal, a weaker axiom that can miss a clash "
-    "of date values, so V8 runs on the module as written; whether that reading settles the range, or the range "
+    "the decision on asOf's range xsd:date, kept from 1.2 and outside OWL 2's datatype map: since batch B32 "
+    "(DSBP-DEC-0107) check V8's reasoner reads such a range as rdfs:Literal, a weaker axiom that can miss a clash of "
+    "date values, so V8 passes on the module as written; whether that reading settles the range, or the range "
     "changes, is a separate decision",
     "the CC BY 4.0 grant, which waits for the release (decision pack 2, H-4); until then the module says it is a "
     "pre-release working copy",

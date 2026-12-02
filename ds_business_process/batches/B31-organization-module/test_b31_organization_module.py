@@ -695,6 +695,7 @@ def declared_twice(module: rdflib.Graph, core: rdflib.Graph, lane: rdflib.Graph)
 
 
 def test_no_term_is_declared_twice(module, core, lane):
+    """Across the core, the lane module and this one; batch B30's test checks declarations across every built module."""
     assert declared_twice(module, core, lane) == set()
 
 
@@ -718,6 +719,7 @@ def shared_labels(module: rdflib.Graph, *others: rdflib.Graph) -> dict:
 
 
 def test_no_label_is_shared(module, core, lane):
+    """Among the core, the lane module and this one."""
     assert shared_labels(module, core, lane) == {}
     assert module.value(d.DSBP.RaciLevel, RDFS.label) == Literal("RACI levels", lang="en")
 
@@ -828,7 +830,7 @@ def test_v8_passes_on_the_module_as_written_and_without_the_date_range(module, c
     assert d.logic(g) == []
 
 
-def test_the_records_keep_v8_on_the_module_as_written_owed():
+def test_the_records_keep_the_decision_on_the_asof_range_owed():
     status = flat(DSBP_ROOT / "BUILD-STATUS.md").split("organization started: B31")[1].split("; the other")[0]
     for text in (flat(HERE / "README.md"), row(b31.DECISION), status):
         assert "V1 to V7 and V9" in text and "V8" in text and "V1 to V9 pass" not in text
@@ -1209,3 +1211,60 @@ def test_check_sh_runs_this_test():
     assert "ds_business_process/batches/batch_suite.py tests" in text
     out = subprocess.run([sys.executable, str(HERE.parent / "batch_suite.py"), "tests"], capture_output=True, check=True)
     assert "ds_business_process/batches/B31-organization-module/test_b31_organization_module.py" in out.stdout.decode().split()
+
+
+def skill_gap_ids(text: str) -> list[int]:
+    """The skill-gap numbers a passage names: each SG-<n>, and each range "SG-<a> to SG-<b>" in full."""
+    out = []
+    for a, b in re.findall(r"SG-(\d+)(?: to SG-(\d+))?", text):
+        out += list(range(int(a), int(b or a) + 1))
+    return out
+
+
+def status_gap_batches(status: str) -> list[tuple[int, set[str]]]:
+    """Each skill gap that BUILD-STATUS's next step 5 names in a clause ending "from batch B<n>" (or "batches"), with
+    those batches."""
+    passage = status.split("Turn the rest of `registers/skill-gaps.csv`")[1].split(" into skills pull requests")[0]
+    out = []
+    for clause in passage.split("; "):
+        start = 0
+        for m in re.finditer(r"from batch(?:es)? (B\d+(?:(?:, | and )B\d+)*)", clause):
+            out += [(n, set(re.findall(r"B\d+", m.group(1)))) for n in skill_gap_ids(clause[start:m.start()])]
+            start = m.end()
+    return out
+
+
+def gap_batch_fails(status: str, gaps: dict) -> list[str]:
+    fails = []
+    named = status_gap_batches(status)
+    counts: dict = {}
+    for n, _ in named:
+        counts[n] = counts.get(n, 0) + 1
+    fails += [f"SG-{n:02d} is named {c} times" for n, c in counts.items() if c > 1]
+    for n, batches in named:
+        row = gaps.get(f"SG-{n:02d}")
+        if row is None:
+            fails.append(f"SG-{n:02d} is not in skill-gaps.csv")
+        elif not any(re.search(rf"\b{b}\b", " ".join(row.values())) for b in batches):
+            fails.append(f"SG-{n:02d} is not a gap of {', '.join(sorted(batches))}")
+    return fails
+
+
+def test_build_status_names_each_skill_gap_by_its_register_id():
+    """BUILD-STATUS's next step 5 names each open gap with the batch it came from; each ID must be that batch's row of
+    registers/skill-gaps.csv (the integration's quick check, B1: renumbering B31's gaps once renamed B30's and B32's)."""
+    with (DSBP_ROOT / "registers" / "skill-gaps.csv").open(newline="", encoding="utf-8") as fh:
+        gaps = {r["id"]: r for r in csv.DictReader(fh)}
+    status = flat(DSBP_ROOT / "BUILD-STATUS.md")
+    named = dict(status_gap_batches(status))
+    assert all(named.get(n) == {"B31"} for n in range(45, 50))
+    assert gap_batch_fails(status, gaps) == []
+
+
+def test_the_skill_gap_test_fails_on_a_renamed_gap():
+    with (DSBP_ROOT / "registers" / "skill-gaps.csv").open(newline="", encoding="utf-8") as fh:
+        gaps = {r["id"]: r for r in csv.DictReader(fh)}
+    status = flat(DSBP_ROOT / "BUILD-STATUS.md")
+    bad = status.replace("SG-37, naming new terms", "SG-45, naming new terms")
+    assert bad != status
+    assert gap_batch_fails(bad, gaps) == ["SG-45 is named 2 times", "SG-45 is not a gap of B30"]
