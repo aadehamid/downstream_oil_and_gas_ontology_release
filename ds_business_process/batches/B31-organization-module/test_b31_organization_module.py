@@ -1416,7 +1416,9 @@ INTEGRATION_QUOTE = ('"I agree with DSBP-DEC-0106 as integrated at 8ce8cac: the 
 COMMIT_MAP = {"64fac88": "46771ba", "54e5662": "7d1f349", "48c1c36": "6e37cce", "5a92639": "e901fdf",
               "d9e1923": "986901f", "e1da0b7": "5c3bff0", "bb4de46": "0c7ad0b", "8d4ca33": "46d93bb"}
 PR_QUOTE = ('"I agree with DSBP-DEC-0106 as fixed at 7ad74a3: both new tests reject the old definitions restored in '
-            'memory, in_order() correctly checks contiguous words and all 90 current rows pass')
+            'memory, in_order() correctly checks contiguous words and all 90 current rows pass, the README and dated '
+            'review notes accurately describe 2030ca7, f628f02, 2d57659 and 7be3f71, and added text contains no person '
+            'or login, hash followed by digits, or number directly before "held"."')
 PR_RECORDED = ("After 7ad74a3, the README's ORG-S-7 status row was corrected to name batch B36 alone (ca51aec), and "
                "the record of this review was added here, in the README and in its test.")
 
@@ -1430,10 +1432,12 @@ def test_the_row_records_the_quick_check_of_the_integration():
     assert "reviews/B31/quick3-codex.md" in owner and FIX_QUOTE in owner
     assert FIX_CHECKED + " " + PR_NOTE + " The quick check of f628f02..7ad74a3 (Codex GPT 6.1 Sol, 2026-12-02, " in owner
     assert "reviews/B31/pr123-quick2.md" in owner and PR_QUOTE in owner
-    assert owner.endswith(PR_RECORDED)
+    assert owner.endswith(PR_QUOTE + " " + PR_RECORDED)
     assert INTEGRATION_QUOTE in owner
     assert "rebased onto b4ddd6d and onto 3d03902" in owner
     for old, new in COMMIT_MAP.items():
         assert f"{old} as {new}" in owner
     assert INTEGRATION_QUOTE in flat(HERE / "README.md") and INTEGRATION_CHECKED in flat(HERE / "README.md")
-    assert FIX_CHECKED + " " + PR_NOTE in flat(HERE / "README.md") and PR_RECORDED in flat(HERE / "README.md")
+    readme = flat(HERE / "README.md")
+    assert FIX_CHECKED + " " + PR_NOTE in readme and PR_RECORDED in readme
+    assert "reviews/B31/pr123-quick2.md" in readme and PR_QUOTE + " " + PR_RECORDED in readme
