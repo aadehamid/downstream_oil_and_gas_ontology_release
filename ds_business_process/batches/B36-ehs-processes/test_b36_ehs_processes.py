@@ -251,24 +251,41 @@ def test_the_new_sentences_claim_only_what_the_evidence_backs(built):
     assert notes["DSBP-P-000688"].endswith("this process schedules the integrity program's inspection and "
                                            "maintenance windows.")
     spill = str(g.value(proc(nid("C1-SPILL")), SKOS.definition))
-    prevent = spill.split(", detect ")[0]
+    prevent = spill.split("; detect ")[0]
     assert prevent.startswith("Prevent discharges of oil ") and "pipeline" not in prevent and "regulated" not in prevent
     assert "carry out" not in spill
     assert "UST" not in spill and "connected underground piping of underground storage tank systems" in spill
     # The PR verdict bot's five findings: each definition claims only what its passage says.
     assert "immediately notify the National Response Center as soon as the person in charge" in spill
     assert "to the implementing agency within 24 hours or another reasonable period it specifies" in spill
-    definition = {k: str(g.value(proc(nid(k)), SKOS.definition)) for k in ("C1-PS-TRN", "C1-PS", "C1-PS-PSSR", "C1-AIR")}
+    definition = {r["key"]: str(g.value(proc(nid(r["key"])), SKOS.definition)) for r in rows_of("expected-changes.csv")}
     assert ("each employee presently involved in operating a process, and each employee before being involved "
             "in operating a newly assigned process") in definition["C1-PS-TRN"]
     assert "before they are assigned" not in definition["C1-PS-TRN"]
-    assert ("a covered process that is subject to that standard is in Program 3 unless it meets the requirements "
-            "of 40 CFR 68.10(g)") in definition["C1-PS"]
+    assert ("manage each covered process that is subject to that standard under Program 3 of EPA's requirements "
+            "for owners or operators of stationary sources concerning the prevention of accidental releases, unless "
+            "it meets the requirements of 40 CFR 68.10(g)") in definition["C1-PS"]
     assert "of the processes subject to that standard" not in definition["C1-PS"]
     assert "before highly hazardous chemicals are introduced" in definition["C1-PS-PSSR"]
     assert ("for each source subject to 40 CFR part 70, a permit to operate that assures compliance by the source"
             in definition["C1-AIR"]) and "each source holds a permit" not in definition["C1-AIR"]
-    assert "respond to a confirmed release from an underground storage tank system" in spill
+    # Quick check 3: each qualifier its passage gives is restored.
+    assert ("respond to a confirmed release from a petroleum or hazardous substance underground storage tank system, "
+            "other than tanks that 40 CFR 280.10(b) excludes and systems subject to RCRA Subtitle C corrective action") in spill
+    assert "a discharge of oil in violation of section 311(b)(3) of the Act" in spill
+    assert "could reasonably be expected to cause substantial harm to the environment" in spill
+    assert "completely buried tanks of the non-transportation-related facilities" in prevent
+    assert "into or upon the navigable waters of the United States or adjoining shorelines" in prevent
+    assert "where the piping routinely contains product" in spill and "or in the surrounding area" in spill
+    assert "a catastrophic release of a highly hazardous chemical in the workplace" in definition["C1-PS-II"]
+    assert "release of a hazardous chemical" not in definition["C1-PS-II"]
+    assert "the highly hazardous chemicals used or produced by a covered process" in definition["C1-PS-PSI"]
+    assert "into waters of the United States" in definition["C1-WW"]
+    assert "at all times when regulated material is routed to it" in definition["C1-AIR"]
+    assert "safe work practices applicable to the employee's job tasks" in definition["C1-PS-TRN"]
+    assert "known potential fire, explosion or toxic release hazards" in definition["C1-PS-CON"]
+    assert "outside acceptable limits" in definition["C1-PS-MI"]
+    assert "29 CFR 1910.252(a)" in definition["C1-PS-HW"] and "29 CFR 1910.38" in definition["C1-PS-EP"]
 
 
 def test_the_four_existing_processes_gain_a_scope_note_and_a_change_note_only(b28, built):

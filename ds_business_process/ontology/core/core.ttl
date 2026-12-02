@@ -11935,7 +11935,7 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000716> ;
     skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
-    skos:definition "Compile, before any process hazard analysis, the written information on the hazards of the chemicals in a covered process, the technology of the process and the equipment in it, so that the people who operate it can identify and understand its hazards."@en ;
+    skos:definition "Compile, before any process hazard analysis, the written information on the hazards of the highly hazardous chemicals used or produced by a covered process, the technology of the process and the equipment in it, so that the employer and the employees involved in operating it can identify and understand its hazards."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000717" ;
     skos:prefLabel "Compile Process Safety Information"@en ;
@@ -11957,7 +11957,7 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000716> ;
     skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
-    skos:definition "Write and put into use operating procedures that give clear instructions for safely conducting each operating phase of a covered process, from initial startup through normal, temporary and emergency operation to shutdown and restart, with its operating limits, the consequences of deviating from them and the steps to correct or avoid a deviation."@en ;
+    skos:definition "Write and put into use operating procedures that give clear instructions, consistent with the process safety information, for safely conducting each operating phase of a covered process, from initial startup through normal, temporary and emergency operation to shutdown and restart, with its operating limits, the consequences of deviating from them and the steps to correct or avoid a deviation."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000719" ;
     skos:prefLabel "Develop Process Operating Procedures"@en ;
@@ -11968,7 +11968,7 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000716> ;
     skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
-    skos:definition "Train each employee presently involved in operating a process, and each employee before being involved in operating a newly assigned process, in an overview of the process and its operating procedures, with emphasis on its specific safety and health hazards, emergency operations including shutdown, and safe work practices."@en ;
+    skos:definition "Train each employee presently involved in operating a process, and each employee before being involved in operating a newly assigned process, in an overview of the process and its operating procedures, with emphasis on its specific safety and health hazards, emergency operations including shutdown, and safe work practices applicable to the employee's job tasks."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000720" ;
     skos:prefLabel "Train Process Operators"@en ;
@@ -11979,7 +11979,7 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000716> ;
     skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
-    skos:definition "Control the safety of contractors who do maintenance or repair, turnaround, major renovation or specialty work on or next to a covered process: evaluate their safety performance when selecting them, tell them the known hazards and the emergency plan, control their entry to process areas, and evaluate how they perform."@en ;
+    skos:definition "Control the safety of contractors who do maintenance or repair, turnaround, major renovation or specialty work on or next to a covered process: evaluate their safety performance and programs when selecting them, inform them of the known potential fire, explosion or toxic release hazards of their work and the process, explain the applicable provisions of the emergency action plan, control their entrance, presence and exit in covered process areas, and periodically evaluate how they perform."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000721" ;
     skos:prefLabel "Manage Contractor Process Safety"@en ;
@@ -12001,7 +12001,7 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000716> ;
     skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
-    skos:definition "Maintain the on-going integrity of process equipment, such as pressure vessels and storage tanks, piping, relief and vent systems, emergency shutdown systems, controls and pumps, through written procedures, inspections and tests, and the correction of deficiencies before further use or in a safe and timely manner."@en ;
+    skos:definition "Maintain the on-going integrity of process equipment, such as pressure vessels and storage tanks, piping, relief and vent systems, emergency shutdown systems, controls and pumps, through written procedures, inspections and tests, and the correction of equipment deficiencies outside acceptable limits before further use, or in a safe and timely manner when necessary means are taken to assure safe operation."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000723" ;
     skos:prefLabel "Maintain Mechanical Integrity"@en ;
@@ -12012,7 +12012,7 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000716> ;
     skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
-    skos:definition "Issue a permit for each hot work operation on or near a covered process, recording that fire prevention and protection requirements are in place, the dates authorized and the object worked on."@en ;
+    skos:definition "Issue a permit for each hot work operation on or near a covered process, recording that the fire prevention and protection requirements of 29 CFR 1910.252(a) are in place before the work begins, the dates authorized and the object worked on."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000724" ;
     skos:prefLabel "Control Hot Work"@en ;
@@ -12034,7 +12034,7 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000716> ;
     skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
-    skos:definition "Investigate each incident that resulted in, or could reasonably have resulted in, a catastrophic release of a hazardous chemical, and resolve and document the findings and recommendations."@en ;
+    skos:definition "Investigate each incident that resulted in, or could reasonably have resulted in, a catastrophic release of a highly hazardous chemical in the workplace, and resolve and document the findings and recommendations."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000726" ;
     skos:prefLabel "Investigate Process Safety Incidents"@en ;
@@ -12045,7 +12045,7 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000716> ;
     skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
-    skos:definition "Establish and put into use an emergency action plan for the entire plant that holds a covered process, where toxic, reactive, flammable or explosive chemicals are handled, including procedures for handling small releases of those chemicals."@en ;
+    skos:definition "Establish and put into use, in accordance with 29 CFR 1910.38, an emergency action plan for the entire plant that holds a covered process, where toxic, reactive, flammable or explosive chemicals are handled, including procedures for handling small releases of those chemicals."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000727" ;
     skos:prefLabel "Plan Process Emergency Response"@en ;
@@ -12056,7 +12056,7 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000716> ;
     skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
-    skos:definition "Evaluate at set intervals, such as at least every three years under OSHA PSM, whether the process safety procedures and practices are adequate and being followed, certify the result, respond to each finding and document that deficiencies are corrected."@en ;
+    skos:definition "Evaluate at set intervals, such as at least every three years under OSHA PSM, whether the process safety procedures and practices are adequate and being followed, certify the result, promptly determine and document a response to each finding, and document that deficiencies are corrected."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000728" ;
     skos:prefLabel "Audit Process Safety Compliance"@en ;
@@ -12090,7 +12090,7 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
         <https://www.ecfr.gov/current/title-40/section-98.252> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000678> ;
     skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
-    skos:definition "Monitor, calculate and control the emissions and greenhouse gases that the company's petroleum refineries and other facilities emit, from sources such as process heaters, catalytic cracking and coking units, flares, storage tanks and sulfur recovery plants; meet requirements such as operating each flare with a pilot flame present and sampling along the facility property boundary for benzene; and hold, for each source subject to 40 CFR part 70, a permit to operate that assures compliance by the source with all applicable requirements."@en ;
+    skos:definition "Monitor, calculate and control the emissions and greenhouse gases that the company's petroleum refineries and other facilities emit, from sources such as process heaters, catalytic cracking and coking units, flares, storage tanks and sulfur recovery plants; meet requirements such as operating each flare with a pilot flame present at all times when regulated material is routed to it, and sampling along the facility property boundary for benzene; and hold, for each source subject to 40 CFR part 70, a permit to operate that assures compliance by the source with all applicable requirements."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000730" ;
     skos:prefLabel "Manage Air Emissions and Greenhouse Gases"@en ;
@@ -12108,7 +12108,7 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
         <https://www.ecfr.gov/current/title-49/section-194.101> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000678> ;
     skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
-    skos:definition "Prevent discharges of oil from the aboveground containers and buried tanks of the facilities that store, refine, transfer or distribute it, detect releases from the tanks and connected underground piping of underground storage tank systems, immediately notify the National Response Center as soon as the person in charge has knowledge of a discharge of oil, report the discovery of released regulated substances at an underground storage tank site to the implementing agency within 24 hours or another reasonable period it specifies, respond to a confirmed release from an underground storage tank system, and prepare and submit response plans for oil discharged from a facility or from onshore oil pipelines, such as under 40 CFR parts 110, 112 and 280 and 49 CFR part 194 in the United States."@en ;
+    skos:definition "Prevent discharges of oil into or upon the navigable waters of the United States or adjoining shorelines from the aboveground containers and completely buried tanks of the non-transportation-related facilities that store, refine, transfer or distribute it; detect releases from the tanks and connected underground piping of underground storage tank systems, where the piping routinely contains product; immediately notify the National Response Center as soon as the person in charge has knowledge of a discharge of oil in violation of section 311(b)(3) of the Act, as 40 CFR 110.6 requires; report the discovery of released regulated substances at an underground storage tank site or in the surrounding area to the implementing agency within 24 hours or another reasonable period it specifies; respond to a confirmed release from a petroleum or hazardous substance underground storage tank system, other than tanks that 40 CFR 280.10(b) excludes and systems subject to RCRA Subtitle C corrective action; and prepare and submit a facility response plan for each non-transportation-related onshore facility that, because of its location, could reasonably be expected to cause substantial harm to the environment by discharging oil into or on the navigable waters or adjoining shorelines, and response plans for oil discharged from onshore oil pipelines, such as under 40 CFR parts 110, 112 and 280 and 49 CFR part 194 in the United States."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000731" ;
     skos:prefLabel "Prevent and Respond to Spills and Releases"@en ;
@@ -12124,7 +12124,7 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
         <https://www.ecfr.gov/current/title-40/section-419.10> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000678> ;
     skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
-    skos:definition "Manage the water the company's facilities withdraw, consume and discharge, holding a permit for each discharge of pollutants from a point source, such as the discharges of facilities that produce petroleum products, under the petroleum refining point source category; identify which of the solid wastes they generate are hazardous wastes and send those only to a designated facility; and dispose of, recycle, reuse or recover the wastes they generate, such as under 40 CFR parts 122, 419, 261 and 262 in the United States."@en ;
+    skos:definition "Manage the water the company's facilities withdraw, consume and discharge, holding a permit for each discharge of pollutants from a point source into waters of the United States, such as the discharges of facilities that produce petroleum products by topping and catalytic reforming, under the petroleum refining point source category; identify which of the solid wastes they generate are hazardous wastes and send those only to a designated facility; and dispose of, recycle, reuse or recover the wastes they generate, such as under 40 CFR parts 122, 419, 261 and 262 in the United States."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000732" ;
     skos:prefLabel "Manage Water and Waste"@en ;
@@ -17304,7 +17304,7 @@ Out of scope: Enterprise accounting policy, valuation policy, material technical
         <https://www.ecfr.gov/current/title-40/section-68.10> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000678> ;
     skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
-    skos:definition "Prevent or minimize the consequences of catastrophic releases of toxic, reactive, flammable or explosive chemicals from the processes that handle them, through process safety information, process hazard analysis, operating procedures, training, contractors, pre-startup safety review, mechanical integrity, hot work, management of change, incident investigation, emergency planning and compliance audits, as the OSHA process safety management standard requires in the United States; under EPA's requirements for owners or operators of stationary sources concerning the prevention of accidental releases, a covered process that is subject to that standard is in Program 3 unless it meets the requirements of 40 CFR 68.10(g); and track process safety performance with leading and lagging indicators, such as those of API RP 754 for the refining and petrochemical industries."@en ;
+    skos:definition "Prevent or minimize the consequences of catastrophic releases of toxic, reactive, flammable or explosive chemicals from the processes that handle them, through process safety information, process hazard analysis, operating procedures, training, contractors, pre-startup safety review, mechanical integrity, hot work, management of change, incident investigation, emergency planning and compliance audits, as the OSHA process safety management standard requires in the United States; manage each covered process that is subject to that standard under Program 3 of EPA's requirements for owners or operators of stationary sources concerning the prevention of accidental releases, unless it meets the requirements of 40 CFR 68.10(g); and track process safety performance with leading and lagging indicators, such as those of API RP 754 for the refining and petrochemical industries."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000716" ;
     skos:prefLabel "Manage Process Safety"@en ;
