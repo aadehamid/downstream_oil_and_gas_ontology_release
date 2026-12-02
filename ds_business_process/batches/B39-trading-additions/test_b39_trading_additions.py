@@ -12,7 +12,7 @@ first, DSBP-DEC-0011).
   dates, and quote the 10-Ks as examples. The two relabels and the related links are as listed.
 * The script refuses a merge whose fidelity words are missing, a removed process with children, an ID outside the
   reserved range, a source the core does not hold, and a text edit whose old text is not in its field once.
-* Checks V2 to V4 and V6 to V7 pass, V5 stays at 3; expected-changes.csv matches the lists; the README, the decision
+* Checks V2 to V4 and V6 to V8 pass (V8 where Java runs), V5 stays at 3; expected-changes.csv matches the lists; the README, the decision
   row and BUILD-STATUS state the figures, each computed from the data.
 * The release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050). This batch's test takes that
   comparison over from B28's.
@@ -90,6 +90,48 @@ def test_each_distinctive_item_stands_in_its_survivor(built, f):
     assert f["words"].casefold() in text.casefold()
 
 
+# Every content word of a removed process's definition and scope note stands in its survivor, or is on the reviewed
+# allow-list content-words.csv with the reason it is not a loss (round 1 review of B39, finding 12).
+CONTENT_WORDS = rows("content-words.csv")
+STOP = frozenset("""this that with from into which their they them these those when where what while also each other only
+such than then there have been being were will would should could shall must does done more most some same over under
+upon onto between before after about against within without through across along among both either neither every
+process processes including includes include""".split())
+SURVIVOR_TEXT = (SKOS.definition, SKOS.scopeNote, SKOS.prefLabel, SKOS.altLabel, SKOS.example, d.DSBP.primaryPurpose,
+                 d.DSBP.primaryOutputFlow, d.DSBP.keyInputFlow)
+
+
+def content_words(text: str) -> set[str]:
+    return {w for w in re.findall(r"[a-z][a-z-]*", text.casefold()) if len(w) >= 4 and w not in STOP}
+
+
+def survivor_text(g: rdflib.Graph, ident: str) -> str:
+    return " ".join(str(o) for p in SURVIVOR_TEXT for o in g.objects(node(ident), p))
+
+
+def test_every_content_word_of_a_removed_process_stands_in_its_survivor_or_is_allowed(before, built):
+    allowed = {(r["removed"], r["word"]) for r in CONTENT_WORDS}
+    missing, unused = [], set(allowed)
+    for m in MERGES:
+        old = " ".join(str(o) for p in (SKOS.definition, SKOS.scopeNote) for o in before[0].objects(node(m["removed"]), p))
+        for w in sorted(content_words(old) - content_words(survivor_text(built[0], m["survivor"]))):
+            unused.discard((m["removed"], w))
+            if (m["removed"], w) not in allowed:
+                missing.append((m["removed"], w))
+    assert missing == []
+    assert unused == set(), "an allow-list row no longer names a missing word"
+
+
+def test_each_allow_list_reason_quotes_its_survivor_truly(built):
+    survivor = {m["removed"]: m["survivor"] for m in MERGES}
+    for r in CONTENT_WORDS:
+        assert r["why"], r
+        text = survivor_text(built[0], survivor[r["removed"]]).casefold()
+        for q in re.findall(r'"([^"]+)"', r["why"]):
+            for part in q.split(" ... "):
+                assert part.casefold() in text, (r["removed"], r["word"], part)
+
+
 def test_every_removed_process_has_fidelity_rows_and_kinds():
     assert {f["removed"] for f in FIDELITY} == {m["removed"] for m in MERGES}
     for m in MERGES:
@@ -126,9 +168,29 @@ def test_a_removed_process_hands_its_labels_sources_inputs_and_notes_to_its_surv
         assert set(g0.objects(old, SKOS.altLabel)) <= alts
         assert set(g0.objects(old, DCTERMS.source)) <= set(g.objects(new, DCTERMS.source))
         assert set(g0.objects(old, d.DSBP.cadence)) <= set(g.objects(new, d.DSBP.cadence))
-        notes = [str(n) for n in g.objects(new, SKOS.editorialNote)]
-        for n in g0.objects(old, SKOS.editorialNote):
-            assert any(x.startswith(f"Merged from DSBP-P-{m['removed']} (") and x.endswith(str(n)) for x in notes)
+        for p in b39.HISTORY:
+            notes = [str(n) for n in g.objects(new, p)]
+            for n in g0.objects(old, p):
+                assert any(x.startswith(f"Merged from DSBP-P-{m['removed']} (") and x.endswith(str(n)) for x in notes)
+
+
+def test_a_removed_process_hands_its_key_inputs_to_its_survivor_or_the_tidy_list_drops_them(before, built):
+    """A key input is re-pointed (codes) on the way, so it is matched by the words before its bracket; input-tidy.csv
+    drops an input that became the survivor's own output or repeats another of its inputs."""
+    g0, g = before[0], built[0]
+    tidied = {(r["id"], r["input"].split(" (")[0]) for r in rows("input-tidy.csv")}
+    for m in MERGES:
+        inputs = [str(x).split(" (")[0] for x in g.objects(node(m["survivor"]), d.DSBP.keyInputFlow)]
+        for i in g0.objects(node(m["removed"]), d.DSBP.keyInputFlow):
+            head = str(i).split(" (")[0]
+            assert head in inputs or (m["survivor"], head) in tidied, (m["removed"], str(i))
+
+
+def test_each_tidied_input_was_on_its_survivor_and_has_a_reason(before, built):
+    survivors = {m["survivor"] for m in MERGES}
+    for r in rows("input-tidy.csv"):
+        assert r["id"] in survivors and r["why"], r
+        assert Literal(r["input"], lang="en") not in set(built[0].objects(node(r["id"]), d.DSBP.keyInputFlow))
 
 
 def test_each_survivor_carries_its_written_text_and_prior_label(before, built):
@@ -182,7 +244,11 @@ def test_a_relabeled_process_is_cited_by_its_new_label(before, built, code_of):
         for s in d.processes(g):
             for p in b39.TEXT_FIELDS:
                 for o in g.objects(s, p):
-                    assert f"{old} ({code_of[r['id']]}" not in str(o), (d.local_id(str(s)), old)
+                    t = str(o)
+                    assert f"{old} ({code_of[r['id']]}" not in t, (d.local_id(str(s)), old)
+                    assert f"{b39.dotted(code_of[r['id']])} {old}" not in t.replace(f"{b39.dotted(code_of[r['id']])} {r['label']}", ""), (d.local_id(str(s)), old)
+                    # the old label alone stands only as the start of the new label
+                    assert old not in t.replace(r["label"], ""), (d.local_id(str(s)), old)
 
 
 def test_the_short_runs_and_dotted_codes_are_re_pointed():
@@ -200,7 +266,8 @@ def test_history_is_left_as_written(before, built):
     for s in d.processes(g):
         if str(s).rsplit("-", 1)[1] in {m["survivor"] for m in MERGES}:
             continue
-        assert set(g0.objects(s, SKOS.editorialNote)) <= set(g.objects(s, SKOS.editorialNote)), s
+        for p in (*b39.HISTORY, SKOS.changeNote):
+            assert set(g0.objects(s, p)) <= set(g.objects(s, p)), (s, p)
 
 
 # Additions, relabels and links -----------------------------------------------------------------------------------
@@ -283,6 +350,16 @@ def test_a_text_edit_whose_old_text_is_missing_is_refused(before):
     e = dict(rows("text-edits.csv")[0], old="words the field does not hold")
     with pytest.raises(ValueError, match="exactly once"):
         b39.edit(copy(before[0]), [e])
+
+
+def test_a_tidy_row_for_a_process_that_is_not_a_survivor_is_refused(before):
+    with pytest.raises(ValueError, match="not a survivor"):
+        b39.tidy(copy(before[0]), [{"id": "000289", "input": "x", "why": "y"}], {"000310"})
+
+
+def test_a_tidy_row_whose_input_is_missing_is_refused(before):
+    with pytest.raises(ValueError, match="no key input"):
+        b39.tidy(copy(before[0]), [{"id": "000310", "input": "an input it does not hold", "why": "y"}], {"000310"})
 
 
 # The checks ---------------------------------------------------------------------------------------------------------

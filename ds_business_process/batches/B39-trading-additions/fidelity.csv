@@ -26,7 +26,7 @@ removed,kind,words,survivor_field
 000321,actor,vessel owners and operators,definition
 000321,charge,charter hire,definition
 000321,charge,deadfreight,definition
-000321,rule,charter party and contract-of-affreightment terms,definition
+000321,rule,"charter party, contract-of-affreightment and freight-agreement terms",definition
 000321,boundary,"demurrage, detention, despatch and delay compensation",scopeNote
 000321,boundary,batch 10 partition,scopeNote
 000321,boundary,chartering and voyage operations,scopeNote
@@ -157,3 +157,15 @@ removed,kind,words,survivor_field
 000384,rule,operational visibility of imbalance status does not constitute contractual imbalance calculation,scopeNote
 000384,rule,"not futures exchanges (CM-1-2-1-3-4, batch 08)",scopeNote
 000384,output,"never wasted, never overdrawn",primaryPurpose
+000242,boundary,"Process Counterparty Changes from Corporate Events (CM-1-2-1-2-4), not by the maintenance stage",scopeNote
+000321,term,"freight, laytime and voyage-cost determinants",scopeNote
+000312,term,contractual bases recorded at actualization,scopeNote
+000311,actor,rail service providers,definition
+000298,step,validating the applicable transportation charges and charge inputs for settlement,definition
+000312,boundary,commodity and channel settlement processes,scopeNote
+000320,boundary,the commodity's own settlement process where one stands apart,scopeNote
+000313,term,invoices and settlement data,definition
+000354,term,the claim's merit,definition
+000343,rule,regulatory reporting controls that are complete and functioning,definition
+000343,rule,controls that operate as designed,definition
+000321,term,freight-agreement terms,scopeNote

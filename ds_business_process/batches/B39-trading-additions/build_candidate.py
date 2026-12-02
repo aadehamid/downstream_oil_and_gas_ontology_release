@@ -67,6 +67,8 @@ FIELDS = {"definition": SKOS.definition, "scopeNote": SKOS.scopeNote, "altLabel"
           "primaryOutputFlow": d.DSBP.primaryOutputFlow, "keyInputFlow": d.DSBP.keyInputFlow}
 # What a removed process hands to its survivor as it is (besides its labels and editorial notes).
 CARRIED = (DCTERMS.source, d.DSBP.keyInputFlow, d.DSBP.cadence, SKOS.example)
+# Its history, kept on the survivor with a prefix that names it.
+HISTORY = (SKOS.editorialNote, DCTERMS.provenance)
 
 
 def _load(name: str, folder: str):
@@ -156,9 +158,10 @@ def merge(g: rdflib.Graph, merges: list[dict], survivors: list[dict], label_of: 
         for p in CARRIED:
             for o in g.objects(old, p):
                 g.add((new, p, o))
-        for note in g.objects(old, SKOS.editorialNote):
-            g.add((new, SKOS.editorialNote, Literal(
-                f"Merged from DSBP-P-{m['removed']} ({label_of[m['removed']]}), batch {BATCH}: {note}", lang="en")))
+        for p in HISTORY:
+            for note in g.objects(old, p):
+                g.add((new, p, Literal(
+                    f"Merged from DSBP-P-{m['removed']} ({label_of[m['removed']]}), batch {BATCH}: {note}", lang="en")))
         for s, p in list(g.subject_predicates(old)):
             g.remove((s, p, old))
             if s not in (old, new):
@@ -306,6 +309,7 @@ def repoint(g: rdflib.Graph, merges: list[dict], renamed: dict[str, tuple[str, s
     swaps = []  # (old phrase, new phrase), the longest first
     for old_label, old_code, new_label, new_code in pairs:
         swaps += [(f"{old_label} ({old_code}", f"{new_label} ({new_code}"),
+                  (f"{old_label} ({dotted(old_code)}", f"{new_label} ({dotted(new_code)}"),
                   (f"{old_label}, {old_code}", f"{new_label}, {new_code}"),
                   (f"{dotted(old_code)} {old_label}", f"{dotted(new_code)} {new_label}"),
                   (f"({old_label})", f"({new_label})")]
@@ -339,6 +343,18 @@ def repoint(g: rdflib.Graph, merges: list[dict], renamed: dict[str, tuple[str, s
                 if ident not in changed:
                     changed.append(ident)
     return changed
+
+
+def tidy(g: rdflib.Graph, rows: list[dict], survivors: set[str]) -> None:
+    """Drops a survivor's key input that, after the merge, is its own output or repeats another of its inputs. Refuses
+    a row for a process that is not a survivor and a value the survivor does not hold."""
+    for r in rows:
+        if r["id"] not in survivors:
+            raise ValueError(f"{r['id']}: input-tidy.csv names a process that is not a survivor")
+        lit = Literal(r["input"], lang="en")
+        if (node(r["id"]), d.DSBP.keyInputFlow, lit) not in g:
+            raise ValueError(f"{r['id']}: no key input {r['input']!r} to drop")
+        g.remove((node(r["id"]), d.DSBP.keyInputFlow, lit))
 
 
 def update_map(rows: list[dict], merges: list[dict], survivors: list[dict], relabels: list[dict],
@@ -384,6 +400,7 @@ def apply(g: rdflib.Graph, rows: list[dict]) -> tuple[list[dict], set[str], list
     written = (SKOS.definition, SKOS.scopeNote, d.DSBP.primaryPurpose, d.DSBP.primaryOutputFlow)
     skip = {node(s["id"]): written for s in survivors} | {node(a["id"]): TEXT_FIELDS for a in additions}
     changed = repoint(g, merges, renamed, code_of, label_of, skip)
+    tidy(g, _rows("input-tidy.csv"), {m["survivor"] for m in merges})
     for ident in sorted({s["id"] for s in survivors} | {r["id"] for r in relabels} | {e["id"] for e in edits}
                         | set(changed) | {x for r in related for x in (r["a"], r["b"])}):
         n = node(ident)
