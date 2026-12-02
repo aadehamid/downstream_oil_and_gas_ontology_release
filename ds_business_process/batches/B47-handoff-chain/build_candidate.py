@@ -1,5 +1,5 @@
-"""Batch B47: the refinery handoff chain, from the production plan through the schedule and blending to shipment,
-added on public evidence on top of batch B37 by script (DSBP-DEC-0127).
+"""Batch B47: the refinery handoff chain's link from certified fuel to shipment loading, added on public evidence on
+top of batch B37 by script (DSBP-DEC-0127).
 
 The owner approved, on 2026-12-02 in the project chat, restoring the main process chain from crude supply to planning,
 scheduling, blending and dispatch, with ISA-95 accepted as evidence ("All as recommended"). A link enters the core
@@ -7,28 +7,28 @@ only on the evidence rule of DSBP-DEC-0093: a tier-1 standard or regulator's rul
 public disclosures of 3 or more independent companies, checked term by term (the subject's work, the object's work and
 the predicate's meaning).
 
-This batch adds 3 facts, each a new relationship with no record among 1.2's facts, under neutral IDs:
+This batch adds 1 fact, a new relationship with no record among 1.2's facts, under a neutral ID:
 
-* DSBP-F-000010: Production Scheduling (DSBP-P-000218) dependsOnOutputOf Refinery Planning and Optimization
-  (DSBP-P-000128), on ISA-95 as NIST's publications state it: the production plan is passed from Level 4 to Level 3,
-  which consumes it to create the production schedule.
-* DSBP-F-000011: Blend and Certify Finished Fuels (DSBP-P-000734) dependsOnOutputOf Production Scheduling, on ISA-95's
-  Level 3 text as a NIST chapter reproduces it: the flow of production is governed by the sequence of operations.
-* DSBP-F-000012: Administer Scheduled Shipment Loading (DSBP-P-000106) requires Blend and Certify Finished Fuels, on
-  EPA's rule 40 CFR 1090.1310(b): a fuel manufacturer must make the gasoline and diesel measurements before fuel from a
-  batch leaves the facility.
+* DSBP-F-000012: Administer Scheduled Shipment Loading (DSBP-P-000106) requires Blend and Certify Finished Fuels
+  (DSBP-P-000734), on EPA's rule 40 CFR 1090.1310(b): a fuel manufacturer must make the gasoline and diesel
+  measurements before fuel from a batch leaves the facility.
 
 `facts.csv` has one row for each fact: its ID, ends and predicate, its evidence basis (a value of the core's
 evidence-basis list), its sources (a key of this folder's `sources.csv`, or the web address of a source already in
 the core), the sources cited as support only, each quotation with its source and section, the term-by-term check and
-the limits of the evidence. `sources.csv` lists the 2 sources this batch adds, read on 2026-12-02.
+the limits of the evidence. `sources.csv` lists the sources this batch adds: none.
 
-For each row the batch adds the direct triple and a fact node at `https://w3id.org/ds-bp/ontology/fact/<ID>`, shaped
-as batch B26 left the restored facts' nodes: typed `dsbp:CanonicalFact`, naming its subject, predicate and object,
-citing every source with `dcterms:source`, each source it rests on (its sources less the support) with
-`dsbp:evidenceSource`, its basis with `dsbp:evidenceBasis`, and the change note "Added by batch B47 under
-DSBP-DEC-0127.". The approved list gains each node and each source record added. The fact map, the removals list and
-the other maps do not change: no fact of 1.2 is restored.
+`held.csv` holds, in the same columns, the two links read for the chain that do not pass, DSBP-F-000010 (Production
+Scheduling on Refinery Planning and Optimization) and DSBP-F-000011 (Blend and Certify Finished Fuels on Production
+Scheduling): ISA-95's own text, as a NIST chapter gives it, does not state them, and only a NIST contractor report
+(tier 2) does. `held-sources.csv` lists those two NIST sources. Neither file enters the core; the IDs stay reserved.
+
+For each row of `facts.csv` the batch adds the direct triple and a fact node at
+`https://w3id.org/ds-bp/ontology/fact/<ID>`, shaped as batch B26 left the restored facts' nodes: typed
+`dsbp:CanonicalFact`, naming its subject, predicate and object, citing every source with `dcterms:source`, each source
+it rests on (its sources less the support) with `dsbp:evidenceSource`, its basis with `dsbp:evidenceBasis`, and the
+change note "Added by batch B47 under DSBP-DEC-0127.". The approved list gains each node and each source record added.
+The fact map, the removals list and the other maps do not change: no fact of 1.2 is restored.
 
 It writes the working core, the migration map, the approved list, the term map, the source map, the fact map and the
 removals list, and its test fails when a written file differs by one byte from a fresh run (DSBP-DEC-0050).
@@ -52,6 +52,9 @@ import dsbp_checks as d  # noqa: E402
 DECISION = "DSBP-DEC-0127"
 FACTS = HERE / "facts.csv"
 SOURCES = HERE / "sources.csv"
+HELD = HERE / "held.csv"
+HELD_SOURCES = HERE / "held-sources.csv"
+REGISTER = HERE.parents[1] / "registers" / "sources.csv"
 NOTE = f"Added by batch B47 under {DECISION}."
 COLUMNS = ["fact_id", "subject", "predicate", "object", "basis", "sources", "support", "evidence", "term_check",
            "limits"]
@@ -119,6 +122,12 @@ def read_sources(path: Path = SOURCES) -> dict[str, dict]:
     return sources
 
 
+def registered_tiers(path: Path = REGISTER) -> dict[str, str]:
+    """The tier of each source the source register lists, by web address."""
+    with path.open(newline="", encoding="utf-8") as fh:
+        return {r["address"]: r["tier"] for r in csv.DictReader(fh) if r["address"]}
+
+
 def read_facts(path: Path = FACTS, sources: dict[str, dict] | None = None) -> list[dict]:
     """The rows; refused when the columns differ, a fact ID is not in the batch's block or repeats, an end is not a
     neutral process ID or both ends are one process, the predicate is not one of the core's nine, the basis is not a
@@ -126,8 +135,10 @@ def read_facts(path: Path = FACTS, sources: dict[str, dict] | None = None) -> li
     address, names a source twice, names as support a source it does not cite, rests on no source once the support is
     left out, gives no quotation from a source it names or quotes a source it does not name, or has no term check or
     no limits. A three-companies row must name a company for each source it rests on, which this batch's rows do not
-    use."""
+    use. A regulator-or-standard row must rest on at least one tier-1 source: a key of the list with tier 1, or an
+    address the source register lists with tier 1."""
     sources = read_sources() if sources is None else sources
+    tiers = registered_tiers()
     with path.open(newline="", encoding="utf-8") as fh:
         reader = csv.DictReader(fh)
         if reader.fieldnames != COLUMNS:
@@ -161,6 +172,9 @@ def read_facts(path: Path = FACTS, sources: dict[str, dict] | None = None) -> li
             raise ValueError(f"{fid}: a source cited as support must be one of the row's sources")
         if not evidence_keys(r):
             raise ValueError(f"{fid}: a fact rests on at least one source that is not support only")
+        if r["basis"] == "regulator-or-standard" and not any(
+                (sources[k]["tier"] if k in sources else tiers.get(k, "")) == "1" for k in evidence_keys(r)):
+            raise ValueError(f"{fid}: a regulator-or-standard fact rests on at least one tier-1 source")
         if r["basis"] == "three-companies":
             raise ValueError(f"{fid}: this batch's script does not count companies; a three-companies fact needs "
                              f"B24's rules, with a company for each source and {MIN_COMPANIES} or more of them")

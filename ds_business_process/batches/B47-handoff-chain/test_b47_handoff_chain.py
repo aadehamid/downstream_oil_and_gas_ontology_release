@@ -1,15 +1,19 @@
-"""Tests for batch B47, the refinery handoff chain added on public evidence (DSBP-DEC-0127).
+"""Tests for batch B47, the refinery handoff chain's link from certified fuel to shipment loading (DSBP-DEC-0127).
 
-* `facts.csv` is pinned: the 3 facts, their ends, predicates, bases, sources, support and quotations. Each quotation
-  is word for word from the text saved beside the review (`QUOTES` below pins them here). Bad input is refused, with a
-  tamper test for each rule.
+* `facts.csv` is pinned: the fact, its ends, predicate, basis, sources, support and quotations. `QUOTES` pins the
+  quotations here; that each is word for word from its source was checked by hand and by the independent review
+  against the texts saved beside the review, which are not in the repository. Bad input is refused, with a tamper test
+  for each rule, a regulator-or-standard fact on no tier-1 source among them.
+* `held.csv` and `held-sources.csv` are pinned: the two links read for the chain that do not pass (DSBP-F-000010 and
+  DSBP-F-000011) and the two NIST sources they cite. The script refuses DSBP-F-000010, which rests on a tier 2 source
+  only, and nothing of either file is in the core.
 * Each fact's ends are what its term check says: the processes' labels are those the core gives them.
-* Each node's shape: type, ends, predicate, basis, every source cited, the sources it rests on named with
+* The node's shape: type, ends, predicate, basis, every source cited, the sources it rests on named with
   `dsbp:evidenceSource` and the support left out, the change note, and no `dsbp:evidenceRow`.
-* Nothing else changes: the core is B37's with the 3 direct triples, the 3 nodes and the 2 new source records; the
-  maps and the removals list are B37's; the approved list is B37's with the 3 nodes and the 2 sources.
+* Nothing else changes: the core is B37's with the direct triple and the node; the maps and the removals list are
+  B37's; the approved list is B37's with the node.
 * Checks V2 to V4 and V6 to V8 pass, V5 stays at 3, and the taxonomy gate holds with B28's list.
-* Competency question 39's graph part now finds the chain: what depends on the plan and on the schedule.
+* Competency question 39's graph part still finds nothing from the plan: `requires` is not one of its predicates.
 * The crude supply fact read for the chain, DSBP-P-000368 dependsOnOutputOf DSBP-P-000128, stays held: it is not in
   the core, and B22's dispositions still hold it.
 * The README, the decision row and BUILD-STATUS state the facts and the figures, each computed from the data.
@@ -47,11 +51,13 @@ EPA = "https://www.ecfr.gov/current/title-40/section-1090.1310"
 GCR = "https://nvlpubs.nist.gov/nistpubs/gcr/2019/NIST.GCR.19-022.pdf"
 CH63 = "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=821207"
 FACTS = {
+    "DSBP-F-000012": ("DSBP-P-000106", "requires", "DSBP-P-000734", "regulator-or-standard", [EPA], []),
+}
+HELD_FACTS = {
     "DSBP-F-000010": ("DSBP-P-000218", "dependsOnOutputOf", "DSBP-P-000128", "regulator-or-standard",
                       ["nist-gcr-19-022", "nist-isa95-ch63", SNF], ["nist-isa95-ch63", SNF]),
     "DSBP-F-000011": ("DSBP-P-000734", "dependsOnOutputOf", "DSBP-P-000218", "regulator-or-standard",
                       ["nist-isa95-ch63", "nist-gcr-19-022", SNF], [SNF]),
-    "DSBP-F-000012": ("DSBP-P-000106", "requires", "DSBP-P-000734", "regulator-or-standard", [EPA], []),
 }
 LABELS = {"DSBP-P-000128": "Refinery Planning and Optimization", "DSBP-P-000218": "Production Scheduling",
           "DSBP-P-000734": "Blend and Certify Finished Fuels", "DSBP-P-000106": "Administer Scheduled Shipment Loading"}
@@ -68,6 +74,8 @@ QUOTES = {
         "Enterprise-Control System Integration Part 1: Models and Terminology (ANSI/ISA 2000).",
         "Level 4 performs the following major functions: capacity planning, plant production scheduling, materials "
         "requirements planning, and all manufacturing-related purchasing.",
+        "It establishes and modifies the basic plant production schedule for orders received based on resource "
+        "availability changes, energy sources available, power demand levels, and maintenance requirements.",
         "The crude oil scheduling is based on the current information on arrival of crude oil vessels or carriers, "
         "crude composition in different tanks, and the optimal crude feed to the crude distillation units (CDUs) from "
         "the production plan."],
@@ -135,36 +143,55 @@ def fresh(b37) -> rdflib.Graph:
 
 # The facts ------------------------------------------------------------------------------------------------------------
 
-def test_the_facts_are_pinned():
-    rows = b47.read_facts()
-    assert [r["fact_id"] for r in rows] == list(FACTS)
+def check_pinned(rows: list[dict], facts: dict) -> None:
+    assert [r["fact_id"] for r in rows] == list(facts)
     for r in rows:
-        s, p, o, basis, sources, support = FACTS[r["fact_id"]]
+        s, p, o, basis, sources, support = facts[r["fact_id"]]
         assert (r["subject"], r["predicate"], r["object"], r["basis"]) == (s, p, o, basis)
         assert b47.source_keys(r) == sources
         assert b47._split(r["support"]) == support
         assert re.findall(r'"([^"]+)"', r["evidence"]) == QUOTES[r["fact_id"]]
 
 
+def held_sources() -> dict[str, dict]:
+    return b47.B5.read_sources(b47.HELD_SOURCES)
+
+
+def test_the_facts_are_pinned():
+    check_pinned(b47.read_facts(), FACTS)
+
+
+def test_the_held_links_are_pinned_and_the_script_refuses_the_one_on_tier_2_only():
+    check_pinned(rows_of("held.csv"), HELD_FACTS)
+    assert not set(FACTS) & set(HELD_FACTS)
+    with pytest.raises(ValueError, match="DSBP-F-000010: a regulator-or-standard fact rests on at least one tier-1"):
+        b47.read_facts(b47.HELD, held_sources())
+    for r in rows_of("held.csv"):
+        assert r["limits"].startswith("Held: ")
+
+
 def test_each_term_check_names_both_ends_by_their_core_labels(built):
     g = built[0]
-    for r in b47.read_facts():
+    for r in b47.read_facts() + rows_of("held.csv"):
         for end in (r["subject"], r["object"]):
             assert str(g.value(proc(end), SKOS.prefLabel)) == LABELS[end]
             assert LABELS[end] in r["term_check"], (r["fact_id"], end)
         assert r["predicate"] in r["term_check"]
 
 
-def test_the_new_sources_are_nist_s_and_the_others_are_in_b37s_core(b37):
-    sources = b47.read_sources()
-    assert {k: s["url"] for k, s in sources.items()} == {"nist-isa95-ch63": CH63, "nist-gcr-19-022": GCR}
+def test_the_batch_adds_no_source_and_the_held_sources_are_nist_s(b37):
+    assert b47.read_sources() == {}
+    held = held_sources()
+    assert {k: (s["url"], s["tier"]) for k, s in held.items()} == {"nist-isa95-ch63": (CH63, "1"),
+                                                                    "nist-gcr-19-022": (GCR, "2")}
     for url in (SNF, EPA):
         assert (URIRef(url), RDF.type, DCTERMS.BibliographicResource) in b37[0]
 
 
 def test_iso_and_iec_text_is_not_quoted():
-    for name in ("facts.csv", "sources.csv", "README.md"):
-        text = (HERE / name).read_text(encoding="utf-8")
+    texts = [(HERE / n).read_text(encoding="utf-8") for n in ("facts.csv", "held.csv", "sources.csv",
+                                                               "held-sources.csv", "README.md")]
+    for text in texts + [row(b47.DECISION)]:
         assert "iso.org" not in text and "webstore.iec.ch" not in text and "webstore.ansi.org" not in text
 
 
@@ -188,29 +215,22 @@ def test_each_node_has_its_shape(built):
         assert len(list(g.triples((n, None, None)))) == 6 + len(urls) + len(rests)
 
 
-def test_the_new_source_records_are_complete(built):
+def test_nothing_of_the_held_links_is_in_the_core(built):
     g = built[0]
-    for src in b47.read_sources().values():
-        iri = URIRef(src["url"])
-        for p in (DCTERMS.title, DCTERMS.publisher, DCTERMS.hasVersion, DCTERMS.issued, d.DSBP.accessDate):
-            assert g.value(iri, p) is not None, (iri, p)
+    for fid, (s, p, o, *_rest) in HELD_FACTS.items():
+        assert (proc(s), d.DSBP[p], proc(o)) not in g
+        assert (node(fid), None, None) not in g
+    for url in (GCR, CH63):
+        assert not any(URIRef(url) in t for t in g)
 
 
-def test_the_chain_runs_from_the_plan_to_shipment(built):
-    g = built[0]
-    chain = [("DSBP-P-000218", "dependsOnOutputOf", "DSBP-P-000128"),
-             ("DSBP-P-000734", "dependsOnOutputOf", "DSBP-P-000218"),
-             ("DSBP-P-000106", "requires", "DSBP-P-000734")]
-    assert all((proc(s), d.DSBP[p], proc(o)) in g for s, p, o in chain)
-
-
-def test_cq39_s_graph_part_finds_the_chain(built):
+def test_cq39_s_graph_part_still_finds_nothing_from_the_plan(built):
     """CQ 39 follows dependsOnOutputOf, triggeredBy and informedBy from a changed process to what relies on it."""
     q = """PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
            SELECT ?affected WHERE { ?affected (dsbp:dependsOnOutputOf|dsbp:triggeredBy|dsbp:informedBy)+ ?changed }"""
     found = {str(r.affected).rsplit("/", 1)[1]
              for r in built[0].query(q, initBindings={"changed": proc("DSBP-P-000128")})}
-    assert found == {"DSBP-P-000218", "DSBP-P-000734"}
+    assert found == set()
 
 
 def test_the_crude_supply_fact_read_stays_held(built):
@@ -248,16 +268,17 @@ def tampered(tmp_path, **change) -> Path:
 
 @pytest.mark.parametrize("change, message", [
     ({"fact_id": "DSBP-F-000003"}, "block"),
-    ({"fact_id": "DSBP-F-000011"}, "block"),
-    ({"subject": "DSBP-P-000128"}, "two different processes"),
-    ({"subject": "CM-1-1-4"}, "two different processes"),
+    ({"fact_id": "DSBP-F-000020"}, "block"),
+    ({"subject": "DSBP-P-000734"}, "two different processes"),
+    ({"subject": "CM-1-1-3-6-2"}, "two different processes"),
     ({"predicate": "follows"}, "nine predicates"),
     ({"basis": "source-confirmed"}, "evidence-basis list"),
     ({"basis": "three-companies"}, "does not count companies"),
-    ({"sources": "nist-gcr-19-022; nist-gcr-19-022"}, "each source once"),
-    ({"sources": "nist-gcr-19-022; nist-isa95-ch63; unknown-key"}, "neither a key"),
-    ({"support": "nist-gcr-19-022; nist-isa95-ch63; " + SNF}, "at least one source"),
-    ({"support": EPA}, "must be one of the row's sources"),
+    ({"sources": f"{EPA}; {EPA}"}, "each source once"),
+    ({"sources": f"{EPA}; unknown-key"}, "neither a key"),
+    ({"support": EPA}, "at least one source"),
+    ({"support": SNF}, "must be one of the row's sources"),
+    ({"sources": SNF, "evidence": SNF + ', section 2: "x"'}, "at least one tier-1 source"),
     ({"term_check": " "}, "term check"),
     ({"limits": ""}, "limits"),
 ])
@@ -269,19 +290,25 @@ def test_a_broken_row_is_refused(tmp_path, change, message):
 def test_a_quotation_of_a_source_not_named_is_refused(tmp_path):
     r = rows_of("facts.csv")[0]
     with pytest.raises(ValueError, match="one quotation part"):
-        b47.read_facts(tampered(tmp_path, evidence=r["evidence"] + ' || ' + EPA + ', (b): "x"'))
+        b47.read_facts(tampered(tmp_path, evidence=r["evidence"] + ' || ' + SNF + ', section 2: "x"'))
 
 
 def test_a_source_named_but_not_quoted_is_refused(tmp_path):
-    r = rows_of("facts.csv")[0]
     with pytest.raises(ValueError, match="one quotation part"):
-        b47.read_facts(tampered(tmp_path, evidence=r["evidence"].split(" || ", 1)[1]))
+        b47.read_facts(tampered(tmp_path, sources=f"{EPA}; {SNF}", support=SNF))
 
 
 def test_the_same_link_twice_is_refused(tmp_path):
     rows = rows_of("facts.csv")
     rows.append(dict(rows[0], fact_id="DSBP-F-000013"))
     with pytest.raises(ValueError, match="listed twice"):
+        b47.read_facts(write(tmp_path, rows))
+
+
+def test_the_same_id_twice_is_refused(tmp_path):
+    rows = rows_of("facts.csv")
+    rows.append(dict(rows[0], object="DSBP-P-000218"))
+    with pytest.raises(ValueError, match="block"):
         b47.read_facts(write(tmp_path, rows))
 
 
@@ -292,7 +319,7 @@ def test_wrong_columns_are_refused(tmp_path):
 
 
 def test_a_source_key_or_address_of_an_earlier_list_is_refused(tmp_path):
-    rows = rows_of("sources.csv")
+    rows = rows_of("held-sources.csv")
     with pytest.raises(ValueError, match="earlier list"):
         b47.read_sources(write(tmp_path, [dict(rows[0], key="ecfr-40-1090-1310")], "sources.csv"))
     with pytest.raises(ValueError, match="earlier list"):
@@ -308,7 +335,7 @@ def test_an_end_outside_the_core_is_refused(b37):
 
 def test_a_link_already_in_the_core_is_refused(b37):
     g = fresh(b37)
-    g.add((proc("DSBP-P-000218"), d.DSBP.dependsOnOutputOf, proc("DSBP-P-000128")))
+    g.add((proc("DSBP-P-000106"), d.DSBP.requires, proc("DSBP-P-000734")))
     with pytest.raises(ValueError, match="already in B37's core"):
         b47.apply(g, b47.read_facts(), b47.read_sources())
 
@@ -316,13 +343,14 @@ def test_a_link_already_in_the_core_is_refused(b37):
 def test_a_new_source_the_core_already_holds_is_refused(b37):
     g = fresh(b37)
     g.add((URIRef(GCR), RDF.type, DCTERMS.BibliographicResource))
+    rows = [dict(r, sources=f"{EPA}; nist-gcr-19-022", support="nist-gcr-19-022") for r in b47.read_facts()]
     with pytest.raises(ValueError, match="cite it by its address"):
-        b47.apply(g, b47.read_facts(), b47.read_sources())
+        b47.apply(g, rows, held_sources())
 
 
 def test_an_address_the_core_does_not_hold_is_refused(b37):
     rows = b47.read_facts()
-    rows[2] = dict(rows[2], sources="https://www.ecfr.gov/current/title-40/section-1090.9999")
+    rows[0] = dict(rows[0], sources="https://www.ecfr.gov/current/title-40/section-1090.9999")
     with pytest.raises(ValueError, match="not a source"):
         b47.apply(fresh(b37), rows, b47.read_sources())
 
@@ -333,23 +361,21 @@ def test_an_address_the_core_does_not_hold_is_refused(b37):
 def counts(b37, built):
     added, removed = set(built[0]) - set(b37[0]), set(b37[0]) - set(built[0])
     nodes = {node(f) for f in FACTS}
-    new_sources = {URIRef(s["url"]) for s in b47.read_sources().values()}
     procs = d.processes(built[0])
     return {"added": len(added), "removed": len(removed),
             "direct": sum(1 for t in added if t[0] in procs and t[2] in procs),
             "on_nodes": sum(1 for t in added if t[0] in nodes), "nodes": len(nodes),
-            "on_sources": sum(1 for t in added if t[0] in new_sources), "sources": len(new_sources),
             "processes": len(procs), "facts": len(set(built[0].subjects(RDF.type, d.DSBP.CanonicalFact))),
             "facts_before": len(set(b37[0].subjects(RDF.type, d.DSBP.CanonicalFact)))}
 
 
 def test_nothing_else_changes(b37, built, counts):
     assert counts["removed"] == 0
-    assert counts["added"] == counts["direct"] + counts["on_nodes"] + counts["on_sources"]
+    assert counts["added"] == counts["direct"] + counts["on_nodes"]
     assert counts["direct"] == len(FACTS)
     for i in (1, 3, 4, 5, 6):
         assert built[i] == b37[i], i
-    assert built[2] - b37[2] == {str(node(f)) for f in FACTS} | {GCR, CH63}
+    assert built[2] - b37[2] == {str(node(f)) for f in FACTS}
     assert b37[2] <= built[2]
 
 
@@ -377,8 +403,8 @@ def test_a_fact_without_its_node_fails_v2(baseline, built):
 
 def test_without_the_approvals_v3_fails(baseline, built):
     g, rows, approved = built[0], built[1], built[2]
-    fails = d.only_approved_changed(baseline, g, rows, approved - {str(node("DSBP-F-000010")), GCR}, IGNORE)
-    assert any("DSBP-F-000010" in f for f in fails) and any("NIST.GCR.19-022" in f for f in fails)
+    fails = d.only_approved_changed(baseline, g, rows, approved - {str(node("DSBP-F-000012"))}, IGNORE)
+    assert any("DSBP-F-000012" in f for f in fails)
 
 
 def java_works() -> bool:
@@ -439,11 +465,10 @@ def row(ident: str) -> str:
 
 def test_the_readme_states_the_facts_and_figures(counts):
     text, c = flat(HERE / "README.md"), counts
-    for fid, (s, p, o, *_rest) in FACTS.items():
+    for fid, (s, p, o, *_rest) in {**FACTS, **HELD_FACTS}.items():
         assert f"| {fid} | {s} {LABELS[s]} | {p} {o} {LABELS[o]} |" in text, fid
-    assert figures(r"The core gains N triples: N direct triples, N on the N fact nodes and N on the N new source "
-                   r"records", text) == [c["added"], c["direct"], c["on_nodes"], c["nodes"], c["on_sources"],
-                                         c["sources"]]
+    assert figures(r"The core gains N triples: N direct triple and N on the fact node", text) == [
+        c["added"], c["direct"], c["on_nodes"]]
     assert figures(r"It holds N processes and N fact nodes, up from N", text) == [
         c["processes"], c["facts"], c["facts_before"]]
     assert figures(r"V5 stays at N", text) == [V5, V5]
@@ -457,7 +482,11 @@ def test_the_decision_row_holds_the_facts_and_figures(counts):
     for fid in FACTS:
         assert fid in text
     assert figures(r"The core gains N triples", text) == [c["added"]]
+    assert figures(r"it holds N processes and N fact nodes", text) == [c["processes"], c["facts"]]
+    assert figures(r"reports B28's N known failures", text) == [TAXONOMY_FAILS]
     assert figures(r"V5 stays at N", text) == [V5]
+    for fid in HELD_FACTS:
+        assert fid in text
     assert '"All as recommended"' in text
     assert "its test takes the byte comparison over from B37's" in text
     register = (HERE.parents[1] / "registers" / "decision-register.md").read_text(encoding="utf-8")
@@ -465,10 +494,10 @@ def test_the_decision_row_holds_the_facts_and_figures(counts):
     assert ids == sorted(ids) and b47.DECISION in ids
 
 
-def test_build_status_records_the_batch(counts):
+def test_build_status_records_the_batch():
     status = flat(HERE.parents[1] / "BUILD-STATUS.md")
     assert "B47 applied on top (DSBP-DEC-0127, " in status
-    assert "DSBP-F-000010 to DSBP-F-000012" in status
+    assert "DSBP-F-000012" in status and "DSBP-F-000010 and DSBP-F-000011 stay out" in status
 
 
 def test_b37s_readme_notes_the_handover():
