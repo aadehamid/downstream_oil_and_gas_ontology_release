@@ -31,7 +31,7 @@ The custody transfer measurement is the event both sides share. Under BLM's rule
 
 Each eCFR and 10-K passage is quoted from the page opened on 2026-12-02. API's standards are paid documents, so the rows cite their titles and editions as API's 2025 Petroleum Measurement catalogue lists them, and quote nothing. The catalogue shows that Chapters 6.1 and 6.7, the LACT chapters usually cited, are superseded by Chapter 6.4A, so this batch cites 6.4A.
 
-The line rests on the BLM rule and the two API titles alone. The three 10-Ks support the placement only: they describe gathering from the wellhead or battery and name no LACT unit. Plains is a midstream company, not a refiner; it counts as one of the 3 or more independent companies the evidence rule asks for, as it did for Midstream & Logistics in batch B5. MPLX and Delek Logistics are refiners' logistics companies.
+The line rests on the BLM rule and the two API titles alone. The three 10-Ks support the placement only: Plains and Delek Logistics describe gathering from the wellhead or battery, and none of the three names a LACT unit. Plains is a midstream company, not a refiner; it counts as one of the 3 or more independent companies the evidence rule asks for, as it did for Midstream & Logistics in batch B5. MPLX and Delek Logistics are refiners' logistics companies.
 
 Limitation: BLM's rule binds Federal and Indian leases only. It is cited for what a LACT unit is and where it sits, which API MPMS Chapter 6.4A covers for the industry at large; state rules differ in detail.
 
