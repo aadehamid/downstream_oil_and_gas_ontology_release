@@ -2,7 +2,7 @@
 
 This batch brings 1.2's organization module across to the new namespace, through the ontology skill's `references/new-module.md`. It is the second module after the core, after the lane module (batch B29).
 
-Status: applied as a candidate, DSBP-DEC-0106 (proposed, delegated under DSBP-DEC-0040, pending the independent review). There is no release: the module's 1.0.0 waits for the owner's approval (`new-module.md`, rule 4). `build_candidate.py` writes the module, its shapes, manifest and change log under `../../ontology/organization/`, the module's map, its approved list and its files map under `../../migration/`, and competency question 60's query and answer under `../../regression/`.
+Status: applied as a candidate, DSBP-DEC-0106 (decided, delegated under DSBP-DEC-0040, after the independent review). There is no release: the module's 1.0.0 waits for the owner's approval (`new-module.md`, rule 4). `build_candidate.py` writes the module, its shapes, manifest and change log under `../../ontology/organization/`, the module's map, its approved list and its files map under `../../migration/`, and competency question 60's query and answer under `../../regression/`.
 
 ## Who decided the split
 
