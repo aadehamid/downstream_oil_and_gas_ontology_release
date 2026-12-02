@@ -163,7 +163,7 @@ CAPABILITIES = [
     ("supervisory-control-and-data-acquisition", "Supervisory control and data acquisition", "SCADA",
      None,
      "Gathers and processes data and applies operational controls over long distances, as on pipeline systems.",
-     ["nist-scada", "ecfr-49-195-446"]),
+     ["nist-scada", "ecfr-49-195-446-2026-11-01"]),
     ("manufacturing-execution", "Manufacturing execution", "MES", "isa-95-level-3",
      "Manages manufacturing operations, as manufacturing execution systems (MES) do at Level 3 of the ISA-95 model, "
      "as ISA's overview of the standard describes it.",
