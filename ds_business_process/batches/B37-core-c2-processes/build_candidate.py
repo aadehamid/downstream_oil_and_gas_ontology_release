@@ -15,7 +15,9 @@ External Affairs and 1 at level 3 under Refinery Asset Reliability and Turnaroun
 * `scope-notes.csv`: the scope note of each new process, and for an existing process a sentence it gains (`append`),
   a scope note this batch rewrites (`replace`, with the old note in `replaces`) or one it takes out (`remove`);
 * `definitions.csv`: the two existing definitions the stand-in widened (decision pack 5, C2-S-6 and C2-S-8), with the
-  old definition, the new one and the evidence rows behind the new words.
+  old definition, the new one and the evidence rows behind the new words;
+* `amendments.csv`: a dated sentence added to an existing text of 1.2 (a scope note, an editorial note or
+  `dsbp:primaryPurpose`), with the old text and the new one, which keeps the old text whole and adds to its end.
 
 The script gives the new processes the next free neutral IDs, in the file's order, after the highest ID the core and
 the migration map hold, and refuses any ID outside the reserved range DSBP-P-000733 to DSBP-P-000739. Each new process
@@ -26,7 +28,8 @@ dcterms:source for each source its rows of `evidence.csv` name. A widened defini
 the core is cited as it is.
 
 It refuses what B36's script refuses, and also: an ID outside the reserved range; a definition or scope-note row for
-an existing process whose label, or whose old text, is not the core's; and a widened definition with no evidence.
+an existing process whose label, or whose old text, is not the core's; a widened definition with no evidence; and an
+amendment that does not keep the old text whole at its start.
 
 The migration, term, source and fact maps and the removals list are B36's, which are B28's: a new process has no
 baseline concept, so no map row. The approved list gains the 7 new IDs, the existing processes this batch changes and
@@ -53,6 +56,7 @@ EVIDENCE = HERE / "evidence.csv"
 SOURCES = HERE / "sources.csv"
 SCOPE_NOTES = HERE / "scope-notes.csv"
 DEFINITIONS = HERE / "definitions.csv"
+AMENDMENTS = HERE / "amendments.csv"
 # The neutral IDs reserved for this batch.
 RESERVED = range(733, 740)
 # The sources the research cites that the core already holds, by the research's key (and the California Energy
@@ -78,6 +82,9 @@ SCOPE_NOTE = f"Scope note extended by batch B37 under {DECISION}."
 REVISED_NOTE = f"Scope note revised by batch B37 under {DECISION}."
 DEFINITION_NOTE = f"Definition and scope note revised by batch B37 under {DECISION}."
 MODES = {"new", "append", "replace", "remove"}
+# The texts of an existing process an amendment may add a dated sentence to.
+AMENDABLE = {"skos:scopeNote": SKOS.scopeNote, "skos:editorialNote": SKOS.editorialNote,
+             "dsbp:primaryPurpose": d.DSBP.primaryPurpose}
 
 
 def _load(name: str, folder: str):
@@ -155,6 +162,16 @@ def read_definitions(path: Path = DEFINITIONS) -> list[dict]:
     return rows
 
 
+def read_amendments(path: Path = AMENDMENTS) -> list[dict]:
+    rows = _rows(path)
+    for r in rows:
+        if r["property"] not in AMENDABLE:
+            raise ValueError(f"{r['target']}: {r['property']!r} is not a text an amendment may change")
+        if not r["old"].strip() or not r["new"].startswith(r["old"]) or not r["new"][len(r["old"]):].strip():
+            raise ValueError(f"{r['target']}: an amendment keeps the old text whole and adds to its end")
+    return rows
+
+
 def assign(g: rdflib.Graph, rows: list[dict], expected: list[dict]) -> dict[str, str]:
     """Working key -> neutral ID, in the file's order, inside the reserved range."""
     n = B36.next_number(g, rows)
@@ -190,7 +207,8 @@ def _existing(g: rdflib.Graph, procs: set, target: str, label: str) -> URIRef:
 
 
 def apply(g: rdflib.Graph, rows: list[dict], expected: list[dict], evidence: dict[str, dict],
-          sources: dict[str, dict], notes: list[dict], definitions: list[dict]) -> tuple[set[str], list[dict]]:
+          sources: dict[str, dict], notes: list[dict], definitions: list[dict],
+          amendments: list[dict] | None = None) -> tuple[set[str], list[dict]]:
     """Applies the batch to g in place. Returns what check V3 must approve and one row per new process (its key, ID,
     label, parent ID, level and the source IRIs it cites)."""
     ids = assign(g, rows, expected)
@@ -277,6 +295,15 @@ def apply(g: rdflib.Graph, rows: list[dict], expected: list[dict], evidence: dic
             g.add((s, SKOS.scopeNote, Literal(n["scope_note"], lang="en")))
         modes.setdefault(s, set()).add(n["mode"])
         approved.add(n["target"])
+    for a in read_amendments() if amendments is None else amendments:
+        s = _existing(g, procs, a["target"], a["label"])
+        prop, old = AMENDABLE[a["property"]], Literal(a["old"], lang="en")
+        if (s, prop, old) not in g:
+            raise ValueError(f"{a['target']}: no {a['property']} of B36's core reads as the old text this row gives")
+        g.remove((s, prop, old))
+        g.add((s, prop, Literal(a["new"], lang="en")))
+        modes.setdefault(s, set()).add("amend")
+        approved.add(a["target"])
     # One change note per existing process this batch changes: the widest change it makes.
     for s, made in modes.items():
         note = (DEFINITION_NOTE if "definition" in made else SCOPE_NOTE if made == {"append"} else REVISED_NOTE)

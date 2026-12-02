@@ -8,7 +8,8 @@ It reads the lists that hold the sources, and the working core for what cites th
 * `../batches/B6-sources/register.csv`: 1.2's cited sources, each checked at its web address, with its disposition;
 * `../foundations/survey-register.md`: its survey table (one row per standard, framework or ontology surveyed) and
   its standards-by-module table (one row per module, naming the standards for it, with those read for decisions); a
-  surveyed standard that a batch's list also holds keeps its survey row, with its address on the batch's row;
+  surveyed standard that a batch's list also holds, under a key named in `HANDOVER`, keeps its survey row, with its
+  address on the batch's row;
 * `../ontology/core/core.ttl` and each module after it (`../ontology/<module>/<module>.ttl`, since batch B29): every
   `dcterms:source`, and the source author's answers 1.2 cites, which no list holds.
 
@@ -36,6 +37,9 @@ ROOT = HERE.parent
 BATCHES = ROOT / "batches"
 B6 = BATCHES / "B6-sources" / "register.csv"
 SURVEY = ROOT / "foundations" / "survey-register.md"
+# The batch keys that may take a surveyed standard's address from the survey register's row: ISO 14224, cited by
+# batch B37 (DSBP-DEC-0112).
+HANDOVER = {"iso-14224-2016"}
 CORE = ROOT / "ontology" / "core" / "core.ttl"
 OUT_CSV = HERE / "sources.csv"
 OUT_MD = HERE / "sources.md"
@@ -165,9 +169,11 @@ def working_release() -> rdflib.Graph:
 
 def build_rows(core: rdflib.Graph) -> list[dict]:
     rows = _batch_rows() + _b6_rows() + _survey_rows()
-    # A standard the survey register lists and a batch later cites (ISO 14224, batch B37, DSBP-DEC-0112) keeps its
-    # survey row, but its address moves to the batch's row, which counts its citations.
-    held = {r["address"]: r["key"] for r in rows if r["listed_in"].startswith("batches/") and r.get("address")}
+    # A standard the survey register lists and a batch later cites keeps its survey row, but its address moves to the
+    # batch's row, which counts its citations. Only the batch keys in HANDOVER may take a survey row's address; any
+    # other address on two rows is still refused below.
+    held = {r["address"]: r["key"] for r in rows
+            if r["listed_in"].startswith("batches/") and r.get("address") and r["key"] in HANDOVER}
     for r in rows:
         if r["listed_in"].startswith("foundations/") and r.get("address") in held:
             r["note"] += (f" Its address, {r['address']}, is on the row {held[r['address']]}, which counts its "

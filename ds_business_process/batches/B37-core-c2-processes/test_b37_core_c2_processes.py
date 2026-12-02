@@ -8,6 +8,10 @@
   and testing sentence, and Manage Pipeline Integrity's note writes its side of the pipelines boundary.
 * ISO 14224 is cited by link and title only: its evidence row quotes nothing, no term rests on it, and no iso.org text
   is in the batch's files or the core.
+* Refinery Asset Reliability and Turnaround Coordination's three texts of 1.2 that left maintenance execution out keep
+  their words and gain one dated sentence each, which records the owner's approval as the assignment they wait for.
+* The reworded clauses say no more than their passages: no renewable fuels in the blending definition, the timing only
+  on the measurements of gasoline and diesel batches, and paragraph (f)'s verbs in the pipeline integrity definition.
 * Each boundary is written on both sides, and each existing process changes only as the files say.
 * Bad input is refused, each case with a tamper test.
 * Nothing else changes: the core is B36's with the triples above, and the maps and the removals list are B36's.
@@ -201,7 +205,8 @@ def test_refinery_asset_reliability_is_widened_and_its_label_stays(b36, built):
     assert REFINERY_NOTE in notes
     # The condition note and B36's sentence, which said this process does no maintenance work, leave; the note of
     # 1.2 that "Does not own ... unless separately assigned" stays.
-    assert before - notes == {r["replaces"] for r in b37.read_scope_notes() if r["target"] == "DSBP-P-000688"}
+    amended = {a["old"] for a in b37.read_amendments() if a["property"] == "skos:scopeNote"}
+    assert before - notes == {r["replaces"] for r in b37.read_scope_notes() if r["target"] == "DSBP-P-000688"} | amended
     assert not any("unless separately approved" in n or "does not do the maintenance work" in n for n in notes)
     assert len(notes) == len(before) - 1
 
@@ -211,6 +216,46 @@ def test_terminal_services_gains_the_sampling_and_testing_sentence_only(b36, bui
     added = {str(n) for n in built[0].objects(s, SKOS.scopeNote)} - {str(n) for n in b36[0].objects(s, SKOS.scopeNote)}
     assert added == {TERMINAL}
     assert "certif" not in TERMINAL
+
+
+def test_refinery_asset_reliability_s_texts_of_1_2_record_the_assignment(b36, built):
+    g, s = built[0], proc("DSBP-P-000688")
+    amendments = b37.read_amendments()
+    assert {a["property"] for a in amendments} == {"skos:scopeNote", "skos:editorialNote", "dsbp:primaryPurpose"}
+    assert {a["target"] for a in amendments} == {"DSBP-P-000688"}
+    for a in amendments:
+        prop = b37.AMENDABLE[a["property"]]
+        assert (s, prop, Literal(a["old"], lang="en")) in b36[0]
+        assert (s, prop, Literal(a["new"], lang="en")) in g
+        added = a["new"][len(a["old"]):]
+        assert a["new"].startswith(a["old"]) and "Since 2026-12-02" in added, a["property"]
+        assert "owner's approval" in added and "Manage Equipment Reliability and Maintenance" in added
+        assert added.count(". ") <= 1, a["property"]  # one dated sentence
+    scope = next(a for a in amendments if a["property"] == "skos:scopeNote")
+    assert "unless separately assigned" in scope["old"] and "separate assignment" in scope["new"]
+    source = next(a for a in amendments if a["property"] == "skos:editorialNote")
+    assert "PSM policy ownership stays excluded" in source["new"]
+    assert g.value(s, SKOS.prefLabel) == b36[0].value(s, SKOS.prefLabel)
+
+
+def test_the_blending_definition_says_no_more_than_its_passages(built):
+    definition = str(built[0].value(proc(nid("C2-BLEND")), SKOS.definition))
+    assert "renewable" not in definition
+    assert definition.endswith("which require certain measurements of each gasoline and diesel batch to be made "
+                               "before the batch leaves the refinery.")
+    assert definition.count("leaves the refinery") == 1
+    row = next(r for r in rows_of("evidence.csv") if r["evidence_id"] == "E-1090.1310")
+    assert row["passage"].endswith(" ...") and "closing ellipsis" in row["claim"]
+
+
+def test_the_pipeline_integrity_definition_uses_paragraph_f_s_verbs(built):
+    definition = str(built[0].value(proc(nid("C2-PIPEINT")), SKOS.definition))
+    assert "set criteria for remedial actions" in definition
+    assert "identify preventive and mitigative measures" in definition
+    for words in ("repair", "threats", "take preventive"):
+        assert words not in definition
+    passage = next(r for r in rows_of("evidence.csv") if r["evidence_id"] == "E-195.452(f)")["passage"]
+    assert "Criteria for remedial actions" in passage and "Identification of preventive and mitigative measures" in passage
 
 
 def test_pipeline_accident_reports_are_filed_by_regulatory_reporting(built):
@@ -304,8 +349,10 @@ def test_the_widened_processes_change_only_as_the_files_say(b36, built):
         s = proc(ident)
         added = set(after.triples((s, None, None))) - set(before.triples((s, None, None)))
         removed = set(before.triples((s, None, None))) - set(after.triples((s, None, None)))
-        assert {p for _, p, _ in removed} <= {SKOS.definition, SKOS.scopeNote}, ident
-        assert {p for _, p, _ in added} == {SKOS.definition, SKOS.scopeNote, SKOS.changeNote, DCTERMS.source}, ident
+        amended = {b37.AMENDABLE[a["property"]] for a in b37.read_amendments() if a["target"] == ident}
+        assert {p for _, p, _ in removed} <= {SKOS.definition, SKOS.scopeNote} | amended, ident
+        assert {p for _, p, _ in added} == {SKOS.definition, SKOS.scopeNote, SKOS.changeNote, DCTERMS.source} | amended, \
+            ident
         assert (s, SKOS.changeNote, Literal("Definition and scope note revised by batch B37 under DSBP-DEC-0112.",
                                             lang="en")) in added
 
@@ -404,6 +451,21 @@ def test_a_new_process_with_no_scope_note_is_refused(b36):
         tamper(b36, notes=drop)
 
 
+def test_an_amendment_that_does_not_keep_the_old_text_is_refused(tmp_path):
+    rows = rows_of("amendments.csv")
+    rows[0]["new"] = "Something else."
+    with pytest.raises(ValueError, match="keeps the old text whole"):
+        b37.read_amendments(write_rows(tmp_path / "amendments.csv", rows))
+
+
+def test_an_amended_text_the_core_does_not_hold_is_refused(b36):
+    rows = b37.read_amendments()
+    rows[0] = dict(rows[0], old="Not the note.", new="Not the note. Since 2026-12-02, more.")
+    g = fresh(b36)
+    with pytest.raises(ValueError, match="reads as the old text this row gives"):
+        b37.apply(g, b36[1], *inputs(), amendments=rows)
+
+
 def write_rows(path: Path, rows: list[dict]) -> Path:
     with path.open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]), lineterminator="\n")
@@ -447,7 +509,7 @@ def counts(b36, built):
 
 def test_nothing_else_changes(b36, built, counts):
     assert counts["removed"] == len(WIDENED) + sum(1 for r in b37.read_scope_notes()
-                                                   if r["mode"] in {"replace", "remove"})
+                                                   if r["mode"] in {"replace", "remove"}) + len(b37.read_amendments())
     assert counts["added"] == counts["on_procs"] + counts["on_sources"] + counts["on_existing"]
     assert counts["existing"] == len(APPENDED) + len(WIDENED)
     for i in (1, 3, 4, 5, 6):
