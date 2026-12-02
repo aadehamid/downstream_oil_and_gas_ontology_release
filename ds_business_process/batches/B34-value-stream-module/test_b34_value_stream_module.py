@@ -507,7 +507,8 @@ def test_nothing_else_changes(module, baseline, map_rows, process_rows):
     for s, p, o in module:
         if p in (SKOS.definition, SKOS.scopeNote, SKOS.note):
             assert not named_line.search(str(o)), (s, o)
-    assert named_line.search(b34.PLANNING_DEF_OLD)
+    assert named_line.search(b34.PLANNING_DEF_OLD) and not named_line.search(b34.PLANNING_DEF_NEW)
+    assert not named_line.search(str(module.value(dsbp("produces"), SKOS.definition)))
     notes = set(module.subjects(SKOS.note, None))
     assert notes == {dsbp("stream/commercial-hydrocarbon-lifecycle"), dsbp("stream/order-to-cash"),
                      dsbp("stream/crude-to-customer")}
@@ -549,6 +550,18 @@ def test_the_shapes_hold_no_orphan_nodes(shapes):
     assert {s for s in shapes.subjects() if isinstance(s, rdflib.BNode)} <= reached
     for t in ("measureKind", "kpiCandidate", "DataProduct", "DataProductLine"):
         assert (None, None, dsbp(t)) not in shapes
+    # A broken copy with a dangling node, as 1.2's removed designation shape left one, is caught.
+    bad = copy(shapes)
+    loose = rdflib.BNode()
+    bad.add((loose, SH.path, dsbp("measureKind")))
+    assert (loose, SH.path, dsbp("measureKind")) in bad and loose not in reached
+
+
+def test_the_new_skill_gaps_are_open():
+    with (DSBP_ROOT / "registers" / "skill-gaps.csv").open(newline="", encoding="utf-8") as fh:
+        rows = {r["id"]: r for r in csv.DictReader(fh)}
+    for sg in ("SG-37", "SG-38", "SG-39", "SG-40"):
+        assert rows[sg]["status"] == "open", sg
 
 
 def test_the_citations_name_no_working_file(module):

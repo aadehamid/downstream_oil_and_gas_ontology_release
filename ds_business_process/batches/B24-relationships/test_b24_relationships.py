@@ -53,8 +53,6 @@ FACTS = {"DSBP-F-000001": ("DSBP-P-000611", "governedBy", "DSBP-P-000618",
 KEPT = ("DSBP-P-000613", "governedBy", "DSBP-P-000618",
         "https://w3id.org/mpc/ontology/fact/CM-1-3-7-3-2--governedBy--CM-1-3-7-4", "CM-1-3-7-3-2 governedBy CM-1-3-7-4")
 PSX = "https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm"
-# Citations of the same filing that a later module adds: batch B34, DSBP-DEC-0109, cites it once (planning-optimization).
-LATER_PSX_CITES = 1
 SOURCES = {"DSBP-F-000001": ["vlo-gtc-2014", "wfs-gtc-na", "husky-gtc-2021", "ngl-10k", PSX]}
 COMPANIES = {"DSBP-F-000001": ["Valero Energy", "World Fuel Services", "Cenovus Energy", "NGL Energy Partners",
                                "Phillips 66"]}
@@ -341,6 +339,14 @@ def row(ident: str) -> str:
     return next(line for line in register.splitlines() if line.startswith(f"| {ident} |"))
 
 
+def later_module_cites(address: str) -> int:
+    """Citations of the filing that the modules after the core add (batch B34, DSBP-DEC-0109, is the first): the
+    register counts them too, and this batch's figure is the core's."""
+    root = Path(__file__).resolve().parents[2] / "ontology"
+    return sum(len(set(rdflib.Graph().parse(p).subjects(rdflib.namespace.DCTERMS.source, rdflib.URIRef(address))))
+               for p in sorted(root.glob("*/*.ttl")) if p.parent.name != "core" and not p.stem.endswith("-shapes"))
+
+
 @pytest.fixture(scope="module")
 def counts(built, restored):
     """The figures the records state, each read from the data."""
@@ -367,8 +373,7 @@ def counts(built, restored):
         "cq39": sum(r["predicate"] in CQ39 for r in held),
         "rows": len(register), "cited": sum(int(r["cited_by"]) > 0 for r in register),
         "new_rows": len(new), "new_cited": sum(int(r["cited_by"]) > 0 for r in new),
-        # a later module's citations of the same filing are left out (batch B34, DSBP-DEC-0109, cites it once)
-        "psx": int(psx["cited_by"]) - LATER_PSX_CITES, "psx_new": sum(PSX in b24.source_keys(r) for r in restored),
+        "psx": int(psx["cited_by"]) - later_module_cites(PSX), "psx_new": sum(PSX in b24.source_keys(r) for r in restored),
         "processes": len(procs), "uncited": sum((p, DCTERMS.source, None) not in g for p in procs),
         "nodes": len(set(g.subjects(RDF.type, d.DSBP.CanonicalFact))),
         "directs": sum(1 for s, p, o in g if s in procs and o in procs and p in {d.DSBP[x] for x in b24.HELD}),
