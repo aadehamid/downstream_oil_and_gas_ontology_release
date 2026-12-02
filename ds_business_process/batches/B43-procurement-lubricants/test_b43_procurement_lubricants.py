@@ -1,18 +1,19 @@
 """Tests for batch B43, four new processes for Procurement and for Lubricants & Specialties, written before the build
 (validation first, DSBP-DEC-0011).
 
-* Each row of `expected-changes.csv` becomes one new process: the next free neutral IDs after the previous core's
-  highest, in the file's order, each with its label, definition, scope note, parent, level, scheme, notation, change
-  note and sources. License Engine Oils to Industry Marks sits under the new Market and Distribute Lubricants and
+* Each row of `expected-changes.csv` becomes one new process: the next IDs of the batch's reserved range, DSBP-P-000820
+  to 000834, in the file's order, each with its label, definition, scope note, editorial note where given, parent,
+  level, scheme, notation, change note and sources. License Engine Oils to Industry Marks sits under the new Market and Distribute Lubricants and
   Specialties.
-* An unknown parent, a level that is not the parent's plus one, a label another concept has, a key used twice, a row
-  with no source, a source with no record and no row, and a source row with a blank field are refused.
+* An unknown parent, a level that is not the parent's plus one, a label another concept has, a key used twice, a full
+  range, an ID the core already uses, a row with no source, a source with no record and no row, and a source row with a blank field are refused.
 * Nothing else changes: the core is the previous batch's plus the new processes and the new source records; the
   approved list gains exactly their IDs and addresses; the maps and the removals list are the previous batch's.
 * Checks V2 to V4, V6 and V7 pass and V5 stays at 3; the taxonomy gate holds with B28's list.
 * The evidence rule (DSBP-DEC-0040, the owner's card of 2026-12-02 on company words): every row rests on a tier-1
-  source or on three or more companies, every passage comes from a source this batch cites, and every company source
-  is the company's own site.
+  source or on three or more companies clause by clause (each row lists its clauses, each passage the clauses it
+  supports), every passage comes from a source this batch cites, and every company source is the company's own site.
+  No new label, definition or note names a company or brand.
 * The README, the decision row and BUILD-STATUS record the batch.
 * The release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050). This batch's test takes that
   comparison over from B28's.
@@ -91,7 +92,7 @@ def test_the_file_lists_the_four_rows_in_order():
     assert {r["key"]: r["new_parent"] for r in changes()} == PARENTS
 
 
-def test_each_row_becomes_a_process_with_the_next_free_ids(previous, built):
+def test_each_row_becomes_a_process_with_the_next_ids_of_the_range(previous, built):
     g, table = built[0], built[7]
     first = b43.RANGE[0]
     assert b43.RANGE == (820, 834)  # the integrator's reserved range for C10
@@ -103,6 +104,8 @@ def test_each_row_becomes_a_process_with_the_next_free_ids(previous, built):
         assert set(g.objects(s, SKOS.prefLabel)) == {Literal(r["new_label"], lang="en")}
         assert set(g.objects(s, SKOS.definition)) == {Literal(r["draft_definition"], lang="en")}
         assert set(g.objects(s, SKOS.scopeNote)) == {Literal(r["scope_note"], lang="en")}
+        note = {Literal(r["editorial_note"], lang="en")} if r["editorial_note"] else set()
+        assert set(g.objects(s, SKOS.editorialNote)) == note
         assert set(g.objects(s, SKOS.broader)) == {parent}
         assert d.level(g, s) == int(r["expected_level"]) == d.level(g, parent) + 1
         assert set(g.objects(s, SKOS.inScheme)) == set(g.objects(parent, SKOS.inScheme))
@@ -142,6 +145,7 @@ def tampered(field: str, value: str, key: str = "E-P1") -> list[dict]:
     (tampered("new_parent", "E-LS3a", "E-LS3"), "neither a process"),  # a later row is not yet a parent
     (tampered("expected_level", "3"), "parent's level plus one"),
     (tampered("new_label", "Procurement & Supply Chain (Goods and Services)"), "already another concept's"),
+    (tampered("new_label", "procurement & supply chain (goods and services)"), "already another concept's"),
     (tampered("key", "E-LS3"), "used twice"),
     (tampered("sources", ""), "no source"),
     (tampered("sources", "https://example.org/unrecorded"), "no record in the core and no row"),
@@ -266,14 +270,26 @@ def domain_of(url: str) -> str:
     return urlparse(url).netloc.lower().removeprefix("www.")
 
 
+def clause_rows(e: dict) -> list[tuple[str, str]]:
+    """The (row key, clause) pairs a passage supports, from its `clauses` cell, such as `E-P1/select`."""
+    return [tuple(c.split("/", 1)) for c in e["clauses"].split("; ")]
+
+
 def test_every_passage_comes_from_a_source_its_row_cites():
     urls = register_urls()
     cited = {r["key"]: set(r["sources"].split()) for r in changes()}
     for e in evidence():
         assert e["passage"].strip() and e["read_mode"].startswith("opened"), e["id"]
         url = urls[e["source_key"]]
-        for key in e["key"].split("; "):
+        for key, _ in clause_rows(e):
             assert url in cited[key], (e["id"], key)
+
+
+def test_every_passage_names_a_clause_its_row_lists_or_says_it_is_not_claimed():
+    listed = {c for r in changes() for c in r["clauses"].split()}
+    for e in evidence():
+        for key, clause in clause_rows(e):
+            assert f"{key}/{clause}" in listed or clause == "not-claimed", (e["id"], key, clause)
 
 
 def test_every_company_passage_was_read_on_the_companys_own_site():
@@ -288,15 +304,32 @@ def test_every_company_passage_was_read_on_the_companys_own_site():
         assert any(host == x or host.endswith("." + x) for x in own), (e["id"], host)
 
 
-def test_every_row_rests_on_a_tier_1_source_or_three_companies():
+def test_every_clause_rests_on_a_tier_1_source_or_three_companies():
     for r in changes():
-        rows = [e for e in evidence() if r["key"] in e["key"].split("; ")]
-        companies = {e["company"] for e in rows if e["company"]}
-        tier1 = {e["source_key"] for e in rows} & TIER1
-        if r["key"] == "E-LS3a":
-            assert tier1, r["key"]  # the licence clause of E-LS3 rests on the same standard
-        else:
-            assert len(companies) >= 3, (r["key"], companies)
+        assert r["clauses"].split(), r["key"]
+        for clause in r["clauses"].split():
+            rows = [e for e in evidence() if clause in e["clauses"].split("; ")]
+            companies = {e["company"] for e in rows if e["company"]}
+            tier1 = {e["source_key"] for e in rows} & TIER1
+            assert tier1 or len(companies) >= 3, (clause, companies)
+
+
+def test_a_clause_with_two_companies_fails_the_rule():
+    """The rule's own check: a clause read on two companies only, such as financial standing, would not pass."""
+    rows = [e for e in evidence() if e["claim"].startswith("financial")]
+    assert len({e["company"] for e in rows}) == 2
+
+
+NAMES = ("Valero", "Phillips", "Marathon", "MPC", "Sinclair", "Chevron", "Petro-Canada", "Kendall", "Texaco", "Havoline",
+         "ISNetWorld", "Dun & Bradstreet")
+
+
+def test_no_new_text_names_a_company_or_brand(built):
+    g = built[0]
+    for t in built[7]:
+        for p in (SKOS.prefLabel, SKOS.definition, SKOS.scopeNote, SKOS.editorialNote):
+            for o in g.objects(URIRef(t["iri"]), p):
+                assert not [n for n in NAMES if n.lower() in str(o).lower()], (t["key"], str(o))
 
 
 def test_a_cited_company_page_is_in_the_evidence():

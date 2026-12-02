@@ -11,7 +11,8 @@ have a standard or three or more companies behind every clause, read on the comp
   License Engine Oils to Industry Marks under it.
 
 The changes are declarative: `expected-changes.csv` lists each new process with its parent (a neutral ID, or the key of
-another row of the file), level, label, definition, scope note and the web addresses of its sources. `sources.csv`
+another row of the file), level, label, definition, scope note, an optional editorial note, the clauses its evidence
+is counted by (`evidence.csv`) and the web addresses of its sources. `sources.csv`
 lists the sources the core does not yet hold, in batch B5's columns, and each becomes a source record. The build
 applies the list to the previous core batch's build(), named once in PREVIOUS, so re-chaining the batch onto another
 core batch changes that one line.
@@ -22,7 +23,7 @@ batches each hold their own range, so their IDs never clash when the integrator 
 source record. The maps and the removals list are the previous batch's: a new process has no baseline row.
 
 The script refuses a parent that is neither in the core nor an earlier row, a level that is not the parent's plus one,
-a label another concept already has, a key used twice, more rows than the range holds, an ID the core already uses, a process with no source, and a source that has no record in
+a label another concept already has (in any letter case), a key used twice, more rows than the range holds, an ID the core already uses, a process with no source, and a source that has no record in
 the core and no row in `sources.csv` (or a row with a blank title, publisher, version or access date).
 
 It writes the working core, the migration map, the approved list, the term map, the source map, the fact map and the
@@ -86,7 +87,7 @@ def source_record(g: rdflib.Graph, row: dict) -> None:
 def apply(g: rdflib.Graph, changes: list[dict], sources: list[dict]) -> tuple[rdflib.Graph, list[dict]]:
     """The core with each row of ``changes`` added as a new process. Returns the core and one row per new process:
     its key, new IRI, parent IRI and level."""
-    labels = {str(o) for s in g.subjects(RDF.type, SKOS.Concept) for o in g.objects(s, SKOS.prefLabel)}
+    labels = {str(o).casefold() for s in g.subjects(RDF.type, SKOS.Concept) for o in g.objects(s, SKOS.prefLabel)}
     by_url = {r["url"]: r for r in sources}
     records = set(g.subjects(RDF.type, DCTERMS.BibliographicResource))
     n, last = RANGE
@@ -103,7 +104,7 @@ def apply(g: rdflib.Graph, changes: list[dict], sources: list[dict]) -> tuple[rd
         lvl = int(r["expected_level"])
         if lvl != d.level(g, parent) + 1:
             raise ValueError(f"{key}: level {lvl} is not its parent's level plus one ({d.level(g, parent)} + 1)")
-        if r["new_label"] in labels:
+        if r["new_label"].casefold() in labels:
             raise ValueError(f"{key}: the label {r['new_label']!r} is already another concept's")
         urls = r["sources"].split()
         if not urls:
@@ -125,6 +126,8 @@ def apply(g: rdflib.Graph, changes: list[dict], sources: list[dict]) -> tuple[rd
         g.add((new, SKOS.prefLabel, Literal(r["new_label"], lang="en")))
         g.add((new, SKOS.definition, Literal(r["draft_definition"], lang="en")))
         g.add((new, SKOS.scopeNote, Literal(r["scope_note"], lang="en")))
+        if r.get("editorial_note", "").strip():
+            g.add((new, SKOS.editorialNote, Literal(r["editorial_note"], lang="en")))
         g.add((new, SKOS.changeNote, Literal(CHANGE_NOTE, lang="en")))
         g.add((new, SKOS.broader, parent))
         for scheme in g.objects(parent, SKOS.inScheme):
@@ -134,7 +137,7 @@ def apply(g: rdflib.Graph, changes: list[dict], sources: list[dict]) -> tuple[rd
         for url in urls:
             g.add((new, DCTERMS.source, URIRef(url)))
         made[key] = new
-        labels.add(r["new_label"])
+        labels.add(r["new_label"].casefold())
         table.append({"key": key, "iri": str(new), "parent": str(parent), "level": lvl, "sources": urls})
     return g, table
 
