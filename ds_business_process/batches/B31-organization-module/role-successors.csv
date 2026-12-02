@@ -9,8 +9,8 @@ https://w3id.org/mpc/ontology/modules/organization/role/commercial-scheduler,rol
 https://w3id.org/mpc/ontology/modules/organization/role/cp-manager,none found (product line manager: 1 company)
 https://w3id.org/mpc/ontology/modules/organization/role/cpvc-scheduler,role type commercial scheduler (held)
 https://w3id.org/mpc/ontology/modules/organization/role/crude-coordinator,none found (supply coordinator: 1 company plus 1 peer)
-https://w3id.org/mpc/ontology/modules/organization/role/crude-feedstock-trading-lead,role type trader (built)
-https://w3id.org/mpc/ontology/modules/organization/role/crude-oil-trader,role type trader (built)
+https://w3id.org/mpc/ontology/modules/organization/role/crude-feedstock-trading-lead,role type trader (held)
+https://w3id.org/mpc/ontology/modules/organization/role/crude-oil-trader,role type trader (held)
 https://w3id.org/mpc/ontology/modules/organization/role/crude-planning-and-optimization-director,none found (planning leader: 1 company)
 https://w3id.org/mpc/ontology/modules/organization/role/crude-representative,none found
 https://w3id.org/mpc/ontology/modules/organization/role/crude-rfc,none found
@@ -55,7 +55,7 @@ https://w3id.org/mpc/ontology/modules/organization/role/supply-coordinator,none 
 https://w3id.org/mpc/ontology/modules/organization/role/supply-operations-director,none found
 https://w3id.org/mpc/ontology/modules/organization/role/supply-operations-manager,none found
 https://w3id.org/mpc/ontology/modules/organization/role/tech-services,"a team or unit name, not a role; no public unit type found"
-https://w3id.org/mpc/ontology/modules/organization/role/trader,role type trader (built)
+https://w3id.org/mpc/ontology/modules/organization/role/trader,role type trader (held)
 https://w3id.org/mpc/ontology/modules/organization/role/vp-clean-products-crude-trading-ngls-asphalt-petchem,"role type head of commercial, supply and trading (held)"
 https://w3id.org/mpc/ontology/modules/organization/role/vp-clean-products-rvco-crude-trading-ngls-asphalt-petchem,"role type head of commercial, supply and trading (held)"
 https://w3id.org/mpc/ontology/modules/organization/role/vp-rvco,"role type head of commercial, supply and trading (held)"

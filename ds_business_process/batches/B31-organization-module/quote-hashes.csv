@@ -1,0 +1,33 @@
+term,source,section,sha256
+governing-body,ecfr-17-23-600,(a)(4)(2),78eca9f94f2baf477cd45c586edc3ef98a631c164fb0998f5c16fe4e65a88c47
+governing-body,ecfr-17-23-600,(a)(4)(1),0b1f41a26a4569703ac2fa583b04d492b55985ff2b7ed12fb5d0263c4374d67a
+governing-body,ecfr-17-23-600,(a)(4)(4),ea5921e3f5fc97fe99930842f6e8e50fbdac5793f4b157d9100c5ade124e2d2f
+governing-body,ecfr-17-23-600,(a)(4)(3),a0e1fab8cfe8dbce2c39c380bd56f9a0877129411a617f9a2a1976eea20f6a71
+senior-management,ecfr-17-23-600,(a)(6),915d54079fa23a92fa89e4d668f0b124875de22967c7387b7f36e07fd5838bfa
+senior-management,ecfr-17-23-600,(c)(1)(i),92b9e6870351c5858d339547af081934aba743ca76c1fb65595502a64025a1c4
+chief-compliance-officer,ecfr-17-3-3,(a),47757be5f28b16a58d203abfe8c1cbbc7cc13314eb1d586c9ec4d01185588c34
+chief-compliance-officer,ecfr-17-3-3,(a)(1),fd684f6aa9aabcc4d68b374588ff4d19a8b10642d04d8e032691f937bdb5c929
+chief-compliance-officer,ecfr-17-3-3,(d)(1),10484b162837193956b69dfbed5e396686e39a1ec2d2d9367f2b002d7658ef8e
+chief-compliance-officer,ecfr-17-3-3,(d)(6),f4cae62f3b3021aa12ea3ef7cac509571f973c214dfcad327e082a5cad463f19
+credit-analyst,onet-13-2041-00,description,a80face19733b3365b54b30cef5eaea33453fbcc33e652c3382ecd0191e69a1c
+refinery-operator,onet-51-8093-00,description,734854b8b298800e2c39ebb6a515d675fafe67ea52503db90d390abdd1c8f801
+pipeline-controller,ecfr-49-195-2,Controller,b3f073f5f12d6ebaf65190236c34d118fccb1fb988a48f65f85af1db7edbfebf
+process-safety-compliance-auditor,src-osha-psm-001,(o)(1),4ce72c9e5e3bec34f91e3fa8c3bc94320d1ad0bb4cf0c4f27d2751530bac7cd2
+process-safety-compliance-auditor,src-osha-psm-001,(o)(2),5f6168d46eda16b0714a1b6ed0bb8c134ca5d0a3de1a375fe0af16b2708af95e
+data-owner,uk-gds-data-ownership-model-2026,6. Data owners,86d96348e3ecfa9cfb9f091e5236387fbe52da1e7dc56c7dc1889c0615f8d42a
+data-steward,uk-gds-data-ownership-model-2026,6. Data stewards,b8e179fe94481e7b09c8952480540879a285e70c4962cbe04ae711811c988b5d
+data-custodian,uk-gds-data-ownership-model-2026,6. Data custodians,793c81f6a4a91a6a07eaf675fbad5ac51a1a051f8da817be21b60364d030139e
+purchasing-agent,onet-13-1023-00,description,106d73aa8eee886d8fc6243ea259febacdf065ca8e1171f175014241d65797e4
+logistics-analyst,onet-13-1081-02,description,65dbdd0b215aef8d918abba86219d119356020374b29933b01a241d94c0a6b90
+laboratory-chemist,onet-19-2031-00,description,09bdbf4b754b2c5c4e7fb504bb7244552f78fccfba144dba48dbd66730936b24
+tank-car-truck-and-ship-loader,onet-53-7121-00,description,ed7d3ace8c8bfe6077722ecf25a8e959b775c8999998a953173ec9c0b1023e3f
+compliance-officer,onet-13-1041-00,description,056afdf0592fdc4c837b9f9c68245e92acd5a925d1da69ed1adb12e1d1a86ab9
+business-trading-unit,ecfr-17-23-600,(a)(2),ffd798b8d106555ea0edbe1e23dedf296860c6cd08ed929bb1cc4a492481faac
+risk-management-unit,ecfr-17-23-600,(b)(5),2029a7d90ac8cc884aebcf50de1c529e9bd847b87fca05de3c0581f2a5065e62
+process-hazard-analysis-team,src-osha-psm-001,(e)(4),cb866d4a142b7460fedf4e7a8b337a13d8615d7154774c5ff0ebcf53c51c66d1
+incident-investigation-team,src-osha-psm-001,(m)(3),c00595b21d3a7166b8f54b8011e0d72829bb036acc051298a61190a02e2209b8
+incident-investigation-team,src-osha-psm-001,(m)(1),9b64b2ff96a94f5a63a7de0a2c9fdc5c6c746345295ca3dfc6ba168940a3a425
+RoleTypes,w3c-org-2014,org:Role,faac6091596ebfa0c0ef9e69827c2f2a01fff47e3a67c06d3a03924c78dd79bc
+RoleTypes,w3c-org-2014,org:Post,28b32df0b8fc07d97422c7622c72fe56937bc750808727e6aba292bc4babfa07
+OrganizationalUnitTypes,w3c-org-2014,org:classification,8d373d02ed1f24d6b60e0813891965dd7ac5a626166fd2b981d52ba632dafa50
+OrganizationalUnitTypes,w3c-org-2014,org:OrganizationalUnit,b9c316716b1d2a76d353300192cf73120c0bb02bc3e687158945f65b9a598a15

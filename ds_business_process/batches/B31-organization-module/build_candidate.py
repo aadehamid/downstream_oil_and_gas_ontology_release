@@ -104,18 +104,27 @@ CITATIONS = {
         "people-quality-management-7012), which names the RACI chart.",
 }
 RACI_LABEL = "RACI levels"  # the scheme's; the property raciLevel keeps "RACI level"
-# The core's L1 area each role family sits on (decision pack 1, decision 1: role families are the L1 area names).
+# The core's L1 area each role family sits on (decision pack 1, decision 1: role families are the L1 area names). A
+# role type joins a family only through a process of the core its work matches (role-types.csv, family_basis), and that
+# process must sit in the family's area; an area with no such role type has no family yet.
 FAMILIES = {
     "commercial-and-marketing": "DSBP-P-000001",
-    "enterprise-risk-management": "DSBP-P-000711",
     "environment-health-and-safety": "DSBP-P-000678",
-    "finance": "DSBP-P-000679",
-    "information-technology": "DSBP-P-000708",
-    "legal-and-external-affairs": "DSBP-P-000681",
     "midstream-and-logistics": "DSBP-P-000682",
     "procurement-and-supply-chain": "DSBP-P-000686",
-    "refining": "DSBP-P-000684",
 }
+# What the module owes, stated in the manifest and README (review round 1, findings 3 and 11).
+OWED = [
+    "a skos:closeMatch from ControlRelationship to the situation of the OMG Commons Parties and Situations ontology "
+    "(decision pack 1, decision 1), with a quoted public source, not opened in batch B31",
+    "a public source for the RACI pattern (ResponsibilityAssignment and its properties), such as ISA-95 or B2MML, not "
+    "opened in batch B31; the pattern keeps 1.2's definitions and citations",
+    "the third part of question 60, the processes with no RACI yet, which 1.2's query q04a answers once typical RACI "
+    "rows land",
+    "the typical RACI rows of owed-raci.csv, and the held role types",
+]
+ASSIGNED_ROLE_NOTE = ("In this ontology the role is a role type of the reference (an org:Role), or a company's own post in "
+                      "its company layer; it is never a person.")
 W3C_ORG = "w3c-org-2014"
 SCHEMES = {
     "role type": (d.DSBP.RoleTypes, "Role types",
@@ -162,6 +171,13 @@ def built_rows() -> list[dict]:
 
 def term_iri(r: dict) -> URIRef:
     return URIRef(f"{d.DSBP}{'role-type' if r['kind'] == 'role type' else 'unit-type'}/{r['slug']}")
+
+
+def area_of(core: rdflib.Graph, process: URIRef) -> URIRef:
+    """The L1 area of the core a process sits under."""
+    while core.value(process, d.DSBP.taxonomyLevel) != Literal(1):
+        process = core.value(process, SKOS.broader)
+    return process
 
 
 def family_iri(slug: str) -> URIRef:
@@ -227,6 +243,7 @@ def build_module(baseline: rdflib.Graph, core: rdflib.Graph) -> rdflib.Graph:
             continue  # the header is written below; the process map, the titles, the rows and sourceRoleText leave
         g.add((move(s), move(p), move(o)))
     g.set((d.DSBP.RaciLevel, RDFS.label, Literal(RACI_LABEL, lang="en")))
+    g.add((d.DSBP.assignedRole, SKOS.scopeNote, Literal(ASSIGNED_ROLE_NOTE, lang="en")))
     g.add((ONTOLOGY, RDF.type, OWL.Ontology))
     g.add((ONTOLOGY, DCTERMS.title, Literal(TITLE, lang="en")))
     g.add((ONTOLOGY, DCTERMS.description, Literal(DESCRIPTION, lang="en")))
@@ -265,14 +282,20 @@ def build_module(baseline: rdflib.Graph, core: rdflib.Graph) -> rdflib.Graph:
         for k in r["sources"].split():
             g.add((t, DCTERMS.source, add_source(g, srcs[k])))
     for slug, area in sorted(FAMILIES.items()):
-        members = [term_iri(r) for r in built_rows() if r["family"] == slug]
-        if not members or core.value(proc(area), d.DSBP.taxonomyLevel) != Literal(1):
+        rows = [r for r in built_rows() if r["family"] == slug]
+        if not rows or core.value(proc(area), d.DSBP.taxonomyLevel) != Literal(1):
             raise ValueError(f"role family {slug}: no member, or {area} is not an L1 area of the core")
+        for r in rows:
+            if area_of(core, proc(r["family_basis"])) != proc(area):
+                raise ValueError(f"{r['slug']}: its process {r['family_basis']} is not under {area}")
+        members = [term_iri(r) for r in rows]
         f, name = family_iri(slug), str(core.value(proc(area), SKOS.prefLabel))
+        basis = "; ".join(f"{r['label']}: {core.value(proc(r['family_basis']), SKOS.prefLabel)} ({r['family_basis']})"
+                          for r in sorted(rows, key=lambda r: r["label"]))
         g.add((f, RDF.type, SKOS.Collection))
         g.add((f, SKOS.prefLabel, Literal(f"{name} roles", lang="en")))
-        g.add((f, SKOS.scopeNote, Literal(f"The role types whose work sits mainly in the core's area {name}.",
-                                          lang="en")))
+        g.add((f, SKOS.scopeNote, Literal(f"The role types whose work matches a process of the core's area {name}, "
+                                          f"each with that process: {basis}.", lang="en")))
         g.add((f, DCTERMS.subject, proc(area)))
         for m in members:
             g.add((f, SKOS.member, m))
@@ -364,6 +387,9 @@ def term_rows(baseline: rdflib.Graph, rows: list[dict]) -> list[dict]:
                          f"\"RACI level\" (one name, one meaning); its citation names 1.2's process map in words")
             elif any(str(o) in CITATIONS for o in baseline.objects(term, DCTERMS.bibliographicCitation)):
                 note += "; its citation names 1.2's ontology playbook in words"
+            if term == OLD_NS.assignedRole:
+                note += ("; a scope note now says the role is a role type of the reference or a company's own post, "
+                         "never a person, since 1.2's \"a position people hold\" is a post in the company layer")
             out.append({"baseline_iri": str(term), "new_iri": str(new_iri(term)), "status": status, "note": note})
     out.append({"baseline_iri": str(OLD_SOURCE), "new_iri": "", "status": "excluded",
                 "note": f"1.2's internal process map, not a public source; it was the source of the titles and RACI "
@@ -430,7 +456,7 @@ def file_rows() -> list[dict]:
          f"{batch}/test_b31_organization_module.py", "the batch test checks the moved vocabulary", built),
         (f"{ba}/ontology/organization/vocabulary.ttl", "superseded", "excluded", f"{home}/{MODULE}.ttl",
          "its terms are in the module", built),
-        (f"{ba}/ontology/releases/organization/CHANGELOG.md", "superseded", "excluded", "",
+        (f"{ba}/ontology/releases/organization/CHANGELOG.md", "exclude", "excluded", "",
          "1.2's cumulative change log of the module; release history", history),
     ]
     for q in ("q03a-raci", "q03b-assignments-resolve", "q04a-no-accountable", "q04b-raci-has-accountable", "q05-roles"):
@@ -456,7 +482,7 @@ def file_rows() -> list[dict]:
         rows.append((f"{ba}/ontology/releases/organization/2.2.0/{name}", disposition, kind, target, reason, basis))
     for name in ("CHANGELOG.md", "catalog.ttl", "manifest.json", "organization.jsonld", "organization.ttl",
                  "shapes.ttl"):
-        rows.append((f"{ba}/ontology/releases/previous/organization/2.1.0/{name}", "superseded", "excluded", "",
+        rows.append((f"{ba}/ontology/releases/previous/organization/2.1.0/{name}", "exclude", "excluded", "",
                      "1.2's earlier organization release, which release 2.2.0 superseded; release history", history))
     return [dict(zip(FILE_COLUMNS, r)) | {c: "" for c in COUNT_COLUMNS} for r in sorted(rows)]
 
@@ -539,6 +565,7 @@ def manifest(module_text: bytes, shapes_text: bytes, triples: int) -> str:
                      "path": "business_architecture/ontology/releases/organization/2.2.0/organization.ttl"},
         "decisions": [DECISION],
         "questions": {"60": [QUERY]},
+        "owed": OWED,
         "evidence": "each role type and unit type rests on a tier 1 public source, an occupational standard (O*NET) "
                     "or a regulation, whose passages are recorded word for word; the RACI pattern and the control "
                     "relationship keep 1.2's definitions",

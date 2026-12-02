@@ -18,7 +18,8 @@ dsbp:assignedRole a owl:ObjectProperty ;
     dcterms:bibliographicCitation "1.2's ontology playbook, Step 5; the decision of 2026-10-13"@en ;
     rdfs:domain dsbp:ResponsibilityAssignment ;
     rdfs:range org:Role ;
-    skos:definition "The role that holds the RACI level. A role is a position people hold, not a person."@en .
+    skos:definition "The role that holds the RACI level. A role is a position people hold, not a person."@en ;
+    skos:scopeNote "In this ontology the role is a role type of the reference (an org:Role), or a company's own post in its company layer; it is never a person."@en .
 
 dsbp:controlledEntity a owl:ObjectProperty ;
     rdfs:label "controlled entity"@en ;
@@ -62,61 +63,32 @@ dsbp:raciLevel a owl:ObjectProperty ;
 
 <https://w3id.org/ds-bp/ontology/role-family/commercial-and-marketing> a skos:Collection ;
     dcterms:subject <https://w3id.org/ds-bp/ontology/process/DSBP-P-000001> ;
-    skos:member <https://w3id.org/ds-bp/ontology/role-type/trader> ;
+    skos:member <https://w3id.org/ds-bp/ontology/role-type/chief-compliance-officer>,
+        <https://w3id.org/ds-bp/ontology/role-type/compliance-officer>,
+        <https://w3id.org/ds-bp/ontology/role-type/credit-analyst>,
+        <https://w3id.org/ds-bp/ontology/role-type/laboratory-chemist>,
+        <https://w3id.org/ds-bp/ontology/role-type/logistics-analyst> ;
     skos:prefLabel "Commercial & Marketing roles"@en ;
-    skos:scopeNote "The role types whose work sits mainly in the core's area Commercial & Marketing."@en .
-
-<https://w3id.org/ds-bp/ontology/role-family/enterprise-risk-management> a skos:Collection ;
-    dcterms:subject <https://w3id.org/ds-bp/ontology/process/DSBP-P-000711> ;
-    skos:member <https://w3id.org/ds-bp/ontology/role-type/internal-auditor> ;
-    skos:prefLabel "Enterprise Risk Management roles"@en ;
-    skos:scopeNote "The role types whose work sits mainly in the core's area Enterprise Risk Management."@en .
+    skos:scopeNote "The role types whose work matches a process of the core's area Commercial & Marketing, each with that process: chief compliance officer: Develop Compliance Policies & Procedures (DSBP-P-000340); compliance officer: Regulatory & Compliance (DSBP-P-000339); credit analyst: Perform Counterparty Credit Reviews (DSBP-P-000265); laboratory chemist: Crude/Feed Quality Management (DSBP-P-000360); logistics analyst: Distribution Planning & Scheduling and Inventory Management (DSBP-P-000087)."@en .
 
 <https://w3id.org/ds-bp/ontology/role-family/environment-health-and-safety> a skos:Collection ;
     dcterms:subject <https://w3id.org/ds-bp/ontology/process/DSBP-P-000678> ;
     skos:member <https://w3id.org/ds-bp/ontology/role-type/process-safety-compliance-auditor> ;
     skos:prefLabel "Environment, Health & Safety roles"@en ;
-    skos:scopeNote "The role types whose work sits mainly in the core's area Environment, Health & Safety."@en .
-
-<https://w3id.org/ds-bp/ontology/role-family/finance> a skos:Collection ;
-    dcterms:subject <https://w3id.org/ds-bp/ontology/process/DSBP-P-000679> ;
-    skos:member <https://w3id.org/ds-bp/ontology/role-type/credit-analyst> ;
-    skos:prefLabel "Finance roles"@en ;
-    skos:scopeNote "The role types whose work sits mainly in the core's area Finance."@en .
-
-<https://w3id.org/ds-bp/ontology/role-family/information-technology> a skos:Collection ;
-    dcterms:subject <https://w3id.org/ds-bp/ontology/process/DSBP-P-000708> ;
-    skos:member <https://w3id.org/ds-bp/ontology/role-type/data-custodian> ;
-    skos:prefLabel "Information Technology roles"@en ;
-    skos:scopeNote "The role types whose work sits mainly in the core's area Information Technology."@en .
-
-<https://w3id.org/ds-bp/ontology/role-family/legal-and-external-affairs> a skos:Collection ;
-    dcterms:subject <https://w3id.org/ds-bp/ontology/process/DSBP-P-000681> ;
-    skos:member <https://w3id.org/ds-bp/ontology/role-type/chief-compliance-officer>,
-        <https://w3id.org/ds-bp/ontology/role-type/compliance-officer> ;
-    skos:prefLabel "Legal & External Affairs roles"@en ;
-    skos:scopeNote "The role types whose work sits mainly in the core's area Legal & External Affairs."@en .
+    skos:scopeNote "The role types whose work matches a process of the core's area Environment, Health & Safety, each with that process: process safety compliance auditor: Environment, Health & Safety (DSBP-P-000678)."@en .
 
 <https://w3id.org/ds-bp/ontology/role-family/midstream-and-logistics> a skos:Collection ;
     dcterms:subject <https://w3id.org/ds-bp/ontology/process/DSBP-P-000682> ;
-    skos:member <https://w3id.org/ds-bp/ontology/role-type/logistics-analyst>,
-        <https://w3id.org/ds-bp/ontology/role-type/pipeline-controller>,
+    skos:member <https://w3id.org/ds-bp/ontology/role-type/pipeline-controller>,
         <https://w3id.org/ds-bp/ontology/role-type/tank-car-truck-and-ship-loader> ;
     skos:prefLabel "Midstream & Logistics roles"@en ;
-    skos:scopeNote "The role types whose work sits mainly in the core's area Midstream & Logistics."@en .
+    skos:scopeNote "The role types whose work matches a process of the core's area Midstream & Logistics, each with that process: pipeline controller: Pipeline Transportation Services (DSBP-P-000690); tank car, truck and ship loader: Terminal Loading (DSBP-P-000427)."@en .
 
 <https://w3id.org/ds-bp/ontology/role-family/procurement-and-supply-chain> a skos:Collection ;
     dcterms:subject <https://w3id.org/ds-bp/ontology/process/DSBP-P-000686> ;
     skos:member <https://w3id.org/ds-bp/ontology/role-type/purchasing-agent> ;
     skos:prefLabel "Procurement & Supply Chain (Goods and Services) roles"@en ;
-    skos:scopeNote "The role types whose work sits mainly in the core's area Procurement & Supply Chain (Goods and Services)."@en .
-
-<https://w3id.org/ds-bp/ontology/role-family/refining> a skos:Collection ;
-    dcterms:subject <https://w3id.org/ds-bp/ontology/process/DSBP-P-000684> ;
-    skos:member <https://w3id.org/ds-bp/ontology/role-type/laboratory-chemist>,
-        <https://w3id.org/ds-bp/ontology/role-type/refinery-operator> ;
-    skos:prefLabel "Refining roles"@en ;
-    skos:scopeNote "The role types whose work sits mainly in the core's area Refining."@en .
+    skos:scopeNote "The role types whose work matches a process of the core's area Procurement & Supply Chain (Goods and Services), each with that process: purchasing agent: Procurement & Supply Chain (Goods and Services) (DSBP-P-000686)."@en .
 
 <https://w3id.org/ds-bp/ontology/raci-level/accountable> a skos:Concept ;
     skos:definition "Answers for the outcome of the process and signs it off."@en ;
@@ -146,6 +118,16 @@ dsbp:raciLevel a owl:ObjectProperty ;
     skos:prefLabel "Responsible"@en ;
     skos:topConceptOf dsbp:RaciLevel .
 
+<https://w3id.org/ds-bp/ontology/role-type/data-custodian> a skos:Concept,
+        org:Role ;
+    dcterms:source <https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model> ;
+    skos:definition "A person responsible for capturing, storing and disposing of data in line with the data owner's requirements."@en ;
+    skos:inScheme dsbp:RoleTypes ;
+    skos:notation "role-type/data-custodian" ;
+    skos:prefLabel "data custodian"@en ;
+    skos:scopeNote "Defined in UK government guidance on data ownership; reused here as a generic data-governance role. Which person holds it for which data is the company's choice, so the reference names no holder."@en ;
+    skos:topConceptOf dsbp:RoleTypes .
+
 <https://w3id.org/ds-bp/ontology/role-type/data-owner> a skos:Concept,
         org:Role ;
     dcterms:source <https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model> ;
@@ -153,7 +135,7 @@ dsbp:raciLevel a owl:ObjectProperty ;
     skos:inScheme dsbp:RoleTypes ;
     skos:notation "role-type/data-owner" ;
     skos:prefLabel "data owner"@en ;
-    skos:scopeNote "Defined in UK government guidance on data ownership; reused here as a generic data-governance role. Which person holds it for which data is the company's choice, so the reference names no holder (competency question 17)."@en ;
+    skos:scopeNote "Defined in UK government guidance on data ownership; reused here as a generic data-governance role. Which person holds it for which data is the company's choice, so the reference names no holder."@en ;
     skos:topConceptOf dsbp:RoleTypes .
 
 <https://w3id.org/ds-bp/ontology/role-type/data-steward> a skos:Concept,
@@ -163,17 +145,27 @@ dsbp:raciLevel a owl:ObjectProperty ;
     skos:inScheme dsbp:RoleTypes ;
     skos:notation "role-type/data-steward" ;
     skos:prefLabel "data steward"@en ;
-    skos:scopeNote "Defined in UK government guidance on data ownership; reused here as a generic data-governance role. Which person holds it for which data is the company's choice, so the reference names no holder (competency question 17)."@en ;
+    skos:scopeNote "Defined in UK government guidance on data ownership; reused here as a generic data-governance role. Which person holds it for which data is the company's choice, so the reference names no holder."@en ;
     skos:topConceptOf dsbp:RoleTypes .
 
 <https://w3id.org/ds-bp/ontology/role-type/governing-body> a skos:Concept,
         org:Role ;
     dcterms:source <https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-J/section-23.600> ;
-    skos:definition "The board of directors, or a body performing a function similar to a board of directors, that approves the risk management program and its written policies and procedures."@en ;
+    skos:definition "A board of directors, a body performing a function similar to a board of directors, or any committee of such a board or body; or, where the registered swaps activities are wholly contained in a separately identifiable division, the chief executive officer of the registrant, or any such board, body, committee or officer of that division."@en ;
     skos:inScheme dsbp:RoleTypes ;
     skos:notation "role-type/governing-body" ;
     skos:prefLabel "governing body"@en ;
-    skos:scopeNote "Defined from a U.S. rule that binds swap dealers and major swap participants (17 CFR 23.600). A downstream company that is not one of them is not bound by it; the term is reused for its definition only, and no typical RACI row rests on that rule alone (stand-in decision ORG-S-2)."@en ;
+    skos:scopeNote "Defined from a U.S. rule that binds swap dealers and major swap participants (17 CFR 23.600). A downstream company that is not one of them is not bound by it; the term is reused for its definition only."@en ;
+    skos:topConceptOf dsbp:RoleTypes .
+
+<https://w3id.org/ds-bp/ontology/role-type/refinery-operator> a skos:Concept,
+        org:Role ;
+    dcterms:source <https://www.onetonline.org/link/summary/51-8093.00> ;
+    skos:closeMatch <https://www.onetonline.org/link/summary/51-8093.00> ;
+    skos:definition "A person who operates or controls petroleum refining or processing units, and who may control manifold and pumping systems, gauge or test oil in storage tanks, or regulate the flow of oil into pipelines."@en ;
+    skos:inScheme dsbp:RoleTypes ;
+    skos:notation "role-type/refinery-operator" ;
+    skos:prefLabel "refinery operator"@en ;
     skos:topConceptOf dsbp:RoleTypes .
 
 <https://w3id.org/ds-bp/ontology/role-type/senior-management> a skos:Concept,
@@ -183,7 +175,7 @@ dsbp:raciLevel a owl:ObjectProperty ;
     skos:inScheme dsbp:RoleTypes ;
     skos:notation "role-type/senior-management" ;
     skos:prefLabel "senior management"@en ;
-    skos:scopeNote "Defined from a U.S. rule that binds swap dealers and major swap participants (17 CFR 23.600). A downstream company that is not one of them is not bound by it; the term is reused for its definition only, and no typical RACI row rests on that rule alone (stand-in decision ORG-S-2)."@en ;
+    skos:scopeNote "Defined from a U.S. rule that binds swap dealers and major swap participants (17 CFR 23.600). A downstream company that is not one of them is not bound by it; the term is reused for its definition only."@en ;
     skos:topConceptOf dsbp:RoleTypes .
 
 <https://w3id.org/ds-bp/ontology/unit-type/business-trading-unit> a skos:Concept,
@@ -193,7 +185,7 @@ dsbp:raciLevel a owl:ObjectProperty ;
     skos:inScheme dsbp:OrganizationalUnitTypes ;
     skos:notation "unit-type/business-trading-unit" ;
     skos:prefLabel "business trading unit"@en ;
-    skos:scopeNote "Defined from a U.S. rule that binds swap dealers and major swap participants (17 CFR 23.600). A downstream company that is not one of them is not bound by it; the term is reused for its definition only, and no typical RACI row rests on that rule alone (stand-in decision ORG-S-2)."@en ;
+    skos:scopeNote "Defined from a U.S. rule that binds swap dealers and major swap participants (17 CFR 23.600). A downstream company that is not one of them is not bound by it; the term is reused for its definition only."@en ;
     skos:topConceptOf dsbp:OrganizationalUnitTypes .
 
 <https://w3id.org/ds-bp/ontology/unit-type/incident-investigation-team> a skos:Concept,
@@ -203,7 +195,7 @@ dsbp:raciLevel a owl:ObjectProperty ;
     skos:inScheme dsbp:OrganizationalUnitTypes ;
     skos:notation "unit-type/incident-investigation-team" ;
     skos:prefLabel "incident investigation team"@en ;
-    skos:scopeNote "Named in the U.S. process safety management standard (29 CFR 1910.119(m)(3)). Its RACI row waits for the incident investigation process in the core (stand-in decision ORG-S-7)."@en ;
+    skos:scopeNote "Named in the U.S. process safety management standard (29 CFR 1910.119(m)(3))."@en ;
     skos:topConceptOf dsbp:OrganizationalUnitTypes .
 
 <https://w3id.org/ds-bp/ontology/unit-type/process-hazard-analysis-team> a skos:Concept,
@@ -213,7 +205,7 @@ dsbp:raciLevel a owl:ObjectProperty ;
     skos:inScheme dsbp:OrganizationalUnitTypes ;
     skos:notation "unit-type/process-hazard-analysis-team" ;
     skos:prefLabel "process hazard analysis team"@en ;
-    skos:scopeNote "Named in the U.S. process safety management standard (29 CFR 1910.119(e)(4)). Its RACI row waits for the process hazard analysis process in the core (stand-in decision ORG-S-7)."@en ;
+    skos:scopeNote "Named in the U.S. process safety management standard (29 CFR 1910.119(e)(4))."@en ;
     skos:topConceptOf dsbp:OrganizationalUnitTypes .
 
 <https://w3id.org/ds-bp/ontology/unit-type/risk-management-unit> a skos:Concept,
@@ -223,7 +215,7 @@ dsbp:raciLevel a owl:ObjectProperty ;
     skos:inScheme dsbp:OrganizationalUnitTypes ;
     skos:notation "unit-type/risk-management-unit" ;
     skos:prefLabel "risk management unit"@en ;
-    skos:scopeNote "Defined from a U.S. rule that binds swap dealers and major swap participants (17 CFR 23.600). A downstream company that is not one of them is not bound by it; the term is reused for its definition only, and no typical RACI row rests on that rule alone (stand-in decision ORG-S-2)."@en ;
+    skos:scopeNote "Defined from a U.S. rule that binds swap dealers and major swap participants (17 CFR 23.600). A downstream company that is not one of them is not bound by it; the term is reused for its definition only."@en ;
     skos:topConceptOf dsbp:OrganizationalUnitTypes .
 
 <https://www.ecfr.gov/current/title-17/chapter-I/part-3/subpart-A/section-3.3> a dcterms:BibliographicResource ;
@@ -240,14 +232,13 @@ dsbp:raciLevel a owl:ObjectProperty ;
 
 <https://w3id.org/ds-bp/ontology/role-type/chief-compliance-officer> a skos:Concept,
         org:Role ;
-    dcterms:source <https://www.ecfr.gov/current/title-17/chapter-I/part-3/subpart-A/section-3.3>,
-        <https://www.onetonline.org/link/summary/11-9199.02> ;
+    dcterms:source <https://www.ecfr.gov/current/title-17/chapter-I/part-3/subpart-A/section-3.3> ;
     skos:closeMatch <https://www.onetonline.org/link/summary/11-9199.02> ;
     skos:definition "The individual designated to serve as chief compliance officer, who reports to the board of directors or the senior officer, administers the policies and procedures that the regulations require, and prepares and signs the annual compliance report."@en ;
     skos:inScheme dsbp:RoleTypes ;
     skos:notation "role-type/chief-compliance-officer" ;
     skos:prefLabel "chief compliance officer"@en ;
-    skos:scopeNote "Defined from a U.S. rule that binds futures commission merchants, swap dealers and major swap participants (17 CFR 3.3); the term is reused for its definition only (stand-in decision ORG-S-2)."@en ;
+    skos:scopeNote "Defined from a U.S. rule that binds futures commission merchants, swap dealers and major swap participants (17 CFR 3.3). A downstream company that is not one of them is not bound by it; the term is reused for its definition only."@en ;
     skos:topConceptOf dsbp:RoleTypes .
 
 <https://w3id.org/ds-bp/ontology/role-type/compliance-officer> a skos:Concept,
@@ -262,36 +253,12 @@ dsbp:raciLevel a owl:ObjectProperty ;
 
 <https://w3id.org/ds-bp/ontology/role-type/credit-analyst> a skos:Concept,
         org:Role ;
-    dcterms:source <https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-J/section-23.600>,
-        <https://www.onetonline.org/link/summary/13-2041.00> ;
+    dcterms:source <https://www.onetonline.org/link/summary/13-2041.00> ;
     skos:closeMatch <https://www.onetonline.org/link/summary/13-2041.00> ;
-    skos:definition "A person who analyzes credit data and financial statements to determine the degree of risk involved in extending credit, and who monitors and reports violations of counterparty credit limits independently of the business trading unit."@en ;
+    skos:definition "A person who analyzes credit data and financial statements of individuals or firms to determine the degree of risk involved in extending credit or lending money."@en ;
     skos:inScheme dsbp:RoleTypes ;
     skos:notation "role-type/credit-analyst" ;
     skos:prefLabel "credit analyst"@en ;
-    skos:scopeNote "Defined from O*NET's credit analyst occupation and, for its monitoring of counterparty credit limits, from a U.S. rule that binds swap dealers and major swap participants (17 CFR 23.600). A downstream company that is not one of them is not bound by that rule; it is reused for the definition only, and no typical RACI row rests on it alone (stand-in decision ORG-S-2)."@en ;
-    skos:topConceptOf dsbp:RoleTypes .
-
-<https://w3id.org/ds-bp/ontology/role-type/data-custodian> a skos:Concept,
-        org:Role ;
-    dcterms:source <https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model> ;
-    skos:definition "A person responsible for capturing, storing and disposing of data in line with the data owner's requirements."@en ;
-    skos:inScheme dsbp:RoleTypes ;
-    skos:notation "role-type/data-custodian" ;
-    skos:prefLabel "data custodian"@en ;
-    skos:scopeNote "Defined in UK government guidance on data ownership; reused here as a generic data-governance role. Which person holds it for which data is the company's choice, so the reference names no holder (competency question 17)."@en ;
-    skos:topConceptOf dsbp:RoleTypes .
-
-<https://w3id.org/ds-bp/ontology/role-type/internal-auditor> a skos:Concept,
-        org:Role ;
-    dcterms:source <https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-J/section-23.600>,
-        <https://www.onetonline.org/link/summary/13-2011.00> ;
-    skos:closeMatch <https://www.onetonline.org/link/summary/13-2011.00> ;
-    skos:definition "A qualified member of internal audit staff, independent of the business trading unit being audited, who performs the annual testing of the risk management program."@en ;
-    skos:inScheme dsbp:RoleTypes ;
-    skos:notation "role-type/internal-auditor" ;
-    skos:prefLabel "internal auditor"@en ;
-    skos:scopeNote "Defined from a U.S. rule that binds swap dealers and major swap participants (17 CFR 23.600). A downstream company that is not one of them is not bound by it; the term is reused for its definition only, and no typical RACI row rests on that rule alone (stand-in decision ORG-S-2)."@en ;
     skos:topConceptOf dsbp:RoleTypes .
 
 <https://w3id.org/ds-bp/ontology/role-type/laboratory-chemist> a skos:Concept,
@@ -318,12 +285,11 @@ dsbp:raciLevel a owl:ObjectProperty ;
 <https://w3id.org/ds-bp/ontology/role-type/pipeline-controller> a skos:Concept,
         org:Role ;
     dcterms:source <https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-A/section-195.2> ;
-    skos:altLabel "controller"@en ;
     skos:definition "A qualified individual who remotely monitors and controls the safety-related operations of a pipeline facility via a SCADA system from a control room, and who has operational authority and accountability for the remote operational functions of the pipeline facility."@en ;
     skos:inScheme dsbp:RoleTypes ;
     skos:notation "role-type/pipeline-controller" ;
     skos:prefLabel "pipeline controller"@en ;
-    skos:scopeNote "Defined in the U.S. hazardous liquid pipeline safety rules (49 CFR 195.2) as \"controller\". The control-room duties of 49 CFR 195.446 wait for a control-room management process in the core (stand-in decision ORG-S-7)."@en ;
+    skos:scopeNote "Defined in the U.S. hazardous liquid pipeline safety rules (49 CFR 195.2) as \"controller\"."@en ;
     skos:topConceptOf dsbp:RoleTypes .
 
 <https://w3id.org/ds-bp/ontology/role-type/process-safety-compliance-auditor> a skos:Concept,
@@ -333,7 +299,7 @@ dsbp:raciLevel a owl:ObjectProperty ;
     skos:inScheme dsbp:RoleTypes ;
     skos:notation "role-type/process-safety-compliance-auditor" ;
     skos:prefLabel "process safety compliance auditor"@en ;
-    skos:scopeNote "Named in the U.S. process safety management standard (29 CFR 1910.119(o)). Its RACI row waits for the compliance-audit process in the core (stand-in decision ORG-S-7)."@en ;
+    skos:scopeNote "Named in the U.S. process safety management standard (29 CFR 1910.119(o))."@en ;
     skos:topConceptOf dsbp:RoleTypes .
 
 <https://w3id.org/ds-bp/ontology/role-type/purchasing-agent> a skos:Concept,
@@ -346,42 +312,15 @@ dsbp:raciLevel a owl:ObjectProperty ;
     skos:prefLabel "purchasing agent"@en ;
     skos:topConceptOf dsbp:RoleTypes .
 
-<https://w3id.org/ds-bp/ontology/role-type/refinery-operator> a skos:Concept,
-        org:Role ;
-    dcterms:source <https://www.onetonline.org/link/summary/51-8093.00> ;
-    skos:closeMatch <https://www.onetonline.org/link/summary/51-8093.00> ;
-    skos:definition "A person who operates or controls petroleum refining or processing units, and who may control manifold and pumping systems, gauge or test oil in storage tanks, or regulate the flow of oil into pipelines."@en ;
-    skos:inScheme dsbp:RoleTypes ;
-    skos:notation "role-type/refinery-operator" ;
-    skos:prefLabel "refinery operator"@en ;
-    skos:topConceptOf dsbp:RoleTypes .
-
 <https://w3id.org/ds-bp/ontology/role-type/tank-car-truck-and-ship-loader> a skos:Concept,
         org:Role ;
     dcterms:source <https://www.onetonline.org/link/summary/53-7121.00> ;
-    skos:altLabel "loader"@en ;
     skos:closeMatch <https://www.onetonline.org/link/summary/53-7121.00> ;
     skos:definition "A person who loads and unloads chemicals and bulk solids into or from tank cars, trucks or ships using material moving equipment, and who may gauge or sample shipping tanks and test them for leaks."@en ;
     skos:inScheme dsbp:RoleTypes ;
     skos:notation "role-type/tank-car-truck-and-ship-loader" ;
     skos:prefLabel "tank car, truck and ship loader"@en ;
     skos:topConceptOf dsbp:RoleTypes .
-
-<https://w3id.org/ds-bp/ontology/role-type/trader> a skos:Concept,
-        org:Role ;
-    dcterms:source <https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-J/section-23.600> ;
-    skos:definition "A person who executes transactions for the business trading unit, within the quantitative or qualitative limits provided for traders, and only with counterparties for whom credit limits have been established."@en ;
-    skos:inScheme dsbp:RoleTypes ;
-    skos:notation "role-type/trader" ;
-    skos:prefLabel "trader"@en ;
-    skos:scopeNote "Defined from a U.S. rule that binds swap dealers and major swap participants (17 CFR 23.600). A downstream company that is not one of them is not bound by it; the term is reused for its definition only, and no typical RACI row rests on that rule alone (stand-in decision ORG-S-2)."@en ;
-    skos:topConceptOf dsbp:RoleTypes .
-
-<https://www.onetonline.org/link/summary/11-9199.02> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "O*NET-SOC 11-9199.02, profile updated 2025"@en ;
-    dcterms:publisher "U.S. Department of Labor, Employment and Training Administration (O*NET OnLine)"@en ;
-    dcterms:title "Compliance Managers (O*NET-SOC 11-9199.02)"@en ;
-    dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.onetonline.org/link/summary/13-1023.00> a dcterms:BibliographicResource ;
     dcterms:hasVersion "O*NET-SOC 13-1023.00, profile updated 2026"@en ;
@@ -399,12 +338,6 @@ dsbp:raciLevel a owl:ObjectProperty ;
     dcterms:hasVersion "O*NET-SOC 13-1081.02, profile updated 2026"@en ;
     dcterms:publisher "U.S. Department of Labor, Employment and Training Administration (O*NET OnLine)"@en ;
     dcterms:title "Logistics Analysts (O*NET-SOC 13-1081.02)"@en ;
-    dsbp:accessDate "2026-12-02"^^xsd:date .
-
-<https://www.onetonline.org/link/summary/13-2011.00> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "O*NET-SOC 13-2011.00, profile updated 2026"@en ;
-    dcterms:publisher "U.S. Department of Labor, Employment and Training Administration (O*NET OnLine)"@en ;
-    dcterms:title "Accountants and Auditors (O*NET-SOC 13-2011.00)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.onetonline.org/link/summary/13-2041.00> a dcterms:BibliographicResource ;
@@ -501,7 +434,6 @@ dsbp:RoleTypes a skos:ConceptScheme ;
         <https://w3id.org/ds-bp/ontology/role-type/data-owner>,
         <https://w3id.org/ds-bp/ontology/role-type/data-steward>,
         <https://w3id.org/ds-bp/ontology/role-type/governing-body>,
-        <https://w3id.org/ds-bp/ontology/role-type/internal-auditor>,
         <https://w3id.org/ds-bp/ontology/role-type/laboratory-chemist>,
         <https://w3id.org/ds-bp/ontology/role-type/logistics-analyst>,
         <https://w3id.org/ds-bp/ontology/role-type/pipeline-controller>,
@@ -509,7 +441,6 @@ dsbp:RoleTypes a skos:ConceptScheme ;
         <https://w3id.org/ds-bp/ontology/role-type/purchasing-agent>,
         <https://w3id.org/ds-bp/ontology/role-type/refinery-operator>,
         <https://w3id.org/ds-bp/ontology/role-type/senior-management>,
-        <https://w3id.org/ds-bp/ontology/role-type/tank-car-truck-and-ship-loader>,
-        <https://w3id.org/ds-bp/ontology/role-type/trader> ;
+        <https://w3id.org/ds-bp/ontology/role-type/tank-car-truck-and-ship-loader> ;
     skos:prefLabel "Role types"@en .
 

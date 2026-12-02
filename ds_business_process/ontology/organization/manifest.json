@@ -24,12 +24,18 @@
       "q60a-role-types"
     ]
   },
+  "owed": [
+    "a skos:closeMatch from ControlRelationship to the situation of the OMG Commons Parties and Situations ontology (decision pack 1, decision 1), with a quoted public source, not opened in batch B31",
+    "a public source for the RACI pattern (ResponsibilityAssignment and its properties), such as ISA-95 or B2MML, not opened in batch B31; the pattern keeps 1.2's definitions and citations",
+    "the third part of question 60, the processes with no RACI yet, which 1.2's query q04a answers once typical RACI rows land",
+    "the typical RACI rows of owed-raci.csv, and the held role types"
+  ],
   "evidence": "each role type and unit type rests on a tier 1 public source, an occupational standard (O*NET) or a regulation, whose passages are recorded word for word; the RACI pattern and the control relationship keep 1.2's definitions",
   "quotations": "the passages each term rests on are in batch B31's quotes.csv, which stays out of the package",
-  "triples": 444,
+  "triples": 384,
   "approved_by": null,
   "files": {
     "organization-shapes.ttl": "c9f27cf3fa1a87769d015c6e5ed8aca6ed78da8b0d89967ae65e5e77de90ea11",
-    "organization.ttl": "5ef088c3b864c53a9fe615a3553b9a16541ba0013bbe566e561d9fb4952770c9"
+    "organization.ttl": "03bd0d05f1100af1e2e365f288b3bbc1970fd44ac82dbb3634bc46f73b7fde31"
   }
 }

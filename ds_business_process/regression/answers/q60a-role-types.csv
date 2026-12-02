@@ -1,15 +1,11 @@
 role,label,source,closeMatch
 https://w3id.org/ds-bp/ontology/role-type/chief-compliance-officer,chief compliance officer,https://www.ecfr.gov/current/title-17/chapter-I/part-3/subpart-A/section-3.3,https://www.onetonline.org/link/summary/11-9199.02
-https://w3id.org/ds-bp/ontology/role-type/chief-compliance-officer,chief compliance officer,https://www.onetonline.org/link/summary/11-9199.02,https://www.onetonline.org/link/summary/11-9199.02
 https://w3id.org/ds-bp/ontology/role-type/compliance-officer,compliance officer,https://www.onetonline.org/link/summary/13-1041.00,https://www.onetonline.org/link/summary/13-1041.00
-https://w3id.org/ds-bp/ontology/role-type/credit-analyst,credit analyst,https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-J/section-23.600,https://www.onetonline.org/link/summary/13-2041.00
 https://w3id.org/ds-bp/ontology/role-type/credit-analyst,credit analyst,https://www.onetonline.org/link/summary/13-2041.00,https://www.onetonline.org/link/summary/13-2041.00
 https://w3id.org/ds-bp/ontology/role-type/data-custodian,data custodian,https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model,
 https://w3id.org/ds-bp/ontology/role-type/data-owner,data owner,https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model,
 https://w3id.org/ds-bp/ontology/role-type/data-steward,data steward,https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model,
 https://w3id.org/ds-bp/ontology/role-type/governing-body,governing body,https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-J/section-23.600,
-https://w3id.org/ds-bp/ontology/role-type/internal-auditor,internal auditor,https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-J/section-23.600,https://www.onetonline.org/link/summary/13-2011.00
-https://w3id.org/ds-bp/ontology/role-type/internal-auditor,internal auditor,https://www.onetonline.org/link/summary/13-2011.00,https://www.onetonline.org/link/summary/13-2011.00
 https://w3id.org/ds-bp/ontology/role-type/laboratory-chemist,laboratory chemist,https://www.onetonline.org/link/summary/19-2031.00,https://www.onetonline.org/link/summary/19-2031.00
 https://w3id.org/ds-bp/ontology/role-type/logistics-analyst,logistics analyst,https://www.onetonline.org/link/summary/13-1081.02,https://www.onetonline.org/link/summary/13-1081.02
 https://w3id.org/ds-bp/ontology/role-type/pipeline-controller,pipeline controller,https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-A/section-195.2,
@@ -18,4 +14,3 @@ https://w3id.org/ds-bp/ontology/role-type/purchasing-agent,purchasing agent,http
 https://w3id.org/ds-bp/ontology/role-type/refinery-operator,refinery operator,https://www.onetonline.org/link/summary/51-8093.00,https://www.onetonline.org/link/summary/51-8093.00
 https://w3id.org/ds-bp/ontology/role-type/senior-management,senior management,https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-J/section-23.600,
 https://w3id.org/ds-bp/ontology/role-type/tank-car-truck-and-ship-loader,"tank car, truck and ship loader",https://www.onetonline.org/link/summary/53-7121.00,https://www.onetonline.org/link/summary/53-7121.00
-https://w3id.org/ds-bp/ontology/role-type/trader,trader,https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-J/section-23.600,

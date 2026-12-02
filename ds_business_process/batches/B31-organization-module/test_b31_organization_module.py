@@ -58,7 +58,8 @@ CORE_TAXONOMY_FAILS = 4  # B28's taxonomy-known.csv: TX-3's 2 and TX-4's 2
 RACI_QUERIES = ("q03a-raci", "q03b-assignments-resolve", "q04a-no-accountable", "q04b-raci-has-accountable", "q05-roles")
 COMPANY_WORDS = ("MPC", "Marathon", "MPLX", "RVCO", "CPVC", "GFVC", "CCI", "BP&A")
 HELD = {"commercial-scheduler", "refinery-planner", "head-of-finance", "head-of-legal", "head-of-refining",
-        "head-of-commercial-supply-and-trading", "head-of-logistics", "head-of-human-resources"}
+        "head-of-commercial-supply-and-trading", "head-of-logistics", "head-of-human-resources",
+        "trader", "internal-auditor"}
 
 
 def read(name: str) -> list[dict]:
@@ -158,14 +159,14 @@ def test_o1_fails_on_a_copy_with_the_old_title(module, outputs):
     assert any("'MPC'" in f for f in o1(bad, []))
     assert o1(module, [outputs["manifest"].replace(str(b31.ONTOLOGY), str(OLD_NS).rstrip("/"))])
     bad = copy(module)
-    bad.add((role("trader"), SKOS.prefLabel, Literal("x", lang="en")))
+    bad.add((role("credit-analyst"), SKOS.prefLabel, Literal("x", lang="en")))
     bad.add((URIRef(str(OLD_NS) + "role/trader"), SKOS.prefLabel, Literal("x", lang="en")))
     assert o1(bad, [])
 
 
 def test_o2_fails_on_a_copy_with_a_company_title(module):
     bad = copy(module)
-    bad.add((role("trader"), SKOS.altLabel, Literal("RVCO Advisor", lang="en")))
+    bad.add((role("credit-analyst"), SKOS.altLabel, Literal("RVCO Advisor", lang="en")))
     assert o2(bad) == ["'RVCO' in 'RVCO Advisor'"]
 
 
@@ -181,7 +182,7 @@ def example_assignment(g: rdflib.Graph, process: URIRef, level: str = "accountab
     a = URIRef(f"https://example.org/assignment/{name}")
     g.add((a, RDF.type, d.DSBP.ResponsibilityAssignment))
     g.add((a, d.DSBP.forProcess, process))
-    g.add((a, d.DSBP.assignedRole, role("trader")))
+    g.add((a, d.DSBP.assignedRole, role("credit-analyst")))
     g.add((a, d.DSBP.raciLevel, URIRef(f"{d.DSBP}raci-level/{level}")))
     g.add((a, DCTERMS.source, URIRef("https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-J/section-23.600")))
     return a
@@ -319,9 +320,9 @@ def test_o8_the_control_shape_accepts_a_dated_control_and_rejects_an_undated_one
 def test_the_shapes_reject_a_role_type_without_a_definition_or_source(module, shapes):
     for p in (SKOS.definition, DCTERMS.source):
         bad = copy(module)
-        bad.remove((role("trader"), p, None))
+        bad.remove((role("credit-analyst"), p, None))
         ok, results = shacl(bad, shapes)
-        assert not ok and {f for f, _ in results} == {role("trader")}
+        assert not ok and {f for f, _ in results} == {role("credit-analyst")}
     bad = copy(module)
     bad.remove((unit("risk-management-unit"), SKOS.definition, None))
     assert not shacl(bad, shapes)[0]
@@ -364,7 +365,7 @@ def o6(module: rdflib.Graph) -> list[str]:
 
 def test_o6_each_role_and_unit_type_has_its_label_definition_and_tier_1_source(module):
     assert o6(module) == []
-    assert len(built_rows()) == 21
+    assert len(built_rows()) == 19
     assert {r["slug"] for r in read("role-types.csv") if r["status"] == "held"} == HELD
 
 
@@ -374,12 +375,25 @@ def test_o6_fails_on_a_copy_without_a_source(module):
     assert o6(bad) == ["refinery-operator cites [], not ['https://www.onetonline.org/link/summary/51-8093.00']"]
 
 
-def test_o11_role_types_map_to_o_net_where_the_source_is_o_net(module):
+def o11(module: rdflib.Graph) -> list[str]:
+    fails = []
     for r in built_rows():
         matches = {str(m) for m in module.objects(term_iri(r), SKOS.closeMatch)}
-        assert matches == ({r["close_match"]} if r["close_match"] else set()), r["slug"]
-        if any(k.startswith("onet-") for k in r["sources"].split()):
-            assert r["close_match"], r["slug"]
+        if matches != ({r["close_match"]} if r["close_match"] else set()):
+            fails.append(f"{r['slug']} matches {sorted(matches)}")
+        if any(k.startswith("onet-") for k in r["sources"].split()) and not r["close_match"]:
+            fails.append(f"{r['slug']} rests on O*NET but has no match")
+    return fails
+
+
+def test_o11_role_types_map_to_o_net_where_the_source_is_o_net(module):
+    assert o11(module) == []
+
+
+def test_o11_fails_on_a_copy_without_a_match(module):
+    bad = copy(module)
+    bad.remove((role("refinery-operator"), SKOS.closeMatch, None))
+    assert o11(bad) == ["refinery-operator matches []"]
 
 
 def test_the_types_and_schemes(module):
@@ -400,25 +414,96 @@ def words(text: str) -> list[str]:
     return re.findall(r"[a-z0-9-]+", text.lower().replace("’", "'").replace("'s", "").replace("'", ""))
 
 
-def test_each_definition_term_is_checked_against_its_passage(module):
-    """Each phrase of each definition is in the definition, and its key words are in the passage it rests on."""
-    rows, quotes = read("definition-terms.csv"), read("quotes.csv")
-    assert {r["term"] for r in rows} == {r["slug"] for r in built_rows()}
+def definition_term_fails(module: rdflib.Graph, rows: list[dict], quotes: list[dict]) -> list[str]:
+    """Each phrase of each definition is in the definition, and its key words are in the passage it rests on. The row
+    records the actor the passage names: "defined term" only where the passage is in a section the term's row of
+    role-types.csv names as defining it (defined_at); otherwise the actor's words are in the passage, and where the actor
+    is not the term itself the definition names that actor too."""
+    fails = []
+    types = {b["slug"]: b for b in built_rows()}
+    if {r["term"] for r in rows} != set(types):
+        fails.append("the terms checked are not the built ones")
     for r in rows:
-        t = next(term_iri(b) for b in built_rows() if b["slug"] == r["term"])
-        definition = set(words(str(module.value(t, SKOS.definition))))
-        assert all(w in definition for w in words(r["phrase"]) if len(w) > 3), r
+        if r["term"] not in types:
+            continue
+        b = types[r["term"]]
+        text = str(module.value(term_iri(b), SKOS.definition))
+        if not all(w in set(words(text)) for w in words(r["phrase"]) if len(w) > 3):
+            fails.append(f"{r['term']}: {r['phrase']!r} is not in its definition")
         q = [x for x in quotes if x["term"] == r["term"] and x["source"] == r["source"] and x["section"] == r["section"]]
-        assert len(q) == 1, r
-        assert set(words(r["quote_words"])) <= set(words(q[0]["quote"])), r
+        if len(q) != 1:
+            fails.append(f"{r['term']}: {len(q)} passages for {r['source']} {r['section']}")
+            continue
+        if not set(words(r["quote_words"])) <= set(words(q[0]["quote"])):
+            fails.append(f"{r['term']}: {r['quote_words']!r} is not in its passage")
+        if r["actor"] == "defined term":
+            if not any(r["section"].startswith(x) for x in b["defined_at"].split(";") if x):
+                fails.append(f"{r['term']}: {r['source']} {r['section']} does not define it")
+        elif r["actor"].casefold() not in q[0]["quote"].casefold():
+            fails.append(f"{r['term']}: the actor {r['actor']!r} is not in the passage")
+        elif r["actor_is_term"] == "no" and max(words(r["actor"]), key=len).rstrip("s") not in text.casefold():
+            fails.append(f"{r['term']}: the definition does not name the actor {r['actor']!r}")
+        if r["actor_is_term"] not in ("yes", "no"):
+            fails.append(f"{r['term']}: actor_is_term is {r['actor_is_term']!r}")
+    return fails
 
 
-def test_the_passages_are_whole_and_dated():
-    srcs = sources_by_key()
-    for q in read("quotes.csv"):
-        assert q["source"] in srcs and q["quote"].strip() and q["section"].strip(), q
-        assert "2026-12-02" in q["how_read"] and "copied" in q["how_read"]
-        assert "..." not in q["quote"] and "…" not in q["quote"]
+def test_each_definition_term_is_checked_against_its_passage(module):
+    assert definition_term_fails(module, read("definition-terms.csv"), read("quotes.csv")) == []
+
+
+def test_the_definition_term_check_fails_on_a_duty_read_as_a_definition(module):
+    """Review round 1, finding 1: a duty the rule gives someone else is not the term's definition."""
+    rows = read("definition-terms.csv") + [
+        {"term": "credit-analyst", "phrase": "credit data", "source": "ecfr-17-23-600", "section": "(c)(4)(ii)(B)",
+         "quote_words": "counterparty credit limits", "actor": "defined term", "actor_is_term": "yes"}]
+    quotes = read("quotes.csv") + [
+        {"term": "credit-analyst", "source": "ecfr-17-23-600", "section": "(c)(4)(ii)(B)",
+         "quote": "(B) Monitoring and reporting of violations of counterparty credit limits performed by personnel that "
+                  "are independent of the business trading unit; and", "how_read": ""}]
+    assert definition_term_fails(module, rows, quotes) == [
+        "credit-analyst: ecfr-17-23-600 (c)(4)(ii)(B) does not define it"]
+    bad = copy(module)
+    t = unit("process-hazard-analysis-team")
+    bad.set((t, SKOS.definition, Literal("A team.", lang="en")))
+    assert definition_term_fails(bad, read("definition-terms.csv"), read("quotes.csv"))
+    rows = [r | ({"actor": "the risk management unit", "actor_is_term": "no"} if r["section"] == "(o)(1)" else {})
+            for r in read("definition-terms.csv")]
+    assert set(definition_term_fails(module, rows, read("quotes.csv"))) == {
+        "process-safety-compliance-auditor: the actor 'the risk management unit' is not in the passage"}
+
+
+def passage_fails(quotes: list[dict], hashes: list[dict]) -> list[str]:
+    """Each passage is dated, says how it was copied (the whole paragraph, or one unbroken run of a longer one), has no
+    ellipsis, and matches the SHA-256 hash recorded when it was read."""
+    import hashlib
+    srcs, fails = sources_by_key(), []
+    want = {(h["term"], h["source"], h["section"]): h["sha256"] for h in hashes}
+    if len(want) != len(quotes):
+        fails.append(f"{len(want)} hashes for {len(quotes)} passages")
+    for q in quotes:
+        key = (q["term"], q["source"], q["section"])
+        if q["source"] not in srcs or not q["quote"].strip() or not q["section"].strip():
+            fails.append(f"{key}: no source, passage or section")
+        if "2026-12-02" not in q["how_read"] or not re.search(r"copied (whole|as one unbroken run)", q["how_read"]):
+            fails.append(f"{key}: the record of how it was read is incomplete")
+        if "..." in q["quote"] or "…" in q["quote"]:
+            fails.append(f"{key}: an ellipsis")
+        if hashlib.sha256(q["quote"].encode("utf-8")).hexdigest() != want.get(key):
+            fails.append(f"{key}: the passage differs from the one read")
+    return fails
+
+
+def test_the_passages_are_dated_and_unchanged_since_read():
+    assert passage_fails(read("quotes.csv"), read("quote-hashes.csv")) == []
+
+
+def test_the_passage_check_fails_on_an_edited_passage():
+    quotes = read("quotes.csv")
+    quotes = [q | ({"quote": q["quote"].replace("Operate", "Operate and repair")} if q["term"] == "refinery-operator"
+                   else {}) for q in quotes]
+    assert passage_fails(quotes, read("quote-hashes.csv")) == [
+        "('refinery-operator', 'onet-51-8093-00', 'description'): the passage differs from the one read"]
 
 
 # O-7 and O-9: 1.2's RACI queries on the new prefix ----------------------------------------------------------------
@@ -443,7 +528,7 @@ def test_o9_the_raci_queries_answer_on_the_new_prefix(module, core, name):
     else:  # 1.2's prefixes find nothing in the new graph
         assert old_rows == set()
     got = {tuple(str(v) for v in row) for row in g.query(new)}
-    trader = str(role("trader"))
+    trader = str(role("credit-analyst"))  # the worked example's role
     if name == "q03a-raci":
         assert {(r[0], r[1], r[2]) for r in got} == {
             (str(proc("DSBP-P-000230")), f"{d.DSBP}raci-level/accountable", trader),
@@ -468,18 +553,38 @@ def test_o12_no_typical_raci_row_yet_and_each_owed_row_names_its_decision(module
     assert not list(module.subjects(RDF.type, d.DSBP.ResponsibilityAssignment))
     rows = read("owed-raci.csv")
     assert {r["decision"] for r in rows} == {"ORG-S-2", "ORG-S-7"}
-    slugs = {r["slug"] for r in built_rows()}
+    assert o12(rows, core) == []
+    assert {r["source"] for r in rows} <= {q["source"] for q in read("quotes.csv")}
+
+
+def o12(rows: list[dict], core: rdflib.Graph) -> list[str]:
+    """Each owed row names its roles by role-types.csv's slugs (a held one too, which the row then waits for), or a
+    party role the party module builds; an ORG-S-2 row targets a process of the core, an ORG-S-7 row one not yet in it."""
+    fails = []
+    slugs = {r["slug"] for r in read("role-types.csv")}
     for r in rows:
+        names = re.split(r"[;,] ?| ", r["responsible"] + " " + r["accountable"] + " " + r["consulted_informed"].replace("I:", ""))
+        if r["responsible"].endswith("built by the party module)"):
+            names = re.split(r"[;,] ?| ", r["accountable"] + " " + r["consulted_informed"].replace("I:", ""))
+        fails += [f"{r['duty']}: {who} is not a role or unit type" for who in names if who and who not in slugs]
         if r["decision"] == "ORG-S-2":
-            assert proc(r["target"]) in d.processes(core), r
-            for who in re.split(r"[;,] ?| ", r["responsible"] + " " + r["accountable"] + " "
-                                + r["consulted_informed"].replace("I:", "")):
-                assert not who or who in slugs, (who, r)
-            assert "3 or more downstream companies" in r["enters_when"]
-        else:
-            assert "not yet in the core" in r["target"]
-    quotes = read("quotes.csv")
-    assert {(r["source"]) for r in rows} <= {q["source"] for q in quotes}
+            if proc(r["target"]) not in d.processes(core):
+                fails.append(f"{r['duty']}: {r['target']} is not a process of the core")
+            if "3 or more downstream companies" not in r["enters_when"]:
+                fails.append(f"{r['duty']}: does not wait for 3 or more companies")
+        elif "not yet in the core" not in r["target"]:
+            fails.append(f"{r['duty']}: an ORG-S-7 row's process is not yet in the core")
+        if r["decision"] == "ORG-S-2" and any(w in slugs - {b["slug"] for b in built_rows()} for w in names) \
+                and "held" not in r["enters_when"]:
+            fails.append(f"{r['duty']}: names a held role type but does not wait for it")
+    return fails
+
+
+def test_o12_fails_on_an_owed_row_with_an_unknown_team(core):
+    rows = read("owed-raci.csv")
+    bad = [r | ({"responsible": "no-such-team"} if r["responsible"] == "process-hazard-analysis-team" else {})
+           for r in rows]
+    assert o12(bad, core) == ["perform a process hazard analysis: no-such-team is not a role or unit type"]
 
 
 # The naming rule (stand-in pack 2, TECH-Q5) and the role families --------------------------------------------------
@@ -488,36 +593,90 @@ def declared(g: rdflib.Graph) -> set:
     return {s for s in g.subjects(RDF.type, None) if isinstance(s, URIRef) and str(s).startswith(str(d.DSBP))}
 
 
-def test_no_term_is_declared_twice(module, core):
-    lane = d.load(DSBP_ROOT / "ontology" / "lane" / "lane.ttl")
-    assert declared(module) & (declared(core) | declared(lane)) == set()
-    assert declared(module) & {s for s in core.subjects() if isinstance(s, URIRef)} == set()
+@pytest.fixture(scope="module")
+def lane():
+    return d.load(DSBP_ROOT / "ontology" / "lane" / "lane.ttl")
 
 
-def test_no_preferred_label_or_rdfs_label_is_shared(module, core):
+def declared_twice(module: rdflib.Graph, core: rdflib.Graph, lane: rdflib.Graph) -> set:
+    """The module's declared terms that the core or the lane module declares too, or that the core uses at all."""
+    return declared(module) & (declared(core) | declared(lane) | {s for s in core.subjects() if isinstance(s, URIRef)})
+
+
+def test_no_term_is_declared_twice(module, core, lane):
+    assert declared_twice(module, core, lane) == set()
+
+
+def test_the_naming_test_fails_on_a_copy_that_declares_a_core_term(module, core, lane):
+    bad = copy(module)
+    bad.add((proc("DSBP-P-000230"), RDF.type, SKOS.Concept))
+    assert declared_twice(bad, core, lane) == {proc("DSBP-P-000230")}
+
+
+LABELS = (SKOS.prefLabel, SKOS.altLabel, RDFS.label)
+
+
+def shared_labels(module: rdflib.Graph, *others: rdflib.Graph) -> dict:
+    """Labels (preferred, alternative or RDFS) that name more than one thing, where one of them is the module's."""
     labels: dict = {}
-    for g in (module, core):
-        for s, o in list(g.subject_objects(SKOS.prefLabel)) + list(g.subject_objects(RDFS.label)):
-            labels.setdefault(str(o).casefold(), set()).add(s)
-    clashes = {k: v for k, v in labels.items() if len(v) > 1 and any((s, None, None) in module for s in v)}
-    assert clashes == {}
+    for g in (module, *others):
+        for p in LABELS:
+            for s, o in g.subject_objects(p):
+                labels.setdefault(str(o).casefold(), set()).add(s)
+    return {k: v for k, v in labels.items() if len(v) > 1 and any((s, None, None) in module for s in v)}
+
+
+def test_no_label_is_shared(module, core, lane):
+    assert shared_labels(module, core, lane) == {}
     assert module.value(d.DSBP.RaciLevel, RDFS.label) == Literal("RACI levels", lang="en")
 
 
-def test_the_role_families_sit_on_the_cores_areas(module, core):
+def test_the_label_test_fails_on_shared_labels(module, core, lane):
+    bad = copy(module)
+    bad.set((d.DSBP.RaciLevel, RDFS.label, Literal("RACI level", lang="en")))  # 1.2's label, the property's too
+    assert set(shared_labels(bad, core, lane)) == {"raci level"}
+    bad = copy(module)
+    bad.add((role("credit-analyst"), SKOS.altLabel, Literal("Front Office", lang="en")))  # a lane's label
+    assert set(shared_labels(bad, core, lane)) == {"front office"}
+
+
+def family_fails(module: rdflib.Graph, core: rdflib.Graph) -> list[str]:
+    """Each family is a collection on an L1 area, named after it; its members are exactly the built role types whose
+    family it is, and each member's process (family_basis) sits under that area."""
+    fails = []
     families = list(module.subjects(RDF.type, SKOS.Collection))
-    assert len(families) == len(b31.FAMILIES)
+    if len(families) != len(b31.FAMILIES):
+        fails.append(f"{len(families)} families, not {len(b31.FAMILIES)}")
     members = set()
+    basis = {term_iri(r): proc(r["family_basis"]) for r in built_rows() if r["family"]}
     for f in families:
         area = module.value(f, DCTERMS.subject)
-        assert core.value(area, d.DSBP.taxonomyLevel) == Literal(1), f
-        label = str(module.value(f, SKOS.prefLabel))
-        assert label == f"{core.value(area, SKOS.prefLabel)} roles", f
+        if core.value(area, d.DSBP.taxonomyLevel) != Literal(1):
+            fails.append(f"{f} is not on an L1 area")
+            continue
+        if str(module.value(f, SKOS.prefLabel)) != f"{core.value(area, SKOS.prefLabel)} roles":
+            fails.append(f"{f} is not named after its area")
         for m in module.objects(f, SKOS.member):
-            assert (m, RDF.type, ORG.Role) in module
             members.add(m)
-    want = {role(r["slug"]) for r in built_rows() if r["family"]}
-    assert members == want
+            if (m, RDF.type, ORG.Role) not in module or m not in basis or b31.area_of(core, basis[m]) != area:
+                fails.append(f"{m} is in {f} without a process of its area")
+            elif str(basis[m]) .rsplit("/", 1)[1] not in str(module.value(f, SKOS.scopeNote)):
+                fails.append(f"{f}'s note does not name {m}'s process")
+    if members != set(basis):
+        fails.append("the members are not the built role types with a family")
+    return fails
+
+
+def test_the_role_families_sit_on_the_cores_areas(module, core):
+    assert family_fails(module, core) == []
+    l1 = {p for p in d.processes(core) if core.value(p, d.DSBP.taxonomyLevel) == Literal(1)}
+    assert len(l1) - len(b31.FAMILIES) == 10  # the areas with no family yet, as the README says
+
+
+def test_the_family_test_fails_on_a_member_outside_its_area(module, core):
+    bad = copy(module)
+    bad.add((b31.family_iri("midstream-and-logistics"), SKOS.member, role("credit-analyst")))
+    assert family_fails(bad, core)
 
 
 # The module checks --------------------------------------------------------------------------------------------------
@@ -566,7 +725,7 @@ def test_v9_fails_on_a_copy_without_a_role_type(module, core):
     queries, answers = DSBP_ROOT / "regression" / "queries", DSBP_ROOT / "regression" / "answers"
     assert d.competency_questions(module + core, queries, answers, ["q60a-role-types"]) == []
     bad = copy(module)
-    bad.remove((role("trader"), None, None))
+    bad.remove((role("credit-analyst"), None, None))
     assert d.competency_questions(bad + core, queries, answers, ["q60a-role-types"])
 
 
@@ -582,19 +741,42 @@ def test_the_module_adds_no_taxonomy_failure():
         taxonomy_failures([d.WORKING_CORE]))
 
 
+def manifest_fails(m: dict) -> list[str]:
+    want = {"ontology_iri": str(b31.ONTOLOGY), "release_candidate": True, "approved_by": None,
+            "decisions": [b31.DECISION], "questions": {"60": ["q60a-role-types"]}, "owed": b31.OWED}
+    fails = [f"{k} is {m.get(k)!r}" for k, v in want.items() if m.get(k) != v]
+    if m.get("requires", {}).get("core", {}).get("path") != "ds_business_process/ontology/core/core.ttl":
+        fails.append("it does not name the working core")
+    if set(m.get("files", {})) != {"organization.ttl", "organization-shapes.ttl"}:
+        fails.append("its files are not the module and its shapes")
+    if not str(m.get("ontology_iri_status", "")).startswith("provisional"):
+        fails.append("the module IRI is not marked provisional")
+    if m.get("baseline", {}).get("version") != "2.2.0":
+        fails.append("the baseline is not 2.2.0")
+    return fails
+
+
 def test_the_manifest_names_the_core_and_hashes_its_files(outputs):
+    assert manifest_fails(json.loads(outputs["manifest"])) == []
+    assert any("OMG Commons" in x for x in b31.OWED) and any("question 60" in x for x in b31.OWED)
+
+
+def test_the_manifest_check_fails_on_a_wrong_baseline(outputs):
     m = json.loads(outputs["manifest"])
-    assert m["ontology_iri"] == str(b31.ONTOLOGY) and m["release_candidate"] is True and m["approved_by"] is None
-    assert m["requires"]["core"]["path"] == "ds_business_process/ontology/core/core.ttl"
-    assert set(m["files"]) == {"organization.ttl", "organization-shapes.ttl"}
-    assert m["decisions"] == [b31.DECISION] and m["questions"] == {"60": ["q60a-role-types"]}
-    assert m["ontology_iri_status"].startswith("provisional")
-    assert m["baseline"]["version"] == "2.2.0"
+    m["baseline"]["version"] = "2.1.0"
+    m["owed"] = []
+    assert manifest_fails(m) == ["owed is []", "the baseline is not 2.2.0"]
+
+
+def changelog_fails(text: str) -> list[str]:
+    first = text.splitlines()[0] if text else ""
+    return [] if "organization 2.2.0" in first and "migration/organization-term-map.csv" in first else [
+        "the change log does not open with its 1.2 predecessor and the map (HC-3)"]
 
 
 def test_the_change_log_opens_with_its_predecessor(outputs):
-    first = outputs["changelog"].splitlines()[0]
-    assert "organization 2.2.0" in first and "migration/organization-term-map.csv" in first
+    assert changelog_fails(outputs["changelog"]) == []
+    assert changelog_fails("# Change log\n" + outputs["changelog"])
 
 
 # The files map ------------------------------------------------------------------------------------------------------
@@ -603,21 +785,40 @@ DRAFT_COLUMNS = ["path", "disposition", "kind", "target_path", "reason", "basis"
                  "old_ns_iris", "credential_like"]
 
 
-def test_the_files_map_holds_every_organization_file_of_the_baseline(outputs):
-    assert outputs["files"].splitlines()[0].split(",") == DRAFT_COLUMNS
-    rows = list(csv.DictReader(outputs["files"].splitlines()))
+def files_fails(rows: list[dict]) -> list[str]:
+    fails = []
     for r in rows:
-        assert (REPO / r["path"]).is_file(), r["path"]
-        assert r["disposition"] in {"migrate-as-is", "migrate-generalized", "superseded", "exclude"}, r
-        if r["basis"].endswith("(built by batch B31)"):
-            assert (REPO / r["target_path"]).is_file(), r["target_path"]
+        if not (REPO / r["path"]).is_file():
+            fails.append(f"{r['path']} is not a file")
+        if r["disposition"] not in {"migrate-as-is", "migrate-generalized", "superseded", "exclude"}:
+            fails.append(f"{r['path']}: disposition {r['disposition']}")
+        if r["basis"].endswith("(built by batch B31)") and not (REPO / r["target_path"]).is_file():
+            fails.append(f"{r['path']}: its built target {r['target_path']} is missing")
+        if (r["disposition"] == "superseded") != bool(r["target_path"]) and r["disposition"] != "migrate-generalized":
+            fails.append(f"{r['path']}: superseded needs a successor, and only superseded and migrated rows have one")
         history = "/previous/" in r["path"] or r["path"].endswith("releases/organization/CHANGELOG.md")
-        assert history == r["basis"].startswith("HC-3"), r["path"]
-        assert (r["kind"] == "excluded") == (r["disposition"] in {"superseded", "exclude"}), r
+        if history != r["basis"].startswith("HC-3") or (history and r["disposition"] != "exclude"):
+            fails.append(f"{r['path']}: release history is an exclusion under HC-3, and only it")
+        if (r["kind"] == "excluded") != (r["disposition"] in {"superseded", "exclude"}):
+            fails.append(f"{r['path']}: kind {r['kind']} for {r['disposition']}")
     on_disk = sorted(p.relative_to(REPO).as_posix() for p in (REPO / "business_architecture").rglob("*")
                      if p.is_file() and "/organization/" in p.relative_to(REPO).as_posix())
     queries = [f"business_architecture/ontology/regression/queries/{q}.rq" for q in RACI_QUERIES + ("q49-who-answers",)]
-    assert sorted(r["path"] for r in rows) == sorted(on_disk + queries)
+    if sorted(r["path"] for r in rows) != sorted(on_disk + queries):
+        fails.append("the rows are not the module's files")
+    return fails
+
+
+def test_the_files_map_holds_every_organization_file_of_the_baseline(outputs):
+    assert outputs["files"].splitlines()[0].split(",") == DRAFT_COLUMNS
+    assert files_fails(list(csv.DictReader(outputs["files"].splitlines()))) == []
+
+
+def test_the_files_map_check_fails_on_a_dropped_row_and_a_history_row_kept(outputs):
+    rows = list(csv.DictReader(outputs["files"].splitlines()))
+    assert files_fails(rows[1:]) == ["the rows are not the module's files"]
+    bad = [r | ({"disposition": "superseded"} if r["basis"].startswith("HC-3") else {}) for r in rows]
+    assert len(files_fails(bad)) == 2 * sum(r["basis"].startswith("HC-3") for r in rows)
 
 
 # The record: every figure computed from the data --------------------------------------------------------------------
@@ -640,48 +841,136 @@ def row(ident: str) -> str:
 
 
 @pytest.fixture(scope="module")
-def counts(map_rows, outputs):
+def counts(map_rows, outputs, core, baseline):
     files = list(csv.DictReader(outputs["files"].splitlines()))
-    types = read("role-types.csv")
-    return {"rows": len(map_rows), "kept": sum(r["status"] in d.KEEPS_IRI for r in map_rows),
-            "excluded": sum(r["status"] == "excluded" for r in map_rows),
-            "roles": sum(r["kind"] == "role type" and r["status"] == "built" for r in types),
-            "units": sum(r["kind"] == "unit type" and r["status"] == "built" for r in types),
-            "held": sum(r["status"] == "held" for r in types), "families": len(b31.FAMILIES),
-            "owed": len(read("owed-raci.csv")), "files": len(files),
-            "passages": len(read("quotes.csv")), "sources": len({q["source"] for q in read("quotes.csv")})}
+    types, owed, quotes = read("role-types.csv"), read("owed-raci.csv"), read("quotes.csv")
+    built = [r for r in types if r["status"] == "built"]
+    terms = d.split_module_rows(map_rows, OLD_NS)[0]
+    local = [r["baseline_iri"][len(str(OLD_NS)):] for r in terms]
+    l1 = {p for p in d.processes(core) if core.value(p, d.DSBP.taxonomyLevel) == Literal(1)}
+    by_source = {k: sum(r["source"] == k for r in owed) for k in ("ecfr-17-23-600", "src-osha-psm-001", "ecfr-49-195-2")}
+    disp = [r["disposition"] for r in files]
+    return {
+        "rows": len(map_rows), "kept": sum(r["status"] in d.KEEPS_IRI for r in map_rows),
+        "retained": sum(r["status"] == "retained" for r in map_rows),
+        "relabeled": sum(r["status"] == "relabeled" for r in map_rows),
+        "excluded": sum(r["status"] == "excluded" for r in map_rows),
+        "vocabulary": sum(r["status"] in d.KEEPS_IRI for r in terms),
+        "titles": sum(x.startswith("role/") for x in local), "assignments": sum(x.startswith("assignment/") for x in local),
+        "roles": sum(r["kind"] == "role type" for r in built), "units": sum(r["kind"] == "unit type" for r in built),
+        "held": sum(r["status"] == "held" for r in types), "families": len(b31.FAMILIES),
+        "no_family_areas": len(l1) - len(b31.FAMILIES),
+        "no_family_roles": sum(r["kind"] == "role type" and not r["family"] for r in built),
+        "on_2360": sum("ecfr-17-23-600" in r["sources"].split() for r in built),
+        "on_psm": sum("src-osha-psm-001" in r["sources"].split() for r in built),
+        "owed": len(owed), "owed_2360": by_source["ecfr-17-23-600"], "owed_psm": by_source["src-osha-psm-001"],
+        "owed_195": by_source["ecfr-49-195-2"],
+        "owed_waiting": sum(r["decision"] == "ORG-S-2" and ("interpretation" in r["enters_when"] or "held" in
+                                                            r["enters_when"]) for r in owed),
+        "owed_party": sum("party module" in r["responsible"] for r in owed),
+        "passages": len(quotes), "sources": len({q["source"] for q in quotes}),
+        "onet_pages": len({q["source"] for q in quotes if q["source"].startswith("onet-")}),
+        "raci_queries": len(RACI_QUERIES) + 1, "raci_run": len(RACI_QUERIES), "example_rows": 3,
+        "other_levels": len(list(baseline.subjects(SKOS.inScheme, OLD_NS.RaciLevel))) - 1,
+        "files": len(files), "generalized": disp.count("migrate-generalized"), "superseded": disp.count("superseded"),
+        "excluded_files": disp.count("exclude"),
+        "history": sum(r["basis"].startswith("HC-3") for r in files),
+        "company_files": sum(r["disposition"] == "exclude" and not r["basis"].startswith("HC-3") for r in files),
+        "readmes": sum(r["path"].split("/")[-1].startswith("README") for r in files),
+    }
+
+
+README_FIGURES = [
+    (r"Its N vocabulary terms move", ["vocabulary"]),
+    (r"`raci:accountable` and the other N levels", ["other_levels"]),
+    (r"1\.2's N company role titles", ["titles"]),
+    (r"1\.2's N RACI rows: every one", ["assignments"]),
+    (r"adds N role types and N unit types", ["roles", "units"]),
+    (r"N terms rest on it", ["on_2360"]),
+    (r"N types from 29 CFR 1910\.119 are built", ["on_psm"]),
+    (r"There are N role families", ["families"]),
+    (r"The other N areas of the core have no family yet", ["no_family_areas"]),
+    (r"N role types sit in no family", ["no_family_roles"]),
+    (r"N role types are held", ["held"]),
+    (r"That is N passages from N sources", ["passages", "sources"]),
+    (r"N O\*.ET occupation pages", ["onet_pages"]),
+    (r"N typical RACI rows are owed", ["owed"]),
+    (r"N rest on 17 CFR 23\.600 alone", ["owed_2360"]),
+    (r"N of them also wait on an interpretation or a held role type", ["owed_waiting"]),
+    (r"N rest on 29 CFR 1910\.119 and name", ["owed_psm"]),
+    (r"N of them also waits for the party module", ["owed_party"]),
+    (r"N rests on 49 CFR 195\.2", ["owed_195"]),
+    (r"1\.2's N RACI queries move", ["raci_queries"]),
+    (r"runs N of them", ["raci_run"]),
+    (r"a worked example of N rows", ["example_rows"]),
+    (r"`migration/organization-term-map.csv` has N rows: N kept and N excluded", ["rows", "kept", "excluded"]),
+    (r"The kept rows are the N retained terms", ["retained"]),
+    (r"The excluded rows are the N RACI rows, the N titles", ["assignments", "titles"]),
+    (r"`migration/organization-files.csv` holds the module's N rows", ["files"]),
+    (r"N migrate-generalized, N superseded, each with its successor, and N excluded: N company-only files and N files "
+     r"of release history", ["generalized", "superseded", "excluded_files", "company_files", "history"]),
+    (r"the N README files", ["readmes"]),
+    (r"the N RACI queries go to", ["raci_queries"]),
+    (r"the N release-history files", ["history"]),
+]
+ROW_FIGURES = [
+    (r"keeps 1\.2's RACI pattern .*?: N terms, moved", ["vocabulary"]),
+    (r"1\.2's N company role titles", ["titles"]),
+    (r"its N RACI rows, every one", ["assignments"]),
+    (r"adds N role types and N unit types", ["roles", "units"]),
+    (r"The N terms resting on 17 CFR 23\.600", ["on_2360"]),
+    (r"There are N role families", ["families"]),
+    (r"N role types are held", ["held"]),
+    (r"N passages from N sources", ["passages", "sources"]),
+    (r"N typical RACI rows are owed, N on 17 CFR 23\.600 alone \(ORG-S-2\), N on 29 CFR 1910\.119 and N on 49 CFR "
+     r"195\.2", ["owed", "owed_2360", "owed_psm", "owed_195"]),
+    (r"`migration/organization-term-map.csv` has N rows: N kept \(N retained and N relabeled\) and N excluded",
+     ["rows", "kept", "retained", "relabeled", "excluded"]),
+    (r"holds the module's N rows: N migrate-generalized, N superseded and N excluded, N of them release history",
+     ["files", "generalized", "superseded", "excluded_files", "history"]),
+]
+STATUS_FIGURES = [
+    (r"organization started: B31 .*?drops sourceRoleText and 1\.2's N company titles and N RACI rows",
+     ["titles", "assignments"]),
+    (r"organization started: B31 .*?adds N role types and N unit types", ["roles", "units"]),
+    (r"organization started: B31 .*?with N role families", ["families"]),
+    (r"organization started: B31 .*?N role types are held and N typical RACI rows are owed", ["held", "owed"]),
+]
+
+
+def figure_fails(text: str, table: list, counts: dict) -> list[str]:
+    return [f"{pattern}: {figures(pattern, text)} not {[counts[k] for k in keys]}" for pattern, keys in table
+            if figures(pattern, text) != [counts[k] for k in keys]]
 
 
 def test_the_readme_states_the_figures(counts):
-    text, c = flat(HERE / "README.md"), counts
-    assert figures(r"`migration/organization-term-map.csv` has N rows: N kept and N excluded", text) == [
-        c["rows"], c["kept"], c["excluded"]]
-    assert figures(r"N role types and N unit types", text) == [c["roles"], c["units"]]
-    assert figures(r"N role types are held", text) == [c["held"]]
-    assert figures(r"N role families", text) == [c["families"]]
-    assert figures(r"N typical RACI rows are owed", text) == [c["owed"]]
-    assert figures(r"N passages from N sources", text) == [c["passages"], c["sources"]]
-    assert figures(r"`migration/organization-files.csv` holds the module's N rows", text) == [c["files"]]
+    text = flat(HERE / "README.md")
+    assert figure_fails(text, README_FIGURES, counts) == []
     for r in read("role-types.csv"):
         assert f"| {r['label']} |" in text
     for k in ("ORG-S-1", "ORG-S-2", "ORG-S-3", "ORG-S-7", "ORG-S-8", "ORG-S-9"):
         assert k in text
 
 
+def test_the_figure_check_fails_on_a_changed_figure(counts):
+    text = flat(HERE / "README.md").replace(f"{counts['owed_psm']} rest on 29 CFR", f"{counts['owed_psm'] + 1} rest on 29 CFR")
+    assert len(figure_fails(text, README_FIGURES, counts)) == 1
+    text = row(b31.DECISION).replace(f"{counts['held']} role types are held", f"{counts['held'] + 1} role types are held")
+    assert len(figure_fails(text, ROW_FIGURES, counts)) == 1
+
+
 def test_the_decision_row_holds_the_figures(counts):
-    text, c = row(b31.DECISION), counts
+    text = row(b31.DECISION)
     cells = text.split(" | ")
     assert cells[2].endswith(" Proposed (delegated under DSBP-DEC-0040), pending the independent review.") or \
         cells[2].endswith(" Decided (delegated under DSBP-DEC-0040).")
-    assert figures(r"`migration/organization-term-map.csv` has N rows", cells[2]) == [c["rows"]]
-    assert figures(r"N role types and N unit types", cells[2]) == [c["roles"], c["units"]]
-    assert figures(r"N typical RACI rows are owed", cells[2]) == [c["owed"]]
-    assert "provisional" in cells[2] and "ORG-S-2" in cells[2] and "ORG-S-7" in cells[2]
+    assert figure_fails(cells[2], ROW_FIGURES, counts) == []
+    assert "provisional" in cells[2] and "ORG-S-2" in cells[2] and "ORG-S-7" in cells[2] and "OMG Commons" in cells[2]
     owner = cells[3]
     assert owner.startswith("Stand-in (the owner's delegation of 2026-12-01), decision pack 1, decision 1, and decision "
                             "pack 2, ORG-S-1 to ORG-S-9")
     assert owner.endswith("Applying it: delegated under DSBP-DEC-0040.") or \
-        ("Independent reviewer (Claude Fable 5.2):" in owner
+        ("Independent reviewer (DSBP-DEC-0055):" in owner
          and owner.endswith("only the status of this decision changed, here, in B31's README and in BUILD-STATUS."))
     assert not re.search(r"\d held", text)
 
@@ -689,8 +978,14 @@ def test_the_decision_row_holds_the_figures(counts):
 def test_build_status_records_the_batch(counts):
     status = flat(DSBP_ROOT / "BUILD-STATUS.md")
     assert "organization started: B31 applied as a candidate (DSBP-DEC-0106, " in status
-    assert figures(r"organization started: B31 .*?N role types and N unit types", status) == [counts["roles"],
-                                                                                            counts["units"]]
+    assert figure_fails(status, STATUS_FIGURES, counts) == []
+
+
+def test_the_skill_gap_rows_state_the_figures(counts):
+    with (DSBP_ROOT / "registers" / "skill-gaps.csv").open(newline="", encoding="utf-8") as fh:
+        gaps = {r["id"]: r for r in csv.DictReader(fh)}
+    assert figures(r"defines N role and unit types from 17 CFR 23\.600", gaps["SG-38"]["what_we_did_instead"]) == [
+        counts["on_2360"]]
 
 
 def test_the_source_register_lists_each_new_source():
