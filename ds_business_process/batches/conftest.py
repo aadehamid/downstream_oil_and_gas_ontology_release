@@ -1,6 +1,6 @@
-"""Under DSBP_FROZEN=1 (the fast lane, scripts/check-dsbp.sh), leaves out the tests of each frozen batch that rebuild
-it, while every file its build reads is unchanged. batch_suite.py says how (DSBP-DEC-0103). Without the variable this file
-changes nothing."""
+"""Under DSBP_FROZEN=1 (the fast lane, scripts/check-dsbp.sh), leaves out each test that `frozen.sha256` lists as one
+that may be left out, while every file it and its fixtures read is unchanged. batch_suite.py says how
+(DSBP-DEC-0103). Without the variable this file changes nothing."""
 from __future__ import annotations
 
 import os
@@ -16,38 +16,26 @@ _LEFT_OUT: list[str] = []
 def pytest_collection_modifyitems(config, items):
     if os.environ.get("DSBP_FROZEN") != "1":
         return
-    same = set(suite.unchanged(suite.read_manifest()))
-    if not same:
-        return
-    keep, drop, plan = [], [], {}
+    drop_ids = suite.droppable(suite.read_manifest())
+    keep, drop = [], []
     for item in items:
-        path = Path(str(item.fspath)).resolve()
-        folder = path.parent.name if path.parent.parent == suite.HERE else ""
-        if folder not in same:
-            keep.append(item)
-            continue
-        if path not in plan:
-            plan[path] = suite.rebuilding(path)
-        fixtures, direct = plan[path]
-        name = getattr(item, "originalname", None) or item.name
-        rebuilds = name in direct or bool(fixtures & set(getattr(item, "fixturenames", ())))
-        (drop if rebuilds else keep).append(item)
+        (drop if item.nodeid in drop_ids else keep).append(item)
     if drop:
         config.hook.pytest_deselected(items=drop)
         items[:] = keep
-        _LEFT_OUT.append(f"{len(drop)} tests that rebuild a frozen batch left out")
+        _LEFT_OUT.append(f"{len(drop)} tests left out")
 
 
 def pytest_terminal_summary(terminalreporter):
     """Says what DSBP_FROZEN=1 left out. Under pytest-xdist the workers collect, so the count is not known here."""
     if os.environ.get("DSBP_FROZEN") != "1":
         return
-    manifest = suite.read_manifest()
-    frozen, same = suite.frozen_batches(manifest), suite.unchanged(manifest)
+    m = suite.read_manifest()
+    frozen, same = suite.frozen_batches(m.hashes), suite.unchanged(m.hashes)
     terminalreporter.write_line(
         f"DSBP_FROZEN=1 (DSBP-DEC-0103): {len(same)} of {len(frozen)} frozen batches match "
-        f"ds_business_process/batches/frozen.sha256, so their rebuilds are left out; the full check runs them. "
-        + "".join(f"{x}. " for x in _LEFT_OUT))
+        f"ds_business_process/batches/frozen.sha256. A test of theirs is left out only when frozen.sha256 lists it and "
+        f"every file it read is unchanged; the full check runs every test. " + "".join(f"{x}. " for x in _LEFT_OUT))
     changed = [b for b in frozen if b not in same]
     if changed:
         terminalreporter.write_line(

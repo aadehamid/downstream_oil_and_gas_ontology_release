@@ -16,8 +16,9 @@
 #   --suite-shard K/N   only part K of N of that suite: the files at places K, K+N, K+2N, ... of SUITE
 #   --dsbp              the scoped check of a change to ds_business_process/ only (scripts/check-dsbp.sh): the
 #                       DS_Business_Process tests with DSBP_FROZEN=1 on every processor, the consistency graph, this
-#                       script's own tests, and the checks that read the whole tree. It leaves out the release
-#                       builders and SUITE.
+#                       script's own tests, the tests of SUITE that read the DS_Business_Process documents
+#                       (DSBP_READERS), check V1 on the real releases, and the checks that read the whole tree. It
+#                       leaves out the release builders and the rest of SUITE.
 # --no-suite and every shard together run what the script runs with no option. CHECK_DRY_RUN=1 prints each command
 # that `run` or `run_tests` would start, on stderr, and starts none; scripts/test_check_script.py reads it.
 set -euo pipefail
@@ -241,6 +242,7 @@ SUITE=(
   scripts/test_check_script.py \
   scripts/test_check_standalone.py \
   scripts/test_pre_push_hook.py \
+  scripts/test_lane.py \
   scripts/test_doc_snippets.py \
   scripts/test_docs_html.py \
   scripts/test_epm_facts.py \
@@ -249,6 +251,17 @@ SUITE=(
   scripts/test_memory.py \
   scripts/test_rehearsal_workspace.py \
   scripts/test_skill_guides.py
+)
+# The tests of SUITE that read the real DS_Business_Process documents, with the rest of the tree. The scoped check runs
+# them too (DSBP-DEC-0103); scripts/test_check_script.py names them.
+DSBP_READERS=(
+  scripts/test_doc_snippets.py::test_every_markdown_document_of_the_tree_is_in_scope
+  scripts/test_doc_snippets.py::test_the_hand_written_pages_of_the_tree_are_in_scope_and_the_generated_ones_are_not
+  scripts/test_doc_snippets.py::test_every_block_of_the_tree_has_a_valid_tag
+  scripts/test_doc_snippets.py::test_every_block_that_no_test_runs_is_in_the_table_and_the_table_names_no_other
+  scripts/test_doc_snippets.py::test_this_tree_s_documents_hold_no_broken_link
+  scripts/test_docs_html.py
+  scripts/test_check_standalone.py
 )
 if runs all shard; then
   suite=("${SUITE[@]}")
@@ -280,8 +293,15 @@ if runs all no-suite dsbp; then
   run with_deps python scripts/epm_facts.py names
 fi
 if runs dsbp; then
-  # This script's own tests: among them, that every tracked test file runs and that the parts of CI run every check.
-  run with_deps python -m pytest -q -p no:cacheprovider --rootdir "$ROOT" --confcutdir "$ROOT" scripts/test_check_script.py
+  # This script's own tests (among them, that every tracked test file runs and that the parts of CI run every check),
+  # and the tests of SUITE that read the DS_Business_Process documents.
+  run with_deps python -m pytest -q -p no:cacheprovider -n "${CHECK_WORKERS:-auto}" --maxprocesses=8 --dist load \
+    --rootdir "$ROOT" --confcutdir "$ROOT" scripts/test_check_script.py "${DSBP_READERS[@]}"
+  # Check V1 on the real releases, which check.sh leaves to scripts/check-pinned.sh: a change to
+  # registers/baseline-manifests.csv is a change to ds_business_process/ only.
+  run env EPM_PINNED_ONLY=1 uv run -q --no-project --with pytest==9.2.0 --with rdflib==7.6.0 --with pyshacl==0.40.2 \
+    --with owlready2==0.51 python -m pytest -q -p no:cacheprovider --rootdir "$ROOT" --confcutdir "$ROOT" \
+    ds_business_process/validation/test_dsbp_checks.py::test_v1_passes_on_the_real_releases
 fi
 if runs all no-suite dsbp; then
 # The generated pages must equal a fresh build of their Markdown.

@@ -1,14 +1,17 @@
 #!/usr/bin/env bash
-# Runs the release's full check before every push. Turn it on once per clone:
+# Runs the release's check before every push. Turn it on once per clone:
 #   git config core.hooksPath scripts/hooks
+# When every ref it pushes changes only files under ds_business_process/, as scripts/lane.sh reads the change from the
+# remote's commit, it runs the scoped check, scripts/check-dsbp.sh; otherwise the full check (DSBP-DEC-0103).
 # A push that only deletes remote branches sends no commits, so it runs no check. Git gives the hook one line per
 # ref, "<local ref> <local sha> <remote ref> <remote sha>", and a delete is "(delete)" with a local sha of zeros. With no lines at
 # all, as `git hook run pre-push` gives, the check runs.
 refs=0
 deletes=0
+pairs=()
 while read -r _local_ref local_sha _remote_ref _remote_sha; do
   refs=$((refs + 1))
-  [ "$_local_ref" = "(delete)" ] && [[ $local_sha =~ ^0+$ ]] && deletes=$((deletes + 1))
+  if [ "$_local_ref" = "(delete)" ] && [[ $local_sha =~ ^0+$ ]]; then deletes=$((deletes + 1)); else pairs+=("$_remote_sha $local_sha"); fi
 done
 if [ "$refs" -gt 0 ] && [ "$refs" -eq "$deletes" ]; then
   echo "pre-push: the push only deletes remote branches; no commits to check"
@@ -16,4 +19,16 @@ if [ "$refs" -gt 0 ] && [ "$refs" -eq "$deletes" ]; then
 fi
 top=$(git rev-parse --show-toplevel) || exit 1
 cd "$top" || exit 1
+# A new branch (the remote's commit is all zeros), a commit the clone lacks or no lines at all: the full check.
+lane=full
+if [ "${#pairs[@]}" -gt 0 ] && [ -f scripts/lane.sh ]; then
+  lane=dsbp
+  for pair in "${pairs[@]}"; do
+    [ "$(bash scripts/lane.sh ${pair})" = "dsbp" ] || lane=full
+  done
+fi
+if [ "$lane" = "dsbp" ]; then
+  echo "pre-push: every pushed change is under ds_business_process/; running scripts/check-dsbp.sh"
+  exec bash scripts/check-dsbp.sh
+fi
 exec bash scripts/check.sh

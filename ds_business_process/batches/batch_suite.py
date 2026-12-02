@@ -10,14 +10,22 @@ from B3. A batch is frozen when `frozen.sha256` holds the SHA-256 of every file 
 every file outside the batch folders that the chain's build reads (the validation module, the baseline core, the
 registers): a frozen batch's build reads those, its own folder and the folders of the batches before it.
 
-`DSBP_FROZEN=1` (the fast lane, scripts/check-dsbp.sh) leaves out the tests of a frozen batch that rebuild it, while
-every file its build reads still has the SHA-256 that `frozen.sha256` gives. Its other tests still run. The newest
-batch is never left out: its test rebuilds the whole chain from B3 and compares the release files byte for byte
-(DSBP-DEC-0050). Without the variable every test runs: the full check, nightly and at the release.
+`freeze` also runs every test of the frozen batches with trace_plugin.py, which records each file a test and its
+fixtures open, and lists in `frozen.sha256` the tests that rebuild a frozen batch and passed (`drop` lines), with
+the SHA-256 of every file they read outside the frozen files (`read` lines): the decision register, BUILD-STATUS,
+the registers. A test that reads a file of the newest batch is never listed.
 
-`python ds_business_process/batches/batch_suite.py freeze` writes `frozen.sha256` for every batch but the newest. Run it
-when a batch has merged and the full check passed on it. `python ds_business_process/batches/batch_suite.py status` says
-which batches are frozen and which have changed since.
+`DSBP_FROZEN=1` (the fast lane, scripts/check-dsbp.sh) leaves out a listed test only while its batch is unchanged and
+every file it read still has its SHA-256. So a change to a decision row runs again each test that read the register.
+The newest batch is never frozen: its test rebuilds the whole chain from B3 and compares the release files byte for
+byte (DSBP-DEC-0050). Without the variable every test runs: the full check, which runs by hand at the end of each
+wave and before the release.
+
+`python ds_business_process/batches/batch_suite.py freeze` writes `frozen.sha256` for every batch but the newest, and
+refuses when one of their tests fails. Run it when a batch has merged and the full check passed on it. A pull request
+that changes `frozen.sha256` or this machinery takes the full lane (scripts/lane.sh).
+`python ds_business_process/batches/batch_suite.py status` says which batches are frozen, which have changed since,
+and how many tests DSBP_FROZEN=1 leaves out now.
 """
 from __future__ import annotations
 
@@ -64,40 +72,77 @@ def sha256(path: str) -> str:
     return hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
 
 
-def read_manifest(path: Path = MANIFEST) -> dict[str, str]:
-    """{path: SHA-256} from the manifest; empty when there is none."""
+class Manifest:
+    """frozen.sha256, read: `hashes` {path: SHA-256} of the frozen folders' files and of the files their builds read;
+    `reads` {path: SHA-256} of the other files a test that may be left out reads; `drops` {test ID: [those paths]}."""
+
+    def __init__(self, hashes=None, reads=None, drops=None):
+        self.hashes, self.reads, self.drops = dict(hashes or {}), dict(reads or {}), dict(drops or {})
+
+
+def read_manifest(path: Path = MANIFEST) -> Manifest:
+    """The manifest; an empty one when there is no file."""
+    m = Manifest()
     if not path.exists():
-        return {}
-    out = {}
+        return m
     for line in path.read_text(encoding="utf-8").splitlines():
-        if line.strip() and not line.startswith("#"):
+        if not line.strip() or line.startswith("#"):
+            continue
+        if line.startswith("drop\t"):
+            _, test, paths = line.split("\t", 2)
+            m.drops[test] = paths.split()
+        elif line.startswith("read "):
+            digest, name = line[5:].split("  ", 1)
+            m.reads[name] = digest
+        else:
             digest, name = line.split("  ", 1)
-            out[name] = digest
-    return out
+            m.hashes[name] = digest
+    return m
 
 
-def frozen_batches(manifest: dict[str, str]) -> list[str]:
+def frozen_batches(hashes: dict[str, str]) -> list[str]:
     """The batch folders the manifest freezes, in batch order. The newest batch never counts as frozen."""
-    names = {Path(p).parts[2] for p in manifest if p.startswith("ds_business_process/batches/B")}
+    names = {Path(p).parts[2] for p in hashes if p.startswith("ds_business_process/batches/B")}
     newest = batches()[-1].name
     return [b.name for b in batches() if b.name in names and b.name != newest]
 
 
-def unchanged(manifest: dict[str, str]) -> list[str]:
+def _same(path: str, digest: str, sha=None) -> bool:
+    return (ROOT / path).is_file() and (sha or sha256)(path) == digest
+
+
+def unchanged(hashes: dict[str, str], sha=None) -> list[str]:
     """The frozen batches whose build reads only files that still have their frozen SHA-256. Batch k counts when the
     shared files, its own folder and every earlier folder are unchanged, with no file added or removed."""
-    shared = [p for p in manifest if not p.startswith("ds_business_process/batches/B")]
-    ok = all((ROOT / p).is_file() and sha256(p) == manifest[p] for p in shared)
+    shared = [p for p in hashes if not p.startswith("ds_business_process/batches/B")]
+    ok = all(_same(p, hashes[p], sha) for p in shared)
     out = []
     for b in batches():
-        if b.name not in frozen_batches(manifest):
+        if b.name not in frozen_batches(hashes):
             break
-        held = sorted(p for p in manifest if p.startswith(rel(b) + "/"))
-        ok = ok and folder_files(b) == held and all(sha256(p) == manifest[p] for p in held)
+        held = sorted(p for p in hashes if p.startswith(rel(b) + "/"))
+        ok = ok and sorted(folder_files(b)) == held and all(_same(p, hashes[p], sha) for p in held)
         if not ok:
             break
         out.append(b.name)
     return out
+
+
+def droppable(m: Manifest, sha=None) -> set[str]:
+    """The tests DSBP_FROZEN=1 leaves out: each one `freeze` saw pass and rebuild a frozen batch, and read no file
+    but the frozen batches' files and the files `reads` holds, while its batch is unchanged and every file of
+    `reads` that it read still has its SHA-256."""
+    same = set(unchanged(m.hashes, sha))
+    fresh = {p for p, digest in m.reads.items() if _same(p, digest, sha)}
+    return {t for t, paths in m.drops.items() if t.split("/")[2] in same and set(paths) <= fresh}
+
+
+def _quiet_env(cache: str) -> dict:
+    """The environment of a traced run: Python's caches go to an empty folder of their own, so Python opens each
+    module's source, which the trace then sees, never a cached copy in the tree."""
+    env = {k: v for k, v in os.environ.items() if k not in ("DSBP_FROZEN", "PYTHONDONTWRITEBYTECODE")}
+    env.update(PYTHONPYCACHEPREFIX=cache, PYTHONIOENCODING="utf-8")
+    return env
 
 
 def _trace(folder: str) -> None:
@@ -109,9 +154,11 @@ def _trace(folder: str) -> None:
             p = Path(os.fsdecode(args[0]))
             if p.is_absolute() and p.is_file():
                 try:
-                    seen.add(rel(p))
+                    name = rel(p)
                 except ValueError:
-                    pass
+                    return
+                if "__pycache__" not in name.split("/"):
+                    seen.add(name)
 
     sys.addaudithook(hook)
     import importlib.util
@@ -123,19 +170,69 @@ def _trace(folder: str) -> None:
         print(p)
 
 
+def _trace_tests(folders: list[Path], cache: str) -> dict[str, dict]:
+    """Runs every test of the given batches with trace_plugin.py; refuses when one fails."""
+    import json
+    import tempfile
+    files = [rel(t) for b in folders for t in sorted(b.glob("test_*.py"))]
+    with tempfile.TemporaryDirectory() as out:
+        env = _quiet_env(cache)
+        env.update(BATCH_TRACE_OUT=out, PYTHONPATH=os.pathsep.join([str(HERE), env.get("PYTHONPATH", "")]))
+        try:
+            import xdist  # noqa: F401
+            workers = ["-n", "auto", "--dist", "loadfile"]
+        except ImportError:
+            workers = []
+        done = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-p", "trace_plugin",
+                               *workers, "--rootdir", str(ROOT), "--confcutdir", str(ROOT), *files],
+                              cwd=ROOT, env=env, capture_output=True, text=True, encoding="utf-8")
+        if done.returncode != 0:
+            raise SystemExit("freeze refused: the frozen batches' tests do not pass\n" + done.stdout[-4000:])
+        traced = {}
+        for f in Path(out).glob("*.json"):
+            traced.update(json.loads(f.read_text(encoding="utf-8")))
+    return traced
+
+
 def freeze() -> list[str]:
-    """Writes frozen.sha256 for every batch but the newest; returns the frozen batches."""
+    """Writes frozen.sha256 for every batch but the newest; returns the frozen batches. Refuses, and writes nothing,
+    when a frozen batch's test fails."""
+    import tempfile
     folders = batches()[:-1]
     if not folders:
         raise SystemExit("there is no batch before the newest to freeze")
-    done = subprocess.run([sys.executable, __file__, "_trace", folders[-1].name], cwd=ROOT, check=True,
-                          capture_output=True, text=True, encoding="utf-8")
+    with tempfile.TemporaryDirectory() as cache:
+        done = subprocess.run([sys.executable, __file__, "_trace", folders[-1].name], cwd=ROOT, check=True,
+                              capture_output=True, text=True, encoding="utf-8", env=_quiet_env(cache))
+        traced = _trace_tests(folders, cache)
     read = [p for p in done.stdout.splitlines() if p and not p.startswith("ds_business_process/batches/")]
-    names = sorted(set(read)) + [p for b in folders for p in folder_files(b)]
-    lines = ["# The frozen batches' files and every other file their build reads, with SHA-256 (DSBP-DEC-0103).",
+    names = sorted(set(read)) + [p for b in folders for p in sorted(folder_files(b))]
+    frozen = set(names)
+    reads, drops = set(), {}
+    plans = {}
+    for test, seen in sorted(traced.items()):
+        path = test.split("::")[0]
+        if not seen["passed"] or Path(path).parent.parent != Path("ds_business_process/batches"):
+            continue
+        if path not in plans:
+            plans[path] = rebuilding(ROOT / path)
+        fixtures, direct = plans[path]
+        function = test.split("::")[-1].split("[")[0]
+        if not (function in direct or fixtures & set(seen["fixtures"])):
+            continue
+        extra = sorted(set(seen["files"]) - frozen)
+        if any(p.startswith("ds_business_process/batches/") and "/" in p[len("ds_business_process/batches/"):]
+               for p in extra):
+            continue  # it reads the newest batch's files, which are never frozen
+        reads |= set(extra)
+        drops[test] = extra
+    lines = ["# The frozen batches' files and every other file their build reads, with SHA-256; then the other files",
+             "# that a test which may be left out reads (read ...), and those tests (drop ...) (DSBP-DEC-0103).",
              "# Written by `python ds_business_process/batches/batch_suite.py freeze`; ds_business_process/batches/batch_suite.py",
              "# says how DSBP_FROZEN=1 reads it."]
     lines += [f"{sha256(p)}  {p}" for p in names]
+    lines += [f"read {sha256(p)}  {p}" for p in sorted(reads)]
+    lines += [f"drop\t{t}\t{' '.join(paths)}" for t, paths in sorted(drops.items())]
     MANIFEST.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     return [b.name for b in folders]
 
@@ -174,11 +271,12 @@ def main(argv: list[str]) -> int:
     elif cmd == "freeze":
         print("frozen:", " ".join(freeze()))
     elif cmd == "status":
-        manifest = read_manifest()
-        frozen, same = frozen_batches(manifest), unchanged(manifest)
+        m = read_manifest()
+        frozen, same = frozen_batches(m.hashes), unchanged(m.hashes)
         print("frozen:", " ".join(frozen) or "none")
         print("unchanged since frozen:", " ".join(same) or "none")
         print("rebuilt under DSBP_FROZEN=1:", " ".join(b.name for b in batches() if b.name not in same))
+        print(f"tests left out under DSBP_FROZEN=1: {len(droppable(m))} of the {len(m.drops)} that may be")
     elif cmd == "_trace" and len(argv) == 3:
         _trace(argv[2])
     else:

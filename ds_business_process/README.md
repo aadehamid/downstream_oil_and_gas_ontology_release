@@ -10,7 +10,7 @@ Status: 66 of the 70 competency questions are locked and the other 4 moved to th
 - `registers/sources.md` and `registers/sources.csv`: the sources the build lists and cites, in one place, with the sources to confirm or replace flagged. `registers/build_source_register.py` writes both from the batches' source lists, the survey register and the working core; its test fails when they are stale.
 - `registers/baseline-manifests.csv`: the KPI Store 1.2 release manifests that check V1 keeps unchanged.
 - `validation/`: the release checks and their tests.
-- `batches/`: one folder per batch, each with its script and its test. `batches/batch_suite.py` lists the tests for `scripts/check.sh`, so a new batch adds its test in its own folder. `scripts/check-dsbp.sh` is the check before you push a change to this folder only: it does not rebuild the batches that `batches/frozen.sha256` freezes while their files are unchanged, and the newest batch's test still rebuilds the whole chain from B3 (DSBP-DEC-0103).
+- `batches/`: one folder per batch, each with its script and its test. `batches/batch_suite.py` lists the tests for `scripts/check.sh`, so a new batch adds its test in its own folder. `scripts/check-dsbp.sh` is the check before you push a change to this folder only. It leaves out a frozen batch's test only when `batches/frozen.sha256` lists it and every file the test read, the decision register and BUILD-STATUS among them, is unchanged; the newest batch's test still rebuilds the whole chain from B3 (DSBP-DEC-0103).
 
 The plan and the baseline assessment were shared privately with the decision owner. What later work needs from them is in `registers/decision-register.md` and `foundations/`.
 

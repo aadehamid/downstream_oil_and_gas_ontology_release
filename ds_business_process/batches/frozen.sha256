@@ -1,4 +1,5 @@
-# The frozen batches' files and every other file their build reads, with SHA-256 (DSBP-DEC-0103).
+# The frozen batches' files and every other file their build reads, with SHA-256; then the other files
+# that a test which may be left out reads (read ...), and those tests (drop ...) (DSBP-DEC-0103).
 # Written by `python ds_business_process/batches/batch_suite.py freeze`; ds_business_process/batches/batch_suite.py
 # says how DSBP_FROZEN=1 reads it.
 5e397453088b9b00cb4b2f57802c491ea8b29e285f34459fe8b5dfdea9a56777  business_architecture/ontology/releases/core/2.4.0/core.ttl
@@ -125,3 +126,423 @@ b42bccec9d3065eebff10daa8f417281ac2effa1c1f5b0ffc777cc521deda640  ds_business_pr
 6d64210b1bab9830dcb581c7d7a61c9a96829f3a17563eb1824a8102c981f64d  ds_business_process/batches/B26-relationship-vocabulary/taxonomy-known.csv
 b37ee93b969062e668dc760cadce784e338ef3412ed32001ec8105075554f21b  ds_business_process/batches/B26-relationship-vocabulary/terms.csv
 22f17e589eab200d3698ebb8e9e064c4277a9a1277ba05cbeaa856ad5e409a96  ds_business_process/batches/B26-relationship-vocabulary/test_b26_relationship_vocabulary.py
+read 12e7b97fc88e4f1956d7bd2afc395a916aa8104510c6bb600eb713f4436c9343  ds_business_process/BUILD-STATUS.md
+read bfad70945f92799b00145d9214833f0179247b08e1b4e9c55d1d2673ca267770  ds_business_process/migration/core-fact-map.csv
+read a909ef5efd1ae2a3cf86e9fadb3075cfb4d24e8116219dc3984ef8f83bc47e38  ds_business_process/ontology/core/core.ttl
+read 25ddee8d94ccf4e74a224264fd2bd443947634f5143b70afbeb411c9ce079795  ds_business_process/registers/company-terms-allowed.csv
+read 6e1d76f4fa1bf9b07c945491ed9c4cda4df56d74b6829935bb02f93677dd6fce  ds_business_process/registers/decision-register.md
+read ced5f778c09675011d2861e6c3bcf05f27ea8947a4ee2ebe7991d944e51ead13  ds_business_process/registers/sources.csv
+read e19c0b33e4bb9dc614d6cf3e1c8d5599a35c6eec2fae943729de94336f94f0bd  skills/ontology/scripts/build_catalog.py
+read 437e69d6a8b4b4fbc6662242f6a8db2a8bc7ff4e1ade09cee19d70c2a43702cc  skills/ontology/scripts/build_docs.py
+read ba68396a5f9d5de762227fc4320ee1ec93cc424f009027b39f6a8d9158d7096c  skills/ontology/scripts/build_package.py
+read 61b6145a27dfb19a1e799fe708fc463120f3b02f9dbaa294b872c810f48aa6ea  skills/ontology/scripts/build_tabular.py
+read b9f462635f90d50389702f97d719118d3f92a5e55c08af361fc4539099bb1808  skills/ontology/scripts/check_candidates.py
+read f2408d7506f224b16ed8f391fc280f3916c5b5ae211796b32cfaa161ae9d2607  skills/ontology/scripts/check_cardinality.py
+read c3748ed87830ba98e27af9fc32c8a8b77f26059526e2cb9014eb972d3ff492b0  skills/ontology/scripts/check_changelogs.py
+read e0fbf11694d94c67fba4c92939f1b81e88506683e555f30e5fec9fed820170ef  skills/ontology/scripts/check_code_lists.py
+read 95757968f9a1775b14100955d77df6bfd16742c9428817a7778112e67a575bb9  skills/ontology/scripts/check_docs.py
+read 456a66a2fe051af321ae06d306dea4a5c9664d4441ae2a0612d297efae843b62  skills/ontology/scripts/check_packages.py
+read 37b6bf29183a264a892ad93b21dadbed5ee0c4fa1ff169f2b8e43253a86d1d43  skills/ontology/scripts/check_requirements.py
+read 0b57015e54e46fac25b55bc1af81fc756b4cb0b1595f96c1f64043bd078c44c7  skills/ontology/scripts/check_shapes.py
+read f6bafd436f0ac05758df07c4ebdb4b2e8457f5bf645607eb1d3d019d458fe9a3  skills/ontology/scripts/check_sssom.py
+read 972addddde2a1fbc3253880306700ba5d5f6aecee789b1b4244d13cda06a05ab  skills/ontology/scripts/check_taxonomy.py
+read 4934e55443d133b4b6001a72d693f54b0d28d817aa9ab22b9d4496542a1f64b3  skills/ontology/scripts/run_regression.py
+read 4d76163ee2cca9b78736bacb1aa5904933c434d9fc9af0a2cef519383bfd714b  skills/ontology/scripts/test_build_catalog.py
+read 8c6c1608cff22fd34548a8897e9314f87363af6f9080c14930186202c0a8da3f  skills/ontology/scripts/test_build_package.py
+read 577244ac9a09bdb0983d2511f5800a123591fe9660f74eca5acc63cefcc46c7c  skills/ontology/scripts/test_candidates.py
+read 555943450e01c98935f896f0dd9aa82c80ec5779de26bf60d0b533f0413ece1b  skills/ontology/scripts/test_changelogs.py
+read eea2e4f434844ca9d4a8608101fb568e8b36f714606bebccd4da40e938556fd0  skills/ontology/scripts/test_checks.py
+read b572c0985055795ab83e0e367a68257a53d1fac03621a9a2d274f4f51eb8fecd  skills/ontology/scripts/test_docs.py
+read cfb9c5902c8311426f574c2bbd68e61f8f288c5fa0c657ceb755901c77285e71  skills/ontology/scripts/test_playbook_guide.py
+read 0df1466108543daafc1108bd0bdaed67241d312e62e08cb0a5a649e90fabd76f  skills/ontology/scripts/test_sssom.py
+read 63ff0241bc77d6f7cea8b3821268576de99dc0c17a5b5488e1756e4314f04645  skills/ontology/scripts/test_tabular.py
+read e952e08125ae33a6029f3af8dd733c885af275b3a2839fee8cad31281b8d70a3  skills/ontology/scripts/test_validation.py
+drop	ds_business_process/batches/B10-labels/test_b10_labels.py::test_a_label_row_that_does_not_match_b9s_core_is_refused[change0-labels it]	
+drop	ds_business_process/batches/B10-labels/test_b10_labels.py::test_a_label_row_that_does_not_match_b9s_core_is_refused[change1-not a process]	
+drop	ds_business_process/batches/B10-labels/test_b10_labels.py::test_a_label_row_that_does_not_match_b9s_core_is_refused[change2-another process]	
+drop	ds_business_process/batches/B10-labels/test_b10_labels.py::test_a_note_passage_not_found_once_is_refused	
+drop	ds_business_process/batches/B10-labels/test_b10_labels.py::test_each_note_passage_is_replaced	
+drop	ds_business_process/batches/B10-labels/test_b10_labels.py::test_each_relabeled_process_has_its_new_label_and_keeps_its_old_one	
+drop	ds_business_process/batches/B10-labels/test_b10_labels.py::test_each_relabeled_processs_map_row_is_marked	
+drop	ds_business_process/batches/B10-labels/test_b10_labels.py::test_no_other_map_row_changes	
+drop	ds_business_process/batches/B10-labels/test_b10_labels.py::test_no_text_still_names_a_relabeled_process_by_its_old_label	
+drop	ds_business_process/batches/B10-labels/test_b10_labels.py::test_only_the_labels_and_notes_change_from_b9	
+drop	ds_business_process/batches/B10-labels/test_b10_labels.py::test_the_built_core_passes_the_release_checks	
+drop	ds_business_process/batches/B10-labels/test_b10_labels.py::test_the_built_core_passes_v8	
+drop	ds_business_process/batches/B10-labels/test_b10_labels.py::test_the_core_fails_check_taxonomy_only_where_listed	skills/ontology/scripts/build_catalog.py skills/ontology/scripts/build_docs.py skills/ontology/scripts/build_package.py skills/ontology/scripts/build_tabular.py skills/ontology/scripts/check_candidates.py skills/ontology/scripts/check_cardinality.py skills/ontology/scripts/check_changelogs.py skills/ontology/scripts/check_code_lists.py skills/ontology/scripts/check_docs.py skills/ontology/scripts/check_packages.py skills/ontology/scripts/check_requirements.py skills/ontology/scripts/check_shapes.py skills/ontology/scripts/check_sssom.py skills/ontology/scripts/check_taxonomy.py skills/ontology/scripts/run_regression.py skills/ontology/scripts/test_build_catalog.py skills/ontology/scripts/test_build_package.py skills/ontology/scripts/test_candidates.py skills/ontology/scripts/test_changelogs.py skills/ontology/scripts/test_checks.py skills/ontology/scripts/test_docs.py skills/ontology/scripts/test_playbook_guide.py skills/ontology/scripts/test_sssom.py skills/ontology/scripts/test_tabular.py skills/ontology/scripts/test_validation.py
+drop	ds_business_process/batches/B10-labels/test_b10_labels.py::test_the_counts	
+drop	ds_business_process/batches/B10-labels/test_b10_labels.py::test_the_iris_do_not_change	
+drop	ds_business_process/batches/B11-company-traces/test_b11_company_traces.py::test_a_row_that_does_not_match_b10s_core_is_refused[change0-not a process or property]	
+drop	ds_business_process/batches/B11-company-traces/test_b11_company_traces.py::test_a_row_that_does_not_match_b10s_core_is_refused[change1-not a process or property]	
+drop	ds_business_process/batches/B11-company-traces/test_b11_company_traces.py::test_a_row_that_does_not_match_b10s_core_is_refused[change2-occurs 0 times]	
+drop	ds_business_process/batches/B11-company-traces/test_b11_company_traces.py::test_each_passage_is_replaced_once	
+drop	ds_business_process/batches/B11-company-traces/test_b11_company_traces.py::test_no_literal_of_the_core_keeps_a_trace_of_the_slice	
+drop	ds_business_process/batches/B11-company-traces/test_b11_company_traces.py::test_no_map_row_changes	
+drop	ds_business_process/batches/B11-company-traces/test_b11_company_traces.py::test_no_trace_of_the_slice_is_left_on_the_changed_subjects	
+drop	ds_business_process/batches/B11-company-traces/test_b11_company_traces.py::test_only_the_passages_and_change_notes_change_from_b10	
+drop	ds_business_process/batches/B11-company-traces/test_b11_company_traces.py::test_the_built_core_passes_the_release_checks	
+drop	ds_business_process/batches/B11-company-traces/test_b11_company_traces.py::test_the_built_core_passes_v8	
+drop	ds_business_process/batches/B11-company-traces/test_b11_company_traces.py::test_the_core_fails_check_taxonomy_only_where_listed	skills/ontology/scripts/build_catalog.py skills/ontology/scripts/build_docs.py skills/ontology/scripts/build_package.py skills/ontology/scripts/build_tabular.py skills/ontology/scripts/check_candidates.py skills/ontology/scripts/check_cardinality.py skills/ontology/scripts/check_changelogs.py skills/ontology/scripts/check_code_lists.py skills/ontology/scripts/check_docs.py skills/ontology/scripts/check_packages.py skills/ontology/scripts/check_requirements.py skills/ontology/scripts/check_shapes.py skills/ontology/scripts/check_sssom.py skills/ontology/scripts/check_taxonomy.py skills/ontology/scripts/run_regression.py skills/ontology/scripts/test_build_catalog.py skills/ontology/scripts/test_build_package.py skills/ontology/scripts/test_candidates.py skills/ontology/scripts/test_changelogs.py skills/ontology/scripts/test_checks.py skills/ontology/scripts/test_docs.py skills/ontology/scripts/test_playbook_guide.py skills/ontology/scripts/test_sssom.py skills/ontology/scripts/test_tabular.py skills/ontology/scripts/test_validation.py
+drop	ds_business_process/batches/B11-company-traces/test_b11_company_traces.py::test_the_counts	
+drop	ds_business_process/batches/B11-company-traces/test_b11_company_traces.py::test_the_iris_do_not_change	
+drop	ds_business_process/batches/B11-company-traces/test_b11_company_traces.py::test_the_v5_failures_left_on_literals_are_the_ones_left_on_purpose	ds_business_process/registers/company-terms-allowed.csv
+drop	ds_business_process/batches/B11-company-traces/test_b11_company_traces.py::test_v5_falls_by_the_stated_count	ds_business_process/registers/company-terms-allowed.csv
+drop	ds_business_process/batches/B12-parked-changes/test_b12_parked_changes.py::test_a_row_that_does_not_match_b11s_core_is_refused[change0-not a process]	
+drop	ds_business_process/batches/B12-parked-changes/test_b12_parked_changes.py::test_a_row_that_does_not_match_b11s_core_is_refused[change1-occurs 0 times]	
+drop	ds_business_process/batches/B12-parked-changes/test_b12_parked_changes.py::test_a_row_that_does_not_match_b11s_core_is_refused[change2-occurs 3 times]	
+drop	ds_business_process/batches/B12-parked-changes/test_b12_parked_changes.py::test_each_passage_is_replaced	
+drop	ds_business_process/batches/B12-parked-changes/test_b12_parked_changes.py::test_no_literal_of_the_core_keeps_a_trace_of_the_slice	
+drop	ds_business_process/batches/B12-parked-changes/test_b12_parked_changes.py::test_no_map_row_changes	
+drop	ds_business_process/batches/B12-parked-changes/test_b12_parked_changes.py::test_only_the_passages_and_change_notes_change_from_b11	
+drop	ds_business_process/batches/B12-parked-changes/test_b12_parked_changes.py::test_the_built_core_passes_the_release_checks	
+drop	ds_business_process/batches/B12-parked-changes/test_b12_parked_changes.py::test_the_built_core_passes_v8	
+drop	ds_business_process/batches/B12-parked-changes/test_b12_parked_changes.py::test_the_core_fails_check_taxonomy_only_where_listed	skills/ontology/scripts/build_catalog.py skills/ontology/scripts/build_docs.py skills/ontology/scripts/build_package.py skills/ontology/scripts/build_tabular.py skills/ontology/scripts/check_candidates.py skills/ontology/scripts/check_cardinality.py skills/ontology/scripts/check_changelogs.py skills/ontology/scripts/check_code_lists.py skills/ontology/scripts/check_docs.py skills/ontology/scripts/check_packages.py skills/ontology/scripts/check_requirements.py skills/ontology/scripts/check_shapes.py skills/ontology/scripts/check_sssom.py skills/ontology/scripts/check_taxonomy.py skills/ontology/scripts/run_regression.py skills/ontology/scripts/test_build_catalog.py skills/ontology/scripts/test_build_package.py skills/ontology/scripts/test_candidates.py skills/ontology/scripts/test_changelogs.py skills/ontology/scripts/test_checks.py skills/ontology/scripts/test_docs.py skills/ontology/scripts/test_playbook_guide.py skills/ontology/scripts/test_sssom.py skills/ontology/scripts/test_tabular.py skills/ontology/scripts/test_validation.py
+drop	ds_business_process/batches/B12-parked-changes/test_b12_parked_changes.py::test_the_counts	
+drop	ds_business_process/batches/B12-parked-changes/test_b12_parked_changes.py::test_the_iris_do_not_change	
+drop	ds_business_process/batches/B12-parked-changes/test_b12_parked_changes.py::test_the_v5_failures_left_on_literals_are_the_ones_left_on_purpose	ds_business_process/registers/company-terms-allowed.csv
+drop	ds_business_process/batches/B12-parked-changes/test_b12_parked_changes.py::test_v5_falls_by_the_stated_count	ds_business_process/registers/company-terms-allowed.csv
+drop	ds_business_process/batches/B13-editorial-notes/test_b13_editorial_notes.py::test_a_hold_that_does_not_match_b12s_core_is_refused[change0-does not carry]	
+drop	ds_business_process/batches/B13-editorial-notes/test_b13_editorial_notes.py::test_a_hold_that_does_not_match_b12s_core_is_refused[change1-does not carry]	
+drop	ds_business_process/batches/B13-editorial-notes/test_b13_editorial_notes.py::test_a_passage_that_does_not_match_b12s_core_is_refused[change0-not a process]	
+drop	ds_business_process/batches/B13-editorial-notes/test_b13_editorial_notes.py::test_a_passage_that_does_not_match_b12s_core_is_refused[change1-occurs 0 times]	
+drop	ds_business_process/batches/B13-editorial-notes/test_b13_editorial_notes.py::test_a_passage_that_does_not_match_b12s_core_is_refused[change2-occurs 1 times]	
+drop	ds_business_process/batches/B13-editorial-notes/test_b13_editorial_notes.py::test_each_changed_literal_is_the_old_one_with_only_its_passage_replaced	
+drop	ds_business_process/batches/B13-editorial-notes/test_b13_editorial_notes.py::test_each_passage_is_replaced	
+drop	ds_business_process/batches/B13-editorial-notes/test_b13_editorial_notes.py::test_no_literal_names_a_change_by_its_number	
+drop	ds_business_process/batches/B13-editorial-notes/test_b13_editorial_notes.py::test_no_map_row_changes	
+drop	ds_business_process/batches/B13-editorial-notes/test_b13_editorial_notes.py::test_only_the_passages_the_hold_and_change_notes_change_from_b12	
+drop	ds_business_process/batches/B13-editorial-notes/test_b13_editorial_notes.py::test_the_built_core_passes_the_release_checks	
+drop	ds_business_process/batches/B13-editorial-notes/test_b13_editorial_notes.py::test_the_built_core_passes_v8	
+drop	ds_business_process/batches/B13-editorial-notes/test_b13_editorial_notes.py::test_the_core_fails_check_taxonomy_only_where_listed	skills/ontology/scripts/build_catalog.py skills/ontology/scripts/build_docs.py skills/ontology/scripts/build_package.py skills/ontology/scripts/build_tabular.py skills/ontology/scripts/check_candidates.py skills/ontology/scripts/check_cardinality.py skills/ontology/scripts/check_changelogs.py skills/ontology/scripts/check_code_lists.py skills/ontology/scripts/check_docs.py skills/ontology/scripts/check_packages.py skills/ontology/scripts/check_requirements.py skills/ontology/scripts/check_shapes.py skills/ontology/scripts/check_sssom.py skills/ontology/scripts/check_taxonomy.py skills/ontology/scripts/run_regression.py skills/ontology/scripts/test_build_catalog.py skills/ontology/scripts/test_build_package.py skills/ontology/scripts/test_candidates.py skills/ontology/scripts/test_changelogs.py skills/ontology/scripts/test_checks.py skills/ontology/scripts/test_docs.py skills/ontology/scripts/test_playbook_guide.py skills/ontology/scripts/test_sssom.py skills/ontology/scripts/test_tabular.py skills/ontology/scripts/test_validation.py
+drop	ds_business_process/batches/B13-editorial-notes/test_b13_editorial_notes.py::test_the_counts	
+drop	ds_business_process/batches/B13-editorial-notes/test_b13_editorial_notes.py::test_the_hold_is_lifted	
+drop	ds_business_process/batches/B13-editorial-notes/test_b13_editorial_notes.py::test_the_hold_is_settled_by_the_decision_the_provenance_cites	ds_business_process/registers/decision-register.md
+drop	ds_business_process/batches/B13-editorial-notes/test_b13_editorial_notes.py::test_the_iris_do_not_change	
+drop	ds_business_process/batches/B13-editorial-notes/test_b13_editorial_notes.py::test_the_removed_hold_reason_is_kept_in_the_provenance	
+drop	ds_business_process/batches/B13-editorial-notes/test_b13_editorial_notes.py::test_the_still_open_counts	
+drop	ds_business_process/batches/B13-editorial-notes/test_b13_editorial_notes.py::test_v5_does_not_change	ds_business_process/registers/company-terms-allowed.csv
+drop	ds_business_process/batches/B14-batch-numbers/test_b14_batch_numbers.py::test_a_rule_that_changes_a_date_is_refused	
+drop	ds_business_process/batches/B14-batch-numbers/test_b14_batch_numbers.py::test_a_rule_that_does_not_match_b13s_core_as_stated_is_refused[change0-matches 478 times in 478 values, not 477 in 478]	
+drop	ds_business_process/batches/B14-batch-numbers/test_b14_batch_numbers.py::test_a_rule_that_does_not_match_b13s_core_as_stated_is_refused[change1-not 478 in 1]	
+drop	ds_business_process/batches/B14-batch-numbers/test_b14_batch_numbers.py::test_each_changed_literal_is_the_old_one_with_the_rules_applied	
+drop	ds_business_process/batches/B14-batch-numbers/test_b14_batch_numbers.py::test_every_cited_batch_resolves_through_the_removed_labels	
+drop	ds_business_process/batches/B14-batch-numbers/test_b14_batch_numbers.py::test_no_map_row_changes	
+drop	ds_business_process/batches/B14-batch-numbers/test_b14_batch_numbers.py::test_no_match_of_a_rule_is_left	
+drop	ds_business_process/batches/B14-batch-numbers/test_b14_batch_numbers.py::test_only_the_notes_and_change_notes_change_from_b13	
+drop	ds_business_process/batches/B14-batch-numbers/test_b14_batch_numbers.py::test_the_built_core_passes_the_release_checks	
+drop	ds_business_process/batches/B14-batch-numbers/test_b14_batch_numbers.py::test_the_built_core_passes_v8	
+drop	ds_business_process/batches/B14-batch-numbers/test_b14_batch_numbers.py::test_the_core_fails_check_taxonomy_only_where_listed	skills/ontology/scripts/build_catalog.py skills/ontology/scripts/build_docs.py skills/ontology/scripts/build_package.py skills/ontology/scripts/build_tabular.py skills/ontology/scripts/check_candidates.py skills/ontology/scripts/check_cardinality.py skills/ontology/scripts/check_changelogs.py skills/ontology/scripts/check_code_lists.py skills/ontology/scripts/check_docs.py skills/ontology/scripts/check_packages.py skills/ontology/scripts/check_requirements.py skills/ontology/scripts/check_shapes.py skills/ontology/scripts/check_sssom.py skills/ontology/scripts/check_taxonomy.py skills/ontology/scripts/run_regression.py skills/ontology/scripts/test_build_catalog.py skills/ontology/scripts/test_build_package.py skills/ontology/scripts/test_candidates.py skills/ontology/scripts/test_changelogs.py skills/ontology/scripts/test_checks.py skills/ontology/scripts/test_docs.py skills/ontology/scripts/test_playbook_guide.py skills/ontology/scripts/test_sssom.py skills/ontology/scripts/test_tabular.py skills/ontology/scripts/test_validation.py
+drop	ds_business_process/batches/B14-batch-numbers/test_b14_batch_numbers.py::test_the_counts	
+drop	ds_business_process/batches/B14-batch-numbers/test_b14_batch_numbers.py::test_the_iris_do_not_change	
+drop	ds_business_process/batches/B14-batch-numbers/test_b14_batch_numbers.py::test_the_processes_that_cite_their_own_label	
+drop	ds_business_process/batches/B14-batch-numbers/test_b14_batch_numbers.py::test_the_removed_labels_are_every_match	
+drop	ds_business_process/batches/B14-batch-numbers/test_b14_batch_numbers.py::test_the_removed_labels_file_is_the_list	
+drop	ds_business_process/batches/B14-batch-numbers/test_b14_batch_numbers.py::test_the_removed_labels_file_is_what_the_script_writes	
+drop	ds_business_process/batches/B14-batch-numbers/test_b14_batch_numbers.py::test_the_still_open_counts	
+drop	ds_business_process/batches/B14-batch-numbers/test_b14_batch_numbers.py::test_v5_does_not_change	ds_business_process/registers/company-terms-allowed.csv
+drop	ds_business_process/batches/B15-step-names/test_b15_step_names.py::test_a_rule_that_changes_a_date_is_refused	
+drop	ds_business_process/batches/B15-step-names/test_b15_step_names.py::test_a_rule_that_does_not_match_b14s_core_as_stated_is_refused[change0-matches 96 times in 95 values, not 95 in 95]	
+drop	ds_business_process/batches/B15-step-names/test_b15_step_names.py::test_a_rule_that_does_not_match_b14s_core_as_stated_is_refused[change1-not 96 in 1]	
+drop	ds_business_process/batches/B15-step-names/test_b15_step_names.py::test_each_changed_literal_is_the_old_one_with_the_rules_applied	
+drop	ds_business_process/batches/B15-step-names/test_b15_step_names.py::test_no_literal_cites_a_removed_step	
+drop	ds_business_process/batches/B15-step-names/test_b15_step_names.py::test_no_map_row_changes	
+drop	ds_business_process/batches/B15-step-names/test_b15_step_names.py::test_no_match_of_a_rule_is_left	
+drop	ds_business_process/batches/B15-step-names/test_b15_step_names.py::test_only_the_notes_and_change_notes_change_from_b14	
+drop	ds_business_process/batches/B15-step-names/test_b15_step_names.py::test_the_built_core_passes_the_release_checks	
+drop	ds_business_process/batches/B15-step-names/test_b15_step_names.py::test_the_built_core_passes_v8	
+drop	ds_business_process/batches/B15-step-names/test_b15_step_names.py::test_the_core_fails_check_taxonomy_only_where_listed	skills/ontology/scripts/build_catalog.py skills/ontology/scripts/build_docs.py skills/ontology/scripts/build_package.py skills/ontology/scripts/build_tabular.py skills/ontology/scripts/check_candidates.py skills/ontology/scripts/check_cardinality.py skills/ontology/scripts/check_changelogs.py skills/ontology/scripts/check_code_lists.py skills/ontology/scripts/check_docs.py skills/ontology/scripts/check_packages.py skills/ontology/scripts/check_requirements.py skills/ontology/scripts/check_shapes.py skills/ontology/scripts/check_sssom.py skills/ontology/scripts/check_taxonomy.py skills/ontology/scripts/run_regression.py skills/ontology/scripts/test_build_catalog.py skills/ontology/scripts/test_build_package.py skills/ontology/scripts/test_candidates.py skills/ontology/scripts/test_changelogs.py skills/ontology/scripts/test_checks.py skills/ontology/scripts/test_docs.py skills/ontology/scripts/test_playbook_guide.py skills/ontology/scripts/test_sssom.py skills/ontology/scripts/test_tabular.py skills/ontology/scripts/test_validation.py
+drop	ds_business_process/batches/B15-step-names/test_b15_step_names.py::test_the_counts	
+drop	ds_business_process/batches/B15-step-names/test_b15_step_names.py::test_the_iris_do_not_change	
+drop	ds_business_process/batches/B15-step-names/test_b15_step_names.py::test_the_removed_steps_are_every_match	
+drop	ds_business_process/batches/B15-step-names/test_b15_step_names.py::test_the_removed_steps_file_is_the_list	
+drop	ds_business_process/batches/B15-step-names/test_b15_step_names.py::test_the_removed_steps_file_is_what_the_script_writes	
+drop	ds_business_process/batches/B15-step-names/test_b15_step_names.py::test_the_still_open_counts	
+drop	ds_business_process/batches/B15-step-names/test_b15_step_names.py::test_v5_does_not_change	ds_business_process/registers/company-terms-allowed.csv
+drop	ds_business_process/batches/B16-review-shorthands/test_b16_review_shorthands.py::test_a_rule_that_does_not_match_b15s_core_as_stated_is_refused[change0-matches 1 times in 1 values, not 2 in 1]	
+drop	ds_business_process/batches/B16-review-shorthands/test_b16_review_shorthands.py::test_a_rule_that_does_not_match_b15s_core_as_stated_is_refused[change1-not 1 in 2]	
+drop	ds_business_process/batches/B16-review-shorthands/test_b16_review_shorthands.py::test_a_rule_that_drops_a_number_is_refused	
+drop	ds_business_process/batches/B16-review-shorthands/test_b16_review_shorthands.py::test_each_changed_literal_is_the_old_one_with_the_rules_applied	
+drop	ds_business_process/batches/B16-review-shorthands/test_b16_review_shorthands.py::test_every_batch_cited_resolves_through_b14s_labels	
+drop	ds_business_process/batches/B16-review-shorthands/test_b16_review_shorthands.py::test_no_key_input_flow_keeps_a_bare_batch_citation	
+drop	ds_business_process/batches/B16-review-shorthands/test_b16_review_shorthands.py::test_no_map_row_changes	
+drop	ds_business_process/batches/B16-review-shorthands/test_b16_review_shorthands.py::test_no_short_form_is_left	
+drop	ds_business_process/batches/B16-review-shorthands/test_b16_review_shorthands.py::test_only_the_four_fields_and_change_notes_change_from_b15	
+drop	ds_business_process/batches/B16-review-shorthands/test_b16_review_shorthands.py::test_the_built_core_passes_the_release_checks	
+drop	ds_business_process/batches/B16-review-shorthands/test_b16_review_shorthands.py::test_the_built_core_passes_v8	
+drop	ds_business_process/batches/B16-review-shorthands/test_b16_review_shorthands.py::test_the_core_fails_check_taxonomy_only_where_listed	skills/ontology/scripts/build_catalog.py skills/ontology/scripts/build_docs.py skills/ontology/scripts/build_package.py skills/ontology/scripts/build_tabular.py skills/ontology/scripts/check_candidates.py skills/ontology/scripts/check_cardinality.py skills/ontology/scripts/check_changelogs.py skills/ontology/scripts/check_code_lists.py skills/ontology/scripts/check_docs.py skills/ontology/scripts/check_packages.py skills/ontology/scripts/check_requirements.py skills/ontology/scripts/check_shapes.py skills/ontology/scripts/check_sssom.py skills/ontology/scripts/check_taxonomy.py skills/ontology/scripts/run_regression.py skills/ontology/scripts/test_build_catalog.py skills/ontology/scripts/test_build_package.py skills/ontology/scripts/test_candidates.py skills/ontology/scripts/test_changelogs.py skills/ontology/scripts/test_checks.py skills/ontology/scripts/test_docs.py skills/ontology/scripts/test_playbook_guide.py skills/ontology/scripts/test_sssom.py skills/ontology/scripts/test_tabular.py skills/ontology/scripts/test_validation.py
+drop	ds_business_process/batches/B16-review-shorthands/test_b16_review_shorthands.py::test_the_counts	
+drop	ds_business_process/batches/B16-review-shorthands/test_b16_review_shorthands.py::test_the_iris_do_not_change	
+drop	ds_business_process/batches/B16-review-shorthands/test_b16_review_shorthands.py::test_the_readme_states_what_changes	
+drop	ds_business_process/batches/B16-review-shorthands/test_b16_review_shorthands.py::test_the_removed_shorthands_file_is_what_the_script_writes	
+drop	ds_business_process/batches/B16-review-shorthands/test_b16_review_shorthands.py::test_the_replaced_short_forms_are_every_match	
+drop	ds_business_process/batches/B16-review-shorthands/test_b16_review_shorthands.py::test_the_replaced_short_forms_file_is_the_list	
+drop	ds_business_process/batches/B16-review-shorthands/test_b16_review_shorthands.py::test_the_still_open_counts	
+drop	ds_business_process/batches/B16-review-shorthands/test_b16_review_shorthands.py::test_v5_does_not_change	ds_business_process/registers/company-terms-allowed.csv
+drop	ds_business_process/batches/B17-core-header/test_b17_core_header.py::test_a_row_whose_old_text_is_not_on_b16s_core_is_refused	
+drop	ds_business_process/batches/B17-core-header/test_b17_core_header.py::test_b6s_source_comments_that_call_it_1_2_are_still_there	
+drop	ds_business_process/batches/B17-core-header/test_b17_core_header.py::test_each_value_is_its_new_text_with_the_old_tag	
+drop	ds_business_process/batches/B17-core-header/test_b17_core_header.py::test_no_map_row_changes	
+drop	ds_business_process/batches/B17-core-header/test_b17_core_header.py::test_nothing_else_changes_from_b16	
+drop	ds_business_process/batches/B17-core-header/test_b17_core_header.py::test_the_built_core_passes_the_release_checks	
+drop	ds_business_process/batches/B17-core-header/test_b17_core_header.py::test_the_built_core_passes_v8	
+drop	ds_business_process/batches/B17-core-header/test_b17_core_header.py::test_the_core_fails_check_taxonomy_only_where_listed	skills/ontology/scripts/build_catalog.py skills/ontology/scripts/build_docs.py skills/ontology/scripts/build_package.py skills/ontology/scripts/build_tabular.py skills/ontology/scripts/check_candidates.py skills/ontology/scripts/check_cardinality.py skills/ontology/scripts/check_changelogs.py skills/ontology/scripts/check_code_lists.py skills/ontology/scripts/check_docs.py skills/ontology/scripts/check_packages.py skills/ontology/scripts/check_requirements.py skills/ontology/scripts/check_shapes.py skills/ontology/scripts/check_sssom.py skills/ontology/scripts/check_taxonomy.py skills/ontology/scripts/run_regression.py skills/ontology/scripts/test_build_catalog.py skills/ontology/scripts/test_build_package.py skills/ontology/scripts/test_candidates.py skills/ontology/scripts/test_changelogs.py skills/ontology/scripts/test_checks.py skills/ontology/scripts/test_docs.py skills/ontology/scripts/test_playbook_guide.py skills/ontology/scripts/test_sssom.py skills/ontology/scripts/test_tabular.py skills/ontology/scripts/test_validation.py
+drop	ds_business_process/batches/B17-core-header/test_b17_core_header.py::test_the_core_joins_the_approved_list	
+drop	ds_business_process/batches/B17-core-header/test_b17_core_header.py::test_the_description_introduces_the_predecessor_once	
+drop	ds_business_process/batches/B17-core-header/test_b17_core_header.py::test_the_iris_do_not_change	
+drop	ds_business_process/batches/B17-core-header/test_b17_core_header.py::test_the_readmes_counts_are_the_built_cores	ds_business_process/registers/company-terms-allowed.csv
+drop	ds_business_process/batches/B17-core-header/test_b17_core_header.py::test_the_title_and_the_assumption_are_left	
+drop	ds_business_process/batches/B17-core-header/test_b17_core_header.py::test_v5_loses_only_the_descriptions_failure	ds_business_process/registers/company-terms-allowed.csv
+drop	ds_business_process/batches/B19-core-title/test_b19_core_title.py::test_a_row_whose_old_text_is_not_on_b17s_core_is_refused	
+drop	ds_business_process/batches/B19-core-title/test_b19_core_title.py::test_each_value_is_its_new_text_with_the_old_tag	
+drop	ds_business_process/batches/B19-core-title/test_b19_core_title.py::test_no_map_row_changes	
+drop	ds_business_process/batches/B19-core-title/test_b19_core_title.py::test_nothing_else_changes_from_b17	
+drop	ds_business_process/batches/B19-core-title/test_b19_core_title.py::test_the_approved_list_is_b17s	
+drop	ds_business_process/batches/B19-core-title/test_b19_core_title.py::test_the_built_core_passes_the_release_checks	
+drop	ds_business_process/batches/B19-core-title/test_b19_core_title.py::test_the_built_core_passes_v8	
+drop	ds_business_process/batches/B19-core-title/test_b19_core_title.py::test_the_core_fails_check_taxonomy_only_where_listed	skills/ontology/scripts/build_catalog.py skills/ontology/scripts/build_docs.py skills/ontology/scripts/build_package.py skills/ontology/scripts/build_tabular.py skills/ontology/scripts/check_candidates.py skills/ontology/scripts/check_cardinality.py skills/ontology/scripts/check_changelogs.py skills/ontology/scripts/check_code_lists.py skills/ontology/scripts/check_docs.py skills/ontology/scripts/check_packages.py skills/ontology/scripts/check_requirements.py skills/ontology/scripts/check_shapes.py skills/ontology/scripts/check_sssom.py skills/ontology/scripts/check_taxonomy.py skills/ontology/scripts/run_regression.py skills/ontology/scripts/test_build_catalog.py skills/ontology/scripts/test_build_package.py skills/ontology/scripts/test_candidates.py skills/ontology/scripts/test_changelogs.py skills/ontology/scripts/test_checks.py skills/ontology/scripts/test_docs.py skills/ontology/scripts/test_playbook_guide.py skills/ontology/scripts/test_sssom.py skills/ontology/scripts/test_tabular.py skills/ontology/scripts/test_validation.py
+drop	ds_business_process/batches/B19-core-title/test_b19_core_title.py::test_the_description_and_the_assumption_are_left	
+drop	ds_business_process/batches/B19-core-title/test_b19_core_title.py::test_the_iris_do_not_change	
+drop	ds_business_process/batches/B19-core-title/test_b19_core_title.py::test_the_readmes_counts_are_the_built_cores	ds_business_process/registers/company-terms-allowed.csv
+drop	ds_business_process/batches/B19-core-title/test_b19_core_title.py::test_the_title_names_no_company_and_the_iris_stay	
+drop	ds_business_process/batches/B19-core-title/test_b19_core_title.py::test_v5_loses_only_the_titles_failure	ds_business_process/registers/company-terms-allowed.csv
+drop	ds_business_process/batches/B20-module-namespace/test_b20_module_namespace.py::test_a_new_iri_already_in_use_is_refused	
+drop	ds_business_process/batches/B20-module-namespace/test_b20_module_namespace.py::test_each_new_iri_is_the_old_local_path_under_the_new_namespace	
+drop	ds_business_process/batches/B20-module-namespace/test_b20_module_namespace.py::test_every_literal_and_label_is_b19s	
+drop	ds_business_process/batches/B20-module-namespace/test_b20_module_namespace.py::test_nine_pairs_of_new_iris_differ_only_in_case	
+drop	ds_business_process/batches/B20-module-namespace/test_b20_module_namespace.py::test_no_old_term_iri_is_left	
+drop	ds_business_process/batches/B20-module-namespace/test_b20_module_namespace.py::test_no_process_map_row_or_approval_changes	
+drop	ds_business_process/batches/B20-module-namespace/test_b20_module_namespace.py::test_no_triple_is_lost_or_added	
+drop	ds_business_process/batches/B20-module-namespace/test_b20_module_namespace.py::test_the_built_core_passes_the_release_checks	
+drop	ds_business_process/batches/B20-module-namespace/test_b20_module_namespace.py::test_the_built_core_passes_v8	
+drop	ds_business_process/batches/B20-module-namespace/test_b20_module_namespace.py::test_the_core_fails_check_taxonomy_only_where_listed	skills/ontology/scripts/build_catalog.py skills/ontology/scripts/build_docs.py skills/ontology/scripts/build_package.py skills/ontology/scripts/build_tabular.py skills/ontology/scripts/check_candidates.py skills/ontology/scripts/check_cardinality.py skills/ontology/scripts/check_changelogs.py skills/ontology/scripts/check_code_lists.py skills/ontology/scripts/check_docs.py skills/ontology/scripts/check_packages.py skills/ontology/scripts/check_requirements.py skills/ontology/scripts/check_shapes.py skills/ontology/scripts/check_sssom.py skills/ontology/scripts/check_taxonomy.py skills/ontology/scripts/run_regression.py skills/ontology/scripts/test_build_catalog.py skills/ontology/scripts/test_build_package.py skills/ontology/scripts/test_candidates.py skills/ontology/scripts/test_changelogs.py skills/ontology/scripts/test_checks.py skills/ontology/scripts/test_docs.py skills/ontology/scripts/test_playbook_guide.py skills/ontology/scripts/test_sssom.py skills/ontology/scripts/test_tabular.py skills/ontology/scripts/test_validation.py
+drop	ds_business_process/batches/B20-module-namespace/test_b20_module_namespace.py::test_the_facts_sources_and_sequences_now_point_at_the_moved_terms	
+drop	ds_business_process/batches/B20-module-namespace/test_b20_module_namespace.py::test_the_new_namespace_is_written_with_the_dsbp_prefix	ds_business_process/ontology/core/core.ttl
+drop	ds_business_process/batches/B20-module-namespace/test_b20_module_namespace.py::test_the_readme_counts_the_moved_properties_the_approved_list_names	
+drop	ds_business_process/batches/B20-module-namespace/test_b20_module_namespace.py::test_the_readmes_table_matches_the_term_map	
+drop	ds_business_process/batches/B20-module-namespace/test_b20_module_namespace.py::test_the_term_map_has_one_row_for_each_module_term	
+drop	ds_business_process/batches/B20-module-namespace/test_b20_module_namespace.py::test_v5_loses_only_the_terms_iri_failures	ds_business_process/registers/company-terms-allowed.csv
+drop	ds_business_process/batches/B21-source-namespace/test_b21_source_namespace.py::test_a_new_iri_already_in_use_is_refused	
+drop	ds_business_process/batches/B21-source-namespace/test_b21_source_namespace.py::test_a_record_with_no_disposition_is_refused	
+drop	ds_business_process/batches/B21-source-namespace/test_b21_source_namespace.py::test_each_new_iri_is_the_old_local_path_under_the_new_namespace	
+drop	ds_business_process/batches/B21-source-namespace/test_b21_source_namespace.py::test_every_citation_and_reference_points_at_the_new_iri	
+drop	ds_business_process/batches/B21-source-namespace/test_b21_source_namespace.py::test_every_literal_is_b20s	
+drop	ds_business_process/batches/B21-source-namespace/test_b21_source_namespace.py::test_every_record_left_has_a_disposition_and_none_is_internal	
+drop	ds_business_process/batches/B21-source-namespace/test_b21_source_namespace.py::test_no_iri_is_left_in_the_old_source_namespace	
+drop	ds_business_process/batches/B21-source-namespace/test_b21_source_namespace.py::test_no_process_map_row_approval_or_term_changes	
+drop	ds_business_process/batches/B21-source-namespace/test_b21_source_namespace.py::test_no_triple_is_lost_or_added	
+drop	ds_business_process/batches/B21-source-namespace/test_b21_source_namespace.py::test_the_built_core_passes_the_release_checks	
+drop	ds_business_process/batches/B21-source-namespace/test_b21_source_namespace.py::test_the_built_core_passes_v8	
+drop	ds_business_process/batches/B21-source-namespace/test_b21_source_namespace.py::test_the_core_fails_check_taxonomy_only_where_listed	skills/ontology/scripts/build_catalog.py skills/ontology/scripts/build_docs.py skills/ontology/scripts/build_package.py skills/ontology/scripts/build_tabular.py skills/ontology/scripts/check_candidates.py skills/ontology/scripts/check_cardinality.py skills/ontology/scripts/check_changelogs.py skills/ontology/scripts/check_code_lists.py skills/ontology/scripts/check_docs.py skills/ontology/scripts/check_packages.py skills/ontology/scripts/check_requirements.py skills/ontology/scripts/check_shapes.py skills/ontology/scripts/check_sssom.py skills/ontology/scripts/check_taxonomy.py skills/ontology/scripts/run_regression.py skills/ontology/scripts/test_build_catalog.py skills/ontology/scripts/test_build_package.py skills/ontology/scripts/test_candidates.py skills/ontology/scripts/test_changelogs.py skills/ontology/scripts/test_checks.py skills/ontology/scripts/test_docs.py skills/ontology/scripts/test_playbook_guide.py skills/ontology/scripts/test_sssom.py skills/ontology/scripts/test_tabular.py skills/ontology/scripts/test_validation.py
+drop	ds_business_process/batches/B21-source-namespace/test_b21_source_namespace.py::test_the_source_map_has_one_row_for_each_baseline_record	
+drop	ds_business_process/batches/B21-source-namespace/test_b21_source_namespace.py::test_v5_loses_only_the_records_iri_failures	ds_business_process/registers/company-terms-allowed.csv
+drop	ds_business_process/batches/B22-fact-dispositions/test_b22_fact_dispositions.py::test_a_record_with_other_evidence_is_refused	
+drop	ds_business_process/batches/B22-fact-dispositions/test_b22_fact_dispositions.py::test_every_literal_left_is_b21s	
+drop	ds_business_process/batches/B22-fact-dispositions/test_b22_fact_dispositions.py::test_every_record_left_has_one_disposition_and_none_is_promoted	
+drop	ds_business_process/batches/B22-fact-dispositions/test_b22_fact_dispositions.py::test_no_iri_is_left_in_the_fact_or_sequence_path	
+drop	ds_business_process/batches/B22-fact-dispositions/test_b22_fact_dispositions.py::test_no_process_map_term_or_source_row_changes_and_the_approvals_are_the_changes	
+drop	ds_business_process/batches/B22-fact-dispositions/test_b22_fact_dispositions.py::test_only_the_records_and_their_direct_triples_go	
+drop	ds_business_process/batches/B22-fact-dispositions/test_b22_fact_dispositions.py::test_the_built_core_passes_the_release_checks	
+drop	ds_business_process/batches/B22-fact-dispositions/test_b22_fact_dispositions.py::test_the_built_core_passes_v8	
+drop	ds_business_process/batches/B22-fact-dispositions/test_b22_fact_dispositions.py::test_the_core_fails_check_taxonomy_only_where_listed	skills/ontology/scripts/build_catalog.py skills/ontology/scripts/build_docs.py skills/ontology/scripts/build_package.py skills/ontology/scripts/build_tabular.py skills/ontology/scripts/check_candidates.py skills/ontology/scripts/check_cardinality.py skills/ontology/scripts/check_changelogs.py skills/ontology/scripts/check_code_lists.py skills/ontology/scripts/check_docs.py skills/ontology/scripts/check_packages.py skills/ontology/scripts/check_requirements.py skills/ontology/scripts/check_shapes.py skills/ontology/scripts/check_sssom.py skills/ontology/scripts/check_taxonomy.py skills/ontology/scripts/run_regression.py skills/ontology/scripts/test_build_catalog.py skills/ontology/scripts/test_build_package.py skills/ontology/scripts/test_candidates.py skills/ontology/scripts/test_changelogs.py skills/ontology/scripts/test_checks.py skills/ontology/scripts/test_docs.py skills/ontology/scripts/test_playbook_guide.py skills/ontology/scripts/test_sssom.py skills/ontology/scripts/test_tabular.py skills/ontology/scripts/test_validation.py
+drop	ds_business_process/batches/B22-fact-dispositions/test_b22_fact_dispositions.py::test_the_dispositions_are_what_the_script_writes	
+drop	ds_business_process/batches/B22-fact-dispositions/test_b22_fact_dispositions.py::test_the_fact_map_has_one_row_for_each_baseline_record	
+drop	ds_business_process/batches/B22-fact-dispositions/test_b22_fact_dispositions.py::test_the_position_is_read_from_the_hierarchy	
+drop	ds_business_process/batches/B22-fact-dispositions/test_b22_fact_dispositions.py::test_the_readme_states_the_counts	ds_business_process/registers/sources.csv
+drop	ds_business_process/batches/B22-fact-dispositions/test_b22_fact_dispositions.py::test_the_readmes_table_matches_the_dispositions	
+drop	ds_business_process/batches/B22-fact-dispositions/test_b22_fact_dispositions.py::test_the_removals_are_the_direct_triples_in_the_baselines_ids	
+drop	ds_business_process/batches/B22-fact-dispositions/test_b22_fact_dispositions.py::test_the_rules_decide_each_disposition	
+drop	ds_business_process/batches/B22-fact-dispositions/test_b22_fact_dispositions.py::test_the_sequences_cite_the_source_authors_answers	ds_business_process/migration/core-fact-map.csv ds_business_process/registers/decision-register.md
+drop	ds_business_process/batches/B22-fact-dispositions/test_b22_fact_dispositions.py::test_the_shared_level_is_read_from_the_hierarchy	
+drop	ds_business_process/batches/B22-fact-dispositions/test_b22_fact_dispositions.py::test_v5_loses_only_the_records_iri_failures	ds_business_process/registers/company-terms-allowed.csv
+drop	ds_business_process/batches/B23-scope-note-examples/test_b23_scope_note_examples.py::test_a_row_that_does_not_match_b22s_core_is_refused	
+drop	ds_business_process/batches/B23-scope-note-examples/test_b23_scope_note_examples.py::test_each_example_is_pinned_and_quotes_its_source	
+drop	ds_business_process/batches/B23-scope-note-examples/test_b23_scope_note_examples.py::test_each_scope_note_is_b22s_with_the_passage_replaced	
+drop	ds_business_process/batches/B23-scope-note-examples/test_b23_scope_note_examples.py::test_one_row_for_each_scope_note_v5_fails_on	ds_business_process/registers/company-terms-allowed.csv
+drop	ds_business_process/batches/B23-scope-note-examples/test_b23_scope_note_examples.py::test_only_the_scope_notes_examples_and_change_notes_differ	
+drop	ds_business_process/batches/B23-scope-note-examples/test_b23_scope_note_examples.py::test_the_built_core_passes_the_release_checks	
+drop	ds_business_process/batches/B23-scope-note-examples/test_b23_scope_note_examples.py::test_the_built_core_passes_v8	
+drop	ds_business_process/batches/B23-scope-note-examples/test_b23_scope_note_examples.py::test_the_core_fails_check_taxonomy_only_where_b22s_list_says	skills/ontology/scripts/build_catalog.py skills/ontology/scripts/build_docs.py skills/ontology/scripts/build_package.py skills/ontology/scripts/build_tabular.py skills/ontology/scripts/check_candidates.py skills/ontology/scripts/check_cardinality.py skills/ontology/scripts/check_changelogs.py skills/ontology/scripts/check_code_lists.py skills/ontology/scripts/check_docs.py skills/ontology/scripts/check_packages.py skills/ontology/scripts/check_requirements.py skills/ontology/scripts/check_shapes.py skills/ontology/scripts/check_sssom.py skills/ontology/scripts/check_taxonomy.py skills/ontology/scripts/run_regression.py skills/ontology/scripts/test_build_catalog.py skills/ontology/scripts/test_build_package.py skills/ontology/scripts/test_candidates.py skills/ontology/scripts/test_changelogs.py skills/ontology/scripts/test_checks.py skills/ontology/scripts/test_docs.py skills/ontology/scripts/test_playbook_guide.py skills/ontology/scripts/test_sssom.py skills/ontology/scripts/test_tabular.py skills/ontology/scripts/test_validation.py
+drop	ds_business_process/batches/B23-scope-note-examples/test_b23_scope_note_examples.py::test_the_decision_row_holds_the_rule_and_the_figures	ds_business_process/registers/decision-register.md
+drop	ds_business_process/batches/B23-scope-note-examples/test_b23_scope_note_examples.py::test_the_maps_are_b22s_and_the_approvals_are_the_changes	
+drop	ds_business_process/batches/B23-scope-note-examples/test_b23_scope_note_examples.py::test_the_readme_states_the_counts	
+drop	ds_business_process/batches/B23-scope-note-examples/test_b23_scope_note_examples.py::test_the_removed_passages_are_what_the_script_writes	
+drop	ds_business_process/batches/B23-scope-note-examples/test_b23_scope_note_examples.py::test_v3_fails_without_the_approvals	
+drop	ds_business_process/batches/B23-scope-note-examples/test_b23_scope_note_examples.py::test_v5_loses_only_the_scope_note_failures	ds_business_process/registers/company-terms-allowed.csv
+drop	ds_business_process/batches/B24-relationships/test_b24_relationships.py::test_a_row_that_does_not_match_b23s_core_is_refused	
+drop	ds_business_process/batches/B24-relationships/test_b24_relationships.py::test_b22s_dated_notes_state_what_remains	ds_business_process/registers/sources.csv
+drop	ds_business_process/batches/B24-relationships/test_b24_relationships.py::test_build_status_records_the_batch	ds_business_process/BUILD-STATUS.md ds_business_process/registers/sources.csv
+drop	ds_business_process/batches/B24-relationships/test_b24_relationships.py::test_each_fact_has_its_direct_triple_and_a_node_citing_its_sources	
+drop	ds_business_process/batches/B24-relationships/test_b24_relationships.py::test_only_the_facts_nodes_and_source_records_are_added	
+drop	ds_business_process/batches/B24-relationships/test_b24_relationships.py::test_the_built_core_passes_the_release_checks	
+drop	ds_business_process/batches/B24-relationships/test_b24_relationships.py::test_the_built_core_passes_v8	
+drop	ds_business_process/batches/B24-relationships/test_b24_relationships.py::test_the_core_fails_check_taxonomy_only_where_b22s_list_says	skills/ontology/scripts/build_catalog.py skills/ontology/scripts/build_docs.py skills/ontology/scripts/build_package.py skills/ontology/scripts/build_tabular.py skills/ontology/scripts/check_candidates.py skills/ontology/scripts/check_cardinality.py skills/ontology/scripts/check_changelogs.py skills/ontology/scripts/check_code_lists.py skills/ontology/scripts/check_docs.py skills/ontology/scripts/check_packages.py skills/ontology/scripts/check_requirements.py skills/ontology/scripts/check_shapes.py skills/ontology/scripts/check_sssom.py skills/ontology/scripts/check_taxonomy.py skills/ontology/scripts/run_regression.py skills/ontology/scripts/test_build_catalog.py skills/ontology/scripts/test_build_package.py skills/ontology/scripts/test_candidates.py skills/ontology/scripts/test_changelogs.py skills/ontology/scripts/test_checks.py skills/ontology/scripts/test_docs.py skills/ontology/scripts/test_playbook_guide.py skills/ontology/scripts/test_sssom.py skills/ontology/scripts/test_tabular.py skills/ontology/scripts/test_validation.py
+drop	ds_business_process/batches/B24-relationships/test_b24_relationships.py::test_the_decision_row_holds_the_facts_and_figures	ds_business_process/registers/decision-register.md ds_business_process/registers/sources.csv
+drop	ds_business_process/batches/B24-relationships/test_b24_relationships.py::test_the_figures_hold_together	ds_business_process/registers/sources.csv
+drop	ds_business_process/batches/B24-relationships/test_b24_relationships.py::test_the_maps_and_the_approvals	
+drop	ds_business_process/batches/B24-relationships/test_b24_relationships.py::test_the_plan_states_the_figures	ds_business_process/registers/sources.csv
+drop	ds_business_process/batches/B24-relationships/test_b24_relationships.py::test_the_plans_tables_are_b22s_held_facts	
+drop	ds_business_process/batches/B24-relationships/test_b24_relationships.py::test_the_readme_states_the_facts_and_figures	ds_business_process/registers/sources.csv
+drop	ds_business_process/batches/B24-relationships/test_b24_relationships.py::test_the_vocabulary_describes_the_core_as_it_is	ds_business_process/registers/sources.csv
+drop	ds_business_process/batches/B24-relationships/test_b24_relationships.py::test_v2_fails_with_b23s_fact_map_and_v7_needs_no_new_removal	
+drop	ds_business_process/batches/B24-relationships/test_b24_relationships.py::test_v3_fails_without_the_approvals	
+drop	ds_business_process/batches/B24-relationships/test_b24_relationships.py::test_v5_stays_at_four	ds_business_process/registers/company-terms-allowed.csv
+drop	ds_business_process/batches/B25-relationships-2/test_b25_relationships.py::test_a_row_that_does_not_match_b24s_core_is_refused	
+drop	ds_business_process/batches/B25-relationships-2/test_b25_relationships.py::test_build_status_records_the_batch	ds_business_process/BUILD-STATUS.md ds_business_process/registers/sources.csv
+drop	ds_business_process/batches/B25-relationships-2/test_b25_relationships.py::test_each_fact_has_its_direct_triple_and_a_node_citing_its_sources	
+drop	ds_business_process/batches/B25-relationships-2/test_b25_relationships.py::test_only_the_facts_nodes_and_source_records_are_added	
+drop	ds_business_process/batches/B25-relationships-2/test_b25_relationships.py::test_the_built_core_passes_the_release_checks	
+drop	ds_business_process/batches/B25-relationships-2/test_b25_relationships.py::test_the_built_core_passes_v8	
+drop	ds_business_process/batches/B25-relationships-2/test_b25_relationships.py::test_the_core_fails_check_taxonomy_only_where_b22s_list_says	skills/ontology/scripts/build_catalog.py skills/ontology/scripts/build_docs.py skills/ontology/scripts/build_package.py skills/ontology/scripts/build_tabular.py skills/ontology/scripts/check_candidates.py skills/ontology/scripts/check_cardinality.py skills/ontology/scripts/check_changelogs.py skills/ontology/scripts/check_code_lists.py skills/ontology/scripts/check_docs.py skills/ontology/scripts/check_packages.py skills/ontology/scripts/check_requirements.py skills/ontology/scripts/check_shapes.py skills/ontology/scripts/check_sssom.py skills/ontology/scripts/check_taxonomy.py skills/ontology/scripts/run_regression.py skills/ontology/scripts/test_build_catalog.py skills/ontology/scripts/test_build_package.py skills/ontology/scripts/test_candidates.py skills/ontology/scripts/test_changelogs.py skills/ontology/scripts/test_checks.py skills/ontology/scripts/test_docs.py skills/ontology/scripts/test_playbook_guide.py skills/ontology/scripts/test_sssom.py skills/ontology/scripts/test_tabular.py skills/ontology/scripts/test_validation.py
+drop	ds_business_process/batches/B25-relationships-2/test_b25_relationships.py::test_the_decision_row_holds_the_facts_and_figures	ds_business_process/registers/decision-register.md ds_business_process/registers/sources.csv
+drop	ds_business_process/batches/B25-relationships-2/test_b25_relationships.py::test_the_earlier_batches_dated_notes_state_what_remains	ds_business_process/registers/sources.csv
+drop	ds_business_process/batches/B25-relationships-2/test_b25_relationships.py::test_the_figures_hold_together	ds_business_process/registers/sources.csv
+drop	ds_business_process/batches/B25-relationships-2/test_b25_relationships.py::test_the_maps_and_the_approvals	
+drop	ds_business_process/batches/B25-relationships-2/test_b25_relationships.py::test_the_readme_states_the_facts_and_figures	ds_business_process/registers/sources.csv
+drop	ds_business_process/batches/B25-relationships-2/test_b25_relationships.py::test_v2_fails_with_b24s_fact_map_and_v7_needs_no_new_removal	
+drop	ds_business_process/batches/B25-relationships-2/test_b25_relationships.py::test_v3_fails_without_the_approvals	
+drop	ds_business_process/batches/B25-relationships-2/test_b25_relationships.py::test_v5_stays_at_four	ds_business_process/registers/company-terms-allowed.csv
+drop	ds_business_process/batches/B26-relationship-vocabulary/test_b26_relationship_vocabulary.py::test_apply_refuses_a_dropped_term_still_in_use	
+drop	ds_business_process/batches/B26-relationship-vocabulary/test_b26_relationship_vocabulary.py::test_apply_refuses_a_term_that_does_not_match_b25s_core[NoSuchClass-class-revise-not a class of B25's core]	
+drop	ds_business_process/batches/B26-relationship-vocabulary/test_b26_relationship_vocabulary.py::test_apply_refuses_a_term_that_does_not_match_b25s_core[factSubject-object property-add-already in B25's core]	
+drop	ds_business_process/batches/B26-relationship-vocabulary/test_b26_relationship_vocabulary.py::test_apply_refuses_a_term_that_does_not_match_b25s_core[nextSequence-class-drop-not a term of B25's core]	
+drop	ds_business_process/batches/B26-relationship-vocabulary/test_b26_relationship_vocabulary.py::test_build_status_records_the_batch	ds_business_process/BUILD-STATUS.md ds_business_process/registers/sources.csv
+drop	ds_business_process/batches/B26-relationship-vocabulary/test_b26_relationship_vocabulary.py::test_each_revised_or_added_term_has_its_label_definition_source_and_note	
+drop	ds_business_process/batches/B26-relationship-vocabulary/test_b26_relationship_vocabulary.py::test_no_dropped_term_is_left	
+drop	ds_business_process/batches/B26-relationship-vocabulary/test_b26_relationship_vocabulary.py::test_nothing_else_changes	
+drop	ds_business_process/batches/B26-relationship-vocabulary/test_b26_relationship_vocabulary.py::test_the_built_core_passes_the_release_checks	
+drop	ds_business_process/batches/B26-relationship-vocabulary/test_b26_relationship_vocabulary.py::test_the_built_core_passes_v8	
+drop	ds_business_process/batches/B26-relationship-vocabulary/test_b26_relationship_vocabulary.py::test_the_core_fails_check_taxonomy_only_where_this_batch_s_list_says	skills/ontology/scripts/build_catalog.py skills/ontology/scripts/build_docs.py skills/ontology/scripts/build_package.py skills/ontology/scripts/build_tabular.py skills/ontology/scripts/check_candidates.py skills/ontology/scripts/check_cardinality.py skills/ontology/scripts/check_changelogs.py skills/ontology/scripts/check_code_lists.py skills/ontology/scripts/check_docs.py skills/ontology/scripts/check_packages.py skills/ontology/scripts/check_requirements.py skills/ontology/scripts/check_shapes.py skills/ontology/scripts/check_sssom.py skills/ontology/scripts/check_taxonomy.py skills/ontology/scripts/run_regression.py skills/ontology/scripts/test_build_catalog.py skills/ontology/scripts/test_build_package.py skills/ontology/scripts/test_candidates.py skills/ontology/scripts/test_changelogs.py skills/ontology/scripts/test_checks.py skills/ontology/scripts/test_docs.py skills/ontology/scripts/test_playbook_guide.py skills/ontology/scripts/test_sssom.py skills/ontology/scripts/test_tabular.py skills/ontology/scripts/test_validation.py
+drop	ds_business_process/batches/B26-relationship-vocabulary/test_b26_relationship_vocabulary.py::test_the_decision_row_holds_the_facts_and_figures	ds_business_process/registers/decision-register.md ds_business_process/registers/sources.csv
+drop	ds_business_process/batches/B26-relationship-vocabulary/test_b26_relationship_vocabulary.py::test_the_earlier_batches_dated_notes_state_the_change	ds_business_process/registers/sources.csv
+drop	ds_business_process/batches/B26-relationship-vocabulary/test_b26_relationship_vocabulary.py::test_the_figures_hold_together	ds_business_process/registers/sources.csv
+drop	ds_business_process/batches/B26-relationship-vocabulary/test_b26_relationship_vocabulary.py::test_the_maps_and_the_approvals	
+drop	ds_business_process/batches/B26-relationship-vocabulary/test_b26_relationship_vocabulary.py::test_the_readme_states_the_facts_and_figures	ds_business_process/registers/sources.csv
+drop	ds_business_process/batches/B26-relationship-vocabulary/test_b26_relationship_vocabulary.py::test_the_restored_facts_name_their_basis_and_evidence_sources	
+drop	ds_business_process/batches/B26-relationship-vocabulary/test_b26_relationship_vocabulary.py::test_v2_fails_with_b25s_term_map_and_v3_without_the_approvals	
+drop	ds_business_process/batches/B26-relationship-vocabulary/test_b26_relationship_vocabulary.py::test_v5_falls_from_four_to_three	ds_business_process/registers/company-terms-allowed.csv
+drop	ds_business_process/batches/B26-relationship-vocabulary/test_b26_relationship_vocabulary.py::test_v6_fails_when_a_rewritten_definition_loses_its_source	
+drop	ds_business_process/batches/B3-structure/test_check_expected.py::test_a_baseline_concept_renamed_to_a_new_label_does_not_approve_itself	
+drop	ds_business_process/batches/B3-structure/test_check_expected.py::test_a_relabelled_baseline_concept_cannot_stand_in_for_a_new_one	
+drop	ds_business_process/batches/B3-structure/test_check_expected.py::test_an_unchanged_row_is_not_approved_for_v3	
+drop	ds_business_process/batches/B3-structure/test_check_expected.py::test_map_notes_name_replacements_by_new_id_not_by_working_key	
+drop	ds_business_process/batches/B3-structure/test_check_expected.py::test_moved_concepts_and_their_descendants_are_modified_in_the_map	
+drop	ds_business_process/batches/B3-structure/test_check_expected.py::test_new_concepts_join_their_parents_scheme	
+drop	ds_business_process/batches/B3-structure/test_check_expected.py::test_one_new_row_approves_one_node_and_rows_are_required	
+drop	ds_business_process/batches/B3-structure/test_check_expected.py::test_same_level_move_descendants_are_not_approved	
+drop	ds_business_process/batches/B3-structure/test_check_expected.py::test_the_batch_check_fails_on_a_map_note_that_keeps_a_working_key	
+drop	ds_business_process/batches/B3-structure/test_check_expected.py::test_the_batch_check_fails_on_one_wrong_change[<lambda>-CM-1-1-4 should sit under]	
+drop	ds_business_process/batches/B3-structure/test_check_expected.py::test_the_batch_check_fails_on_one_wrong_change[<lambda>-CM-1-1-4-6 should be excluded]	
+drop	ds_business_process/batches/B3-structure/test_check_expected.py::test_the_batch_check_fails_on_one_wrong_change[<lambda>-CM-1-2 should be labelled]	
+drop	ds_business_process/batches/B3-structure/test_check_expected.py::test_the_batch_check_fails_on_one_wrong_change[<lambda>-CM-1-4 should be excluded]	
+drop	ds_business_process/batches/B3-structure/test_check_expected.py::test_the_batch_check_fails_on_one_wrong_change[<lambda>-its one notation is its neutral ID0]	
+drop	ds_business_process/batches/B3-structure/test_check_expected.py::test_the_batch_check_fails_on_one_wrong_change[<lambda>-its one notation is its neutral ID1]	
+drop	ds_business_process/batches/B3-structure/test_check_expected.py::test_the_batch_check_fails_on_one_wrong_change[<lambda>-its one notation is its neutral ID2]	
+drop	ds_business_process/batches/B3-structure/test_check_expected.py::test_the_batch_check_fails_on_one_wrong_change[<lambda>-old label]	
+drop	ds_business_process/batches/B3-structure/test_check_expected.py::test_the_batch_check_fails_on_one_wrong_change[<lambda>-should be level 2]	
+drop	ds_business_process/batches/B3-structure/test_check_expected.py::test_the_batch_check_fails_when_a_new_concept_is_missing	
+drop	ds_business_process/batches/B3-structure/test_check_expected.py::test_the_batch_check_fails_when_an_unchanged_row_changes[<lambda>-its deprecation changed]	
+drop	ds_business_process/batches/B3-structure/test_check_expected.py::test_the_batch_check_fails_when_an_unchanged_row_changes[<lambda>-its label changed]	
+drop	ds_business_process/batches/B3-structure/test_check_expected.py::test_the_batch_check_fails_when_an_unchanged_row_changes[<lambda>-its parent changed]	
+drop	ds_business_process/batches/B3-structure/test_check_expected.py::test_the_batch_check_fails_when_the_exclusion_is_not_in_the_map	
+drop	ds_business_process/batches/B3-structure/test_check_expected.py::test_the_built_candidate_passes_the_batch_check	
+drop	ds_business_process/batches/B3-structure/test_check_expected.py::test_the_built_candidate_passes_the_release_checks	
+drop	ds_business_process/batches/B3-structure/test_check_expected.py::test_the_candidate_fails_check_taxonomy_only_where_listed	skills/ontology/scripts/build_catalog.py skills/ontology/scripts/build_docs.py skills/ontology/scripts/build_package.py skills/ontology/scripts/build_tabular.py skills/ontology/scripts/check_candidates.py skills/ontology/scripts/check_cardinality.py skills/ontology/scripts/check_changelogs.py skills/ontology/scripts/check_code_lists.py skills/ontology/scripts/check_docs.py skills/ontology/scripts/check_packages.py skills/ontology/scripts/check_requirements.py skills/ontology/scripts/check_shapes.py skills/ontology/scripts/check_sssom.py skills/ontology/scripts/check_taxonomy.py skills/ontology/scripts/run_regression.py skills/ontology/scripts/test_build_catalog.py skills/ontology/scripts/test_build_package.py skills/ontology/scripts/test_candidates.py skills/ontology/scripts/test_changelogs.py skills/ontology/scripts/test_checks.py skills/ontology/scripts/test_docs.py skills/ontology/scripts/test_playbook_guide.py skills/ontology/scripts/test_sssom.py skills/ontology/scripts/test_tabular.py skills/ontology/scripts/test_validation.py
+drop	ds_business_process/batches/B3-structure/test_check_expected.py::test_the_definition_review_covers_every_changed_concept	
+drop	ds_business_process/batches/B3-structure/test_check_expected.py::test_the_retired_commercial_development_is_excluded_not_deprecated	
+drop	ds_business_process/batches/B3-structure/test_check_expected.py::test_the_taxonomy_gate_catches_a_changed_count	skills/ontology/scripts/build_catalog.py skills/ontology/scripts/build_docs.py skills/ontology/scripts/build_package.py skills/ontology/scripts/build_tabular.py skills/ontology/scripts/check_candidates.py skills/ontology/scripts/check_cardinality.py skills/ontology/scripts/check_changelogs.py skills/ontology/scripts/check_code_lists.py skills/ontology/scripts/check_docs.py skills/ontology/scripts/check_packages.py skills/ontology/scripts/check_requirements.py skills/ontology/scripts/check_shapes.py skills/ontology/scripts/check_sssom.py skills/ontology/scripts/check_taxonomy.py skills/ontology/scripts/run_regression.py skills/ontology/scripts/test_build_catalog.py skills/ontology/scripts/test_build_package.py skills/ontology/scripts/test_candidates.py skills/ontology/scripts/test_changelogs.py skills/ontology/scripts/test_checks.py skills/ontology/scripts/test_docs.py skills/ontology/scripts/test_playbook_guide.py skills/ontology/scripts/test_sssom.py skills/ontology/scripts/test_tabular.py skills/ontology/scripts/test_validation.py
+drop	ds_business_process/batches/B3-structure/test_check_expected.py::test_the_taxonomy_gate_catches_a_new_failure	skills/ontology/scripts/build_catalog.py skills/ontology/scripts/build_docs.py skills/ontology/scripts/build_package.py skills/ontology/scripts/build_tabular.py skills/ontology/scripts/check_candidates.py skills/ontology/scripts/check_cardinality.py skills/ontology/scripts/check_changelogs.py skills/ontology/scripts/check_code_lists.py skills/ontology/scripts/check_docs.py skills/ontology/scripts/check_packages.py skills/ontology/scripts/check_requirements.py skills/ontology/scripts/check_shapes.py skills/ontology/scripts/check_sssom.py skills/ontology/scripts/check_taxonomy.py skills/ontology/scripts/run_regression.py skills/ontology/scripts/test_build_catalog.py skills/ontology/scripts/test_build_package.py skills/ontology/scripts/test_candidates.py skills/ontology/scripts/test_changelogs.py skills/ontology/scripts/test_checks.py skills/ontology/scripts/test_docs.py skills/ontology/scripts/test_playbook_guide.py skills/ontology/scripts/test_sssom.py skills/ontology/scripts/test_tabular.py skills/ontology/scripts/test_validation.py
+drop	ds_business_process/batches/B3-structure/test_check_expected.py::test_v3_fails_when_a_new_concept_the_file_does_not_name_appears	
+drop	ds_business_process/batches/B3-structure/test_check_expected.py::test_v3_fails_when_an_unchanged_parent_is_edited[CM-1-3]	
+drop	ds_business_process/batches/B3-structure/test_check_expected.py::test_v3_fails_when_an_unchanged_parent_is_edited[CM-1]	
+drop	ds_business_process/batches/B3-structure/test_check_expected.py::test_v3_fails_when_an_unchanged_parent_is_edited[L0-downstream-operations]	
+drop	ds_business_process/batches/B3-structure/test_check_expected.py::test_v3_fails_when_an_unchanged_parent_is_edited[L0-enabling-functions]	
+drop	ds_business_process/batches/B3-structure/test_check_expected.py::test_v3_fails_when_an_unchanged_parent_is_edited[L1-refining]	
+drop	ds_business_process/batches/B3-structure/test_check_expected.py::test_v3_fails_when_an_unchanged_parent_is_edited[MS-1-2]	
+drop	ds_business_process/batches/B3-structure/test_check_expected.py::test_v3_fails_when_an_unlisted_concept_moves	
+drop	ds_business_process/batches/B5-definitions/test_build_candidate.py::test_a_label_inside_a_longer_label_is_not_a_mention	
+drop	ds_business_process/batches/B5-definitions/test_build_candidate.py::test_each_row_writes_its_definition_scope_notes_editorial_note_and_sources	
+drop	ds_business_process/batches/B5-definitions/test_build_candidate.py::test_every_changed_concept_has_a_change_note_and_no_internal_source	
+drop	ds_business_process/batches/B5-definitions/test_build_candidate.py::test_every_scope_note_that_names_a_process_is_named_back	
+drop	ds_business_process/batches/B5-definitions/test_build_candidate.py::test_the_access_date_property_is_an_annotation_property_with_no_range	
+drop	ds_business_process/batches/B5-definitions/test_build_candidate.py::test_the_built_core_passes_the_release_checks	
+drop	ds_business_process/batches/B5-definitions/test_build_candidate.py::test_the_built_core_passes_v8	
+drop	ds_business_process/batches/B5-definitions/test_build_candidate.py::test_the_core_fails_check_taxonomy_only_where_listed	skills/ontology/scripts/build_catalog.py skills/ontology/scripts/build_docs.py skills/ontology/scripts/build_package.py skills/ontology/scripts/build_tabular.py skills/ontology/scripts/check_candidates.py skills/ontology/scripts/check_cardinality.py skills/ontology/scripts/check_changelogs.py skills/ontology/scripts/check_code_lists.py skills/ontology/scripts/check_docs.py skills/ontology/scripts/check_packages.py skills/ontology/scripts/check_requirements.py skills/ontology/scripts/check_shapes.py skills/ontology/scripts/check_sssom.py skills/ontology/scripts/check_taxonomy.py skills/ontology/scripts/run_regression.py skills/ontology/scripts/test_build_catalog.py skills/ontology/scripts/test_build_package.py skills/ontology/scripts/test_candidates.py skills/ontology/scripts/test_changelogs.py skills/ontology/scripts/test_checks.py skills/ontology/scripts/test_docs.py skills/ontology/scripts/test_playbook_guide.py skills/ontology/scripts/test_sssom.py skills/ontology/scripts/test_tabular.py skills/ontology/scripts/test_validation.py
+drop	ds_business_process/batches/B5-definitions/test_build_candidate.py::test_the_excluded_concept_leaves_the_core_and_the_map_says_why	
+drop	ds_business_process/batches/B5-definitions/test_build_candidate.py::test_the_reciprocal_check_catches_a_missing_sentence	
+drop	ds_business_process/batches/B5-definitions/test_build_candidate.py::test_the_taxonomy_gate_catches_an_untagged_source_fact	skills/ontology/scripts/build_catalog.py skills/ontology/scripts/build_docs.py skills/ontology/scripts/build_package.py skills/ontology/scripts/build_tabular.py skills/ontology/scripts/check_candidates.py skills/ontology/scripts/check_cardinality.py skills/ontology/scripts/check_changelogs.py skills/ontology/scripts/check_code_lists.py skills/ontology/scripts/check_docs.py skills/ontology/scripts/check_packages.py skills/ontology/scripts/check_requirements.py skills/ontology/scripts/check_shapes.py skills/ontology/scripts/check_sssom.py skills/ontology/scripts/check_taxonomy.py skills/ontology/scripts/run_regression.py skills/ontology/scripts/test_build_catalog.py skills/ontology/scripts/test_build_package.py skills/ontology/scripts/test_candidates.py skills/ontology/scripts/test_changelogs.py skills/ontology/scripts/test_checks.py skills/ontology/scripts/test_docs.py skills/ontology/scripts/test_playbook_guide.py skills/ontology/scripts/test_sssom.py skills/ontology/scripts/test_tabular.py skills/ontology/scripts/test_validation.py
+drop	ds_business_process/batches/B5-definitions/test_build_candidate.py::test_v3_fails_when_a_concept_the_batch_does_not_list_changes	
+drop	ds_business_process/batches/B5-definitions/test_build_candidate.py::test_v6_fails_when_a_cited_source_loses_its_access_date	
+drop	ds_business_process/batches/B6-sources/test_b6_sources.py::test_a_checked_source_is_public_and_an_unchecked_one_is_not	
+drop	ds_business_process/batches/B6-sources/test_b6_sources.py::test_b5s_core_has_the_minted_sources_and_the_workbook	
+drop	ds_business_process/batches/B6-sources/test_b6_sources.py::test_each_moved_source_takes_its_web_address_and_keeps_every_citation	
+drop	ds_business_process/batches/B6-sources/test_b6_sources.py::test_how_many_processes_cite_a_public_source	
+drop	ds_business_process/batches/B6-sources/test_b6_sources.py::test_nothing_but_the_sources_changes_from_b5	
+drop	ds_business_process/batches/B6-sources/test_b6_sources.py::test_the_approved_list_covers_547_processes	
+drop	ds_business_process/batches/B6-sources/test_b6_sources.py::test_the_built_core_passes_the_release_checks	
+drop	ds_business_process/batches/B6-sources/test_b6_sources.py::test_the_built_core_passes_v8	
+drop	ds_business_process/batches/B6-sources/test_b6_sources.py::test_the_core_fails_check_taxonomy_only_where_listed	skills/ontology/scripts/build_catalog.py skills/ontology/scripts/build_docs.py skills/ontology/scripts/build_package.py skills/ontology/scripts/build_tabular.py skills/ontology/scripts/check_candidates.py skills/ontology/scripts/check_cardinality.py skills/ontology/scripts/check_changelogs.py skills/ontology/scripts/check_code_lists.py skills/ontology/scripts/check_docs.py skills/ontology/scripts/check_packages.py skills/ontology/scripts/check_requirements.py skills/ontology/scripts/check_shapes.py skills/ontology/scripts/check_sssom.py skills/ontology/scripts/check_taxonomy.py skills/ontology/scripts/run_regression.py skills/ontology/scripts/test_build_catalog.py skills/ontology/scripts/test_build_package.py skills/ontology/scripts/test_candidates.py skills/ontology/scripts/test_changelogs.py skills/ontology/scripts/test_checks.py skills/ontology/scripts/test_docs.py skills/ontology/scripts/test_playbook_guide.py skills/ontology/scripts/test_sssom.py skills/ontology/scripts/test_tabular.py skills/ontology/scripts/test_validation.py
+drop	ds_business_process/batches/B6-sources/test_b6_sources.py::test_the_register_covers_every_minted_source_but_the_deferred_ones	
+drop	ds_business_process/batches/B6-sources/test_b6_sources.py::test_the_workbook_is_gone	
+drop	ds_business_process/batches/B6-sources/test_b6_sources.py::test_v5_falls_by_the_46_minted_sources	ds_business_process/registers/company-terms-allowed.csv
+drop	ds_business_process/batches/B6-sources/test_b6_sources.py::test_v6_refuses_an_unverified_source_for_a_new_definition	
+drop	ds_business_process/batches/B7-sources/test_b7_sources.py::test_a_changed_process_differs_only_where_its_row_says	
+drop	ds_business_process/batches/B7-sources/test_b7_sources.py::test_a_new_source_already_in_the_core_is_refused	
+drop	ds_business_process/batches/B7-sources/test_b7_sources.py::test_a_process_that_already_cites_a_source_is_refused	
+drop	ds_business_process/batches/B7-sources/test_b7_sources.py::test_a_rewrite_sets_its_definition_and_a_sources_row_keeps_the_old	
+drop	ds_business_process/batches/B7-sources/test_b7_sources.py::test_a_row_for_no_concept_of_the_core_is_refused	
+drop	ds_business_process/batches/B7-sources/test_b7_sources.py::test_a_row_whose_label_differs_from_the_core_is_refused	
+drop	ds_business_process/batches/B7-sources/test_b7_sources.py::test_a_source_already_in_the_core_is_not_changed	
+drop	ds_business_process/batches/B7-sources/test_b7_sources.py::test_a_web_address_not_in_the_core_is_refused	
+drop	ds_business_process/batches/B7-sources/test_b7_sources.py::test_an_unknown_source_key_is_refused	
+drop	ds_business_process/batches/B7-sources/test_b7_sources.py::test_an_unread_source_is_refused	
+drop	ds_business_process/batches/B7-sources/test_b7_sources.py::test_each_changed_process_cites_nothing_in_b6s_core	
+drop	ds_business_process/batches/B7-sources/test_b7_sources.py::test_each_changed_process_cites_only_public_sources	
+drop	ds_business_process/batches/B7-sources/test_b7_sources.py::test_nothing_else_changes_from_b6	
+drop	ds_business_process/batches/B7-sources/test_b7_sources.py::test_part_16_finance_borrows_under_its_credit_facilities	
+drop	ds_business_process/batches/B7-sources/test_b7_sources.py::test_scope_modes_replace_and_append	
+drop	ds_business_process/batches/B7-sources/test_b7_sources.py::test_the_built_core_passes_the_release_checks	
+drop	ds_business_process/batches/B7-sources/test_b7_sources.py::test_the_built_core_passes_v8	
+drop	ds_business_process/batches/B7-sources/test_b7_sources.py::test_the_core_fails_check_taxonomy_only_where_listed	skills/ontology/scripts/build_catalog.py skills/ontology/scripts/build_docs.py skills/ontology/scripts/build_package.py skills/ontology/scripts/build_tabular.py skills/ontology/scripts/check_candidates.py skills/ontology/scripts/check_cardinality.py skills/ontology/scripts/check_changelogs.py skills/ontology/scripts/check_code_lists.py skills/ontology/scripts/check_docs.py skills/ontology/scripts/check_packages.py skills/ontology/scripts/check_requirements.py skills/ontology/scripts/check_shapes.py skills/ontology/scripts/check_sssom.py skills/ontology/scripts/check_taxonomy.py skills/ontology/scripts/run_regression.py skills/ontology/scripts/test_build_catalog.py skills/ontology/scripts/test_build_package.py skills/ontology/scripts/test_candidates.py skills/ontology/scripts/test_changelogs.py skills/ontology/scripts/test_checks.py skills/ontology/scripts/test_docs.py skills/ontology/scripts/test_playbook_guide.py skills/ontology/scripts/test_sssom.py skills/ontology/scripts/test_tabular.py skills/ontology/scripts/test_validation.py
+drop	ds_business_process/batches/B7-sources/test_b7_sources.py::test_the_count_that_cites_nothing_falls_by_the_rows	
+drop	ds_business_process/batches/B7-sources/test_b7_sources.py::test_v5_does_not_rise	ds_business_process/registers/company-terms-allowed.csv
+drop	ds_business_process/batches/B8-planning-cycle/test_b8_planning_cycle.py::test_a_classification_that_does_not_match_b7s_core_is_refused	
+drop	ds_business_process/batches/B8-planning-cycle/test_b8_planning_cycle.py::test_a_fact_with_a_moved_step_at_one_end_leaves_whole	
+drop	ds_business_process/batches/B8-planning-cycle/test_b8_planning_cycle.py::test_a_process_that_stays_under_a_moved_one_is_refused	
+drop	ds_business_process/batches/B8-planning-cycle/test_b8_planning_cycle.py::test_a_staying_process_differs_only_by_links_to_moved_steps	
+drop	ds_business_process/batches/B8-planning-cycle/test_b8_planning_cycle.py::test_each_moved_step_has_its_neutral_map_row	
+drop	ds_business_process/batches/B8-planning-cycle/test_b8_planning_cycle.py::test_each_moved_step_is_gone	
+drop	ds_business_process/batches/B8-planning-cycle/test_b8_planning_cycle.py::test_each_stage_is_a_staying_process_and_waits_for_its_source	
+drop	ds_business_process/batches/B8-planning-cycle/test_b8_planning_cycle.py::test_moving_a_sourced_process_is_refused	
+drop	ds_business_process/batches/B8-planning-cycle/test_b8_planning_cycle.py::test_no_company_system_name_is_left_in_the_core	ds_business_process/registers/company-terms-allowed.csv
+drop	ds_business_process/batches/B8-planning-cycle/test_b8_planning_cycle.py::test_no_other_map_row_changes	
+drop	ds_business_process/batches/B8-planning-cycle/test_b8_planning_cycle.py::test_no_other_tool_name_of_the_moved_steps_is_left	
+drop	ds_business_process/batches/B8-planning-cycle/test_b8_planning_cycle.py::test_nothing_else_changes_from_b7	
+drop	ds_business_process/batches/B8-planning-cycle/test_b8_planning_cycle.py::test_part2_leaves_every_stage_waiting_with_its_reason	
+drop	ds_business_process/batches/B8-planning-cycle/test_b8_planning_cycle.py::test_part2s_10ks_are_sources_of_the_core_whose_work_was_read	
+drop	ds_business_process/batches/B8-planning-cycle/test_b8_planning_cycle.py::test_steps_list_the_planning_cycle_once	
+drop	ds_business_process/batches/B8-planning-cycle/test_b8_planning_cycle.py::test_the_built_core_passes_the_release_checks	
+drop	ds_business_process/batches/B8-planning-cycle/test_b8_planning_cycle.py::test_the_built_core_passes_v8	
+drop	ds_business_process/batches/B8-planning-cycle/test_b8_planning_cycle.py::test_the_core_fails_check_taxonomy_only_where_listed	skills/ontology/scripts/build_catalog.py skills/ontology/scripts/build_docs.py skills/ontology/scripts/build_package.py skills/ontology/scripts/build_tabular.py skills/ontology/scripts/check_candidates.py skills/ontology/scripts/check_cardinality.py skills/ontology/scripts/check_changelogs.py skills/ontology/scripts/check_code_lists.py skills/ontology/scripts/check_docs.py skills/ontology/scripts/check_packages.py skills/ontology/scripts/check_requirements.py skills/ontology/scripts/check_shapes.py skills/ontology/scripts/check_sssom.py skills/ontology/scripts/check_taxonomy.py skills/ontology/scripts/run_regression.py skills/ontology/scripts/test_build_catalog.py skills/ontology/scripts/test_build_package.py skills/ontology/scripts/test_candidates.py skills/ontology/scripts/test_changelogs.py skills/ontology/scripts/test_checks.py skills/ontology/scripts/test_docs.py skills/ontology/scripts/test_playbook_guide.py skills/ontology/scripts/test_sssom.py skills/ontology/scripts/test_tabular.py skills/ontology/scripts/test_validation.py
+drop	ds_business_process/batches/B8-planning-cycle/test_b8_planning_cycle.py::test_the_count_that_cites_nothing_falls_by_the_moved_steps	
+drop	ds_business_process/batches/B8-planning-cycle/test_b8_planning_cycle.py::test_v5_falls	ds_business_process/registers/company-terms-allowed.csv
+drop	ds_business_process/batches/B9-process-moves/test_b9_process_moves.py::test_a_move_that_does_not_match_b8s_core_is_refused[from-DSBP-P-000229-gives parents]	
+drop	ds_business_process/batches/B9-process-moves/test_b9_process_moves.py::test_a_move_that_does_not_match_b8s_core_is_refused[label-Compliance-labels it]	
+drop	ds_business_process/batches/B9-process-moves/test_b9_process_moves.py::test_a_move_that_does_not_match_b8s_core_is_refused[to-DSBP-P-000340-is below it]	
+drop	ds_business_process/batches/B9-process-moves/test_b9_process_moves.py::test_a_move_that_does_not_match_b8s_core_is_refused[to-DSBP-P-999999-is not a process]	
+drop	ds_business_process/batches/B9-process-moves/test_b9_process_moves.py::test_a_new_parent_inside_another_rows_moved_subtree_is_refused	
+drop	ds_business_process/batches/B9-process-moves/test_b9_process_moves.py::test_each_moved_processs_map_row_gains_the_move	
+drop	ds_business_process/batches/B9-process-moves/test_b9_process_moves.py::test_each_moved_subtree_keeps_its_processes	
+drop	ds_business_process/batches/B9-process-moves/test_b9_process_moves.py::test_each_row_matches_b8s_core	
+drop	ds_business_process/batches/B9-process-moves/test_b9_process_moves.py::test_each_text_followup_is_applied	
+drop	ds_business_process/batches/B9-process-moves/test_b9_process_moves.py::test_no_other_map_row_changes	
+drop	ds_business_process/batches/B9-process-moves/test_b9_process_moves.py::test_nothing_else_changes_from_b8	
+drop	ds_business_process/batches/B9-process-moves/test_b9_process_moves.py::test_only_the_followups_change_from_the_moves	
+drop	ds_business_process/batches/B9-process-moves/test_b9_process_moves.py::test_the_approved_list_gains_the_changed_processes_only	
+drop	ds_business_process/batches/B9-process-moves/test_b9_process_moves.py::test_the_built_core_passes_the_release_checks	
+drop	ds_business_process/batches/B9-process-moves/test_b9_process_moves.py::test_the_built_core_passes_v8	
+drop	ds_business_process/batches/B9-process-moves/test_b9_process_moves.py::test_the_core_fails_check_taxonomy_only_where_listed	skills/ontology/scripts/build_catalog.py skills/ontology/scripts/build_docs.py skills/ontology/scripts/build_package.py skills/ontology/scripts/build_tabular.py skills/ontology/scripts/check_candidates.py skills/ontology/scripts/check_cardinality.py skills/ontology/scripts/check_changelogs.py skills/ontology/scripts/check_code_lists.py skills/ontology/scripts/check_docs.py skills/ontology/scripts/check_packages.py skills/ontology/scripts/check_requirements.py skills/ontology/scripts/check_shapes.py skills/ontology/scripts/check_sssom.py skills/ontology/scripts/check_taxonomy.py skills/ontology/scripts/run_regression.py skills/ontology/scripts/test_build_catalog.py skills/ontology/scripts/test_build_package.py skills/ontology/scripts/test_candidates.py skills/ontology/scripts/test_changelogs.py skills/ontology/scripts/test_checks.py skills/ontology/scripts/test_docs.py skills/ontology/scripts/test_playbook_guide.py skills/ontology/scripts/test_sssom.py skills/ontology/scripts/test_tabular.py skills/ontology/scripts/test_validation.py
+drop	ds_business_process/batches/B9-process-moves/test_b9_process_moves.py::test_the_count_that_cites_nothing_does_not_change	
+drop	ds_business_process/batches/B9-process-moves/test_b9_process_moves.py::test_the_count_that_cites_nothing_stays_after_the_followups	
+drop	ds_business_process/batches/B9-process-moves/test_b9_process_moves.py::test_the_followups_join_the_approved_list	
+drop	ds_business_process/batches/B9-process-moves/test_b9_process_moves.py::test_the_moved_processes_levels	
+drop	ds_business_process/batches/B9-process-moves/test_b9_process_moves.py::test_the_moved_subtrees_tags	

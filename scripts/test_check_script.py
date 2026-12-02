@@ -108,7 +108,9 @@ def _dry(*args):
 
 
 def _is_suite(line):
-    return "scripts/test_check_standalone.py" in line or "kpi_store/tests/" in line or "business_architecture/business_process/test_" in line
+    """The command that runs SUITE, or a part of it: a parallel pytest run of whole files outside ds_business_process/."""
+    command = line.split(" :: ", 1)[1]
+    return "--dist load" in command and "::" not in command and "ds_business_process/" not in command
 
 
 def _serial(line):
@@ -163,6 +165,29 @@ def test_the_scoped_check_runs_the_ds_business_process_checks_as_the_whole_scrip
         line = next(x for x in whole if words in x and not _is_suite(x))
         assert line in scoped, words
     assert not any(_is_suite(x) or "--verify" in x for x in scoped)
+    # the pinned check V1 on the real releases
+    assert any("EPM_PINNED_ONLY=1" in x and x.endswith("test_v1_passes_on_the_real_releases") for x in scoped)
+
+
+# The tests of SUITE that read the real DS_Business_Process documents along with the rest of the tree. A change to
+# ds_business_process/ only can make them fail, so the scoped check runs them (DSBP-DEC-0103).
+DSBP_READERS = [
+    "scripts/test_doc_snippets.py::test_every_markdown_document_of_the_tree_is_in_scope",
+    "scripts/test_doc_snippets.py::test_the_hand_written_pages_of_the_tree_are_in_scope_and_the_generated_ones_are_not",
+    "scripts/test_doc_snippets.py::test_every_block_of_the_tree_has_a_valid_tag",
+    "scripts/test_doc_snippets.py::test_every_block_that_no_test_runs_is_in_the_table_and_the_table_names_no_other",
+    "scripts/test_doc_snippets.py::test_this_tree_s_documents_hold_no_broken_link",
+    "scripts/test_docs_html.py",
+    "scripts/test_check_standalone.py",
+]
+
+
+def test_the_scoped_check_runs_the_suite_tests_that_read_the_ds_business_process_documents():
+    whole, scoped = _dry(), _dry("--dsbp")
+    every = _suite_files(next(x for x in whole if _is_suite(x)))
+    line = next(x for x in scoped if "scripts/test_check_script.py" in x)
+    assert line.split()[-len(DSBP_READERS):] == DSBP_READERS
+    assert all(r.split("::")[0] in every for r in DSBP_READERS)
 
 
 def test_a_wrong_shard_is_refused():
