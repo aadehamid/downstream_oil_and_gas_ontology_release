@@ -338,6 +338,19 @@ def row(ident: str) -> str:
     return next(line for line in register.splitlines() if line.startswith(f"| {ident} |"))
 
 
+LATER_TEXT_CHANGES = (HERE.parent / "B44-wholesale-marketing-tidy" / "text-changes.csv",)
+
+
+def later_cites(address: str) -> int:
+    """The citations of a source that later core batches add (note of 2026-12-02: batch B44, DSBP-DEC-0119, cites the
+    Phillips 66 10-K on its new process), so the register's count reads as it stood after this batch."""
+    n = 0
+    for path in LATER_TEXT_CHANGES:
+        with path.open(newline="", encoding="utf-8") as fh:
+            n += sum(r["predicate"] == "source" and r["op"] == "add" and r["new"] == address for r in csv.DictReader(fh))
+    return n
+
+
 @pytest.fixture(scope="module")
 def counts(built, restored):
     """The figures the records state, each read from the data."""
@@ -364,7 +377,7 @@ def counts(built, restored):
         "cq39": sum(r["predicate"] in CQ39 for r in held),
         "rows": len(register), "cited": sum(int(r["cited_by"]) > 0 for r in register),
         "new_rows": len(new), "new_cited": sum(int(r["cited_by"]) > 0 for r in new),
-        "psx": int(psx["cited_by"]), "psx_new": sum(PSX in b24.source_keys(r) for r in restored),
+        "psx": int(psx["cited_by"]) - later_cites(PSX), "psx_new": sum(PSX in b24.source_keys(r) for r in restored),
         "processes": len(procs), "uncited": sum((p, DCTERMS.source, None) not in g for p in procs),
         "nodes": len(set(g.subjects(RDF.type, d.DSBP.CanonicalFact))),
         "directs": sum(1 for s, p, o in g if s in procs and o in procs and p in {d.DSBP[x] for x in b24.HELD}),
