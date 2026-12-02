@@ -7,12 +7,13 @@ release files were rebuilt (validation first, DSBP-DEC-0011).
 * The script refuses a held process, a lift whose survivor is not its parent (or its parent's merge survivor), a
   survivor that is removed or not in the core, a removed process whose child stays, an unknown change and a process
   named twice, each with a tamper test.
-* The fidelity rule (integrator's brief of 2026-12-02, points 1 to 4): each removed process's words, the items the
-  fidelity table names for it, its sources and APQC elements, and a merged process's flows are on its survivor, and
-  the build refuses a broken copy. Each removed process's migration-map row is excluded and its note names its
+* The fidelity rule (integrator's brief of 2026-12-02, points 1 to 4): each removed process's whole paragraph, the
+  items the fidelity table names for it, its sources, and a merged process's inputs and label are on its survivor, and
+  the build refuses a broken copy. Round 1 of the review added: no APQC element is copied, one primary output per
+  process, the merges' rewritten clauses, the wider term list and the figures of the survivors table. Each removed process's migration-map row is excluded and its note names its
   survivor's IRI. The README's fidelity table matches `fidelity.csv`.
 * Nothing else changes: the core is B28's less the removed processes, plus the survivors' new scope notes, change
-  notes, sources, the two widened definitions and the merged flows; the term, source and fact maps and the removals
+  notes, sources, the merges' widened definitions, outputs, inputs, labels and rewritten clauses; the term, source and fact maps and the removals
   list are B28's; the approved list is B28's plus each removed process's old code and each survivor's ID.
 * Check V5 stays at 3; checks V2 (with the term, source and fact maps) to V4 and V6 to V7 pass; the taxonomy gate holds
   with B28's `taxonomy-known.csv`.
@@ -175,19 +176,116 @@ def test_a_broken_copy_fails_the_fidelity_check(prev, built, ident):
 
 
 def test_a_dropped_source_fails_the_fidelity_check(prev, built):
+    """A source a removed process cites and its survivor did not: drop it from the survivor, and the check fails."""
+    r, src = next((r, src) for r in lifts() for src in prev[0].objects(URIRef(r["process"]), DCTERMS.source)
+                  if (URIRef(r["survivor"]), DCTERMS.source, src) not in prev[0])
     after = copy(built[0])
-    src = URIRef("https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20962")
-    for s in [URIRef(P + "000401"), URIRef(P + "000406")]:
-        after.remove((s, DCTERMS.references, src))
-    assert any("element/20962" in f for f in b45.fidelity_losses(prev[0], after, lifts(), built[7]))
+    after.remove((URIRef(r["survivor"]), DCTERMS.source, src))
+    assert any(str(src) in f for f in b45.fidelity_losses(prev[0], after, lifts(), built[7]))
 
 
-def test_a_missing_merged_flow_fails_the_fidelity_check(prev, built):
+def test_no_apqc_element_of_a_removed_process_is_copied(prev, built):
+    """Round 1, finding 3: 1.2's review called several of these elements false matches, so the survivor does not take
+    them on; the migration map names each with its mapping decision. Copying one fails the check."""
+    refs = {(URIRef(r["survivor"]), e) for r in lifts() for e in prev[0].objects(URIRef(r["process"]),
+                                                                                 DCTERMS.references)}
+    new = {(s, e) for s, e in refs if (s, DCTERMS.references, e) not in prev[0]}
+    assert len(new) > 50
+    assert all((s, DCTERMS.references, e) not in built[0] for s, e in new)
+    after = copy(built[0])
+    s, e = sorted(new)[0]
+    after.add((s, DCTERMS.references, e))
+    assert any("was copied" in f for f in b45.fidelity_losses(prev[0], after, lifts(), built[7]))
+    old = {r["new_iri"]: r["baseline_iri"] for r in prev[1] if r["new_iri"]}
+    notes = {r["baseline_iri"]: r["note"] for r in built[1]}
+    for r in lifts():
+        for e in prev[0].objects(URIRef(r["process"]), DCTERMS.references):
+            assert d.local_id(str(e)) in notes[old[r["process"]]].split("APQC element")[1]
+
+
+def test_a_missing_merged_input_or_label_fails_the_fidelity_check(prev, built):
     after = copy(built[0])
     s = URIRef(P + "000501")
-    v = next(prev[0].objects(URIRef(P + "000512"), d.DSBP.primaryOutputFlow))
-    after.remove((s, d.DSBP.primaryOutputFlow, v))
-    assert any("flow" in f for f in b45.fidelity_losses(prev[0], after, lifts(), built[7]))
+    v = next(prev[0].objects(URIRef(P + "000512"), d.DSBP.keyInputFlow))
+    after.remove((s, d.DSBP.keyInputFlow, v))
+    after.remove((s, SKOS.altLabel, Literal("Lifecycle Management", lang="en")))
+    fails = b45.fidelity_losses(prev[0], after, lifts(), built[7])
+    assert any("the input" in f for f in fails) and any("alternative label" in f for f in fails)
+
+
+def test_each_process_has_at_most_one_primary_output(prev, built):
+    """Round 1, finding 5: the baseline's shapes allow one primary output. A merge's survivor names both outcomes in
+    one value, and the merged process's own output stays in its paragraph."""
+    g = built[0]
+    assert all(len(set(g.objects(x, d.DSBP.primaryOutputFlow))) <= 1 for x in d.processes(g))
+    for merged, survivor in MERGES.items():
+        out = str(g.value(URIRef(P + survivor), d.DSBP.primaryOutputFlow))
+        for x in (merged, survivor):
+            first = str(prev[0].value(URIRef(P + x), d.DSBP.primaryOutputFlow))
+            assert first[1:].lower() in out.lower()
+    after = copy(g)
+    after.add((URIRef(P + "000501"), d.DSBP.primaryOutputFlow, Literal("a second output", lang="en")))
+    assert any("more than one primary output" in f for f in b45.fidelity_losses(prev[0], after, lifts(), built[7]))
+
+
+@pytest.mark.parametrize("ident, cut", [("000498", "Excludes "), ("000673", "Purpose: "),
+                                        ("000670", "Operating mode: "), ("000495", "Out of scope:")])
+def test_a_cut_boundary_purpose_or_mode_fails_the_fidelity_check(prev, built, ident, cut):
+    """Round 1, findings 1 and 2: each step's "Excludes" sentence, out-of-scope line, purpose and mode stay whole; cut
+    the marker from the step's paragraph, and the check fails."""
+    after = copy(built[0])
+    s = URIRef(next(r["survivor"] for r in lifts() if r["process"] == P + ident))
+    note = next(o for o in after.objects(s, SKOS.scopeNote) if str(o).startswith("Steps and merged work"))
+    label = str(prev[0].value(URIRef(P + ident), SKOS.prefLabel))
+    line = next(x for x in str(note).split("\n") if x.startswith(label + ":"))
+    assert cut in line
+    after.remove((s, SKOS.scopeNote, note))
+    after.add((s, SKOS.scopeNote, Literal(str(note).replace(line, line.replace(cut, "", 1)), lang="en")))
+    assert any(ident in f for f in b45.fidelity_losses(prev[0], after, lifts(), built[7]))
+
+
+@pytest.mark.parametrize("ident, items", [
+    ("000434", ["PMPA", "franchise"]),
+    ("000503", ["registration", "fuels", "additives", "lubricants", "blend components", "Regulatory"]),
+    ("000518", ["refining", "blending", "lubricants", "packaging"]),
+    ("000673", ["labor", "works-council", "Privacy"]),
+    ("000495", ["legitimate sources only"]),
+])
+def test_the_fidelity_table_names_the_regulatory_commodity_and_actor_terms(built, ident, items):
+    """Round 1, finding 7: the table names laws, registration, commodities, operations and control functions."""
+    row = next(t for t in built[7] if t["process"] == P + ident)
+    have = [i.lower() for i in row["distinctive_items"].split("; ")]
+    assert all(i.lower() in have for i in items), (items, have)
+
+
+@pytest.mark.parametrize("ident, old, new", [(r["process"][len(P):], r["old"], r["value"])
+                                             for r in b45.read_csv("survivors.csv") if r["field"] == "scopeNote-replace"])
+def test_the_merges_rewrite_the_survivors_clauses_that_exclude_the_merged_work(prev, built, ident, old, new):
+    """Round 1, finding 4: each clause of a survivor's own note that excluded or pointed at the merged process is
+    replaced; the replacement is there and the old clause is not."""
+    def notes(g):
+        return " ".join(str(o) for o in g.objects(URIRef(P + ident), SKOS.scopeNote))
+    assert notes(prev[0]).count(old) == 1
+    assert old not in notes(built[0]) and new in notes(built[0])
+
+
+def test_a_replacement_whose_clause_is_missing_is_refused(prev, monkeypatch):
+    original = b45.read_csv
+
+    def fake(n):
+        rows = original(n)
+        if n == "survivors.csv":
+            rows = [dict(r, old=r["old"] + " (not there)") if r["field"] == "scopeNote-replace" else r for r in rows]
+        return rows
+    monkeypatch.setattr(b45, "read_csv", fake)
+    with pytest.raises(ValueError, match="exactly once"):
+        b45.apply(copy(prev[0]), b45.plan(copy(prev[0])))
+
+
+def test_the_merges_state_where_their_merged_exclusions_stop(built):
+    for survivor, merged in (("000497", "Visioning And Implementation Planning"), ("000501", "Lifecycle Management")):
+        notes = " ".join(str(o) for o in built[0].objects(URIRef(P + survivor), SKOS.scopeNote))
+        assert f"Since {merged} (" in notes and "no longer apply" in notes
 
 
 def test_the_build_refuses_a_loss(prev, monkeypatch):
@@ -225,8 +323,12 @@ def test_each_removed_process_has_an_excluded_map_row_naming_its_survivor(built)
         m = rows[old]
         assert m["status"] == "excluded" and m["new_iri"] == ""
         verb = "lifted into the scope note of" if r["change"] == "lift" else "merged into"
-        assert f"{verb} {r['survivor']}, which carries its definition and work (trim {r['trim']}, DSBP-DEC-0120)" \
-            in m["note"]
+        assert f"was {r['process'][len(P) - 7:]}; {verb} {r['survivor']}, which carries its definition and work " \
+               f"(trim {r['trim']}, DSBP-DEC-0120)" in m["note"]
+    for survivor in {r["survivor"] for r in lifts()}:
+        m = next(x for x in built[1] if x["new_iri"] == survivor)
+        assert "DSBP-DEC-0120" in m["note"]
+        assert m["status"] == ("modified" if survivor[len(P):] in MERGES.values() else "retained")
 
 
 def test_the_readme_fidelity_table_matches_fidelity_csv(built):
@@ -245,17 +347,43 @@ def test_nothing_else_changes(prev, built):
     survivors = {URIRef(r["survivor"]) for r in lifts()} | {URIRef(r["process"]) for r in b45.read_csv("survivors.csv")}
     gone = set(before) - set(after)
     added = set(after) - set(before)
-    assert all(s in removed or o in removed or (s in survivors and p == SKOS.definition) for s, p, o in gone)
+    merged_survivors = {URIRef(P + x) for x in MERGES.values()}
+    assert all(s in removed or o in removed or (s in merged_survivors and p in (
+        SKOS.definition, SKOS.scopeNote, d.DSBP.primaryOutputFlow)) for s, p, o in gone)
     assert {s for s, _, _ in added} == survivors
     assert {p for _, p, _ in added} <= {SKOS.scopeNote, SKOS.changeNote, SKOS.definition, DCTERMS.source,
-                                         DCTERMS.references, d.DSBP.keyInputFlow, d.DSBP.primaryOutputFlow}
-    assert {s for s, p, _ in gone if p == SKOS.definition and s not in removed} == {URIRef(P + "000497"),
-                                                                                    URIRef(P + "000501")}
+                                         SKOS.altLabel, d.DSBP.keyInputFlow, d.DSBP.primaryOutputFlow,
+                                         SKOS.editorialNote, DCTERMS.provenance}
+    assert {p for s, p, _ in added if s not in merged_survivors} <= {SKOS.scopeNote, SKOS.changeNote, DCTERMS.source,
+                                                                     SKOS.editorialNote, DCTERMS.provenance}
+    assert {s for s, p, _ in gone if p == SKOS.definition and s not in removed} == merged_survivors
     for i in (3, 4, 5, 6):
         assert built[i] == prev[i], i
     old = {r["new_iri"]: r["baseline_iri"] for r in prev[1] if r["new_iri"]}
     assert built[2] == prev[2] | {d.local_id(old[r["process"]]) for r in lifts()} | {d.local_id(str(s)) for s in
                                                                                        survivors}
+
+
+CARRIED_FIELDS = (SKOS.definition, SKOS.scopeNote, d.DSBP.keyInputFlow, d.DSBP.primaryOutputFlow, d.DSBP.primaryPurpose)
+
+
+@pytest.mark.parametrize("phrase", ["KPI Store", "KPI workstream", "40 CFR Part 79", "competition-law", "privacy",
+                                    "EIA", "batch 21", "Legal", "consent", "stage-gate"])
+def test_word_for_word_carrying_cuts_no_phrase(prev, built, phrase):
+    """Lifted and merged words move, they are not cut: across the processes' definitions, scope notes, flows and
+    purposes, a phrase occurs at least as often after the batch as before."""
+    def count(g):
+        return sum(str(o).count(phrase) for p in CARRIED_FIELDS for s, o in g.subject_objects(p)
+                   if str(s).startswith(P))
+    assert count(prev[0]) > 0
+    assert count(built[0]) >= count(prev[0])
+
+
+def test_the_core_still_says_kpi_store_79_times_outside_its_description(built):
+    """B18's record of the "KPI Store" literals counts 79 occurrences outside the description; the release core keeps
+    them all, on the parents where steps were lifted (note of 2026-12-02 in B18's record)."""
+    ontology = URIRef("https://w3id.org/mpc/ontology/modules/core")
+    assert sum(str(o).count("KPI Store") for s, _, o in built[0] if isinstance(o, Literal) and s != ontology) == 79
 
 
 def test_the_built_core_passes_the_release_checks(baseline, built):
@@ -329,12 +457,34 @@ def test_the_readme_states_the_figures(counts):
     assert figures(r"N facts? that waits? for evidence ha(?:s|ve) an end", text) == [c["held_facts"]]
 
 
+def test_the_readme_states_the_per_survivor_and_held_figures(prev, built):
+    """Round 1, finding 8: the survivors table's counts, the held merges' step counts and V5's figure."""
+    text = (HERE / "README.md").read_text(encoding="utf-8")
+    per: dict[str, int] = {}
+    for r in lifts():
+        per[r["survivor"]] = per.get(r["survivor"], 0) + 1
+    for s, n in per.items():
+        label = str(prev[0].value(URIRef(s), SKOS.prefLabel))
+        trims = {r["trim"] for r in lifts() if r["survivor"] == s}
+        assert f"| {s[len(P) - 7:]} {label} | {n} | {', '.join(sorted(trims))} |" in text
+    assert len(re.findall(r"^\| DSBP-P-\d{6} [^|]+ \| \d+ \| T\d+ \|$", text, re.M)) == len(per)
+    for ident in ("000406", "000667"):
+        steps = sum(1 for r in lifts() if r["survivor"] == P + ident)
+        label = str(prev[0].value(URIRef(P + ident), SKOS.prefLabel))
+        section = text[text.index(f"**Merge of {label}"):]
+        assert figures(r"Its N steps are lifted", section.split("\n")[0]) == [steps]
+    assert figures(r"V5 stays at N", " ".join(text.split())) == [V5]
+    assert figures(r"links N measures to Analyze Market Data \(DSBP-P-000404\) and N to Analyze Competitor Data",
+                   " ".join(text.split())) == [6, 1]  # the KPI file as it stood at 02:22 UTC on 2026-12-02, outside the repository
+
+
 def test_the_decision_row_states_the_figures(counts):
     text, c = row("DSBP-DEC-0120"), counts
     assert "batches/B45-marketing-lifts/" in text
     assert figures(r"N processes leave the core: N lifted and N merged", text) == [c["removed"], LIFTED, MERGED]
     assert figures(r"from N processes to N", text) == [c["before"], c["after"]]
     assert "Merges and lifts; moves one by one" in text
+    assert figures(r"V5 stays at N", text) == [V5]
     assert re.search(r"Proposed \(delegated under DSBP-DEC-0040\), pending the independent review|Decided "
                      r"\(delegated under DSBP-DEC-0040\)", text)
 
@@ -343,6 +493,8 @@ def test_build_status_records_the_batch(counts):
     text = flat(HERE.parents[1] / "BUILD-STATUS.md")
     assert "B45" in text and "DSBP-DEC-0120" in text
     assert figures(r"B45 \(C9, DSBP-DEC-0120\)[^.]*?N processes leave the core", text) == [counts["removed"]]
+    assert figures(r"B45 \(C9, DSBP-DEC-0120\)[^|]*?N Marketing template steps lifted[^|]*? and N merged", text) == \
+        [LIFTED, MERGED]
 
 
 # The applied batch: the release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050) -----------

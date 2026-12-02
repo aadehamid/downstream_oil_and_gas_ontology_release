@@ -48,3 +48,5 @@ The 46 literals are on 28 processes and say "KPI Store" 79 times.
 - The README's counts (the table, 46, 28 and 79, wherever the README states them, and the 13 "KPI workstream" literals on 11 processes) are read from its own lines and match the file and the core.
 - The release core is still B17's build: the batch changed no text (B17's test makes the byte comparison). (Note of 2026-12-01: batch B19, DSBP-DEC-0090, changes the core's title on top of B17's build, which adds no "KPI Store" literal, and its test now makes the byte comparison.)
 - No literal replaced "KPI Store" with "1.2": no literal of the core outside the description says "KPI Store 1.2", and the description is B17's.
+
+(Note of 2026-12-02: batch B45, DSBP-DEC-0120, lifts Marketing steps into their parents' scope notes word for word, so some of these literals now sit on the parents, with the same 79 occurrences. This record's test now reads the core as batch B17 builds it, the core the record describes; B45's test checks that the release core still says "KPI Store" 79 times outside the description.)

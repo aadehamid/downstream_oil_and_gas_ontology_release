@@ -9,6 +9,10 @@ DSBP-DEC-0011).
   "Still open" gives the 13 literals on 11 processes that say "KPI workstream" without "KPI Store", as the core does.
 * The batch changes no text of the core: the release core is B17's build (B17's test makes the byte comparison), and
   no literal outside the description says "KPI Store 1.2".
+
+Note of 2026-12-02: batch B45 (DSBP-DEC-0120) lifts Marketing steps into their parents' scope notes word for word, so
+some of these literals now sit on the parents, with the same 79 occurrences. This test now reads the core as batch
+B17 builds it, the core this record describes, and not the release core; B45's test checks the release core's count.
 """
 from __future__ import annotations
 
@@ -16,6 +20,7 @@ import csv
 import importlib.util
 import io
 import re
+import tempfile
 from collections import Counter
 from pathlib import Path
 
@@ -24,7 +29,13 @@ from rdflib import Literal, URIRef
 
 HERE = Path(__file__).resolve().parent
 DSBP = HERE.parents[1]
-CORE = DSBP / "ontology" / "core" / "core.ttl"
+_b17_spec = importlib.util.spec_from_file_location("b18_b17_build_candidate",
+                                                    HERE.parent / "B17-core-header" / "build_candidate.py")
+b17 = importlib.util.module_from_spec(_b17_spec)
+_b17_spec.loader.exec_module(b17)
+_BUILT = tempfile.mkdtemp(prefix="b18-")
+CORE = Path(_BUILT) / "core.ttl"  # the core as B17 builds it, the core this record describes (note of 2026-12-02)
+b17.build()[0].serialize(CORE, format="turtle")
 CSV = HERE / "kpi-store-literals.csv"
 README = HERE / "README.md"
 CORE_IRI = URIRef("https://w3id.org/mpc/ontology/modules/core")
