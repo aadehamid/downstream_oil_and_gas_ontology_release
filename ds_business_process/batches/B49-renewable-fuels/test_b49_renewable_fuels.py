@@ -211,12 +211,18 @@ def test_each_boundary_is_written_on_both_sides():
 
 
 def test_every_process_a_note_names_is_in_the_core(built):
+    """Every run of capitalized words in the new notes is a process label, or two joined by "and", or one of the
+    names of a program or document listed here, so a note that names a process the core lacks fails."""
     g = built[0]
     labels = {str(g.value(s, SKOS.prefLabel)) for s in d.processes(g)}
-    named = ["Manage Environmental Credits and Clean-Fuel Incentives", "Trading Management",
-             "Operate Refinery Process Units", "Crude/Feed Supply Chain Management",
-             "Manage Renewable Feedstock Traceability and Carbon-Intensity Evidence", "Supply & Trading", "Refining"]
-    assert set(named) <= labels
+    not_processes = {"California's Tier", "Fuel Pathway Report"}
+    word = r"[A-Z][\w/'-]*"
+    run = re.compile(rf"{word}(?:(?: and| &| of| or| for)? {word})+")
+    texts = [r["scope_note"] for r in rows_of("scope-notes.csv")] + [r["new"] for r in rows_of("amendments.csv")]
+    named = {m for t in texts for m in run.findall(t)}
+    assert len(named) >= 10
+    for name in named - not_processes:
+        assert name in labels or all(part in labels for part in name.split(" and ")), name
 
 
 def test_the_existing_processes_change_only_as_the_files_say(b37, built):
@@ -240,7 +246,12 @@ def test_the_term_check_covers_every_definition_and_backs_every_term():
         assert r["verdict"].startswith("backed"), r["term"]
         ids = [x for x in r["evidence"].split(";") if x]
         assert ids and all(i in evidence for i in ids), r["term"]
-        assert any(evidence[i]["process_key"] == r["key"] for i in ids), r["term"]
+        own = [evidence[i] for i in ids if evidence[i]["process_key"] == r["key"]]
+        assert own, r["term"]
+        companies = {e["company"] for e in own if e["tier"] == "2"}
+        assert any(e["tier"] == "1" for e in own) or len(companies) >= 3, r["term"]
+        definition = next(x["draft_definition"] for x in rows_of("expected-changes.csv") if x["key"] == r["key"])
+        assert r["term"].casefold() in definition.casefold(), r["term"]
 
 
 def test_no_definition_names_what_its_rows_do_not():
