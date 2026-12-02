@@ -572,7 +572,9 @@ INTEGRATION_CHECKED = ("After 025c42a, only these changed: the record of this re
 RECORD_CHECKED = ("After 2de1c6f, only the record of this review, B46's T-6 test (now checking the "
                   "build's exact output paths and that no tracked file of the core, the migration "
                   'folder or another module changes), the sentence above that names what changed '
-                  "after 025c42a, and the frozen batches' hashes changed.")
+                  "after 025c42a, and the frozen list changed: new hashes, four more read entries (the core's "
+                  "approved list, removals list, source map and term map), and a wider list of the files whose "
+                  "change makes T-6 rerun (the migration folder, the core and the other modules' files).")
 
 
 @pytest.mark.parametrize("ident", ["DSBP-DEC-0126", "DSBP-DEC-0127", "DSBP-DEC-0128", "DSBP-DEC-0130"])
