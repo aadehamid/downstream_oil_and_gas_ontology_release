@@ -97,6 +97,7 @@ RELEASES = ROOT / "business_architecture" / "ontology" / "releases"
 BASELINE_CORE = RELEASES / "core" / "2.4.0" / "core.ttl"
 # The 1.2 release each migrated module starts from (generalization.md, rule 1); V1 guards each one's manifest.
 MODULE_BASELINES = {"lane": RELEASES / "lane" / "1.1.0" / "lane.ttl",
+                    "party": RELEASES / "party" / "2.1.0" / "party.ttl",
                     "system": RELEASES / "system" / "1.5.0" / "system.ttl"}
 WORKING_CORE = Path(__file__).resolve().parents[1] / "ontology" / "core" / "core.ttl"
 TERMS = Path(__file__).resolve().parents[1] / "registers" / "company-terms.csv"
@@ -1079,6 +1080,11 @@ def relationships_kept(baseline: rdflib.Graph, candidate: rdflib.Graph, rows: li
 
 
 # V8 ---------------------------------------------------------------------------------------------------------------
+# Datatypes XML Schema defines that the OWL 2 datatype map leaves out, which HermiT therefore refuses (V8).
+NOT_OWL2_DATATYPES = {XSD.date, XSD.time, XSD.gYear, XSD.gYearMonth, XSD.gMonth, XSD.gMonthDay, XSD.gDay,
+                      XSD.duration}
+
+
 def logic(candidate: rdflib.Graph) -> list[str]:
     try:
         import owlready2
@@ -1086,8 +1092,14 @@ def logic(candidate: rdflib.Graph) -> list[str]:
         return ["V8: owlready2 is not installed, so the reasoner did not run"]
     g = rdflib.Graph()
     for t in candidate.triples((None, None, None)):
-        if t[1] != OWL.imports:  # the reasoner reads this file alone; an import would fetch from the web or fail
-            g.add(t)
+        if t[1] == OWL.imports:  # the reasoner reads this file alone; an import would fetch from the web or fail
+            continue
+        if t[1] == RDFS.range and t[2] in NOT_OWL2_DATATYPES:
+            # HermiT refuses a datatype outside the OWL 2 datatype map, such as xsd:date (the party module's validFrom,
+            # batch B32). The reasoner reads such a range as rdfs:Literal: a weaker axiom, so it can miss a clash of
+            # date values but never reports a false one.
+            t = (t[0], t[1], RDFS.Literal)
+        g.add(t)
     with tempfile.TemporaryDirectory() as tmp:
         nt = Path(tmp) / "candidate.nt"
         g.serialize(nt, format="nt", encoding="utf-8")

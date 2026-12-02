@@ -1,0 +1,797 @@
+"""Tests for batch B32, the party module brought across through new-module.md, written before the module was built
+(validation first, DSBP-DEC-0011).
+
+The tests P-1 to P-11 come from the wave-1 party research (its hand-back, "Tests: P-1 to P-9 ... plus P-10 and P-11");
+each is shown failing on a broken copy.
+
+* P-1 no IRI under https://w3id.org/mpc/ and no company term or working-file name in the module, its shapes or manifest.
+* P-2 the map has one row per baseline term and source record; a held item is excluded with a "held:" note; vendor
+  names supplier as its successor; every row agrees with the research or with this batch's decisions.
+* P-3 the kept classes and properties keep their domains and ranges, moved, and governedBy becomes worksUnderAgreement.
+* P-4 the 19 lifecycle-stage links point at the processes the core's process map gives them, one to one.
+* P-5 each new or changed definition, and each relabel, cites a complete public source and has a recorded quotation
+  from a source it cites that names the term.
+* P-6 each customer class and product cites a tier-1 source or three independent companies.
+* P-7 no party-role label names a system, a company or a system's partner function.
+* P-8 one name, one meaning: no IRI is declared by the party module and by the core or the lane module.
+* P-9 the shapes conform on the module and the working core, and reject a role without a start date, a lifecycle stage
+  with a process it does not have, and a class assignment that names a grouping.
+* P-10 the questions' answers are the baseline's, moved through the maps, except where this batch changes a label or
+  a definition, as named here; the two must-be-empty questions return nothing.
+* P-11 the module passes checks V1 to V9 in module mode, and adds no failure to check_taxonomy.py.
+* The README, the decision row, BUILD-STATUS and the source register state the figures, each computed from the data.
+* The written files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050), and scripts/check.sh runs this test from batch_suite.py's list.
+"""
+from __future__ import annotations
+
+import csv
+import hashlib
+import importlib.util
+import json
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+import rdflib
+from rdflib import Literal, URIRef
+from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS
+
+HERE = Path(__file__).resolve().parent
+DSBP_ROOT = HERE.parents[1]
+REPO = HERE.parents[2]
+sys.path.insert(0, str(DSBP_ROOT / "validation"))
+import dsbp_checks as d  # noqa: E402
+
+_spec = importlib.util.spec_from_file_location("b32_build_candidate", HERE / "build_candidate.py")
+b32 = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(b32)
+
+OLD_NS = d.module_namespace("party")
+OLD_QUERIES = REPO / "business_architecture" / "ontology" / "regression" / "queries"
+PARTY_DIR = DSBP_ROOT / "ontology" / "party"
+MIGRATION = DSBP_ROOT / "migration"
+SH = rdflib.Namespace("http://www.w3.org/ns/shacl#")
+TAXONOMY = REPO / "skills" / "ontology" / "scripts" / "check_taxonomy.py"
+CORE_TAXONOMY_FAILS = 4  # B28's taxonomy-known.csv: TX-3's 2 and TX-4's 2
+# The 19 lifecycle links (research, "Party lifecycle links: all 19 are re-pointed"), as stage -> new processes.
+STAGES = {
+    "offboarding": {"DSBP-P-000597", "DSBP-P-000623"},
+    "onboarding": {"DSBP-P-000597", "DSBP-P-000603", "DSBP-P-000605", "DSBP-P-000620", "DSBP-P-000624"},
+    "payment-management": {"DSBP-P-000640", "DSBP-P-000642", "DSBP-P-000648"},
+    "prospect": {"DSBP-P-000556", "DSBP-P-000575", "DSBP-P-000620"},
+    "relationship-management": {"DSBP-P-000557", "DSBP-P-000610", "DSBP-P-000620", "DSBP-P-000630"},
+    "risk-management": {"DSBP-P-000621", "DSBP-P-000622"},
+}
+ROLE_LABELS = {"bill-to": "Invoicee", "carrier": "Carrier", "consignee": "Consignee", "consignor": "Consignor",
+               "dealer": "Retailer", "delivery-party": "Delivery Party", "exchange-counterparty": "Exchange Counterparty",
+               "franchisee": "Franchisee", "franchisor": "Franchisor", "importer": "Importer", "jobber": "Distributor",
+               "loading-authorized-party": "Loading-Authorized Party", "payer": "Payer",
+               "position-holder": "Position Holder", "refiner": "Refiner", "seller": "Seller", "sold-to": "Buyer",
+               "supplier": "Supplier", "surety": "Guarantor", "terminal-operator": "Terminal Operator",
+               "throughput-holder": "Shipper"}
+
+
+# Fixtures -------------------------------------------------------------------------------------------------------------
+
+@pytest.fixture(scope="module")
+def baseline():
+    return d.load(d.MODULE_BASELINES["party"])
+
+
+@pytest.fixture(scope="module")
+def core():
+    return d.load(d.WORKING_CORE)
+
+
+@pytest.fixture(scope="module")
+def outputs():
+    return b32.build()
+
+
+def parse(text: str) -> rdflib.Graph:
+    g = rdflib.Graph()
+    g.parse(data=text, format="turtle")
+    return g
+
+
+@pytest.fixture(scope="module")
+def module(outputs):
+    return parse(outputs["module"])
+
+
+@pytest.fixture(scope="module")
+def shapes(outputs):
+    return parse(outputs["shapes"])
+
+
+@pytest.fixture(scope="module")
+def map_rows(outputs):
+    return list(csv.DictReader(outputs["map"].splitlines()))
+
+
+@pytest.fixture(scope="module")
+def process_rows():
+    return d.read_map(MIGRATION / "core-process-map.csv")
+
+
+def read(name: str) -> list[dict]:
+    with (HERE / name).open(newline="", encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
+
+
+def copy(g: rdflib.Graph) -> rdflib.Graph:
+    out = rdflib.Graph()
+    for t in g:
+        out.add(t)
+    return out
+
+
+def new(term: str) -> URIRef:
+    return URIRef(f"{d.DSBP}{term}")
+
+
+def old(term: str) -> URIRef:
+    return URIRef(f"{OLD_NS}{term}")
+
+
+# P-1: no old namespace, company term or working file -------------------------------------------------------------------
+
+def p1(module: rdflib.Graph, texts: list[str]) -> list[str]:
+    fails = [f"old namespace in {t[:40]!r}" for t in texts if "w3id.org/mpc" in t]
+    fails += [str(x) for t in module for x in t if isinstance(x, URIRef) and "w3id.org/mpc" in str(x)]
+    for word in ("SAP", "RightAngle", "Salesforce", "Dealer Master", "10-K", "Polaris"):
+        fails += [f"{word} in {s}" for s, o in module.subject_objects() if isinstance(o, Literal)
+                  and re.search(rf"(?<![A-Za-z]){re.escape(word)}(?![A-Za-z])", str(o))
+                  and not (s, RDF.type, DCTERMS.BibliographicResource) in module]
+    return fails + d.company_neutral(module)
+
+
+def test_p1_no_old_namespace_or_company_term(module, outputs):
+    assert p1(module, [outputs["module"], outputs["shapes"], outputs["manifest"]]) == []
+
+
+def test_p1_fails_on_copies_with_a_company_name_or_a_system(module, outputs):
+    bad = copy(module)
+    bad.add((b32.ONTOLOGY, DCTERMS.title, Literal("MPC Party Module", lang="en")))
+    assert any("'MPC'" in f for f in p1(bad, []))
+    bad = copy(module)
+    bad.add((new("party-role/sold-to"), SKOS.scopeNote, Literal("Mastered in SAP MDG.", lang="en")))
+    assert any(f.startswith("SAP in") for f in p1(bad, []))
+    assert p1(module, [outputs["manifest"].replace(str(b32.ONTOLOGY), str(OLD_NS).rstrip("/"))])
+
+
+# P-2: the map ---------------------------------------------------------------------------------------------------------
+
+def p2(map_rows: list[dict], baseline: rdflib.Graph) -> list[str]:
+    fails = []
+    want = {str(t) for t in d.module_terms(baseline, OLD_NS)} | {str(s) for s in d.source_records(baseline)}
+    got = [r["baseline_iri"] for r in map_rows]
+    if sorted(got) != sorted(want):
+        fails.append(f"the map's rows are not the baseline's {len(want)} terms and source records, one each")
+    research = {r["baseline_iri"]: r for r in read("research-dispositions.csv")}
+    decided = {r["term"]: r for r in read("decisions.csv")}
+    for r in map_rows:
+        res = research[r["baseline_iri"]]
+        dec = decided.get(r["baseline_iri"][len(str(OLD_NS)):]) if r["baseline_iri"].startswith(str(OLD_NS)) else None
+        if dec is not None:
+            if r["status"] != dec["status"]:
+                fails.append(f"{r['baseline_iri']}: status {r['status']}, not the decided {dec['status']}")
+        elif res["status"] == "held":
+            if r["status"] != "excluded" or not r["note"].startswith("held: "):
+                fails.append(f"{r['baseline_iri']}: held by the research, but not excluded with a held note")
+        elif r["status"] != res["status"]:
+            fails.append(f"{r['baseline_iri']}: status {r['status']}, not the research's {res['status']}")
+        if bool(r["new_iri"]) != (r["status"] != "excluded"):
+            fails.append(f"{r['baseline_iri']}: new IRI and status disagree")
+        if not r["note"].strip():
+            fails.append(f"{r['baseline_iri']}: no note")
+    return fails
+
+
+def test_p2_the_map_has_one_row_per_item_with_its_decided_status(map_rows, baseline):
+    assert p2(map_rows, baseline) == []
+    terms, sources, placements, other = d.split_module_rows(map_rows, OLD_NS)
+    assert len(terms) == len(d.module_terms(baseline, OLD_NS)) == 658
+    assert len(sources) == len(d.source_records(baseline)) == 21 and {r["status"] for r in sources} == {"excluded"}
+    assert placements == [] and other == []
+    vendor = next(r for r in map_rows if r["baseline_iri"] == str(old("party-role/vendor")))
+    assert vendor["status"] == "excluded" and str(new("party-role/supplier")) in vendor["note"]
+    governed = next(r for r in map_rows if r["baseline_iri"] == str(old("governedBy")))
+    assert governed["status"] == "excluded" and "worksUnderAgreement" in governed["note"]
+
+
+def test_p2_fails_on_a_map_without_a_row_or_with_a_held_item_kept(map_rows, baseline):
+    assert p2(map_rows[1:], baseline)
+    bad = [dict(r) for r in map_rows]
+    held = next(r for r in bad if r["baseline_iri"] == str(old("product/asphalt")))
+    held.update(status="retained", new_iri=str(new("product/asphalt")))
+    assert any("held by the research" in f for f in p2(bad, baseline))
+
+
+# P-3: classes and properties keep their domains and ranges --------------------------------------------------------
+
+def p3(module: rdflib.Graph, baseline: rdflib.Graph, map_rows: list[dict]) -> list[str]:
+    fails = []
+    kept = {r["baseline_iri"] for r in map_rows if r["status"] != "excluded"}
+    for s in sorted(set(baseline.subjects(RDF.type, OWL.Class)) | set(baseline.subjects(RDF.type, OWL.ObjectProperty))
+                    | set(baseline.subjects(RDF.type, OWL.DatatypeProperty)), key=str):
+        target = new("worksUnderAgreement") if s == old("governedBy") else d._same_predicate(s)
+        if str(s) not in kept and s != old("governedBy"):
+            if (target, None, None) in module:
+                fails.append(f"{s} is excluded but still declared")
+            continue
+        for p in (RDFS.domain, RDFS.range, RDFS.subClassOf, OWL.disjointWith, RDF.type):
+            want = {d._same_predicate(o) for o in baseline.objects(s, p)}
+            if set(module.objects(target, p)) != want:
+                fails.append(f"{d.local_id(str(target))}: its {d.local_id(str(p))} changed")
+    return fails
+
+
+def test_p3_classes_and_properties_keep_their_axioms(module, baseline, map_rows):
+    assert p3(module, baseline, map_rows) == []
+    assert (new("governedBy"), None, None) not in module
+    assert module.value(new("worksUnderAgreement"), SKOS.definition).startswith("An agreement the role works under")
+
+
+def test_p3_fails_on_a_copy_with_a_changed_range(module, baseline, map_rows):
+    bad = copy(module)
+    bad.set((new("plays"), RDFS.range, new("Party")))
+    assert p3(bad, baseline, map_rows) == ["plays: its range changed"]
+
+
+# P-4: the 19 lifecycle links --------------------------------------------------------------------------------------
+
+def p4(module: rdflib.Graph, baseline: rdflib.Graph, process_rows: list[dict], core: rdflib.Graph) -> list[str]:
+    to_new = d.old_to_new(process_rows)
+    want = {(d._same_predicate(s), URIRef(to_new[str(o)])) for s, o in baseline.subject_objects(old("stageProcess"))}
+    got = set(module.subject_objects(new("stageProcess")))
+    fails = [] if want == got else [f"links differ: {sorted(want ^ got)}"]
+    procs = d.processes(core)
+    fails += [f"{o} is not a process of the working core" for _, o in got if o not in procs]
+    return fails
+
+
+def test_p4_the_19_links_point_at_the_cores_new_processes(module, baseline, process_rows, core):
+    assert p4(module, baseline, process_rows, core) == []
+    got = {}
+    for s, o in module.subject_objects(new("stageProcess")):
+        got.setdefault(str(s).rsplit("/", 1)[1], set()).add(d.local_id(str(o)))
+    assert got == STAGES and sum(map(len, STAGES.values())) == 19
+    assert not list(module.subject_objects(new("correspondsTo")))  # the system stages are held
+
+
+def test_p4_fails_on_a_copy_with_a_link_dropped(module, baseline, process_rows, core):
+    bad = copy(module)
+    bad.remove((new("lifecycle-stage/risk-management"), new("stageProcess"), None))
+    assert p4(bad, baseline, process_rows, core)
+
+
+# P-5: each new or changed definition and relabel has a public source and a quotation --------------------------------
+
+def sources_by_url() -> dict[str, dict]:
+    rows = read("sources.csv")
+    with (DSBP_ROOT / "batches" / "B7-sources" / "sources.csv").open(newline="", encoding="utf-8") as fh:
+        rows += [r for r in csv.DictReader(fh) if r["key"] in b32.B7_KEYS]
+    return {r["url"]: r for r in rows}
+
+
+def changed_terms(module: rdflib.Graph, baseline: rdflib.Graph) -> list[URIRef]:
+    """Every module term whose definition or preferred or plain label differs from the baseline's, or that is new."""
+    out = []
+    for s in sorted(set(module.subjects(SKOS.definition, None)), key=str):
+        if not str(s).startswith(str(d.DSBP)) or s == b32.ONTOLOGY:
+            continue
+        o = URIRef(str(s).replace(str(d.DSBP), str(OLD_NS), 1))
+        for p in (SKOS.definition, SKOS.prefLabel, RDFS.label):
+            if set(module.objects(s, p)) != set(baseline.objects(o, p)):
+                out.append(s)
+                break
+    return out
+
+
+def p5(module: rdflib.Graph, baseline: rdflib.Graph) -> list[str]:
+    fails = []
+    quotes = read("quotes.csv")
+    by_url = sources_by_url()
+    for s in changed_terms(module, baseline):
+        term = str(s)[len(str(d.DSBP)):]
+        cited = [x for x in module.objects(s, DCTERMS.source) if not d._public(module, x)]
+        if not cited:
+            fails.append(f"{term} has a new or changed definition or label without a complete public source")
+            continue
+        keys = {by_url[str(x)]["key"] for x in cited if str(x) in by_url}
+        if not [q for q in quotes if q["source"] in keys and term in q["terms"].split(";")]:
+            fails.append(f"{term} has no recorded quotation from a source it cites")
+    return fails
+
+
+def test_p5_each_change_has_a_public_source_and_a_quotation(module, baseline):
+    assert p5(module, baseline) == []
+    assert len(changed_terms(module, baseline)) == counts_of(module, baseline)["changed"]
+
+
+def test_p5_fails_on_a_copy_without_the_glossary(module, baseline):
+    bad = copy(module)
+    bad.remove((None, DCTERMS.source, URIRef("https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf")))
+    assert any("product/gasoline" in f for f in p5(bad, baseline))
+
+
+def test_the_quotations_name_real_sources_and_how_they_were_read(module):
+    by_key = {r["key"]: r for r in sources_by_url().values()}
+    quotes = read("quotes.csv")
+    assert len({q["id"] for q in quotes}) == len(quotes)
+    for q in quotes:
+        assert q["source"] in by_key, q
+        assert q["quote"].strip() and q["section"].strip() and "2026-12-02" in q["how_read"], q
+        assert "..." not in q["quote"] and "…" not in q["quote"], q  # a joined or cut quote is not a quote
+        for term in q["terms"].split(";"):
+            assert (new(term), None, None) in module, term
+            assert URIRef(by_key[q["source"]]["url"]) in set(module.objects(new(term), DCTERMS.source)), (term, q["id"])
+
+
+# P-6: customer classes and products rest on tier 1 or three companies ---------------------------------------------
+
+def p6(module: rdflib.Graph) -> list[str]:
+    fails = []
+    by_url = sources_by_url()
+    for scheme in (new("customer-class"), new("product")):
+        for c in sorted(set(module.subjects(SKOS.inScheme, scheme)), key=str):
+            if (c, SKOS.definition, None) not in module:
+                continue
+            rows = [by_url.get(str(x)) for x in module.objects(c, DCTERMS.source)]
+            tier1 = [r for r in rows if r and r["tier"] == "1"]
+            companies = {r["publisher"] for r in rows if r and r["tier"] == "2"}
+            if not tier1 and len(companies) < 3:
+                fails.append(f"{d.local_id(str(c))} cites no tier-1 source and fewer than 3 companies")
+    return fails
+
+
+def test_p6_customer_classes_and_products_rest_on_tier_1(module):
+    assert p6(module) == []
+    assert len(set(module.subjects(SKOS.inScheme, new("product")))) == 14
+    assert len(set(module.subjects(SKOS.inScheme, new("customer-class")))) == 10
+
+
+def test_p6_fails_on_a_copy_without_its_source(module):
+    bad = copy(module)
+    bad.remove((new("product/butane"), DCTERMS.source, None))
+    assert p6(bad) == ["butane cites no tier-1 source and fewer than 3 companies"]
+
+
+def test_the_cardlock_rests_on_three_independent_companies(module):
+    rows = [sources_by_url()[str(x)] for x in module.objects(new("site-type/cardlock"), DCTERMS.source)]
+    assert len({r["publisher"] for r in rows if r["tier"] == "2"}) == 3
+
+
+# P-7: role labels ----------------------------------------------------------------------------------------------------
+
+def p7(module: rdflib.Graph) -> list[str]:
+    got = {str(c).rsplit("/", 1)[1]: str(module.value(c, SKOS.prefLabel))
+           for c in module.subjects(SKOS.inScheme, new("party-role"))}
+    fails = [] if got == ROLE_LABELS else [f"role labels differ: {sorted(set(got.items()) ^ set(ROLE_LABELS.items()))}"]
+    fails += [f"{k}: {v!r} is a system's partner function" for k, v in got.items() if re.search(r"-To\b", v)]
+    return fails
+
+
+def test_p7_the_role_labels_are_the_industrys(module):
+    assert p7(module) == []
+    tops = set(module.objects(new("party-role"), SKOS.hasTopConcept))
+    assert tops == {new(f"party-role/{k}") for k in ROLE_LABELS}
+
+
+def test_p7_fails_on_a_copy_with_a_partner_function_label(module):
+    bad = copy(module)
+    bad.set((new("party-role/sold-to"), SKOS.prefLabel, Literal("Sold-To", lang="en")))
+    assert len(p7(bad)) == 2
+
+
+# P-8: one name, one meaning ---------------------------------------------------------------------------------------
+
+def declared(g: rdflib.Graph) -> set[URIRef]:
+    return {s for s in g.subjects(RDF.type, None) if isinstance(s, URIRef) and str(s).startswith(str(d.DSBP))
+            and (s, RDF.type, DCTERMS.BibliographicResource) not in g}
+
+
+def p8(module: rdflib.Graph, core: rdflib.Graph) -> list[str]:
+    lane = d.load(DSBP_ROOT / "ontology" / "lane" / "lane.ttl")
+    return [f"{x} is declared by the party module and another" for x in
+            sorted(declared(module) & (declared(core) | declared(lane)), key=str)]
+
+
+def test_p8_no_term_is_declared_twice(module, core):
+    assert p8(module, core) == []
+
+
+def test_p8_fails_on_a_copy_that_declares_the_cores_governed_by(module, core):
+    bad = copy(module)
+    bad.add((new("governedBy"), RDF.type, OWL.ObjectProperty))
+    assert p8(bad, core) == [f"{new('governedBy')} is declared by the party module and another"]
+
+
+# P-9: the shapes -------------------------------------------------------------------------------------------------
+
+def shacl(data: rdflib.Graph, shapes: rdflib.Graph) -> tuple[bool, list[str]]:
+    import pyshacl
+    ok, report, _ = pyshacl.validate(data, shacl_graph=shapes, inference="none")
+    return ok, sorted(str(report.value(r, SH.resultMessage)) for r in report.subjects(RDF.type, SH.ValidationResult))
+
+
+EX = rdflib.Namespace("https://example.org/party-test/")
+
+
+def records(module: rdflib.Graph) -> rdflib.Graph:
+    """A small, valid set of records: one organization holding a buyer role from a start date."""
+    g = rdflib.Graph()
+    g.add((EX.org, RDF.type, new("Organization")))
+    g.add((EX.org, RDF.type, new("Party")))
+    g.add((EX.org, new("legalName"), Literal("Example Co.")))
+    g.add((EX.org, new("partyType"), new("party-type/organization")))
+    g.add((EX.org, new("plays"), EX.role))
+    g.add((EX.role, RDF.type, new("PartyRole")))
+    g.add((EX.role, new("roleType"), new("party-role/sold-to")))
+    g.add((EX.role, new("validFrom"), Literal("2026-01-01", datatype=rdflib.XSD.date)))
+    return g
+
+
+def test_p9_the_shapes_conform_on_the_module_the_core_and_valid_records(module, core, shapes):
+    assert shacl(module + core, shapes) == (True, [])
+    assert shacl(module + core + records(module), shapes) == (True, [])
+
+
+def test_p9_the_shapes_reject_three_broken_copies(module, core, shapes):
+    bad = records(module)
+    bad.remove((EX.role, new("validFrom"), None))
+    ok, messages = shacl(module + core + bad, shapes)
+    assert not ok and any("start date" in m for m in messages)
+    bad = copy(module)
+    bad.add((new("lifecycle-stage/risk-management"), new("stageProcess"), URIRef(f"{d.NEW_PROC}DSBP-P-000597")))
+    ok, messages = shacl(bad + core, shapes)
+    assert not ok and any("lifecycle-stage/risk-management" in m for m in messages)
+    bad = records(module)
+    bad.add((EX.acct, RDF.type, new("CustomerAccount")))
+    bad.add((EX.org, new("transactsThrough"), EX.acct))
+    bad.add((EX.acct, new("classifiedAs"), EX.cls))
+    bad.add((EX.cls, RDF.type, new("CustomerClass")))
+    bad.add((EX.cls, new("classValue"), new("customer-class/sales-for-resale")))
+    bad.add((EX.cls, new("validFrom"), Literal("2026-01-01", datatype=rdflib.XSD.date)))
+    ok, messages = shacl(module + core + bad, shapes)
+    assert not ok and any("sales-type groupings" in m for m in messages)
+
+
+def test_p9_every_shape_uses_a_core_shacl_target(shapes):
+    """The shared check runs core SHACL only, so a SPARQL target (advanced SHACL) would never fire."""
+    assert not list(shapes.subjects(RDF.type, SH.SPARQLTarget))
+    assert len(list(shapes.subject_objects(SH.targetNode))) == 6
+
+
+def test_p9_the_shapes_name_only_kept_terms(shapes, module, core):
+    terms = {x for t in module + core for x in t if isinstance(x, URIRef)}
+    used = {x for t in shapes for x in t if isinstance(x, URIRef) and str(x).startswith(str(d.DSBP))
+            and not str(x).startswith(str(b32.SHAPES_NS))}
+    assert used - terms == set()
+    assert not [t for t in shapes for x in t if "w3id.org/mpc" in str(x)]
+
+
+# P-10: the questions ---------------------------------------------------------------------------------------------
+
+def baseline_answer(baseline: rdflib.Graph, name: str, map_rows: list[dict], process_rows: list[dict]) -> list:
+    """The baseline query on 1.2's party release and core 2.4.0, each IRI moved through the maps."""
+    moves = {r["baseline_iri"]: r["new_iri"] for r in map_rows + process_rows if r.get("new_iri")}
+    result = (baseline + d.load(d.BASELINE_CORE)).query((OLD_QUERIES / f"{name}.rq").read_text(encoding="utf-8"))
+    return sorted(tuple(moves.get(str(v), str(v)) for v in row) for row in result)
+
+
+def candidate_answer(module: rdflib.Graph, core: rdflib.Graph, outputs: dict, name: str) -> list:
+    return sorted(tuple(str(v) for v in row) for row in (module + core).query(outputs[f"query:{name}"]))
+
+
+def decided(term: str, field: str) -> str:
+    return next(r[field] for r in read("decisions.csv") if r["term"] == term)
+
+
+def expected(name: str, base: list, module: rdflib.Graph) -> list:
+    """The baseline's answer with each difference this batch makes, by name."""
+    if name == "q19-party-vs-account":
+        return [(base[0][0], decided("CustomerAccount", "definition"))]
+    if name == "q20-roles-one-party":
+        return sorted((str(new(f"party-role/{k}")), v) for k, v in ROLE_LABELS.items())
+    if name == "q23-where-credit-sits":
+        return [(base[0][0],)]  # the credit roll-up is held, so the query reads the account only
+    if name == "q25-measure-binding":
+        return [(base[0][0].replace("the sold-to for sales volume", "the buyer for sales volume"),)]
+    # Otherwise only 1.2's citations of its own files are reworded (CITATIONS in the build).
+    return sorted(tuple(b32.CITATIONS.get(v, v) for v in row) for row in base)
+
+
+@pytest.mark.parametrize("name", b32.QUERIES)
+def test_p10_the_answers_are_the_baselines_with_the_named_differences(module, core, baseline, outputs, map_rows,
+                                                                       process_rows, name):
+    base = baseline_answer(baseline, name, map_rows, process_rows)
+    assert base
+    want = expected(name, base, module)
+    assert candidate_answer(module, core, outputs, name) == want
+    assert [tuple(r) for r in csv.reader(outputs[f"answer:{name}"].splitlines())][1:] == want
+
+
+def test_p10_the_differences_are_the_ones_the_decisions_make(baseline, map_rows, process_rows):
+    q20 = baseline_answer(baseline, "q20-roles-one-party", map_rows, process_rows)
+    assert {r[0].rsplit("/", 1)[1] for r in q20} - set(ROLE_LABELS) == {"sub-jobber", "vendor"}
+    assert set(ROLE_LABELS) - {r[0].rsplit("/", 1)[1] for r in q20} == {
+        t["term"].rsplit("/", 1)[1] for t in read("new-terms.csv") if t["term"].startswith("party-role/")}
+    q25 = baseline_answer(baseline, "q25-measure-binding", map_rows, process_rows)[0][0]
+    assert decided("CustomerAccount", "scope_note") == q25.replace("the sold-to for", "the buyer for")
+
+
+@pytest.mark.parametrize("name", b32.NEGATIVE)
+def test_p10_the_must_be_empty_questions_return_nothing(module, core, outputs, name):
+    assert list((module + core).query(outputs[f"negative:{name}"])) == []
+
+
+def test_p10_the_must_be_empty_questions_fail_on_broken_copies(module, core, outputs):
+    bad = copy(module)
+    bad.add((new("party-role/ship-to"), SKOS.inScheme, new("party-role")))
+    bad.add((new("party-role/ship-to"), SKOS.prefLabel, Literal("Ship-To", lang="en")))
+    assert list((bad + core).query(outputs["negative:q21c-no-ship-to-role"]))
+    bad = copy(module)
+    bad.add((new("party-role/x"), SKOS.inScheme, new("party-role")))
+    bad.add((new("party-role/x"), SKOS.prefLabel, Literal("Ship to", lang="en")))
+    assert list((bad + core).query(outputs["negative:q21c-no-ship-to-role"]))
+    assert module.value(new("party-role/throughput-holder"), SKOS.prefLabel) == Literal("Shipper", lang="en")
+    bad = copy(module)
+    bad.add((new("Customer"), RDFS.subClassOf, new("Party")))
+    assert list((bad + core).query(outputs["negative:q24b-no-customer-class"]))
+
+
+def test_p10_v9_passes_and_fails_on_a_copy_without_the_buyer(module, core):
+    queries, answers = DSBP_ROOT / "regression" / "queries", DSBP_ROOT / "regression" / "answers"
+    assert d.competency_questions(module + core, queries, answers, list(b32.QUERIES)) == []
+    bad = copy(module)
+    bad.remove((new("party-role/sold-to"), None, None))
+    assert [f for f in d.competency_questions(bad + core, queries, answers, list(b32.QUERIES)) if "q20" in f]
+
+
+# P-11: the module checks ------------------------------------------------------------------------------------------
+
+def java_works() -> bool:
+    if shutil.which("java") is None:
+        return False
+    try:
+        return subprocess.run(["java", "-version"], capture_output=True, timeout=60).returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+
+
+def module_args() -> list[str]:
+    return ["--module", "party", "--candidate", str(PARTY_DIR / "party.ttl"),
+            "--map", str(MIGRATION / "core-process-map.csv"), "--term-map", str(MIGRATION / "party-term-map.csv"),
+            "--approved", str(MIGRATION / "party-approved.txt"), "--shapes", str(PARTY_DIR / "party-shapes.ttl"),
+            "--queries", str(DSBP_ROOT / "regression" / "queries"),
+            "--answers", str(DSBP_ROOT / "regression" / "answers")]
+
+
+def test_p11_the_module_passes_checks_v1_to_v9(capsys):
+    skip = [] if java_works() and importlib.util.find_spec("owlready2") else ["--skip", "V8"]
+    assert d.main(module_args() + skip) == 0
+    out = capsys.readouterr().out
+    for cid in ("V1", "V2", "V3", "V4", "V5", "V6", "V7", "V9"):
+        assert f"{cid}: pass" in out
+
+
+def taxonomy_failures(paths: list[Path]) -> list[str]:
+    out = subprocess.run([sys.executable, str(TAXONOMY), f"--code-property={DCTERMS.identifier}", *map(str, paths)],
+                         capture_output=True, text=True)
+    return [line for line in out.stdout.splitlines() if line.startswith("FAIL ")]
+
+
+def kept_taxonomy_failure(line: str) -> bool:
+    """The two failures the module keeps from 1.2 by design. validFrom and validTo date roles, relationships,
+    accounts and class assignments alike, so one rdfs:domain would be wrong. A PIDX family is a one-letter code typed
+    xsd:string, not text in a language, so it takes no language tag."""
+    if re.fullmatch(r"FAIL domain-range: dsbp:valid(From|To) has 0 rdfs:domain values; it needs exactly one", line):
+        return True
+    return bool(re.fullmatch(r'FAIL untagged: <[^>]+/product/[^>]+> dsbp:pidxProductFamily "[A-Z]" has no language tag',
+                             line))
+
+
+def test_p11_the_module_adds_only_the_kept_taxonomy_failures():
+    core_only = taxonomy_failures([d.WORKING_CORE])
+    assert len(core_only) == CORE_TAXONOMY_FAILS
+    added = sorted(set(taxonomy_failures([d.WORKING_CORE, PARTY_DIR / "party.ttl"])) - set(core_only))
+    assert [line for line in added if not kept_taxonomy_failure(line)] == []
+    assert len([line for line in added if "domain-range" in line]) == 2
+    old = set(taxonomy_failures([d.WORKING_CORE, b32.BASELINE])) - set(core_only)
+    assert len(old) > len(added)  # 1.2's module adds more: its company and system terms fail too
+
+
+def test_p11_the_kept_failures_rule_rejects_others():
+    assert not kept_taxonomy_failure("FAIL untagged: <https://w3id.org/ds-bp/ontology/Party> skos:definition \"x\" has no language tag")
+    assert not kept_taxonomy_failure("FAIL domain-range: dsbp:plays has 0 rdfs:domain values; it needs exactly one")
+
+
+def test_the_approved_list_holds_only_items_with_a_reason(outputs, map_rows, module, baseline):
+    """Each item V3 sees change is excluded, new, decided, cited anew, re-pointed or rewritten, or the header."""
+    approved = set(outputs["approved"].split())
+    excluded = {r["baseline_iri"] for r in map_rows if r["status"] == "excluded"}
+    moved_excluded = {d.moved_iri(x) for x in excluded}
+    news = {str(new(t["term"])) for t in read("new-terms.csv")}
+    decided_terms = {str(new(r["term"])) for r in read("decisions.csv")}
+    cited = {str(s) for s, o in module.subject_objects(DCTERMS.source)} | {str(o) for o in module.objects(None, DCTERMS.source)}
+    linked = {str(new(f"lifecycle-stage/{s}")) for s in STAGES} | {str(new("lifecycle-stage"))}
+    gone = {URIRef(x) for x in excluded}
+    touched = {str(d._same_predicate(s)) for s, p, o in baseline if p in gone or o in gone}
+    rewritten = {str(d._same_predicate(s)) for s, o in baseline.subject_objects() if str(o) in b32.CITATIONS}
+    reasons = moved_excluded | news | decided_terms | cited | linked | touched | rewritten | {
+        str(b32.ONTOLOGY), str(b32.OLD_ONTOLOGY)}
+    assert approved - reasons == set()
+    assert len(approved) == len(set(approved))
+
+
+def test_the_manifest_names_the_core_the_questions_and_hashes_its_files(outputs):
+    m = json.loads(outputs["manifest"])
+    assert m["ontology_iri"] == str(b32.ONTOLOGY) and m["release_candidate"] is True and m["approved_by"] is None
+    assert m["requires"]["core"]["path"] == "ds_business_process/ontology/core/core.ttl"
+    assert set(m["files"]) == {"party.ttl", "party-shapes.ttl"} and m["decisions"] == [b32.DECISION]
+    assert m["questions"] == b32.QUESTIONS and m["ontology_iri_status"].startswith("provisional")
+    assert m["baseline"] == {"module": "party", "version": "2.1.0",
+                             "path": "business_architecture/ontology/releases/party/2.1.0/party.ttl"}
+
+
+# The files map ------------------------------------------------------------------------------------------------------
+
+DRAFT_COLUMNS = ["path", "disposition", "kind", "target_path", "reason", "basis", "company_terms", "env_names",
+                 "old_ns_iris", "credential_like"]  # the header of the full files map's draft (wave 1)
+QUESTION_FILES = ("q19", "q20", "q20b", "q21a", "q21b", "q21c", "q22", "q23", "q24a", "q24b", "q25", "q26")
+
+
+def test_the_files_map_holds_every_party_file_of_the_baseline(outputs):
+    assert outputs["files"].splitlines()[0].split(",") == DRAFT_COLUMNS
+    rows = list(csv.DictReader(outputs["files"].splitlines()))
+    for r in rows:
+        assert (REPO / r["path"]).is_file(), r["path"]
+        assert r["disposition"] in {"migrate-as-is", "migrate-generalized", "superseded", "exclude"}, r
+        assert (r["kind"] == "excluded") == (r["disposition"] in {"superseded", "exclude"}), r
+        if r["basis"].endswith("(built by batch B32)"):
+            assert (REPO / r["target_path"]).is_file(), r["target_path"]
+        history = "/previous/" in r["path"] or r["path"].endswith("releases/party/CHANGELOG.md")
+        assert ("Exclude, note the predecessor" in r["basis"]) == history, r["path"]
+        assert (r["disposition"] == "exclude" or history) == (r["target_path"] == ""), r["path"]
+    on_disk = sorted(p.relative_to(REPO).as_posix() for p in (REPO / "business_architecture").rglob("*") if p.is_file()
+                     and ("party" in p.relative_to(REPO).as_posix().lower()
+                          or p.name.split("-")[0] in QUESTION_FILES and p.suffix == ".rq")
+                     and not p.name.startswith("q51-"))  # q51 reads the logical-model module
+    assert sorted(r["path"] for r in rows) == on_disk
+
+
+# The record: every figure computed from the data ----------------------------------------------------------------
+
+NUM = r"(?<![\d,])(\d[\d,]*)(?![\d,])"
+
+
+def figures(pattern: str, text: str) -> list[int]:
+    found = re.findall(pattern.replace("N", NUM), text)
+    return [int(x.replace(",", "")) for m in found for x in (m if isinstance(m, tuple) else (m,))]
+
+
+def flat(path: Path) -> str:
+    return " ".join(path.read_text(encoding="utf-8").split())
+
+
+def row(ident: str) -> str:
+    register = (DSBP_ROOT / "registers" / "decision-register.md").read_text(encoding="utf-8")
+    return next(line for line in register.splitlines() if line.startswith(f"| {ident} |"))
+
+
+def counts_of(module: rdflib.Graph, baseline: rdflib.Graph) -> dict:
+    out = {"changed": len(changed_terms(module, baseline))}
+    return out
+
+
+@pytest.fixture(scope="module")
+def counts(module, map_rows, baseline, outputs):
+    files = list(csv.DictReader(outputs["files"].splitlines()))
+    statuses = [r["status"] for r in map_rows]
+    research = [r["status"] for r in read("research-dispositions.csv")]
+    return {"rows": len(map_rows), "terms": len(d.module_terms(baseline, OLD_NS)),
+            "sources": len(d.source_records(baseline)),
+            "retained": statuses.count("retained"), "relabeled": statuses.count("relabeled"),
+            "modified": statuses.count("modified"), "excluded": statuses.count("excluded"),
+            "held": sum(r["note"].startswith("held: ") for r in map_rows),
+            "research_held": research.count("held"), "decisions": len(read("decisions.csv")),
+            "new": len(read("new-terms.csv")),
+            "new_roles": sum(t["term"].startswith("party-role/") for t in read("new-terms.csv")),
+            "new_classes": sum(t["term"].startswith("customer-class/") for t in read("new-terms.csv")),
+            "quotes": len(read("quotes.csv")), "sources_cited": len(set(module.objects(None, DCTERMS.source))),
+            "files": len(files), "triples": len(module),
+            "generalized": sum(r["disposition"] == "migrate-generalized" for r in files),
+            "superseded": sum(r["disposition"] == "superseded" for r in files),
+            "exclude": sum(r["disposition"] == "exclude" for r in files),
+            "built": sum(r["basis"].endswith("(built by batch B32)") for r in files),
+            "changed": len(changed_terms(module, baseline)),
+            "approved": len(outputs["approved"].split())}
+
+
+def test_the_readme_states_the_figures(counts):
+    text, c = flat(HERE / "README.md"), counts
+    assert figures(r"its N terms and N source records", text) == [c["terms"], c["sources"]]
+    assert figures(r"the map has N rows: N retained, N relabeled, N modified and N excluded, of which N are held",
+                   text) == [c["rows"], c["retained"], c["relabeled"], c["modified"], c["excluded"], c["held"]]
+    assert figures(r"`decisions.csv` holds N decisions", text) == [c["decisions"]]
+    assert figures(r"N new terms: N party roles, N customer classes and", text) == [
+        c["new"], c["new_roles"], c["new_classes"]]
+    assert figures(r"N definitions or labels are new or changed", text) == [c["changed"]]
+    assert figures(r"`quotes.csv` holds N passages from the N sources", text) == [c["quotes"], c["sources_cited"]]
+    assert figures(r"holds the module's N rows: N migrate-generalized, N superseded and N exclude", text) == [
+        c["files"], c["generalized"], c["superseded"], c["exclude"]]
+    assert figures(r"N of them name what this batch built", text) == [c["built"]]
+    assert figures(r"the approved list has N items", text) == [c["approved"]]
+    for r in read("decisions.csv"):
+        if r["status"] != "excluded" and r["term"].startswith("party-role/") and r["label"]:
+            assert r["label"] in text
+    assert "The research's statuses this batch changes" in text and "Owed" in text
+
+
+def test_the_decision_row_holds_the_figures(counts):
+    text, c = row(b32.DECISION), counts
+    cells = text.split(" | ")
+    assert cells[2].endswith(" Proposed (delegated under DSBP-DEC-0040), pending the independent review.") or \
+        cells[2].endswith(" Decided (delegated under DSBP-DEC-0040).")
+    assert figures(r"`migration/party-term-map.csv` has N rows: N retained, N relabeled, N modified and N excluded",
+                   cells[2]) == [c["rows"], c["retained"], c["relabeled"], c["modified"], c["excluded"]]
+    assert figures(r"adds N new terms", cells[2]) == [c["new"]]
+    assert figures(r"`migration/party-files.csv` holds the module's N rows", cells[2]) == [c["files"]]
+    assert "decided by stand-in" in cells[3] and "decision pack 2" in cells[3]
+    assert cells[3].endswith("Applying it: delegated under DSBP-DEC-0040.") or \
+        ("Applying it: delegated under DSBP-DEC-0040. Independent reviewer (Claude Fable 5.2):" in cells[3]
+         and cells[3].endswith("only the status of this decision changed, here, in B32's README and in BUILD-STATUS."))
+    assert not re.search(r"\d held", text)
+
+
+def test_build_status_records_the_batch(counts):
+    status = flat(DSBP_ROOT / "BUILD-STATUS.md")
+    assert "party started: B32 applied as a candidate (DSBP-DEC-0107, " in status
+    assert figures(r"the module keeps N of 1.2's N terms", status) == [
+        counts["retained"] + counts["relabeled"] + counts["modified"], counts["terms"]]
+    assert "`migration/party-files.csv`" in status
+
+
+def test_the_source_register_lists_the_modules_sources(module):
+    with (DSBP_ROOT / "registers" / "sources.csv").open(newline="", encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    by_address = {r["address"]: r for r in rows}
+    for src in set(module.objects(None, DCTERMS.source)):
+        assert str(src) in by_address, src
+    assert int(by_address["https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf"]["cited_by"]) >= len(
+        set(module.subjects(DCTERMS.source, URIRef("https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf"))))
+
+
+# The applied batch: the files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050) ------------------
+
+@pytest.fixture(scope="module")
+def fresh(tmp_path_factory):
+    out = tmp_path_factory.mktemp("fresh")
+    subprocess.run([sys.executable, str(HERE / "build_candidate.py"), "--out-dir", str(out)], check=True, cwd=HERE)
+    return out
+
+
+@pytest.mark.parametrize("key", sorted(b32.OUT))
+def test_the_written_file_is_what_the_script_writes(fresh, key):
+    path = b32.OUT[key]
+    assert path.read_bytes() == (fresh / path.relative_to(DSBP_ROOT)).read_bytes()
+    assert b"\r" not in path.read_bytes()
+
+
+def test_the_manifest_hashes_match_the_written_files():
+    m = json.loads((PARTY_DIR / "manifest.json").read_text(encoding="utf-8"))
+    for name, want in m["files"].items():
+        assert hashlib.sha256((PARTY_DIR / name).read_bytes()).hexdigest() == want
+
+
+def test_check_sh_runs_this_test():
+    """check.sh runs the batches' tests from batch_suite.py's list (DSBP-DEC-0103)."""
+    text = (REPO / "scripts" / "check.sh").read_text(encoding="utf-8")
+    assert "ds_business_process/batches/batch_suite.py tests" in text
+    out = subprocess.run([sys.executable, str(HERE.parent / "batch_suite.py"), "tests"], capture_output=True, check=True)
+    assert "ds_business_process/batches/B32-party-module/test_b32_party_module.py" in out.stdout.decode().split()

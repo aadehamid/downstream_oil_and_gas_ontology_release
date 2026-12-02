@@ -22,7 +22,7 @@ from pathlib import Path
 import pytest
 import rdflib
 from rdflib import Literal, URIRef
-from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS
+from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS, XSD
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import dsbp_checks as d  # noqa: E402
@@ -279,6 +279,28 @@ def test_v8_runs_on_the_baseline(baseline):
     if not java_works():
         pytest.skip("HermiT needs Java")
     assert d.logic(baseline) == []
+
+
+def test_v8_reads_an_xsd_date_range_and_still_finds_a_contradiction():
+    """HermiT refuses xsd:date, which the OWL 2 datatype map leaves out (batch B32's validFrom). V8 reads such a
+    range as rdfs:Literal, so the check runs and still finds a contradiction elsewhere."""
+    pytest.importorskip("owlready2")
+    if not java_works():
+        pytest.skip("HermiT needs Java")
+    ex = rdflib.Namespace("https://example.org/v#")
+    g = rdflib.Graph()
+    g.add((URIRef("https://example.org/v"), RDF.type, OWL.Ontology))
+    g.add((ex.validFrom, RDF.type, OWL.DatatypeProperty))
+    g.add((ex.validFrom, RDFS.range, XSD.date))
+    for c in (ex.A, ex.B):
+        g.add((c, RDF.type, OWL.Class))
+    g.add((ex.A, OWL.disjointWith, ex.B))
+    g.add((ex.x, RDF.type, OWL.NamedIndividual))
+    g.add((ex.x, RDF.type, ex.A))
+    assert d.logic(g) == []
+    g.add((ex.x, RDF.type, ex.B))
+    assert d.logic(g) == ["V8: the reasoner found the candidate inconsistent"]
+    assert XSD.date in d.NOT_OWL2_DATATYPES and XSD.dateTime not in d.NOT_OWL2_DATATYPES
 
 
 def test_v8_finds_an_unsatisfiable_class():
