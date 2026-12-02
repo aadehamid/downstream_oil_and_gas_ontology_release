@@ -2,7 +2,7 @@
 
 This batch adds four processes that the balance sweep found missing from two areas with no children: Procurement & Supply Chain (Goods and Services) and Lubricants & Specialties. It is batch C10 of the sweep's plan (`wave1/balance/COMBINED.md` in the project files, section 2, rows 30 to 39).
 
-Status: applied to the working core, DSBP-DEC-0118 (proposed, delegated under DSBP-DEC-0040), pending the independent review. `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B28 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B28's (DSBP-DEC-0050).
+Status: applied to the working core, DSBP-DEC-0118 (decided, delegated under DSBP-DEC-0040, after the independent review approved it at 7cce115). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B28 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B28's (DSBP-DEC-0050).
 
 ## Why
 
