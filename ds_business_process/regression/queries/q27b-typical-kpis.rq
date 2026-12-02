@@ -1,0 +1,4 @@
+# CQ 27 and 56: the measures that play the typical-KPI role, with the direction in which each is better.
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?notation ?direction WHERE { ?m dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/typical-kpi> ; skos:notation ?notation ; dsbp:directionOfBetter ?direction }

@@ -1,0 +1,162 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shp: <https://w3id.org/ds-bp/ontology/modules/kpi/shapes/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shp:Measure a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path skos:prefLabel ],
+        [ sh:in ( <https://w3id.org/ds-bp/ontology/additivity/additive> <https://w3id.org/ds-bp/ontology/additivity/semi-additive> <https://w3id.org/ds-bp/ontology/additivity/non-additive> ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path dsbp:additivity ],
+        [ sh:in ( <https://w3id.org/ds-bp/ontology/direction/higher-is-better> <https://w3id.org/ds-bp/ontology/direction/lower-is-better> <https://w3id.org/ds-bp/ontology/direction/within-range> ) ;
+            sh:maxCount 1 ;
+            sh:path dsbp:directionOfBetter ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path skos:definition ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:node shp:Process ;
+            sh:path dsbp:isMeasureOf ],
+        [ sh:node shp:Process ;
+            sh:path dsbp:informsProcess ],
+        [ sh:node shp:Component ;
+            sh:path dsbp:hasComponent ],
+        [ sh:maxCount 1 ;
+            sh:node shp:Formula ;
+            sh:path dsbp:publicFormula ],
+        [ sh:node shp:Classification ;
+            sh:path dsbp:hasClassification ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path skos:notation ;
+            sh:pattern "^DSBP-M-[0-9]{6}$" ],
+        [ sh:minCount 1 ;
+            sh:path dcterms:source ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path dsbp:unitOfMeasure ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:node shp:NatureValue ;
+            sh:path dsbp:measureNature ],
+        [ sh:minCount 1 ;
+            sh:node shp:RoleValue ;
+            sh:path dsbp:measureRole ],
+        [ sh:in ( <https://w3id.org/ds-bp/ontology/construction-kind/base> <https://w3id.org/ds-bp/ontology/construction-kind/aggregate> <https://w3id.org/ds-bp/ontology/construction-kind/ratio> <https://w3id.org/ds-bp/ontology/construction-kind/derived> ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path dsbp:constructionKind ] ;
+    sh:sparql shp:baseNoComponents,
+        shp:classifiedWithReason,
+        shp:marketNotKpi,
+        shp:noComponentLoop,
+        shp:oneLinkPerProcess,
+        shp:ratioParts,
+        shp:shortcutMatches,
+        shp:typicalKpiDirection ;
+    sh:targetClass dsbp:MeasureDefinition .
+
+shp:Classification a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path dsbp:classificationValue ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:minLength 10 ;
+            sh:path dsbp:classificationReason ] .
+
+shp:Component a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:node [ sh:property [ sh:hasValue dsbp:ComponentRole ;
+                            sh:path skos:inScheme ] ] ;
+            sh:path dsbp:componentRole ] ;
+    sh:xone ( [ sh:property [ sh:class dsbp:MeasureDefinition ;
+                        sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:path dsbp:componentMeasure ],
+                    [ sh:maxCount 0 ;
+                        sh:path dsbp:componentLabel ] ] [ sh:property [ sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:path dsbp:componentLabel ],
+                    [ sh:maxCount 0 ;
+                        sh:path dsbp:componentMeasure ] ] ) .
+
+shp:Formula a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path dsbp:expression ],
+        [ sh:minCount 1 ;
+            sh:path dcterms:source ] .
+
+shp:NatureValue a sh:NodeShape ;
+    sh:property [ sh:hasValue dsbp:MeasureNature ;
+            sh:path skos:inScheme ] .
+
+shp:RoleValue a sh:NodeShape ;
+    sh:property [ sh:hasValue dsbp:MeasureRole ;
+            sh:path skos:inScheme ] .
+
+shp:baseNoComponents a sh:SPARQLConstraint ;
+    sh:message "A base measure has no components" ;
+    sh:select """SELECT $this WHERE { $this <https://w3id.org/ds-bp/ontology/constructionKind> <https://w3id.org/ds-bp/ontology/construction-kind/base> ;
+    <https://w3id.org/ds-bp/ontology/hasComponent> ?c }""" .
+
+shp:classifiedWithReason a sh:SPARQLConstraint ;
+    sh:message "Each nature and role has exactly one classification record, and each record is a nature or role" ;
+    sh:select """SELECT $this ?value WHERE {
+      { $this <https://w3id.org/ds-bp/ontology/measureNature>|<https://w3id.org/ds-bp/ontology/measureRole> ?value .
+         FILTER NOT EXISTS { $this <https://w3id.org/ds-bp/ontology/hasClassification>/<https://w3id.org/ds-bp/ontology/classificationValue> ?value } }
+      UNION { $this <https://w3id.org/ds-bp/ontology/hasClassification> ?a , ?b . ?a <https://w3id.org/ds-bp/ontology/classificationValue> ?value .
+         ?b <https://w3id.org/ds-bp/ontology/classificationValue> ?value . FILTER (?a != ?b) }
+      UNION { $this <https://w3id.org/ds-bp/ontology/hasClassification>/<https://w3id.org/ds-bp/ontology/classificationValue> ?value .
+         FILTER NOT EXISTS { $this <https://w3id.org/ds-bp/ontology/measureNature>|<https://w3id.org/ds-bp/ontology/measureRole> ?value } } }""" .
+
+shp:marketNotKpi a sh:SPARQLConstraint ;
+    sh:message "A market measure never has the typical-KPI role" ;
+    sh:select """SELECT $this WHERE { $this <https://w3id.org/ds-bp/ontology/measureNature> <https://w3id.org/ds-bp/ontology/measure-nature/market> ;
+    <https://w3id.org/ds-bp/ontology/measureRole> <https://w3id.org/ds-bp/ontology/measure-role/typical-kpi> }""" .
+
+shp:noComponentLoop a sh:SPARQLConstraint ;
+    sh:message "Component links never loop back to the measure" ;
+    sh:select "SELECT $this WHERE { $this <https://w3id.org/ds-bp/ontology/hasComponentMeasure>+ $this }" .
+
+shp:oneLinkPerProcess a sh:SPARQLConstraint ;
+    sh:message "A measure does not both measure and inform the same process" ;
+    sh:select "SELECT $this ?p WHERE { $this <https://w3id.org/ds-bp/ontology/isMeasureOf> ?p ; <https://w3id.org/ds-bp/ontology/informsProcess> ?p }" .
+
+shp:ratioParts a sh:SPARQLConstraint ;
+    sh:message "A ratio with components has exactly one numerator and one denominator, and is non-additive" ;
+    sh:select """SELECT $this WHERE { $this <https://w3id.org/ds-bp/ontology/constructionKind> <https://w3id.org/ds-bp/ontology/construction-kind/ratio> .
+    { $this <https://w3id.org/ds-bp/ontology/hasComponent> ?any .
+       FILTER NOT EXISTS { $this <https://w3id.org/ds-bp/ontology/hasComponent>/<https://w3id.org/ds-bp/ontology/componentRole> <https://w3id.org/ds-bp/ontology/component-role/numerator> } }
+    UNION { $this <https://w3id.org/ds-bp/ontology/hasComponent> ?any .
+       FILTER NOT EXISTS { $this <https://w3id.org/ds-bp/ontology/hasComponent>/<https://w3id.org/ds-bp/ontology/componentRole> <https://w3id.org/ds-bp/ontology/component-role/denominator> } }
+    UNION { $this <https://w3id.org/ds-bp/ontology/hasComponent> ?a , ?b . ?a <https://w3id.org/ds-bp/ontology/componentRole> ?role . ?b <https://w3id.org/ds-bp/ontology/componentRole> ?role .
+       FILTER (?a != ?b && ?role IN (<https://w3id.org/ds-bp/ontology/component-role/numerator>, <https://w3id.org/ds-bp/ontology/component-role/denominator>)) }
+    UNION { FILTER NOT EXISTS { $this <https://w3id.org/ds-bp/ontology/additivity> <https://w3id.org/ds-bp/ontology/additivity/non-additive> } } }""" .
+
+shp:shortcutMatches a sh:SPARQLConstraint ;
+    sh:message "hasComponentMeasure names exactly the measures the component records name" ;
+    sh:select """SELECT $this ?m WHERE {
+      { $this <https://w3id.org/ds-bp/ontology/hasComponentMeasure> ?m .
+         FILTER NOT EXISTS { $this <https://w3id.org/ds-bp/ontology/hasComponent>/<https://w3id.org/ds-bp/ontology/componentMeasure> ?m } }
+      UNION { $this <https://w3id.org/ds-bp/ontology/hasComponent>/<https://w3id.org/ds-bp/ontology/componentMeasure> ?m .
+         FILTER NOT EXISTS { $this <https://w3id.org/ds-bp/ontology/hasComponentMeasure> ?m } } }""" .
+
+shp:typicalKpiDirection a sh:SPARQLConstraint ;
+    sh:message "A typical KPI states its direction of better" ;
+    sh:select """SELECT $this WHERE { $this <https://w3id.org/ds-bp/ontology/measureRole> <https://w3id.org/ds-bp/ontology/measure-role/typical-kpi> .
+    FILTER NOT EXISTS { $this <https://w3id.org/ds-bp/ontology/directionOfBetter> ?d } }""" .
+
+shp:Process a sh:NodeShape ;
+    sh:property [ sh:minCount 1 ;
+            sh:path dsbp:taxonomyLevel ] .
+

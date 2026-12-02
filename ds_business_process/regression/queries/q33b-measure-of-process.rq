@@ -1,0 +1,4 @@
+# CQ 33 and the owner's ruling of 2026-12-02: the process each measure is a measure of.
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?notation ?process WHERE { ?m dsbp:isMeasureOf ?process ; skos:notation ?notation }

@@ -1,0 +1,91 @@
+measure,measure_key,link,current_process,gap_process,proposed_id,proposed_level,proposed_parent
+DSBP-M-000001,crude-unit-gross-input,informsProcess,DSBP-P-000684,Operate Refinery Process Units,C2-UNITS,L2,Refining
+DSBP-M-000003,crude-unit-utilization,isMeasureOf,DSBP-P-000684,Operate Refinery Process Units,C2-UNITS,L2,Refining
+DSBP-M-000006,refinery-yield,informsProcess,DSBP-P-000684,Operate Refinery Process Units,C2-UNITS,L2,Refining
+DSBP-M-000007,processing-gain,informsProcess,DSBP-P-000684,Operate Refinery Process Units,C2-UNITS,L2,Refining
+DSBP-M-000014,margin-capture-rate,informsProcess,DSBP-P-000002,Refinery Backcasting,C3-BC-REF,L4,Review Results Against the Plan (proposed C3-BC)
+DSBP-M-000018,tier1-pse-count,isMeasureOf,DSBP-P-000678,Manage Process Safety,,L2,"Environment, Health & Safety"
+DSBP-M-000019,tier1-pse-rate,isMeasureOf,DSBP-P-000678,Manage Process Safety,,L2,"Environment, Health & Safety"
+DSBP-M-000020,tier2-pse-count,isMeasureOf,DSBP-P-000678,Manage Process Safety,,L2,"Environment, Health & Safety"
+DSBP-M-000021,tier2-pse-rate,isMeasureOf,DSBP-P-000678,Manage Process Safety,,L2,"Environment, Health & Safety"
+DSBP-M-000022,total-work-hours,isMeasureOf,DSBP-P-000678,Manage Occupational Health and Safety,,L2,"Environment, Health & Safety"
+DSBP-M-000023,recordable-case-count,isMeasureOf,DSBP-P-000678,Manage Occupational Health and Safety,,L2,"Environment, Health & Safety"
+DSBP-M-000024,total-recordable-incident-rate,isMeasureOf,DSBP-P-000678,Manage Occupational Health and Safety,,L2,"Environment, Health & Safety"
+DSBP-M-000025,dart-rate,isMeasureOf,DSBP-P-000678,Manage Occupational Health and Safety,,L2,"Environment, Health & Safety"
+DSBP-M-000026,scope1-ghg-emissions,isMeasureOf,DSBP-P-000678,Manage Air Emissions and Greenhouse Gases,C1-AIR,L2,"Environment, Health & Safety"
+DSBP-M-000027,scope2-ghg-emissions,isMeasureOf,DSBP-P-000678,Manage Air Emissions and Greenhouse Gases,C1-AIR,L2,"Environment, Health & Safety"
+DSBP-M-000028,ghg-emissions-intensity,isMeasureOf,DSBP-P-000678,Manage Air Emissions and Greenhouse Gases,C1-AIR,L2,"Environment, Health & Safety"
+DSBP-M-000041,pipeline-throughput,isMeasureOf,DSBP-P-000690,Operate Pipeline Systems,,L3,Pipeline Transportation Services
+DSBP-M-000045,retail-fuel-margin-per-gallon,isMeasureOf,DSBP-P-000714,Set Retail Fuel Prices,,L4,Retail
+DSBP-M-000055,downstream-charge-capacity,informsProcess,DSBP-P-000684,Operate Refinery Process Units,C2-UNITS,L2,Refining
+DSBP-M-000062,crude-oil-acquired-volume,isMeasureOf,DSBP-P-000374,Source and Contract Crude and Feedstock,,L5,Crude/Feed Supply Management
+DSBP-M-000071,pipeline-miles-operated,isMeasureOf,DSBP-P-000690,Operate Pipeline Systems,,L3,Pipeline Transportation Services
+DSBP-M-000072,pipeline-transport-work,isMeasureOf,DSBP-P-000690,Operate Pipeline Systems,,L3,Pipeline Transportation Services
+DSBP-M-000081,tier3-pse-rate,informsProcess,DSBP-P-000684,Operate Refinery Process Units,C2-UNITS,L2,Refining
+DSBP-M-000081,tier3-pse-rate,isMeasureOf,DSBP-P-000678,Manage Process Safety,,L2,"Environment, Health & Safety"
+DSBP-M-000082,safe-operating-limit-excursions,informsProcess,DSBP-P-000684,Operate Refinery Process Units,C2-UNITS,L2,Refining
+DSBP-M-000082,safe-operating-limit-excursions,isMeasureOf,DSBP-P-000678,Manage Process Safety,,L2,"Environment, Health & Safety"
+DSBP-M-000083,demands-on-safety-systems,informsProcess,DSBP-P-000684,Operate Refinery Process Units,C2-UNITS,L2,Refining
+DSBP-M-000083,demands-on-safety-systems,isMeasureOf,DSBP-P-000678,Manage Process Safety,,L2,"Environment, Health & Safety"
+DSBP-M-000084,safety-critical-inspection-completion,isMeasureOf,DSBP-P-000678,Maintain Mechanical Integrity,C1-PS-MI,L3,Manage Process Safety
+DSBP-M-000085,ps-action-item-closure,informsProcess,,Audit Process Safety Compliance,C1-PS-CA,L3,Manage Process Safety
+DSBP-M-000085,ps-action-item-closure,informsProcess,,Investigate Process Safety Incidents,C1-PS-II,L3,Manage Process Safety
+DSBP-M-000085,ps-action-item-closure,isMeasureOf,DSBP-P-000678,Manage Process Safety,,L2,"Environment, Health & Safety"
+DSBP-M-000086,emergency-drill-completion,isMeasureOf,DSBP-P-000678,Plan Process Emergency Response,C1-PS-EP,L3,Manage Process Safety
+DSBP-M-000087,work-related-fatalities,isMeasureOf,DSBP-P-000678,Manage Occupational Health and Safety,,L2,"Environment, Health & Safety"
+DSBP-M-000088,fatality-rate,isMeasureOf,DSBP-P-000678,Manage Occupational Health and Safety,,L2,"Environment, Health & Safety"
+DSBP-M-000089,lost-time-injury-rate,isMeasureOf,DSBP-P-000678,Manage Occupational Health and Safety,,L2,"Environment, Health & Safety"
+DSBP-M-000090,near-miss-frequency-rate,isMeasureOf,DSBP-P-000678,Manage Occupational Health and Safety,,L2,"Environment, Health & Safety"
+DSBP-M-000093,pipeline-reportable-accidents,isMeasureOf,DSBP-P-000690,Manage Pipeline Integrity,,L3,Pipeline Transportation Services
+DSBP-M-000094,pipeline-significant-incidents,isMeasureOf,DSBP-P-000690,Manage Pipeline Integrity,,L3,Pipeline Transportation Services
+DSBP-M-000095,pipeline-significant-share,isMeasureOf,DSBP-P-000690,Manage Pipeline Integrity,,L3,Pipeline Transportation Services
+DSBP-M-000096,pipeline-serious-incidents,isMeasureOf,DSBP-P-000690,Manage Pipeline Integrity,,L3,Pipeline Transportation Services
+DSBP-M-000097,pipeline-serious-incident-rate,isMeasureOf,DSBP-P-000690,Manage Pipeline Integrity,,L3,Pipeline Transportation Services
+DSBP-M-000098,pipeline-accidents-people-environment-rate,isMeasureOf,DSBP-P-000690,Manage Pipeline Integrity,,L3,Pipeline Transportation Services
+DSBP-M-000099,pipeline-spill-volume-per-barrel-mile,isMeasureOf,DSBP-P-000690,Manage Pipeline Integrity,,L3,Pipeline Transportation Services
+DSBP-M-000100,pipeline-miles-inspected,isMeasureOf,DSBP-P-000690,Manage Pipeline Integrity,,L3,Pipeline Transportation Services
+DSBP-M-000101,rail-hazmat-releases,informsProcess,DSBP-P-000682,Load and Unload Rail Tank Cars,OM-RAIL-LOAD,L3,Rail Transportation Services
+DSBP-M-000101,rail-hazmat-releases,isMeasureOf,DSBP-P-000678,Manage Transportation Safety,,L2,"Environment, Health & Safety"
+DSBP-M-000102,air-pollutant-emissions,isMeasureOf,DSBP-P-000678,Manage Air Emissions and Greenhouse Gases,C1-AIR,L2,"Environment, Health & Safety"
+DSBP-M-000103,scope1-methane-emissions,isMeasureOf,DSBP-P-000678,Manage Air Emissions and Greenhouse Gases,C1-AIR,L2,"Environment, Health & Safety"
+DSBP-M-000104,scope1-methane-share,isMeasureOf,DSBP-P-000678,Manage Air Emissions and Greenhouse Gases,C1-AIR,L2,"Environment, Health & Safety"
+DSBP-M-000105,scope1-regulated-share,isMeasureOf,DSBP-P-000678,Manage Air Emissions and Greenhouse Gases,C1-AIR,L2,"Environment, Health & Safety"
+DSBP-M-000106,flared-gas-volume,isMeasureOf,DSBP-P-000678,Manage Air Emissions and Greenhouse Gases,C1-AIR,L2,"Environment, Health & Safety"
+DSBP-M-000107,flare-tip-velocity,isMeasureOf,DSBP-P-000678,Manage Air Emissions and Greenhouse Gases,C1-AIR,L2,"Environment, Health & Safety"
+DSBP-M-000108,flare-combustion-zone-nhv,isMeasureOf,DSBP-P-000678,Manage Air Emissions and Greenhouse Gases,C1-AIR,L2,"Environment, Health & Safety"
+DSBP-M-000109,flare-visible-emissions-events,isMeasureOf,DSBP-P-000678,Manage Air Emissions and Greenhouse Gases,C1-AIR,L2,"Environment, Health & Safety"
+DSBP-M-000110,fenceline-benzene-delta-c,isMeasureOf,DSBP-P-000678,Manage Air Emissions and Greenhouse Gases,C1-AIR,L2,"Environment, Health & Safety"
+DSBP-M-000111,fenceline-action-level-exceedances,isMeasureOf,DSBP-P-000678,Manage Air Emissions and Greenhouse Gases,C1-AIR,L2,"Environment, Health & Safety"
+DSBP-M-000113,rmp-accidental-releases,isMeasureOf,DSBP-P-000678,Manage Process Safety,,L2,"Environment, Health & Safety"
+DSBP-M-000114,reportable-oil-discharges,isMeasureOf,DSBP-P-000678,Prevent and Respond to Spills and Releases,,L2,"Environment, Health & Safety"
+DSBP-M-000115,reportable-oil-discharge-volume,isMeasureOf,DSBP-P-000678,Prevent and Respond to Spills and Releases,,L2,"Environment, Health & Safety"
+DSBP-M-000116,hydrocarbon-spills,isMeasureOf,DSBP-P-000678,Prevent and Respond to Spills and Releases,,L2,"Environment, Health & Safety"
+DSBP-M-000117,hydrocarbon-spill-volume,isMeasureOf,DSBP-P-000678,Prevent and Respond to Spills and Releases,,L2,"Environment, Health & Safety"
+DSBP-M-000118,spill-volume-recovered,isMeasureOf,DSBP-P-000678,Prevent and Respond to Spills and Releases,,L2,"Environment, Health & Safety"
+DSBP-M-000119,water-withdrawn,isMeasureOf,DSBP-P-000678,Manage Water and Waste,,L2,"Environment, Health & Safety"
+DSBP-M-000120,water-consumed,isMeasureOf,DSBP-P-000678,Manage Water and Waste,,L2,"Environment, Health & Safety"
+DSBP-M-000121,water-stress-share,isMeasureOf,DSBP-P-000678,Manage Water and Waste,,L2,"Environment, Health & Safety"
+DSBP-M-000122,water-recycled-rate,isMeasureOf,DSBP-P-000678,Manage Water and Waste,,L2,"Environment, Health & Safety"
+DSBP-M-000123,waste-generated,isMeasureOf,DSBP-P-000678,Manage Water and Waste,,L2,"Environment, Health & Safety"
+DSBP-M-000124,hazardous-waste-recycled,isMeasureOf,DSBP-P-000678,Manage Water and Waste,,L2,"Environment, Health & Safety"
+DSBP-M-000125,hazardous-waste-recycled-share,isMeasureOf,DSBP-P-000678,Manage Water and Waste,,L2,"Environment, Health & Safety"
+DSBP-M-000127,ust-releases,isMeasureOf,DSBP-P-000678,Prevent and Respond to Spills and Releases,,L2,"Environment, Health & Safety"
+DSBP-M-000128,price-manipulation-legal-losses,isMeasureOf,DSBP-P-000681,Manage Litigation and Regulatory Proceedings,,L2,Legal & External Affairs
+DSBP-M-000129,pipeline-regulatory-legal-losses,isMeasureOf,DSBP-P-000681,Manage Litigation and Regulatory Proceedings,,L2,Legal & External Affairs
+DSBP-M-000134,fuel-sulfur-content,isMeasureOf,DSBP-P-000684,Blend and Certify Finished Fuels,,L2,Refining
+DSBP-M-000135,fuel-benzene-content,isMeasureOf,DSBP-P-000684,Blend and Certify Finished Fuels,,L2,Refining
+DSBP-M-000136,reid-vapor-pressure,isMeasureOf,DSBP-P-000684,Blend and Certify Finished Fuels,,L2,Refining
+DSBP-M-000137,gasoline-sulfur-annual-average,informsProcess,DSBP-P-000684,Blend and Certify Finished Fuels,,L2,Refining
+DSBP-M-000138,gasoline-benzene-annual-average,informsProcess,DSBP-P-000684,Blend and Certify Finished Fuels,,L2,Refining
+DSBP-M-000142,octane-rating,isMeasureOf,DSBP-P-000684,Blend and Certify Finished Fuels,,L2,Refining
+DSBP-M-000143,renewable-fuel-blended,isMeasureOf,DSBP-P-000684,Blend and Certify Finished Fuels,,L2,Refining
+DSBP-M-000144,renewable-blend-share,isMeasureOf,DSBP-P-000684,Blend and Certify Finished Fuels,,L2,Refining
+DSBP-M-000148,excise-taxes-collected,informsProcess,DSBP-P-000679,Manage Fuel Excise Taxes and Registrations,E-F3,L3,Finance
+DSBP-M-000161,gdf-monthly-throughput,isMeasureOf,DSBP-P-000714,Manage Site Fuel Inventory and Tank Compliance,,L4,Retail
+DSBP-M-000162,maintenance-production-loss,informsProcess,DSBP-P-000684,Operate Refinery Process Units,C2-UNITS,L2,Refining
+DSBP-M-000162,maintenance-production-loss,isMeasureOf,DSBP-P-000688,Manage Equipment Reliability and Maintenance,C2-MAINT,L3,Refinery Asset Reliability and Turnaround Coordination
+DSBP-M-000163,scada-safety-point-exceptions,isMeasureOf,DSBP-P-000690,Manage Pipeline Control Room,C2-PIPECR,L4,Operate Pipeline Systems
+DSBP-M-000168,employee-count,isMeasureOf,DSBP-P-000680,Report on the Workforce,E-H5,L2,Human Resources
+DSBP-M-000169,employees-covered-by-collective-bargaining,isMeasureOf,DSBP-P-000680,Manage Employee and Labor Relations,E-H4,L2,Human Resources
+DSBP-M-000171,rack-vapor-emission-rate,informsProcess,DSBP-P-000678,Manage Air Emissions and Greenhouse Gases,C1-AIR,L2,"Environment, Health & Safety"
+DSBP-M-000171,rack-vapor-emission-rate,isMeasureOf,DSBP-P-000395,Load Products at the Loading Rack,OM-RACK,L4,Terminal Operations Management

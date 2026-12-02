@@ -96,7 +96,8 @@ ROOT = Path(__file__).resolve().parents[2]
 RELEASES = ROOT / "business_architecture" / "ontology" / "releases"
 BASELINE_CORE = RELEASES / "core" / "2.4.0" / "core.ttl"
 # The 1.2 release each migrated module starts from (generalization.md, rule 1); V1 guards each one's manifest.
-MODULE_BASELINES = {"lane": RELEASES / "lane" / "1.1.0" / "lane.ttl"}
+MODULE_BASELINES = {"lane": RELEASES / "lane" / "1.1.0" / "lane.ttl",
+                    "kpi": RELEASES / "kpi" / "1.3.0" / "kpi.ttl"}
 WORKING_CORE = Path(__file__).resolve().parents[1] / "ontology" / "core" / "core.ttl"
 TERMS = Path(__file__).resolve().parents[1] / "registers" / "company-terms.csv"
 ALLOWED = Path(__file__).resolve().parents[1] / "registers" / "company-terms-allowed.csv"
@@ -308,6 +309,21 @@ def moved_iri(old: str) -> str:
     return str(_same_predicate(URIRef(old)))
 
 
+# A measure that keeps its meaning takes a neutral ID instead of its 1.2 local path (stand-in KPI-S-1, as DSBP-DEC-0031
+# set for processes; DSBP-DEC-0110): `.../modules/kpi/measure/<name>` moves to `dsbp:measure/DSBP-M-000123`.
+MEASURE_ID = re.compile(r"measure/DSBP-M-\d{6}")
+
+
+def new_iri_allowed(old: str, new: str) -> bool:
+    """Whether a kept term's new IRI is where it may move: its moved IRI (DSBP-DEC-0091), or, for a measure under a
+    module's `measure/` path, a neutral measure IRI."""
+    if new == moved_iri(old):
+        return True
+    m = OLD_MODULE_TERM.fullmatch(old)
+    return bool(m and m.group(2).startswith("measure/") and new.startswith(str(DSBP))
+                and MEASURE_ID.fullmatch(new[len(str(DSBP)):]))
+
+
 def source_records(g: rdflib.Graph) -> set[URIRef]:
     """The source records under the old source namespace: every subject there typed dcterms:BibliographicResource,
     such as a cited standard or one element of APQC's framework."""
@@ -335,9 +351,9 @@ def terms_moved(baseline: rdflib.Graph, term_rows: list[dict], candidate: rdflib
         if r["status"] not in STATUSES:
             fails.append(f"V2: term {old} has unknown status {r['status']!r}")
         if r["status"] in KEEPS_IRI:
-            if r.get("new_iri", "") != moved_iri(old):
+            if not new_iri_allowed(old, r.get("new_iri", "")):
                 fails.append(f"V2: term {old} is {r['status']} but its new IRI {r.get('new_iri', '')!r} is not "
-                             f"{moved_iri(old)} (DSBP-DEC-0091)")
+                             f"{moved_iri(old)} (DSBP-DEC-0091) or, for a measure, a neutral measure IRI")
             elif candidate is not None:
                 want = set(baseline.objects(URIRef(old), RDF.type))
                 got = {_same_predicate(t) for t in candidate.objects(URIRef(r["new_iri"]), RDF.type)}
@@ -1007,7 +1023,10 @@ def _public(g: rdflib.Graph, src: URIRef) -> list[str]:
 
 
 def evidence(baseline: rdflib.Graph, candidate: rdflib.Graph, rows: list[dict],
-             ns: rdflib.Namespace = CORE) -> list[str]:
+             ns: rdflib.Namespace = CORE, closure: rdflib.Graph | None = None) -> list[str]:
+    """``closure`` is what a module requires, such as the working core: a module may cite a source by its address
+    and leave its record to the core, so that one source has one record (DSBP-DEC-0110)."""
+    records = candidate if closure is None else candidate + closure
     back = {r["new_iri"]: r["baseline_iri"] for r in rows if r.get("new_iri")}
     fails = []
     for s in sorted(set(candidate.subjects(SKOS.definition, None)), key=str):
@@ -1016,7 +1035,7 @@ def evidence(baseline: rdflib.Graph, candidate: rdflib.Graph, rows: list[dict],
         olds = [back.get(str(s)), str(s), str(s).replace(str(DSBP), str(ns), 1)]
         if any(o and set(baseline.objects(URIRef(o), SKOS.definition)) == new_defs for o in olds):
             continue  # definition unchanged: the predecessor's provenance stands
-        problems = [(src, _public(candidate, src)) for src in candidate.objects(s, DCTERMS.source)]
+        problems = [(src, _public(records, src)) for src in candidate.objects(s, DCTERMS.source)]
         internal = [src for src, miss in problems if miss == ["a public source (this one is internal)"]]
         if internal:
             fails.append(f"V6: {local_id(str(s))} has a new or changed definition that still cites an internal "
@@ -1224,7 +1243,7 @@ def main(argv: list[str] | None = None) -> int:
             "V3": lambda: only_approved_changed(baseline, candidate, placements, approved, ignore, module=True),
             "V4": lambda: structure(candidate, a.shapes, core),
             "V5": lambda: company_neutral(candidate),
-            "V6": lambda: evidence(baseline, candidate, placements, ns),
+            "V6": lambda: evidence(baseline, candidate, placements, ns, core),
             "V7": lambda: relationships_kept(baseline, candidate, placements, removals),
             "V8": lambda: logic(candidate),
             "V9": v9,
