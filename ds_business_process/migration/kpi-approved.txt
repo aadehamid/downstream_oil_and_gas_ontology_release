@@ -25,11 +25,10 @@ https://investor.caseys.com/node/7121/pdf
 https://investor.hfsinclair.com/investor-relations/press-releases/press-releases-details/2025/HF-Sinclair-Reports-2025-Third-Quarter-Results-and-Announces-Regular-Cash-Dividend
 https://investors.cvrenergy.com/news/news-details/2025/CVR-Energy-Reports-Third-Quarter-2025-Results/default.aspx
 https://investors.cvrenergy.com/news/news-details/2026/CVR-Energy-Reports-Third-Quarter-2026-Results
+https://investors.pbfenergy.com/news/news-details/2026/PBF-Energy-Reports-Fourth-Quarter-and-Full-Year-2025-Results-Declares-Dividend-of-0-275-per-Share/default.aspx
 https://investorvalero.com/news/news-details/2026/Valero-Energy-Reports-Third-Quarter-2026-Results
-https://iosco.org/library/pubdocs/pdf/ioscopd391.pdf
 https://ir.corporate.murphyusa.com/investor-relations/news-releases/press-release-details/2026/Murphy-USA-Inc--Reports-First-Quarter-2026-Results
 https://ir.corporate.murphyusa.com/investor-relations/news-releases/press-release-details/2026/Murphy-USA-Inc--Reports-Second-Quarter-2026-Results
-https://law.cornell.edu/cfr/text/17/229.305
 https://phillips66.com/newsroom/energy-efficiency-advances-sustainability-at-phillips-66
 https://s203.q4cdn.com/138381933/files/doc_news/Delek-US-Holdings-Reports-Second-Quarter-2026-Results-2026.pdf
 https://s204.q4cdn.com/601669363/files/doc_downloads/sustainability/reports/2024-DelekUS-Holdings-Corporate-Sustainability-Report.pdf
@@ -503,13 +502,13 @@ https://www.eia.gov/tools/glossary/index.php?id=petroleum
 https://www.eia.gov/tools/glossary/index.php?id=spot+price
 https://www.energystar.gov/buildings/facility-owners-and-managers/industrial-plants/measure-track-and-benchmark/energy-star-energy-10
 https://www.energystar.gov/industrial_plants/earn-recognition/plant-certification/how-to-apply
-https://www.energystar.gov/industrial_plants/measure-track-and-benchmark/energy-star-energy-10
 https://www.epa.gov/air-emissions-inventories/national-emissions-inventory-nei
 https://www.epa.gov/fuels-registration-reporting-and-compliance-help/public-data-renewable-fuel-standard
 https://www.epa.gov/fuels-registration-reporting-and-compliance-help/rin-trades-and-price-information
 https://www.epa.gov/ghgreporting/subpart-y-petroleum-refineries
 https://www.epa.gov/trinationalanalysis/tri-data-considerations
 https://www.ferc.gov/sites/default/files/2020-06/Form-6-6Q.pdf
+https://www.hfsinclair.com/investor-relations/press-releases/Press-Release-Details/2026/HF-Sinclair-Reports-2025-Fourth-Quarter-and-Unaudited-Full-Year-Results-and-Announces-Regular-Cash-Dividend/default.aspx
 https://www.hydrocarbonengineering.com/special-reports/05022015/Benchmarking-methodologies-193
 https://www.idemitsu.com/en/sustainability/comparative_table/sasb/index.html
 https://www.iea.org/articles/oil-market-report-glossary

@@ -1,12 +1,14 @@
 """Copy the KPI research's tables into this batch, and write the batch's evidence rows and source records from them.
 
-    python refresh_inputs.py <research folder>
+    python refresh_inputs.py [--keep-inputs] <research folder>
     python build_candidate.py && python refresh_inputs.py --prune && python build_candidate.py
 
 The research folder is the project's `wave1/kpi/`, outside the repository. The script copies `measures.csv`,
 `measure-process-links.csv`, `legacy-map.csv` and `ready-keys.txt` into `inputs/`; gives each ready measure that has
 none the next neutral ID in `inputs/measure-ids.csv`, so an ID once given never moves; writes `quotes.csv`, the evidence
-rows the ready measures and the code lists cite, from the research's `evidence.csv` and this batch's own rows; and
+rows the ready measures and the code lists cite, from the research's `evidence.csv`, this batch's own rows below and
+`opened-rows.csv` (the rows it opened in review round 1), with failed rows' passages blanked and one address for each
+source; and
 writes `sources.csv`, one record for each source a usable row is from that the core and the lane module do not already
 describe. With `--prune`, after a build, it keeps only the source records the module cites. build_candidate.py reads only `inputs/`, `quotes.csv` and `sources.csv`, so its test needs no research folder.
 
@@ -34,6 +36,14 @@ ID_ALIAS = {"EN-MPC-CBA": "EN-RF1-CBA"}  # as build_candidate.py: a research ID 
 HC6_LINK_ONLY = {"B33", "WE29", "WE30", "WE32", "WG33"}
 # A row the research left without a publisher, named as the core names the same host's records.
 PUBLISHER_BY_HOST = {"www.ecfr.gov": "Office of the Federal Register (eCFR)"}
+# One source at two addresses: each row uses the address the module cites.
+SAME_SOURCE = {
+    "https://law.cornell.edu/cfr/text/17/229.305": "https://www.law.cornell.edu/cfr/text/17/229.305",
+    "https://iosco.org/library/pubdocs/pdf/ioscopd391.pdf": "https://www.iosco.org/library/pubdocs/pdf/IOSCOPD391.pdf",
+    "https://www.energystar.gov/industrial_plants/measure-track-and-benchmark/energy-star-energy-10":
+        "https://www.energystar.gov/buildings/facility-owners-and-managers/industrial-plants/measure-track-and-benchmark/"
+        "energy-star-energy-10",
+}
 TIER = {"tier1": "1", "1": "1", "company": "2", "2": "2", "practitioner": "4", "vendor": "4"}
 KIND = {"1": "standard, regulator or government statistics", "2": "company filing or publication",
         "4": "practitioner or vendor source (supporting only)"}
@@ -52,20 +62,16 @@ OWN = [
      "completely non-additive, such as ratios."),
     ("apqc-pcf8", "https://www.apqc.org/resource-library/resource-collection/pcf-version-80-process-definitions-and-"
      "key-measures-collection", "PCF Version 8.0 Process Definitions and Key Measures Collection", "APQC",
-     "last updated 2026-03-24", "tier1", "The documents also provide key performance indicators (KPIs) that APQC "
+     "last updated 2026-03-24", "2", "The documents also provide key performance indicators (KPIs) that APQC "
      "recommends for measuring and tracking the performance of each process group."),
     ("B35-S1", SASB_RM, RM_TITLE, SASB_PUB, "Version 2023-12", "tier1", "2.1 Market share shall be calculated as "
      "revenue from these products divided by the size of the total addressable market."),
-    ("B35-S2", SASB_RM, RM_TITLE, SASB_PUB, "Version 2023-12", "tier1",
-     "2 The entity shall disclose (2) its fatality rate for work-related fatalities."),
     ("B35-S3", SASB_RM, RM_TITLE, SASB_PUB, "Version 2023-12", "tier1", "3.2 The percentage shall be calculated as "
      "the total amount of gross global Scope 1 GHG emissions (CO 2-e) covered under emissions-limiting regulations "
      "divided by"),
     ("B35-S4", SASB_RM, RM_TITLE, SASB_PUB, "Version 2023-12", "tier1", "The entity shall disclose the total amount "
      "of monetary losses incurred during the reporting period resulting from legal proceedings associated with price "
      "gouging, price fixing or price manipulation."),
-    ("B35-S5", SASB_MD, MD_TITLE, SASB_PUB, "Version 2023-12", "tier1",
-     "Gross global Scope 1 emissions, percentage methane, percentage covered under emissions-limiting regulations"),
     ("B35-S6", SASB_MD, MD_TITLE, SASB_PUB, "Version 2023-12", "tier1", "2.1 A NAR is defined as the unintentional "
      "release of a hazardous material while in transit, including loading and unloading while in railroad "
      "possession, that is not caused by a derailment, collision or other rai"),
@@ -100,8 +106,8 @@ def publisher(p: str) -> str:
     return re.sub(r"\s*\((?:via [^)]*|SEC EDGAR|SEC filing copy|SEC filing|10-K via [^)]*)\)", "", p).strip()
 
 
-def main(research: Path) -> None:
-    for name in COPIED:
+def main(research: Path, copy: bool = True) -> None:
+    for name in COPIED if copy else ():
         shutil.copyfile(research / name, HERE / "inputs" / name)
     measures = read(HERE / "inputs" / "measures.csv")
     ready = [r for r in measures if r["status"] == "ready"]
@@ -129,6 +135,13 @@ def main(research: Path) -> None:
     quotes += [dict(zip(QUOTE_COLUMNS, (i, u, t, p, v, "2026-12-02", "verified", tier, text,
                                         "TinyFish fetch_content, 2026-12-02")))
                for i, u, t, p, v, tier, text in OWN]
+    # The rows this batch opened in review round 1 (TinyFish fetch_content, 2026-12-02), each passage checked by
+    # script to be an exact substring of the page text the fetch returned.
+    quotes += [dict(r, access_date="2026-12-02", verdict="verified") for r in read(HERE / "opened-rows.csv")]
+    for q in quotes:
+        q["url"] = SAME_SOURCE.get(q["url"], q["url"])
+        if q["verdict"] == "failed":
+            q["passage"] = ""  # a row that failed its check is never cited, so its text is not kept
     write(HERE / "quotes.csv", QUOTE_COLUMNS, quotes)
 
     core = rdflib.Graph().parse(DSBP_ROOT / "ontology" / "core" / "core.ttl")
@@ -168,4 +181,7 @@ def prune() -> None:
 
 
 if __name__ == "__main__":
-    prune() if sys.argv[1] == "--prune" else main(Path(sys.argv[1]))
+    if sys.argv[1] == "--prune":
+        prune()
+    else:  # --keep-inputs: rewrite quotes.csv and sources.csv from the inputs already copied
+        main(Path(sys.argv[-1]), copy="--keep-inputs" not in sys.argv)

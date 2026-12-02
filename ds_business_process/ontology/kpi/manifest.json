@@ -46,15 +46,15 @@
     "nature_operational": 115,
     "nature_risk": 6,
     "ready": 166,
-    "typical_kpi": 15,
+    "typical_kpi": 14,
     "waiting_links": 90
   },
   "release_gate": "the release fails while pending-repoint.csv in batch B35 holds a row, unless the owner declined the process it waits for (decision pack 4, K-1)",
   "quotations": "the passages each measure rests on are in batch B35's quotes.csv, which stays out of the package: they are each publisher's text, quoted for citation, not CC BY 4.0",
-  "triples": 6441,
+  "triples": 6458,
   "approved_by": null,
   "files": {
-    "kpi-shapes.ttl": "17d211b1aba1baf2b86b8a0d8e024ca269ba06d07abb69fc27bec3848235c3cc",
-    "kpi.ttl": "e5ddd1d2d1c3658a0945a780ad796f4e1a2923b9427e977eccbe9ddabd84cebb"
+    "kpi-shapes.ttl": "54cc3b8986e6754d09e1d95aadf8fc01428260bc610a0aa3d432de4ae85ab6ef",
+    "kpi.ttl": "139bbef804ff186890bf29000d62d97146877a1f6e2d6ec7e6e4a7e00f5373d3"
   }
 }

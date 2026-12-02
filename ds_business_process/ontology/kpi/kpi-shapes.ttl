@@ -53,15 +53,24 @@ shp:Measure a sh:NodeShape ;
             sh:maxCount 1 ;
             sh:minCount 1 ;
             sh:path dsbp:constructionKind ] ;
-    sh:sparql shp:baseNoComponents,
+    sh:sparql shp:aggregateOneInput,
+        shp:baseNoComponents,
         shp:classifiedWithReason,
+        shp:derivedNotOneRatio,
         shp:marketNotKpi,
         shp:noComponentLoop,
         shp:oneLinkPerProcess,
         shp:ratioParts,
         shp:shortcutMatches,
         shp:typicalKpiDirection ;
-    sh:targetClass dsbp:MeasureDefinition .
+    sh:targetClass dsbp:MeasureDefinition ;
+    sh:targetSubjectsOf dsbp:isMeasureOf,
+        dsbp:measureNature,
+        dsbp:measureRole .
+
+shp:MeasureList a sh:NodeShape ;
+    sh:sparql shp:membersAreMeasures ;
+    sh:targetNode dsbp:Measures .
 
 shp:Classification a sh:NodeShape ;
     sh:property [ sh:maxCount 1 ;
@@ -104,6 +113,13 @@ shp:RoleValue a sh:NodeShape ;
     sh:property [ sh:hasValue dsbp:MeasureRole ;
             sh:path skos:inScheme ] .
 
+shp:aggregateOneInput a sh:SPARQLConstraint ;
+    sh:message "An aggregate with components sums or averages one input: one part, in the aggregated-input role" ;
+    sh:select """SELECT $this WHERE { $this <https://w3id.org/ds-bp/ontology/constructionKind> <https://w3id.org/ds-bp/ontology/construction-kind/aggregate> ;
+    <https://w3id.org/ds-bp/ontology/hasComponent> ?a .
+    FILTER (NOT EXISTS { ?a <https://w3id.org/ds-bp/ontology/componentRole> <https://w3id.org/ds-bp/ontology/component-role/aggregated-input> }
+      || EXISTS { $this <https://w3id.org/ds-bp/ontology/hasComponent> ?b . FILTER (?a != ?b) }) }""" .
+
 shp:baseNoComponents a sh:SPARQLConstraint ;
     sh:message "A base measure has no components" ;
     sh:select """SELECT $this WHERE { $this <https://w3id.org/ds-bp/ontology/constructionKind> <https://w3id.org/ds-bp/ontology/construction-kind/base> ;
@@ -119,10 +135,22 @@ shp:classifiedWithReason a sh:SPARQLConstraint ;
       UNION { $this <https://w3id.org/ds-bp/ontology/hasClassification>/<https://w3id.org/ds-bp/ontology/classificationValue> ?value .
          FILTER NOT EXISTS { $this <https://w3id.org/ds-bp/ontology/measureNature>|<https://w3id.org/ds-bp/ontology/measureRole> ?value } } }""" .
 
+shp:derivedNotOneRatio a sh:SPARQLConstraint ;
+    sh:message "A derived measure is not one ratio: its parts are not just one numerator and one denominator" ;
+    sh:select """SELECT $this WHERE { $this <https://w3id.org/ds-bp/ontology/constructionKind> <https://w3id.org/ds-bp/ontology/construction-kind/derived> ;
+    <https://w3id.org/ds-bp/ontology/hasComponent> ?n , ?d . ?n <https://w3id.org/ds-bp/ontology/componentRole> <https://w3id.org/ds-bp/ontology/component-role/numerator> .
+    ?d <https://w3id.org/ds-bp/ontology/componentRole> <https://w3id.org/ds-bp/ontology/component-role/denominator> .
+    FILTER NOT EXISTS { $this <https://w3id.org/ds-bp/ontology/hasComponent> ?o . FILTER (?o != ?n && ?o != ?d) } }""" .
+
 shp:marketNotKpi a sh:SPARQLConstraint ;
     sh:message "A market measure never has the typical-KPI role" ;
     sh:select """SELECT $this WHERE { $this <https://w3id.org/ds-bp/ontology/measureNature> <https://w3id.org/ds-bp/ontology/measure-nature/market> ;
     <https://w3id.org/ds-bp/ontology/measureRole> <https://w3id.org/ds-bp/ontology/measure-role/typical-kpi> }""" .
+
+shp:membersAreMeasures a sh:SPARQLConstraint ;
+    sh:message "Every member of the measure list is a measure definition" ;
+    sh:select """SELECT $this ?m WHERE { ?m <http://www.w3.org/2004/02/skos/core#inScheme> $this .
+    FILTER NOT EXISTS { ?m a <https://w3id.org/ds-bp/ontology/MeasureDefinition> } }""" .
 
 shp:noComponentLoop a sh:SPARQLConstraint ;
     sh:message "Component links never loop back to the measure" ;

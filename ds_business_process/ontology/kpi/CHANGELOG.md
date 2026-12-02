@@ -4,6 +4,6 @@ Predecessor: the kpi module of KPI Store 1.2, release 1.3.0 (`business_architect
 
 ## 1.0.0 (candidate, not released)
 
-- 166 measure definitions built from downstream industry evidence, each with one nature, one or more roles and a reason for each; 15 play the typical-KPI role (DSBP-DEC-0110).
+- 166 measure definitions built from downstream industry evidence, each with one nature, one or more roles and a reason for each; 14 play the typical-KPI role (DSBP-DEC-0110).
 - Each measure is a measure of one process of the core; 82 measures have 90 links that wait for a process the core does not have yet (decision pack 4, K-1).
 - 1.2's measure kinds, planning personas, KPI-candidate flag and company measure codes leave the module.

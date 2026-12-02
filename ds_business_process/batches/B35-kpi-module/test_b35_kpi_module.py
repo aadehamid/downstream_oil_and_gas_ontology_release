@@ -2,7 +2,8 @@
 module was built (validation first, DSBP-DEC-0011). Each rule has a test on the module and a test that a broken copy
 fails it.
 
-* K-1 no IRI under https://w3id.org/mpc/ and no company term in the module, its shapes or its manifest.
+* K-1 no IRI under https://w3id.org/mpc/ and no company term in the module, its shapes or its manifest, and the
+  module's own text (outside its source records) names no company, evidence ID, decision label or working note.
 * K-2 every ready measure of the research table is in the module, at a neutral ID, and nothing else is: the measure
   the current SASB text does not support, the accounting measures decision pack 4 keeps out (W7-F) and the five
   maintenance measures whose only evidence was ISO text (SRC-1, decision pack 5) are absent.
@@ -14,11 +15,14 @@ fails it.
   `pending-repoint.csv`, and the release gate fails while a row remains (decision pack 4, K-1).
 * K-6 the shapes conform on the module and the working core, and reject a base measure with parts, a ratio with two
   numerators, a measure in two processes, a component shortcut that disagrees with its records, a market KPI, a KPI
-  with no direction and a classification with no reason.
+  with no direction, a classification with no reason, a derived measure that is one ratio, an aggregate of two parts
+  and a member of the measure list that is not typed as a measure.
 * K-7 one name has one meaning (TECH-Q5): no term is declared twice across the core, the lane module and this one,
   and no label is shared with them.
 * K-8 every source a measure cites is a complete public record here or in the core, and rests on an evidence row
-  checked word for word, or on search snippets only where no row was checked.
+  checked word for word, or on search snippets only where no row was checked; the cited rows meet the evidence rule
+  (a tier 1 row or three companies; a typical KPI on a standard or three companies' headline reports); each public
+  formula cites the row that states it.
 * The module passes checks V1 to V9 in module mode; the term map moves the 1.2 measures that keep their meaning to
   their neutral IDs and excludes the rest with a reason.
 * The README, the decision row and BUILD-STATUS state the figures, each computed from the data; the change log opens
@@ -147,7 +151,7 @@ def slug(iri) -> str:
 def k1(module: rdflib.Graph, texts: list[str]) -> list[str]:
     fails = [f"old namespace in {t[:40]!r}" for t in texts if "w3id.org/mpc" in t]
     fails += [str(x) for t in module for x in t if isinstance(x, URIRef) and "w3id.org/mpc" in str(x)]
-    return fails + d.company_neutral(module)
+    return fails + d.company_neutral(module) + b35.module_text_problems(module)
 
 
 def test_k1_no_old_namespace_or_company_name(module, outputs):
@@ -159,6 +163,11 @@ def test_k1_fails_on_a_copy_with_a_company_name(module, outputs):
     m = next(iter(measures(broken).values()))
     broken.add((m, SKOS.scopeNote, Literal("As Marathon Petroleum reports it.", lang="en")))
     assert k1(broken, [outputs["module"]])
+    for note in ("As Valero reports it.", "Valero reports it (A38).", "Needs one quote before the build.",
+                 "Held under decision pack 3, W1."):
+        broken = copy(module)
+        broken.add((m, SKOS.scopeNote, Literal(note, lang="en")))
+        assert k1(broken, [outputs["module"]]), note
     assert k1(module, [outputs["module"].replace(str(DS), "https://w3id.org/mpc/ontology/", 1)])
 
 
@@ -207,16 +216,21 @@ def test_k2_fails_on_a_copy_missing_a_measure_or_with_a_kept_out_one(module, res
 
 
 def test_k2_sasb_measures_rest_on_the_current_text(module, ids):
-    """Decision pack 3, W1: the eight measures cite the current SASB standard (version 2023-12), whose passages this
-    batch opened; the ninth, whose definition the text does not support, is held."""
+    """Decision pack 3, W1: each measure whose only tier 1 evidence was an ISSB proposal cites the current SASB
+    standard (version 2023-12), whose passages this batch opened; the fatality count, which the current text asks for as
+    a rate, rests on BLS's census instead; the measure whose definition the text does not support is held."""
     got = by_key(module, ids)
-    for key in b35.SASB_ROWS:
-        assert SASB & {str(s) for s in module.objects(got[key], DCTERMS.source)}, key
     quotes = {r["id"]: r for r in read_csv(HERE / "quotes.csv")}
-    for ev, _, _ in b35.SASB_ROWS.values():
-        assert quotes[ev]["url"] in SASB and quotes[ev]["verdict"] == "verified"
-    assert "spill-volume-sensitive-locations" not in ids
+    for key, rows in b35.ADDED_EVIDENCE.items():
+        for ev in rows:
+            assert quotes[ev]["verdict"] == "verified"
+            assert quotes[ev]["url"] in {str(s) for s in module.objects(got[key], DCTERMS.source)}, (key, ev)
+        if any(ev.startswith("B35-S") for ev in rows):
+            assert SASB & {str(s) for s in module.objects(got[key], DCTERMS.source)}, key
+    assert "spill-volume-sensitive-locations" not in by_key(module, ids)
+    assert not SASB & {str(s) for s in module.objects(got["work-related-fatalities"], DCTERMS.source)}
     assert "federal" not in str(module.value(got["pipeline-regulatory-legal-losses"], SKOS.definition))
+    assert "gouging" in str(module.value(got["price-manipulation-legal-losses"], SKOS.definition))
 
 
 def test_k2_no_iso_text_backs_a_measure(module, outputs):
@@ -230,6 +244,9 @@ def test_k2_no_iso_text_backs_a_measure(module, outputs):
     cited = {str(o) for o in module.objects(None, DCTERMS.source)}
     assert not [u for u in cited if any(h in u for h in ISO_HOSTS)]
     assert not any(h in outputs["module"] for h in ISO_HOSTS)
+    literals = [str(o) for _, _, o in module if isinstance(o, Literal)]
+    assert not [x for x in literals if re.search(r"\bISO \d", x)]
+    assert not [x for x in literals for i in b35.SRC1_EXCLUDED | b35.HC6_LINK_ONLY if re.search(rf"\b{i}\b", x)]
 
 
 def test_k2_c2s7_links_are_applied(module, ids, pending):
@@ -249,6 +266,7 @@ def test_k2_c2s7_links_are_applied(module, ids, pending):
 
 ROLE_OF = {"input": "input", "analysis": "analysis", "decision support": "decision-support", "benchmark": "benchmark",
            "typical KPI": "typical-kpi"}
+ROLE_LABEL = {v: k for k, v in ROLE_OF.items()}
 DIRECTION_OF = {"higher": "higher-is-better", "lower": "lower-is-better", "within range": "within-range"}
 
 
@@ -263,7 +281,8 @@ def k3(module: rdflib.Graph, research: list[dict], ids: dict[str, str]) -> list[
         roles = set(module.objects(m, DS.measureRole))
         if natures != {NATURE[r["nature"]]}:
             fails.append(f"{r['key']}: nature {sorted(map(slug, natures))} is not the research's {r['nature']}")
-        want = {ROLE[ROLE_OF[x.strip()]] for x in r["roles"].split(";") if x.strip()}
+        want = {ROLE[ROLE_OF[x.strip()]] for x in r["roles"].split(";")
+                if x.strip() and x.strip() not in b35.ROLE_DROPS.get(r["key"], set())}
         if roles != want or not roles:
             fails.append(f"{r['key']}: roles {sorted(map(slug, roles))} are not the research's")
         records = {}
@@ -286,7 +305,7 @@ def k3(module: rdflib.Graph, research: list[dict], ids: dict[str, str]) -> list[
 def test_k3_each_measure_has_one_nature_its_roles_and_a_reason_for_each(module, research, ids):
     assert k3(module, research, ids) == []
     kpis = {m for m in module.subjects(DS.measureRole, ROLE["typical-kpi"])}
-    assert len(kpis) == 15
+    assert len(kpis) == 14
     natures = {slug(n): sum(1 for _ in module.subjects(DS.measureNature, n)) for n in set(module.objects(None, DS.measureNature))}
     assert natures == {"operational": 115, "financial": 19, "observation": 13, "market": 12, "risk": 6, "forecast": 1}
 
@@ -294,7 +313,7 @@ def test_k3_each_measure_has_one_nature_its_roles_and_a_reason_for_each(module, 
 def test_k3_fails_on_a_copy_with_a_wrong_nature_a_lost_reason_or_a_market_kpi(module, research, ids):
     got = by_key(module, ids)
     broken = copy(module)
-    m = got["crude-unit-utilization"]
+    m = got["total-recordable-incident-rate"]
     broken.remove((m, DS.measureNature, NATURE.operational))
     broken.add((m, DS.measureNature, NATURE.financial))
     assert k3(broken, research, ids)
@@ -311,8 +330,18 @@ def test_k3_fails_on_a_copy_with_a_wrong_nature_a_lost_reason_or_a_market_kpi(mo
 
 def test_k3_the_reasons_name_no_working_notes(module):
     reasons = [str(o) for o in module.objects(None, DS.classificationReason)]
-    assert not [x for x in reasons if "kpi.md" in x or "gap-fill" in x]
+    assert not [x for x in reasons if b35.text_problems(x)]
     assert not [x for x in reasons if x[:1].islower()]
+    for bad in ("Needs one quote from the current SASB text before the build.", "the build quotes the opened filing "
+                "before release", "Seven refiners report it (A38).", "stand-in KPI-S decision", "(snippets, WI13)"):
+        assert b35.text_problems(bad), bad
+    assert not b35.text_problems("Shell storage capacity")
+
+
+def test_k3_a_role_below_the_evidence_rule_is_dropped(module, ids):
+    """Crude unit utilization's typical-KPI role rests on two companies' headline reports, so it leaves the measure."""
+    got = by_key(module, ids)
+    assert ROLE["typical-kpi"] not in set(module.objects(got["crude-unit-utilization"], DS.measureRole))
 
 
 # K-4: the code lists -----------------------------------------------------------------------------------------------
@@ -399,7 +428,19 @@ def test_k5_each_measure_is_a_measure_of_one_core_process(module, core, pending)
     assert len({p["gap_process"] for p in pending}) == 26
     names = {p["gap_process"].casefold(): p["gap_process"] for p in pending}
     assert len(names) == len({p["gap_process"] for p in pending}), "one missing process under two names"
-    assert all(p["proposed_level"] in {"L2", "L3", "L4", "L5"} for p in pending)
+    # A missing process sits one level below its parent, in the core or among the missing processes; a process the
+    # research proposes no home for (decision pack 4, K-2) has no level and says so.
+    levels = {str(lab): int(str(lv)) for s, lv in core.subject_objects(DS.taxonomyLevel)
+              for lab in core.objects(s, SKOS.prefLabel)}
+    levels |= {p["gap_process"]: int(p["proposed_level"][1:]) for p in pending if p["proposed_level"]}
+    for p in pending:
+        if p["gap_process"] in b35.NO_PROPOSAL:
+            assert not p["proposed_level"] and p["proposal"].startswith("none: decision pack 4, K-2"), p
+            continue
+        assert p["proposed_level"] in {"L2", "L3", "L4", "L5"} and not p["proposal"], p
+        if p["proposed_parent"] in levels:
+            assert int(p["proposed_level"][1:]) == levels[p["proposed_parent"]] + 1, p
+    assert len({p["gap_process"] for p in pending if p["gap_process"] not in b35.NO_PROPOSAL}) == 25
 
 
 def test_k5_fails_on_a_copy_with_two_processes_or_a_lost_waiting_note(module, core, pending, ids):
@@ -436,6 +477,11 @@ def test_k5_k2_links_are_applied(module, ids):
                 "fuel-gallons-per-store", "gdf-monthly-throughput"):
         assert set(module.objects(got[key], DS.isMeasureOf)) == {p("DSBP-P-000714")}, key
         assert not [x for x in module.objects(got[key], SKOS.editorialNote) if "Operate retail sites" in str(x)]
+    # Gasoline dispensing facility throughput is a measure of the site fuel process the research proposes under
+    # Retail, and waits for it; the rail safety link has no proposed process.
+    assert [x for x in module.objects(got["gdf-monthly-throughput"], SKOS.editorialNote)
+            if "Manage Site Fuel Inventory and Tank Compliance" in str(x)]
+    assert set(module.objects(got["rail-hazmat-releases"], DS.isMeasureOf)) == {p("DSBP-P-000678")}
 
 
 # K-6: the shapes --------------------------------------------------------------------------------------------------
@@ -471,7 +517,25 @@ def _break(module: rdflib.Graph, ids: dict[str, str], how: str) -> rdflib.Graph:
     elif how == "market-kpi":
         g.add((got["crack-spread"], DS.measureRole, ROLE["typical-kpi"]))
     elif how == "no-direction":
-        g.remove((util, DS.directionOfBetter, None))
+        g.remove((got["total-recordable-incident-rate"], DS.directionOfBetter, None))
+    elif how == "derived-one-ratio":
+        m = got["refining-margin"]
+        for n in list(g.objects(m, DS.hasComponent)):
+            g.remove((m, DS.hasComponent, n))
+        for role in ("numerator", "denominator"):
+            n = BNode()
+            g.add((m, DS.hasComponent, n))
+            g.add((n, DS.componentRole, URIRef(f"{DS}component-role/{role}")))
+            g.add((n, DS.componentLabel, Literal(role)))
+    elif how == "aggregate-two-parts":
+        m = next(iter(g.subjects(DS.constructionKind, URIRef(f"{DS}construction-kind/aggregate"))))
+        for label in ("x", "y"):
+            n = BNode()
+            g.add((m, DS.hasComponent, n))
+            g.add((n, DS.componentRole, URIRef(f"{DS}component-role/aggregated-input")))
+            g.add((n, DS.componentLabel, Literal(label)))
+    elif how == "untyped-member":
+        g.add((URIRef(f"{DS}measure/not-a-measure"), SKOS.inScheme, DS.Measures))
     elif how == "no-reason":
         a = next(iter(g.objects(util, DS.hasClassification)))
         g.remove((a, DS.classificationReason, None))
@@ -479,7 +543,8 @@ def _break(module: rdflib.Graph, ids: dict[str, str], how: str) -> rdflib.Graph:
 
 
 @pytest.mark.parametrize("how", ["base-with-part", "two-numerators", "two-processes", "shortcut", "market-kpi",
-                                 "no-direction", "no-reason"])
+                                 "no-direction", "no-reason", "derived-one-ratio", "aggregate-two-parts",
+                                 "untyped-member"])
 def test_k6_the_shapes_reject_a_broken_copy(module, core, shapes, ids, how):
     assert not conforms(_break(module, ids, how), core, shapes)
 
@@ -503,9 +568,10 @@ def k7(module: rdflib.Graph, others: list[rdflib.Graph]) -> list[str]:
         fails += [f"{slug(s)} is declared again" for s in sorted(mine & declared(g))]
         fails += [f"label {x!r} is used by another module" for x, _ in sorted(labels(module) & labels(g))]
     seen: dict[str, URIRef] = {}
-    for s, o in module.subject_objects(SKOS.prefLabel):
-        if seen.setdefault(str(o).lower(), s) != s:
-            fails.append(f"label {str(o)!r} names two things")
+    for p in (SKOS.prefLabel, RDFS.label):
+        for s, o in module.subject_objects(p):
+            if seen.setdefault(str(o).lower(), s) != s:
+                fails.append(f"label {str(o)!r} names two things")
     return fails
 
 
@@ -520,6 +586,9 @@ def test_k7_fails_on_a_copy_that_declares_a_core_term_or_reuses_a_label(module, 
     broken = copy(module)
     broken.add((NATURE.operational, SKOS.prefLabel, Literal("Operational", lang="en")))
     assert k7(broken, [core, lane])
+    broken = copy(module)
+    broken.add((DS.MeasureNature, RDFS.label, Literal("measure nature", lang="en")))
+    assert k7(broken, [core, lane])
 
 
 # K-8: sources and evidence ----------------------------------------------------------------------------------------
@@ -533,14 +602,23 @@ def k8(module: rdflib.Graph, core: rdflib.Graph, research: list[dict], ids: dict
         if m is None:
             continue
         cited = {str(s) for s in module.objects(m, DCTERMS.source)}
-        evid = b35.evidence_ids(r["evidence"]) + ([b35.SASB_ROWS[r["key"]][0]] if r["key"] in b35.SASB_ROWS else [])
+        evid = b35.evidence_ids(r["evidence"]) + b35.ADDED_EVIDENCE.get(r["key"], [])
         rows = [quotes[i] for i in evid if i in quotes]
         checked = [q for q in rows if q["verdict"] in CHECKED]
         earlier = [q for q in rows if b35.opened_earlier(q)]
-        allowed = {q["url"] for q in (checked or earlier or [q for q in rows if q["verdict"] == "snippet"])}
+        usable = checked or earlier or [q for q in rows if q["verdict"] == "snippet"]
+        allowed = {q["url"] for q in usable}
         if not cited:
             fails.append(f"{r['key']} cites no source")
         fails += [f"{r['key']} cites {u}, which none of its usable evidence rows is from" for u in cited - allowed]
+        # The evidence rule, on the rows the measure cites and the roles it has in the module.
+        roles = "; ".join(ROLE_LABEL[slug(v)] for v in module.objects(m, DS.measureRole))
+        fails += b35.evidence_rule({"key": r["key"], "roles": roles}, [q for q in usable if q["url"] in cited])
+        # Each public formula names a row the measure cites, one that states it.
+        for f in module.objects(m, DS.publicFormula):
+            src = module.value(f, DCTERMS.source)
+            if src is None or str(src) not in cited:
+                fails.append(f"{r['key']}: its formula names no source the measure cites")
         fails += [f"{r['key']}: {u} is not a complete public record" for u in cited
                   if d._public(module + core, URIRef(u))]
     return fails
@@ -566,6 +644,19 @@ def test_k8_fails_on_a_copy_citing_a_failed_row_or_an_incomplete_record(module, 
     src = next(s for s in broken.objects(m, DCTERMS.source) if (s, DCTERMS.title, None) in broken)
     broken.remove((src, d.DSBP.accessDate, None))
     assert k8(broken, core, research, ids)
+    # Refining margin without the three refiners' releases rests on two companies, below the evidence rule.
+    broken = copy(module)
+    m = by_key(broken, ids)["refining-margin"]
+    for s in list(broken.objects(m, DCTERMS.source)):
+        if any(q["url"] == str(s) and q["id"].startswith("B35-R") for q in quotes):
+            broken.remove((m, DCTERMS.source, s))
+    assert any("rests on" in f for f in k8(broken, core, research, ids))
+    # A formula whose source the measure does not cite.
+    broken = copy(module)
+    m = by_key(broken, ids)["crack-spread"]
+    f = broken.value(m, DS.publicFormula)
+    broken.set((f, DCTERMS.source, URIRef("https://example.org/not-cited")))
+    assert any("formula" in x for x in k8(broken, core, research, ids))
 
 
 def test_k8_one_source_has_one_record(module, core, lane):
