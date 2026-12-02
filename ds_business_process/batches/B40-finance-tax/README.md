@@ -2,7 +2,7 @@
 
 This batch adds the six finance and tax processes the owner approved on the additions card, links the transaction-tax processes to the new enterprise tax process, and fixes the wording that the additions make stale.
 
-Status: applied to the working core, DSBP-DEC-0115 (decided, delegated under DSBP-DEC-0040, after two review rounds and a quick check; the placement of File Energy Statistics Reports decided by the owner on 2026-12-02). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B28 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B28's (DSBP-DEC-0050).
+Status: applied to the working core, DSBP-DEC-0115 (decided, delegated under DSBP-DEC-0040, after two review rounds and a quick check; the placement of File Energy Statistics Reports decided by the owner on 2026-12-02). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B43 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B43's (DSBP-DEC-0050). (Note of 2026-12-02: the batch was built and reviewed on batch B28; on integration it was chained on B43, the last core batch before it in merge order, so the figures below are on B43's core of 592 processes.)
 
 ## Why
 
@@ -10,7 +10,7 @@ The balance sweep (2026-12-02) found Finance lean where the law makes the work m
 
 ## What is added
 
-The core grows from 556 processes to 562. Each new process has a label, a definition, a scope note, a parent, a level, its neutral ID as its one notation, its parent's scheme, the change note "Added by batch B40 under DSBP-DEC-0115." and the public sources its definition rests on. The IDs come from the range the integrator reserved for this batch, DSBP-P-000770 to DSBP-P-000779, in the order of `expected-changes.csv`, so that core batches built in parallel never mint the same ID.
+The core grows from 592 processes to 598. Each new process has a label, a definition, a scope note, a parent, a level, its neutral ID as its one notation, its parent's scheme, the change note "Added by batch B40 under DSBP-DEC-0115." and the public sources its definition rests on. The IDs come from the range the integrator reserved for this batch, DSBP-P-000770 to DSBP-P-000779, in the order of `expected-changes.csv`, so that core batches built in parallel never mint the same ID.
 
 | ID | Label | Parent | Level | Sweep key and row | Evidence |
 |---|---|---|---|---|---|
@@ -43,7 +43,7 @@ Each changed process gets the change note "Revised by batch B40 under DSBP-DEC-0
 
 ## What stays
 
-- The maps and the removals list are B28's: no baseline process changes its ID or status, and the new processes have no baseline row.
+- The maps and the removals list are B43's: no baseline process changes its ID or status, and the new processes have no baseline row.
 - Row 9, Plan Capital Spending, waits for its three quotes.
 - Other texts still name "EHS & Government Reporting"; decision pack 7 names only three, and two of the others are scope notes that batches C1 and C7 also change. They are left for the integrator: DSBP-P-000225 (scopeNote), DSBP-P-000228 (scopeNote), DSBP-P-000258 (scopeNote), DSBP-P-000303 (editorialNote), DSBP-P-000303 (scopeNote), DSBP-P-000324 (scopeNote), DSBP-P-000345 (scopeNote), DSBP-P-000395 (scopeNote), DSBP-P-000396 (scopeNote) and DSBP-P-000677 (editorialNote). The test lists them from the data.
 - Enabling Functions' definition still lists 1.2's function names ("Supply Chain Management", "Shared Services", "Process Excellence & IT", "Legal & Corporate Communications"), which the round 2 renames (DSBP-DEC-0012 to 0030) changed. That is a wording fix outside this batch's scope, also left for the integrator.
@@ -54,14 +54,14 @@ Each changed process gets the change note "Revised by batch B40 under DSBP-DEC-0
 
 - The batch chains on B28 by one line, `BELOW = _load(...)` in `build_candidate.py`. Re-chained on a later core batch (C1 to C4), its lists apply unchanged: the IDs are reserved, a substitution needs only its text to occur once, and the scope-note appends and links touch no text another batch writes.
 - Boundary pointers: none of the six scope notes points at a C1 or C2 process.
-- The figures above (556 to 562) are on B28's core; on a re-chained core the test computes them from the core below.
+- The figures above (556 to 562) are on B28's core; on a re-chained core the test computes them from the core below. (Note of 2026-12-02: chained on B43 on integration, the batch's lists applied unchanged, and the figures above are now B43's core, 592 to 598.)
 
 ## Tests
 
 `test_b40_finance_tax.py`, written before the release files were rebuilt (DSBP-DEC-0011):
 - The six ready rows are added, and only they; each has its parent, level, label, definition, scope note, notation, scheme, change note and sourced definition. The IDs are the reserved range's first six; an ID already used, or more additions than the range holds, is refused.
 - The tax process's label, Finance's new clause and source, the links (both ways, and no others), Operational Accounting's wording, the three fixed texts, and the remaining mentions listed in this README.
-- Nothing else changes: the subjects that differ from B28's core are exactly the batch's, and the approved list is B28's plus them.
+- Nothing else changes: the subjects that differ from B43's core are exactly the batch's, and the approved list is B43's plus them.
 - Refusals, each with a tamper test: an unknown parent, a wrong level, a label another concept has, an unknown source key, a row with no source, a wording row whose label or text does not match, a changed definition with no source, and a new source the core already holds.
 - Checks V2 to V4 and V6 to V8 pass, V5 stays at 3, and `check_taxonomy.py` fails on the core exactly where it fails on B28's, as B28's `taxonomy-known.csv` lists.
 - The README, the decision row and BUILD-STATUS record the batch; the release files are what `build_candidate.py` writes, byte for byte, and `scripts/check.sh` runs this test through `batch_suite.py tests`.

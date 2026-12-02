@@ -1113,6 +1113,7 @@ DSBP-P-000628
 DSBP-P-000629
 DSBP-P-000630
 DSBP-P-000631
+DSBP-P-000632
 DSBP-P-000633
 DSBP-P-000634
 DSBP-P-000635
@@ -1212,6 +1213,12 @@ DSBP-P-000736
 DSBP-P-000737
 DSBP-P-000738
 DSBP-P-000739
+DSBP-P-000770
+DSBP-P-000771
+DSBP-P-000772
+DSBP-P-000773
+DSBP-P-000774
+DSBP-P-000775
 DSBP-P-000780
 DSBP-P-000781
 DSBP-P-000782
@@ -2103,6 +2110,7 @@ https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oi
 https://www.eia.gov/outlooks/documentation/workshops/pdf/VDiVita%20LFMM%20White%20Paper.pdf
 https://www.eia.gov/outlooks/steo/
 https://www.eia.gov/petroleum/marketing/monthly/
+https://www.eia.gov/survey/form/eia_810/instructions.pdf
 https://www.eia.gov/tools/glossary/
 https://www.eia.gov/tools/glossary/index.php?id=L
 https://www.eia.gov/tools/glossary/index.php?id=P
@@ -2130,6 +2138,7 @@ https://www.irs.gov/forms-pubs/about-form-1120
 https://www.irs.gov/forms-pubs/about-form-720
 https://www.irs.gov/forms-pubs/about-form-7218
 https://www.irs.gov/newsroom/frequently-asked-questions-about-applying-for-registration-for-the-clean-fuel-production-credit-under-ss-45z
+https://www.irs.gov/pub/irs-pdf/f637.pdf
 https://www.irs.gov/publications/p510
 https://www.isda.org/book-taxonomy/mas-and-user-guides/
 https://www.iso.org/standard/30414
@@ -2142,6 +2151,7 @@ https://www.law.cornell.edu/cfr/text/17/229.106
 https://www.law.cornell.edu/cfr/text/17/229.303
 https://www.law.cornell.edu/uscode/text/15/2801
 https://www.law.cornell.edu/uscode/text/15/2802
+https://www.law.cornell.edu/uscode/text/26/4081
 https://www.marathonpetroleum.com/content/documents/Responsibility/Sustainability_Report/2025_sections/Engage_Staekholders.pdf
 https://www.mpcsupplierrelations.com/
 https://www.naesb.org/wgq/imp.asp

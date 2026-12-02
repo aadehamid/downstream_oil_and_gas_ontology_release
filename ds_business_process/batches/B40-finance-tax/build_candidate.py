@@ -1,5 +1,6 @@
-"""Batch B40: the finance and tax additions from the balance sweep (batch C5), applied on top of batch B28 by script,
-never by hand (DSBP-DEC-0115).
+"""Batch B40: the finance and tax additions from the balance sweep (batch C5), applied on top of batch B43 by script,
+never by hand (DSBP-DEC-0115). It was built on batch B28 and chained on B43, the last core batch before it in merge
+order, when it was integrated on 2026-12-02.
 
 The owner chose "Add the 29 ready ones now" on the additions card of 2026-12-02. Six of the 29 are Finance's: rows 4
 to 8 and 10 of the balance sweep's combined table (`wave1/balance/COMBINED.md`, section 2). Row 9, Plan Capital
@@ -29,7 +30,7 @@ existing source is never changed. Every new process gets a change note "Added by
 concept has, a label that does not match, text that is not found exactly once, a definition with no source, and a
 source key it cannot resolve.
 
-The migration, term, source and fact maps and the removals list are B28's: no baseline process changes its ID or
+The migration, term, source and fact maps and the removals list are B43's: no baseline process changes its ID or
 status, and new processes have no baseline row. It writes the working core, the maps, the approved list and the removals
 list, and its test fails when a written file differs by one byte from a fresh run (DSBP-DEC-0050).
 """
@@ -70,7 +71,7 @@ def _load(name: str, folder: str):
 
 
 # The batch below this one. Re-chaining the batch on another changes this line only.
-BELOW = _load("b28_build_candidate", "B28-code-list-notations")
+BELOW = _load("b43_build_candidate", "B43-procurement-lubricants")
 B5 = _load("b5_build_candidate", "B5-definitions")
 MAP_COLUMNS = BELOW.MAP_COLUMNS
 
@@ -327,7 +328,7 @@ if __name__ == "__main__":
             w.writeheader()
             w.writerows(data)
     a.approved_out.write_text("".join(f"{x}\n" for x in sorted(approved)), encoding="utf-8", newline="\n")
-    # The removals are check V7's. This batch removes none, so the list and its header are B28's.
+    # The removals are check V7's. This batch removes none, so the list and its header are B43's.
     a.removals_out.write_text("# Direct triples batch B22 removes and batches B24 and B25 do not restore, as `subject "
                               "predicate object` in the baseline's local IDs, for check V7 (DSBP-DEC-0093, DSBP-DEC-0095, "
                               "DSBP-DEC-0096)\n" + "".join(f"{x}\n" for x in removals), encoding="utf-8", newline="\n")

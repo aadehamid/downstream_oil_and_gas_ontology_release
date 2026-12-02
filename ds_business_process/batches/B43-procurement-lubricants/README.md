@@ -2,7 +2,7 @@
 
 This batch adds four processes that the balance sweep found missing from two areas with no children: Procurement & Supply Chain (Goods and Services) and Lubricants & Specialties. It is batch C10 of the sweep's plan (`wave1/balance/COMBINED.md` in the project files, section 2, rows 30 to 39).
 
-Status: applied to the working core, DSBP-DEC-0118 (decided, delegated under DSBP-DEC-0040, after the independent review approved it at 7cce115). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B41 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B41's (DSBP-DEC-0050). (Note of 2026-12-02: the batch was built and reviewed on batch B28; on integration it was chained on B41, the last core batch before it in merge order.)
+Status: applied to the working core, DSBP-DEC-0118 (decided, delegated under DSBP-DEC-0040, after the independent review approved it at 7cce115). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B41 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B41's (DSBP-DEC-0050). (Note of 2026-12-02: batch B40's test takes the release files over, DSBP-DEC-0115; this batch's script still builds the core B40 builds on.) (Note of 2026-12-02: the batch was built and reviewed on batch B28; on integration it was chained on B41, the last core batch before it in merge order.)
 
 ## Why
 
@@ -82,4 +82,4 @@ Limits:
 - Checks V2 to V4, V6 and V7 pass, V5 stays at 3, and check V3 fails when an ID is taken off the approved list; the taxonomy gate holds with B28's list.
 - The evidence rule, clause by clause: every clause rests on a tier-1 source or three companies, and a clause on two fails; every passage names a clause its row lists or is marked not claimed, comes from a source its row cites, and every cited source has a passage; every company passage was read on the company's own domain; no new label, definition or note names a company or brand.
 - The README, the decision row, BUILD-STATUS and B41's dated notes record the batch.
-- The release files are what `build_candidate.py` writes, byte for byte, and `scripts/check.sh` runs this test.
+- The release files are what `build_candidate.py` writes, byte for byte, and `scripts/check.sh` runs this test. (Note of 2026-12-02: batch B40's test compares the release files now, DSBP-DEC-0115.)

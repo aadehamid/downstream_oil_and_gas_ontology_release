@@ -12,14 +12,14 @@ were rebuilt (validation first, DSBP-DEC-0011).
   exists (T28, enabling H-6, option A). Operational Accounting gets Finance's own wording for its work (H-9). The three
   texts decision pack 7 names no longer name "EHS & Government Reporting".
 * Nothing else changes: only the subjects on the approved list differ from the core below, the maps and the removals
-  list are B28's, and the approved list is B28's plus this batch's processes and new sources.
+  list are B43's, and the approved list is B43's plus this batch's processes and new sources.
 * The script refuses an unknown parent, a wrong level, a label another concept has, a wording row whose label does not
   match, text not found exactly once, a changed definition with no source, an unknown source key, and a new source the
   core already holds.
 * Checks V2 to V4 and V6 to V8 pass, V5 stays at 3, and the taxonomy gate holds with B28's list.
 * The README, the decision row and BUILD-STATUS state the batch and its figures, computed from the data.
 * The release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050). This batch's test takes that
-  comparison over from B28's.
+  comparison over from B43's.
 """
 from __future__ import annotations
 
@@ -237,7 +237,7 @@ def test_only_the_batch_s_subjects_change(below, built):
         assert built[i] == below[i], i
 
 
-def test_the_approved_list_is_b28s_plus_the_batch_s_subjects(below, built):
+def test_the_approved_list_is_b43s_plus_the_batch_s_subjects(below, built):
     assert built[2] == below[2] | changed_names(built)
 
 
@@ -458,6 +458,14 @@ def test_build_status_records_the_batch():
     assert "the placement of File Energy Statistics Reports by the owner" in status
 
 
+def test_b43s_records_hand_the_release_files_over():
+    readme = flat(HERE.parent / "B43-procurement-lubricants" / "README.md")
+    assert "(Note of 2026-12-02: batch B40's test takes the release files over, DSBP-DEC-0115;" in readme
+    assert "(Note of 2026-12-02: batch B40's test compares the release files now, DSBP-DEC-0115.)" in readme
+    test = (HERE.parent / "B43-procurement-lubricants" / "test_b43_procurement_lubricants.py").read_text(encoding="utf-8")
+    assert not re.search(r"^RELEASE_FILES = ", test, re.MULTILINE)
+
+
 # The applied batch: the release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050) -----------
 
 RELEASE = HERE.parents[1]
@@ -508,7 +516,7 @@ def test_the_release_maps_pass_v2(baseline):
 
 
 def test_the_release_core_holds_no_excluded_or_re_pointed_source_under_the_new_namespace():
-    """Taken over from B28's test (DSBP-DEC-0092)."""
+    """Taken over from B43's test, which took it through B41's, B37's, B36's and B28's (DSBP-DEC-0092)."""
     core = d.load(RELEASE_FILES["--out"])
     rows = [r for r in d.read_map(RELEASE_FILES["--source-map-out"]) if r["status"] != "retained"]
     assert rows
@@ -523,7 +531,7 @@ def test_the_core_is_still_written_with_the_dsbp_prefix():
 
 
 def test_no_term_b26_dropped_is_named_in_the_release_core():
-    """Taken over from B28's test (DSBP-DEC-0097)."""
+    """Taken over from B43's test, which took it through B41's, B37's, B36's and B28's (DSBP-DEC-0097)."""
     text = RELEASE_FILES["--out"].read_text(encoding="utf-8")
     assert not re.search(r"\b(ScopedSequence|evidenceRow|sourceRow|ScopeUnits)\b", text)
 
