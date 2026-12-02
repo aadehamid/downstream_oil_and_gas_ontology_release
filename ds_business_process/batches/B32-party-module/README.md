@@ -7,14 +7,15 @@ Status: applied as a candidate, DSBP-DEC-0107 (Proposed (delegated under DSBP-DE
 ## Where the decisions come from
 
 - **The wave-1 research** read each of the module's items against public sources and gave each a status. `research-dispositions.csv` is its hand-back, copied with its rows unchanged (line endings made LF).
-- **The stand-in's decision pack 2** answered the owner-level questions the research raised (the stand-in arrangement the owner set on 2026-12-01): the vendor role merges into supplier (ORG-S-4); the throughput holder becomes the shipper, and a terminal's storage account holder stays the position holder (ORG-S-5); the 14 products with a public definition stay in this module, with no product module (ORG-S-6); the job-posting snippets stay held (ORG-S-3); a contract-employer role waits (ORG-S-7); and the module's `governedBy` is renamed `worksUnderAgreement` (TECH-Q-5).
-- **This batch** applies those statuses and decisions term by term. `decisions.csv` holds 61 decisions: each label, definition, scope note and source this batch writes. `new-terms.csv` holds the 12 new terms.
+- **The stand-in's decision pack 2** answered the owner-level questions the research raised (the stand-in arrangement the owner set on 2026-12-01): the vendor role merges into supplier (ORG-S-4); the throughput holder becomes the shipper, and a terminal's storage account holder stays the position holder (ORG-S-5); the 14 products with a public definition stay in this module, with no product module (ORG-S-6); a contract-employer role waits for the core's process-safety processes (ORG-S-7); and the module's `governedBy` is renamed `worksUnderAgreement` (TECH-Q-5).
+- **Decision pack 1, decision 2** sets what the party module keeps; this batch follows it, with one departure: the system stages, below.
+- **This batch** applies those statuses and decisions term by term. `decisions.csv` holds 63 decisions: each label, definition, scope note and source this batch writes. `new-terms.csv` holds the 12 new terms.
 
 ## What changes
 
 The baseline is 1.2's release `business_architecture/ontology/releases/party/2.1.0/`, which check V1 guards: its 658 terms and 21 source records. They move to `https://w3id.org/ds-bp/ontology/` with their local paths, the module segment dropped, as batch B20 moved the core's terms (DSBP-DEC-0091). The 19 links from the business lifecycle stages to processes move to the new IRIs the core's process map gives their processes.
 
-In all, the map has 679 rows: 111 retained, 3 relabeled, 35 modified and 530 excluded, of which 31 are held. Most of the excluded rows are one company's own systems, fields and system codes, which leave the reference ontology (DSBP-DEC-0006). A held row is excluded for now and says what would bring it back; each note starts "held: ".
+In all, the map has 679 rows: 105 retained, 3 relabeled, 41 modified and 530 excluded, of which 31 are held. Most of the excluded rows are one company's own systems, fields and system codes, which leave the reference ontology (DSBP-DEC-0006). A held row is excluded for now and says what would bring it back; each note starts "held: ".
 
 The module also states CC BY 4.0 in `dcterms:rights` (DSBP-DEC-0009), takes the title "Downstream Oil and Gas Business Process Ontology: Party", and names 1.2's working files in words where 1.2 cited them by file name.
 
@@ -29,12 +30,16 @@ A party role is a function a party performs. The roles now take the names that s
 | Surety | Guarantor (relabeled) | FIBO's guaranty ontology |
 | Dealer | Retailer | the Petroleum Marketing Practices Act and EIA's glossary |
 | Jobber | Distributor, with Jobber kept as an alternative label | the Petroleum Marketing Practices Act |
-| Throughput holder | Shipper; a terminal's storage account holder is the position holder | UN/EDIFACT (SH) and the IRS's fuel excise rules (26 CFR 48.4081-1) |
+| Throughput holder | Shipper; a terminal's storage account holder is the position holder | UN/EDIFACT (DEQ, formerly SH) and the IRS's fuel excise rules (26 CFR 48.4081-1) |
 | Supplier | widened to goods or services, as UN/EDIFACT's supplier (SU) | UN/EDIFACT |
 | Vendor | excluded, merged into Supplier | decision pack 2, ORG-S-4 |
 | Sub-jobber | held: only one company names it | - |
 
 Carrier, consignee, payer and position holder keep their 1.2 definitions and gain a public source.
+
+UN/EDIFACT gives shipper as a synonym of consignor. The module keeps both roles and tells them apart in a scope note on each: the shipper is responsible for moving product under a throughput or transport agreement, the consignor sends a consignment with a carrier, and one party often holds both. The IRS's rules also name a throughputter; the shipper takes UN/EDIFACT's name, as ORG-S-5 decided.
+
+The research proposed 13 new roles. This batch adds 8, below; the contract employer waits (ORG-S-7); and 4 are deferred, each owed: payee, since UN/EDIFACT's payee is a banking role ("the credit party when other than the beneficiary") and not the trade role the research meant; obligated party, the Renewable Fuel Standard's term, whose definition sits in a section of 40 CFR part 80 this batch did not read; reseller, which overlaps the distributor role and the reseller customer classes, and needs a definition that keeps them apart; and storage provider, which overlaps the terminal operator.
 
 ### The new terms
 
@@ -58,28 +63,31 @@ The core already declares `dsbp:governedBy`, with another meaning. 1.2's party m
 | Wholesale marketing | Bulk customer | sales for resale |
 | Commercial and industrial end user | kept, with the fleet-card clause dropped | sales to end users |
 
+The branded classes rest on the Petroleum Marketing Practices Act's franchisee. The unbranded classes rest on EIA's retailer and reseller, which say nothing of brands, together with the OECD Competition Committee's report Competition in Road Fuel (2013), which names "unbranded independent retailers" and resellers that "buy unbranded fuel". A test checks that each class whose label names a brand quotes a passage that does. The dealer tank wagon customer is a customer whose retail outlets buy at EIA's dealer tank wagon prices.
+
 The shape on a customer's class now says a class assignment names a class, never one of the two sales-type groupings.
 
 ### Products, sites and agreements
 
-- **Products.** The 14 products with a public definition stay in this module (decision pack 2, ORG-S-6), each defined from EIA's glossary or, for butane, toluene and xylene, the IRS's fuel excise rules. Butane, toluene and xylene become top concepts, as no defined product is their broader term. 13 products stay held until a public definition is read (asphalt, coke, petrochemicals and renewable diesel among them).
-- **Sites.** Station is defined from EIA and EPA; terminal, bulk plant and cardlock keep their definitions and gain public sources, the cardlock from three independent cardlock operators. The site definition drops the airport location and the pipeline delivery point, both held.
-- **Agreements.** The brand-license agreement type becomes Franchise, with Brand licence kept as an alternative label, from the Petroleum Marketing Practices Act; Brand and `coversBrand` name it. The fleet-card program and offtake agreement types are held.
-- **The customer account** drops the company-code assignment, whose property names one ERP product's field and is held, and cites FIBO's customer account. Its scope note now says the account is the buyer for sales volume.
+- **Products.** The 14 products with a public definition stay in this module (decision pack 2, ORG-S-6), each defined from EIA's glossary, No. 1 fuel oil from its own entry. Butane, toluene and xylene are defined only as gasoline blendstocks the IRS's fuel excise rules list, since that list is all the source says; 1.2's "petrochemical feedstock" leaves with no source behind it. They become top concepts, as no defined product is their broader term. The Product class drops the sentence that spoke of "this repository" and takes EIA's petroleum products. 13 products stay held until a public definition is read (asphalt, coke, petrochemicals and renewable diesel among them).
+- **Sites.** Station is defined from EIA and EPA; terminal, bulk plant and cardlock keep their definitions and gain public sources. The cardlock ("an unattended fueling site that customers use with a card") rests on three independent companies, PetroCard, Quick Fuel (a World Fuel brand) and C-NRG Fleet, each of whose quoted passages says the site is unattended or unstaffed and used with a fleet card; a test counts company groups, not publisher names. The site definition drops the airport location and the pipeline delivery point, both held.
+- **Agreements.** The brand-license agreement type becomes Franchise, with Brand licence kept as an alternative label, from the Petroleum Marketing Practices Act; Brand and `coversBrand` name it. The fuel-supply agreement names the new classes in place of 1.2's ("branded jobber, direct dealer").
+- **Operating models.** COCO, CODO and DODO enter as decision pack 1, decision 2 allows, with a public source: the OECD report defines them, so each takes the spelled-out label ("Company owned, company operated" and so on), keeps the acronym as an alternative label, and is defined from the report. `atSite` names the retailer in place of the dealer. The fleet-card program and offtake agreement types are held.
+- **The customer account** drops the company-code assignment, whose property names one ERP product's field and is held, and cites FIBO's `Account` class, which it matches closely (FIBO's own `CustomerAccount` is narrower). Its scope note now says the account is the buyer for sales volume.
 
 ### Definitions and evidence
 
-50 definitions or labels are new or changed, counting the new terms. Each cites a public source with a title, publisher, URL, version or issue date, and access date (check V6), and each has a quotation: `quotes.csv` holds 55 passages from the 12 sources the module cites, each word for word from the opened page, with how and when it was read. `sources.csv` lists the 11 sources this batch adds; the twelfth, the Petroleum Marketing Practices Act, is batch B7's `pmpa-2801`. The evidence rule asks for a standard or regulator (tier 1), or three or more independent companies, term by term. Every source is tier 1 except the three cardlock operators' pages, which together support the cardlock site type.
+56 definitions or labels are new or changed, counting the new terms. Each cites a public source with a title, publisher, URL, version or issue date, and access date (check V6), and each has a quotation: `quotes.csv` holds 60 passages from the 13 sources the module cites, each word for word from the opened page, with how and when it was read. A definition says no more than its passages carry. `sources.csv` lists the 12 sources this batch adds; the thirteenth, the Petroleum Marketing Practices Act, is batch B7's `pmpa-2801`, whose record keeps B7's access date. The evidence rule asks for a standard, regulator or intergovernmental body (tier 1), or three or more independent companies, term by term. Every source is tier 1 except the three cardlock companies' pages, which together support the cardlock site type.
 
 The quotations are the sources' text, quoted for citation, not under the module's CC BY 4.0. `quotes.csv` stays in this batch folder, and the manifest lists only `party.ttl` and `party-shapes.ttl` and says so.
 
 ### The shapes
 
-1.2's shapes come across less every shape that names an excluded item. The six shapes that fix each business lifecycle stage's processes were aimed with SPARQL targets, which are advanced SHACL; the shared check runs core SHACL only, so they never fired. Each names one stage, so each now targets that stage directly (`sh:targetNode`), and a test shows one rejecting a stage with a process it does not have.
+1.2's shapes come across less every shape that names an excluded item. The six shapes that fix each business lifecycle stage's processes were aimed with SPARQL targets, which are advanced SHACL; the shared check runs core SHACL only, so they never fired. Each names one stage, so each now targets that stage directly (`sh:targetNode`), and a test shows one rejecting a stage with a process it does not have. The plain target is slightly stricter: a SPARQL target chose a stage only when it had a link, so a stage whose links were all removed passed, and now it fails. 1.2's prefix declaration served only the SPARQL targets, so it is not copied.
 
 ### The reasoner check
 
-Check V8 runs the HermiT reasoner, which refuses `xsd:date`, the range of `validFrom` and `validTo`. V8 now reads a range outside the OWL 2 datatype map as `rdfs:Literal`, a weaker axiom: it can miss a clash of date values but never reports a false one. A test in `validation/test_dsbp_checks.py` fails without that.
+Check V8 runs the HermiT reasoner, which refuses `xsd:date`, the range of `validFrom` and `validTo`. V8 now reads a range in a listed set of XML Schema types outside the OWL 2 datatype map (`xsd:date`, `xsd:time`, the `xsd:g...` types and the three duration types) as `rdfs:Literal`, a weaker axiom: it can miss a clash of date values but never reports a false one. A test in `validation/test_dsbp_checks.py` fails without that.
 
 ### The questions
 
@@ -90,22 +98,27 @@ The queries of competency questions 19 to 23 and 25 move to the new prefix, and 
 The batch follows the research's status for every item but these:
 
 - **Held to excluded (24).** Each held item is excluded with a "held: " note, as a held item cannot ship in a release.
-- **Retained to modified (8).** The customer account, site, Brand, `coversBrand`, `classValue`, the customer-class list, the commercial and industrial end user and the supplier role: each definition names something this batch holds, renames or widens.
+- **Retained to modified (10).** The customer account, site, Brand, `coversBrand`, `classValue`, the customer-class list, the commercial and industrial end user, the supplier role, the fuel-supply agreement and `atSite`: each definition names something this batch holds, renames or widens.
 - **Retained to excluded (2).** `governedBy`, renamed, and `correspondsTo`, held with the system stages it links.
-- **Modified to excluded (6).** The system-stage list and its 5 stages are held: each stage's definition names one company's systems, and no public source for a generic set was read.
-- **Modified to retained (4).** Product, `accountFacet`, `creditTerms` and `stageProcess` keep their definitions; only their notes and links change.
-- **Relabeled to retained (3).** COCO, CODO and DODO keep 1.2's labels: the research proposed spelling them out from an OECD source, and that source has not been opened (owed, below).
+- **Modified to excluded (6).** The system-stage list and its 5 stages are held: each stage's definition names one company's systems, and no public source for a generic set of record stages was read. This departs from decision pack 1, decision 2, which keeps the stages with definitions that name no system; it went to the stand-in through the integrator on 2026-12-02 and waits for its answer.
+- **Modified to retained (3).** `accountFacet`, `creditTerms` and `stageProcess` keep their definitions; only their notes and links change.
+- **Relabeled to modified (3).** COCO, CODO and DODO take the OECD's spelled-out labels, as the research proposed, and the OECD's definitions too.
+
+A test lists these departures and fails on any other, such as a decision that keeps a held item.
 
 ## The files map
 
 `migration/party-files.csv` holds the module's 48 rows: 20 migrate-generalized, 19 superseded and 9 exclude, in the columns of the full files map's draft (wave 1). 24 of them name what this batch built. 6 wait for the module's first release (its README in Markdown and HTML, its examples, change log, catalog record and JSON-LD), and question 24a with them; question 26 waits for the module that reads orders. The 9 excluded files are one company's customer systems and question 20b. 7 rows are 1.2's release history (the module's change log and release 2.0.0), excluded by the owner's card of 2026-12-02, "Exclude, note the predecessor" (HC-3); the module's change log will name its 1.2 predecessor and the migration map.
 
-In V3's terms, the approved list has 616 items: each item check V3 sees change, with its reason in the batch test (excluded, new, decided, cited anew, re-pointed or rewritten).
+In V3's terms, the approved list has 623 items: each item check V3 sees change, with its reason in the batch test (excluded, new, decided, cited anew, re-pointed or rewritten).
 
 ## Owed
 
-- **The OECD labels.** COCO, CODO and DODO keep their acronyms until the OECD source the research names is opened and quoted.
+- **The system stages.** Held, pending the stand-in's answer on the departure from decision pack 1, decision 2.
 - **The credit roll-up.** The relationship type is held, but `creditTerms`, the party relationship and `fromRole` still mention it in their definitions. They need a public source for the roll-up, or new wording, in a later batch.
+- **1.2's practice in kept texts.** The party transaction association still names a case, a transaction kind this batch excludes; the relationship-management and onboarding stages describe one way of working (a customer portal, a territory manager, a customer master that is replicated and enriched). Each needs a public source or new wording.
+- **The four deferred roles**: payee, obligated party, reseller and storage provider, above.
+- **One name, one meaning, by case.** `dsbp:product` (the code list) and `dsbp:Product` (the class) differ only by case. Both come from 1.2, and renaming either changes an IRI, which the release batch can decide with the module IRI.
 - **The held items (31).** 13 products, 4 customer classes, 2 agreement types, 2 site types, the sub-jobber role, the company-code property, the credit roll-up and the system stages with their link. Each note says what would bring it back.
 - **The contract-employer role** waits for the core's process-safety processes; the organization batch adds it (decision pack 2, ORG-S-7).
 - **The old role names elsewhere.** Locked competency question 25 still asks about the "sold-to", and some of the core's process texts (such as the customer master data process's provenance and definition) name Sold-To, Bill-To and Ship-To. Changing a locked question takes a recorded decision, and the core's texts belong to a core batch; both are left as they stand here.
@@ -114,16 +127,16 @@ In V3's terms, the approved list has 616 items: each item check V3 sees change, 
 
 ## Tests
 
-`test_b32_party_module.py`, written before the module was built (DSBP-DEC-0011). Each test fails on a broken copy:
+`test_b32_party_module.py`, written before the module was built (DSBP-DEC-0011). Each test fails on a broken copy. No test can compare a quotation with its live page; that rests on the independent review.
 
 - P-1: no old namespace, company term or working file in the module, its shapes or its manifest.
-- P-2: one map row for each term and source record, with the status the research and this batch's decisions give.
+- P-2: one map row for each term and source record, with the status the research and this batch's decisions give, and no departure from the research but the listed ones.
 - P-3: classes and properties keep their domains and ranges.
 - P-4: the 19 lifecycle links point at the core's new processes.
 - P-5: each new or changed definition and relabel has a public source and a quotation.
-- P-6: the customer classes and products rest on tier 1 sources.
+- P-6: the customer classes and products rest on tier 1 sources; a class whose label names a brand quotes a passage that does; the cardlock rests on three company groups, each passage saying unattended and card; the shipper and consignor are told apart.
 - P-7: the role labels are the industry's, not ERP partner functions.
-- P-8: no term is declared twice, in the module or with the core.
+- P-8: the module says nothing, typed or not, about a term the core or the lane module holds.
 - P-9: the shapes conform on the module, the core and valid records, use core SHACL targets only, and reject three broken copies.
 - P-10: the questions' answers are the baseline's with the named differences, and the must-be-empty queries return nothing.
 - P-11: the module passes checks V1 to V9 in module mode, and adds only the two kept taxonomy failures.

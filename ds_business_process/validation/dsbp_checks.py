@@ -1082,7 +1082,7 @@ def relationships_kept(baseline: rdflib.Graph, candidate: rdflib.Graph, rows: li
 # V8 ---------------------------------------------------------------------------------------------------------------
 # Datatypes XML Schema defines that the OWL 2 datatype map leaves out, which HermiT therefore refuses (V8).
 NOT_OWL2_DATATYPES = {XSD.date, XSD.time, XSD.gYear, XSD.gYearMonth, XSD.gMonth, XSD.gMonthDay, XSD.gDay,
-                      XSD.duration}
+                      XSD.duration, XSD.yearMonthDuration, XSD.dayTimeDuration}
 
 
 def logic(candidate: rdflib.Graph) -> list[str]:

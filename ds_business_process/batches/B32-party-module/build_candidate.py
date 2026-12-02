@@ -164,6 +164,21 @@ def local(iri: str) -> str:
 
 # The statuses ---------------------------------------------------------------------------------------------------------
 
+# The research's notes point at its own working files and question numbers, which a reader of the map cannot open.
+NOTE_REWRITES = (
+    ("; held (H-8).", "."),
+    ("(Global Partners, as recorded in project evidence)", "(Global Partners, in a filing the research recorded)"),
+    ("One company only (project evidence);", "One company only, in a filing the research recorded;"),
+    ("(project research, supply-trading.md, DSBP-P-000377 passages)", "(in the filing passages the research recorded for process DSBP-P-000377)"),
+)
+
+
+def plain_note(note: str) -> str:
+    for a, b in NOTE_REWRITES:
+        note = note.replace(a, b)
+    return note
+
+
 def term_rows(baseline: rdflib.Graph) -> list[dict]:
     """One map row per baseline term and source record, in the research's order of IRIs: the research's status, or this
     batch's decision where it has one. A held item is excluded with a note that starts "held:". The ontology header is
@@ -189,7 +204,7 @@ def term_rows(baseline: rdflib.Graph) -> list[dict]:
         else:
             status, note = r["status"], r["reason"]
         new_iri = d.moved_iri(iri) if status in d.KEEPS_IRI else ""
-        out.append({"baseline_iri": iri, "new_iri": new_iri, "status": status, "note": note})
+        out.append({"baseline_iri": iri, "new_iri": new_iri, "status": status, "note": plain_note(note)})
     missing = sorted(terms - seen)
     if missing:
         raise ValueError(f"baseline items with no disposition: {missing}")
@@ -318,6 +333,8 @@ def add_new_term(g: rdflib.Graph, t: dict, srcs: dict) -> None:
             g.add((s, SKOS.topConceptOf, scheme))
             g.add((scheme, SKOS.hasTopConcept, s))
     g.add((s, SKOS.definition, Literal(t["definition"], lang="en")))
+    if t["scope_note"]:
+        g.add((s, SKOS.scopeNote, Literal(t["scope_note"], lang="en")))
     for key in filter(None, t["sources"].split(";")):
         g.add((s, DCTERMS.source, source_record(g, srcs[key])))
 
@@ -326,7 +343,7 @@ def add_new_term(g: rdflib.Graph, t: dict, srcs: dict) -> None:
 
 def build_shapes(rows: list[dict]) -> rdflib.Graph:
     """1.2's shapes, less every shape and property shape that names an excluded item, each at its new IRI, reading the
-    moved terms and the processes' new IRIs. The SPARQL targets and the declared prefix read the new namespace."""
+    moved terms and the processes' new IRIs. The SPARQL strings read the new namespace."""
     old_shapes = d.load(BASELINE_SHAPES)
     # governedBy is renamed, not dropped: its shape moves to worksUnderAgreement (decision pack 2, TECH-Q-5).
     gone = (excluded(rows) - {old("governedBy")}) | {old("managedUnder"), old("line-of-business")}
@@ -381,9 +398,7 @@ def build_shapes(rows: list[dict]) -> rdflib.Graph:
 
     for s in kept:
         copy(s)
-    root = URIRef(OLD_SHAPES_NS)
-    copy(root)  # the prefix declaration the SPARQL shapes read
-    plain_targets(g)
+    plain_targets(g)  # 1.2's prefix declaration served only the SPARQL targets, so it is not copied
     return g
 
 
@@ -573,8 +588,8 @@ def manifest(module_text: bytes, shapes_text: bytes, triples: int) -> str:
         "decisions": [DECISION],
         "questions": QUESTIONS,
         "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through "
-                    "GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary "
-                    "or FIBO, or three independent companies for the cardlock",
+                    "GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary, "
+                    "FIBO or the OECD Competition Committee's road fuel report, or three independent companies for the cardlock",
         "quotations": "the passages each term cites are in batch B32's quotes.csv, which stays out of the package: "
                       "they are the sources' text, quoted for citation, not CC BY 4.0",
         "triples": triples,

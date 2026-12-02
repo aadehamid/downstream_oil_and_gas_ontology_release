@@ -1,7 +1,8 @@
+https://cnrgfleet.com/cardlock-fueling
+https://oecd.org/content/dam/oecd/en/publications/reports/2013/11/competition-in-road-fuel_24734d9e/272e3238-en.pdf
 https://raw.githubusercontent.com/edmcouncil/fibo/master/FBC/DebtAndEquities/Guaranty.rdf
 https://raw.githubusercontent.com/edmcouncil/fibo/master/FBC/ProductsAndServices/ClientsAndAccounts.rdf
 https://raw.githubusercontent.com/edmcouncil/fibo/master/FND/Agreements/Contracts.rdf
-https://rhinehartoil.com/products/fuel/cardlock/
 https://w3id.org/ds-bp/ontology/Brand
 https://w3id.org/ds-bp/ontology/CustomerAccount
 https://w3id.org/ds-bp/ontology/CustomerSourcing
@@ -13,10 +14,13 @@ https://w3id.org/ds-bp/ontology/Product
 https://w3id.org/ds-bp/ontology/Site
 https://w3id.org/ds-bp/ontology/SystemAttribute
 https://w3id.org/ds-bp/ontology/SystemRecord
+https://w3id.org/ds-bp/ontology/accountFacet
 https://w3id.org/ds-bp/ontology/agreement-type
 https://w3id.org/ds-bp/ontology/agreement-type/brand-license
 https://w3id.org/ds-bp/ontology/agreement-type/fleet-card-program
+https://w3id.org/ds-bp/ontology/agreement-type/fuel-supply
 https://w3id.org/ds-bp/ontology/agreement-type/offtake
+https://w3id.org/ds-bp/ontology/atSite
 https://w3id.org/ds-bp/ontology/attribute-category
 https://w3id.org/ds-bp/ontology/attribute-category/create
 https://w3id.org/ds-bp/ontology/attribute-category/enrich
@@ -410,6 +414,9 @@ https://w3id.org/ds-bp/ontology/line-of-business/unbranded
 https://w3id.org/ds-bp/ontology/managedUnder
 https://w3id.org/ds-bp/ontology/modules/party
 https://w3id.org/ds-bp/ontology/mpcClassification
+https://w3id.org/ds-bp/ontology/operating-model/coco
+https://w3id.org/ds-bp/ontology/operating-model/codo
+https://w3id.org/ds-bp/ontology/operating-model/dodo
 https://w3id.org/ds-bp/ontology/party-role
 https://w3id.org/ds-bp/ontology/party-role/bill-to
 https://w3id.org/ds-bp/ontology/party-role/carrier

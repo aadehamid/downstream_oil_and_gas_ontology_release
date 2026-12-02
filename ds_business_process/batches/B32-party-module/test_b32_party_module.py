@@ -203,6 +203,44 @@ def test_p2_the_map_has_one_row_per_item_with_its_decided_status(map_rows, basel
     assert governed["status"] == "excluded" and "worksUnderAgreement" in governed["note"]
 
 
+# Every departure from the research's status, as the README lists them. A new decision that departs from the research
+# (such as one keeping a held item) fails here until it is listed, and so in the README, too.
+DEPARTURES = {
+    ("retained", "modified"): {"Brand", "CustomerAccount", "Site", "agreement-type/fuel-supply", "atSite", "classValue",
+                               "coversBrand", "customer-class", "customer-class/commercial-industrial-end-user",
+                               "party-role/supplier"},
+    ("modified", "retained"): {"accountFacet", "creditTerms", "stageProcess"},
+    ("retained", "excluded"): {"correspondsTo", "governedBy"},
+    ("relabeled", "modified"): {"operating-model/coco", "operating-model/codo", "operating-model/dodo"},
+    ("modified", "excluded"): {"system-stage", "system-stage/execute", "system-stage/master", "system-stage/prospect",
+                               "system-stage/record", "system-stage/settle"},
+    ("held", "excluded"): None,  # every held item, with a "held: " note (P-2)
+}
+
+
+def departures(map_rows: list[dict]) -> dict:
+    research = {r["baseline_iri"]: r["status"] for r in read("research-dispositions.csv")}
+    out: dict = {}
+    for r in map_rows:
+        pair = (research[r["baseline_iri"]], r["status"])
+        if pair[0] != pair[1] and pair[0] != "held":
+            out.setdefault(pair, set()).add(r["baseline_iri"][len(str(OLD_NS)):])
+        elif pair[0] == "held" and pair[1] != "excluded":
+            out.setdefault(pair, set()).add(r["baseline_iri"][len(str(OLD_NS)):])
+    return out
+
+
+def test_p2_the_departures_from_the_research_are_the_listed_ones(map_rows):
+    assert departures(map_rows) == {k: v for k, v in DEPARTURES.items() if v is not None}
+
+
+def test_p2_a_decision_keeping_a_held_item_is_a_new_departure(map_rows):
+    bad = [dict(r) for r in map_rows]
+    held = next(r for r in bad if r["baseline_iri"] == str(old("site-type/airport-location")))
+    held.update(status="retained", new_iri=str(new("site-type/airport-location")))
+    assert departures(bad)[("held", "retained")] == {"site-type/airport-location"}
+
+
 def test_p2_fails_on_a_map_without_a_row_or_with_a_held_item_kept(map_rows, baseline):
     assert p2(map_rows[1:], baseline)
     bad = [dict(r) for r in map_rows]
@@ -360,9 +398,55 @@ def test_p6_fails_on_a_copy_without_its_source(module):
     assert p6(bad) == ["butane cites no tier-1 source and fewer than 3 companies"]
 
 
+# The company group behind each cardlock source, as its page states it: Quick Fuel's page says "Quick Fuel, a World
+# Fuel brand"; PetroCard and C-NRG Fleet name no parent. Counting groups, not publisher strings, keeps two pages of
+# one group from counting twice.
+CARDLOCK_GROUPS = {"petrocard-cardlock": "PetroCard", "quickfuel-home": "World Fuel", "cnrg-cardlock": "C-NRG Fleet"}
+
+
+def cardlock_groups(module: rdflib.Graph) -> set[str]:
+    by_url = {r["url"]: r["key"] for r in read("sources.csv")}
+    keys = [by_url.get(str(x), str(x)) for x in module.objects(new("site-type/cardlock"), DCTERMS.source)]
+    return {CARDLOCK_GROUPS.get(k, f"unknown: {k}") for k in keys}
+
+
 def test_the_cardlock_rests_on_three_independent_companies(module):
-    rows = [sources_by_url()[str(x)] for x in module.objects(new("site-type/cardlock"), DCTERMS.source)]
-    assert len({r["publisher"] for r in rows if r["tier"] == "2"}) == 3
+    assert cardlock_groups(module) == {"PetroCard", "World Fuel", "C-NRG Fleet"}
+    quotes = [q["quote"].lower() for q in read("quotes.csv") if "site-type/cardlock" in q["terms"].split(";")]
+    by_source = {}
+    for q in read("quotes.csv"):
+        if "site-type/cardlock" in q["terms"].split(";"):
+            by_source.setdefault(q["source"], "")
+            by_source[q["source"]] += " " + q["quote"].lower()
+    # each company's passages carry both parts of the definition: unattended (or unstaffed) and used with a card
+    for key, text in by_source.items():
+        assert re.search(r"unattended|unstaffed", text) and "card" in text.replace("cardlock", ""), key
+    assert quotes
+
+
+def test_the_cardlock_fails_on_a_second_page_of_one_group(module):
+    bad = copy(module)
+    bad.remove((new("site-type/cardlock"), DCTERMS.source, URIRef("https://cnrgfleet.com/cardlock-fueling")))
+    bad.add((new("site-type/cardlock"), DCTERMS.source, URIRef("https://www.worldfuel.com/gasoline-diesel/cardlock-fleet-fuel-cards/")))
+    assert len(cardlock_groups(bad) - {"PetroCard", "World Fuel"}) == 1  # an unknown page is not a third company
+    assert "unknown" in " ".join(cardlock_groups(bad))
+
+
+def test_the_brand_classes_quote_a_brand(module):
+    """A class whose label names a brand (branded or unbranded) cites a passage that names a brand or a franchise."""
+    for c in module.subjects(SKOS.inScheme, new("customer-class")):
+        label = str(module.value(c, SKOS.prefLabel))
+        if "brand" in label.lower():
+            term = str(c)[len(str(d.DSBP)):]
+            text = " ".join(q["quote"].lower() for q in read("quotes.csv") if term in q["terms"].split(";"))
+            assert re.search(r"brand|franchis", text), term
+
+
+def test_the_shipper_and_consignor_are_told_apart(module):
+    shipper = str(module.value(new("party-role/throughput-holder"), SKOS.scopeNote))
+    consignor = str(module.value(new("party-role/consignor"), SKOS.scopeNote))
+    assert "position-holder role" in shipper and "consignor" in shipper
+    assert "shipper" in consignor and "synonym" in consignor
 
 
 # P-7: role labels ----------------------------------------------------------------------------------------------------
@@ -390,7 +474,8 @@ def test_p7_fails_on_a_copy_with_a_partner_function_label(module):
 # P-8: one name, one meaning ---------------------------------------------------------------------------------------
 
 def declared(g: rdflib.Graph) -> set[URIRef]:
-    return {s for s in g.subjects(RDF.type, None) if isinstance(s, URIRef) and str(s).startswith(str(d.DSBP))
+    """Every term the graph says anything about, typed or not, other than a source record."""
+    return {s for s in g.subjects() if isinstance(s, URIRef) and str(s).startswith(str(d.DSBP))
             and (s, RDF.type, DCTERMS.BibliographicResource) not in g}
 
 
@@ -407,6 +492,9 @@ def test_p8_no_term_is_declared_twice(module, core):
 def test_p8_fails_on_a_copy_that_declares_the_cores_governed_by(module, core):
     bad = copy(module)
     bad.add((new("governedBy"), RDF.type, OWL.ObjectProperty))
+    assert p8(bad, core) == [f"{new('governedBy')} is declared by the party module and another"]
+    bad = copy(module)
+    bad.add((new("governedBy"), SKOS.definition, Literal("An untyped statement on the core's term.", lang="en")))
     assert p8(bad, core) == [f"{new('governedBy')} is declared by the party module and another"]
 
 

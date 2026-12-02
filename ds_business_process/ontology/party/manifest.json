@@ -40,12 +40,12 @@
       "q25-measure-binding"
     ]
   },
-  "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary or FIBO, or three independent companies for the cardlock",
+  "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary, FIBO or the OECD Competition Committee's road fuel report, or three independent companies for the cardlock",
   "quotations": "the passages each term cites are in batch B32's quotes.csv, which stays out of the package: they are the sources' text, quoted for citation, not CC BY 4.0",
-  "triples": 1187,
+  "triples": 1207,
   "approved_by": null,
   "files": {
-    "party-shapes.ttl": "25c773b19e488baa25a722cc29aaa73f736e758abc3a1acee01b2f39786f796c",
-    "party.ttl": "189ae07e450ee227f28293483064251827fee4e30c04a8b5fddad00f6d95421b"
+    "party-shapes.ttl": "a4dcad9a3d8f39e76aaa47718578d8a33c3bab40e15cae3244d9850f8b9c53e9",
+    "party.ttl": "90a6655bdd5c15aad27ad9afa6d07629507c10db2852fc3b3d72966f4a13eb27"
   }
 }

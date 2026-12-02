@@ -6,9 +6,6 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-shp: sh:declare [ sh:namespace "https://w3id.org/ds-bp/ontology/"^^xsd:anyURI ;
-            sh:prefix "dsbp" ] .
-
 shp:Address a sh:NodeShape ;
     sh:property [ sh:minCount 1 ;
             sh:node shp:InAddressUsage ;
