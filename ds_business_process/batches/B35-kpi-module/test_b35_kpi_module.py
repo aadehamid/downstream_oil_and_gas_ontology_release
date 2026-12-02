@@ -883,6 +883,13 @@ def test_the_decision_row_holds_the_figures(counts):
         ("Applying it: delegated under DSBP-DEC-0040. Independent reviewer:" in owner
          and owner.endswith("only the status of this decision changed, here, in B35's README and in BUILD-STATUS."))
     assert not re.search(r"\d held", text)
+    if cells[2].endswith(" Decided (delegated under DSBP-DEC-0040)."):
+        # The reviewer's agreement is quoted word for word, from a quick check that approved it.
+        quote = re.search(r'approved it: "(I agree with DSBP-DEC-0110 [^"]+)"', owner)
+        assert quote, "the Decided row quotes no agreement"
+        review = Path("/mnt/project-files/ds_business_process/reviews/B35/check2.md")
+        if review.exists():
+            assert quote.group(1) in review.read_text(encoding="utf-8")
 
 
 def test_build_status_records_the_batch(counts):

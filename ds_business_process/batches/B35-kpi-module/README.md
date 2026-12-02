@@ -2,7 +2,7 @@
 
 This batch builds the kpi module, the second module after the core, through the ontology skill's `references/new-module.md`. 1.2's kpi module (release 1.3.0) held 41 measure definitions in 8 kinds, most from one planning team's list. The owner asked for more than a move: every downstream measure the public evidence supports, each with one nature and one or more roles and a reason for each, each sitting in its process. So this batch builds the module from the KPI research's tables and maps 1.2's terms onto it.
 
-Status: applied as a candidate, DSBP-DEC-0110 (Proposed (delegated under DSBP-DEC-0040), pending the independent review). There is no release: the module's 1.0.0 waits for the owner's approval (`new-module.md`, rule 4). `build_candidate.py` writes the module, its shapes, manifest and change log under `../../ontology/kpi/`, the term map, approved list, files rows, measure IDs and process links under `../../migration/`, six competency-question queries and their answers under `../../regression/`, and `pending-repoint.csv` here.
+Status: applied as a candidate, DSBP-DEC-0110 (decided, delegated under DSBP-DEC-0040, after two review rounds and two quick checks). There is no release: the module's 1.0.0 waits for the owner's approval (`new-module.md`, rule 4). `build_candidate.py` writes the module, its shapes, manifest and change log under `../../ontology/kpi/`, the term map, approved list, files rows, measure IDs and process links under `../../migration/`, six competency-question queries and their answers under `../../regression/`, and `pending-repoint.csv` here.
 
 ## The owner's rules this batch applies
 
