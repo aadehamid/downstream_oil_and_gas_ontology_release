@@ -1,0 +1,6 @@
+# Q6 Which system capabilities support process P? (1.2 asked for one company's systems; DSBP-DEC-0034)
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?process ?capability ?name WHERE {
+  ?capability dsbp:capabilityUsedIn ?process ; skos:prefLabel ?name .
+}

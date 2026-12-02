@@ -1,0 +1,5 @@
+process,capability,name
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000427,https://w3id.org/ds-bp/ontology/system-capability/terminal-automation,Terminal automation
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000624,https://w3id.org/ds-bp/ontology/system-capability/sanctions-screening,Sanctions screening
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000690,https://w3id.org/ds-bp/ontology/system-capability/supervisory-control-and-data-acquisition,Supervisory control and data acquisition
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000714,https://w3id.org/ds-bp/ontology/system-capability/retail-point-of-sale,Retail point of sale and back office

@@ -1,0 +1,38 @@
+{
+  "module": "system",
+  "version": "1.0.0",
+  "release_candidate": true,
+  "released": false,
+  "ontology_iri": "https://w3id.org/ds-bp/ontology/modules/system",
+  "ontology_iri_status": "provisional: the release batch settles it with the core's own IRI, and changes the module, the shapes prefix and the approved list together",
+  "requires": {
+    "core": {
+      "path": "ds_business_process/ontology/core/core.ttl",
+      "version": "the working core; no release yet, so no version or checksum to pin"
+    }
+  },
+  "baseline": {
+    "module": "system",
+    "version": "1.5.0",
+    "path": "business_architecture/ontology/releases/system/1.5.0/system.ttl"
+  },
+  "decisions": [
+    "DSBP-DEC-0105"
+  ],
+  "questions": {
+    "6": [
+      "q06a-systems-for-process",
+      "q06b-processes-for-system"
+    ],
+    "69": [
+      "q69-capability-examples"
+    ]
+  },
+  "evidence": "each capability's definition and each capability-to-process link rests on a tier 1 source (a standard, a sector standards body or a regulator), quoted in batch B30's quotes.csv and links.csv; vendor pages support labelled examples only",
+  "triples": 241,
+  "approved_by": null,
+  "files": {
+    "system-shapes.ttl": "15fc0066c8b35ccad064b279c8c10cad5e05063cc18ebb03a994a7a788abaca1",
+    "system.ttl": "cac20344c4dea6e9c6b43c9bff73141e5c9ca780b747e71e28be76640f2264e9"
+  }
+}

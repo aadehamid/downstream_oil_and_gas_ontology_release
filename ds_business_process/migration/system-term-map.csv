@@ -1,0 +1,84 @@
+baseline_iri,new_iri,status,note
+https://w3id.org/mpc/ontology/modules/system/System,https://w3id.org/ds-bp/ontology/System,modified,"moved to the new namespace with its local path; new definition with a public source, as the module now has no members and no working documents (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/SystemKind,https://w3id.org/ds-bp/ontology/SystemKind,modified,"moved to the new namespace with its local path; new definition with a public source, as the module now has no members and no working documents (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/Systems,,excluded,"the code list of one company's named systems; replaced by the capability list dsbp:SystemCapabilities, a new term since the meaning changes (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/kind/application,https://w3id.org/ds-bp/ontology/kind/application,retained,"moved to the new namespace with its local path, the module segment dropped, unchanged (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/kind/document,,excluded,"working documents are not systems, and no public term for them was found (DSBP-DEC-0007) (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/kind/office-tool,https://w3id.org/ds-bp/ontology/kind/office-tool,retained,"moved to the new namespace with its local path, the module segment dropped, unchanged (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/namedBy,,excluded,recorded the internal source that named a company system (DSBP-DEC-0105)
+https://w3id.org/mpc/ontology/modules/system/supports,,excluded,"linked one company's systems to its processes (306 links, 285 of them to processes the core excludes); replaced by dsbp:capabilityUsedIn, a new term from a capability, each link on a public source (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/actuals-case-prep-file,,excluded,"a working document, not a system; no public term for it was found (DSBP-DEC-0007) (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/aps,,excluded,"an off-the-shelf product; it may return as a labelled example once the capability refinery-scheduling, held for evidence, enters (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/aps-planning-db,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/backcasting-dashboard,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/bridger-insight,,excluded,an off-the-shelf product; it stays only as a labelled example on the capability sanctions-screening (DSBP-DEC-0105)
+https://w3id.org/mpc/ontology/modules/system/system/cargotracker,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/credit-card-summary,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/customer-portal,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/databricks,,excluded,"an off-the-shelf product; it may return as a labelled example once the capability data-platform, held for evidence, enters (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/dpo,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/enterprise-data-lake,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/hyperion,,excluded,"an off-the-shelf product; it may return as a labelled example once the capability financial-planning, held for evidence, enters (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/information-steward,,excluded,"an off-the-shelf product; it may return as a labelled example once the capability data-quality-management, held for evidence, enters (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/kittyhawk,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/magic,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/market-outlook-and-avails-dashboard,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/mcs,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/mips,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/mpr,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/ms-excel,,excluded,"an off-the-shelf office product; the company layer records it, typed by the kind office tool, which the module keeps (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/ms-outlook,,excluded,"an off-the-shelf office product; the company layer records it, typed by the kind office tool, which the module keeps (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/ms-powerpoint,,excluded,"an off-the-shelf office product; the company layer records it, typed by the kind office tool, which the module keeps (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/ms-teams,,excluded,"an off-the-shelf office product; the company layer records it, typed by the kind office tool, which the module keeps (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/msmis,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/network-premise-document,,excluded,"a working document, not a system; no public term for it was found (DSBP-DEC-0007) (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/pi,,excluded,an off-the-shelf product; it stays only as a labelled example on the capability data-historian (DSBP-DEC-0105)
+https://w3id.org/mpc/ontology/modules/system/system/planning-and-scheduling-ui,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/planning-db,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/ppims,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/premise-document,,excluded,"a working document, not a system; no public term for it was found (DSBP-DEC-0007) (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/prm,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/profisee,,excluded,"an off-the-shelf product; it may return as a labelled example once the capability master-data-management, held for evidence, enters (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/psr,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/refinery-premise-document,,excluded,"a working document, not a system; no public term for it was found (DSBP-DEC-0007) (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/rfc-hindsight-analysis-excel,,excluded,"a working document, not a system; no public term for it was found (DSBP-DEC-0007) (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/rightangle,,excluded,"an off-the-shelf product; it may return as a labelled example once the capability energy-trading-and-risk-management, held for evidence, enters (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/salesforce,,excluded,"an off-the-shelf product; it may return as a labelled example once the capability customer-relationship-management, held for evidence, enters (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/sap,,excluded,an off-the-shelf product; it stays only as a labelled example on the capability enterprise-resource-planning (DSBP-DEC-0105)
+https://w3id.org/mpc/ontology/modules/system/system/sap-mdg,,excluded,"an off-the-shelf product; it may return as a labelled example once the capability master-data-management, held for evidence, enters (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/sirion,,excluded,"an off-the-shelf product; it may return as a labelled example once the capability contract-lifecycle-management, held for evidence, enters (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/station-pos,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/street-price-aggregator,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/terminaling-throughputs,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/tmr,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/topday,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/trr,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/valt,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/xpims,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/system/xpims-dpo-integration-macro,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/modules/system/systemKind,https://w3id.org/ds-bp/ontology/systemKind,modified,"moved to the new namespace with its local path; new definition with a public source, as the module now has no members and no working documents (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/source/core-2-3-0-process-definitions,,excluded,"an internal input or repository note of 1.2, not a public source (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/source/decision-owner-customer-inputs,,excluded,"an internal input or repository note of 1.2, not a public source (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/source/decision-owner-customer-inputs-2026-10-27,,excluded,"an internal input or repository note of 1.2, not a public source (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/source/decision-owner-pricing-assets-2026-10-25,,excluded,"an internal input or repository note of 1.2, not a public source (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/source/sme-review-2026-10-24-systems,,excluded,"an internal input or repository note of 1.2, not a public source (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/source/sme-review-2026-10-25-item-g,,excluded,"an internal input or repository note of 1.2, not a public source (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/source/vendor-aspentech-aspen-petroleum-scheduler,,excluded,a vendor page that supported a system the module excludes; not re-opened (DSBP-DEC-0105)
+https://w3id.org/mpc/ontology/source/vendor-aspentech-aspen-pims-brochure,,excluded,a vendor page that supported a system the module excludes; not re-opened (DSBP-DEC-0105)
+https://w3id.org/mpc/ontology/source/vendor-aspentech-mpims-course,,excluded,a vendor page that supported a system the module excludes; not re-opened (DSBP-DEC-0105)
+https://w3id.org/mpc/ontology/source/vendor-aspentech-ppims-course,,excluded,a vendor page that supported a system the module excludes; not re-opened (DSBP-DEC-0105)
+https://w3id.org/mpc/ontology/source/vendor-aveva-pi-system,https://www.aveva.com/en/products/aveva-pi-system/,retained,"the vendor's public page, re-opened on 2026-12-02; it supports the product's labelled example only (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/source/vendor-databricks-introduction,,excluded,a vendor page that supported a system the module excludes; not re-opened (DSBP-DEC-0105)
+https://w3id.org/mpc/ontology/source/vendor-ion-rightangle,,excluded,a vendor page that supported a system the module excludes; not re-opened (DSBP-DEC-0105)
+https://w3id.org/mpc/ontology/source/vendor-lexisnexis-bridger-insight-xg,https://lexisnexisrisk.com/en-us/business-services/products/bridger-insight-xg,retained,"the vendor's public page, re-opened on 2026-12-02; it supports the product's labelled example only (DSBP-DEC-0105)"
+https://w3id.org/mpc/ontology/source/vendor-microsoft-excel,,excluded,a vendor page that supported a system the module excludes; not re-opened (DSBP-DEC-0105)
+https://w3id.org/mpc/ontology/source/vendor-microsoft-outlook-business,,excluded,a vendor page that supported a system the module excludes; not re-opened (DSBP-DEC-0105)
+https://w3id.org/mpc/ontology/source/vendor-microsoft-powerpoint,,excluded,a vendor page that supported a system the module excludes; not re-opened (DSBP-DEC-0105)
+https://w3id.org/mpc/ontology/source/vendor-microsoft-teams,,excluded,a vendor page that supported a system the module excludes; not re-opened (DSBP-DEC-0105)
+https://w3id.org/mpc/ontology/source/vendor-oracle-hyperion-planning-11-2,,excluded,a vendor page that supported a system the module excludes; not re-opened (DSBP-DEC-0105)
+https://w3id.org/mpc/ontology/source/vendor-profisee-platform,,excluded,a vendor page that supported a system the module excludes; not re-opened (DSBP-DEC-0105)
+https://w3id.org/mpc/ontology/source/vendor-salesforce,,excluded,a vendor page that supported a system the module excludes; not re-opened (DSBP-DEC-0105)
+https://w3id.org/mpc/ontology/source/vendor-sap-information-steward,,excluded,a vendor page that supported a system the module excludes; not re-opened (DSBP-DEC-0105)
+https://w3id.org/mpc/ontology/source/vendor-sap-mdg,,excluded,a vendor page that supported a system the module excludes; not re-opened (DSBP-DEC-0105)
+https://w3id.org/mpc/ontology/source/vendor-sap-s4hana-help,,excluded,a vendor page that supported a system the module excludes; not re-opened (DSBP-DEC-0105)
+https://w3id.org/mpc/ontology/source/vendor-sirion,,excluded,a vendor page that supported a system the module excludes; not re-opened (DSBP-DEC-0105)
