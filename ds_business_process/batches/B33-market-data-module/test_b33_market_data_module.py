@@ -54,9 +54,15 @@ MIGRATION = DSBP_ROOT / "migration"
 NO_PRICES_MESSAGE = "A series or benchmark carries its definition, never a price."
 LICENSED_CODE = re.compile(r"\b(?=[A-Z0-9]{7}\b)(?=[A-Z0-9]*\d)[A-Z]{4,6}\d{1,3}\b")
 CREDITS = {"price/biodiesel-d4-rin", "price/ethanol-d6-rin", "price/california-lcfs-credit",
-           "price/oregon-cfp-credit", "price/rvo"}
+           "price/oregon-cfp-credit"}
+# Every held term, listed here apart from the script (review round 1, smaller finding 10).
 HELD = {"benchmark/ans", "benchmark/chicago-cbob", "benchmark/chicago-ulsd", "benchmark/meh",
-        "price/group-cbob", "price/group-ulsd"}
+        "benchmark/la-carbob", "benchmark/la-carb-diesel", "benchmark-kind/compliance-cost", "blendOf",
+        "price/butane-mt-belvieu-non-tet", "price/cbot-sbo", "price/chi-biodiesel", "price/chi-cbob-wolvy",
+        "price/chi-ethanol", "price/chi-ulsd-wolvy", "price/group-cbob", "price/group-ulsd", "price/hobo",
+        "price/nyh-cbob", "price/pnw-suboctane", "price/pnw-ulsd", "price/rvo", "price/sf-carb-no-2",
+        "price/sf-carbob", "price/slc-cbob", "price/slc-ulsd", "region/chicago", "region/group-3", "region/pnw",
+        "region/slc"}
 NYMEX_321 = N["series/crack-nymex-3-2-1"]
 
 
@@ -188,17 +194,29 @@ def test_m4_the_shapes_conform_and_reject_a_price_value(module, core, shapes):
     bad.add((T("benchmark/wti"), RDF.value, Literal("75.2", datatype=XSD.decimal)))
     bad.add((NYMEX_321, RDF.value, Literal("21.4", datatype=XSD.decimal)))
     ok, messages = shacl(bad + core, shapes)
+    assert not ok and messages.count(NO_PRICES_MESSAGE) >= 2
+
+
+def test_m4_the_no_prices_shape_covers_the_new_spread_classes(module, core, shapes):
+    """Review round 1, B5: a priced crude differential or price spread fails."""
+    bad = copy(module)
+    for i, cls in enumerate((N.CrudeDifferential, N.PriceSpread)):
+        x = T(f"series/priced-{i}")
+        bad.add((x, RDF.type, cls))
+        bad.add((x, RDF.value, Literal("3.2", datatype=XSD.decimal)))
+    ok, messages = shacl(bad + core, shapes)
     assert not ok and messages.count(NO_PRICES_MESSAGE) == 2
 
 
 # M-5: spread structure ----------------------------------------------------------------------------------------------
 
-def test_m5_a_spread_has_legs_or_blends_and_no_legs_unstated_flag(module, core, shapes):
-    assert (None, N.legsUnstated, None) not in module and (N.legsUnstated, None, None) not in module
+def test_m5_a_spread_states_its_legs_and_no_flag_or_blend_is_left(module, core, shapes):
+    for p in (N.legsUnstated, N.blendOf):
+        assert (None, p, None) not in module and (p, None, None) not in module
     bad = copy(module)
-    bad.add((NYMEX_321, N.blendOf, NYMEX_321))
+    bad.remove((NYMEX_321, N.leg, None))
     ok, messages = shacl(bad + core, shapes)
-    assert not ok and "A crack spread has legs or blends other crack spreads: exactly one." in messages
+    assert not ok and "A crack spread states its legs." in messages
 
 
 # M-6: public sources and quotations --------------------------------------------------------------------------------
@@ -235,24 +253,33 @@ def defined(module: rdflib.Graph) -> list[URIRef]:
                   and str(s).startswith(d.DSBP))
 
 
-def m6(module: rdflib.Graph) -> list[str]:
-    fails = []
-    quoted = {}
-    urls = register_urls()
+def keyed_quotes() -> dict[str, set[str]]:
+    """The source addresses whose recorded passage supports each term, by the term's local path (`terms` column)."""
+    urls, out = register_urls(), {}
     for r in read_csv(HERE / "quotes.csv"):
-        quoted.setdefault(urls.get(r["source"], ""), []).append(r)
+        for path in filter(None, r["terms"].split(";")):
+            out.setdefault(path, set()).add(urls[r["source"]])
+    return out
+
+
+def m6(module: rdflib.Graph) -> list[str]:
+    """Each defined term cites a complete public source; each source it cites has a passage keyed to that term, and
+    it has at least one (review round 1, B3); the fields of question 67 cite the IOSCO principles instead."""
+    fails, keyed = [], keyed_quotes()
     for s in defined(module):
-        cited = list(module.objects(s, DCTERMS.source))
-        public = [c for c in cited if not d._public(module, c)]
-        if not public:
-            fails.append(f"{d.local_id(str(s))} cites no complete public source")
-        if d.local_id(str(s)) in CARRIED_FROM_0057:
-            if URIRef(IOSCO) not in public:
-                fails.append(f"{d.local_id(str(s))} does not cite the IOSCO principles DSBP-DEC-0057 rests on")
-        elif not any(str(c) in quoted for c in public):
-            fails.append(f"{d.local_id(str(s))} cites no source with a recorded quotation")
-        fails += [f"{d.local_id(str(s))} cites the internal source {c}" for c in cited
-                  if str(c).startswith(d.OLD_SOURCE) or d.INTERNAL_IRI.search(str(c))]
+        path = str(s)[len(d.DSBP):]
+        cited = {str(c) for c in module.objects(s, DCTERMS.source)}
+        if not [c for c in cited if not d._public(module, URIRef(c))]:
+            fails.append(f"{path} cites no complete public source")
+        if path in CARRIED_FROM_0057:
+            if IOSCO not in cited:
+                fails.append(f"{path} does not cite the IOSCO principles DSBP-DEC-0057 rests on")
+            continue
+        if not keyed.get(path):
+            fails.append(f"{path} has no passage keyed to it")
+        fails += [f"{path} cites {c} with no passage keyed to it" for c in sorted(cited - keyed.get(path, set()))]
+        fails += [f"{path} cites the internal source {c}" for c in sorted(cited)
+                  if c.startswith(d.OLD_SOURCE) or d.INTERNAL_IRI.search(c)]
     return fails
 
 
@@ -263,7 +290,21 @@ def test_m6_each_defined_term_cites_a_public_source_with_a_quotation(module):
 def test_m6_fails_on_a_copy_without_sources(module):
     bad = copy(module)
     bad.remove((T("benchmark/wti"), DCTERMS.source, None))
-    assert m6(bad) == ["wti cites no complete public source", "wti cites no source with a recorded quotation"]
+    assert m6(bad) == ["benchmark/wti cites no complete public source"]
+
+
+def test_m6_fails_on_a_copy_citing_a_source_with_no_passage_for_the_term(module):
+    bad = copy(module)
+    cme = URIRef(register_urls()["cme-trading-crack-spreads-2024"])
+    bad.add((T("price/usgc-jet"), DCTERMS.source, cme))
+    assert m6(bad) == [f"price/usgc-jet cites {cme} with no passage keyed to it"]
+
+
+def test_m6_each_keyed_term_exists_and_each_keyed_passage_is_on_its_term(module):
+    terms = {str(s)[len(d.DSBP):] for s in defined(module)}
+    for path, urls in keyed_quotes().items():
+        assert path in terms, path
+        assert urls <= {str(c) for c in module.objects(T(path), DCTERMS.source)}, path
 
 
 def test_each_quotation_is_read_on_a_date_and_names_a_listed_source():
@@ -289,8 +330,7 @@ def test_m7_the_leg_structure_stays(module):
     assert m7(module) == []
     ratio = sorted((d.local_id(str(module.value(leg, N.benchmark))), int(module.value(leg, N.barrels)))
                    for leg in module.objects(NYMEX_321, N.leg))
-    assert ratio == [("nymex-ny-harbor-ulsd", 1), ("nymex-rbob", 2), ("nymex-wti", -3)] or \
-        ratio == [("nymex-ny-harbor-ulsd", 1), ("nymex-rbob", 2), ("nymex-wti", 3)]
+    assert ratio == [("nymex-ny-harbor-ulsd", 1), ("nymex-rbob", 2), ("nymex-wti", 3)]
 
 
 def test_m7_fails_on_a_copy_without_the_nymex_spread(module):
@@ -315,6 +355,18 @@ def test_m8_the_example_observation_conforms_and_holds_no_price(module, core, sh
     bad.add((obs[0], RDF.value, Literal("63.1", datatype=XSD.decimal)))
     ok, _ = shacl(module + core + bad, shapes)
     assert not ok
+
+
+def test_m8_an_observation_may_be_of_a_spread_and_needs_no_delivery_period(module, core, shapes, example):
+    """Review round 1, B6 and smaller finding 6: a spread can be observed, and a credit price has no delivery period."""
+    obs = next(example.subjects(RDF.type, N.MarketObservation))
+    of_spread = copy(example)
+    of_spread.set((obs, N.observationOf, NYMEX_321))
+    of_spread.remove((obs, N.deliveryPeriod, None))
+    assert shacl(module + core + of_spread, shapes) == (True, [])
+    of_leg = copy(example)
+    of_leg.set((obs, N.observationOf, next(module.objects(NYMEX_321, N.leg))))
+    assert not shacl(module + core + of_leg, shapes)[0]
 
 
 # M-9: no duplicate spreads -------------------------------------------------------------------------------------------
@@ -362,6 +414,9 @@ def m10(module: rdflib.Graph) -> list[str]:
 
 def test_m10_one_basis_and_one_spot_location(module, core, shapes):
     assert m10(module) == []
+    # Review round 1, B8: a futures price names its contract, not a location.
+    futures = set(module.subjects(N.priceBasis, T("price-basis/futures-settlement")))
+    assert len(futures) == 4 and not [f for f in futures if (f, N.region, None) in module]
     for path in CREDITS:
         assert (T(path), RDF.type, N.MarketPrice) in module
 
@@ -381,7 +436,7 @@ def test_m10_fails_on_a_copy_with_a_basis_and_a_location_dropped(module, core, s
 def test_held_prices_are_excluded_with_a_reason_and_a_way_back(map_rows, module):
     rows = {r["baseline_iri"][len(str(OLD_NS)):]: r for r in map_rows}
     held = {p for p, r in rows.items() if r["note"].startswith("held:")}
-    assert HELD <= held and len(held) == len(b33.HELD)
+    assert held == HELD
     for p in held:
         assert rows[p]["status"] == "excluded" and not rows[p]["new_iri"]
         assert "tier-1 source or a third company" in rows[p]["note"] and (T(p), None, None) not in module
@@ -460,7 +515,9 @@ def test_each_query_returns_its_pinned_answer(module, core, example, name):
     query = (DSBP_ROOT / "regression" / "queries" / f"{name}.rq").read_text(encoding="utf-8")
     want = read_csv(DSBP_ROOT / "regression" / "answers" / f"{name}.csv")
     got = (module + core + example).query(query)
-    assert len(list(got)) == len(want) > 0
+    cols = list(want[0])
+    rows = sorted(tuple("" if r[c] is None else str(r[c]) for c in cols) for r in got)
+    assert rows == sorted(tuple(w[c] for c in cols) for w in want) and rows
 
 
 def test_the_manifest_names_its_questions_and_owed_links(outputs):
@@ -522,7 +579,10 @@ def row(ident: str) -> str:
 def counts(map_rows, baseline, outputs, module):
     files = list(csv.DictReader(outputs["files"].splitlines()))
     status = [r["status"] for r in map_rows]
-    return {"terms": len(d.module_terms(baseline, OLD_NS)), "rows": len(map_rows),
+    term_iris = {str(t) for t in d.module_terms(baseline, OLD_NS)}
+    split = {f"{st}_terms": sum(r["status"] == st and r["baseline_iri"] in term_iris for r in map_rows)
+             for st in ("retained", "modified", "excluded")}
+    return {**split, "terms": len(d.module_terms(baseline, OLD_NS)), "rows": len(map_rows),
             "retained": status.count("retained"), "modified": status.count("modified"),
             "excluded": status.count("excluded"),
             "held": sum(r["note"].startswith("held:") for r in map_rows),
@@ -535,6 +595,12 @@ def test_the_readme_states_the_figures(counts):
     assert figures(r"The baseline's N terms and N source records", text) == [c["terms"], c["rows"] - c["terms"]]
     assert figures(r"N retained, N modified and N excluded", text) == [c["retained"], c["modified"], c["excluded"]]
     assert figures(r"N of the excluded terms are held", text) == [c["held"]]
+    assert figures(r"Of the N terms, N are retained, N modified and N excluded", text) == [
+        c["terms"], c["retained_terms"], c["modified_terms"], c["excluded_terms"]]
+    assert figures(r"Kept, unchanged in meaning \(N\)", text) == [c["retained_terms"]]
+    assert figures(r"Kept, rewritten \(N\)", text) == [c["modified_terms"]]
+    assert figures(r"Excluded \(N\)", text) == [c["excluded_terms"]]
+    assert figures(r"The module file holds N statements", text) == [c["triples"]]
     assert figures(r"The module adds N new terms", text) == [c["new"]]
     assert figures(r"`migration/market-data-files.csv` holds the module's N rows", text) == [c["files"]]
     for key in ("kpi", "priceOf", "seriesOf", "IOSCO", "MV-S-2"):
@@ -551,7 +617,9 @@ def test_the_decision_row_holds_the_status_and_figures(counts):
     assert owner.endswith("Applying it: delegated under DSBP-DEC-0040.") or \
         ("Independent reviewer (Claude Fable 5.2):" in owner
          and owner.endswith("only the status of this decision changed, here, in B33's README and in BUILD-STATUS."))
-    assert figures(r"moves the module's N terms", cells[2]) == [c["terms"]]
+    assert figures(r"[Oo]f the module's N terms, N retained and N modified move to", cells[2]) == [
+        c["terms"], c["retained_terms"], c["modified_terms"]]
+    assert figures(r"the other N are excluded", cells[2]) == [c["excluded_terms"]]
     assert figures(r"`migration/market-data-term-map.csv` has N rows", cells[2]) == [c["rows"]]
     assert not re.search(r"\d held", text)
 

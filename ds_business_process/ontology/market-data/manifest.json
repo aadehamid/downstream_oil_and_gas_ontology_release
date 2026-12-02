@@ -12,7 +12,10 @@
     }
   },
   "owed": {
-    "kpi": "the range of priceOf and seriesOf and every link from a market price or a crack spread to a measure wait for the kpi module (batch B35), which 1.2's module required"
+    "kpi": "the range of priceOf and seriesOf and every link from a market price or a crack spread to a measure wait for the kpi module (batch B35), which 1.2's module required",
+    "question 67": "two of its fields, the commodity with its specification and the marker a differential is set against, have no property yet; they are stated only in each price's definition (the grade link goes in the integration module)",
+    "futures delivery points": "the delivery point of each futures contract; only spot prices name a pricing location in 1.0",
+    "held terms": "each held price, location and property returns as a new term when a tier-1 source or a third company is found (see the map's notes)"
   },
   "baseline": {
     "module": "market-data",
@@ -35,10 +38,10 @@
   },
   "example": "ds_business_process/batches/B33-market-data-module/example-observations.ttl: test data for the market-observation shape, never in the package (new-module.md rule 9)",
   "quotations": "the passages the module's terms rest on are in batch B33's quotes.csv, which stays out of the package: they are their publishers' text, quoted for citation, not CC BY 4.0",
-  "triples": 703,
+  "triples": 629,
   "approved_by": null,
   "files": {
-    "market-data-shapes.ttl": "7b854f383d7fab4451204d1be1d89f3099b7ff35e7f5fbf618113236040d1039",
-    "market-data.ttl": "04c358d1dcd6c3deb51b3217ade1bcd4b683a961f0588bfa19b0e0eb2601febd"
+    "market-data-shapes.ttl": "e37fb9491690bc650685b1533de419d8351d3c44d2b1342e81e0f28d4525fcd8",
+    "market-data.ttl": "d514d1dfb0d64d8099951f25bf8b8890492357c8d8ad27d7310f023755bacd09"
   }
 }

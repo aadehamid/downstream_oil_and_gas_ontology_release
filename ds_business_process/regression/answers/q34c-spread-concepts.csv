@@ -1,4 +1,4 @@
 spread,price,kind,location
-https://w3id.org/ds-bp/ontology/series/crack-nymex-3-2-1,https://w3id.org/ds-bp/ontology/benchmark/nymex-ny-harbor-ulsd,https://w3id.org/ds-bp/ontology/benchmark-kind/product-benchmark,https://w3id.org/ds-bp/ontology/region/new-york-harbor
+https://w3id.org/ds-bp/ontology/series/crack-nymex-3-2-1,https://w3id.org/ds-bp/ontology/benchmark/nymex-ny-harbor-ulsd,https://w3id.org/ds-bp/ontology/benchmark-kind/product-benchmark,
 https://w3id.org/ds-bp/ontology/series/crack-nymex-3-2-1,https://w3id.org/ds-bp/ontology/benchmark/nymex-rbob,https://w3id.org/ds-bp/ontology/benchmark-kind/product-benchmark,
 https://w3id.org/ds-bp/ontology/series/crack-nymex-3-2-1,https://w3id.org/ds-bp/ontology/benchmark/nymex-wti,https://w3id.org/ds-bp/ontology/benchmark-kind/crude-marker,

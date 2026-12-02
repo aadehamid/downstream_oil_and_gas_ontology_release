@@ -16,7 +16,7 @@ stand-in decision pack 2, MV-S-2 and its check of the held rows). It:
   says so in the old term's map row: a kept term must keep its local path (check V2), and these paths would carry the
   company's or the product's name into the reference (check V5);
 * adds the terms the evidence asks for: the price spread and crude differential classes, the price basis and its code
-  list, three pricing locations, and the market observation with the fields competency question 67 locks
+  list, four pricing locations, and the market observation with the fields competency question 67 locks
   (DSBP-DEC-0057), whose records stay outside the ontology;
 * leaves out every link to the kpi module's measures (`priceOf`, `seriesOf`), since that module is not built: the
   properties stay, without a range, and the links are owed.
@@ -130,23 +130,21 @@ FUTURES = T("price-basis/futures-settlement")
 SPOT = T("price-basis/spot")
 CRUDE_MARKER = T("benchmark-kind/crude-marker")
 PRODUCT_BENCHMARK = T("benchmark-kind/product-benchmark")
-COMPLIANCE_COST = T("benchmark-kind/compliance-cost")
-USGC, LA, NYH = T("region/usgc"), T("region/la"), T("region/new-york-harbor")
+USGC, NYH = T("region/usgc"), T("region/new-york-harbor")
 CUSHING, MONT_BELVIEU = T("region/cushing"), T("region/mont-belvieu")
 
 # Retained terms: the baseline's labels, definition, notation, scheme, top-concept link and range stay; their
 # citations of 1.2's decisions leave, and each gains a public source.
 RETAINED = {
-    "Leg": ["cme-trading-crack-spreads-2024", "cvi-10k"],
-    "barrels": ["cme-trading-crack-spreads-2024", "cvi-10k"],
-    "benchmark": ["cme-trading-crack-spreads-2024"],
-    "leg": ["cme-trading-crack-spreads-2024", "cvi-10k"],
+    "Leg": ["cme-trading-crack-spreads-2024", "cvi-10k", "dk-10k", "mpc-10k"],
+    "barrels": ["cme-trading-crack-spreads-2024", "cvi-10k", "mpc-10k"],
+    "benchmark": ["cme-trading-crack-spreads-2024", "cvi-10k"],
+    "leg": ["cme-trading-crack-spreads-2024", "cvi-10k", "dk-10k", "mpc-10k"],
     "benchmarkKind": ["eia-spot-definitions", "dk-10k"],
-    "blendOf": ["psx-10k"],
     "BenchmarkKind": ["eia-spot-definitions", "dk-10k"],
     "benchmark-kind/crude-marker": ["eia-spot-definitions", "dk-10k", "dino-10k"],
-    "benchmark-kind/product-benchmark": ["vlo-10k", "pbf-10k", "dk-10k", "mpc-10k"],
-    "benchmark/nymex-wti": ["cme-trading-crack-spreads-2024", "cme-cl-contract-specs"],
+    "benchmark-kind/product-benchmark": ["dk-10k", "mpc-10k", "pbf-10k"],
+    "benchmark/nymex-wti": ["cme-trading-crack-spreads-2024"],
     "leg/crack-nymex-3-2-1--nymex-ny-harbor-ulsd": [],
     "leg/crack-nymex-3-2-1--nymex-rbob": [],
     "leg/crack-nymex-3-2-1--nymex-wti": [],
@@ -164,7 +162,7 @@ MODIFIED = {
     "Benchmark": dict(
         definition="A market price that the industry uses as a reference, or marker, for pricing other crude streams "
                    "or products, or as a leg of a price spread.",
-        sources=["eia-spot-definitions", "dk-10k", "dino-10k", "pbf-10k"],
+        sources=["dino-10k", "dk-10k", "eia-spot-definitions"],
         extra=[(RDFS.subClassOf, T("MarketPrice"))]),
     "BenchmarkSeries": dict(
         label="crack spread", alt=["benchmark series"],
@@ -202,49 +200,32 @@ MODIFIED = {
               "the kpi module is not built yet."),
     "region": dict(
         label="pricing location", alt=["region"],
-        definition="The location specified in the price's spot or futures contract for delivery.",
-        sources=["eia-spot-definitions"], extra=[(RDFS.domain, T("MarketPrice"))]),
-    "benchmark-kind/compliance-cost": dict(
-        definition="A published compliance cost, such as the RVO cost, that a price spread may deduct from its product "
-                   "legs.",
-        sources=["src-epa-rfs-001", "vlo-10k"]),
+        definition="The location specified for delivery of the product or crude that a spot price is for.",
+        sources=["eia-spot-definitions"], drop=[RDFS.range],
+        scope="Only a spot price names a pricing location here. A futures price is identified by its contract, whose "
+              "delivery terms the exchange sets; the delivery point of each contract is owed to a later batch."),
     "benchmark/nymex-rbob": dict(
-        definition="The NYMEX RBOB Gasoline futures contract, a gasoline leg of the NYMEX 3:2:1 crack spread.",
-        sources=["cme-trading-crack-spreads-2024", "cme-cl-contract-specs"]),
+        definition="The NYMEX RBOB Gasoline futures contract, the gasoline leg of the NYMEX 3:2:1 crack spread.",
+        sources=["cme-trading-crack-spreads-2024"]),
     "benchmark/nymex-ny-harbor-ulsd": dict(
         definition="The NYMEX NY Harbor ULSD futures contract (ticker HO), the diesel leg of the NYMEX 3:2:1 crack "
                    "spread, quoted in U.S. dollars and cents per gallon.",
-        sources=["cme-trading-crack-spreads-2024", "cme-ho-contract-specs"], region=NYH),
+        sources=["cme-trading-crack-spreads-2024", "cme-ho-contract-specs"]),
     "benchmark/wti": dict(
         label="WTI Cushing crude, spot",
         definition="The spot price of West Texas Intermediate crude oil at Cushing, Oklahoma, a crude stream that "
                    "serves as a marker for pricing a number of other crude streams.",
-        sources=["eia-spot-definitions", "dk-10k", "dino-10k"], basis=SPOT, region=CUSHING),
+        sources=["dino-10k", "eia-spot-definitions"], basis=SPOT, region=CUSHING),
     "benchmark/usgc-cbob": dict(
         label="U.S. Gulf Coast CBOB",
-        definition="The spot price of CBOB, a conventional gasoline blendstock for oxygenate blending, for delivery in "
-                   "any port city along the coastline of Texas and Louisiana.",
-        sources=["eia-spot-definitions", "vlo-10k", "dk-10k", "mpc-10k"], basis=SPOT, region=USGC),
+        definition="The spot price of CBOB gasoline for delivery in any port city along the coastline of Texas and "
+                   "Louisiana.",
+        sources=["dk-10k", "eia-spot-definitions", "mpc-10k", "vlo-10k"], basis=SPOT, region=USGC),
     "benchmark/usgc-ulsd": dict(
         label="U.S. Gulf Coast ULSD",
         definition="The spot price of ultra-low sulfur diesel, No. 2 diesel fuel with no more than 15 parts per million "
                    "of sulfur, for delivery in any port city along the coastline of Texas and Louisiana.",
-        sources=["eia-spot-definitions", "vlo-10k", "dk-10k", "mpc-10k"], basis=SPOT, region=USGC),
-    "benchmark/la-carbob": dict(
-        label="Los Angeles CARBOB",
-        definition="The spot price of CARBOB, California reformulated gasoline blendstock for oxygenate blending, for "
-                   "delivery in any port city in southern California.",
-        sources=["eia-spot-definitions", "pbf-10k", "vlo-10k", "mpc-10k"], basis=SPOT, region=LA),
-    "benchmark/la-carb-diesel": dict(
-        label="Los Angeles CARB diesel",
-        definition="The spot price of ultra-low sulfur diesel made to the California Air Resources Board's "
-                   "specification (CARB diesel), for delivery in any port city in southern California.",
-        sources=["eia-spot-definitions", "pbf-10k", "mpc-10k"], basis=SPOT, region=LA),
-    "price/nyh-cbob": dict(
-        label="New York Harbor CBOB",
-        definition="The spot price of CBOB, a conventional gasoline blendstock for oxygenate blending, for delivery in "
-                   "New York Harbor.",
-        sources=["eia-spot-definitions", "pbf-10k", "vlo-10k"], basis=SPOT, region=NYH),
+        sources=["dk-10k", "eia-spot-definitions", "mpc-10k", "vlo-10k"], basis=SPOT, region=USGC),
     "price/nyh-ulsd": dict(
         label="New York Harbor ULSD",
         definition="The spot price of ultra-low sulfur diesel, No. 2 diesel fuel with no more than 15 parts per million "
@@ -268,16 +249,11 @@ MODIFIED = {
         label="D6 (renewable fuel) RIN price",
         definition="The market price of a separated Renewable Identification Number (RIN) with the D code 6, which "
                    "denotes fuel categorized as renewable fuel under the Renewable Fuel Standard.",
-        sources=["ecfr-40-80-1425", "ecfr-40-80-2", "src-epa-rfs-001"]),
-    "price/rvo": dict(
-        label="RVO compliance cost",
-        definition="The average market cost, per barrel, of the RINs a refiner or importer must retire to meet its "
-                   "Renewable Volume Obligation under the Renewable Fuel Standard.",
-        sources=["src-epa-rfs-001", "vlo-10k"]),
+        sources=["ecfr-40-80-2", "src-epa-rfs-001"]),
     "series/crack-nymex-3-2-1": dict(
         definition="The exchange-traded crack spread: three NYMEX WTI crude oil futures against two RBOB gasoline "
                    "futures and one NY Harbor ULSD futures.",
-        sources=["cme-trading-crack-spreads-2024", "cme-fresh-trading-room-2026-07-14"],
+        sources=["cme-fresh-trading-room-2026-07-14", "cme-trading-crack-spreads-2024"],
         scope="Shares the name 3-2-1 with regional crack spreads that refiners publish, which use other legs, such as a "
               "Gulf Coast crude and Gulf Coast products; those are different spreads (competency question 31)."),
     "region/usgc": dict(
@@ -296,6 +272,59 @@ for key in ("benchmark/nymex-wti", "benchmark/nymex-rbob", "benchmark/nymex-ny-h
     MODIFIED.get(key, {}).setdefault("basis", FUTURES)
 FUTURES_RETAINED = {"benchmark/nymex-wti": FUTURES}
 
+# What changed in each modified term, for its map row (review round 1, B4).
+CHANGE_NOTES = {
+    "MarketPrice": "the definition no longer ties a price to the kpi module or to one company's pricing views; it is "
+                   "now the general class of named prices, with \"price assessment\" as another name, and the class "
+                   "the kept benchmarks and prices belong to",
+    "Benchmark": "the definition is the industry's marker or reference price, not a price a series is built from; a "
+                 "compliance cost is no longer a benchmark (the compliance-cost kind is held); it becomes a kind of "
+                 "market price, so the spot-location shape applies to it",
+    "BenchmarkSeries": "narrowed from one published series of any market measure to a crack spread, the only kind of "
+                       "series the module keeps; relabelled \"crack spread\" with the old label kept as another "
+                       "name; it becomes a kind of the new price spread class; three companies' regional cracks are "
+                       "quoted as examples on the class instead of being kept as instances",
+    "Series": "relabelled \"market prices and spreads\"; the code list now holds the kept prices, benchmarks and "
+              "the one kept spread",
+    "MarketRegions": "relabelled \"pricing locations\"; it no longer lists one company's crack-series markets but "
+                     "the delivery locations of spot prices, each with EIA's definition",
+    "priceOf": "its range, the kpi module's measure class, is dropped and owed with every link from a price to a "
+               "measure; the definition no longer names one company's pricing views",
+    "seriesOf": "its range, the kpi module's measure class, is dropped and owed with every link from a crack spread "
+                "to a measure",
+    "region": "relabelled \"pricing location\"; it no longer names a refining region, only the delivery location "
+              "of a spot price; its range, the core's concept class, is dropped, since its values are the pricing "
+              "locations",
+    "benchmark/nymex-rbob": "the sentence naming one company's use of the contract leaves; it gains the futures "
+                            "settlement price basis",
+    "benchmark/nymex-ny-harbor-ulsd": "the sentence naming one company's name for the leg leaves, and its unit is "
+                                      "stated; it gains the futures settlement price basis",
+    "benchmark/wti": "narrowed from \"the WTI crude price\" of one company's crack spread to the WTI spot price at "
+                     "Cushing, the marker EIA defines; it gains the spot basis and the Cushing location",
+    "benchmark/usgc-cbob": "relabelled with the place written out; defined as the Gulf Coast spot price, from three "
+                           "companies and EIA's location, not as one company's marketing benchmark",
+    "benchmark/usgc-ulsd": "relabelled with the place written out; defined from EIA's product and location "
+                           "definitions and three companies, not as one company's marketing benchmark",
+    "price/nyh-ulsd": "relabelled with the place written out; defined from EIA's product and location definitions, "
+                      "not as one company's view; one company's cash-and-basis reporting leaves",
+    "price/usgc-jet": "relabelled with the place written out; defined from EIA's product and location definitions, "
+                      "not as one company's view",
+    "price/propane-mt-belvieu-non-tet": "generalised from non-TET propane to the Mont Belvieu propane spot price EIA "
+                                        "defines, since no source read separates the two; its local path and notation "
+                                        "keep \"non-tet\" because a kept term keeps its name (DSBP-DEC-0091)",
+    "price/biodiesel-d4-rin": "relabelled; defined from the eCFR's RIN and D-code rules and EPA, not as one "
+                              "company's view",
+    "price/ethanol-d6-rin": "relabelled; defined from the eCFR's separated-RIN definition and EPA, not as one "
+                            "company's view",
+    "series/crack-nymex-3-2-1": "the sentence comparing it with one company's benchmarks leaves, replaced by a scope "
+                                "note on regional cracks with other legs; the label is the baseline's, though CME's "
+                                "page names the RB, HO and CL contracts, not \"NYMEX 3:2:1\"",
+    "region/usgc": "relabelled with the place written out; defined by EIA's U.S. Gulf Coast delivery location, not "
+                   "one company's crack-series market",
+    "region/la": "relabelled with the place written out; defined by EIA's Los Angeles delivery location, not one "
+                 "company's crack-series market; no kept price uses it now that the Los Angeles prices are held",
+}
+
 # Kept prices whose local path names an internal price ID or a price reporter's product: excluded under the old IRI,
 # their meaning carried by a new term (V2 keeps a kept term's local path; V5 refuses the name).
 SUCCESSORS = {
@@ -310,7 +339,7 @@ NEW_CLASSES = {
     "PriceSpread": ("price spread",
                     "The difference between two market prices, or between a basket of market prices in stated ratios, "
                     "used as a market indicator.",
-                    ["cme-trading-crack-spreads-2024", "mpc-10k", "psx-10k", "dino-10k"], []),
+                    ["cme-trading-crack-spreads-2024", "dino-10k", "dk-10k", "mpc-10k", "psx-10k"], []),
     "CrudeDifferential": ("crude differential",
                           "A price spread between a crude stream and a marker crude, each at a stated location; "
                           "refiners also call a stream's discount to the marker a sweet or sour differential.",
@@ -330,9 +359,10 @@ NEW_PROPERTIES = {
                    "exchange's daily settlement, or by a kind of wholesale sale.",
                    ["eia-spot-definitions", "eia-pmm-glossary", "ice-brent-futures"], T("MarketPrice"), SKOS.Concept),
     "observationOf": (OWL.ObjectProperty, "observation of",
-                      "The market price the record is an observation of. Through it the record has its commodity, its "
-                      "location or delivery basis and, for a spread, the marker it is set against.",
-                      OBSERVATION_SOURCES, T("MarketObservation"), T("MarketPrice")),
+                      "The market price or price spread the record is an observation of. Through it the record has "
+                      "that price's location and price basis; the commodity and, for a differential, the marker are "
+                      "stated only in the price's definition until properties for them are built.",
+                      OBSERVATION_SOURCES, T("MarketObservation"), None),
     "assessedFor": (OWL.DatatypeProperty, "assessed for",
                     "The date and time the price is set for.", OBSERVATION_SOURCES, T("MarketObservation"),
                     XSD.dateTime),
@@ -373,8 +403,8 @@ NEW_LOCATIONS = {
     "cushing": ("Cushing",
                 "Cushing, Oklahoma, the domestic spot market in which West Texas Intermediate crude oil is traded."),
     "henry-hub": ("Henry Hub",
-                  "The natural gas pricing point named in the Henry Hub natural gas spot price that the U.S. Energy "
-                  "Information Administration publishes, in dollars per million Btu."),
+                  "The natural gas pricing location of the spot price series the U.S. Energy Information "
+                  "Administration publishes as the Henry Hub natural gas spot price."),
 }
 LOCATION_SOURCES = {"henry-hub": ["eia-henry-hub-spot"]}
 NEW_PRICES = {
@@ -407,6 +437,12 @@ CRUDE_DIFFERENTIAL_EXAMPLE = ("dk-10k", "The WTI Cushing less WTI Midland spread
 
 # Why each excluded term leaves, by group, from the wave-1 disposition and stand-in decision pack 2.
 HELD = {
+    "benchmark-kind/compliance-cost": "a compliance cost deducted from a spread",
+    "blendOf": "a crack spread blended from other crack spreads",
+    "benchmark/la-carb-diesel": "Los Angeles CARB diesel",
+    "benchmark/la-carbob": "Los Angeles CARBOB",
+    "price/nyh-cbob": "New York Harbor CBOB",
+    "price/rvo": "the RVO compliance cost",
     "benchmark/ans": "Alaska North Slope crude",
     "benchmark/chicago-cbob": "Chicago CBOB",
     "benchmark/chicago-ulsd": "Chicago ULSD",
@@ -441,6 +477,21 @@ HELD_REASON = {
     "benchmark/chicago-ulsd": "two companies (Marathon Petroleum, PBF) name it, and no tier-1 definition could be read",
     "price/group-cbob": "one company (CVR) names it, and no tier-1 definition of the price could be read",
     "price/group-ulsd": "one company (CVR) names it, and no tier-1 definition of the price could be read",
+    "benchmark-kind/compliance-cost": "no passage read says a spread deducts a compliance cost from its product legs, "
+                                      "and no kept benchmark has this kind",
+    "blendOf": "one company names a blended crack spread and its passage does not describe the blend; the only "
+               "blended spread is excluded",
+    "benchmark/la-carb-diesel": "two companies (Marathon Petroleum, PBF) name a Los Angeles CARB diesel price; Valero "
+                                "reports CARB diesel under U.S. West Coast, not Los Angeles; EIA's definitions name no "
+                                "CARB diesel",
+    "benchmark/la-carbob": "two companies (Marathon Petroleum, PBF) name a Los Angeles CARBOB price; Valero reports "
+                           "CARBOB 87 under U.S. West Coast, not Los Angeles; EIA's definitions name no CARBOB",
+    "price/nyh-cbob": "no passage read names CBOB at New York Harbor: PBF names New York Harbor product values in "
+                      "general, and Valero reports CBOB under North Atlantic",
+    "price/rvo": "the RVO cost is one company's published measure (Valero); EPA defines the obligation, not a market "
+                 "cost",
+    "price/cbot-sbo": "no page defining the soybean oil futures contract was read (the exchange's page did not load "
+                      "its text), and fewer than three refiners report it",
     "price/butane-mt-belvieu-non-tet": "Mont Belvieu is in the module through propane, but no tier-1 source defines a "
                                        "butane price and fewer than three companies report one",
 }
@@ -454,6 +505,11 @@ PLATFORM_PROPERTIES = ("enumerates", "groupColumn", "idColumn", "nameColumn", "p
 
 def exclusion_reason(path: str) -> str:
     """The reason in the map's note for an excluded term, by its local path."""
+    if path == "price/mpr-750":
+        return ("its local path names an internal price ID, which the reference may not carry; it was the natural gas "
+                "futures settlement price, and no page defining that contract was read, so it is excluded; the module "
+                f"defines instead the Henry Hub natural gas spot price, dsbp:{SUCCESSORS[path]}, a different price "
+                f"(spot, not futures settlement) on the same hub, from EIA's published series ({DECISION})")
     if path in SUCCESSORS:
         return (f"its local path names {'an internal price ID' if 'mpr' in path else 'a price reporter'}, which the "
                 f"reference may not carry; its meaning continues as the new term dsbp:{SUCCESSORS[path]}, defined "
@@ -519,6 +575,38 @@ def kept_paths() -> list[str]:
 
 def status(path: str) -> str:
     return "retained" if path in RETAINED else "modified" if path in MODIFIED else "excluded"
+
+
+# The fields of question 67 rest on DSBP-DEC-0057's decided record of the IOSCO principles and three agencies'
+# methodologies (read 2026-11-29), not on passages in quotes.csv: the PDFs did not open again on 2026-12-02.
+CARRIED_FROM_0057 = ("MarketObservation", "observationOf", "assessedFor", "deliveryPeriod", "priceUnit",
+                     "methodologyVersion")
+
+
+def quote_keys() -> dict[str, set[str]]:
+    """The sources whose recorded passage supports each term, by the term's local path (quotes.csv, `terms`)."""
+    out: dict[str, set[str]] = {}
+    for r in read_csv(HERE / "quotes.csv"):
+        for path in filter(None, r["terms"].split(";")):
+            out.setdefault(path, set()).add(r["source"])
+    return out
+
+
+def check_cited_sources(g: rdflib.Graph) -> None:
+    """Each defined term cites exactly the sources with a recorded passage keyed to it: no source without its passage,
+    and no keyed passage left uncited (review round 1, B3)."""
+    keyed, urls, bad = quote_keys(), {k: URIRef(r["url"]) for k, r in sources().items()}, []
+    for s in sorted(set(g.subjects(SKOS.definition, None))):
+        path = str(s)[len(str(N)):]
+        if not str(s).startswith(str(N)) or path in CARRIED_FROM_0057:
+            continue
+        cited = set(g.objects(s, DCTERMS.source))
+        want = {urls[k] for k in keyed.get(path, ())}
+        if cited != want:
+            bad.append(f"{path}: cites {sorted(map(str, cited - want))} without a passage; "
+                       f"passages from {sorted(map(str, want - cited))} uncited")
+    if bad:
+        raise ValueError("\n".join(bad))
 
 
 def add_source_records(g: rdflib.Graph) -> None:
@@ -626,7 +714,8 @@ def build_module(baseline: rdflib.Graph, core: rdflib.Graph) -> rdflib.Graph:
         g.add((s, RDFS.label, Literal(label, lang=EN)))
         g.add((s, SKOS.definition, Literal(definition, lang=EN)))
         g.add((s, RDFS.domain, domain))
-        g.add((s, RDFS.range, rng))
+        if rng is not None:
+            g.add((s, RDFS.range, rng))
         for kk in keys:
             g.add((s, DCTERMS.source, src(kk)))
     scheme = T("PriceBasis")
@@ -663,6 +752,7 @@ def build_module(baseline: rdflib.Graph, core: rdflib.Graph) -> rdflib.Graph:
     g.add((ONTOLOGY, DCTERMS.title, Literal(TITLE, lang=EN)))
     g.add((ONTOLOGY, DCTERMS.description, Literal(DESCRIPTION, lang=EN)))
     g.add((ONTOLOGY, DCTERMS.rights, Literal(RIGHTS, lang=EN)))
+    check_cited_sources(g)
     add_source_records(g)
     return g
 
@@ -691,10 +781,10 @@ def prop(g: rdflib.Graph, shape, path, **kw) -> BNode:
 
 
 def build_shapes() -> rdflib.Graph:
-    global _BLANKS
-    _BLANKS = itertools.count()
     """1.2's shapes on the kept terms, at their new IRIs, without the platform properties and the measure classes that
     are owed; the price-location and market-observation shapes are new."""
+    global _BLANKS
+    _BLANKS = itertools.count()
     g = rdflib.Graph()
     g.bind("dsbp", N)
     g.bind("shp", SHP)
@@ -704,7 +794,7 @@ def build_shapes() -> rdflib.Graph:
     s = SHP.Benchmark
     g.add((s, RDF.type, SH.NodeShape))
     g.add((s, SH.targetClass, T("Benchmark")))
-    prop(g, s, N.benchmarkKind, minCount=1, maxCount=1, in_=[CRUDE_MARKER, PRODUCT_BENCHMARK, COMPLIANCE_COST])
+    prop(g, s, N.benchmarkKind, minCount=1, maxCount=1, in_=[CRUDE_MARKER, PRODUCT_BENCHMARK])
     prop(g, s, N.priceBasis, minCount=1, maxCount=1)
 
     s = SHP.Defined
@@ -751,13 +841,13 @@ def build_shapes() -> rdflib.Graph:
 
     s = SHP.NoPrices
     g.add((s, RDF.type, SH.NodeShape))
-    for t in targets:
+    for t in targets + [T("PriceSpread")]:
         g.add((s, SH.targetClass, t))
     g.add((s, SH.closed, Literal(True)))
     g.add((s, SH.message, Literal("A series or benchmark carries its definition, never a price.")))
     ignored = nb()
     Collection(g, ignored, [RDF.type, SKOS.prefLabel, SKOS.notation, SKOS.definition, SKOS.altLabel, SKOS.scopeNote,
-                            SKOS.inScheme, SKOS.topConceptOf, DCTERMS.source, N.region, N.seriesOf, N.leg, N.blendOf,
+                            SKOS.inScheme, SKOS.topConceptOf, DCTERMS.source, N.region, N.seriesOf, N.leg,
                             N.benchmarkKind, N.priceOf, N.priceBasis])
     g.add((s, SH.ignoredProperties, ignored))
 
@@ -790,19 +880,9 @@ def build_shapes() -> rdflib.Graph:
     s = SHP.Series
     g.add((s, RDF.type, SH.NodeShape))
     g.add((s, SH.targetClass, T("BenchmarkSeries")))
-    g.add((s, SH.message, Literal("A crack spread has legs or blends other crack spreads: exactly one.")))
+    g.add((s, SH.message, Literal("A crack spread states its legs.")))
     prop(g, s, N.seriesOf, nodeKind=SH.IRI, maxCount=1)
-    prop(g, s, N.leg, **{"class": T("Leg")})
-    prop(g, s, N.blendOf, **{"class": T("BenchmarkSeries")})
-    x1, x2 = nb(), nb()
-    for x, path in ((x1, N.leg), (x2, N.blendOf)):
-        pb = nb()
-        g.add((x, SH.property, pb))
-        g.add((pb, SH.path, path))
-        g.add((pb, SH.minCount, Literal(1)))
-    xs = nb()
-    Collection(g, xs, [x1, x2])
-    g.add((s, SH.xone, xs))
+    prop(g, s, N.leg, **{"class": T("Leg")}, minCount=1, message=Literal("A crack spread states its legs."))
 
     s = SHP.SpotLocation
     g.add((s, RDF.type, SH.NodeShape))
@@ -834,9 +914,17 @@ def build_shapes() -> rdflib.Graph:
     ign = nb()
     Collection(g, ign, [RDF.type])
     g.add((s, SH.ignoredProperties, ign))
-    prop(g, s, N.observationOf, **{"class": T("MarketPrice")}, minCount=1, maxCount=1)
+    of = prop(g, s, N.observationOf, minCount=1, maxCount=1)
+    kinds = []
+    for cls in (T("MarketPrice"), T("PriceSpread")):
+        k = nb()
+        g.add((k, SH["class"], cls))
+        kinds.append(k)
+    either = nb()
+    Collection(g, either, kinds)
+    g.add((of, SH["or"], either))
     prop(g, s, N.assessedFor, datatype=XSD.dateTime, minCount=1, maxCount=1)
-    prop(g, s, N.deliveryPeriod, datatype=XSD.string, minCount=1, maxCount=1)
+    prop(g, s, N.deliveryPeriod, datatype=XSD.string, maxCount=1)
     prop(g, s, N.priceUnit, datatype=XSD.string, minCount=1, maxCount=1)
     prop(g, s, N.methodologyVersion, datatype=XSD.string, minCount=1, maxCount=1)
     prop(g, s, DCTERMS.source, nodeKind=SH.IRI, minCount=1, maxCount=1)
@@ -849,11 +937,11 @@ SHAPE_DISPOSITIONS = {
     "Defined": ("modified", "one or more public sources, not exactly one; the measure class and the free-text "
                             "reported-as values leave; a price names at most one pricing location and one price basis"),
     "Leg": ("retained", "the same shape, at the new IRIs"),
-    "NoPrices": ("modified", "its message word for word; the excluded properties leave its ignored list and the price "
-                             "basis joins it"),
+    "NoPrices": ("modified", "its message word for word; it also covers the new price spread class; the excluded "
+                             "properties leave its ignored list and the price basis joins it"),
     "Region": ("modified", "the refining regions leave; the pricing locations and the price-basis list are closed"),
-    "Series": ("modified", "legs or a blend, exactly one; the legs-unstated flag, the RIN flag and the internal ID "
-                           "leave; the measure link is optional while it is owed"),
+    "Series": ("modified", "a crack spread states its legs; blends are held, and the legs-unstated flag, the RIN flag "
+                           "and the internal ID leave; the measure link is optional while it is owed"),
     "MarketPrice": ("excluded", "it checked the company's note on how each price's definition was built and the "
                                 "reported-as values"),
     "SeriesEnumeration": ("excluded", "its class is excluded"),
@@ -892,13 +980,16 @@ def term_rows(baseline: rdflib.Graph) -> list[dict]:
             out.append({"baseline_iri": str(term), "new_iri": "", "status": "excluded",
                         "note": exclusion_reason(path)})
             continue
-        if st == "retained":
+        if st == "retained" and path.startswith("leg/"):
+            note = (f"moved to the new namespace with its local path, the module segment dropped; unchanged, and, as "
+                    f"before, citing no source itself: the spread it belongs to cites them ({DECISION})")
+        elif st == "retained":
             note = (f"moved to the new namespace with its local path, the module segment dropped; its label, "
                     f"definition, notation and scheme are unchanged, and it cites a public source in place of 1.2's "
                     f"decisions ({DECISION})")
         else:
-            note = (f"moved to the new namespace with its local path; its definition, and where one company was named "
-                    f"its label, are rewritten from public sources ({DECISION})")
+            note = (f"moved to the new namespace with its local path; {CHANGE_NOTES[path]}; its definition is "
+                    f"rewritten from public sources ({DECISION})")
         out.append({"baseline_iri": str(term), "new_iri": str(d._same_predicate(term)), "status": st, "note": note})
     for s in sorted(d.source_records(baseline), key=str):
         local = str(s)[len(d.OLD_SOURCE):]
@@ -1011,8 +1102,9 @@ QUERY_TEXT = {
         "  OPTIONAL { ?price dsbp:region ?location }\n"
         "}\n"),
     "q67-observation-fields": (
-        "# Q67 What must a market observation carry? The fields whose domain is the market observation; the commodity, "
-        "its location and its marker come through the market price it observes.\n" + PREFIXES +
+        "# Q67 What must a market observation carry? The fields whose domain is the market observation; the location "
+        "and price basis come through the price it observes. Two of the question's fields are owed: the commodity "
+        "and its specification, and the marker of a differential, have no property yet.\n" + PREFIXES +
         "SELECT ?field WHERE {\n"
         "  ?field rdfs:domain dsbp:MarketObservation .\n"
         "}\n"),
@@ -1024,7 +1116,7 @@ ANSWERS = {
                          [(NYMEX, T("benchmark/nymex-ny-harbor-ulsd"), "1"), (NYMEX, T("benchmark/nymex-rbob"), "2"),
                           (NYMEX, T("benchmark/nymex-wti"), "3")]),
     "q34c-spread-concepts": (["spread", "price", "kind", "location"],
-                             [(NYMEX, T("benchmark/nymex-ny-harbor-ulsd"), PRODUCT_BENCHMARK, NYH),
+                             [(NYMEX, T("benchmark/nymex-ny-harbor-ulsd"), PRODUCT_BENCHMARK, ""),
                               (NYMEX, T("benchmark/nymex-rbob"), PRODUCT_BENCHMARK, ""),
                               (NYMEX, T("benchmark/nymex-wti"), CRUDE_MARKER, "")]),
     "q67-observation-fields": (["field"], [(T(p),) for p in ("assessedFor", "deliveryPeriod", "methodologyVersion",
@@ -1054,7 +1146,14 @@ def manifest(module_text: bytes, shapes_text: bytes, triples: int) -> str:
         "requires": {"core": {"path": "ds_business_process/ontology/core/core.ttl",
                               "version": "the working core; no release yet, so no version or checksum to pin"}},
         "owed": {"kpi": "the range of priceOf and seriesOf and every link from a market price or a crack spread to a "
-                        "measure wait for the kpi module (batch B35), which 1.2's module required"},
+                        "measure wait for the kpi module (batch B35), which 1.2's module required",
+                 "question 67": "two of its fields, the commodity with its specification and the marker a differential "
+                                "is set against, have no property yet; they are stated only in each price's "
+                                "definition (the grade link goes in the integration module)",
+                 "futures delivery points": "the delivery point of each futures contract; only spot prices name a "
+                                            "pricing location in 1.0",
+                 "held terms": "each held price, location and property returns as a new term when a tier-1 source or a "
+                               "third company is found (see the map's notes)"},
         "baseline": {"module": MODULE, "version": "1.1.0",
                      "path": "business_architecture/ontology/releases/market-data/1.1.0/market-data.ttl"},
         "decisions": [DECISION],

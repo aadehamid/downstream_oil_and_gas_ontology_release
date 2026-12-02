@@ -180,7 +180,6 @@ https://w3id.org/mpc/ontology/source/mpc-performance-measures-evidence
 https://ww2.arb.ca.gov/our-work/programs/low-carbon-fuel-standard/about
 https://www.argusmedia.com/-/media/Files/methodology/argus-us-products.ashx
 https://www.cmegroup.com/articles/2024/trading-crack-spreads.html
-https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude.contractSpecs.html
 https://www.cmegroup.com/markets/energy/refined-products/heating-oil.contractSpecs.html
 https://www.cmegroup.com/newsletters/fresh-from-the-trading-room/2026-07-14.html
 https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-A/section-80.2

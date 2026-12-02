@@ -7,7 +7,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 shp:Benchmark a sh:NodeShape ;
-    sh:property [ sh:in ( <https://w3id.org/ds-bp/ontology/benchmark-kind/crude-marker> <https://w3id.org/ds-bp/ontology/benchmark-kind/product-benchmark> <https://w3id.org/ds-bp/ontology/benchmark-kind/compliance-cost> ) ;
+    sh:property [ sh:in ( <https://w3id.org/ds-bp/ontology/benchmark-kind/crude-marker> <https://w3id.org/ds-bp/ontology/benchmark-kind/product-benchmark> ) ;
             sh:maxCount 1 ;
             sh:minCount 1 ;
             sh:path dsbp:benchmarkKind ],
@@ -76,9 +76,9 @@ shp:MarketObservation a sh:NodeShape ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) ;
     sh:message "A market observation carries the fields of competency question 67, and no price value or status." ;
-    sh:property [ sh:class dsbp:MarketPrice ;
-            sh:maxCount 1 ;
+    sh:property [ sh:maxCount 1 ;
             sh:minCount 1 ;
+            sh:or ( [ sh:class dsbp:MarketPrice ] [ sh:class dsbp:PriceSpread ] ) ;
             sh:path dsbp:observationOf ],
         [ sh:datatype xsd:dateTime ;
             sh:maxCount 1 ;
@@ -86,7 +86,6 @@ shp:MarketObservation a sh:NodeShape ;
             sh:path dsbp:assessedFor ],
         [ sh:datatype xsd:string ;
             sh:maxCount 1 ;
-            sh:minCount 1 ;
             sh:path dsbp:deliveryPeriod ],
         [ sh:datatype xsd:string ;
             sh:maxCount 1 ;
@@ -104,11 +103,12 @@ shp:MarketObservation a sh:NodeShape ;
 
 shp:NoPrices a sh:NodeShape ;
     sh:closed true ;
-    sh:ignoredProperties ( rdf:type skos:prefLabel skos:notation skos:definition skos:altLabel skos:scopeNote skos:inScheme skos:topConceptOf dcterms:source dsbp:region dsbp:seriesOf dsbp:leg dsbp:blendOf dsbp:benchmarkKind dsbp:priceOf dsbp:priceBasis ) ;
+    sh:ignoredProperties ( rdf:type skos:prefLabel skos:notation skos:definition skos:altLabel skos:scopeNote skos:inScheme skos:topConceptOf dcterms:source dsbp:region dsbp:seriesOf dsbp:leg dsbp:benchmarkKind dsbp:priceOf dsbp:priceBasis ) ;
     sh:message "A series or benchmark carries its definition, never a price." ;
     sh:targetClass dsbp:Benchmark,
         dsbp:BenchmarkSeries,
-        dsbp:MarketPrice .
+        dsbp:MarketPrice,
+        dsbp:PriceSpread .
 
 shp:Region a sh:NodeShape ;
     sh:message "A pricing location or a price basis carries its definition, never a value." ;
@@ -119,18 +119,15 @@ shp:Region a sh:NodeShape ;
     sh:targetSubjectsOf skos:inScheme .
 
 shp:Series a sh:NodeShape ;
-    sh:message "A crack spread has legs or blends other crack spreads: exactly one." ;
+    sh:message "A crack spread states its legs." ;
     sh:property [ sh:maxCount 1 ;
             sh:nodeKind sh:IRI ;
             sh:path dsbp:seriesOf ],
         [ sh:class dsbp:Leg ;
-            sh:path dsbp:leg ],
-        [ sh:class dsbp:BenchmarkSeries ;
-            sh:path dsbp:blendOf ] ;
-    sh:targetClass dsbp:BenchmarkSeries ;
-    sh:xone ( [ sh:property [ sh:minCount 1 ;
-                        sh:path dsbp:leg ] ] [ sh:property [ sh:minCount 1 ;
-                        sh:path dsbp:blendOf ] ] ) .
+            sh:message "A crack spread states its legs." ;
+            sh:minCount 1 ;
+            sh:path dsbp:leg ] ;
+    sh:targetClass dsbp:BenchmarkSeries .
 
 shp:SpotLocation a sh:NodeShape ;
     sh:message "A spot price names exactly one pricing location." ;
