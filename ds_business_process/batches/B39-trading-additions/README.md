@@ -2,7 +2,7 @@
 
 This batch is the trading part, C4, of the balance sweep the owner approved: it merges 21 processes into 10 survivors, adds 2 processes, relabels 2 processes and links 8 pairs of related processes. The core goes from 556 processes to 537.
 
-Status: proposed, DSBP-DEC-0114 (delegated under DSBP-DEC-0040), pending the independent review. Built on the pipeline at 890eb4b, chained on batch B28; the integrator re-chains it in merge order by changing the one line that loads the previous batch (`PREVIOUS` in `build_candidate.py`). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list, and this batch's test compares them byte for byte, taking the comparison over from B28's.
+Status: decided, DSBP-DEC-0114 (delegated under DSBP-DEC-0040), after the independent review (two full rounds and two quick checks, in the project's review folder for B39). Built on the pipeline at 890eb4b, chained on batch B28; the integrator re-chains it in merge order by changing the one line that loads the previous batch (`PREVIOUS` in `build_candidate.py`). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list, and this batch's test compares them byte for byte, taking the comparison over from B28's.
 
 ## Why
 
