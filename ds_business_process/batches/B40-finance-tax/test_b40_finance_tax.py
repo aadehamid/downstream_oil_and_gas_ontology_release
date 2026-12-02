@@ -452,6 +452,21 @@ def test_the_decision_row_records_the_batch():
             or "After that commit, only the status of this decision changed" in row)
 
 
+INTEGRATION_CHECKED = "After f750fe3, only the record of this review changed."
+
+
+@pytest.mark.parametrize("ident", ["DSBP-DEC-0115", "DSBP-DEC-0116", "DSBP-DEC-0118"])
+def test_the_three_core_rows_record_the_quick_check_of_the_integration(ident):
+    """The rows of B40, B41 and B43 end with the quick check of the integrated chain, quoted, and say that only the
+    record of that review changed after it."""
+    register = (HERE.parents[1] / "registers" / "decision-register.md").read_text(encoding="utf-8")
+    owner = next(line for line in register.splitlines() if line.startswith(f"| {ident} |")).split(" | ")[3]
+    assert owner.endswith(INTEGRATION_CHECKED)
+    assert "rebased onto 83e14ba and then onto b4ddd6d" in owner
+    assert ('"I agree with DSBP-DEC-0115, DSBP-DEC-0116 and DSBP-DEC-0118 as integrated at f750fe3: the chain B37, '
+            'B41, B43, B40 rebuilds the seven committed release files byte for byte') in owner
+
+
 def test_build_status_records_the_batch():
     status = flat(HERE.parents[1] / "BUILD-STATUS.md")
     assert "B40 (the finance and tax additions)" in status
