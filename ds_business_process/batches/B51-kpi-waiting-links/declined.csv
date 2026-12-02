@@ -1,0 +1,5 @@
+measure,measure_key,link,current_process,gap_process,reason
+DSBP-M-000014,margin-capture-rate,informsProcess,DSBP-P-000002,Refinery Backcasting,"The core has backcasting only for regional optimization (DSBP-P-000156) and distribution (DSBP-P-000208), none for the refinery."
+DSBP-M-000045,retail-fuel-margin-per-gallon,isMeasureOf,DSBP-P-000714,Set Retail Fuel Prices,The core has no retail fuel pricing process; Determine sales price (DSBP-P-000564) is general sales pricing.
+DSBP-M-000101,rail-hazmat-releases,isMeasureOf,DSBP-P-000678,Rail Transportation Safety,Batch B35 proposed no process for rail transportation safety.
+DSBP-M-000161,gdf-monthly-throughput,isMeasureOf,DSBP-P-000714,Manage Site Fuel Inventory and Tank Compliance,"The core has no retail site fuel inventory process; Operate and Maintain Storage Tanks (DSBP-P-000800) is a storage service, not a retail site."

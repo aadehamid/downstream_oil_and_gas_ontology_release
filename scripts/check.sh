@@ -126,6 +126,7 @@ run uv run -q --no-project --with pytest==9.2.0 --with rdflib==7.6.0 --with pysh
   ds_business_process/batches/B28-code-list-notations/test_b28_code_list_notations.py \
   ds_business_process/batches/B29-lane-module/test_b29_lane_module.py \
   ds_business_process/batches/B35-kpi-module/test_b35_kpi_module.py \
+  ds_business_process/batches/B51-kpi-waiting-links/test_b51_kpi_waiting_links.py \
   ds_business_process/validation/test_dsbp_graph.py ds_business_process/registers/test_source_register.py
 # The consistency graph of the DS_Business_Process documents (DSBP-DEC-0051). Any place where they disagree fails
 # this script.

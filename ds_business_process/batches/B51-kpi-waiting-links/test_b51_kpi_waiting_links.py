@@ -1,0 +1,314 @@
+"""Tests for batch B51, the kpi module's waiting links (DSBP-DEC-0131), written before the step was run (validation
+first, DSBP-DEC-0011). The expected changes are `repoints.csv`, `held.csv` and `declined.csv`, which the owner approved
+on 2026-12-02 as `proposals/kpi-waiting-links/expected-changes.csv` in the project's files.
+
+* W-1 the three tables give each of B35's 90 waiting links exactly one decision: 80 re-points, 6 held, 4 declined.
+* W-2 each re-point's new process carries, in the core at b047fd9, the name the link waits for, but for the 2 links
+  the owner sent to Manage Legal and Regulatory Proceedings; a held row's process is not in that core yet; a declined
+  row's process is in neither core.
+* W-3 on the core the links will land on (B35's working core plus the fixture from b047fd9) the step re-points 80,
+  declines 4 and leaves 6 waiting, and the links that change are exactly the tables' rows.
+* W-4 after the step, B35's own K-5 rule holds: each measure is a measure of one process of the core, each informs
+  link points at one, and each remaining waiting note has its pending row; no informs link repeats the measure's own
+  process; no waiting note names a process the core holds; the release gate lists only the held rows.
+* W-5 the notes the step writes pass B35's text rule, and each declined measure says its link is intended.
+* W-6 broken cases fail: a waiting link with no decision, a link in two tables, a table whose current process is not
+  B35's, and a re-point to a process the core lacks (which stays waiting).
+* W-7 on B35's own branch, whose core predates the processes, the step re-points only the rows whose process that
+  core holds; applying the step twice changes nothing more.
+* W-8 `build()` brings the pending rows, the links table, the two link queries' answers, the manifest and the change
+  log up to date.
+"""
+from __future__ import annotations
+
+import csv
+import importlib.util
+import io
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+import rdflib
+from rdflib import URIRef
+from rdflib.compare import isomorphic
+from rdflib.namespace import SKOS
+
+HERE = Path(__file__).resolve().parent
+DSBP_ROOT = HERE.parents[1]
+REPO = HERE.parents[2]
+sys.path.insert(0, str(DSBP_ROOT / "validation"))
+import dsbp_checks as d  # noqa: E402
+
+
+def _load(name: str, path: Path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules.setdefault(name, mod)
+    spec.loader.exec_module(mod)
+    return sys.modules[name]
+
+
+b51 = _load("b51_build_candidate", HERE / "build_candidate.py")
+b35 = b51.b35
+t35 = _load("b35_tests_for_b51", HERE.parent / "B35-kpi-module" / "test_b35_kpi_module.py")
+fixture_maker = _load("b51_make_fixture", HERE / "make_fixture.py")
+
+FIXTURE = HERE / "fixtures" / "core-targets-b047fd9.ttl"
+DS = b35.DS
+OWNER_738 = {"DSBP-M-000128", "DSBP-M-000129"}
+
+
+def read(name: str) -> list[dict]:
+    with (HERE / name).open(newline="", encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
+
+
+def rows_of(text: str) -> list[dict]:
+    return list(csv.DictReader(io.StringIO(text)))
+
+
+@pytest.fixture(scope="module")
+def outputs35():
+    return b35.build()
+
+
+@pytest.fixture(scope="module")
+def module35(outputs35):
+    return rdflib.Graph().parse(data=outputs35["module"], format="turtle")
+
+
+@pytest.fixture(scope="module")
+def pending35(outputs35):
+    return rows_of(outputs35["pending"])
+
+
+@pytest.fixture(scope="module")
+def links35(outputs35):
+    return rows_of(outputs35["links"])
+
+
+@pytest.fixture(scope="module")
+def core35():
+    return d.load(d.WORKING_CORE)
+
+
+@pytest.fixture(scope="module")
+def targets():
+    return rdflib.Graph().parse(FIXTURE, format="turtle")
+
+
+@pytest.fixture(scope="module")
+def landing(core35, targets):
+    g = rdflib.Graph()
+    for t in core35:
+        g.add(t)
+    for t in targets:
+        g.add(t)
+    return g
+
+
+@pytest.fixture(scope="module")
+def applied(module35, pending35, links35, landing):
+    return b51.apply(module35, pending35, links35, landing)
+
+
+def label(core: rdflib.Graph, notation: str) -> str | None:
+    v = core.value(b35.p_iri(notation), SKOS.prefLabel)
+    return None if v is None else str(v)
+
+
+def link_triples(g: rdflib.Graph) -> set:
+    return {t for p in (DS.isMeasureOf, DS.informsProcess) for t in g.triples((None, p, None))}
+
+
+# W-1 ------------------------------------------------------------------------------------------------------------------
+
+def test_w1_each_waiting_link_has_one_decision(pending35):
+    table = b51.decisions()
+    assert set(table) == {b51.key(r) for r in pending35}
+    kinds = [k for k, _ in table.values()]
+    assert (kinds.count("repoint"), kinds.count("held"), kinds.count("declined")) == (80, 6, 4)
+    assert len(pending35) == 90
+
+
+# W-2 ------------------------------------------------------------------------------------------------------------------
+
+def test_w2_new_processes_carry_the_names_waited_for(targets, landing):
+    for r in read("repoints.csv"):
+        name = label(targets, r["new_process"])
+        assert name is not None, f"{r['new_process']} is not in the core at b047fd9"
+        if r["measure"] in OWNER_738:
+            assert (r["new_process"], name) == ("DSBP-P-000738", "Manage Legal and Regulatory Proceedings")
+            assert r["basis"] == "owner"
+        else:
+            assert name.casefold() == r["gap_process"].casefold(), r
+            assert r["basis"] == "exact name"
+    for r in read("held.csv"):
+        assert label(targets, r["new_process"]) is None, f"{r['new_process']} is merged: re-point it"
+    names = {str(o).casefold() for o in landing.objects(None, SKOS.prefLabel)}
+    for r in read("declined.csv"):
+        assert r["gap_process"].casefold() not in names
+
+
+def test_w2_fixture_is_the_core_at_b047fd9(targets):
+    try:
+        text = subprocess.check_output(["git", "show", f"{fixture_maker.COMMIT}:{fixture_maker.CORE}"], cwd=REPO,
+                                       stderr=subprocess.DEVNULL)
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        pytest.skip("commit b047fd9 is not in this clone")
+    core = rdflib.Graph().parse(data=text, format="turtle")
+    fresh = fixture_maker.build(core, fixture_maker.targets())
+    assert isomorphic(fresh, targets)
+
+
+# W-3 ------------------------------------------------------------------------------------------------------------------
+
+def test_w3_counts_on_the_landing_core(applied):
+    _, remaining, _, report = applied
+    outcomes = [r["outcome"] for r in report]
+    assert (outcomes.count("re-pointed"), outcomes.count("declined"), outcomes.count("waiting")) == (80, 4, 6)
+    assert {b51.key(r) for r in remaining} == {b51.key(r) for r in read("held.csv")}
+
+
+def test_w3_changed_links_are_the_tables_rows(module35, applied):
+    new = applied[0]
+    removed = link_triples(module35) - link_triples(new)
+    added = link_triples(new) - link_triples(module35)
+    rep = read("repoints.csv")
+    assert removed == {(b35.m_iri(r["measure"]), b51.prop(r["link"]), b35.p_iri(r["current_process"]))
+                       for r in rep if r["current_process"]}
+    assert added == {(b35.m_iri(r["measure"]), b51.prop(r["link"]), b35.p_iri(r["new_process"])) for r in rep}
+    # Nothing but the links and their notes changes.
+    others = lambda g: {t for t in g if t[1] not in (DS.isMeasureOf, DS.informsProcess, SKOS.editorialNote)}
+    assert isomorphic(rdflib.Graph().__iadd__(others(module35)), rdflib.Graph().__iadd__(others(new)))
+
+
+# W-4 ------------------------------------------------------------------------------------------------------------------
+
+def test_w4_b35_rule_k5_holds(applied, landing):
+    new, remaining, _, _ = applied
+    assert t35.k5(new, landing, remaining) == []
+
+
+def test_w4_no_informs_link_repeats_the_primary(applied):
+    new = applied[0]
+    assert [(m, p) for m, p in new.subject_objects(DS.isMeasureOf) if (m, DS.informsProcess, p) in new] == []
+
+
+def test_w4_no_waiting_note_names_a_process_the_core_holds(applied, landing):
+    new = applied[0]
+    names = {str(o) for o in landing.objects(None, SKOS.prefLabel)}
+    for m, n in new.subject_objects(SKOS.editorialNote):
+        if str(n).startswith("Waiting link"):
+            assert not any(f'"{x}"' in str(n) for x in names), str(n)
+
+
+def test_w4_release_gate_lists_only_the_held_rows(applied):
+    remaining = applied[1]
+    blocked = t35.release_blocked(remaining)
+    assert len(blocked) == 6
+    assert {r["gap_process"] for r in remaining} == {r["gap_process"] for r in read("held.csv")}
+
+
+# W-5 ------------------------------------------------------------------------------------------------------------------
+
+def test_w5_new_notes_pass_the_text_rule_and_declined_say_intended(module35, applied):
+    new = applied[0]
+    added = {(s, str(o)) for s, o in new.subject_objects(SKOS.editorialNote)} - {
+        (s, str(o)) for s, o in module35.subject_objects(SKOS.editorialNote)}
+    assert len(added) == 4
+    for _, text in added:
+        assert b35.text_problems(text) == [], text
+        assert text.startswith("Intended link")
+    for r in read("declined.csv"):
+        notes = [str(n) for n in new.objects(b35.m_iri(r["measure"]), SKOS.editorialNote)]
+        assert any(f'"{r["gap_process"]}"' in n and n.startswith("Intended link") for n in notes)
+        assert (b35.m_iri(r["measure"]), b51.prop(r["link"]), b35.p_iri(r["current_process"])) in new
+
+
+# W-6 ------------------------------------------------------------------------------------------------------------------
+
+def test_w6_a_waiting_link_with_no_decision_fails(module35, pending35, links35, landing):
+    extra = dict(pending35[0], gap_process="Some Process Nobody Decided")
+    with pytest.raises(ValueError, match="no decision"):
+        b51.apply(module35, pending35 + [extra], links35, landing)
+
+
+def test_w6_a_link_in_two_tables_fails(monkeypatch):
+    real = b51.read
+    dup = real("held.csv")[0]
+    monkeypatch.setattr(b51, "read", lambda n: real(n) + ([dict(dup, reason="x")] if n == "declined.csv" else []))
+    with pytest.raises(ValueError, match="is in held and declined"):
+        b51.decisions()
+
+
+def test_w6_a_wrong_current_process_fails(monkeypatch, module35, pending35, links35, landing):
+    real = b51.read
+    def broken(n):
+        rows = real(n)
+        if n == "repoints.csv":
+            rows[0] = dict(rows[0], current_process="DSBP-P-000001")
+        return rows
+    monkeypatch.setattr(b51, "read", broken)
+    with pytest.raises(ValueError, match="current process"):
+        b51.apply(module35, pending35, links35, landing)
+
+
+def test_w6_a_repoint_to_a_process_the_core_lacks_stays_waiting(module35, pending35, links35, landing):
+    lacking = rdflib.Graph()
+    gone = b35.p_iri("DSBP-P-000733")
+    for t in landing:
+        if t[0] != gone:
+            lacking.add(t)
+    _, remaining, _, report = b51.apply(module35, pending35, links35, lacking)
+    waits = {r["gap_process"] for r in remaining}
+    assert "Operate Refinery Process Units" in waits
+    assert sum(r["outcome"] == "waiting" for r in report) == 6 + 9
+
+
+# W-7 ------------------------------------------------------------------------------------------------------------------
+
+def test_w7_on_b35s_own_core_only_rows_it_holds_are_repointed(module35, pending35, links35, core35):
+    _, _, _, report = b51.apply(module35, pending35, links35, core35)
+    procs = {str(p).rsplit("/", 1)[-1] for p in core35.subjects(DS.taxonomyLevel, None)}
+    expect = {b51.key(r) for r in read("repoints.csv") if r["new_process"] in procs}
+    got = {(r["measure"], r["link"], r["gap_process"]) for r in report if r["outcome"] == "re-pointed"}
+    assert got == expect
+
+
+def test_w7_applying_twice_changes_nothing_more(applied, landing):
+    new, remaining, links, _ = applied
+    again, remaining2, links2, report2 = b51.apply(new, remaining, links, landing)
+    assert isomorphic(again, new)
+    assert remaining2 == remaining and links2 == links
+    assert {r["outcome"] for r in report2} == {"waiting"}
+
+
+# W-8 ------------------------------------------------------------------------------------------------------------------
+
+def test_w8_build_updates_every_output(outputs35, landing):
+    out = b51.build(outputs35, landing)
+    assert {b51.key(r) for r in rows_of(out["pending"])} == {b51.key(r) for r in read("held.csv")}
+    links = rows_of(out["links"])
+    assert len(links) == len(rows_of(outputs35["links"]))
+    assert sum(x["match"] == "gap" for x in links) == 6
+    assert {x["notation"] for x in links if x["match"] == "gap"} == {r["measure"] for r in read("held.csv")}
+    assert [r["notation"] for r in rows_of(out["answer:q33c-waiting-links"])] == sorted(
+        {r["measure"] for r in read("held.csv")})
+    q33b = {(r["notation"], r["process"]) for r in rows_of(out["answer:q33b-measure-of-process"])}
+    for r in read("repoints.csv"):
+        if r["link"] == "isMeasureOf":
+            assert (r["measure"], str(b35.p_iri(r["new_process"]))) in q33b
+    m = json.loads(out["manifest"])
+    assert m["measures"]["waiting_links"] == 6 and m["measures"]["measures_waiting"] == 6
+    assert b51.DECISION in m["decisions"]
+    assert b51.DECISION in out["changelog"] and "80 links" in out["changelog"]
+
+
+def test_w8_build_answers_come_from_the_links_table_not_the_module(outputs35, landing):
+    out = b51.build(outputs35, landing)
+    from_links = sorted((x["notation"], str(b35.p_iri(x["process"])))
+                        for x in rows_of(out["links"]) if x["link"] == "isMeasureOf")
+    assert [tuple(r.values()) for r in rows_of(out["answer:q33b-measure-of-process"])] == from_links

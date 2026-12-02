@@ -1,0 +1,189 @@
+"""Batch B51: the kpi module's waiting links, re-pointed to the processes they waited for (DSBP-DEC-0131).
+
+Batch B35 built the kpi module while the core lacked some processes. Each measure link to one of them went to the
+nearest existing process, with a "Waiting link" editorial note and a row in B35's `pending-repoint.csv`; B35's
+README gives the re-pointing to a later step, once the core batches land. This batch is that step, with the owner's
+approval of 2026-12-02 (decision card, "Approve as recommended"). Its three tables give each of the 90 rows one
+decision:
+
+* `repoints.csv` (80 rows): the link moves to `new_process`. 78 name a process the core holds under exactly the
+  name the row waits for; 2 (DSBP-M-000128, DSBP-M-000129) go to Manage Legal and Regulatory Proceedings,
+  DSBP-P-000738, which the owner chose for "Manage Litigation and Regulatory Proceedings";
+* `held.csv` (6 rows): the process is in a batch not yet merged (B39 to B42); the row stays waiting;
+* `declined.csv` (4 rows): the owner kept the link where it is, since the core has no such process. The waiting note
+  becomes a note that the link is intended, and the row leaves `pending-repoint.csv`, which B35's release gate
+  allows ("unless the owner declined the process it waits for").
+
+`apply()` is the step itself. It takes B35's module, its pending rows, its migration links rows and a core, and
+re-points a row only when its new process is a process of that core, so on a core that lacks the process the row
+stays waiting. It touches nothing but the measure-to-process links and their notes. `build()` takes B35's `build()`
+outputs and returns them with the module, the pending rows, the links table, the manifest, the change log and the
+answers of the two link queries brought up to date. The integrator calls it after B35 in the chain, once B35 sits on
+the integrated core; on B35's own branch, whose core predates the processes, it re-points nothing but the declined
+rows, so it writes nothing there.
+"""
+from __future__ import annotations
+
+import csv
+import importlib.util
+import io
+import json
+import sys
+from pathlib import Path
+
+import rdflib
+from rdflib import Literal, URIRef
+from rdflib.namespace import SKOS
+
+HERE = Path(__file__).resolve().parent
+B35_DIR = HERE.parent / "B35-kpi-module"
+DECISION = "DSBP-DEC-0131"
+
+sys.path.insert(0, str(HERE.parents[1] / "validation"))
+_spec = importlib.util.spec_from_file_location("b35_build_candidate", B35_DIR / "build_candidate.py")
+b35 = importlib.util.module_from_spec(_spec)
+sys.modules.setdefault("b35_build_candidate", b35)
+_spec.loader.exec_module(b35)
+
+DS = b35.DS
+PENDING_COLUMNS = ["measure", "measure_key", "link", "current_process", "gap_process", "proposed_id",
+                   "proposed_level", "proposed_parent", "parent_status", "proposal"]
+LINK_COLUMNS = ["notation", "measure_key", "link", "process", "match", "reason", "waits_for"]
+
+
+def read(name: str) -> list[dict]:
+    with (HERE / name).open(newline="", encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
+
+
+def key(r: dict) -> tuple[str, str, str]:
+    """A waiting link: its measure, its link and the process it waits for. B35 has one row per such triple."""
+    return r["measure"], r["link"], r["gap_process"]
+
+
+def decisions() -> dict[tuple, tuple[str, dict]]:
+    """Each waiting link's decision, from the three tables. A link in two tables is an error."""
+    out: dict[tuple, tuple[str, dict]] = {}
+    for kind, name in (("repoint", "repoints.csv"), ("held", "held.csv"), ("declined", "declined.csv")):
+        for r in read(name):
+            if key(r) in out:
+                raise ValueError(f"{key(r)} is in {out[key(r)][0]} and {kind}")
+            out[key(r)] = (kind, r)
+    return out
+
+
+def prop(link: str) -> URIRef:
+    return DS.isMeasureOf if link == "isMeasureOf" else DS.informsProcess
+
+
+def waiting_note(g: rdflib.Graph, m: URIRef, gap: str) -> Literal:
+    """The one waiting note of the measure that names the missing process."""
+    notes = [n for n in g.objects(m, SKOS.editorialNote)
+             if str(n).startswith("Waiting link") and f'"{gap}"' in str(n)]
+    if len(notes) != 1:
+        raise ValueError(f"{m}: {len(notes)} waiting notes name {gap!r}")
+    return notes[0]
+
+
+def intended_note(r: dict) -> Literal:
+    kind = "is a measure of" if r["link"] == "isMeasureOf" else "informs"
+    return Literal(f"Intended link: it {kind} {r['current_process']}, the nearest existing process. The core has no "
+                   f"process \"{r['gap_process']}\", and the owner chose to keep this link ({DECISION}).", lang="en")
+
+
+def apply(module: rdflib.Graph, pending: list[dict], links: list[dict], core: rdflib.Graph):
+    """Re-point the waiting links whose new process is a process of `core`; mark the declined ones. Returns the new
+    module, the rows still pending, the new links rows and a report: one row per waiting link, with what happened."""
+    table = decisions()
+    if missing := sorted(set(map(key, pending)) - set(table)):
+        raise ValueError(f"waiting links with no decision: {missing}")
+    procs = set(core.subjects(DS.taxonomyLevel, None))
+    g = rdflib.Graph()
+    for p, n in module.namespaces():
+        g.bind(p, n)
+    for t in module:
+        g.add(t)
+    links = [dict(x) for x in links]
+    by_link = {(x["notation"], x["link"], x["waits_for"]): x for x in links if x["match"] == "gap"}
+    remaining, report = [], []
+    for r in pending:
+        kind, d = table[key(r)]
+        m = b35.m_iri(r["measure"])
+        if d["current_process"] != r["current_process"]:
+            raise ValueError(f"{key(r)}: the table's current process {d['current_process']!r} is not B35's "
+                             f"{r['current_process']!r}")
+        row = by_link[key(r)]
+        if kind == "repoint" and URIRef(b35.p_iri(d["new_process"])) in procs:
+            if r["current_process"]:
+                old = (m, prop(r["link"]), b35.p_iri(r["current_process"]))
+                if old not in g:
+                    raise ValueError(f"{key(r)}: the module has no link to {r['current_process']}")
+                g.remove(old)
+            g.add((m, prop(r["link"]), b35.p_iri(d["new_process"])))
+            g.remove((m, SKOS.editorialNote, waiting_note(g, m, r["gap_process"])))
+            row.update(process=d["new_process"], match="exact", waits_for="")
+            report.append({**key_dict(r), "outcome": "re-pointed", "process": d["new_process"]})
+        elif kind == "declined":
+            g.remove((m, SKOS.editorialNote, waiting_note(g, m, r["gap_process"])))
+            g.add((m, SKOS.editorialNote, intended_note(r)))
+            row.update(match="parent-rollup", waits_for="")
+            report.append({**key_dict(r), "outcome": "declined", "process": r["current_process"]})
+        else:
+            remaining.append(r)
+            report.append({**key_dict(r), "outcome": "waiting", "process": r["current_process"]})
+    # A secondary link that now lands on the measure's own process folds into the primary link (as B35 folds them).
+    for m, p in list(g.subject_objects(DS.isMeasureOf)):
+        if (m, DS.informsProcess, p) in g:
+            g.remove((m, DS.informsProcess, p))
+            n = str(g.value(m, SKOS.notation))
+            links = [x for x in links if not (x["notation"] == n and x["link"] == "informsProcess"
+                                              and x["process"] == str(p).rsplit("/", 1)[-1])]
+    return g, remaining, links, report
+
+
+def key_dict(r: dict) -> dict:
+    return {"measure": r["measure"], "link": r["link"], "gap_process": r["gap_process"]}
+
+
+def rows_of(text: str) -> list[dict]:
+    return list(csv.DictReader(io.StringIO(text)))
+
+
+def build(outputs: dict, core: rdflib.Graph) -> dict:
+    """B35's outputs with the waiting links applied against `core`."""
+    module = rdflib.Graph().parse(data=outputs["module"], format="turtle")
+    module_new, remaining, links, report = apply(module, rows_of(outputs["pending"]), rows_of(outputs["links"]), core)
+    if problems := b35.module_text_problems(module_new):
+        raise ValueError("the module's own text: " + "; ".join(problems[:20]))
+    module_text = module_new.serialize(format="turtle").encode("utf-8")
+    c = b35.counts(b35.ready_measures(), remaining)
+    out = dict(outputs)
+    out["module"] = module_text.decode("utf-8")
+    manifest = json.loads(b35.manifest(module_text, outputs["shapes"].encode("utf-8"), len(module_new), c))
+    manifest["decisions"] = manifest["decisions"] + [DECISION]
+    out["manifest"] = json.dumps(manifest, indent=2) + "\n"
+    out["changelog"] = b35.changelog(c) + changelog_entry(report)
+    out["pending"] = b35.dict_csv(PENDING_COLUMNS, remaining)
+    out["links"] = b35.csv_text(LINK_COLUMNS, sorted(tuple(x[k] for k in LINK_COLUMNS) for x in links))
+    out["answer:q33b-measure-of-process"] = b35.csv_text(
+        b35.HEADERS["q33b-measure-of-process"],
+        sorted((x["notation"], str(b35.p_iri(x["process"]))) for x in links if x["link"] == "isMeasureOf"))
+    out["answer:q33c-waiting-links"] = b35.csv_text(
+        b35.HEADERS["q33c-waiting-links"], sorted({(r["measure"],) for r in remaining}))
+    out["report"] = b35.dict_csv(["measure", "link", "gap_process", "outcome", "process"], report)
+    return out
+
+
+def changelog_entry(report: list[dict]) -> str:
+    n = {k: sum(1 for r in report if r["outcome"] == k) for k in ("re-pointed", "declined", "waiting")}
+    return (f"\n## Waiting links ({DECISION})\n\n{n['re-pointed']} links that waited for a process the core now "
+            f"holds point at that process. {n['declined']} stay at the nearest existing process, which the owner "
+            f"chose, and say so in a note. {n['waiting']} still wait for a process the core does not hold yet.\n")
+
+
+if __name__ == "__main__":
+    outputs = build(b35.build(), b35.d.load(b35.d.WORKING_CORE))
+    counts = {}
+    for r in rows_of(outputs["report"]):
+        counts[r["outcome"]] = counts.get(r["outcome"], 0) + 1
+    print(counts)
