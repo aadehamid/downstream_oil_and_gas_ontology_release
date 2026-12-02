@@ -7,7 +7,8 @@
   Manage Equipment Reliability and Maintenance, which already name that work: nothing is moved, merged or reworded.
 * Each definition says no more than its passages: the term check covers every definition, a term it marks not backed
   is in no definition, and the clauses the drafts held without a passage (a mass balance, apparent and physical
-  losses at refineries, thickness locations and corrosion rates) are not there.
+  losses at refineries, yield statements, finding, investigating and reducing losses, thickness locations and corrosion
+  rates) are not there. Every backed term rests on a tier 1 row or three companies, with no exception.
 * No ISO text and no company term of the register is in a literal the batch adds.
 * Each boundary is written on both sides, and each existing process gains one scope note and one change note only.
 * Bad input is refused, each case with a tamper test.
@@ -47,7 +48,8 @@ V5 = 3
 IDS = {"H-BAL": 840, "H-YIELD": 841, "H-LOSS": 842, "I-RBI": 843, "I-INSP": 844, "I-DMR": 845}
 PARENTS = {"H-BAL": "DSBP-P-000217", "H-YIELD": "DSBP-P-000217", "H-LOSS": "DSBP-P-000217",
            "I-RBI": "DSBP-P-000739", "I-INSP": "DSBP-P-000739", "I-DMR": "DSBP-P-000739"}
-APPENDED = ("DSBP-P-000217", "DSBP-P-000118", "DSBP-P-000117", "DSBP-P-000739", "DSBP-P-000723", "DSBP-P-000718")
+APPENDED = ("DSBP-P-000217", "DSBP-P-000118", "DSBP-P-000117", "DSBP-P-000114", "DSBP-P-000739", "DSBP-P-000723",
+            "DSBP-P-000718")
 TAXONOMY_FAILS = 4  # B28's taxonomy-known.csv: TX-3's 2 and TX-4's 2
 ADDED = "Added by batch B48 under DSBP-DEC-0128."
 EXTENDED = "Scope note extended by batch B48 under DSBP-DEC-0128."
@@ -172,11 +174,11 @@ def test_every_evidence_row_is_tier_1_or_a_named_company_and_every_company_row_i
     # A company row only supports a term that a tier 1 row also backs: no term rests on fewer than three companies.
     tier1 = {r["evidence_id"] for r in rows if r["tier"] == "1"}
     for r in rows_of("term-check.csv"):
-        if r["verdict"].startswith("backed") or r["verdict"].startswith("one refiner"):
+        if r["verdict"].startswith("backed"):
             ev = set(filter(None, r["evidence"].split(";")))
             companies = {c for e in ev for c in next(x for x in rows if x["evidence_id"] == e)["company"].split("; ")
                          if c}
-            assert ev & tier1 or len(companies) >= 3 or "rests on API RP 580" in r["verdict"], r
+            assert ev & tier1 or len(companies) >= 3, r
 
 
 # Each definition says no more than its passages -----------------------------------------------------------------------
@@ -188,11 +190,11 @@ def test_the_term_check_covers_every_definition_and_drops_what_is_not_backed(bui
     g = built[0]
     for r in check:
         assert set(filter(None, r["evidence"].split(";"))) <= evidence, r
-        assert r["verdict"].startswith(("backed", "not backed", "one refiner")), r
+        assert r["verdict"].startswith(("backed", "not backed")), r
         if not r["verdict"].startswith("not backed"):
             assert r["evidence"], r
             definition = str(g.value(proc(nid(r["key"])), SKOS.definition))
-            assert r["term"].casefold() in definition.casefold() or r["term"] == "at refineries", r
+            assert r["term"].casefold() in definition.casefold(), r
     for r in (x for x in check if x["verdict"].startswith("not backed")):
         definition = str(g.value(proc(nid(r["key"])), SKOS.definition))
         assert r["term"].split(" (")[0] not in definition, r
@@ -201,7 +203,7 @@ def test_the_term_check_covers_every_definition_and_drops_what_is_not_backed(bui
 def test_the_drafts_unbacked_clauses_are_not_in_the_definitions(built):
     text = " ".join(str(built[0].value(proc(nid(k)), SKOS.definition)) for k in IDS).casefold()
     for term in ("mass balance", "apparent", "physical loss", "thickness", "corrosion rate", "remaining life",
-                 "unaccounted"):
+                 "unaccounted", "yield statement", "investigat", "reduc"):
         assert term not in text, term
 
 
@@ -212,6 +214,14 @@ def test_the_california_and_csb_clauses_rest_on_their_passages():
     assert "Corrosion" in evidence["E-5189.1(k)(9)"] and "Cracking" in evidence["E-5189.1(k)(9)"] \
         and "Embrittlement" in evidence["E-5189.1(k)(9)"]
     assert "as part of the Process Hazard Analysis cycle" in evidence["E-CSB-rec"]
+    assert "DMR reports that are applicable to the process units" in evidence["E-5189.1(e)(3)(C)"]
+    assert "available to the team performing a PHA" in evidence["E-5189.1(k)(6)"]
+    assert evidence["E-API580-reassess"] == "j) reassessment and updating;"
+    # The review feeds the analysis (5189.1(e)(3)(C) and (k)(6)); no note says it is part of the analysis's cycle.
+    notes = " ".join(r["scope_note"] for r in b48.read_scope_notes())
+    assert "part of the process hazard analysis cycle" not in notes.casefold()
+    assert "Its reports are an input to Perform Process Hazard Analysis" in notes
+    assert "the analysis addresses its reports, as California's refinery rule requires" in notes
     assert "API 510" in evidence["E-NEP-510"] and "API 570" in evidence["E-NEP-570"]
 
 
@@ -224,7 +234,7 @@ def test_no_iso_text_or_company_term_is_added(b37, built):
         terms = list(csv.DictReader(fh))
     with (HERE.parents[1] / "registers" / "company-terms-allowed.csv").open(encoding="utf-8") as fh:
         allowed = [r["phrase"] for r in csv.DictReader(fh)]
-    text = literals
+    text = literals + " " + files
     for phrase in allowed:
         text = text.replace(phrase, " ")
     for t in terms:
@@ -241,7 +251,7 @@ def test_each_boundary_is_written_on_both_sides():
             marks.setdefault(b, set()).add(r["target"])
     assert marks == {
         "1": {"H-BAL", "H-YIELD", "H-LOSS", "DSBP-P-000217"},
-        "2": {"H-LOSS", "DSBP-P-000217", "DSBP-P-000118", "DSBP-P-000117"},
+        "2": {"H-LOSS", "DSBP-P-000217", "DSBP-P-000118", "DSBP-P-000117", "DSBP-P-000114"},
         "3": {"I-RBI", "I-INSP", "DSBP-P-000739"},
         "4": {"I-RBI", "I-INSP", "I-DMR", "DSBP-P-000723"},
         "5": {"I-DMR", "DSBP-P-000718"},
@@ -425,7 +435,12 @@ def counts(b37, built):
             "existing": len(existing), "sources": len(new_sources),
             "processes_before": len(d.processes(b37[0])), "processes": len(d.processes(built[0])),
             "evidence": len(rows_of("evidence.csv")), "cited_existing": len(b48.EXISTING),
-            "first": min(IDS.values()), "last": max(IDS.values())}
+            "first": min(IDS.values()), "last": max(IDS.values()),
+            "links": len(rows_of("measure-links.csv")),
+            "live": sum(1 for r in rows_of("evidence.csv") if r["read_via"].startswith("the live page")),
+            "companies": len({r["company"] for r in rows_of("evidence.csv") if r["company"]}),
+            "hydrocarbon": sum(1 for k in IDS if k.startswith("H-")),
+            "inspection": sum(1 for k in IDS if k.startswith("I-"))}
 
 
 def test_nothing_else_changes(b37, built, counts):
@@ -523,6 +538,9 @@ def test_the_readme_states_the_figures(built, counts):
     assert figures(r"gains the N new IDs and the N new source records", text) == [c["new"], c["sources"]]
     assert figures(r"V5 stays at N", text) == [V5, V5]  # the result and the tests
     assert figures(r"N failures, TX-3's", text) == [TAXONOMY_FAILS]
+    assert figures(r"or, for N rows", text) == [c["live"]]
+    assert figures(r"lists N links from measures", text) == [c["links"]]
+    assert figures(r"the sentence each of N existing processes gains", text) == [c["existing"]]
 
 
 def test_the_decision_row_holds_the_figures(counts):
@@ -533,6 +551,11 @@ def test_the_decision_row_holds_the_figures(counts):
         c["processes_before"], c["processes"], c["added"], c["removed"]]
     assert figures(r"The core gains N source records", text) == [c["sources"]]
     assert figures(r"V5 stays at N", text) == [V5]
+    assert figures(r"adds N processes", text) == [c["new"]]
+    assert figures(r"N sources it held", text) == [c["cited_existing"]]
+    assert figures(r"N links", text) == [c["links"]]
+    assert figures(r"the N new IDs and the N new source records", text) == [c["new"], c["sources"]]
+    assert figures(r"N refiners' filings", text) == [c["companies"]]
     assert f"DSBP-P-{c['first']:06d} to DSBP-P-{c['last']:06d}" in text
     assert '"All as recommended"' in text
     assert "its test takes the byte comparison over from B37's" in text
@@ -544,6 +567,10 @@ def test_build_status_records_the_batch(counts):
     assert "B48 applied on top (DSBP-DEC-0128, " in status
     assert figures(r"so the core holds N processes \(`batches/B48-refining-depth/`\)", status) == [
         counts["processes"]]
+    assert figures(r"N hydrocarbon accounting processes", status) == [counts["hydrocarbon"]]
+    assert figures(r"N inspection processes", status) == [counts["inspection"]]
+    assert figures(r"each on tier 1 sources with N new source records", status) == [counts["sources"]]
+    assert figures(r"the N refining depth processes", status) == [counts["new"]]
     assert f"DSBP-P-{counts['first']:06d} to DSBP-P-{counts['last']:06d}" in status
 
 
