@@ -509,14 +509,19 @@ def term_rows(baseline: rdflib.Graph) -> list[dict]:
     return out
 
 
-def approved(baseline: rdflib.Graph, module: rdflib.Graph) -> list[str]:
+def approved(baseline: rdflib.Graph, module: rdflib.Graph, map_rows: list[dict] | None = None) -> list[str]:
     """What check V3 may see change: every subject of the baseline, at its moved IRI, and every subject of the
-    module, except the two kinds that stay unchanged, which V3 then guards."""
+    module, except the two kinds that stay unchanged, which V3 then guards. Given the map's rows, a term or source
+    record the map excludes and the module removes is left out at its moved IRI: V3 approves it by its map row, and
+    under the new namespace it would read as a reference term (decision pack 8, Part 8, under DSBP-DEC-0104, as
+    batch B32 applies it)."""
     unchanged = {str(k) for k in KINDS}
     items = {str(OLD_ONTOLOGY)} | {str(new_iri(s)) for s in baseline.subjects() if isinstance(s, URIRef)}
     items |= {str(s) for s in baseline.subjects() if isinstance(s, URIRef) and str(s).startswith(d.OLD_SOURCE)}
     items |= {str(s) for s in module.subjects() if isinstance(s, URIRef)}
-    return sorted(items - unchanged)
+    held = {str(s) for s in module.subjects() if isinstance(s, URIRef)}
+    gone = {d.moved_iri(r["baseline_iri"]) for r in map_rows or [] if r["status"] == "excluded"} - held
+    return sorted(items - unchanged - gone)
 
 
 def file_rows() -> list[dict]:
@@ -694,7 +699,7 @@ def build() -> dict:
         w.writeheader()
         w.writerows(data)
         out[key] = buf.getvalue()
-    out["approved"] = "".join(f"{x}\n" for x in approved(baseline, module))
+    out["approved"] = "".join(f"{x}\n" for x in approved(baseline, module, term_rows(baseline)))
     for q, (head, rows_) in answers().items():
         out[f"query:{q}"] = QUERY_TEXT[q]
         out[f"answer:{q}"] = csv_text(head, rows_)

@@ -111,7 +111,7 @@ The stand-in answered the two questions this batch left open (decision pack 7, 2
 
 - The check that no term sits under a bare `kind/` lives in B30's test, so the data-product and placement batches must carry it, or it moves into `validation/dsbp_checks.py` later.
 - The rebuilt commits before 2571f15 fail `test_check_sh_runs_this_test`, since that test still looked for B30's own line in `scripts/check.sh` until 2571f15.
-- `system-kind/document` in `migration/system-approved.txt` is harmless: it is the moved IRI of the excluded kind "document", which the module does not declare.
+- `system-kind/document` in `migration/system-approved.txt` was harmless: it is the moved IRI of the excluded kind "document", which the module does not declare. Since batch B32 applied decision pack 8, Part 8 (under DSBP-DEC-0104), the approved list names no excluded term or source record at its moved IRI, this one included: check V3 approves each by its excluded row in the map.
 - The status text of the README and the decision row is pinned by the batch test, so a change to it needs the test changed too.
 
 ## The files map

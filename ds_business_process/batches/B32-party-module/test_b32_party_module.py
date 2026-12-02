@@ -860,8 +860,10 @@ def test_the_decision_row_holds_the_figures(counts):
     assert cells[3].endswith("Applying it: delegated under DSBP-DEC-0040.") or \
         ("Applying it: delegated under DSBP-DEC-0040. Independent reviewer (Claude Fable 5.2):" in cells[3]
          and (cells[3].endswith("only the status of this decision changed, here, in B32's README and in BUILD-STATUS.")
-              or cells[3].endswith("A quick check of the follow-up commit follows.")))
-    if cells[3].endswith("A quick check of the follow-up commit follows."):
+              or cells[3].endswith("A quick check of the follow-up commit follows.")
+              or re.search(r"A quick check of the follow-up commit follows\. Rebased on B30 .* c558c95 is [0-9a-f]{7}\.$",
+                           cells[3])))
+    if "A quick check of the follow-up commit follows." in cells[3]:
         assert "Part 8 check, decided by stand-in under DSBP-DEC-0104 (decision pack 8)" in cells[3]
         assert "6806013 (the reviewed commit) is " in cells[3]
         assert ("Quick check of ca027d3 (2026-12-02) approved it: \"I agree with DSBP-DEC-0107 at ca027d3: the five "
