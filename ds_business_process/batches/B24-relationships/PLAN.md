@@ -108,7 +108,9 @@ excluded, the graph part returns nothing, so CQ 39 is answered from its
 meaning part only. `triggeredBy` has no held fact, so CQ 39's graph part can
 come back only through the 288 held `dependsOnOutputOf` and `informedBy`
 facts. Those two predicates rank first below. The fact this batch restores
-is `governedBy`, so CQ 39's graph part still finds nothing.
+is `governedBy`, so CQ 39's graph part still finds nothing. (Note of
+2026-12-02: batch B47, DSBP-DEC-0127, adds new `dependsOnOutputOf` facts,
+so CQ 39's graph part now finds the chain from the plan to blending.)
 
 The other predicates serve questions about control and oversight (which
 policy governs a piece of work, what limits it, who assures it). They rank

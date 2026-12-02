@@ -1287,6 +1287,7 @@ https://investor.hfsinclair.com/investor-relations/press-releases/press-releases
 https://marathonarcorewards.com/faq
 https://marathonfuel.com/fleet-cards
 https://maverik.com/xfleet-business-account-agreement/
+https://nvlpubs.nist.gov/nistpubs/gcr/2019/NIST.GCR.19-022.pdf
 https://ofac.treasury.gov/
 https://pilotcompany.com/file/titan-fuel-card-terms-and-conditions
 https://snf.no/media/2uvkatl3/r29_08.pdf
@@ -1295,6 +1296,7 @@ https://store.astm.org/d0975-25.html
 https://store.astm.org/d1655-25.html
 https://store.astm.org/d4814-25.html
 https://supplierdiversity.phillips66.com/
+https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=821207
 https://uscode.house.gov/view.xhtml?path=/prelim@title15/chapter55&edition=prelim
 https://usw.org/industries/oil-and-petroleum/national-oil-bargaining-program/
 https://usw.org/news/oil-workers-reach-new-deal/
@@ -1313,6 +1315,9 @@ https://w3id.org/ds-bp/ontology/evidenceRow
 https://w3id.org/ds-bp/ontology/evidenceSource
 https://w3id.org/ds-bp/ontology/fact/DSBP-F-000001
 https://w3id.org/ds-bp/ontology/fact/DSBP-F-000002
+https://w3id.org/ds-bp/ontology/fact/DSBP-F-000010
+https://w3id.org/ds-bp/ontology/fact/DSBP-F-000011
+https://w3id.org/ds-bp/ontology/fact/DSBP-F-000012
 https://w3id.org/ds-bp/ontology/laterProcess
 https://w3id.org/ds-bp/ontology/linksToAncestor
 https://w3id.org/ds-bp/ontology/refinesSequence
