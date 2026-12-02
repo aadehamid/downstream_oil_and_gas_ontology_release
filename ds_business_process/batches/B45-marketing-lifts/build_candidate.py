@@ -57,7 +57,8 @@ DECISION = "DSBP-DEC-0120"
 PREVIOUS = "B28-code-list-notations"  # the batch this one builds on; the integrator re-chains here
 CHANGE_NOTE = f"Revised by batch B45 under {DECISION}."
 STEPS_HEAD = ("Steps and merged work this process covers, each a process of its own in 1.2 (the migration map records "
-              "each), in their own words:")
+              "each), in their own words. What a paragraph excludes is outside that step, and may be this process's "
+              "own work through another step:")
 INPUT, OUTPUT, PURPOSE = d.DSBP.keyInputFlow, d.DSBP.primaryOutputFlow, d.DSBP.primaryPurpose
 NOTES = (SKOS.editorialNote, DCTERMS.provenance)  # 1.2's review notes, carried onto the survivor with their source named
 NAMES = ((SKOS.altLabel, "Also called"), (d.DSBP.priorPreferredLabel, "Earlier label"))
@@ -117,8 +118,8 @@ def carried(g: rdflib.Graph, x: URIRef, change: str) -> str:
 
 
 def distinctive(g: rdflib.Graph, x: URIRef) -> list[str]:
-    """The items the fidelity table names for a removed process: the list its definition gives between dashes (or the
-    definition's opening clause), its output, and every regulatory or data-control term in its text."""
+    """The items the fidelity table names for a removed process: the list its definition gives between dashes (or else
+    its whole definition), its output, and every term of REGULATORY's list in its text."""
     definition = text(g, x, SKOS.definition)
     m = re.search(r"—\s*(.+?)\s*—", definition)
     if m:
@@ -303,10 +304,19 @@ def remap(map_rows: list[dict], rows: list[dict], before: rdflib.Graph) -> tuple
             continue
         x = URIRef(r["process"])
         verb = "lifted into the scope note of" if r["change"] == "lift" else "merged into"
-        refs = sorted(d.local_id(str(e)) for e in before.objects(x, DCTERMS.references))
+        s = URIRef(r["survivor"])
+        elements = sorted(before.objects(x, DCTERMS.references), key=str)
+        own = [d.local_id(str(e)) for e in elements if (s, DCTERMS.references, e) in before]
+        others = [d.local_id(str(e)) for e in elements if (s, DCTERMS.references, e) not in before]
         decision = d.local_id(str(before.value(x, d.DSBP.apqcMappingDecision) or ""))
-        apqc = (f"; 1.2 mapped it to APQC element{'s' if len(refs) > 1 else ''} {', '.join(refs)} (mapping decision "
-                f"{decision}), which {r['survivor']} does not take on" if refs else "")
+        apqc = ""
+        if elements:
+            refs = ", ".join(d.local_id(str(e)) for e in elements)
+            apqc = f"; 1.2 mapped it to APQC element{'s' if len(elements) > 1 else ''} {refs} (mapping decision {decision})"
+            if others:
+                apqc += f", of which {r['survivor']} does not take on {', '.join(others)}"
+            if own:
+                apqc += f"{';' if others else ','} {r['survivor']} already references {', '.join(own)} itself"
         out.append({"baseline_iri": m["baseline_iri"], "new_iri": "", "status": "excluded",
                     "note": f"{m['note']}; was {d.local_id(r['process'])}; {verb} {r['survivor']}, which carries its "
                             f"definition and work (trim {r['trim']}, {DECISION}){apqc}"})
@@ -327,7 +337,25 @@ def build() -> tuple:
     if losses:
         raise ValueError("the fidelity rule fails:\n" + "\n".join(losses))
     rows, more = remap(rows, lifts, before)
-    return g, rows, approved | more, term_rows, source_rows, fact_rows, removals, table
+    return g, rows, approved | more, term_rows, unreferenced(source_rows, before, g), fact_rows, removals, table
+
+
+REFERENCED = "that a process references (DSBP-DEC-0005)"
+NO_LONGER = ("that no process references now, since the ones that did are lifted or merged into processes that do not "
+             "take it on (DSBP-DEC-0005, DSBP-DEC-0120)")
+
+
+def unreferenced(source_rows: list[dict], before: rdflib.Graph, after: rdflib.Graph) -> list[dict]:
+    """The source map with each APQC element that a removed process referenced, and that no process references after
+    the batch, saying so (round 2 of the review, finding 1); every other row is B28's."""
+    out = []
+    for r in source_rows:
+        new = URIRef(r["new_iri"]) if r["new_iri"] else None
+        if (new is not None and REFERENCED in r["note"] and (None, DCTERMS.references, new) in before
+                and (None, DCTERMS.references, new) not in after):
+            r = {**r, "note": r["note"].replace(REFERENCED, NO_LONGER)}
+        out.append(r)
+    return out
 
 
 if __name__ == "__main__":

@@ -203,6 +203,40 @@ def test_no_apqc_element_of_a_removed_process_is_copied(prev, built):
             assert d.local_id(str(e)) in notes[old[r["process"]]].split("APQC element")[1]
 
 
+def test_the_source_map_says_which_elements_no_process_references_now(prev, built):
+    """Round 2, finding 1: an APQC element only removed processes referenced has no referencing process after the
+    batch, and its source-map row says so; every other row is B28's."""
+    before, after = prev[0], built[0]
+    changed = 0
+    for old, new in zip(prev[4], built[4]):
+        iri = URIRef(old["new_iri"]) if old["new_iri"] else None
+        lost = (iri is not None and (None, DCTERMS.references, iri) in before
+                and (None, DCTERMS.references, iri) not in after)
+        if lost and b45.REFERENCED in old["note"]:
+            assert new["note"] == old["note"].replace(b45.REFERENCED, b45.NO_LONGER)
+            changed += 1
+        else:
+            assert new == old
+        assert not (iri is not None and (None, DCTERMS.references, iri) not in after and b45.REFERENCED in new["note"])
+    assert changed > 0
+
+
+def test_a_map_row_says_when_the_survivor_already_references_an_element(prev, built):
+    old = {r["new_iri"]: r["baseline_iri"] for r in prev[1] if r["new_iri"]}
+    notes = {r["baseline_iri"]: r["note"] for r in built[1]}
+    seen = 0
+    for r in lifts():
+        s = URIRef(r["survivor"])
+        for e in prev[0].objects(URIRef(r["process"]), DCTERMS.references):
+            note = notes[old[r["process"]]]
+            if (s, DCTERMS.references, e) in prev[0]:
+                assert f"already references" in note and d.local_id(str(e)) in note.split("already references")[1]
+                seen += 1
+            else:
+                assert d.local_id(str(e)) in note.split("does not take on")[1].split(";")[0]
+    assert seen > 0
+
+
 def test_a_missing_merged_input_or_label_fails_the_fidelity_check(prev, built):
     after = copy(built[0])
     s = URIRef(P + "000501")
@@ -357,8 +391,10 @@ def test_nothing_else_changes(prev, built):
     assert {p for s, p, _ in added if s not in merged_survivors} <= {SKOS.scopeNote, SKOS.changeNote, DCTERMS.source,
                                                                      SKOS.editorialNote, DCTERMS.provenance}
     assert {s for s, p, _ in gone if p == SKOS.definition and s not in removed} == merged_survivors
-    for i in (3, 4, 5, 6):
+    for i in (3, 5, 6):
         assert built[i] == prev[i], i
+    assert [{k: v for k, v in r.items() if k != "note"} for r in built[4]] == \
+        [{k: v for k, v in r.items() if k != "note"} for r in prev[4]]
     old = {r["new_iri"]: r["baseline_iri"] for r in prev[1] if r["new_iri"]}
     assert built[2] == prev[2] | {d.local_id(old[r["process"]]) for r in lifts()} | {d.local_id(str(s)) for s in
                                                                                        survivors}
