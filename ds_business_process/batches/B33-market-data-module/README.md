@@ -2,7 +2,7 @@
 
 This batch brings 1.2's market-data module across to the new namespace, through the ontology skill's `references/new-module.md`, as the lane module did in batch B29. The module defines the market prices, benchmark prices and price spreads downstream companies refer to. It holds definitions only, never prices: what a price is of, where and how it is set, and what a crack spread is built from.
 
-Status: applied as a candidate, DSBP-DEC-0108 (proposed, delegated under DSBP-DEC-0040, pending the independent review). There is no release: the module's 1.0.0 waits for the owner's approval (`new-module.md`, rule 4). `build_candidate.py` writes the module, its shapes, manifest and change log under `../../ontology/market-data/`, the module's map, approved list and files map under `../../migration/`, an example observation in this folder, and the queries and answers of competency questions 31, 34 and 67 under `../../regression/`.
+Status: applied as a candidate, DSBP-DEC-0108 (decided, delegated under DSBP-DEC-0040, after two independent review rounds and a quick check; the reviews are kept in the project's shared review files for batch B33). There is no release: the module's 1.0.0 waits for the owner's approval (`new-module.md`, rule 4). `build_candidate.py` writes the module, its shapes, manifest and change log under `../../ontology/market-data/`, the module's map, approved list and files map under `../../migration/`, an example observation in this folder, and the queries and answers of competency questions 31, 34 and 67 under `../../regression/`.
 
 ## Plain words first
 
