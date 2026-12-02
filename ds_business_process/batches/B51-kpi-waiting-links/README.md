@@ -1,6 +1,6 @@
 # Batch B51: the kpi module's waiting links
 
-Status: built and tested, awaiting the independent review (DSBP-DEC-0131). The owner approved the scope and its five calls on a decision card of 2026-12-02. Nothing in the module changes on this branch: the integrator runs the step after B35 in the chain, once B35 sits on the integrated core.
+Status: decided (DSBP-DEC-0131), after two review rounds and a quick check. The owner approved the scope and its five calls on a decision card of 2026-12-02. Nothing in the module changes on this branch: the integrator runs the step after B35 in the chain, once B35 sits on the integrated core.
 
 ## Why
 
