@@ -2008,6 +2008,7 @@ https://www.api.org/products-and-services/individual-certification-programs/cert
 https://www.api.org/~/media/files/oil-and-natural-gas/refining/process%20safety/rp-754-fact-sheet.pdf
 https://www.ascm.org/globalassets/ascm_website_assets/docs/ecm/ecm-cscp.pdf
 https://www.bimco.org/contractual-affairs/bimco-contracts/contracts/laytime-definitions-for-charter-parties-2013/
+https://www.bls.gov/iif/overview/compute-nonfatal-incidence-rates.htm
 https://www.caseysfleetcard.com/content/dam/legal/terms-conditions/2023-tc/caseys/mc/NAPCASEMC202302NS.pdf
 https://www.ccro.org/credit-industry-standards
 https://www.ccro.org/model-risk-in-energy
@@ -2149,6 +2150,7 @@ https://www.uspto.gov/trademarks/basics
 https://www.valero.com/about/valero-suppliers
 https://www.valero.com/node/35
 https://www.valero.com/sites/default/files/valero-documents/2026-01/Valero%20Partners%20Lucas%20LLC%20FERC%20No.%204.1.0%20Rules%20%26%20Regulations.pdf
+https://www.valero.com/sites/default/files/valero-documents/2026-08/2026%20GPR%20FINAL%20Digital.pdf
 https://www.valero.com/sites/default/files/valero-documents/General%20Terms%20and%20Conditions_0.pdf
 https://www.valerofleetcards.com/?cc=H41%7CKZKQ
 https://www.w3.org/TR/prov-o/

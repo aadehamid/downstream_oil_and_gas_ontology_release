@@ -5,9 +5,10 @@ C1-PS-PSI,"on the hazards of the chemicals, the technology of the process and th
 C1-PS-PSI,so that the people who operate it can identify and understand its hazards,E-1910.119(d),backed
 C1-PS-PSI,keep current,E-1910.119(d),"not backed: the paragraph quoted requires the compilation, not its updating; dropped from the definition"
 C1-PS-PHA,"identify, evaluate and control the hazards of each covered process",E-1910.119(e)(1),backed
-C1-PS-PHA,a documented hazard analysis suited to its complexity,E-1910.119(e)(1); E-1910.119(e)(5),backed
-C1-PS-PHA,resolve and document the team's recommendations,E-1910.119(e)(5),backed
+C1-PS-PHA,a process hazard analysis appropriate to the complexity of the process,E-1910.119(e)(1),"backed; the draft's 'documented hazard analysis suited to its complexity' is replaced by the rule's words, since paragraph (e)(5) documents the resolution of the recommendations, not the analysis"
+C1-PS-PHA,promptly address the team's findings and recommendations and document how they are resolved,E-1910.119(e)(5),backed
 C1-PS-PHA,"update and revalidate the analysis at set intervals, such as at least every five years",E-1910.119(e)(6),backed
+C1-PS-PHA,documented hazard analysis,E-1910.119(e)(5),"not backed: paragraph (e)(5) documents the resolution of the recommendations, not the analysis; reworded to the rule's words"
 C1-PS-OP,write and put into use operating procedures that give clear instructions for safely conducting each covered process,E-1910.119(f)(1),backed
 C1-PS-OP,"each operating phase, from initial startup through normal, temporary and emergency operation to shutdown and restart",E-1910.119(f)(1),backed
 C1-PS-OP,"its operating limits, the consequences of deviating from them and the steps to correct or avoid a deviation",E-1910.119(f)(1),backed
@@ -33,9 +34,52 @@ C1-PS-MOC,"before each change, its technical basis, its impact on safety and hea
 C1-PS-II,"investigate each incident that resulted in, or could reasonably have resulted in, a catastrophic release of a hazardous chemical",E-1910.119(m)(1),backed
 C1-PS-II,resolve and document the findings and recommendations,E-1910.119(m)(5),backed
 C1-PS-EP,establish and put into use an emergency action plan for the entire plant,E-1910.119(n),backed
-C1-PS-EP,including procedures for handling small releases,E-1910.119(n),backed
+C1-PS-EP,that holds a covered process,E-1910.119(n); E-68.10(l),"backed: paragraph (n) is an element of the standard for covered processes, and E-68.10(l) names 'a covered process'"
+C1-PS-EP,"where toxic, reactive, flammable or explosive chemicals are handled",E-1910.119-purpose,"backed by the standard's purpose, Manage Process Safety's row"
+C1-PS-EP,including procedures for handling small releases of those chemicals,E-1910.119(n),backed
+C1-PS-EP,a refinery or terminal,,not named: no quoted passage ties paragraph (n) to refineries or terminals; the definition names the chemicals they handle instead
 C1-PS-CA,"evaluate at set intervals, such as at least every three years, whether the procedures and practices are adequate and being followed, and certify the result",E-1910.119(o)(1),backed
 C1-PS-CA,respond to each finding and document that deficiencies are corrected,E-1910.119(o)(4),backed
-C1-OHS,"record work-related fatalities, injuries and illnesses as the law requires",E-1904.0; E-1904.4(a),backed
-C1-OHS,"measure the workforce's injury rates, such as the total recordable injury rate per million hours worked",KPI-WA40,backed
-C1-OHS,"identify workplace hazards, assess and control the risks; so that workplace injuries and illnesses are reduced",E-ISO45001,"not backed: these rested on ISO 45001's catalogue page alone, which is cited by link and title only; dropped from the definition"
+C1-OHS,"record work-related fatalities, injuries and illnesses as the law requires, such as under 29 CFR part 1904",E-1904.0; E-1904.4(a),backed
+C1-OHS,calculate the workforce's injury and illness incidence rates from the hours worked,KPI-B6,"backed by the Bureau of Labor Statistics' formula: injuries and illnesses times 200,000, divided by employee hours worked"
+C1-OHS,"such as a refinery's total recordable incident rate per 200,000 working hours",KPI-B20; KPI-B6,"backed: a refiner's report gives its refinery total recordable incident rate per 200,000 working hours, the base the Bureau's formula uses"
+C1-OHS,or per million hours worked,KPI-WA40,"backed by Ipieca's reporting guidance, not by a regulator; the incidence rate itself rests on KPI-B6"
+C1-OHS,so that the company can report them,E-1904.0; KPI-WA40; KPI-B20,"backed: part 1904 requires employers to 'record and report', Ipieca's rate is 'reported as a rate', and the refiner reports its rate"
+C1-OHS,"the total recordable injury rate per million hours worked, as the only injury-rate term",KPI-WA40,"reworded: it rested on Ipieca's guidance alone; the incidence rate now rests on the Bureau of Labor Statistics' formula, with Ipieca's base as a second example"
+C1-OHS,"identify workplace hazards, assess and control the risks; so that workplace injuries and illnesses are reduced",E-ISO45001,"not backed: these rested on ISO 45001's catalogue page alone, which is cited by link and title only; dropped from the definition, and left as an open item in the README"
+C1-OHS,occupational health and safety management system; occupational health and safety management of the workforce,E-ISO45001,"not backed: no quoted row names a management system; dropped from DSBP-P-000396's new sentence and from this process's scope note, which now name the records and the rates"
+C1-PS,"prevent or minimize the consequences of catastrophic releases of toxic, reactive, flammable or explosive chemicals",E-1910.119-purpose,backed
+C1-PS,from the processes that handle them,E-1910.119-purpose; E-68.10(l),backed: 'a covered process' (E-68.10(l))
+C1-PS,"process safety information, process hazard analysis, operating procedures, training, contractors, pre-startup safety review, mechanical integrity, hot work, management of change, incident investigation, emergency planning and compliance audits",E-1910.119(d) to E-1910.119(o)(4),"backed: each element is a paragraph of 29 CFR 1910.119, quoted in its child's rows"
+C1-PS,as the OSHA process safety management standard requires,E-68.10(l); E-1910.119-purpose,"backed: E-68.10(l) names 'the OSHA process safety management standard, 29 CFR 1910.119'"
+C1-PS,the prevention of accidental releases that EPA's rules require of the processes subject to that standard,E-68.1; E-68.10(l),"backed: part 68 concerns 'the prevention of accidental releases', and a process subject to the OSHA standard is in Program 3"
+C1-PS,track process safety performance with leading and lagging indicators,E-RP754-purpose,backed
+C1-PS,such as those of API RP 754 for the refining and petrochemical industries,E-RP754-purpose,"backed by the fact sheet's title, 'Process Safety Indicators for the Refining and Petrochemical Industries'"
+C1-PS,a written program covering,,not backed: no quoted row calls the whole a written program (the rule asks for written procedures element by element); dropped
+C1-PS,EPA's risk management program,E-68.1; E-68.10(l),"not backed: the rows say 'the prevention of accidental releases' and 'Program 3', not 'risk management program'; reworded to their words"
+C1-AIR,monitor,E-63.658(a),backed: sampling along the facility property boundary
+C1-AIR,calculate,E-98.252,backed
+C1-AIR,control ... so that each source holds a permit to operate that assures its compliance with all applicable requirements,E-70.1(b),backed
+C1-AIR,the emissions and greenhouse gases that the company's petroleum refineries and other facilities emit,E-63.640(a); E-98.1(a); E-98.250(c),"backed: 'petroleum refining process units and ... related emissions points', 'facilities that directly emit GHG' and 'sources at petroleum refineries'"
+C1-AIR,"process heaters, catalytic cracking and coking units, flares, storage tanks and sulfur recovery plants",E-60.100a(a); E-98.250(c),backed
+C1-AIR,operating each flare with a pilot flame present,E-63.670(b),backed
+C1-AIR,sampling along the facility property boundary for benzene,E-63.658(a),backed
+C1-AIR,air pollutants,E-63.640(a); E-98.1(a),not backed: the rows say 'emissions points' and 'GHG'; 'hazardous air pollutants' was the research's gloss; reworded to 'emissions'
+C1-AIR,emission standards that apply; flare operating limits,E-60.100a(a); E-63.670(b),not backed as words: the rows say 'the provisions of this subpart' and 'a pilot flame present'; reworded to the rows' own words
+C1-SPILL,prevent discharges of oil,E-112.1(a)(1),backed
+C1-SPILL,"from the aboveground containers and buried tanks of the facilities that store, refine, transfer or distribute it",E-112.1(b),"backed: 'storing, processing, refining, transferring, distributing' and 'Any aboveground container; ... Any completely buried tank'"
+C1-SPILL,detect releases from the tanks and connected underground piping of UST systems,E-280.40(a),backed
+C1-SPILL,notify the authorities as soon as a discharge of oil or a release of regulated substances is known,E-110.6; E-280.50,"backed: the notice to the National Response Center for oil, and the 24-hour report of 'released regulated substances'"
+C1-SPILL,prepare and submit response plans for oil discharged from a facility or from onshore oil pipelines,E-112.20(a); E-194.1; E-194.101(a),backed
+C1-SPILL,"such as under 40 CFR parts 110, 112 and 280 and 49 CFR part 194",E-110.6; E-112.1(a)(1); E-280.40(a); E-194.1,backed: the parts the rows quote
+C1-SPILL,prevent discharges of oil and other regulated substances from ... pipelines,E-194.1; E-194.101(a); E-280.50,"not backed: the pipeline rows are about response plans, and the rows for other regulated substances about detecting and reporting them; part 112 backs prevention for oil only. The two terms move to the detect, notify and plan clauses"
+C1-SPILL,carry out the response to a release,E-280.60,not backed: E-280.60 has no entry in the research's reading log; dropped until the research thread confirms it
+C1-WW,"the water the company's facilities withdraw, consume",KPI-WA19; KPI-WA22; KPI-WA20,"backed by the SASB exposure draft and Ipieca's guidance, not by a regulator"
+C1-WW,"and discharge, holding a permit for each discharge of pollutants from a point source",E-122.1(b)(1),backed
+C1-WW,"such as the discharges of facilities that produce petroleum products, under the petroleum refining point source category",E-419.10,backed by the passage and the section's title
+C1-WW,identify which of the solid wastes they generate are hazardous wastes,E-261.1(a),backed
+C1-WW,send those only to a designated facility,E-262.10(a),backed
+C1-WW,"dispose of, recycle, reuse or recover the wastes they generate",KPI-WA33; KPI-WA31,"backed by Ipieca's guidance, with the SASB exposure draft's hazardous waste recycled; the SASB row is a proposal, so the term does not rest on it alone"
+C1-WW,"such as under 40 CFR parts 122, 419, 261 and 262",E-122.1(b)(1); E-419.10; E-261.1(a); E-262.10(a),backed: the parts the rows quote
+C1-WW,effluent limits,E-419.10,not backed: the row says 'discharges from any facility'; reworded to the rows' words
+C1-WW,Clean Water Act; Resource Conservation and Recovery Act,E-122.1(b)(1); E-261.1(a),not backed: neither act's name is quoted; the definition names the CFR parts instead

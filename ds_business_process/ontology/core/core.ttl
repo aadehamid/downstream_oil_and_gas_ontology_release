@@ -5575,7 +5575,7 @@ Out of scope: Contract record administration (CM-1-2-1-2-10) | capacity deal cap
     skos:scopeNote """Covers line-management safety execution at company-managed sites: hazardous-materials handling and storage safety procedures for the products handled; staff safety training, competence, and procedure compliance; contractor safety qualification, induction, and work control; site safety inspections and observations; participating in site incident response, fact gathering, initial notification, and corrective-action execution, and providing required incident information to EHS for governed investigation, reportability assessment, and regulatory reporting. Where an operation is subject to applicable process-safety regulations or standards — such as OSHA PSM in the United States where regulated substances meet threshold conditions — the site executes applicable operating controls within the enterprise EHS/process-safety framework. Executes-within-framework: EHS & Government Reporting owns safety policy, the EHS management framework, investigation governance, reportability assessment, regulatory reporting, and filings under its locked rule; this process operates the programs at site level and feeds it. Excludes EHS policy, framework, investigation governance, reportability assessment, and regulatory reporting (EHS & Government Reporting, locked rule); separately established emergency-response ownership; third-party site safety (their operators); fleet transport-safety compliance administration (CM-1-2-7-2-2).
 In scope: Operate hazardous-materials handling safety procedures | run staff safety training and procedure compliance | qualify, induct, and control contractors | participate in incident response and provide required incident information to EHS
 Out of scope: EHS policy, investigation governance, reportability assessment, and regulatory reporting (EHS & Government Reporting, locked rule) | separately established emergency-response ownership | third-party site safety (their operators) | fleet transport-safety administration (CM-1-2-7-2-2)"""@en,
-        "Training the operators of a process that process-safety rules cover belongs to Train Process Operators, and the safety of contractors working on or next to such a process to Manage Contractor Process Safety, both under Manage Process Safety, whose program this process executes where a site holds such a process; the occupational health and safety management system and the injury and illness records belong to Manage Occupational Health and Safety."@en ;
+        "Training the operators of a process that process-safety rules cover belongs to Train Process Operators, and the safety of contractors working on or next to such a process to Manage Contractor Process Safety, both under Manage Process Safety, whose program this process executes where a site holds such a process; the injury and illness records and the injury and illness rates belong to Manage Occupational Health and Safety."@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
     dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/commercial> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
@@ -11946,7 +11946,7 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000716> ;
     skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
-    skos:definition "Identify, evaluate and control the hazards of each covered process through a documented hazard analysis suited to its complexity, resolve and document the team's recommendations, and update and revalidate the analysis at set intervals, such as at least every five years under OSHA PSM."@en ;
+    skos:definition "Identify, evaluate and control the hazards of each covered process through a process hazard analysis appropriate to the complexity of the process, promptly address the team's findings and recommendations and document how they are resolved, and update and revalidate the analysis at set intervals, such as at least every five years under OSHA PSM."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000718" ;
     skos:prefLabel "Perform Process Hazard Analysis"@en ;
@@ -12045,7 +12045,7 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000716> ;
     skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
-    skos:definition "Establish and put into use an emergency action plan for the entire plant, including procedures for handling small releases."@en ;
+    skos:definition "Establish and put into use an emergency action plan for the entire plant that holds a covered process, where toxic, reactive, flammable or explosive chemicals are handled, including procedures for handling small releases of those chemicals."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000727" ;
     skos:prefLabel "Plan Process Emergency Response"@en ;
@@ -12065,16 +12065,18 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000729> a skos:Concept ;
     dcterms:source <https://api.org/-/media/files/ehs/climate-change/ipieca_sustainability-guide-2020.pdf>,
+        <https://www.bls.gov/iif/overview/compute-nonfatal-incidence-rates.htm>,
         <https://www.ecfr.gov/current/title-29/section-1904.0>,
         <https://www.ecfr.gov/current/title-29/section-1904.4>,
-        <https://www.iso.org/standard/45001> ;
+        <https://www.iso.org/standard/45001>,
+        <https://www.valero.com/sites/default/files/valero-documents/2026-08/2026%20GPR%20FINAL%20Digital.pdf> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000678> ;
     skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
-    skos:definition "Record work-related fatalities, injuries and illnesses as the law requires, such as OSHA's recordkeeping rule in the United States, and measure the workforce's injury rates, such as the total recordable injury rate per million hours worked, so that the company can manage the occupational health and safety of its workers."@en ;
+    skos:definition "Record work-related fatalities, injuries and illnesses as the law requires, such as under 29 CFR part 1904 in the United States, and calculate the workforce's injury and illness incidence rates from the hours worked, such as a refinery's total recordable incident rate per 200,000 working hours, or per million hours worked, so that the company can report them."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000729" ;
     skos:prefLabel "Manage Occupational Health and Safety"@en ;
-    skos:scopeNote "Covers the injury and illness records, the injury rates and the occupational health and safety management of the workforce. Process safety (catastrophic chemical releases) belongs to Manage Process Safety. Keeping the records of work-related injuries and illnesses is part of this process; preparing and filing injury and illness reports with a regulator belongs to Regulatory Reporting. Site safety execution at terminals stays with Manage Safety (Materials, Staff, Contractor). Hours worked are recorded here only as the base of the injury rates."@en ;
+    skos:scopeNote "Covers the injury and illness records and the injury and illness rates of the workforce. Process safety (catastrophic chemical releases) belongs to Manage Process Safety. Keeping the records of work-related injuries and illnesses is part of this process; preparing and filing injury and illness reports with a regulator belongs to Regulatory Reporting. Site safety execution at terminals stays with Manage Safety (Materials, Staff, Contractor). Hours worked are recorded here only as the base of the injury and illness rates."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000730> a skos:Concept ;
@@ -12088,7 +12090,7 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
         <https://www.ecfr.gov/current/title-40/section-98.252> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000678> ;
     skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
-    skos:definition "Monitor, calculate and control the air pollutants and greenhouse gases that the company's facilities emit, from sources such as process heaters, catalytic cracking and coking units, flares, storage tanks and sulfur recovery plants, so that each source stays within its operating permit and the emission standards that apply, including flare operating limits and fenceline monitoring where rules require them."@en ;
+    skos:definition "Monitor, calculate and control the emissions and greenhouse gases that the company's petroleum refineries and other facilities emit, from sources such as process heaters, catalytic cracking and coking units, flares, storage tanks and sulfur recovery plants, so that each source holds a permit to operate that assures its compliance with all applicable requirements, such as operating each flare with a pilot flame present and sampling along the facility property boundary for benzene."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000730" ;
     skos:prefLabel "Manage Air Emissions and Greenhouse Gases"@en ;
@@ -12106,11 +12108,11 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
         <https://www.ecfr.gov/current/title-49/section-194.101> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000678> ;
     skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
-    skos:definition "Prevent discharges of oil and other regulated substances from tanks, containers, piping and pipelines, detect releases, notify the authorities as soon as a discharge is known, and plan for and carry out the response to a release, such as under spill prevention and response plans and underground storage tank rules in the United States."@en ;
+    skos:definition "Prevent discharges of oil from the aboveground containers and buried tanks of the facilities that store, refine, transfer or distribute it, detect releases from the tanks and connected underground piping of UST systems, notify the authorities as soon as a discharge of oil or a release of regulated substances is known, and prepare and submit response plans for oil discharged from a facility or from onshore oil pipelines, such as under 40 CFR parts 110, 112 and 280 and 49 CFR part 194 in the United States."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000731" ;
     skos:prefLabel "Prevent and Respond to Spills and Releases"@en ;
-    skos:scopeNote "Covers spill prevention plans, release detection, immediate release notification, response plans for facilities and onshore pipelines, and the response to a confirmed release. The immediate notice of a discharge or release that a rule requires within hours of its discovery is part of the response here; written follow-up and periodic reports are filed by Regulatory Reporting. Process-safety releases of hazardous chemicals are investigated under Manage Process Safety, and emergency planning for the people at a plant belongs to Plan Process Emergency Response; this process plans for discharges to the environment. Pipeline accident reports are filed by Regulatory Reporting, with their content from the pipeline integrity work, which is not part of this process; the condition of terminal tanks is coordinated by Manage Site Assets (Tank, Rack, Etc.)."@en ;
+    skos:scopeNote "Covers spill prevention, release detection, the immediate notice of a discharge or release, and the response plans for facilities and onshore oil pipelines. The immediate notice of a discharge or release that a rule requires within hours of its discovery is part of the response here; written follow-up and periodic reports are filed by Regulatory Reporting. At company-managed terminal and fleet sites, the site's incident response, including initial notification at the site, is carried out by Manage Safety (Materials, Staff, Contractor). Process-safety releases of hazardous chemicals are investigated under Manage Process Safety, and emergency planning for the people at a plant belongs to Plan Process Emergency Response; this process plans for discharges to the environment. Pipeline accident reports are filed by Regulatory Reporting, with their content from the pipeline integrity work, which is not part of this process, and neither is preventing discharges from pipelines; the condition of terminal tanks is coordinated by Manage Site Assets (Tank, Rack, Etc.)."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000732> a skos:Concept ;
@@ -12122,11 +12124,11 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
         <https://www.ecfr.gov/current/title-40/section-419.10> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000678> ;
     skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
-    skos:definition "Manage the water the company's facilities withdraw, consume and discharge, keeping wastewater discharges within their discharge permits and effluent limits, and identify, handle and send for disposal or recycling the solid and hazardous wastes they generate, as rules such as the Clean Water Act permit program and the Resource Conservation and Recovery Act require in the United States."@en ;
+    skos:definition "Manage the water the company's facilities withdraw, consume and discharge, holding a permit for each discharge of pollutants from a point source, such as the discharges of facilities that produce petroleum products, under the petroleum refining point source category; identify which of the solid wastes they generate are hazardous wastes and send those only to a designated facility; and dispose of, recycle, reuse or recover the wastes they generate, such as under 40 CFR parts 122, 419, 261 and 262 in the United States."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000732" ;
     skos:prefLabel "Manage Water and Waste"@en ;
-    skos:scopeNote "Covers water withdrawal, consumption and recycling, wastewater discharge permits, and the generation, handling and recycling of solid and hazardous waste. Oil spills belong to Prevent and Respond to Spills and Releases."@en ;
+    skos:scopeNote "Covers water withdrawal, consumption and discharge, wastewater discharge permits, and the generation, handling and recycling of solid and hazardous waste. Oil spills belong to Prevent and Respond to Spills and Releases."@en ;
     dsbp:taxonomyLevel 2 .
 
 dsbp:requires a owl:ObjectProperty ;
@@ -13286,6 +13288,12 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "Fact Sheet: Recommended Practice 754, Process Safety Indicators for the Refining and Petrochemical Industries"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
+<https://www.bls.gov/iif/overview/compute-nonfatal-incidence-rates.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "web page as read on the access date"@en ;
+    dcterms:publisher "U.S. Bureau of Labor Statistics"@en ;
+    dcterms:title "How To Compute a Firm's Incidence Rate for Safety Management"@en ;
+    dsbp:accessDate "2026-12-01"^^xsd:date .
+
 <https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-I/section-23.500> a dcterms:BibliographicResource ;
     dcterms:hasVersion "section 23.500 as last amended 2021-02-04, per eCFR's versions of title 17; latest citation in its source note 86 FR 225, 2021-01-05"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
@@ -13733,6 +13741,13 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:hasVersion "web page as read on the access date"@en ;
     dcterms:publisher "Valero Energy Corporation"@en ;
     dcterms:title "Branded Valero Distributors"@en ;
+    dsbp:accessDate "2026-12-01"^^xsd:date .
+
+<https://www.valero.com/sites/default/files/valero-documents/2026-08/2026%20GPR%20FINAL%20Digital.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "August 2026 (2025 data)"@en ;
+    dcterms:issued "2026-08"^^xsd:gYearMonth ;
+    dcterms:publisher "Valero Energy"@en ;
+    dcterms:title "Valero Report on Guiding Principles"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.valerofleetcards.com/?cc=H41%7CKZKQ> a dcterms:BibliographicResource ;
@@ -16197,7 +16212,7 @@ Out of scope: Price, terms, and rebate determination (their owners) | tax positi
         """Coordinates the refinery-operating impact of asset reliability, inspections, integrity findings, planned maintenance, and turnaround work, including availability assumptions, outage-window integration, production-plan and schedule impacts, readiness dependencies, return-to-service coordination, and escalation of material risks or constraints.
 
 Does not own maintenance strategy, engineering design authority, inspection execution, process-safety policy, work permits, contractor management, capital approval, or maintenance/turnaround execution unless separately assigned by the enterprise operating model."""@en,
-        "Maintain Mechanical Integrity, under Manage Process Safety, sets the integrity program for process equipment; this process schedules the inspection and maintenance windows that program needs, and does not do the maintenance work."@en ;
+        "Maintain Mechanical Integrity, under Manage Process Safety, sets the integrity program for process equipment; this process schedules the integrity program's inspection and maintenance windows."@en ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/capability> ;
     dsbp:primaryPurpose "Coordinate the refinery-operating impact of asset reliability, integrity findings, planned maintenance, and turnaround work — availability assumptions, outage-window integration, production-plan and schedule impacts, readiness dependencies, return-to-service coordination, and escalation of material risks or constraints — against approved maintenance, integrity, and turnaround commitments."@en ;
     dsbp:taxonomyLevel 2 .
@@ -17289,7 +17304,7 @@ Out of scope: Enterprise accounting policy, valuation policy, material technical
         <https://www.ecfr.gov/current/title-40/section-68.10> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000678> ;
     skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
-    skos:definition "Prevent or minimize the consequences of catastrophic releases of toxic, reactive, flammable or explosive chemicals from the processes that handle them, through a written program covering process safety information, hazard analysis, operating procedures, training, contractors, pre-startup review, mechanical integrity, hot work, management of change, incident investigation, emergency planning and compliance audits, such as OSHA's process safety management standard and EPA's risk management program in the United States where they apply; and track process safety performance with leading and lagging indicators."@en ;
+    skos:definition "Prevent or minimize the consequences of catastrophic releases of toxic, reactive, flammable or explosive chemicals from the processes that handle them, through process safety information, process hazard analysis, operating procedures, training, contractors, pre-startup safety review, mechanical integrity, hot work, management of change, incident investigation, emergency planning and compliance audits, as the OSHA process safety management standard requires in the United States, and through the prevention of accidental releases that EPA's rules require of the processes subject to that standard; and track process safety performance with leading and lagging indicators, such as those of API RP 754 for the refining and petrochemical industries."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000716" ;
     skos:prefLabel "Manage Process Safety"@en ;

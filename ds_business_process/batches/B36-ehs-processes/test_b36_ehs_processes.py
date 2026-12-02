@@ -4,7 +4,9 @@
   notations, change notes, definitions and scope notes, and cite exactly the sources their evidence rows name. The new
   source records carry what check V6 asks; the two sources the core held are unchanged.
 * Each boundary is written on both sides, and the 4 existing processes gain one scope note and one change note each.
-* ISO 45001 is cited by link and title only: its evidence row quotes nothing and backs no term alone.
+* ISO 45001 is cited by link and title only: its evidence row quotes nothing and backs no term alone, and no 5-word
+  run of the ISO text quoted elsewhere is in the batch's files or in what it adds to the core.
+* The term check covers all 17 definitions, and no term it marks not backed is in a definition.
 * Bad input is refused, each case with a tamper test.
 * Nothing else changes: the core is B28's plus the new triples, and the maps and the removals list are B28's.
 * Checks V2 to V4 and V6 to V8 pass, V5 stays at 3, and the taxonomy gate holds with B28's list.
@@ -44,6 +46,26 @@ IDS = {"C1-PS": 716, "C1-PS-PSI": 717, "C1-PS-PHA": 718, "C1-PS-OP": 719, "C1-PS
        "C1-PS-CA": 728, "C1-OHS": 729, "C1-AIR": 730, "C1-SPILL": 731, "C1-WW": 732}
 EXISTING_NOTES = ("DSBP-P-000715", "DSBP-P-000396", "DSBP-P-000228", "DSBP-P-000688")
 TAXONOMY_FAILS = 4  # B28's taxonomy-known.csv: TX-3's 2 and TX-4's 2
+# The first 16 hex digits of the SHA-256 of each 5-word run (lower case, letters and digits only) of the ISO 45001
+# text that the research's evidence file and batch B7's evidence.md quote from iso.org, less the runs of the standard's
+# title. The hashes, not the text, so that this file quotes nothing of it.
+ISO_RUNS = frozenset({
+    "047c2814f9af8c99", "0d7de81db4cc41e9", "106e863d1906f001", "16faf6554467aecf", "17e57796f5eb3f90",
+    "1b9ed02ff95af2e0", "1beba48fe42c5dab", "2038a0dfe1a97f6f", "232a2a5daaf82d38", "2584d2126e8906d0",
+    "29bae44f543c85bc", "2dcd98ae171092cf", "3d59f269df0a1bd5", "3f349893e897702b", "46bcd1c6e42c2f72",
+    "4766e31fae8f7ea4", "49bdde98a0d481a5", "49d86121ef2da2e8", "4ae319b4aa05bfae", "4bf39c0a3e73b269",
+    "4d27d978db6abcce", "4e650b332f87698c", "4f03a3f15e639735", "65fbfc2391199c47", "6b52afab9fbef2e6",
+    "6c5b01c189289cdc", "705c72c9c247468e", "712f82143433ec04", "749360a3f5e9a1e1", "793c0eb82063d979",
+    "83b6ee3f023c4dc2", "8aeede26969ec964", "8e15153d32fc684a", "90b818727e82cfcc", "91f07505477227a0",
+    "95d2cda9a3db03e2", "97991eb91c9a1746", "988f270f3f9c128e", "995d2a11058e2106", "9af63e1bf384fe9d",
+    "9cb0dbbf5c3e60c3", "a9d71d5fe413c3fb", "add273eae196ad2b", "addfd17bfa58b417", "ae05e5735475d233",
+    "aeaf08ea8336acba", "b03876d8267b4c2d", "b23dcbd907a50b9b", "b48933e551b25f42", "b5a012979b4ca6d1",
+    "b7ee6888263f03d7", "bf7ee8b2425daf8c", "c362a81160ae6002", "cd54456062585717", "cea20a0d42417208",
+    "d04645f3ecbddd17", "d11ab54bda509f6d", "d2c96650e9a0c42a", "d3165e84ff063d36", "d45770a2d5a44e0d",
+    "d5ad5f9dd3786b48", "d85e2d166ea9a8cf", "d96e72017a5a13ca", "db31441794f5b487", "e04bdf2a69b29e1c",
+    "ecb66523158300f8", "ef50c8c023faac85", "fae1844ec36bebaf", "fb99e5d1cd3d775b", "fd1217ede98da1ae",
+    "fddf01d93792ffef",
+})
 
 
 def proc(ident: str) -> URIRef:
@@ -150,22 +172,37 @@ def test_the_new_source_records_are_complete_and_the_held_ones_unchanged(b28, bu
         assert set(g.predicate_objects(iri)) == set(b28[0].predicate_objects(iri))
 
 
-def test_iso_45001_is_cited_by_link_and_title_only():
+def iso_runs(text: str) -> set[str]:
+    """The 5-word runs of text that are runs of the ISO 45001 text quoted elsewhere."""
+    import hashlib
+    w = re.findall(r"[a-z0-9]+", text.lower())
+    runs = {" ".join(w[i:i + 5]) for i in range(len(w) - 4)}
+    return {r for r in runs if hashlib.sha256(r.encode()).hexdigest()[:16] in ISO_RUNS}
+
+
+def test_iso_45001_is_cited_by_link_and_title_only(b28, built):
     rows = [r for r in rows_of("evidence.csv") if r["source_key"] in b36.LINK_ONLY]
     assert [r["evidence_id"] for r in rows] == ["E-ISO45001"]
     assert all(not r["passage"] for r in rows)
-    for name in ("evidence.csv", "README.md", "scope-notes.csv", "term-check.csv"):
-        text = (HERE / name).read_text(encoding="utf-8")
-        assert "leading to reduced workplace injuries" not in text and "hazard identification and risk" not in text
+    assert rows[0]["date_or_version"] == "edition 1, 2018-03"
+    # No 5-word run of the quoted ISO text is in a file of this batch or in a literal the batch adds.
+    assert len(ISO_RUNS) == 71
+    for path in sorted(HERE.iterdir()):
+        if path.is_file() and path.suffix in {".csv", ".md", ".py"}:
+            assert not iso_runs(path.read_text(encoding="utf-8")), path.name
+    for t in set(built[0]) - set(b28[0]):
+        if isinstance(t[2], Literal):
+            assert not iso_runs(str(t[2])), t
     # No term rests on ISO 45001 alone.
     for r in rows_of("term-check.csv"):
         if r["evidence"].strip() == "E-ISO45001":
             assert r["verdict"].startswith("not backed")
 
 
-def test_the_term_check_covers_the_twelve_children_and_closes_keep_current(built):
+def test_the_term_check_covers_all_seventeen_and_closes_keep_current(built):
     check = rows_of("term-check.csv")
-    assert {r["key"] for r in check} == {k for k in IDS if k.startswith("C1-PS-")} | {"C1-OHS"}
+    assert {r["key"] for r in check} == set(IDS)
+    assert all(r["verdict"].strip() for r in check)
     dropped = [r for r in check if r["verdict"].startswith("not backed")]
     assert [r["term"] for r in dropped][0] == "keep current"
     for key in {r["key"] for r in dropped}:
@@ -201,6 +238,22 @@ def test_the_stand_in_s_sentences_are_written(built):
     spill = str(g.value(proc(nid("C1-SPILL")), SKOS.scopeNote))
     assert "written follow-up and periodic reports are filed by Regulatory Reporting" in spill
     assert "Pipeline accident reports are filed by Regulatory Reporting" in spill
+    # C1-S-1 keeps DSBP-P-000396's side: site execution, initial notification at the site among it.
+    assert ("At company-managed terminal and fleet sites, the site's incident response, including initial notification "
+            "at the site, is carried out by Manage Safety (Materials, Staff, Contractor).") in spill
+    assert any("initial notification" in str(n) for n in g.objects(proc("DSBP-P-000396"), SKOS.scopeNote))
+
+
+def test_the_new_sentences_claim_only_what_the_evidence_backs(built):
+    g = built[0]
+    notes = {r["target"]: r["scope_note"] for r in b36.read_scope_notes()}
+    assert "management system" not in notes["DSBP-P-000396"] and "management of" not in notes["C1-OHS"]
+    assert notes["DSBP-P-000688"].endswith("this process schedules the integrity program's inspection and "
+                                           "maintenance windows.")
+    spill = str(g.value(proc(nid("C1-SPILL")), SKOS.definition))
+    prevent = spill.split(", detect ")[0]
+    assert prevent.startswith("Prevent discharges of oil ") and "pipeline" not in prevent and "regulated" not in prevent
+    assert "carry out" not in spill
 
 
 def test_the_four_existing_processes_gain_a_scope_note_and_a_change_note_only(b28, built):
@@ -289,6 +342,18 @@ def test_an_evidence_row_with_no_passage_is_refused_unless_link_only(tmp_path):
         w.writeheader()
         w.writerows(rows)
     with pytest.raises(ValueError, match="E-68.1: an evidence row needs its passage"):
+        b36.read_evidence(path)
+
+
+def test_a_link_only_row_that_carries_a_passage_is_refused(tmp_path):
+    rows = rows_of("evidence.csv")
+    next(r for r in rows if r["evidence_id"] == "E-ISO45001")["passage"] = "a passage"
+    path = tmp_path / "evidence.csv"
+    with path.open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0]), lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+    with pytest.raises(ValueError, match="E-ISO45001: an evidence row needs its passage, except for a source cited by"):
         b36.read_evidence(path)
 
 
