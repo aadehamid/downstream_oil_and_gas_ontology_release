@@ -18,7 +18,7 @@ The task asked for three kinds:
 | (b) one company's own KPI governance practice | 0 | none is marked: the rule is the product's design, which GOAL.md's done line 5 migrates ("the KPI Store and intake pack"), not a practice a company's records define |
 | (c) generic wording with a neutral term already in the core or GOAL.md | 0 | nothing to do: the core does hold "enterprise KPI governance (KPI Store workstream)" and "enterprise KPI governance (KPI Store)" on DSBP-P-000545, and "KPI workstream" 36 times, but those name the governance or the workstream that owns it, while "KPI Store" names the thing KPIs route through, so swapping either in would change the claims |
 
-So all 46 wait, unchanged, for the batch that migrates the KPI Store and settles what the release calls it.
+So all 46 wait, unchanged, for the batch that migrates the KPI Store and settles what the release calls it. (Note of 2026-12-02: batch B44, DSBP-DEC-0119, merges processes that carried some of these literals, so the core now has 29 such literals on 22 processes; this record stays as of B17's core, its test now reads that core, and the batch that migrates the KPI Store runs `classify.py` again on the core it starts from.)
 
 ## The record
 

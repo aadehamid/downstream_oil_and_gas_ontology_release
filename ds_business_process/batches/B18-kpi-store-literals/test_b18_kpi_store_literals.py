@@ -1,7 +1,8 @@
 """Tests for batch B18, the literals that say "KPI Store", written before kpi-store-literals.csv (validation first,
 DSBP-DEC-0011).
 
-* kpi-store-literals.csv equals a fresh run of classify.py on the release core, byte for byte, and its rows are
+* kpi-store-literals.csv equals a fresh run of classify.py on B17's core, byte for byte (the release core until batch
+  B44, DSBP-DEC-0119, changed some of these literals; note of 2026-12-02), and its rows are
   exactly the core's literals that say "KPI Store", leaving out the description, which names KPI Store 1.2.
 * The README's counts are read from its own lines and match the file: 46 literals on 28 processes, 79 occurrences,
   and the count per field.
@@ -13,9 +14,11 @@ DSBP-DEC-0011).
 from __future__ import annotations
 
 import csv
+import functools
 import importlib.util
 import io
 import re
+import tempfile
 from collections import Counter
 from pathlib import Path
 
@@ -24,7 +27,6 @@ from rdflib import Literal, URIRef
 
 HERE = Path(__file__).resolve().parent
 DSBP = HERE.parents[1]
-CORE = DSBP / "ontology" / "core" / "core.ttl"
 CSV = HERE / "kpi-store-literals.csv"
 README = HERE / "README.md"
 CORE_IRI = URIRef("https://w3id.org/mpc/ontology/modules/core")
@@ -38,9 +40,24 @@ WORKSTREAM_ONLY, WORKSTREAM_PROCESSES = 13, 11
 BY_FIELD = {"scopeNote": 27, "keyInputFlow": 6, "primaryOutputFlow": 6, "editorialNote": 4, "provenance": 3}
 
 
+_B17 = importlib.util.spec_from_file_location("b18_b17_build_candidate", HERE.parent / "B17-core-header" / "build_candidate.py")
+b17 = importlib.util.module_from_spec(_B17)
+_B17.loader.exec_module(b17)
+
+
+@functools.lru_cache(maxsize=1)
+def core_path() -> Path:
+    """The core this record was made from: B17's build, which the release core was until batch B44 (DSBP-DEC-0119)
+    changed literals that say "KPI Store". The record stays as of that core; the batch that migrates the KPI Store
+    runs classify.py again on the core it starts from (note of 2026-12-02)."""
+    path = Path(tempfile.mkdtemp()) / "core.ttl"
+    b17.build()[0].serialize(path, format="turtle")
+    return path
+
+
 def graph() -> rdflib.Graph:
     g = rdflib.Graph()
-    g.parse(CORE)
+    g.parse(core_path())
     return g
 
 
@@ -49,7 +66,7 @@ def read_rows(text: str) -> list[dict[str, str]]:
 
 
 def test_the_file_equals_a_fresh_run():
-    assert CSV.read_text(encoding="utf-8") == b18.write(CORE)
+    assert CSV.read_text(encoding="utf-8") == b18.write(core_path())
 
 
 def test_the_rows_are_exactly_the_literals_that_say_kpi_store():

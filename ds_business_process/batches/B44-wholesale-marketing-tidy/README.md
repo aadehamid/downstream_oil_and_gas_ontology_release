@@ -32,6 +32,8 @@ The new process, DSBP-P-000810, sits under Channel & Partner Management (DSBP-P-
 
 The 8 cross-references are in DSBP-P-000621, 000597, 000624, 000644, 000479, 000481, 000547 and 000546. Old 1.2 codes that other scope notes cite (such as CM-1-3-5-2) stay, since the migration map resolves each to its survivor.
 
+The merges change which literals say "KPI Store": the core now has 29 on 22 processes, against the 46 that batch B18 recorded. B18's record stays as of B17's core, and its test now reads that core, with a dated note in its README.
+
 Integration note: the KPI module's link from fuel gallons sold per store to DSBP-P-000477 must point to DSBP-P-000460, its survivor, when the module is rebuilt.
 
 ## The fidelity rule
