@@ -58,7 +58,7 @@ A module after the core (new-module.md) is checked with --module <name>: the bas
 still the core's process map; --term-map is the module's map, with one row for each of its terms, for each source
 record it names under the old source namespace, and for each process it places (a placement row pairs the placed
 process's old IRI with the new IRI the core's process map gives it). V2 then checks the module's terms, sources and
-placements (module_moved), and that each retained term keeps its label, definition, notation and scheme; V3 compares the module's subjects; V4 runs the module's shapes over the module and the
+placements (module_moved), and that each retained term keeps its labels (skos:prefLabel, rdfs:label), definition, notation, scheme, top-concept link and range; V3 compares the module's subjects; V4 runs the module's shapes over the module and the
 core together; V5, V6 and V8 read the module; V7 has nothing to compare, since a module holds no process-to-process
 statement of the core.
 
@@ -579,7 +579,7 @@ def placements_moved(baseline: rdflib.Graph, placement_rows: list[dict], candida
     return fails
 
 
-# What a retained module term keeps: its label, definition, notation and scheme (DSBP-DEC-0102, review round 1).
+# What a retained module term keeps: its labels, definition, notation, scheme, top-concept link and range (DSBP-DEC-0102, review rounds 1 and 2).
 KEPT = (SKOS.prefLabel, RDFS.label, SKOS.definition, SKOS.notation, SKOS.inScheme, SKOS.topConceptOf, RDFS.range)
 
 
