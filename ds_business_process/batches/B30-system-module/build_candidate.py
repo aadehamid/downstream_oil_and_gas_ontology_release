@@ -16,11 +16,12 @@ capability to the process's work. So the script starts from 1.2's system release
   the code list of systems, the kind "document", `supports`, `namedBy` and the 1.2 source records that are internal
   or that only supported a system that leaves; two vendor records move to their public pages, since the products
   they describe stay as examples;
-* adds the class `SystemCapability`, its code list `SystemCapabilities`, three ISA-95 levels that group the
-  capabilities a source places there, 9 capabilities whose definitions rest on passages in `quotes.csv`, the property
+* adds the class `SystemCapability`, its code list `SystemCapabilities`, Levels 2, 3 and 4 of the ISA-95 model (of
+  its five, as ISA's overview describes them) to group the capabilities that page places there, 8 capabilities whose
+  definitions rest on passages in `quotes.csv`, the property
   `systemCapability` (a company's system to a capability) and the property `capabilityUsedIn` (a capability to a
   process of the core), with the 4 links in `links.csv`, each on a passage that ties the capability to the process;
-* gives 3 capabilities an off-the-shelf product as `skos:example`, each the vendor's page, never a `dcterms:source`;
+* gives 2 capabilities an off-the-shelf product as `skos:example`, each the vendor's page, never a `dcterms:source`;
 * writes new shapes, the competency question 6 queries (rewritten for capabilities) and a query for question 69, with
   the answers that `links.csv` and the examples give.
 
@@ -79,9 +80,9 @@ OUT = {"module": DSBP_ROOT / "ontology" / MODULE / f"{MODULE}.ttl",
 
 TITLE = "Downstream Oil and Gas Business Process Ontology: System"
 DESCRIPTION = ("The class of systems a company runs, with no members in this reference layer, the kinds of system, and "
-               "the code list of system capabilities: kinds of work a system does, named without a product, grouped "
-               "under the ISA-95 level a source places them at, each linked to the processes of the core a public "
-               "source ties it to, and some with an off-the-shelf product as a labelled example. Generalized from the "
+               "the code list of system capabilities: kinds of work a system does, named without a product, some "
+               "grouped under the ISA-95 level a source places them at, some linked to the processes of the core a "
+               "public source ties them to, and some with an off-the-shelf product as a labelled example. Generalized from the "
                "system module of KPI Store 1.2, which this module's notes call \"1.2\"; the migration map pairs each "
                "of its terms with its new IRI or the reason it was excluded.")
 RIGHTS = ("Licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0), "
@@ -111,7 +112,7 @@ STRUCTURAL = {
                          "several capabilities. Off-the-shelf products appear only as labelled examples.",
                          ["isa-95-overview", "archimate-3-2-secondary"]),
     "SystemCapabilities": ("system capabilities",
-                           "The code list of system capabilities, with the three levels of the ISA-95 model, as "
+                           "The code list of system capabilities, with Levels 2, 3 and 4 of the ISA-95 model, as "
                            "ISA's overview of the standard describes them, that group some of them. A capability "
                            "sits under a level only where a cited source places it there; the others are top "
                            "concepts.",
@@ -263,7 +264,11 @@ def check_inputs(core: rdflib.Graph, rows: list[dict]) -> None:
         tiers = {sources()[k]["tier"] for k in keys}
         if "vendor example only" in tiers:
             raise ValueError(f"{term}: cites a vendor page, which supports an example only")
-        if "1" not in tiers and term not in SOURCE_OWED:
+        if term in SOURCE_OWED:
+            if tiers != {"3"}:
+                raise ValueError(f"{term}: kept with a source owed, so it cites the tier 3 copy only; sourced now, "
+                                 f"take it out of SOURCE_OWED")
+        elif "1" not in tiers:
             raise ValueError(f"{term}: cites no tier 1 source")
     for link in links():
         p = URIRef(d.NEW_PROC + link["process"])
@@ -622,7 +627,8 @@ CHANGELOG = (
     "was excluded.\n\n"
     "## Unreleased: candidate for 1.0.0\n\n"
     f"- Built by batch B30 ({DECISION}): the class `System` with no members, the kinds application and office tool, "
-    "the system-capability list grouped by ISA-95 level, capability-to-process links on public sources, and "
+    "the system-capability list, some capabilities under an ISA-95 level, capability-to-process links on "
+    "public sources, and "
     "off-the-shelf products as labelled examples. Not released: the module's 1.0.0 waits for the owner's approval.\n")
 
 

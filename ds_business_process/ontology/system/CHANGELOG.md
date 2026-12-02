@@ -4,4 +4,4 @@
 
 ## Unreleased: candidate for 1.0.0
 
-- Built by batch B30 (DSBP-DEC-0105): the class `System` with no members, the kinds application and office tool, the system-capability list grouped by ISA-95 level, capability-to-process links on public sources, and off-the-shelf products as labelled examples. Not released: the module's 1.0.0 waits for the owner's approval.
+- Built by batch B30 (DSBP-DEC-0105): the class `System` with no members, the kinds application and office tool, the system-capability list, some capabilities under an ISA-95 level, capability-to-process links on public sources, and off-the-shelf products as labelled examples. Not released: the module's 1.0.0 waits for the owner's approval.

@@ -14,7 +14,7 @@ dsbp:capabilityUsedIn a owl:ObjectProperty ;
     skos:definition "A process of the core in whose work a system with the capability is used, as a cited public source ties the capability to that work. The link states a typical use that the source supports, not that every company uses the capability there; a process's children do not inherit it."@en .
 
 <https://w3id.org/ds-bp/ontology/modules/system> a owl:Ontology ;
-    dcterms:description "The class of systems a company runs, with no members in this reference layer, the kinds of system, and the code list of system capabilities: kinds of work a system does, named without a product, grouped under the ISA-95 level a source places them at, each linked to the processes of the core a public source ties it to, and some with an off-the-shelf product as a labelled example. Generalized from the system module of KPI Store 1.2, which this module's notes call \"1.2\"; the migration map pairs each of its terms with its new IRI or the reason it was excluded."@en ;
+    dcterms:description "The class of systems a company runs, with no members in this reference layer, the kinds of system, and the code list of system capabilities: kinds of work a system does, named without a product, some grouped under the ISA-95 level a source places them at, some linked to the processes of the core a public source ties them to, and some with an off-the-shelf product as a labelled example. Generalized from the system module of KPI Store 1.2, which this module's notes call \"1.2\"; the migration map pairs each of its terms with its new IRI or the reason it was excluded."@en ;
     dcterms:rights "Licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/."@en ;
     dcterms:title "Downstream Oil and Gas Business Process Ontology: System"@en .
 
@@ -254,7 +254,7 @@ dsbp:SystemCapability a owl:Class ;
 dsbp:SystemCapabilities a skos:ConceptScheme ;
     rdfs:label "system capabilities"@en ;
     dcterms:source <https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard> ;
-    skos:definition "The code list of system capabilities, with the three levels of the ISA-95 model, as ISA's overview of the standard describes them, that group some of them. A capability sits under a level only where a cited source places it there; the others are top concepts."@en ;
+    skos:definition "The code list of system capabilities, with Levels 2, 3 and 4 of the ISA-95 model, as ISA's overview of the standard describes them, that group some of them. A capability sits under a level only where a cited source places it there; the others are top concepts."@en ;
     skos:hasTopConcept cap:data-historian,
         cap:isa-95-level-2,
         cap:isa-95-level-3,

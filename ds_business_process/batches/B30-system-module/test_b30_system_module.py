@@ -17,7 +17,7 @@ below is shown failing on a broken copy.
 * S-5 the 4 capability-to-process links, each to a process of the working core, each with a passage in links.csv from a
   source the capability cites.
 * S-6 each off-the-shelf product is a labelled example on its vendor's page, which no definition cites.
-* S-7 the shapes conform on the module and the core, and reject a vendor page cited as a source, a company system
+* S-7 the shapes conform on the module and the core, and reject an example's page cited as a source, a company system
   typed as a working document, a link to something that is not a process, and an example with no page record.
 * S-8 questions 6 and 69 return the rows links.csv and the examples give; V9 fails on a copy without a link.
 * S-9 one map row per baseline term and source record; the module passes checks V1 to V9 in module mode; it declares no
@@ -205,7 +205,10 @@ def s3(module: rdflib.Graph) -> list[str]:
             continue
         tiers = {srcs[k]["tier"] for k in keys}
         fails += [f"{key} cites {k}, a vendor page" for k in sorted(keys) if srcs[k]["tier"] == "vendor example only"]
-        if "1" not in tiers and key not in SOURCE_OWED:
+        if key in SOURCE_OWED:
+            if tiers != {"3"}:
+                fails.append(f"{key} is kept with a source owed, so it cites the tier 3 copy only")
+        elif "1" not in tiers:
             fails.append(f"{key} cites no tier 1 source")
         if not [q for q in quotes if q["term"] == key and q["source"] in keys and q["quote"].strip()]:
             fails.append(f"{key} has no quoted passage from a source it cites")
@@ -231,6 +234,9 @@ def test_s3_fails_on_a_copy_without_sources_or_with_a_vendor_source(module):
     assert any(f.startswith("terminal-automation cites no") for f in fails)
     assert any("aveva-pi-system, a vendor page" in f for f in fails)
     assert "laboratory-informatics cites no tier 1 source" in fails
+    owed = copy(module)
+    owed.add((DSBP.systemKind, DCTERMS.source, URIRef("https://csrc.nist.gov/glossary/term/information_system")))
+    assert "systemKind is kept with a source owed, so it cites the tier 3 copy only" in s3(owed)
 
 
 # S-4: the capability list --------------------------------------------------------------------------------------------
@@ -367,8 +373,9 @@ def test_s7_the_shapes_conform_on_the_module_and_the_core(module, core, shapes):
     assert len(set(shapes.subjects(RDF.type, SH.NodeShape))) == 4
 
 
-def test_s7_the_shapes_reject_a_vendor_page_cited_as_a_source(module, core, shapes):
-    """TECH-Q-4 (pack 2): a page of the "vendor example only" tier supports an example, never a definition."""
+def test_s7_the_shapes_reject_an_example_page_cited_as_a_source(module, core, shapes):
+    """TECH-Q-4 (pack 2), as far as the module can show it: a page that is a product's example is never also a cited
+    source. The module holds no tiers, so a vendor page that is nobody's example is caught by S-6, not the shapes."""
     bad = copy(module)
     bad.add((cap("process-control"), DCTERMS.source, URIRef("https://www.aveva.com/en/products/aveva-pi-system/")))
     ok, results = shacl(bad + core, shapes)

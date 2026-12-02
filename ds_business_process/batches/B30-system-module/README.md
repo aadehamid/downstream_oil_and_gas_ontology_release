@@ -32,7 +32,7 @@ The module's own IRI is `https://w3id.org/ds-bp/ontology/modules/system`, for no
 
 ## What is new
 
-The module adds 8 capabilities, 2 of them under 3 ISA-95 levels, 4 capability-to-process links and 2 off-the-shelf products as labelled examples. The structural terms are new: `SystemCapability`, the code list `SystemCapabilities`, `systemCapability` (a system has a capability, for a company's own layer) and `capabilityUsedIn` (a capability is used in a process of the core).
+The module adds 8 capabilities, 2 of them under 3 ISA-95 levels, 4 capability-to-process links and 2 off-the-shelf products as labelled examples. The 3 levels are Levels 2, 3 and 4 of the ISA-95 model's five, as ISA's overview describes them; process control sits under Level 2, manufacturing execution under Level 3, and Level 4 groups nothing until ERP is sourced. Of the 8 capabilities, 4 have a link. The structural terms are new: `SystemCapability`, the code list `SystemCapabilities`, `systemCapability` (a system has a capability, for a company's own layer) and `capabilityUsedIn` (a capability is used in a process of the core).
 
 The names follow the naming rule. The value-stream module (batch B34) already uses `dsbp:Capability` for a business capability, which means something else, so the system module names its terms `SystemCapability` and `system-capability/<slug>`. A subclass link between the two would add a dependency between modules; it is listed for the integration module.
 
@@ -124,9 +124,11 @@ The examples are the AVEVA PI System on data historian and LexisNexis Bridger In
 - **The held capabilities**, above, for the coverage table.
 - **The module IRI and the pin to the core**, as for the lane module (SG-34).
 - **A tier 1 source for six structural terms.** `SystemKind`, `systemKind`, `systemCapability` and `capabilityUsedIn` cite only a secondary copy of ArchiMate 3.2's definitions (goodea.eu), registered at tier 3; The Open Group's own page needs a sign-in. The passage quoted for the two kind terms defines an application component, which does not support a list of kinds. The kinds application and office tool keep 1.2's definitions with no source. All six are kept by pack 1, decision 3, with a tier 1 source owed; NIST's glossary defines "application" as "A software program hosted by an information system" (from SP 800-137), a lead.
+- **A firmer source for manufacturing execution.** ISA's overview says MES "manage manufacturing operations", which passes the names-or-defines test narrowly; ISA-95 Part 1's own text is owed.
 - **A second source for terminal automation.** Its definition comes from one product's type-approval certificate, a regulator's document; the features it lists may be that product's. A second source is owed (pack 1 names ILTA).
 - **The kinds' path.** The kinds keep 1.2's bare `kind/` path, while the capabilities use `system-capability/`. `system-kind/` would say what they are kinds of (TECH-Q-5, rule 4); a rename is cheaper before the release. Left for the stand-in.
 - **The office merge.** A kind and a capability are different things, so "held: no public source" would also fit the office capability. Left for the stand-in to confirm.
+- **The owed-source exception.** The build and test allow the four structural terms in `SOURCE_OWED` to cite only the tier 3 copy, and fail once one cites anything else, so a term that gains a tier 1 source must leave the list. The module does not mark which of a capability's sources backs its definition and which its link; this README and `links.csv` do.
 - **Two shape gaps.** No shape asks a level for a label, definition and source, or stops a capability from being both under a level and a top concept; the batch test checks both.
 - **The cross-module test.** On this branch it sees the core and the lane module only; the claim that value-stream uses `dsbp:Capability` is checked when the modules meet.
 - **The stand-in's decision record.** The build script and test cite it by its number, 0104 in the register's series, which the build thread adds to the register.
@@ -142,7 +144,7 @@ The examples are the AVEVA PI System on data historian and LexisNexis Bridger In
 - S-4: the capabilities and their levels are exactly those of the build's data, and no held capability is in the module.
 - S-5: each capability-to-process link is in `links.csv`, on a process of the working core.
 - S-6: each product is a labelled example on its vendor's page, and no vendor page in `sources.csv` is cited as a source.
-- S-7: the shapes conform on the module and the core together, and reject a vendor page cited as a source, a company system typed as a working document, a link to something that is not a process, and an example with no page record.
+- S-7: the shapes conform on the module and the core together, and reject a product example's page cited as a source, a company system typed as a working document, a link to something that is not a process, and an example with no page record.
 - S-8: questions 6 and 69 return what `links.csv` and the examples give.
 - S-9: one map row per baseline term and source; the module passes checks V1 to V9 in module mode; no IRI it declares is declared by the core or another module.
 - The README, the decision row and BUILD-STATUS state the figures, each computed from the data, and the written files are what the script writes, byte for byte.
