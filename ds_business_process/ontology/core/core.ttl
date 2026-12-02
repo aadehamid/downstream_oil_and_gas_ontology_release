@@ -120,6 +120,15 @@ dsbp:evidenceSource a owl:ObjectProperty ;
     dsbp:factPredicate dsbp:governedBy ;
     dsbp:factSubject <https://w3id.org/ds-bp/ontology/process/DSBP-P-000574> .
 
+<https://w3id.org/ds-bp/ontology/fact/DSBP-F-000012> a dsbp:CanonicalFact ;
+    dcterms:source <https://www.ecfr.gov/current/title-40/section-1090.1310> ;
+    skos:changeNote "Added by batch B47 under DSBP-DEC-0127."@en ;
+    dsbp:evidenceBasis <https://w3id.org/ds-bp/ontology/evidence-basis/regulator-or-standard> ;
+    dsbp:evidenceSource <https://www.ecfr.gov/current/title-40/section-1090.1310> ;
+    dsbp:factObject <https://w3id.org/ds-bp/ontology/process/DSBP-P-000734> ;
+    dsbp:factPredicate dsbp:requires ;
+    dsbp:factSubject <https://w3id.org/ds-bp/ontology/process/DSBP-P-000106> .
+
 dsbp:factObject a owl:ObjectProperty ;
     rdfs:label "fact object"@en ;
     dcterms:bibliographicCitation "decided on 2026-10-18 by a subject matter expert reviewing the documents"@en ;
@@ -630,36 +639,6 @@ Out of scope: Carrier pipeline scheduling and batching operation (carriers, Mids
     dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/periodic> ;
     dsbp:primaryOutputFlow "confirmed nominations aligned to the schedule"@en ;
     dsbp:primaryPurpose "Secure and maintain the carrier capacity the schedule needs, cycle by cycle."@en ;
-    dsbp:responsibleDomain "Commercial & Marketing"@en ;
-    dsbp:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000106> a skos:Concept ;
-    dcterms:provenance "1.2's intake review of 2026-09-19. Owner-versus-executor per the locked Midstream rule, following the batch 04 Measure Inventory precedent; despatch measurement and documentation practice per EI HM 32. Preferred normalized label 'Administer Shipment Loading' queued for the naming pass (the decision owner, batch 05) — the current label reads as an activity in progress rather than a stable process name. APQC: no meaningful candidate. 1.2's naming pass — scope-ambiguity Batch 1 (A+B+C, 2026-09-21): renamed from 'Loading Shipment' to 'Administer Scheduled Shipment Loading'. Prior label(s) retained as altLabel(s): 'Loading Shipment | Load Administration | Shipment Loading Administration'."@en ;
-    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10226> ;
-    dcterms:source <https://www.energy.gov/sites/default/files/2023-08/Pipeline%20Backgrounder_FINAL_508.pdf>,
-        <https://www.energyinst.org/technical/publications/topics/hydrocarbon-management/hm-32.-guide-to-hydrocarbon-management-at-petroleum-product-marketing-and-distribution-terminals> ;
-    skos:altLabel "Load Administration"@en,
-        "Loading Shipment"@en,
-        "Shipment Loading Administration"@en ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000104> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
-        "Revised by batch B15 under DSBP-DEC-0086."@en ;
-    skos:definition "Administer the loading of scheduled shipments at refineries and terminals — authorizing the lifting, confirming loaded quantities and quality documentation, and capturing the load into movement and inventory records — so each shipment leaves accounted for and per schedule."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000106" ;
-    skos:prefLabel "Administer Scheduled Shipment Loading"@en ;
-    skos:scopeNote """Covers shipper-side load administration: releasing and authorizing scheduled loads, confirming loaded volumes and documentation (measurement tickets, bills of lading, quality certificates) per despatch practice (EI HM 32), recording the load against movement and stock records, and flagging load exceptions. The physical loading operation is owned by the terminal operator (Midstream or third party) per the locked Midstream rule. Excludes nomination management (CM-1-1-3-6-1) and in-transit tracking (CM-1-1-3-6-3).
-In scope: Authorize and release scheduled loads | confirm loaded quantities and quality documentation | record loads into movement and inventory records | flag load exceptions
-Out of scope: Physical loading operation (terminal operator: Midstream or third party) | nomination management (CM-1-1-3-6-1) | in-transit tracking (CM-1-1-3-6-3)"""@en ;
-    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-candidate> ;
-    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/commercial> ;
-    dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
-    dsbp:keyInputFlow "confirmed schedule and nominations"@en,
-        "measurement tickets and quality certificates"@en,
-        "terminal load confirmations"@en ;
-    dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/event-driven> ;
-    dsbp:primaryOutputFlow "documented, recorded loads"@en ;
-    dsbp:primaryPurpose "Get each scheduled load authorized, documented, and recorded."@en ;
     dsbp:responsibleDomain "Commercial & Marketing"@en ;
     dsbp:taxonomyLevel 5 .
 
@@ -11905,27 +11884,6 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     skos:scopeNote "Covers running the units shift by shift: unit feed rates and operating modes, tank and transfer line-ups, and the response to abnormal conditions. The utility systems Refining operates and controls (boilers, cogeneration, steam, fuel gas) are run here too, as Energy & Utility Management's scope note says. Writing the operating procedures belongs to Develop Process Operating Procedures; the dated schedule and its daily instructions come from Create Production Scheduling and Sequencing Plan and Update Refinery Execution Instructions, under Refinery Production Planning and Scheduling; blending the fuels belongs to Blend and Certify Finished Fuels; inspecting and maintaining the equipment belongs to Manage Equipment Reliability and Maintenance."@en ;
     dsbp:taxonomyLevel 2 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000734> a skos:Concept ;
-    dcterms:source <https://store.astm.org/d0975-25.html>,
-        <https://store.astm.org/d1655-25.html>,
-        <https://store.astm.org/d4814-25.html>,
-        <https://www.ecfr.gov/current/title-16/section-306.5>,
-        <https://www.ecfr.gov/current/title-40/section-1090.1>,
-        <https://www.ecfr.gov/current/title-40/section-1090.1310>,
-        <https://www.ecfr.gov/current/title-40/section-80.1406>,
-        <https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php>,
-        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000684> ;
-    skos:changeNote "Added by batch B37 under DSBP-DEC-0112."@en ;
-    skos:definition "Combine streams from the processing units and blendstocks into gasoline, diesel and other fuels at the refinery, then sample and test the fuel as needed to certify that it meets its product specification and the fuel quality standards that apply, such as ASTM fuel specifications and EPA's fuel quality rules in the United States; EPA's rules require certain measurements of gasoline and diesel batches to be made before a batch leaves the refinery."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000734" ;
-    skos:prefLabel "Blend and Certify Finished Fuels"@en ;
-    skos:scopeNote "Covers recipe execution, blend quality (for example octane level and vapor pressure), the sampling and testing of the fuel, and the automotive fuel rating determined before the fuel is transferred. Blending outside refinery process units, for example ethanol at a terminal rack, stays in Midstream & Logistics under Terminal Services. Blend scheduling belongs to Create Production Scheduling and Sequencing Plan; the renewable volume obligation and its credits belong to Manage RINs Reporting and Manage Environmental Credits and Clean-Fuel Incentives; fuel quality reports to regulators belong to Regulatory Reporting; holding each lot's certificate and quality status in the stock records belongs to Manage Lot/Batch Inventory. Lubricant blending belongs to Lubricants & Specialties."@en ;
-    dsbp:taxonomyLevel 2 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000735> a skos:Concept ;
     dcterms:source <https://www.api.org/products-and-services/standards/important-standards-announcements/recommended-practice-1160>,
         <https://www.ecfr.gov/current/title-49/section-195.452>,
@@ -12201,13 +12159,6 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     skos:scopeNote "Includes setting the criteria suppliers and contractors must meet. Controlling contractors' safety while they work on a site belongs to that site's safety processes, such as Manage Safety (Materials, Staff, Contractor) at terminals, and to Environment, Health & Safety, where Manage Contractor Process Safety also evaluates a contractor's safety performance and programs when selecting it for work on or next to a covered process."@en ;
     dsbp:taxonomyLevel 2 .
 
-dsbp:requires a owl:ObjectProperty ;
-    rdfs:label "requires"@en ;
-    dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, requires definition (2026-09-25)"@en ;
-    rdfs:domain skos:Concept ;
-    rdfs:range skos:Concept ;
-    skos:definition "The subject cannot validly start, proceed or reach its controlled state without the object, its completed control or its required condition. Not inferred merely because the object later uses related information."@en .
-
 dsbp:responsibleDomain a owl:DatatypeProperty ;
     rdfs:label "responsible domain"@en ;
     dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, Q7 (approved 2026-09-22)"@en ;
@@ -12345,15 +12296,6 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     skos:prefLabel "Quarterly"@en ;
     skos:topConceptOf dsbp:Cadence .
 
-<https://w3id.org/ds-bp/ontology/evidence-basis/regulator-or-standard> a skos:Concept ;
-    dcterms:source <https://www.w3.org/TR/prov-o/> ;
-    skos:changeNote "Added by batch B26 under DSBP-DEC-0097."@en ;
-    skos:definition "A standard, or a regulator's rule that applies to the work an operator does, states the link in its published text: a primary source on what the work must do."@en ;
-    skos:inScheme dsbp:EvidenceBases ;
-    skos:notation "evidence-basis/regulator-or-standard" ;
-    skos:prefLabel "Regulator or standard"@en ;
-    skos:topConceptOf dsbp:EvidenceBases .
-
 <https://w3id.org/ds-bp/ontology/governance-status/approved-baseline> a skos:Concept ;
     skos:definition "Approved by the owner."@en ;
     skos:inScheme dsbp:GovernanceStatus ;
@@ -12459,6 +12401,37 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     skos:notation "DSBP-P-000003" ;
     skos:prefLabel "Demand Forecasting"@en ;
     dsbp:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000106> a skos:Concept ;
+    dcterms:provenance "1.2's intake review of 2026-09-19. Owner-versus-executor per the locked Midstream rule, following the batch 04 Measure Inventory precedent; despatch measurement and documentation practice per EI HM 32. Preferred normalized label 'Administer Shipment Loading' queued for the naming pass (the decision owner, batch 05) — the current label reads as an activity in progress rather than a stable process name. APQC: no meaningful candidate. 1.2's naming pass — scope-ambiguity Batch 1 (A+B+C, 2026-09-21): renamed from 'Loading Shipment' to 'Administer Scheduled Shipment Loading'. Prior label(s) retained as altLabel(s): 'Loading Shipment | Load Administration | Shipment Loading Administration'."@en ;
+    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10226> ;
+    dcterms:source <https://www.energy.gov/sites/default/files/2023-08/Pipeline%20Backgrounder_FINAL_508.pdf>,
+        <https://www.energyinst.org/technical/publications/topics/hydrocarbon-management/hm-32.-guide-to-hydrocarbon-management-at-petroleum-product-marketing-and-distribution-terminals> ;
+    skos:altLabel "Load Administration"@en,
+        "Loading Shipment"@en,
+        "Shipment Loading Administration"@en ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000104> ;
+    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+        "Revised by batch B15 under DSBP-DEC-0086."@en ;
+    skos:definition "Administer the loading of scheduled shipments at refineries and terminals — authorizing the lifting, confirming loaded quantities and quality documentation, and capturing the load into movement and inventory records — so each shipment leaves accounted for and per schedule."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000106" ;
+    skos:prefLabel "Administer Scheduled Shipment Loading"@en ;
+    skos:scopeNote """Covers shipper-side load administration: releasing and authorizing scheduled loads, confirming loaded volumes and documentation (measurement tickets, bills of lading, quality certificates) per despatch practice (EI HM 32), recording the load against movement and stock records, and flagging load exceptions. The physical loading operation is owned by the terminal operator (Midstream or third party) per the locked Midstream rule. Excludes nomination management (CM-1-1-3-6-1) and in-transit tracking (CM-1-1-3-6-3).
+In scope: Authorize and release scheduled loads | confirm loaded quantities and quality documentation | record loads into movement and inventory records | flag load exceptions
+Out of scope: Physical loading operation (terminal operator: Midstream or third party) | nomination management (CM-1-1-3-6-1) | in-transit tracking (CM-1-1-3-6-3)"""@en ;
+    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-candidate> ;
+    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/commercial> ;
+    dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
+    dsbp:keyInputFlow "confirmed schedule and nominations"@en,
+        "measurement tickets and quality certificates"@en,
+        "terminal load confirmations"@en ;
+    dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/event-driven> ;
+    dsbp:primaryOutputFlow "documented, recorded loads"@en ;
+    dsbp:primaryPurpose "Get each scheduled load authorized, documented, and recorded."@en ;
+    dsbp:requires <https://w3id.org/ds-bp/ontology/process/DSBP-P-000734> ;
+    dsbp:responsibleDomain "Commercial & Marketing"@en ;
+    dsbp:taxonomyLevel 5 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000128> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19243> ;
@@ -12821,6 +12794,13 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     skos:prefLabel "Market and Distribute Lubricants and Specialties"@en ;
     skos:scopeNote "Includes selling directly to customers and through distributors, and engine oil licensing to industry marks. Making base oils and blending and packaging finished products are not part of this process. Fuels marketing belongs to Commercial & Marketing."@en ;
     dsbp:taxonomyLevel 2 .
+
+dsbp:requires a owl:ObjectProperty ;
+    rdfs:label "requires"@en ;
+    dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, requires definition (2026-09-25)"@en ;
+    rdfs:domain skos:Concept ;
+    rdfs:range skos:Concept ;
+    skos:definition "The subject cannot validly start, proceed or reach its controlled state without the object, its completed control or its required condition. Not inferred merely because the object later uses related information."@en .
 
 <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10003> a dcterms:BibliographicResource ;
     dcterms:identifier "10003" ;
@@ -13686,12 +13666,6 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "40 CFR 1090.1, Applicability and relationship to other parts (Fuels, fuel additives, and regulated blendstocks)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
-<https://www.ecfr.gov/current/title-40/section-1090.1310> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "section 1090.1310 as last amended 2026-06-15, per eCFR's versions of title 40"@en ;
-    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
-    dcterms:title "40 CFR 1090.1310, Testing to demonstrate compliance with standards"@en ;
-    dsbp:accessDate "2026-12-02"^^xsd:date .
-
 <https://www.ecfr.gov/current/title-40/section-110.6> a dcterms:BibliographicResource ;
     dcterms:hasVersion "section 110.6: no amendment in eCFR's versions of title 40, whose earliest version of it is dated 2016-12-28"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
@@ -14104,6 +14078,15 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     skos:prefLabel "Refining"@en ;
     skos:topConceptOf dsbp:BusinessDomain .
 
+<https://w3id.org/ds-bp/ontology/evidence-basis/regulator-or-standard> a skos:Concept ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
+    skos:changeNote "Added by batch B26 under DSBP-DEC-0097."@en ;
+    skos:definition "A standard, or a regulator's rule that applies to the work an operator does, states the link in its published text: a primary source on what the work must do."@en ;
+    skos:inScheme dsbp:EvidenceBases ;
+    skos:notation "evidence-basis/regulator-or-standard" ;
+    skos:prefLabel "Regulator or standard"@en ;
+    skos:topConceptOf dsbp:EvidenceBases .
+
 dsbp:governedBy a owl:ObjectProperty ;
     rdfs:label "governed by"@en ;
     dcterms:bibliographicCitation "1.2's verb-to-predicate mapping, Governed-by (2026-09-25)"@en ;
@@ -14349,6 +14332,27 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     skos:notation "DSBP-P-000700" ;
     skos:prefLabel "Storage Services"@en ;
     skos:scopeNote "The customer's side is CM 1.2.7.1.3 Negotiate Storage / Throughput Agreements, CM 1.1.3.7.11 Manage Third Party Storage, CM 1.2.3.1.5 Perform Terminal/Storage Actualization and CM 1.2.4.1.14 Settle Terminal/Storage."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000734> a skos:Concept ;
+    dcterms:source <https://store.astm.org/d0975-25.html>,
+        <https://store.astm.org/d1655-25.html>,
+        <https://store.astm.org/d4814-25.html>,
+        <https://www.ecfr.gov/current/title-16/section-306.5>,
+        <https://www.ecfr.gov/current/title-40/section-1090.1>,
+        <https://www.ecfr.gov/current/title-40/section-1090.1310>,
+        <https://www.ecfr.gov/current/title-40/section-80.1406>,
+        <https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000684> ;
+    skos:changeNote "Added by batch B37 under DSBP-DEC-0112."@en ;
+    skos:definition "Combine streams from the processing units and blendstocks into gasoline, diesel and other fuels at the refinery, then sample and test the fuel as needed to certify that it meets its product specification and the fuel quality standards that apply, such as ASTM fuel specifications and EPA's fuel quality rules in the United States; EPA's rules require certain measurements of gasoline and diesel batches to be made before a batch leaves the refinery."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000734" ;
+    skos:prefLabel "Blend and Certify Finished Fuels"@en ;
+    skos:scopeNote "Covers recipe execution, blend quality (for example octane level and vapor pressure), the sampling and testing of the fuel, and the automotive fuel rating determined before the fuel is transferred. Blending outside refinery process units, for example ethanol at a terminal rack, stays in Midstream & Logistics under Terminal Services. Blend scheduling belongs to Create Production Scheduling and Sequencing Plan; the renewable volume obligation and its credits belong to Manage RINs Reporting and Manage Environmental Credits and Clean-Fuel Incentives; fuel quality reports to regulators belong to Regulatory Reporting; holding each lot's certificate and quality status in the stock records belongs to Manage Lot/Batch Inventory. Lubricant blending belongs to Lubricants & Specialties."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000785> a skos:Concept ;
@@ -15668,6 +15672,12 @@ Out of scope: Staffing, technology, capital, and service-level decisions (Their 
     dcterms:rights "US market-conduct and anti-manipulation surveillance context for CFTC-jurisdictional markets. Does not cover FERC-jurisdictional conduct (18 CFR 1c), exchange-specific rules, or non-US regimes; does not prescribe internal surveillance design or organizational ownership; not a substitute for legal advice or interpretation. Evidence only, not text to copy."@en ;
     dcterms:title "17 CFR Part 180, Prohibition Against Manipulation"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-40/section-1090.1310> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 1090.1310 as last amended 2026-06-15, per eCFR's versions of title 40"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "40 CFR 1090.1310, Testing to demonstrate compliance with standards"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
@@ -17396,12 +17406,6 @@ Out of scope: Accounting policy, elections, and interpretations (Finance) | tax 
     dcterms:title "Martin Midstream Partners L.P., Form 10-K for the fiscal year ended December 31, 2025"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
-dsbp:CanonicalFact a owl:Class ;
-    rdfs:label "canonical fact"@en ;
-    dcterms:source <https://www.w3.org/TR/swbp-n-aryRelations/> ;
-    skos:changeNote "Revised by batch B26 under DSBP-DEC-0097."@en ;
-    skos:definition "One relationship fact between two processes, as a node that names its subject, predicate and object and the public sources that support it. The direct triple stays; the node is its evidence record."@en .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000147> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19569> ;
     dcterms:source <https://egon.cheme.cmu.edu/Papers/Su_IntegratedRefineryPlanning.pdf>,
@@ -17613,6 +17617,12 @@ Out of scope: Freight settlement (CM-1-2-4-1-5) | time-fact actualization (CM-1-
     dcterms:publisher "Delek Logistics Partners, LP"@en ;
     dcterms:title "Delek Logistics Partners, LP, Form 10-K for the fiscal year ended December 31, 2025"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
+
+dsbp:CanonicalFact a owl:Class ;
+    rdfs:label "canonical fact"@en ;
+    dcterms:source <https://www.w3.org/TR/swbp-n-aryRelations/> ;
+    skos:changeNote "Revised by batch B26 under DSBP-DEC-0097."@en ;
+    skos:definition "One relationship fact between two processes, as a node that names its subject, predicate and object and the public sources that support it. The direct triple stays; the node is its evidence record."@en .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000229> a skos:Concept ;
     dcterms:source <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,

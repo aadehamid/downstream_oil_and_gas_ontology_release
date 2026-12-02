@@ -1,5 +1,6 @@
 """Batch B47: the refinery handoff chain's link from certified fuel to shipment loading, added on public evidence on
-top of batch B37 by script (DSBP-DEC-0127).
+top of batch B40 by script (DSBP-DEC-0127). It was built and reviewed on batch B37 and chained on B40, the last core
+batch before it, when it was integrated on 2026-12-02.
 
 The owner approved, on 2026-12-02 in the project chat, restoring the main process chain from crude supply to planning,
 scheduling, blending and dispatch, with ISA-95 accepted as evidence ("All as recommended"). A link enters the core
@@ -78,7 +79,8 @@ def _load(name: str, folder: str):
     return mod
 
 
-B37 = _load("b37_build_candidate", "B37-core-c2-processes")
+# The core batch below this one. Re-chaining the batch on another changes this line only.
+BELOW = _load("b40_build_candidate", "B40-finance-tax")
 B24 = _load("b24_build_candidate", "B24-relationships")
 B5 = B24.B5
 MAP_COLUMNS = B24.MAP_COLUMNS
@@ -189,9 +191,9 @@ def read_facts(path: Path = FACTS, sources: dict[str, dict] | None = None) -> li
 
 def apply(g: rdflib.Graph, facts: list[dict], sources: dict[str, dict]) -> set[str]:
     """Adds each row's direct triple and fact node to g, in place, and returns what check V3 must approve (each fact
-    node and each source record added). Refuses a row whose ends are not processes of B37's core, whose direct triple
-    or node is already there, whose basis is not in the core's evidence-basis list, or that cites a source of this
-    batch's list the core already holds, or a web address that is not a source of the core with an access date."""
+    node and each source record added). Refuses a row whose ends are not processes of the core below, whose direct
+    triple or node is already there, whose basis is not in the core's evidence-basis list, or that cites a source of
+    this batch's list the core already holds, or a web address that is not a source of the core with an access date."""
     procs = d.processes(g)
     before = set(g.subjects(RDF.type, DCTERMS.BibliographicResource))
     approved: set[str] = set()
@@ -201,9 +203,9 @@ def apply(g: rdflib.Graph, facts: list[dict], sources: dict[str, dict]) -> set[s
         node = URIRef(FACT + r["fact_id"])
         basis = URIRef(BASIS + r["basis"])
         if s not in procs or o not in procs:
-            raise ValueError(f"{r['fact_id']}: an end is not a process of B37's core")
+            raise ValueError(f"{r['fact_id']}: an end is not a process of the core below")
         if (s, p, o) in g or (node, None, None) in g:
-            raise ValueError(f"{r['fact_id']}: the direct triple or the node is already in B37's core")
+            raise ValueError(f"{r['fact_id']}: the direct triple or the node is already in the core below")
         if (basis, SKOS.inScheme, None) not in g and (basis, SKOS.topConceptOf, None) not in g:
             raise ValueError(f"{r['fact_id']}: {basis} is not a value of the core's evidence-basis list")
         g.add((s, p, o))
@@ -217,7 +219,8 @@ def apply(g: rdflib.Graph, facts: list[dict], sources: dict[str, dict]) -> set[s
         for key in source_keys(r):
             if key in sources:
                 if URIRef(sources[key]["url"]) in before:
-                    raise ValueError(f"{key}: {sources[key]['url']} is already in B37's core; cite it by its address")
+                    raise ValueError(f"{key}: {sources[key]['url']} is already in the core below; "
+                                     "cite it by its address")
                 iri = URIRef(B5.cite(g, node, sources[key]))
                 approved.add(str(iri))
             else:
@@ -230,9 +233,9 @@ def apply(g: rdflib.Graph, facts: list[dict], sources: dict[str, dict]) -> set[s
 
 
 def build() -> tuple:
-    """B37's core with the handoff chain's facts added, each recorded by a fact node that cites its public sources;
-    B37's maps and removals list, and its approved list with what this batch adds."""
-    g, rows, approved, term_rows, source_rows, fact_rows, removals, _ = B37.build()
+    """The core below with the handoff chain's facts added, each recorded by a fact node that cites its public sources;
+    its maps and removals list, and its approved list with what this batch adds."""
+    g, rows, approved, term_rows, source_rows, fact_rows, removals, _ = BELOW.build()
     sources = read_sources()
     added = apply(g, read_facts(sources=sources), sources)
     return g, rows, approved | added, term_rows, source_rows, fact_rows, removals
@@ -259,7 +262,7 @@ if __name__ == "__main__":
             w.writerows(data)
     a.approved_out.write_text("".join(f"{x}\n" for x in sorted(approved)), encoding="utf-8", newline="\n")
     # The removals are check V7's: direct triples between processes. This batch removes none, so the list and its
-    # header are B37's.
+    # header are the core below's.
     a.removals_out.write_text("# Direct triples batch B22 removes and batches B24 and B25 do not restore, as `subject "
                               "predicate object` in the baseline's local IDs, for check V7 (DSBP-DEC-0093, DSBP-DEC-0095, "
                               "DSBP-DEC-0096)\n" + "".join(f"{x}\n" for x in removals), encoding="utf-8", newline="\n")

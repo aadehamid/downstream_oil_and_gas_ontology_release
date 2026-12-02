@@ -1,6 +1,6 @@
 # Batch B47: the main handoff chain, from certified fuel to shipment loading
 
-Status: applied to the working core, DSBP-DEC-0127 (decided, delegated under DSBP-DEC-0040; the two held links wait for the owner's answer). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B37 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B37's (DSBP-DEC-0050).
+Status: applied to the working core, DSBP-DEC-0127 (decided, delegated under DSBP-DEC-0040; the two held links wait for the owner's answer). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B40 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B40's (DSBP-DEC-0050). (Note of 2026-12-02: the batch was built and reviewed on batch B37, whose test it took the comparison from; on integration it was chained on B40, the last core batch before it, so the figures below are on B40's core.)
 
 ## Why
 
@@ -27,7 +27,7 @@ For the fact the core gains:
 
 The rule's record is already in the core (batch B37) and is cited under its address. The approved list gains the node. The process, term, source and fact maps and the removals list do not change: the fact is new, so none of 1.2's facts is restored.
 
-The core gains 9 triples: 1 direct triple and 8 on the fact node. Nothing is removed. It holds 580 processes and 3 fact nodes, up from 2. V5 stays at 3, the three company names the core keeps on purpose. The taxonomy gate still reports 4 failures, TX-3's and TX-4's, as B28's list says. The script now refuses a regulator-or-standard fact that rests on no tier-1 source, by the tier in this batch's list or in the source register.
+The core gains 9 triples: 1 direct triple and 8 on the fact node. Nothing is removed. It holds 598 processes and 3 fact nodes, up from 2. V5 stays at 3, the three company names the core keeps on purpose. The taxonomy gate still reports 4 failures, TX-3's and TX-4's, as B28's list says. The script now refuses a regulator-or-standard fact that rests on no tier-1 source, by the tier in this batch's list or in the source register.
 
 ## Held for the owner: the plan, the schedule and blending
 

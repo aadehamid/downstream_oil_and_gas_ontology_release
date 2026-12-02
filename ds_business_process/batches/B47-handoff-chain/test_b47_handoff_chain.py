@@ -10,15 +10,16 @@
 * Each fact's ends are what its term check says: the processes' labels are those the core gives them.
 * The node's shape: type, ends, predicate, basis, every source cited, the sources it rests on named with
   `dsbp:evidenceSource` and the support left out, the change note, and no `dsbp:evidenceRow`.
-* Nothing else changes: the core is B37's with the direct triple and the node; the maps and the removals list are
-  B37's; the approved list is B37's with the node.
+* Nothing else changes: the core is the one below's (B40's since the integration of 2026-12-02) with the direct
+  triple and the node; the maps and the removals list are the one below's; the approved list is the one below's with
+  the node.
 * Checks V2 to V4 and V6 to V8 pass, V5 stays at 3, and the taxonomy gate holds with B28's list.
 * Competency question 39's graph part still finds nothing from the plan: `requires` is not one of its predicates.
 * The crude supply fact read for the chain, DSBP-P-000368 dependsOnOutputOf DSBP-P-000128, stays held: it is not in
   the core, and B22's dispositions still hold it.
 * The README, the decision row and BUILD-STATUS state the facts and the figures, each computed from the data.
 * The release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050). This batch's test takes that
-  comparison over from B37's.
+  comparison over from B40's, since its integration of 2026-12-02; it was built taking it over from B37's.
 """
 from __future__ import annotations
 
@@ -125,8 +126,8 @@ def baseline():
 
 
 @pytest.fixture(scope="module")
-def b37():
-    return b47.B37.build()
+def below():
+    return b47.BELOW.build()
 
 
 @pytest.fixture(scope="module")
@@ -134,9 +135,9 @@ def built():
     return b47.build()
 
 
-def fresh(b37) -> rdflib.Graph:
+def fresh(below) -> rdflib.Graph:
     g = rdflib.Graph()
-    for t in b37[0]:
+    for t in below[0]:
         g.add(t)
     return g
 
@@ -179,13 +180,13 @@ def test_each_term_check_names_both_ends_by_their_core_labels(built):
         assert r["predicate"] in r["term_check"]
 
 
-def test_the_batch_adds_no_source_and_the_held_sources_are_nist_s(b37):
+def test_the_batch_adds_no_source_and_the_held_sources_are_nist_s(below):
     assert b47.read_sources() == {}
     held = held_sources()
     assert {k: (s["url"], s["tier"]) for k, s in held.items()} == {"nist-isa95-ch63": (CH63, "1"),
                                                                     "nist-gcr-19-022": (GCR, "2")}
     for url in (SNF, EPA):
-        assert (URIRef(url), RDF.type, DCTERMS.BibliographicResource) in b37[0]
+        assert (URIRef(url), RDF.type, DCTERMS.BibliographicResource) in below[0]
 
 
 def test_iso_and_iec_text_is_not_quoted():
@@ -326,57 +327,57 @@ def test_a_source_key_or_address_of_an_earlier_list_is_refused(tmp_path):
         b47.read_sources(write(tmp_path, [dict(rows[0], url=EPA)], "sources.csv"))
 
 
-def test_an_end_outside_the_core_is_refused(b37):
+def test_an_end_outside_the_core_is_refused(below):
     rows = b47.read_facts()
     rows[0] = dict(rows[0], subject="DSBP-P-000999")
     with pytest.raises(ValueError, match="not a process"):
-        b47.apply(fresh(b37), rows, b47.read_sources())
+        b47.apply(fresh(below), rows, b47.read_sources())
 
 
-def test_a_link_already_in_the_core_is_refused(b37):
-    g = fresh(b37)
+def test_a_link_already_in_the_core_is_refused(below):
+    g = fresh(below)
     g.add((proc("DSBP-P-000106"), d.DSBP.requires, proc("DSBP-P-000734")))
-    with pytest.raises(ValueError, match="already in B37's core"):
+    with pytest.raises(ValueError, match="already in the core below"):
         b47.apply(g, b47.read_facts(), b47.read_sources())
 
 
-def test_a_new_source_the_core_already_holds_is_refused(b37):
-    g = fresh(b37)
+def test_a_new_source_the_core_already_holds_is_refused(below):
+    g = fresh(below)
     g.add((URIRef(GCR), RDF.type, DCTERMS.BibliographicResource))
     rows = [dict(r, sources=f"{EPA}; nist-gcr-19-022", support="nist-gcr-19-022") for r in b47.read_facts()]
     with pytest.raises(ValueError, match="cite it by its address"):
         b47.apply(g, rows, held_sources())
 
 
-def test_an_address_the_core_does_not_hold_is_refused(b37):
+def test_an_address_the_core_does_not_hold_is_refused(below):
     rows = b47.read_facts()
     rows[0] = dict(rows[0], sources="https://www.ecfr.gov/current/title-40/section-1090.9999")
     with pytest.raises(ValueError, match="not a source"):
-        b47.apply(fresh(b37), rows, b47.read_sources())
+        b47.apply(fresh(below), rows, b47.read_sources())
 
 
 # Nothing else changes, and the checks pass ---------------------------------------------------------------------------
 
 @pytest.fixture(scope="module")
-def counts(b37, built):
-    added, removed = set(built[0]) - set(b37[0]), set(b37[0]) - set(built[0])
+def counts(below, built):
+    added, removed = set(built[0]) - set(below[0]), set(below[0]) - set(built[0])
     nodes = {node(f) for f in FACTS}
     procs = d.processes(built[0])
     return {"added": len(added), "removed": len(removed),
             "direct": sum(1 for t in added if t[0] in procs and t[2] in procs),
             "on_nodes": sum(1 for t in added if t[0] in nodes), "nodes": len(nodes),
             "processes": len(procs), "facts": len(set(built[0].subjects(RDF.type, d.DSBP.CanonicalFact))),
-            "facts_before": len(set(b37[0].subjects(RDF.type, d.DSBP.CanonicalFact)))}
+            "facts_before": len(set(below[0].subjects(RDF.type, d.DSBP.CanonicalFact)))}
 
 
-def test_nothing_else_changes(b37, built, counts):
+def test_nothing_else_changes(below, built, counts):
     assert counts["removed"] == 0
     assert counts["added"] == counts["direct"] + counts["on_nodes"]
     assert counts["direct"] == len(FACTS)
     for i in (1, 3, 4, 5, 6):
-        assert built[i] == b37[i], i
-    assert built[2] - b37[2] == {str(node(f)) for f in FACTS}
-    assert b37[2] <= built[2]
+        assert built[i] == below[i], i
+    assert built[2] - below[2] == {str(node(f)) for f in FACTS}
+    assert below[2] <= built[2]
 
 
 def test_the_built_core_passes_the_release_checks(baseline, built):
@@ -488,7 +489,7 @@ def test_the_decision_row_holds_the_facts_and_figures(counts):
     for fid in HELD_FACTS:
         assert fid in text
     assert '"All as recommended"' in text
-    assert "its test takes the byte comparison over from B37's" in text
+    assert "its test takes the byte comparison over from B40's" in text
     register = (HERE.parents[1] / "registers" / "decision-register.md").read_text(encoding="utf-8")
     ids = re.findall(r"^\| (DSBP-DEC-\d{4}) \|", register, re.MULTILINE)
     assert ids == sorted(ids) and b47.DECISION in ids
@@ -500,10 +501,12 @@ def test_build_status_records_the_batch():
     assert "DSBP-F-000012" in status and "DSBP-F-000010 and DSBP-F-000011 stay out" in status
 
 
-def test_b37s_readme_notes_the_handover():
-    b37 = flat(HERE.parent / "B37-core-c2-processes" / "README.md")
-    assert "(Note of 2026-12-02: batch B47's test takes the release files over, DSBP-DEC-0127;" in b37
-    assert "(Note of 2026-12-02: batch B47's test compares the release files now, DSBP-DEC-0127.)" in b37
+def test_b40s_records_hand_the_release_files_over():
+    readme = flat(HERE.parent / "B40-finance-tax" / "README.md")
+    assert "(Note of 2026-12-02: batch B47's test takes the release files over, DSBP-DEC-0127;" in readme
+    assert "(Note of 2026-12-02: batch B47's test compares the release files now, DSBP-DEC-0127.)" in readme
+    test = (HERE.parent / "B40-finance-tax" / "test_b40_finance_tax.py").read_text(encoding="utf-8")
+    assert not re.search(r"^RELEASE_FILES = ", test, re.MULTILINE)
 
 
 def test_no_file_of_the_batch_holds_a_number_sign_before_digits():
@@ -562,7 +565,7 @@ def test_the_release_maps_pass_v2(baseline):
 
 
 def test_the_release_core_holds_no_excluded_or_re_pointed_source_under_the_new_namespace():
-    """Taken over from B37's test (DSBP-DEC-0092)."""
+    """Taken over from B40's test, which took it through B43's, B41's and B37's (DSBP-DEC-0092)."""
     core = d.load(RELEASE_FILES["--out"])
     rows = [r for r in d.read_map(RELEASE_FILES["--source-map-out"]) if r["status"] != "retained"]
     assert rows
@@ -577,7 +580,7 @@ def test_the_core_is_still_written_with_the_dsbp_prefix():
 
 
 def test_no_term_b26_dropped_is_named_in_the_release_core():
-    """Taken over from B37's test (DSBP-DEC-0097)."""
+    """Taken over from B40's test, which took it through B43's, B41's and B37's (DSBP-DEC-0097)."""
     text = RELEASE_FILES["--out"].read_text(encoding="utf-8")
     assert not re.search(r"\b(ScopedSequence|evidenceRow|sourceRow|ScopeUnits)\b", text)
 
