@@ -500,7 +500,7 @@ m:DSBP-M-000008 a skos:Concept,
     dsbp:directionOfBetter <https://w3id.org/ds-bp/ontology/direction/higher-is-better> ;
     dsbp:hasClassification [ dsbp:classificationReason "A ratio of times: available time over calendar time."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
-        [ dsbp:classificationReason "A benchmarking firm's mechanical availability is the refining benchmark name, and one company reports it; operational availability is a named variant, which one company defines for its refineries and another targets."@en ;
+        [ dsbp:classificationReason "A benchmarking firm's mechanical availability is the refining benchmark name, and refiners report it; operational availability is a named variant, which one company defines for its refineries and another targets."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/benchmark> ],
         [ dsbp:classificationReason "Four refiners report or target it as a headline result: two report mechanical availability, one reports operational availability, and one targets it in pay."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/typical-kpi> ] ;
@@ -649,7 +649,7 @@ m:DSBP-M-000017 a skos:Concept,
     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/ratio> ;
     dsbp:hasClassification [ dsbp:classificationReason "A ratio of physical quantities (Ipieca)."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
-        [ dsbp:classificationReason "Ipieca, API and IOGP define energy intensity as energy use over a normalization factor such as production; one company reports energy per barrel. Not a typical KPI: no standard presents it as one."@en ;
+        [ dsbp:classificationReason "Ipieca, API and IOGP define energy intensity as energy use over a normalization factor such as production; one company reports energy per barrel."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
     dsbp:hasComponent [ dsbp:componentMeasure m:DSBP-M-000059 ;
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/numerator> ],
@@ -2906,7 +2906,7 @@ m:DSBP-M-000137 a skos:Concept,
     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/derived> ;
     dsbp:hasClassification [ dsbp:classificationReason "A volume-weighted average of tested sulfur values (40 CFR 1090.205)."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/observation> ],
-        [ dsbp:classificationReason "Compliance with the Tier 3 annual average sulfur standard."@en ;
+        [ dsbp:classificationReason "Compliance with the annual average sulfur standard."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ],
         [ dsbp:classificationReason "To sulfur credits."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
@@ -2957,7 +2957,7 @@ m:DSBP-M-000139 a skos:Concept,
         dsbp:MeasureDefinition ;
     dcterms:source <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-H/section-1090.700> ;
     skos:definition "Gasoline volume multiplied by its sulfur content, summed over a year, which sets a refiner's sulfur credit or deficit position."@en ;
-    skos:editorialNote "Its formula (sum of batch volume x batch sulfur content (40 CFR 1090.700)) is owed a quote of the equation in 40 CFR 1090.700; until then the module gives none."@en ;
+    skos:editorialNote "A formula is owed: no quoted row states the equation in 40 CFR 1090.700 in full, so the module gives none yet."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000139" ;
     skos:prefLabel "Compliance sulfur value"@en ;
@@ -3132,7 +3132,7 @@ m:DSBP-M-000149 a skos:Concept,
         <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/R45.htm>,
         <https://www.sec.gov/Archives/edgar/data/88121/000008812125000017/R20.htm> ;
     skos:definition "The federal tax credit per gallon for producing low-emission transportation fuel, scaled by the fuel's emissions factor."@en ;
-    skos:editorialNote "Its formula (applicable amount per gallon x emissions factor x gallons produced (IRS, Section 45Z)) is owed a quote of the equation in 26 U.S.C. 45Z; until then the module gives none."@en ;
+    skos:editorialNote "A formula is owed: no quoted row states the equation in 26 U.S.C. 45Z in full, so the module gives none yet."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000149" ;
     skos:prefLabel "Clean fuel production credit"@en ;
@@ -4574,7 +4574,7 @@ m:DSBP-M-000005 a skos:Concept,
     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/derived> ;
     dsbp:hasClassification [ dsbp:classificationReason "A physical volume produced (EIA)."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
-        [ dsbp:classificationReason "Clean product volume by refinery, the supply that distribution moves."@en ;
+        [ dsbp:classificationReason "Product volume by refinery, the supply that distribution moves."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ],
         [ dsbp:classificationReason "The numerator of refinery yield."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;

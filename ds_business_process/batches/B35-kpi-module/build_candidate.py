@@ -218,7 +218,7 @@ def w1_problems(r: dict, rows: list[dict]) -> list[str]:
 
 def check_text_fixes() -> None:
     """Each whole-phrase rewrite must match the research's text, so that a fix cannot silently do nothing."""
-    text = "\n".join(v for r in read("measures.csv") for v in r.values() if v)
+    text = "\n".join(v for r in ready_measures() for v in r.values() if v)  # after the definition fixes
     if dead := [old for old, _ in TEXT_FIXES if old not in text]:
         raise ValueError(f"TEXT_FIXES entries that match nothing: {dead}")
 
@@ -338,8 +338,6 @@ TEXT_FIXES = [
     ("Money (seven refiners define it as a non-GAAP measure: kpi.md section 3, gap-fill; A39).",
      "Money: refiners define it as a non-GAAP measure."),
     ("Money (A24 to A28).", "Money: a cost in the income statement."),
-    ("A proprietary benchmark: named, with its owner and a 'defined by' link; no method is shipped.",
-     "A proprietary benchmark: its method is not public."),
     ("Money (A32 to A34).", "Money: a cost in the income statement."),
 ]
 
@@ -350,13 +348,13 @@ REASON_FIXES = {
     ("refining-margin-per-barrel", "typical-kpi"): "Five refiners publish it as a headline result.",
     ("refinery-energy-intensity", "analysis"): (
         "Ipieca, API and IOGP define energy intensity as energy use over a normalization factor such as production; "
-        "one company reports energy per barrel. Not a typical KPI: no standard presents it as one."),
+        "one company reports energy per barrel."),
     ("near-miss-frequency-rate", "analysis"): (
         "SASB EM-RM-320a.1 asks for it, and Ipieca defines a near miss. ISSB proposes to drop the rate, since its "
         "criteria are set by each preparer, so it plays the analysis role only."),
     ("pipeline-reportable-accidents", "analysis"): "SASB EM-MD-540a.1 asks for it.",
     ("pipeline-significant-share", "analysis"): "SASB EM-MD-540a.1 asks for the percentage that is significant.",
-    ("gasoline-sulfur-annual-average", "analysis"): "Compliance with the Tier 3 annual average sulfur standard.",
+    ("gasoline-sulfur-annual-average", "analysis"): "Compliance with the annual average sulfur standard.",
     ("refinery-downtime", "analysis"): (
         "Explains lost throughput and utilization; EIA separates scheduled downtime and planned turnarounds from "
         "unplanned outages."),
@@ -366,12 +364,12 @@ REASON_FIXES = {
     ("third-party-purchase-volume", "input"): "To marketing margin. Five companies report it.",
     ("work-related-fatalities", "operational"): (
         "A count of people: the fatal work injuries that are the numerator of the fatality rate (BLS)."),
-    ("refinery-net-production", "analysis"): "Clean product volume by refinery, the supply that distribution moves.",
+    ("refinery-net-production", "analysis"): "Product volume by refinery, the supply that distribution moves.",
     ("product-inventory", "analysis"): (
         "Actual inventory compared with planned. Stock location (refinery, bulk terminal, pipeline, tank farm) is a "
         "dimension (EIA)."),
     ("equipment-availability", "benchmark"): (
-        "A benchmarking firm's mechanical availability is the refining benchmark name, and one company reports it; "
+        "A benchmarking firm's mechanical availability is the refining benchmark name, and refiners report it; "
         "operational availability is a named variant, which one company defines for its refineries and another "
         "targets."),
     ("equipment-availability", "typical-kpi"): (
@@ -1046,8 +1044,8 @@ def build_module(quotes: dict[str, dict], core: rdflib.Graph) -> tuple[rdflib.Gr
                 g.add((n, DS.coefficient, Literal(c["coefficient"], datatype=XSD.decimal)))
         if r["key"] in FORMULA_OWED:
             g.add((s, SKOS.editorialNote, Literal(
-                f"Its formula ({r['formula']}) is owed a quote of the equation in {FORMULA_OWED[r['key']]}; until then "
-                "the module gives none.", lang="en")))
+                f"A formula is owed: no quoted row states the equation in {FORMULA_OWED[r['key']]} in full, so the "
+                "module gives none yet.", lang="en")))
         elif r["formula"]:
             f = BNode(f"{keys[r['key']]}-formula")
             g.add((s, DS.publicFormula, f))
