@@ -17,9 +17,11 @@ wave 1 split proposal, section 8); each that can fail is shown failing on a brok
 * O-12 no typical RACI row is in the module; each owed row names its stand-in decision and its target.
 * The held terms (sourceRoleText, R07, R08, R15 to R20) are not in the module; the naming rule holds (no IRI the core or
   lane declares, no label shared); the role families sit on the core's L1 areas.
-* The module passes checks V1 to V9 in module mode and adds no failure to check_taxonomy.py.
+* The module passes checks V1 to V7 and V9 in module mode, and check V8 on the module as written (asOf's xsd:date
+  range read as rdfs:Literal, DSBP-DEC-0107) and on a copy without that range; it adds no failure to check_taxonomy.py.
 * The README, the decision row and BUILD-STATUS state the figures, each computed from the data; the written files are
-  what build_candidate.py writes, byte for byte (DSBP-DEC-0050), and scripts/check.sh runs this test.
+  what build_candidate.py writes, byte for byte (DSBP-DEC-0050), and scripts/check.sh runs this test from
+  batch_suite.py's list.
 """
 from __future__ import annotations
 
@@ -804,7 +806,7 @@ def module_args() -> list[str]:
             "--answers", str(DSBP_ROOT / "regression" / "answers")]
 
 
-def test_the_module_passes_checks_v1_to_v9(capsys):
+def test_the_module_passes_checks_v1_to_v7_and_v9(capsys):
     """V1 to V7 and V9 on the module as written; V8 is the next test."""
     assert d.main(module_args() + ["--skip", "V8"]) == 0
     out = capsys.readouterr().out
@@ -814,17 +816,19 @@ def test_the_module_passes_checks_v1_to_v9(capsys):
 
 @pytest.mark.skipif(not (java_works() and importlib.util.find_spec("owlready2")),
                     reason="check V8's reasoner needs owlready2 and a working Java")
-def test_v8_stops_on_the_module_as_written_and_passes_without_the_date_range(module, core):
-    """HermiT cannot read asOf's range xsd:date (OWL 2 has no xsd:date): V8 stops on the module as written and passes
-    on a copy without the ranges outside OWL 2's datatype map (review round 2's quick check, point 3)."""
+def test_v8_passes_on_the_module_as_written_and_without_the_date_range(module, core):
+    """asOf's range xsd:date is outside OWL 2's datatype map. V8 reads it as rdfs:Literal for the reasoner (batch B32,
+    DSBP-DEC-0107), so it passes on the module as written, and it passes on a copy without the ranges outside OWL 2's
+    datatype map (review round 2's quick check, point 3). The range itself stays owed."""
+    assert (d.DSBP.asOf, RDFS.range, XSD.date) in module
     g = core + module
-    assert d.logic(g)[0].startswith("V8: the reasoner could not run")
+    assert d.logic(g) == []
     for t in outside_owl2(module):
         g.remove(t)
     assert d.logic(g) == []
 
 
-def test_the_records_say_v8_does_not_pass_on_the_module_as_written():
+def test_the_records_keep_v8_on_the_module_as_written_owed():
     status = flat(DSBP_ROOT / "BUILD-STATUS.md").split("organization started: B31")[1].split("; the other")[0]
     for text in (flat(HERE / "README.md"), row(b31.DECISION), status):
         assert "V1 to V7 and V9" in text and "V8" in text and "V1 to V9 pass" not in text
@@ -1147,7 +1151,7 @@ def test_the_decision_row_holds_the_figures(counts):
     assert figure_fails(cells[2], ROW_FIGURES, counts) == []
     assert "provisional" in cells[2] and "ORG-S-2" in cells[2] and "ORG-S-7" in cells[2] and "OMG Commons" in cells[2]
     owner = cells[3]
-    assert owner.startswith("Stand-in (the owner's delegation of 2026-12-01), decision pack 1, decision 1, and decision "
+    assert owner.startswith("Stand-in (DSBP-DEC-0104), decision pack 1, decision 1, and decision "
                             "pack 2, ORG-S-1 to ORG-S-9")
     assert owner.endswith("Applying it: delegated under DSBP-DEC-0040.") or \
         ("Independent reviewer (DSBP-DEC-0055):" in owner
@@ -1164,7 +1168,7 @@ def test_build_status_records_the_batch(counts):
 def test_the_skill_gap_rows_state_the_figures(counts):
     with (DSBP_ROOT / "registers" / "skill-gaps.csv").open(newline="", encoding="utf-8") as fh:
         gaps = {r["id"]: r for r in csv.DictReader(fh)}
-    assert figures(r"defines N role and unit types from 17 CFR 23\.600", gaps["SG-38"]["what_we_did_instead"]) == [
+    assert figures(r"defines N role and unit types from 17 CFR 23\.600", gaps["SG-46"]["what_we_did_instead"]) == [
         counts["on_2360"]]
 
 
@@ -1200,5 +1204,8 @@ def test_the_manifest_hashes_match_the_written_files():
 
 
 def test_check_sh_runs_this_test():
+    """check.sh runs the batches' tests from batch_suite.py's list (DSBP-DEC-0103)."""
     text = (REPO / "scripts" / "check.sh").read_text(encoding="utf-8")
-    assert "ds_business_process/batches/B31-organization-module/test_b31_organization_module.py" in text
+    assert "ds_business_process/batches/batch_suite.py tests" in text
+    out = subprocess.run([sys.executable, str(HERE.parent / "batch_suite.py"), "tests"], capture_output=True, check=True)
+    assert "ds_business_process/batches/B31-organization-module/test_b31_organization_module.py" in out.stdout.decode().split()

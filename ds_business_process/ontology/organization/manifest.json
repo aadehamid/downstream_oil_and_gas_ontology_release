@@ -29,7 +29,7 @@
     "a public source for the RACI pattern (ResponsibilityAssignment and its properties), such as ISA-95 or B2MML, not opened in batch B31; the pattern keeps 1.2's definitions and citations",
     "the third part of question 60, the processes with no RACI yet, which 1.2's query q04a answers once typical RACI rows land",
     "the typical RACI rows of owed-raci.csv, and the held role types",
-    "check V8 on the module as written: its reasoner (HermiT) stops on asOf's range xsd:date, kept from 1.2, since xsd:date is outside OWL 2's datatype map; the batch test runs V8 on a copy without that one range, and a change of the range or of the checker is a separate decision",
+    "check V8 on the module as written: asOf keeps 1.2's range xsd:date, which is outside OWL 2's datatype map; since batch B32 (DSBP-DEC-0107) V8's reasoner reads such a range as rdfs:Literal, a weaker axiom that can miss a clash of date values, so V8 runs on the module as written; whether that reading settles the range, or the range changes, is a separate decision",
     "the CC BY 4.0 grant, which waits for the release (decision pack 2, H-4); until then the module says it is a pre-release working copy"
   ],
   "evidence": "each role type and unit type rests on a tier 1 public source, an occupational standard (O*NET), a regulation or government guidance (the UK data roles), whose passages are recorded word for word; the RACI pattern and the control relationship keep 1.2's definitions",
