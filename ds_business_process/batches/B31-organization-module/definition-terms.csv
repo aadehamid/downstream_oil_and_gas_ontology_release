@@ -1,0 +1,76 @@
+term,phrase,source,section,quote_words
+governing-body,board of directors,ecfr-17-23-600,(a)(4)(1),board directors
+governing-body,body performing a function similar,ecfr-17-23-600,(a)(4)(2),body performing function similar
+governing-body,approves the risk management program,ecfr-17-23-600,(b)(3),approved risk management program
+governing-body,written policies and procedures,ecfr-17-23-600,(b)(3),written policies procedures
+senior-management,officers,ecfr-17-23-600,(a)(6),officer officers
+senior-management,governing body specifically grants the authority and responsibility,ecfr-17-23-600,(a)(6),specifically granted authority responsibility governing body
+senior-management,reviewing and approving the risk tolerance limits each quarter,ecfr-17-23-600,(c)(1)(i),risk tolerance limits reviewed approved quarterly
+chief-compliance-officer,individual designated to serve as chief compliance officer,ecfr-17-3-3,(a),designate individual serve chief compliance officer
+chief-compliance-officer,reports to the board of directors or the senior officer,ecfr-17-3-3,(a)(1),report board directors senior officer
+chief-compliance-officer,administers the policies and procedures that the regulations require,ecfr-17-3-3,(d)(1),administering policies procedures required regulations
+chief-compliance-officer,prepares and signs the annual compliance report,ecfr-17-3-3,(d)(6),preparing signing annual report
+internal-auditor,qualified member of internal audit staff,ecfr-17-23-600,(e)(2),qualified internal audit staff
+internal-auditor,independent of the business trading unit being audited,ecfr-17-23-600,(e)(2),independent business trading unit being audited
+internal-auditor,annual testing of the risk management program,ecfr-17-23-600,(e)(2),annual testing
+trader,executes transactions,ecfr-17-23-600,(d)(2),traders execute transactions
+trader,business trading unit,ecfr-17-23-600,(a)(2),business trading unit trading
+trader,quantitative or qualitative limits provided for traders,ecfr-17-23-600,(d)(3),quantitative qualitative limits traders provide
+trader,counterparties for whom credit limits have been established,ecfr-17-23-600,(d)(2),counterparties credit limits established
+credit-analyst,analyzes credit data and financial statements,onet-13-2041-00,description,analyze credit data financial statements
+credit-analyst,degree of risk involved in extending credit,onet-13-2041-00,description,degree risk involved extending credit
+credit-analyst,monitors and reports violations of counterparty credit limits,ecfr-17-23-600,(c)(4)(ii)(B),monitoring reporting violations counterparty credit limits
+credit-analyst,independently of the business trading unit,ecfr-17-23-600,(c)(4)(ii)(B),independent business trading unit
+refinery-operator,operates or controls petroleum refining or processing units,onet-51-8093-00,description,operate control petroleum refining processing units
+refinery-operator,manifold and pumping systems,onet-51-8093-00,description,manifold pumping systems
+refinery-operator,gauge or test oil in storage tanks,onet-51-8093-00,description,gauging testing storage tanks
+refinery-operator,regulate the flow of oil into pipelines,onet-51-8093-00,description,regulating flow pipelines
+pipeline-controller,qualified individual,ecfr-49-195-2,Controller,qualified individual
+pipeline-controller,remotely monitors and controls the safety-related operations of a pipeline facility,ecfr-49-195-2,Controller,remotely monitors controls safety-related operations pipeline facility
+pipeline-controller,SCADA system from a control room,ecfr-49-195-2,Controller,scada system control room
+pipeline-controller,operational authority and accountability,ecfr-49-195-2,Controller,operational authority accountability
+process-safety-compliance-auditor,knowledgeable in the process,src-osha-psm-001,(o)(2),knowledgeable process
+process-safety-compliance-auditor,conducts the compliance audit,src-osha-psm-001,(o)(2),compliance audit conducted
+process-safety-compliance-auditor,certifies at least every three years,src-osha-psm-001,(o)(1),certify least every three years
+process-safety-compliance-auditor,procedures and practices are adequate and are being followed,src-osha-psm-001,(o)(1),procedures practices adequate being followed
+data-owner,senior individual with dedicated accountabilities for data,uk-gds-data-ownership-model-2026,6. Data owners,senior individual dedicated accountabilities data
+data-owner,"meaning, content, quality and management of a logical grouping of data",uk-gds-data-ownership-model-2026,6. Data owners,meaning content quality management logical grouping
+data-owner,distribution of a given set of data,uk-gds-data-ownership-model-2026,6. Data owners,distribution given set data
+data-steward,day-to-day operational activities in a data domain,uk-gds-data-ownership-model-2026,6. Data stewards,day-to-day operational activities data domain
+data-steward,support the data owner's decisions,uk-gds-data-ownership-model-2026,6. Data stewards,support data owners decisions
+data-steward,"implementing policies, standards and processes",uk-gds-data-ownership-model-2026,6. Data stewards,implementing policies standards processes
+data-custodian,"capturing, storing and disposing of data",uk-gds-data-ownership-model-2026,6. Data custodians,capturing storing disposing data
+data-custodian,in line with the data owner's requirements,uk-gds-data-ownership-model-2026,6. Data custodians,line data owner requirements
+purchasing-agent,"purchases machinery, equipment, tools, parts, supplies or services",onet-13-1023-00,description,purchase machinery equipment tools parts supplies services
+purchasing-agent,necessary for the operation of an establishment,onet-13-1023-00,description,necessary operation establishment
+purchasing-agent,raw or semifinished materials for manufacturing,onet-13-1023-00,description,raw semifinished materials manufacturing
+purchasing-agent,negotiate contracts,onet-13-1023-00,description,negotiate contracts
+logistics-analyst,analyzes product delivery or supply chain processes,onet-13-1081-02,description,analyze product delivery supply chain processes
+logistics-analyst,identify or recommend changes,onet-13-1081-02,description,identify recommend changes
+logistics-analyst,"route activity including invoicing, electronic bills and shipment tracing",onet-13-1081-02,description,route activity including invoicing electronic bills shipment tracing
+laboratory-chemist,qualitative and quantitative chemical analyses in laboratories,onet-19-2031-00,description,qualitative quantitative chemical analyses laboratories
+laboratory-chemist,quality or process control,onet-19-2031-00,description,quality process control
+tank-car-truck-and-ship-loader,loads and unloads chemicals and bulk solids,onet-53-7121-00,description,load unload chemicals bulk solids
+tank-car-truck-and-ship-loader,"tank cars, trucks or ships",onet-53-7121-00,description,tank cars trucks ships
+tank-car-truck-and-ship-loader,material moving equipment,onet-53-7121-00,description,material moving equipment
+tank-car-truck-and-ship-loader,gauge or sample shipping tanks and test them for leaks,onet-53-7121-00,description,gauge sample shipping tanks test leaks
+compliance-officer,"examines, evaluates and investigates eligibility for or conformity with",onet-13-1041-00,description,examine evaluate investigate eligibility conformity
+compliance-officer,laws and regulations governing licenses and permits,onet-13-1041-00,description,laws regulations governing licenses permits
+compliance-officer,other compliance inspection and analysis activities,onet-13-1041-00,description,other compliance inspection analysis activities
+business-trading-unit,"department, division, group or personnel",ecfr-17-23-600,(a)(2),department division group personnel
+business-trading-unit,direct supervisory authority,ecfr-17-23-600,(a)(2),direct supervisory authority
+business-trading-unit,pricing (excluding price verification for risk management purposes),ecfr-17-23-600,(a)(2),pricing excluding price verification risk management purposes
+business-trading-unit,"trading, sales, marketing, advertising, solicitation, structuring or brokerage activities",ecfr-17-23-600,(a)(2),trading sales marketing advertising solicitation structuring brokerage activities
+risk-management-unit,"sufficient authority, qualified personnel",ecfr-17-23-600,(b)(5),sufficient authority qualified personnel
+risk-management-unit,"financial, operational and other resources",ecfr-17-23-600,(b)(5),financial operational other resources
+risk-management-unit,carry out the risk management program,ecfr-17-23-600,(b)(5),carry risk management program
+risk-management-unit,reports directly to senior management,ecfr-17-23-600,(b)(5),report directly senior management
+risk-management-unit,independent from the business trading unit,ecfr-17-23-600,(b)(5),independent business trading unit
+process-hazard-analysis-team,team with expertise in engineering and process operations,src-osha-psm-001,(e)(4),team expertise engineering process operations
+process-hazard-analysis-team,performs a process hazard analysis,src-osha-psm-001,(e)(4),process hazard analysis performed
+process-hazard-analysis-team,experience and knowledge specific to the process being evaluated,src-osha-psm-001,(e)(4),experience knowledge specific process being evaluated
+process-hazard-analysis-team,knowledgeable in the analysis methodology being used,src-osha-psm-001,(e)(4),knowledgeable methodology being used
+incident-investigation-team,at least one person knowledgeable in the process involved,src-osha-psm-001,(m)(3),least one person knowledgeable process involved
+incident-investigation-team,contract employee if the incident involved work of the contractor,src-osha-psm-001,(m)(3),contract employee incident involved work contractor
+incident-investigation-team,appropriate knowledge and experience,src-osha-psm-001,(m)(3),appropriate knowledge experience
+incident-investigation-team,catastrophic release of a highly hazardous chemical,src-osha-psm-001,(m)(1),catastrophic release highly hazardous chemical
