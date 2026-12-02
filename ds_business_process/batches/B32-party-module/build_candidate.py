@@ -434,9 +434,10 @@ def approved(baseline: rdflib.Graph, module: rdflib.Graph, rows: list[dict]) -> 
     """What check V3 sees change, as it reads the two graphs: each named subject whose statements differ once its IRIs
     are moved. A term or source record the map excludes, and the module removes, is approved by its map row and is
     not listed: under the new namespace it would read as a reference term (decision pack 8, Part 8, under
-    DSBP-DEC-0104). The batch test checks that each item has a reason."""
+    DSBP-DEC-0104). Nor is 1.2's ontology header, whose removal check V3 also approves by the map, so the list names
+    no 1.2 IRI (the stack check, minor 2). The batch test checks that each item has a reason."""
     before, after = d._others(baseline, {}, frozenset()), d._others(module, {}, frozenset())
-    gone = {d.moved_iri(r["baseline_iri"]) for r in rows if r["status"] == "excluded"}
+    gone = {d.moved_iri(x) for x in d.map_approved_removals(rows, d.module_namespace(MODULE))}
     items = set()
     for s in set(before) | set(after):
         if before.get(s, set()) != after.get(s, set()) and not (str(s) in gone and not after.get(s)):

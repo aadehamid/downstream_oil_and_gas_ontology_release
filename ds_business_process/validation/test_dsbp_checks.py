@@ -1763,6 +1763,26 @@ def test_no_approved_list_names_an_excluded_term_under_the_new_namespace():
     assert {"lane", "party"} <= set(checked)
 
 
+def test_the_system_and_party_lists_hold_no_old_iri_and_no_vendor_path():
+    """V3 approves by the map each removal map_approved_removals names (excluded rows, source records re-pointed to
+    another IRI, the 1.2 header), so the system and party approved lists hold no 1.2 IRI and no vendor path, and V3
+    still passes on both modules (batch B32's stack check, minor 2)."""
+    migration = Path(d.__file__).resolve().parents[1] / "migration"
+    for name in ("system", "party"):
+        lines = sorted(d.read_approved(migration / f"{name}-approved.txt"))
+        assert not [x for x in lines if x.startswith("https://w3id.org/mpc/") or "vendor" in x], name
+        ns = d.module_namespace(name)
+        rows = d.read_map(migration / f"{name}-term-map.csv")
+        removals = d.map_approved_removals(rows, ns)
+        assert str(ns).rstrip("/") in removals
+        baseline = d.load(d.MODULE_BASELINES[name])
+        candidate = d.load(Path(d.__file__).resolve().parents[1] / "ontology" / name / f"{name}.ttl")
+        placements = d.split_module_rows(rows, ns)[2]
+        assert d.only_approved_changed(baseline, candidate, placements, set(lines), module=True,
+                                       excluded=removals) == []
+        assert d.only_approved_changed(baseline, candidate, placements, set(lines), module=True)  # the map is needed
+
+
 def test_v6_in_module_mode_reads_a_lane_definition_against_its_old_iri(lane_baseline, lane_rows, lane_candidate):
     placements = d.split_module_rows(lane_rows, LANE_NS)[2]
     assert d.evidence(lane_baseline, lane_candidate, placements, LANE_NS) == []

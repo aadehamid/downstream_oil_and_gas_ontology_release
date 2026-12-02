@@ -82,7 +82,6 @@ https://w3id.org/ds-bp/ontology/site-type/terminal
 https://w3id.org/ds-bp/ontology/siteIdentifiedBy
 https://w3id.org/ds-bp/ontology/transaction-kind
 https://w3id.org/ds-bp/ontology/worksUnderAgreement
-https://w3id.org/mpc/ontology/modules/party
 https://www.ecfr.gov/current/title-26/chapter-I/subchapter-D/part-48/subpart-H/subject-group-ECFRfec64af5287e9f1/section-48.4081-1
 https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-63/subpart-BBBBBB/section-63.11100
 https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-63/subpart-CCCCCC/section-63.11132

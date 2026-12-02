@@ -520,7 +520,13 @@ def approved(baseline: rdflib.Graph, module: rdflib.Graph, map_rows: list[dict] 
     items |= {str(s) for s in baseline.subjects() if isinstance(s, URIRef) and str(s).startswith(d.OLD_SOURCE)}
     items |= {str(s) for s in module.subjects() if isinstance(s, URIRef)}
     held = {str(s) for s in module.subjects() if isinstance(s, URIRef)}
-    gone = {d.moved_iri(r["baseline_iri"]) for r in map_rows or [] if r["status"] == "excluded"} - held
+    if map_rows is None:
+        return sorted(items - unchanged)
+    # Since the stack check of B32 (minor 2): V3 approves by the map each removal map_approved_removals names, so the
+    # list names no 1.2 IRI and none of the vendor records the module re-points to the vendor's page.
+    removed = d.map_approved_removals(map_rows, OLD_NS)
+    gone = ({d.moved_iri(x) for x in removed} | {x for x in items if x.startswith(d.OLD_SOURCE)}
+            | {str(OLD_ONTOLOGY)}) - held
     return sorted(items - unchanged - gone)
 
 

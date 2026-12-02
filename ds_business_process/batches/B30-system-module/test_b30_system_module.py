@@ -674,7 +674,14 @@ def test_the_decision_row_holds_the_figures(counts):
         ("Independent reviewer (Claude Fable 5.2):" in owner and "DSBP-DEC-0104" in owner
          and "I agree with DSBP-DEC-0105 at 2571f15:" in owner
          and "After 2571f15, only the record of this review changed." in owner
-         and owner.endswith("and the module is unchanged."))
+         and (owner.endswith("and the module is unchanged.")
+              or owner.endswith("A quick check of the next commit follows.")))
+    if owner.endswith("A quick check of the next commit follows."):
+        assert "027b3ac (batch B32) changed B30's build script" in owner
+        assert "from 136 items to 60, under decision pack 8, Part 8" in owner
+        assert ("I agree with DSBP-DEC-0105 and DSBP-DEC-0107 at bcb0828: the rebased commits carry the reviewed changes, V2 "
+             "now fails an excluded term that comes back, the system approved list lost only excluded terms, and the "
+             "rows and BUILD-STATUS agree apart from one sentence owed in the 0105 row.") in owner
     assert not re.search(r"\d held", text)
 
 

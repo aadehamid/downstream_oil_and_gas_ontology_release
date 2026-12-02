@@ -58,7 +58,7 @@ A module after the core (new-module.md) is checked with --module <name>: the bas
 still the core's process map; --term-map is the module's map, with one row for each of its terms, for each source
 record it names under the old source namespace, and for each process it places (a placement row pairs the placed
 process's old IRI with the new IRI the core's process map gives it). V2 then checks the module's terms, sources and
-placements (module_moved), and that each retained term keeps its labels (skos:prefLabel, rdfs:label), definition, notation, scheme, top-concept link and range; V3 compares the module's subjects, approving by its map row each excluded term the module removes; V4 runs the
+placements (module_moved), and that each retained term keeps its labels (skos:prefLabel, rdfs:label), definition, notation, scheme, top-concept link and range; V3 compares the module's subjects, approving by its map row each excluded term or re-pointed source record the module removes, and the 1.2 header; V4 runs the
 module's shapes over the module and the core together; V5, V6 and V8 read the module; V7 has nothing to compare, since a module holds no process-to-process
 statement of the core.
 
@@ -737,15 +737,27 @@ def _others(g: rdflib.Graph, mapping: dict[str, str], ignore: frozenset,
     return out
 
 
+def map_approved_removals(term_rows: list[dict], ns: rdflib.Namespace) -> frozenset:
+    """The old IRIs whose removal at the moved IRI a module's map approves, so that its approved list names no 1.2 IRI
+    (decision pack 8, Part 8, under DSBP-DEC-0104; batch B32's stack check, minor 2): each term or source record the
+    map excludes, each source record it re-points to another IRI, such as a vendor's own page, and the 1.2 module's
+    ontology header, whose statements V3 compares on the new header instead."""
+    out = {r["baseline_iri"] for r in term_rows if r["status"] == "excluded"}
+    out |= {r["baseline_iri"] for r in term_rows if r["baseline_iri"].startswith(OLD_SOURCE) and r.get("new_iri")
+            and r["new_iri"] != str(_same_predicate(URIRef(r["baseline_iri"])))}
+    return frozenset(out | {str(ns).rstrip("/")})
+
+
 def only_approved_changed(baseline: rdflib.Graph, candidate: rdflib.Graph, rows: list[dict],
                           approved: set[str], ignore: frozenset = frozenset(), module: bool = False,
                           excluded: frozenset = frozenset()) -> list[str]:
     """``ignore`` names predicates that a batch changes on every concept by an approved rule, such as
     skos:notation, which the ID batch moves to the migration map (DSBP-DEC-0031). With ``module``, ``rows`` are a
     module's placement rows, and the placed processes' new IRIs are compared through their rows, not as other
-    subjects, since the processes themselves live in the core. ``excluded`` names the old IRIs the module's map
-    excludes: a term or source record among them that the candidate removes is approved by its map row, so the
-    approved list never names it under the new namespace (decision pack 8, Part 8, under DSBP-DEC-0104)."""
+    subjects, since the processes themselves live in the core. ``excluded`` names the old IRIs whose removal the
+    module's map approves (map_approved_removals): a term or source record among them that the candidate no longer
+    holds at its moved IRI is approved by its map row, so the approved list never names it, under the new namespace
+    or the old (decision pack 8, Part 8, under DSBP-DEC-0104)."""
     mapping = old_to_new(rows)
     gone = {_same_predicate(URIRef(x)) for x in excluded}
     fails = []
@@ -1269,7 +1281,7 @@ def main(argv: list[str] | None = None) -> int:
         core = load(a.core)
         term_rows = read_map(a.term_map)
         placements = split_module_rows(term_rows, ns)[2]
-        excluded = frozenset(r["baseline_iri"] for r in term_rows if r["status"] == "excluded")
+        excluded = map_approved_removals(term_rows, ns)
         checks = {
             "V1": lambda: baseline_untouched(),
             "V2": lambda: module_moved(baseline, term_rows, candidate, rows, ns),

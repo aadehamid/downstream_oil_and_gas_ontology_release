@@ -862,7 +862,13 @@ def test_the_decision_row_holds_the_figures(counts):
          and (cells[3].endswith("only the status of this decision changed, here, in B32's README and in BUILD-STATUS.")
               or cells[3].endswith("A quick check of the follow-up commit follows.")
               or re.search(r"A quick check of the follow-up commit follows\. Rebased on B30 .* c558c95 is [0-9a-f]{7}\.$",
-                           cells[3])))
+                           cells[3])
+              or cells[3].endswith("A quick check of the next commit follows.")))
+    if cells[3].endswith("A quick check of the next commit follows."):
+        assert re.search(r"c558c95 is [0-9a-f]{7}\. Stack quick check of bcb0828", cells[3])
+        assert ("I agree with DSBP-DEC-0105 and DSBP-DEC-0107 at bcb0828: the rebased commits carry the reviewed changes, V2 "
+             "now fails an excluded term that comes back, the system approved list lost only excluded terms, and the "
+             "rows and BUILD-STATUS agree apart from one sentence owed in the 0105 row.") in cells[3]
     if "A quick check of the follow-up commit follows." in cells[3]:
         assert "Part 8 check, decided by stand-in under DSBP-DEC-0104 (decision pack 8)" in cells[3]
         assert "6806013 (the reviewed commit) is " in cells[3]
