@@ -2,7 +2,13 @@
 tree that the test and its fixtures open (DSBP-DEC-0103). A fixture's files count for every test that uses it, also
 when an earlier test set it up. A path under the tree that a test passes to a new process counts too, with the other
 Python files beside a script it starts, since the audit hook cannot see inside that process. Each process writes one
-JSON file to the folder that BATCH_TRACE_OUT names: {test ID: {"files": [...], "passed": bool}}."""
+JSON file to the folder that BATCH_TRACE_OUT names: {test ID: {"files": [...], "passed": bool}}.
+
+Its limits: it records only while a test or a fixture runs, so a file a test module reads when it is imported or
+collected (for a parametrize list, say) is not counted for its tests; and it records files opened, not folders
+listed, so a test that walks a folder is not tied to the files it would find there. No test that frozen.sha256 lists
+depends on either today (round 2 of the pipeline review checked each one). A later test that does could be left out
+when it should run: give such a test no rebuilding fixture, or read the file inside a fixture."""
 from __future__ import annotations
 
 import json

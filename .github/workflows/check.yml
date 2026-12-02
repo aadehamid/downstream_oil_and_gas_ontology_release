@@ -943,11 +943,11 @@ jobs:
           git status --porcelain --untracked-files=all | head -n 50
 
   # One place that says whether the checks passed (DSBP-DEC-0103). GitHub reads a skipped job as passed, so when scope
-  # failed, the jobs after it would be skipped and look green. This job fails unless scope, check and the plain account's
-  # check succeeded, and, in the full lane, every part of the suite.
+  # failed, the jobs after it would be skipped and look green. This job fails unless scope, check, the plain account's
+  # check and sign-in succeeded, in the full lane every part of the suite, and the stores job succeeded or was skipped.
   done:
     if: always()
-    needs: [scope, check, check-suite, check-plain-account]
+    needs: [scope, check, check-suite, check-plain-account, sign-in, stores]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -958,7 +958,10 @@ jobs:
           CHECK: ${{ needs.check.result }}
           SUITE: ${{ needs.check-suite.result }}
           PLAIN: ${{ needs.check-plain-account.result }}
+          SIGNIN: ${{ needs.sign-in.result }}
+          STORES: ${{ needs.stores.result }}
         run: |
-          echo "lane=$LANE scope=$SCOPE check=$CHECK check-suite=$SUITE check-plain-account=$PLAIN"
-          [ "$SCOPE" = "success" ] && [ "$CHECK" = "success" ] && [ "$PLAIN" = "success" ] || exit 1
+          echo "lane=$LANE scope=$SCOPE check=$CHECK check-suite=$SUITE check-plain-account=$PLAIN sign-in=$SIGNIN stores=$STORES"
+          [ "$SCOPE" = "success" ] && [ "$CHECK" = "success" ] && [ "$PLAIN" = "success" ] && [ "$SIGNIN" = "success" ] || exit 1
+          [ "$STORES" = "success" ] || [ "$STORES" = "skipped" ] || exit 1
           if [ "$LANE" = "dsbp" ]; then [ "$SUITE" = "skipped" ] || exit 1; else [ "$SUITE" = "success" ] || exit 1; fi

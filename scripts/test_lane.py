@@ -106,3 +106,24 @@ def test_an_unknown_base_takes_the_full_lane(repo):
                                   "ds_business_process/batches/conftest.py"])
 def test_the_frozen_batches_machinery_takes_the_full_lane(repo, name):
     assert lane(repo, write(name)) == "full"
+
+
+@pytest.mark.parametrize("name", ["ds_business_process/conftest.py", "ds_business_process/pytest.ini",
+                                  "ds_business_process/pyproject.toml", "ds_business_process/setup.cfg",
+                                  "ds_business_process/tox.ini", "ds_business_process/batches/B4-y/conftest.py"])
+def test_a_pytest_setting_under_ds_business_process_takes_the_full_lane(repo, name):
+    assert lane(repo, write(name)) == "full"
+
+
+def test_the_lane_does_not_depend_on_the_user_s_quote_path_setting(repo, tmp_path):
+    """With core.quotePath=false in the user's own settings, Git would print a non-ASCII name as it is."""
+    home = tmp_path / "home"
+    home.mkdir()
+    (home / ".gitconfig").write_text("[core]\n\tquotePath = false\n", encoding="utf-8")
+    old = dict(ENV)
+    ENV.update(HOME=str(home), XDG_CONFIG_HOME=str(home))
+    try:
+        assert lane(repo, write("ds_business_process/caf\u00e9.md")) == "full"
+    finally:
+        ENV.clear()
+        ENV.update(old)

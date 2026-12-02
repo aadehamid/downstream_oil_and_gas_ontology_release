@@ -179,6 +179,7 @@ DSBP_READERS = [
     "scripts/test_doc_snippets.py::test_this_tree_s_documents_hold_no_broken_link",
     "scripts/test_docs_html.py",
     "scripts/test_check_standalone.py",
+    "business_architecture/ontology/kpi/test_measures.py::Privacy::test_no_person_name_from_the_measure_list_is_in_the_repo",
 ]
 
 
