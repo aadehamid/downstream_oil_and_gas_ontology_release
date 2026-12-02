@@ -1,0 +1,10 @@
+# Q60. Which role types does the reference define, from which public source, and which O*NET occupation does
+# each match? (one row per role type and source; the match is empty where the source is a regulation)
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX org: <http://www.w3.org/ns/org#>
+SELECT ?role ?label ?source ?closeMatch WHERE {
+  ?role a org:Role ; skos:inScheme dsbp:RoleTypes ; skos:prefLabel ?label ; dcterms:source ?source .
+  OPTIONAL { ?role skos:closeMatch ?closeMatch }
+}

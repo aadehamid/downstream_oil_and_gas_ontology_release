@@ -389,6 +389,7 @@ def test_the_types_and_schemes(module):
         kind = ORG.Role if r["kind"] == "role type" else d.DSBP.OrganizationalUnitType
         assert {(t, RDF.type, SKOS.Concept), (t, RDF.type, kind), (t, SKOS.inScheme, scheme),
                 (t, SKOS.topConceptOf, scheme), (scheme, SKOS.hasTopConcept, t)} <= set(module), r["slug"]
+        assert [str(x) for x in module.objects(t, SKOS.notation)] == [str(t)[len(str(d.DSBP)):]]  # DSBP-DEC-0100
         assert [str(x) for x in module.objects(t, SKOS.altLabel)] == ([r["alt_label"]] if r["alt_label"] else [])
         assert [str(x) for x in module.objects(t, SKOS.scopeNote)] == ([r["scope_note"]] if r["scope_note"] else [])
     for slug in HELD:
@@ -436,7 +437,11 @@ def test_o9_the_raci_queries_answer_on_the_new_prefix(module, core, name):
     new = b31.migrated_query(name)
     old = (OLD_QUERIES / f"{name}.rq").read_text(encoding="utf-8")
     assert "w3id.org/mpc" not in new
-    assert list(g.query(old)) == []  # 1.2's prefixes find nothing in the new graph
+    old_rows = {str(r[0]) for r in g.query(old)}
+    if name == "q04a-no-accountable":  # 1.2's prefixes see no assignment, so even the example's process lacks one
+        assert str(proc("DSBP-P-000230")) in old_rows
+    else:  # 1.2's prefixes find nothing in the new graph
+        assert old_rows == set()
     got = {tuple(str(v) for v in row) for row in g.query(new)}
     trader = str(role("trader"))
     if name == "q03a-raci":
@@ -452,7 +457,9 @@ def test_o9_the_raci_queries_answer_on_the_new_prefix(module, core, name):
         assert got == set()
     elif name == "q04a-no-accountable":  # ORG-S-9: information, not a failure
         assert str(proc("DSBP-P-000263")) in {r[0] for r in got} and str(proc("DSBP-P-000230")) not in {r[0] for r in got}
-        assert len(got) == len(d.processes(core)) - 1 - len(b31.ANCHORS(core))
+        live = {str(p) for p in d.processes(core) if (p, OWL.deprecated, Literal(True)) not in core
+                and (p, d.DSBP.conceptKind, URIRef(f"{d.DSBP}concept-kind/structural-anchor")) not in core}
+        assert {r[0] for r in got} == live - {str(proc("DSBP-P-000230"))}
 
 
 # O-12: typical RACI rows owed -------------------------------------------------------------------------------------
@@ -671,8 +678,8 @@ def test_the_decision_row_holds_the_figures(counts):
     assert figures(r"N typical RACI rows are owed", cells[2]) == [c["owed"]]
     assert "provisional" in cells[2] and "ORG-S-2" in cells[2] and "ORG-S-7" in cells[2]
     owner = cells[3]
-    assert owner.startswith("Stand-in (DSBP-DEC-0104), decision pack 1, decision 1, and decision pack 2, ORG-S-1 to "
-                            "ORG-S-9")
+    assert owner.startswith("Stand-in (the owner's delegation of 2026-12-01), decision pack 1, decision 1, and decision "
+                            "pack 2, ORG-S-1 to ORG-S-9")
     assert owner.endswith("Applying it: delegated under DSBP-DEC-0040.") or \
         ("Independent reviewer (Claude Fable 5.2):" in owner
          and owner.endswith("only the status of this decision changed, here, in B31's README and in BUILD-STATUS."))

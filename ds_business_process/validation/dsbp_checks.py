@@ -98,7 +98,8 @@ BASELINE_CORE = RELEASES / "core" / "2.4.0" / "core.ttl"
 # The 1.2 release each migrated module starts from (generalization.md, rule 1); V1 guards each one's manifest.
 MODULE_BASELINES = {"lane": RELEASES / "lane" / "1.1.0" / "lane.ttl",
                     "party": RELEASES / "party" / "2.1.0" / "party.ttl",
-                    "system": RELEASES / "system" / "1.5.0" / "system.ttl"}
+                    "system": RELEASES / "system" / "1.5.0" / "system.ttl",
+                    "organization": RELEASES / "organization" / "2.2.0" / "organization.ttl"}
 WORKING_CORE = Path(__file__).resolve().parents[1] / "ontology" / "core" / "core.ttl"
 TERMS = Path(__file__).resolve().parents[1] / "registers" / "company-terms.csv"
 ALLOWED = Path(__file__).resolve().parents[1] / "registers" / "company-terms-allowed.csv"

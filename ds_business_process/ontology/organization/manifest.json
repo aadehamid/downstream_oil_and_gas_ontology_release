@@ -1,0 +1,35 @@
+{
+  "module": "organization",
+  "version": "1.0.0",
+  "release_candidate": true,
+  "released": false,
+  "ontology_iri": "https://w3id.org/ds-bp/ontology/modules/organization",
+  "ontology_iri_status": "provisional: the release batch settles it with the core's own IRI, and changes the module, the shapes prefix and the approved list together",
+  "requires": {
+    "core": {
+      "path": "ds_business_process/ontology/core/core.ttl",
+      "version": "the working core; no release yet, so no version or checksum to pin"
+    }
+  },
+  "baseline": {
+    "module": "organization",
+    "version": "2.2.0",
+    "path": "business_architecture/ontology/releases/organization/2.2.0/organization.ttl"
+  },
+  "decisions": [
+    "DSBP-DEC-0106"
+  ],
+  "questions": {
+    "60": [
+      "q60a-role-types"
+    ]
+  },
+  "evidence": "each role type and unit type rests on a tier 1 public source, an occupational standard (O*NET) or a regulation, whose passages are recorded word for word; the RACI pattern and the control relationship keep 1.2's definitions",
+  "quotations": "the passages each term rests on are in batch B31's quotes.csv, which stays out of the package",
+  "triples": 444,
+  "approved_by": null,
+  "files": {
+    "organization-shapes.ttl": "c9f27cf3fa1a87769d015c6e5ed8aca6ed78da8b0d89967ae65e5e77de90ea11",
+    "organization.ttl": "5ef088c3b864c53a9fe615a3553b9a16541ba0013bbe566e561d9fb4952770c9"
+  }
+}
