@@ -593,7 +593,11 @@ def test_build_status_records_the_batch(counts):
 def test_the_source_register_lists_the_ccro_paper_with_its_citations(module):
     with (DSBP_ROOT / "registers" / "sources.csv").open(newline="", encoding="utf-8") as fh:
         rows = {r["key"]: r for r in csv.DictReader(fh)}
-    assert int(rows["ccro-gc-2002"]["cited_by"]) == len(set(module.subjects(DCTERMS.source, CCRO)))
+    # Note of 2026-12-02: batch B39, DSBP-DEC-0114, cites the paper on two core processes too, and the register counts
+    # every citation in the working release, the core's among them.
+    core = rdflib.Graph().parse(DSBP_ROOT / "ontology" / "core" / "core.ttl")
+    cited = set(module.subjects(DCTERMS.source, CCRO)) | set(core.subjects(DCTERMS.source, CCRO))
+    assert int(rows["ccro-gc-2002"]["cited_by"]) == len(cited)
 
 
 # The applied batch: the files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050) ------------------
