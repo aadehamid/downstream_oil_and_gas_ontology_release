@@ -1282,7 +1282,7 @@ def test_the_decision_row_holds_the_figures(counts):
     assert owner.endswith("Applying it: delegated under DSBP-DEC-0040.") or \
         ("Independent reviewer (DSBP-DEC-0055):" in owner
          and owner.endswith("only the status of this decision changed, here, in B31's README and in BUILD-STATUS.")) or \
-        owner.endswith(FIX_CHECKED)
+        owner.endswith(FIX_CHECKED) or owner.endswith(PR_NOTE)
     assert not re.search(r"\d held", text)
 
 
@@ -1403,6 +1403,13 @@ FIX_QUOTE = ('"I agree with DSBP-DEC-0106 as integrated at f815925: the supplied
              'reported freeze refresh are sound."')
 FIX_CHECKED = ("After f815925, only the record of this review, in this row, the batch README and its test, the frozen "
                "list, and the merge of the base branch changed.")
+PR_NOTE = ("PR review note (2026-12-02): the PR reviewer's seven findings were fixed in 2030ca7 (tests) and f628f02: "
+           "three definitions (the risk management unit, the process hazard analysis team and the incident investigation "
+           "team) are now worded within their quoted passages, the unit type name shape asks for the language tag \"en\", "
+           "the definition-term check asks that each phrase's own content words be in its passage, SG-49 describes the "
+           "check V8 runs, and the five owed ORG-S-7 RACI rows now name their processes, which are in the core, with "
+           "their links owed to a follow-up batch. The quick check of 23f1d4a..f628f02 (reviews/B31/pr123-quick.md in "
+           "the project files) asked for two smaller fixes, made in 2d57659 (tests) and 7be3f71.")
 INTEGRATION_QUOTE = ('"I agree with DSBP-DEC-0106 as integrated at 8ce8cac: the organization module\'s nine built files are '
                      'byte-identical to a fresh run of `build_candidate.py`')
 # Each reviewed commit and its commit after the rebase onto 3d03902 (the integration's commit map).
@@ -1412,13 +1419,15 @@ COMMIT_MAP = {"64fac88": "46771ba", "54e5662": "7d1f349", "48c1c36": "6e37cce", 
 
 def test_the_row_records_the_quick_check_of_the_integration():
     """The row ends with the approved quick check of the integration, quoted, says that only the rebase and the record
-    of that review changed after it, and maps each reviewed commit to its commit in this branch."""
+    of that review changed after it, and maps each reviewed commit to its commit in this branch; then the dated note
+    of the PR reviewer's findings and the quick check of their fixes."""
     owner = row(b31.DECISION).split(" | ")[3]
     assert INTEGRATION_CHECKED + " The quick check of c05cc21 and f815925 (Codex GPT 6.1 Sol, 2026-12-02, " in owner
     assert "reviews/B31/quick3-codex.md" in owner and FIX_QUOTE in owner
-    assert owner.endswith(FIX_CHECKED)
+    assert owner.endswith(FIX_CHECKED + " " + PR_NOTE)
     assert INTEGRATION_QUOTE in owner
     assert "rebased onto b4ddd6d and onto 3d03902" in owner
     for old, new in COMMIT_MAP.items():
         assert f"{old} as {new}" in owner
     assert INTEGRATION_QUOTE in flat(HERE / "README.md") and INTEGRATION_CHECKED in flat(HERE / "README.md")
+    assert FIX_CHECKED + " " + PR_NOTE in flat(HERE / "README.md")
