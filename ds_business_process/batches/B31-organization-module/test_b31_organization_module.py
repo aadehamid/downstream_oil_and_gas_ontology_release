@@ -1158,7 +1158,7 @@ def test_the_decision_row_holds_the_figures(counts):
     assert owner.endswith("Applying it: delegated under DSBP-DEC-0040.") or \
         ("Independent reviewer (DSBP-DEC-0055):" in owner
          and owner.endswith("only the status of this decision changed, here, in B31's README and in BUILD-STATUS.")) or \
-        owner.endswith(INTEGRATION_CHECKED)
+        owner.endswith(FIX_CHECKED)
     assert not re.search(r"\d held", text)
 
 
@@ -1272,7 +1272,13 @@ def test_the_skill_gap_test_fails_on_a_renamed_gap():
     assert gap_batch_fails(bad, gaps) == ["SG-45 is named 2 times", "SG-45 is not a gap of B30"]
 
 
-INTEGRATION_CHECKED = "After 8ce8cac, only the rebase and the record of this review changed."
+INTEGRATION_CHECKED = ("After 8ce8cac, only the rebase, the record of this review, the skill-gap count in BUILD-STATUS "
+                       "(48 rows to 49, with a test of it, c05cc21) and the frozen list's refresh after the rebase "
+                       "(f815925) changed.")
+FIX_QUOTE = ('"I agree with DSBP-DEC-0106 as integrated at f815925: the supplied count correction, assertion, and '
+             'reported freeze refresh are sound."')
+FIX_CHECKED = ("After f815925, only the record of this review, in this row, the batch README and its test, the frozen "
+               "list, and the merge of the base branch changed.")
 INTEGRATION_QUOTE = ('"I agree with DSBP-DEC-0106 as integrated at 8ce8cac: the organization module\'s nine built files are '
                      'byte-identical to a fresh run of `build_candidate.py`')
 # Each reviewed commit and its commit after the rebase onto 3d03902 (the integration's commit map).
@@ -1284,7 +1290,9 @@ def test_the_row_records_the_quick_check_of_the_integration():
     """The row ends with the approved quick check of the integration, quoted, says that only the rebase and the record
     of that review changed after it, and maps each reviewed commit to its commit in this branch."""
     owner = row(b31.DECISION).split(" | ")[3]
-    assert owner.endswith(INTEGRATION_CHECKED)
+    assert INTEGRATION_CHECKED + " The quick check of c05cc21 and f815925 (Codex GPT 6.1 Sol, 2026-12-02, " in owner
+    assert "reviews/B31/quick3-codex.md" in owner and FIX_QUOTE in owner
+    assert owner.endswith(FIX_CHECKED)
     assert INTEGRATION_QUOTE in owner
     assert "rebased onto b4ddd6d and onto 3d03902" in owner
     for old, new in COMMIT_MAP.items():
