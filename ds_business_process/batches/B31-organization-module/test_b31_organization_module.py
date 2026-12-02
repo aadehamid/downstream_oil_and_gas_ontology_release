@@ -500,6 +500,12 @@ def uncovered(definition: str, phrases: list[str]) -> list[str]:
     return [w for w in words(definition) if len(w) > 3 and w not in LINKING and stem(w) not in held]
 
 
+def in_order(phrase: list[str], text: list[str]) -> bool:
+    """The phrase's words are one unbroken run of the text's words (the quick check of 23f1d4a..f628f02: a phrase's
+    words found anywhere in the definition let a dropped qualifier or a changed subject pass)."""
+    return any(text[i:i + len(phrase)] == phrase for i in range(len(text) - len(phrase) + 1))
+
+
 def definition_term_fails(module: rdflib.Graph, rows: list[dict], quotes: list[dict]) -> list[str]:
     """Each phrase of each definition is in the definition, and its key words are in the passage it rests on; together
     the phrases cover every content word of the definition (review round 2, finding 2). The row records the actor the
@@ -524,7 +530,7 @@ def definition_term_fails(module: rdflib.Graph, rows: list[dict], quotes: list[d
             continue
         b = types[r["term"]]
         text = str(module.value(term_iri(b), SKOS.definition))
-        if not all(w in set(words(text)) for w in words(r["phrase"]) if len(w) > 3):
+        if not in_order(words(r["phrase"]), words(text)):
             fails.append(f"{r['term']}: {r['phrase']!r} is not in its definition")
         q = [x for x in quotes if x["term"] == r["term"] and x["source"] == r["source"] and x["section"] == r["section"]]
         if len(q) != 1:
@@ -616,6 +622,43 @@ def test_the_definition_term_check_fails_on_a_phrase_word_its_passage_lacks(modu
     assert definition_term_fails(module, rows, read("quotes.csv")) == [
         "business-trading-unit: 'on behalf of the organization' lists unquoted words ['organization'] without a "
         "reason, the scope note's word or the need"]
+
+
+OLD_RISK_UNIT = ("A unit with sufficient authority, qualified personnel and financial, operational and other resources to "
+                 "carry out the risk management program, which reports directly to senior management and is independent "
+                 "from the business trading unit.")
+OLD_PHA_TEAM = ("A team with expertise in engineering and process operations that performs a process hazard analysis, "
+                "including at least one employee who has experience and knowledge specific to the process being evaluated "
+                "and one member knowledgeable in the analysis methodology being used.")
+
+
+def with_definition(module: rdflib.Graph, t: URIRef, text: str) -> rdflib.Graph:
+    bad = copy(module)
+    bad.set((t, SKOS.definition, Literal(text, lang="en")))
+    return bad
+
+
+def test_the_definition_term_check_fails_on_the_old_risk_management_unit_definition(module):
+    """The PR reviewer's finding: in the old wording the comma-which made the program, not the unit, the one that
+    reports to senior management and is independent; 17 CFR 23.600(b)(5) says "The risk management unit shall report
+    directly to senior management and shall be independent from the business trading unit"."""
+    t = unit("risk-management-unit")
+    assert "program, which reports" not in str(module.value(t, SKOS.definition))
+    assert definition_term_fails(with_definition(module, t, OLD_RISK_UNIT), read("definition-terms.csv"),
+                                 read("quotes.csv")) == [
+        "risk-management-unit: 'that reports directly to senior management' is not in its definition",
+        "risk-management-unit: 'that is independent from the business trading unit' is not in its definition"]
+
+
+def test_the_definition_term_check_fails_on_the_old_process_hazard_analysis_team_definition(module):
+    """The PR reviewer's finding: 29 CFR 1910.119(e)(4) asks for a member knowledgeable in "the specific process hazard
+    analysis methodology being used", not in any analysis methodology."""
+    t = unit("process-hazard-analysis-team")
+    assert "the specific process hazard analysis methodology being used" in str(module.value(t, SKOS.definition))
+    assert definition_term_fails(with_definition(module, t, OLD_PHA_TEAM), read("definition-terms.csv"),
+                                 read("quotes.csv")) == [
+        "process-hazard-analysis-team: 'knowledgeable in the specific process hazard analysis methodology being used' is "
+        "not in its definition"]
 
 
 def test_the_definition_term_check_fails_without_the_lead_in(module):
