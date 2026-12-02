@@ -398,16 +398,16 @@ def test_p6_fails_on_a_copy_without_its_source(module):
     assert p6(bad) == ["butane cites no tier-1 source and fewer than 3 companies"]
 
 
-# The company group behind each cardlock source, as its page states it: Quick Fuel's page says "Quick Fuel, a World
-# Fuel brand"; PetroCard and C-NRG Fleet name no parent. Counting groups, not publisher strings, keeps two pages of
-# one group from counting twice.
-CARDLOCK_GROUPS = {"petrocard-cardlock": "PetroCard", "quickfuel-home": "World Fuel", "cnrg-cardlock": "C-NRG Fleet"}
+# The company group behind each cardlock source, by the web site it is published on: Quick Fuel's page says "Quick
+# Fuel, a World Fuel brand", and World Fuel's own site is the same group; PetroCard and C-NRG Fleet name no parent.
+# Counting groups by site, not publisher strings or source keys, keeps two pages of one group from counting twice.
+CARDLOCK_GROUPS = {"www.petrocard.com": "PetroCard", "www.quickfuel.com": "World Fuel", "www.worldfuel.com": "World Fuel",
+                   "www.flyersenergy.com": "World Fuel", "cnrgfleet.com": "C-NRG Fleet"}
 
 
 def cardlock_groups(module: rdflib.Graph) -> set[str]:
-    by_url = {r["url"]: r["key"] for r in read("sources.csv")}
-    keys = [by_url.get(str(x), str(x)) for x in module.objects(new("site-type/cardlock"), DCTERMS.source)]
-    return {CARDLOCK_GROUPS.get(k, f"unknown: {k}") for k in keys}
+    hosts = [str(x).split("/")[2] for x in module.objects(new("site-type/cardlock"), DCTERMS.source)]
+    return {CARDLOCK_GROUPS.get(h, f"unknown: {h}") for h in hosts}
 
 
 def test_the_cardlock_rests_on_three_independent_companies(module):
@@ -419,6 +419,9 @@ def test_the_cardlock_rests_on_three_independent_companies(module):
             by_source.setdefault(q["source"], "")
             by_source[q["source"]] += " " + q["quote"].lower()
     # each company's passages carry both parts of the definition: unattended (or unstaffed) and used with a card
+    keys = {r["url"]: r["key"] for r in read("sources.csv")}
+    cited = {keys[str(x)] for x in module.objects(new("site-type/cardlock"), DCTERMS.source)}
+    assert set(by_source) == cited  # every cited source has passages for the cardlock
     for key, text in by_source.items():
         assert re.search(r"unattended|unstaffed", text) and "card" in text.replace("cardlock", ""), key
     assert quotes
@@ -428,8 +431,9 @@ def test_the_cardlock_fails_on_a_second_page_of_one_group(module):
     bad = copy(module)
     bad.remove((new("site-type/cardlock"), DCTERMS.source, URIRef("https://cnrgfleet.com/cardlock-fueling")))
     bad.add((new("site-type/cardlock"), DCTERMS.source, URIRef("https://www.worldfuel.com/gasoline-diesel/cardlock-fleet-fuel-cards/")))
-    assert len(cardlock_groups(bad) - {"PetroCard", "World Fuel"}) == 1  # an unknown page is not a third company
-    assert "unknown" in " ".join(cardlock_groups(bad))
+    assert cardlock_groups(bad) == {"PetroCard", "World Fuel"}  # World Fuel's own page is Quick Fuel's group
+    bad.add((new("site-type/cardlock"), DCTERMS.source, URIRef("https://example.org/cardlock")))
+    assert "unknown: example.org" in cardlock_groups(bad)
 
 
 def test_the_brand_classes_quote_a_brand(module):
@@ -445,8 +449,11 @@ def test_the_brand_classes_quote_a_brand(module):
 def test_the_shipper_and_consignor_are_told_apart(module):
     shipper = str(module.value(new("party-role/throughput-holder"), SKOS.scopeNote))
     consignor = str(module.value(new("party-role/consignor"), SKOS.scopeNote))
-    assert "position-holder role" in shipper and "consignor" in shipper
-    assert "shipper" in consignor and "synonym" in consignor
+    assert "position-holder role" in shipper
+    assert "the shipper is the party responsible for moving product" in shipper
+    assert "the consignor the party that sends a consignment with a carrier" in shipper
+    assert "the consignor is the party that sends a consignment with a carrier" in consignor
+    assert "the shipper the party responsible for moving product" in consignor and "synonym" in consignor
 
 
 # P-7: role labels ----------------------------------------------------------------------------------------------------

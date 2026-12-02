@@ -147,7 +147,7 @@ dsbp:creditTerms a owl:DatatypeProperty ;
         <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf>,
         <https://www.law.cornell.edu/uscode/text/15/2801> ;
     skos:broader <https://w3id.org/ds-bp/ontology/customer-class/sales-for-resale> ;
-    skos:definition "A retailer that is not a franchisee of a supplier's brand and buys refined petroleum products to resell them to ultimate consumers at its own outlets."@en ;
+    skos:definition "A retailer that is not a franchisee of a supplier's brand and buys refined petroleum products to resell them to ultimate consumers."@en ;
     skos:inScheme dsbp:customer-class ;
     skos:notation "independent-retailer" ;
     skos:prefLabel "Unbranded retailer"@en .
@@ -164,7 +164,7 @@ dsbp:creditTerms a owl:DatatypeProperty ;
     dcterms:source <https://oecd.org/content/dam/oecd/en/publications/reports/2013/11/competition-in-road-fuel_24734d9e/272e3238-en.pdf>,
         <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf> ;
     skos:broader <https://w3id.org/ds-bp/ontology/customer-class/sales-for-resale> ;
-    skos:definition "A reseller that buys refined petroleum products without a supplier's brand and sells them to purchasers that are not their ultimate consumers."@en ;
+    skos:definition "A reseller that buys refined petroleum products unbranded, at unbranded wholesale prices, and sells them to purchasers that are not their ultimate consumers."@en ;
     skos:inScheme dsbp:customer-class ;
     skos:notation "unbranded-customer" ;
     skos:prefLabel "Unbranded reseller"@en .
@@ -579,10 +579,11 @@ dsbp:Organization a owl:Class ;
 <https://w3id.org/ds-bp/ontology/agreement-type/fuel-supply> a skos:Concept ;
     dcterms:source <https://oecd.org/content/dam/oecd/en/publications/reports/2013/11/competition-in-road-fuel_24734d9e/272e3238-en.pdf>,
         <https://www.law.cornell.edu/uscode/text/15/2801> ;
-    skos:definition "An agreement under which a supplier supplies fuel to a customer over a term: a franchise with a branded distributor or branded retailer, or an unbranded supply agreement."@en ;
+    skos:definition "An agreement under which a supplier supplies fuel to a customer: a franchise with a branded distributor or branded retailer, or an unbranded supply agreement."@en ;
     skos:inScheme dsbp:agreement-type ;
     skos:notation "fuel-supply" ;
     skos:prefLabel "Fuel Supply"@en ;
+    skos:scopeNote "A branded fuel-supply agreement is also a franchise when it licenses the supplier's trademark: the fuel-supply type names the supply, the franchise type the trademark licence, and one agreement can carry both."@en ;
     skos:topConceptOf dsbp:agreement-type .
 
 <https://w3id.org/ds-bp/ontology/agreement-type/throughput-storage> a skos:Concept ;
@@ -1341,7 +1342,7 @@ dsbp:Product a owl:Class ;
     dcterms:bibliographicCitation "the decision of 2026-10-21; the decision of 2026-10-23"@en ;
     dcterms:source <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf> ;
     skos:definition "A petroleum product or grade that is bought or sold: a product obtained from the processing of crude oil, natural gas and other hydrocarbon compounds. Contract terms are set per product, so specialty buyers are told apart by an agreement's product scope."@en ;
-    skos:scopeNote "Its values are refined petroleum products and blendstocks, each defined from a public statistical or tax source, in the products code list, mapped with SKOS to the Open Energy Ontology where a class fits (OEO v2.14.0, released 2026-10-08), and given its PIDX product family where one fits (the decision of 2026-10-23)."@en .
+    skos:scopeNote "Its values are refined petroleum products and blendstocks, each defined from a public statistical or tax source, in the products code list, mapped with SKOS to the Open Energy Ontology where a class fits (OEO v2.14.0, released 2026-10-08), and given its PIDX product family where one fits."@en .
 
 dsbp:product a skos:ConceptScheme ;
     rdfs:label "products"@en ;

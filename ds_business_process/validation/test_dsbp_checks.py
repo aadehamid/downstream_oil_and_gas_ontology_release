@@ -303,6 +303,21 @@ def test_v8_reads_an_xsd_date_range_and_still_finds_a_contradiction():
     assert XSD.date in d.NOT_OWL2_DATATYPES and XSD.dateTime not in d.NOT_OWL2_DATATYPES
 
 
+def test_v8_reads_the_two_duration_subtypes():
+    """xsd:yearMonthDuration and xsd:dayTimeDuration are outside the OWL 2 datatype map too: a range in either runs."""
+    pytest.importorskip("owlready2")
+    if not java_works():
+        pytest.skip("HermiT needs Java")
+    ex = rdflib.Namespace("https://example.org/w#")
+    for dt in (XSD.yearMonthDuration, XSD.dayTimeDuration):
+        assert dt in d.NOT_OWL2_DATATYPES
+        g = rdflib.Graph()
+        g.add((URIRef("https://example.org/w"), RDF.type, OWL.Ontology))
+        g.add((ex.prop, RDF.type, OWL.DatatypeProperty))
+        g.add((ex.prop, RDFS.range, dt))
+        assert d.logic(g) == [], dt
+
+
 def test_v8_finds_an_unsatisfiable_class():
     pytest.importorskip("owlready2")
     if not java_works():
