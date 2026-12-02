@@ -317,6 +317,40 @@ def test_o8_the_control_shape_accepts_a_dated_control_and_rejects_an_undated_one
     assert not ok and (c, "A control relationship states the date it held.") in results
 
 
+def test_the_control_shape_rejects_an_as_of_value_that_is_not_a_date(module, shapes):
+    bad = copy(module)
+    c = control(bad, dated=False)
+    bad.add((c, d.DSBP.asOf, Literal("2025-12-31T00:00:00", datatype=XSD.dateTime)))
+    ok, results = shacl(bad, shapes)
+    assert not ok and (c, "A control relationship states the date it held.") in results
+
+
+# OWL 2's datatype map (OWL 2 Structural Specification, section 4.1): a datatype property's range outside it stops the
+# reasoner of check V8 (HermiT). 1.2's range xsd:date on asOf is the one such range; it is kept (semantic identity),
+# and V8 runs on a copy without it, as the manifest's owed list says.
+OWL2_DATATYPES = {XSD[x] for x in (
+    "decimal", "integer", "nonNegativeInteger", "nonPositiveInteger", "positiveInteger", "negativeInteger", "long", "int",
+    "short", "byte", "unsignedLong", "unsignedInt", "unsignedShort", "unsignedByte", "double", "float", "string",
+    "normalizedString", "token", "language", "Name", "NCName", "NMTOKEN", "boolean", "hexBinary", "base64Binary",
+    "anyURI", "dateTime", "dateTimeStamp")} | {OWL.real, OWL.rational, RDF.PlainLiteral, RDF.XMLLiteral, RDFS.Literal}
+
+
+def outside_owl2(g: rdflib.Graph) -> set:
+    return {(p, RDFS.range, r) for p in g.subjects(RDF.type, OWL.DatatypeProperty) for r in g.objects(p, RDFS.range)
+            if r not in OWL2_DATATYPES}
+
+
+def test_the_only_range_outside_owl_2s_datatype_map_is_1_2s_date_range(module):
+    assert outside_owl2(module) == {(d.DSBP.asOf, RDFS.range, XSD.date)}
+    assert any("check V8" in x and "xsd:date" in x for x in b31.OWED)
+
+
+def test_the_range_check_fails_on_another_range_outside_the_map(module):
+    bad = copy(module)
+    bad.add((d.DSBP.ownershipShare, RDFS.range, XSD.gYear))
+    assert outside_owl2(bad) == {(d.DSBP.asOf, RDFS.range, XSD.date), (d.DSBP.ownershipShare, RDFS.range, XSD.gYear)}
+
+
 def test_the_shapes_reject_a_role_type_without_a_definition_or_source(module, shapes):
     for p in (SKOS.definition, DCTERMS.source):
         bad = copy(module)
@@ -414,15 +448,39 @@ def words(text: str) -> list[str]:
     return re.findall(r"[a-z0-9-]+", text.lower().replace("’", "'").replace("'s", "").replace("'", ""))
 
 
+# Words a definition may hold outside its checked phrases: connecting words, and the head noun of a type's kind.
+LINKING = {"which", "that", "with", "from", "such", "this", "those", "their", "them", "they", "have", "been", "into",
+           "where", "whom", "also", "more", "than", "only", "under", "over", "about", "shall", "will", "does", "person",
+           "persons", "team", "unit", "individual", "including", "whether", "upon", "both", "within", "same", "many"}
+
+
+def stem(word: str) -> str:
+    return word[:5]
+
+
+def uncovered(definition: str, phrases: list[str]) -> list[str]:
+    """The content words of a definition (more than 3 letters, not a connecting word) that no checked phrase holds,
+    compared on their first 5 letters, so that inflections match."""
+    held = {stem(w) for p in phrases for w in words(p)}
+    return [w for w in words(definition) if len(w) > 3 and w not in LINKING and stem(w) not in held]
+
+
 def definition_term_fails(module: rdflib.Graph, rows: list[dict], quotes: list[dict]) -> list[str]:
-    """Each phrase of each definition is in the definition, and its key words are in the passage it rests on. The row
-    records the actor the passage names: "defined term" only where the passage is in a section the term's row of
-    role-types.csv names as defining it (defined_at); otherwise the actor's words are in the passage, and where the actor
-    is not the term itself the definition names that actor too."""
+    """Each phrase of each definition is in the definition, and its key words are in the passage it rests on; together
+    the phrases cover every content word of the definition (review round 2, finding 2). The row records the actor the
+    passage names: "defined term" only where the passage is in a section the term's row of role-types.csv names as
+    defining it (defined_at), and a passage in a subsection of it needs the defining lead-in quoted too; otherwise the
+    actor's words are in the passage or in its quoted lead-in (a passage at a section the row's section starts with),
+    and where the actor is not the term itself the definition names that actor too."""
     fails = []
     types = {b["slug"]: b for b in built_rows()}
     if {r["term"] for r in rows} != set(types):
         fails.append("the terms checked are not the built ones")
+    for slug, b in types.items():
+        text = str(module.value(term_iri(b), SKOS.definition))
+        left = uncovered(text, [r["phrase"] for r in rows if r["term"] == slug])
+        if left:
+            fails.append(f"{slug}: no checked phrase holds {left}")
     for r in rows:
         if r["term"] not in types:
             continue
@@ -436,10 +494,16 @@ def definition_term_fails(module: rdflib.Graph, rows: list[dict], quotes: list[d
             continue
         if not set(words(r["quote_words"])) <= set(words(q[0]["quote"])):
             fails.append(f"{r['term']}: {r['quote_words']!r} is not in its passage")
+        lead = [x["quote"] for x in quotes if x["term"] == r["term"] and x["source"] == r["source"]
+                and x["section"] != r["section"] and r["section"].startswith(x["section"])]
         if r["actor"] == "defined term":
-            if not any(r["section"].startswith(x) for x in b["defined_at"].split(";") if x):
+            at = [x for x in b["defined_at"].split(";") if x and r["section"].startswith(x)]
+            if not at:
                 fails.append(f"{r['term']}: {r['source']} {r['section']} does not define it")
-        elif r["actor"].casefold() not in q[0]["quote"].casefold():
+            elif r["section"] not in at and not any(
+                    x["section"] in at for x in quotes if x["term"] == r["term"] and x["source"] == r["source"]):
+                fails.append(f"{r['term']}: the lead-in of {r['source']} {at[0]} is not quoted")
+        elif not any(r["actor"].casefold() in x.casefold() for x in [q[0]["quote"]] + lead):
             fails.append(f"{r['term']}: the actor {r['actor']!r} is not in the passage")
         elif r["actor_is_term"] == "no" and max(words(r["actor"]), key=len).rstrip("s") not in text.casefold():
             fails.append(f"{r['term']}: the definition does not name the actor {r['actor']!r}")
@@ -471,6 +535,27 @@ def test_the_definition_term_check_fails_on_a_duty_read_as_a_definition(module):
             for r in read("definition-terms.csv")]
     assert set(definition_term_fails(module, rows, read("quotes.csv"))) == {
         "process-safety-compliance-auditor: the actor 'the risk management unit' is not in the passage"}
+
+
+def test_the_definition_term_check_fails_on_a_clause_added_to_a_definition(module):
+    """Review round 2, finding 2: a clause added to a definition, with no phrase row for it, fails."""
+    bad = copy(module)
+    t = role("credit-analyst")
+    bad.set((t, SKOS.definition, Literal(str(module.value(t, SKOS.definition)).rstrip(".") + ", and who monitors and "
+             "reports violations of counterparty credit limits independently of the business trading unit.", lang="en")))
+    assert definition_term_fails(bad, read("definition-terms.csv"), read("quotes.csv")) == [
+        "credit-analyst: no checked phrase holds ['monitors', 'reports', 'violations', 'counterparty', 'limits', "
+        "'independently', 'business', 'trading']"]
+
+
+def test_the_definition_term_check_fails_without_the_lead_in(module):
+    """Review round 2, finding 4: a duty under a lead-in needs the lead-in that gives it to the term."""
+    quotes = [q for q in read("quotes.csv") if not (q["term"] == "chief-compliance-officer" and q["section"] == "(d)")]
+    assert definition_term_fails(module, read("definition-terms.csv"), quotes) == [
+        "chief-compliance-officer: the actor 'The chief compliance officer' is not in the passage"] * 2
+    quotes = [q for q in read("quotes.csv") if not (q["term"] == "governing-body" and q["section"] == "(a)(4)")]
+    assert set(definition_term_fails(module, read("definition-terms.csv"), quotes)) == {
+        "governing-body: the lead-in of ecfr-17-23-600 (a)(4) is not quoted"}
 
 
 def passage_fails(quotes: list[dict], hashes: list[dict]) -> list[str]:
@@ -555,6 +640,10 @@ def test_o12_no_typical_raci_row_yet_and_each_owed_row_names_its_decision(module
     assert {r["decision"] for r in rows} == {"ORG-S-2", "ORG-S-7"}
     assert o12(rows, core) == []
     assert {r["source"] for r in rows} <= {q["source"] for q in read("quotes.csv")}
+    # a letter the rule does not give that role is marked as an interpretation (review round 2, finding 6)
+    assert {r["section"] for r in rows if "is an interpretation" in r["enters_when"]
+            or "are both interpretations" in r["enters_when"]} == {"(b)(3)", "(d)(1)", "(c)(2)(i)", "(c)(4)(ii)(B)",
+                                                                   "(d)(10)"}
 
 
 def o12(rows: list[dict], core: rdflib.Graph) -> list[str]:
@@ -656,10 +745,14 @@ def family_fails(module: rdflib.Graph, core: rdflib.Graph) -> list[str]:
             continue
         if str(module.value(f, SKOS.prefLabel)) != f"{core.value(area, SKOS.prefLabel)} roles":
             fails.append(f"{f} is not named after its area")
+        if "this module's reading" not in str(module.value(f, SKOS.scopeNote)):
+            fails.append(f"{f}'s note does not say the match is a reading")
         for m in module.objects(f, SKOS.member):
             members.add(m)
             if (m, RDF.type, ORG.Role) not in module or m not in basis or b31.area_of(core, basis[m]) != area:
                 fails.append(f"{m} is in {f} without a process of its area")
+            elif core.value(basis[m], d.DSBP.taxonomyLevel) == Literal(1):
+                fails.append(f"{m} rests on the area itself, not on a process in it")
             elif str(basis[m]) .rsplit("/", 1)[1] not in str(module.value(f, SKOS.scopeNote)):
                 fails.append(f"{f}'s note does not name {m}'s process")
     if members != set(basis):
@@ -670,13 +763,25 @@ def family_fails(module: rdflib.Graph, core: rdflib.Graph) -> list[str]:
 def test_the_role_families_sit_on_the_cores_areas(module, core):
     assert family_fails(module, core) == []
     l1 = {p for p in d.processes(core) if core.value(p, d.DSBP.taxonomyLevel) == Literal(1)}
-    assert len(l1) - len(b31.FAMILIES) == 10  # the areas with no family yet, as the README says
+    on = {module.value(f, DCTERMS.subject) for f in module.subjects(RDF.type, SKOS.Collection)}
+    readme = flat(HERE / "README.md")
+    for a in l1 - on:  # the areas with no family are named in the README (review round 2, finding 5)
+        assert str(core.value(a, SKOS.prefLabel)) in readme.split("have no family yet")[1].split(".")[0], a
 
 
 def test_the_family_test_fails_on_a_member_outside_its_area(module, core):
     bad = copy(module)
     bad.add((b31.family_iri("midstream-and-logistics"), SKOS.member, role("credit-analyst")))
     assert family_fails(bad, core)
+
+
+def test_the_family_test_fails_on_a_member_resting_on_the_area_itself(module, core, monkeypatch):
+    rows = [r | ({"family": "midstream-and-logistics", "family_basis": "DSBP-P-000682"}
+                 if r["slug"] == "refinery-operator" else {}) for r in built_rows()]
+    monkeypatch.setattr(sys.modules[__name__], "built_rows", lambda: rows)
+    bad = copy(module)
+    bad.add((b31.family_iri("midstream-and-logistics"), SKOS.member, role("refinery-operator")))
+    assert family_fails(bad, core) == [f"{role('refinery-operator')} rests on the area itself, not on a process in it"]
 
 
 # The module checks --------------------------------------------------------------------------------------------------
@@ -699,10 +804,17 @@ def module_args() -> list[str]:
             "--answers", str(DSBP_ROOT / "regression" / "answers")]
 
 
-def test_the_module_passes_checks_v1_to_v9(capsys):
-    skip = [] if java_works() and importlib.util.find_spec("owlready2") else ["--skip", "V8"]
-    assert d.main(module_args() + skip) == 0
+def test_the_module_passes_checks_v1_to_v9(capsys, module, core):
+    """V1 to V7 and V9 on the module as written; V8 on a copy without asOf's range xsd:date, which HermiT cannot read
+    (OWL 2 has no xsd:date), where Java works."""
+    assert d.main(module_args() + ["--skip", "V8"]) == 0
     out = capsys.readouterr().out
+    if java_works() and importlib.util.find_spec("owlready2"):
+        g = core + module
+        assert d.logic(g)[0].startswith("V8: the reasoner could not run")
+        for t in outside_owl2(module):
+            g.remove(t)
+        assert d.logic(g) == []
     for cid in ("V1", "V2", "V3", "V4", "V5", "V6", "V7", "V9"):
         assert f"{cid}: pass" in out
 
@@ -754,6 +866,48 @@ def manifest_fails(m: dict) -> list[str]:
     if m.get("baseline", {}).get("version") != "2.2.0":
         fails.append("the baseline is not 2.2.0")
     return fails
+
+
+def test_the_wording_says_no_more_than_the_data(outputs, module):
+    """Review round 2, finding 7: the sources include government guidance, a label the rule does not use is marked as
+    the module's, and the module says it is a pre-release copy (decision pack 2, H-4) with the grant owed."""
+    texts = [outputs["changelog"], outputs["manifest"]] + [str(o) for o in module.objects()]
+    assert not any("occupational standard or regulation" in x for x in texts)
+    assert sum("a regulation or government guidance" in x for x in texts) >= 3
+    for slug in ("process-safety-compliance-auditor", "process-hazard-analysis-team"):
+        t = role(slug) if (role(slug), None, None) in module else unit(slug)
+        assert str(module.value(t, SKOS.scopeNote)).endswith("the label is this module's."), slug
+    assert [str(x) for x in module.objects(b31.ONTOLOGY, DCTERMS.rights)] == [
+        "Pre-release working copy. On release this module is licensed under CC BY 4.0."]
+    assert any("CC BY 4.0 grant" in x and "H-4" in x for x in b31.OWED)
+    for slug in ("governing-body", "business-trading-unit"):
+        t = role(slug) if (role(slug), None, None) in module else unit(slug)
+        assert "registrant" not in str(module.value(t, SKOS.definition)), slug
+        assert "stands for the rule's \"registrant\"" in str(module.value(t, SKOS.scopeNote)), slug
+
+
+def match_target_fails(module: rdflib.Graph, targets: list[dict]) -> list[str]:
+    """Each close match is the URL of one of the term's sources, or a recorded mapping target with its title, its
+    organization and the date and way it was opened (review round 2, finding 8)."""
+    srcs, fails = sources_by_key(), []
+    for r in built_rows():
+        for m in module.objects(term_iri(r), SKOS.closeMatch):
+            if str(m) in {srcs[k].get("address") for k in r["sources"].split()}:
+                continue
+            rec = [x for x in targets if x["term"] == r["slug"] and x["target"] == str(m)]
+            if len(rec) != 1 or not all(rec[0][k] for k in ("title", "organization", "read_on", "how_read")) \
+                    or rec[0]["read_on"] not in rec[0]["how_read"]:
+                fails.append(f"{r['slug']}: its match {m} has no record")
+    return fails
+
+
+def test_each_close_match_is_a_source_or_a_recorded_target(module):
+    assert match_target_fails(module, read("match-targets.csv")) == []
+
+
+def test_the_match_check_fails_without_the_record(module):
+    assert match_target_fails(module, []) == [
+        "chief-compliance-officer: its match https://www.onetonline.org/link/summary/11-9199.02 has no record"]
 
 
 def test_the_manifest_names_the_core_and_hashes_its_files(outputs):
@@ -841,7 +995,7 @@ def row(ident: str) -> str:
 
 
 @pytest.fixture(scope="module")
-def counts(map_rows, outputs, core, baseline):
+def counts(map_rows, outputs, core, baseline, module):
     files = list(csv.DictReader(outputs["files"].splitlines()))
     types, owed, quotes = read("role-types.csv"), read("owed-raci.csv"), read("quotes.csv")
     built = [r for r in types if r["status"] == "built"]
@@ -877,6 +1031,10 @@ def counts(map_rows, outputs, core, baseline):
         "history": sum(r["basis"].startswith("HC-3") for r in files),
         "company_files": sum(r["disposition"] == "exclude" and not r["basis"].startswith("HC-3") for r in files),
         "readmes": sum(r["path"].split("/")[-1].startswith("README") for r in files),
+        "levels": len(list(baseline.subjects(SKOS.inScheme, OLD_NS.RaciLevel))),
+        "control_properties": len(set(module.subjects(RDFS.domain, d.DSBP.ControlRelationship))),
+        "heads": sum(r["status"] == "held" and r["slug"].startswith("head-of-") for r in types),
+        "owed_core": sum(r["decision"] == "ORG-S-7" for r in owed),
     }
 
 
@@ -915,6 +1073,11 @@ README_FIGURES = [
 ]
 ROW_FIGURES = [
     (r"keeps 1\.2's RACI pattern .*?: N terms, moved", ["vocabulary"]),
+    (r"its RACI list and N levels", ["levels"]),
+    (r"the class `ControlRelationship` with its N properties", ["control_properties"]),
+    (r"N heads of function until", ["heads"]),
+    (r"the last N waiting for processes", ["owed_core"]),
+    (r"The N RACI queries of 1\.2", ["raci_queries"]),
     (r"1\.2's N company role titles", ["titles"]),
     (r"its N RACI rows, every one", ["assignments"]),
     (r"adds N role types and N unit types", ["roles", "units"]),
@@ -948,6 +1111,10 @@ def test_the_readme_states_the_figures(counts):
     assert figure_fails(text, README_FIGURES, counts) == []
     for r in read("role-types.csv"):
         assert f"| {r['label']} |" in text
+        # the table's held rows say what role-types.csv says (review round 2, finding 9)
+        if r["status"] == "held":
+            assert f"| {r['id']} | {r['kind']} | {r['label']} | held | none yet | {r['reason']} |" in text, r["id"]
+    assert "source passage" not in text and "source section" in text
     for k in ("ORG-S-1", "ORG-S-2", "ORG-S-3", "ORG-S-7", "ORG-S-8", "ORG-S-9"):
         assert k in text
 

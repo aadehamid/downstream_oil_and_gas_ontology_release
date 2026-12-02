@@ -312,9 +312,11 @@ LISTED_IN = "batches/B24-relationships/sources.csv"
 # batch B29, DSBP-DEC-0102, adds 1, which the lane module cites, not the core; batch B36, DSBP-DEC-0111, adds 27, and
 # its citations of two earlier rows, already cited, change no count here; batch B37, DSBP-DEC-0112, adds 16, and
 # cites 8 earlier rows, all already cited; batch B32, DSBP-DEC-0107, adds 11, which the party module cites, not the core;
-# batch B41, DSBP-DEC-0116, adds 5, which only its new processes cite
+# batch B41, DSBP-DEC-0116, adds 5, which only its new processes cite;
+# batch B31, DSBP-DEC-0106, adds 11, which only the organization module cites
 LATER = {"batches/B25-relationships-2/sources.csv", "batches/B26-relationship-vocabulary/sources.csv",
          "batches/B29-lane-module/sources.csv", "batches/B30-system-module/sources.csv",
+         "batches/B31-organization-module/sources.csv",
          "batches/B32-party-module/sources.csv", "batches/B36-ehs-processes/sources.csv",
          "batches/B37-core-c2-processes/sources.csv",
          "batches/B41-hr-it-additions/sources.csv",

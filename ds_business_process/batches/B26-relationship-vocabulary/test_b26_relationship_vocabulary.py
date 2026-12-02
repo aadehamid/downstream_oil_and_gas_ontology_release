@@ -320,9 +320,10 @@ REGISTER = HERE.parents[1] / "registers" / "sources.csv"
 # the change that cites them alters no other row's count; batch B29, DSBP-DEC-0102, adds 1 cited by the lane module,
 # not by the core; batch B32, DSBP-DEC-0107, adds 11, cited by the party module, not by the core; batch B36,
 # DSBP-DEC-0111, adds 27, and cites 2 rows already cited; batch B37, DSBP-DEC-0112, adds 16, and cites 8 rows already
-# cited
+# cited; batch B31, DSBP-DEC-0106, adds 11, which only the organization module cites
 LATER_KEYS = {"pbf-10q-q3-2026", "dk-10q-q3-2026", "sun-10q-q3-2026", "ccro-gc-2002"}
-LATER = {"batches/B30-system-module/sources.csv", "batches/B32-party-module/sources.csv",
+LATER = {"batches/B30-system-module/sources.csv", "batches/B31-organization-module/sources.csv",
+         "batches/B32-party-module/sources.csv",
          "batches/B36-ehs-processes/sources.csv", "batches/B37-core-c2-processes/sources.csv",
          "batches/B41-hr-it-additions/sources.csv",  # batch B41, DSBP-DEC-0116, adds 5, which only its new processes cite
          "batches/B43-procurement-lubricants/sources.csv",  # batch B43, DSBP-DEC-0118, adds 6
