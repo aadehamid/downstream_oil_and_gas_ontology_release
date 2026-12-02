@@ -417,6 +417,14 @@ def test_m10_one_basis_and_one_spot_location(module, core, shapes):
     # Review round 1, B8: a futures price names its contract, not a location.
     futures = set(module.subjects(N.priceBasis, T("price-basis/futures-settlement")))
     assert len(futures) == 4 and not [f for f in futures if (f, N.region, None) in module]
+
+
+def test_m10_the_shapes_reject_a_location_on_a_futures_price(module, core, shapes):
+    """Review round 2, smaller finding 4: the rule is held by a shape, not only by this test."""
+    bad = copy(module)
+    bad.add((T("benchmark/nymex-wti"), N.region, T("region/cushing")))
+    ok, messages = shacl(bad + core, shapes)
+    assert not ok and "A futures price names its contract, not a pricing location." in messages
     for path in CREDITS:
         assert (T(path), RDF.type, N.MarketPrice) in module
 

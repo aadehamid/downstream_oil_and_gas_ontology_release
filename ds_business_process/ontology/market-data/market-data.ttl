@@ -38,7 +38,9 @@ dsbp:barrels a owl:DatatypeProperty ;
 dsbp:benchmark a owl:ObjectProperty ;
     rdfs:label "benchmark"@en ;
     dcterms:source <https://www.cmegroup.com/articles/2024/trading-crack-spreads.html>,
-        <https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm> ;
+        <https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> ;
     rdfs:domain dsbp:Leg ;
     rdfs:range dsbp:Benchmark ;
     skos:definition "The benchmark price the leg uses."@en .
@@ -49,7 +51,7 @@ dsbp:benchmarkKind a owl:ObjectProperty ;
         <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> ;
     rdfs:domain dsbp:Benchmark ;
     rdfs:range skos:Concept ;
-    skos:definition "Whether the benchmark is a crude marker, a refined-product benchmark or a compliance cost."@en .
+    skos:definition "Whether the benchmark is a crude marker or a refined-product benchmark."@en .
 
 dsbp:deliveryPeriod a owl:DatatypeProperty ;
     rdfs:label "delivery period"@en ;
@@ -265,9 +267,7 @@ dsbp:seriesOf a owl:ObjectProperty ;
 
 <https://w3id.org/ds-bp/ontology/price/henry-hub-natural-gas> a skos:Concept,
         dsbp:MarketPrice ;
-    dcterms:source <https://www.eia.gov/dnav/ng/hist/rngwhhdd.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm> ;
+    dcterms:source <https://www.eia.gov/dnav/ng/hist/rngwhhdd.htm> ;
     skos:definition "The spot price of natural gas at the Henry Hub, stated in dollars per million British thermal units."@en ;
     skos:inScheme dsbp:Series ;
     skos:notation "henry-hub-natural-gas" ;
@@ -523,7 +523,7 @@ dsbp:MarketObservation a owl:Class ;
         <https://www.spglobal.com/platts/plattscontent/_assets/_files/en/our-methodology/methodology-specifications/europe-africa-refined-products-methodology.pdf>,
         <https://www.spglobal.com/platts/plattscontent/_assets/_files/en/our-methodology/methodology-specifications/oil-timing-increment-guidelines.pdf> ;
     skos:definition "A record of one market price as set for one date and time, by a price reporting agency, an exchange or a statistical agency. Its records are kept outside the ontology; this class names the fields such a record carries."@en ;
-    skos:scopeNote "Competency question 67 (DSBP-DEC-0057): a record carries its commodity and specification, its location or delivery basis and, for a spread, its marker, through the market price it observes; the date and time the price is set for; the delivery period; the unit and currency; and its source, with the version of the methodology. The price itself and its kind (low, high or average) are a known gap of that decision, and a correction status is left to the company layer."@en .
+    skos:scopeNote "Competency question 67 (DSBP-DEC-0057) locks what a record carries: the commodity and its specification, the location or delivery basis, for a differential the marker it is set against, the date and time the price is set for, the delivery period, the unit and currency, and the source with the version of its methodology. Here the record has its location and price basis through the price or spread it observes; the commodity and the marker are owed, stated only in each price's definition until properties for them are built. The price itself and its kind (low, high or average) are a known gap of that decision, and a correction status is left to the company layer."@en .
 
 <https://w3id.org/ds-bp/ontology/benchmark-kind/product-benchmark> a skos:Concept ;
     dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
@@ -555,11 +555,23 @@ dsbp:MarketObservation a owl:Class ;
     dcterms:title "Brent Crude Futures"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
+<https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001628280-26-011499" ;
+    dcterms:publisher "Valero Energy Corporation"@en ;
+    dcterms:title "Valero Energy Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    dsbp:accessDate "2026-12-01"^^xsd:date .
+
 <https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001376139-26-000014" ;
     dcterms:issued "2026-02-18"^^xsd:date ;
     dcterms:publisher "CVR Energy, Inc."@en ;
     dcterms:title "CVR Energy, Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    dsbp:accessDate "2026-12-01"^^xsd:date .
+
+<https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001534504-26-000010" ;
+    dcterms:publisher "PBF Energy Inc."@en ;
+    dcterms:title "PBF Energy Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> a dcterms:BibliographicResource ;
@@ -594,18 +606,6 @@ dsbp:Leg a owl:Class ;
     dcterms:publisher "Oil Price Information Service (OPIS)"@en ;
     dcterms:title "OPIS U.S. Refined Products Market Methodology"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
-
-<https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001628280-26-011499" ;
-    dcterms:publisher "Valero Energy Corporation"@en ;
-    dcterms:title "Valero Energy Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    dsbp:accessDate "2026-12-01"^^xsd:date .
-
-<https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001534504-26-000010" ;
-    dcterms:publisher "PBF Energy Inc."@en ;
-    dcterms:title "PBF Energy Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.spglobal.com/platts/plattscontent/_assets/_files/en/our-methodology/methodology-specifications/europe-africa-refined-products-methodology.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "July 2026" ;
@@ -655,12 +655,6 @@ dsbp:PriceBasis a skos:ConceptScheme ;
         <https://w3id.org/ds-bp/ontology/price-basis/rack>,
         <https://w3id.org/ds-bp/ontology/price-basis/spot> .
 
-<https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001510295-26-000009" ;
-    dcterms:publisher "Marathon Petroleum Corporation"@en ;
-    dcterms:title "Marathon Petroleum Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    dsbp:accessDate "2026-12-01"^^xsd:date .
-
 <https://www.cmegroup.com/articles/2024/trading-crack-spreads.html> a dcterms:BibliographicResource ;
     dcterms:hasVersion "2024 article as read on the access date" ;
     dcterms:issued "2024"^^xsd:gYear ;
@@ -668,11 +662,17 @@ dsbp:PriceBasis a skos:ConceptScheme ;
     dcterms:title "Trading Crack Spreads"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
+<https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001510295-26-000009" ;
+    dcterms:publisher "Marathon Petroleum Corporation"@en ;
+    dcterms:title "Marathon Petroleum Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    dsbp:accessDate "2026-12-01"^^xsd:date .
+
 dsbp:MarketRegions a skos:ConceptScheme ;
     rdfs:label "pricing locations"@en ;
     dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp> ;
     skos:altLabel "market regions"@en ;
-    skos:definition "The locations specified in spot or futures contracts for delivery, at which the module's market prices are set."@en ;
+    skos:definition "The delivery locations that spot prices are set for, each as the U.S. Energy Information Administration defines it."@en ;
     skos:hasTopConcept <https://w3id.org/ds-bp/ontology/region/cushing>,
         <https://w3id.org/ds-bp/ontology/region/henry-hub>,
         <https://w3id.org/ds-bp/ontology/region/la>,

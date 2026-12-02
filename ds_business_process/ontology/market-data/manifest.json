@@ -41,7 +41,7 @@
   "triples": 629,
   "approved_by": null,
   "files": {
-    "market-data-shapes.ttl": "e37fb9491690bc650685b1533de419d8351d3c44d2b1342e81e0f28d4525fcd8",
-    "market-data.ttl": "d514d1dfb0d64d8099951f25bf8b8890492357c8d8ad27d7310f023755bacd09"
+    "market-data-shapes.ttl": "2a1525daa64ae5f41ad4503f8cf4acdad638443c14b585ba1318dcb30d13bc8c",
+    "market-data.ttl": "ff894fcc148ac9c59ead9e73433d523c52a78c7807eb373cdd83f286183ab7fb"
   }
 }

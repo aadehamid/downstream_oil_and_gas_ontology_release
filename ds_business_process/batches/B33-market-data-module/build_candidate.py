@@ -138,9 +138,8 @@ CUSHING, MONT_BELVIEU = T("region/cushing"), T("region/mont-belvieu")
 RETAINED = {
     "Leg": ["cme-trading-crack-spreads-2024", "cvi-10k", "dk-10k", "mpc-10k"],
     "barrels": ["cme-trading-crack-spreads-2024", "cvi-10k", "mpc-10k"],
-    "benchmark": ["cme-trading-crack-spreads-2024", "cvi-10k"],
+    "benchmark": ["cme-trading-crack-spreads-2024", "cvi-10k", "dk-10k", "mpc-10k"],
     "leg": ["cme-trading-crack-spreads-2024", "cvi-10k", "dk-10k", "mpc-10k"],
-    "benchmarkKind": ["eia-spot-definitions", "dk-10k"],
     "BenchmarkKind": ["eia-spot-definitions", "dk-10k"],
     "benchmark-kind/crude-marker": ["eia-spot-definitions", "dk-10k", "dino-10k"],
     "benchmark-kind/product-benchmark": ["dk-10k", "mpc-10k", "pbf-10k"],
@@ -185,9 +184,12 @@ MODIFIED = {
         sources=["eia-spot-definitions", "cme-trading-crack-spreads-2024"]),
     "MarketRegions": dict(
         label="pricing locations", alt=["market regions"],
-        definition="The locations specified in spot or futures contracts for delivery, at which the module's market "
-                   "prices are set.",
+        definition="The delivery locations that spot prices are set for, each as the U.S. Energy Information "
+                   "Administration defines it.",
         sources=["eia-spot-definitions"]),
+    "benchmarkKind": dict(
+        definition="Whether the benchmark is a crude marker or a refined-product benchmark.",
+        sources=["dk-10k", "eia-spot-definitions"]),
     "priceOf": dict(
         definition="The measure of the kpi module that presents this market price.",
         sources=["pbf-10k"], drop=[RDFS.range],
@@ -286,6 +288,7 @@ CHANGE_NOTES = {
                        "quoted as examples on the class instead of being kept as instances",
     "Series": "relabelled \"market prices and spreads\"; the code list now holds the kept prices, benchmarks and "
               "the one kept spread",
+    "benchmarkKind": "the compliance cost leaves its definition, since the compliance-cost kind is held",
     "MarketRegions": "relabelled \"pricing locations\"; it no longer lists one company's crack-series markets but "
                      "the delivery locations of spot prices, each with EIA's definition",
     "priceOf": "its range, the kpi module's measure class, is dropped and owed with every link from a price to a "
@@ -418,7 +421,7 @@ NEW_PRICES = {
         types=[T("MarketPrice"), SKOS.Concept], label="Henry Hub natural gas spot price",
         definition="The spot price of natural gas at the Henry Hub, stated in dollars per million British thermal "
                    "units.",
-        sources=["eia-henry-hub-spot", "pbf-10k", "vlo-10k"], basis=SPOT, region=T("region/henry-hub")),
+        sources=["eia-henry-hub-spot"], basis=SPOT, region=T("region/henry-hub")),
     "price/california-lcfs-credit": dict(
         types=[T("MarketPrice"), SKOS.Concept], label="California LCFS credit price",
         definition="The market price of a credit under California's Low Carbon Fuel Standard, which a fuel below the "
@@ -490,8 +493,8 @@ HELD_REASON = {
                       "general, and Valero reports CBOB under North Atlantic",
     "price/rvo": "the RVO cost is one company's published measure (Valero); EPA defines the obligation, not a market "
                  "cost",
-    "price/cbot-sbo": "no page defining the soybean oil futures contract was read (the exchange's page did not load "
-                      "its text), and fewer than three refiners report it",
+    "price/cbot-sbo": "no exchange page naming the soybean oil futures contract was read (the contract page did not "
+                      "load its text), and fewer than three refiners report it",
     "price/butane-mt-belvieu-non-tet": "Mont Belvieu is in the module through propane, but no tier-1 source defines a "
                                        "butane price and fewer than three companies report one",
 }
@@ -509,7 +512,7 @@ def exclusion_reason(path: str) -> str:
         return ("its local path names an internal price ID, which the reference may not carry; it was the natural gas "
                 "futures settlement price, and no page defining that contract was read, so it is excluded; the module "
                 f"defines instead the Henry Hub natural gas spot price, dsbp:{SUCCESSORS[path]}, a different price "
-                f"(spot, not futures settlement) on the same hub, from EIA's published series ({DECISION})")
+                f"(spot, not futures settlement), from EIA's published series ({DECISION})")
     if path in SUCCESSORS:
         return (f"its local path names {'an internal price ID' if 'mpr' in path else 'a price reporter'}, which the "
                 f"reference may not carry; its meaning continues as the new term dsbp:{SUCCESSORS[path]}, defined "
@@ -703,10 +706,11 @@ def build_module(baseline: rdflib.Graph, core: rdflib.Graph) -> rdflib.Graph:
             g.add((s, p, o))
     g.add((T("CrudeDifferential"), SKOS.example, Literal(f"{text} ({sources()[k]['title']})", lang=EN)))
     g.add((T("MarketObservation"), SKOS.scopeNote, Literal(
-        "Competency question 67 (DSBP-DEC-0057): a record carries its commodity and specification, its location or "
-        "delivery basis and, for a spread, its marker, through the market price it observes; the date and time the "
-        "price is set for; the delivery period; the unit and currency; and its source, with the version of the "
-        "methodology. The price itself and its kind (low, high or average) are a known gap of that decision, and a "
+        "Competency question 67 (DSBP-DEC-0057) locks what a record carries: the commodity and its specification, the "
+        "location or delivery basis, for a differential the marker it is set against, the date and time the price is "
+        "set for, the delivery period, the unit and currency, and the source with the version of its methodology. "
+        "Here the record has its location and price basis through the price or spread it observes; the commodity "
+        "and the marker are owed, stated only in each price's definition until properties for them are built. The price itself and its kind (low, high or average) are a known gap of that decision, and a "
         "correction status is left to the company layer.", lang=EN)))
     for name, (kind, label, definition, keys, domain, rng) in NEW_PROPERTIES.items():
         s = T(name)
@@ -903,6 +907,26 @@ def build_shapes() -> rdflib.Graph:
     g.add((pb, SH.maxCount, Literal(1)))
     opts = nb()
     Collection(g, opts, [not_spot, one_region])
+    g.add((s, SH["or"], opts))
+
+    s = SHP.FuturesContract
+    g.add((s, RDF.type, SH.NodeShape))
+    g.add((s, SH.targetClass, T("MarketPrice")))
+    g.add((s, SH.message, Literal("A futures price names its contract, not a pricing location.")))
+    not_futures = nb()
+    has_futures = nb()
+    pb = nb()
+    g.add((has_futures, SH.property, pb))
+    g.add((pb, SH.path, N.priceBasis))
+    g.add((pb, SH.hasValue, FUTURES))
+    g.add((not_futures, SH["not"], has_futures))
+    no_region = nb()
+    pb = nb()
+    g.add((no_region, SH.property, pb))
+    g.add((pb, SH.path, N.region))
+    g.add((pb, SH.maxCount, Literal(0)))
+    opts = nb()
+    Collection(g, opts, [not_futures, no_region])
     g.add((s, SH["or"], opts))
 
     s = SHP.MarketObservation
