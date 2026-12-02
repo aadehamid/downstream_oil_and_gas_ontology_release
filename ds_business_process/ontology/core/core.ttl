@@ -1956,15 +1956,16 @@ Out of scope: Forecast production and ownership (CM-1-1-1-1) | operational refin
     dcterms:source <https://www.epa.gov/renewable-fuel-standard/overview-renewable-fuel-standard-program> ;
     skos:altLabel "Renewables Position Forecasting"@en ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000231> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en ;
+    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+        "Revised by batch B40 under DSBP-DEC-0115."@en ;
     skos:definition "Develop and maintain a forward view of renewable-fuel volumes, renewable-energy output or procurement, compliance obligations, and associated program-specific environmental attributes or credits — such as Renewable Identification Numbers where applicable — so commercial, trading, and compliance stakeholders can anticipate expected shortfalls, surpluses, and deadlines."@en ;
     skos:editorialNote "1.2's intake review of 2026-09-19. Reworded at the subject matter expert's direction to treat environmental instruments as program-specific: RINs (RFS-type fuel programs) and RECs (renewable power programs) arise under different program architectures with different eligibility, lifecycle, compliance, and market rules and are not interchangeable. Which instruments are genuinely in scope (RINs, RECs, low-carbon fuel credits, allowances, guarantees of origin) is a follow-up noted in batch 07 of the process-map work. EPA RFS practice is US-specific reference evidence for RVO and RIN mechanics only. APQC 10129 is an unrelated sales-forecast candidate."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000234" ;
     skos:prefLabel "Forecast Renewables"@en ;
-    skos:scopeNote """Covers forecasting renewable-fuel production, blending, acquisition, and obligation exposure; expected generation, acquisition, retirement, or need for program-specific environmental attributes and credits; and the resulting forward long and short positions by program and compliance period. Excludes regulatory monitoring, filing, attestation, and submission, owned by EHS & Government Reporting under its locked rule; excludes execution of credit purchases, sales, transfers, or retirements, owned by the trading processes; excludes accounting actualization of issued, acquired, sold, retired, or expired instruments, owned by Perform RINs/REC Actualization (CM-1-2-3-1-7). Program applicability is jurisdiction-specific. Forecast Renewables (CM-1-2-1-1-3) provides renewables forward positions, expected shortfalls, surpluses, and obligation forecasts to inform Perform Asset Optimization (CM-1-2-1-1-4); the recipient retains its own decisions.
+    skos:scopeNote """Covers forecasting renewable-fuel production, blending, acquisition, and obligation exposure; expected generation, acquisition, retirement, or need for program-specific environmental attributes and credits; and the resulting forward long and short positions by program and compliance period. Excludes regulatory monitoring, filing, attestation, and submission, owned by Regulatory Reporting (environmental, health and safety reports); excludes execution of credit purchases, sales, transfers, or retirements, owned by the trading processes; excludes accounting actualization of issued, acquired, sold, retired, or expired instruments, owned by Perform RINs/REC Actualization (CM-1-2-3-1-7). Program applicability is jurisdiction-specific. Forecast Renewables (CM-1-2-1-1-3) provides renewables forward positions, expected shortfalls, surpluses, and obligation forecasts to inform Perform Asset Optimization (CM-1-2-1-1-4); the recipient retains its own decisions.
 In scope: Forecast renewable-fuel volumes and obligation exposure | forecast generation, acquisition, retirement, and need for program-specific attributes and credits | maintain forward long and short positions by program and compliance period | flag expected shortfalls, surpluses, and deadlines
-Out of scope: Regulatory monitoring, filing, attestation, and submission (EHS & Government Reporting) | credit purchase, sale, transfer, and retirement execution (trading processes) | credit actualization (CM-1-2-3-1-7)"""@en ;
+Out of scope: Regulatory monitoring, filing, attestation, and submission (Regulatory Reporting) | credit purchase, sale, transfer, and retirement execution (trading processes) | credit actualization (CM-1-2-3-1-7)"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
     dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/commercial> ;
     dsbp:cadence <https://w3id.org/ds-bp/ontology/cadence/monthly> ;
@@ -4189,32 +4190,6 @@ Out of scope: Accrual methodology and policy (Finance, locked rule) | settlement
     dsbp:responsibleDomain "Finance-enabled Supply & Trading"@en ;
     dsbp:taxonomyLevel 5 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000329> a skos:Concept ;
-    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10736> ;
-    dcterms:source <https://www.irs.gov/publications/p510> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000326> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
-        "Revised by batch B15 under DSBP-DEC-0086."@en ;
-    skos:definition "Execute transaction- and commodity-tax accounting for supply and trading activity by applying approved tax rules and tax-determination data to transactions, recording tax amounts, maintaining required transaction-level evidence, and preparing controlled tax-accounting and filing-support outputs for the accountable enterprise Tax function."@en ;
-    skos:editorialNote "1.2's intake review of 2026-09-20. Q3 decision (the decision owner): transaction- and commodity-tax accounting execution under approved rules — tax-determination data, licenses, exemption certificates, and classifications are consumed from their accountable owners (Tax, Legal, EHS, or master-data governance per the operating model), validated for presence and applicability, never owned here; separation-of-duties in downstream fuels taxation. Motor-fuels excise is jurisdiction-specific; IRS Publication 510 covers the US federal regime as context, not tax advice; state and non-US regimes differ. APQC 10736 'Manage taxes' scored 1.0 in 1.2's definition triangulation but NO SOURCE — honored; that candidate is the corporate tax function, broader than this execution row."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000329" ;
-    skos:prefLabel "Manage Taxes"@en ;
-    skos:scopeNote """Covers transaction-tax execution for trading activity: applying approved tax rules and tax-determination data to purchases, sales, blends, and movements (in the United States, federal motor-fuels excise taxes under the IRS Publication 510 regime, plus state motor-fuel, sales and use, and similar taxes; other jurisdictions per their regimes); recording and accruing tax amounts; maintaining required transaction-level evidence; and preparing controlled tax-accounting and filing-support outputs for the accountable enterprise Tax function. This process consumes approved tax rules, jurisdiction and product tax classifications, licenses, exemption certificates, and tax-determination master data from their accountable owners; it may validate their presence and applicability to an individual transaction but does not establish tax policy, determine legal tax positions, own tax registrations or licenses, or file tax returns unless expressly delegated. Excludes tax policy, strategy, legal tax positions, registrations and licenses, corporate income tax, and tax-return filing (enterprise Tax function/Finance and accountable owners); settlement of tax-inclusive invoices (CM-1-2-4-1); customs and trade compliance where separately owned. Manage Taxes (CM-1-2-4-2-11) supplies transaction-tax accounting amounts, accruals, and supporting posting references that Manage Trading Sub-Ledger (CM-1-2-4-2-5) consumes in its defined work.
-In scope: Apply approved tax rules and determination data to trading transactions | validate presence and applicability of licenses, exemptions, and classifications per transaction | record and accrue tax amounts with transaction-level evidence | prepare controlled tax-accounting and filing-support outputs for the Tax function
-Out of scope: Tax policy, strategy, legal positions, registrations, licenses, and return filing (enterprise Tax function/Finance and accountable owners) | corporate income tax (enterprise Tax function) | settlement of invoices (CM-1-2-4-1) | separately owned customs and trade compliance"""@en ;
-    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-source> ;
-    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/finance-enabled-supply-and-trading> ;
-    dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
-    dsbp:keyInputFlow "Captured and actualized transactions (CM-1-2-1-3, CM-1-2-3-1)"@en,
-        "approved tax rules, classifications, licenses, and exemption data (accountable owners)"@en,
-        "jurisdictional tax rates"@en ;
-    dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/periodic> ;
-    dsbp:primaryOutputFlow "Recorded, accrued, evidenced transaction taxes with controlled filing-support outputs"@en ;
-    dsbp:primaryPurpose "Ensure every trading transaction carries correct, evidenced transaction-tax treatment under approved rules."@en ;
-    dsbp:responsibleDomain "Finance-enabled Supply & Trading"@en ;
-    dsbp:taxonomyLevel 5 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000330> a skos:Concept ;
     dcterms:provenance "1.2's intake review of 2026-09-20. Q4 decision (the decision owner): despite the row name, this process develops procedures within — never policy above — the Finance-owned framework; the set-versus-apply pattern (batches 07/11) governs. The displayed label overstates the mandate: preferred normalized label 'Maintain Trading Accounting Procedures and Guidance' (alternative 'Manage Trading Accounting Procedures') recorded as alt labels and queued for the naming pass with priority. APQC 16592 scored STRONG in 1.2's definition triangulation but NO SOURCE — honored; it is a retail omni-channel candidate. 1.2's naming pass, authority-risk category (2026-09-21, the subject matter expert's approval): renamed 'Develop Accounting Policies & Procedures' -> 'Maintain Trading Accounting Procedures and Guidance' — the label overstated the mandate: the concept maintains trading accounting procedures and guidance, it does not develop accounting policy."@en ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16592> ;
@@ -4564,34 +4539,6 @@ Out of scope: Internal market-risk framework monitoring (CM-1-2-2-3-10, reciproc
     dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/continuous> ;
     dsbp:primaryOutputFlow "Control-monitoring results with escalated failures and gaps"@en ;
     dsbp:primaryPurpose "Prove the controls the organization relies on for external obligations actually operate, with failures escalated."@en ;
-    dsbp:responsibleDomain "Commercial & Marketing"@en ;
-    dsbp:taxonomyLevel 4 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000344> a skos:Concept ;
-    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/17467> ;
-    dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001>,
-        <https://www.irs.gov/publications/p510> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000339> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
-        "Revised by batch B15 under DSBP-DEC-0086."@en ;
-    skos:definition "Monitor and assure compliance with transaction- and commodity-tax obligations affecting supply and trading activity by reviewing evidence of registration, licensing, exemption-certificate, filing-calendar, and tax-determination-control compliance; coordinating relevant tax-authority notices and examinations with the enterprise Tax function; and escalating material gaps."@en ;
-    skos:editorialNote "1.2's intake review of 2026-09-20. Q4 decision (the decision owner): evidence-based monitoring and assurance, completing the batch 15 split (execute at CM-1-2-4-2-11; own policy, registrations, and filing at the Tax function and accountable owners; monitor here) — this process reviews evidence, it does not own the underlying data or renewal activity. Jurisdiction-specific regimes per batch 15; IRS Publication 510 anchors the US federal fuels context. APQC 17467 scored STRONG in 1.2's definition triangulation but NO SOURCE — honored; comparative evidence only."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000344" ;
-    skos:prefLabel "Manage Tax Compliance"@en ;
-    skos:scopeNote """Covers tax compliance monitoring and assurance for trading activity: reviewing evidence that licenses and registrations are current, exemption certificates valid, filing calendars met by the accountable filers, and transaction-tax determination controls operating; coordinating responses to tax-authority notices, information requests, and examinations touching trading transactions with the enterprise Tax function and the affected process owners; and escalating material gaps. Consumes status and evidence from the accountable registration, licensing, tax, commercial, and master-data owners; it does not register, license, renew, file, or determine the legal tax position itself. Completes the batch 15 three-way split: transaction-tax accounting execution is owned by Manage Taxes (CM-1-2-4-2-11); tax policy, legal positions, registrations, and return filing by the enterprise Tax function and accountable owners; monitoring and assurance here. Excludes transaction-tax execution (CM-1-2-4-2-11); tax policy, legal positions, registration, licensing, renewal, and return filing (enterprise Tax function and accountable owners); customs and trade compliance where separately owned; income tax (enterprise Tax function). Each material tax-compliance gap identified by Manage Tax Compliance (CM-1-2-4-3-5), assessed against the applicable approved materiality and escalation criteria, invokes Manage Exceptions (CM-1-2-4-3-7) through a documented exception referral for assessment and tracking of the applicable response. Required statutory reporting, correction, or payment obligations are not delayed by the internal exception workflow.
-In scope: Review evidence of license, registration, and exemption-certificate compliance | monitor filing-calendar adherence by accountable filers | monitor tax determination control operation | coordinate tax-authority notices and examinations with the Tax function and escalate material gaps
-Out of scope: Transaction-tax accounting execution (CM-1-2-4-2-11) | tax policy, registration, licensing, renewal, and return filing (enterprise Tax function, accountable owners) | customs and trade compliance (separately owned) | income tax (enterprise Tax function)"""@en ;
-    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-source> ;
-    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/commercial> ;
-    dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
-    dsbp:keyInputFlow "Status and evidence from accountable registration, licensing, tax, commercial, and master-data owners"@en,
-        "filing calendars and completion evidence"@en,
-        "tax determination control evidence (CM-1-2-4-2-11)"@en,
-        "tax-authority correspondence"@en ;
-    dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/periodic> ;
-    dsbp:primaryOutputFlow "Tax compliance assurance results and coordinated authority responses"@en ;
-    dsbp:primaryPurpose "Assure that trading tax obligations are actually being met by their owners, with material gaps escalated."@en ;
     dsbp:responsibleDomain "Commercial & Marketing"@en ;
     dsbp:taxonomyLevel 4 .
 
@@ -9858,31 +9805,6 @@ Out of scope: Product/service definition, specification, and lifecycle decisions
     dsbp:responsibleDomain "Commercial & Marketing"@en ;
     dsbp:taxonomyLevel 5 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000600> a skos:Concept ;
-    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10929> ;
-    dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000596> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en ;
-    skos:definition "Maintain governed tax master records as directed by the accountable tax owners, with effective-dating aligned to legal effectivity, so that taxability determination and tax calculation in transactions consume current, authorized tax data."@en ;
-    skos:editorialNote "1.2's intake review of 2026-09-20. Review tax-content sentence adopted verbatim; APQC 'Maintain tax master data' (score 1.0) supports the maintenance reading."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000600" ;
-    skos:prefLabel "Maintain Tax Master Data"@en ;
-    skos:scopeNote """Tax master data may include tax jurisdiction, tax code, product tax class, exemption treatment reference, rate version, effective date, filing/registration attributes where authorized, and certificate references. It does not determine legal taxability, interpret law, validate a customer's legal entitlement beyond Tax-owned controls, or make tax remittance/accounting decisions. Who decides: tax positions, taxability determinations, interpretations, and responses to law changes are made by the accountable Tax function and the Determine Taxability processes; this process maintains the records that encode those determinations. Statutory rate and rule changes are applied on the Tax function's direction; exemption certificates are recorded and tracked per Tax's validation.
-In scope: Tax jurisdiction, code, product tax class, exemption treatment reference, rate version, and certificate reference maintenance on Tax direction | filing/registration attributes where authorized | effective-dating aligned to legal effectivity | certificate expiry tracking | audit trails | quality monitoring
-Out of scope: Tax positions, determinations, interpretations, and legal-entitlement validation beyond Tax-owned controls (Tax function; Determine Taxability) | tax remittance and accounting decisions (CM-1-3-8-4; Finance) | tax policy"""@en ;
-    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-source> ;
-    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/marketing> ;
-    dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
-    dsbp:keyInputFlow "Tax function directions"@en,
-        "exemption certificates"@en,
-        "statutory changes as interpreted by Tax"@en ;
-    dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/continuous> ;
-    dsbp:primaryOutputFlow "Governed tax master records with legal-effectivity-aligned dating"@en ;
-    dsbp:primaryPurpose "Every transaction taxed from current, authorized tax records."@en ;
-    dsbp:responsibleDomain "Commercial & Marketing"@en ;
-    dsbp:taxonomyLevel 5 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000601> a skos:Concept ;
     dcterms:provenance "1.2's intake review of 2026-09-20. Review technical-controls distinction adopted verbatim — business configuration here, platform controls with IT (low-code/ERP/CRM ambiguity resolved). Preferred label 'Maintain Commercial Workflow Configuration' recorded as alt label and queued. 1.2's naming pass — scope-ambiguity Batch 2 (D, 2026-09-21): renamed from 'Maintain Workflows' to 'Maintain Commercial Workflow Configuration'. Prior label retained as altLabel."@en ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20950> ;
@@ -10666,37 +10588,6 @@ Out of scope: Self-billing agreement terms (contracting processes; Legal) | tax-
     dsbp:responsibleDomain "Finance"@en ;
     dsbp:taxonomyLevel 4 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000636> a skos:Concept ;
-    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10196> ;
-    dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001>,
-        <https://www.irs.gov/publications/p510> ;
-    skos:altLabel "Determine Transaction Taxability"@en ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000633> ;
-    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
-        "Revised by batch B14 under DSBP-DEC-0085."@en,
-        "Revised by batch B9 under DSBP-DEC-0079."@en,
-        "core 2.4.0 (2026-10-26): renamed from 'Determine Taxability' to 'Determine Invoice Taxability', the name the process map gives it from commit 4906666, by the decision of 2026-10-26. The old name, which other processes shared, is kept as the prior preferred label."@en ;
-    skos:definition "Determine the taxes applicable to each billed transaction. Apply tax determination rules through effective-dated tax master data, transaction attributes, product tax classes, origin/destination or jurisdiction logic, customer tax status, exemption evidence, and other Tax-approved rules. Produce the tax lines the invoice carries, including federal and state fuel excise treatment where applicable."@en ;
-    skos:editorialNote "1.2's intake review of 2026-09-21. Review tax-application wording and hold-don't-guess exception rule adopted verbatim; duplicate-name normalization queued per review ('Determine Transaction Taxability' here, recorded as alt label; compliance-side label reserved for CM-1-3-8-4-5); SRC-IRS-P510-001 scoped to federal fuel-excise context only."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000636" ;
-    skos:prefLabel "Determine Invoice Taxability"@en ;
-    skos:scopeNote """Application, not position-taking (the batch 31 tax rule's receiving end): tax positions, interpretations, exemption-validation rules, and responses to law changes are the Tax function's; this process applies them per governed tax master data. If tax master data, exemption evidence, product classification, jurisdiction, or transaction facts cannot resolve taxability, the transaction is held or routed according to Tax-approved exception procedures; billing does not guess a tax result. Fuel excise context: federal excise and fee treatment for taxable fuels follows the Tax function's determinations (IRS Publication 510 registered as federal fuel-excise context only — not authority for state/local/non-US outcomes). Distinct from the compliance/reporting-side Determine Taxability (CM-1-3-8-4-5), which will carry assessment/reporting/filing/remittance determination — the transaction-time vs compliance-time split, with future normalized labels 'Determine Transaction Taxability' and 'Determine Taxability for Tax Compliance and Reporting' queued. Tax corrections flow through controlled correction documents, never in place. Determine Taxability (CM-1-3-8-1-3) supplies transaction tax lines, effective treatment references, and controlled tax corrections that Reconcile And Report Indirect Tax (CM-1-3-8-4-4) consumes in its defined work.
-In scope: Per-transaction tax determination through effective-dated tax master data, transaction attributes, product tax classes, origin/destination/jurisdiction logic, customer tax status, and exemption evidence | fuel excise and fee line application per Tax determinations | hold-or-route handling of unresolvable cases per Tax-approved exception procedures | tax line audit trails
-Out of scope: Tax positions, interpretations, and law-change responses (Tax function) | tax master data maintenance (CM-1-3-7-1-4) | certificate validation rules (Tax) | tax remittance, filing, and reporting (CM-1-3-8-4) | guessed tax results"""@en ;
-    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
-    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/finance> ;
-    dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
-    dsbp:keyInputFlow "Governed tax master data (rates, codes, classes, certificates)"@en,
-        "Tax function determinations and exception procedures"@en,
-        "transaction data"@en ;
-    dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/event-driven> ;
-    dsbp:primaryOutputFlow "Correct transaction tax lines with complete determination audit trails"@en ;
-    dsbp:primaryPurpose "Every invoice carries exactly the tax the Tax function's determinations require — or holds until it can."@en ;
-    dsbp:priorPreferredLabel "Determine Taxability"@en ;
-    dsbp:responsibleDomain "Finance"@en ;
-    dsbp:taxonomyLevel 4 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000637> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10147> ;
     dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001> ;
@@ -11135,67 +11026,6 @@ Out of scope: Methodology and estimates policy, estimate approval, and revenue-r
     dsbp:responsibleDomain "Finance"@en ;
     dsbp:taxonomyLevel 4 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000655> a skos:Concept ;
-    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10881> ;
-    dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001>,
-        <https://www.irs.gov/publications/p510> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000651> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
-        "Revised by batch B16 under DSBP-DEC-0087."@en,
-        "Revised by batch B9 under DSBP-DEC-0079."@en ;
-    skos:definition "Reconcile O2C indirect taxes each period and prepare their reporting: reconcile transaction tax lines and governed tax data to the amounts reportable and remittable by tax type and jurisdiction — excise, sales and use, VAT/GST as applicable — prepare returns and reports per the Tax function's direction, and support remittance through the authorized payment process."@en ;
-    skos:editorialNote "1.2's intake review of 2026-09-21. Review tax amount-category and lineage/approval requirements adopted verbatim; SRC-IRS-P510-001 scoped to federal fuel-excise context only."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000655" ;
-    skos:prefLabel "Reconcile And Report Indirect Tax"@en ;
-    skos:scopeNote """Reconcile and prepare, never file on own authority: filing and remittance obligations, forms, cadences, and positions are jurisdiction-dependent and determined by the Tax function; this process reconciles transaction-level tax data (batch 36 tax lines, batch 31 governed tax master data) to reportable amounts, investigates and resolves differences through the owning processes' controlled corrections, and hands remittance to the authorized payment process (payment-authority rule). Tax reconciliation distinguishes tax collected, tax accrued, tax payable, tax recoverable, exempt, refunded, credited, self-billed, and adjusted amounts according to Tax-approved treatment. Prepared tax reports and return support preserve source transaction lineage, jurisdiction/rate version, exemption/certificate evidence, adjustments, reconciliation differences, preparer/reviewer evidence, and Tax-owner approval. Federal fuel-excise context per the registered IRS Publication 510 source — federal scope only. Exemption-certificate and treatment discrepancies route to the compliance-side taxability process and Tax.
-In scope: Period indirect-tax reconciliation by type and jurisdiction, distinguishing collected, accrued, payable, recoverable, exempt, refunded, credited, self-billed, and adjusted amounts per Tax-approved treatment | difference investigation and routing to controlled corrections | return and report preparation per Tax direction with preserved lineage, evidence, and preparer/reviewer/Tax-owner approvals | remittance support through the authorized payment process | reconciliation records for audit
-Out of scope: Tax positions, filings ownership, rulings, and interpretations (Tax function) | remittance execution (Finance/Treasury; payment-authority rule) | transaction tax determination (CM-1-3-8-1-3) | tax master data changes (Governed submission; CM-1-3-7-1-4)"""@en ;
-    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
-    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/finance> ;
-    dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
-    dsbp:keyInputFlow "Tax function directions and calendars"@en,
-        "Transaction tax lines (1.2's review batch 36)"@en,
-        "governed tax master data (1.2's review batch 31)"@en,
-        "remittance processes"@en ;
-    dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/periodic> ;
-    dsbp:primaryOutputFlow "Reconciled indirect-tax positions and prepared, evidenced, Tax-approved returns and reports"@en ;
-    dsbp:primaryPurpose "Every tax dollar collected or owed is reconciled, prepared, and evidenced exactly as Tax directs."@en ;
-    dsbp:responsibleDomain "Finance"@en ;
-    dsbp:taxonomyLevel 4 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000656> a skos:Concept ;
-    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10196> ;
-    dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001> ;
-    skos:altLabel "Determine Taxability for Tax Compliance and Reporting"@en ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000651> ;
-    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
-        "Revised by batch B14 under DSBP-DEC-0085."@en,
-        "Revised by batch B16 under DSBP-DEC-0087."@en,
-        "Revised by batch B9 under DSBP-DEC-0079."@en,
-        "core 2.4.0 (2026-10-26): renamed from 'Determine Taxability' to 'Determine Taxability for Reporting', the name the process map gives it from commit 4906666, by the decision of 2026-10-26. The old name, which other processes shared, is kept as the prior preferred label."@en ;
-    skos:definition "Assess and prepare taxability-treatment recommendations for Tax approval, including new or changed product, channel, jurisdiction, exemption, and exception classes; evaluate reporting/remittance implications; and coordinate approved treatment changes into governed tax data and procedures."@en ;
-    skos:editorialNote "1.2's intake review of 2026-09-21. Review recast adopted verbatim — this process assesses and prepares recommendations for Tax approval; its output is a Tax-approved treatment record. The batch 36 reserved label 'Determine Taxability for Tax Compliance and Reporting' recorded as alt label, completing the duplicate-name normalization queue. Review preferred an 'informs'/'requires: Tax approval' relation — 'informs' is vocabulary-missing and 'Tax approval' is not a taxonomy concept (batches 10/23 precedent): recorded here verbatim, with the scope note carrying the Tax-approval gate and the enables-relation meaning governed submission of Tax-approved changes only."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000656" ;
-    skos:prefLabel "Determine Taxability for Reporting"@en ;
-    skos:scopeNote """The compliance-side half of the batch 36 split: the transaction-time process (CM-1-3-8-1-3) applies determinations per transaction; this process assesses treatment correctness at class level, resolves exception classes the transaction process holds and routes, and prepares treatment recommendations — its output is a Tax-approved treatment record, never an autonomous determination. Tax positions, law interpretations, rulings requests, and filings are Tax's, and no treatment takes effect except through Tax approval and governed tax master data submission (the batch 31 rule) — the relation to tax master data means exactly that: Tax-approved treatment changes submitted through governed procedures, nothing else. Treatment reviews run on event triggers — new products or channels, law changes as Tax interprets them, exception-class accumulations, audit findings — with periodic class-level reviews within. Maintain Tax Master Data (CM-1-3-7-1-4) records the approved taxability treatments that Determine Taxability (CM-1-3-8-4-5) prepares and Tax approves.
-In scope: Class-level taxability treatment assessment against Tax positions | treatment recommendations for Tax approval covering new/changed products, channels, jurisdictions, exemption and exception classes | exception-class resolution routed from transaction determination | reporting and remittance implication assessment | coordination of Tax-approved treatment changes into governed tax data and procedures
-Out of scope: Tax positions, interpretations, rulings, and filings (Tax function) | autonomous treatment determinations | per-transaction determination (CM-1-3-8-1-3) | tax master data stewardship (CM-1-3-7-1-4) | treatment effect outside Tax approval and governed submission"""@en ;
-    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
-    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/finance> ;
-    dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
-    dsbp:keyInputFlow "Tax positions and interpretations"@en,
-        "exception classes and audit findings"@en,
-        "governed tax data"@en,
-        "product/channel/jurisdiction changes"@en ;
-    dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/event-driven> ;
-    dsbp:primaryOutputFlow "Tax-approved taxability treatment records flowing into governed tax master data with assessment evidence"@en ;
-    dsbp:primaryPurpose "The treatments transactions are taxed by are current, correct, and Tax-approved — before the transactions happen."@en ;
-    dsbp:priorPreferredLabel "Determine Taxability"@en ;
-    dsbp:responsibleDomain "Finance"@en ;
-    dsbp:taxonomyLevel 4 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000657> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11743> ;
     dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001> ;
@@ -11576,43 +11406,6 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     dsbp:responsibleDomain "Commercial & Marketing"@en ;
     dsbp:taxonomyLevel 5 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000680> a skos:Concept ;
-    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20958> ;
-    dcterms:source <https://www.iso.org/standard/30414>,
-        <https://www.law.cornell.edu/cfr/text/17/229.101>,
-        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;
-    skos:definition "Attract, develop and retain the company's workforce: recruit employees, train and develop them, plan succession, set their pay and benefits, and report on the workforce as disclosure rules require."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000680" ;
-    skos:prefLabel "Human Resources"@en ;
-    skos:scopeNote "Human Resources provides authorized employee, time, attendance, compensation, and deduction inputs to payroll; Finance or a designated payroll service owns pay calculation, payment execution, withholding/remittance, payroll accounting, and financial control. Human Resources supplies the workforce content of the annual report's human capital description; Finance's statutory reporting files the report."@en ;
-    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/rejected> ;
-    dsbp:taxonomyLevel 1 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000686> a skos:Concept ;
-    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10215> ;
-    dcterms:source <https://supplierdiversity.phillips66.com/>,
-        <https://www.marathonpetroleum.com/content/documents/Responsibility/Sustainability_Report/2025_sections/Engage_Staekholders.pdf>,
-        <https://www.valero.com/about/valero-suppliers> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
-    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0012)."@en ;
-    skos:definition "Source, buy and manage the supply of the materials, equipment and services the business uses, such as chemicals, catalysts, maintenance materials and contracted services, and manage the suppliers that provide them, so that operations have what they need at an acceptable cost and risk."@en ;
-    skos:editorialNote "The split between buying goods and services and buying crude and products is DSBP-DEC-0012's."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000686" ;
-    skos:prefLabel "Procurement & Supply Chain (Goods and Services)"@en ;
-    skos:scopeNote "Includes supplier selection and contracting, purchasing, category management, supplier performance and risk, and materials management. It does not buy or sell crude oil, feedstocks or refined products, which belongs to Supply & Trading."@en ;
-    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
-    dsbp:priorPreferredLabel "Supply Chain Mgmt."@en ;
-    dsbp:taxonomyLevel 1 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000691> a skos:Concept ;
     dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
     dcterms:source <https://www.sec.gov/Archives/edgar/data/1506307/000150630726000011/kmi-20251231.htm>,
@@ -11836,20 +11629,6 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     skos:scopeNote "Tracking the turnaround against its planned dates while the work runs, and revising what is reported on it, belongs to the sibling Monitor Turnaround Execution; this process compares the completed turnaround with its plan. Accounting for turnaround costs in the financial statements belongs to Finance."@en ;
     dsbp:taxonomyLevel 3 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000708> a skos:Concept ;
-    dcterms:source <https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final>,
-        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/789460/000078946026000015/wkc-20251231.htm> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
-    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0017)."@en ;
-    skos:definition "Plan, build, run and secure the applications, data and infrastructure the business works with, and manage their cybersecurity risk, so that operations and decisions rest on systems and data that are available, accurate and protected."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000708" ;
-    skos:prefLabel "Information Technology"@en ;
-    skos:scopeNote "Includes IT strategy, applications, data, infrastructure and the management of cybersecurity risk. Defining and improving business processes is Business Process Excellence; this area supplies the technology they use. Enterprise Risk Management sets the common way risks are assessed and reported; cybersecurity risk itself is managed here."@en ;
-    dsbp:taxonomyLevel 1 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000709> a skos:Concept ;
     dcterms:source <https://www.hfsinclair.com/about-us/leadership/default.aspx>,
         <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> ;
@@ -11860,21 +11639,6 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     skos:notation "DSBP-P-000709" ;
     skos:prefLabel "Business Process Excellence"@en ;
     skos:scopeNote "Includes process architecture and ownership, process measurement and improvement, and business transformation programs. Information Technology supplies and runs the technology those processes use."@en ;
-    dsbp:taxonomyLevel 1 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000712> a skos:Concept ;
-    dcterms:source <https://www.eia.gov/tools/glossary/index.php?id=L>,
-        <https://www.sec.gov/Archives/edgar/data/1306965/000162828026017024/shel-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/2013745/000201374526000007/clmt-20251231x10k.htm>,
-        <https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000676> ;
-    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0030)."@en ;
-    skos:definition "Make base oils, and the finished lubricating oils, waxes, white oils, solvents and other specialty products made from refinery streams, and blend, package, sell and deliver them, so that customers receive products to their specification."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000712" ;
-    skos:prefLabel "Lubricants & Specialties"@en ;
-    skos:scopeNote "Includes base oil and finished lubricant manufacture, blending and packaging, specialty products such as waxes, white oils and solvents, and their marketing and delivery. Fuels made in the same refinery belong to Refining. A company without this business leaves this process empty."@en ;
     dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000713> a skos:Concept ;
@@ -12217,6 +11981,226 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     skos:scopeNote "Covers maintenance planning and execution, the inspections and tests of the equipment, and the work done during turnarounds. Refinery Asset Reliability and Turnaround Coordination keeps coordinating the windows, the plan impacts and the restart; Maintain Mechanical Integrity sets what must be inspected and tested on the process equipment the process safety rules cover, and this process does that work. Running the units belongs to Operate Refinery Process Units; maintenance at terminals belongs to Manage Site Assets (Tank, Rack, Etc.)."@en ;
     dsbp:taxonomyLevel 3 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000770> a skos:Concept ;
+    dcterms:source <https://www.law.cornell.edu/cfr/text/17/229.303>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026066795/a9302026exh9901earningsrel.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1376139/000137613926000047/exhibit991-notespricingpre.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000069/mpcq32026earningsrelease.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000033/pbf-20260930.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000041/pbf-20260930.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1552275/000155227526000096/sun-20260930.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026071515/dk-20260930.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000071/dinoex99109-30x2026.htm>,
+        <https://www.sec.gov/Archives/edgar/data/2013745/000201374526000032/clmt-20260930xex991.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000679> ;
+    skos:changeNote "Added by batch B40 under DSBP-DEC-0115."@en ;
+    skos:definition "Manage the company's cash, liquidity and debt, such as by arranging credit facilities, issuing notes and refinancing debt, and borrow under its credit facilities and repay and redeem its debt, so that the company has the cash to meet its requirements in the short term and the long term."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000770" ;
+    skos:prefLabel "Manage Treasury, Liquidity and Debt"@en ;
+    skos:scopeNote "Funds the company's cash needs. Paying and receiving the cash of Supply & Trading's purchases, sales and trades belongs to Settlements, and posting margin and collateral for trading belongs to Perform Margining and Manage Collateral, which this process funds and does not run. Planning how much capital to spend belongs to Financial Planning and Performance Management."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000771> a skos:Concept ;
+    dcterms:source <https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFR03b318d46549873/section-240.13a-13>,
+        <https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFR03b318d46549873/section-240.13a-15>,
+        <https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFRdddb497e986c071/section-240.13a-1> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000679> ;
+    skos:changeNote "Added by batch B40 under DSBP-DEC-0115."@en ;
+    skos:definition "Prepare the company's financial statements in accordance with generally accepted accounting principles, file its annual and quarterly reports, and maintain disclosure controls and procedures and internal control over financial reporting, as the SEC's rules require of the companies that report to it."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000771" ;
+    skos:prefLabel "Report Financial Results and Maintain Internal Control"@en ;
+    skos:scopeNote "Consolidates and reports what other processes record: Accounting in Settlements & Accounting records Supply & Trading's activity, and Operational Accounting records the marketing sales and their receivables, closing those accounts each period. A company that does not report to the SEC follows the reporting rules of its own jurisdiction. Workforce figures in the annual report come from Human Resources."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000773> a skos:Concept ;
+    dcterms:source <https://www.irs.gov/forms-pubs/about-form-720>,
+        <https://www.irs.gov/pub/irs-pdf/f637.pdf>,
+        <https://www.law.cornell.edu/uscode/text/26/4081> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000772> ;
+    skos:changeNote "Added by batch B40 under DSBP-DEC-0115."@en ;
+    skos:definition "Register with the tax authority for the fuel activities the company carries out, such as refining, operating a terminal, blending, or holding taxable fuel in a terminal as its position holder, and report and pay the excise tax on taxable fuel, such as the federal tax on fuel removed from a refinery or terminal or entered into the United States."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000773" ;
+    skos:prefLabel "Manage Fuel Excise Taxes and Registrations"@en ;
+    skos:scopeNote "Covers the company's own fuel excise registrations and returns. Manage Taxes in Settlements & Accounting applies the tax to each trading transaction, and Manage Tax Compliance checks that registrations are current and filings made; both feed this process. Rules differ by country and state; the United States federal regime is the example."@en ;
+    dsbp:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000774> a skos:Concept ;
+    dcterms:source <https://www.eia.gov/survey/form/eia_810/instructions.pdf> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000679> ;
+    skos:changeNote "Added by batch B40 under DSBP-DEC-0115."@en ;
+    skos:definition "File the statistical reports on refinery operations that energy agencies require of refinery operators, such as a monthly report of each product's stocks, receipts, inputs, production and shipments, by the agency's due date."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000774" ;
+    skos:prefLabel "File Energy Statistics Reports"@en ;
+    skos:scopeNote "Perform Production Accounting and Inventory Management supply the figures; this process prepares and files the reports. Environmental, health and safety reports belong to Regulatory Reporting. Energy agencies also ask pipeline operators for reports of products in transit, such as the United States' monthly product pipeline report; those join this process when their own forms are read."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000775> a skos:Concept ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000687> ;
+    skos:changeNote "Added by batch B40 under DSBP-DEC-0115."@en ;
+    skos:definition "Compare the company's actual financial results, such as segment income, with its budget or forecast, such as each month, and review the variances, so that they can be used when allocating capital and other resources, such as personnel."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000775" ;
+    skos:prefLabel "Measure Financial Performance Against Plan"@en ;
+    skos:scopeNote "Plan Budgets makes the budget this process compares against, and Develop Strategic Business Plan sets the direction. Deciding where capital and people go stays with the delegated authorities; this process supplies the comparison they use."@en ;
+    dsbp:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000780> a skos:Concept ;
+    dcterms:source <https://www.law.cornell.edu/cfr/text/17/229.101>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000680> ;
+    skos:changeNote "Added by batch B41 under DSBP-DEC-0116."@en ;
+    skos:definition "Attract and hire the people the business needs."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000780" ;
+    skos:prefLabel "Recruit Employees"@en ;
+    skos:scopeNote "Includes attracting candidates and hiring them. Training new employees is Train and Develop Employees; setting their pay is Set Pay and Benefits."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000781> a skos:Concept ;
+    dcterms:source <https://www.law.cornell.edu/cfr/text/17/229.101>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000680> ;
+    skos:changeNote "Added by batch B41 under DSBP-DEC-0116."@en ;
+    skos:definition "Train employees, develop their skills and careers, and plan succession for key roles."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000781" ;
+    skos:prefLabel "Train and Develop Employees"@en ;
+    skos:scopeNote "Training that a safety rule requires of the people who operate a process or a pipeline, such as process safety training (Train Process Operators, under Manage Process Safety) and pipeline operator qualification, belongs to Environment, Health & Safety and to the pipeline processes; this process runs the rest of the training and development program."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000782> a skos:Concept ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000680> ;
+    skos:changeNote "Added by batch B41 under DSBP-DEC-0116."@en ;
+    skos:definition "Set employees' pay and benefits and keep them competitive."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000782" ;
+    skos:prefLabel "Set Pay and Benefits"@en ;
+    skos:scopeNote "Finance, or a payroll service it designates, calculates and pays wages, withholds and remits payroll taxes and accounts for payroll; this process supplies the authorized pay, time, attendance and deduction inputs."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000783> a skos:Concept ;
+    dcterms:source <https://usw.org/industries/oil-and-petroleum/national-oil-bargaining-program/>,
+        <https://usw.org/news/oil-workers-reach-new-deal/>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000680> ;
+    skos:changeNote "Added by batch B41 under DSBP-DEC-0116."@en ;
+    skos:definition "Manage relations with employees and the unions that represent them, including negotiating and applying collective bargaining agreements."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000783" ;
+    skos:prefLabel "Manage Employee and Labor Relations"@en ;
+    skos:scopeNote "In U.S. refining, many local agreements take the terms of a national pattern agreement and are then ratified locally. Pay and benefits outside the agreements are Set Pay and Benefits; workplace safety is Environment, Health & Safety."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000784> a skos:Concept ;
+    dcterms:source <https://www.law.cornell.edu/cfr/text/17/229.101>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000680> ;
+    skos:changeNote "Added by batch B41 under DSBP-DEC-0116."@en ;
+    skos:definition "Measure the workforce and report it as disclosure rules require, such as the number of employees and the measures or objectives that address attracting, developing and retaining them."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000784" ;
+    skos:prefLabel "Report on the Workforce"@en ;
+    skos:scopeNote "Human Resources supplies the workforce content of the annual report's human capital description; Finance's statutory reporting files the report."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000786> a skos:Concept ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm>,
+        <https://www.tsa.gov/sites/default/files/signed_security_directive_pipeline-2021-02g_and_transmittal_memo_508c.pdf> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000785> ;
+    skos:changeNote "Added by batch B41 under DSBP-DEC-0116."@en ;
+    skos:definition "Protect the operational technology that monitors and controls physical operations, such as industrial control, distributed control and supervisory control and data acquisition systems, by separating it from business networks, controlling access to it, and assessing and auditing its security."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000786" ;
+    skos:prefLabel "Secure Operational Technology"@en ;
+    skos:scopeNote "Pipeline operators that the Transportation Security Administration designates as critical must do this under its security directive. Refiners' cybersecurity programs cover their operational technology as well as their information technology. Operating supervisory control and data acquisition systems belongs to Manage Pipeline Control Room; this process secures them."@en ;
+    dsbp:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000787> a skos:Concept ;
+    dcterms:source <https://www.law.cornell.edu/cfr/text/17/229.106>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.tsa.gov/sites/default/files/signed_security-directive-pipeline-2021-01g-and-transmittal-memo_508c.pdf>,
+        <https://www.tsa.gov/sites/default/files/signed_security_directive_pipeline-2021-02g_and_transmittal_memo_508c.pdf> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000785> ;
+    skos:changeNote "Added by batch B41 under DSBP-DEC-0116."@en ;
+    skos:definition "Detect, contain and recover from cybersecurity incidents under an incident response plan, and report them to management, the board and the authorities that require it."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000787" ;
+    skos:prefLabel "Respond to Cybersecurity Incidents"@en ;
+    skos:scopeNote "Responding to the physical results of an incident, such as a fire or a release, is emergency response under Environment, Health & Safety, such as Plan Process Emergency Response and Prevent and Respond to Spills and Releases; this process handles the incident in the information and control systems."@en ;
+    dsbp:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000821> a skos:Concept ;
+    dcterms:source <https://www.api.org/products-and-services/engine-oil> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000820> ;
+    skos:changeNote "Added by batch B43 under DSBP-DEC-0118."@en ;
+    skos:definition "Obtain and keep the licence to display an industry program's quality marks on the company's engine oils, such as the API Engine Oil Quality Marks, by meeting the program's requirements and answering its testing of oils bought in the market."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000821" ;
+    skos:prefLabel "License Engine Oils to Industry Marks"@en ;
+    skos:scopeNote "Covers the marketer's side of a voluntary licensing and certification program: meeting its performance requirements and its rules for using the marks, and correcting what the program's testing of oils bought in the market finds. The program runs the licensing, the market sampling and the enforcement; vehicle and engine manufacturers, technical societies and trade associations set the performance requirements and test methods."@en ;
+    dsbp:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000822> a skos:Concept ;
+    dcterms:source <https://careers.hfsinclair.com/job/El-Dorado-Strategic-Sourcing-Specialist-KS-67042/1439850200/>,
+        <https://supplierdiversity.phillips66.com/>,
+        <https://www.mpcsupplierrelations.com/>,
+        <https://www.valero.com/about/valero-suppliers> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000686> ;
+    skos:changeNote "Added by batch B43 under DSBP-DEC-0118."@en ;
+    skos:definition "Select suppliers and agree contracts with them for the goods and services the business uses, such as chemicals, catalysts, equipment, maintenance materials and contracted services, so that the business's needs are met."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000822" ;
+    skos:prefLabel "Source and Contract Goods and Services"@en ;
+    skos:scopeNote "Includes selecting suppliers and agreeing purchase contracts with them. Buying and selling crude oil, feedstocks and refined products belongs to Supply & Trading."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000823> a skos:Concept ;
+    dcterms:source <https://careers.hfsinclair.com/job/El-Dorado-Strategic-Sourcing-Specialist-KS-67042/1439850200/>,
+        <https://supplierdiversity.phillips66.com/>,
+        <https://www.mpcsupplierrelations.com/> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000686> ;
+    skos:changeNote "Added by batch B43 under DSBP-DEC-0118."@en ;
+    skos:definition "Qualify suppliers and contractors against the business's requirements, such as safety."@en ;
+    skos:editorialNote "Batch B43 found reviewing supplier performance, holding suppliers to their contracts, checking financial standing and developing a diverse supplier base each named by fewer than three of the companies read; each joins the definition when three companies name it (DSBP-DEC-0118)."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000823" ;
+    skos:prefLabel "Manage Suppliers and Contractors"@en ;
+    skos:scopeNote "Includes setting the criteria suppliers and contractors must meet. Controlling contractors' safety while they work on a site belongs to that site's safety processes, such as Manage Safety (Materials, Staff, Contractor) at terminals, and to Environment, Health & Safety, where Manage Contractor Process Safety also evaluates a contractor's safety performance and programs when selecting it for work on or next to a covered process."@en ;
+    dsbp:taxonomyLevel 2 .
+
 dsbp:requires a owl:ObjectProperty ;
     rdfs:label "requires"@en ;
     dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, requires definition (2026-09-25)"@en ;
@@ -12276,6 +12260,13 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:title "Proposed amendments: Oil & Gas – Refining & Marketing SASB Standard"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
+<https://investor.hfsinclair.com/investor-relations/press-releases/press-releases-details/2026/HF-Sinclair-Reports-2026-Third-Quarter-Results-and-Announces-Regular-Cash-Dividend/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "earnings release"@en ;
+    dcterms:issued "2026-10-28"^^xsd:date ;
+    dcterms:publisher "HF Sinclair Corporation"@en ;
+    dcterms:title "HF Sinclair Reports 2026 Third Quarter Results and Announces Regular Cash Dividend"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
 <https://marathonarcorewards.com/faq> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
     dcterms:publisher "Marathon Petroleum Corporation"@en ;
@@ -12320,11 +12311,18 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:title "ASTM D4814-25, Standard Specification for Automotive Spark-Ignition Engine Fuel (abstract and scope)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
-<https://supplierdiversity.phillips66.com/> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "web page as read on the access date"@en ;
-    dcterms:publisher "Phillips 66"@en ;
-    dcterms:title "Phillips 66 Supplier Diversity"@en ;
-    dsbp:accessDate "2026-11-24"^^xsd:date .
+<https://usw.org/industries/oil-and-petroleum/national-oil-bargaining-program/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "page as read on the access date"@en ;
+    dcterms:publisher "United Steelworkers"@en ;
+    dcterms:title "An Introduction to the National Oil Bargaining Program"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://usw.org/news/oil-workers-reach-new-deal/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "news article"@en ;
+    dcterms:issued "2026-06-29"^^xsd:date ;
+    dcterms:publisher "United Steelworkers"@en ;
+    dcterms:title "Oil Workers Reach New Deal"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/business-domain/it-services> a skos:Concept ;
     skos:definition "The IT services that support the commercial and marketing processes (CM 1.4)."@en ;
@@ -12492,6 +12490,62 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dsbp:priorPreferredLabel "Actualizations"@en ;
     dsbp:taxonomyLevel 3 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000329> a skos:Concept ;
+    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10736> ;
+    dcterms:source <https://www.irs.gov/publications/p510> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000326> ;
+    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+        "Revised by batch B15 under DSBP-DEC-0086."@en ;
+    skos:definition "Execute transaction- and commodity-tax accounting for supply and trading activity by applying approved tax rules and tax-determination data to transactions, recording tax amounts, maintaining required transaction-level evidence, and preparing controlled tax-accounting and filing-support outputs for the accountable enterprise Tax function."@en ;
+    skos:editorialNote "1.2's intake review of 2026-09-20. Q3 decision (the decision owner): transaction- and commodity-tax accounting execution under approved rules — tax-determination data, licenses, exemption certificates, and classifications are consumed from their accountable owners (Tax, Legal, EHS, or master-data governance per the operating model), validated for presence and applicability, never owned here; separation-of-duties in downstream fuels taxation. Motor-fuels excise is jurisdiction-specific; IRS Publication 510 covers the US federal regime as context, not tax advice; state and non-US regimes differ. APQC 10736 'Manage taxes' scored 1.0 in 1.2's definition triangulation but NO SOURCE — honored; that candidate is the corporate tax function, broader than this execution row."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000329" ;
+    skos:prefLabel "Manage Taxes"@en ;
+    skos:related <https://w3id.org/ds-bp/ontology/process/DSBP-P-000772> ;
+    skos:scopeNote """Covers transaction-tax execution for trading activity: applying approved tax rules and tax-determination data to purchases, sales, blends, and movements (in the United States, federal motor-fuels excise taxes under the IRS Publication 510 regime, plus state motor-fuel, sales and use, and similar taxes; other jurisdictions per their regimes); recording and accruing tax amounts; maintaining required transaction-level evidence; and preparing controlled tax-accounting and filing-support outputs for the accountable enterprise Tax function. This process consumes approved tax rules, jurisdiction and product tax classifications, licenses, exemption certificates, and tax-determination master data from their accountable owners; it may validate their presence and applicability to an individual transaction but does not establish tax policy, determine legal tax positions, own tax registrations or licenses, or file tax returns unless expressly delegated. Excludes tax policy, strategy, legal tax positions, registrations and licenses, corporate income tax, and tax-return filing (enterprise Tax function/Finance and accountable owners); settlement of tax-inclusive invoices (CM-1-2-4-1); customs and trade compliance where separately owned. Manage Taxes (CM-1-2-4-2-11) supplies transaction-tax accounting amounts, accruals, and supporting posting references that Manage Trading Sub-Ledger (CM-1-2-4-2-5) consumes in its defined work.
+In scope: Apply approved tax rules and determination data to trading transactions | validate presence and applicability of licenses, exemptions, and classifications per transaction | record and accrue tax amounts with transaction-level evidence | prepare controlled tax-accounting and filing-support outputs for the Tax function
+Out of scope: Tax policy, strategy, legal positions, registrations, licenses, and return filing (enterprise Tax function/Finance and accountable owners) | corporate income tax (enterprise Tax function) | settlement of invoices (CM-1-2-4-1) | separately owned customs and trade compliance"""@en ;
+    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-source> ;
+    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/finance-enabled-supply-and-trading> ;
+    dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
+    dsbp:keyInputFlow "Captured and actualized transactions (CM-1-2-1-3, CM-1-2-3-1)"@en,
+        "approved tax rules, classifications, licenses, and exemption data (accountable owners)"@en,
+        "jurisdictional tax rates"@en ;
+    dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/periodic> ;
+    dsbp:primaryOutputFlow "Recorded, accrued, evidenced transaction taxes with controlled filing-support outputs"@en ;
+    dsbp:primaryPurpose "Ensure every trading transaction carries correct, evidenced transaction-tax treatment under approved rules."@en ;
+    dsbp:responsibleDomain "Finance-enabled Supply & Trading"@en ;
+    dsbp:taxonomyLevel 5 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000344> a skos:Concept ;
+    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/17467> ;
+    dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001>,
+        <https://www.irs.gov/publications/p510> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000339> ;
+    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+        "Revised by batch B15 under DSBP-DEC-0086."@en ;
+    skos:definition "Monitor and assure compliance with transaction- and commodity-tax obligations affecting supply and trading activity by reviewing evidence of registration, licensing, exemption-certificate, filing-calendar, and tax-determination-control compliance; coordinating relevant tax-authority notices and examinations with the enterprise Tax function; and escalating material gaps."@en ;
+    skos:editorialNote "1.2's intake review of 2026-09-20. Q4 decision (the decision owner): evidence-based monitoring and assurance, completing the batch 15 split (execute at CM-1-2-4-2-11; own policy, registrations, and filing at the Tax function and accountable owners; monitor here) — this process reviews evidence, it does not own the underlying data or renewal activity. Jurisdiction-specific regimes per batch 15; IRS Publication 510 anchors the US federal fuels context. APQC 17467 scored STRONG in 1.2's definition triangulation but NO SOURCE — honored; comparative evidence only."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000344" ;
+    skos:prefLabel "Manage Tax Compliance"@en ;
+    skos:related <https://w3id.org/ds-bp/ontology/process/DSBP-P-000772> ;
+    skos:scopeNote """Covers tax compliance monitoring and assurance for trading activity: reviewing evidence that licenses and registrations are current, exemption certificates valid, filing calendars met by the accountable filers, and transaction-tax determination controls operating; coordinating responses to tax-authority notices, information requests, and examinations touching trading transactions with the enterprise Tax function and the affected process owners; and escalating material gaps. Consumes status and evidence from the accountable registration, licensing, tax, commercial, and master-data owners; it does not register, license, renew, file, or determine the legal tax position itself. Completes the batch 15 three-way split: transaction-tax accounting execution is owned by Manage Taxes (CM-1-2-4-2-11); tax policy, legal positions, registrations, and return filing by the enterprise Tax function and accountable owners; monitoring and assurance here. Excludes transaction-tax execution (CM-1-2-4-2-11); tax policy, legal positions, registration, licensing, renewal, and return filing (enterprise Tax function and accountable owners); customs and trade compliance where separately owned; income tax (enterprise Tax function). Each material tax-compliance gap identified by Manage Tax Compliance (CM-1-2-4-3-5), assessed against the applicable approved materiality and escalation criteria, invokes Manage Exceptions (CM-1-2-4-3-7) through a documented exception referral for assessment and tracking of the applicable response. Required statutory reporting, correction, or payment obligations are not delayed by the internal exception workflow.
+In scope: Review evidence of license, registration, and exemption-certificate compliance | monitor filing-calendar adherence by accountable filers | monitor tax determination control operation | coordinate tax-authority notices and examinations with the Tax function and escalate material gaps
+Out of scope: Transaction-tax accounting execution (CM-1-2-4-2-11) | tax policy, registration, licensing, renewal, and return filing (enterprise Tax function, accountable owners) | customs and trade compliance (separately owned) | income tax (enterprise Tax function)"""@en ;
+    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-source> ;
+    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/commercial> ;
+    dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
+    dsbp:keyInputFlow "Status and evidence from accountable registration, licensing, tax, commercial, and master-data owners"@en,
+        "filing calendars and completion evidence"@en,
+        "tax determination control evidence (CM-1-2-4-2-11)"@en,
+        "tax-authority correspondence"@en ;
+    dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/periodic> ;
+    dsbp:primaryOutputFlow "Tax compliance assurance results and coordinated authority responses"@en ;
+    dsbp:primaryPurpose "Assure that trading tax obligations are actually being met by their owners, with material gaps escalated."@en ;
+    dsbp:responsibleDomain "Commercial & Marketing"@en ;
+    dsbp:taxonomyLevel 4 .
+
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000377> a skos:Concept ;
     dcterms:source <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
@@ -12551,6 +12605,127 @@ Out of scope: Regulatory compliance programs (EHS, fuels, trade — their functi
     dsbp:responsibleDomain "Commercial & Marketing"@en ;
     dsbp:taxonomyLevel 4 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000600> a skos:Concept ;
+    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10929> ;
+    dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000596> ;
+    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en ;
+    skos:definition "Maintain governed tax master records as directed by the accountable tax owners, with effective-dating aligned to legal effectivity, so that taxability determination and tax calculation in transactions consume current, authorized tax data."@en ;
+    skos:editorialNote "1.2's intake review of 2026-09-20. Review tax-content sentence adopted verbatim; APQC 'Maintain tax master data' (score 1.0) supports the maintenance reading."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000600" ;
+    skos:prefLabel "Maintain Tax Master Data"@en ;
+    skos:related <https://w3id.org/ds-bp/ontology/process/DSBP-P-000772> ;
+    skos:scopeNote """Tax master data may include tax jurisdiction, tax code, product tax class, exemption treatment reference, rate version, effective date, filing/registration attributes where authorized, and certificate references. It does not determine legal taxability, interpret law, validate a customer's legal entitlement beyond Tax-owned controls, or make tax remittance/accounting decisions. Who decides: tax positions, taxability determinations, interpretations, and responses to law changes are made by the accountable Tax function and the Determine Taxability processes; this process maintains the records that encode those determinations. Statutory rate and rule changes are applied on the Tax function's direction; exemption certificates are recorded and tracked per Tax's validation.
+In scope: Tax jurisdiction, code, product tax class, exemption treatment reference, rate version, and certificate reference maintenance on Tax direction | filing/registration attributes where authorized | effective-dating aligned to legal effectivity | certificate expiry tracking | audit trails | quality monitoring
+Out of scope: Tax positions, determinations, interpretations, and legal-entitlement validation beyond Tax-owned controls (Tax function; Determine Taxability) | tax remittance and accounting decisions (CM-1-3-8-4; Finance) | tax policy"""@en ;
+    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-source> ;
+    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/marketing> ;
+    dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
+    dsbp:keyInputFlow "Tax function directions"@en,
+        "exemption certificates"@en,
+        "statutory changes as interpreted by Tax"@en ;
+    dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/continuous> ;
+    dsbp:primaryOutputFlow "Governed tax master records with legal-effectivity-aligned dating"@en ;
+    dsbp:primaryPurpose "Every transaction taxed from current, authorized tax records."@en ;
+    dsbp:responsibleDomain "Commercial & Marketing"@en ;
+    dsbp:taxonomyLevel 5 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000636> a skos:Concept ;
+    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10196> ;
+    dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001>,
+        <https://www.irs.gov/publications/p510> ;
+    skos:altLabel "Determine Transaction Taxability"@en ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000633> ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "Revised by batch B14 under DSBP-DEC-0085."@en,
+        "Revised by batch B9 under DSBP-DEC-0079."@en,
+        "core 2.4.0 (2026-10-26): renamed from 'Determine Taxability' to 'Determine Invoice Taxability', the name the process map gives it from commit 4906666, by the decision of 2026-10-26. The old name, which other processes shared, is kept as the prior preferred label."@en ;
+    skos:definition "Determine the taxes applicable to each billed transaction. Apply tax determination rules through effective-dated tax master data, transaction attributes, product tax classes, origin/destination or jurisdiction logic, customer tax status, exemption evidence, and other Tax-approved rules. Produce the tax lines the invoice carries, including federal and state fuel excise treatment where applicable."@en ;
+    skos:editorialNote "1.2's intake review of 2026-09-21. Review tax-application wording and hold-don't-guess exception rule adopted verbatim; duplicate-name normalization queued per review ('Determine Transaction Taxability' here, recorded as alt label; compliance-side label reserved for CM-1-3-8-4-5); SRC-IRS-P510-001 scoped to federal fuel-excise context only."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000636" ;
+    skos:prefLabel "Determine Invoice Taxability"@en ;
+    skos:related <https://w3id.org/ds-bp/ontology/process/DSBP-P-000772> ;
+    skos:scopeNote """Application, not position-taking (the batch 31 tax rule's receiving end): tax positions, interpretations, exemption-validation rules, and responses to law changes are the Tax function's; this process applies them per governed tax master data. If tax master data, exemption evidence, product classification, jurisdiction, or transaction facts cannot resolve taxability, the transaction is held or routed according to Tax-approved exception procedures; billing does not guess a tax result. Fuel excise context: federal excise and fee treatment for taxable fuels follows the Tax function's determinations (IRS Publication 510 registered as federal fuel-excise context only — not authority for state/local/non-US outcomes). Distinct from the compliance/reporting-side Determine Taxability (CM-1-3-8-4-5), which will carry assessment/reporting/filing/remittance determination — the transaction-time vs compliance-time split, with future normalized labels 'Determine Transaction Taxability' and 'Determine Taxability for Tax Compliance and Reporting' queued. Tax corrections flow through controlled correction documents, never in place. Determine Taxability (CM-1-3-8-1-3) supplies transaction tax lines, effective treatment references, and controlled tax corrections that Reconcile And Report Indirect Tax (CM-1-3-8-4-4) consumes in its defined work.
+In scope: Per-transaction tax determination through effective-dated tax master data, transaction attributes, product tax classes, origin/destination/jurisdiction logic, customer tax status, and exemption evidence | fuel excise and fee line application per Tax determinations | hold-or-route handling of unresolvable cases per Tax-approved exception procedures | tax line audit trails
+Out of scope: Tax positions, interpretations, and law-change responses (Tax function) | tax master data maintenance (CM-1-3-7-1-4) | certificate validation rules (Tax) | tax remittance, filing, and reporting (CM-1-3-8-4) | guessed tax results"""@en ;
+    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
+    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/finance> ;
+    dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
+    dsbp:keyInputFlow "Governed tax master data (rates, codes, classes, certificates)"@en,
+        "Tax function determinations and exception procedures"@en,
+        "transaction data"@en ;
+    dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/event-driven> ;
+    dsbp:primaryOutputFlow "Correct transaction tax lines with complete determination audit trails"@en ;
+    dsbp:primaryPurpose "Every invoice carries exactly the tax the Tax function's determinations require — or holds until it can."@en ;
+    dsbp:priorPreferredLabel "Determine Taxability"@en ;
+    dsbp:responsibleDomain "Finance"@en ;
+    dsbp:taxonomyLevel 4 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000655> a skos:Concept ;
+    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10881> ;
+    dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001>,
+        <https://www.irs.gov/publications/p510> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000651> ;
+    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+        "Revised by batch B16 under DSBP-DEC-0087."@en,
+        "Revised by batch B9 under DSBP-DEC-0079."@en ;
+    skos:definition "Reconcile O2C indirect taxes each period and prepare their reporting: reconcile transaction tax lines and governed tax data to the amounts reportable and remittable by tax type and jurisdiction — excise, sales and use, VAT/GST as applicable — prepare returns and reports per the Tax function's direction, and support remittance through the authorized payment process."@en ;
+    skos:editorialNote "1.2's intake review of 2026-09-21. Review tax amount-category and lineage/approval requirements adopted verbatim; SRC-IRS-P510-001 scoped to federal fuel-excise context only."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000655" ;
+    skos:prefLabel "Reconcile And Report Indirect Tax"@en ;
+    skos:related <https://w3id.org/ds-bp/ontology/process/DSBP-P-000772> ;
+    skos:scopeNote """Reconcile and prepare, never file on own authority: filing and remittance obligations, forms, cadences, and positions are jurisdiction-dependent and determined by the Tax function; this process reconciles transaction-level tax data (batch 36 tax lines, batch 31 governed tax master data) to reportable amounts, investigates and resolves differences through the owning processes' controlled corrections, and hands remittance to the authorized payment process (payment-authority rule). Tax reconciliation distinguishes tax collected, tax accrued, tax payable, tax recoverable, exempt, refunded, credited, self-billed, and adjusted amounts according to Tax-approved treatment. Prepared tax reports and return support preserve source transaction lineage, jurisdiction/rate version, exemption/certificate evidence, adjustments, reconciliation differences, preparer/reviewer evidence, and Tax-owner approval. Federal fuel-excise context per the registered IRS Publication 510 source — federal scope only. Exemption-certificate and treatment discrepancies route to the compliance-side taxability process and Tax.
+In scope: Period indirect-tax reconciliation by type and jurisdiction, distinguishing collected, accrued, payable, recoverable, exempt, refunded, credited, self-billed, and adjusted amounts per Tax-approved treatment | difference investigation and routing to controlled corrections | return and report preparation per Tax direction with preserved lineage, evidence, and preparer/reviewer/Tax-owner approvals | remittance support through the authorized payment process | reconciliation records for audit
+Out of scope: Tax positions, filings ownership, rulings, and interpretations (Tax function) | remittance execution (Finance/Treasury; payment-authority rule) | transaction tax determination (CM-1-3-8-1-3) | tax master data changes (Governed submission; CM-1-3-7-1-4)"""@en ;
+    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
+    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/finance> ;
+    dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
+    dsbp:keyInputFlow "Tax function directions and calendars"@en,
+        "Transaction tax lines (1.2's review batch 36)"@en,
+        "governed tax master data (1.2's review batch 31)"@en,
+        "remittance processes"@en ;
+    dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/periodic> ;
+    dsbp:primaryOutputFlow "Reconciled indirect-tax positions and prepared, evidenced, Tax-approved returns and reports"@en ;
+    dsbp:primaryPurpose "Every tax dollar collected or owed is reconciled, prepared, and evidenced exactly as Tax directs."@en ;
+    dsbp:responsibleDomain "Finance"@en ;
+    dsbp:taxonomyLevel 4 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000656> a skos:Concept ;
+    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10196> ;
+    dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001> ;
+    skos:altLabel "Determine Taxability for Tax Compliance and Reporting"@en ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000651> ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "Revised by batch B14 under DSBP-DEC-0085."@en,
+        "Revised by batch B16 under DSBP-DEC-0087."@en,
+        "Revised by batch B9 under DSBP-DEC-0079."@en,
+        "core 2.4.0 (2026-10-26): renamed from 'Determine Taxability' to 'Determine Taxability for Reporting', the name the process map gives it from commit 4906666, by the decision of 2026-10-26. The old name, which other processes shared, is kept as the prior preferred label."@en ;
+    skos:definition "Assess and prepare taxability-treatment recommendations for Tax approval, including new or changed product, channel, jurisdiction, exemption, and exception classes; evaluate reporting/remittance implications; and coordinate approved treatment changes into governed tax data and procedures."@en ;
+    skos:editorialNote "1.2's intake review of 2026-09-21. Review recast adopted verbatim — this process assesses and prepares recommendations for Tax approval; its output is a Tax-approved treatment record. The batch 36 reserved label 'Determine Taxability for Tax Compliance and Reporting' recorded as alt label, completing the duplicate-name normalization queue. Review preferred an 'informs'/'requires: Tax approval' relation — 'informs' is vocabulary-missing and 'Tax approval' is not a taxonomy concept (batches 10/23 precedent): recorded here verbatim, with the scope note carrying the Tax-approval gate and the enables-relation meaning governed submission of Tax-approved changes only."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000656" ;
+    skos:prefLabel "Determine Taxability for Reporting"@en ;
+    skos:related <https://w3id.org/ds-bp/ontology/process/DSBP-P-000772> ;
+    skos:scopeNote """The compliance-side half of the batch 36 split: the transaction-time process (CM-1-3-8-1-3) applies determinations per transaction; this process assesses treatment correctness at class level, resolves exception classes the transaction process holds and routes, and prepares treatment recommendations — its output is a Tax-approved treatment record, never an autonomous determination. Tax positions, law interpretations, rulings requests, and filings are Tax's, and no treatment takes effect except through Tax approval and governed tax master data submission (the batch 31 rule) — the relation to tax master data means exactly that: Tax-approved treatment changes submitted through governed procedures, nothing else. Treatment reviews run on event triggers — new products or channels, law changes as Tax interprets them, exception-class accumulations, audit findings — with periodic class-level reviews within. Maintain Tax Master Data (CM-1-3-7-1-4) records the approved taxability treatments that Determine Taxability (CM-1-3-8-4-5) prepares and Tax approves.
+In scope: Class-level taxability treatment assessment against Tax positions | treatment recommendations for Tax approval covering new/changed products, channels, jurisdictions, exemption and exception classes | exception-class resolution routed from transaction determination | reporting and remittance implication assessment | coordination of Tax-approved treatment changes into governed tax data and procedures
+Out of scope: Tax positions, interpretations, rulings, and filings (Tax function) | autonomous treatment determinations | per-transaction determination (CM-1-3-8-1-3) | tax master data stewardship (CM-1-3-7-1-4) | treatment effect outside Tax approval and governed submission"""@en ;
+    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
+    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/finance> ;
+    dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
+    dsbp:keyInputFlow "Tax positions and interpretations"@en,
+        "exception classes and audit findings"@en,
+        "governed tax data"@en,
+        "product/channel/jurisdiction changes"@en ;
+    dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/event-driven> ;
+    dsbp:primaryOutputFlow "Tax-approved taxability treatment records flowing into governed tax master data with assessment evidence"@en ;
+    dsbp:primaryPurpose "The treatments transactions are taxed by are current, correct, and Tax-approved — before the transactions happen."@en ;
+    dsbp:priorPreferredLabel "Determine Taxability"@en ;
+    dsbp:responsibleDomain "Finance"@en ;
+    dsbp:taxonomyLevel 4 .
+
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000681> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/18948> ;
     dcterms:source <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
@@ -12568,30 +12743,19 @@ Out of scope: Regulatory compliance programs (EHS, fuels, trade — their functi
     dsbp:priorPreferredLabel "Legal & Corp Comm"@en ;
     dsbp:taxonomyLevel 1 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000687> a skos:Concept ;
-    dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000679> ;
-    skos:changeNote "Revised by batch B12 under DSBP-DEC-0083."@en,
-        "Revised by batch B15 under DSBP-DEC-0086."@en ;
-    skos:definition "The Finance-owned capability that establishes and operates the financial planning and performance-management framework; coordinates, consolidates, challenges, validates, publishes, monitors, and refreshes enterprise and business-unit financial plans and budgets in accordance with the approved planning calendar, planning assumptions, delegated authorities, and financial-control requirements; and measures and reports financial performance against those plans."@en ;
-    skos:editorialNote "1.2's tree pass for its change that moved nodes out of Refinery Planning (2026-09-21): new Candidate architecture node — structural placement approved via 1.2's tree proposal for that change (the decision owner). Definition authoring queued as a follow-up mini-batch. Naming: 'Performance Management' covers the reporting, variance-analysis, and escalation loop that turns plans into governed performance — deliberate distinction from a pure budgeting node. This batch validates only the definition, not the node's existence (structural approval granted via that tree proposal, the decision owner, 2026-09-21)."@en,
-        "Source note (SRC-APQC-PCF-001): PCF Finance & accounting sections as the structural consistency reference (discovery/comparison only)"@en ;
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000708> a skos:Concept ;
+    dcterms:source <https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/789460/000078946026000015/wkc-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
+    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0017)."@en ;
+    skos:definition "Plan, build, run and secure the applications, data and infrastructure the business works with, and manage their cybersecurity risk, so that operations and decisions rest on systems and data that are available, accurate and protected."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000687" ;
-    skos:prefLabel "Financial Planning and Performance Management"@en ;
-    skos:scopeNote """Includes the financial planning calendar and planning assumptions; budget development, consolidation, and version governance; capital and operating expenditure planning controls; forecasting; financial performance reporting, variance analysis, escalation, and financial-plan review and approval-workflow administration. Operating domains own their underlying demand, volume, margin, capacity, operating-cost, capital, and resource assumptions and provide their plans and forecasts as inputs. Finance owns the financial planning process, consolidation, control framework, and financial reporting. Final approval remains with the applicable delegated authority. Excludes enterprise strategic direction, portfolio choices, and capital allocation decisions pending the enterprise strategy-ownership decision. Excludes fixed-asset project accounting where intentionally governed and executed as an ERP-native capability.
-In scope: financial planning calendar and planning assumptions | budget development, consolidation, and version governance | capital and operating expenditure planning controls | forecasting | financial performance reporting, variance analysis, and escalation | financial-plan review and approval-workflow administration
-Out of scope: enterprise strategic direction, portfolio choices, and capital allocation decisions (pending the enterprise strategy-ownership decision) | underlying demand, volume, margin, capacity, operating-cost, capital, and resource assumptions (operating domains) | final plan and budget approval (applicable delegated authority) | fixed-asset project accounting where intentionally governed and executed as an ERP-native capability"""@en ;
-    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/finance> ;
-    dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/capability> ;
-    dsbp:keyInputFlow "actual financial results against plan baselines"@en,
-        "approved financial-planning calendar and planning assumptions"@en,
-        "business-unit plans, forecasts, and assumption sets from operating domains"@en ;
-    dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/periodic> ;
-    dsbp:primaryOutputFlow "published, version-governed enterprise and business-unit budgets and financial plans | financial performance reports with variance analysis and escalations"@en ;
-    dsbp:primaryPurpose "Maintain the governed framework by which enterprise and business-unit financial plans and budgets are built, consolidated, challenged, published, and held to account."@en ;
-    dsbp:responsibleDomain "Finance"@en ;
-    dsbp:taxonomyLevel 2 .
+    skos:notation "DSBP-P-000708" ;
+    skos:prefLabel "Information Technology"@en ;
+    skos:scopeNote "Includes IT strategy, applications, data, infrastructure and the management of cybersecurity risk. Defining and improving business processes is Business Process Excellence; this area supplies the technology they use. Enterprise Risk Management sets the common way risks are assessed and reported; cybersecurity risk itself is managed here."@en ;
+    dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000710> a skos:Concept ;
     dcterms:source <https://www.hfsinclair.com/about-us/leadership/default.aspx>,
@@ -12617,6 +12781,21 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     skos:scopeNote "Sets the common way risks are assessed and reported across the company, and coordinates site business risk (Coordinate Site Business Risk Management). The process-safety and other EHS risks themselves are managed in Environment, Health & Safety, and cybersecurity risk in Information Technology."@en ;
     dsbp:taxonomyLevel 1 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000712> a skos:Concept ;
+    dcterms:source <https://www.eia.gov/tools/glossary/index.php?id=L>,
+        <https://www.sec.gov/Archives/edgar/data/1306965/000162828026017024/shel-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/2013745/000201374526000007/clmt-20251231x10k.htm>,
+        <https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000676> ;
+    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0030)."@en ;
+    skos:definition "Make base oils, and the finished lubricating oils, waxes, white oils, solvents and other specialty products made from refinery streams, and blend, package, sell and deliver them, so that customers receive products to their specification."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000712" ;
+    skos:prefLabel "Lubricants & Specialties"@en ;
+    skos:scopeNote "Includes base oil and finished lubricant manufacture, blending and packaging, specialty products such as waxes, white oils and solvents, and their marketing and delivery. Fuels made in the same refinery belong to Refining. A company without this business leaves this process empty."@en ;
+    dsbp:taxonomyLevel 1 .
+
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000736> a skos:Concept ;
     dcterms:source <https://www.ecfr.gov/current/title-49/section-195.401>,
         <https://www.ecfr.gov/current/title-49/section-195.402> ;
@@ -12628,6 +12807,20 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     skos:prefLabel "Operate Pipeline Systems"@en ;
     skos:scopeNote "Covers pumping, line operation and routine maintenance of the company's pipelines, by the manual of written procedures. Scheduling the shipments belongs to Schedule Pipeline Shipments; the integrity program belongs to Manage Pipeline Integrity; agreements, tariffs and billing stay with the other processes of Pipeline Transportation Services. Monitoring and controlling the pipeline from the control room is Manage Pipeline Control Room, part of this process."@en ;
     dsbp:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000820> a skos:Concept ;
+    dcterms:source <https://investor.hfsinclair.com/investor-relations/press-releases/press-releases-details/2026/HF-Sinclair-Reports-2026-Third-Quarter-Results-and-Announces-Regular-Cash-Dividend/>,
+        <https://www.api.org/products-and-services/engine-oil>,
+        <https://www.chevron.com/worldwide/netherlands>,
+        <https://www.phillips66lubricants.com/news/phillips-66-lubricants-launches-versatrans-ulv-atf/> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000712> ;
+    skos:changeNote "Added by batch B43 under DSBP-DEC-0118."@en ;
+    skos:definition "Sell lubricants and specialty products to customers, directly or through distributors, and keep the engine oil licences that the products' labels claim."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000820" ;
+    skos:prefLabel "Market and Distribute Lubricants and Specialties"@en ;
+    skos:scopeNote "Includes selling directly to customers and through distributors, and engine oil licensing to industry marks. Making base oils and blending and packaging finished products are not part of this process. Fuels marketing belongs to Commercial & Marketing."@en ;
+    dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10003> a dcterms:BibliographicResource ;
     dcterms:identifier "10003" ;
@@ -13433,6 +13626,12 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "How To Compute a Firm's Incidence Rate for Safety Management"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
+<https://www.chevron.com/worldwide/netherlands> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "web page as read on the access date"@en ;
+    dcterms:publisher "Chevron Corporation"@en ;
+    dcterms:title "Netherlands Highlights of Operations"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
 <https://www.ecfr.gov/current/title-16/section-306.5> a dcterms:BibliographicResource ;
     dcterms:hasVersion "section 306.5: no amendment in eCFR's versions of title 16, whose earliest version of it is dated 2016-12-22"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
@@ -13455,24 +13654,6 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:hasVersion "section 23.600: no amendment in eCFR's versions of title 17, whose earliest version of it is dated 2016-12-27; latest citation in its source note 79 FR 41126, 2014-07-15"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
     dcterms:title "17 CFR 23.600, Risk Management Program for swap dealers and major swap participants"@en ;
-    dsbp:accessDate "2026-11-30"^^xsd:date .
-
-<https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFR03b318d46549873/section-240.13a-13> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "section 240.13a-13 as last amended 2018-06-01, per eCFR's versions of title 17"@en ;
-    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
-    dcterms:title "17 CFR 240.13a-13, Quarterly reports on Form 10-Q"@en ;
-    dsbp:accessDate "2026-11-30"^^xsd:date .
-
-<https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFR03b318d46549873/section-240.13a-15> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "section 240.13a-15: no amendment in eCFR's versions of title 17, whose earliest version of it is dated 2016-12-31; latest citation in its source note 72 FR 35321, 2007-06-27"@en ;
-    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
-    dcterms:title "17 CFR 240.13a-15, Controls and procedures"@en ;
-    dsbp:accessDate "2026-11-30"^^xsd:date .
-
-<https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFRdddb497e986c071/section-240.13a-1> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "section 240.13a-1: no amendment in eCFR's versions of title 17, whose earliest version of it is dated 2016-12-31"@en ;
-    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
-    dcterms:title "17 CFR 240.13a-1, Requirements of annual reports"@en ;
     dsbp:accessDate "2026-11-30"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-17/section-229.103> a dcterms:BibliographicResource ;
@@ -13712,24 +13893,6 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "Clean Air Act Section 112(r): Accidental Release Prevention / Risk Management Plan Rule"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
-<https://www.irs.gov/businesses/small-businesses-self-employed/understanding-employment-taxes> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "last reviewed or updated 2026-05-01"@en ;
-    dcterms:publisher "Internal Revenue Service"@en ;
-    dcterms:title "Understanding employment taxes"@en ;
-    dsbp:accessDate "2026-11-30"^^xsd:date .
-
-<https://www.irs.gov/forms-pubs/about-form-1120> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "last reviewed or updated 2026-08-19"@en ;
-    dcterms:publisher "Internal Revenue Service"@en ;
-    dcterms:title "About Form 1120, U.S. Corporation Income Tax Return"@en ;
-    dsbp:accessDate "2026-11-30"^^xsd:date .
-
-<https://www.irs.gov/forms-pubs/about-form-720> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "last reviewed or updated 2026-10-19"@en ;
-    dcterms:publisher "Internal Revenue Service"@en ;
-    dcterms:title "About Form 720, Quarterly Federal Excise Tax Return"@en ;
-    dsbp:accessDate "2026-12-01"^^xsd:date .
-
 <https://www.irs.gov/newsroom/frequently-asked-questions-about-applying-for-registration-for-the-clean-fuel-production-credit-under-ss-45z> a dcterms:BibliographicResource ;
     dcterms:hasVersion "fact sheet FS-2024-25"@en ;
     dcterms:issued "2024-07"^^xsd:gYearMonth ;
@@ -13757,18 +13920,6 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "ISO 690:2021, Information and documentation: Guidelines for bibliographic references and citations to information resources"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
 
-<https://www.law.cornell.edu/cfr/text/17/229.101> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "current text as read on the access date"@en ;
-    dcterms:publisher "U.S. Securities and Exchange Commission (CFR text via Cornell LII)"@en ;
-    dcterms:title "17 CFR 229.101, Description of business (Regulation S-K, Item 101)"@en ;
-    dsbp:accessDate "2026-11-29"^^xsd:date .
-
-<https://www.law.cornell.edu/cfr/text/17/229.303> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "current text as read on the access date"@en ;
-    dcterms:publisher "U.S. Securities and Exchange Commission (CFR text via Cornell LII)"@en ;
-    dcterms:title "17 CFR 229.303, Management's discussion and analysis of financial condition and results of operations (Regulation S-K, Item 303)"@en ;
-    dsbp:accessDate "2026-12-01"^^xsd:date .
-
 <https://www.law.cornell.edu/uscode/text/15/2801> a dcterms:BibliographicResource ;
     dcterms:hasVersion "current text as read on the access date"@en ;
     dcterms:publisher "U.S. Congress (U.S. Code text via Cornell LII)"@en ;
@@ -13780,6 +13931,12 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:publisher "U.S. Congress (U.S. Code text via Cornell LII)"@en ;
     dcterms:title "15 U.S.C. 2802, Franchise relationship (Petroleum Marketing Practices Act)"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
+
+<https://www.law.cornell.edu/uscode/text/26/4081> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "current text as read on the access date, last amended by Pub. L. 118-63 (2024-05-16)"@en ;
+    dcterms:publisher "U.S. Congress (U.S. Code text via Cornell LII)"@en ;
+    dcterms:title "26 U.S.C. 4081, Imposition of tax"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.marathonpetroleum.com/content/documents/Responsibility/Sustainability_Report/2025_sections/Engage_Staekholders.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "2025 report"@en ;
@@ -13796,6 +13953,13 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     rdfs:comment "The page lists the versions; the standards' text is for members or for sale. Version 4.1 of 2026-09-25 is now the latest; 1.2's claims rest on 4.0"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
 
+<https://www.phillips66lubricants.com/news/phillips-66-lubricants-launches-versatrans-ulv-atf/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "news release"@en ;
+    dcterms:issued "2022-09-29"^^xsd:date ;
+    dcterms:publisher "Phillips 66"@en ;
+    dcterms:title "Phillips 66 Lubricants Launches VersaTrans ULV ATF"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
 <https://www.sec.gov/Archives/edgar/data/1022321/000102232126000008/gel-20251231.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001022321-26-000008"@en ;
     dcterms:issued "2026-02-18"^^xsd:date ;
@@ -13803,46 +13967,11 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "Genesis Energy, L.P., Form 10-K for the fiscal year ended December 31, 2025"@en ;
     dsbp:accessDate "2026-11-30"^^xsd:date .
 
-<https://www.sec.gov/Archives/edgar/data/1035002/000162828026066795/a9302026exh9901earningsrel.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001628280-26-066795"@en ;
-    dcterms:issued "2026-10-22"^^xsd:date ;
-    dcterms:publisher "Valero Energy Corporation"@en ;
-    dcterms:title "Valero Energy Reports Third Quarter 2026 Results (Exhibit 99.01 to Form 8-K)"@en ;
-    dsbp:accessDate "2026-12-01"^^xsd:date .
-
 <https://www.sec.gov/Archives/edgar/data/1323468/000110465926021381/glp-20251231x10k.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001104659-26-021381"@en ;
     dcterms:publisher "Global Partners LP"@en ;
     dcterms:title "Global Partners LP, Form 10-K for the fiscal year ended December 31, 2025"@en ;
     dsbp:accessDate "2026-11-24"^^xsd:date .
-
-<https://www.sec.gov/Archives/edgar/data/1376139/000137613926000047/exhibit991-notespricingpre.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001376139-26-000047"@en ;
-    dcterms:issued "2026-11-20"^^xsd:date ;
-    dcterms:publisher "CVR Energy, Inc."@en ;
-    dcterms:title "CVR Energy Announces Pricing of $1.25 Billion of 9.250% Senior Secured Notes Due 2032 (Exhibit 99.1 to Form 8-K)"@en ;
-    dsbp:accessDate "2026-12-01"^^xsd:date .
-
-<https://www.sec.gov/Archives/edgar/data/1510295/000151029526000069/mpcq32026earningsrelease.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001510295-26-000069"@en ;
-    dcterms:issued "2026-11-03"^^xsd:date ;
-    dcterms:publisher "Marathon Petroleum Corporation"@en ;
-    dcterms:title "Marathon Petroleum Corp. Reports Third-Quarter 2026 Results (Exhibit 99.1 to Form 8-K)"@en ;
-    dsbp:accessDate "2026-12-01"^^xsd:date .
-
-<https://www.sec.gov/Archives/edgar/data/1534504/000153450426000033/pbf-20260930.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001534504-26-000033"@en ;
-    dcterms:issued "2026-10-01"^^xsd:date ;
-    dcterms:publisher "PBF Energy Inc."@en ;
-    dcterms:title "PBF Energy Inc., Form 8-K, Items 1.01 and 2.03 (revolving credit agreement)"@en ;
-    dsbp:accessDate "2026-12-01"^^xsd:date .
-
-<https://www.sec.gov/Archives/edgar/data/1534504/000153450426000041/pbf-20260930.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001534504-26-000041"@en ;
-    dcterms:issued "2026-10-29"^^xsd:date ;
-    dcterms:publisher "PBF Energy Inc."@en ;
-    dcterms:title "PBF Energy Inc., Form 10-Q for the quarterly period ended September 30, 2026"@en ;
-    dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231xex1056.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001552000-26-000009; agreement effective 2026-01-01"@en ;
@@ -13851,39 +13980,11 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "Second Amended and Restated Transportation Services Agreement between Marathon Petroleum Company LP and Hardin Street Marine LLC (Exhibit 10.56 to MPLX LP's Form 10-K for 2025)"@en ;
     dsbp:accessDate "2026-11-30"^^xsd:date .
 
-<https://www.sec.gov/Archives/edgar/data/1552275/000155227526000096/sun-20260930.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001552275-26-000096"@en ;
-    dcterms:issued "2026-11-05"^^xsd:date ;
-    dcterms:publisher "Sunoco LP"@en ;
-    dcterms:title "Sunoco LP, Form 10-Q for the quarterly period ended September 30, 2026"@en ;
-    dsbp:accessDate "2026-12-01"^^xsd:date .
-
 <https://www.sec.gov/Archives/edgar/data/1694426/000162828026028089/dk-ex991earningsreleasex03.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001628280-26-028089"@en ;
     dcterms:issued "2026-04-29"^^xsd:date ;
     dcterms:publisher "Delek US Holdings, Inc."@en ;
     dcterms:title "Delek US Holdings Reports First Quarter 2026 Results (Exhibit 99.1 to Form 8-K)"@en ;
-    dsbp:accessDate "2026-12-01"^^xsd:date .
-
-<https://www.sec.gov/Archives/edgar/data/1694426/000162828026071515/dk-20260930.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001628280-26-071515"@en ;
-    dcterms:issued "2026-11-06"^^xsd:date ;
-    dcterms:publisher "Delek US Holdings, Inc."@en ;
-    dcterms:title "Delek US Holdings, Inc., Form 10-Q for the quarterly period ended September 30, 2026"@en ;
-    dsbp:accessDate "2026-12-01"^^xsd:date .
-
-<https://www.sec.gov/Archives/edgar/data/1915657/000191565726000071/dinoex99109-30x2026.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001915657-26-000071"@en ;
-    dcterms:issued "2026-10-28"^^xsd:date ;
-    dcterms:publisher "HF Sinclair Corporation"@en ;
-    dcterms:title "HF Sinclair Reports 2026 Third Quarter Results and Announces Regular Cash Dividend (Exhibit 99.1 to Form 8-K)"@en ;
-    dsbp:accessDate "2026-12-01"^^xsd:date .
-
-<https://www.sec.gov/Archives/edgar/data/2013745/000201374526000032/clmt-20260930xex991.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0002013745-26-000032"@en ;
-    dcterms:issued "2026-11-06"^^xsd:date ;
-    dcterms:publisher "Calumet, Inc."@en ;
-    dcterms:title "Calumet Reports Third Quarter 2026 Results (Exhibit 99.1 to Form 8-K)"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/49938/000004993826000009/imo-20251231.htm> a dcterms:BibliographicResource ;
@@ -13912,11 +14013,12 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "Phillips 66 Credit Card Rewards Program"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
-<https://www.valero.com/about/valero-suppliers> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "web page as read on the access date"@en ;
-    dcterms:publisher "Valero Energy Corporation"@en ;
-    dcterms:title "Valero Suppliers"@en ;
-    dsbp:accessDate "2026-11-24"^^xsd:date .
+<https://www.tsa.gov/sites/default/files/signed_security-directive-pipeline-2021-01g-and-transmittal-memo_508c.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "SD Pipeline-2021-01G, effective 2026-01-16 to 2027-01-15"@en ;
+    dcterms:issued "2026-01-09"^^xsd:date ;
+    dcterms:publisher "Transportation Security Administration"@en ;
+    dcterms:title "Security Directive Pipeline-2021-01G: Enhancing Pipeline Cybersecurity, with transmittal memo"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.valero.com/node/35> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
@@ -13961,6 +14063,13 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:publisher "BP (BP Global Oil Americas)"@en ;
     dcterms:title "BP Global Oil Americas General Terms and Conditions for Purchases and Sales of Crude Oil, Refined Petroleum, and Related Products"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
+
+<https://careers.hfsinclair.com/job/El-Dorado-Strategic-Sourcing-Specialist-KS-67042/1439850200/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "posting as read on the access date"@en ;
+    dcterms:issued "2026-11-11"^^xsd:date ;
+    dcterms:publisher "HF Sinclair Corporation"@en ;
+    dcterms:title "Strategic Sourcing Specialist, El Dorado, KS (job posting)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://commoncarrier.energytransfer.com/InfoPost/CommonCarriers/resources/SPLPNR/Tariffs/SPLP_FERC_195.19.0.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "F.E.R.C. No. 195.19.0, effective 2026-07-01"@en ;
@@ -14169,43 +14278,47 @@ Out of scope: IP ownership, registration, legal protection, and rights enforceme
     dsbp:responsibleDomain "Commercial & Marketing"@en ;
     dsbp:taxonomyLevel 4 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000679> a skos:Concept ;
-    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10922> ;
-    dcterms:source <https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFR03b318d46549873/section-240.13a-13>,
-        <https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFR03b318d46549873/section-240.13a-15>,
-        <https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFRdddb497e986c071/section-240.13a-1>,
-        <https://www.irs.gov/businesses/small-businesses-self-employed/understanding-employment-taxes>,
-        <https://www.irs.gov/forms-pubs/about-form-1120>,
-        <https://www.irs.gov/forms-pubs/about-form-720>,
-        <https://www.law.cornell.edu/cfr/text/17/229.303>,
-        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026066795/a9302026exh9901earningsrel.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1376139/000137613926000047/exhibit991-notespricingpre.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000069/mpcq32026earningsrelease.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000033/pbf-20260930.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000041/pbf-20260930.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1552275/000155227526000021/sun-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1552275/000155227526000096/sun-20260930.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026071515/dk-20260930.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000071/dinoex99109-30x2026.htm>,
-        <https://www.sec.gov/Archives/edgar/data/2013745/000201374526000007/clmt-20251231x10k.htm>,
-        <https://www.sec.gov/Archives/edgar/data/2013745/000201374526000032/clmt-20260930xex991.htm> ;
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000686> a skos:Concept ;
+    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10215> ;
+    dcterms:source <https://supplierdiversity.phillips66.com/>,
+        <https://www.marathonpetroleum.com/content/documents/Responsibility/Sustainability_Report/2025_sections/Engage_Staekholders.pdf>,
+        <https://www.valero.com/about/valero-suppliers> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
-    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0045)."@en,
-        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;
-    skos:definition "Plan and budget the company's financial results for each year, and compare its actual financial results with that plan or budget; maintain internal control over financial reporting that gives reasonable assurance that transactions are recorded as needed to prepare financial statements in accordance with generally accepted accounting principles, and file the annual and quarterly reports, as the SEC's rules require of the companies that report to it; invoice the customers of the company's marketing sales, and account for the revenue from its sales to them, for what they owe and pay, and for what it does not expect to collect, such as by reviewing past-due balances and pursuing defaulted receivables; manage the company's cash, liquidity and debt, such as by arranging credit facilities, issuing notes and refinancing debt, and borrow under its credit facilities and repay and redeem its debt; withhold employment taxes from employees' wages, and deposit and report them; report the company's income and figure its income tax liability; report and pay the excise taxes it owes; and collect from the customers of its marketing sales the taxes on those sales, such as sales, use and value-added taxes, and remit them."@en ;
+    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0012)."@en ;
+    skos:definition "Source, buy and manage the supply of the materials, equipment and services the business uses, such as chemicals, catalysts, maintenance materials and contracted services, and manage the suppliers that provide them, so that operations have what they need at an acceptable cost and risk."@en ;
+    skos:editorialNote "The split between buying goods and services and buying crude and products is DSBP-DEC-0012's."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000679" ;
-    skos:prefLabel "Finance"@en ;
-    skos:scopeNote "Environmental, health and safety reports to regulators belong to Regulatory Reporting. Human Resources provides the employee, time, compensation and deduction inputs to payroll; Finance or a designated payroll service withholds, deposits and reports the employment taxes on the wages. Operational Accounting, part of this process, invoices the customers of the company's marketing sales and accounts for what they owe and pay. Billing the customers of the company's pipeline, terminal, storage and marine services belongs to those services' processes in Midstream & Logistics. Settling Supply & Trading's purchases, sales and trades, and accounting for that activity, belong to Settlements & Accounting, whose records the financial statements draw on. Applying the taxes on Supply & Trading's purchases, sales and trades, and recording them, belong to Manage Taxes, and settling the invoices that carry them to Settlements & Accounting. Where Operational Accounting's narrower processes name Finance as approving a policy, a method or a calendar, they mean the parts of Finance outside Operational Accounting."@en ;
-    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-candidate> ;
+    skos:notation "DSBP-P-000686" ;
+    skos:prefLabel "Procurement & Supply Chain (Goods and Services)"@en ;
+    skos:scopeNote "Includes supplier selection and contracting, purchasing, category management, supplier performance and risk, and materials management. It does not buy or sell crude oil, feedstocks or refined products, which belongs to Supply & Trading."@en ;
+    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
+    dsbp:priorPreferredLabel "Supply Chain Mgmt."@en ;
     dsbp:taxonomyLevel 1 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000687> a skos:Concept ;
+    dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000679> ;
+    skos:changeNote "Revised by batch B12 under DSBP-DEC-0083."@en,
+        "Revised by batch B15 under DSBP-DEC-0086."@en ;
+    skos:definition "The Finance-owned capability that establishes and operates the financial planning and performance-management framework; coordinates, consolidates, challenges, validates, publishes, monitors, and refreshes enterprise and business-unit financial plans and budgets in accordance with the approved planning calendar, planning assumptions, delegated authorities, and financial-control requirements; and measures and reports financial performance against those plans."@en ;
+    skos:editorialNote "1.2's tree pass for its change that moved nodes out of Refinery Planning (2026-09-21): new Candidate architecture node — structural placement approved via 1.2's tree proposal for that change (the decision owner). Definition authoring queued as a follow-up mini-batch. Naming: 'Performance Management' covers the reporting, variance-analysis, and escalation loop that turns plans into governed performance — deliberate distinction from a pure budgeting node. This batch validates only the definition, not the node's existence (structural approval granted via that tree proposal, the decision owner, 2026-09-21)."@en,
+        "Source note (SRC-APQC-PCF-001): PCF Finance & accounting sections as the structural consistency reference (discovery/comparison only)"@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000687" ;
+    skos:prefLabel "Financial Planning and Performance Management"@en ;
+    skos:scopeNote """Includes the financial planning calendar and planning assumptions; budget development, consolidation, and version governance; capital and operating expenditure planning controls; forecasting; financial performance reporting, variance analysis, escalation, and financial-plan review and approval-workflow administration. Operating domains own their underlying demand, volume, margin, capacity, operating-cost, capital, and resource assumptions and provide their plans and forecasts as inputs. Finance owns the financial planning process, consolidation, control framework, and financial reporting. Final approval remains with the applicable delegated authority. Excludes enterprise strategic direction, portfolio choices, and capital allocation decisions pending the enterprise strategy-ownership decision. Excludes fixed-asset project accounting where intentionally governed and executed as an ERP-native capability.
+In scope: financial planning calendar and planning assumptions | budget development, consolidation, and version governance | capital and operating expenditure planning controls | forecasting | financial performance reporting, variance analysis, and escalation | financial-plan review and approval-workflow administration
+Out of scope: enterprise strategic direction, portfolio choices, and capital allocation decisions (pending the enterprise strategy-ownership decision) | underlying demand, volume, margin, capacity, operating-cost, capital, and resource assumptions (operating domains) | final plan and budget approval (applicable delegated authority) | fixed-asset project accounting where intentionally governed and executed as an ERP-native capability"""@en ;
+    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/finance> ;
+    dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/capability> ;
+    dsbp:keyInputFlow "actual financial results against plan baselines"@en,
+        "approved financial-planning calendar and planning assumptions"@en,
+        "business-unit plans, forecasts, and assumption sets from operating domains"@en ;
+    dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/periodic> ;
+    dsbp:primaryOutputFlow "published, version-governed enterprise and business-unit budgets and financial plans | financial performance reports with variance analysis and escalations"@en ;
+    dsbp:primaryPurpose "Maintain the governed framework by which enterprise and business-unit financial plans and budgets are built, consolidated, challenged, published, and held to account."@en ;
+    dsbp:responsibleDomain "Finance"@en ;
+    dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000697> a skos:Concept ;
     dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
@@ -14236,6 +14349,22 @@ Out of scope: IP ownership, registration, legal protection, and rights enforceme
     skos:notation "DSBP-P-000700" ;
     skos:prefLabel "Storage Services"@en ;
     skos:scopeNote "The customer's side is CM 1.2.7.1.3 Negotiate Storage / Throughput Agreements, CM 1.1.3.7.11 Manage Third Party Storage, CM 1.2.3.1.5 Perform Terminal/Storage Actualization and CM 1.2.4.1.14 Settle Terminal/Storage."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000785> a skos:Concept ;
+    dcterms:source <https://www.law.cornell.edu/cfr/text/17/229.106>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000708> ;
+    skos:changeNote "Added by batch B41 under DSBP-DEC-0116."@en ;
+    skos:definition "Identify, assess and manage the risks that cyber threats pose to the company's information and operational technology, report them to management and the board, and respond to incidents."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000785" ;
+    skos:prefLabel "Manage Cybersecurity Risk"@en ;
+    skos:scopeNote "Enterprise Risk Management sets the common way risks are assessed and reported; this process applies it to cyber threats. Securing operational technology and responding to incidents are its parts."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10136> a dcterms:BibliographicResource ;
@@ -14498,6 +14627,12 @@ Out of scope: IP ownership, registration, legal protection, and rights enforceme
     dcterms:title "17 CCR 95491.1, Recordkeeping and Auditing, in the Low Carbon Fuel Standard regulation (unofficial text with the 2025 amendments)"@en ;
     dsbp:accessDate "2026-11-30"^^xsd:date .
 
+<https://www.api.org/products-and-services/engine-oil> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "web page as read on the access date"@en ;
+    dcterms:publisher "American Petroleum Institute"@en ;
+    dcterms:title "Engine Oil Licensing & Certification System (EOLCS)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
 <https://www.caseysfleetcard.com/content/dam/legal/terms-conditions/2023-tc/caseys/mc/NAPCASEMC202302NS.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "document code NAPCASEMC202302NS"@en ;
     dcterms:publisher "FLEETCOR Technologies Operating Company, LLC, which extends the credit; the card is issued by Regions Bank"@en ;
@@ -14541,6 +14676,24 @@ Out of scope: IP ownership, registration, legal protection, and rights enforceme
     dcterms:title "12 CFR Part 1002, Equal Credit Opportunity Act (Regulation B)"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
 
+<https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFR03b318d46549873/section-240.13a-13> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 240.13a-13 as last amended 2018-06-01, per eCFR's versions of title 17"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "17 CFR 240.13a-13, Quarterly reports on Form 10-Q"@en ;
+    dsbp:accessDate "2026-11-30"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFR03b318d46549873/section-240.13a-15> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 240.13a-15: no amendment in eCFR's versions of title 17, whose earliest version of it is dated 2016-12-31; latest citation in its source note 72 FR 35321, 2007-06-27"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "17 CFR 240.13a-15, Controls and procedures"@en ;
+    dsbp:accessDate "2026-11-30"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFRdddb497e986c071/section-240.13a-1> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 240.13a-1: no amendment in eCFR's versions of title 17, whose earliest version of it is dated 2016-12-31"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "17 CFR 240.13a-1, Requirements of annual reports"@en ;
+    dsbp:accessDate "2026-11-30"^^xsd:date .
+
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1452> a dcterms:BibliographicResource ;
     dcterms:hasVersion "section 80.1452 as last amended 2026-06-15, per eCFR's versions of title 40"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
@@ -14578,6 +14731,12 @@ Out of scope: IP ownership, registration, legal protection, and rights enforceme
     dcterms:title "49 CFR 195.402, Procedural manual for operations, maintenance, and emergencies"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
+<https://www.eia.gov/survey/form/eia_810/instructions.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "OMB No. 1905-0165, expires 2029-07-31"@en ;
+    dcterms:publisher "U.S. Energy Information Administration"@en ;
+    dcterms:title "Form EIA-810, Monthly Refinery Report, Instructions"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
 <https://www.eia.gov/tools/glossary/index.php?id=R> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
@@ -14609,11 +14768,23 @@ Out of scope: IP ownership, registration, legal protection, and rights enforceme
     dcterms:title "RTOs and ISOs"@en ;
     rdfs:comment "The page refused an automated read on 2026-11-28; 1.2 recorded reading it on 2026-09-19"@en .
 
+<https://www.irs.gov/businesses/small-businesses-self-employed/understanding-employment-taxes> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "last reviewed or updated 2026-05-01"@en ;
+    dcterms:publisher "Internal Revenue Service"@en ;
+    dcterms:title "Understanding employment taxes"@en ;
+    dsbp:accessDate "2026-11-30"^^xsd:date .
+
 <https://www.irs.gov/credits-deductions/clean-fuel-production-credit> a dcterms:BibliographicResource ;
     dcterms:hasVersion "last reviewed or updated 2026-03-16"@en ;
     dcterms:publisher "Internal Revenue Service"@en ;
     dcterms:title "Clean Fuel Production Credit"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
+
+<https://www.irs.gov/forms-pubs/about-form-1120> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "last reviewed or updated 2026-08-19"@en ;
+    dcterms:publisher "Internal Revenue Service"@en ;
+    dcterms:title "About Form 1120, U.S. Corporation Income Tax Return"@en ;
+    dsbp:accessDate "2026-11-30"^^xsd:date .
 
 <https://www.irs.gov/forms-pubs/about-form-7218> a dcterms:BibliographicResource ;
     dcterms:hasVersion "last reviewed or updated 2026-09-05"@en ;
@@ -14635,6 +14806,24 @@ Out of scope: IP ownership, registration, legal protection, and rights enforceme
     dcterms:title "ISO 31000:2018, Risk management: Guidelines"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
 
+<https://www.law.cornell.edu/cfr/text/17/229.106> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "current text as read on the access date"@en ;
+    dcterms:publisher "U.S. Securities and Exchange Commission (CFR text via Cornell LII)"@en ;
+    dcterms:title "17 CFR 229.106, (Item 106) Cybersecurity (Regulation S-K)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.law.cornell.edu/cfr/text/17/229.303> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "current text as read on the access date"@en ;
+    dcterms:publisher "U.S. Securities and Exchange Commission (CFR text via Cornell LII)"@en ;
+    dcterms:title "17 CFR 229.303, Management's discussion and analysis of financial condition and results of operations (Regulation S-K, Item 303)"@en ;
+    dsbp:accessDate "2026-12-01"^^xsd:date .
+
+<https://www.mpcsupplierrelations.com/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "web page as read on the access date"@en ;
+    dcterms:publisher "Marathon Petroleum Corporation"@en ;
+    dcterms:title "Supply Chain"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
 <https://www.osha.gov/recordkeeping> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
     dcterms:publisher "Occupational Safety and Health Administration"@en ;
@@ -14647,6 +14836,20 @@ Out of scope: IP ownership, registration, legal protection, and rights enforceme
     dcterms:title "General Terms & Conditions for Sales and Purchases of Crude Oil & Petroleum Products"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
+<https://www.sec.gov/Archives/edgar/data/1035002/000162828026066795/a9302026exh9901earningsrel.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001628280-26-066795"@en ;
+    dcterms:issued "2026-10-22"^^xsd:date ;
+    dcterms:publisher "Valero Energy Corporation"@en ;
+    dcterms:title "Valero Energy Reports Third Quarter 2026 Results (Exhibit 99.01 to Form 8-K)"@en ;
+    dsbp:accessDate "2026-12-01"^^xsd:date .
+
+<https://www.sec.gov/Archives/edgar/data/1376139/000137613926000047/exhibit991-notespricingpre.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001376139-26-000047"@en ;
+    dcterms:issued "2026-11-20"^^xsd:date ;
+    dcterms:publisher "CVR Energy, Inc."@en ;
+    dcterms:title "CVR Energy Announces Pricing of $1.25 Billion of 9.250% Senior Secured Notes Due 2032 (Exhibit 99.1 to Form 8-K)"@en ;
+    dsbp:accessDate "2026-12-01"^^xsd:date .
+
 <https://www.sec.gov/Archives/edgar/data/1504461/000150446126000012/ngl-20260331.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001504461-26-000012"@en ;
     dcterms:issued "2026-05-28"^^xsd:date ;
@@ -14654,18 +14857,54 @@ Out of scope: IP ownership, registration, legal protection, and rights enforceme
     dcterms:title "NGL Energy Partners LP, Form 10-K for the fiscal year ended March 31, 2026"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
-<https://www.sec.gov/Archives/edgar/data/1552275/000155227526000021/sun-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001552275-26-000021"@en ;
-    dcterms:issued "2026-02-19"^^xsd:date ;
-    dcterms:publisher "Sunoco LP"@en ;
-    dcterms:title "Sunoco LP, Form 10-K for the fiscal year ended December 31, 2025"@en ;
+<https://www.sec.gov/Archives/edgar/data/1510295/000151029526000069/mpcq32026earningsrelease.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001510295-26-000069"@en ;
+    dcterms:issued "2026-11-03"^^xsd:date ;
+    dcterms:publisher "Marathon Petroleum Corporation"@en ;
+    dcterms:title "Marathon Petroleum Corp. Reports Third-Quarter 2026 Results (Exhibit 99.1 to Form 8-K)"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
-<https://www.sec.gov/Archives/edgar/data/2013745/000201374526000007/clmt-20251231x10k.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0002013745-26-000007"@en ;
+<https://www.sec.gov/Archives/edgar/data/1534504/000153450426000033/pbf-20260930.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001534504-26-000033"@en ;
+    dcterms:issued "2026-10-01"^^xsd:date ;
+    dcterms:publisher "PBF Energy Inc."@en ;
+    dcterms:title "PBF Energy Inc., Form 8-K, Items 1.01 and 2.03 (revolving credit agreement)"@en ;
+    dsbp:accessDate "2026-12-01"^^xsd:date .
+
+<https://www.sec.gov/Archives/edgar/data/1534504/000153450426000041/pbf-20260930.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001534504-26-000041"@en ;
+    dcterms:issued "2026-10-29"^^xsd:date ;
+    dcterms:publisher "PBF Energy Inc."@en ;
+    dcterms:title "PBF Energy Inc., Form 10-Q for the quarterly period ended September 30, 2026"@en ;
+    dsbp:accessDate "2026-12-01"^^xsd:date .
+
+<https://www.sec.gov/Archives/edgar/data/1552275/000155227526000096/sun-20260930.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001552275-26-000096"@en ;
+    dcterms:issued "2026-11-05"^^xsd:date ;
+    dcterms:publisher "Sunoco LP"@en ;
+    dcterms:title "Sunoco LP, Form 10-Q for the quarterly period ended September 30, 2026"@en ;
+    dsbp:accessDate "2026-12-01"^^xsd:date .
+
+<https://www.sec.gov/Archives/edgar/data/1694426/000162828026071515/dk-20260930.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001628280-26-071515"@en ;
+    dcterms:issued "2026-11-06"^^xsd:date ;
+    dcterms:publisher "Delek US Holdings, Inc."@en ;
+    dcterms:title "Delek US Holdings, Inc., Form 10-Q for the quarterly period ended September 30, 2026"@en ;
+    dsbp:accessDate "2026-12-01"^^xsd:date .
+
+<https://www.sec.gov/Archives/edgar/data/1915657/000191565726000071/dinoex99109-30x2026.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001915657-26-000071"@en ;
+    dcterms:issued "2026-10-28"^^xsd:date ;
+    dcterms:publisher "HF Sinclair Corporation"@en ;
+    dcterms:title "HF Sinclair Reports 2026 Third Quarter Results and Announces Regular Cash Dividend (Exhibit 99.1 to Form 8-K)"@en ;
+    dsbp:accessDate "2026-12-01"^^xsd:date .
+
+<https://www.sec.gov/Archives/edgar/data/2013745/000201374526000032/clmt-20260930xex991.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0002013745-26-000032"@en ;
+    dcterms:issued "2026-11-06"^^xsd:date ;
     dcterms:publisher "Calumet, Inc."@en ;
-    dcterms:title "Calumet, Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    dsbp:accessDate "2026-11-24"^^xsd:date .
+    dcterms:title "Calumet Reports Third Quarter 2026 Results (Exhibit 99.1 to Form 8-K)"@en ;
+    dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0000034088-26-000045"@en ;
@@ -14687,6 +14926,19 @@ Out of scope: IP ownership, registration, legal protection, and rights enforceme
     dcterms:title "Strategic Petroleum Reserve Crude Oil Assay Manual"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
 
+<https://www.tsa.gov/sites/default/files/signed_security_directive_pipeline-2021-02g_and_transmittal_memo_508c.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "SD Pipeline-2021-02G, effective 2026-05-03 to 2027-05-02"@en ;
+    dcterms:issued "2026-05-01"^^xsd:date ;
+    dcterms:publisher "Transportation Security Administration"@en ;
+    dcterms:title "Security Directive Pipeline-2021-02G: Pipeline Cybersecurity Mitigation Actions, Contingency Planning, and Testing, with transmittal memo"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.valero.com/about/valero-suppliers> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "web page as read on the access date"@en ;
+    dcterms:publisher "Valero Energy Corporation"@en ;
+    dcterms:title "Valero Suppliers"@en ;
+    dsbp:accessDate "2026-11-24"^^xsd:date .
+
 <https://www.valero.com/sites/default/files/valero-documents/2026-01/Valero%20Partners%20Lucas%20LLC%20FERC%20No.%204.1.0%20Rules%20%26%20Regulations.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "F.E.R.C. No. 4.1.0, effective 2020-03-01"@en ;
     dcterms:issued "2020-01-30"^^xsd:date ;
@@ -14705,6 +14957,12 @@ Out of scope: IP ownership, registration, legal protection, and rights enforceme
     dcterms:publisher "World Fuel Services, Inc., for itself and its subsidiaries and affiliates"@en ;
     dcterms:title "Refined Products General Terms and Conditions (North America)"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
+
+<https://supplierdiversity.phillips66.com/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "web page as read on the access date"@en ;
+    dcterms:publisher "Phillips 66"@en ;
+    dcterms:title "Phillips 66 Supplier Diversity"@en ;
+    dsbp:accessDate "2026-11-24"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/concept-kind/structural-anchor> a skos:Concept ;
     skos:definition "A navigation or grouping node, such as an L0 root, an empty stub or a tombstone. Not work anyone performs."@en ;
@@ -15444,6 +15702,19 @@ Out of scope: Staffing, technology, capital, and service-level decisions (Their 
     dcterms:title "Oil Market Report"@en ;
     rdfs:comment "The page refused an automated read on 2026-11-28; 1.2 recorded reading it on 2026-09-19"@en .
 
+<https://www.irs.gov/forms-pubs/about-form-720> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "last reviewed or updated 2026-10-19"@en ;
+    dcterms:publisher "Internal Revenue Service"@en ;
+    dcterms:title "About Form 720, Quarterly Federal Excise Tax Return"@en ;
+    dsbp:accessDate "2026-12-01"^^xsd:date .
+
+<https://www.irs.gov/pub/irs-pdf/f637.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Rev. December 2025"@en ;
+    dcterms:issued "2025-12"^^xsd:gYearMonth ;
+    dcterms:publisher "Internal Revenue Service"@en ;
+    dcterms:title "Form 637, Application for Registration (For Certain Excise Tax Activities)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
 <https://www.sec.gov/Archives/edgar/data/1306965/000162828026017024/shel-20251231.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001628280-26-017024"@en ;
     dcterms:publisher "Shell plc"@en ;
@@ -15455,6 +15726,12 @@ Out of scope: Staffing, technology, capital, and service-level decisions (Their 
     dcterms:publisher "North American Energy Standards Board"@en ;
     dcterms:title "Base Contract for Sale and Purchase of Natural Gas (NAESB standard form, in an executed copy filed by OPAL Fuels Inc., accession 0001842279-23-000092, filed 2023-11-14)"@en ;
     dsbp:accessDate "2026-11-30"^^xsd:date .
+
+<https://www.sec.gov/Archives/edgar/data/2013745/000201374526000007/clmt-20251231x10k.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0002013745-26-000007"@en ;
+    dcterms:publisher "Calumet, Inc."@en ;
+    dcterms:title "Calumet, Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    dsbp:accessDate "2026-11-24"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/56047/000119312526054016/kex-20251231.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001193125-26-054016"@en ;
@@ -16005,11 +16282,17 @@ Out of scope: Channel strategy/design (CM-1-3-2-4, CM-1-3-3-3) | franchise/licen
     dsbp:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000632> a skos:Concept ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1552275/000155227526000021/sun-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000679> ;
-    skos:definition "Operational Accounting includes processes that denotes the ledger like capability leveraged by the users for the ease of auditing and record keeping."@en ;
+    skos:changeNote "Revised by batch B40 under DSBP-DEC-0115."@en ;
+    skos:definition "Invoice the customers of the company's marketing sales, and account for the revenue from its sales to them, for what they owe and pay, and for what it does not expect to collect, such as by reviewing past-due balances and pursuing defaulted receivables."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000632" ;
     skos:prefLabel "Operational Accounting"@en ;
+    skos:scopeNote "Its narrower processes also determine the taxability of invoices, keep tax master data, and close these accounts each period on the Finance calendar. The company's own tax returns belong to Manage Enterprise Taxes, and its financial statements to Report Financial Results and Maintain Internal Control."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000646> a skos:Concept ;
@@ -16139,12 +16422,18 @@ Out of scope: Credit-memo and correction issuance (CM-1-3-8-1 controlled documen
     dcterms:title "Refinery Outages: Description and Potential Impact on Petroleum Product Prices"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
-<https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001376139-26-000014"@en ;
-    dcterms:issued "2026-02-18"^^xsd:date ;
-    dcterms:publisher "CVR Energy, Inc."@en ;
-    dcterms:title "CVR Energy, Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
+<https://www.law.cornell.edu/cfr/text/17/229.101> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "current text as read on the access date"@en ;
+    dcterms:publisher "U.S. Securities and Exchange Commission (CFR text via Cornell LII)"@en ;
+    dcterms:title "17 CFR 229.101, Description of business (Regulation S-K, Item 101)"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
+
+<https://www.sec.gov/Archives/edgar/data/1552275/000155227526000021/sun-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001552275-26-000021"@en ;
+    dcterms:issued "2026-02-19"^^xsd:date ;
+    dcterms:publisher "Sunoco LP"@en ;
+    dcterms:title "Sunoco LP, Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/821483/000082148326000005/parr-20251231.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0000821483-26-000005"@en ;
@@ -16387,6 +16676,26 @@ Out of scope: Price, terms, and rebate determination (their owners) | tax positi
     dsbp:primaryPurpose "Every delivery becomes an accurate, evidenced bill, correctable only by controlled document events."@en ;
     dsbp:responsibleDomain "Finance"@en ;
     dsbp:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000680> a skos:Concept ;
+    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20958> ;
+    dcterms:source <https://www.iso.org/standard/30414>,
+        <https://www.law.cornell.edu/cfr/text/17/229.101>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
+    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;
+    skos:definition "Attract, develop and retain the company's workforce: recruit employees, train and develop them, plan succession, set their pay and benefits, and report on the workforce as disclosure rules require."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000680" ;
+    skos:prefLabel "Human Resources"@en ;
+    skos:scopeNote "Human Resources provides authorized employee, time, attendance, compensation, and deduction inputs to payroll; Finance or a designated payroll service owns pay calculation, payment execution, withholding/remittance, payroll accounting, and financial control. Human Resources supplies the workforce content of the annual report's human capital description; Finance's statutory reporting files the report."@en ;
+    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/rejected> ;
+    dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000690> a skos:Concept ;
     dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
@@ -16769,6 +17078,48 @@ Out of scope: The customer-request experience (CM-1-3-7-5) | employment policy, 
     dsbp:priorPreferredLabel "EHS & Gov Reporting"@en ;
     dsbp:taxonomyLevel 1 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000679> a skos:Concept ;
+    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10922> ;
+    dcterms:source <https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFR03b318d46549873/section-240.13a-13>,
+        <https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFR03b318d46549873/section-240.13a-15>,
+        <https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFRdddb497e986c071/section-240.13a-1>,
+        <https://www.eia.gov/survey/form/eia_810/instructions.pdf>,
+        <https://www.irs.gov/businesses/small-businesses-self-employed/understanding-employment-taxes>,
+        <https://www.irs.gov/forms-pubs/about-form-1120>,
+        <https://www.irs.gov/forms-pubs/about-form-720>,
+        <https://www.irs.gov/pub/irs-pdf/f637.pdf>,
+        <https://www.law.cornell.edu/cfr/text/17/229.303>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026066795/a9302026exh9901earningsrel.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1376139/000137613926000047/exhibit991-notespricingpre.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000069/mpcq32026earningsrelease.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000033/pbf-20260930.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000041/pbf-20260930.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1552275/000155227526000021/sun-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1552275/000155227526000096/sun-20260930.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026071515/dk-20260930.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000071/dinoex99109-30x2026.htm>,
+        <https://www.sec.gov/Archives/edgar/data/2013745/000201374526000007/clmt-20251231x10k.htm>,
+        <https://www.sec.gov/Archives/edgar/data/2013745/000201374526000032/clmt-20260930xex991.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
+    skos:changeNote "Revised by batch B40 under DSBP-DEC-0115."@en,
+        "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0045)."@en,
+        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;
+    skos:definition "Plan and budget the company's financial results for each year, and compare its actual financial results with that plan or budget; maintain disclosure controls and procedures, and internal control over financial reporting that gives reasonable assurance that transactions are recorded as needed to prepare financial statements in accordance with generally accepted accounting principles, and file the annual and quarterly reports, as the SEC's rules require of the companies that report to it; invoice the customers of the company's marketing sales, and account for the revenue from its sales to them, for what they owe and pay, and for what it does not expect to collect, such as by reviewing past-due balances and pursuing defaulted receivables; manage the company's cash, liquidity and debt, such as by arranging credit facilities, issuing notes and refinancing debt, and borrow under its credit facilities and repay and redeem its debt; withhold employment taxes from employees' wages, and deposit and report them; report the company's income and figure its income tax liability; register for, report and pay the excise taxes it owes; collect from the customers of its marketing sales the taxes on those sales, such as sales, use and value-added taxes, and remit them; and file the statistical reports on its refinery operations that energy agencies require."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000679" ;
+    skos:prefLabel "Finance"@en ;
+    skos:scopeNote "Environmental, health and safety reports to regulators belong to Regulatory Reporting. Human Resources provides the employee, time, compensation and deduction inputs to payroll; Finance or a designated payroll service withholds, deposits and reports the employment taxes on the wages. Operational Accounting, part of this process, invoices the customers of the company's marketing sales and accounts for what they owe and pay. Billing the customers of the company's pipeline, terminal, storage and marine services belongs to those services' processes in Midstream & Logistics. Settling Supply & Trading's purchases, sales and trades, and accounting for that activity, belong to Settlements & Accounting, whose records the financial statements draw on. Applying the taxes on Supply & Trading's purchases, sales and trades, and recording them, belong to Manage Taxes, and settling the invoices that carry them to Settlements & Accounting. Where Operational Accounting's narrower processes name Finance as approving a policy, a method or a calendar, they mean the parts of Finance outside Operational Accounting."@en,
+        "Manage Enterprise Taxes, part of this process, files the company's own tax returns and pays its taxes; Manage Taxes and Manage Tax Compliance in Supply & Trading feed it. File Energy Statistics Reports, part of this process, files the statistical reports that energy agencies require, from the figures that Perform Production Accounting and Inventory Management supply."@en ;
+    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-candidate> ;
+    dsbp:taxonomyLevel 1 .
+
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000688> a skos:Concept ;
     dcterms:provenance "R1 Refining reclassification (2026-09-22): new Candidate architecture node — structural placement approved; initially unpopulated; coordination-only. Review trigger: R2 evidence package / refinery maintenance and turnaround operating model."@en ;
     dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119>,
@@ -16817,6 +17168,13 @@ Since 2026-12-02, the owner's approval of that date, which added Manage Equipmen
     dcterms:rights "Applies to US CFTC-regulated swap-data reporting. Supports terminology and the creation-data/continuation-data distinction only; does not establish that every trade, product, legal entity, or jurisdiction is reportable to an SDR or determine internal ownership of reporting controls. Evidence only, not text to copy."@en ;
     dcterms:title "Data Recordkeeping (Dodd-Frank rulemaking: 17 CFR Part 45, Swap Data Recordkeeping and Reporting Requirements)"@en ;
     rdfs:comment "The CFTC rulemaking page that lists the Part 45 rules, not the rule text. The page was read on 2026-11-28; the work itself was not."@en .
+
+<https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001376139-26-000014"@en ;
+    dcterms:issued "2026-02-18"^^xsd:date ;
+    dcterms:publisher "CVR Energy, Inc."@en ;
+    dcterms:title "CVR Energy, Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    dsbp:accessDate "2026-11-29"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1506307/000150630726000011/kmi-20251231.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001506307-26-000011"@en ;
@@ -16971,6 +17329,33 @@ Out of scope: Accounting policy, elections, and interpretations (Finance) | tax 
     dsbp:responsibleDomain "Cross-functional"@en ;
     dsbp:taxonomyLevel 3 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000772> a skos:Concept ;
+    dcterms:source <https://www.irs.gov/businesses/small-businesses-self-employed/understanding-employment-taxes>,
+        <https://www.irs.gov/forms-pubs/about-form-1120>,
+        <https://www.irs.gov/forms-pubs/about-form-720>,
+        <https://www.irs.gov/pub/irs-pdf/f637.pdf>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1552275/000155227526000021/sun-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/2013745/000201374526000007/clmt-20251231x10k.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000679> ;
+    skos:changeNote "Added by batch B40 under DSBP-DEC-0115."@en ;
+    skos:definition "Report the company's income and figure its income tax liability; register for, report and pay the excise taxes it owes, such as fuel excise taxes; withhold employment taxes from employees' wages, and deposit and report them; and collect from the customers of its marketing sales the taxes on those sales, such as sales, use and value-added taxes, and remit them."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000772" ;
+    skos:prefLabel "Manage Enterprise Taxes"@en ;
+    skos:related <https://w3id.org/ds-bp/ontology/process/DSBP-P-000329>,
+        <https://w3id.org/ds-bp/ontology/process/DSBP-P-000344>,
+        <https://w3id.org/ds-bp/ontology/process/DSBP-P-000600>,
+        <https://w3id.org/ds-bp/ontology/process/DSBP-P-000636>,
+        <https://w3id.org/ds-bp/ontology/process/DSBP-P-000655>,
+        <https://w3id.org/ds-bp/ontology/process/DSBP-P-000656> ;
+    skos:scopeNote "Files the company's own returns and pays its own taxes. Manage Taxes in Settlements & Accounting applies the taxes on Supply & Trading's purchases, sales and trades and records them; Manage Tax Compliance monitors that trading's tax obligations are met; Operational Accounting's tax processes keep tax master data, decide the taxability of invoices and reconcile indirect tax. Each feeds this process, which is related to them. Human Resources supplies the payroll inputs. Its sources are United States forms; other jurisdictions have their own."@en ;
+    dsbp:taxonomyLevel 2 .
+
 <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10102> a dcterms:BibliographicResource ;
     dcterms:identifier "10102" ;
     dcterms:isPartOf <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2> ;
@@ -17010,12 +17395,6 @@ Out of scope: Accounting policy, elections, and interpretations (Finance) | tax 
     dcterms:publisher "Martin Midstream Partners L.P."@en ;
     dcterms:title "Martin Midstream Partners L.P., Form 10-K for the fiscal year ended December 31, 2025"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
-
-<https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001915657-26-000016"@en ;
-    dcterms:publisher "HF Sinclair Corporation"@en ;
-    dcterms:title "HF Sinclair Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    dsbp:accessDate "2026-11-24"^^xsd:date .
 
 dsbp:CanonicalFact a owl:Class ;
     rdfs:label "canonical fact"@en ;
@@ -17129,15 +17508,16 @@ Out of scope: Physical measurement at custody transfer (operations and independe
     skos:altLabel "Trading Compliance"@en ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000229> ;
     skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
-        "Revised by batch B15 under DSBP-DEC-0086."@en ;
+        "Revised by batch B15 under DSBP-DEC-0086."@en,
+        "Revised by batch B40 under DSBP-DEC-0115."@en ;
     skos:definition "The capability to keep supply and trading activity compliant with external law, regulation, and market rules and with the organization's own compliance framework — maintaining the trading compliance program's policies and procedures, monitoring external regulatory compliance, internal policy adherence, and the operation of compliance-supporting controls, assuring tax compliance, coordinating regulatory reporting obligations with their accountable owners, and managing compliance exceptions through to closure."@en ;
     skos:editorialNote "1.2's intake review of 2026-09-20. Concept-type: capability per the batch 11/12/15 test. Monitor partition (the decision owner, batch 16): external rules (CM-1-2-4-3-2); internal compliance policies (CM-1-2-4-3-3); compliance-supporting control operation (CM-1-2-4-3-4); internal market-risk framework (CM-1-2-2-3-10) — the batch 12 dependency is resolved under Option A with reciprocal exclusions on both sides. Q5 decision: taxonomy placement retained under Commercial & Marketing with the mandatory independence and delivery-model statement in the scope note. APQC 16463 scored STRONG in 1.2's definition triangulation but NO SOURCE — honored; comparative evidence only."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000339" ;
     skos:prefLabel "Regulatory & Compliance"@en ;
-    skos:scopeNote """Covers the trading compliance capability: trading-specific compliance policies and procedures, external trading compliance monitoring including market-conduct surveillance, internal compliance-policy adherence monitoring, monitoring of internally implemented controls that support external obligations, tax compliance monitoring and assurance, RFS/RINs reporting coordination, and compliance exception management. The taxonomy places this capability in the Supply & Trading branch because it governs trading activity. It is normally delivered with functional independence from trading decision-makers through an enterprise Compliance, Legal/Compliance, Risk/Compliance, or equivalent second-line function. Taxonomy placement does not establish operational reporting lines, approval authority, or organizational ownership. Boundary architecture: adherence to the internal market-risk framework is monitored by Monitor Risk Policy Compliance (CM-1-2-2-3-10) under the batch 12/16 reciprocal split; operational execution of regulatory reporting sits with its lifecycle owners (Report Trades to SDR, CM-1-2-1-3-10; Report Confirmation To SDR, CM-1-2-2-2-4; Perform RINs/REC Actualization, CM-1-2-3-1-7); environmental, health, safety, and government reporting filings, attestations, and submissions are owned by EHS & Government Reporting under its locked rule; legal interpretation, enforcement response, and proceedings by Legal & Corporate Communications; transaction-tax accounting execution by Manage Taxes (CM-1-2-4-2-11); enterprise tax policy and returns by the enterprise Tax function.
+    skos:scopeNote """Covers the trading compliance capability: trading-specific compliance policies and procedures, external trading compliance monitoring including market-conduct surveillance, internal compliance-policy adherence monitoring, monitoring of internally implemented controls that support external obligations, tax compliance monitoring and assurance, RFS/RINs reporting coordination, and compliance exception management. The taxonomy places this capability in the Supply & Trading branch because it governs trading activity. It is normally delivered with functional independence from trading decision-makers through an enterprise Compliance, Legal/Compliance, Risk/Compliance, or equivalent second-line function. Taxonomy placement does not establish operational reporting lines, approval authority, or organizational ownership. Boundary architecture: adherence to the internal market-risk framework is monitored by Monitor Risk Policy Compliance (CM-1-2-2-3-10) under the batch 12/16 reciprocal split; operational execution of regulatory reporting sits with its lifecycle owners (Report Trades to SDR, CM-1-2-1-3-10; Report Confirmation To SDR, CM-1-2-2-2-4; Perform RINs/REC Actualization, CM-1-2-3-1-7); environmental, health and safety filings, attestations and submissions are owned by Regulatory Reporting, and financial and tax filings by Finance; legal interpretation, enforcement response, and proceedings by Legal & Corporate Communications; transaction-tax accounting execution by Manage Taxes (CM-1-2-4-2-11); the company's own tax returns by Manage Enterprise Taxes, part of Finance.
 In scope: Maintain trading compliance policies and procedures | monitor external regulatory compliance and internal policy adherence | monitor compliance-supporting controls and assure tax compliance | coordinate reporting obligations with accountable owners and manage exceptions to closure
-Out of scope: Internal market-risk framework monitoring (CM-1-2-2-3-10) | operational regulatory reporting execution (CM-1-2-1-3-10, CM-1-2-2-2-4, CM-1-2-3-1-7) | EHS and government reporting filings and attestations (EHS & Government Reporting, locked rule) | legal interpretation and proceedings (Legal & Corporate Communications) | transaction-tax execution (CM-1-2-4-2-11) and enterprise tax policy/returns (Tax function)"""@en ;
+Out of scope: Internal market-risk framework monitoring (CM-1-2-2-3-10) | operational regulatory reporting execution (CM-1-2-1-3-10, CM-1-2-2-2-4, CM-1-2-3-1-7) | EHS filings and attestations (Regulatory Reporting); financial and tax filings (Finance) | legal interpretation and proceedings (Legal & Corporate Communications) | transaction-tax execution (CM-1-2-4-2-11) and the company's own tax returns (Manage Enterprise Taxes)"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-source> ;
     dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/commercial> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/capability> ;
@@ -17387,8 +17767,9 @@ Out of scope: Enterprise risk appetite, reserves, impairment, and bad-debt accou
     dcterms:source <https://www.w3.org/TR/skos-reference/> ;
     skos:changeNote "Revised by batch B13 under DSBP-DEC-0084."@en,
         "Revised by batch B14 under DSBP-DEC-0085."@en,
-        "Revised by batch B16 under DSBP-DEC-0087."@en ;
-    skos:definition "The enterprise functions in scope that enable, govern, control, support, and provide shared services to the downstream operating businesses: Supply Chain Management, Finance, Shared Services, Process Excellence & IT, Human Resources, Legal & Corporate Communications, and Environment, Health, Safety & Government Reporting."@en ;
+        "Revised by batch B16 under DSBP-DEC-0087."@en,
+        "Revised by batch B40 under DSBP-DEC-0115."@en ;
+    skos:definition "The enterprise functions in scope that enable, govern, control, support, and provide shared services to the downstream operating businesses: Supply Chain Management, Finance, Shared Services, Process Excellence & IT, Human Resources, Legal & Corporate Communications, and Environment, Health & Safety."@en ;
     skos:editorialNote "1.2's intake review of 2026-09-21. Scheme root approved per the structural-anchor review decision (definition + scope note; no horizon, domain, or relationships; no decision authority conferred by grouping). concept_type_check 'not-process' approved under the SCHEME_ROOT_APPROVED gate amendment (option A, the decision owner); primary_purpose and reference_sources populated because 1.2's approval gate, as it stood after an earlier change of 1.2, requires them on newly approved rows. Expanded preferred presentation 'Environment, Health, Safety & Government Reporting' for the L1 'EHS & Gov Reporting' is queued in the naming-pass artifact (batch 42 review); the L1 row is not edited."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000677" ;
@@ -17539,19 +17920,6 @@ Out of scope: Enterprise accounting policy, valuation policy, material technical
     dcterms:title "Advertising and Marketing"@en ;
     rdfs:comment "The FTC's business-guidance hub, which links to its sub-topics, not one work. The page was read on 2026-11-28; the work itself was not."@en .
 
-<https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001628280-26-011499"@en ;
-    dcterms:publisher "Valero Energy Corporation"@en ;
-    dcterms:title "Valero Energy Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    dsbp:accessDate "2026-11-24"^^xsd:date .
-
-<https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001628280-26-012664"@en ;
-    dcterms:issued "2026-02-27"^^xsd:date ;
-    dcterms:publisher "Delek US Holdings, Inc."@en ;
-    dcterms:title "Delek US Holdings, Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    dsbp:accessDate "2026-11-29"^^xsd:date .
-
 <https://w3id.org/ds-bp/ontology/business-domain/cross-functional> a skos:Concept ;
     skos:definition "Shared by two or more domains; the process's note names them."@en ;
     skos:inScheme dsbp:BusinessDomain ;
@@ -17620,6 +17988,12 @@ dsbp:BusinessDomain a skos:ConceptScheme ;
     dcterms:rights "US refined-product marketing price, volume, and channel statistics for market, customer, and competitor analysis context at aggregate levels. US-only coverage; survey categories are EIA's, not the enterprise's segmentation; not evidence about individual competitors, customer behavior, consumer preferences, internal marketing design, or non-US markets; does not determine internal analysis design or ownership. Evidence only, not text to copy."@en ;
     dcterms:title "Petroleum Marketing Monthly"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
+
+<https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001915657-26-000016"@en ;
+    dcterms:publisher "HF Sinclair Corporation"@en ;
+    dcterms:title "HF Sinclair Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    dsbp:accessDate "2026-11-24"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000279> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20711> ;
@@ -17724,12 +18098,6 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     skos:prefLabel "Weekly"@en ;
     skos:topConceptOf dsbp:Cadence .
 
-<https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001510295-26-000009"@en ;
-    dcterms:publisher "Marathon Petroleum Corporation"@en ;
-    dcterms:title "Marathon Petroleum Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    dsbp:accessDate "2026-11-24"^^xsd:date .
-
 <https://uscode.house.gov/view.xhtml?path=/prelim@title15/chapter55&edition=prelim> a dcterms:BibliographicResource ;
     dcterms:hasVersion "current codification"@en ;
     dcterms:publisher "Office of the Law Revision Counsel, U.S. House of Representatives"@en ;
@@ -17751,6 +18119,13 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     dcterms:rights "Measurement practice evidence; evidence only, not text to copy"@en ;
     dcterms:title "API Publications Catalog 2025: Petroleum Measurement (Manual of Petroleum Measurement Standards)"@en ;
     rdfs:comment "The page is API's catalog listing of the MPMS chapters, not the manual; it confirms the chapters and their editions only. The page was read on 2026-11-28; the work itself was not."@en .
+
+<https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001628280-26-012664"@en ;
+    dcterms:issued "2026-02-27"^^xsd:date ;
+    dcterms:publisher "Delek US Holdings, Inc."@en ;
+    dcterms:title "Delek US Holdings, Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    dsbp:accessDate "2026-11-29"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000306> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19948> ;
@@ -17780,12 +18155,6 @@ Out of scope: Actualization (CM-1-2-3-1) | AR/AP booking, cash application, accr
     dsbp:responsibleDomain "Commercial & Marketing"@en ;
     dsbp:taxonomyLevel 4 .
 
-<https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001534504-26-000010"@en ;
-    dcterms:publisher "PBF Energy Inc."@en ;
-    dcterms:title "PBF Energy Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    dsbp:accessDate "2026-11-24"^^xsd:date .
-
 <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119> a dcterms:BibliographicResource ;
     dcterms:hasVersion "section 1910.119 as last amended 2023-01-13, per eCFR's versions of title 29"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
@@ -17794,18 +18163,18 @@ Out of scope: Actualization (CM-1-2-3-1) | AR/AP booking, cash application, accr
     rdfs:comment "1.2 gave no URL; this is the regulation's eCFR page"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
 
-<https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001534701-26-000006"@en ;
-    dcterms:publisher "Phillips 66"@en ;
-    dcterms:title "Phillips 66, Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    dsbp:accessDate "2026-11-24"^^xsd:date .
-
 <https://www.sciencedirect.com/science/article/pii/S2214716021000129> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Vol. 8, 2021"@en ;
     dcterms:publisher "Elsevier (Operations Research Perspectives)"@en ;
     dcterms:rights "Downstream planning structure and demand as planning input; evidence only"@en ;
     dcterms:title "Integrated planning of downstream petroleum supply chain: a multi-objective stochastic approach"@en ;
     rdfs:comment "The page refused an automated read on 2026-11-28; 1.2 recorded reading it on 2026-09-19"@en .
+
+<https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001628280-26-011499"@en ;
+    dcterms:publisher "Valero Energy Corporation"@en ;
+    dcterms:title "Valero Energy Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    dsbp:accessDate "2026-11-24"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/concept-kind/capability> a skos:Concept ;
     skos:definition "An ability the organization has, realized by processes. A classification value, not core:BusinessCapability."@en ;
@@ -17825,6 +18194,12 @@ Out of scope: Actualization (CM-1-2-3-1) | AR/AP booking, cash application, accr
     dcterms:title "CSCP Exam Content Manual"@en ;
     rdfs:comment "The page refused an automated read on 2026-11-28; 1.2 recorded reading it on 2026-09-18"@en .
 
+<https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001510295-26-000009"@en ;
+    dcterms:publisher "Marathon Petroleum Corporation"@en ;
+    dcterms:title "Marathon Petroleum Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    dsbp:accessDate "2026-11-24"^^xsd:date .
+
 <https://w3id.org/ds-bp/ontology/business-domain/finance> a skos:Concept ;
     skos:definition "The finance domain."@en ;
     skos:inScheme dsbp:BusinessDomain ;
@@ -17832,12 +18207,24 @@ Out of scope: Actualization (CM-1-2-3-1) | AR/AP booking, cash application, accr
     skos:prefLabel "Finance"@en ;
     skos:topConceptOf dsbp:BusinessDomain .
 
+<https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001534504-26-000010"@en ;
+    dcterms:publisher "PBF Energy Inc."@en ;
+    dcterms:title "PBF Energy Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    dsbp:accessDate "2026-11-24"^^xsd:date .
+
 <https://w3id.org/ds-bp/ontology/planning-level/strategic> a skos:Concept ;
     skos:definition "Long-horizon direction setting."@en ;
     skos:inScheme dsbp:PlanningLevel ;
     skos:notation "planning-level/strategic" ;
     skos:prefLabel "Strategic"@en ;
     skos:topConceptOf dsbp:PlanningLevel .
+
+<https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001534701-26-000006"@en ;
+    dcterms:publisher "Phillips 66"@en ;
+    dcterms:title "Phillips 66, Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    dsbp:accessDate "2026-11-24"^^xsd:date .
 
 <https://www.eia.gov/tools/glossary/> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;

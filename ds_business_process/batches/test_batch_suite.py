@@ -34,14 +34,15 @@ def fresh() -> dict[str, str]:
     files."""
     held = s.read_manifest().hashes
     shared = {p: s.sha256(p) for p in held if not p.startswith("ds_business_process/batches/B")}
-    folders = {p: s.sha256(p) for b in s.batches() if b.name in s.frozen_batches(held) for p in s.folder_files(b)}
+    frozen = s.frozen_batches(held)
+    folders = {p: s.sha256(p) for b in s.batches() if b.name in frozen for p in s.folder_files(b)}
     return {**shared, **folders}
 
 
 def test_the_manifest_freezes_earlier_batches_and_never_the_newest():
     m = s.read_manifest()
     frozen = s.frozen_batches(m.hashes)
-    names = [b.name for b in s.batches()]
+    names = [b.name for b in s.chain()]
     assert frozen and frozen == names[:len(frozen)] and names[-1] not in frozen
     everything = {f"ds_business_process/batches/{n}/x": "0" for n in names}
     assert s.frozen_batches(everything) == names[:-1]
@@ -62,6 +63,77 @@ def test_a_changed_file_unfreezes_its_batch_and_every_later_one():
     assert s.unchanged({**manifest, "ds_business_process/validation/dsbp_checks.py": "0" * 64}) == []
     extra = {**manifest, "ds_business_process/batches/B6-sources/new.csv": "0" * 64}  # a file the folder lacks
     assert s.unchanged(extra) == frozen[:frozen.index("B6-sources")]
+
+
+def test_the_batch_that_holds_release_files_is_the_newest():
+    """The core chain is not in number order (B37, B41, B43, B40): the batch whose test compares the release files
+    ends the chain, is never frozen, and none of its tests is listed as one that may be left out."""
+    release = s.release_batch()
+    assert release and s.newest() == release == s.chain()[-1].name
+    m = s.read_manifest()
+    assert release not in s.frozen_batches(m.hashes)
+    assert not [t for t in m.drops if t.split("/")[2] == release]
+    assert not [t for t in m.drops if "test_the_release_file_is_what_the_script_writes" in t]
+    order = [b.name for b in s.chain()]
+    for b in s.batches():  # each batch after every batch its build script names
+        assert all(order.index(d) < order.index(b.name) for d in s.chained_on(b)), b.name
+
+
+def test_each_batch_on_the_core_chain_names_the_one_below_it():
+    names = {b.name: b for b in s.batches()}
+    assert "B41-hr-it-additions" in s.chained_on(names["B43-procurement-lubricants"])
+    assert "B43-procurement-lubricants" in s.chained_on(names["B40-finance-tax"])
+    assert "B37-core-c2-processes" in s.chained_on(names["B41-hr-it-additions"])
+
+
+def test_a_change_to_a_batch_up_the_core_chain_marks_the_ones_built_on_it_as_changed():
+    manifest = fresh()
+    frozen = s.frozen_batches(manifest)
+    assert s.unchanged(manifest) == frozen
+    for upstream, downstream in (("B41-hr-it-additions", "B43-procurement-lubricants"),
+                                 ("B37-core-c2-processes", "B41-hr-it-additions")):
+        changed = next(p for p in manifest if p.startswith(f"ds_business_process/batches/{upstream}/"))
+        left = s.unchanged({**manifest, changed: "0" * 64})
+        assert upstream not in left and downstream not in left
+
+
+def _tree(tmp_path, monkeypatch, scripts: dict[str, str], release: str) -> None:
+    """A batches folder in tmp_path: each batch with the build script given, and `release` with a test that holds
+    RELEASE_FILES."""
+    batches = tmp_path / "ds_business_process" / "batches"
+    for name, script in scripts.items():
+        (batches / name).mkdir(parents=True)
+        (batches / name / "build_candidate.py").write_text(script, encoding="utf-8")
+        (batches / name / "note.csv").write_text(f"{name}\n", encoding="utf-8")
+    (batches / release / "test_x.py").write_text("RELEASE_FILES = {}\n", encoding="utf-8")
+    monkeypatch.setattr(s, "ROOT", tmp_path)
+    monkeypatch.setattr(s, "HERE", batches)
+
+
+def test_the_chain_follows_the_build_scripts_not_the_batch_number(tmp_path, monkeypatch):
+    """B4 holds RELEASE_FILES and builds on B8, which builds on B6, which builds on B2; B9 is a module on no batch.
+    A batch's docstring that names another batch adds no link."""
+    _tree(tmp_path, monkeypatch, {
+        "B2-base": '"""Comes before B9-module."""\n',
+        "B6-mid": 'BELOW = load("B2-base")\n',
+        "B8-top": 'PREVIOUS = "B6-mid"\n',
+        "B4-end": 'BELOW = load("B8-top")\n',
+        "B9-module": 'X = 1\n',
+    }, release="B4-end")
+    assert [b.name for b in s.chain()] == ["B2-base", "B6-mid", "B8-top", "B9-module", "B4-end"]
+    assert s.newest() == "B4-end"
+    hashes = {p: s.sha256(p) for b in s.batches() for p in s.folder_files(b)}
+    assert s.frozen_batches(hashes) == ["B2-base", "B6-mid", "B8-top", "B9-module"]
+    assert s.unchanged(hashes) == ["B2-base", "B6-mid", "B8-top", "B9-module"]
+    mid = "ds_business_process/batches/B6-mid/note.csv"
+    assert s.unchanged({**hashes, mid: "0" * 64}) == ["B2-base"]  # B8 builds on B6, so it counts as changed
+
+
+def test_a_batch_built_on_the_one_that_holds_release_files_is_refused(tmp_path, monkeypatch):
+    _tree(tmp_path, monkeypatch, {"B2-base": "X = 1\n", "B3-end": 'B = "B2-base"\n', "B4-late": 'B = "B3-end"\n'},
+          release="B3-end")
+    with pytest.raises(SystemExit, match="B3-end holds RELEASE_FILES but a batch builds on it: B4-late"):
+        s.chain()
 
 
 def test_a_folder_s_files_are_compared_in_one_order(tmp_path, monkeypatch):

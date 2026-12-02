@@ -323,7 +323,10 @@ REGISTER = HERE.parents[1] / "registers" / "sources.csv"
 # cited
 LATER_KEYS = {"pbf-10q-q3-2026", "dk-10q-q3-2026", "sun-10q-q3-2026", "ccro-gc-2002"}
 LATER = {"batches/B30-system-module/sources.csv", "batches/B32-party-module/sources.csv",
-         "batches/B36-ehs-processes/sources.csv", "batches/B37-core-c2-processes/sources.csv"}
+         "batches/B36-ehs-processes/sources.csv", "batches/B37-core-c2-processes/sources.csv",
+         "batches/B41-hr-it-additions/sources.csv",  # batch B41, DSBP-DEC-0116, adds 5, which only its new processes cite
+         "batches/B43-procurement-lubricants/sources.csv",  # batch B43, DSBP-DEC-0118, adds 6
+         "batches/B40-finance-tax/sources.csv"}  # batch B40, DSBP-DEC-0115, adds 3
 LISTED_IN = "batches/B26-relationship-vocabulary/sources.csv"
 
 

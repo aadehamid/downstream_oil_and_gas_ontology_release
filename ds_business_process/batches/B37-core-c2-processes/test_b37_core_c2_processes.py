@@ -17,8 +17,8 @@
 * Nothing else changes: the core is B36's with the triples above, and the maps and the removals list are B36's.
 * Checks V2 to V4 and V6 to V8 pass, V5 stays at 3, and the taxonomy gate holds with B28's list.
 * The README, the decision row, BUILD-STATUS and B36's dated notes state the figures, each computed from the data.
-* The release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050). This batch's test takes that
-  comparison over from B36's.
+* The release files were what build_candidate.py writes, byte for byte (DSBP-DEC-0050), until batch B41's test took
+  that comparison over (DSBP-DEC-0116). This batch's test had taken it over from B36's.
 """
 from __future__ import annotations
 
@@ -640,7 +640,7 @@ def test_the_decision_row_holds_the_figures(counts):
     assert not re.search(r"\d held", text)
     register = (HERE.parents[1] / "registers" / "decision-register.md").read_text(encoding="utf-8")
     ids = re.findall(r"^\| (DSBP-DEC-\d{4}) \|", register, re.MULTILINE)
-    assert ids == sorted(ids) and ids[-1] == b37.DECISION
+    assert ids == sorted(ids) and b37.DECISION in ids  # not the last row once a later batch's row is in (B41)
 
 
 def test_build_status_records_the_batch(counts):
@@ -665,74 +665,7 @@ def test_no_file_of_the_batch_holds_a_number_sign_before_digits():
             assert not re.search(r"#\d", path.read_text(encoding="utf-8")), path.name
 
 
-# The applied batch: the release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050) -----------
-
-RELEASE = HERE.parents[1]
-RELEASE_FILES = {"--out": RELEASE / "ontology" / "core" / "core.ttl",
-                 "--map-out": RELEASE / "migration" / "core-process-map.csv",
-                 "--approved-out": RELEASE / "migration" / "core-approved.txt",
-                 "--term-map-out": RELEASE / "migration" / "core-term-map.csv",
-                 "--source-map-out": RELEASE / "migration" / "core-source-map.csv",
-                 "--fact-map-out": RELEASE / "migration" / "core-fact-map.csv",
-                 "--removals-out": RELEASE / "migration" / "core-removals.txt"}
-
-
-@pytest.fixture(scope="module")
-def fresh_build(tmp_path_factory):
-    out = tmp_path_factory.mktemp("fresh")
-    paths = {flag: out / path.name for flag, path in RELEASE_FILES.items()}
-    subprocess.run([sys.executable, str(HERE / "build_candidate.py"),
-                    *[x for flag, path in paths.items() for x in (flag, str(path))]], check=True, cwd=HERE)
-    return paths
-
-
-@pytest.mark.parametrize("flag", sorted(RELEASE_FILES))
-def test_the_release_file_is_what_the_script_writes(fresh_build, flag):
-    assert RELEASE_FILES[flag].read_bytes() == fresh_build[flag].read_bytes()
-
-
-@pytest.mark.parametrize("flag", ["--map-out", "--term-map-out", "--source-map-out", "--fact-map-out"])
-def test_the_release_maps_have_their_columns_and_unix_line_ends(flag):
-    data = RELEASE_FILES[flag].read_bytes()
-    assert data.splitlines()[0] == b"baseline_iri,new_iri,status,note"
-    assert b"\r" not in data
-
-
-def test_the_release_approved_list_is_the_batch_list(built):
-    assert d.read_approved(RELEASE_FILES["--approved-out"]) == built[2]
-
-
-def test_the_release_removals_are_the_batch_list(built):
-    assert d.read_removals(RELEASE_FILES["--removals-out"]) == set(built[6])
-
-
-def test_the_release_maps_pass_v2(baseline):
-    core = d.load(RELEASE_FILES["--out"])
-    rows = d.read_map(RELEASE_FILES["--map-out"])
-    assert d.terms_moved(baseline, d.read_map(RELEASE_FILES["--term-map-out"]), core) == []
-    assert d.sources_moved(baseline, d.read_map(RELEASE_FILES["--source-map-out"]), core) == []
-    assert d.facts_dispositioned(baseline, d.read_map(RELEASE_FILES["--fact-map-out"]), core, rows) == []
-
-
-def test_the_release_core_holds_no_excluded_or_re_pointed_source_under_the_new_namespace():
-    """Taken over from B36's test (DSBP-DEC-0092)."""
-    core = d.load(RELEASE_FILES["--out"])
-    rows = [r for r in d.read_map(RELEASE_FILES["--source-map-out"]) if r["status"] != "retained"]
-    assert rows
-    found = {str(x) for t in core for x in t if isinstance(x, URIRef)}
-    assert not {d.moved_source_iri(r["baseline_iri"]) for r in rows} & found
-
-
-def test_the_core_is_still_written_with_the_dsbp_prefix():
-    text = RELEASE_FILES["--out"].read_text(encoding="utf-8")
-    assert f"@prefix dsbp: <{d.DSBP}> ." in text.splitlines()
-    assert not re.search(r"^@prefix ns\d+:", text, re.MULTILINE)
-
-
-def test_no_term_b26_dropped_is_named_in_the_release_core():
-    """Taken over from B36's test (DSBP-DEC-0097)."""
-    text = RELEASE_FILES["--out"].read_text(encoding="utf-8")
-    assert not re.search(r"\b(ScopedSequence|evidenceRow|sourceRow|ScopeUnits)\b", text)
+# scripts/check.sh runs this test; batch B41's test compares the release files (DSBP-DEC-0116) -------------------------
 
 
 def test_check_sh_runs_this_test():
