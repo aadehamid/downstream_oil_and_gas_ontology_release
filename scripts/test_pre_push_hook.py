@@ -95,3 +95,16 @@ def test_a_push_of_ds_business_process_changes_only_runs_the_scoped_check(repo, 
     head = _commit(repo, name)
     assert push(repo, f"refs/heads/topic {head} refs/heads/topic {base}\n").returncode == 0
     assert sorted(p.name for p in (repo / "scripts").glob("*.txt")) == [ran]
+
+
+@pytest.mark.parametrize("end", ["\r\n", "\r\r\n"])   # the second as Python's text mode on Windows writes the first
+def test_a_line_that_ends_in_cr_lf_still_takes_the_scoped_check(repo, end):
+    """On Windows a program's text output ends its lines in "\r\n"; the hook read the "\r" into the remote's commit,
+    lane.sh then could not list the change, and the push took the full check."""
+    shutil.copy(os.path.join(HERE, "lane.sh"), repo / "scripts" / "lane.sh")
+    (repo / "scripts" / "check-dsbp.sh").write_text('echo ran > "$(dirname "$0")/dsbp.txt"\n', encoding="utf-8",
+                                                     newline="\n")
+    base = _commit(repo, "README.md")
+    head = _commit(repo, "ds_business_process/batches/B9-x/a.csv")
+    assert push(repo, f"refs/heads/topic {head} refs/heads/topic {base}{end}").returncode == 0
+    assert sorted(p.name for p in (repo / "scripts").glob("*.txt")) == ["dsbp.txt"]

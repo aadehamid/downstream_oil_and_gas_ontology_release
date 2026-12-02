@@ -10,6 +10,9 @@ refs=0
 deletes=0
 pairs=()
 while read -r _local_ref local_sha _remote_ref _remote_sha; do
+  # A line may end in "\r\n", as a Windows program's text output gives; no "\r" is part of a field.
+  _local_ref="${_local_ref%%$'\r'*}" local_sha="${local_sha%%$'\r'*}"
+  _remote_ref="${_remote_ref%%$'\r'*}" _remote_sha="${_remote_sha%%$'\r'*}"
   refs=$((refs + 1))
   if [ "$_local_ref" = "(delete)" ] && [[ $local_sha =~ ^0+$ ]]; then deletes=$((deletes + 1)); else pairs+=("$_remote_sha $local_sha"); fi
 done

@@ -16,9 +16,9 @@
 #   --suite-shard K/N   only part K of N of that suite: the files at places K, K+N, K+2N, ... of SUITE
 #   --dsbp              the scoped check of a change to ds_business_process/ only (scripts/check-dsbp.sh): the
 #                       DS_Business_Process tests with DSBP_FROZEN=1 on every processor, the consistency graph, this
-#                       script's own tests, the tests of SUITE that read the DS_Business_Process documents
-#                       (DSBP_READERS), check V1 on the real releases, and the checks that read the whole tree. It
-#                       leaves out the release builders and the rest of SUITE.
+#                       script's own tests and those of scripts/lane.sh, the tests of SUITE that read the
+#                       DS_Business_Process documents (DSBP_READERS), check V1 on the real releases, and the checks
+#                       that read the whole tree. It leaves out the release builders and the rest of SUITE.
 # --no-suite and every shard together run what the script runs with no option. CHECK_DRY_RUN=1 prints each command
 # that `run` or `run_tests` would start, on stderr, and starts none; scripts/test_check_script.py reads it.
 set -euo pipefail
@@ -296,9 +296,10 @@ if runs all no-suite dsbp; then
 fi
 if runs dsbp; then
   # This script's own tests (among them, that every tracked test file runs and that the parts of CI run every check),
-  # and the tests of SUITE that read the DS_Business_Process documents.
+  # the tests of the lane's choice and of the workflow's scope and done jobs, and the tests of SUITE that read the
+  # DS_Business_Process documents.
   run with_deps python -m pytest -q -p no:cacheprovider -n "${CHECK_WORKERS:-auto}" --maxprocesses=8 --dist load \
-    --rootdir "$ROOT" --confcutdir "$ROOT" scripts/test_check_script.py "${DSBP_READERS[@]}"
+    --rootdir "$ROOT" --confcutdir "$ROOT" scripts/test_check_script.py scripts/test_lane.py "${DSBP_READERS[@]}"
   # Check V1 on the real releases, which check.sh leaves to scripts/check-pinned.sh: a change to
   # registers/baseline-manifests.csv is a change to ds_business_process/ only.
   run env EPM_PINNED_ONLY=1 uv run -q --no-project --with pytest==9.2.0 --with rdflib==7.6.0 --with pyshacl==0.40.2 \

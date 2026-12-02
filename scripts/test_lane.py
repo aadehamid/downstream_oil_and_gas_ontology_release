@@ -126,3 +126,61 @@ def test_the_lane_does_not_depend_on_the_user_s_quote_path_setting(repo, tmp_pat
     finally:
         ENV.clear()
         ENV.update(old)
+
+
+# The workflow's scope job runs lane.sh as it stands on the base branch, never the pull request's own: a pull request
+# that changed lane.sh to print "dsbp" would otherwise pick the fast lane for itself.
+
+def _scope_step():
+    import yaml
+    with open(os.path.join(ROOT, ".github", "workflows", "check.yml"), encoding="utf-8") as f:
+        steps = yaml.safe_load(f)["jobs"]["scope"]["steps"]
+    return next(step["run"] for step in steps if step.get("id") == "lane")
+
+
+def scope_lane(repo, change, tmp_path):
+    base = git(repo, "rev-parse", "HEAD")
+    change(repo)
+    git(repo, "add", "-A")
+    git(repo, "commit", "-q", "-m", "change")
+    head = git(repo, "rev-parse", "HEAD")
+    out = tmp_path / "github_output"
+    out.write_text("", encoding="utf-8")
+    env = dict(ENV, EVENT="pull_request", BASE=base, HEAD=head, GITHUB_OUTPUT=str(out))
+    done = subprocess.run([str(BASH), "-c", _scope_step()], cwd=repo, env=env, capture_output=True, text=True,
+                          encoding="utf-8")
+    assert done.returncode == 0, done.stderr
+    return out.read_text(encoding="utf-8").strip()
+
+
+@pytest.fixture
+def ci_repo(repo):
+    """The repo with this lane.sh on its base branch, as a pull request's base holds it."""
+    (repo / "scripts").mkdir()
+    shutil.copyfile(LANE, repo / "scripts" / "lane.sh")
+    git(repo, "add", "-A")
+    git(repo, "commit", "-q", "-m", "lane.sh")
+    return repo
+
+
+def test_the_scope_job_picks_the_fast_lane_with_the_base_s_lane_sh(ci_repo, tmp_path):
+    assert scope_lane(ci_repo, write("ds_business_process/README.md"), tmp_path) == "lane=dsbp"
+
+
+def test_the_scope_job_picks_the_full_lane_for_any_other_change(ci_repo, tmp_path):
+    assert scope_lane(ci_repo, write("README.md"), tmp_path) == "lane=full"
+
+
+def test_a_pull_request_cannot_pick_the_fast_lane_with_its_own_lane_sh(ci_repo, tmp_path):
+    def change(repo):
+        write("scripts/lane.sh", "echo dsbp\n")(repo)
+        write("ds_business_process/README.md")(repo)
+        write("src/other.py")(repo)
+    assert scope_lane(ci_repo, change, tmp_path) == "lane=full"
+
+
+def test_with_no_lane_sh_on_the_base_the_scope_job_picks_the_full_lane(repo, tmp_path):
+    def change(r):
+        write("scripts/lane.sh", "echo dsbp\n")(r)
+        write("ds_business_process/README.md")(r)
+    assert scope_lane(repo, change, tmp_path) == "lane=full"

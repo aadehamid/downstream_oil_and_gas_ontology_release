@@ -4,6 +4,8 @@ import os
 import shutil
 import subprocess
 
+import pytest
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 CHECK = os.path.join(HERE, "check.sh")
 # The bash on PATH. On Windows a program started by the bare name "bash" is looked for in the system folder first,
@@ -188,7 +190,50 @@ def test_the_scoped_check_runs_the_suite_tests_that_read_the_ds_business_process
     every = _suite_files(next(x for x in whole if _is_suite(x)))
     line = next(x for x in scoped if "scripts/test_check_script.py" in x)
     assert line.split()[-len(DSBP_READERS):] == DSBP_READERS
+    # the tests of scripts/lane.sh and of the workflow's scope job: a change could otherwise break the choice of the
+    # lane and pass in the lane it picked
+    assert "scripts/test_lane.py" in line.split()
     assert all(r.split("::")[0] in every for r in DSBP_READERS)
+
+
+def _done_job():
+    import yaml
+    path = os.path.join(HERE, "..", ".github", "workflows", "check.yml")
+    with open(path, encoding="utf-8") as f:
+        jobs = yaml.safe_load(f)["jobs"]
+    return jobs, jobs["done"]
+
+
+def test_the_done_job_needs_every_other_job_and_runs_unless_the_run_was_cancelled_with_no_failure():
+    """A run that a newer push cancels shows as cancelled, not failed; a job that failed still fails done, also in a
+    cancelled run, and a job skipped because one before it failed fails done too (failure() covers every ancestor)."""
+    jobs, done = _done_job()
+    assert sorted(done["needs"]) == sorted(name for name in jobs if name != "done")
+    assert done["if"] == "${{ !cancelled() || failure() }}"
+
+
+def _aggregate(**results):
+    _, done = _done_job()
+    step = done["steps"][0]
+    names = {"LANE": "full", "SCOPE": "success", "CHECK": "success", "SUITE": "success", "PLAIN": "success",
+             "SIGNIN": "success", "STORES": "skipped"}
+    names.update(results)
+    assert set(names) == set(step["env"]), sorted(step["env"])
+    env = dict(os.environ, **names)
+    return subprocess.run([BASH, "-c", step["run"]], env=env, capture_output=True, text=True,
+                          encoding="utf-8").returncode
+
+
+@pytest.mark.parametrize("bad", ["failure", "cancelled", "skipped"])
+def test_the_done_job_fails_unless_every_needed_job_succeeded(bad):
+    assert _aggregate() == 0
+    assert _aggregate(LANE="dsbp", SUITE="skipped") == 0
+    for job in ("SCOPE", "CHECK", "SUITE", "PLAIN", "SIGNIN"):
+        assert _aggregate(**{job: bad}) == 1, job
+    assert _aggregate(LANE="dsbp", SUITE="skipped", CHECK=bad) == 1
+    assert _aggregate(STORES="success") == 0
+    if bad != "skipped":
+        assert _aggregate(STORES=bad) == 1
 
 
 def test_a_wrong_shard_is_refused():

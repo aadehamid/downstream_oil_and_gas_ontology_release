@@ -3,8 +3,8 @@
 # stores are loaded once, from the completed ontology, before the release (DSBP-DEC-0101, which replaces DSBP-DEC-0066's
 # rule; at the sign-in job). A run started by hand runs it only when its input stores is on (DSBP-DEC-0103); it is off
 # by default, so a run started for the full check loads nothing.
-# scope: picks the lane with scripts/lane.sh (DSBP-DEC-0103). A pull request whose changed files are all under
-#   ds_business_process/, none of them the frozen batches' machinery, takes the fast lane: scripts/check-dsbp.sh, the
+# scope: picks the lane with the base branch's scripts/lane.sh (DSBP-DEC-0103). A pull request whose changed files are
+#   all under ds_business_process/, none of them the frozen batches' machinery, takes the fast lane: check-dsbp.sh, the
 #   DS_Business_Process tests (a frozen batch's test left out only while every file it reads is unchanged), the
 #   consistency graph, the suite's tests that read the DS_Business_Process documents and the checks that read the
 #   whole tree. Any other pull request and a run started by hand take the full lane: every check of scripts/check.sh,
@@ -47,7 +47,8 @@ jobs:
   # The lane (DSBP-DEC-0103): scripts/lane.sh says which. A pull request takes the fast lane only when every file it
   # changes, adds, deletes or renames (both names) is under ds_business_process/ and none is a file straight in
   # ds_business_process/batches/ (frozen.sha256, batch_suite.py, conftest.py). When Git cannot list the files, the run
-  # takes the full lane. scripts/test_lane.py tests it.
+  # takes the full lane. The job runs lane.sh as it stands on the base branch, so a pull request cannot pick its own
+  # lane with a changed lane.sh. scripts/test_lane.py tests it and this step.
   scope:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -67,7 +68,12 @@ jobs:
         run: |
           lane=full
           if [ "$EVENT" = "pull_request" ]; then
-            lane="$(bash scripts/lane.sh "$BASE" "$HEAD")" || lane=full
+            # The base branch's lane.sh, never the pull request's own, which could pick the fast lane for a change
+            # the full lane must check. A change to lane.sh is outside ds_business_process/, so the base's rule sends
+            # it to the full lane. With no lane.sh on the base, the lane is full.
+            if git cat-file -e "$BASE:scripts/lane.sh" 2>/dev/null; then
+              lane="$(git show "$BASE:scripts/lane.sh" | bash -s -- "$BASE" "$HEAD")" || lane=full
+            fi
             [ "$lane" = "dsbp" ] || lane=full
             echo "changed files:"; git diff --name-only --no-renames "$BASE"..."$HEAD" | head -n 50 || true
           fi
@@ -945,8 +951,10 @@ jobs:
   # One place that says whether the checks passed (DSBP-DEC-0103). GitHub reads a skipped job as passed, so when scope
   # failed, the jobs after it would be skipped and look green. This job fails unless scope, check, the plain account's
   # check and sign-in succeeded, in the full lane every part of the suite, and the stores job succeeded or was skipped.
+  # A cancelled run, such as one a newer push replaced, skips it, so the run shows as cancelled, not failed; but when a
+  # job before it failed, it runs and fails, also in a cancelled run.
   done:
-    if: always()
+    if: ${{ !cancelled() || failure() }}
     needs: [scope, check, check-suite, check-plain-account, sign-in, stores]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
