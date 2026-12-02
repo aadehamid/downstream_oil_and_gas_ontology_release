@@ -2,7 +2,7 @@
 
 The sources DS_Business_Process lists and cites, in one place. `build_source_register.py` writes this page and `sources.csv` from the lists below and the working release, the core and the modules after it; edit those lists, never this page. Its test fails when the register is stale, or when the working release cites a source that no list holds.
 
-297 rows. The working release cites 263 of them. A row's count of citations is the number of things in the working release that cite it: processes and other concepts, and properties. The standards-by-module rows name a module's standards together, as the survey register lists them. APQC's process elements, which the core links as a crosswalk by `dcterms:references`, are counted in the survey register, not here.
+301 rows. The working release cites 263 of them. A row's count of citations is the number of things in the working release that cite it: processes and other concepts, and properties. The standards-by-module rows name a module's standards together, as the survey register lists them. APQC's process elements, which the core links as a crosswalk by `dcterms:references`, are counted in the survey register, not here.
 
 | Listed in | Rows |
 |---|---|
@@ -20,6 +20,7 @@ The sources DS_Business_Process lists and cites, in one place. `build_source_reg
 | `batches/B43-procurement-lubricants/sources.csv` | 6 |
 | `batches/B46-transport-lanes/sources.csv` | 10 |
 | `batches/B48-refining-depth/sources.csv` | 9 |
+| `batches/B49-renewable-fuels/sources.csv` | 4 |
 | `batches/B5-definitions/sources.csv` | 27 |
 | `batches/B50-lact-boundary/sources.csv` | 3 |
 | `batches/B7-sources/sources.csv` | 65 |
