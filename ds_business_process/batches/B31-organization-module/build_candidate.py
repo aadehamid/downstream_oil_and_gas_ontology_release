@@ -405,10 +405,12 @@ def term_rows(baseline: rdflib.Graph, rows: list[dict]) -> list[dict]:
     return out
 
 
-def approved(baseline: rdflib.Graph, module: rdflib.Graph) -> list[str]:
-    """What check V3 may see change: the old and new header, the removed process map, the titles, rows and
-    sourceRoleText that leave, the vocabulary terms whose label or citation changed, and every subject the batch adds.
-    The 4 RACI levels and the terms with no rewritten citation are not on it, so V3 fails if they change."""
+def approved(baseline: rdflib.Graph, module: rdflib.Graph, rows: list[dict]) -> list[str]:
+    """What check V3 may see change: the old and new header, the removed process map, the vocabulary terms whose label
+    or citation changed, and every subject the batch adds. The titles, rows and sourceRoleText that leave are excluded
+    by the map, which approves their removal, so the list does not name them under the new namespace, where they would
+    read as reference terms (decision pack 8, Part 8, under DSBP-DEC-0104, as batch B32's list does). The 4 RACI
+    levels and the terms with no rewritten citation are not on it, so V3 fails if they change."""
     items = {str(OLD_ONTOLOGY), str(ONTOLOGY), str(OLD_SOURCE)}
     for term in d.module_terms(baseline, OLD_NS):
         if leaves(term) or term == OLD_NS.RaciLevel or any(
@@ -416,7 +418,9 @@ def approved(baseline: rdflib.Graph, module: rdflib.Graph) -> list[str]:
             items.add(str(new_iri(term)))
     kept = {new_iri(t) for t in d.module_terms(baseline, OLD_NS) if not leaves(t)}
     items |= {str(s) for s in module.subjects() if isinstance(s, URIRef) and s not in kept and s != ONTOLOGY}
-    return sorted(items)
+    gone = {d.moved_iri(r["baseline_iri"]) for r in rows if r["status"] == "excluded"}
+    gone = {x for x in gone if x.startswith(str(d.DSBP)) and (URIRef(x), None, None) not in module}
+    return sorted(items - gone)
 
 
 def file_rows() -> list[dict]:
@@ -599,13 +603,14 @@ def build() -> dict:
     baseline, rows, core = load_baseline(), core_rows(), d.load(d.WORKING_CORE)
     module = build_module(baseline, core)
     shapes = build_shapes()
+    map_rows = term_rows(baseline, rows)
     module_text = module.serialize(format="turtle").encode("utf-8")
     shapes_text = shapes.serialize(format="turtle").encode("utf-8")
     return {"module": module_text.decode("utf-8"), "shapes": shapes_text.decode("utf-8"),
             "manifest": manifest(module_text, shapes_text, len(module)), "changelog": changelog(),
-            "map": csv_text(term_rows(baseline, rows), MAP_COLUMNS),
+            "map": csv_text(map_rows, MAP_COLUMNS),
             "files": csv_text(file_rows(), FILE_COLUMNS + COUNT_COLUMNS),
-            "approved": "".join(f"{x}\n" for x in approved(baseline, module)),
+            "approved": "".join(f"{x}\n" for x in approved(baseline, module, map_rows)),
             f"query:{QUERY}": q60_query(), f"answer:{QUERY}": q60_answer()}
 
 
