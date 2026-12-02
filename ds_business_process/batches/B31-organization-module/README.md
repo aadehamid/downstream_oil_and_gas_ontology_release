@@ -13,7 +13,7 @@ The stand-in decides the reference/company split of each module in the owner's p
 | ORG-S-1 | The source's own wording of a role is company data | `sourceRoleText` and its shape leave |
 | ORG-S-2 | 17 CFR 23.600, a CFTC rule for swap dealers, may define terms but not typical duties | 4 terms rest on it, each with a scope note saying whom the rule binds; the RACI rows it alone supports are owed |
 | ORG-S-3 | Role types resting on job postings wait until the postings are archived | commercial scheduler and refinery planner are held |
-| ORG-S-7 | The core gains process-safety processes in a separate batch; the organization module builds the role and unit types now | 3 types from 29 CFR 1910.119 are built; their RACI rows are owed until those processes exist |
+| ORG-S-7 | The core gains process-safety processes in a separate batch; the organization module builds the role and unit types now | 3 types from 29 CFR 1910.119 are built; their RACI rows are owed: the processes are now in the core (batches B36 and B37), and linking the rows is owed to a follow-up batch |
 | ORG-S-8 | The UK data roles need their source re-opened | the UK Government Digital Service's data ownership model (published 16 April 2026) was opened and quoted |
 | ORG-S-9 | The Accountable-role check belongs to the company layer | question 4 stays informational; no shape asks every process for an Accountable role |
 
