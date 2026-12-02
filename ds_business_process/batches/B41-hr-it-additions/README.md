@@ -37,6 +37,7 @@ The batch adds 5 sources to the core: Regulation S-K Item 106, TSA's two current
 - Train and Develop Employees leaves regulated operator training to Environment, Health & Safety and the pipeline processes. When C1 and C2 are in the core, the scope note can name their processes (C1's process safety training, C2's pipeline operator qualification).
 - Secure Operational Technology leaves operating supervisory control and data acquisition systems to pipeline control room management, which is C2's Manage Pipeline Control Room. Its scope note names it in words and can name its ID once C2 is in.
 - Respond to Cybersecurity Incidents leaves physical emergency response to Environment, Health & Safety (C1).
+- Human Resources' own definition (DSBP-P-000680) lists recruiting, training, succession, pay and benefits and workforce reporting, but not labor relations, which its new child Manage Employee and Labor Relations covers. This batch changes no existing process, so a later wording batch can add it.
 
 ## Result
 
@@ -47,7 +48,7 @@ Checks V2 (with the term, source and fact maps) to V4 and V6 to V8 pass. V5 stay
 `test_b41_hr_it_additions.py`:
 - The change list's rules hold, and a tampered row is refused: a change other than `new`, a missing or later parent, a level that is not the parent's plus one, a label another concept has, a row with no source, and a source the core holds but never read.
 - Each new process has exactly one label, definition, scope note and notation (its ID), its parent and level, its parent's scheme, and at least one complete public source. Its IDs are the first of the reserved range, in order; an ID the core already holds, and more rows than the range holds, are refused.
-- Each row cites a tier 1 source or 3 or more companies, and no ISO page. Each of its sources is quoted in `evidence.md`.
+- Each row cites a tier 1 source or 3 or more companies, and no ISO page. Each of its sources is quoted in `evidence.md`, under its own heading. No new process's text names a company its sources name.
 - The core is B28's plus the new processes and sources, and nothing else; the maps and the removals list are B28's.
 - V5 stays at 3; checks V2 to V4 and V6 to V8 pass; the taxonomy gate holds with B28's list.
 - The README, the decision row and BUILD-STATUS state the figures, computed from the data.

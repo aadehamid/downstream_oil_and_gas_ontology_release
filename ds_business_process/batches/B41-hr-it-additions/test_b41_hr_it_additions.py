@@ -5,7 +5,7 @@ files were rebuilt (validation first, DSBP-DEC-0011).
   or a later row, a level that is not the parent's plus one, a label another concept has, a row with no source, and a
   source the core holds but never read.
 * Each new process has exactly one label, definition, scope note and notation (its ID), its parent and level, its
-  parent's scheme and at least one complete public source; its IDs follow the highest in B28's core, in order.
+  parent's scheme and at least one complete public source; its IDs are the first of its reserved range, in order.
 * Each row cites a tier 1 source or 3 or more companies and no ISO page, and every source it cites is quoted in
   evidence.md.
 * Nothing else changes: the core is B28's plus the new processes and sources, and the maps, the removals list and the
@@ -181,8 +181,33 @@ def test_no_row_cites_an_iso_page_and_every_source_is_quoted_in_the_evidence():
         for k in b41.source_keys(r):
             url = (sources.get(k) or earlier[k])["url"]
             assert "iso.org" not in url, r["key"]
-            assert f"(`{k}`)" in evidence or k == "sec-regsk-101", (r["key"], k)
-    assert "17 CFR 229.101 (already in the core)" in evidence
+            heading = "17 CFR 229.101 (already in the core)" if k == "sec-regsk-101" else f"(`{k}`)"
+            assert quotes_under(evidence, heading), (r["key"], k)
+
+
+def quotes_under(evidence: str, heading: str) -> int:
+    """The quoted passages under the one `###` heading that names the source, up to the next heading."""
+    parts = re.split(r"^#{2,3} ", evidence, flags=re.MULTILINE)
+    found = [p for p in parts if heading in p.splitlines()[0]]
+    assert len(found) == 1, heading
+    return sum(1 for line in found[0].splitlines() if line.startswith("- ") and re.search(r'"[^"]{20,}"', line))
+
+
+def test_no_new_process_names_a_company_its_sources_name(built):
+    g = built[0]
+    sources, earlier = b41.read_sources(), b41.earlier_sources()
+    names = set()
+    for r in b41.read_changes():
+        for k in b41.source_keys(r):
+            src = sources.get(k) or earlier[k]
+            if "Form 10-K" in src["title"] or src["tier"] == "2":
+                names.add(re.split(r",| Corporation| Inc| Energy| Holdings", src["publisher"])[0].strip())
+    assert {"Phillips 66", "Valero", "Delek US", "United Steelworkers"} <= names
+    for t in built[7]:
+        s = URIRef(d.NEW_PROC + t["id"])
+        for p in (SKOS.prefLabel, SKOS.definition, SKOS.scopeNote):
+            for text in g.objects(s, p):
+                assert not [n for n in names if n.lower() in str(text).lower()], (t["id"], p)
 
 
 def test_the_new_sources_are_complete_public_records(built):

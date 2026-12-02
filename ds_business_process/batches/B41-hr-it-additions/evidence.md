@@ -12,6 +12,7 @@ ISO 30414, which the sweep listed beside Regulation S-K for the HR rows, is not 
 
 - §229.101(c)(2)(ii): "A description of the registrant's human capital resources, including the number of persons employed by the registrant," (as batch B7 part 5 quoted it)
 - Same: "that address the development, attraction and retention of personnel)."
+- The same paragraph, read again on 2026-12-02: "and any human capital measures or objectives that the registrant focuses on in managing the business"
 
 ### U.S. Securities and Exchange Commission, 17 CFR 229.106 (`sec-regsk-106`)
 
@@ -29,8 +30,9 @@ The memo dated May 1, 2026 says the directive "is effective May 3, 2026, through
 - Section III.C: "Implement access control measures, including for local and remote access, to secure and prevent unauthorized access to Critical Cyber Systems."
 - Section III.F: "Develop and maintain a Cybersecurity Incident Response Plan."
 - Section III.F.1.a: "Prompt containment of the infected server or device."
+- Section III.F.1.c: "Security and integrity of backed-up data,"
+- Section III.G: "Develop a Cybersecurity Assessment Plan for proactively assessing and auditing cybersecurity measures."
 - Section III.G.2.b: "Include a cybersecurity architecture design review at least once every two years"
-- Section III.G.2.c: "Incorporate other assessment capabilities, such as penetration testing of Information Technology systems"
 - Section VII.O: "Operational Technology system is a general term that encompasses several types of control systems, including industrial control systems, supervisory control and data acquisition systems, distributed control systems,"
 
 ### Transportation Security Administration, Security Directive Pipeline-2021-01G (`tsa-sd-pipeline-2021-01g`)
@@ -58,6 +60,7 @@ Effective January 16, 2026, through January 15, 2027, by the memo dated January 
 - Same: "We regularly assess employee performance, organizational structures, and succession plans"
 - Same: "We offer a comprehensive training and development program for our employees"
 - Same: "We believe that it is important to provide our employees with competitive and comprehensive compensation and benefits."
+- Item 1A: "To the extent we are in negotiations for labor agreements at any time, there is no assurance an agreement will be reached without a strike, lockout, work stoppage, or other labor action or disruption,"
 - Headcount: "On December 31, 2025, we had 9,811 employees."
 - Same: "1,782 were covered by collective bargaining or similar agreements"
 
@@ -65,6 +68,7 @@ Effective January 16, 2026, through January 15, 2027, by the memo dated January 
 
 - Item 1C: "The company maintains an Enterprise Cybersecurity Incident Response Plan (ECIRP) which provides the framework for management’s response to cyber-related incidents and escalation protocols, including, reporting to the Board of Directors when appropriate."
 - Item 1C: "Process control network assurance audits are conducted on a risk‑based rotating schedule, providing coverage across each major operational business area at intervals no greater than five years."
+- Item 1C: "Our ECIRP provides a documented framework for responding to cybersecurity incidents, including investigating, containing, documenting, and mitigating incidents,"
 - Human Capital: "developing talent through rotational experiences, targeted development programs, and career pathways"
 - Same: "succession planning for critical roles"
 
@@ -72,6 +76,8 @@ Effective January 16, 2026, through January 15, 2027, by the memo dated January 
 
 - Item 1C: "(ii) operational technology, which consists of all process control, supervisory control and data acquisition systems."
 - Item 1C: "Pursuant to our incident response plan, the Cybersecurity team has defined roles in responding to all cybersecurity incidents"
+- Item 1C: "The incident response plan provides a documented framework for when and how the CIO informs and updates our Board,"
+- Item 1, the table of collective bargaining agreements, its note: "Terms related to the new agreements have been agreed to for all items associated with the National Oil Bargaining Program with ratification at the local level pending."
 - Employees and Human Capital: "The development, attraction and retention of employees is a critical success factor for our Company."
 - Same: "competitive compensation and career growth and development opportunities"
 - Same: "We consider our relations with the represented employees to be satisfactory."
@@ -79,6 +85,7 @@ Effective January 16, 2026, through January 15, 2027, by the memo dated January 
 ### HF Sinclair Corporation (`dino-10k`)
 
 - Item 1C: "with our information technology (“IT”) and operational technology (“OT”) teams working together to protect, identify, detect, mitigate and respond to potential cybersecurity incidents that threaten our Company."
+- Item 1A: "We may not be able to renegotiate our collective bargaining or labor agreements when they expire on satisfactory terms or at all"
 - Human Capital: "attracting, retaining and developing a workforce that aligns with our values and strategies"
 - Same: "as well as our executive succession planning"
 - Same: "committed to offering a comprehensive and competitive total rewards programs for our employees"
@@ -94,7 +101,7 @@ Effective January 16, 2026, through January 15, 2027, by the memo dated January 
 
 ## The union's pages
 
-The United Steelworkers is a party to the bargaining, not a regulator. Its pages show that industry-wide pattern bargaining exists and how it works; they support the scope note of Manage Employee and Labor Relations only.
+The United Steelworkers is a party to the bargaining, not a regulator. Its pages show that industry-wide pattern bargaining exists and how it works; with PBF Energy's note on the program, they support the scope note of Manage Employee and Labor Relations only.
 
 ### An Introduction to the National Oil Bargaining Program (`usw-nobp-intro`)
 
@@ -103,4 +110,4 @@ The United Steelworkers is a party to the bargaining, not a regulator. Its pages
 ### Oil Workers Reach New Deal, 2026-06-29 (`usw-nobp-2026-deal`)
 
 - "Employers that participate in NOBP agree to accept the terms negotiated at the national level in the local agreements."
-- "the NOBP committee reached agreement with Marathon, which represented the industry in bargaining." (part of a sentence)
+- "As a result, the new four-year deal will take effect at each facility as individual USW locals ratify new contracts."
