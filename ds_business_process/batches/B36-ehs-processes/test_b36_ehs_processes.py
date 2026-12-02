@@ -255,6 +255,19 @@ def test_the_new_sentences_claim_only_what_the_evidence_backs(built):
     assert prevent.startswith("Prevent discharges of oil ") and "pipeline" not in prevent and "regulated" not in prevent
     assert "carry out" not in spill
     assert "UST" not in spill and "connected underground piping of underground storage tank systems" in spill
+    # The PR verdict bot's five findings: each definition claims only what its passage says.
+    assert "immediately notify the National Response Center as soon as the person in charge" in spill
+    assert "to the implementing agency within 24 hours or another reasonable period it specifies" in spill
+    definition = {k: str(g.value(proc(nid(k)), SKOS.definition)) for k in ("C1-PS-TRN", "C1-PS", "C1-PS-PSSR", "C1-AIR")}
+    assert ("each employee presently involved in operating a process, and each employee before being involved "
+            "in operating a newly assigned process") in definition["C1-PS-TRN"]
+    assert "before they are assigned" not in definition["C1-PS-TRN"]
+    assert ("a covered process that is subject to that standard is in Program 3 unless it meets the requirements "
+            "of 40 CFR 68.10(g)") in definition["C1-PS"]
+    assert "of the processes subject to that standard" not in definition["C1-PS"]
+    assert "before highly hazardous chemicals are introduced" in definition["C1-PS-PSSR"]
+    assert ("for each source subject to 40 CFR part 70, a permit to operate that assures compliance by the source"
+            in definition["C1-AIR"]) and "each source holds a permit" not in definition["C1-AIR"]
     assert "respond to a confirmed release from an underground storage tank system" in spill
 
 

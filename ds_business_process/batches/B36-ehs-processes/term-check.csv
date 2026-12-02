@@ -12,7 +12,8 @@ C1-PS-PHA,documented hazard analysis,E-1910.119(e)(5),"not backed: paragraph (e)
 C1-PS-OP,write and put into use operating procedures that give clear instructions for safely conducting each covered process,E-1910.119(f)(1),backed
 C1-PS-OP,"each operating phase, from initial startup through normal, temporary and emergency operation to shutdown and restart",E-1910.119(f)(1),backed
 C1-PS-OP,"its operating limits, the consequences of deviating from them and the steps to correct or avoid a deviation",E-1910.119(f)(1),backed
-C1-PS-TRN,"train each employee who operates a covered process, before they are assigned to it",E-1910.119(g)(1)(i),backed
+C1-PS-TRN,"train each employee presently involved in operating a process, and each employee before being involved in operating a newly assigned process",E-1910.119(g)(1)(i),"backed: the passage's two classes of employee, word for word"
+C1-PS-TRN,"train each employee who operates a covered process, before they are assigned to it",E-1910.119(g)(1)(i),"not backed as worded: the PR verdict bot found it claims more than the passage, which names two classes: 'each employee presently involved in operating a process, and each employee before being involved in operating a newly assigned process'; reworded to both"
 C1-PS-TRN,an overview of the process and its operating procedures,E-1910.119(g)(1)(i),backed
 C1-PS-TRN,"specific safety and health hazards, emergency operations including shutdown, and safe work practices",E-1910.119(g)(1)(i),backed
 C1-PS-CON,"contractors who do maintenance or repair, turnaround, major renovation or specialty work on or next to a covered process",E-1910.119(h)(1),backed
@@ -20,7 +21,8 @@ C1-PS-CON,evaluate their safety performance when selecting them,E-1910.119(h)(2)
 C1-PS-CON,tell them the known hazards and the emergency plan,E-1910.119(h)(2),backed
 C1-PS-CON,"control their entry to process areas, and evaluate how they perform",E-1910.119(h)(2),backed
 C1-PS-PSSR,a new facility or one modified enough to change its process safety information,E-1910.119(i)(1),backed
-C1-PS-PSSR,before hazardous chemicals are introduced,E-1910.119(i)(2),backed
+C1-PS-PSSR,before highly hazardous chemicals are introduced to the process,E-1910.119(i)(2),backed: 'prior to the introduction of highly hazardous chemicals to a process'
+C1-PS-PSSR,before hazardous chemicals are introduced,E-1910.119(i)(2),"not backed as worded: the PR verdict bot found it claims more than the passage, which says 'highly hazardous chemicals'; reworded to its words"
 C1-PS-PSSR,built as designed; procedures in place and adequate; operators trained,E-1910.119(i)(2),backed
 C1-PS-PSSR,its hazards are analysed,E-1910.119(i)(2),"backed for new facilities only: the paragraph asks it of new facilities, so the definition now says 'for a new facility'"
 C1-PS-MI,"process equipment, such as pressure vessels and storage tanks, piping, relief and vent systems, emergency shutdown systems, controls and pumps",E-1910.119(j)(1),backed
@@ -52,14 +54,18 @@ C1-PS,"prevent or minimize the consequences of catastrophic releases of toxic, r
 C1-PS,from the processes that handle them,E-1910.119-purpose; E-68.10(l),backed: 'a covered process' (E-68.10(l))
 C1-PS,"process safety information, process hazard analysis, operating procedures, training, contractors, pre-startup safety review, mechanical integrity, hot work, management of change, incident investigation, emergency planning and compliance audits",E-1910.119(d) to E-1910.119(o)(4),"backed: each element is a paragraph of 29 CFR 1910.119, quoted in its child's rows"
 C1-PS,as the OSHA process safety management standard requires,E-68.10(l); E-1910.119-purpose,"backed: E-68.10(l) names 'the OSHA process safety management standard, 29 CFR 1910.119'"
-C1-PS,the prevention of accidental releases that EPA's rules require of the processes subject to that standard,E-68.1; E-68.10(l),"backed: part 68 concerns 'the prevention of accidental releases', and a process subject to the OSHA standard is in Program 3"
+C1-PS,EPA's requirements for owners or operators of stationary sources concerning the prevention of accidental releases,E-68.1,"backed: 'the requirements for owners or operators of stationary sources concerning the prevention of accidental releases'"
+C1-PS,a covered process that is subject to that standard is in Program 3 unless it meets the requirements of 40 CFR 68.10(g),E-68.10(l),"backed: 'A covered process is subject to Program 3 if the process does not meet the requirements of paragraph (g) of this section, and if ... (2) The process is subject to the OSHA process safety management standard'; the definition does not say that every process subject to that standard is covered by part 68"
+C1-PS,the prevention of accidental releases that EPA's rules require of the processes subject to that standard,E-68.1; E-68.10(l),"not backed as worded: the PR verdict bot found it claims more than the passage: part 68 sets requirements for owners or operators of stationary sources, and puts a covered process in Program 3 only when it does not meet paragraph (g) and is in the named NAICS codes or subject to 29 CFR 1910.119; reworded to that relation"
 C1-PS,track process safety performance with leading and lagging indicators,E-RP754-purpose,backed
 C1-PS,such as those of API RP 754 for the refining and petrochemical industries,E-RP754-purpose,"backed by the fact sheet's title, 'Process Safety Indicators for the Refining and Petrochemical Industries'"
 C1-PS,a written program covering,,not backed: no quoted row calls the whole a written program (the rule asks for written procedures element by element); dropped
 C1-PS,EPA's risk management program,E-68.1; E-68.10(l),"not backed: the rows say 'the prevention of accidental releases' and 'Program 3', not 'risk management program'; reworded to their words"
 C1-AIR,monitor,E-63.658(a),backed: sampling along the facility property boundary
 C1-AIR,calculate,E-98.252,backed
-C1-AIR,control ... so that each source holds a permit to operate that assures its compliance with all applicable requirements,E-70.1(b),backed
+C1-AIR,"control ... and hold, for each source subject to 40 CFR part 70, a permit to operate that assures compliance by the source with all applicable requirements",E-70.1(b),"backed: 'All sources subject to these regulations shall have a permit to operate that assures compliance by the source with all applicable requirements', from part 70's overview"
+C1-AIR,meet requirements such as,E-63.670(b); E-63.658(a),"backed: 'shall operate each flare' and 'shall conduct sampling'"
+C1-AIR,control ... so that each source holds a permit to operate that assures its compliance with all applicable requirements,E-70.1(b),"not backed as worded: the PR verdict bot found it claims more than the passage: after the equipment list it read as a permit for each listed unit, and the passage gives the permit to the sources subject to part 70; reworded"
 C1-AIR,the emissions and greenhouse gases that the company's petroleum refineries and other facilities emit,E-63.640(a); E-98.1(a); E-98.250(c),"backed: 'petroleum refining process units and ... related emissions points', 'facilities that directly emit GHG' and 'sources at petroleum refineries'"
 C1-AIR,"process heaters, catalytic cracking and coking units, flares, storage tanks and sulfur recovery plants",E-60.100a(a); E-98.250(c),backed
 C1-AIR,operating each flare with a pilot flame present,E-63.670(b),backed
@@ -69,7 +75,9 @@ C1-AIR,emission standards that apply; flare operating limits,E-60.100a(a); E-63.
 C1-SPILL,prevent discharges of oil,E-112.1(a)(1),backed
 C1-SPILL,"from the aboveground containers and buried tanks of the facilities that store, refine, transfer or distribute it",E-112.1(b),"backed: 'storing, processing, refining, transferring, distributing' and 'Any aboveground container; ... Any completely buried tank'"
 C1-SPILL,detect releases from the tanks and connected underground piping of underground storage tank systems,E-280.40(a),backed
-C1-SPILL,notify the authorities as soon as a discharge of oil or a release of regulated substances is known,E-110.6; E-280.50,"backed: the notice to the National Response Center for oil, and the 24-hour report of 'released regulated substances'"
+C1-SPILL,immediately notify the National Response Center as soon as the person in charge has knowledge of a discharge of oil,E-110.6,"backed: 'as soon as he or she has knowledge of any discharge of oil ... immediately notify the National Response Center (NRC)'"
+C1-SPILL,report the discovery of released regulated substances at an underground storage tank site to the implementing agency within 24 hours or another reasonable period it specifies,E-280.50,"backed: 'report to the implementing agency within 24 hours, or another reasonable period specified by the implementing agency' on 'The discovery ... of released regulated substances at the UST site'"
+C1-SPILL,notify the authorities as soon as a discharge of oil or a release of regulated substances is known,E-110.6; E-280.50,"not backed as worded: the PR verdict bot found it claims more than the passage: it gave both notices one clock; the passages give two, immediately for oil and within 24 hours for regulated substances; reworded to each"
 C1-SPILL,prepare and submit response plans for oil discharged from a facility or from onshore oil pipelines,E-112.20(a); E-194.1; E-194.101(a),backed
 C1-SPILL,"such as under 40 CFR parts 110, 112 and 280 and 49 CFR part 194",E-110.6; E-112.1(a)(1); E-280.40(a); E-194.1,backed: the parts the rows quote
 C1-SPILL,prevent discharges of oil and other regulated substances from ... pipelines,E-194.1; E-194.101(a); E-280.50,"not backed: the pipeline rows are about response plans, and the rows for other regulated substances about detecting and reporting them; part 112 backs prevention for oil only. The two terms move to the detect, notify and plan clauses"
