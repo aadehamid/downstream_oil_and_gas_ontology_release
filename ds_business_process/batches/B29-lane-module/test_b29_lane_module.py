@@ -565,7 +565,10 @@ def test_the_decision_row_holds_the_choice_and_figures(counts):
                             'home" to the question "How should the lane module come across to the new namespace?"')
     assert ('"Keep the office-lane property and its 4 lanes, re-point the 7 processes they place, and deprecate '
             'nothing."') in owner
-    assert owner.endswith("Applying it: delegated under DSBP-DEC-0040.")
+    # Once decided, the independent reviewer's record follows the owner's words (DSBP-DEC-0055).
+    assert owner.endswith("Applying it: delegated under DSBP-DEC-0040.") or \
+        ("Applying it: delegated under DSBP-DEC-0040. Independent reviewer (Claude Fable 5.2):" in owner
+         and owner.endswith("only the status of this decision changed, here, in B29's README and in BUILD-STATUS."))
     assert figures(r"moves the module's N terms", cells[2]) == [c["terms"]]
     assert figures(r"re-points its N placements", cells[2]) == [c["placements"]]
     assert figures(r"`migration/lane-term-map.csv` has N rows", cells[2]) == [c["rows"]]

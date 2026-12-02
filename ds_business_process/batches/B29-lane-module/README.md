@@ -2,7 +2,7 @@
 
 This batch brings 1.2's lane module across to the new namespace, through the ontology skill's `references/new-module.md`. It is the first of the 11 modules after the core, and the smallest, so it proves the path once: the module's map, namespace, manifest, shapes and checks, and its rows of the files map.
 
-Status: applied as a candidate, DSBP-DEC-0102 (proposed, delegated under DSBP-DEC-0040, pending the independent review). There is no release: the module's 1.0.0 waits for the owner's approval (`new-module.md`, rule 4). `build_candidate.py` writes the module, its shapes and manifest under `../../ontology/lane/`, the module's map, its approved list and its files map under `../../migration/`, and competency question 9's queries and answers under `../../regression/`.
+Status: applied as a candidate, DSBP-DEC-0102 (decided, delegated under DSBP-DEC-0040). There is no release: the module's 1.0.0 waits for the owner's approval (`new-module.md`, rule 4). `build_candidate.py` writes the module, its shapes and manifest under `../../ontology/lane/`, the module's map, its approved list and its files map under `../../migration/`, and competency question 9's queries and answers under `../../regression/`.
 
 ## The owner's choice
 
