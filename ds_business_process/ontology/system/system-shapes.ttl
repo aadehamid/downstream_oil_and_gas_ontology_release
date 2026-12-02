@@ -7,6 +7,11 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+shp:CitedSource a sh:NodeShape ;
+    sh:message "A vendor's page given as a product's example is never cited as a source." ;
+    sh:property shp:CitedSource-example ;
+    sh:targetObjectsOf dcterms:source .
+
 shp:System a sh:NodeShape ;
     sh:message "A system has one English name, one kind (an application or an office tool) and only system capabilities as its capabilities." ;
     sh:property shp:System-prefLabel,
@@ -25,6 +30,10 @@ shp:SystemCapability a sh:NodeShape ;
         shp:SystemCapability-prefLabel,
         shp:SystemCapability-source ;
     sh:targetClass dsbp:SystemCapability .
+
+shp:CitedSource-example a sh:PropertyShape ;
+    sh:maxCount 0 ;
+    sh:path [ sh:inversePath skos:example ] .
 
 shp:Example a sh:NodeShape ;
     sh:message "A product given as an example names the product and its vendor's page, with the page's title, publisher and access date." ;

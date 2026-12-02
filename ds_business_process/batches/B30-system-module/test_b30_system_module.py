@@ -16,8 +16,8 @@ below is shown failing on a broken copy.
 * S-5 the 4 capability-to-process links, each to a process of the working core, each with a passage in links.csv from a
   source the capability cites.
 * S-6 each off-the-shelf product is a labelled example on its vendor's page, which no definition cites.
-* S-7 the shapes conform on the module and the core, and reject a company system typed as a working document, a link
-  to something that is not a process, and an example with no page record.
+* S-7 the shapes conform on the module and the core, and reject a vendor page cited as a source, a company system
+  typed as a working document, a link to something that is not a process, and an example with no page record.
 * S-8 questions 6 and 69 return the rows links.csv and the examples give; V9 fails on a copy without a link.
 * S-9 one map row per baseline term and source record; the module passes checks V1 to V9 in module mode; it declares no
   IRI the core or another module declares; it adds no failure to check_taxonomy.py.
@@ -252,7 +252,7 @@ def s4(module: rdflib.Graph) -> list[str]:
 def test_s4_the_capability_list_is_the_sourced_nine_under_three_levels(module):
     assert s4(module) == []
     held = {r["capability"]: r["status"] for r in read("held.csv")}
-    assert len([s for s in held.values() if s == "held"]) == 12
+    assert len([s for s in held.values() if s == "held"]) == 13
     assert held["office-and-collaboration-software"] == "merged"
     for slug in ("energy-trading-and-risk-management", "refinery-planning", "refinery-scheduling",
                  "supply-and-distribution-planning", "fuel-pricing", "market-price-data-management",
@@ -354,7 +354,16 @@ def shacl(data: rdflib.Graph, shapes: rdflib.Graph):
 
 def test_s7_the_shapes_conform_on_the_module_and_the_core(module, core, shapes):
     assert shacl(module + core, shapes) == (True, [])
-    assert len(set(shapes.subjects(RDF.type, SH.NodeShape))) == 3
+    assert len(set(shapes.subjects(RDF.type, SH.NodeShape))) == 4
+
+
+def test_s7_the_shapes_reject_a_vendor_page_cited_as_a_source(module, core, shapes):
+    """TECH-Q-4 (pack 2): a page of the "vendor example only" tier supports an example, never a definition."""
+    bad = copy(module)
+    bad.add((cap("enterprise-resource-planning"), DCTERMS.source, URIRef("https://www.sap.com/products/erp/s4hana.html")))
+    ok, results = shacl(bad + core, shapes)
+    assert not ok and (URIRef("https://www.sap.com/products/erp/s4hana.html"), None) in [
+        (f, None) for f, _ in results]
 
 
 def test_s7_the_shapes_reject_a_bad_system_link_and_example(module, core, shapes):

@@ -418,6 +418,18 @@ def build_shapes() -> rdflib.Graph:
     prop(e, DCTERMS.title, minCount=one)
     prop(e, DCTERMS.publisher, minCount=one)
     prop(e, DSBP.accessDate, minCount=one, datatype=XSD.date)
+    # TECH-Q-4 (pack 2): a page that is a product's example supports that example only, never a definition.
+    n = SHAPES_NS.CitedSource
+    g.add((n, RDF.type, SH.NodeShape))
+    g.add((n, SH.targetObjectsOf, DCTERMS.source))
+    g.add((n, SH.message, Literal("A vendor's page given as a product's example is never cited as a source.")))
+    b = SHAPES_NS["CitedSource-example"]
+    inverse = BNode()
+    g.add((inverse, SH.inversePath, SKOS.example))
+    g.add((b, RDF.type, SH.PropertyShape))
+    g.add((n, SH.property, b))
+    g.add((b, SH.path, inverse))
+    g.add((b, SH.maxCount, Literal(0)))
     return g
 
 
