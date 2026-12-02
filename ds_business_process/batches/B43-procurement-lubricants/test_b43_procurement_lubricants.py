@@ -304,24 +304,34 @@ def test_every_company_passage_was_read_on_the_companys_own_site():
         assert any(host == x or host.endswith("." + x) for x in own), (e["id"], host)
 
 
+def rule_holds(clause: str, rows: list[dict]) -> bool:
+    """The evidence rule for one clause: a tier-1 source, or three companies, among the passages that name it."""
+    named = [e for e in rows if clause in e["clauses"].split("; ")]
+    companies = {e["company"] for e in named if e["company"]}
+    return bool({e["source_key"] for e in named} & TIER1) or len(companies) >= 3
+
+
 def test_every_clause_rests_on_a_tier_1_source_or_three_companies():
     for r in changes():
         assert r["clauses"].split(), r["key"]
         for clause in r["clauses"].split():
-            rows = [e for e in evidence() if clause in e["clauses"].split("; ")]
-            companies = {e["company"] for e in rows if e["company"]}
-            tier1 = {e["source_key"] for e in rows} & TIER1
-            assert tier1 or len(companies) >= 3, (clause, companies)
+            assert rule_holds(clause, evidence()), clause
 
 
 def test_a_clause_with_two_companies_fails_the_rule():
-    """The rule's own check: a clause read on two companies only, such as financial standing, would not pass."""
-    rows = [e for e in evidence() if e["claim"].startswith("financial")]
-    assert len({e["company"] for e in rows}) == 2
+    """The rule run on a clause read on two companies only: E-P2/safety with one company's passages taken away fails,
+    and so does financial standing, which two companies name."""
+    rows = evidence()
+    assert rule_holds("E-P2/safety", rows)
+    dropped = [e for e in rows if not ("E-P2/safety" in e["clauses"].split("; ") and e["company"] == "HF Sinclair")]
+    assert not rule_holds("E-P2/safety", dropped)
+    financial = [dict(e, clauses="E-P2/financial") for e in rows if e["claim"].startswith("financial")]
+    assert len({e["company"] for e in financial}) == 2
+    assert not rule_holds("E-P2/financial", financial)
 
 
 NAMES = ("Valero", "Phillips", "Marathon", "MPC", "Sinclair", "Chevron", "Petro-Canada", "Kendall", "Texaco", "Havoline",
-         "ISNetWorld", "Dun & Bradstreet")
+         "ISNetWorld", "Dun & Bradstreet", "Delo", "Ursa", "Techron", "Red Line")
 
 
 def test_no_new_text_names_a_company_or_brand(built):
