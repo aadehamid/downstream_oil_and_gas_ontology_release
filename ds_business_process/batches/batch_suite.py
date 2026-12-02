@@ -1,31 +1,39 @@
 """The batches' tests and the frozen batches (DSBP-DEC-0103).
 
 `python ds_business_process/batches/batch_suite.py tests` prints the test file of every batch, one per line, in batch
-order: B3, B5, B6, ..., the newest last. scripts/check.sh runs them from this list, so a new batch adds its test by
-adding the file `ds_business_process/batches/B<n>-<name>/test_*.py`, and changes no file outside
+order: B3, B5, B6, ..., by the number after B. scripts/check.sh runs them from this list, so a new batch adds its test
+by adding the file `ds_business_process/batches/B<n>-<name>/test_*.py`, and changes no file outside
 ds_business_process/.
 
-Each batch's build_candidate.py builds on the previous batch's build(), so each batch test rebuilds the whole chain
-from B3. A batch is frozen when `frozen.sha256` holds the SHA-256 of every file of its folder. The file also holds
-every file outside the batch folders that the chain's build reads (the validation module, the baseline core, the
-registers): a frozen batch's build reads those, its own folder and the folders of the batches before it.
+Each batch's build_candidate.py builds on the build() of the batches it names (its PREVIOUS or BELOW line, its other
+`_load` calls and the batch folders it reads), so each batch test rebuilds its whole chain from B3. The chain does not
+follow the batch number: a core batch built in parallel is chained on the last core batch before it in merge order, so
+the core chain B37, B41, B43, B40 ends at B40. `chain()` therefore orders the batches by what their build scripts name,
+each after every batch it builds on, the lower number first where the scripts leave the order open. The newest batch is
+the one whose test holds RELEASE_FILES, the byte-for-byte comparison of the release files with a fresh build
+(DSBP-DEC-0050); it ends the chain, and with no such test the chain's last batch is the newest.
+
+A batch is frozen when `frozen.sha256` holds the SHA-256 of every file of its folder. The file also holds every file
+outside the batch folders that the build of the batches the newest builds on reads (the validation module, the
+baseline core, the registers). A frozen batch counts as changed when one of those files, a file of its folder or a
+file of any batch before it in chain order changed, so a change to a batch marks every batch built on it as changed.
 
 `freeze` also runs every test of the frozen batches with trace_plugin.py, which records each file a test and its
 fixtures open, and lists in `frozen.sha256` the tests that rebuild a frozen batch and passed (`drop` lines), with
 the SHA-256 of every file they read outside the frozen files (`read` lines): the decision register, BUILD-STATUS,
-the registers. A test that reads a file of the newest batch is never listed.
+the registers. A test of the newest batch, or one that reads a file of the newest batch, is never listed.
 
 `DSBP_FROZEN=1` (the fast lane, scripts/check-dsbp.sh) leaves out a listed test only while its batch is unchanged and
 every file it read still has its SHA-256. So a change to a decision row runs again each test that read the register.
-The newest batch is never frozen: its test rebuilds the whole chain from B3 and compares the release files byte for
-byte (DSBP-DEC-0050). Without the variable every test runs: the full check, which runs by hand at the end of each
-wave and before the release.
+The newest batch is never frozen, so its test always runs: it rebuilds the whole chain from B3 and compares the
+release files byte for byte. Without the variable every test runs: the full check, which runs by hand at the end of
+each wave and before the release.
 
 `python ds_business_process/batches/batch_suite.py freeze` writes `frozen.sha256` for every batch but the newest, and
 refuses when one of their tests fails. Run it when a batch has merged and the full check passed on it. A pull request
 that changes `frozen.sha256` or this machinery takes the full lane (scripts/lane.sh).
-`python ds_business_process/batches/batch_suite.py status` says which batches are frozen, which have changed since,
-and how many tests DSBP_FROZEN=1 leaves out now.
+`python ds_business_process/batches/batch_suite.py status` gives the chain order and says which batches are frozen,
+which have changed since, and how many tests DSBP_FROZEN=1 leaves out now.
 """
 from __future__ import annotations
 
@@ -52,6 +60,78 @@ def batches() -> list[Path]:
     """Every batch folder, in batch order (by the number after B, not by name: B3 before B10)."""
     found = [p for p in HERE.iterdir() if p.is_dir() and FOLDER.match(p.name)]
     return sorted(found, key=lambda p: int(FOLDER.match(p.name).group(1)))
+
+
+BATCH_NAME = re.compile(r"B\d+-[A-Za-z0-9_-]+")
+RELEASE_LINE = re.compile(r"^RELEASE_FILES = ", re.MULTILINE)
+
+
+def chained_on(folder: Path) -> set[str]:
+    """The other batch folders that a batch's build_candidate.py names in a string (its PREVIOUS or BELOW line, a
+    `_load`, a path into another batch's folder), its docstrings left out. A batch with no build script names none."""
+    script = folder / "build_candidate.py"
+    if not script.is_file():
+        return set()
+    tree = ast.parse(script.read_text(encoding="utf-8"))
+    docs = set()
+    for n in ast.walk(tree):
+        if isinstance(n, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and n.body:
+            first = n.body[0]
+            if isinstance(first, ast.Expr) and isinstance(first.value, ast.Constant):
+                docs.add(id(first.value))
+    names = {b.name for b in batches()} - {folder.name}
+    found = set()
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in docs:
+            found |= set(BATCH_NAME.findall(n.value)) & names
+    return found
+
+
+def release_batch() -> str | None:
+    """The batch whose test holds RELEASE_FILES (a line that starts `RELEASE_FILES = `); None when no test does.
+    Refuses when two batches' tests do."""
+    found = [b.name for b in batches() for t in b.glob("test_*.py") if RELEASE_LINE.search(t.read_text(encoding="utf-8"))]
+    if len(set(found)) > 1:
+        raise SystemExit(f"more than one batch's test holds RELEASE_FILES: {' '.join(sorted(set(found)))}")
+    return found[0] if found else None
+
+
+def chain() -> list[Path]:
+    """Every batch folder in chain order: each after every batch its build script names, the lower number first where
+    that leaves the order open, and the batch whose test holds RELEASE_FILES last. Refuses a loop, or a batch built on
+    the one that holds RELEASE_FILES."""
+    import heapq
+    folders = {b.name: b for b in batches()}
+    number = {n: int(FOLDER.match(n).group(1)) for n in folders}
+    needs = {n: chained_on(b) for n, b in folders.items()}
+    release = release_batch()
+    if release and [n for n, deps in needs.items() if release in deps]:
+        raise SystemExit(f"{release} holds RELEASE_FILES but a batch builds on it: "
+                         + " ".join(sorted(n for n, deps in needs.items() if release in deps)))
+    order, placed = [], set()
+    ready = [(number[n], n) for n, deps in needs.items() if not deps and n != release]
+    heapq.heapify(ready)
+    while ready:
+        _, n = heapq.heappop(ready)
+        order.append(n)
+        placed.add(n)
+        for m, deps in needs.items():
+            if n in deps and m != release and deps <= placed:
+                heapq.heappush(ready, (number[m], m))
+    if release:
+        if needs[release] - placed:
+            raise SystemExit(f"{release} builds on a batch that is not in the chain: "
+                             + " ".join(sorted(needs[release] - placed)))
+        order.append(release)
+    if len(order) != len(folders):
+        raise SystemExit("the batches' build scripts name each other in a loop: "
+                         + " ".join(sorted(set(folders) - set(order))))
+    return [folders[n] for n in order]
+
+
+def newest() -> str:
+    """The newest batch, never frozen: the one whose test holds RELEASE_FILES, or the chain's last."""
+    return chain()[-1].name
 
 
 def tests() -> list[str]:
@@ -100,11 +180,11 @@ def read_manifest(path: Path = MANIFEST) -> Manifest:
     return m
 
 
-def frozen_batches(hashes: dict[str, str]) -> list[str]:
-    """The batch folders the manifest freezes, in batch order. The newest batch never counts as frozen."""
+def frozen_batches(hashes: dict[str, str], order: list[Path] | None = None) -> list[str]:
+    """The batch folders the manifest freezes, in chain order. The newest batch never counts as frozen."""
     names = {Path(p).parts[2] for p in hashes if p.startswith("ds_business_process/batches/B")}
-    newest = batches()[-1].name
-    return [b.name for b in batches() if b.name in names and b.name != newest]
+    order = chain() if order is None else order
+    return [b.name for b in order[:-1] if b.name in names]
 
 
 def _same(path: str, digest: str, sha=None) -> bool:
@@ -112,13 +192,16 @@ def _same(path: str, digest: str, sha=None) -> bool:
 
 
 def unchanged(hashes: dict[str, str], sha=None) -> list[str]:
-    """The frozen batches whose build reads only files that still have their frozen SHA-256. Batch k counts when the
-    shared files, its own folder and every earlier folder are unchanged, with no file added or removed."""
+    """The frozen batches whose build reads only files that still have their frozen SHA-256, in chain order. A batch
+    counts when the shared files, its own folder and the folder of every batch before it in chain order (every batch
+    it builds on among them) are unchanged, with no file added or removed."""
+    order = chain()
+    frozen = set(frozen_batches(hashes, order))
     shared = [p for p in hashes if not p.startswith("ds_business_process/batches/B")]
     ok = all(_same(p, hashes[p], sha) for p in shared)
     out = []
-    for b in batches():
-        if b.name not in frozen_batches(hashes):
+    for b in order:
+        if b.name not in frozen:
             break
         held = sorted(p for p in hashes if p.startswith(rel(b) + "/"))
         ok = ok and sorted(folder_files(b)) == held and all(_same(p, hashes[p], sha) for p in held)
@@ -198,22 +281,28 @@ def freeze() -> list[str]:
     """Writes frozen.sha256 for every batch but the newest; returns the frozen batches. Refuses, and writes nothing,
     when a frozen batch's test fails."""
     import tempfile
-    folders = batches()[:-1]
+    order = chain()
+    folders, last = order[:-1], order[-1]
     if not folders:
         raise SystemExit("there is no batch before the newest to freeze")
+    below = [b for b in folders if b.name in chained_on(last) and (b / "build_candidate.py").is_file()]
+    below = below or [folders[-1]]
+    read = set()
     with tempfile.TemporaryDirectory() as cache:
-        done = subprocess.run([sys.executable, __file__, "_trace", folders[-1].name], cwd=ROOT, check=True,
-                              capture_output=True, text=True, encoding="utf-8", env=_quiet_env(cache))
+        for b in below:
+            done = subprocess.run([sys.executable, __file__, "_trace", b.name], cwd=ROOT, check=True,
+                                  capture_output=True, text=True, encoding="utf-8", env=_quiet_env(cache))
+            read |= {p for p in done.stdout.splitlines() if p and not p.startswith("ds_business_process/batches/")}
         traced = _trace_tests(folders, cache)
-    read = [p for p in done.stdout.splitlines() if p and not p.startswith("ds_business_process/batches/")]
     names = sorted(set(read)) + [p for b in folders for p in sorted(folder_files(b))]
     frozen = set(names)
     reads, drops = set(), {}
     plans = {}
     for test, seen in sorted(traced.items()):
         path = test.split("::")[0]
-        if not seen["passed"] or Path(path).parent.parent != Path("ds_business_process/batches"):
-            continue
+        if not seen["passed"] or Path(path).parent.parent != Path("ds_business_process/batches") \
+                or Path(path).parent.name == last.name:
+            continue  # the newest batch's tests, the release-file comparison among them, always run
         if path not in plans:
             plans[path] = rebuilding(ROOT / path)
         fixtures, direct = plans[path]
@@ -273,9 +362,11 @@ def main(argv: list[str]) -> int:
     elif cmd == "status":
         m = read_manifest()
         frozen, same = frozen_batches(m.hashes), unchanged(m.hashes)
+        print("chain order:", " ".join(b.name for b in chain()))
+        print("newest (never frozen):", newest())
         print("frozen:", " ".join(frozen) or "none")
         print("unchanged since frozen:", " ".join(same) or "none")
-        print("rebuilt under DSBP_FROZEN=1:", " ".join(b.name for b in batches() if b.name not in same))
+        print("rebuilt under DSBP_FROZEN=1:", " ".join(b.name for b in chain() if b.name not in same))
         print(f"tests left out under DSBP_FROZEN=1: {len(droppable(m))} of the {len(m.drops)} that may be")
     elif cmd == "_trace" and len(argv) == 3:
         _trace(argv[2])
