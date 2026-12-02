@@ -127,7 +127,7 @@ merged process's map row points to its survivor.
 | DSBP-P-000110 Develop Crude/Feedstock Inventory Policy | alternative label | DSBP-P-000110 skos:altLabel: "Crude & Feedstock Inventory Policy" |
 | DSBP-P-000121 Manage Inventory Re-brands | old label | DSBP-P-000121 dsbp:priorPreferredLabel: "Manage Inventory Re-brands" |
 | DSBP-P-000121 Manage Inventory Re-brands | converting unbranded stock to branded through additive treatment | DSBP-P-000121 skos:definition: "converting unbranded stock to branded through additive treatment" |
-| DSBP-P-000121 Manage Inventory Re-brands | branded and unbranded as a kind of re-designation | DSBP-P-000121 skos:scopeNote: "is a commercial re-designation" |
+| DSBP-P-000121 Manage Inventory Re-brands | branded and unbranded as a kind of re-designation | DSBP-P-000121 skos:scopeNote: "Converting unbranded stock to branded stock, which the industry calls a re-brand, is a commercial re-designation" |
 | DSBP-P-000121 Manage Inventory Re-brands | regulation: designation under 40 CFR 1090.1010 | DSBP-P-000121 skos:scopeNote: "40 CFR 1090.1010" |
 | DSBP-P-000121 Manage Inventory Re-brands | physical work by the operating asset | DSBP-P-000121 skos:scopeNote: "additive injection, blending, laboratory testing" |
 | DSBP-P-000395 Terminal Operations Management | fleet management (CM-1-2-7-2-2) | DSBP-P-000395 skos:scopeNote: "Fleet management (Manage Fleet (Own/Third Party)) belongs to Truck Transportation Services" |
@@ -140,7 +140,7 @@ merged process's map row points to its survivor.
 | DSBP-P-000116 Develop Finished Product Inventory Policy | boundary fixed with Plan Finished Goods Inventory (2026-09-18) | DSBP-P-000110 skos:editorialNote: "The boundary with Plan Finished Goods Inventory was fixed on 2026-09-18" |
 | DSBP-P-000121 Manage Inventory Re-brands | industry term: re-brand | DSBP-P-000121 skos:altLabel: "Inventory Re-brand" |
 | DSBP-P-000121 Manage Inventory Re-brands | industry term: re-brand, as converting unbranded to branded stock | DSBP-P-000121 skos:scopeNote: "which the industry calls a re-brand" |
-| DSBP-P-000395 Terminal Operations Management | operational accountability for the fleet | DSBP-P-000798 skos:scopeNote: "manages them under its own accountability" |
+| DSBP-P-000395 Terminal Operations Management | operational accountability for the fleet | DSBP-P-000798 skos:scopeNote: "that operator runs them" |
 
 ## Left for the integrator
 
@@ -159,7 +159,8 @@ merged process's map row points to its survivor.
   prevention (C1) and refinery unit operations (C2, the tank line-up); Load Products at the Loading Rack's boundary with
   blending and certifying fuels (C2); Manage Safety (DSBP-P-000396), whose scope should point at C1's occupational
   safety, process-safety and spill processes (trim T28, not done here), and whose definition still says "terminal and
-  fleet operations".
+  fleet operations"; Terminal Operations Management's editorial note also still lists "fleet assets" among the assets
+  1.2 asked about.
 * Manage Fleet (Own/Third Party) keeps its `commercial` business domain and its responsible domain, Commercial &
   Marketing, unchanged under card HC-8; whether they follow it to Midstream & Logistics is a tag question for the
   integrator.

@@ -12375,7 +12375,7 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000798" ;
     skos:prefLabel "Truck Transportation Services"@en ;
-    skos:scopeNote "Includes Manage Fleet (Own/Third Party), which keeps the fleet's vehicles, drivers and carriers qualified, safe and compliant. Covers trucking crude oil to pipelines or refineries as well as refined products. Route, load and delivery-window scheduling and dispatch belong to Secondary Distribution Management; loading at a terminal's rack belongs to Load Products at the Loading Rack; recording truck movements against deals and settling truck charges belong to Perform Truck Actualization and Settle Trucks in Supply & Trading. Where the fleet's vehicles are operated by a midstream, logistics or third-party business, that operator manages them under its own accountability."@en ;
+    skos:scopeNote "Includes Manage Fleet (Own/Third Party), which keeps the fleet's vehicles, drivers and carriers qualified, safe and compliant. Covers trucking crude oil to pipelines or refineries as well as refined products. Route, load and delivery-window scheduling and dispatch belong to Secondary Distribution Management; loading at a terminal's rack belongs to Load Products at the Loading Rack; recording truck movements against deals and settling truck charges belong to Perform Truck Actualization and Settle Trucks in Supply & Trading. Where the fleet's vehicles are operated by a midstream, logistics or third-party business, that operator runs them, and Manage Fleet (Own/Third Party) manages their qualification and performance under the contract."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10003> a dcterms:BibliographicResource ;
@@ -13843,7 +13843,7 @@ Out of scope: IP ownership, registration, legal protection, and rights enforceme
         <https://www.sec.gov/Archives/edgar/data/821483/000082148326000005/parr-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000682> ;
     skos:changeNote "Added by batch B42 under DSBP-DEC-0117."@en ;
-    skos:definition "Move crude oil, feedstocks and refined products by rail tank car: keep a fleet of owned or leased tank cars that meet the specification for the products carried, and load and unload them at rail facilities by trained staff."@en ;
+    skos:definition "Move crude oil, feedstocks and refined products by rail tank car: keep a fleet of owned or leased tank cars that meet the specification for the products carried, and load and unload them at rail facilities by the hazmat employees responsible for the work."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000795" ;
     skos:prefLabel "Rail Transportation Services"@en ;

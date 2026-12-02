@@ -227,6 +227,13 @@ def test_the_only_changes_to_existing_processes_are_the_approved_ones():
     assert got == b42.APPROVED == {"move": {MOVED}, "merge": set(MERGED), "rename": set(RENAMED)}
 
 
+def test_the_only_existing_process_whose_parent_changes_is_manage_fleet(before, built):
+    old, new = before[0], built[0]
+    moved = {s for s in d.processes(old) & d.processes(new)
+             if set(old.objects(s, SKOS.broader)) != set(new.objects(s, SKOS.broader))}
+    assert moved == {proc(MOVED)}
+
+
 def test_a_move_no_card_approves_is_refused(tmp_path):
     folder = tmp_path / "b"
     shutil.copytree(HERE, folder, ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache"))

@@ -47,7 +47,7 @@ DSBP-P-000110,Develop Crude/Feedstock Inventory Policy,relabelled as the survivo
 DSBP-P-000110,Develop Crude/Feedstock Inventory Policy,relabelled as the survivor,alternative label,label,DSBP-P-000110,skos:altLabel,Crude & Feedstock Inventory Policy
 DSBP-P-000121,Manage Inventory Re-brands,relabelled,old label,label,DSBP-P-000121,dsbp:priorPreferredLabel,Manage Inventory Re-brands
 DSBP-P-000121,Manage Inventory Re-brands,relabelled,converting unbranded stock to branded through additive treatment,industry term,DSBP-P-000121,skos:definition,converting unbranded stock to branded through additive treatment
-DSBP-P-000121,Manage Inventory Re-brands,relabelled,branded and unbranded as a kind of re-designation,industry term,DSBP-P-000121,skos:scopeNote,is a commercial re-designation
+DSBP-P-000121,Manage Inventory Re-brands,relabelled,branded and unbranded as a kind of re-designation,industry term,DSBP-P-000121,skos:scopeNote,"Converting unbranded stock to branded stock, which the industry calls a re-brand, is a commercial re-designation"
 DSBP-P-000121,Manage Inventory Re-brands,relabelled,regulation: designation under 40 CFR 1090.1010,regulation,DSBP-P-000121,skos:scopeNote,40 CFR 1090.1010
 DSBP-P-000121,Manage Inventory Re-brands,relabelled,physical work by the operating asset,boundary,DSBP-P-000121,skos:scopeNote,"additive injection, blending, laboratory testing"
 DSBP-P-000395,Terminal Operations Management,fleet content moved with Manage Fleet,fleet management (CM-1-2-7-2-2),process,DSBP-P-000395,skos:scopeNote,Fleet management (Manage Fleet (Own/Third Party)) belongs to Truck Transportation Services
@@ -60,4 +60,4 @@ DSBP-P-000115,Develop Intermediates Inventory Policy,merged into DSBP-P-000110,o
 DSBP-P-000116,Develop Finished Product Inventory Policy,merged into DSBP-P-000110,boundary fixed with Plan Finished Goods Inventory (2026-09-18),record,DSBP-P-000110,skos:editorialNote,The boundary with Plan Finished Goods Inventory was fixed on 2026-09-18
 DSBP-P-000121,Manage Inventory Re-brands,relabelled,industry term: re-brand,industry term,DSBP-P-000121,skos:altLabel,Inventory Re-brand
 DSBP-P-000121,Manage Inventory Re-brands,relabelled,"industry term: re-brand, as converting unbranded to branded stock",industry term,DSBP-P-000121,skos:scopeNote,which the industry calls a re-brand
-DSBP-P-000395,Terminal Operations Management,fleet content moved with Manage Fleet,operational accountability for the fleet,rule,DSBP-P-000798,skos:scopeNote,manages them under its own accountability
+DSBP-P-000395,Terminal Operations Management,fleet content moved with Manage Fleet,operational accountability for the fleet,rule,DSBP-P-000798,skos:scopeNote,that operator runs them
