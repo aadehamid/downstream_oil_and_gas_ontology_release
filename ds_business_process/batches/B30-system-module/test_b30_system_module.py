@@ -160,7 +160,7 @@ def test_s1_fails_on_a_copy_with_the_old_title_or_a_company_system(module, outpu
 def s2(module: rdflib.Graph) -> list[str]:
     fails = [f"{s} is a member of System" for s in module.subjects(RDF.type, DSBP.System)]
     kinds = set(module.objects(DSBP.SystemKind, SKOS.hasTopConcept))
-    if kinds != {DSBP["kind/application"], DSBP["kind/office-tool"]}:
+    if kinds != {DSBP["system-kind/application"], DSBP["system-kind/office-tool"]}:
         fails.append(f"the system kinds are {sorted(map(str, kinds))}")
     fails += [f"{s} uses supports or namedBy" for s, p, _ in module if str(p).endswith(("/supports", "/namedBy"))]
     fails += [f"{k} cites a source; it is kept with 1.2's definition and none" for k in sorted(kinds)
@@ -176,10 +176,11 @@ def test_s2_system_has_no_members_and_two_kinds(module):
 def test_s2_fails_on_a_copy_with_a_member_or_the_document_kind(module):
     bad = copy(module)
     bad.add((URIRef(f"{DSBP}system/planning-db"), RDF.type, DSBP.System))
-    bad.add((DSBP.SystemKind, SKOS.hasTopConcept, DSBP["kind/document"]))
+    bad.add((DSBP.SystemKind, SKOS.hasTopConcept, DSBP["system-kind/document"]))
     assert len(s2(bad)) == 2
     sourced = copy(module)
-    sourced.add((DSBP["kind/application"], DCTERMS.source, URIRef("https://csrc.nist.gov/glossary/term/application")))
+    sourced.add((DSBP["system-kind/application"], DCTERMS.source,
+                 URIRef("https://csrc.nist.gov/glossary/term/application")))
     assert any("cites a source" in f for f in s2(sourced))
 
 
@@ -271,8 +272,9 @@ def s4(module: rdflib.Graph) -> list[str]:
 def test_s4_the_capability_list_is_the_sourced_eight_and_three_levels(module):
     assert s4(module) == []
     held = {r["capability"]: r["status"] for r in read("held.csv")}
-    assert len([s for s in held.values() if s == "held"]) == 14
-    assert held["office-and-collaboration-software"] == "merged"
+    # Decision pack 7, TECH-S-2: the office capability is held, not merged into the kind office tool.
+    assert len([s for s in held.values() if s == "held"]) == 15 == len(held)
+    assert held["office-and-collaboration-software"] == "held"
     for slug in ("energy-trading-and-risk-management", "refinery-planning", "refinery-scheduling",
                  "supply-and-distribution-planning", "fuel-pricing", "market-price-data-management",
                  "customer-relationship-management", "contract-lifecycle-management", "financial-planning"):
@@ -393,7 +395,7 @@ def test_s7_the_shapes_reject_a_bad_system_link_and_example(module, core, shapes
     toy = URIRef("https://example.org/company/system/1")
     bad.add((toy, RDF.type, DSBP.System))
     bad.add((toy, SKOS.prefLabel, Literal("A company system", lang="en")))
-    bad.add((toy, DSBP.systemKind, DSBP["kind/document"]))
+    bad.add((toy, DSBP.systemKind, DSBP["system-kind/document"]))
     bad.add((cap("data-historian"), DSBP.capabilityUsedIn, URIRef("https://example.org/not-a-process")))
     bad.add((cap("process-control"), SKOS.example, URIRef("https://example.org/no-record")))
     ok, results = shacl(bad + core, shapes)
@@ -409,7 +411,7 @@ def test_s7_a_well_formed_company_system_conforms(module, core, shapes):
     toy = URIRef("https://example.org/company/system/1")
     good.add((toy, RDF.type, DSBP.System))
     good.add((toy, SKOS.prefLabel, Literal("A company system", lang="en")))
-    good.add((toy, DSBP.systemKind, DSBP["kind/application"]))
+    good.add((toy, DSBP.systemKind, DSBP["system-kind/application"]))
     good.add((toy, DSBP.systemCapability, cap("terminal-automation")))
     assert shacl(good + core, shapes) == (True, [])
 
@@ -476,9 +478,9 @@ def test_s9_the_module_passes_checks_v1_to_v9(capsys):
 
 def test_s9_v3_guards_the_unchanged_kinds(baseline, module, map_rows):
     approved = set(b30.approved(baseline, module))
-    assert str(DSBP["kind/application"]) not in approved and str(DSBP["kind/office-tool"]) not in approved
+    assert not {str(DSBP["system-kind/application"]), str(DSBP["system-kind/office-tool"])} & approved
     bad = copy(module)
-    bad.set((DSBP["kind/office-tool"], SKOS.definition, Literal("Any software.", lang="en")))
+    bad.set((DSBP["system-kind/office-tool"], SKOS.definition, Literal("Any software.", lang="en")))
     terms = d.split_module_rows(map_rows, OLD_NS)[2]
     assert d.only_approved_changed(baseline, bad, terms, approved, module=True)
     assert d.terms_kept(baseline, d.split_module_rows(map_rows, OLD_NS)[0], bad)
@@ -509,6 +511,28 @@ def test_s9_no_iri_declared_twice_across_modules(module):
     bad = copy(module)
     bad.add((DSBP.officeLane, RDF.type, OWL.ObjectProperty))
     assert {s for s in bad.subjects(RDF.type, None)} & b30.declared_elsewhere()
+
+
+def bare_kind_paths(graphs: list[rdflib.Graph]) -> list[str]:
+    """Every term under a bare `kind/` path of the new namespace, in any of the graphs."""
+    bare = f"{DSBP}kind/"
+    return sorted({str(s) for g in graphs for s in g.subjects(RDF.type, None) if str(s).startswith(bare)})
+
+
+def test_s9_no_term_sits_under_a_bare_kind_path(module, map_rows):
+    """Decision pack 7, TECH-S-1 (TECH-Q-5, rule 4): a code list's path says what it lists, so no term of the core or
+    of any built module sits under a bare `kind/`; the system kinds are under `system-kind/`."""
+    graphs = [module] + [d.load(p) for p in sorted((DSBP_ROOT / "ontology").glob("*/*.ttl"))
+                         if not p.name.endswith("-shapes.ttl")]
+    assert bare_kind_paths(graphs) == []
+    renamed = [r for r in map_rows if "/system-kind/" in r["new_iri"]]
+    assert {r["new_iri"] for r in renamed} == {str(DSBP["system-kind/application"]), str(DSBP["system-kind/office-tool"])}
+    for r in renamed:
+        assert r["status"] == "retained" and "local path renamed `system-kind/` by meaning (TECH-Q-5, rule 4; " \
+            "decision pack 7)" in r["note"], r
+    bad = copy(module)
+    bad.add((DSBP["kind/application"], RDF.type, SKOS.Concept))
+    assert bare_kind_paths([bad]) == [str(DSBP["kind/application"])]
 
 
 def taxonomy_failures(paths: list[Path]) -> list[str]:
@@ -647,8 +671,8 @@ def test_the_decision_row_holds_the_figures(counts):
     assert "decision pack 1, decision 3" in cells[3] and "provisional" in cells[2]
     owner = cells[3]
     assert owner.endswith("Applying it: delegated under DSBP-DEC-0040.") or \
-        ("Independent reviewer (Claude Fable 5.2):" in owner
-         and owner.endswith("only the status of this decision changed, here, in B30's README and in BUILD-STATUS."))
+        ("Independent reviewer (Claude Fable 5.2):" in owner and "DSBP-DEC-0104" in owner
+         and owner.endswith("awaits a quick check."))
     assert not re.search(r"\d held", text)
 
 
@@ -692,5 +716,8 @@ def test_the_manifest_hashes_match_the_written_files():
 
 
 def test_check_sh_runs_this_test():
+    """check.sh runs the batches' tests from batch_suite.py's list (DSBP-DEC-0103)."""
     text = (REPO / "scripts" / "check.sh").read_text(encoding="utf-8")
-    assert "ds_business_process/batches/B30-system-module/test_b30_system_module.py" in text
+    assert "ds_business_process/batches/batch_suite.py tests" in text
+    out = subprocess.run([sys.executable, str(HERE.parent / "batch_suite.py"), "tests"], capture_output=True, check=True)
+    assert "ds_business_process/batches/B30-system-module/test_b30_system_module.py" in out.stdout.decode().split()

@@ -109,6 +109,10 @@ CORE = rdflib.Namespace(OLD_MODULES + "core/")
 # A term under any old module namespace, `.../modules/<module>/<local path>`, moves to the new namespace with its local
 # path (DSBP-DEC-0091 for the core; DSBP-DEC-0102 for the lane module).
 OLD_MODULE_TERM = re.compile(re.escape(OLD_MODULES) + r"([a-z][a-z-]*)/(.+)")
+# A local path a decision renames by meaning as the module segment is dropped (TECH-Q-5, rule 4): {(module, old path
+# prefix): new prefix}. 1.2's system module keeps its kinds under a bare `kind/`, which two other 1.2 modules also
+# use, so they move to `system-kind/` (decision pack 7, TECH-S-1; DSBP-DEC-0105).
+RENAMED_PATHS = {("system", "kind/"): "system-kind/"}
 
 
 def module_namespace(name: str) -> rdflib.Namespace:
@@ -623,10 +627,15 @@ def module_moved(baseline: rdflib.Graph, term_rows: list[dict], candidate: rdfli
 def _same_predicate(p: URIRef) -> URIRef:
     """A module term or a source record moved from the old namespace to the new one with its local path is the same
     IRI for V3 and V7 (DSBP-DEC-0091, DSBP-DEC-0092). A term of any 1.2 module moves the same way: the module segment
-    is dropped, so `.../modules/lane/officeLane` is `dsbp:officeLane` (DSBP-DEC-0102)."""
+    is dropped, so `.../modules/lane/officeLane` is `dsbp:officeLane` (DSBP-DEC-0102). A path in RENAMED_PATHS takes
+    its new prefix: `.../modules/system/kind/application` is `dsbp:system-kind/application`."""
     m = OLD_MODULE_TERM.fullmatch(str(p))
     if m:
-        return URIRef(str(DSBP) + m.group(2))
+        module, local = m.group(1), m.group(2)
+        for (renamed, prefix), to in RENAMED_PATHS.items():
+            if module == renamed and local.startswith(prefix):
+                local = to + local[len(prefix):]
+        return URIRef(str(DSBP) + local)
     if str(p).startswith(OLD_SOURCE):
         return URIRef(NEW_SOURCE + str(p)[len(OLD_SOURCE):])
     return p
@@ -1007,6 +1016,17 @@ def _public(g: rdflib.Graph, src: URIRef) -> list[str]:
     return missing
 
 
+def _unmoved(iri: str, ns: rdflib.Namespace) -> str:
+    """The old module namespace's IRI that _same_predicate moves to ``iri``, a renamed path (RENAMED_PATHS) included."""
+    if not iri.startswith(str(DSBP)):
+        return iri
+    local, module = iri[len(str(DSBP)):], str(ns)[len(OLD_MODULES):].rstrip("/")
+    for (renamed, prefix), to in RENAMED_PATHS.items():
+        if module == renamed and local.startswith(to):
+            local = prefix + local[len(to):]
+    return str(ns) + local
+
+
 def evidence(baseline: rdflib.Graph, candidate: rdflib.Graph, rows: list[dict],
              ns: rdflib.Namespace = CORE) -> list[str]:
     back = {r["new_iri"]: r["baseline_iri"] for r in rows if r.get("new_iri")}
@@ -1014,7 +1034,7 @@ def evidence(baseline: rdflib.Graph, candidate: rdflib.Graph, rows: list[dict],
     for s in sorted(set(candidate.subjects(SKOS.definition, None)), key=str):
         new_defs = set(candidate.objects(s, SKOS.definition))
         # The same concept in the baseline: by the map, under the same IRI, or moved from the old module namespace.
-        olds = [back.get(str(s)), str(s), str(s).replace(str(DSBP), str(ns), 1)]
+        olds = [back.get(str(s)), str(s), _unmoved(str(s), ns)]
         if any(o and set(baseline.objects(URIRef(o), SKOS.definition)) == new_defs for o in olds):
             continue  # definition unchanged: the predecessor's provenance stands
         problems = [(src, _public(candidate, src)) for src in candidate.objects(s, DCTERMS.source)]

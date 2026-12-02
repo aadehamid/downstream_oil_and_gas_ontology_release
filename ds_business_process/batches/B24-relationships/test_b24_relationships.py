@@ -313,8 +313,8 @@ LISTED_IN = "batches/B24-relationships/sources.csv"
 # its citations of two earlier rows, already cited, change no count here; batch B37, DSBP-DEC-0112, adds 16, and
 # cites 8 earlier rows, all already cited
 LATER = {"batches/B25-relationships-2/sources.csv", "batches/B26-relationship-vocabulary/sources.csv",
-         "batches/B29-lane-module/sources.csv", "batches/B36-ehs-processes/sources.csv",
-         "batches/B37-core-c2-processes/sources.csv"}
+         "batches/B29-lane-module/sources.csv", "batches/B30-system-module/sources.csv",
+         "batches/B36-ehs-processes/sources.csv", "batches/B37-core-c2-processes/sources.csv"}
 # rows that a later part of batch B7 added to its own list after this batch: part 16, DSBP-DEC-0099, adds 3, and
 # the change that cites them alters no other row's count
 LATER_KEYS = {"pbf-10q-q3-2026", "dk-10q-q3-2026", "sun-10q-q3-2026"}

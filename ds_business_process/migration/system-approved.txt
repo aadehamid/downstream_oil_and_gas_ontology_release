@@ -11,7 +11,6 @@ https://w3id.org/ds-bp/ontology/SystemCapability
 https://w3id.org/ds-bp/ontology/SystemKind
 https://w3id.org/ds-bp/ontology/Systems
 https://w3id.org/ds-bp/ontology/capabilityUsedIn
-https://w3id.org/ds-bp/ontology/kind/document
 https://w3id.org/ds-bp/ontology/modules/system
 https://w3id.org/ds-bp/ontology/namedBy
 https://w3id.org/ds-bp/ontology/source/core-2-3-0-process-definitions
@@ -51,6 +50,7 @@ https://w3id.org/ds-bp/ontology/system-capability/retail-point-of-sale
 https://w3id.org/ds-bp/ontology/system-capability/sanctions-screening
 https://w3id.org/ds-bp/ontology/system-capability/supervisory-control-and-data-acquisition
 https://w3id.org/ds-bp/ontology/system-capability/terminal-automation
+https://w3id.org/ds-bp/ontology/system-kind/document
 https://w3id.org/ds-bp/ontology/system/actuals-case-prep-file
 https://w3id.org/ds-bp/ontology/system/aps
 https://w3id.org/ds-bp/ontology/system/aps-planning-db

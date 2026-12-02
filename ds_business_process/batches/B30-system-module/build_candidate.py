@@ -10,8 +10,9 @@ capability to the process's work. So the script starts from 1.2's system release
 
 * keeps the class `System`, the code list `SystemKind`, the property `systemKind` and the kinds application and
   office tool, each moved to https://w3id.org/ds-bp/ontology/ with its local path, the module segment dropped
-  (DSBP-DEC-0091). The class, the code list and the property get new definitions, each with a public source; the two
-  kinds are unchanged;
+  (DSBP-DEC-0091), except that the kinds' bare `kind/` becomes `system-kind/`, renamed by meaning (TECH-Q-5, rule 4;
+  decision pack 7, TECH-S-1, decided by the stand-in under DSBP-DEC-0104). The class, the code list and the property
+  get new definitions, each with a public source; the two kinds are otherwise unchanged;
 * excludes the 49 systems (16 off-the-shelf products, 28 company-built or internal systems and 5 working documents),
   the code list of systems, the kind "document", `supports`, `namedBy` and the 1.2 source records that are internal
   or that only supported a system that leaves; two vendor records move to their public pages, since the products
@@ -88,9 +89,14 @@ DESCRIPTION = ("The class of systems a company runs, with no members in this ref
 RIGHTS = ("Licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0), "
           "https://creativecommons.org/licenses/by/4.0/.")
 
-# The terms 1.2's module had that stay. Each kept term's new IRI is its old local path under the new namespace.
+# The terms 1.2's module had that stay, by their 1.2 local paths. Each kept term's new IRI is its old local path under
+# the new namespace, but the kinds' `kind/` becomes `system-kind/` (dsbp_checks.RENAMED_PATHS; decision pack 7).
 KEPT = {"System": "modified", "SystemKind": "modified", "systemKind": "modified",
         "kind/application": "retained", "kind/office-tool": "retained"}
+# The two kinds' new IRIs: `system-kind/`, not 1.2's bare `kind/`, which two other 1.2 modules also use (TECH-Q-5,
+# rule 4; decision pack 7, TECH-S-1).
+RENAMED = d.RENAMED_PATHS[("system", "kind/")]
+KINDS = (DSBP[f"{RENAMED}application"], DSBP[f"{RENAMED}office-tool"])
 
 # New or changed definitions of the module's structural terms: (label, definition, source keys).
 STRUCTURAL = {
@@ -304,10 +310,10 @@ def build_module(baseline: rdflib.Graph, core: rdflib.Graph, rows: list[dict]) -
     g.add((ONTOLOGY, DCTERMS.title, Literal(TITLE, lang="en")))
     g.add((ONTOLOGY, DCTERMS.description, Literal(DESCRIPTION, lang="en")))
     g.add((ONTOLOGY, DCTERMS.rights, Literal(RIGHTS, lang="en")))
-    # The two kinds that stay, as 1.2 has them.
+    # The two kinds that stay, as 1.2 has them, under `system-kind/`.
     for local in ("kind/application", "kind/office-tool"):
         for p, o in baseline.predicate_objects(old(local)):
-            g.add((DSBP[local], new_iri(p), new_iri(o) if isinstance(o, URIRef) else o))
+            g.add((new_iri(old(local)), new_iri(p), new_iri(o) if isinstance(o, URIRef) else o))
     types = {"System": OWL.Class, "SystemKind": SKOS.ConceptScheme, "systemKind": OWL.ObjectProperty,
              "SystemCapability": OWL.Class, "SystemCapabilities": SKOS.ConceptScheme,
              "systemCapability": OWL.ObjectProperty, "capabilityUsedIn": OWL.ObjectProperty}
@@ -318,8 +324,8 @@ def build_module(baseline: rdflib.Graph, core: rdflib.Graph, rows: list[dict]) -
         g.add((s, SKOS.definition, Literal(definition, lang="en")))
         for k in keys:
             g.add((s, DCTERMS.source, add_source(g, k)))
-    for local in ("kind/application", "kind/office-tool"):
-        g.add((DSBP.SystemKind, SKOS.hasTopConcept, DSBP[local]))
+    for kind in KINDS:
+        g.add((DSBP.SystemKind, SKOS.hasTopConcept, kind))
     g.add((DSBP.systemKind, RDFS.domain, DSBP.System))
     g.add((DSBP.systemKind, RDFS.range, SKOS.Concept))
     g.add((DSBP.systemCapability, RDFS.domain, DSBP.System))
@@ -396,7 +402,7 @@ def build_shapes() -> rdflib.Graph:
                                   "only system capabilities as its capabilities.")))
     prop(s, SKOS.prefLabel, minCount=one, maxCount=one, datatype=RDF.langString)
     prop(s, DSBP.systemKind, minCount=one, maxCount=one,
-         in_=[DSBP["kind/application"], DSBP["kind/office-tool"]])
+         in_=list(KINDS))
     prop(s, DSBP.systemCapability, **{"class": DSBP.SystemCapability})
     c = SHAPES_NS.SystemCapability
     g.add((c, RDF.type, SH.NodeShape))
@@ -455,6 +461,9 @@ def term_rows(baseline: rdflib.Graph) -> list[dict]:
                     if status == "retained" else
                     "moved to the new namespace with its local path; new definition with a public source, as the "
                     "module now has no members and no working documents")
+            if status == "retained" and str(new_iri(term)) != str(DSBP) + local:
+                note = (f"moved to the new namespace, the module segment dropped, unchanged; local path renamed "
+                        f"`{RENAMED}` by meaning (TECH-Q-5, rule 4; decision pack 7)")
             out.append({"baseline_iri": str(term), "new_iri": str(new_iri(term)), "status": status,
                         "note": f"{note} ({DECISION})"})
             continue
@@ -503,7 +512,7 @@ def term_rows(baseline: rdflib.Graph) -> list[dict]:
 def approved(baseline: rdflib.Graph, module: rdflib.Graph) -> list[str]:
     """What check V3 may see change: every subject of the baseline, at its moved IRI, and every subject of the
     module, except the two kinds that stay unchanged, which V3 then guards."""
-    unchanged = {str(DSBP["kind/application"]), str(DSBP["kind/office-tool"])}
+    unchanged = {str(k) for k in KINDS}
     items = {str(OLD_ONTOLOGY)} | {str(new_iri(s)) for s in baseline.subjects() if isinstance(s, URIRef)}
     items |= {str(s) for s in baseline.subjects() if isinstance(s, URIRef) and str(s).startswith(d.OLD_SOURCE)}
     items |= {str(s) for s in module.subjects() if isinstance(s, URIRef)}
@@ -626,7 +635,8 @@ CHANGELOG = (
     "(`ds_business_process/migration/system-term-map.csv`) pairs each 1.2 term with its 1.0 term or the reason it "
     "was excluded.\n\n"
     "## Unreleased: candidate for 1.0.0\n\n"
-    f"- Built by batch B30 ({DECISION}): the class `System` with no members, the kinds application and office tool, "
+    f"- Built by batch B30 ({DECISION}): the class `System` with no members, the kinds application and office tool "
+    "(under `system-kind/`, renamed from 1.2's bare `kind/` by meaning: TECH-Q-5, rule 4; decision pack 7), "
     "the system-capability list, some capabilities under an ISA-95 level, capability-to-process links on "
     "public sources, and "
     "off-the-shelf products as labelled examples. Not released: the module's 1.0.0 waits for the owner's approval.\n")
@@ -652,7 +662,10 @@ def manifest(module_text: bytes, shapes_text: bytes, triples: int) -> str:
                     "links.csv; the ISA-95 levels and placements rest on ISA's overview page of the standard, not "
                     "on the standard's text; SystemKind, systemKind, systemCapability and capabilityUsedIn cite "
                     "only a secondary copy of ArchiMate 3.2 (tier 3) and the two kinds keep 1.2's definitions with "
-                    "no source, all six kept by decision pack 1, decision 3, with a tier 1 source owed; terminal "
+                    "no source, all six kept by decision pack 1, decision 3, with a tier 1 source owed; the kinds "
+                    "sit under system-kind/, renamed from 1.2's bare kind/ by meaning (TECH-Q-5, rule 4; decision "
+                    "pack 7); capabilities with no source that meets the evidence rule are held, office and "
+                    "collaboration software among them (decision pack 7), and listed in batch B30's held.csv; terminal "
                     "automation rests on one product's type-approval certificate, with a second source owed; "
                     "vendor pages support labelled examples only, and the shapes reject a page that is an example "
                     "and also a cited source",

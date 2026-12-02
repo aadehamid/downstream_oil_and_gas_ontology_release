@@ -1594,6 +1594,15 @@ def test_a_lane_term_moves_like_a_core_term():
     assert d._same_predicate(URIRef(str(LANE_NS).rstrip("/"))) == URIRef(str(LANE_NS).rstrip("/"))
 
 
+def test_a_renamed_path_takes_its_new_prefix():
+    system = d.module_namespace("system")
+    assert d._same_predicate(URIRef(f"{system}kind/office-tool")) == URIRef(f"{d.DSBP}system-kind/office-tool")
+    assert d._same_predicate(system.systemKind) == d.DSBP.systemKind
+    assert d._same_predicate(URIRef(f"{LANE_NS}kind/x")) == URIRef(f"{d.DSBP}kind/x")
+    assert d._unmoved(f"{d.DSBP}system-kind/office-tool", system) == f"{system}kind/office-tool"
+    assert d._unmoved(f"{d.DSBP}lane/front-office", LANE_NS) == f"{LANE_NS}lane/front-office"
+
+
 def test_v2_passes_on_the_moved_lane_module(lane_baseline, lane_rows, lane_candidate, core_process_rows):
     assert d.module_moved(lane_baseline, lane_rows, lane_candidate, core_process_rows, LANE_NS) == []
 

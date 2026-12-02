@@ -95,20 +95,6 @@ dsbp:systemKind a owl:ObjectProperty ;
     dcterms:title "ASTM E1578-18 Standard Guide for Laboratory Informatics"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
-<https://w3id.org/ds-bp/ontology/kind/application> a skos:Concept ;
-    skos:definition "A software application, database, dashboard or integration that the business runs."@en ;
-    skos:inScheme dsbp:SystemKind ;
-    skos:notation "application" ;
-    skos:prefLabel "Application"@en ;
-    skos:topConceptOf dsbp:SystemKind .
-
-<https://w3id.org/ds-bp/ontology/kind/office-tool> a skos:Concept ;
-    skos:definition "General office software, such as e-mail, chat, slides or spreadsheets."@en ;
-    skos:inScheme dsbp:SystemKind ;
-    skos:notation "office-tool" ;
-    skos:prefLabel "Office tool"@en ;
-    skos:topConceptOf dsbp:SystemKind .
-
 cap:data-historian a skos:Concept,
         dsbp:SystemCapability ;
     dcterms:source <https://csrc.nist.gov/glossary/term/data_historian> ;
@@ -179,6 +165,20 @@ cap:terminal-automation a skos:Concept,
     skos:topConceptOf dsbp:SystemCapabilities ;
     dsbp:capabilityUsedIn <https://w3id.org/ds-bp/ontology/process/DSBP-P-000427> .
 
+<https://w3id.org/ds-bp/ontology/system-kind/application> a skos:Concept ;
+    skos:definition "A software application, database, dashboard or integration that the business runs."@en ;
+    skos:inScheme dsbp:SystemKind ;
+    skos:notation "application" ;
+    skos:prefLabel "Application"@en ;
+    skos:topConceptOf dsbp:SystemKind .
+
+<https://w3id.org/ds-bp/ontology/system-kind/office-tool> a skos:Concept ;
+    skos:definition "General office software, such as e-mail, chat, slides or spreadsheets."@en ;
+    skos:inScheme dsbp:SystemKind ;
+    skos:notation "office-tool" ;
+    skos:prefLabel "Office tool"@en ;
+    skos:topConceptOf dsbp:SystemKind .
+
 <https://www.aveva.com/en/products/aveva-pi-system/> a dcterms:BibliographicResource ;
     rdfs:label "AVEVA PI System"@en ;
     dcterms:hasVersion "undated product page"@en ;
@@ -230,8 +230,8 @@ dsbp:SystemKind a skos:ConceptScheme ;
     rdfs:label "system kind"@en ;
     dcterms:source <https://www.goodea.eu/archimate/reference/> ;
     skos:definition "The kinds of system a company records in its own layer: an application or an office tool."@en ;
-    skos:hasTopConcept <https://w3id.org/ds-bp/ontology/kind/application>,
-        <https://w3id.org/ds-bp/ontology/kind/office-tool> .
+    skos:hasTopConcept <https://w3id.org/ds-bp/ontology/system-kind/application>,
+        <https://w3id.org/ds-bp/ontology/system-kind/office-tool> .
 
 <https://www.goodea.eu/archimate/reference/> a dcterms:BibliographicResource ;
     dcterms:hasVersion "ArchiMate 3.2"@en ;

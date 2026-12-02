@@ -4,11 +4,11 @@ This batch brings 1.2's system module across to the new namespace, through the o
 
 Round 1 of the independent review (`/mnt/project-files/ds_business_process/reviews/B30/round1.md`, kept outside the repository) asked for the changes this README now records: ERP held, SCADA out of the levels, the ISA-95 wording, the structural terms' evidence stated, and the shape described as what it does.
 
-Status: applied as a candidate, DSBP-DEC-0105 (decided, delegated under DSBP-DEC-0040, after two review rounds and two quick checks; the reviews are in `/mnt/project-files/ds_business_process/reviews/B30/`). There is no release: the module's 1.0.0 waits for the owner's approval (`new-module.md`, rule 4). `build_candidate.py` writes the module, its shapes, manifest and change log under `../../ontology/system/`, the module's map, its approved list and its files map under `../../migration/`, and competency questions 6 and 69's queries and answers under `../../regression/`.
+Status: applied as a candidate, DSBP-DEC-0105 (decided, delegated under DSBP-DEC-0040, after two review rounds and two quick checks; the reviews are in `/mnt/project-files/ds_business_process/reviews/B30/`). The fix for decision pack 7 (the kinds' path and the office capability, below) came after that approval and awaits a quick check. There is no release: the module's 1.0.0 waits for the owner's approval (`new-module.md`, rule 4). `build_candidate.py` writes the module, its shapes, manifest and change log under `../../ontology/system/`, the module's map, its approved list and its files map under `../../migration/`, and competency questions 6 and 69's queries and answers under `../../regression/`.
 
 ## The decision it applies
 
-The stand-in, the model the owner set up on 2026-12-01 to decide in the owner's place (its decision record is the build thread's to add), decided the module's split in decision pack 1, decision 3; the owner's card of 2026-12-02 lets the stand-in decide module splits. The reference keeps "one `System` class with no members", "a capability list ... aligned to ISA-95 levels", "each capability entering only with a public source for its definition", "each off-the-shelf product as `skos:example` on its capability, cited to the vendor's page" and "a system-kind list without "document"". Capability-to-process links are "rebuilt only where a public source ties the capability to the process's work". Pack 2 adds three rules: one name, one meaning in the flat namespace (TECH-Q-5), unsourced capabilities out of 1.0 and recorded as gaps (TECH-Q-6), and a "vendor example only" tier for pages that support an example and nothing else (TECH-Q-4).
+The stand-in, set up to decide in the owner's place (DSBP-DEC-0104), decided the module's split in decision pack 1, decision 3; the owner's card of 2026-12-02 lets the stand-in decide module splits. The reference keeps "one `System` class with no members", "a capability list ... aligned to ISA-95 levels", "each capability entering only with a public source for its definition", "each off-the-shelf product as `skos:example` on its capability, cited to the vendor's page" and "a system-kind list without "document"". Capability-to-process links are "rebuilt only where a public source ties the capability to the process's work". Pack 2 adds three rules: one name, one meaning in the flat namespace (TECH-Q-5), unsourced capabilities out of 1.0 and recorded as gaps (TECH-Q-6), and a "vendor example only" tier for pages that support an example and nothing else (TECH-Q-4).
 
 ## What changes
 
@@ -19,8 +19,8 @@ The baseline is 1.2's release `business_architecture/ontology/releases/system/1.
 | `system:System` | `dsbp:System` | modified: a new definition from NIST, and no members |
 | `system:SystemKind` | `dsbp:SystemKind` | modified: the kinds without "document" |
 | `system:systemKind` | `dsbp:systemKind` | modified: its range is the two kinds left |
-| `system:kind/application` | `dsbp:kind/application` | retained, with 1.2's definition and no source |
-| `system:kind/office-tool` | `dsbp:kind/office-tool` | retained, with 1.2's definition and no source |
+| `system:kind/application` | `dsbp:system-kind/application` | retained, with 1.2's definition and no source; path renamed by meaning |
+| `system:kind/office-tool` | `dsbp:system-kind/office-tool` | retained, with 1.2's definition and no source; path renamed by meaning |
 
 The 49 systems leave: 16 off-the-shelf products, 28 systems built or run by the company and 5 working documents. Each off-the-shelf product's row names the capability it would exemplify. The company's systems and documents are company layer (pack 1, decision 3; DSBP-DEC-0006, 0007 and 0034). The terms that only served the list of systems leave too: the code list of systems, the document kind, `namedBy` and `supports`, whose meaning (a named system supports a process) the capability links replace.
 
@@ -71,7 +71,7 @@ The examples are the AVEVA PI System on data historian and LexisNexis Bridger In
 
 ## The held capabilities
 
-14 capabilities are held: out of 1.0 until a source meets the evidence rule, each with its search and leads in `held.csv` (TECH-Q-6). A fifteenth was merged. The searches the `searched` column names are the technical research of 2026-12-01, which sits in the project's research files, not in the repository. This batch opened nothing new for fuel pricing or market price data, two of TECH-Q-6's first six.
+15 capabilities are held: out of 1.0 until a source meets the evidence rule, each with its search and leads in `held.csv` (TECH-Q-6). The searches the `searched` column names are the technical research of 2026-12-01, which sits in the project's research files, not in the repository. This batch opened nothing new for fuel pricing or market price data, two of TECH-Q-6's first six.
 
 | Capability | Status | Why |
 |---|---|---|
@@ -89,16 +89,23 @@ The examples are the AVEVA PI System on data historian and LexisNexis Bridger In
 | Data platform | held | one practitioner article: below the evidence rule |
 | Data quality management | held | W3C's vocabulary defines a quality measurement, not a system capability |
 | Reporting and analytics | held | named in pack 1's list, not in the technical research's, so not searched |
-| Office and collaboration software | merged | the retained kind "office tool" already means general office software |
+| Office and collaboration software | held | no public source defines it; the kind office tool, kept without a source by pack 1, is a lead, not a definition (decision pack 7, TECH-S-2) |
 
 ## Where this differs from the decision pack
 
 - **Levels, not six groups.** Pack 1 names six groups aligned to ISA-95. The module uses only Levels 2, 3 and 4 of the five that ISA's overview page describes, and places a capability in one only where the page does; a group no source defines would be a modelling interpretation.
-- **Office tools.** Pack 1 asks for an "office and collaboration software" capability with no process links. The retained kind value "office tool" already means general office software, so a capability with the same meaning would break the naming rule (TECH-Q-5, rule 2: same meaning means one term). The kind stays and the capability is merged into it.
+- **Office tools.** Pack 1 asks for an "office and collaboration software" capability with no process links. No public source defines it, and pack 1 lets a capability enter only with one, so it is held. The kind office tool stays: pack 1 kept the kinds as structural vocabulary, and a kind is not a capability (decision pack 7, TECH-S-2).
 - **Retail point of sale is in.** Pack 1 lists it among the unsourced capabilities; the Conexxus standards page now sources it.
 - **The example-only shape.** TECH-Q-4 asks for a shape on the tier. The module holds no tiers, so the shape rejects a page that is an example and a source; the test checks the tier from `sources.csv`.
 - **ERP is held.** Pack 1 names enterprise business as a group; the only source found names ERP without defining it (SG-39's test).
 - **Reporting is held, unsearched.** It is in pack 1's list but not in the technical research's nine, so this batch records it as a gap rather than drop it.
+
+## Decision pack 7
+
+The stand-in answered the two questions this batch left open (decision pack 7, 2026-12-02):
+
+- **TECH-S-1, decided by stand-in under DSBP-DEC-0104: the kinds' path is `system-kind/`.** In 1.2 the data-product, placement and system modules each put a code list under a bare `kind/`; the flat namespace drops the module segment, so `kind/` would hold three unrelated lists (TECH-Q-5, rule 4). The two kinds move to `dsbp:system-kind/application` and `dsbp:system-kind/office-tool`, and their map rows stay "retained", with the note that the local path was renamed by meaning. Check V2 reads the rename from `RENAMED_PATHS` in `validation/dsbp_checks.py`, and the batch test fails on any term of the core or a built module under a bare `kind/`.
+- **TECH-S-2, decided by stand-in under DSBP-DEC-0104: the office capability is held, not merged.** Rule 2 joins terms with the same name and meaning; a kind classifies a system, while a capability says what it does. No source defines the capability, so it is held, and the office products' map rows stay excluded, typed by the kind.
 
 ## The files map
 
@@ -126,12 +133,9 @@ The examples are the AVEVA PI System on data historian and LexisNexis Bridger In
 - **A tier 1 source for six structural terms.** `SystemKind`, `systemKind`, `systemCapability` and `capabilityUsedIn` cite only a secondary copy of ArchiMate 3.2's definitions (goodea.eu), registered at tier 3; The Open Group's own page needs a sign-in. The passage quoted for the two kind terms defines an application component, which does not support a list of kinds. The kinds application and office tool keep 1.2's definitions with no source, and S-2 checks that they still cite none, so a source added later is a reviewed change. All six are kept by pack 1, decision 3, with a tier 1 source owed; NIST's glossary defines "application" as "A software program hosted by an information system" (from SP 800-137), a lead.
 - **A firmer source for manufacturing execution.** ISA's overview says MES "manage manufacturing operations", which passes the names-or-defines test narrowly; ISA-95 Part 1's own text is owed.
 - **A second source for terminal automation.** Its definition comes from one product's type-approval certificate, a regulator's document; the features it lists may be that product's. A second source is owed (pack 1 names ILTA).
-- **The kinds' path.** The kinds keep 1.2's bare `kind/` path, while the capabilities use `system-capability/`. `system-kind/` would say what they are kinds of (TECH-Q-5, rule 4); a rename is cheaper before the release. Left for the stand-in.
-- **The office merge.** A kind and a capability are different things, so "held: no public source" would also fit the office capability. Left for the stand-in to confirm.
 - **The owed-source exception.** The build and test allow the four structural terms in `SOURCE_OWED` to cite tier 3 sources only (today the ArchiMate copy is the batch's one tier 3 source), and fail once one cites a source of any other tier, so a term that gains a tier 1 source must leave the list. The module does not mark which of a capability's sources backs its definition and which its link; this README and `links.csv` do.
 - **Two shape gaps.** No shape asks a level for a label, definition and source, or stops a capability from being both under a level and a top concept; the batch test checks both.
 - **The cross-module test.** On this branch it sees the core and the lane module only; the claim that value-stream uses `dsbp:Capability` is checked when the modules meet.
-- **The stand-in's decision record.** The build script and test cite it by its number, 0104 in the register's series, which the build thread adds to the register.
 - **A link between `SystemCapability` and value-stream's `Capability`**, for the integration module.
 
 ## Tests

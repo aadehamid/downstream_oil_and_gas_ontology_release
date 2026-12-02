@@ -71,7 +71,7 @@ shp:System-systemCapability a sh:PropertyShape ;
     sh:path dsbp:systemCapability .
 
 shp:System-systemKind a sh:PropertyShape ;
-    sh:in ( <https://w3id.org/ds-bp/ontology/kind/application> <https://w3id.org/ds-bp/ontology/kind/office-tool> ) ;
+    sh:in ( <https://w3id.org/ds-bp/ontology/system-kind/application> <https://w3id.org/ds-bp/ontology/system-kind/office-tool> ) ;
     sh:maxCount 1 ;
     sh:minCount 1 ;
     sh:path dsbp:systemKind .
