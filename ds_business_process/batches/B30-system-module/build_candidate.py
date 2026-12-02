@@ -133,7 +133,7 @@ STRUCTURAL = {
 # kept by that decision, with a tier 1 source owed (the independent review of B30, round 1).
 SOURCE_OWED = {"SystemKind", "systemKind", "systemCapability", "capabilityUsedIn"}
 
-# The three ISA-95 levels that group capabilities: (slug, label, notation, definition, sources).
+# Levels 2, 3 and 4 of the ISA-95 model's five, as ISA's overview page describes them, that group capabilities: (slug, label, notation, definition, sources).
 LEVELS = [
     ("isa-95-level-2", "Monitoring and supervising control (ISA-95 Level 2)", "isa-95-level-2",
      "The level of the ISA-95 model, as ISA's overview of the standard describes it, of the monitoring and "

@@ -163,6 +163,8 @@ def s2(module: rdflib.Graph) -> list[str]:
     if kinds != {DSBP["kind/application"], DSBP["kind/office-tool"]}:
         fails.append(f"the system kinds are {sorted(map(str, kinds))}")
     fails += [f"{s} uses supports or namedBy" for s, p, _ in module if str(p).endswith(("/supports", "/namedBy"))]
+    fails += [f"{k} cites a source; it is kept with 1.2's definition and none" for k in sorted(kinds)
+              if (k, DCTERMS.source, None) in module]
     return fails
 
 
@@ -176,6 +178,9 @@ def test_s2_fails_on_a_copy_with_a_member_or_the_document_kind(module):
     bad.add((URIRef(f"{DSBP}system/planning-db"), RDF.type, DSBP.System))
     bad.add((DSBP.SystemKind, SKOS.hasTopConcept, DSBP["kind/document"]))
     assert len(s2(bad)) == 2
+    sourced = copy(module)
+    sourced.add((DSBP["kind/application"], DCTERMS.source, URIRef("https://csrc.nist.gov/glossary/term/application")))
+    assert any("cites a source" in f for f in s2(sourced))
 
 
 # S-3: labels, definitions and public, tier 1 sources with a quoted passage ----------------------------------------
