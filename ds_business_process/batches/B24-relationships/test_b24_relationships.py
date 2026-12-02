@@ -310,12 +310,17 @@ LISTED_IN = "batches/B24-relationships/sources.csv"
 # the register as this batch left it: the rows a later batch's list added are left out (batch B25, DSBP-DEC-0096,
 # adds 4, which cite no row of this batch's or an earlier list; batch B26, DSBP-DEC-0097, adds 2 more, which do not either)
 # batch B29, DSBP-DEC-0102, adds 1, which the lane module cites, not the core; batch B36, DSBP-DEC-0111, adds 27, and
-# its citations of two earlier rows, already cited, change no count here
+# its citations of two earlier rows, already cited, change no count here; batch B37, DSBP-DEC-0112, adds 16, and
+# cites 8 earlier rows, all already cited
 LATER = {"batches/B25-relationships-2/sources.csv", "batches/B26-relationship-vocabulary/sources.csv",
-         "batches/B29-lane-module/sources.csv", "batches/B36-ehs-processes/sources.csv"}
+         "batches/B29-lane-module/sources.csv", "batches/B36-ehs-processes/sources.csv",
+         "batches/B37-core-c2-processes/sources.csv"}
 # rows that a later part of batch B7 added to its own list after this batch: part 16, DSBP-DEC-0099, adds 3, and
 # the change that cites them alters no other row's count
 LATER_KEYS = {"pbf-10q-q3-2026", "dk-10q-q3-2026", "sun-10q-q3-2026"}
+# citations of Phillips 66's 10-K that a later batch adds: batch B37, DSBP-DEC-0112, cites it on 4 new processes and
+# on DSBP-P-000688
+LATER_PSX = 5
 CQ39 = ("dependsOnOutputOf", "informedBy")  # with triggeredBy, which has no held fact
 
 
@@ -365,7 +370,7 @@ def counts(built, restored):
         "cq39": sum(r["predicate"] in CQ39 for r in held),
         "rows": len(register), "cited": sum(int(r["cited_by"]) > 0 for r in register),
         "new_rows": len(new), "new_cited": sum(int(r["cited_by"]) > 0 for r in new),
-        "psx": int(psx["cited_by"]), "psx_new": sum(PSX in b24.source_keys(r) for r in restored),
+        "psx": int(psx["cited_by"]) - LATER_PSX, "psx_new": sum(PSX in b24.source_keys(r) for r in restored),
         "processes": len(procs), "uncited": sum((p, DCTERMS.source, None) not in g for p in procs),
         "nodes": len(set(g.subjects(RDF.type, d.DSBP.CanonicalFact))),
         "directs": sum(1 for s, p, o in g if s in procs and o in procs and p in {d.DSBP[x] for x in b24.HELD}),

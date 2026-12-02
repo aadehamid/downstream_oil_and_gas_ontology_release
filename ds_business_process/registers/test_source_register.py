@@ -8,6 +8,8 @@
   framework (a crosswalk only), and the source author's answers 1.2 cites.
 * Every row of the survey register's two tables, and every batch's sources.csv, is read.
 * The build refuses a cited source that no list holds, an address on two rows, and a survey row it cannot read.
+* A surveyed standard that a batch's list also holds keeps its survey row, with its address on the batch's row
+  (ISO 14224, batch B37, DSBP-DEC-0112).
 """
 from __future__ import annotations
 
@@ -114,6 +116,16 @@ def test_an_address_on_two_rows_is_refused(core, tmp_path, monkeypatch):
     monkeypatch.setattr(reg, "BATCHES", tmp_path / "batches")
     with pytest.raises(ValueError, match="on two rows"):
         reg.build_rows(core)
+
+
+def test_a_surveyed_standard_a_batch_cites_keeps_its_row_with_its_address_on_the_batch_row(rows):
+    by_key = {r["key"]: r for r in rows}
+    survey, batch = by_key["survey-iso-14224-2016"], by_key["iso-14224-2016"]
+    assert batch["address"] == "https://www.iso.org/standard/64076.html"
+    assert batch["listed_in"] == "batches/B37-core-c2-processes/sources.csv"
+    assert survey["address"] == "" and survey["cited_by"] == "0"
+    assert survey["note"].endswith("Its address, https://www.iso.org/standard/64076.html, is on the row "
+                                   "iso-14224-2016, which counts its citations.")
 
 
 def test_a_survey_row_it_cannot_read_is_refused(core, tmp_path, monkeypatch):

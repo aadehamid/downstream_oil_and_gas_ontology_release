@@ -1,0 +1,49 @@
+key,term,evidence,verdict
+C2-UNITS,run the refinery's processing units,K-pbf-operate;K-dk-own;K-psx-units;K-pbf-units;E-1910.119(f)(1),backed
+C2-UNITS,"atmospheric and vacuum distillation, catalytic cracking, hydrocracking",EIA-refining,backed
+C2-UNITS,catalytic reforming and coking units,E-98.250(c);E-60.100a(a),backed
+C2-UNITS,alkylation; hydrotreating,K-psx-units;K-dk-operate,"not backed: two companies name alkylation and one hydrotreating, and no tier 1 passage names either; both leave the examples"
+C2-UNITS,"separate, convert and treat crude oil",EIA-refining,backed
+C2-UNITS,and other feedstocks; into intermediate and finished streams,,"not backed: no passage of this process names them; they leave (Refining's own definition names the other feedstocks)"
+C2-UNITS,by the units' written operating procedures and within their operating limits,E-1910.119(f)(1),backed
+C2-UNITS,to the approved production schedule,,"not backed: the research rested it on the core's own scope notes, not on evidence; it leaves, and the scope note names the schedule's processes"
+C2-BLEND,combine streams from the processing units,EIA-blend,backed
+C2-BLEND,purchased blendstocks,K-pbf-blend;K-dk-blend;E-1090.1(a),"not backed: two companies name blending components and the rule names regulated blendstocks, but none says purchased; reworded to ""blendstocks"""
+C2-BLEND,including renewable fuels,E-80.1406(b);K-psx-blend;K-dk-blend,backed
+C2-BLEND,"gasoline, diesel, jet fuel and other fuels",ASTM-D4814;ASTM-D975;ASTM-D1655;K-pbf-blend,backed
+C2-BLEND,finished (fuels),K-dk-blend,"not backed: one company; it leaves the definition, and the owner's label keeps it"
+C2-BLEND,at the refinery,EIA-blend,backed
+C2-BLEND,sample and test each batch,E-1090.1310;ASTM-D1655,backed
+C2-BLEND,certify that it meets its product specification,E-1090.1310;ASTM-D4814;ASTM-D975;ASTM-D1655,backed
+C2-BLEND,the fuel quality standards that apply,E-1090.1(a),backed
+C2-BLEND,before it leaves the refinery,E-1090.1310,backed
+C2-PIPEINT,identify the pipeline segments that could affect high consequence areas,E-195.452(a);E-195.452(f),backed
+C2-PIPEINT,assess the pipeline's integrity,E-195.452(f),backed
+C2-PIPEINT,analyse the results together with all other available information,E-195.452(f),backed
+C2-PIPEINT,repair or mitigate the threats found,E-195.452(f),backed
+C2-PIPEINT,take preventive and mitigative measures,E-195.452(f),backed
+C2-PIPEINT,measure how well the program works,E-195.452(f),backed
+C2-PIPEINT,integrity management rules for hazardous liquid pipelines,E-195.452(a);E-195.452(b)(1),backed
+C2-PIPEOPS,operate and maintain the company's pipeline systems,E-195.401(a),backed
+C2-PIPEOPS,written procedures for normal operations and maintenance and for handling abnormal operations and emergencies,E-195.402(a),backed
+C2-PIPEOPS,at a level of safety no lower than the pipeline safety rules require,E-195.401(a),backed
+C2-PIPEOPS,moving the shipments that have been scheduled,,"not backed: the quoted rules do not name it; it leaves, and the scope note names Schedule Pipeline Shipments"
+C2-PIPECR,monitor and control the pipeline from a control room through a SCADA system,E-195.446(a),backed
+C2-PIPECR,written control room management procedures,E-195.446(a),backed
+C2-PIPECR,"the controllers' roles and responsibilities in normal, abnormal and emergency operating conditions",E-195.446(b),backed
+C2-LEGAL,handle the lawsuits and other legal proceedings,K-psx-legal;K-dk-legal;K-dk-defend;K-pbf-legal;E-229.103(a),backed
+C2-LEGAL,represent and defend,K-dk-defend;K-pbf-legal,"not backed: two companies; reworded to ""handle"""
+C2-LEGAL,claims; government investigations; administrative and regulatory proceedings,K-psx-legal;K-dk-legal;E-229.103(a),"not backed: as terms of their own, two companies each, and the rule names legal proceedings; reworded to ""other legal proceedings ... including proceedings by governmental authorities"""
+C2-LEGAL,including proceedings by governmental authorities,E-229.103(a),backed
+C2-LEGAL,that arise from the company's operations and to which it is a party,K-psx-legal;K-dk-legal;E-229.103(a),backed
+C2-LEGAL,assess their likely outcome so that legal reserves can be set,K-psx-reserves,"not backed: one company, as the research said; it leaves"
+C2-LEGAL,describe the material pending proceedings in the company's public reports,E-229.103(a),backed
+C2-MAINT,plan and carry out,K-dk-maint;K-psx-maint;K-pbf-maint,backed
+C2-MAINT,the inspection,E-1910.119(j)(4)(i);K-pbf-turnaround,backed
+C2-MAINT,the planned and unplanned maintenance of refinery equipment,CEC-maint;KPI-WJ6;K-dk-maint;K-psx-maint,backed
+C2-MAINT,including turnarounds,CEC-maint;K-pbf-turnaround;K-psx-maint,backed
+C2-MAINT,preventive and corrective maintenance,ISO-14224,"not backed: it rested on ISO 14224's catalogue page alone, cited by link and title only; reworded to ""planned and unplanned maintenance"" (decision pack 5, Part 4)"
+C2-MAINT,"record equipment, failure and maintenance data, such as failure events and down time",ISO-14224,"not backed: it rested on ISO 14224's catalogue page alone; it leaves (decision pack 5, Part 4)"
+C2-MAINT,to manage the equipment's reliability and availability,ISO-14224,"not backed: it rested on ISO 14224's catalogue page alone; it leaves, and the owner's label keeps ""Reliability"" (decision pack 5, Part 4)"
+DSBP-P-000688,and that inspects and maintains refinery equipment,E-1910.119(j)(2);E-1910.119(j)(4)(i);CEC-maint;K-pbf-turnaround;K-dk-maint;K-psx-maint,backed
+DSBP-P-000690,and operate and maintain the pipeline systems that carry them,E-195.401(a);E-195.402(a),backed

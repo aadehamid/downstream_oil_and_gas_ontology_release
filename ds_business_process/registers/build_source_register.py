@@ -7,7 +7,8 @@ It reads the lists that hold the sources, and the working core for what cites th
 * `../batches/*/sources.csv`: the public sources each batch added (B5, B7, B24, B25 and B26 so far; a new batch's list is read too);
 * `../batches/B6-sources/register.csv`: 1.2's cited sources, each checked at its web address, with its disposition;
 * `../foundations/survey-register.md`: its survey table (one row per standard, framework or ontology surveyed) and
-  its standards-by-module table (one row per module, naming the standards for it, with those read for decisions);
+  its standards-by-module table (one row per module, naming the standards for it, with those read for decisions); a
+  surveyed standard that a batch's list also holds keeps its survey row, with its address on the batch's row;
 * `../ontology/core/core.ttl` and each module after it (`../ontology/<module>/<module>.ttl`, since batch B29): every
   `dcterms:source`, and the source author's answers 1.2 cites, which no list holds.
 
@@ -164,6 +165,14 @@ def working_release() -> rdflib.Graph:
 
 def build_rows(core: rdflib.Graph) -> list[dict]:
     rows = _batch_rows() + _b6_rows() + _survey_rows()
+    # A standard the survey register lists and a batch later cites (ISO 14224, batch B37, DSBP-DEC-0112) keeps its
+    # survey row, but its address moves to the batch's row, which counts its citations.
+    held = {r["address"]: r["key"] for r in rows if r["listed_in"].startswith("batches/") and r.get("address")}
+    for r in rows:
+        if r["listed_in"].startswith("foundations/") and r.get("address") in held:
+            r["note"] += (f" Its address, {r['address']}, is on the row {held[r['address']]}, which counts its "
+                          f"citations.")
+            r["address"] = ""
     cited = Counter(str(o) for _, o in set(core.subject_objects(DCTERMS.source)))
     for address in sorted(a for a in cited if ANSWER.match(a)):
         title = core.value(rdflib.URIRef(address), DCTERMS.title)
