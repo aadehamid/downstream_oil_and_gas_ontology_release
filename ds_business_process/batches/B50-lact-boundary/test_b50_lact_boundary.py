@@ -66,6 +66,10 @@ def test_the_scope_reviews_upstream_row_names_the_line():
     row = table_row(SCOPE, "| Upstream (exploration and production)")
     assert "LACT" in row and DEC in row
     assert "is set with the H-10 evidence row" not in row
+    for label in ("Manage Lease Contract", "Perform Lease Actualization", "Settle First Purchaser/Leases",
+                  "Manage Marketing Interests & Royalty Payments"):
+        assert label in row, f"the Upstream row must keep {label} in the reference (no dilution)"
+    assert "royalty measurement are Upstream" not in row
 
 
 def test_build_status_says_the_boundary_is_set():

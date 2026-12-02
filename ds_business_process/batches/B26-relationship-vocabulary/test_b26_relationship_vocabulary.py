@@ -327,7 +327,8 @@ LATER = {"batches/B30-system-module/sources.csv", "batches/B31-organization-modu
          "batches/B36-ehs-processes/sources.csv", "batches/B37-core-c2-processes/sources.csv",
          "batches/B41-hr-it-additions/sources.csv",  # batch B41, DSBP-DEC-0116, adds 5, which only its new processes cite
          "batches/B43-procurement-lubricants/sources.csv",  # batch B43, DSBP-DEC-0118, adds 6
-         "batches/B40-finance-tax/sources.csv"}  # batch B40, DSBP-DEC-0115, adds 3
+         "batches/B40-finance-tax/sources.csv",  # batch B40, DSBP-DEC-0115, adds 3
+         "batches/B50-lact-boundary/sources.csv"}  # batch B50, DSBP-DEC-0130, adds 3
 LISTED_IN = "batches/B26-relationship-vocabulary/sources.csv"
 
 
