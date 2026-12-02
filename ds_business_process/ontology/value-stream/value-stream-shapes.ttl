@@ -1,0 +1,140 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shp: <https://w3id.org/ds-bp/ontology/modules/value-stream/shapes/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shp:Capability a sh:NodeShape ;
+    sh:property [ sh:message "The target of alignsToProcessGroup is a process of the core." ;
+            sh:minCount 0 ;
+            sh:nodeKind sh:IRI ;
+            sh:path dsbp:alignsToProcessGroup ;
+            sh:pattern "^https://w3id\\.org/ds\\-bp/ontology/process/DSBP-P-[0-9]{6}$" ] ;
+    sh:targetClass dsbp:Capability .
+
+shp:MeasureLink a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "A measure link cites its basis." ;
+            sh:minCount 1 ;
+            sh:path dcterms:bibliographicCitation ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path [ sh:inversePath dsbp:measureLink ] ],
+        [ sh:maxCount 1 ;
+            sh:message "A measure link names exactly one measure (its class waits for the kpi batch)." ;
+            sh:minCount 1 ;
+            sh:path dsbp:measure ],
+        [ sh:in ( <https://w3id.org/ds-bp/ontology/measure-relationship/informs> <https://w3id.org/ds-bp/ontology/measure-relationship/benchmarks> <https://w3id.org/ds-bp/ontology/measure-relationship/measures-performance> ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path dsbp:relationship ] ;
+    sh:targetClass dsbp:MeasureLink .
+
+shp:Named a sh:NodeShape ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:languageIn ( "en" ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path skos:prefLabel ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path skos:notation ],
+        [ sh:datatype rdf:langString ;
+            sh:maxCount 1 ;
+            sh:minCount 0 ;
+            sh:path skos:definition ],
+        [ sh:message "An item cites a public source when it has one of its own; the items 1.2 took from internal slides rest on the core processes they realize." ;
+            sh:minCount 0 ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcterms:source ] ;
+    sh:targetClass dsbp:Capability,
+        dsbp:Stage,
+        dsbp:ValueStream,
+        dsbp:ValueStreamProcess .
+
+shp:Stage a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:minInclusive 1 ;
+            sh:path dsbp:sequence ],
+        [ sh:maxCount 1 ;
+            sh:message "A stage belongs to exactly one value stream." ;
+            sh:minCount 1 ;
+            sh:path [ sh:inversePath dsbp:hasStage ] ],
+        [ sh:class dsbp:ValueStreamProcess ;
+            sh:minCount 1 ;
+            sh:path dsbp:hasProcess ] ;
+    sh:targetClass dsbp:Stage .
+
+shp:ValueStream a sh:NodeShape ;
+    sh:property [ sh:class dsbp:Capability ;
+            sh:minCount 1 ;
+            sh:path dsbp:usesCapabilityInStream ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 0 ;
+            sh:path dsbp:trigger ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 0 ;
+            sh:path dsbp:outcome ],
+        [ sh:class dsbp:Stage ;
+            sh:minCount 1 ;
+            sh:path dsbp:hasStage ] ;
+    sh:targetClass dsbp:ValueStream .
+
+shp:ValueStreamProcess a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "A value-stream process sits in exactly one stage." ;
+            sh:minCount 1 ;
+            sh:path [ sh:inversePath dsbp:hasProcess ] ],
+        [ sh:class dsbp:Capability ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path dsbp:usesCapability ],
+        [ sh:message "The target of realizes is a process of the core." ;
+            sh:minCount 0 ;
+            sh:nodeKind sh:IRI ;
+            sh:path dsbp:realizes ;
+            sh:pattern "^https://w3id\\.org/ds\\-bp/ontology/process/DSBP-P-[0-9]{6}$" ],
+        [ sh:datatype rdf:langString ;
+            sh:maxCount 1 ;
+            sh:minCount 0 ;
+            sh:path skos:scopeNote ],
+        [ sh:maxCount 4 ;
+            sh:minCount 0 ;
+            sh:path dsbp:produces ],
+        [ sh:maxCount 4 ;
+            sh:minCount 0 ;
+            sh:path dsbp:consumes ],
+        [ sh:class dsbp:ValueStreamProcess ;
+            sh:minCount 0 ;
+            sh:path dsbp:feeds ],
+        [ sh:class dsbp:ValueStreamProcess ;
+            sh:minCount 0 ;
+            sh:path dsbp:informs ],
+        [ sh:class dsbp:ValueStreamProcess ;
+            sh:minCount 0 ;
+            sh:path dsbp:loopsTo ],
+        [ sh:class dsbp:MeasureLink ;
+            sh:minCount 0 ;
+            sh:path dsbp:measureLink ] ;
+    sh:targetClass dsbp:ValueStreamProcess .
+
+[] sh:maxCount 0 ;
+    sh:path dsbp:measureKind .
+
+[] sh:maxCount 0 ;
+    sh:path dsbp:kpiCandidate .
+
+[] rdf:first [ sh:class dsbp:DataProduct ] ;
+    rdf:rest ( [ sh:class dsbp:DataProductLine ] ) .
+
+[] rdf:first [ sh:class dsbp:DataProduct ] ;
+    rdf:rest ( [ sh:class dsbp:DataProductLine ] ) .
+

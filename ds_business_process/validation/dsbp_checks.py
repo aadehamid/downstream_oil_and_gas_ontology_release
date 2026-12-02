@@ -96,7 +96,13 @@ ROOT = Path(__file__).resolve().parents[2]
 RELEASES = ROOT / "business_architecture" / "ontology" / "releases"
 BASELINE_CORE = RELEASES / "core" / "2.4.0" / "core.ttl"
 # The 1.2 release each migrated module starts from (generalization.md, rule 1); V1 guards each one's manifest.
-MODULE_BASELINES = {"lane": RELEASES / "lane" / "1.1.0" / "lane.ttl"}
+MODULE_BASELINES = {"lane": RELEASES / "lane" / "1.1.0" / "lane.ttl",
+                    "value-stream": RELEASES / "value-stream" / "1.2.0" / "value-stream.ttl"}
+# A module whose local path would land in a folder that means something else in the new namespace takes a path that
+# states its meaning (the naming rule, decision pack 2, TECH-Q-5): value-stream's processes are not the core's
+# processes, so `.../modules/value-stream/process/x` moves to `dsbp:value-stream-process/x`, not to the core's
+# `dsbp:process/` folder (DSBP-DEC-0109).
+MODULE_PATHS = {"value-stream": {"process/": "value-stream-process/"}}
 WORKING_CORE = Path(__file__).resolve().parents[1] / "ontology" / "core" / "core.ttl"
 TERMS = Path(__file__).resolve().parents[1] / "registers" / "company-terms.csv"
 ALLOWED = Path(__file__).resolve().parents[1] / "registers" / "company-terms-allowed.csv"
@@ -625,7 +631,12 @@ def _same_predicate(p: URIRef) -> URIRef:
     is dropped, so `.../modules/lane/officeLane` is `dsbp:officeLane` (DSBP-DEC-0102)."""
     m = OLD_MODULE_TERM.fullmatch(str(p))
     if m:
-        return URIRef(str(DSBP) + m.group(2))
+        path = m.group(2)
+        for old, new in MODULE_PATHS.get(m.group(1), {}).items():
+            if path.startswith(old):
+                path = new + path[len(old):]
+                break
+        return URIRef(str(DSBP) + path)
     if str(p).startswith(OLD_SOURCE):
         return URIRef(NEW_SOURCE + str(p)[len(OLD_SOURCE):])
     return p
@@ -715,12 +726,15 @@ def _others(g: rdflib.Graph, mapping: dict[str, str], ignore: frozenset,
 
 
 def only_approved_changed(baseline: rdflib.Graph, candidate: rdflib.Graph, rows: list[dict],
-                          approved: set[str], ignore: frozenset = frozenset(), module: bool = False) -> list[str]:
+                          approved: set[str], ignore: frozenset = frozenset(), module: bool = False,
+                          refs: list[dict] | None = None) -> list[str]:
     """``ignore`` names predicates that a batch changes on every concept by an approved rule, such as
     skos:notation, which the ID batch moves to the migration map (DSBP-DEC-0031). With ``module``, ``rows`` are a
     module's placement rows, and the placed processes' new IRIs are compared through their rows, not as other
-    subjects, since the processes themselves live in the core."""
-    mapping = old_to_new(rows)
+    subjects, since the processes themselves live in the core. ``refs`` are the core's process map rows, for a module
+    whose statements point at the core's processes as objects (value-stream's `realizes`, DSBP-DEC-0109): each kept
+    process's old IRI is read as its new one, and nothing else is checked for them here."""
+    mapping = old_to_new([r for r in refs or [] if r["status"] in KEEPS_IRI]) | old_to_new(rows)
     fails = []
     for r in rows:
         if r["status"] == "excluded" and local_id(r["baseline_iri"]) not in approved:
@@ -1007,7 +1021,9 @@ def _public(g: rdflib.Graph, src: URIRef) -> list[str]:
 
 
 def evidence(baseline: rdflib.Graph, candidate: rdflib.Graph, rows: list[dict],
-             ns: rdflib.Namespace = CORE) -> list[str]:
+             ns: rdflib.Namespace = CORE, records: rdflib.Graph | None = None) -> list[str]:
+    """V6. A module may cite a source whose record is the core's, so a module run passes the core in `records` too."""
+    records = candidate if records is None else records
     back = {r["new_iri"]: r["baseline_iri"] for r in rows if r.get("new_iri")}
     fails = []
     for s in sorted(set(candidate.subjects(SKOS.definition, None)), key=str):
@@ -1016,7 +1032,7 @@ def evidence(baseline: rdflib.Graph, candidate: rdflib.Graph, rows: list[dict],
         olds = [back.get(str(s)), str(s), str(s).replace(str(DSBP), str(ns), 1)]
         if any(o and set(baseline.objects(URIRef(o), SKOS.definition)) == new_defs for o in olds):
             continue  # definition unchanged: the predecessor's provenance stands
-        problems = [(src, _public(candidate, src)) for src in candidate.objects(s, DCTERMS.source)]
+        problems = [(src, _public(records, src)) for src in candidate.objects(s, DCTERMS.source)]
         internal = [src for src, miss in problems if miss == ["a public source (this one is internal)"]]
         if internal:
             fails.append(f"V6: {local_id(str(s))} has a new or changed definition that still cites an internal "
@@ -1221,10 +1237,11 @@ def main(argv: list[str] | None = None) -> int:
         checks = {
             "V1": lambda: baseline_untouched(),
             "V2": lambda: module_moved(baseline, term_rows, candidate, rows, ns),
-            "V3": lambda: only_approved_changed(baseline, candidate, placements, approved, ignore, module=True),
+            "V3": lambda: only_approved_changed(baseline, candidate, placements, approved, ignore, module=True,
+                                                refs=rows),
             "V4": lambda: structure(candidate, a.shapes, core),
             "V5": lambda: company_neutral(candidate),
-            "V6": lambda: evidence(baseline, candidate, placements, ns),
+            "V6": lambda: evidence(baseline, candidate, term_rows, ns, candidate + core),
             "V7": lambda: relationships_kept(baseline, candidate, placements, removals),
             "V8": lambda: logic(candidate),
             "V9": v9,

@@ -1,0 +1,39 @@
+{
+  "module": "value-stream",
+  "version": "1.0.0",
+  "release_candidate": true,
+  "released": false,
+  "ontology_iri": "https://w3id.org/ds-bp/ontology/modules/value-stream",
+  "ontology_iri_status": "provisional: the release batch settles it with the core's own IRI, and changes the module, the shapes prefix and the approved list together",
+  "requires": {
+    "core": {
+      "path": "ds_business_process/ontology/core/core.ttl",
+      "version": "the working core; no release yet, so no version or checksum to pin"
+    }
+  },
+  "baseline": {
+    "module": "value-stream",
+    "version": "1.2.0",
+    "path": "business_architecture/ontology/releases/value-stream/1.2.0/value-stream.ttl"
+  },
+  "decisions": [
+    "DSBP-DEC-0109"
+  ],
+  "questions": {
+    "10": [
+      "q10a-capability-processes",
+      "q10b-value-stream-processes"
+    ]
+  },
+  "evidence": "Commercial Hydrocarbon Lifecycle and Order to Cash: evidence class I, each value-stream process realizing processes the core keeps, whose sources are in the core; Crude to Customer: EIA (tier 1) for its stages and processes, with the stages and their order as evidence class I",
+  "owed": {
+    "kpi": "the range of measure (the kpi module's measure class) and 6 held measure links: crack spreads twice, refining margin per barrel twice, refining operating expense per barrel and turnaround cost per barrel (decision pack 2: 5 re-pointed when the kpi batch lands, turnaround cost stays held)",
+    "data-product": "the produces and consumes links of 1.2's value-stream processes and the 12 scope notes that name a data product"
+  },
+  "triples": 893,
+  "approved_by": null,
+  "files": {
+    "value-stream-shapes.ttl": "296b1b9337afa72f5e270d4ad55bcaee97c82f74bd3cecc0615d8e03fe7bedb0",
+    "value-stream.ttl": "673f53dc7c109a8d27217db8c8b8acc123cde57988c9a2547dc997845a4b6b3c"
+  }
+}
