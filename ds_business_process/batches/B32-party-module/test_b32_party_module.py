@@ -723,6 +723,17 @@ def test_the_approved_list_holds_only_items_with_a_reason(outputs, map_rows, mod
     assert len(approved) == len(set(approved))
 
 
+def test_no_excluded_term_is_on_the_approved_list_under_the_new_namespace(outputs, map_rows):
+    """Decision pack 8, Part 8 (under DSBP-DEC-0104): an excluded 1.2 term, such as a flow named after a system, a
+    property named after one company or party's `feeds`, is approved by its map row, never listed under the new
+    namespace, where it would read as a reference term. V3 still passes on the module without them."""
+    approved = set(outputs["approved"].split())
+    excluded = {r["baseline_iri"] for r in map_rows if r["status"] == "excluded"}
+    assert approved & {d.moved_iri(x) for x in excluded} == set()
+    assert str(d.DSBP) + "feeds" not in approved
+    assert not [x for x in approved if x.startswith(str(d.DSBP) + "flow/")]
+
+
 def test_the_manifest_names_the_core_the_questions_and_hashes_its_files(outputs):
     m = json.loads(outputs["manifest"])
     assert m["ontology_iri"] == str(b32.ONTOLOGY) and m["release_candidate"] is True and m["approved_by"] is None
@@ -833,8 +844,12 @@ def test_the_decision_row_holds_the_figures(counts):
     assert figures(r"`migration/party-files.csv` holds the module's N rows", cells[2]) == [c["files"]]
     assert "decided by stand-in" in cells[3] and "decision pack 2" in cells[3]
     assert cells[3].endswith("Applying it: delegated under DSBP-DEC-0040.") or \
-        ("Applying it: delegated under DSBP-DEC-0040. Independent reviewer (Claude Fable 5.2):" in cells[3]
-         and cells[3].endswith("only the status of this decision changed, here, in B32's README and in BUILD-STATUS."))
+        ("Applying it: delegated under DSBP-DEC-0040. Independent reviewer:" in cells[3]
+         and (cells[3].endswith("only the status of this decision changed, here, in B32's README and in BUILD-STATUS.")
+              or cells[3].endswith("The pack 8 fix awaits a quick check.")))
+    if cells[3].endswith("The pack 8 fix awaits a quick check."):
+        assert "Part 8 check, decided by stand-in under DSBP-DEC-0104 (decision pack 8)" in cells[3]
+        assert "6806013 (the reviewed commit) is " in cells[3]
     assert not re.search(r"\d held", text)
 
 

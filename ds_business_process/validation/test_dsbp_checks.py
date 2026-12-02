@@ -1709,6 +1709,40 @@ def test_v3_in_module_mode_passes_a_move_and_fails_an_unapproved_change(lane_bas
     assert any("OfficeLane" in f for f in fails)
 
 
+def test_v3_in_module_mode_approves_a_removed_term_by_its_map_row(lane_baseline, lane_rows, lane_candidate):
+    """A term or source record the module's map excludes, and the candidate removes, needs no line on the approved
+    list (decision pack 8, Part 8, under DSBP-DEC-0104); a removed one the map keeps still fails."""
+    placements = d.split_module_rows(lane_rows, LANE_NS)[2]
+    header = {str(LANE_NS).rstrip("/"), f"{d.DSBP}modules/lane"}
+    lanes = {str(d._same_predicate(t)) for t in d.module_terms(lane_baseline, LANE_NS)}
+    excluded = frozenset(r["baseline_iri"] for r in lane_rows if r["status"] == "excluded")
+    assert str(OLD_LANE_SOURCE) in excluded
+    assert any("office-lanes" in f for f in d.only_approved_changed(lane_baseline, lane_candidate, placements,
+                                                                    header | lanes, module=True))
+    assert d.only_approved_changed(lane_baseline, lane_candidate, placements, header | lanes, module=True,
+                                   excluded=excluded) == []
+    bad = copy(lane_candidate)
+    bad.remove((d.DSBP.OfficeLanes, None, None))
+    fails = d.only_approved_changed(lane_baseline, bad, placements, header | (lanes - {str(d.DSBP.OfficeLanes)}),
+                                    module=True, excluded=excluded)
+    assert any("OfficeLanes" in f for f in fails)
+
+
+def test_no_approved_list_names_an_excluded_term_under_the_new_namespace():
+    """An approved list that named an excluded 1.2 term under the new namespace would read as if the reference held
+    it (decision pack 8, Part 8, under DSBP-DEC-0104). Every module's approved list is read: each module that
+    MODULE_BASELINES names."""
+    migration = Path(d.__file__).resolve().parents[1] / "migration"
+    checked = []
+    for name in sorted(d.MODULE_BASELINES):
+        path, term_map = migration / f"{name}-approved.txt", migration / f"{name}-term-map.csv"
+        moved = {d.moved_iri(r["baseline_iri"]) for r in d.read_map(term_map) if r["status"] == "excluded"}
+        moved = {x for x in moved if x.startswith(str(d.DSBP))}
+        assert d.read_approved(path) & moved == set(), path.name
+        checked.append(name)
+    assert {"lane", "party"} <= set(checked)
+
+
 def test_v6_in_module_mode_reads_a_lane_definition_against_its_old_iri(lane_baseline, lane_rows, lane_candidate):
     placements = d.split_module_rows(lane_rows, LANE_NS)[2]
     assert d.evidence(lane_baseline, lane_candidate, placements, LANE_NS) == []

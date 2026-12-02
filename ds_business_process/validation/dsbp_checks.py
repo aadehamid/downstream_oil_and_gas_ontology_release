@@ -58,8 +58,8 @@ A module after the core (new-module.md) is checked with --module <name>: the bas
 still the core's process map; --term-map is the module's map, with one row for each of its terms, for each source
 record it names under the old source namespace, and for each process it places (a placement row pairs the placed
 process's old IRI with the new IRI the core's process map gives it). V2 then checks the module's terms, sources and
-placements (module_moved), and that each retained term keeps its labels (skos:prefLabel, rdfs:label), definition, notation, scheme, top-concept link and range; V3 compares the module's subjects; V4 runs the module's shapes over the module and the
-core together; V5, V6 and V8 read the module; V7 has nothing to compare, since a module holds no process-to-process
+placements (module_moved), and that each retained term keeps its labels (skos:prefLabel, rdfs:label), definition, notation, scheme, top-concept link and range; V3 compares the module's subjects, approving by its map row each excluded term the module removes; V4 runs the
+module's shapes over the module and the core together; V5, V6 and V8 read the module; V7 has nothing to compare, since a module holds no process-to-process
 statement of the core.
 
 Usage, from the repository root:
@@ -726,12 +726,16 @@ def _others(g: rdflib.Graph, mapping: dict[str, str], ignore: frozenset,
 
 
 def only_approved_changed(baseline: rdflib.Graph, candidate: rdflib.Graph, rows: list[dict],
-                          approved: set[str], ignore: frozenset = frozenset(), module: bool = False) -> list[str]:
+                          approved: set[str], ignore: frozenset = frozenset(), module: bool = False,
+                          excluded: frozenset = frozenset()) -> list[str]:
     """``ignore`` names predicates that a batch changes on every concept by an approved rule, such as
     skos:notation, which the ID batch moves to the migration map (DSBP-DEC-0031). With ``module``, ``rows`` are a
     module's placement rows, and the placed processes' new IRIs are compared through their rows, not as other
-    subjects, since the processes themselves live in the core."""
+    subjects, since the processes themselves live in the core. ``excluded`` names the old IRIs the module's map
+    excludes: a term or source record among them that the candidate removes is approved by its map row, so the
+    approved list never names it under the new namespace (decision pack 8, Part 8, under DSBP-DEC-0104)."""
     mapping = old_to_new(rows)
+    gone = {_same_predicate(URIRef(x)) for x in excluded}
     fails = []
     for r in rows:
         if r["status"] == "excluded" and local_id(r["baseline_iri"]) not in approved:
@@ -761,6 +765,8 @@ def only_approved_changed(baseline: rdflib.Graph, candidate: rdflib.Graph, rows:
         names = {local_id(str(s)), str(s)}
         if str(s).startswith(NEW_SOURCE) and not after.get(s):
             names.add(OLD_SOURCE + str(s)[len(NEW_SOURCE):])
+        if s in gone and not after.get(s):
+            continue
         if before.get(s, set()) != after.get(s, set()) and not names & approved:
             fails.append(f"V3: {s} is not a process, changed, and is not on the approved list "
                          f"({len(before.get(s, set()) - after.get(s, set()))} statements removed, "
@@ -1251,10 +1257,12 @@ def main(argv: list[str] | None = None) -> int:
         core = load(a.core)
         term_rows = read_map(a.term_map)
         placements = split_module_rows(term_rows, ns)[2]
+        excluded = frozenset(r["baseline_iri"] for r in term_rows if r["status"] == "excluded")
         checks = {
             "V1": lambda: baseline_untouched(),
             "V2": lambda: module_moved(baseline, term_rows, candidate, rows, ns),
-            "V3": lambda: only_approved_changed(baseline, candidate, placements, approved, ignore, module=True),
+            "V3": lambda: only_approved_changed(baseline, candidate, placements, approved, ignore, module=True,
+                                                excluded=excluded),
             "V4": lambda: structure(candidate, a.shapes, core),
             "V5": lambda: company_neutral(candidate),
             "V6": lambda: evidence(baseline, candidate, placements, ns),

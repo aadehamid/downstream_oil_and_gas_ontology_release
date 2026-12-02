@@ -430,13 +430,16 @@ def names_gone_shape(shapes: rdflib.Graph, shape: URIRef, gone: set) -> bool:
 
 # The map, approved list and files map ---------------------------------------------------------------------------------
 
-def approved(baseline: rdflib.Graph, module: rdflib.Graph) -> list[str]:
+def approved(baseline: rdflib.Graph, module: rdflib.Graph, rows: list[dict]) -> list[str]:
     """What check V3 sees change, as it reads the two graphs: each named subject whose statements differ once its IRIs
-    are moved, the removed ones under their old source IRI too. The batch test checks that each has a reason."""
+    are moved. A term or source record the map excludes, and the module removes, is approved by its map row and is
+    not listed: under the new namespace it would read as a reference term (decision pack 8, Part 8, under
+    DSBP-DEC-0104). The batch test checks that each item has a reason."""
     before, after = d._others(baseline, {}, frozenset()), d._others(module, {}, frozenset())
+    gone = {d.moved_iri(r["baseline_iri"]) for r in rows if r["status"] == "excluded"}
     items = set()
     for s in set(before) | set(after):
-        if before.get(s, set()) != after.get(s, set()):
+        if before.get(s, set()) != after.get(s, set()) and not (str(s) in gone and not after.get(s)):
             items.add(str(s))
     return sorted(items)
 
@@ -616,7 +619,7 @@ def build() -> dict:
         w.writeheader()
         w.writerows(data)
         out[key] = buf.getvalue()
-    out["approved"] = "".join(f"{x}\n" for x in approved(baseline, module))
+    out["approved"] = "".join(f"{x}\n" for x in approved(baseline, module, rows))
     graph = module + core
     for q in QUERIES:
         out[f"query:{q}"] = migrated_query(q)
