@@ -157,8 +157,9 @@ def test_t2_fails_on_a_copy_with_a_sixth_value_or_a_second_label(module):
 
 def listed_sources() -> dict[str, dict]:
     rows = read_csv("sources.csv")
-    with (HERE.parent / "B32-party-module" / "sources.csv").open(newline="", encoding="utf-8") as fh:
-        rows += [r for r in csv.DictReader(fh) if r["key"] in b46.REUSED_SOURCES]
+    for key, batch in b46.REUSED_SOURCES.items():
+        with (HERE.parent / batch / "sources.csv").open(newline="", encoding="utf-8") as fh:
+            rows += [r for r in csv.DictReader(fh) if r["key"] == key]
     return {r["url"]: r for r in rows}
 
 
@@ -307,10 +308,12 @@ def test_t6_nothing_about_a_core_process_but_its_mode(module, core):
 
 
 def test_t6_no_core_file_changes():
-    out = subprocess.run(["git", "diff", "--name-only", "b4ddd6d", "--", "ds_business_process/ontology/core",
+    """No commit of this batch changes a core file. Since the integration on the B40 chain (DSBP-DEC-0126), later core
+    batches change the core after b4ddd6d, so the test reads the batch's own commits, not a diff against that base."""
+    out = subprocess.run(["git", "log", "--format=%h %s", "--grep=^DSBP B46", "--", "ds_business_process/ontology/core",
                           "ds_business_process/migration"], cwd=REPO, capture_output=True, text=True)
     if out.returncode != 0:
-        pytest.skip("git or the base commit is not available")
+        pytest.skip("git or the history is not available")
     assert out.stdout.split() == []
 
 

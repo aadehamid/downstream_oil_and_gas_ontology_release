@@ -47,7 +47,7 @@ SH = rdflib.Namespace("http://www.w3.org/ns/shacl#")
 VALUE_NS = f"{d.DSBP}{MODULE}/"
 # Sources another batch already lists: the module repeats that batch's record word for word, so the source register
 # holds one row for each address.
-REUSED_SOURCES = {"ecfr-26-48-4081-1": "B32-party-module"}
+REUSED_SOURCES = {"ecfr-26-48-4081-1": "B32-party-module", "ecfr-49-195-2": "B31-organization-module"}
 OUT = {"module": DSBP_ROOT / "ontology" / MODULE / f"{MODULE}.ttl",
        "shapes": DSBP_ROOT / "ontology" / MODULE / f"{MODULE}-shapes.ttl",
        "manifest": DSBP_ROOT / "ontology" / MODULE / "manifest.json"}
