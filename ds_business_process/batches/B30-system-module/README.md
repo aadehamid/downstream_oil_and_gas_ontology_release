@@ -28,7 +28,7 @@ Of its 25 source records, 2 move: the vendor pages of the AVEVA PI System and of
 
 The links go too: all 306 of 1.2's supports links leave. The stand-in counted 285 that pointed at processes already out of the core; the other 21 were leads, not evidence. 1 of the 21 came back on a public source, LexisNexis Bridger Insight's link to the KYC process, now sanctions screening to DSBP-P-000624; the other 3 links below are new. The other 20 leads were not searched one by one; they stay leads, listed by the baseline's `supports` statements on retained processes.
 
-The module's own IRI is `https://w3id.org/ds-bp/ontology/modules/system`, for now. It is provisional, as the lane module's is: the release batch settles it with the core's own IRI. The title becomes "Downstream Oil and Gas Business Process Ontology: System". The module states CC BY 4.0 in `dcterms:rights` (DSBP-DEC-0009).
+The module's own IRI is `https://w3id.org/ds-bp/ontology/modules/system`, for now. It is provisional, as the lane module's is: the release batch settles it with the core's own IRI. The title becomes "Downstream Oil and Gas Business Process Ontology: System". The module records its pre-release status in `dcterms:rights`. CC BY 4.0 applies on release (DSBP-DEC-0009, decision pack 2, H-4).
 
 ## What is new
 

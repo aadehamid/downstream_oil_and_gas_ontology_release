@@ -17,7 +17,7 @@ The baseline is 1.2's release `business_architecture/ontology/releases/party/2.1
 
 In all, the map has 679 rows: 104 retained, 3 relabeled, 42 modified and 530 excluded, of which 31 are held. Most of the excluded rows are one company's own systems, fields and system codes, which leave the reference ontology (DSBP-DEC-0006). A held row is excluded for now and says what would bring it back; each note starts "held: ".
 
-The module also states CC BY 4.0 in `dcterms:rights` (DSBP-DEC-0009), takes the title "Downstream Oil and Gas Business Process Ontology: Party", and names 1.2's working files in words where 1.2 cited them by file name.
+The module records its pre-release status in `dcterms:rights`. CC BY 4.0 applies on release (DSBP-DEC-0009, decision pack 2, H-4). It takes the title "Downstream Oil and Gas Business Process Ontology: Party", and names 1.2's working files in words where 1.2 cited them by file name.
 
 ### The party roles
 

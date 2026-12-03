@@ -44,7 +44,7 @@ The module's map, `migration/value-stream-term-map.csv`, pairs every baseline te
 
 All 73 `realizes` links and 31 `alignsToProcessGroup` links of the baseline move to the processes the core's map (`migration/core-process-map.csv`) gives them. The build stops if the core does not keep a target, so no link points at an excluded or merged process (MV-S-1's condition). A new shape pattern says each target is one of the core's `DSBP-P-` processes.
 
-The module also states CC BY 4.0 (`dcterms:rights`, DSBP-DEC-0009), and its title becomes "Downstream Oil and Gas Business Process Ontology: Value Stream", the core's title with the module's name. Its own IRI becomes `https://w3id.org/ds-bp/ontology/modules/value-stream`, for now. It is provisional, as the lane module's is: the core's own IRI is still 1.2's and waits for the release, and the release batch settles both. Like the lane module, it names the working core by path in its manifest and does not state `dcterms:requires` (skill gap SG-34).
+The module records its pre-release status in `dcterms:rights`. CC BY 4.0 applies on release (DSBP-DEC-0009, decision pack 2, H-4). Its title becomes "Downstream Oil and Gas Business Process Ontology: Value Stream", the core's title with the module's name. Its own IRI becomes `https://w3id.org/ds-bp/ontology/modules/value-stream`, for now. It is provisional, as the lane module's is: the core's own IRI is still 1.2's and waits for the release, and the release batch settles both. Like the lane module, it names the working core by path in its manifest and does not state `dcterms:requires` (skill gap SG-34).
 
 Nothing is deprecated, and no stage, stream order or capability-use link changes.
 
