@@ -2,7 +2,7 @@
 
 This batch brings 1.2's lane module across to the new namespace, through the ontology skill's `references/new-module.md`. It is the first of the 11 modules after the core, and the smallest, so it proves the path once: the module's map, namespace, manifest, shapes and checks, and its rows of the files map.
 
-Status: applied as a candidate, DSBP-DEC-0102 (decided, delegated under DSBP-DEC-0040). There is no release: the module's 1.0.0 waits for the owner's approval (`new-module.md`, rule 4). `build_candidate.py` writes the module, its shapes and manifest under `../../ontology/lane/`, the module's map, its approved list and its files map under `../../migration/`, and competency question 9's queries and answers under `../../regression/`.
+Status: applied as a candidate, DSBP-DEC-0102 (decided, delegated under DSBP-DEC-0040). There is no release: the module's 1.0.0 waits for the owner's approval (`new-module.md`, rule 4). (Note of 2026-12-03: batch B52 adds a scope note on actualization to the operations lane, DSBP-DEC-0132; the placement of DSBP-P-000295 stays in operations.) `build_candidate.py` writes the module, its shapes and manifest under `../../ontology/lane/`, the module's map, its approved list and its files map under `../../migration/`, and competency question 9's queries and answers under `../../regression/`.
 
 ## The owner's choice
 
@@ -136,4 +136,4 @@ The two refiners' 10-K passages that the module research names (each company's r
 - L-7: the queries for question 9 return the same lanes and counts as the baseline's. Fails on a copy with one lane deleted.
 - The module passes checks V1 to V9 in module mode, V9 with the questions its manifest lists; the map has 15 rows; check V2 fails a retained term whose label, definition, notation or scheme differs from the baseline; the module adds no failure to `check_taxonomy.py` beside the core's known 4.
 - The notes sit on the class, the code list and the operations lane, and every definition term is in `definition-terms.csv`.
-- The README, the decision row and BUILD-STATUS state the figures, each computed from the data, and the written files are what the script writes, byte for byte.
+- The README, the decision row and BUILD-STATUS state the figures, each computed from the data, and the written files are what the script writes, byte for byte. (Note of 2026-12-03: batch B52's test compares the module and the manifest now, DSBP-DEC-0132. B52's build runs this script's build and adds one scope note to the operations lane, so `lane.ttl` and `manifest.json` are B52's output; the other written files are still this script's.)

@@ -77,7 +77,7 @@ The coordinator's brief also asked for a check of the office lanes against their
 - The paper puts scheduling and nominations (logistics) in the front office.
 - The paper lists actualization among the back office's functions (Section I, 3.3, and Section II, 1.4.1). DSBP-P-000295, Record Actual Quantities on Trades, is defined as bringing "the actual quantity delivered, as measured, into each trade ... so that the trade is invoiced and settled on actuals". That is the back-office work the paper describes. It sits in the operations lane only because of the owner's choice in DSBP-DEC-0102.
 
-This batch does not move it. The question went to the owner on a decision card on 2026-12-02, recommending the back office. Moving it changes batch B29's output, so it waits for the owner's answer and is then applied in B29's own build.
+This batch does not move it. The question went to the owner on a decision card on 2026-12-02, recommending the back office. Moving it changes batch B29's output, so it waits for the owner's answer and is then applied in B29's own build. (Note of 2026-12-03: the owner kept it in the operations lane, on 2026-12-02 at 23:54 UTC in the lanes thread, so nothing moves. Batch B52, DSBP-DEC-0132, adds a scope note to the operations lane saying the paper lists actualization among the back office's functions and that operations enters the actual quantities while settlement uses them; B29 is frozen, so the note is added by B52's own build step after B29's.)
 
 The transport-mode module does not replace the operations lane. The four operations processes (DSBP-P-000295, 000359, 000377 and 000390) are offices' work on physical supply, and none of their labels names a mode.
 
@@ -105,7 +105,7 @@ The module adds no competency question. The locked list has none about transport
 
 - **The module IRI.** `https://w3id.org/ds-bp/ontology/modules/transport-mode` is provisional, like every module's. The release batch settles it.
 - **The pin to the core.** The manifest names the working core by path, as the lane module's does (SG-34).
-- **DSBP-P-000295's office lane**, waiting for the owner's card.
+- **DSBP-P-000295's office lane**, waiting for the owner's card. (Note of 2026-12-03: settled; the owner kept it in operations, DSBP-DEC-0132, batch B52.)
 - **The processes the label rule leaves out**, listed above.
 - **Rack loading of other products.** Both rack passages (26 CFR 48.4081-1 and 40 CFR 60.501) are about gasoline, diesel fuel and kerosene, so the Terminal Transfer definition names only those at the rack. A source for loading other products at a rack, such as fuel oil, asphalt or LPG, is owed.
 - **A competency question** for transport modes, if the owner wants one in the locked list.

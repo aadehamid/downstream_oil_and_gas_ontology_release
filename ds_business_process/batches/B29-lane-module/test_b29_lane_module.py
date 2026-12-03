@@ -16,6 +16,8 @@ re-point the 7 processes they place, and deprecate nothing. The tests L-1 to L-7
 * The module passes checks V1 to V9 in module mode; the module adds no failure to check_taxonomy.py.
 * The README, the decision row, BUILD-STATUS and the source register state the figures, each computed from the data.
 * The written files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050), and scripts/check.sh runs this test.
+  (Note of 2026-12-03: batch B52's test compares the module and the manifest now, DSBP-DEC-0132; B52's build adds
+  one scope note to this build's module. This test still compares the other written files.)
 """
 from __future__ import annotations
 
@@ -608,7 +610,8 @@ def fresh(tmp_path_factory):
     return out
 
 
-@pytest.mark.parametrize("key", sorted(b29.OUT))
+# The module and the manifest: batch B52's test compares the module and the manifest now (DSBP-DEC-0132).
+@pytest.mark.parametrize("key", sorted(set(b29.OUT) - {"module", "manifest"}))
 def test_the_written_file_is_what_the_script_writes(fresh, key):
     path = b29.OUT[key]
     assert path.read_bytes() == (fresh / path.relative_to(DSBP_ROOT)).read_bytes()
