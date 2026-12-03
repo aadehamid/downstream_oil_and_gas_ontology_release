@@ -31,7 +31,7 @@ The module's map, `migration/value-stream-term-map.csv`, pairs every baseline te
 - **Modified (5):**
   - The property `measure` keeps its domain but loses its range, 1.2's `kpi:MeasureDefinition`, until the kpi batch settles the measure class.
   - The two 1.2 streams lose their `sourceDomain` and their citation of 1.2's internal slides, and gain a note on their evidence class (MV-S-3, MV-S-4 and MV-S-6).
-  - `retail-sales-payment`'s definition loses the clause that named one company, and it now cites EIA's "Gasoline explained: Factors affecting gasoline prices".
+  - `retail-sales-payment` covers the consumer sale, payment and the transaction record. EIA supports the retail sale and the scope note on ownership. NIST Handbook 44 supports the payment and record. The former claims about pump-price control and the brand owner's role leave the definition.
   - `planning-optimization`'s label is written with "and", and its definition loses the clause "owns the Planning & Optimization data product line", which named one of 1.2's company data product lines. What stays, "Cross-stage value chain planning and optimization capability.", now cites the three refiners' 10-Ks (Marathon Petroleum, PBF Energy and Phillips 66, fiscal 2025) that the core's DSBP-P-000002, Planning, Scheduling and Optimization, cites for the same work; their records are the core's. This batch did not re-read the three filings; it relies on the core's reading of them for DSBP-P-000002, and a term-by-term check of the shorter definition against them is owed.
 - **Other statements, on rows whose label and definition stay:** each row's note names what changed.
   - 12 scope notes that named 1.2's company data products leave, owed to the data-product batch (below).
@@ -73,7 +73,7 @@ The integration batch may also say that the system module's `SystemCapability` i
 - **VS-4.** Keep the Backcasting alternative label. Repoint the capability once the core Backcasting process is available. The current core has separate Regional Backcasting and Distribution Backcasting processes, and the shared target remains owed.
 - **NM-1.** Keep the value-stream `feeds` predicate. The migrated party module uses `worksUnderAgreement` for its agreement link and carries no `feeds` predicate.
 
-The retail payment definition cites EIA's gasoline price page. The quote register carries the passage for that retained process.
+The retail payment definition cites the EIA gasoline price page and NIST Handbook 44. The quote register records the passages for that process.
 
 ## The files map
 
