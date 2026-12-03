@@ -21,6 +21,10 @@ Status as of 2026-12-02. The owner's answers to the review pack of 2026-11-27 ar
 
 On the B34 integration branch, value-stream started: B34 applied as a candidate (DSBP-DEC-0109, amended by DSBP-DEC-0133). The module's 127 terms move to the new namespace through their migration rows. The candidate holds the two inherited streams and 58 value-stream processes. VS-3, backcasting integration, and the KPI and data-product dependencies remain open.
 
+### Card-credit relationship
+
+B56 holds the unqualified DSBP-F-000002 assertion under DSBP-DEC-0135. The earlier restoration remains in the B25 evidence ledger. The current core retains DSBP-F-000001.
+
 ## Next
 
 1. The competency questions are settled: 66 are locked (DSBP-DEC-0044, 0056 to 0060), and 41, 42, 43 and 50, about AI agents, were moved to the company layer (DSBP-DEC-0061). Questions 21, 23 and 25 ask about the same party roles as 20; the party module answers them with it, and settles the wording of 25, which still says sold-to (the buyer, DSBP-DEC-0059). Q-P2 is answered: no active consumers (DSBP-DEC-0047). The vision is approved (`VISION.md`, DSBP-DEC-0043).

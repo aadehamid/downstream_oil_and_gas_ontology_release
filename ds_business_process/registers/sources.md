@@ -2,7 +2,7 @@
 
 The sources DS_Business_Process lists and cites, in one place. `build_source_register.py` writes this page and `sources.csv` from the lists below and the working release, the core and the modules after it; edit those lists, never this page. Its test fails when the register is stale, or when the working release cites a source that no list holds.
 
-302 rows. The working release cites 268 of them. A row's count of citations is the number of things in the working release that cite it: processes and other concepts, and properties. The standards-by-module rows name a module's standards together, as the survey register lists them. APQC's process elements, which the core links as a crosswalk by `dcterms:references`, are counted in the survey register, not here.
+305 rows. The working release cites 267 of them. A row's count of citations is the number of things in the working release that cite it: processes and other concepts, and properties. The standards-by-module rows name a module's standards together, as the survey register lists them. APQC's process elements, which the core links as a crosswalk by `dcterms:references`, are counted in the survey register, not here.
 
 | Listed in | Rows |
 |---|---|
@@ -24,6 +24,7 @@ The sources DS_Business_Process lists and cites, in one place. `build_source_reg
 | `batches/B49-renewable-fuels/sources.csv` | 4 |
 | `batches/B5-definitions/sources.csv` | 27 |
 | `batches/B50-lact-boundary/sources.csv` | 3 |
+| `batches/B56-core-review-corrections/sources.csv` | 3 |
 | `batches/B7-sources/sources.csv` | 65 |
 | `batches/B6-sources/register.csv` | 47 |
 | `foundations/survey-register.md` | 30 |
@@ -56,6 +57,6 @@ The sources DS_Business_Process lists and cites, in one place. `build_source_reg
 | `src-ofac-001` | Office of Foreign Assets Control | partial | 1 | Its page is a hub, catalogue or landing page, not the work itself, so the core gives it no access date; check V6 does not count it as the public source a new or changed definition needs |
 | `src-fasb-asc326-001` | ASU 2016-13, Financial Instruments: Credit Losses (Topic 326) | not-found | 1 | No public copy found yet; the core still cites it by a minted IRI, 1.2's moved to the new namespace; check V6 does not count it as the public source a new or changed definition needs |
 | `src-api-653-001` | API 653 Aboveground Storage Tank Inspector (certification program for API Standard 653) | partial | 1 | Its page is a hub, catalogue or landing page, not the work itself, so the core gives it no access date; check V6 does not count it as the public source a new or changed definition needs |
-| `survey-apqc-pcf-downstream-petroleum` | APQC PCF, Downstream Petroleum | crosswalk only | 280 | A crosswalk only (DSBP-DEC-0005); the core cites it by a minted IRI, 1.2's moved to the new namespace, with no address or access date; check V6 does not count it as the public source a new or changed definition needs |
+| `survey-apqc-pcf-downstream-petroleum` | APQC PCF, Downstream Petroleum | crosswalk only | 279 | A crosswalk only (DSBP-DEC-0005); the core cites it by a minted IRI, 1.2's moved to the new namespace, with no address or access date; check V6 does not count it as the public source a new or changed definition needs |
 
 The full register, with each source's address, version, access date and note, is `sources.csv`.
