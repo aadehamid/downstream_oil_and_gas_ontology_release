@@ -1,2 +1,4 @@
 term,source,section,quote,how_read
 value-stream-process/retail-sales-payment,eia-gasoline-prices,Distribution and marketing,"Some retail outlets are owned and operated by refiners, and others are independent businesses that purchase gasoline from refiners and marketers for resale to the public.","Read on 2026-12-02 whole, through TinyFish fetch_content with no cache (ttl 0); the passage copied from the returned page text, list bullets written as they appear"
+value-stream-process/retail-sales-payment,nist-hb44-2026-retail-fuel,3.30 UR.3.4 p. 3-24,the total volume of the delivery; the price per liter or gallon,Official NIST PDF opened on 2026-12-03 and passage checked in extracted page text
+value-stream-process/retail-sales-payment,nist-hb44-2026-retail-fuel,3.30 UR.4.2 p. 3-26,conducting customer-initiated electronic financial transactions,Official NIST PDF opened on 2026-12-03 and passage checked in extracted page text

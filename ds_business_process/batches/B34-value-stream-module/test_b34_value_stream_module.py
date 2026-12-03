@@ -269,14 +269,24 @@ def test_v6_reads_a_source_record_the_core_holds(module, core, baseline, map_row
     assert d.evidence(baseline, module, map_rows, OLD_NS, module + core) == []
 
 
-def test_the_eia_register_covers_retail_sales_payment():
-    source, = read_csv("sources.csv")
-    assert source["key"] in EIA and source["tier"] == "1"
-    assert source["url"] == str(b34.EIA_GASOLINE)
-    retail, = read_csv("quotes.csv")
-    assert retail["source"] == source["key"]
-    assert retail["term"] == "value-stream-process/retail-sales-payment"
-    assert "independent businesses" in retail["quote"]
+def test_public_sources_cover_retail_sales_and_payment(module):
+    sources = {row["key"]: row for row in read_csv("sources.csv")}
+    assert {URIRef(row["url"]) for row in sources.values() if row["tier"] == "1"} == b34.RETAIL_SOURCES
+    retail = dsbp("value-stream-process/retail-sales-payment")
+    assert set(module.objects(retail, DCTERMS.source)) == b34.RETAIL_SOURCES
+    assert str(module.value(retail, SKOS.definition)) == (
+        "Sell motor fuel to the consumer at a retail outlet, accept payment, and record the sale."
+    )
+    assert str(module.value(retail, SKOS.scopeNote)) == (
+        "A retail outlet may be operated by a refiner or by an independent retailer."
+    )
+    quotes = read_csv("quotes.csv")
+    assert {row["source"] for row in quotes} == set(sources)
+    assert {row["term"] for row in quotes} == {"value-stream-process/retail-sales-payment"}
+    assert any("independent businesses" in row["quote"] for row in quotes if row["source"] in EIA)
+    nist_quotes = [row["quote"] for row in quotes if row["source"] == "nist-hb44-2026-retail-fuel"]
+    assert any("financial transactions" in quote for quote in nist_quotes)
+    assert any("total volume of the delivery" in quote for quote in nist_quotes)
 
 
 # VS-7: what is owed ------------------------------------------------------------------------------------------------
@@ -299,7 +309,10 @@ def test_vs7_owed_links_are_out_and_listed(module, outputs, baseline):
     assert "six measure links that wait for it" in owed["kpi"] and "12 scope notes" in owed["data-product"]
     assert len(b34.DATA_PRODUCT_NOTES) == 12 == sum(
         1 for s, _ in baseline.subject_objects(SKOS.scopeNote) if d.local_id(str(s)) in b34.DATA_PRODUCT_NOTES)
-    assert len(list(module.subject_objects(SKOS.scopeNote))) == 1
+    assert set(module.subject_objects(SKOS.scopeNote)) == {
+        (dsbp("value-stream-process/otc-review-credit-limit-risk-code"), Literal(b34.CREDIT_NOTE_NEW, lang="en")),
+        (dsbp("value-stream-process/retail-sales-payment"), Literal(b34.RETAIL_SCOPE, lang="en")),
+    }
 
 
 def test_vs7_fails_on_a_copy_with_a_data_product_link(module):
@@ -412,7 +425,7 @@ def test_the_map_has_one_row_per_term_and_source(map_rows, baseline):
 
 def test_nothing_else_changes(module, baseline, map_rows, process_rows):
     """Every baseline statement is in the module, its IRIs moved, except what the batch drops or rewrites (each
-    named here); the module adds only the header, the notes, the EIA source record and the recorded alternative label."""
+    named here); the module adds only the header, the notes, the retail source records and the recorded alternative label."""
     moves = {r["baseline_iri"]: r["new_iri"] for r in map_rows + process_rows if r.get("new_iri")}
     gone = {URIRef(r["baseline_iri"]) for r in map_rows if r["status"] == "excluded"}
 
@@ -423,9 +436,9 @@ def test_nothing_else_changes(module, baseline, map_rows, process_rows):
               if s != b34.OLD_ONTOLOGY and s not in gone and o not in gone and p not in gone
               and p not in (V.produces, V.consumes) and p not in rewritten
               and not (s == V.measure and p == RDFS.range)}
-    added = {b34.EIA_GASOLINE, b34.ONTOLOGY}
+    added = b34.RETAIL_SOURCES | {b34.ONTOLOGY}
     after = {t for t in module if t[0] not in added and t[1] not in rewritten + (SKOS.note,)
-             and not (t[1] == DCTERMS.source and t[2] == b34.EIA_GASOLINE)
+             and not (t[1] == DCTERMS.source and t[2] in b34.RETAIL_SOURCES)
              and not (t[0] == dsbp("capability/planning-optimization") and t[1] == DCTERMS.source
                       and t[2] in b34.PLANNING_SOURCES)}
     before.add((dsbp(f"capability/{b34.BACKCASTING}"), SKOS.altLabel,

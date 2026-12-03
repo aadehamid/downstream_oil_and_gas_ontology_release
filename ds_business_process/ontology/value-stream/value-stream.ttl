@@ -707,10 +707,12 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/channel-pricing-sales> .
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/retail-sales-payment> a dsbp:ValueStreamProcess ;
-    dcterms:source <https://www.eia.gov/energyexplained/gasoline/factors-affecting-gasoline-prices.php> ;
-    skos:definition "Execute the final sale to the end consumer at branded retail sites, securely process payments, and capture granular transaction data. Applicability: where independent jobbers and dealers run the sites, they make the sale and set the pump price; for the brand owner this process is an external interface, not one it performs."@en ;
+    dcterms:source <https://www.eia.gov/energyexplained/gasoline/factors-affecting-gasoline-prices.php>,
+        <https://www.nist.gov/system/files/documents/2026/01/02/2026-HB-44-Full_Document-20260102.pdf> ;
+    skos:definition "Sell motor fuel to the consumer at a retail outlet, accept payment, and record the sale."@en ;
     skos:notation "p-retail-sales-payment"^^xsd:string ;
     skos:prefLabel "Retail Sales and Payment"@en ;
+    skos:scopeNote "A retail outlet may be operated by a refiner or by an independent retailer."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000549>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000574> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/channel-pricing-sales> .
@@ -747,6 +749,12 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:title "Factors affecting gasoline prices (Gasoline explained)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.nist.gov/system/files/documents/2026/01/02/2026-HB-44-Full_Document-20260102.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2026 edition"@en ;
+    dcterms:publisher "National Institute of Standards and Technology"@en ;
+    dcterms:title "NIST Handbook 44, Section 3.30, Liquid-Measuring Devices"@en ;
+    dsbp:accessDate "2026-12-03"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/capability/commercial-risk-position-management> a dsbp:Capability ;
     skos:definition "EOD valuation of positions against closing prices; official daily P&L, VaR, and risk metrics."@en ;
