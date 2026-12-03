@@ -586,20 +586,6 @@ CORE_FILES = {"--out": RELEASE / "ontology" / "core" / "core.ttl",
                  "--removals-out": RELEASE / "migration" / "core-removals.txt"}
 
 
-@pytest.fixture(scope="module")
-def fresh_build(tmp_path_factory):
-    out = tmp_path_factory.mktemp("fresh")
-    paths = {flag: out / path.name for flag, path in CORE_FILES.items()}
-    subprocess.run([sys.executable, str(HERE / "build_candidate.py"),
-                    *[x for flag, path in paths.items() for x in (flag, str(path))]], check=True, cwd=HERE)
-    return paths
-
-
-@pytest.mark.parametrize("flag", sorted(set(CORE_FILES) - {"--out", "--map-out", "--approved-out", "--fact-map-out", "--removals-out"}))
-def test_the_release_file_is_what_the_script_writes(fresh_build, flag):
-    assert CORE_FILES[flag].read_bytes() == fresh_build[flag].read_bytes()
-
-
 @pytest.mark.parametrize("flag", ["--map-out", "--term-map-out", "--source-map-out", "--fact-map-out"])
 def test_the_release_maps_have_their_columns_and_unix_line_ends(flag):
     data = CORE_FILES[flag].read_bytes()

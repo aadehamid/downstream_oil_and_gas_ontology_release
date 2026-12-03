@@ -40,6 +40,8 @@ OUT = {
     "core": RELEASE / "ontology/core/core.ttl",
     "approved": RELEASE / "migration/core-approved.txt",
     "processes": RELEASE / "migration/core-process-map.csv",
+    "terms": RELEASE / "migration/core-term-map.csv",
+    "sources": RELEASE / "migration/core-source-map.csv",
     "facts": RELEASE / "migration/core-fact-map.csv",
     "removals": RELEASE / "migration/core-removals.txt",
 }
@@ -122,7 +124,7 @@ def revise_process_wording(graph):
 
 
 def build():
-    graph, process_rows, approved, _, _, fact_rows, removals, _ = b49.build()
+    graph, process_rows, approved, term_rows, source_rows, fact_rows, removals, _ = b49.build()
     hold_card_fact(graph, fact_rows, removals)
     approved.update(update_current_references(graph, process_rows))
     approved.update(revise_process_wording(graph))
@@ -132,14 +134,14 @@ def build():
     training_row, = (row for row in process_rows if row["new_iri"] == str(TRAINING))
     training_row["status"] = "modified"
     training_row["note"] += f"; title and definition generalized ({DECISION})"
-    return graph, approved, process_rows, fact_rows, removals
+    return graph, approved, process_rows, fact_rows, removals, term_rows, source_rows
 
 
 def write(directory=None):
-    graph, approved, processes, facts, removals = build()
+    graph, approved, processes, facts, removals, terms, sources = build()
     paths = OUT if directory is None else {key: directory / path.name for key, path in OUT.items()}
     graph.serialize(paths["core"], format="turtle")
-    for key, rows in (("processes", processes), ("facts", facts)):
+    for key, rows in (("processes", processes), ("facts", facts), ("terms", terms), ("sources", sources)):
         with paths[key].open("w", newline="", encoding="utf-8") as stream:
             writer = csv.DictWriter(stream, fieldnames=b49.MAP_COLUMNS, lineterminator="\n")
             writer.writeheader()

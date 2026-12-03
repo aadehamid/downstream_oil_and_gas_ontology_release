@@ -23,7 +23,7 @@ def built():
 
 
 def test_card_relationship_is_held_in_the_graph_and_migration(built):
-    graph, _, process_rows, rows, removals = built
+    graph, _, process_rows, rows, removals, *_ = built
     assert b56.CARD_EDGE not in graph
     assert not any(graph.triples((b56.FACT, None, None)))
     ledger_row, = (row for row in rows if row["note"].startswith(b56.SCOPE))
@@ -35,7 +35,7 @@ def test_card_relationship_is_held_in_the_graph_and_migration(built):
 
 
 def test_current_references_use_neutral_ids(built):
-    graph, _, _, _, _ = built
+    graph, *_ = built
     assert not any(b56.REFERENCE.search(str(text))
                    for predicate in (SKOS.scopeNote, SKOS.definition) for text in graph.objects(None, predicate))
     plan = URIRef(f"{d.NEW_PROC}DSBP-P-000128")
@@ -47,7 +47,7 @@ def test_current_references_use_neutral_ids(built):
 
 
 def test_training_has_a_general_label_and_public_evidence(built):
-    graph, _, process_rows, _, _ = built
+    graph, _, process_rows, *_ = built
     row, = (row for row in process_rows if row["new_iri"] == str(b56.TRAINING))
     assert row["status"] == "modified"
     assert b56.DECISION in row["note"]
@@ -59,7 +59,7 @@ def test_training_has_a_general_label_and_public_evidence(built):
 
 
 def test_b49_coprocessing_boundary_still_applies(built):
-    graph, _, _, _, _ = built
+    graph, *_ = built
     term = URIRef(f"{d.NEW_PROC}DSBP-P-000863")
     scope = " ".join(map(str, graph.objects(term, SKOS.scopeNote)))
     assert "co-processed" in scope and "Operate Refinery Process Units" in scope
@@ -72,7 +72,7 @@ def test_fact_transformation_refuses_partial_predecessor():
         b56.hold_card_fact(graph, rows, removals)
 
 
-def test_release_files_match_the_builder(tmp_path):
+def test_the_release_file_is_what_the_script_writes(tmp_path):
     b56.write(tmp_path)
     for path in RELEASE_FILES.values():
         assert path.read_bytes() == (tmp_path / path.name).read_bytes()
