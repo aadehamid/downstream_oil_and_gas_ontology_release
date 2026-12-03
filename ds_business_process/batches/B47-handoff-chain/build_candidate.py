@@ -8,11 +8,16 @@ only on the evidence rule of DSBP-DEC-0093: a tier-1 standard or regulator's rul
 public disclosures of 3 or more independent companies, checked term by term (the subject's work, the object's work and
 the predicate's meaning).
 
-This batch adds 1 fact, a new relationship with no record among 1.2's facts, under a neutral ID:
+This batch was built to add 1 fact, a new relationship with no record among 1.2's facts, under a neutral ID:
 
 * DSBP-F-000012: Administer Scheduled Shipment Loading (DSBP-P-000106) requires Blend and Certify Finished Fuels
   (DSBP-P-000734), on EPA's rule 40 CFR 1090.1310(b): a fuel manufacturer must make the gasoline and diesel
   measurements before fuel from a batch leaves the facility.
+
+Since 2026-12-03 that row is on hold, as DSBP-F-000010 and DSBP-F-000011 are: the rule bars the fuel leaving, not
+the loading, and has two exceptions, so `requires` would overstate it (the pull-request reviewer's finding; the
+owner has been asked on a card). A row whose limits start "Held: " stays in its file with its evidence and is not
+applied, so the batch adds nothing to the core.
 
 `facts.csv` has one row for each fact: its ID, ends and predicate, its evidence basis (a value of the core's
 evidence-basis list), its sources (a key of this folder's `sources.csv`, or the web address of a source already in
@@ -24,13 +29,14 @@ Scheduling on Refinery Planning and Optimization) and DSBP-F-000011 (Blend and C
 Scheduling): ISA-95's own text, as a NIST chapter gives it, does not state them, and only a NIST contractor report
 (tier 2) does. `held-sources.csv` lists those two NIST sources. Neither file enters the core; the IDs stay reserved.
 
-For each row of `facts.csv` the batch adds the direct triple and a fact node at
+For each row of `facts.csv` that is not on hold the batch adds the direct triple and a fact node at
 `https://w3id.org/ds-bp/ontology/fact/<ID>`, shaped as batch B26 left the restored facts' nodes: typed
 `dsbp:CanonicalFact`, naming its subject, predicate and object, citing every source with `dcterms:source`, each source
 it rests on (its sources less the support) with `dsbp:evidenceSource`, its basis with `dsbp:evidenceBasis`, the
 change note "Added by batch B47 under DSBP-DEC-0127." and, as its one scope note, the row's limits, so the limits of
 the evidence reach the graph (the pull request's review, 2026-12-03). The approved list gains each node and each source record added.
-The fact map, the removals list and the other maps do not change: no fact of 1.2 is restored.
+The fact map, the removals list and the other maps do not change: no fact of 1.2 is restored. A row on hold adds
+nothing.
 
 It writes the working core, the migration map, the approved list, the term map, the source map, the fact map and the
 removals list, and its test fails when a written file differs by one byte from a fresh run (DSBP-DEC-0050).
@@ -234,12 +240,17 @@ def apply(g: rdflib.Graph, facts: list[dict], sources: dict[str, dict]) -> set[s
     return approved
 
 
+def on_hold(r: dict) -> bool:
+    """A row the owner holds, or is asked to hold, out of the core: its limits start "Held: "."""
+    return r["limits"].startswith("Held: ")
+
+
 def build() -> tuple:
     """The core below with the handoff chain's facts added, each recorded by a fact node that cites its public sources;
     its maps and removals list, and its approved list with what this batch adds."""
     g, rows, approved, term_rows, source_rows, fact_rows, removals, _ = BELOW.build()
     sources = read_sources()
-    added = apply(g, read_facts(sources=sources), sources)
+    added = apply(g, [r for r in read_facts(sources=sources) if not on_hold(r)], sources)
     return g, rows, approved | added, term_rows, source_rows, fact_rows, removals
 
 

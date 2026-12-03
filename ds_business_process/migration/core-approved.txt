@@ -1325,7 +1325,6 @@ https://w3id.org/ds-bp/ontology/evidenceRow
 https://w3id.org/ds-bp/ontology/evidenceSource
 https://w3id.org/ds-bp/ontology/fact/DSBP-F-000001
 https://w3id.org/ds-bp/ontology/fact/DSBP-F-000002
-https://w3id.org/ds-bp/ontology/fact/DSBP-F-000012
 https://w3id.org/ds-bp/ontology/laterProcess
 https://w3id.org/ds-bp/ontology/linksToAncestor
 https://w3id.org/ds-bp/ontology/refinesSequence

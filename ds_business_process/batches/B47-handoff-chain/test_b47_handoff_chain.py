@@ -421,7 +421,8 @@ def test_nothing_else_changes(below, built, counts):
     assert counts["added"] == counts["direct"] + counts["on_nodes"]
     assert (counts["added"], counts["direct"], counts["on_nodes"]) == (0, 0, 0)  # 10, 1 and 9 until F-000012's hold
     assert counts["facts"] == counts["facts_before"] == 2
-    for i in range(7):
+    assert set(built[0]) == set(below[0])
+    for i in range(1, 7):
         assert built[i] == below[i], i
 
 
