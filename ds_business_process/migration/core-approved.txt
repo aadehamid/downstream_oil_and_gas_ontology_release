@@ -2062,6 +2062,7 @@ https://www.api.org/~/media/files/publications/whats%20new/580_e3%20pa.pdf
 https://www.ascm.org/globalassets/ascm_website_assets/docs/ecm/ecm-cscp.pdf
 https://www.bimco.org/contractual-affairs/bimco-contracts/contracts/laytime-definitions-for-charter-parties-2013/
 https://www.bls.gov/iif/overview/compute-nonfatal-incidence-rates.htm
+https://www.bp.com/en-ZA/about-us/what-we-do/fuels-convenience-and-ev-charging/franchising
 https://www.caseysfleetcard.com/content/dam/legal/terms-conditions/2023-tc/caseys/mc/NAPCASEMC202302NS.pdf
 https://www.ccro.org/credit-industry-standards
 https://www.ccro.org/model-risk-in-energy
@@ -2154,6 +2155,7 @@ https://www.epa.gov/renewable-fuel-standard/renewable-identification-numbers-rin
 https://www.epa.gov/sites/default/files/2020-03/documents/caa112_rmp_factsheet_march_2020_final.pdf
 https://www.ferc.gov/power-sales-and-markets/rtos-and-isos
 https://www.fmcsa.dot.gov/regulations
+https://www.franchise-circlek.com/why-circle-k
 https://www.ftc.gov/advice-guidance/competition-guidance/guide-antitrust-laws/price-discrimination-robinson-patman-violations
 https://www.ftc.gov/business-guidance/advertising-marketing
 https://www.hfsinclair.com/about-us/leadership/default.aspx
@@ -2226,6 +2228,7 @@ https://www.sec.gov/Archives/edgar/data/56047/000119312526054016/kex-20251231.ht
 https://www.sec.gov/Archives/edgar/data/789460/000078946026000015/wkc-20251231.htm
 https://www.sec.gov/Archives/edgar/data/821483/000082148324000018/a20240630991earningsreleas.htm
 https://www.sec.gov/Archives/edgar/data/821483/000082148326000005/parr-20251231.htm
+https://www.sec.gov/Archives/edgar/data/92344/000119312505052213/dex10iib1.htm
 https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/cvx-20251231.htm
 https://www.spr.doe.gov/reports/docs/crudeoilassaymanual.pdf
 https://www.synchrony.com/phillips66

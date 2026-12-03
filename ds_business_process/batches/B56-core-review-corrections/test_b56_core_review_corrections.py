@@ -72,6 +72,12 @@ def test_fact_transformation_refuses_partial_predecessor():
         b56.hold_card_fact(graph, rows, removals)
 
 
+def test_the_built_core_passes_v3_approval_check(built):
+    graph, approved, process_rows, *_ = built
+    baseline = d.load(d.BASELINE_CORE)
+    assert d.only_approved_changed(baseline, graph, process_rows, approved, frozenset({SKOS.notation})) == []
+
+
 def test_the_release_file_is_what_the_script_writes(tmp_path):
     b56.write(tmp_path)
     for path in RELEASE_FILES.values():

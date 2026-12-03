@@ -96,8 +96,9 @@ def revise_process_wording(graph):
         "The earlier company-specific label was generalized under the review correction. Franchise training "
         "and certification where required by agreement are covered.", lang="en")))
     graph.remove((training, DCTERMS.source, None))
+    approved = set()
     for record in b49.read_sources(HERE / "sources.csv").values():
-        b49.B5.cite(graph, training, record)
+        approved.add(b49.B5.cite(graph, training, record))
     for subject, note in list(graph.subject_objects(SKOS.scopeNote)):
         updated = str(note).replace("Train and Certify AMPM Manager", "Train Franchise Site Managers")
         if subject == training:
@@ -120,7 +121,8 @@ def revise_process_wording(graph):
         "Convert renewable feedstocks into fuels such as renewable diesel, renewable jet fuel, renewable naphtha "
         "and biodiesel at dedicated plants or at petroleum refineries converted for renewable fuel production. "
         "Examples include hydrotreating oils and fats and transesterification for biodiesel.", lang="en")))
-    return {d.local_id(str(term)) for term in (training, pretreat, production)}
+    approved.update(d.local_id(str(term)) for term in (training, pretreat, production))
+    return approved
 
 
 def build():
