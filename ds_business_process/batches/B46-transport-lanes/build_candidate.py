@@ -9,8 +9,8 @@ keep the office lanes, and also build a transport-mode module for pipeline, mari
   truck), and the terminal transfer between them that 49 CFR 195.1(b)(9)(ii) and 26 CFR 48.4081-1 describe;
 * the class `dsbp:TransportMode` of those values, and the property `dsbp:transportMode` that places a process of the
   core in a mode;
-* one placement for each process of the working core whose label names a mode, as `placements.csv` lists them, with
-  the two processes whose labels name a mode in another sense excluded with a reason.
+* one placement for each process whose label and work are specific to a mode, as `placements.csv` lists them. The ledger
+  also records the candidates whose scope is broader than the mode.
 
 Each value's definition is built from the passages in `evidence.csv`, term by term as `term-check.csv` records, and
 cites tier 1 sources only: the federal regulations of PHMSA, the Coast Guard, EPA and the IRS, read through eCFR, and
@@ -40,6 +40,7 @@ sys.path.insert(0, str(DSBP_ROOT / "validation"))
 import dsbp_checks as d  # noqa: E402
 
 DECISION = "DSBP-DEC-0126"
+PLACEMENT_DECISION = "DSBP-DEC-0134"
 MODULE = "transport-mode"
 ONTOLOGY = URIRef(f"{d.DSBP}modules/{MODULE}")
 SHAPES_NS = rdflib.Namespace(f"{ONTOLOGY}/shapes/")
@@ -55,11 +56,10 @@ OUT = {"module": DSBP_ROOT / "ontology" / MODULE / f"{MODULE}.ttl",
 TITLE = "Downstream Oil and Gas Business Process Ontology: Transport Mode"
 DESCRIPTION = ("The methods of transportation by which crude oil and petroleum products move, pipeline, marine, rail "
                "and truck, and the transfer between them at a terminal, as a code list, and the processes of the core "
-               "placed in them. A process has a mode only where its label names it; its children do not inherit it. "
+               "placed in them. A placement requires mode-specific work, and a process's children do not inherit it. "
                "A new module, with no predecessor in KPI Store 1.2; it stands beside the office-lane module, which "
                "places processes by office, not by mode.")
-RIGHTS = ("Licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0), "
-          "https://creativecommons.org/licenses/by/4.0/.")
+RIGHTS = "Pre-release working copy. On release this module is licensed under CC BY 4.0."
 CLASS_DEFINITION = ("A method of transportation by which crude oil or petroleum products move, or the transfer between "
                     "methods at a terminal.")
 SCHEME_DEFINITION = ("The methods of transportation of crude oil and petroleum products, pipeline, marine, rail and "
@@ -71,7 +71,8 @@ SCHEME_NOTE = ("The values are not declared disjoint, and a process may have mor
                "fleet and secondary distribution (truck) and the lifting forecasts and nominations at terminals; no "
                "mode on a process does not mean it is not specific to one.")
 PROPERTY_DEFINITION = ("The method of transportation, or the transfer between methods at a terminal, that a process is "
-                       "specific to. Only the node whose label names a mode has one; its children do not inherit it.")
+                       "specific to. The label identifies a candidate. A process qualifies when its work is specific to that transport "
+                       "method or terminal transfer, including work that supports that service. Children do not inherit the placement.")
 PROPERTY_SOURCES = ("eia-receipts-by-method", "ecfr-49-195-1")
 CLASS_SOURCES = ("eia-receipts-by-method", "eia-receipts-definitions", "ecfr-49-195-1")
 
@@ -240,7 +241,7 @@ def manifest(module_text: bytes, shapes_text: bytes, triples: int) -> str:
                               "version": "the working core; no release yet, so no version or checksum to pin"}},
         "baseline": None,
         "baseline_note": "a new module with no predecessor in KPI Store 1.2, so it has no migration map",
-        "decisions": [DECISION],
+        "decisions": [DECISION, PLACEMENT_DECISION],
         "questions": {},
         "evidence": f"{c['sources']} tier 1 sources (federal regulations read through eCFR, and the EIA's tables and "
                     f"glossary), {c['passages']} quoted passages in batch B46's evidence.csv",

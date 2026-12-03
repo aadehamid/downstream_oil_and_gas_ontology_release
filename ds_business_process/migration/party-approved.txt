@@ -3,11 +3,13 @@ https://oecd.org/content/dam/oecd/en/publications/reports/2013/11/competition-in
 https://raw.githubusercontent.com/edmcouncil/fibo/master/FBC/DebtAndEquities/Guaranty.rdf
 https://raw.githubusercontent.com/edmcouncil/fibo/master/FBC/ProductsAndServices/ClientsAndAccounts.rdf
 https://raw.githubusercontent.com/edmcouncil/fibo/master/FND/Agreements/Contracts.rdf
+https://uscode.house.gov/us/usc/t15/s2802/
 https://w3id.org/ds-bp/ontology/Brand
 https://w3id.org/ds-bp/ontology/CustomerAccount
 https://w3id.org/ds-bp/ontology/PartyRole
 https://w3id.org/ds-bp/ontology/Product
 https://w3id.org/ds-bp/ontology/Site
+https://w3id.org/ds-bp/ontology/SiteBrandAssignment
 https://w3id.org/ds-bp/ontology/accountFacet
 https://w3id.org/ds-bp/ontology/agreement-type
 https://w3id.org/ds-bp/ontology/agreement-type/brand-license
@@ -87,6 +89,7 @@ https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-63/subpart-BBB
 https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-63/subpart-CCCCCC/section-63.11132
 https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf
 https://www.gs1.org/sites/gs1/files/docs/eancom/ean02s3/part3/dc38.htm
+https://www.iea.org/articles/oil-market-report-glossary
 https://www.law.cornell.edu/uscode/text/15/2801
 https://www.petrocard.com/fleet-cards/cardlock-network/
 https://www.quickfuel.com/

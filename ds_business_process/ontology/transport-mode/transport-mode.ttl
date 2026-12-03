@@ -6,8 +6,8 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/ds-bp/ontology/modules/transport-mode> a owl:Ontology ;
-    dcterms:description "The methods of transportation by which crude oil and petroleum products move, pipeline, marine, rail and truck, and the transfer between them at a terminal, as a code list, and the processes of the core placed in them. A process has a mode only where its label names it; its children do not inherit it. A new module, with no predecessor in KPI Store 1.2; it stands beside the office-lane module, which places processes by office, not by mode."@en ;
-    dcterms:rights "Licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/."@en ;
+    dcterms:description "The methods of transportation by which crude oil and petroleum products move, pipeline, marine, rail and truck, and the transfer between them at a terminal, as a code list, and the processes of the core placed in them. A placement requires mode-specific work, and a process's children do not inherit it. A new module, with no predecessor in KPI Store 1.2; it stands beside the office-lane module, which places processes by office, not by mode."@en ;
+    dcterms:rights "Pre-release working copy. On release this module is licensed under CC BY 4.0."@en ;
     dcterms:title "Downstream Oil and Gas Business Process Ontology: Transport Mode"@en .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000297> dsbp:transportMode <https://w3id.org/ds-bp/ontology/transport-mode/pipeline> .
@@ -18,21 +18,13 @@
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000300> dsbp:transportMode <https://w3id.org/ds-bp/ontology/transport-mode/marine> .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000301> dsbp:transportMode <https://w3id.org/ds-bp/ontology/transport-mode/terminal-transfer> .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000310> dsbp:transportMode <https://w3id.org/ds-bp/ontology/transport-mode/pipeline> .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000311> dsbp:transportMode <https://w3id.org/ds-bp/ontology/transport-mode/rail> .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000312> dsbp:transportMode <https://w3id.org/ds-bp/ontology/transport-mode/terminal-transfer> .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000320> dsbp:transportMode <https://w3id.org/ds-bp/ontology/transport-mode/truck> .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000321> dsbp:transportMode <https://w3id.org/ds-bp/ontology/transport-mode/marine> .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000395> dsbp:transportMode <https://w3id.org/ds-bp/ontology/transport-mode/terminal-transfer> .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000398> dsbp:transportMode <https://w3id.org/ds-bp/ontology/transport-mode/terminal-transfer> .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000427> dsbp:transportMode <https://w3id.org/ds-bp/ontology/transport-mode/terminal-transfer> .
 
@@ -47,12 +39,6 @@
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000692> dsbp:transportMode <https://w3id.org/ds-bp/ontology/transport-mode/pipeline> .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000693> dsbp:transportMode <https://w3id.org/ds-bp/ontology/transport-mode/pipeline> .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000694> dsbp:transportMode <https://w3id.org/ds-bp/ontology/transport-mode/terminal-transfer> .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000695> dsbp:transportMode <https://w3id.org/ds-bp/ontology/transport-mode/terminal-transfer> .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000696> dsbp:transportMode <https://w3id.org/ds-bp/ontology/transport-mode/terminal-transfer> .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000697> dsbp:transportMode <https://w3id.org/ds-bp/ontology/transport-mode/marine> .
 
@@ -72,7 +58,7 @@ dsbp:transportMode a owl:ObjectProperty ;
         <https://www.eia.gov/dnav/pet/pet_pnp_caprec_dcu_nus_a.htm> ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
-    skos:definition "The method of transportation, or the transfer between methods at a terminal, that a process is specific to. Only the node whose label names a mode has one; its children do not inherit it."@en .
+    skos:definition "The method of transportation, or the transfer between methods at a terminal, that a process is specific to. The label identifies a candidate. A process qualifies when its work is specific to that transport method or terminal transfer, including work that supports that service. Children do not inherit the placement."@en .
 
 <https://www.ecfr.gov/current/title-33/section-154.100> a dcterms:BibliographicResource ;
     dcterms:hasVersion "section 154.100: no amendment in eCFR's versions of title 33, whose earliest version of it is dated 2016-12-31"@en ;
@@ -151,6 +137,21 @@ dsbp:transportMode a owl:ObjectProperty ;
     dcterms:title "EIA Glossary, B"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
+<https://w3id.org/ds-bp/ontology/transport-mode/terminal-transfer> a skos:Concept,
+        dsbp:TransportMode ;
+    dcterms:source <https://www.ecfr.gov/current/title-26/chapter-I/subchapter-D/part-48/subpart-H/subject-group-ECFRfec64af5287e9f1/section-48.4081-1>,
+        <https://www.ecfr.gov/current/title-33/section-154.100>,
+        <https://www.ecfr.gov/current/title-40/section-60.501>,
+        <https://www.ecfr.gov/current/title-49/section-195.1>,
+        <https://www.eia.gov/tools/glossary/index.php?id=B>,
+        <https://www.eia.gov/tools/glossary/index.php?id=T> ;
+    skos:definition "The transfer of crude oil or petroleum products at a terminal: receipt by tanker, barge, or pipeline into storage, transfer between non-pipeline modes of transportation or between a non-pipeline mode and a pipeline, and delivery of gasoline, diesel fuel or kerosene at a rack into a means of transport other than a pipeline or vessel, such as delivery tank trucks."@en ;
+    skos:inScheme dsbp:TransportModes ;
+    skos:notation "terminal_transfer"^^xsd:string ;
+    skos:prefLabel "Terminal Transfer"@en ;
+    skos:scopeNote "Not a means of carriage but the transfer done at the place where crude oil or products change mode, enter storage or leave it. The U.S. Energy Information Administration's bulk terminal (a total bulk storage capacity of 50,000 barrels or more, or receipt by tanker, barge, or pipeline) and bulk station (less than 50,000 barrels, receipt by tank car or truck) are both such places. The party module's terminal site type names the facility; this value names the transfer done there."@en ;
+    skos:topConceptOf dsbp:TransportModes .
+
 <https://www.eia.gov/dnav/pet/TblDefs/pet_pnp_caprec_tbldef2.asp> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
@@ -223,20 +224,5 @@ dsbp:TransportModes a skos:ConceptScheme ;
     skos:notation "pipeline"^^xsd:string ;
     skos:prefLabel "Pipeline"@en ;
     skos:scopeNote "Under the U.S. fuel excise tax rules (26 CFR 48.4081-1), a bulk transfer is any transfer of taxable fuel (gasoline, diesel fuel and kerosene) by pipeline or vessel, so pipeline and marine are the two modes of bulk transfer there."@en ;
-    skos:topConceptOf dsbp:TransportModes .
-
-<https://w3id.org/ds-bp/ontology/transport-mode/terminal-transfer> a skos:Concept,
-        dsbp:TransportMode ;
-    dcterms:source <https://www.ecfr.gov/current/title-26/chapter-I/subchapter-D/part-48/subpart-H/subject-group-ECFRfec64af5287e9f1/section-48.4081-1>,
-        <https://www.ecfr.gov/current/title-33/section-154.100>,
-        <https://www.ecfr.gov/current/title-40/section-60.501>,
-        <https://www.ecfr.gov/current/title-49/section-195.1>,
-        <https://www.eia.gov/tools/glossary/index.php?id=B>,
-        <https://www.eia.gov/tools/glossary/index.php?id=T> ;
-    skos:definition "The transfer of crude oil or petroleum products at a terminal: receipt by tanker, barge, or pipeline into storage, transfer between non-pipeline modes of transportation or between a non-pipeline mode and a pipeline, and delivery of gasoline, diesel fuel or kerosene at a rack into a means of transport other than a pipeline or vessel, such as delivery tank trucks."@en ;
-    skos:inScheme dsbp:TransportModes ;
-    skos:notation "terminal_transfer"^^xsd:string ;
-    skos:prefLabel "Terminal Transfer"@en ;
-    skos:scopeNote "Not a means of carriage but the transfer done at the place where crude oil or products change mode, enter storage or leave it. The U.S. Energy Information Administration's bulk terminal (a total bulk storage capacity of 50,000 barrels or more, or receipt by tanker, barge, or pipeline) and bulk station (less than 50,000 barrels, receipt by tank car or truck) are both such places. The party module's terminal site type names the facility; this value names the transfer done there."@en ;
     skos:topConceptOf dsbp:TransportModes .
 

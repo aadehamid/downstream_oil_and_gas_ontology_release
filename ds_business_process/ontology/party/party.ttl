@@ -242,7 +242,7 @@ dsbp:locatedAt a owl:ObjectProperty ;
 
 <https://w3id.org/ds-bp/ontology/modules/party> a owl:Ontology ;
     dcterms:description "The parties of downstream oil and gas business: persons and organizations, the dated roles they hold, such as buyer, seller, carrier, consignee, position holder, distributor and retailer, and their accounts, agreements, sites, brands, products and customer classes, with the customer lifecycle linked to the core's processes. Definitions only, never records. Generalized from the party module of KPI Store 1.2, which this module's notes call \"1.2\"; the migration map pairs each of its terms with its new IRI or the reason it left."@en ;
-    dcterms:rights "Licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/."@en ;
+    dcterms:rights "Pre-release working copy. On release this module is licensed under CC BY 4.0."@en ;
     dcterms:title "Downstream Oil and Gas Business Process Ontology: Party"@en .
 
 dsbp:operatingModel a owl:ObjectProperty ;
@@ -517,6 +517,12 @@ dsbp:worksUnderAgreement a owl:ObjectProperty ;
     dcterms:publisher "EDM Council"@en ;
     dcterms:title "FIBO, Contracts ontology (FND/Agreements/Contracts)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://uscode.house.gov/us/usc/t15/s2802/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "online code as read"@en ;
+    dcterms:publisher "Office of the Law Revision Counsel"@en ;
+    dcterms:title "15 U.S.C. 2802, Franchise relationship"@en ;
+    dsbp:accessDate "2026-12-03"^^xsd:date .
 
 dsbp:Organization a owl:Class ;
     rdfs:label "organization"@en ;
@@ -1072,6 +1078,12 @@ dsbp:Organization a owl:Class ;
     skos:prefLabel "Transfer"@en ;
     skos:topConceptOf dsbp:transaction-kind .
 
+<https://www.iea.org/articles/oil-market-report-glossary> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "online glossary as read"@en ;
+    dcterms:publisher "International Energy Agency"@en ;
+    dcterms:title "Oil Market Report Glossary"@en ;
+    dsbp:accessDate "2026-12-03"^^xsd:date .
+
 <https://www.quickfuel.com/> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page published 2025-05-21"@en ;
     dcterms:issued "2025-05-21"^^xsd:date ;
@@ -1137,16 +1149,20 @@ dsbp:PartyRelationship a owl:Class ;
 dsbp:SiteBrandAssignment a owl:Class ;
     rdfs:label "site brand assignment"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21, What follows, item 4; the decision of 2026-10-21"@en ;
-    skos:definition "The link of a site to a brand under an agreement, from a start date to an end date. It survives a change in who owns the site. When the supply agreement expires, the site converts."@en .
+    dcterms:source <https://uscode.house.gov/us/usc/t15/s2802/>,
+        <https://www.law.cornell.edu/uscode/text/15/2801> ;
+    skos:definition "A dated association of a site with a brand under an agreement that authorizes use of that brand."@en ;
+    skos:scopeNote "Record a renewal or a site conversion when the governing agreement or a separate decision establishes it."@en .
 
 <https://w3id.org/ds-bp/ontology/product/gasoline> a skos:Concept,
         dsbp:Product ;
     dcterms:source <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf> ;
     skos:closeMatch <https://openenergyplatform.org/ontology/oeo/OEO_00000286> ;
-    skos:definition "Finished motor gasoline: a complex mixture of relatively volatile hydrocarbons, with or without small quantities of additives, blended to form a fuel suitable for use in spark-ignition engines."@en ;
+    skos:definition "A petroleum product family that includes finished motor gasoline and the blendstocks used to make it."@en ;
     skos:inScheme dsbp:product ;
     skos:notation "gasoline" ;
     skos:prefLabel "Gasoline"@en ;
+    skos:scopeNote "The finished products and the blendstocks are distinguished in EIA petroleum statistics."@en ;
     skos:topConceptOf dsbp:product .
 
 dsbp:ExternalIdentifier a owl:Class ;
@@ -1196,12 +1212,13 @@ dsbp:operating-model a skos:ConceptScheme ;
 
 <https://w3id.org/ds-bp/ontology/product/distillates> a skos:Concept,
         dsbp:Product ;
-    dcterms:source <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf> ;
-    skos:definition "Distillate fuel oil: a general classification for one of the petroleum fractions produced in conventional distillation operations."@en ;
+    dcterms:source <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf>,
+        <https://www.iea.org/articles/oil-market-report-glossary> ;
+    skos:definition "A middle-distillate petroleum product family that includes jet kerosene, heating oil and diesel."@en ;
     skos:inScheme dsbp:product ;
     skos:notation "distillates" ;
     skos:prefLabel "Distillates"@en ;
-    skos:scopeNote "EIA classes kerosene and kerosene-type jet fuel apart from distillate fuel oil; this list keeps them under distillates, as 1.2 did, as the middle distillates a refinery sells."@en ;
+    skos:scopeNote "This is the IEA middle-distillate grouping. EIA reports distillate fuel oil and kerosene-type jet fuel separately."@en ;
     skos:topConceptOf dsbp:product .
 
 dsbp:PartyRole a owl:Class ;

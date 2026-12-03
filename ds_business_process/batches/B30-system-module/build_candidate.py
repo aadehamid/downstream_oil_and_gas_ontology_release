@@ -54,6 +54,7 @@ sys.path.insert(0, str(DSBP_ROOT / "validation"))
 import dsbp_checks as d  # noqa: E402
 
 DECISION = "DSBP-DEC-0105"
+REVIEW_DECISION = "DSBP-DEC-0136"
 MODULE = "system"
 OLD_NS = d.module_namespace(MODULE)
 BASELINE = d.MODULE_BASELINES[MODULE]
@@ -86,8 +87,7 @@ DESCRIPTION = ("The class of systems a company runs, with no members in this ref
                "public source ties them to, and some with an off-the-shelf product as a labelled example. Generalized from the "
                "system module of KPI Store 1.2, which this module's notes call \"1.2\"; the migration map pairs each "
                "of its terms with its new IRI or the reason it was excluded.")
-RIGHTS = ("Licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0), "
-          "https://creativecommons.org/licenses/by/4.0/.")
+RIGHTS = "Pre-release working copy. On release this module is licensed under CC BY 4.0."
 
 # The terms 1.2's module had that stay, by their 1.2 local paths. Each kept term's new IRI is its old local path under
 # the new namespace, but the kinds' `kind/` becomes `system-kind/` (dsbp_checks.RENAMED_PATHS; decision pack 7).
@@ -175,10 +175,9 @@ CAPABILITIES = [
      "Collects, stores, processes, analyzes, reports and archives the data and information of a laboratory and its "
      "supporting processes. Laboratory information management systems (LIMS) are among its primary tools.",
      ["astm-e1578-18"]),
-    ("terminal-automation", "Terminal automation", None, None,
-     "Runs the loading rack operations of a terminal: it identifies the vehicle, customer and product, takes the "
-     "meter reading and product temperature for each delivery, corrects the metered volume to a net volume at 60 °F, "
-     "and prints the bill of lading.", ["cdfa-ctep-5521-07"]),
+    ("terminal-automation", "Terminal loading automation", None, None,
+     "Automates loading rack operations at a terminal and records the delivery and its measurements.",
+     ["cdfa-ctep-5521-07"]),
     ("sanctions-screening", "Sanctions screening", None, None,
      "Checks the names of customers and other parties, by software, against government sanctions lists, such as "
      "the list of Specially Designated Nationals (SDN) that the U.S. Treasury publishes in formats a database can "
@@ -360,6 +359,9 @@ def build_module(baseline: rdflib.Graph, core: rdflib.Graph, rows: list[dict]) -
             g.add((DSBP.SystemCapabilities, SKOS.hasTopConcept, s))
         for k in keys:
             g.add((s, DCTERMS.source, add_source(g, k)))
+    g.add((cap("terminal-automation"), SKOS.scopeNote, Literal(
+        "California certificate 5521-07 describes two certified models. Its features include printing a bill of "
+        "lading, and one model corrects metered volume to a reference temperature of 60 °F.", lang="en")))
     for link in links():
         g.add((cap(link["capability"]), DSBP.capabilityUsedIn, URIRef(d.NEW_PROC + link["process"])))
     for slug, key, product in EXAMPLES:
@@ -601,10 +603,10 @@ QUERY_TEXT = {
         "  ?capability dsbp:capabilityUsedIn ?process ; skos:prefLabel ?name .\n"
         "}\n",
     "q06b-processes-for-system":
-        "# Q6 Which processes depend on capability S? (here, terminal automation)\n"
+        "# Q6 Which processes depend on capability S? (here, terminal loading automation)\n"
         + PREFIXES +
         "SELECT ?process WHERE {\n"
-        "  ?capability skos:prefLabel \"Terminal automation\"@en ; dsbp:capabilityUsedIn ?process .\n"
+        "  ?capability skos:prefLabel \"Terminal loading automation\"@en ; dsbp:capabilityUsedIn ?process .\n"
         "}\n",
     "q69-capability-examples":
         "# Q69 Which off-the-shelf products are examples of system capability S, and which public page supports "
@@ -666,7 +668,7 @@ def manifest(module_text: bytes, shapes_text: bytes, triples: int) -> str:
                               "version": "the working core; no release yet, so no version or checksum to pin"}},
         "baseline": {"module": MODULE, "version": "1.5.0",
                      "path": "business_architecture/ontology/releases/system/1.5.0/system.ttl"},
-        "decisions": [DECISION],
+        "decisions": [DECISION, REVIEW_DECISION],
         "questions": QUESTIONS,
         "evidence": "each capability's definition and each capability-to-process link rests on a tier 1 source "
                     "(a standard, a sector standards body or a regulator), quoted in batch B30's quotes.csv and "
