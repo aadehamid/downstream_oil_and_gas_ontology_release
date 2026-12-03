@@ -8,17 +8,16 @@ MV-S-6 (decision pack 2). Each test is shown failing on a broken copy.
 * VS-2 every `realizes` and `alignsToProcessGroup` target is a process of the working core that the core's map keeps
   (the research's V-9): none is excluded and none is left at an old IRI.
 * VS-3 each of 1.2's `realizes` and `alignsToProcessGroup` links is in the module, re-pointed through the core's map,
-  and the module adds links only on the Crude to Customer stream.
+  and the module adds no new links in either relation.
 * VS-4 no value-stream term sits in the core's `dsbp:process/` folder, and no local name is declared by both the
   module and the core (the naming rule, TECH-Q-5).
 * VS-5 the labels write "&" and the abbreviations out, and no capability is called "Backcasting" (MV-S-5).
-* VS-6 the Crude to Customer stream has its 4 stages in order, each with a process that realizes only kept core
-  processes, and every item it adds cites an EIA page with a passage recorded in quotes.csv (MV-S-1).
+* VS-6 only the two migrated value streams are present.
 * VS-7 the links owed to later batches are out: no produces, consumes or measure link, no scope note naming a data
   product, no range on `measure`, and the manifest lists what is owed.
 * VS-8 the shapes conform on the module and the core, and reject a stage with two sequences and a link to an IRI
   that is not a core process.
-* VS-9 question 10's queries return the baseline's answers, moved through the maps, plus the new stream's rows.
+* VS-9 question 10's queries return the baseline's answers, moved through the maps.
 * The module passes checks V1 to V9 in module mode; the map has one row per term and source; nothing else changes.
 * The README, the decision row and BUILD-STATUS state the figures, each computed from the data.
 * The written files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050), and scripts/check.sh runs this test.
@@ -56,12 +55,11 @@ OLD_QUERIES = REPO / "business_architecture" / "ontology" / "regression" / "quer
 SH = rdflib.Namespace("http://www.w3.org/ns/shacl#")
 VS_DIR = DSBP_ROOT / "ontology" / "value-stream"
 MIGRATION = DSBP_ROOT / "migration"
-C2C_STAGES = ["crude-acquisition", "refining", "distribution", "marketing-and-sale"]
-EIA = {"eia-gasoline-prices", "eia-diesel-prices", "eia-refining-process"}
+EIA = {"eia-gasoline-prices"}
 
 
 def dsbp(path: str) -> URIRef:
-    return URIRef(f"{d.DSBP}{path}")
+    return d.DSBP[path]
 
 
 @pytest.fixture(scope="module")
@@ -174,16 +172,9 @@ def moved_links(baseline: rdflib.Graph, process_rows: list[dict]) -> set:
             for s, p, o in links(baseline, V.realizes, V.alignsToProcessGroup)}
 
 
-def c2c_subjects() -> set:
-    out = {dsbp("stream/crude-to-customer"), dsbp(f"capability/{b34.NEW_CAPABILITY['slug']}")}
-    for stage in b34.C2C_STAGES:
-        out |= {dsbp(f"stage/{stage['slug']}"), dsbp(f"value-stream-process/{stage['process']['slug']}")}
-    return out
-
-
 def vs3(module: rdflib.Graph, baseline: rdflib.Graph, process_rows: list[dict]) -> list[str]:
     want = moved_links(baseline, process_rows)
-    got = {t for t in links(module, dsbp("realizes"), dsbp("alignsToProcessGroup")) if t[0] not in c2c_subjects()}
+    got = links(module, dsbp("realizes"), dsbp("alignsToProcessGroup"))
     return [f"missing {t}" for t in sorted(want - got)] + [f"extra {t}" for t in sorted(got - want)]
 
 
@@ -212,7 +203,7 @@ def vs4(module: rdflib.Graph, core: rdflib.Graph) -> list[str]:
 
 def test_vs4_no_value_stream_term_in_the_core_process_folder_or_declared_twice(module, core):
     assert vs4(module, core) == []
-    assert len(set(module.subjects(RDF.type, dsbp("ValueStreamProcess")))) == 58 + len(b34.C2C_STAGES)
+    assert len(set(module.subjects(RDF.type, dsbp("ValueStreamProcess")))) == 58
     assert all(str(s).startswith(f"{d.DSBP}value-stream-process/")
                for s in module.subjects(RDF.type, dsbp("ValueStreamProcess")))
 
@@ -256,77 +247,35 @@ def test_vs5_fails_on_a_copy_with_an_old_label(module):
     assert len(vs5(bad)) == 2
 
 
-# VS-6: the Crude to Customer stream -------------------------------------------------------------------------------
+# VS-6: the retained streams and source records -------------------------------------------------------------------------------
 
 def read_csv(name: str) -> list[dict]:
-    with (HERE / name).open(newline="", encoding="utf-8") as fh:
-        return list(csv.DictReader(fh))
+    return d.read_map(HERE / name)
 
 
-def vs6(module: rdflib.Graph, core: rdflib.Graph) -> list[str]:
-    fails = []
-    stream = dsbp("stream/crude-to-customer")
-    stages = sorted(module.objects(stream, dsbp("hasStage")), key=lambda s: int(module.value(s, dsbp("sequence"))))
-    if [d.local_id(str(s)) for s in stages] != C2C_STAGES:
-        fails.append(f"stages {[d.local_id(str(s)) for s in stages]}")
-    if [int(module.value(s, dsbp("sequence"))) for s in stages] != list(range(1, len(stages) + 1)):
-        fails.append("the stages' sequence is not 1 to 4")
-    procs = d.processes(core)
-    for s in stages:
-        steps = list(module.objects(s, dsbp("hasProcess")))
-        targets = [o for p in steps for o in module.objects(p, dsbp("realizes"))]
-        if not steps or not targets or any(o not in procs for o in targets):
-            fails.append(f"{d.local_id(str(s))} is not realized only by core processes")
-    sources = {r["key"]: r["url"] for r in read_csv("sources.csv")}
-    sources["eia-refining-process"] = str(b34.EIA_REFINING)  # the core's record (batch B7), cited, not repeated
-    both = module + core
-    quoted = {(r["term"], sources[r["source"]]) for r in read_csv("quotes.csv") if r["quote"].strip()}
-    for s in c2c_subjects():
-        cited = list(module.objects(s, DCTERMS.source))
-        if not cited:
-            fails.append(f"{d.local_id(str(s))} cites no source")
-        for src in cited:
-            if d._public(both, src) or str(src) not in sources.values():
-                fails.append(f"{d.local_id(str(s))} cites {src}, not a complete EIA source of sources.csv")
-            if (str(s)[len(str(d.DSBP)):], str(src)) not in quoted:
-                fails.append(f"{d.local_id(str(s))} has no recorded passage from {src}")
-    return fails
-
-
-def test_vs6_crude_to_customer_has_its_four_stages_and_sources(module, core):
-    assert vs6(module, core) == []
-
-
-def test_vs6_fails_on_a_copy_without_a_stage_or_a_source(module, core):
-    bad = copy(module)
-    bad.remove((dsbp("stream/crude-to-customer"), dsbp("hasStage"), dsbp("stage/refining")))
-    assert vs6(bad, core)
-    bad = copy(module)
-    bad.remove((dsbp("stage/distribution"), DCTERMS.source, None))
-    assert vs6(bad, core)
+def test_vs6_streams_match_the_migration(module, baseline):
+    streams = {d._same_predicate(s) for s in baseline.subjects(RDF.type, V.ValueStream)}
+    assert set(module.subjects(RDF.type, dsbp("ValueStream"))) == streams
+    assert not any(dsbp("stream/crude-to-customer") in triple for triple in module)
+    assert not any(dsbp("capability/crude-oil-refining") in triple for triple in module)
 
 
 def test_v6_reads_a_source_record_the_core_holds(module, core, baseline, map_rows):
-    """The refining page's record is the core's (batch B7); the module cites it and V6 finds it there."""
-    assert (b34.EIA_REFINING, RDF.type, DCTERMS.BibliographicResource) in core
-    assert (b34.EIA_REFINING, None, None) not in module
-    alone = d.evidence(baseline, module, map_rows, OLD_NS)
-    assert any("refining-crude-oil-the-refining-process" in f for f in alone)
-    assert all("refining-crude-oil-the-refining-process" in f or "-20251231.htm" in f for f in alone)
+    for source in b34.PLANNING_SOURCES:
+        assert (source, RDF.type, DCTERMS.BibliographicResource) in core
+        assert (source, RDF.type, DCTERMS.BibliographicResource) not in module
+    assert any("capability/planning-optimization" in f or "planning-optimization" in f
+               for f in d.evidence(baseline, module, map_rows, OLD_NS))
     assert d.evidence(baseline, module, map_rows, OLD_NS, module + core) == []
 
 
-def test_the_eia_passages_are_on_the_pages_as_read():
-    """Each passage is from the page its row names, read whole on 2026-12-02; the sources are tier 1."""
-    sources = {r["key"]: r for r in read_csv("sources.csv")}
-    assert set(sources) == EIA - {"eia-refining-process"} and {r["tier"] for r in sources.values()} == {"1"}
-    rows = read_csv("quotes.csv")
-    assert {r["source"] for r in rows} == EIA
-    for r in rows:
-        assert "2026-12-02" in r["how_read"] and r["section"].strip() and r["quote"].strip(), r
-    for key, page in sources.items():
-        assert page["url"] == str(next(u for u in b34.EIA_TITLES if str(u) == page["url"]))
-    retail = next(r for r in rows if r["term"] == "value-stream-process/retail-sales-payment")
+def test_the_eia_register_covers_retail_sales_payment():
+    source, = read_csv("sources.csv")
+    assert source["key"] in EIA and source["tier"] == "1"
+    assert source["url"] == str(b34.EIA_GASOLINE)
+    retail, = read_csv("quotes.csv")
+    assert retail["source"] == source["key"]
+    assert retail["term"] == "value-stream-process/retail-sales-payment"
     assert "independent businesses" in retail["quote"]
 
 
@@ -346,7 +295,7 @@ def vs7(module: rdflib.Graph) -> list[str]:
 def test_vs7_owed_links_are_out_and_listed(module, outputs, baseline):
     assert vs7(module) == []
     owed = json.loads(outputs["manifest"])["owed"]
-    assert set(owed) == {"kpi", "data-product"}
+    assert set(owed) == {"kpi", "data-product", "definition-review", "backcasting"}
     assert "six measure links that wait for it" in owed["kpi"] and "12 scope notes" in owed["data-product"]
     assert len(b34.DATA_PRODUCT_NOTES) == 12 == sum(
         1 for s, _ in baseline.subject_objects(SKOS.scopeNote) if d.local_id(str(s)) in b34.DATA_PRODUCT_NOTES)
@@ -376,12 +325,12 @@ def test_vs8_the_shapes_conform_on_the_module_and_the_core(module, core, shapes)
 
 def test_vs8_the_shapes_reject_a_second_sequence_and_a_foreign_target(module, core, shapes):
     bad = copy(module)
-    bad.add((dsbp("stage/refining"), dsbp("sequence"), Literal(9)))
+    bad.add((dsbp("stage/otc-billing"), dsbp("sequence"), Literal(9)))
     assert not shacl(bad, core, shapes)[0]
     bad = copy(module)
-    bad.add((dsbp("value-stream-process/refine-crude-oil"), dsbp("realizes"), URIRef("https://example.org/x")))
+    bad.add((dsbp("value-stream-process/otc-manage-returns"), dsbp("realizes"), URIRef("https://example.org/x")))
     ok, results = shacl(bad, core, shapes)
-    assert not ok and results == [(dsbp("value-stream-process/refine-crude-oil"),
+    assert not ok and results == [(dsbp("value-stream-process/otc-manage-returns"),
                                    "The target of realizes is a process of the core.")]
 
 
@@ -395,24 +344,10 @@ def baseline_answer(baseline, name, map_rows, process_rows) -> set:
     return {tuple(moves.get(str(v), str(v)) for v in row) for row in result}
 
 
-def c2c_answer(name: str) -> set:
-    """The rows the new stream adds, from the build's constants, not from its graph."""
-    stream = str(dsbp("stream/crude-to-customer"))
-    rows = set()
-    for stage in b34.C2C_STAGES:
-        p = stage["process"]
-        for ident in p["realizes"]:
-            target = f"{d.NEW_PROC}{ident}"
-            step = str(dsbp(f"value-stream-process/{p['slug']}"))
-            rows.add((str(dsbp(f"capability/{p['capability']}")), step, target) if name.startswith("q10a")
-                     else (stream, target))
-    return rows
-
-
 @pytest.mark.parametrize("name", b34.QUERIES)
-def test_vs9_the_queries_return_the_baselines_rows_and_the_new_streams(module, core, baseline, outputs, map_rows,
+def test_vs9_the_queries_return_the_migrated_baseline_rows(module, core, baseline, outputs, map_rows,
                                                                        process_rows, name):
-    want = baseline_answer(baseline, name, map_rows, process_rows) | c2c_answer(name)
+    want = baseline_answer(baseline, name, map_rows, process_rows)
     got = {tuple(str(v) for v in row) for row in (module + core).query(outputs[f"query:{name}"])}
     assert got == want
     assert [tuple(r) for r in list(csv.reader(outputs[f"answer:{name}"].splitlines()))[1:]] == sorted(want)
@@ -477,7 +412,7 @@ def test_the_map_has_one_row_per_term_and_source(map_rows, baseline):
 
 def test_nothing_else_changes(module, baseline, map_rows, process_rows):
     """Every baseline statement is in the module, its IRIs moved, except what the batch drops or rewrites (each
-    named here); the module adds only the header, the notes, the EIA records and the Crude to Customer items."""
+    named here); the module adds only the header, the notes, the EIA source record and the recorded alternative label."""
     moves = {r["baseline_iri"]: r["new_iri"] for r in map_rows + process_rows if r.get("new_iri")}
     gone = {URIRef(r["baseline_iri"]) for r in map_rows if r["status"] == "excluded"}
 
@@ -488,11 +423,13 @@ def test_nothing_else_changes(module, baseline, map_rows, process_rows):
               if s != b34.OLD_ONTOLOGY and s not in gone and o not in gone and p not in gone
               and p not in (V.produces, V.consumes) and p not in rewritten
               and not (s == V.measure and p == RDFS.range)}
-    added = c2c_subjects() | set(b34.EIA_TITLES) | {b34.ONTOLOGY}
+    added = {b34.EIA_GASOLINE, b34.ONTOLOGY}
     after = {t for t in module if t[0] not in added and t[1] not in rewritten + (SKOS.note,)
-             and not (t[1] == DCTERMS.source and t[2] in b34.EIA_TITLES)
+             and not (t[1] == DCTERMS.source and t[2] == b34.EIA_GASOLINE)
              and not (t[0] == dsbp("capability/planning-optimization") and t[1] == DCTERMS.source
                       and t[2] in b34.PLANNING_SOURCES)}
+    before.add((dsbp(f"capability/{b34.BACKCASTING}"), SKOS.altLabel,
+                Literal("Performance Management and Backcasting", lang="en")))
     assert before == after
     # The rewritten statements: one per subject still, except the 12 scope notes that leave.
     for p in (SKOS.prefLabel, SKOS.definition, DCTERMS.bibliographicCitation):
@@ -510,8 +447,7 @@ def test_nothing_else_changes(module, baseline, map_rows, process_rows):
     assert named_line.search(b34.PLANNING_DEF_OLD) and not named_line.search(b34.PLANNING_DEF_NEW)
     assert not named_line.search(str(module.value(dsbp("produces"), SKOS.definition)))
     notes = set(module.subjects(SKOS.note, None))
-    assert notes == {dsbp("stream/commercial-hydrocarbon-lifecycle"), dsbp("stream/order-to-cash"),
-                     dsbp("stream/crude-to-customer")}
+    assert notes == {dsbp("stream/commercial-hydrocarbon-lifecycle"), dsbp("stream/order-to-cash")}
 
 
 def labels_follow_the_rule(module, baseline, map_rows) -> list[str]:
@@ -560,7 +496,7 @@ def test_the_shapes_hold_no_orphan_nodes(shapes):
 def test_the_new_skill_gaps_are_open():
     with (DSBP_ROOT / "registers" / "skill-gaps.csv").open(newline="", encoding="utf-8") as fh:
         rows = {r["id"]: r for r in csv.DictReader(fh)}
-    for sg in ("SG-37", "SG-38", "SG-39", "SG-40"):
+    for sg in ("SG-56", "SG-57", "SG-58", "SG-59"):
         assert rows[sg]["status"] == "open", sg
 
 
@@ -611,7 +547,7 @@ def test_the_manifest_names_the_core_and_hashes_its_files(outputs):
     assert m["ontology_iri"] == str(b34.ONTOLOGY) and m["release_candidate"] is True and m["approved_by"] is None
     assert m["requires"]["core"]["path"] == "ds_business_process/ontology/core/core.ttl"
     assert set(m["files"]) == {"value-stream.ttl", "value-stream-shapes.ttl"}
-    assert m["decisions"] == [b34.DECISION] and m["questions"] == {"10": list(b34.QUERIES)}
+    assert m["decisions"] == [b34.DECISION, b34.STREAM_SCOPE_DECISION] and m["questions"] == {"10": list(b34.QUERIES)}
     assert m["ontology_iri_status"].startswith("provisional")
 
 
@@ -691,10 +627,8 @@ def test_the_decision_row_holds_the_figures(counts):
     assert cells[2].endswith(" Proposed (delegated under DSBP-DEC-0040), pending the independent review.") or \
         cells[2].endswith(" Decided (delegated under DSBP-DEC-0040).")
     assert cells[3].startswith("Stand-in, decision pack 2, 2026-12-01")
-    assert cells[3].endswith("Applying it: delegated under DSBP-DEC-0040.") or \
-        ("Independent reviewer (Claude Fable 5.2):" in cells[3]
-         and cells[3].endswith(f"only the status of this decision changed, here, in {b34.BATCH}'s README and in "
-                               f"BUILD-STATUS."))
+    assert "Independent reviewer (Claude Fable 5.2):" in cells[3]
+    assert b34.STREAM_SCOPE_DECISION in cells[3]
     assert figures(r"moves the module's N terms", cells[2]) == [c["terms"]]
     assert figures(r"`migration/value-stream-term-map.csv` has N rows", cells[2]) == [c["rows"]]
     assert "Crude to Customer" in cells[2] and "value-stream-process" in cells[2] and "provisional" in cells[2]
@@ -704,7 +638,7 @@ def test_the_decision_row_holds_the_figures(counts):
 def test_build_status_records_the_batch(counts):
     status = flat(DSBP_ROOT / "BUILD-STATUS.md")
     assert f"value-stream started: {b34.BATCH} applied as a candidate ({b34.DECISION}, " in status
-    assert figures(r"the module's N terms move to the new namespace", status)[-1] == counts["terms"]
+    assert figures(r"The module's N terms move to the new namespace", status)[-1] == counts["terms"]
 
 
 def test_the_source_register_lists_the_eia_pages(module):
@@ -726,8 +660,9 @@ def fresh(tmp_path_factory):
 @pytest.mark.parametrize("key", sorted(b34.OUT))
 def test_the_written_file_is_what_the_script_writes(fresh, key):
     path = b34.OUT[key]
-    assert path.read_bytes() == (fresh / path.relative_to(DSBP_ROOT)).read_bytes()
-    assert b"\r" not in path.read_bytes()
+    written = path.read_bytes()
+    assert written == (fresh / path.relative_to(DSBP_ROOT)).read_bytes()
+    assert b"\r" not in written
 
 
 def test_the_manifest_hashes_match_the_written_files():
@@ -738,4 +673,6 @@ def test_the_manifest_hashes_match_the_written_files():
 
 def test_check_sh_runs_this_test():
     text = (REPO / "scripts" / "check.sh").read_text(encoding="utf-8")
-    assert "ds_business_process/batches/B34-value-stream-module/test_b34_value_stream_module.py" in text
+    assert "batch_suite.py tests" in text
+    tests = subprocess.check_output([sys.executable, str(HERE.parent / "batch_suite.py"), "tests"], text=True)
+    assert Path(__file__).relative_to(REPO).as_posix() in tests.splitlines()

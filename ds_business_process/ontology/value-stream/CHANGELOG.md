@@ -4,4 +4,4 @@
 
 ## 1.0.0 (candidate, not released)
 
-- Batch B34 (DSBP-DEC-0109): the module moves to the new namespace, its labels write out "&" and abbreviations, its links point at the core's processes, its internal sources leave, and the Crude to Customer stream is added. See `batches/B34-value-stream-module/README.md`.
+- Batch B34 (DSBP-DEC-0109): the module moves to the new namespace, its labels write out "&" and abbreviations, its links point at the core's processes, and its internal sources leave. See `batches/B34-value-stream-module/README.md`.

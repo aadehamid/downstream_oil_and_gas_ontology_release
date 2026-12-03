@@ -1,29 +1,29 @@
 # Batch B34: the value-stream module
 
-This batch brings 1.2's value-stream module across to the new namespace, through the ontology skill's `references/new-module.md`, the second module after the core. It follows batch B29's path for the lane module (DSBP-DEC-0102) and adds the one new value stream the stand-in decided: Crude to Customer.
+This batch brings 1.2's value-stream module across to the new namespace, through the ontology skill's `references/new-module.md`, the second module after the core. It follows the migration path for the lane module (DSBP-DEC-0102). DSBP-DEC-0133 limits the candidate to the two inherited streams.
 
 Status: applied as a candidate, DSBP-DEC-0109 (decided, delegated under DSBP-DEC-0040, after two review rounds and a quick check). There is no release: the module's 1.0.0 waits for the owner's approval (`new-module.md`, rule 4). `build_candidate.py` writes the module, its shapes, manifest and change log under `../../ontology/value-stream/`, the module's map, its approved list and its files map under `../../migration/`, and competency question 10's two queries and answers under `../../regression/`.
 
 ## The decisions it applies
 
-The stand-in's decision pack 2 (the owner set up the stand-in decider on 2026-12-01; `/mnt/project-files/ds_business_process/stand-in/decision-pack-2.md`, part "Market data and value streams") decided six questions for this module. Each is the stand-in's, and the owner can reverse it.
+The stand-in's decision pack 2 (the owner set up the stand-in under DSBP-DEC-0104; `/mnt/project-files/ds_business_process/stand-in/decision-pack-2.md`, part "Market data and value streams") decided six questions for this module. Each is the stand-in's, and the owner can reverse it.
 
 | Question | Decided by the stand-in | What the batch does |
 |---|---|---|
-| MV-S-1 | Add a Crude to Customer value stream with 4 stages, from EIA | Adds the stream, its 4 stages and 4 value-stream processes, and one capability (below) |
+| MV-S-1 | Originally add Crude to Customer | DSBP-DEC-0133 omits the proposed stream and its associated terms |
 | MV-S-2 | Hold the regional prices only 2 companies confirm | Nothing here: those prices belong to the market-data module, not this one |
 | MV-S-3 | Keep the Commercial Hydrocarbon Lifecycle with evidence class I | Keeps it, with a note giving its class and why 1.2's internal source is gone |
 | MV-S-4 | Keep Order to Cash's Master Data Management stage, class I | Keeps it; the stream's note covers it |
-| MV-S-5 | Rename "Performance Management and Backcasting" to "Performance Management and Plan-versus-Actual Analysis", with no "Backcasting" alternative label | Renames the capability |
+| MV-S-5 | Rename "Performance Management and Backcasting" to "Performance Management and Plan-versus-Actual Analysis",  | Renames the capability and keeps "Performance Management and Backcasting" as an alternative label under decision pack 8 |
 | MV-S-6 | Do not collapse Order to Cash's process layer in 1.0 | Keeps the module's shape; the collapse stays a proposal for after 1.0 |
 
 MV-S-3 also names CFTC 17 CFR 23.600 as a lead for the trading stream's front-office and middle-office split. This batch did not read it: the stream rests on class I and the core's own sources, and the lead stays owed.
 
 ## What changes
 
-The baseline is 1.2's release `business_architecture/ontology/releases/value-stream/1.2.0/`, which check V1 guards. Its 127 terms move to `https://w3id.org/ds-bp/ontology/` with their local paths, the module segment dropped, by DSBP-DEC-0091's rule, with one exception. 1.2 kept its value-stream processes under `process/`, which is the core's own path for its processes, so they move to `value-stream-process/` instead: `vs:process/retail-sales-payment` becomes `dsbp:value-stream-process/retail-sales-payment`. Check V2's `_same_predicate` in `validation/dsbp_checks.py` takes that rename from a new `MODULE_PATHS` table, so V2 and V3 still pair each old term with its new one.
+The baseline is 1.2's release `business_architecture/ontology/releases/value-stream/1.2.0/`, which check V1 guards. Its 127 terms move to `https://w3id.org/ds-bp/ontology/` with their local paths, the module segment dropped, by DSBP-DEC-0091's rule, with one exception. 1.2 kept its value-stream processes under `process/`, which is the core's own path for its processes, so they move to `value-stream-process/` instead: `vs:process/retail-sales-payment` becomes `dsbp:value-stream-process/retail-sales-payment`. Check V2's `_same_predicate` in `validation/dsbp_checks.py` takes that rename from a new `RENAMED_PATHS` table, so V2 and V3 still pair each old term with its new one.
 
-The module has 62 value-stream processes: 1.2's 58 and Crude to Customer's 4.
+The module has 58 value-stream processes, all migrated from 1.2.
 
 The module's map, `migration/value-stream-term-map.csv`, pairs every baseline term with its new IRI. With 1.2's two internal source records it has 129 rows. In it, the map has 129 rows: 73 retained, 41 relabeled, 5 modified and 10 excluded.
 
@@ -66,43 +66,14 @@ The integration batch may also say that the system module's `SystemCapability` i
 - The class constraint on `measure` (1.2's kpi measure class) and the class choice on `produces` and `consumes` (1.2's data product classes) wait for the kpi and data-product batches, and so does 1.2's shape that kept a measure link from naming a designation. Nothing of them is left behind in the shapes graph.
 - `realizes` and `alignsToProcessGroup` gain a pattern: each target is one of the core's `DSBP-P-` processes.
 
-## Crude to Customer (MV-S-1)
+## Integration decisions
 
-The stream follows EIA's split of the retail fuel price into crude oil, refining, distribution and marketing, and taxes. It reads those components as stages of work, so it is class I (interpretation), like 1.2's two streams. Each stage is realized only by processes the core keeps:
+- **VS-1 and VS-2.** The two inherited streams remain interpretations. Their links point to the retained core processes, and the two Q10 queries retain the migrated baseline answers.
+- **VS-3.** Rewrite the inherited definitions from public evidence in a separate batch before release. The manifest records this dependency.
+- **VS-4.** Keep the Backcasting alternative label. Repoint the capability once the core Backcasting process is available. The current core has separate Regional Backcasting and Distribution Backcasting processes, and the shared target remains owed.
+- **NM-1.** Keep the value-stream `feeds` predicate. The migrated party module uses `worksUnderAgreement` for its agreement link and carries no `feeds` predicate.
 
-| Order | Stage | Value-stream process | Core processes it realizes | Capability |
-|---|---|---|---|---|
-| 1 | Crude acquisition | Acquire crude oil | DSBP-P-000359 | Deal Capture and Contracting |
-| 2 | Refining | Refine crude oil | DSBP-P-000684 | Crude Oil Refining (new) |
-| 3 | Distribution | Distribute refined products | DSBP-P-000390, 000690, 000694, 000700 | Terminal and Transport Execution |
-| 4 | Marketing and sale | Sell refined products | DSBP-P-000549, 000714 | Channel Pricing and Sales |
-
-The new capability, Crude Oil Refining, aligns to DSBP-P-000684. The other three capabilities are 1.2's.
-
-MV-S-1 names the stream and its stages, not a new capability. The batch adds Crude Oil Refining because none of 1.2's capabilities covers refining, and each stage's process must use one. It is a step past MV-S-1's wording, so it goes to the stand-in with this batch's hand-back.
-
-### Each definition term against its passage
-
-Each new definition says only what its passage says, as `quotes.csv` records it:
-
-| Term | Definition's terms | Passage |
-|---|---|---|
-| Crude to Customer | crude oil bought for a refinery; refined; moved by pipeline, terminal and truck; sold to resellers and at retail; EIA's price components | gasoline page: the four components of the retail price; diesel page: the four components, among them "The refinery's cost for purchasing crude oil" |
-| Crude acquisition, Acquire crude oil | buying the crude oil a refinery runs | diesel page: "The refinery's cost for purchasing crude oil" |
-| Refining, Crude Oil Refining | converting crude oil by separation, conversion and treatment | refining page: "All refineries follow three basic steps: Separation, Conversion, Treatment" |
-| Refine crude oil | the same, and combining streams from the processing units into finished products | refining page: "refinery technicians carefully combine a variety of streams from the processing units" |
-| Distribution, Distribute refined products | storage near the refinery; pipeline to terminals near consuming areas; blending to local specifications; truck delivery | refining page: storage in tanks on a tank farm, and pipelines, trains and trucks; gasoline page: pipeline to terminals, blending to "local government and market specifications", tanker trucks |
-| Marketing and sale, Sell refined products | retail outlets, some owned and operated by refiners; independent businesses that buy from refiners and marketers for resale | gasoline page: "Some retail outlets are owned and operated by refiners, and others are independent businesses that purchase gasoline from refiners and marketers for resale to the public" |
-
-The passages speak of gasoline and diesel; the definitions say "refined products". The stream's trigger and outcome repeat its definition's first and last stage.
-
-The sources are three EIA pages, tier 1 (a U.S. statistical agency), read whole on 2026-12-02 through TinyFish with no cache. `quotes.csv` holds each passage word for word, one row for each term and the source it cites, with how it was read:
-
-- "Gasoline explained: Factors affecting gasoline prices" (`eia-gasoline-prices`)
-- "Diesel fuel explained: Factors affecting diesel prices" (`eia-diesel-prices`)
-- "Refining crude oil: the refining process (Oil and petroleum products explained)" (`eia-refining-process`), titled as the core's record has it
-
-The core already holds a record for the refining page (batch B7), so the module cites that record and does not repeat it; check V6 in module mode now reads the core's records as well as the module's (`evidence`'s new `records` argument). The module writes records for the two price pages, which `sources.csv` lists and the source register now holds. Neither price page shows a date, so each record's version says "web page as read on the access date (no date shown)".
+The retail payment definition cites EIA's gasoline price page. The quote register carries the passage for that retained process.
 
 ## The files map
 
@@ -117,17 +88,14 @@ The module's new change log opens with one line naming 1.2's value-stream releas
 
 ## Question 10
 
-The manifest lists question 10, and check V9 in module mode runs its two queries: `q10a-capability-processes` (the core processes each capability supports) and `q10b-value-stream-processes` (the core processes each stream realizes, in order). Each query moves from the `vs:` prefix to `dsbp:`. The answers are 1.2's rows on the new IRIs plus Crude to Customer's rows.
+The manifest lists question 10, and check V9 in module mode runs its two queries: `q10a-capability-processes` (the core processes each capability supports) and `q10b-value-stream-processes` (the core processes each stream realizes, in order). Each query moves from the `vs:` prefix to `dsbp:`. The answers are 1.2's rows on the new IRIs.
 
 ## Known limits
 
 - **Definitions from internal slides.** 1.2 took the two streams' and their processes' definitions from its internal slides and taxonomy deck. The batch keeps those definitions unchanged; check V6 reads an unchanged definition as keeping its predecessor's sources. The citation leaves, and each process rests on the public sources of the core processes it realizes. Rewording a definition would need its own evidence.
 - **"Backcasting" stays in two places.** MV-S-5 renames the capability, but the core still has "Regional Backcasting" (DSBP-P-000156) and "Distribution Backcasting" (DSBP-P-000208), and the Commercial Hydrocarbon Lifecycle's definition uses the word. This batch leaves them: they are the core's, or would need a definition change. The integrator decides whether the core's two labels follow MV-S-5.
 - **Two taxonomy check findings.** `skills/ontology/scripts/check_taxonomy.py` reports two kinds of finding on the module that the core alone does not have. Each stream's `trigger` and `outcome` are typed `xsd:string`, as 1.2's shape requires, so the check reads them as untagged text. And `measure` has no range until the kpi batch. The batch test allows exactly these two kinds and no other.
-- **What the checks cannot see for this module.** In module mode, checks V3 and V7 read the map's approved list and placements; for this module they would not fail on a dropped `feeds` or `alignsToProcessGroup` link, a changed stage order or a changed label (round 1 of the independent review found this with broken copies). The batch test covers each: the links and orders by "nothing else changes", the labels by their rule. Strengthening V3 and V7 for modules is skill gap SG-40.
-- **The EIA passages are checked by reading, not by the test.** The test checks that each row is filled in and dated; the independent reviewer opened the three pages and found each passage word for word.
-- **Internal wording published under CC BY.** The kept definitions of the two 1.2 streams and their processes are 1.2's internal-slide wording, now under CC BY 4.0. Whether that wording may be published so is the owner's question; it goes in the stand-in's digest.
-- **One supporting reading.** Crude to Customer rests on EIA alone; a tier-1 source meets the rule, but the reading of price components as stages is the modeller's.
+- **What the checks cannot see for this module.** In module mode, checks V3 and V7 read the map's approved list and placements; for this module they would not fail on a dropped `feeds` or `alignsToProcessGroup` link, a changed stage order or a changed label (round 1 of the independent review found this with broken copies). The batch test covers each: the links and orders by "nothing else changes", the labels by their rule. Strengthening V3 and V7 for modules is skill gap SG-59.
 
 ## Tests
 

@@ -17,10 +17,8 @@ stand-in's decisions MV-S-1 to MV-S-6 (decision pack 2). It:
 * leaves out, as owed to later batches, the measure links (six that wait for the kpi batch, one excluded under decision pack 1,
   decision 4), the `produces` and `consumes` links to data products and the scope notes that name a data product
   (the data-product batch), and the range of `measure` (the kpi batch);
-* adds the Crude to Customer value stream (MV-S-1): four stages from EIA's breakdown of the retail fuel price, each
-  realized only by processes the core keeps, with the EIA pages as its sources;
-* moves the shapes to the new IRIs with the changes above, and the question 10 queries to the new prefix, and records
-  the answers: the baseline's, through the maps, plus the new stream's.
+* keeps the two inherited streams under DSBP-DEC-0133 and restores the Backcasting alternative label;
+* migrates the shapes and the two question 10 queries, with the baseline answers moved through the maps.
 
 It writes the module, its shapes, manifest and change log under `../../ontology/value-stream/`, the module's map,
 approved list and files map under `../../migration/`, and the queries and answers under `../../regression/`; its test
@@ -47,6 +45,7 @@ sys.path.insert(0, str(DSBP_ROOT / "validation"))
 import dsbp_checks as d  # noqa: E402
 
 DECISION = "DSBP-DEC-0109"
+STREAM_SCOPE_DECISION = "DSBP-DEC-0133"
 BATCH = "B34"
 MODULE = "value-stream"
 OLD_NS = d.module_namespace(MODULE)
@@ -62,7 +61,6 @@ OLD_SHAPES_NS = f"{OLD_NS}shapes/"
 SH = rdflib.Namespace("http://www.w3.org/ns/shacl#")
 OLD_SOURCES = (URIRef(d.OLD_SOURCE + "value-stream-commercial-lifecycle"),
                URIRef(d.OLD_SOURCE + "value-stream-order-to-cash"))
-ACCESS = "2026-12-02"
 MAP_COLUMNS = ["baseline_iri", "new_iri", "status", "note"]
 FILE_COLUMNS = ["path", "disposition", "kind", "target_path", "reason", "basis"]
 COUNT_COLUMNS = ["company_terms", "env_names", "old_ns_iris", "credential_like"]  # the full-file builder's
@@ -80,19 +78,14 @@ OUT = {"module": DSBP_ROOT / "ontology" / MODULE / f"{MODULE}.ttl",
 TITLE = "Downstream Oil and Gas Business Process Ontology: Value Stream"
 DESCRIPTION = ("Value streams of a downstream oil and gas company: their stages, the capabilities they use and the "
                "value-stream processes done in each stage, which realize processes of the core by IRI and are never "
-               "their parent. Holds the Commercial Hydrocarbon Lifecycle, Order to Cash and Crude to Customer streams. "
+               "their parent. Holds the Commercial Hydrocarbon Lifecycle and Order to Cash streams. "
                "Generalized from the value-stream module of KPI Store 1.2, which this module's notes call \"1.2\"; the "
                "migration map pairs each of its terms with its new IRI.")
-RIGHTS = ("Licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0), "
-          "https://creativecommons.org/licenses/by/4.0/.")
+RIGHTS = "Pre-release working copy. On release this module is licensed under CC BY 4.0."
 
 # Links and notes that leave for later batches (owed), and the terms that leave for good.
 OWED_PREDICATES = (V.produces, V.consumes, V.measureLink)
 DROPPED_PREDICATES = (V.sourceDomain,)
-HELD_LINKS = {"market-price-calculation-validation--crack-spreads", "market-price-calculation-validation--rm-margin-per-barrel",
-              "performance-tracking-analysis--crack-spreads", "performance-tracking-analysis--refining-opex-per-barrel",
-              "performance-tracking-analysis--rm-margin-per-barrel",
-              "performance-tracking-analysis--turnaround-cost-per-barrel"}
 EXCLUDED_LINK = "performance-tracking-analysis--distribution-cost-per-barrel"
 # The 12 scope notes that say which of 1.2's data products a process owns or uses: they return with the produces and
 # consumes links in the data-product batch. The thirteenth scope note, on a credit review, stays, rewritten below.
@@ -134,79 +127,11 @@ STREAM_NOTE = ("Evidence class I (interpretation): each value-stream process rea
                "public sources are in the core; the grouping into stages and their order are the modeller's. 1.2 took "
                "this stream from internal slides, which are not cited (DSBP-DEC-0109; decision pack 2, {q}).")
 
-# The Crude to Customer stream (decision pack 2, MV-S-1), read from EIA on 2026-12-02 (quotes.csv).
 EIA_GASOLINE = URIRef("https://www.eia.gov/energyexplained/gasoline/factors-affecting-gasoline-prices.php")
-EIA_DIESEL = URIRef("https://www.eia.gov/energyexplained/diesel-fuel/factors-affecting-diesel-prices.php")
-EIA_REFINING = URIRef("https://www.eia.gov/energyexplained/oil-and-petroleum-products/"
-                      "refining-crude-oil-the-refining-process.php")
-# The module writes records for the two price pages; EIA_REFINING's record is the core's (batch B7), so it only
-# cites that page.
-EIA_TITLES = {EIA_GASOLINE: "Factors affecting gasoline prices (Gasoline explained)",
-              EIA_DIESEL: "Factors affecting diesel prices (Diesel fuel explained)"}
-NEW_CAPABILITY = {"slug": "crude-oil-refining", "label": "Crude Oil Refining", "notation": "cap-crude-oil-refining",
-                  "definition": "The ability to convert crude oil into petroleum products by separating, converting "
-                                "and treating it.",
-                  "aligns": ["DSBP-P-000684"], "sources": [EIA_REFINING]}
-C2C = {"slug": "crude-to-customer", "label": "Crude to Customer", "notation": "vs-crude-to-customer",
-       "definition": "The physical chain from crude oil to a customer: crude oil is bought for a refinery, refined into "
-                     "petroleum products, moved by pipeline, terminal and truck, and sold to resellers and at retail. Its "
-                     "stages follow the components into which the U.S. Energy Information Administration splits the "
-                     "retail price of gasoline and diesel fuel: the cost of crude oil, refining, and distribution and "
-                     "marketing.",
-       "trigger": "Crude oil is bought for a refinery",
-       "outcome": "Refined products sold to resellers and to the public at retail outlets",
-       "note": "Evidence class I (interpretation): the stages and their order read EIA's components of the retail fuel "
-               "price as stages of work, and each stage is realized only by processes the core keeps (decision pack 2, "
-               "MV-S-1).",
-       "sources": [EIA_GASOLINE, EIA_DIESEL]}
-C2C_STAGES = [
-    {"slug": "crude-acquisition", "label": "Crude Acquisition", "notation": "stg-crude-acquisition",
-     "definition": "Buying the crude oil a refinery runs.", "sources": [EIA_DIESEL],
-     "process": {"slug": "acquire-crude-oil", "label": "Acquire Crude Oil", "notation": "p-acquire-crude-oil",
-                 "definition": "Buy the crude oil a refinery runs.",
-                 "realizes": ["DSBP-P-000359"], "capability": "deal-capture-contracting", "sources": [EIA_DIESEL]}},
-    {"slug": "refining", "label": "Refining", "notation": "stg-refining",
-     "definition": "Converting crude oil into petroleum products by separation, conversion and treatment.",
-     "sources": [EIA_REFINING],
-     "process": {"slug": "refine-crude-oil", "label": "Refine Crude Oil", "notation": "p-refine-crude-oil",
-                 "definition": "Convert crude oil into petroleum products through separation, conversion and "
-                               "treatment, and combine streams from the processing units into finished products.",
-                 "realizes": ["DSBP-P-000684"], "capability": "crude-oil-refining", "sources": [EIA_REFINING]}},
-    {"slug": "distribution", "label": "Distribution", "notation": "stg-distribution",
-     "definition": "Moving refined products from the refinery by pipeline to terminals near consuming areas, blending "
-                   "them there to local specifications, and delivering them by truck.",
-     "sources": [EIA_GASOLINE],
-     "process": {"slug": "distribute-refined-products", "label": "Distribute Refined Products",
-                 "notation": "p-distribute-refined-products",
-                 "definition": "Store refined products, ship them from the refinery by pipeline to terminals, blend "
-                               "them there to meet local specifications, and deliver them by truck.",
-                 "realizes": ["DSBP-P-000390", "DSBP-P-000690", "DSBP-P-000694", "DSBP-P-000700"],
-                 "capability": "terminal-transport-execution", "sources": [EIA_GASOLINE, EIA_REFINING]}},
-    {"slug": "marketing-and-sale", "label": "Marketing and Sale", "notation": "stg-marketing-and-sale",
-     "definition": "Selling refined products at retail outlets, some owned and operated by refiners, and to independent "
-                   "businesses that buy from refiners and marketers for resale to the public.",
-     "sources": [EIA_GASOLINE],
-     "process": {"slug": "sell-refined-products", "label": "Sell Refined Products",
-                 "notation": "p-sell-refined-products",
-                 "definition": "Sell refined products to the public at retail outlets and to independent businesses that resell "
-                               "them.",
-                 "realizes": ["DSBP-P-000549", "DSBP-P-000714"], "capability": "channel-pricing-sales",
-                 "sources": [EIA_GASOLINE]}},
-]
 
 
 def dsbp(path: str) -> URIRef:
-    return URIRef(f"{d.DSBP}{path}")
-
-
-def proc(ident: str) -> URIRef:
-    return URIRef(f"{d.NEW_PROC}{ident}")
-
-
-def new_iri(term) -> URIRef:
-    """A term of the old module namespace at its new IRI: its local path, the module segment dropped, and the
-    process folder renamed (dsbp_checks.MODULE_PATHS)."""
-    return d._same_predicate(term)
+    return d.DSBP[path]
 
 
 def relabel(label: str) -> str:
@@ -246,8 +171,8 @@ def build_module(baseline: rdflib.Graph, rows: list[dict], core: rdflib.Graph) -
     core_processes = d.processes(core)
     used = {x for t in core for x in t if isinstance(x, URIRef)}
     for term in d.module_terms(baseline, OLD_NS):
-        if new_iri(term) in used:
-            raise ValueError(f"{term}: its new IRI {new_iri(term)} is already used by the core")
+        if d._same_predicate(term) in used:
+            raise ValueError(f"{term}: its new IRI {d._same_predicate(term)} is already used by the core")
     links = measure_links(baseline)
     g = rdflib.Graph()
     g.bind("dsbp", d.DSBP)
@@ -260,7 +185,7 @@ def build_module(baseline: rdflib.Graph, rows: list[dict], core: rdflib.Graph) -
                 if str(x) not in table or table[str(x)] not in core_processes:
                     raise ValueError(f"{x}: linked, but the core does not keep it")
                 return table[str(x)]
-            return new_iri(x)
+            return d._same_predicate(x)
         return x
 
     for s, p, o in baseline:
@@ -289,62 +214,20 @@ def build_module(baseline: rdflib.Graph, rows: list[dict], core: rdflib.Graph) -
 
     for slug, q in (("commercial-hydrocarbon-lifecycle", "MV-S-3"), ("order-to-cash", "MV-S-4 and MV-S-6")):
         g.add((dsbp(f"stream/{slug}"), SKOS.note, Literal(STREAM_NOTE.format(q=q), lang="en")))
-    add_crude_to_customer(g, core_processes)
+    record, = d.read_map(HERE / "sources.csv")
+    if record["url"] != str(EIA_GASOLINE):
+        raise ValueError("The retail sales definition's EIA source is missing from sources.csv")
+    g.add((EIA_GASOLINE, RDF.type, DCTERMS.BibliographicResource))
+    g.add((EIA_GASOLINE, DCTERMS.title, Literal(record["title"], lang="en")))
+    g.add((EIA_GASOLINE, DCTERMS.publisher, Literal(record["publisher"], lang="en")))
+    g.add((EIA_GASOLINE, DCTERMS.hasVersion, Literal(record["version"], lang="en")))
+    g.add((EIA_GASOLINE, d.DSBP.accessDate, Literal(record["access_date"], datatype=XSD.date)))
+    g.add((dsbp(f"capability/{BACKCASTING}"), SKOS.altLabel, Literal("Performance Management and Backcasting", lang="en")))
     g.add((ONTOLOGY, RDF.type, OWL.Ontology))
     g.add((ONTOLOGY, DCTERMS.title, Literal(TITLE, lang="en")))
     g.add((ONTOLOGY, DCTERMS.description, Literal(DESCRIPTION, lang="en")))
     g.add((ONTOLOGY, DCTERMS.rights, Literal(RIGHTS, lang="en")))
     return g
-
-
-def _named(g, s, kind, item):
-    g.add((s, RDF.type, dsbp(kind)))
-    g.add((s, SKOS.prefLabel, Literal(item["label"], lang="en")))
-    g.add((s, SKOS.notation, Literal(item["notation"], datatype=XSD.string)))
-    g.add((s, SKOS.definition, Literal(item["definition"], lang="en")))
-    for src in item["sources"]:
-        g.add((s, DCTERMS.source, src))
-
-
-def add_crude_to_customer(g: rdflib.Graph, core_processes: set) -> None:
-    cap = dsbp(f"capability/{NEW_CAPABILITY['slug']}")
-    _named(g, cap, "Capability", NEW_CAPABILITY)
-    for ident in NEW_CAPABILITY["aligns"]:
-        g.add((cap, dsbp("alignsToProcessGroup"), proc(ident)))
-    stream = dsbp(f"stream/{C2C['slug']}")
-    _named(g, stream, "ValueStream", C2C)
-    g.add((stream, dsbp("trigger"), Literal(C2C["trigger"], datatype=XSD.string)))
-    g.add((stream, dsbp("outcome"), Literal(C2C["outcome"], datatype=XSD.string)))
-    g.add((stream, SKOS.note, Literal(C2C["note"], lang="en")))
-    for n, stage in enumerate(C2C_STAGES, 1):
-        s = dsbp(f"stage/{stage['slug']}")
-        _named(g, s, "Stage", stage)
-        g.add((s, dsbp("sequence"), Literal(n)))
-        g.add((stream, dsbp("hasStage"), s))
-        p = stage["process"]
-        vp = dsbp(f"value-stream-process/{p['slug']}")
-        _named(g, vp, "ValueStreamProcess", p)
-        g.add((s, dsbp("hasProcess"), vp))
-        g.add((vp, dsbp("usesCapability"), dsbp(f"capability/{p['capability']}")))
-        g.add((stream, dsbp("usesCapabilityInStream"), dsbp(f"capability/{p['capability']}")))
-        for ident in p["realizes"]:
-            if proc(ident) not in core_processes:
-                raise ValueError(f"{ident}: realized by {p['slug']}, but not a process of the working core")
-            g.add((vp, dsbp("realizes"), proc(ident)))
-    for src, title in EIA_TITLES.items():
-        g.add((src, RDF.type, DCTERMS.BibliographicResource))
-        g.add((src, DCTERMS.title, Literal(title, lang="en")))
-        g.add((src, DCTERMS.publisher, Literal("U.S. Energy Information Administration", lang="en")))
-        g.add((src, DCTERMS.hasVersion, Literal("web page as read on the access date (no date shown)", lang="en")))
-        g.add((src, d.DSBP.accessDate, Literal(ACCESS, datatype=XSD.date)))
-
-
-def new_terms() -> list[URIRef]:
-    """The terms this batch adds, which the map does not hold (it holds the baseline's terms)."""
-    out = [dsbp(f"capability/{NEW_CAPABILITY['slug']}"), dsbp(f"stream/{C2C['slug']}")]
-    for stage in C2C_STAGES:
-        out += [dsbp(f"stage/{stage['slug']}"), dsbp(f"value-stream-process/{stage['process']['slug']}")]
-    return out
 
 
 def build_shapes() -> rdflib.Graph:
@@ -362,7 +245,7 @@ def build_shapes() -> rdflib.Graph:
     def move(x):
         if isinstance(x, URIRef) and str(x).startswith(OLD_SHAPES_NS):
             return SHAPES_NS[str(x)[len(OLD_SHAPES_NS):]]
-        return new_iri(x) if isinstance(x, URIRef) else x
+        return d._same_predicate(x) if isinstance(x, URIRef) else x
 
     designation = URIRef(OLD_SHAPES_NS + "LinkIsNotADesignation")
     drop = set()  # property nodes (and their lists) to leave out
@@ -465,8 +348,8 @@ def term_rows(baseline: rdflib.Graph) -> list[dict]:
             dropped = [d.local_id(str(p)) for p in OWED_PREDICATES if (term, p, None) in baseline]
             if dropped:
                 note += f"; its {', '.join(dropped)} links are owed to later batches"
-        out.append({"baseline_iri": str(term), "new_iri": str(new_iri(term)), "status": status,
-                    "note": f"{note} ({DECISION})" if not note.startswith(kind) else f"{note} ({DECISION})"})
+        out.append({"baseline_iri": str(term), "new_iri": str(d._same_predicate(term)), "status": status,
+                    "note": f"{note} ({DECISION})"})
     for src in OLD_SOURCES:
         out.append({"baseline_iri": str(src), "new_iri": "", "status": "excluded",
                     "note": f"1.2's internal slide decks and taxonomy file, not a public source; each item that cited "
@@ -482,18 +365,14 @@ def local_kind(g: rdflib.Graph, term) -> str:
 
 
 def approved(baseline: rdflib.Graph, rows: list[dict]) -> list[str]:
-    """What check V3 may see change: the old and new header, the removed internal sources, the added EIA records,
-    every kept term whose statements this batch changes (each row's note says how) and the new terms. A retained
+    """What check V3 may see change: the new header, the added EIA record,
+    every kept term whose statements this batch changes (each row's note says how) as approved. A retained
     property or class is listed because its citation is rewritten in words; a retained item because its internal
     source is dropped."""
-    items = {str(OLD_ONTOLOGY), str(ONTOLOGY), *map(str, OLD_SOURCES), *map(str, EIA_TITLES)}
-    # An excluded term is listed by its old IRI and by the new one V3 reads it under (DSBP-DEC-0091's move).
-    items |= {x for r in rows if r["status"] == "excluded"
-              for x in (r["baseline_iri"], str(new_iri(URIRef(r["baseline_iri"]))))}
+    items = {str(ONTOLOGY), str(EIA_GASOLINE)}
     items |= {r["new_iri"] for r in rows if r["status"] != "excluded"
               and (r["status"] != "retained" or "internal source" in r["note"]
                    or (URIRef(r["baseline_iri"]), DCTERMS.bibliographicCitation, None) in baseline)}
-    items |= set(map(str, new_terms()))
     return sorted(items)
 
 
@@ -560,8 +439,7 @@ def file_rows() -> list[dict]:
     return [dict(zip(FILE_COLUMNS, r)) | {c: "" for c in COUNT_COLUMNS} for r in sorted(rows)]
 
 
-def migrated_query(name: str) -> str:
-    text = (BASELINE_QUERIES / f"{name}.rq").read_text(encoding="utf-8")
+def migrated_query(name: str, text: str) -> str:
     old = f"PREFIX vs: <{OLD_NS}>"
     if text.count(old) != 1:
         raise ValueError(f"{name}: expected one `{old}` line")
@@ -569,31 +447,21 @@ def migrated_query(name: str) -> str:
     return re.sub(r"(?<![?\w])vs:", "dsbp:", text)
 
 
-def baseline_answers(baseline: rdflib.Graph, rows: list[dict], name: str, module: rdflib.Graph) -> str:
-    """The baseline query run on 1.2's value-stream release and core 2.4.0, each value moved through the maps, plus
-    the rows the Crude to Customer stream adds (the migrated query run on its statements alone): the answer the
-    migrated query must give (check V9). Rows are sorted, so the file does not depend on the engine's order."""
-    graph = baseline + d.load(d.BASELINE_CORE)
-    mapping = d.old_to_new(rows)
-    names, got = d.answer_rows(graph, (BASELINE_QUERIES / f"{name}.rq").read_text(encoding="utf-8"))
-    moved = {tuple(str(new_iri(URIRef(mapping.get(v, v)))) if v.startswith("https://") else v for v in r)
+def baseline_answers(graph: rdflib.Graph, mapping: dict[str, str], query: str) -> str:
+    """The baseline query run on 1.2's value-stream release and core 2.4.0, with each value moved through the migration maps. The migrated query must return these rows (V9)."""
+    names, got = d.answer_rows(graph, query)
+    moved = {tuple(str(d._same_predicate(URIRef(mapping.get(v, v)))) if v.startswith("https://") else v for v in r)
              for r in got}
-    added = rdflib.Graph()
-    stream = dsbp(f"stream/{C2C['slug']}")
-    for t in module:
-        if t[0] == stream or any(t[0] == dsbp(f"{k}/{x}") for k, x in
-                                 [("stage", s["slug"]) for s in C2C_STAGES] +
-                                 [("value-stream-process", s["process"]["slug"]) for s in C2C_STAGES]):
-            added.add(t)
-    _, new = d.answer_rows(added, migrated_query(name))
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
     w.writerow(names)
-    w.writerows(sorted(moved | set(new)))
+    w.writerows(sorted(moved))
     return buf.getvalue()
 
 
 OWED = {
+    "definition-review": "Rewrite the inherited definitions in a separate VS-3 batch before release.",
+    "backcasting": "Repoint the capability when the core Backcasting process is available.",
     "kpi": "the range of measure (the kpi module's measure class) and six measure links that wait for it: crack spreads twice, "
            "refining margin per barrel twice, refining operating expense per barrel and turnaround cost per barrel "
            "(decision pack 2: 5 re-pointed when the kpi batch lands, turnaround cost stays held)",
@@ -615,11 +483,10 @@ def manifest(module_text: bytes, shapes_text: bytes, triples: int) -> str:
                               "version": "the working core; no release yet, so no version or checksum to pin"}},
         "baseline": {"module": MODULE, "version": "1.2.0",
                      "path": f"business_architecture/ontology/releases/{MODULE}/1.2.0/{MODULE}.ttl"},
-        "decisions": [DECISION],
+        "decisions": [DECISION, STREAM_SCOPE_DECISION],
         "questions": {"10": list(QUERIES)},
         "evidence": "Commercial Hydrocarbon Lifecycle and Order to Cash: evidence class I, each value-stream process "
-                    "realizing processes the core keeps, whose sources are in the core; Crude to Customer: EIA "
-                    "(tier 1) for its stages and processes, with the stages and their order as evidence class I",
+                    "realizing processes the core keeps, whose sources are in the core",
         "owed": OWED,
         "triples": triples,
         "approved_by": None,
@@ -635,8 +502,7 @@ def changelog() -> str:
             f"(`migration/{MODULE}-term-map.csv`) pairs each 1.2 term with its 1.0 term.\n\n"
             f"## 1.0.0 (candidate, not released)\n\n"
             f"- Batch {BATCH} ({DECISION}): the module moves to the new namespace, its labels write out \"&\" and "
-            f"abbreviations, its links point at the core's processes, its internal sources leave, and the Crude to "
-            f"Customer stream is added. See `batches/{BATCH}-value-stream-module/README.md`.\n")
+            f"abbreviations, its links point at the core's processes, and its internal sources leave. See `batches/{BATCH}-value-stream-module/README.md`.\n")
 
 
 def build() -> dict:
@@ -656,9 +522,12 @@ def build() -> dict:
         w.writerows(data)
         out[key] = buf.getvalue()
     out["approved"] = "".join(f"{x}\n" for x in approved(baseline, terms))
+    baseline_graph = baseline + d.load(d.BASELINE_CORE)
+    process_ids = d.old_to_new(rows)
     for q in QUERIES:
-        out[f"query:{q}"] = migrated_query(q)
-        out[f"answer:{q}"] = baseline_answers(baseline, rows, q, module)
+        query = (BASELINE_QUERIES / f"{q}.rq").read_text(encoding="utf-8")
+        out[f"query:{q}"] = migrated_query(q, query)
+        out[f"answer:{q}"] = baseline_answers(baseline_graph, process_ids, query)
     return out
 
 

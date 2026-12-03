@@ -2,11 +2,7 @@ capability,step,process
 https://w3id.org/ds-bp/ontology/capability/channel-pricing-sales,https://w3id.org/ds-bp/ontology/value-stream-process/rack-price-setting,https://w3id.org/ds-bp/ontology/process/DSBP-P-000563
 https://w3id.org/ds-bp/ontology/capability/channel-pricing-sales,https://w3id.org/ds-bp/ontology/value-stream-process/retail-sales-payment,https://w3id.org/ds-bp/ontology/process/DSBP-P-000549
 https://w3id.org/ds-bp/ontology/capability/channel-pricing-sales,https://w3id.org/ds-bp/ontology/value-stream-process/retail-sales-payment,https://w3id.org/ds-bp/ontology/process/DSBP-P-000574
-https://w3id.org/ds-bp/ontology/capability/channel-pricing-sales,https://w3id.org/ds-bp/ontology/value-stream-process/sell-refined-products,https://w3id.org/ds-bp/ontology/process/DSBP-P-000549
-https://w3id.org/ds-bp/ontology/capability/channel-pricing-sales,https://w3id.org/ds-bp/ontology/value-stream-process/sell-refined-products,https://w3id.org/ds-bp/ontology/process/DSBP-P-000714
 https://w3id.org/ds-bp/ontology/capability/commercial-risk-position-management,https://w3id.org/ds-bp/ontology/value-stream-process/risk-management-position-monitoring,https://w3id.org/ds-bp/ontology/process/DSBP-P-000263
-https://w3id.org/ds-bp/ontology/capability/crude-oil-refining,https://w3id.org/ds-bp/ontology/value-stream-process/refine-crude-oil,https://w3id.org/ds-bp/ontology/process/DSBP-P-000684
-https://w3id.org/ds-bp/ontology/capability/deal-capture-contracting,https://w3id.org/ds-bp/ontology/value-stream-process/acquire-crude-oil,https://w3id.org/ds-bp/ontology/process/DSBP-P-000359
 https://w3id.org/ds-bp/ontology/capability/deal-capture-contracting,https://w3id.org/ds-bp/ontology/value-stream-process/deal-negotiation-capture,https://w3id.org/ds-bp/ontology/process/DSBP-P-000238
 https://w3id.org/ds-bp/ontology/capability/deal-capture-contracting,https://w3id.org/ds-bp/ontology/value-stream-process/deal-negotiation-capture,https://w3id.org/ds-bp/ontology/process/DSBP-P-000250
 https://w3id.org/ds-bp/ontology/capability/logistics-planning-scheduling,https://w3id.org/ds-bp/ontology/value-stream-process/logistics-planning-scheduling,https://w3id.org/ds-bp/ontology/process/DSBP-P-000104
@@ -73,10 +69,6 @@ https://w3id.org/ds-bp/ontology/capability/settlement-reconciliation,https://w3i
 https://w3id.org/ds-bp/ontology/capability/supply-trading-strategy,https://w3id.org/ds-bp/ontology/value-stream-process/supply-procurement-strategy,https://w3id.org/ds-bp/ontology/process/DSBP-P-000010
 https://w3id.org/ds-bp/ontology/capability/supply-trading-strategy,https://w3id.org/ds-bp/ontology/value-stream-process/supply-procurement-strategy,https://w3id.org/ds-bp/ontology/process/DSBP-P-000262
 https://w3id.org/ds-bp/ontology/capability/supply-trading-strategy,https://w3id.org/ds-bp/ontology/value-stream-process/supply-procurement-strategy,https://w3id.org/ds-bp/ontology/process/DSBP-P-000359
-https://w3id.org/ds-bp/ontology/capability/terminal-transport-execution,https://w3id.org/ds-bp/ontology/value-stream-process/distribute-refined-products,https://w3id.org/ds-bp/ontology/process/DSBP-P-000390
-https://w3id.org/ds-bp/ontology/capability/terminal-transport-execution,https://w3id.org/ds-bp/ontology/value-stream-process/distribute-refined-products,https://w3id.org/ds-bp/ontology/process/DSBP-P-000690
-https://w3id.org/ds-bp/ontology/capability/terminal-transport-execution,https://w3id.org/ds-bp/ontology/value-stream-process/distribute-refined-products,https://w3id.org/ds-bp/ontology/process/DSBP-P-000694
-https://w3id.org/ds-bp/ontology/capability/terminal-transport-execution,https://w3id.org/ds-bp/ontology/value-stream-process/distribute-refined-products,https://w3id.org/ds-bp/ontology/process/DSBP-P-000700
 https://w3id.org/ds-bp/ontology/capability/terminal-transport-execution,https://w3id.org/ds-bp/ontology/value-stream-process/terminal-transport-operations,https://w3id.org/ds-bp/ontology/process/DSBP-P-000295
 https://w3id.org/ds-bp/ontology/capability/terminal-transport-execution,https://w3id.org/ds-bp/ontology/value-stream-process/terminal-transport-operations,https://w3id.org/ds-bp/ontology/process/DSBP-P-000395
 https://w3id.org/ds-bp/ontology/capability/terminal-transport-execution,https://w3id.org/ds-bp/ontology/value-stream-process/terminal-transport-operations,https://w3id.org/ds-bp/ontology/process/DSBP-P-000427
