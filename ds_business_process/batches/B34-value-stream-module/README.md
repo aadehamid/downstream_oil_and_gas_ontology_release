@@ -17,13 +17,13 @@ The stand-in's decision pack 2 (the owner set up the stand-in under DSBP-DEC-010
 | MV-S-5 | Rename "Performance Management and Backcasting" to "Performance Management and Plan-versus-Actual Analysis",  | Renames the capability and keeps "Performance Management and Backcasting" as an alternative label under decision pack 8 |
 | MV-S-6 | Do not collapse Order to Cash's process layer in 1.0 | Keeps the module's shape; the collapse stays a proposal for after 1.0 |
 
-MV-S-3 also names CFTC 17 CFR 23.600 as a lead for the trading stream's front-office and middle-office split. This batch did not read it: the stream rests on class I and the core's own sources, and the lead stays owed.
+MV-S-3 also names CFTC 17 CFR 23.600 as a lead for the trading stream's front-office and middle-office split. This batch did not read it: the stream remains a class I interpretation, with this source review still owed.
 
 ## What changes
 
 The baseline is 1.2's release `business_architecture/ontology/releases/value-stream/1.2.0/`, which check V1 guards. Its 127 terms move to `https://w3id.org/ds-bp/ontology/` with their local paths, the module segment dropped, by DSBP-DEC-0091's rule, with one exception. 1.2 kept its value-stream processes under `process/`, which is the core's own path for its processes, so they move to `value-stream-process/` instead: `vs:process/retail-sales-payment` becomes `dsbp:value-stream-process/retail-sales-payment`. Check V2's `_same_predicate` in `validation/dsbp_checks.py` takes that rename from a new `RENAMED_PATHS` table, so V2 and V3 still pair each old term with its new one.
 
-The module has 58 value-stream processes, all migrated from 1.2.
+The module has 58 value-stream processes, all migrated from 1.2. Refining stays in the core process taxonomy. B34 does not provide a value stream that traces refining from crude acquisition to the customer.
 
 The module's map, `migration/value-stream-term-map.csv`, pairs every baseline term with its new IRI. With 1.2's two internal source records it has 129 rows. In it, the map has 129 rows: 73 retained, 41 relabeled, 5 modified and 10 excluded.
 
@@ -61,7 +61,7 @@ The integration batch may also say that the system module's `SystemCapability` i
 
 1.2's shapes move to their new IRIs with these changes:
 
-- A public source is no longer required of every item (`dcterms:source` is optional): 1.2's two streams and their parts rest on the core processes they realize, not on a source of their own.
+- A public source is no longer required of every item (`dcterms:source` is optional): the inherited terms are a pre-release interpretation. The links identify retained core processes. Evidence for the inherited definitions is still owed under VS-3.
 - The `sourceDomain` property shape leaves with the property.
 - The class constraint on `measure` (1.2's kpi measure class) and the class choice on `produces` and `consumes` (1.2's data product classes) wait for the kpi and data-product batches, and so does 1.2's shape that kept a measure link from naming a designation. Nothing of them is left behind in the shapes graph.
 - `realizes` and `alignsToProcessGroup` gain a pattern: each target is one of the core's `DSBP-P-` processes.
@@ -88,11 +88,11 @@ The module's new change log opens with one line naming 1.2's value-stream releas
 
 ## Question 10
 
-The manifest lists question 10, and check V9 in module mode runs its two queries: `q10a-capability-processes` (the core processes each capability supports) and `q10b-value-stream-processes` (the core processes each stream realizes, in order). Each query moves from the `vs:` prefix to `dsbp:`. The answers are 1.2's rows on the new IRIs.
+The manifest lists question 10, and check V9 in module mode runs its two queries: `q10a-capability-processes` (the core processes each capability supports) and `q10b-value-stream-processes` (the distinct core processes each stream realizes). Each query moves from the `vs:` prefix to `dsbp:`. The answers are 1.2's rows on the new IRIs.
 
 ## Known limits
 
-- **Definitions from internal slides.** 1.2 took the two streams' and their processes' definitions from its internal slides and taxonomy deck. The batch keeps those definitions unchanged; check V6 reads an unchanged definition as keeping its predecessor's sources. The citation leaves, and each process rests on the public sources of the core processes it realizes. Rewording a definition would need its own evidence.
+- **Definitions from internal slides.** 1.2 took the two streams' and their processes' definitions from its internal slides and taxonomy deck. The batch keeps those definitions unchanged; check V6 reads an unchanged definition as keeping its predecessor's sources. The internal citations leave. Some linked core processes have yet to gain public sources. Market Intelligence and Planning and Performance Tracking and Analysis link only to such processes in this build. A core citation can support the core process definition. VS-3 still owes evidence for the inherited value-stream definitions.
 - **"Backcasting" stays in two places.** MV-S-5 renames the capability, but the core still has "Regional Backcasting" (DSBP-P-000156) and "Distribution Backcasting" (DSBP-P-000208), and the Commercial Hydrocarbon Lifecycle's definition uses the word. This batch leaves them: they are the core's, or would need a definition change. The integrator decides whether the core's two labels follow MV-S-5.
 - **Two taxonomy check findings.** `skills/ontology/scripts/check_taxonomy.py` reports two kinds of finding on the module that the core alone does not have. Each stream's `trigger` and `outcome` are typed `xsd:string`, as 1.2's shape requires, so the check reads them as untagged text. And `measure` has no range until the kpi batch. The batch test allows exactly these two kinds and no other.
 - **What the checks cannot see for this module.** In module mode, checks V3 and V7 read the map's approved list and placements; for this module they would not fail on a dropped `feeds` or `alignsToProcessGroup` link, a changed stage order or a changed label (round 1 of the independent review found this with broken copies). The batch test covers each: the links and orders by "nothing else changes", the labels by their rule. Strengthening V3 and V7 for modules is skill gap SG-59.

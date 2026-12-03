@@ -26,7 +26,7 @@
       "q10b-value-stream-processes"
     ]
   },
-  "evidence": "Commercial Hydrocarbon Lifecycle and Order to Cash: evidence class I, each value-stream process realizing processes the core keeps, whose sources are in the core",
+  "evidence": "Commercial Hydrocarbon Lifecycle and Order to Cash: evidence class I, each value-stream process realizing retained core processes. Public evidence varies by target. The inherited definitions await public evidence under VS-3.",
   "owed": {
     "definition-review": "Rewrite the inherited definitions in a separate VS-3 batch before release.",
     "backcasting": "Repoint the capability when the core Backcasting process is available.",
@@ -36,7 +36,7 @@
   "triples": 808,
   "approved_by": null,
   "files": {
-    "value-stream-shapes.ttl": "3580160ce9e0a6150b2689471e4d3f72f49c9ea74d90d4a94be4d6b59314c361",
-    "value-stream.ttl": "f81196f9be966dc9864d8f552cdd020b8438b54536bba0ae92146d65618d7bb6"
+    "value-stream-shapes.ttl": "81ffd6230a77c8df9b2969a43a8d7ccd37f89d7a2c85e74acaaac419a498401c",
+    "value-stream.ttl": "7a5fedf1dbdea6949c8d14c72aead6ee681dbd8eac3b56aab1549f7f9d579215"
   }
 }

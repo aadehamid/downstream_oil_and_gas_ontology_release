@@ -47,7 +47,7 @@ shp:Named a sh:NodeShape ;
             sh:maxCount 1 ;
             sh:minCount 0 ;
             sh:path skos:definition ],
-        [ sh:message "An item cites a public source when it has one of its own; the items 1.2 took from internal slides rest on the core processes they realize." ;
+        [ sh:message "An item cites a public source when it has one of its own. A realization link identifies a core process and does not establish evidence for the value-stream definition." ;
             sh:minCount 0 ;
             sh:nodeKind sh:IRI ;
             sh:path dcterms:source ] ;
