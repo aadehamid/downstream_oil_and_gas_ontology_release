@@ -242,6 +242,19 @@ def test_t4_every_evidence_row_names_a_listed_source():
     assert sorted({r["source_key"] for r in read_csv("evidence.csv")} - keys) == []
 
 
+READ_VIA = {"ecfr-": "eCFR's versioner API (full text of 2026-11-27) and its versions list",
+            "eia-": "the live page, opened on the access date"}
+
+
+def test_t4_each_evidence_row_says_how_its_own_source_was_read():
+    """An eCFR section was read through eCFR's versioner API, an EIA page live (DSBP-DEC-0126, PR-review fix)."""
+    rows = read_csv("evidence.csv")
+    kinds = {r["source_key"]: next((k for k in READ_VIA if r["source_key"].startswith(k)), None) for r in rows}
+    assert sorted(key for key, kind in kinds.items() if kind is None) == []
+    assert [r["evidence_id"] for r in rows if r["read_via"] != READ_VIA[kinds[r["source_key"]]]] == []
+    assert sum(1 for r in rows if kinds[r["source_key"]] == "eia-") == 6
+
+
 # T-5 ---------------------------------------------------------------------------------------------------------------
 
 def label_hits(core: rdflib.Graph) -> dict[str, set[str]]:

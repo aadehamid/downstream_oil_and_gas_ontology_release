@@ -213,8 +213,25 @@ def test_each_node_has_its_shape(built):
         assert set(g.objects(n, DCTERMS.source)) == {URIRef(u) for u in urls}
         assert set(g.objects(n, d.DSBP.evidenceSource)) == {URIRef(u) for u in rests}
         assert set(g.objects(n, SKOS.changeNote)) == {Literal(b47.NOTE, lang="en")}
+        assert set(g.objects(n, SKOS.scopeNote)) == {Literal(limits(fid), lang="en")}
         assert (n, d.DSBP.evidenceRow, None) not in g
-        assert len(list(g.triples((n, None, None)))) == 6 + len(urls) + len(rests)
+        assert len(list(g.triples((n, None, None)))) == 7 + len(urls) + len(rests)
+
+
+def limits(fid: str) -> str:
+    return next(r["limits"] for r in rows_of("facts.csv") if r["fact_id"] == fid)
+
+
+def test_the_fact_node_s_scope_note_states_the_rule_s_limits(built):
+    """The limits of 40 CFR 1090.1310(b) reach the graph as the node's one scope note (DSBP-DEC-0127, the pull
+    request's review of 2026-12-03): its scope, that it bars the fuel leaving and not the loading, that terminal
+    shipments of certified fuel are not covered, and its two exceptions."""
+    notes = [str(x) for x in built[0].objects(node("DSBP-F-000012"), SKOS.scopeNote)]
+    assert len(notes) == 1
+    for words in ("40 CFR 1090.1310(b)", "gasoline and diesel batches leaving a fuel manufacturer's facility",
+                  "not the loading", "shipments from a terminal of fuel already certified", "paragraph (f)",
+                  "marine vessel", "40 CFR 1090.1315", "in-line blending", "does not hold batch by batch"):
+        assert words in notes[0], words
 
 
 def test_nothing_of_the_held_links_is_in_the_core(built):
@@ -375,6 +392,7 @@ def test_nothing_else_changes(below, built, counts):
     assert counts["removed"] == 0
     assert counts["added"] == counts["direct"] + counts["on_nodes"]
     assert counts["direct"] == len(FACTS)
+    assert (counts["added"], counts["on_nodes"]) == (10, 9)  # 9 and 8 before the node's scope note
     for i in (1, 3, 4, 5, 6):
         assert built[i] == below[i], i
     assert built[2] - below[2] == {str(node(f)) for f in FACTS}
@@ -473,6 +491,8 @@ def test_the_readme_states_the_facts_and_figures(counts):
         c["added"], c["direct"], c["on_nodes"]]
     assert figures(r"It holds N processes and N fact nodes, up from N", text) == [
         c["processes"], c["facts"], c["facts_before"]]
+    assert "not in the graph" not in text
+    assert "(Note of 2026-12-03: 9 triples and 8 on the node until the pull request's review fix" in text
     assert figures(r"V5 stays at N", text) == [V5]
     assert figures(r"N failures, TX-3's", text) == [TAXONOMY_FAILS]
 
@@ -484,6 +504,8 @@ def test_the_decision_row_holds_the_facts_and_figures(counts):
     for fid in FACTS:
         assert fid in text
     assert figures(r"The core gains N triples", text) == [c["added"]]
+    assert ("(Note of 2026-12-03: 9 until the pull request's review fix gave the fact node a scope note stating "
+            "the rule's limits)") in text
     assert figures(r"it holds N processes and N fact nodes", text) == [c["processes"], c["facts"]]
     assert figures(r"reports B28's N known failures", text) == [TAXONOMY_FAILS]
     assert figures(r"V5 stays at N", text) == [V5]

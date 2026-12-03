@@ -255,6 +255,29 @@ def test_the_term_check_covers_every_definition_and_backs_every_term():
         assert r["term"].casefold() in definition.casefold(), r["term"]
 
 
+TIER_1 = ("for California's Tier 1 pathways, which include renewable diesel made by hydrotreating the listed "
+          "feedstocks, from site-specific data and validated by an accredited verification body")
+
+
+def test_the_tier_1_clause_is_no_wider_than_california_s_rule():
+    """Site-specific data and validation are California's Tier 1 application rules (17 CCR 95488.6(a)(1) and (b)(1));
+    95488.1(c)(3) only puts renewable diesel from hydrotreating the listed feedstocks into Tier 1 (DSBP-DEC-0129, the
+    pull request's review of 2026-12-03)."""
+    definition = next(x["draft_definition"] for x in rows_of("expected-changes.csv") if x["key"] == "R-CI")
+    assert TIER_1 in definition
+    assert "for renewable diesel, from site-specific data" not in definition
+    terms = {r["term"]: r["evidence"].split(";") for r in rows_of("term-check.csv") if r["key"] == "R-CI"}
+    assert terms["for California's Tier 1 pathways"] == ["C-95488.6(a)(1)", "C-95488.6(b)(1)"]
+    assert terms["which include renewable diesel made by hydrotreating the listed feedstocks"] == [
+        "C-95488.1(c)(3)-ci"]
+    assert terms["from site-specific data"] == ["C-95488.6(a)(1)"]
+    assert terms["validated by an accredited verification body"] == ["C-95488.6(b)(1)"]
+    readme = flat(HERE / "README.md")
+    assert "for renewable diesel, a Tier 1 pathway" not in readme
+    assert "for California's Tier 1 pathways, which include renewable diesel made by hydrotreating the listed " \
+           "feedstocks (95488.1(c)(3))" in readme
+
+
 def test_no_definition_names_what_its_rows_do_not():
     """Words the build weighed and left out: no quoted row backs them."""
     text = " ".join(r["draft_definition"] for r in rows_of("expected-changes.csv"))
@@ -504,6 +527,13 @@ def test_the_decision_row_holds_the_figures(counts):
     assert figures(r"The core gains N source records", text) == [c["sources"]]
     assert "DSBP-P-000860 to DSBP-P-000864" in text
     assert '"All as recommended"' in text and "supersedes DSBP-DEC-0023" in text
+    assert cells[3].endswith(REVIEW_NOTE)
+
+
+REVIEW_NOTE = ("Pull-request review note (2026-12-03): DSBP-P-000864's definition now ties site-specific data and "
+               "validation by an accredited verification body to California's Tier 1 pathways, which include "
+               "renewable diesel made by hydrotreating the listed feedstocks (17 CCR 95488.1(c)(3), 95488.6(a)(1) "
+               "and (b)(1)), not to renewable diesel as such; the term check splits the clause to match.")
 
 
 def test_dsbp_dec_0023_is_marked_superseded():

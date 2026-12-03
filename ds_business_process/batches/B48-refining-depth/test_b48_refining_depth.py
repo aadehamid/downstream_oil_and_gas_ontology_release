@@ -580,6 +580,16 @@ FIX_CHECKED = ("After 3eb16b1, only the record of this review, in these four row
                "and the frozen hashes changed.")
 B46_NOTE = ("Integration note (2026-12-03): after 3eb16b1, B46's later commit 459858b, which logs skill gap SG-51 in the skill-gap register and BUILD-STATUS, was taken onto the chain as e7e2895; B31's pull-request fixes and batches B49 and B52 then joined the chain; of these, only B52 touches B46's files, adding two dated notes to its README on the owner's answer about DSBP-P-000295.")
 
+B46_REVIEW_NOTE = ("Pull-request review note (2026-12-03): each row of B46's evidence.csv now says how its own "
+                   "source was read, eCFR's versioner API for an eCFR section and the live page for an EIA page, "
+                   "where every row had given both; the module it builds is unchanged. Skill gap SG-51's text, "
+                   "taken onto the chain as e7e2895, now names an outside deep-research query, not a product.")
+B47_REVIEW_NOTE = ("Pull-request review note (2026-12-03): the fact node of DSBP-F-000012 now carries one scope "
+                   "note, the limits that B47's facts.csv records for 40 CFR 1090.1310(b), so the limits reach the "
+                   "graph; B47 adds 10 triples to the core, not 9.")
+ENDINGS = {"DSBP-DEC-0126": FIX_CHECKED + " " + B46_NOTE + " " + B46_REVIEW_NOTE,
+           "DSBP-DEC-0127": FIX_CHECKED + " " + B47_REVIEW_NOTE}
+
 
 @pytest.mark.parametrize("ident", ["DSBP-DEC-0126", "DSBP-DEC-0127", "DSBP-DEC-0128", "DSBP-DEC-0130"])
 def test_the_four_rows_record_the_quick_checks_of_the_integration(ident):
@@ -597,7 +607,7 @@ def test_the_four_rows_record_the_quick_checks_of_the_integration(ident):
     assert "reviews/rev5/quick4-codex.md" in owner
     assert ('"I agree with DSBP-DEC-0126, DSBP-DEC-0127, DSBP-DEC-0128 and DSBP-DEC-0130 as recorded at 3eb16b1: '
             'the supplied fix resolves the remaining Minor finding within the stated review scope."') in owner
-    assert owner.endswith(FIX_CHECKED + " " + B46_NOTE if ident == "DSBP-DEC-0126" else FIX_CHECKED)
+    assert owner.endswith(ENDINGS.get(ident, FIX_CHECKED))
 
 
 def test_build_status_records_the_batch(counts):
