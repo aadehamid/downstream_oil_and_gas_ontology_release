@@ -18,8 +18,8 @@ and RACI rows belong to its company layer. So the script starts from 1.2's organ
 * adds the role types and unit types of `role-types.csv` that are built: each with one label, one definition and the
   public sources whose passages are in `quotes.csv`, in two code lists, and a role family per area of the core that
   groups its role types; the held ones (ORG-S-3, and the heads of function whose filings were not re-opened) wait;
-* writes no typical RACI row: the rows `owed-raci.csv` lists wait for 3 or more downstream companies (ORG-S-2) or for
-  the core's process-safety processes (ORG-S-7);
+* writes no typical RACI row: the rows `owed-raci.csv` lists wait for 3 or more downstream companies (ORG-S-2) or, for
+  the process-safety and control room processes now in the core, for a follow-up batch that links them (ORG-S-7);
 * writes the module's header under the new namespace, with a neutral title, and a change log that names its 1.2
   predecessor and the map (HC-3);
 * adds competency question 60's query, the role types with their sources and O*NET matches, and its answer, read from
@@ -41,6 +41,7 @@ from pathlib import Path
 
 import rdflib
 from rdflib import BNode, Literal, URIRef
+from rdflib.collection import Collection
 from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS, XSD
 
 HERE = Path(__file__).resolve().parent
@@ -354,6 +355,8 @@ def build_shapes() -> rdflib.Graph:
         else:
             g.add((b, SH.maxCount, Literal(1)))
             g.add((b, SH.datatype, RDF.langString))
+        if kind == "label":  # "English name", as the role shape asks: the language tag "en"
+            g.add((b, SH.languageIn, Collection(g, BNode("unit-label-languages"), [Literal("en")]).uri))
     return g
 
 
