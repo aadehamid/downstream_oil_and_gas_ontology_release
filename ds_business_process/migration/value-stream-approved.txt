@@ -117,3 +117,4 @@ https://w3id.org/ds-bp/ontology/value-stream-process/supply-procurement-strategy
 https://w3id.org/ds-bp/ontology/value-stream-process/terminal-transport-operations
 https://www.eia.gov/energyexplained/gasoline/factors-affecting-gasoline-prices.php
 https://www.nist.gov/system/files/documents/2026/01/02/2026-HB-44-Full_Document-20260102.pdf
+https://www.worksafebc.com/en/law-policy/occupational-health-safety/searchable-ohs-regulation/ohs-guidelines/guidelines-part-04#SectionNumber:G4.22.2
