@@ -569,7 +569,7 @@ def definition_term_fails(module: rdflib.Graph, rows: list[dict], quotes: list[d
 def test_role_definitions_distinguish_a_role_from_its_holder(module):
     for subject in module.subjects(RDF.type, URIRef("http://www.w3.org/ns/org#Role")):
         definition = str(module.value(subject, SKOS.definition))
-        assert not definition.startswith(("A person", "A qualified individual", "The individual", "The officers"))
+        assert definition.startswith("A role held by "), f"{subject} describes its holder instead of the role"
 
 
 def test_each_definition_term_is_checked_against_its_passage(module):
