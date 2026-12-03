@@ -7,7 +7,7 @@ stand-in's decisions MV-S-1 to MV-S-6 (decision pack 2). It:
 
 * moves the module's terms to https://w3id.org/ds-bp/ontology/ with their local paths, the module segment dropped
   (DSBP-DEC-0091's rule), except that its processes move to `dsbp:value-stream-process/`, not the core's
-  `dsbp:process/` folder (the naming rule, decision pack 2, TECH-Q-5; dsbp_checks.MODULE_PATHS);
+  `dsbp:process/` folder (the naming rule, decision pack 2, TECH-Q-5; dsbp_checks.RENAMED_PATHS);
 * re-points every `realizes` and `alignsToProcessGroup` link to the new IRI the core's process map gives its process,
   and refuses a link to a process the core does not keep;
 * writes the labels' "&" as "and" and their abbreviations in full, and renames the capability "Performance Management
@@ -100,17 +100,14 @@ CREDIT_NOTE_OLD = ("Realizes Establish Credit Limit & Risk Code (CM 1.3.7.4.2), 
 CREDIT_NOTE_NEW = ("Realizes Establish Credit Limit & Risk Code (DSBP-P-000620), whose scope includes periodic and "
                    "event-triggered reviews of the limit and risk code (1.2's decision of 2026-10-23). Monitor Credit "
                    "Against Limit (DSBP-P-000621) watches exposure against a limit and does not revise it.")
-# The retail process's definition named one company and its decision codes; its applicability clause is kept in
-# general words, which EIA's gasoline page supports (quotes.csv).
+# EIA supports retail sale and outlet ownership. NIST Handbook 44 supports payment and the recorded sale.
 RETAIL_DEF_OLD = ("Execute the final sale to the end consumer at branded retail sites, securely process payments, and "
                   "capture granular transaction data. Applicability: where independent jobbers and dealers run the "
                   "sites, as at MPC since it sold its company-operated retail in 2021 (MPC FY2025 Form 10-K, Item 1), "
                   "they make the sale and set the pump price; for the brand owner this process is an external "
                   "interface, not one it performs; the scope note follows the decision of 2026-10-18, MPC-P07.")
-RETAIL_DEF_NEW = ("Execute the final sale to the end consumer at branded retail sites, securely process payments, and "
-                  "capture granular transaction data. Applicability: where independent jobbers and dealers run the "
-                  "sites, they make the sale and set the pump price; for the brand owner this process is an external "
-                  "interface, not one it performs.")
+RETAIL_DEF_NEW = "Sell motor fuel to the consumer at a retail outlet, accept payment, and record the sale."
+RETAIL_SCOPE = "A retail outlet may be operated by a refiner or by an independent retailer."
 BACKCASTING = "performance-management-backcasting"
 PLANNING_DEF_OLD = ("Cross-stage value chain planning and optimization capability; owns the Planning & Optimization "
                     "data product line.")
@@ -128,6 +125,8 @@ STREAM_NOTE = ("Evidence class I (interpretation): each value-stream process lin
                "The inherited definitions still need a public-evidence review (VS-3; DSBP-DEC-0109; decision pack 2, {q}).")
 
 EIA_GASOLINE = URIRef("https://www.eia.gov/energyexplained/gasoline/factors-affecting-gasoline-prices.php")
+NIST_RETAIL_FUEL = URIRef("https://www.nist.gov/system/files/documents/2026/01/02/2026-HB-44-Full_Document-20260102.pdf")
+RETAIL_SOURCES = {EIA_GASOLINE, NIST_RETAIL_FUEL}
 
 
 def dsbp(path: str) -> URIRef:
@@ -209,19 +208,22 @@ def build_module(baseline: rdflib.Graph, rows: list[dict], core: rdflib.Graph) -
                 g.add((move(s), DCTERMS.source, src))
         elif p == SKOS.definition and str(o) == RETAIL_DEF_OLD:
             o = Literal(RETAIL_DEF_NEW, lang=o.language)
-            g.add((move(s), DCTERMS.source, EIA_GASOLINE))
+            g.add((move(s), SKOS.scopeNote, Literal(RETAIL_SCOPE, lang=o.language)))
+            for source in RETAIL_SOURCES:
+                g.add((move(s), DCTERMS.source, source))
         g.add((move(s), move(p), move(o)))
 
     for slug, q in (("commercial-hydrocarbon-lifecycle", "MV-S-3"), ("order-to-cash", "MV-S-4 and MV-S-6")):
         g.add((dsbp(f"stream/{slug}"), SKOS.note, Literal(STREAM_NOTE.format(q=q), lang="en")))
-    record, = d.read_map(HERE / "sources.csv")
-    if record["url"] != str(EIA_GASOLINE):
-        raise ValueError("The retail sales definition's EIA source is missing from sources.csv")
-    g.add((EIA_GASOLINE, RDF.type, DCTERMS.BibliographicResource))
-    g.add((EIA_GASOLINE, DCTERMS.title, Literal(record["title"], lang="en")))
-    g.add((EIA_GASOLINE, DCTERMS.publisher, Literal(record["publisher"], lang="en")))
-    g.add((EIA_GASOLINE, DCTERMS.hasVersion, Literal(record["version"], lang="en")))
-    g.add((EIA_GASOLINE, d.DSBP.accessDate, Literal(record["access_date"], datatype=XSD.date)))
+    sources = {URIRef(row["url"]): row for row in d.read_map(HERE / "sources.csv")}
+    if sources.keys() != RETAIL_SOURCES:
+        raise ValueError("sources.csv must list the retail definition's EIA and NIST sources")
+    for source, record in sources.items():
+        g.add((source, RDF.type, DCTERMS.BibliographicResource))
+        g.add((source, DCTERMS.title, Literal(record["title"], lang="en")))
+        g.add((source, DCTERMS.publisher, Literal(record["publisher"], lang="en")))
+        g.add((source, DCTERMS.hasVersion, Literal(record["version"], lang="en")))
+        g.add((source, d.DSBP.accessDate, Literal(record["access_date"], datatype=XSD.date)))
     g.add((dsbp(f"capability/{BACKCASTING}"), SKOS.altLabel, Literal("Performance Management and Backcasting", lang="en")))
     g.add((ONTOLOGY, RDF.type, OWL.Ontology))
     g.add((ONTOLOGY, DCTERMS.title, Literal(TITLE, lang="en")))
@@ -316,8 +318,8 @@ def term_rows(baseline: rdflib.Graph) -> list[dict]:
                     "evidence class")
         elif local == "retail-sales-payment":
             status = "modified"
-            note = ("value-stream process; '&' written as 'and', and its definition's applicability clause loses one "
-                    "company's name and 1.2's decision code, and cites EIA's gasoline page")
+            note = ("value-stream process; '&' written as 'and'; definition of retail sale, payment and recording cites "
+                    "EIA and NIST; outlet ownership is in the scope note")
         elif local == "planning-optimization":
             status = "modified"
             note = ("capability; '&' written as 'and', and its definition loses the clause on 1.2's Planning and "
@@ -365,11 +367,11 @@ def local_kind(g: rdflib.Graph, term) -> str:
 
 
 def approved(baseline: rdflib.Graph, rows: list[dict]) -> list[str]:
-    """What check V3 may see change: the new header, the added EIA record,
+    """What check V3 may see change: the new header, the added retail source records,
     every kept term whose statements this batch changes (each row's note says how) as approved. A retained
     property or class is listed because its citation is rewritten in words; a retained item because its internal
     source is dropped."""
-    items = {str(ONTOLOGY), str(EIA_GASOLINE)}
+    items = {str(item) for item in RETAIL_SOURCES | {ONTOLOGY}}
     items |= {r["new_iri"] for r in rows if r["status"] != "excluded"
               and (r["status"] != "retained" or "internal source" in r["note"]
                    or (URIRef(r["baseline_iri"]), DCTERMS.bibliographicCitation, None) in baseline)}

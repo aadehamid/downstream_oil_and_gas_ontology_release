@@ -116,3 +116,4 @@ https://w3id.org/ds-bp/ontology/value-stream-process/settlement-post-trade-recon
 https://w3id.org/ds-bp/ontology/value-stream-process/supply-procurement-strategy
 https://w3id.org/ds-bp/ontology/value-stream-process/terminal-transport-operations
 https://www.eia.gov/energyexplained/gasoline/factors-affecting-gasoline-prices.php
+https://www.nist.gov/system/files/documents/2026/01/02/2026-HB-44-Full_Document-20260102.pdf
