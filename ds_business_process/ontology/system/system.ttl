@@ -161,7 +161,7 @@ cap:terminal-automation a skos:Concept,
     skos:definition "Automates loading rack operations at a terminal and records the delivery and its measurements."@en ;
     skos:inScheme dsbp:SystemCapabilities ;
     skos:notation "terminal-automation"^^xsd:string ;
-    skos:prefLabel "Terminal automation"@en ;
+    skos:prefLabel "Terminal loading automation"@en ;
     skos:scopeNote "California certificate 5521-07 describes two certified models. Its features include printing a bill of lading, and one model corrects metered volume to a reference temperature of 60 °F."@en ;
     skos:topConceptOf dsbp:SystemCapabilities ;
     dsbp:capabilityUsedIn <https://w3id.org/ds-bp/ontology/process/DSBP-P-000427> .

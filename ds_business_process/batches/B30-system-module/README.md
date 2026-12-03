@@ -43,7 +43,7 @@ The names follow the naming rule. The value-stream module (batch B34) already us
 | Supervisory control and data acquisition (SCADA) | none | NIST glossary (SCADA, from SP 800-82r3); 49 CFR 195.446 supports its link only |
 | Data historian | none | NIST glossary (Data Historian, from SP 800-82r3) |
 | Laboratory informatics | none | ASTM E1578-18 |
-| Terminal automation | none | California Type Evaluation Program certificate 5521-07 |
+| Terminal loading automation | none | California Type Evaluation Program certificate 5521-07 |
 | Sanctions screening | none | OFAC's SDN list FAQs |
 | Retail point of sale and back office | none | Conexxus POS/Back Office standards page |
 
@@ -59,7 +59,7 @@ Each link rests on a public source that ties the capability to the process's wor
 
 | Capability | Process | Label | Source | Passage |
 |---|---|---|---|---|
-| Terminal automation | DSBP-P-000427 | Terminal Loading | CDFA certificate 5521-07, page 2 | "The terminal automation system is comprised of two versions of loading rack terminal operations." |
+| Terminal loading automation | DSBP-P-000427 | Terminal Loading | CDFA certificate 5521-07, page 2 | "The terminal automation system is comprised of two versions of loading rack terminal operations." |
 | SCADA | DSBP-P-000737 | Manage Pipeline Control Room | 49 CFR 195.446(a) | "This section applies to each operator of a pipeline facility with a controller working in a control room who monitors and controls all or part of a pipeline facility through a SCADA system." |
 | Sanctions screening | DSBP-P-000624 | Perform KYC Due Diligence | OFAC FAQ 23 | "Is your customer located in the same general area as the SDN or another entry on one of OFAC's sanctions lists?" |
 | Retail point of sale and back office | DSBP-P-000714 | Retail | Conexxus, document categories, Site | "A retail site is a physical location in which products and services are offered for sale to the public." |

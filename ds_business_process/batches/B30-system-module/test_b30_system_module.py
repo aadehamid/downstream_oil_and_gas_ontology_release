@@ -148,6 +148,7 @@ def test_s1_no_old_namespace_or_company_name(module, outputs):
 
 def test_terminal_automation_keeps_certified_features_in_the_scope_note(module):
     term = cap("terminal-automation")
+    assert module.value(term, SKOS.prefLabel) == Literal("Terminal loading automation", lang="en")
     definition = str(module.value(term, SKOS.definition))
     scope = str(module.value(term, SKOS.scopeNote))
     assert "loading rack operations" in definition
@@ -428,7 +429,7 @@ def test_s7_a_well_formed_company_system_conforms(module, core, shapes):
 # S-8: questions 6 and 69 ----------------------------------------------------------------------------------------------
 
 def expected(name: str) -> list[tuple]:
-    labels = {"terminal-automation": "Terminal automation",
+    labels = {"terminal-automation": "Terminal loading automation",
               "supervisory-control-and-data-acquisition": "Supervisory control and data acquisition",
               "sanctions-screening": "Sanctions screening",
               "retail-point-of-sale": "Retail point of sale and back office"}

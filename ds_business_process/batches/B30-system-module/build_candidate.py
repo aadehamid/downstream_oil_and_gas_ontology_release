@@ -175,7 +175,7 @@ CAPABILITIES = [
      "Collects, stores, processes, analyzes, reports and archives the data and information of a laboratory and its "
      "supporting processes. Laboratory information management systems (LIMS) are among its primary tools.",
      ["astm-e1578-18"]),
-    ("terminal-automation", "Terminal automation", None, None,
+    ("terminal-automation", "Terminal loading automation", None, None,
      "Automates loading rack operations at a terminal and records the delivery and its measurements.",
      ["cdfa-ctep-5521-07"]),
     ("sanctions-screening", "Sanctions screening", None, None,
@@ -603,10 +603,10 @@ QUERY_TEXT = {
         "  ?capability dsbp:capabilityUsedIn ?process ; skos:prefLabel ?name .\n"
         "}\n",
     "q06b-processes-for-system":
-        "# Q6 Which processes depend on capability S? (here, terminal automation)\n"
+        "# Q6 Which processes depend on capability S? (here, terminal loading automation)\n"
         + PREFIXES +
         "SELECT ?process WHERE {\n"
-        "  ?capability skos:prefLabel \"Terminal automation\"@en ; dsbp:capabilityUsedIn ?process .\n"
+        "  ?capability skos:prefLabel \"Terminal loading automation\"@en ; dsbp:capabilityUsedIn ?process .\n"
         "}\n",
     "q69-capability-examples":
         "# Q69 Which off-the-shelf products are examples of system capability S, and which public page supports "
