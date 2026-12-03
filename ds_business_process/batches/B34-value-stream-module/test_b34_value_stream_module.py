@@ -278,21 +278,39 @@ def test_public_sources_cover_retail_sales_and_payment(module):
         "Retail sale of fuel to the public and completion of the payment transaction."
     )
     assert str(module.value(retail, SKOS.scopeNote)) == (
-        "A retail outlet may be operated by a refiner or by an independent retailer. Under the NIST "
-        "Handbook 44 exemption for dispensers offering a post-delivery unit-price discount, the system "
-        "records a receipt for each purchase."
+        "A retail outlet may be operated by a refiner or by an independent retailer. One condition of the "
+        "NIST Handbook 44 exemption for dispensers offering a post-delivery unit-price discount is that "
+        "all purchases of fuel are accompanied by a receipt recorded by the system."
     )
     quotes = read_csv("quotes.csv")
     assert {row["source"] for row in quotes} == set(sources)
     assert {row["term"] for row in quotes} == {"value-stream-process/retail-sales-payment"}
     assert any("independent businesses" in row["quote"] for row in quotes if row["source"] in EIA)
-    payment_quotes = [row["quote"] for row in quotes if row["source"] == "worksafebc-retail-fuel-prepayment"]
-    assert any("fuel sold in gas stations and other retail fueling outlets" in quote for quote in payment_quotes)
-    assert "After fueling, the payment transaction is completed." in payment_quotes
+    payment_quotes = {row["section"]: row["quote"] for row in quotes
+                      if row["source"] == "worksafebc-retail-fuel-prepayment"}
+    assert payment_quotes == {
+        "G4.22.2-1 Regulatory excerpt": (
+            "An employer must require that customers prepay for fuel sold in gas stations and other retail "
+            "fueling outlets."
+        ),
+        "G4.22.2-1 At gas kiosk/in store": (
+            "Customers may prepay by cash, credit card, or debit card with an attendant at a payment kiosk or "
+            "with the clerk in the store. The payment transaction is completed before fueling commences."
+        ),
+        "G4.22.2-1 Providing credit and debit cards": (
+            "Customers may also prepay by leaving a credit card or debit card with the gas attendant or with the "
+            "clerk in the store before fueling. After fueling, the payment transaction is completed."
+        ),
+    }
     nist = {row["section"]: row["quote"] for row in quotes if row["source"] == "nist-hb44-2026-retail-fuel"}
     assert nist == {
-        "3.30 UR.3.3(c) p. 3-24, exemption condition": "a price per unit discount is offered following the delivery",
-        "3.30 UR.3.3(c)(2) p. 3-24, receipt condition": "all purchases of fuel are accompanied by a receipt recorded by the system",
+        "3.30 UR.3.3(c) p. 3-24, exemption clause": (
+            "A dispenser used in an application where a price per unit discount is offered following the delivery "
+            "is exempt from this requirement, provided the following conditions are satisfied:"
+        ),
+        "3.30 UR.3.3(c)(2) p. 3-24, receipt condition": (
+            "all purchases of fuel are accompanied by a receipt recorded by the system."
+        ),
     }
 
 
