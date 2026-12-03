@@ -27,8 +27,9 @@ Scheduling): ISA-95's own text, as a NIST chapter gives it, does not state them,
 For each row of `facts.csv` the batch adds the direct triple and a fact node at
 `https://w3id.org/ds-bp/ontology/fact/<ID>`, shaped as batch B26 left the restored facts' nodes: typed
 `dsbp:CanonicalFact`, naming its subject, predicate and object, citing every source with `dcterms:source`, each source
-it rests on (its sources less the support) with `dsbp:evidenceSource`, its basis with `dsbp:evidenceBasis`, and the
-change note "Added by batch B47 under DSBP-DEC-0127.". The approved list gains each node and each source record added.
+it rests on (its sources less the support) with `dsbp:evidenceSource`, its basis with `dsbp:evidenceBasis`, the
+change note "Added by batch B47 under DSBP-DEC-0127." and, as its one scope note, the row's limits, so the limits of
+the evidence reach the graph (the pull request's review, 2026-12-03). The approved list gains each node and each source record added.
 The fact map, the removals list and the other maps do not change: no fact of 1.2 is restored.
 
 It writes the working core, the migration map, the approved list, the term map, the source map, the fact map and the
@@ -215,6 +216,7 @@ def apply(g: rdflib.Graph, facts: list[dict], sources: dict[str, dict]) -> set[s
         g.add((node, d.DSBP.factObject, o))
         g.add((node, d.DSBP.evidenceBasis, basis))
         g.add((node, SKOS.changeNote, Literal(NOTE, lang="en")))
+        g.add((node, SKOS.scopeNote, Literal(r["limits"], lang="en")))
         rests = set(evidence_keys(r))
         for key in source_keys(r):
             if key in sources:

@@ -23,11 +23,11 @@ The core defines `requires` as: the subject cannot validly start, proceed or rea
 For the fact the core gains:
 
 - the direct triple between the two processes;
-- a node at `https://w3id.org/ds-bp/ontology/fact/DSBP-F-000012`, typed `dsbp:CanonicalFact`, naming its subject, predicate and object, with `dcterms:source` and `dsbp:evidenceSource` on the rule's record, its `dsbp:evidenceBasis` (regulator or standard) and the change note "Added by batch B47 under DSBP-DEC-0127.".
+- a node at `https://w3id.org/ds-bp/ontology/fact/DSBP-F-000012`, typed `dsbp:CanonicalFact`, naming its subject, predicate and object, with `dcterms:source` and `dsbp:evidenceSource` on the rule's record, its `dsbp:evidenceBasis` (regulator or standard), the change note "Added by batch B47 under DSBP-DEC-0127." and one `skos:scopeNote`, the limits row of `facts.csv` (below), so the rule's limits reach the graph.
 
 The rule's record is already in the core (batch B37) and is cited under its address. The approved list gains the node. The process, term, source and fact maps and the removals list do not change: the fact is new, so none of 1.2's facts is restored.
 
-The core gains 9 triples: 1 direct triple and 8 on the fact node. Nothing is removed. It holds 598 processes and 3 fact nodes, up from 2. V5 stays at 3, the three company names the core keeps on purpose. The taxonomy gate still reports 4 failures, TX-3's and TX-4's, as B28's list says. The script now refuses a regulator-or-standard fact that rests on no tier-1 source, by the tier in this batch's list or in the source register.
+The core gains 10 triples: 1 direct triple and 9 on the fact node. (Note of 2026-12-03: 9 triples and 8 on the node until the pull request's review fix gave the node its scope note, DSBP-DEC-0127.) Nothing is removed. It holds 598 processes and 3 fact nodes, up from 2. V5 stays at 3, the three company names the core keeps on purpose. The taxonomy gate still reports 4 failures, TX-3's and TX-4's, as B28's list says. The script now refuses a regulator-or-standard fact that rests on no tier-1 source, by the tier in this batch's list or in the source register.
 
 ## Held for the owner: the plan, the schedule and blending
 
@@ -46,7 +46,7 @@ On the chapter's standing: it says its material "is taken from" Annex D and Sect
 
 - The rule covers gasoline and diesel batches leaving a fuel manufacturer's facility: sulfur for each batch, and RVP for summer gasoline. It does not cover shipments from a terminal of fuel already certified, other fuels, or other countries' rules. Administer Scheduled Shipment Loading also covers terminals; the fact holds for the refinery's shipments only.
 - The rule names two exceptions. Under its paragraph (f) a refiner may load gasoline or diesel onto a marine vessel and test it there, so loading may start first, but the fuel may not leave the area the paragraph sets before it meets the standards. Under 40 CFR 1090.1315 a fuel manufacturer using in-line blending equipment may qualify for a waiver from testing every batch before the fuel leaves the facility, testing composite samples instead; under such a waiver the fact does not hold batch by batch.
-- These limits are in `facts.csv` and here, not in the graph: the node links the whole processes, as B24's nodes do.
+- These limits are in `facts.csv`, here and in the graph, as the fact node's one scope note, which is `facts.csv`'s limits text; the node still links the whole processes, as B24's nodes do. (Note of 2026-12-03: the scope note was added on the pull request's review; before it, the limits stood only in `facts.csv` and here.)
 - No ISO or IEC text is quoted. IEC 62264 is named here only as the standard's other edition.
 
 ## What stays

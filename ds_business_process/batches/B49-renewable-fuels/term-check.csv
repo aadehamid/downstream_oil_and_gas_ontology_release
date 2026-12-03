@@ -25,7 +25,10 @@ R-CI,register the producer and the facility with EPA under the Renewable Fuel St
 R-CI,describing the fuels it intends to produce and listing the feedstocks it intends to use,E-1450(b)(1),backed: tier 1
 R-CI,with an independent third-party engineering review,E-1450(b)(2),backed: tier 1
 R-CI,apply for fuel pathway carbon intensity certification under a low carbon fuel standard,C-95488(a),"backed: tier 1 (California's rule; ""a low carbon fuel standard"" names no program)"
-R-CI,"the pathway's carbon intensity calculated with the program's model and, for renewable diesel, from site-specific data",C-95488.3(a);C-95488.1(c)(3)-ci;C-95488.6(a)(1),"backed: tier 1 (renewable diesel from the listed feedstocks is a Tier 1 pathway, whose application needs site-specific data)"
-R-CI,validated by an accredited verification body,C-95488.6(b)(1);C-95488.1(c)(3)-ci,"backed: tier 1 (Tier 1 applications, renewable diesel among them)"
+R-CI,the pathway's carbon intensity calculated with the program's model,C-95488.3(a),backed: tier 1
+R-CI,for California's Tier 1 pathways,C-95488.6(a)(1);C-95488.6(b)(1),"backed: tier 1 (site-specific data and validation are the requirements of a Tier 1 application, 95488.6(a)(1) and (b)(1); California's rule, so the clause names it)"
+R-CI,which include renewable diesel made by hydrotreating the listed feedstocks,C-95488.1(c)(3)-ci,"backed: tier 1 (95488.1(c)(3) puts renewable diesel made by hydrotreatment of the listed feedstocks into Tier 1; it does not put every renewable diesel there)"
+R-CI,from site-specific data,C-95488.6(a)(1),backed: tier 1 (a Tier 1 application's CI calculator)
+R-CI,validated by an accredited verification body,C-95488.6(b)(1),backed: tier 1 (a Tier 1 application's validation)
 R-CI,register as a producer of clean fuel before claiming a clean-fuel production tax credit,I-45Z-reg,backed: tier 1
 R-CI,whose amount rests on the fuel's emissions factor,I-45Z-ef,backed: tier 1
