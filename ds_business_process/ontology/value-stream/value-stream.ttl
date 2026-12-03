@@ -708,8 +708,9 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/retail-sales-payment> a dsbp:ValueStreamProcess ;
     dcterms:source <https://www.eia.gov/energyexplained/gasoline/factors-affecting-gasoline-prices.php>,
-        <https://www.nist.gov/system/files/documents/2026/01/02/2026-HB-44-Full_Document-20260102.pdf> ;
-    skos:definition "Sell motor fuel to the consumer at a retail outlet, accept payment, and record the sale."@en ;
+        <https://www.nist.gov/system/files/documents/2026/01/02/2026-HB-44-Full_Document-20260102.pdf>,
+        <https://www.worksafebc.com/en/law-policy/occupational-health-safety/searchable-ohs-regulation/ohs-guidelines/guidelines-part-04#SectionNumber:G4.22.2> ;
+    skos:definition "Sell fuel to customers at a retail fueling outlet and process their payment. Provide a transaction record, such as a receipt, where applicable."@en ;
     skos:notation "p-retail-sales-payment"^^xsd:string ;
     skos:prefLabel "Retail Sales and Payment"@en ;
     skos:scopeNote "A retail outlet may be operated by a refiner or by an independent retailer."@en ;
@@ -754,6 +755,12 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dcterms:hasVersion "2026 edition"@en ;
     dcterms:publisher "National Institute of Standards and Technology"@en ;
     dcterms:title "NIST Handbook 44, Section 3.30, Liquid-Measuring Devices"@en ;
+    dsbp:accessDate "2026-12-03"^^xsd:date .
+
+<https://www.worksafebc.com/en/law-policy/occupational-health-safety/searchable-ohs-regulation/ohs-guidelines/guidelines-part-04#SectionNumber:G4.22.2> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "G4.22.2-1 reissued September 22, 2008"@en ;
+    dcterms:publisher "WorkSafeBC"@en ;
+    dcterms:title "G4.22.2-1 Mandatory prepayment for fuel"@en ;
     dsbp:accessDate "2026-12-03"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/capability/commercial-risk-position-management> a dsbp:Capability ;
