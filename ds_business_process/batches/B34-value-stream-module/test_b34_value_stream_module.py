@@ -275,11 +275,12 @@ def test_public_sources_cover_retail_sales_and_payment(module):
     retail = dsbp("value-stream-process/retail-sales-payment")
     assert set(module.objects(retail, DCTERMS.source)) == b34.RETAIL_SOURCES
     assert str(module.value(retail, SKOS.definition)) == (
-        "Sell fuel to customers at a retail fueling outlet and process their payment. "
-        "Provide a transaction record, such as a receipt, where applicable."
+        "Retail sale of fuel to the public and completion of the payment transaction."
     )
     assert str(module.value(retail, SKOS.scopeNote)) == (
-        "A retail outlet may be operated by a refiner or by an independent retailer."
+        "A retail outlet may be operated by a refiner or by an independent retailer. Under the NIST "
+        "Handbook 44 exemption for dispensers offering a post-delivery unit-price discount, the system "
+        "records a receipt for each purchase."
     )
     quotes = read_csv("quotes.csv")
     assert {row["source"] for row in quotes} == set(sources)
@@ -287,10 +288,12 @@ def test_public_sources_cover_retail_sales_and_payment(module):
     assert any("independent businesses" in row["quote"] for row in quotes if row["source"] in EIA)
     payment_quotes = [row["quote"] for row in quotes if row["source"] == "worksafebc-retail-fuel-prepayment"]
     assert any("fuel sold in gas stations and other retail fueling outlets" in quote for quote in payment_quotes)
-    assert any("prepay by cash, credit card, or debit card" in quote for quote in payment_quotes)
-    receipt, = (row for row in quotes if row["source"] == "nist-hb44-2026-retail-fuel")
-    assert "receipt recorded by the system" in receipt["quote"]
-    assert "post-delivery discount" in receipt["section"]
+    assert "After fueling, the payment transaction is completed." in payment_quotes
+    nist = {row["section"]: row["quote"] for row in quotes if row["source"] == "nist-hb44-2026-retail-fuel"}
+    assert nist == {
+        "3.30 UR.3.3(c) p. 3-24, exemption condition": "a price per unit discount is offered following the delivery",
+        "3.30 UR.3.3(c)(2) p. 3-24, receipt condition": "all purchases of fuel are accompanied by a receipt recorded by the system",
+    }
 
 
 # VS-7: what is owed ------------------------------------------------------------------------------------------------

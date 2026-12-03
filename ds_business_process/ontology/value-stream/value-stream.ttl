@@ -710,10 +710,10 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dcterms:source <https://www.eia.gov/energyexplained/gasoline/factors-affecting-gasoline-prices.php>,
         <https://www.nist.gov/system/files/documents/2026/01/02/2026-HB-44-Full_Document-20260102.pdf>,
         <https://www.worksafebc.com/en/law-policy/occupational-health-safety/searchable-ohs-regulation/ohs-guidelines/guidelines-part-04#SectionNumber:G4.22.2> ;
-    skos:definition "Sell fuel to customers at a retail fueling outlet and process their payment. Provide a transaction record, such as a receipt, where applicable."@en ;
+    skos:definition "Retail sale of fuel to the public and completion of the payment transaction."@en ;
     skos:notation "p-retail-sales-payment"^^xsd:string ;
     skos:prefLabel "Retail Sales and Payment"@en ;
-    skos:scopeNote "A retail outlet may be operated by a refiner or by an independent retailer."@en ;
+    skos:scopeNote "A retail outlet may be operated by a refiner or by an independent retailer. Under the NIST Handbook 44 exemption for dispensers offering a post-delivery unit-price discount, the system records a receipt for each purchase."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000549>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000574> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/channel-pricing-sales> .

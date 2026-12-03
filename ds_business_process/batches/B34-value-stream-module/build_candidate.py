@@ -106,9 +106,10 @@ RETAIL_DEF_OLD = ("Execute the final sale to the end consumer at branded retail 
                   "sites, as at MPC since it sold its company-operated retail in 2021 (MPC FY2025 Form 10-K, Item 1), "
                   "they make the sale and set the pump price; for the brand owner this process is an external "
                   "interface, not one it performs; the scope note follows the decision of 2026-10-18, MPC-P07.")
-RETAIL_DEF_NEW = ("Sell fuel to customers at a retail fueling outlet and process their payment. "
-                  "Provide a transaction record, such as a receipt, where applicable.")
-RETAIL_SCOPE = "A retail outlet may be operated by a refiner or by an independent retailer."
+RETAIL_DEF_NEW = "Retail sale of fuel to the public and completion of the payment transaction."
+RETAIL_SCOPE = ("A retail outlet may be operated by a refiner or by an independent retailer. Under the NIST "
+                "Handbook 44 exemption for dispensers offering a post-delivery unit-price discount, the system "
+                "records a receipt for each purchase.")
 BACKCASTING = "performance-management-backcasting"
 PLANNING_DEF_OLD = ("Cross-stage value chain planning and optimization capability; owns the Planning & Optimization "
                     "data product line.")
@@ -323,8 +324,8 @@ def term_rows(baseline: rdflib.Graph) -> list[dict]:
                     "evidence class")
         elif local == "retail-sales-payment":
             status = "modified"
-            note = ("value-stream process; '&' written as 'and'; definition of retail sale, payment and recording cites "
-                    "EIA, WorkSafeBC and NIST; outlet ownership is in the scope note")
+            note = ("value-stream process; '&' written as 'and'; EIA and WorkSafeBC support the retail sale and payment; "
+                    "the scope note covers outlet ownership and the NIST receipt condition")
         elif local == "planning-optimization":
             status = "modified"
             note = ("capability; '&' written as 'and', and its definition loses the clause on 1.2's Planning and "
