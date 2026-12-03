@@ -275,7 +275,8 @@ def test_public_sources_cover_retail_sales_and_payment(module):
     retail = dsbp("value-stream-process/retail-sales-payment")
     assert set(module.objects(retail, DCTERMS.source)) == b34.RETAIL_SOURCES
     assert str(module.value(retail, SKOS.definition)) == (
-        "Sell motor fuel to the consumer at a retail outlet, accept payment, and record the sale."
+        "Sell fuel to customers at a retail fueling outlet and process their payment. "
+        "Provide a transaction record, such as a receipt, where applicable."
     )
     assert str(module.value(retail, SKOS.scopeNote)) == (
         "A retail outlet may be operated by a refiner or by an independent retailer."
@@ -284,9 +285,12 @@ def test_public_sources_cover_retail_sales_and_payment(module):
     assert {row["source"] for row in quotes} == set(sources)
     assert {row["term"] for row in quotes} == {"value-stream-process/retail-sales-payment"}
     assert any("independent businesses" in row["quote"] for row in quotes if row["source"] in EIA)
-    nist_quotes = [row["quote"] for row in quotes if row["source"] == "nist-hb44-2026-retail-fuel"]
-    assert any("financial transactions" in quote for quote in nist_quotes)
-    assert any("total volume of the delivery" in quote for quote in nist_quotes)
+    payment_quotes = [row["quote"] for row in quotes if row["source"] == "worksafebc-retail-fuel-prepayment"]
+    assert any("fuel sold in gas stations and other retail fueling outlets" in quote for quote in payment_quotes)
+    assert any("prepay by cash, credit card, or debit card" in quote for quote in payment_quotes)
+    receipt, = (row for row in quotes if row["source"] == "nist-hb44-2026-retail-fuel")
+    assert "receipt recorded by the system" in receipt["quote"]
+    assert "post-delivery discount" in receipt["section"]
 
 
 # VS-7: what is owed ------------------------------------------------------------------------------------------------

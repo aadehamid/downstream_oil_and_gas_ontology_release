@@ -100,13 +100,14 @@ CREDIT_NOTE_OLD = ("Realizes Establish Credit Limit & Risk Code (CM 1.3.7.4.2), 
 CREDIT_NOTE_NEW = ("Realizes Establish Credit Limit & Risk Code (DSBP-P-000620), whose scope includes periodic and "
                    "event-triggered reviews of the limit and risk code (1.2's decision of 2026-10-23). Monitor Credit "
                    "Against Limit (DSBP-P-000621) watches exposure against a limit and does not revise it.")
-# EIA supports retail sale and outlet ownership. NIST Handbook 44 supports payment and the recorded sale.
+# EIA supports outlet ownership. WorkSafeBC describes retail payment and NIST Handbook 44 supports transaction receipts.
 RETAIL_DEF_OLD = ("Execute the final sale to the end consumer at branded retail sites, securely process payments, and "
                   "capture granular transaction data. Applicability: where independent jobbers and dealers run the "
                   "sites, as at MPC since it sold its company-operated retail in 2021 (MPC FY2025 Form 10-K, Item 1), "
                   "they make the sale and set the pump price; for the brand owner this process is an external "
                   "interface, not one it performs; the scope note follows the decision of 2026-10-18, MPC-P07.")
-RETAIL_DEF_NEW = "Sell motor fuel to the consumer at a retail outlet, accept payment, and record the sale."
+RETAIL_DEF_NEW = ("Sell fuel to customers at a retail fueling outlet and process their payment. "
+                  "Provide a transaction record, such as a receipt, where applicable.")
 RETAIL_SCOPE = "A retail outlet may be operated by a refiner or by an independent retailer."
 BACKCASTING = "performance-management-backcasting"
 PLANNING_DEF_OLD = ("Cross-stage value chain planning and optimization capability; owns the Planning & Optimization "
@@ -126,7 +127,11 @@ STREAM_NOTE = ("Evidence class I (interpretation): each value-stream process lin
 
 EIA_GASOLINE = URIRef("https://www.eia.gov/energyexplained/gasoline/factors-affecting-gasoline-prices.php")
 NIST_RETAIL_FUEL = URIRef("https://www.nist.gov/system/files/documents/2026/01/02/2026-HB-44-Full_Document-20260102.pdf")
-RETAIL_SOURCES = {EIA_GASOLINE, NIST_RETAIL_FUEL}
+WORKSAFEBC_RETAIL_FUEL = URIRef(
+    "https://www.worksafebc.com/en/law-policy/occupational-health-safety/searchable-ohs-regulation/"
+    "ohs-guidelines/guidelines-part-04#SectionNumber:G4.22.2"
+)
+RETAIL_SOURCES = {EIA_GASOLINE, NIST_RETAIL_FUEL, WORKSAFEBC_RETAIL_FUEL}
 
 
 def dsbp(path: str) -> URIRef:
@@ -217,7 +222,7 @@ def build_module(baseline: rdflib.Graph, rows: list[dict], core: rdflib.Graph) -
         g.add((dsbp(f"stream/{slug}"), SKOS.note, Literal(STREAM_NOTE.format(q=q), lang="en")))
     sources = {URIRef(row["url"]): row for row in d.read_map(HERE / "sources.csv")}
     if sources.keys() != RETAIL_SOURCES:
-        raise ValueError("sources.csv must list the retail definition's EIA and NIST sources")
+        raise ValueError("sources.csv must list the retail definition's public sources")
     for source, record in sources.items():
         g.add((source, RDF.type, DCTERMS.BibliographicResource))
         g.add((source, DCTERMS.title, Literal(record["title"], lang="en")))
@@ -319,7 +324,7 @@ def term_rows(baseline: rdflib.Graph) -> list[dict]:
         elif local == "retail-sales-payment":
             status = "modified"
             note = ("value-stream process; '&' written as 'and'; definition of retail sale, payment and recording cites "
-                    "EIA and NIST; outlet ownership is in the scope note")
+                    "EIA, WorkSafeBC and NIST; outlet ownership is in the scope note")
         elif local == "planning-optimization":
             status = "modified"
             note = ("capability; '&' written as 'and', and its definition loses the clause on 1.2's Planning and "
