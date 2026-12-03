@@ -123,9 +123,9 @@ PLANNING_SOURCES = [URIRef(u) for u in (
     "https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm")]
 BACKCASTING_LABEL = "Performance Management and Plan-versus-Actual Analysis"  # MV-S-5
 SCHEMA = "business_architecture/schema/value_stream.schema.json"
-STREAM_NOTE = ("Evidence class I (interpretation): each value-stream process realizes processes the core keeps, whose "
-               "public sources are in the core; the grouping into stages and their order are the modeller's. 1.2 took "
-               "this stream from internal slides, which are not cited (DSBP-DEC-0109; decision pack 2, {q}).")
+STREAM_NOTE = ("Evidence class I (interpretation): each value-stream process links to retained core processes. "
+               "Public evidence for those processes varies. The grouping into stages and their order are the modeller's. "
+               "The inherited definitions still need a public-evidence review (VS-3; DSBP-DEC-0109; decision pack 2, {q}).")
 
 EIA_GASOLINE = URIRef("https://www.eia.gov/energyexplained/gasoline/factors-affecting-gasoline-prices.php")
 
@@ -270,8 +270,8 @@ def build_shapes() -> rdflib.Graph:
         if (s, SH.path, DCTERMS.source) in old and p == SH.minCount:
             o = Literal(0)
         if (s, SH.path, DCTERMS.source) in old and p == SH.message:
-            o = Literal("An item cites a public source when it has one of its own; the items 1.2 took from internal "
-                        "slides rest on the core processes they realize.")
+            o = Literal("An item cites a public source when it has one of its own. A realization link identifies a core "
+                        "process and does not establish evidence for the value-stream definition.")
         if p == SH["class"] and o == URIRef(d.OLD_MODULES + "kpi/MeasureDefinition"):
             continue  # owed: the kpi batch's measure class
         if p == SH["or"]:
@@ -352,8 +352,8 @@ def term_rows(baseline: rdflib.Graph) -> list[dict]:
                     "note": f"{note} ({DECISION})"})
     for src in OLD_SOURCES:
         out.append({"baseline_iri": str(src), "new_iri": "", "status": "excluded",
-                    "note": f"1.2's internal slide decks and taxonomy file, not a public source; each item that cited "
-                            f"it rests on the core processes it realizes ({DECISION})"})
+                    "note": f"1.2's internal slide decks and taxonomy file; the inherited definitions await public "
+                            f"evidence under VS-3 ({DECISION})"})
     return out
 
 
@@ -486,7 +486,8 @@ def manifest(module_text: bytes, shapes_text: bytes, triples: int) -> str:
         "decisions": [DECISION, STREAM_SCOPE_DECISION],
         "questions": {"10": list(QUERIES)},
         "evidence": "Commercial Hydrocarbon Lifecycle and Order to Cash: evidence class I, each value-stream process "
-                    "realizing processes the core keeps, whose sources are in the core",
+                    "realizing retained core processes. Public evidence varies by target. The inherited "
+                    "definitions await public evidence under VS-3.",
         "owed": OWED,
         "triples": triples,
         "approved_by": None,

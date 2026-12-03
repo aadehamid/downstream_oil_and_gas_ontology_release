@@ -110,7 +110,7 @@ dsbp:sequence a owl:DatatypeProperty ;
 <https://w3id.org/ds-bp/ontology/stream/commercial-hydrocarbon-lifecycle> a dsbp:ValueStream ;
     skos:definition "End-to-end commercial lifecycle for hydrocarbon supply, trading, logistics, channel sales, and control: market intelligence through deal execution, physical operations, pricing/retail, risk, settlement, and backcasting."@en ;
     skos:notation "vs-commercial-hydrocarbon-lifecycle"^^xsd:string ;
-    skos:note "Evidence class I (interpretation): each value-stream process realizes processes the core keeps, whose public sources are in the core; the grouping into stages and their order are the modeller's. 1.2 took this stream from internal slides, which are not cited (DSBP-DEC-0109; decision pack 2, MV-S-3)."@en ;
+    skos:note "Evidence class I (interpretation): each value-stream process links to retained core processes. Public evidence for those processes varies. The grouping into stages and their order are the modeller's. The inherited definitions still need a public-evidence review (VS-3; DSBP-DEC-0109; decision pack 2, MV-S-3)."@en ;
     skos:prefLabel "Commercial Hydrocarbon Lifecycle"@en ;
     dsbp:hasStage <https://w3id.org/ds-bp/ontology/stage/execution-operations>,
         <https://w3id.org/ds-bp/ontology/stage/market-strategy-formation>,
@@ -133,7 +133,7 @@ dsbp:sequence a owl:DatatypeProperty ;
 <https://w3id.org/ds-bp/ontology/stream/order-to-cash> a dsbp:ValueStream ;
     skos:definition "Customer-triggered value stream from master data readiness and quote through order, fulfillment, billing, cash application, collections, disputes, and sub-ledger close."@en ;
     skos:notation "vs-order-to-cash"^^xsd:string ;
-    skos:note "Evidence class I (interpretation): each value-stream process realizes processes the core keeps, whose public sources are in the core; the grouping into stages and their order are the modeller's. 1.2 took this stream from internal slides, which are not cited (DSBP-DEC-0109; decision pack 2, MV-S-4 and MV-S-6)."@en ;
+    skos:note "Evidence class I (interpretation): each value-stream process links to retained core processes. Public evidence for those processes varies. The grouping into stages and their order are the modeller's. The inherited definitions still need a public-evidence review (VS-3; DSBP-DEC-0109; decision pack 2, MV-S-4 and MV-S-6)."@en ;
     skos:prefLabel "Order to Cash"@en ;
     dsbp:hasStage <https://w3id.org/ds-bp/ontology/stage/otc-billing>,
         <https://w3id.org/ds-bp/ontology/stage/otc-close>,
