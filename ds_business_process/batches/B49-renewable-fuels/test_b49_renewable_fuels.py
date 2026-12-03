@@ -255,27 +255,37 @@ def test_the_term_check_covers_every_definition_and_backs_every_term():
         assert r["term"].casefold() in definition.casefold(), r["term"]
 
 
+STAND_ALONE = "renewable diesel made by hydrotreating the listed feedstocks in a stand-alone reactor"
 TIER_1 = ("for California's Tier 1 pathways, which include renewable diesel made by hydrotreating the listed "
-          "feedstocks, from site-specific data and validated by an accredited verification body")
+          "feedstocks in a stand-alone reactor, from site-specific data and validated by an accredited verification body")
 
 
 def test_the_tier_1_clause_is_no_wider_than_california_s_rule():
     """Site-specific data and validation are California's Tier 1 application rules (17 CCR 95488.6(a)(1) and (b)(1));
-    95488.1(c)(3) only puts renewable diesel from hydrotreating the listed feedstocks into Tier 1 (DSBP-DEC-0129, the
-    pull request's review of 2026-12-03)."""
+    95488.1(c)(3) only puts renewable diesel from hydrotreating the listed feedstocks in a stand-alone reactor into
+    Tier 1 (DSBP-DEC-0129, the pull request's review of 2026-12-03 and the quick check of 5e2204c), so every copy of
+    the clause, the scope note's among them, keeps the stand-alone reactor."""
     definition = next(x["draft_definition"] for x in rows_of("expected-changes.csv") if x["key"] == "R-CI")
     assert TIER_1 in definition
     assert "for renewable diesel, from site-specific data" not in definition
     terms = {r["term"]: r["evidence"].split(";") for r in rows_of("term-check.csv") if r["key"] == "R-CI"}
     assert terms["for California's Tier 1 pathways"] == ["C-95488.6(a)(1)", "C-95488.6(b)(1)"]
-    assert terms["which include renewable diesel made by hydrotreating the listed feedstocks"] == [
+    assert terms["which include " + STAND_ALONE] == [
         "C-95488.1(c)(3)-ci"]
     assert terms["from site-specific data"] == ["C-95488.6(a)(1)"]
     assert terms["validated by an accredited verification body"] == ["C-95488.6(b)(1)"]
     readme = flat(HERE / "README.md")
     assert "for renewable diesel, a Tier 1 pathway" not in readme
-    assert "for California's Tier 1 pathways, which include renewable diesel made by hydrotreating the listed " \
-           "feedstocks (95488.1(c)(3))" in readme
+    assert "for California's Tier 1 pathways, which include " + STAND_ALONE + " (95488.1(c)(3))" in readme
+    evidence = next(r for r in rows_of("evidence.csv") if r["evidence_id"] == "C-95488.1(c)(3)-ci")
+    assert "in a stand-alone reactor" in evidence["passage"] and evidence["term"] == "which include " + STAND_ALONE
+    note = next(r["scope_note"] for r in rows_of("scope-notes.csv") if r["target"] == "R-CI")
+    assert ("California's Tier 1 pathways for renewable diesel made by hydrotreating oilseed crop-derived oils, "
+            "rendered animal fat, distiller's corn oil, distiller's sorghum oil or used cooking oil in a stand-alone "
+            "reactor (17 CCR 95488.1(c)(3))") in note
+    for text in (definition, note, readme):
+        for hit in re.finditer(r"hydrotreating (?:the listed feedstocks|oilseed)[^()]*", text):
+            assert "in a stand-alone reactor" in hit.group(0), hit.group(0)
 
 
 def test_no_definition_names_what_its_rows_do_not():
@@ -527,13 +537,16 @@ def test_the_decision_row_holds_the_figures(counts):
     assert figures(r"The core gains N source records", text) == [c["sources"]]
     assert "DSBP-P-000860 to DSBP-P-000864" in text
     assert '"All as recommended"' in text and "supersedes DSBP-DEC-0023" in text
-    assert cells[3].endswith(REVIEW_NOTE)
+    assert cells[3].endswith(REVIEW_NOTE + " " + QUICK_CHECK_NOTE)
 
 
 REVIEW_NOTE = ("Pull-request review note (2026-12-03): DSBP-P-000864's definition now ties site-specific data and "
                "validation by an accredited verification body to California's Tier 1 pathways, which include "
                "renewable diesel made by hydrotreating the listed feedstocks (17 CCR 95488.1(c)(3), 95488.6(a)(1) "
                "and (b)(1)), not to renewable diesel as such; the term check splits the clause to match.")
+QUICK_CHECK_NOTE = ("(Note of 2026-12-03, on the quick check of 5e2204c: the Tier 1 clause, in the definition, the "
+                    "scope note, the term check and the README, now keeps 95488.1(c)(3)'s condition that the "
+                    "listed feedstocks are hydrotreated in a stand-alone reactor.)")
 
 
 def test_dsbp_dec_0023_is_marked_superseded():
