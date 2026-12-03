@@ -339,11 +339,13 @@ def row(ident: str) -> str:
 
 def register_figures() -> tuple[int, int, int]:
     """The source register's rows, cited rows and flagged rows, read from sources.csv, as this batch left it: the rows
-    a later batch's list added are left out (batch B24, DSBP-DEC-0095, adds 4, and batch B25, DSBP-DEC-0096, 4 more)."""
+    a later batch's list added are left out (batch B24, DSBP-DEC-0095, adds 4, and batch B25, DSBP-DEC-0096, 4 more; batch B31,
+    DSBP-DEC-0106, adds 11, which only the organization module cites)."""
     later = {"batches/B24-relationships/sources.csv", "batches/B25-relationships-2/sources.csv",
              "batches/B26-relationship-vocabulary/sources.csv", "batches/B29-lane-module/sources.csv",
              "batches/B30-system-module/sources.csv",  # batch B30, DSBP-DEC-0105, adds 13
              "batches/B32-party-module/sources.csv",  # batch B32, DSBP-DEC-0107, adds 11, cited by the party module
+             "batches/B31-organization-module/sources.csv",  # batch B31, DSBP-DEC-0106, adds 11, cited by the organization module
              "batches/B36-ehs-processes/sources.csv",  # batch B36, DSBP-DEC-0111, adds 27
              "batches/B37-core-c2-processes/sources.csv",  # batch B37, DSBP-DEC-0112, adds 16
              "batches/B41-hr-it-additions/sources.csv",  # batch B41, DSBP-DEC-0116, adds 5

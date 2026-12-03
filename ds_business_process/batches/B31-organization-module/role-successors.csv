@@ -1,0 +1,61 @@
+baseline_iri,generic_successor
+https://w3id.org/mpc/ontology/modules/organization/role/action-owner,"none: the owner of each action, not one position"
+https://w3id.org/mpc/ontology/modules/organization/role/asphalt-manager,none found (product line manager: 1 company)
+https://w3id.org/mpc/ontology/modules/organization/role/black-oil-manager,none found (product line manager: 1 company)
+https://w3id.org/mpc/ontology/modules/organization/role/bpa,"a team or unit name, not a role; no public unit type found"
+https://w3id.org/mpc/ontology/modules/organization/role/business-analyst,none found (analyst: 1 company plus 1 peer)
+https://w3id.org/mpc/ontology/modules/organization/role/cci-director,none found
+https://w3id.org/mpc/ontology/modules/organization/role/commercial-scheduler,role type commercial scheduler (held)
+https://w3id.org/mpc/ontology/modules/organization/role/cp-manager,none found (product line manager: 1 company)
+https://w3id.org/mpc/ontology/modules/organization/role/cpvc-scheduler,role type commercial scheduler (held)
+https://w3id.org/mpc/ontology/modules/organization/role/crude-coordinator,none found (supply coordinator: 1 company plus 1 peer)
+https://w3id.org/mpc/ontology/modules/organization/role/crude-feedstock-trading-lead,role type trader (held)
+https://w3id.org/mpc/ontology/modules/organization/role/crude-oil-trader,role type trader (held)
+https://w3id.org/mpc/ontology/modules/organization/role/crude-planning-and-optimization-director,none found (planning leader: 1 company)
+https://w3id.org/mpc/ontology/modules/organization/role/crude-representative,none found
+https://w3id.org/mpc/ontology/modules/organization/role/crude-rfc,none found
+https://w3id.org/mpc/ontology/modules/organization/role/crude-scheduler,role type commercial scheduler (held)
+https://w3id.org/mpc/ontology/modules/organization/role/distribution-backcaster,none found (backcaster: 1 company)
+https://w3id.org/mpc/ontology/modules/organization/role/distribution-planner,none found (distribution planner: 1 company)
+https://w3id.org/mpc/ontology/modules/organization/role/e-and-p-manager,"role type refinery planner (held), manager scope"
+https://w3id.org/mpc/ontology/modules/organization/role/e-and-p-supervisor,"role type refinery planner (held), supervisor scope"
+https://w3id.org/mpc/ontology/modules/organization/role/forecaster,none found
+https://w3id.org/mpc/ontology/modules/organization/role/gasoline-blend-optimizer,none found (blender: 1 peer snippet)
+https://w3id.org/mpc/ontology/modules/organization/role/gfvc-manager,none found (product line manager: 1 company)
+https://w3id.org/mpc/ontology/modules/organization/role/global-feedstocks-manager,none found (product line manager: 1 company)
+https://w3id.org/mpc/ontology/modules/organization/role/inventory-representative,none found
+https://w3id.org/mpc/ontology/modules/organization/role/it-data-custodian,role type data custodian (built)
+https://w3id.org/mpc/ontology/modules/organization/role/it-data-owner,role type data owner (built)
+https://w3id.org/mpc/ontology/modules/organization/role/it-data-steward,role type data steward (built)
+https://w3id.org/mpc/ontology/modules/organization/role/local-refinery-forecaster,none found
+https://w3id.org/mpc/ontology/modules/organization/role/marine-dock-scheduler,role type commercial scheduler (held)
+https://w3id.org/mpc/ontology/modules/organization/role/operations,"a team or unit name, not a role; no public unit type found"
+https://w3id.org/mpc/ontology/modules/organization/role/pricing-representative,none found
+https://w3id.org/mpc/ontology/modules/organization/role/product-representative,none found
+https://w3id.org/mpc/ontology/modules/organization/role/psm,unit type process hazard analysis team (built); role type process safety compliance auditor (built)
+https://w3id.org/mpc/ontology/modules/organization/role/rcvo-advisor,none found (deprecated in 1.2)
+https://w3id.org/mpc/ontology/modules/organization/role/refinery-backcaster,none found (backcaster: 1 company)
+https://w3id.org/mpc/ontology/modules/organization/role/refinery-econ-and-planning-supervisor,"role type refinery planner (held), supervisor scope"
+https://w3id.org/mpc/ontology/modules/organization/role/refinery-feedstock-coordinator,none found
+https://w3id.org/mpc/ontology/modules/organization/role/refinery-planner,role type refinery planner (held)
+https://w3id.org/mpc/ontology/modules/organization/role/refinery-planning-engineer,role type refinery planner (held)
+https://w3id.org/mpc/ontology/modules/organization/role/refinery-scheduler,"role type commercial scheduler (held), refinery scope"
+https://w3id.org/mpc/ontology/modules/organization/role/refinery-technical-representative,none found
+https://w3id.org/mpc/ontology/modules/organization/role/refinery-technical-service-representative,none found (deprecated in 1.2)
+https://w3id.org/mpc/ontology/modules/organization/role/regional-backcaster,none found (backcaster: 1 company)
+https://w3id.org/mpc/ontology/modules/organization/role/regional-business-director,"role type head of commercial, supply and trading (held), regional scope"
+https://w3id.org/mpc/ontology/modules/organization/role/regional-planning-director,none found (planning leader: 1 company)
+https://w3id.org/mpc/ontology/modules/organization/role/regional-planning-manager,none found (planning leader: 1 company)
+https://w3id.org/mpc/ontology/modules/organization/role/regional-planning-team,"a team or unit name, not a role; no public unit type found"
+https://w3id.org/mpc/ontology/modules/organization/role/regional-production-planner,"role type refinery planner (held), regional scope"
+https://w3id.org/mpc/ontology/modules/organization/role/risk-group,unit type risk management unit (built)
+https://w3id.org/mpc/ontology/modules/organization/role/rvco-advisor,none found
+https://w3id.org/mpc/ontology/modules/organization/role/site-tactical-team,"a team or unit name, not a role; no public unit type found"
+https://w3id.org/mpc/ontology/modules/organization/role/supply-coordinator,none found (supply coordinator: 1 company plus 1 peer)
+https://w3id.org/mpc/ontology/modules/organization/role/supply-operations-director,none found
+https://w3id.org/mpc/ontology/modules/organization/role/supply-operations-manager,none found
+https://w3id.org/mpc/ontology/modules/organization/role/tech-services,"a team or unit name, not a role; no public unit type found"
+https://w3id.org/mpc/ontology/modules/organization/role/trader,role type trader (held)
+https://w3id.org/mpc/ontology/modules/organization/role/vp-clean-products-crude-trading-ngls-asphalt-petchem,"role type head of commercial, supply and trading (held)"
+https://w3id.org/mpc/ontology/modules/organization/role/vp-clean-products-rvco-crude-trading-ngls-asphalt-petchem,"role type head of commercial, supply and trading (held)"
+https://w3id.org/mpc/ontology/modules/organization/role/vp-rvco,"role type head of commercial, supply and trading (held)"

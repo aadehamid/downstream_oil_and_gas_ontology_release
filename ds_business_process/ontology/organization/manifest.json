@@ -1,0 +1,43 @@
+{
+  "module": "organization",
+  "version": "1.0.0",
+  "release_candidate": true,
+  "released": false,
+  "ontology_iri": "https://w3id.org/ds-bp/ontology/modules/organization",
+  "ontology_iri_status": "provisional: the release batch settles it with the core's own IRI, and changes the module, the shapes prefix and the approved list together",
+  "requires": {
+    "core": {
+      "path": "ds_business_process/ontology/core/core.ttl",
+      "version": "the working core; no release yet, so no version or checksum to pin"
+    }
+  },
+  "baseline": {
+    "module": "organization",
+    "version": "2.2.0",
+    "path": "business_architecture/ontology/releases/organization/2.2.0/organization.ttl"
+  },
+  "decisions": [
+    "DSBP-DEC-0106"
+  ],
+  "questions": {
+    "60": [
+      "q60a-role-types"
+    ]
+  },
+  "owed": [
+    "a skos:closeMatch from ControlRelationship to the situation of the OMG Commons Parties and Situations ontology (decision pack 1, decision 1), with a quoted public source, not opened in batch B31",
+    "a public source for the RACI pattern (ResponsibilityAssignment and its properties), such as ISA-95 or B2MML, not opened in batch B31; the pattern keeps 1.2's definitions and citations",
+    "the third part of question 60, the processes with no RACI yet, which 1.2's query q04a answers once typical RACI rows land",
+    "the typical RACI rows of owed-raci.csv, and the held role types",
+    "the decision on asOf's range xsd:date, kept from 1.2 and outside OWL 2's datatype map: since batch B32 (DSBP-DEC-0107) check V8's reasoner reads such a range as rdfs:Literal, a weaker axiom that can miss a clash of date values, so V8 passes on the module as written; whether that reading settles the range, or the range changes, is a separate decision",
+    "the CC BY 4.0 grant, which waits for the release (decision pack 2, H-4); until then the module says it is a pre-release working copy"
+  ],
+  "evidence": "each role type and unit type rests on a tier 1 public source, an occupational standard (O*NET), a regulation or government guidance (the UK data roles), whose passages are recorded word for word; the RACI pattern and the control relationship keep 1.2's definitions",
+  "quotations": "the passages each term rests on are in batch B31's quotes.csv, which stays out of the package",
+  "triples": 371,
+  "approved_by": null,
+  "files": {
+    "organization-shapes.ttl": "0a004c79c89300758431b442ab97d3bb66046db83a0ce2fc6839d09089ed761e",
+    "organization.ttl": "f33e7daf01c31c7456a921715c085e9516eb05d7a581b11dba291626ab3550b1"
+  }
+}
