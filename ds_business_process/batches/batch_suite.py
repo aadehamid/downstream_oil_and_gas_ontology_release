@@ -8,10 +8,10 @@ ds_business_process/.
 Each batch's build_candidate.py builds on the build() of the batches it names (its PREVIOUS or BELOW line, its other
 `_load` calls and the batch folders it reads), so each batch test rebuilds its whole chain from B3. The chain does not
 follow the batch number: a core batch built in parallel is chained on the last core batch before it in merge order, so
-the core chain B37, B41, B43, B40 ends at B40. `chain()` therefore orders the batches by what their build scripts name,
-each after every batch it builds on, the lower number first where the scripts leave the order open. The newest batch is
-the one whose test holds RELEASE_FILES, the byte-for-byte comparison of the release files with a fresh build
-(DSBP-DEC-0050); it ends the chain, and with no such test the chain's last batch is the newest.
+the core chain B37, B41, B43, B40, B47, B48, B49 ends at B49. `chain()` therefore orders the batches by what their
+build scripts name, each after every batch it builds on, the lower number first where the scripts leave the order open.
+The newest batch is the one whose test holds RELEASE_FILES, the byte-for-byte comparison of the release files with a
+fresh build (DSBP-DEC-0050); it ends the chain, and with no such test the chain's last batch is the newest.
 
 A batch is frozen when `frozen.sha256` holds the SHA-256 of every file of its folder. The file also holds every file
 outside the batch folders that the build of the batches the newest builds on reads (the validation module, the

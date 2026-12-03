@@ -17,7 +17,8 @@
     "path": "business_architecture/ontology/releases/lane/1.1.0/lane.ttl"
   },
   "decisions": [
-    "DSBP-DEC-0102"
+    "DSBP-DEC-0102",
+    "DSBP-DEC-0132"
   ],
   "questions": {
     "9": [
@@ -27,10 +28,10 @@
   },
   "evidence": "each lane rests on one supporting source, the CCRO white paper of 2002 (tier 4), below the evidence rule; the lanes are kept by the owner's choice; a source that meets the rule is owed",
   "quotations": "the passages each lane cites are in batch B29's quotes.csv, which stays out of the package: they are the CCRO's text, quoted for citation under its licence, not CC BY 4.0",
-  "triples": 71,
+  "triples": 72,
   "approved_by": null,
   "files": {
     "lane-shapes.ttl": "3292341e068234d2a6358345d7d7d2ba54603dd5de279deec3ee592fa7ba3604",
-    "lane.ttl": "80e29e9f45e9302e7bcb72307eaa572df5d83de4c657a152ed2dd0dd6263ae24"
+    "lane.ttl": "642182f32b4454fbdec79e2d17c626833187d7cf308cb1f7e90432394870900d"
   }
 }

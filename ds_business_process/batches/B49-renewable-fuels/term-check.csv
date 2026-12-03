@@ -1,0 +1,34 @@
+key,term,evidence,verdict
+R-AREA,make renewable fuels,K-mpc-jv;K-vlo-dgd;K-dino-seg;K-psx-seg,backed: four companies
+R-AREA,"renewable diesel, renewable jet fuel, renewable naphtha and biodiesel",EIA-basics-fuels,backed: tier 1
+R-AREA,"from vegetable oils, animal fats and recycled greases",EIA-gloss-RD,backed: tier 1
+R-AREA,at dedicated plants,EIA-gloss-RD,"backed: tier 1 (""dedicated biorefineries"")"
+R-AREA,at petroleum refineries converted to renewable diesel production,EIA-basics-convert,"backed: tier 1; HF Sinclair's Cheyenne conversion is an instance (K-dino-conv, under R-PROD)"
+R-AREA,establish the program eligibility and carbon intensity on which the fuels' credits rest,E-1426(a)(1);C-95488(a)-area,backed: tier 1
+R-FEED,arrange the supply of the renewable feedstocks that are converted into renewable fuels,K-psx-procure;K-dino-contract;K-cvi-supply;K-vlo-supply;K-mpc-soy,"backed: four companies procure, contract for or buy renewable feedstock under supply agreements (Phillips 66, HF Sinclair, CVR Energy, Valero); a fifth is supplied soybean oil by its joint venture (MPC)"
+R-FEED,soybean oil and other vegetable oils,E-T1-F;E-tallow;K-vlo-feed;K-psx-feed;K-mpc-soy;K-dino-soy;K-cvi-veg,backed: tier 1 and five companies
+R-FEED,used cooking oil,E-T1-F;E-tallow;C-95488.1(c)(3);K-vlo-feed;K-psx-feed,backed: tier 1 and two companies
+R-FEED,animal fats such as tallow,E-tallow;C-95488.1(c)(3);K-vlo-feed,"backed: tier 1 (""Tallow or fat""; ""rendered animal fat"")"
+R-FEED,distillers corn oil,E-T1-F;C-95488.1(c)(3);K-vlo-feed,backed: tier 1
+R-FEED,feedstocks of the kinds that the fuel pathways of the credit programs name,E-T1-F;C-95488.1(c)(3),"backed: tier 1 (EPA names soybean oil, biogenic waste oils/fats/greases and distillers corn oil; CARB names oilseed crop-derived oils, rendered animal fat, distiller's corn oil and used cooking oil)"
+R-PRE,pretreat waste and renewable feedstocks before they are converted into fuel,K-vlo-pre;K-mpc-pre;K-dino-ptu;K-dino-ptu2;E-T1-F-pre,backed: three companies and tier 1
+R-PRE,in a pretreatment unit or process at plants that make renewable diesel,K-vlo-pre;K-mpc-pre;K-dino-ptu;K-dino-ptu2,"backed: three companies (Valero, MPC and HF Sinclair name pretreatment at their renewable diesel plants)"
+R-PRE,"for biodiesel, by esterification ahead of transesterification",E-T1-F-pre,"backed: tier 1 (""Transesterification with or without esterification pre-treatment"")"
+R-PROD,convert renewable feedstocks into renewable fuels,K-vlo-proc;K-mpc-proc;K-psx-proc;K-dino-conv,backed: four companies
+R-PROD,"renewable diesel, renewable jet fuel and renewable naphtha by hydrotreating",E-T1-F-proc;E-T1-I;EIA-gloss-RD-proc;EIA-basics-proc,backed: tier 1
+R-PROD,"vegetable oils, animal fats and recycled greases",EIA-gloss-RD-proc,backed: tier 1
+R-PROD,biodiesel by transesterification,EIA-basics-proc;E-T1-F-proc,backed: tier 1
+R-PROD,at a dedicated plant,EIA-gloss-RD-proc,backed: tier 1
+R-PROD,at a petroleum refinery converted to renewable diesel production,EIA-basics-conv-proc;K-dino-conv,backed: tier 1 and one company as an instance
+R-CI,on which a renewable fuel's credits rest,E-1450(b);C-95488(a);I-45Z-reg,"backed: tier 1 for each program (EPA: registration ""prior to the generation of any RINs""; CARB: certification ""for the purpose of credit or deficit generation""; IRS: no claim unless registered ""at the time of production"")"
+R-CI,register the producer and the facility with EPA under the Renewable Fuel Standard,E-1450(b),backed: tier 1
+R-CI,describing the fuels it intends to produce and listing the feedstocks it intends to use,E-1450(b)(1),backed: tier 1
+R-CI,with an independent third-party engineering review,E-1450(b)(2),backed: tier 1
+R-CI,apply for fuel pathway carbon intensity certification under a low carbon fuel standard,C-95488(a),"backed: tier 1 (California's rule; ""a low carbon fuel standard"" names no program)"
+R-CI,the pathway's carbon intensity calculated with the program's model,C-95488.3(a),backed: tier 1
+R-CI,for California's Tier 1 pathways,C-95488.6(a)(1);C-95488.6(b)(1),"backed: tier 1 (site-specific data and validation are the requirements of a Tier 1 application, 95488.6(a)(1) and (b)(1); California's rule, so the clause names it)"
+R-CI,which include renewable diesel made by hydrotreating the listed feedstocks in a stand-alone reactor,C-95488.1(c)(3)-ci,"backed: tier 1 (95488.1(c)(3) puts renewable diesel made by hydrotreatment of the listed feedstocks in a stand-alone reactor into Tier 1; it does not put every renewable diesel there)"
+R-CI,from site-specific data,C-95488.6(a)(1),backed: tier 1 (a Tier 1 application's CI calculator)
+R-CI,validated by an accredited verification body,C-95488.6(b)(1),backed: tier 1 (a Tier 1 application's validation)
+R-CI,register as a producer of clean fuel before claiming a clean-fuel production tax credit,I-45Z-reg,backed: tier 1
+R-CI,whose amount rests on the fuel's emissions factor,I-45Z-ef,backed: tier 1

@@ -1231,6 +1231,17 @@ DSBP-P-000820
 DSBP-P-000821
 DSBP-P-000822
 DSBP-P-000823
+DSBP-P-000840
+DSBP-P-000841
+DSBP-P-000842
+DSBP-P-000843
+DSBP-P-000844
+DSBP-P-000845
+DSBP-P-000860
+DSBP-P-000861
+DSBP-P-000862
+DSBP-P-000863
+DSBP-P-000864
 L0-downstream-operations
 L0-enabling-functions
 L1-ehs-gov-reporting
@@ -1280,6 +1291,7 @@ https://bp.com/content/dam/bp/business-sites/en/global/bp-supply-trading-and-shi
 https://careers.hfsinclair.com/job/El-Dorado-Strategic-Sourcing-Specialist-KS-67042/1439850200/
 https://commoncarrier.energytransfer.com/InfoPost/CommonCarriers/resources/SPLPNR/Tariffs/SPLP_FERC_195.19.0.pdf
 https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final
+https://dir.ca.gov/title8/5189_1.html
 https://doi.org/10.1007/978-3-319-42421-7_3
 https://egon.cheme.cmu.edu/Papers/Su_IntegratedRefineryPlanning.pdf
 https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-refining-and-marketing.pdf
@@ -2041,6 +2053,7 @@ https://www.api.org/products-and-services/engine-oil
 https://www.api.org/products-and-services/individual-certification-programs/certifications/api653
 https://www.api.org/products-and-services/standards/important-standards-announcements/recommended-practice-1160
 https://www.api.org/~/media/files/oil-and-natural-gas/refining/process%20safety/rp-754-fact-sheet.pdf
+https://www.api.org/~/media/files/publications/whats%20new/580_e3%20pa.pdf
 https://www.ascm.org/globalassets/ascm_website_assets/docs/ecm/ecm-cscp.pdf
 https://www.bimco.org/contractual-affairs/bimco-contracts/contracts/laytime-definitions-for-charter-parties-2013/
 https://www.bls.gov/iif/overview/compute-nonfatal-incidence-rates.htm
@@ -2054,6 +2067,7 @@ https://www.chevron.com/-/media/chevron/operations/documents/supply-and-trading-
 https://www.chevron.com/worldwide/netherlands
 https://www.colpipe.com/wp-content/uploads/2025/02/FERC-98.66.1.pdf
 https://www.consumerfinance.gov/rules-policy/regulations/1002/
+https://www.csb.gov/assets/1/17/Chevron_Final_Investigation_Report_2015-01-28.pdf
 https://www.ecfr.gov/current/title-16/section-306.5
 https://www.ecfr.gov/current/title-17/chapter-I/part-180
 https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-I/section-23.500
@@ -2066,7 +2080,10 @@ https://www.ecfr.gov/current/title-17/section-229.103
 https://www.ecfr.gov/current/title-29/section-1904.0
 https://www.ecfr.gov/current/title-29/section-1904.4
 https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119
+https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-68/subpart-D/section-68.73
 https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-79
+https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1426
+https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1450
 https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1452
 https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1454
 https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1464
@@ -2104,6 +2121,8 @@ https://www.ecfr.gov/current/title-49/section-195.452
 https://www.ecfr.gov/current/title-49/section-195.50
 https://www.ecfr.gov/current/title-49/section-195.54
 https://www.eia.gov/analysis/requests/2007/SROOG200701.pdf
+https://www.eia.gov/dnav/pet/TblDefs/pet_pnp_refp2_tbldef2.asp
+https://www.eia.gov/energyexplained/biofuels/biodiesel-rd-other-basics.php
 https://www.eia.gov/energyexplained/oil-and-petroleum-products/
 https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-inputs-and-outputs.php
 https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php
@@ -2112,9 +2131,11 @@ https://www.eia.gov/outlooks/steo/
 https://www.eia.gov/petroleum/marketing/monthly/
 https://www.eia.gov/survey/form/eia_810/instructions.pdf
 https://www.eia.gov/tools/glossary/
+https://www.eia.gov/tools/glossary/?id=renewable
 https://www.eia.gov/tools/glossary/index.php?id=L
 https://www.eia.gov/tools/glossary/index.php?id=P
 https://www.eia.gov/tools/glossary/index.php?id=R
+https://www.eia.gov/tools/glossary/index.php?id=Refinery_yield
 https://www.energy.ca.gov/sites/default/files/2024-05/SBX1-2_Refinery_Maintenance_Guidelines_ada.pdf
 https://www.energy.gov/sites/default/files/2023-08/Pipeline%20Backgrounder_FINAL_508.pdf
 https://www.energyinst.org/industry/publications/topics/hydrocarbon-management/hm-31.-guide-to-hydrocarbon-management-in-petroleum-refinery-operations
@@ -2156,6 +2177,7 @@ https://www.marathonpetroleum.com/content/documents/Responsibility/Sustainabilit
 https://www.mpcsupplierrelations.com/
 https://www.naesb.org/wgq/imp.asp
 https://www.osha.gov/recordkeeping
+https://www.osha.gov/sites/default/files/enforcement/directives/CPL_03-00-010_1.pdf
 https://www.pcisecuritystandards.org/standards/pci-dss/
 https://www.phillips66lubricants.com/news/phillips-66-lubricants-launches-versatrans-ulv-atf/
 https://www.repsol.com/content/dam/repsol-corporate/es/productos-y-servicios/productos/oil-gas-trading/trading-general-terms-conditions-sales-purchases-crude-oil-petroleum-products.pdf
@@ -2174,6 +2196,7 @@ https://www.sec.gov/Archives/edgar/data/1504461/000150446126000012/ngl-20260331.
 https://www.sec.gov/Archives/edgar/data/1506307/000150630726000011/kmi-20251231.htm
 https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm
 https://www.sec.gov/Archives/edgar/data/1510295/000151029526000069/mpcq32026earningsrelease.htm
+https://www.sec.gov/Archives/edgar/data/1534504/000119312511309609/d248076dex102.htm
 https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm
 https://www.sec.gov/Archives/edgar/data/1534504/000153450426000033/pbf-20260930.htm
 https://www.sec.gov/Archives/edgar/data/1534504/000153450426000041/pbf-20260930.htm
@@ -2192,6 +2215,7 @@ https://www.sec.gov/Archives/edgar/data/1915657/000191565726000071/dinoex99109-3
 https://www.sec.gov/Archives/edgar/data/2013745/000201374526000007/clmt-20251231x10k.htm
 https://www.sec.gov/Archives/edgar/data/2013745/000201374526000032/clmt-20260930xex991.htm
 https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm
+https://www.sec.gov/Archives/edgar/data/48039/000004803915000057/hfc2015analystdayslidesf.htm
 https://www.sec.gov/Archives/edgar/data/49938/000004993826000009/imo-20251231.htm
 https://www.sec.gov/Archives/edgar/data/56047/000119312526054016/kex-20251231.htm
 https://www.sec.gov/Archives/edgar/data/789460/000078946026000015/wkc-20251231.htm

@@ -322,12 +322,18 @@ REGISTER = HERE.parents[1] / "registers" / "sources.csv"
 # DSBP-DEC-0111, adds 27, and cites 2 rows already cited; batch B37, DSBP-DEC-0112, adds 16, and cites 8 rows already
 # cited; batch B31, DSBP-DEC-0106, adds 11, which only the organization module cites
 LATER_KEYS = {"pbf-10q-q3-2026", "dk-10q-q3-2026", "sun-10q-q3-2026", "ccro-gc-2002"}
+# batch B49, DSBP-DEC-0129, adds 4, and cites 7 rows already cited
 LATER = {"batches/B30-system-module/sources.csv", "batches/B31-organization-module/sources.csv",
          "batches/B32-party-module/sources.csv",
          "batches/B36-ehs-processes/sources.csv", "batches/B37-core-c2-processes/sources.csv",
          "batches/B41-hr-it-additions/sources.csv",  # batch B41, DSBP-DEC-0116, adds 5, which only its new processes cite
          "batches/B43-procurement-lubricants/sources.csv",  # batch B43, DSBP-DEC-0118, adds 6
-         "batches/B40-finance-tax/sources.csv"}  # batch B40, DSBP-DEC-0115, adds 3
+         "batches/B40-finance-tax/sources.csv",  # batch B40, DSBP-DEC-0115, adds 3
+         "batches/B50-lact-boundary/sources.csv",  # batch B50, DSBP-DEC-0130, adds 3
+         "batches/B46-transport-lanes/sources.csv",
+         "batches/B47-handoff-chain/sources.csv",
+         "batches/B48-refining-depth/sources.csv",
+         "batches/B49-renewable-fuels/sources.csv"}
 LISTED_IN = "batches/B26-relationship-vocabulary/sources.csv"
 
 

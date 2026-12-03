@@ -2,7 +2,7 @@
 
 The sources DS_Business_Process lists and cites, in one place. `build_source_register.py` writes this page and `sources.csv` from the lists below and the working release, the core and the modules after it; edit those lists, never this page. Its test fails when the register is stale, or when the working release cites a source that no list holds.
 
-275 rows. The working release cites 244 of them. A row's count of citations is the number of things in the working release that cite it: processes and other concepts, and properties. The standards-by-module rows name a module's standards together, as the survey register lists them. APQC's process elements, which the core links as a crosswalk by `dcterms:references`, are counted in the survey register, not here.
+301 rows. The working release cites 267 of them. A row's count of citations is the number of things in the working release that cite it: processes and other concepts, and properties. The standards-by-module rows name a module's standards together, as the survey register lists them. APQC's process elements, which the core links as a crosswalk by `dcterms:references`, are counted in the survey register, not here.
 
 | Listed in | Rows |
 |---|---|
@@ -18,7 +18,11 @@ The sources DS_Business_Process lists and cites, in one place. `build_source_reg
 | `batches/B40-finance-tax/sources.csv` | 3 |
 | `batches/B41-hr-it-additions/sources.csv` | 5 |
 | `batches/B43-procurement-lubricants/sources.csv` | 6 |
+| `batches/B46-transport-lanes/sources.csv` | 10 |
+| `batches/B48-refining-depth/sources.csv` | 9 |
+| `batches/B49-renewable-fuels/sources.csv` | 4 |
 | `batches/B5-definitions/sources.csv` | 27 |
+| `batches/B50-lact-boundary/sources.csv` | 3 |
 | `batches/B7-sources/sources.csv` | 65 |
 | `batches/B6-sources/register.csv` | 47 |
 | `foundations/survey-register.md` | 30 |
@@ -39,7 +43,7 @@ The sources DS_Business_Process lists and cites, in one place. `build_source_reg
 | `src-isda-ma-001` | ISDA Master Agreements and User Guides | unverified | 15 | Its page refused an automated read, so the core gives it no access date; check V6 does not count it as the public source a new or changed definition needs |
 | `src-ftc-adm-001` | Advertising and Marketing | partial | 12 | Its page is a hub, catalogue or landing page, not the work itself, so the core gives it no access date; check V6 does not count it as the public source a new or changed definition needs |
 | `src-eia-steo-001` | Short-Term Energy Outlook | partial | 10 | Its page is a hub, catalogue or landing page, not the work itself, so the core gives it no access date; check V6 does not count it as the public source a new or changed definition needs |
-| `src-ei-hm31-001` | HM 31. Guide to hydrocarbon management in petroleum refinery operations | verified-paywalled | 8 | Its text is sold or for members, so only the publisher's page for it was read; check V6 counts it, but the claims it is cited for were not read in it |
+| `src-ei-hm31-001` | HM 31. Guide to hydrocarbon management in petroleum refinery operations | verified-paywalled | 11 | Its text is sold or for members, so only the publisher's page for it was read; check V6 counts it, but the claims it is cited for were not read in it |
 | `src-ccro-001` | Energy Credit Industry Standards | partial | 8 | Its page is a hub, catalogue or landing page, not the work itself, so the core gives it no access date; check V6 does not count it as the public source a new or changed definition needs |
 | `src-pci-dss-001` | PCI Data Security Standard (PCI DSS) | partial | 7 | Its page is a hub, catalogue or landing page, not the work itself, so the core gives it no access date; check V6 does not count it as the public source a new or changed definition needs |
 | `src-cftc-p45-001` | Data Recordkeeping (Dodd-Frank rulemaking: 17 CFR Part 45, Swap Data Recordkeeping and Reporting Requirements) | partial | 6 | Its page is a hub, catalogue or landing page, not the work itself, so the core gives it no access date; check V6 does not count it as the public source a new or changed definition needs |

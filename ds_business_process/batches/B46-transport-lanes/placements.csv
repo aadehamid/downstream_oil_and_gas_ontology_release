@@ -1,0 +1,31 @@
+process,label,mode,status,reason
+DSBP-P-000297,Perform Pipeline Actualization,pipeline,placed,the label names the pipeline
+DSBP-P-000310,Settle Pipelines,pipeline,placed,the label names the pipeline
+DSBP-P-000690,Pipeline Transportation Services,pipeline,placed,the label names the pipeline
+DSBP-P-000691,Manage Pipeline Service Agreements and Tariffs,pipeline,placed,the label names the pipeline
+DSBP-P-000692,Schedule Pipeline Shipments,pipeline,placed,the label names the pipeline
+DSBP-P-000693,Bill Pipeline Transportation Services,pipeline,placed,the label names the pipeline
+DSBP-P-000735,Manage Pipeline Integrity,pipeline,placed,the label names the pipeline
+DSBP-P-000736,Operate Pipeline Systems,pipeline,placed,the label names the pipeline
+DSBP-P-000737,Manage Pipeline Control Room,pipeline,placed,the label names the pipeline
+DSBP-P-000300,Perform Vessel & Barge Actualization,marine,placed,the label names the vessel and the barge
+DSBP-P-000321,Settle Vessels & Barge,marine,placed,the label names the vessel and the barge
+DSBP-P-000697,Marine Transportation Services,marine,placed,the label names marine transportation
+DSBP-P-000698,Manage Marine Fleet,marine,placed,the label names the marine fleet
+DSBP-P-000699,Manage Marine Transportation Agreements,marine,placed,the label names marine transportation
+DSBP-P-000299,Perform Railcar Actualization,rail,placed,the label names the railcar
+DSBP-P-000311,Settle Rail,rail,placed,the label names rail
+DSBP-P-000298,Perform Truck Actualization,truck,placed,the label names the truck
+DSBP-P-000320,Settle Trucks,truck,placed,the label names the truck
+DSBP-P-000301,Perform Terminal/Storage Actualization,terminal-transfer,placed,the label names the terminal
+DSBP-P-000312,Settle Terminal/Storage,terminal-transfer,placed,the label names the terminal
+DSBP-P-000694,Terminal Services,terminal-transfer,placed,the label names the terminal
+DSBP-P-000695,Manage Terminal Service Agreements,terminal-transfer,placed,the label names the terminal
+DSBP-P-000696,Bill Terminal Services,terminal-transfer,placed,the label names the terminal
+DSBP-P-000395,Terminal Operations Management,terminal-transfer,placed,the label names the terminal
+DSBP-P-000398,"Manage Site Assets (Tank, Rack, Etc.)",terminal-transfer,placed,the label names the rack
+DSBP-P-000427,Terminal Loading,terminal-transfer,placed,the label names the terminal; its definition controls lifting at the loading rack
+DSBP-P-000428,Set Up and Maintain Terminal Customer Authorization,terminal-transfer,placed,the label names the terminal; it authorizes who may lift at the rack
+DSBP-P-000430,Manage Terminal Lifting Allocation,terminal-transfer,placed,the label names the terminal; it enforces how much each customer may lift
+DSBP-P-000431,Capture Terminal Sales Deal,,excluded,"it records a sale of product whose delivery point is a terminal (rack and spot sales and their pricing): a sales record, not a terminal service, a transfer or a control on lifting"
+DSBP-P-000556,Manage Sales Pipeline,,excluded,"""pipeline"" here is the list of sales opportunities, not a transport pipeline"

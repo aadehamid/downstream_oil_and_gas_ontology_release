@@ -888,9 +888,20 @@ def family_fails(module: rdflib.Graph, core: rdflib.Graph) -> list[str]:
     return fails
 
 
+# areas a later core batch adds, which this batch's figures and README do not count: batch B49, DSBP-DEC-0129, adds
+# Renewable Fuels, which has no family either
+LATER_AREAS = {"DSBP-P-000860"}
+
+
+def areas(core) -> set:
+    """The core's L1 areas, less the ones a later batch adds."""
+    return {p for p in d.processes(core) if core.value(p, d.DSBP.taxonomyLevel) == Literal(1)
+            and d.local_id(str(p)) not in LATER_AREAS}
+
+
 def test_the_role_families_sit_on_the_cores_areas(module, core):
     assert family_fails(module, core) == []
-    l1 = {p for p in d.processes(core) if core.value(p, d.DSBP.taxonomyLevel) == Literal(1)}
+    l1 = areas(core)
     on = {module.value(f, DCTERMS.subject) for f in module.subjects(RDF.type, SKOS.Collection)}
     readme = flat(HERE / "README.md")
     for a in l1 - on:  # the areas with no family are named in the README (review round 2, finding 5)
@@ -1143,7 +1154,7 @@ def counts(map_rows, outputs, core, baseline, module):
     built = [r for r in types if r["status"] == "built"]
     terms = d.split_module_rows(map_rows, OLD_NS)[0]
     local = [r["baseline_iri"][len(str(OLD_NS)):] for r in terms]
-    l1 = {p for p in d.processes(core) if core.value(p, d.DSBP.taxonomyLevel) == Literal(1)}
+    l1 = areas(core)
     by_source = {k: sum(r["source"] == k for r in owed) for k in ("ecfr-17-23-600", "src-osha-psm-001", "ecfr-49-195-2")}
     disp = [r["disposition"] for r in files]
     return {
