@@ -552,7 +552,7 @@ https://w3id.org/mpc/ontology/process/CM-1-3-6-1,https://w3id.org/ds-bp/ontology
 https://w3id.org/mpc/ontology/process/CM-1-3-6-1-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000551,retained,notation CM 1.3.6.1.1
 https://w3id.org/mpc/ontology/process/CM-1-3-6-1-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000552,retained,notation CM 1.3.6.1.2
 https://w3id.org/mpc/ontology/process/CM-1-3-6-1-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000553,retained,notation CM 1.3.6.1.3
-https://w3id.org/mpc/ontology/process/CM-1-3-6-1-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000554,retained,notation CM 1.3.6.1.4
+https://w3id.org/mpc/ontology/process/CM-1-3-6-1-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000554,modified,notation CM 1.3.6.1.4; title and definition generalized (DSBP-DEC-0135)
 https://w3id.org/mpc/ontology/process/CM-1-3-6-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000555,retained,notation CM 1.3.6.2
 https://w3id.org/mpc/ontology/process/CM-1-3-6-2-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000556,retained,notation CM 1.3.6.2.1
 https://w3id.org/mpc/ontology/process/CM-1-3-6-2-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000557,retained,notation CM 1.3.6.2.2

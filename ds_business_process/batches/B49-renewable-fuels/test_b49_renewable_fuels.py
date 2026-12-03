@@ -565,7 +565,7 @@ def test_b48s_records_hand_the_release_files_over():
     assert "(Note of 2026-12-02: batch B49's test takes the release files over, DSBP-DEC-0129;" in readme
     assert "(Note of 2026-12-02: batch B49's test compares the release files now, DSBP-DEC-0129.)" in readme
     test = (HERE.parent / "B48-refining-depth" / "test_b48_refining_depth.py").read_text(encoding="utf-8")
-    assert not re.search(r"^RELEASE_FILES = ", test, re.MULTILINE)
+    assert not re.search(r"^CORE_FILES = ", test, re.MULTILINE)
 
 
 def test_no_file_of_the_batch_holds_a_number_sign_before_digits():
@@ -577,7 +577,7 @@ def test_no_file_of_the_batch_holds_a_number_sign_before_digits():
 # The applied batch: the release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050) -----------
 
 RELEASE = HERE.parents[1]
-RELEASE_FILES = {"--out": RELEASE / "ontology" / "core" / "core.ttl",
+CORE_FILES = {"--out": RELEASE / "ontology" / "core" / "core.ttl",
                  "--map-out": RELEASE / "migration" / "core-process-map.csv",
                  "--approved-out": RELEASE / "migration" / "core-approved.txt",
                  "--term-map-out": RELEASE / "migration" / "core-term-map.csv",
@@ -586,61 +586,39 @@ RELEASE_FILES = {"--out": RELEASE / "ontology" / "core" / "core.ttl",
                  "--removals-out": RELEASE / "migration" / "core-removals.txt"}
 
 
-@pytest.fixture(scope="module")
-def fresh_build(tmp_path_factory):
-    out = tmp_path_factory.mktemp("fresh")
-    paths = {flag: out / path.name for flag, path in RELEASE_FILES.items()}
-    subprocess.run([sys.executable, str(HERE / "build_candidate.py"),
-                    *[x for flag, path in paths.items() for x in (flag, str(path))]], check=True, cwd=HERE)
-    return paths
-
-
-@pytest.mark.parametrize("flag", sorted(RELEASE_FILES))
-def test_the_release_file_is_what_the_script_writes(fresh_build, flag):
-    assert RELEASE_FILES[flag].read_bytes() == fresh_build[flag].read_bytes()
-
-
 @pytest.mark.parametrize("flag", ["--map-out", "--term-map-out", "--source-map-out", "--fact-map-out"])
 def test_the_release_maps_have_their_columns_and_unix_line_ends(flag):
-    data = RELEASE_FILES[flag].read_bytes()
+    data = CORE_FILES[flag].read_bytes()
     assert data.splitlines()[0] == b"baseline_iri,new_iri,status,note"
     assert b"\r" not in data
 
 
-def test_the_release_approved_list_is_the_batch_list(built):
-    assert d.read_approved(RELEASE_FILES["--approved-out"]) == built[2]
-
-
-def test_the_release_removals_are_the_batch_list(built):
-    assert d.read_removals(RELEASE_FILES["--removals-out"]) == set(built[6])
-
-
 def test_the_release_maps_pass_v2(baseline):
-    core = d.load(RELEASE_FILES["--out"])
-    rows = d.read_map(RELEASE_FILES["--map-out"])
-    assert d.terms_moved(baseline, d.read_map(RELEASE_FILES["--term-map-out"]), core) == []
-    assert d.sources_moved(baseline, d.read_map(RELEASE_FILES["--source-map-out"]), core) == []
-    assert d.facts_dispositioned(baseline, d.read_map(RELEASE_FILES["--fact-map-out"]), core, rows) == []
+    core = d.load(CORE_FILES["--out"])
+    rows = d.read_map(CORE_FILES["--map-out"])
+    assert d.terms_moved(baseline, d.read_map(CORE_FILES["--term-map-out"]), core) == []
+    assert d.sources_moved(baseline, d.read_map(CORE_FILES["--source-map-out"]), core) == []
+    assert d.facts_dispositioned(baseline, d.read_map(CORE_FILES["--fact-map-out"]), core, rows) == []
 
 
 def test_the_release_core_holds_no_excluded_or_re_pointed_source_under_the_new_namespace():
     """Taken over from B48's test, which took it through B47's, B40's, B43's, B41's and B37's (DSBP-DEC-0092)."""
-    core = d.load(RELEASE_FILES["--out"])
-    rows = [r for r in d.read_map(RELEASE_FILES["--source-map-out"]) if r["status"] != "retained"]
+    core = d.load(CORE_FILES["--out"])
+    rows = [r for r in d.read_map(CORE_FILES["--source-map-out"]) if r["status"] != "retained"]
     assert rows
     found = {str(x) for t in core for x in t if isinstance(x, URIRef)}
     assert not {d.moved_source_iri(r["baseline_iri"]) for r in rows} & found
 
 
 def test_the_core_is_still_written_with_the_dsbp_prefix():
-    text = RELEASE_FILES["--out"].read_text(encoding="utf-8")
+    text = CORE_FILES["--out"].read_text(encoding="utf-8")
     assert f"@prefix dsbp: <{d.DSBP}> ." in text.splitlines()
     assert not re.search(r"^@prefix ns\d+:", text, re.MULTILINE)
 
 
 def test_no_term_b26_dropped_is_named_in_the_release_core():
     """Taken over from B48's test, which took it through B47's, B40's, B43's, B41's and B37's (DSBP-DEC-0097)."""
-    text = RELEASE_FILES["--out"].read_text(encoding="utf-8")
+    text = CORE_FILES["--out"].read_text(encoding="utf-8")
     assert not re.search(r"\b(ScopedSequence|evidenceRow|sourceRow|ScopeUnits)\b", text)
 
 

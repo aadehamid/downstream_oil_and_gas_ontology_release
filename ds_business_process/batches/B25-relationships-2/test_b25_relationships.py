@@ -336,7 +336,8 @@ LATER = {"batches/B26-relationship-vocabulary/sources.csv", "batches/B29-lane-mo
          "batches/B47-handoff-chain/sources.csv",
          "batches/B48-refining-depth/sources.csv",
          "batches/B49-renewable-fuels/sources.csv",
-         "batches/B34-value-stream-module/sources.csv"}
+         "batches/B34-value-stream-module/sources.csv",
+         "batches/B56-core-review-corrections/sources.csv"}
 # rows that a later part of batch B7 added to its own list after this batch: part 16, DSBP-DEC-0099, adds 3, and
 # the change that cites them alters no other row's count
 LATER_KEYS = {"pbf-10q-q3-2026", "dk-10q-q3-2026", "sun-10q-q3-2026"}
@@ -372,6 +373,12 @@ def counts(built, restored):
         register = [r for r in csv.DictReader(fh) if r["listed_in"] not in LATER and r["key"] not in LATER_KEYS]
     new = [r for r in register if r["listed_in"] == LISTED_IN]
     g = built[0]
+    cited = {str(source) for source in g.objects(None, DCTERMS.source)}
+
+    def is_cited(source):
+        addresses = {source["address"], *source["also_cited_as"].split()}
+        return bool(addresses & cited)
+
     procs = d.processes(g)
     restored_ids = {r["baseline_iri"] for r in restored} | {r["baseline_iri"] for r in b25.B24.read_restored()}
     assert restored_ids <= {r["record"] for r in held}
@@ -386,8 +393,8 @@ def counts(built, restored):
         "stay": len(held) - len(restored_ids),
         "companies": companies.pop(),
         "shared": sum(SHARED_CLAUSE in part for part in parts), "texts": len(parts),
-        "rows": len(register), "cited": sum(int(r["cited_by"]) > 0 for r in register),
-        "new_rows": len(new), "new_cited": sum(int(r["cited_by"]) > 0 for r in new),
+        "rows": len(register), "cited": sum(is_cited(r) for r in register),
+        "new_rows": len(new), "new_cited": sum(is_cited(r) for r in new),
         "processes": len(procs), "uncited": sum((p, DCTERMS.source, None) not in g for p in procs),
         "nodes": len(set(g.subjects(RDF.type, d.DSBP.CanonicalFact))),
         "directs": sum(1 for s, p, o in g if s in procs and o in procs and p in {d.DSBP[x] for x in b25.HELD}),

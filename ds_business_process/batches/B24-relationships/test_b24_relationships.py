@@ -328,8 +328,9 @@ LATER = {"batches/B25-relationships-2/sources.csv", "batches/B26-relationship-vo
          "batches/B46-transport-lanes/sources.csv",  # batch B46, DSBP-DEC-0126, adds 10
          "batches/B47-handoff-chain/sources.csv",  # batch B47, DSBP-DEC-0127, adds none
          "batches/B48-refining-depth/sources.csv",  # batch B48, DSBP-DEC-0128, adds 9
-         "batches/B49-renewable-fuels/sources.csv",
-         "batches/B34-value-stream-module/sources.csv"}  # batch B49, DSBP-DEC-0129, adds 4
+         "batches/B49-renewable-fuels/sources.csv",  # batch B49, DSBP-DEC-0129, adds 4
+         "batches/B34-value-stream-module/sources.csv",
+         "batches/B56-core-review-corrections/sources.csv"}
 # rows that a later part of batch B7 added to its own list after this batch: part 16, DSBP-DEC-0099, adds 3, and
 # the change that cites them alters no other row's count
 LATER_KEYS = {"pbf-10q-q3-2026", "dk-10q-q3-2026", "sun-10q-q3-2026"}

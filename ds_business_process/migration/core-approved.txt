@@ -708,6 +708,7 @@ DSBP-P-000154
 DSBP-P-000155
 DSBP-P-000156
 DSBP-P-000208
+DSBP-P-000213
 DSBP-P-000214
 DSBP-P-000215
 DSBP-P-000216
@@ -1087,6 +1088,7 @@ DSBP-P-000599
 DSBP-P-000600
 DSBP-P-000601
 DSBP-P-000602
+DSBP-P-000603
 DSBP-P-000604
 DSBP-P-000605
 DSBP-P-000606
@@ -1096,10 +1098,12 @@ DSBP-P-000609
 DSBP-P-000610
 DSBP-P-000611
 DSBP-P-000612
+DSBP-P-000613
 DSBP-P-000614
 DSBP-P-000615
 DSBP-P-000616
 DSBP-P-000617
+DSBP-P-000618
 DSBP-P-000619
 DSBP-P-000620
 DSBP-P-000621
@@ -1276,6 +1280,7 @@ RF-1-2-5
 apqcMappingDecision
 assuredBy
 cadence
+commercial
 conceptKind
 constrainedBy
 core
@@ -2239,8 +2244,10 @@ https://www.w3.org/TR/swbp-n-aryRelations/
 https://www.wexinc.com/solutions/fleet-cards/select/conoco-fleet-card/
 https://www.worldfuel.com/wp-content/uploads/2026/09/202609_GSD_OTH_NAM_PDF_land-refined-products-north-america-general-terms-and-conditions.pdf
 informedBy
+it-services
 keyInputFlow
 lifecycleStatus
+marketing
 operatingMode
 plannedChildNote
 planningLevel

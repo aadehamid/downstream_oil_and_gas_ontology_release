@@ -334,7 +334,8 @@ LATER = {"batches/B30-system-module/sources.csv", "batches/B31-organization-modu
          "batches/B47-handoff-chain/sources.csv",
          "batches/B48-refining-depth/sources.csv",
          "batches/B49-renewable-fuels/sources.csv",
-         "batches/B34-value-stream-module/sources.csv"}
+         "batches/B34-value-stream-module/sources.csv",
+         "batches/B56-core-review-corrections/sources.csv"}
 LISTED_IN = "batches/B26-relationship-vocabulary/sources.csv"
 
 
@@ -362,11 +363,17 @@ def counts(b25, built, terms):
     g = built[0]
     procs = d.processes(g)
     added, removed = set(g) - set(b25[0]), set(b25[0]) - set(g)
+    cited = {str(source) for source in g.objects(None, DCTERMS.source)}
+
+    def is_cited(source):
+        addresses = {source["address"], *source["also_cited_as"].split()}
+        return bool(addresses & cited)
+
     return {
         "dropped": len(DROPPED), "revised": len(REVISED), "added": len(ADDED),
         "units": len(SCOPE_UNITS), "seq_props": len(SEQUENCE_PROPERTIES),
-        "rows": len(register), "cited": sum(int(r["cited_by"]) > 0 for r in register),
-        "new_rows": len(new), "new_cited": sum(int(r["cited_by"]) > 0 for r in new),
+        "rows": len(register), "cited": sum(is_cited(r) for r in register),
+        "new_rows": len(new), "new_cited": sum(is_cited(r) for r in new),
         "processes": len(procs), "uncited": sum((p, DCTERMS.source, None) not in g for p in procs),
         "triples_added": len(added), "triples_removed": len(removed),
         "facts": len(FACTS),
