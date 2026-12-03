@@ -578,6 +578,7 @@ RECORD_CHECKED = ("After 2de1c6f, only the record of this review, B46's T-6 test
                   "change makes T-6 rerun (the migration folder, the core and the other modules' files).")
 FIX_CHECKED = ("After 3eb16b1, only the record of this review, in these four rows and in B48's test of them, "
                "and the frozen hashes changed.")
+B46_NOTE = ("Integration note (2026-12-03): after 3eb16b1, B46's later commit 459858b, which logs skill gap SG-51 in the skill-gap register and BUILD-STATUS, was taken onto the chain as e7e2895; B31's pull-request fixes and batches B49 and B52 then joined the chain; of these, only B52 touches B46's files, adding two dated notes to its README on the owner's answer about DSBP-P-000295.")
 
 
 @pytest.mark.parametrize("ident", ["DSBP-DEC-0126", "DSBP-DEC-0127", "DSBP-DEC-0128", "DSBP-DEC-0130"])
@@ -596,7 +597,7 @@ def test_the_four_rows_record_the_quick_checks_of_the_integration(ident):
     assert "reviews/rev5/quick4-codex.md" in owner
     assert ('"I agree with DSBP-DEC-0126, DSBP-DEC-0127, DSBP-DEC-0128 and DSBP-DEC-0130 as recorded at 3eb16b1: '
             'the supplied fix resolves the remaining Minor finding within the stated review scope."') in owner
-    assert owner.endswith(FIX_CHECKED)
+    assert owner.endswith(FIX_CHECKED + " " + B46_NOTE if ident == "DSBP-DEC-0126" else FIX_CHECKED)
 
 
 def test_build_status_records_the_batch(counts):
