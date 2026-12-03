@@ -100,16 +100,17 @@ CREDIT_NOTE_OLD = ("Realizes Establish Credit Limit & Risk Code (CM 1.3.7.4.2), 
 CREDIT_NOTE_NEW = ("Realizes Establish Credit Limit & Risk Code (DSBP-P-000620), whose scope includes periodic and "
                    "event-triggered reviews of the limit and risk code (1.2's decision of 2026-10-23). Monitor Credit "
                    "Against Limit (DSBP-P-000621) watches exposure against a limit and does not revise it.")
-# EIA supports outlet ownership. WorkSafeBC describes retail payment and NIST Handbook 44 supports transaction receipts.
+# EIA covers outlet ownership and public resale. WorkSafeBC gives payment examples before and after fueling.
+# NIST Handbook 44 UR.3.3(c)(2) gives the receipt condition for the exemption named in the scope note.
 RETAIL_DEF_OLD = ("Execute the final sale to the end consumer at branded retail sites, securely process payments, and "
                   "capture granular transaction data. Applicability: where independent jobbers and dealers run the "
                   "sites, as at MPC since it sold its company-operated retail in 2021 (MPC FY2025 Form 10-K, Item 1), "
                   "they make the sale and set the pump price; for the brand owner this process is an external "
                   "interface, not one it performs; the scope note follows the decision of 2026-10-18, MPC-P07.")
 RETAIL_DEF_NEW = "Retail sale of fuel to the public and completion of the payment transaction."
-RETAIL_SCOPE = ("A retail outlet may be operated by a refiner or by an independent retailer. Under the NIST "
-                "Handbook 44 exemption for dispensers offering a post-delivery unit-price discount, the system "
-                "records a receipt for each purchase.")
+RETAIL_SCOPE = ("A retail outlet may be operated by a refiner or by an independent retailer. One condition of the "
+                "NIST Handbook 44 exemption for dispensers offering a post-delivery unit-price discount is that "
+                "all purchases of fuel are accompanied by a receipt recorded by the system.")
 BACKCASTING = "performance-management-backcasting"
 PLANNING_DEF_OLD = ("Cross-stage value chain planning and optimization capability; owns the Planning & Optimization "
                     "data product line.")
@@ -324,8 +325,9 @@ def term_rows(baseline: rdflib.Graph) -> list[dict]:
                     "evidence class")
         elif local == "retail-sales-payment":
             status = "modified"
-            note = ("value-stream process; '&' written as 'and'; EIA and WorkSafeBC support the retail sale and payment; "
-                    "the scope note covers outlet ownership and the NIST receipt condition")
+            note = ("value-stream process; '&' written as 'and'; EIA describes public resale and WorkSafeBC gives "
+                    "payment examples before and after fueling; the scope note covers outlet ownership and the NIST "
+                    "exemption's receipt condition")
         elif local == "planning-optimization":
             status = "modified"
             note = ("capability; '&' written as 'and', and its definition loses the clause on 1.2's Planning and "

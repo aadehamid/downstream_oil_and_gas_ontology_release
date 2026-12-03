@@ -713,7 +713,7 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     skos:definition "Retail sale of fuel to the public and completion of the payment transaction."@en ;
     skos:notation "p-retail-sales-payment"^^xsd:string ;
     skos:prefLabel "Retail Sales and Payment"@en ;
-    skos:scopeNote "A retail outlet may be operated by a refiner or by an independent retailer. Under the NIST Handbook 44 exemption for dispensers offering a post-delivery unit-price discount, the system records a receipt for each purchase."@en ;
+    skos:scopeNote "A retail outlet may be operated by a refiner or by an independent retailer. One condition of the NIST Handbook 44 exemption for dispensers offering a post-delivery unit-price discount is that all purchases of fuel are accompanied by a receipt recorded by the system."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000549>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000574> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/channel-pricing-sales> .
