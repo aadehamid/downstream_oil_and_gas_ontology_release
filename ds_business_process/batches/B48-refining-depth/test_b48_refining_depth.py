@@ -587,8 +587,12 @@ B46_REVIEW_NOTE = ("Pull-request review note (2026-12-03): each row of B46's evi
 B47_REVIEW_NOTE = ("Pull-request review note (2026-12-03): the fact node of DSBP-F-000012 now carries one scope "
                    "note, the limits that B47's facts.csv records for 40 CFR 1090.1310(b), so the limits reach the "
                    "graph; B47 adds 10 triples to the core, not 9.")
+B47_HOLD_NOTE = ("(Note of 2026-12-03: on the pull-request reviewer's finding that `requires` overstates 40 CFR "
+                 "1090.1310(b), DSBP-F-000012 is held out of the core with DSBP-F-000010 and DSBP-F-000011; this is "
+                 "the recommended answer on a card put to the owner on 2026-12-03, and the owner's answer will be "
+                 "recorded here.)")
 ENDINGS = {"DSBP-DEC-0126": FIX_CHECKED + " " + B46_NOTE + " " + B46_REVIEW_NOTE,
-           "DSBP-DEC-0127": FIX_CHECKED + " " + B47_REVIEW_NOTE}
+           "DSBP-DEC-0127": FIX_CHECKED + " " + B47_REVIEW_NOTE + " " + B47_HOLD_NOTE}
 
 
 @pytest.mark.parametrize("ident", ["DSBP-DEC-0126", "DSBP-DEC-0127", "DSBP-DEC-0128", "DSBP-DEC-0130"])

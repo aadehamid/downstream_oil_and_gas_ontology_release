@@ -1,6 +1,8 @@
 """Tests for batch B47, the refinery handoff chain's link from certified fuel to shipment loading (DSBP-DEC-0127).
 
-* `facts.csv` is pinned: the fact, its ends, predicate, basis, sources, support and quotations. `QUOTES` pins the
+* `facts.csv` is pinned: the fact, its ends, predicate, basis, sources, support and quotations. Its one row,
+  DSBP-F-000012, is on hold (its limits start "Held: "), so the build adds nothing to the core: the pull-request
+  reviewer found on 2026-12-03 that `requires` overstates 40 CFR 1090.1310(b), and the owner has been asked on a card. `QUOTES` pins the
   quotations here; that each is word for word from its source was checked by hand and by the independent review
   against the texts saved beside the review, which are not in the repository. Bad input is refused, with a tamper test
   for each rule, a regulator-or-standard fact on no tier-1 source among them.
@@ -8,11 +10,12 @@
   DSBP-F-000011) and the two NIST sources they cite. The script refuses DSBP-F-000010, which rests on a tier 2 source
   only, and nothing of either file is in the core.
 * Each fact's ends are what its term check says: the processes' labels are those the core gives them.
-* The node's shape: type, ends, predicate, basis, every source cited, the sources it rests on named with
-  `dsbp:evidenceSource` and the support left out, the change note, and no `dsbp:evidenceRow`.
-* Nothing else changes: the core is the one below's (B40's since the integration of 2026-12-02) with the direct
-  triple and the node; the maps and the removals list are the one below's; the approved list is the one below's with
-  the node.
+* The node's shape, as the script's apply() writes it for a row that is not on hold (tested on a copy of the core
+  below): type, ends, predicate, basis, every source cited, the sources it rests on named with
+  `dsbp:evidenceSource` and the support left out, the change note, the limits as its one scope note, and no
+  `dsbp:evidenceRow`.
+* Nothing else changes: the core, the maps, the removals list and the approved list are the one below's (B40's since
+  the integration of 2026-12-02).
 * Checks V2 to V4 and V6 to V8 pass, V5 stays at 3, and the taxonomy gate holds with B28's list.
 * Competency question 39's graph part still finds nothing from the plan: `requires` is not one of its predicates.
 * The crude supply fact read for the chain, DSBP-P-000368 dependsOnOutputOf DSBP-P-000128, stays held: it is not in
@@ -105,6 +108,11 @@ QUOTES = {
         "Perform testing for each batch of gasoline to demonstrate compliance with sulfur standards and perform testing "
         "for each batch of summer gasoline to demonstrate compliance with RVP standards."],
 }
+ON_HOLD_SINCE = {"DSBP-F-000012": "2026-12-03"}  # held out of the core with DSBP-F-000010 and DSBP-F-000011
+HOLD_REASON = ("Held: the rule bars the fuel leaving the facility before the measurements, not the loading, and it has "
+               "two exceptions, paragraph (f)'s marine vessels and 40 CFR 1090.1315's in-line blending waiver, so no "
+               "predicate in the core's vocabulary states it without overstating it. It can return when a fitting "
+               "predicate or wording exists. ")
 HELD_READ = "https://w3id.org/mpc/ontology/fact/CM-1-2-5-2-2--dependsOnOutputOf--CM-1-1-4"  # 368 on 128, kept held
 
 
@@ -163,6 +171,18 @@ def test_the_facts_are_pinned():
     check_pinned(b47.read_facts(), FACTS)
 
 
+def test_every_fact_is_on_hold_with_its_reason_and_keeps_its_limits():
+    """DSBP-F-000012 is held as DSBP-F-000010 and DSBP-F-000011 are, by a limits text that starts "Held: ", and keeps
+    its evidence, term check and the rule's limits after the reason (DSBP-DEC-0127, note of 2026-12-03)."""
+    rows = b47.read_facts()
+    assert [r["fact_id"] for r in rows if b47.on_hold(r)] == list(ON_HOLD_SINCE) == list(FACTS)
+    for r in rows:
+        assert r["limits"].startswith(HOLD_REASON), r["fact_id"]
+        assert r["limits"].removeprefix(HOLD_REASON).startswith("The rule, 40 CFR 1090.1310(b), covers ")
+    assert all(b47.on_hold(r) for r in rows_of("held.csv"))
+    assert not b47.on_hold(dict(rows[0], limits=rows[0]["limits"].removeprefix(HOLD_REASON)))
+
+
 def test_the_held_links_are_pinned_and_the_script_refuses_the_one_on_tier_2_only():
     check_pinned(rows_of("held.csv"), HELD_FACTS)
     assert not set(FACTS) & set(HELD_FACTS)
@@ -199,8 +219,16 @@ def test_iso_and_iec_text_is_not_quoted():
 
 # The core -------------------------------------------------------------------------------------------------------------
 
-def test_each_node_has_its_shape(built):
-    g = built[0]
+@pytest.fixture(scope="module")
+def applied(below):
+    """A copy of the core below with every row of facts.csv applied, on hold or not: the node apply() would write."""
+    g = fresh(below)
+    added = b47.apply(g, b47.read_facts(), b47.read_sources())
+    return g, below[1], below[2] | added, below[5]
+
+
+def test_each_node_has_its_shape(applied):
+    g = applied[0]
     for fid, (s, p, o, basis, sources, support) in FACTS.items():
         n = node(fid)
         urls = [b47.read_sources()[k]["url"] if not k.startswith("https://") else k for k in sources]
@@ -222,11 +250,11 @@ def limits(fid: str) -> str:
     return next(r["limits"] for r in rows_of("facts.csv") if r["fact_id"] == fid)
 
 
-def test_the_fact_node_s_scope_note_states_the_rule_s_limits(built):
+def test_the_fact_node_s_scope_note_states_the_rule_s_limits(applied):
     """The limits of 40 CFR 1090.1310(b) reach the graph as the node's one scope note (DSBP-DEC-0127, the pull
     request's review of 2026-12-03): its scope, that it bars the fuel leaving and not the loading, that terminal
     shipments of certified fuel are not covered, and its two exceptions."""
-    notes = [str(x) for x in built[0].objects(node("DSBP-F-000012"), SKOS.scopeNote)]
+    notes = [str(x) for x in applied[0].objects(node("DSBP-F-000012"), SKOS.scopeNote)]
     assert len(notes) == 1
     for words in ("40 CFR 1090.1310(b)", "gasoline and diesel batches leaving a fuel manufacturer's facility",
                   "not the loading", "shipments from a terminal of fuel already certified", "paragraph (f)",
@@ -236,7 +264,7 @@ def test_the_fact_node_s_scope_note_states_the_rule_s_limits(built):
 
 def test_nothing_of_the_held_links_is_in_the_core(built):
     g = built[0]
-    for fid, (s, p, o, *_rest) in HELD_FACTS.items():
+    for fid, (s, p, o, *_rest) in {**FACTS, **HELD_FACTS}.items():
         assert (proc(s), d.DSBP[p], proc(o)) not in g
         assert (node(fid), None, None) not in g
     for url in (GCR, CH63):
@@ -391,12 +419,10 @@ def counts(below, built):
 def test_nothing_else_changes(below, built, counts):
     assert counts["removed"] == 0
     assert counts["added"] == counts["direct"] + counts["on_nodes"]
-    assert counts["direct"] == len(FACTS)
-    assert (counts["added"], counts["on_nodes"]) == (10, 9)  # 9 and 8 before the node's scope note
-    for i in (1, 3, 4, 5, 6):
+    assert (counts["added"], counts["direct"], counts["on_nodes"]) == (0, 0, 0)  # 10, 1 and 9 until F-000012's hold
+    assert counts["facts"] == counts["facts_before"] == 2
+    for i in range(7):
         assert built[i] == below[i], i
-    assert built[2] - below[2] == {str(node(f)) for f in FACTS}
-    assert below[2] <= built[2]
 
 
 def test_the_built_core_passes_the_release_checks(baseline, built):
@@ -412,17 +438,17 @@ def test_the_built_core_passes_the_release_checks(baseline, built):
     assert len(d.company_neutral(g)) == V5
 
 
-def test_a_fact_without_its_node_fails_v2(baseline, built):
+def test_a_fact_without_its_node_fails_v2(baseline, applied):
     g = rdflib.Graph()
-    for t in built[0]:
+    for t in applied[0]:
         g.add(t)
     g.remove((node("DSBP-F-000012"), None, None))
     assert any("DSBP-P-000106 requires DSBP-P-000734 has no canonical fact" in f
-               for f in d.facts_dispositioned(baseline, built[5], g, built[1]))
+               for f in d.facts_dispositioned(baseline, applied[3], g, applied[1]))
 
 
-def test_without_the_approvals_v3_fails(baseline, built):
-    g, rows, approved = built[0], built[1], built[2]
+def test_without_the_approvals_v3_fails(baseline, applied):
+    g, rows, approved = applied[0], applied[1], applied[2]
     fails = d.only_approved_changed(baseline, g, rows, approved - {str(node("DSBP-F-000012"))}, IGNORE)
     assert any("DSBP-F-000012" in f for f in fails)
 
@@ -487,12 +513,12 @@ def test_the_readme_states_the_facts_and_figures(counts):
     text, c = flat(HERE / "README.md"), counts
     for fid, (s, p, o, *_rest) in {**FACTS, **HELD_FACTS}.items():
         assert f"| {fid} | {s} {LABELS[s]} | {p} {o} {LABELS[o]} |" in text, fid
-    assert figures(r"The core gains N triples: N direct triple and N on the fact node", text) == [
-        c["added"], c["direct"], c["on_nodes"]]
-    assert figures(r"It holds N processes and N fact nodes, up from N", text) == [
-        c["processes"], c["facts"], c["facts_before"]]
-    assert "not in the graph" not in text
-    assert "(Note of 2026-12-03: 9 triples and 8 on the node until the pull request's review fix" in text
+    assert figures(r"The core gains N triples and loses none", text) == [c["added"]]
+    assert figures(r"It holds N processes and N fact nodes, as the core below does", text) == [
+        c["processes"], c["facts"]]
+    assert "## Held for the owner: shipment loading on certified fuel" in text
+    assert "(Note of 2026-12-03: 10 triples, 1 direct triple and 9 on the fact node, until DSBP-F-000012 was held" \
+        in text
     assert figures(r"V5 stays at N", text) == [V5]
     assert figures(r"N failures, TX-3's", text) == [TAXONOMY_FAILS]
 
@@ -504,8 +530,10 @@ def test_the_decision_row_holds_the_facts_and_figures(counts):
     for fid in FACTS:
         assert fid in text
     assert figures(r"The core gains N triples", text) == [c["added"]]
-    assert ("(Note of 2026-12-03: 9 until the pull request's review fix gave the fact node a scope note stating "
-            "the rule's limits)") in text
+    assert ("(Note of 2026-12-03: 9 triples until the pull request's review fix gave the fact node a scope note "
+            "stating the rule's limits, then 10 triples and 3 fact nodes until DSBP-F-000012 was held out of the core, "
+            "as the note at the end of this row says)") in text
+    assert cells[3].endswith(HOLD_NOTE)
     assert figures(r"it holds N processes and N fact nodes", text) == [c["processes"], c["facts"]]
     assert figures(r"reports B28's N known failures", text) == [TAXONOMY_FAILS]
     assert figures(r"V5 stays at N", text) == [V5]
@@ -518,10 +546,17 @@ def test_the_decision_row_holds_the_facts_and_figures(counts):
     assert ids == sorted(ids) and b47.DECISION in ids
 
 
+HOLD_NOTE = ("(Note of 2026-12-03: on the pull-request reviewer's finding that `requires` overstates 40 CFR "
+             "1090.1310(b), DSBP-F-000012 is held out of the core with DSBP-F-000010 and DSBP-F-000011; this is the "
+             "recommended answer on a card put to the owner on 2026-12-03, and the owner's answer will be recorded "
+             "here.)")
+
+
 def test_build_status_records_the_batch():
     status = flat(HERE.parents[1] / "BUILD-STATUS.md")
     assert "B47 applied on top (DSBP-DEC-0127, " in status
-    assert "DSBP-F-000012" in status and "DSBP-F-000010 and DSBP-F-000011 stay out" in status
+    assert ("DSBP-F-000012, DSBP-F-000010 and DSBP-F-000011 stay out, so the batch adds nothing to the core") in status
+    assert "DSBP-F-000012, Administer Scheduled Shipment Loading requires" not in status
 
 
 def test_b40s_records_hand_the_release_files_over():
