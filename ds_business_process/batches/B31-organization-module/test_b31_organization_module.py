@@ -522,7 +522,8 @@ def definition_term_fails(module: rdflib.Graph, rows: list[dict], quotes: list[d
         fails.append("the terms checked are not the built ones")
     for slug, b in types.items():
         text = str(module.value(term_iri(b), SKOS.definition))
-        left = uncovered(text, [r["phrase"] for r in rows if r["term"] == slug])
+        sourced_text = text.removeprefix("A role held by ") if b["kind"] == "role type" else text
+        left = uncovered(sourced_text, [r["phrase"] for r in rows if r["term"] == slug])
         if left:
             fails.append(f"{slug}: no checked phrase holds {left}")
     for r in rows:
@@ -563,6 +564,12 @@ def definition_term_fails(module: rdflib.Graph, rows: list[dict], quotes: list[d
         if r["actor_is_term"] not in ("yes", "no"):
             fails.append(f"{r['term']}: actor_is_term is {r['actor_is_term']!r}")
     return fails
+
+
+def test_role_definitions_distinguish_a_role_from_its_holder(module):
+    for subject in module.subjects(RDF.type, URIRef("http://www.w3.org/ns/org#Role")):
+        definition = str(module.value(subject, SKOS.definition))
+        assert not definition.startswith(("A person", "A qualified individual", "The individual", "The officers"))
 
 
 def test_each_definition_term_is_checked_against_its_passage(module):
@@ -1008,7 +1015,7 @@ def test_the_module_adds_no_taxonomy_failure():
 
 def manifest_fails(m: dict) -> list[str]:
     want = {"ontology_iri": str(b31.ONTOLOGY), "release_candidate": True, "approved_by": None,
-            "decisions": [b31.DECISION], "questions": {"60": ["q60a-role-types"]}, "owed": b31.OWED}
+            "decisions": [b31.DECISION, b31.REVIEW_DECISION], "questions": {"60": ["q60a-role-types"]}, "owed": b31.OWED}
     fails = [f"{k} is {m.get(k)!r}" for k, v in want.items() if m.get(k) != v]
     if m.get("requires", {}).get("core", {}).get("path") != "ds_business_process/ontology/core/core.ttl":
         fails.append("it does not name the working core")

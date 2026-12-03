@@ -51,6 +51,7 @@ sys.path.insert(0, str(DSBP_ROOT / "validation"))
 import dsbp_checks as d  # noqa: E402
 
 DECISION = "DSBP-DEC-0106"
+REVIEW_DECISION = "DSBP-DEC-0136"
 MODULE = "organization"
 OLD_NS = d.module_namespace(MODULE)
 BASELINE = d.MODULE_BASELINES[MODULE]
@@ -578,7 +579,7 @@ def manifest(module_text: bytes, shapes_text: bytes, triples: int) -> str:
                               "version": "the working core; no release yet, so no version or checksum to pin"}},
         "baseline": {"module": MODULE, "version": "2.2.0",
                      "path": "business_architecture/ontology/releases/organization/2.2.0/organization.ttl"},
-        "decisions": [DECISION],
+        "decisions": [DECISION, REVIEW_DECISION],
         "questions": {"60": [QUERY]},
         "owed": OWED,
         "evidence": "each role type and unit type rests on a tier 1 public source, an occupational standard (O*NET), "

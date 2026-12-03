@@ -15,7 +15,7 @@ dsbp:capabilityUsedIn a owl:ObjectProperty ;
 
 <https://w3id.org/ds-bp/ontology/modules/system> a owl:Ontology ;
     dcterms:description "The class of systems a company runs, with no members in this reference layer, the kinds of system, and the code list of system capabilities: kinds of work a system does, named without a product, some grouped under the ISA-95 level a source places them at, some linked to the processes of the core a public source ties them to, and some with an off-the-shelf product as a labelled example. Generalized from the system module of KPI Store 1.2, which this module's notes call \"1.2\"; the migration map pairs each of its terms with its new IRI or the reason it was excluded."@en ;
-    dcterms:rights "Licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/."@en ;
+    dcterms:rights "Pre-release working copy. On release this module is licensed under CC BY 4.0."@en ;
     dcterms:title "Downstream Oil and Gas Business Process Ontology: System"@en .
 
 cap:manufacturing-execution a skos:Concept,
@@ -158,10 +158,11 @@ cap:supervisory-control-and-data-acquisition a skos:Concept,
 cap:terminal-automation a skos:Concept,
         dsbp:SystemCapability ;
     dcterms:source <https://www.cdfa.ca.gov/dms/programs/ctep/CTEPApprovals/PDF2007/5521-07.pdf> ;
-    skos:definition "Runs the loading rack operations of a terminal: it identifies the vehicle, customer and product, takes the meter reading and product temperature for each delivery, corrects the metered volume to a net volume at 60 °F, and prints the bill of lading."@en ;
+    skos:definition "Automates loading rack operations at a terminal and records the delivery and its measurements."@en ;
     skos:inScheme dsbp:SystemCapabilities ;
     skos:notation "terminal-automation"^^xsd:string ;
     skos:prefLabel "Terminal automation"@en ;
+    skos:scopeNote "California certificate 5521-07 describes two certified models. Its features include printing a bill of lading, and one model corrects metered volume to a reference temperature of 60 °F."@en ;
     skos:topConceptOf dsbp:SystemCapabilities ;
     dsbp:capabilityUsedIn <https://w3id.org/ds-bp/ontology/process/DSBP-P-000427> .
 

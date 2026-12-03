@@ -146,6 +146,15 @@ def test_s1_no_old_namespace_or_company_name(module, outputs):
     assert s1(module, [outputs["module"], outputs["shapes"], outputs["manifest"], outputs["changelog"]]) == []
 
 
+def test_terminal_automation_keeps_certified_features_in_the_scope_note(module):
+    term = cap("terminal-automation")
+    definition = str(module.value(term, SKOS.definition))
+    scope = str(module.value(term, SKOS.scopeNote))
+    assert "loading rack operations" in definition
+    assert "bill of lading" not in definition and "60 °F" not in definition
+    assert "certificate 5521-07" in scope and "60 °F" in scope
+
+
 def test_s1_fails_on_a_copy_with_the_old_title_or_a_company_system(module, outputs):
     bad = copy(module)
     bad.add((b30.ONTOLOGY, DCTERMS.title, Literal("MPC System Module", lang="en")))
@@ -552,7 +561,7 @@ def test_the_manifest_names_the_core_and_its_questions(outputs):
     assert m["ontology_iri"] == str(b30.ONTOLOGY) and m["release_candidate"] is True and m["approved_by"] is None
     assert m["requires"]["core"]["path"] == "ds_business_process/ontology/core/core.ttl"
     assert set(m["files"]) == {"system.ttl", "system-shapes.ttl"}
-    assert m["decisions"] == [b30.DECISION]
+    assert m["decisions"] == [b30.DECISION, b30.REVIEW_DECISION]
     assert m["questions"] == {"6": ["q06a-systems-for-process", "q06b-processes-for-system"],
                               "69": ["q69-capability-examples"]}
     assert m["ontology_iri_status"].startswith("provisional")

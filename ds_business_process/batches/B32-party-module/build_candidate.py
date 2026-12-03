@@ -48,6 +48,7 @@ sys.path.insert(0, str(DSBP_ROOT / "validation"))
 import dsbp_checks as d  # noqa: E402
 
 DECISION = "DSBP-DEC-0107"
+REVIEW_DECISION = "DSBP-DEC-0136"
 MODULE = "party"
 OLD_NS = d.module_namespace(MODULE)
 BASELINE = d.MODULE_BASELINES[MODULE]
@@ -90,8 +91,7 @@ DESCRIPTION = ("The parties of downstream oil and gas business: persons and orga
                "linked to the core's processes. Definitions only, never records. Generalized from the party module "
                "of KPI Store 1.2, which this module's notes call \"1.2\"; the migration map pairs each of its terms "
                "with its new IRI or the reason it left.")
-RIGHTS = ("Licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0), "
-          "https://creativecommons.org/licenses/by/4.0/.")
+RIGHTS = "Pre-release working copy. On release this module is licensed under CC BY 4.0."
 # Literals that named 1.2's working files or one company's filing: each rewritten in words with its date kept
 # (generalization.md, rule 6), or dropped (None) where the module now cites a public source instead.
 CITATIONS = {
@@ -589,7 +589,7 @@ def manifest(module_text: bytes, shapes_text: bytes, triples: int) -> str:
                               "version": "the working core; no release yet, so no version or checksum to pin"}},
         "baseline": {"module": MODULE, "version": "2.1.0",
                      "path": "business_architecture/ontology/releases/party/2.1.0/party.ttl"},
-        "decisions": [DECISION],
+        "decisions": [DECISION, REVIEW_DECISION],
         "questions": QUESTIONS,
         "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through "
                     "GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary, "
