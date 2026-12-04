@@ -230,9 +230,7 @@ DISPUTE_AND_CLOSE = [
     ),
     (
         "value-stream-process/otc-create-credit-memo-chargeback",
-        "Request the credit memo that an approved claim or deduction requires, or raise the trade chargeback "
-        "for a rejected deduction. Refer any debit adjustment that approved billing rules require to the "
-        "accountable billing process.",
+        "Issue the credit memo required by an authorized resolution of a customer claim or deduction.",
     ),
     (
         "value-stream-process/otc-perform-appeasements",
