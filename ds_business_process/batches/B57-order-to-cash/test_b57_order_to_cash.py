@@ -216,7 +216,79 @@ COLLECTION = [
     ),
 ]
 
-DEFINITIONS = ORDER_AND_FULFILMENT + MASTER_DATA_MANAGEMENT + BILLING_AND_RECEIPT + COLLECTION
+DISPUTE_AND_CLOSE = [
+    (
+        "stage/otc-dispute",
+        "Receive customer queries and claims, validate disputed amounts and deductions, coordinate authorized "
+        "resolutions and instruct the related billing actions, and identify the causes of substantiated issues "
+        "that require corrective action.",
+    ),
+    (
+        "capability/otc-disputes",
+        "Ability to investigate claims and deductions, carry out authorized resolutions, instruct the related "
+        "billing actions, and identify the causes of substantiated issues for corrective action.",
+    ),
+    (
+        "value-stream-process/otc-create-credit-memo-chargeback",
+        "Where a document is required, issue the credit memo for an approved claim or deduction on authority "
+        "through the core credit memo process, or raise the trade chargeback to recover a rejected deduction "
+        "and instruct authorized billing for any debit document.",
+    ),
+    (
+        "value-stream-process/otc-perform-appeasements",
+        "Assess and arrange an authorized customer concession, separate from settling a valid contractual "
+        "claim, offered to resolve a complaint or dispute.",
+    ),
+    (
+        "value-stream-process/otc-receive-validate-queries",
+        "Receive a customer query or claim, identify the transactions it concerns, and review the available "
+        "information to determine whether it can proceed for resolution.",
+    ),
+    (
+        "value-stream-process/otc-root-cause-action-plan",
+        "Analyze the causes of substantiated issues and define corrective actions for the processes that can "
+        "prevent recurrence.",
+    ),
+    (
+        "value-stream-process/otc-validate-deductions",
+        "Review an amount a customer has withheld from payment, assess its basis against the relevant "
+        "documents and terms, and record the outcome for any required follow-up.",
+    ),
+    (
+        "stage/otc-close",
+        "Complete the period's receivables and revenue accounting, including estimating credit losses and "
+        "reconciling the receivables subledger and indirect tax balances.",
+    ),
+    (
+        "capability/otc-close",
+        "Ability to complete period-end receivables and revenue accounting, assess credit losses, and "
+        "reconcile the receivables subledger and indirect tax balances.",
+    ),
+    (
+        "value-stream-process/otc-close-ar-sub-ledger",
+        "Close receivables for the accounting period, reconcile the subledger to the general ledger, and "
+        "resolve or document outstanding differences under the applicable procedures.",
+    ),
+    (
+        "value-stream-process/otc-perform-revenue-accounting",
+        "Determine and record the revenue-related amounts required by the applicable accounting framework, "
+        "including contract assets or receivables where appropriate.",
+    ),
+    (
+        "value-stream-process/otc-process-bad-debt",
+        "Assess expected credit losses on receivables and record the required loss allowance and changes to it "
+        "under the applicable accounting framework.",
+    ),
+    (
+        "value-stream-process/otc-reconcile-indirect-tax",
+        "Compare recorded indirect tax amounts with the underlying transactions and tax reporting records, "
+        "investigate differences, and resolve or explain and document them.",
+    ),
+]
+
+DEFINITIONS = (
+    ORDER_AND_FULFILMENT + MASTER_DATA_MANAGEMENT + BILLING_AND_RECEIPT + COLLECTION + DISPUTE_AND_CLOSE
+)
 
 
 @pytest.fixture(scope="module")
@@ -276,6 +348,7 @@ def test_only_rewritten_terms_change_map_disposition(builder):
             (MASTER_DATA_MANAGEMENT, "DSBP-DEC-0138"),
             (BILLING_AND_RECEIPT, "DSBP-DEC-0139"),
             (COLLECTION, "DSBP-DEC-0140"),
+            (DISPUTE_AND_CLOSE, "DSBP-DEC-0141"),
         )
         for term, _ in definitions
     }

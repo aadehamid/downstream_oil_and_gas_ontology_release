@@ -29,3 +29,7 @@ DSBP-DEC-0139 applies the rewrite to the two stages and capabilities and their n
 ## Collection
 
 DSBP-DEC-0140 applies the seven definitions and scope notes. The model groups analysis of receivables by age, goal-setting, follow-up, terms to resolve an overdue balance, and referral for legal action. The [evidence ledger](collection-passages.md) gives the scoped agency, regulatory and trade association examples.
+
+## Dispute and Close
+
+DSBP-DEC-0141 applies thirteen definitions and scope notes. Dispute validates claims and deductions, instructs authorized billing and plans corrective action for substantiated issues. Close groups revenue and credit-loss accounting with receivables and tax reconciliation. The [evidence ledger](dispute-and-close-passages.md) records the scope of each standard and example.

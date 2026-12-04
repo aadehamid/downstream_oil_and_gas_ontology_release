@@ -1,15 +1,18 @@
+https://committee.iso.org/files/live/sites/tc176/files/PDF%20APG%20New%20Disclaimer%2012-2023/ISO-TC%20176-TF_APG-CustomerComplaints.pdf
 https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html
 https://docs.peppol.eu/poac/pint/pint/bis/
 https://dof.ca.gov/media/docs/accounting/fiscal-resources-for-accounting/Accounts-Receivable-and-Reimbursement-Reconciliation.pdf
 https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02006L0112-20201126
 https://explore.fednow.org/resources/customer-payment-flow.pdf
 https://nacm.org/pdfs/white-papers/Whitepaper-Metrics-apr23.pdf
+https://service.unece.org/trade/untdid/d11a/trmd/comdis_c.htm
 https://service.unece.org/trade/untdid/d11a/trmd/debrec_c.htm
 https://service.unece.org/trade/untdid/d11a/trmd/partin_c.htm
 https://service.unece.org/trade/untdid/d11a/trmd/prodat_c.htm
 https://service.unece.org/trade/untdid/d11a/trmd/remadv_c.htm
 https://service.unece.org/trade/untdid/d11a/trmd/retins_c.htm
 https://standards.aasb.gov.au/aasb-15-mar-2020
+https://standards.aasb.gov.au/node/3451
 https://unece.org/fileadmin/DAM/trade/untdid/d11a/trmd/retann_c.htm
 https://unece.org/fileadmin/DAM/trade/untdid/d17a/trmd/delfor_c.htm
 https://unece.org/fileadmin/DAM/trade/untdid/d17a/trmd/pricat_c.htm
@@ -134,6 +137,8 @@ https://www.chase.com/business/support/payments/pos-terminal
 https://www.ecfr.gov/current/title-31/subtitle-B/chapter-IX/part-904/section-904.1
 https://www.ecfr.gov/current/title-41/part-105-55
 https://www.eia.gov/energyexplained/gasoline/factors-affecting-gasoline-prices.php
+https://www.financial-ombudsman.org.uk/decision/DRN-3678060.pdf
+https://www.gov.uk/government/publications/help-with-vat-compliance-controls-guidelines-for-compliance-gfc8/vat-reporting-part-7
 https://www.nist.gov/system/files/documents/2026/01/02/2026-HB-44-Full_Document-20260102.pdf
 https://www.omg.org/spec/BPMN/2.0.2/PDF
 https://www.rfsuny.org/media/rfsuny/procedures/cash_monitoring-reconciling-unapplied-cash-receipts_pro.pdf
