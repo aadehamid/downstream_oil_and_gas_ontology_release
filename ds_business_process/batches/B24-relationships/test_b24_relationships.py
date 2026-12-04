@@ -328,7 +328,8 @@ LATER = {"batches/B25-relationships-2/sources.csv", "batches/B26-relationship-vo
          "batches/B46-transport-lanes/sources.csv",  # batch B46, DSBP-DEC-0126, adds 10
          "batches/B47-handoff-chain/sources.csv",  # batch B47, DSBP-DEC-0127, adds none
          "batches/B48-refining-depth/sources.csv",  # batch B48, DSBP-DEC-0128, adds 9
-         "batches/B49-renewable-fuels/sources.csv"}  # batch B49, DSBP-DEC-0129, adds 4
+         "batches/B49-renewable-fuels/sources.csv",
+         "batches/B34-value-stream-module/sources.csv"}  # batch B49, DSBP-DEC-0129, adds 4
 # rows that a later part of batch B7 added to its own list after this batch: part 16, DSBP-DEC-0099, adds 3, and
 # the change that cites them alters no other row's count
 LATER_KEYS = {"pbf-10q-q3-2026", "dk-10q-q3-2026", "sun-10q-q3-2026"}
@@ -378,6 +379,9 @@ def counts(built, restored):
         register = [r for r in csv.DictReader(fh) if r["listed_in"] not in LATER and r["key"] not in LATER_KEYS]
     new = [r for r in register if r["listed_in"] == LISTED_IN]
     psx = next(r for r in register if r["address"] == PSX)
+    value_stream = HERE.parents[1] / "ontology/value-stream/value-stream.ttl"
+    vs_citations = (len(set(d.load(value_stream).subjects(DCTERMS.source, URIRef(PSX))))
+                    if value_stream.is_file() else 0)
     g = built[0]
     procs = d.processes(g)
     restored_ids = {r["baseline_iri"] for r in restored}
@@ -394,7 +398,7 @@ def counts(built, restored):
         "cq39": sum(r["predicate"] in CQ39 for r in held),
         "rows": len(register), "cited": sum(int(r["cited_by"]) > 0 for r in register),
         "new_rows": len(new), "new_cited": sum(int(r["cited_by"]) > 0 for r in new),
-        "psx": int(psx["cited_by"]) - LATER_PSX - later_psx_citations() - len(LATER_PSX_B40),
+        "psx": int(psx["cited_by"]) - LATER_PSX - later_psx_citations() - len(LATER_PSX_B40) - vs_citations,
         "psx_new": sum(PSX in b24.source_keys(r) for r in restored),
         "processes": len(procs), "uncited": sum((p, DCTERMS.source, None) not in g for p in procs),
         "nodes": len(set(g.subjects(RDF.type, d.DSBP.CanonicalFact))),

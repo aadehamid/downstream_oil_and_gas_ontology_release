@@ -1,0 +1,4 @@
+key,url,title,publisher,version,issued,access_date,tier,kind
+eia-gasoline-prices,https://www.eia.gov/energyexplained/gasoline/factors-affecting-gasoline-prices.php,Factors affecting gasoline prices (Gasoline explained),U.S. Energy Information Administration,web page as read on the access date (no date shown),,2026-12-02,1,statistical agency
+nist-hb44-2026-retail-fuel,https://www.nist.gov/system/files/documents/2026/01/02/2026-HB-44-Full_Document-20260102.pdf,"NIST Handbook 44, Section 3.30, Liquid-Measuring Devices",National Institute of Standards and Technology,2026 edition,,2026-12-03,1,measurement standard
+worksafebc-retail-fuel-prepayment,https://www.worksafebc.com/en/law-policy/occupational-health-safety/searchable-ohs-regulation/ohs-guidelines/guidelines-part-04#SectionNumber:G4.22.2,G4.22.2-1 Mandatory prepayment for fuel,WorkSafeBC,"G4.22.2-1 reissued September 22, 2008",2008-09-22,2026-12-03,1,regulator guidance and regulatory excerpt

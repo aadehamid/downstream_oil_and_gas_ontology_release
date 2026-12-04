@@ -99,7 +99,8 @@ BASELINE_CORE = RELEASES / "core" / "2.4.0" / "core.ttl"
 MODULE_BASELINES = {"lane": RELEASES / "lane" / "1.1.0" / "lane.ttl",
                     "party": RELEASES / "party" / "2.1.0" / "party.ttl",
                     "system": RELEASES / "system" / "1.5.0" / "system.ttl",
-                    "organization": RELEASES / "organization" / "2.2.0" / "organization.ttl"}
+                    "organization": RELEASES / "organization" / "2.2.0" / "organization.ttl",
+                    "value-stream": RELEASES / "value-stream" / "1.2.0" / "value-stream.ttl"}
 WORKING_CORE = Path(__file__).resolve().parents[1] / "ontology" / "core" / "core.ttl"
 TERMS = Path(__file__).resolve().parents[1] / "registers" / "company-terms.csv"
 ALLOWED = Path(__file__).resolve().parents[1] / "registers" / "company-terms-allowed.csv"
@@ -114,7 +115,8 @@ OLD_MODULE_TERM = re.compile(re.escape(OLD_MODULES) + r"([a-z][a-z-]*)/(.+)")
 # A local path a decision renames by meaning as the module segment is dropped (TECH-Q-5, rule 4): {(module, old path
 # prefix): new prefix}. 1.2's system module keeps its kinds under a bare `kind/`, which two other 1.2 modules also
 # use, so they move to `system-kind/` (decision pack 7, TECH-S-1; DSBP-DEC-0105).
-RENAMED_PATHS = {("system", "kind/"): "system-kind/"}
+RENAMED_PATHS = {("system", "kind/"): "system-kind/",
+                 ("value-stream", "process/"): "value-stream-process/"}
 
 
 def module_namespace(name: str) -> rdflib.Namespace:
@@ -751,15 +753,16 @@ def map_approved_removals(term_rows: list[dict], ns: rdflib.Namespace) -> frozen
 
 def only_approved_changed(baseline: rdflib.Graph, candidate: rdflib.Graph, rows: list[dict],
                           approved: set[str], ignore: frozenset = frozenset(), module: bool = False,
-                          excluded: frozenset = frozenset()) -> list[str]:
+                          excluded: frozenset = frozenset(), refs: list[dict] | None = None) -> list[str]:
     """``ignore`` names predicates that a batch changes on every concept by an approved rule, such as
     skos:notation, which the ID batch moves to the migration map (DSBP-DEC-0031). With ``module``, ``rows`` are a
     module's placement rows, and the placed processes' new IRIs are compared through their rows, not as other
     subjects, since the processes themselves live in the core. ``excluded`` names the old IRIs whose removal the
     module's map approves (map_approved_removals): a term or source record among them that the candidate no longer
     holds at its moved IRI is approved by its map row, so the approved list never names it, under the new namespace
-    or the old (decision pack 8, Part 8, under DSBP-DEC-0104)."""
-    mapping = old_to_new(rows)
+    or the old (decision pack 8, Part 8, under DSBP-DEC-0104). ``refs`` maps core process objects from the
+    baseline to their current IRIs."""
+    mapping = old_to_new([r for r in refs or [] if r["status"] in KEEPS_IRI]) | old_to_new(rows)
     gone = {_same_predicate(URIRef(x)) for x in excluded}
     fails = []
     for r in rows:
@@ -1060,7 +1063,9 @@ def _unmoved(iri: str, ns: rdflib.Namespace) -> str:
 
 
 def evidence(baseline: rdflib.Graph, candidate: rdflib.Graph, rows: list[dict],
-             ns: rdflib.Namespace = CORE) -> list[str]:
+             ns: rdflib.Namespace = CORE, records: rdflib.Graph | None = None) -> list[str]:
+    """V6. A module may cite a source whose record is the core's, so a module run passes the core in `records` too."""
+    records = candidate if records is None else records
     back = {r["new_iri"]: r["baseline_iri"] for r in rows if r.get("new_iri")}
     fails = []
     for s in sorted(set(candidate.subjects(SKOS.definition, None)), key=str):
@@ -1069,7 +1074,7 @@ def evidence(baseline: rdflib.Graph, candidate: rdflib.Graph, rows: list[dict],
         olds = [back.get(str(s)), str(s), _unmoved(str(s), ns)]
         if any(o and set(baseline.objects(URIRef(o), SKOS.definition)) == new_defs for o in olds):
             continue  # definition unchanged: the predecessor's provenance stands
-        problems = [(src, _public(candidate, src)) for src in candidate.objects(s, DCTERMS.source)]
+        problems = [(src, _public(records, src)) for src in candidate.objects(s, DCTERMS.source)]
         internal = [src for src, miss in problems if miss == ["a public source (this one is internal)"]]
         if internal:
             fails.append(f"V6: {local_id(str(s))} has a new or changed definition that still cites an internal "
@@ -1287,10 +1292,10 @@ def main(argv: list[str] | None = None) -> int:
             "V1": lambda: baseline_untouched(),
             "V2": lambda: module_moved(baseline, term_rows, candidate, rows, ns),
             "V3": lambda: only_approved_changed(baseline, candidate, placements, approved, ignore, module=True,
-                                                excluded=excluded),
+                                                excluded=excluded, refs=rows),
             "V4": lambda: structure(candidate, a.shapes, core),
             "V5": lambda: company_neutral(candidate),
-            "V6": lambda: evidence(baseline, candidate, placements, ns),
+            "V6": lambda: evidence(baseline, candidate, term_rows, ns, candidate + core),
             "V7": lambda: relationships_kept(baseline, candidate, placements, removals),
             "V8": lambda: logic(candidate),
             "V9": v9,
