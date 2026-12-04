@@ -173,10 +173,10 @@ def write(directory=None):
             writer = csv.DictWriter(stream, fieldnames=b49.MAP_COLUMNS, lineterminator="\n")
             writer.writeheader()
             writer.writerows(rows)
-    paths["approved"].write_text("".join(f"{item}\n" for item in sorted(approved)), encoding="utf-8")
+    paths["approved"].write_text("".join(f"{item}\n" for item in sorted(approved)), encoding="utf-8", newline="\n")
     paths["removals"].write_text(
         f"# Direct triples absent from the candidate, including the held card relationship ({DECISION}).\n"
-        + "".join(f"{item}\n" for item in removals), encoding="utf-8")
+        + "".join(f"{item}\n" for item in removals), encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
