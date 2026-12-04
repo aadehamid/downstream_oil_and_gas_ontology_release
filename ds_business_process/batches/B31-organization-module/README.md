@@ -53,8 +53,8 @@ The full list, from `role-types.csv`:
 
 | ID | Kind | Label | Status | Source | Family and the core process it rests on, or why it is held |
 |---|---|---|---|---|---|
-| R01 | role type | governing body | built | 17 CFR 23.600 | none: no process of the core matches its work yet |
-| R02 | role type | senior management | built | 17 CFR 23.600 | none: no process of the core matches its work yet |
+| R01 | role type | governing body | built | 17 CFR 23.600 and FRC governance guidance | none: no process of the core matches its work yet |
+| R02 | role type | senior management | built | 17 CFR 23.600 and FRC governance guidance | none: no process of the core matches its work yet |
 | R03 | role type | chief compliance officer | built | 17 CFR 3.3 | commercial and marketing, through DSBP-P-000340 |
 | R04 | role type | internal auditor | held | none yet | held: no public source defines the role; 17 CFR 23.600 only says who performs the annual testing of the risk management program, which is a duty of a swap dealer's staff, not a definition (review round 1, finding 1); enters when a tier 1 source defines it or 3 or more downstream companies describe it |
 | R05 | role type | trader | held | none yet | held: no public source defines the role; 17 CFR 23.600 only sets limits on traders and defines the business trading unit, which is a duty of a swap dealer's staff, not a definition (review round 1, finding 1); enters when a tier 1 source defines it or 3 or more downstream companies describe it |
