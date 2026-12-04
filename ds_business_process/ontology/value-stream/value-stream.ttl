@@ -290,9 +290,14 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dsbp:sequence 8 .
 
 <https://w3id.org/ds-bp/ontology/stage/otc-master-data> a dsbp:Stage ;
-    skos:definition "This process group houses processes involved with the management and maintenance of key master data environments (i.e., Customer, Price & Discount, Product, and Tax) that are fundamental to enable the transactions across the end-to-end O2C process."@en ;
+    dcterms:source <https://service.unece.org/trade/untdid/d11a/trmd/partin_c.htm>,
+        <https://service.unece.org/trade/untdid/d11a/trmd/prodat_c.htm>,
+        <https://unece.org/fileadmin/DAM/trade/untdid/d17a/trmd/pricat_c.htm>,
+        <https://www.omg.org/spec/BPMN/2.0.2/PDF> ;
+    skos:definition "Maintain the customer, price and discount, product, and tax reference data used in Order to Cash, and maintain the definitions of the workflows that support its transactions."@en ;
     skos:notation "stg-otc-master-data"^^xsd:string ;
     skos:prefLabel "Master Data Management"@en ;
+    skos:scopeNote "This supporting stage and its place in the sequence are model interpretations. Maintenance can recur while transactions are in progress. The cited standards describe the data and workflow definitions, and the model places their maintenance here."@en ;
     dsbp:hasProcess <https://w3id.org/ds-bp/ontology/value-stream-process/otc-maintain-customer-master>,
         <https://w3id.org/ds-bp/ontology/value-stream-process/otc-maintain-price-discount-master>,
         <https://w3id.org/ds-bp/ontology/value-stream-process/otc-maintain-product-master>,
@@ -542,37 +547,47 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-customer-credit> .
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/otc-maintain-customer-master> a dsbp:ValueStreamProcess ;
-    skos:definition "This process contains the sub-processes associated with the creation of a new customer and/or maintenance of current customers master data attributes.  The customer master retains the fundamental attributes that enable key activities across Orders & Fulfilment (e.g., order validation), Billing (e.g., invoice generation) and other areas across O2C (e.g., taxation)."@en ;
+    dcterms:source <https://service.unece.org/trade/untdid/d11a/trmd/partin_c.htm> ;
+    skos:definition "Create and update customer reference records that identify the customer and describe the party information used in commercial transactions."@en ;
     skos:notation "p-otc-maintain-customer-master"^^xsd:string ;
     skos:prefLabel "Maintain Customer Master"@en ;
+    skos:scopeNote "The reference records support transactions. Transaction approval and decisions about credit and tax treatment are separate activities."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000597> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-master-data-management> .
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/otc-maintain-price-discount-master> a dsbp:ValueStreamProcess ;
-    skos:definition "This process contains the sub-processes associated with managing and maintaining attributes associated with prices and discounts.  The maturity level of this environment influences directly the volume and impact of price related disputes."@en ;
+    dcterms:source <https://unece.org/fileadmin/DAM/trade/untdid/d17a/trmd/pricat_c.htm> ;
+    skos:definition "Maintain the reference prices and discounts offered for products and the standing conditions under which they apply."@en ;
     skos:notation "p-otc-maintain-price-discount-master"^^xsd:string ;
     skos:prefLabel "Maintain Price and Discount Master"@en ;
+    skos:scopeNote "Standing conditions are a model interpretation. Negotiating terms for a specific sale and investigating a disputed price are separate activities."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000598> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-master-data-management> .
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/otc-maintain-product-master> a dsbp:ValueStreamProcess ;
-    skos:definition "The process contains the sub-processes associated with creating and maintaining all the product related attributes and is a key component supporting the order in-take supporting validation and accuracy."@en ;
+    dcterms:source <https://service.unece.org/trade/untdid/d11a/trmd/prodat_c.htm> ;
+    skos:definition "Create and maintain the reference data used to identify and describe the products offered to customers."@en ;
     skos:notation "p-otc-maintain-product-master"^^xsd:string ;
     skos:prefLabel "Maintain Product Master"@en ;
+    skos:scopeNote "Commercial terms are covered by the applicable commercial processes. This process covers product identity and description."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000599> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-master-data-management> .
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/otc-maintain-tax-master> a dsbp:ValueStreamProcess ;
-    skos:definition "This process contains the sub-processes to populate and maintain key master data attributes that supports the effective and accurate calculation of indirect tax - which is usually maintained within a bolt-on environment outside of the customer and product master data environment."@en ;
+    dcterms:source <https://unece.org/fileadmin/DAM/trade/untdid/d17a/trmd/pricat_c.htm> ;
+    skos:definition "Maintain the tax types, categories, rates and exemptions held as reference data for Order to Cash transactions."@en ;
     skos:notation "p-otc-maintain-tax-master"^^xsd:string ;
     skos:prefLabel "Maintain Tax Master"@en ;
+    skos:scopeNote "PRICAT supports the field meanings. Determining or posting tax for an individual transaction belongs to separate processes."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000600> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-master-data-management> .
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/otc-maintain-workflows> a dsbp:ValueStreamProcess ;
-    skos:definition "This process contains the sub-processes to manage the rules and hierarchy associated with functioning of workflows across O2C - and it is fundamental to support enforcement of controls and approval hierarchy."@en ;
+    dcterms:source <https://www.omg.org/spec/BPMN/2.0.2/PDF> ;
+    skos:definition "Maintain the definitions of the workflows that support Order to Cash transactions, including their activities, sequence and branching points."@en ;
     skos:notation "p-otc-maintain-workflows"^^xsd:string ;
     skos:prefLabel "Maintain Workflows"@en ;
+    skos:scopeNote "BPMN supports the represented activities and flow. Maintaining the definitions and placing that maintenance in this stage are model interpretations. Deciding an individual transaction is separate."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000601> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-master-data-management> .
 
@@ -872,6 +887,20 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000263> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/commercial-risk-position-management> .
 
+<https://service.unece.org/trade/untdid/d11a/trmd/partin_c.htm> a dcterms:BibliographicResource ;
+    dcterms:description "§ 1.3 Trading-partner identification and maintaining party master data files."@en ;
+    dcterms:hasVersion "D.11A"@en ;
+    dcterms:publisher "UNECE"@en ;
+    dcterms:title "Party information message (PARTIN)"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
+<https://service.unece.org/trade/untdid/d11a/trmd/prodat_c.htm> a dcterms:BibliographicResource ;
+    dcterms:description "§ 1.1 Product identity and description as master data and updates to submitted product information."@en ;
+    dcterms:hasVersion "D.11A"@en ;
+    dcterms:publisher "UNECE"@en ;
+    dcterms:title "Product data message (PRODAT)"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
 <https://service.unece.org/trade/untdid/d11a/trmd/retins_c.htm> a dcterms:BibliographicResource ;
     dcterms:description "§ 1.1 states the function of advising whether and how goods shall be returned."@en ;
     dcterms:hasVersion "D.11A"@en ;
@@ -904,6 +933,20 @@ dsbp:MeasureLink a owl:Class ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000003>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000400> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/market-intelligence> .
+
+<https://www.omg.org/spec/BPMN/2.0.2/PDF> a dcterms:BibliographicResource ;
+    dcterms:description "Chapter 10 describes process activities, events, gateways and sequence flows."@en ;
+    dcterms:hasVersion "2.0.2"@en ;
+    dcterms:publisher "Object Management Group"@en ;
+    dcterms:title "Business Process Model and Notation"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
+<https://unece.org/fileadmin/DAM/trade/untdid/d17a/trmd/pricat_c.htm> a dcterms:BibliographicResource ;
+    dcterms:description "§ 1.1 Catalogue pricing and details. Segments 00750 and 01090 describe tax and discount data."@en ;
+    dcterms:hasVersion "D.17A"@en ;
+    dcterms:publisher "UNECE"@en ;
+    dcterms:title "Price/sales catalogue message (PRICAT)"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
 
 <https://x12.org/products/transaction-sets> a dcterms:BibliographicResource ;
     dcterms:description "830 forecast exchange, 869 order status inquiry, 870 order and forecast status reporting, and 945 order and shipment quantity reconciliation."@en ;
@@ -965,9 +1008,14 @@ dsbp:ValueStream a owl:Class ;
     dsbp:alignsToProcessGroup <https://w3id.org/ds-bp/ontology/process/DSBP-P-000646> .
 
 <https://w3id.org/ds-bp/ontology/capability/otc-master-data-management> a dsbp:Capability ;
-    skos:definition "This process group houses processes involved with the management and maintenance of key master data environments (i.e., Customer, Price & Discount, Product, and Tax) that are fundamental to enable the transactions across the end-to-end O2C process."@en ;
+    dcterms:source <https://service.unece.org/trade/untdid/d11a/trmd/partin_c.htm>,
+        <https://service.unece.org/trade/untdid/d11a/trmd/prodat_c.htm>,
+        <https://unece.org/fileadmin/DAM/trade/untdid/d17a/trmd/pricat_c.htm>,
+        <https://www.omg.org/spec/BPMN/2.0.2/PDF> ;
+    skos:definition "Ability to maintain the reference data and workflow definitions used to carry out Order to Cash transactions."@en ;
     skos:notation "cap-otc-master-data-management"^^xsd:string ;
     skos:prefLabel "Master Data Management"@en ;
+    skos:scopeNote "The grouping is a model interpretation. The standards describe the information and workflow definitions. The capability covers workflow definitions alongside reference data."@en ;
     dsbp:alignsToProcessGroup <https://w3id.org/ds-bp/ontology/process/DSBP-P-000596> .
 
 <https://w3id.org/ds-bp/ontology/capability/otc-customer-credit> a dsbp:Capability ;

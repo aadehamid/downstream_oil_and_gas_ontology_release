@@ -1,7 +1,10 @@
 https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html
+https://service.unece.org/trade/untdid/d11a/trmd/partin_c.htm
+https://service.unece.org/trade/untdid/d11a/trmd/prodat_c.htm
 https://service.unece.org/trade/untdid/d11a/trmd/retins_c.htm
 https://unece.org/fileadmin/DAM/trade/untdid/d11a/trmd/retann_c.htm
 https://unece.org/fileadmin/DAM/trade/untdid/d17a/trmd/delfor_c.htm
+https://unece.org/fileadmin/DAM/trade/untdid/d17a/trmd/pricat_c.htm
 https://w3id.org/ds-bp/ontology/Capability
 https://w3id.org/ds-bp/ontology/MeasureLink
 https://w3id.org/ds-bp/ontology/MeasureRelationship
@@ -121,5 +124,6 @@ https://w3id.org/ds-bp/ontology/value-stream-process/supply-procurement-strategy
 https://w3id.org/ds-bp/ontology/value-stream-process/terminal-transport-operations
 https://www.eia.gov/energyexplained/gasoline/factors-affecting-gasoline-prices.php
 https://www.nist.gov/system/files/documents/2026/01/02/2026-HB-44-Full_Document-20260102.pdf
+https://www.omg.org/spec/BPMN/2.0.2/PDF
 https://www.worksafebc.com/en/law-policy/occupational-health-safety/searchable-ohs-regulation/ohs-guidelines/guidelines-part-04#SectionNumber:G4.22.2
 https://x12.org/products/transaction-sets

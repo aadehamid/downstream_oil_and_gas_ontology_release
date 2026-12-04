@@ -49,18 +49,18 @@ def public_sources(module: Graph) -> dict[str, URIRef]:
     return urls
 
 
-def rewrite_definitions(module: Graph, urls: dict[str, URIRef]) -> set[URIRef]:
-    terms = set()
+def rewrite_definitions(module: Graph, urls: dict[str, URIRef]) -> dict[str, str]:
+    terms = {}
     with (HERE / "definitions.csv").open(newline="", encoding="utf-8") as source:
         for row in csv.DictReader(source):
             term = URIRef(str(b34.d.DSBP) + row["term"])
             definition = Literal(row["definition"], lang="en")
             old = list(module.objects(term, SKOS.definition))
-            if term in terms or len(old) != 1 or old[0].language != "en" or not row["definition"].strip():
+            if str(term) in terms or len(old) != 1 or old[0].language != "en" or not row["definition"].strip():
                 raise ValueError(f"{term}: expected one replacement for one inherited English definition")
             if definition == old[0]:
                 raise ValueError(f"{term}: the replacement still has the inherited wording")
-            terms.add(term)
+            terms[str(term)] = row["decision"]
             module.set((term, SKOS.definition, definition))
             if row["scope_note"]:
                 if (term, SKOS.scopeNote, None) in module:
@@ -71,7 +71,7 @@ def rewrite_definitions(module: Graph, urls: dict[str, URIRef]) -> set[URIRef]:
     return terms
 
 
-def term_map(baseline: str, changed: set[str]) -> str:
+def term_map(baseline: str, changed: dict[str, str]) -> str:
     reader = csv.DictReader(io.StringIO(baseline))
     rows = list(reader)
     mapped = set()
@@ -80,10 +80,11 @@ def term_map(baseline: str, changed: set[str]) -> str:
             if row["status"] not in {"retained", "relabeled", "modified"}:
                 raise ValueError(f"{row['new_iri']}: unexpected term-map status {row['status']}")
             row["status"] = "modified"
-            row["note"] += "; public-evidence definition and provenance (DSBP-DEC-0137)"
+            decision = changed[row["new_iri"]]
+            row["note"] += f"; public-evidence definition and provenance ({decision})"
             mapped.add(row["new_iri"])
-    if mapped != changed:
-        raise ValueError(f"rewritten terms missing from the inherited map: {sorted(changed - mapped)}")
+    if mapped != changed.keys():
+        raise ValueError(f"rewritten terms missing from the inherited map: {sorted(changed.keys() - mapped)}")
     buf = io.StringIO()
     writer = csv.DictWriter(buf, fieldnames=reader.fieldnames, lineterminator="\n")
     writer.writeheader()
@@ -95,12 +96,12 @@ def build() -> dict[str, str]:
     below = b34.build()
     module = Graph().parse(data=below["module"], format="turtle")
     sources = public_sources(module)
-    changed = {str(term) for term in rewrite_definitions(module, sources)}
-    approved = set(below["approved"].splitlines()) | changed
+    changed = rewrite_definitions(module, sources)
+    approved = set(below["approved"].splitlines()) | changed.keys()
     approved |= {str(url) for url in sources.values() if url != WFS}
     module_text = module.serialize(format="turtle")
     manifest = json.loads(below["manifest"])
-    manifest["decisions"].append("DSBP-DEC-0137")
+    manifest["decisions"].extend(sorted(set(changed.values())))
     manifest["triples"] = len(module)
     manifest["files"]["value-stream.ttl"] = hashlib.sha256(module_text.encode("utf-8")).hexdigest()
     return {

@@ -23,7 +23,7 @@ On the B34 integration branch, value-stream started: B34 applied as a candidate 
 
 ### Card-credit relationship
 
-B57 applies DSBP-DEC-0137 to the Order and Fulfilment stage, its linked capability and six processes. The model identifies conditional allocation and returns, commercial order release, and buyer-communicated forecasts. Direct public sources support the business claims. The two Q10 answers stay the same. The other Order to Cash stages remain in VS-3 review.
+B57 applies DSBP-DEC-0137 to the Order and Fulfilment stage, its linked capability and six processes. The model identifies conditional allocation and returns, commercial order release, and buyer-communicated forecasts. Direct public sources support the business claims. The two Q10 answers stay the same. DSBP-DEC-0138 revises the Master Data Management stage, capability and five processes. Reference data and workflow maintenance support transactions. The standards describe parts of the work, and the model determines their grouping. The other Order to Cash stages remain in VS-3 review.
 
 B56 holds the unqualified DSBP-F-000002 assertion under DSBP-DEC-0135. The earlier restoration remains in the B25 evidence ledger. The current core retains DSBP-F-000001.
 

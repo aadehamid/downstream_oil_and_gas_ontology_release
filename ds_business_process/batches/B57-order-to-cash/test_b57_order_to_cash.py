@@ -58,13 +58,51 @@ ORDER_AND_FULFILMENT = [
 ]
 
 
+MASTER_DATA_MANAGEMENT = [
+    (
+        "stage/otc-master-data",
+        "Maintain the customer, price and discount, product, and tax reference data used in Order to Cash, and "
+        "maintain the definitions of the workflows that support its transactions.",
+    ),
+    (
+        "capability/otc-master-data-management",
+        "Ability to maintain the reference data and workflow definitions used to carry out Order to Cash transactions.",
+    ),
+    (
+        "value-stream-process/otc-maintain-customer-master",
+        "Create and update customer reference records that identify the customer and describe the party information "
+        "used in commercial transactions.",
+    ),
+    (
+        "value-stream-process/otc-maintain-price-discount-master",
+        "Maintain the reference prices and discounts offered for products and the standing conditions under which "
+        "they apply.",
+    ),
+    (
+        "value-stream-process/otc-maintain-product-master",
+        "Create and maintain the reference data used to identify and describe the products offered to customers.",
+    ),
+    (
+        "value-stream-process/otc-maintain-tax-master",
+        "Maintain the tax types, categories, rates and exemptions held as reference data for Order to Cash transactions.",
+    ),
+    (
+        "value-stream-process/otc-maintain-workflows",
+        "Maintain the definitions of the workflows that support Order to Cash transactions, including their activities, "
+        "sequence and branching points.",
+    ),
+]
+
+DEFINITIONS = ORDER_AND_FULFILMENT + MASTER_DATA_MANAGEMENT
+
+
 @pytest.fixture(scope="module")
 def module():
     return Graph().parse(MODULE, format="turtle")
 
 
-@pytest.mark.parametrize(("term", "definition"), ORDER_AND_FULFILMENT)
-def test_order_and_fulfilment_definition(module, term, definition):
+@pytest.mark.parametrize(("term", "definition"), DEFINITIONS)
+def test_definition_matches_the_domain_decision(module, term, definition):
     assert set(module.objects(URIRef(NS + term), SKOS.definition)) == {Literal(definition, lang="en")}
 
 
@@ -81,8 +119,8 @@ def baseline(builder):
     return Graph().parse(data=builder.b34.build()["module"], format="turtle")
 
 
-def test_only_order_and_fulfilment_annotations_and_public_records_change(module, baseline):
-    terms = {URIRef(NS + term) for term, _ in ORDER_AND_FULFILMENT}
+def test_only_rewritten_annotations_and_public_records_change(module, baseline):
+    terms = {URIRef(NS + term) for term, _ in DEFINITIONS}
     annotations = {SKOS.definition, SKOS.scopeNote, DCTERMS.source}
     old, new = set(baseline), set(module)
     assert {subject for subject, predicate, _ in old - new if predicate == SKOS.definition} == terms
@@ -99,7 +137,7 @@ def test_only_order_and_fulfilment_annotations_and_public_records_change(module,
 def test_the_rewritten_terms_have_complete_public_provenance(module, baseline, builder):
     d = builder.b34.d
     core = d.load(d.WORKING_CORE)
-    for term, _ in ORDER_AND_FULFILMENT:
+    for term, _ in DEFINITIONS:
         sources = set(module.objects(URIRef(NS + term), DCTERMS.source))
         assert sources
         assert all("apqc" not in str(source).lower() for source in sources)
@@ -107,7 +145,8 @@ def test_the_rewritten_terms_have_complete_public_provenance(module, baseline, b
 
 
 def test_only_rewritten_terms_change_map_disposition(builder):
-    expected = {NS + term for term, _ in ORDER_AND_FULFILMENT}
+    expected = {NS + term for term, _ in DEFINITIONS}
+    order_and_fulfilment = {term for term, _ in ORDER_AND_FULFILMENT}
     inherited = list(csv.DictReader(builder.b34.build()["map"].splitlines()))
     with builder.OUT["map"].open(newline="", encoding="utf-8") as source:
         current = list(csv.DictReader(source))
@@ -117,7 +156,8 @@ def test_only_rewritten_terms_change_map_disposition(builder):
     for before, after in zip(inherited, current, strict=True):
         if after["new_iri"] in expected:
             assert after["status"] == "modified"
-            assert "DSBP-DEC-0137" in after["note"]
+            decision = "DSBP-DEC-0137" if after["new_iri"][len(NS):] in order_and_fulfilment else "DSBP-DEC-0138"
+            assert decision in after["note"]
         else:
             assert after == before
 

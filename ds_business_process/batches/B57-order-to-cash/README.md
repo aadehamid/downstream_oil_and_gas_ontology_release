@@ -17,3 +17,7 @@ B57 continues VS-3 on the frozen B34 value-stream build. DSBP-DEC-0137 covers th
 The cited standards and operator terms were checked on 2026-12-04. The [source register](../../registers/sources.csv) records editions and dates. The [evidence ledger](order-and-fulfilment-passages.md) records the exact passages used for the definition review. The first OASIS forecasting lead pointed to its vendor-managed inventory introduction. The applicable forecasting passage is § 2.3.2.1.1. It leaves the seller's own forecast method open.
 
 The release, revision of stage order, new links and placement of dispatch instructions are outside DSBP-DEC-0137. Return windows, refunds and freight terms have no general rule in this batch. APQC stays in the crosswalk.
+
+## Master Data Management
+
+DSBP-DEC-0138 applies the rewrite to the stage, capability and five processes. PARTIN and PRODAT identify party and product reference data. PRICAT describes catalogue pricing, discounts and tax fields. BPMN describes activities and flow. The model groups the maintenance of this data and these workflow definitions. The [evidence ledger](master-data-passages.md) gives the clauses and their scope.
