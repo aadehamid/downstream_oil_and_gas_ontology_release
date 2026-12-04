@@ -21,3 +21,7 @@ The release, revision of stage order, new links and placement of dispatch instru
 ## Master Data Management
 
 DSBP-DEC-0138 applies the rewrite to the stage, capability and five processes. PARTIN and PRODAT identify party and product reference data. PRICAT describes catalogue pricing, discounts and tax fields. BPMN describes activities and flow. The model groups the maintenance of this data and these workflow definitions. The [evidence ledger](master-data-passages.md) gives the clauses and their scope.
+
+## Billing and Receipt
+
+DSBP-DEC-0139 applies the rewrite to the two stages and capabilities and their nine processes. The model distinguishes invoices from self-billed invoices, receipt of funds from remittance advice, and transaction-level reconciliation from the accounting close. A merchant completes a settlement step only where its payment arrangement leaves one to the merchant. The [evidence ledger](billing-and-receipt-passages.md) gives the applicable standards and the limited scope of individual agreements, procedures and payment rails.

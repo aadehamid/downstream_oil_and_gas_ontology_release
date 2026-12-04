@@ -177,6 +177,13 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     rdfs:range dsbp:Capability ;
     skos:definition "A capability the value stream's stages use."@en .
 
+<https://docs.peppol.eu/poac/pint/pint/bis/> a dcterms:BibliographicResource ;
+    dcterms:description "The invoicing process distinguishes a credit note and a new invoice in its dispute example."@en ;
+    dcterms:hasVersion "PINT Billing public specification as read on access date"@en ;
+    dcterms:publisher "OpenPeppol"@en ;
+    dcterms:title "Peppol International model for Billing"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
 <https://unece.org/fileadmin/DAM/trade/untdid/d11a/trmd/retann_c.htm> a dcterms:BibliographicResource ;
     dcterms:description "§ 1.1 states the function of announcing goods for return."@en ;
     dcterms:hasVersion "D.11A"@en ;
@@ -236,9 +243,13 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dsbp:sequence 1 .
 
 <https://w3id.org/ds-bp/ontology/stage/otc-billing> a dsbp:Stage ;
-    skos:definition "This process group houses the processes involved in the creation, distribution, and management of billings."@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html>,
+        <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02006L0112-20201126>,
+        <https://standards.aasb.gov.au/aasb-15-mar-2020> ;
+    skos:definition "Prepare and issue invoices to customers, issue invoices for billing cases that need separate handling, record amounts due from self-billed invoices that customers issue on the seller's behalf, and determine the tax treatment of invoiced supplies and record the resulting tax liabilities."@en ;
     skos:notation "stg-otc-billing"^^xsd:string ;
     skos:prefLabel "Billing"@en ;
+    skos:scopeNote "The grouping is a model interpretation. UBL describes invoice exchange and self-billing. AASB 15 illustrates accounting for amounts due under one framework. The EU VAT Directive supplies an example of liability and recordkeeping rules."@en ;
     dsbp:hasProcess <https://w3id.org/ds-bp/ontology/value-stream-process/otc-accounting-self-billing>,
         <https://w3id.org/ds-bp/ontology/value-stream-process/otc-create-distribute-bill>,
         <https://w3id.org/ds-bp/ontology/value-stream-process/otc-create-exception-invoice>,
@@ -335,9 +346,14 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dsbp:sequence 2 .
 
 <https://w3id.org/ds-bp/ontology/stage/otc-receipt> a dsbp:Stage ;
-    skos:definition "This process group houses the processes involved in the execution of receiving and applying payments, settling other tender type transactions (e.g., credit cards), and performing high frequency reconciliations (e.g., daily) in the course of the business."@en ;
+    dcterms:source <https://dof.ca.gov/media/docs/accounting/fiscal-resources-for-accounting/Accounts-Receivable-and-Reimbursement-Reconciliation.pdf>,
+        <https://service.unece.org/trade/untdid/d11a/trmd/remadv_c.htm>,
+        <https://www.chase.com/business/support/payments/pos-terminal>,
+        <https://www.rfsuny.org/media/rfsuny/procedures/cash_monitoring-reconciling-unapplied-cash-receipts_pro.pdf> ;
+    skos:definition "Identify and record payments received from customers, receive payers' remittance advice, apply receipts to the receivables they pay, investigate receipts that cannot yet be applied, compare payment and settlement records with transaction records, and complete any transaction settlement step the payment arrangement leaves to the seller."@en ;
     skos:notation "stg-otc-receipt"^^xsd:string ;
     skos:prefLabel "Receipt"@en ;
+    skos:scopeNote "The grouping is a model interpretation. REMADV describes the advice. The SUNY Research Foundation procedure illustrates unapplied receipts, the California procedure illustrates reconciliation, and the Chase terminal guide illustrates a merchant settlement step for one arrangement."@en ;
     dsbp:hasProcess <https://w3id.org/ds-bp/ontology/value-stream-process/otc-apply-receipts>,
         <https://w3id.org/ds-bp/ontology/value-stream-process/otc-manage-unapplied-receipts>,
         <https://w3id.org/ds-bp/ontology/value-stream-process/otc-perform-reconciliations-settlements>,
@@ -381,9 +397,12 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/price-management> .
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/otc-accounting-self-billing> a dsbp:ValueStreamProcess ;
-    skos:definition "This process contains the sub-processes associated with recognizing customer relationships where billing (i.e., creation of AR) takes place but not invoicing (i.e., invoices are not sent to the customer) due to self-billing by the customer at the “receiving” point."@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html>,
+        <https://standards.aasb.gov.au/aasb-15-mar-2020> ;
+    skos:definition "Use the self-billed invoices the customer issues on the seller's behalf under a self-billing arrangement to record, under the applicable accounting rules, the amounts due from the customer."@en ;
     skos:notation "p-otc-accounting-self-billing"^^xsd:string ;
     skos:prefLabel "Perform Accounting for Self-Billing"@en ;
+    skos:scopeNote "UBL describes the customer-issued document. AASB 15 illustrates the accounting distinction between an invoice and an unconditional right to consideration."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000635> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-billing> .
 
@@ -418,9 +437,12 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-customer-credit> .
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/otc-apply-receipts> a dsbp:ValueStreamProcess ;
-    skos:definition "This process contains the sub-processes associated with applying customer payments to the respective open invoices, clearing the AR sub-ledger."@en ;
+    dcterms:source <https://dof.ca.gov/media/docs/accounting/fiscal-resources-for-accounting/Accounts-Receivable-and-Reimbursement-Reconciliation.pdf>,
+        <https://www.rfsuny.org/media/rfsuny/procedures/cash_monitoring-reconciling-unapplied-cash-receipts_pro.pdf> ;
+    skos:definition "Match payments received from customers to the open receivables they pay and post each application to those receivables."@en ;
     skos:notation "p-otc-apply-receipts"^^xsd:string ;
     skos:prefLabel "Apply Receipts"@en ;
+    skos:scopeNote "The grouping is a model interpretation. The SUNY Research Foundation and California procedures are examples of recording and reconciling payment postings."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000642> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-cash-application> .
 
@@ -456,16 +478,22 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-disputes> .
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/otc-create-distribute-bill> a dsbp:ValueStreamProcess ;
-    skos:definition "This process contains the sub-processes that trigger the creation of the invoice (e.g., billing due list), record revenue and AR, as well as distribute the customer invoice.  This is largely an automated environment with exception handling activities."@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html>,
+        <https://www.sec.gov/Archives/edgar/data/1562039/000156203913000011/a09-2012ex107csta2.htm> ;
+    skos:definition "Prepare the invoice to the customer and send it, using the billing basis and supporting information that apply to the transaction."@en ;
     skos:notation "p-otc-create-distribute-bill"^^xsd:string ;
     skos:prefLabel "Create and Distribute Bill"@en ;
+    skos:scopeNote "UBL describes the exchange. In the cited Valero and CST agreement, the relevant terminal quantity is the billing basis for that contract."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000634> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-billing> .
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/otc-create-exception-invoice> a dsbp:ValueStreamProcess ;
-    skos:definition "This process contains the sub-processes to create exception invoices - either driven by billing errors or by the need to, on an exception basis, create a manual invoice."@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html>,
+        <https://docs.peppol.eu/poac/pint/pint/bis/> ;
+    skos:definition "Issue the invoice document for a billing case that needs handling separate from standard invoice creation, including a further or corrective invoice where the applicable invoicing rules provide for one, and coordinate it with any related credit or debit document as those rules allow. Credit memos and separately issued debit documents are outside this process, whatever prompts them."@en ;
     skos:notation "p-otc-create-exception-invoice"^^xsd:string ;
     skos:prefLabel "Create Exception Invoice"@en ;
+    skos:scopeNote "The grouping is a model interpretation. Manage Customer Invoicing and Billing owns billing corrections. Create Credit Memo issues the credit document on authorized instruction. Dispute handles the claim or invalid deduction and instructs the authorized billing action."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000638> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-billing> .
 
@@ -484,9 +512,11 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-quote-sale> .
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/otc-determine-taxability> a dsbp:ValueStreamProcess ;
-    skos:definition "This process contains the sub-processes to determine the proper taxability of invoices to support the calculation and reporting of tax related transactions and record tax liabilities."@en ;
+    dcterms:source <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02006L0112-20201126> ;
+    skos:definition "Determine how the applicable tax rules treat the supplies covered by an invoice and record the seller's resulting tax liabilities, if any, as those rules provide."@en ;
     skos:notation "p-otc-determine-taxability"^^xsd:string ;
     skos:prefLabel "Determine Taxability and Record Tax Liabilities"@en ;
+    skos:scopeNote "The placement in Billing is a model interpretation. The EU VAT Directive illustrates rules on liability and records within its jurisdiction. Maintaining tax reference data and reconciling tax at close are separate activities."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000636> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-billing> .
 
@@ -612,9 +642,11 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-order-management> .
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/otc-manage-unapplied-receipts> a dsbp:ValueStreamProcess ;
-    skos:definition "This process contains the sub-processes associated with identifying and addressing unapplied receipts.  This includes activities associated with identifying, evaluating and addressing exceptions."@en ;
+    dcterms:source <https://www.rfsuny.org/media/rfsuny/procedures/cash_monitoring-reconciling-unapplied-cash-receipts_pro.pdf> ;
+    skos:definition "Identify receipts, or parts of receipts, that cannot yet be applied, whether because the receipt cannot be identified or because it does not match an open receivable, investigate what they relate to, and determine where to apply them or how else to resolve them."@en ;
     skos:notation "p-otc-manage-unapplied-receipts"^^xsd:string ;
     skos:prefLabel "Manage Unapplied Receipts"@en ;
+    skos:scopeNote "The grouping is a model interpretation. The SUNY Research Foundation procedure illustrates unmatched or unidentified payments."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000643> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-cash-application> .
 
@@ -640,9 +672,13 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-disputes> .
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/otc-perform-reconciliations-settlements> a dsbp:ValueStreamProcess ;
-    skos:definition "This process contains the sub-processes associated with performing reconciliations and settlements largely associated with highly transactional environments where high frequency reconciliations (e.g., daily) are a key component of managing and conducting business (e.g., sales audit, credit card settlements, rebate settlements)."@en ;
+    dcterms:source <https://dof.ca.gov/media/docs/accounting/fiscal-resources-for-accounting/Accounts-Receivable-and-Reimbursement-Reconciliation.pdf>,
+        <https://explore.fednow.org/resources/customer-payment-flow.pdf>,
+        <https://www.chase.com/business/support/payments/pos-terminal> ;
+    skos:definition "Compare payment and settlement records with the corresponding transaction records, investigate differences, and complete any transaction settlement step the payment arrangement leaves to the seller. Funds movements that a processor or financial institution executes, and reconciliation of receivables to the general ledger at period close, are outside this process."@en ;
     skos:notation "p-otc-perform-reconciliations-settlements"^^xsd:string ;
     skos:prefLabel "Perform Reconciliations and Settlements"@en ;
+    skos:scopeNote "The grouping is a model interpretation. The California procedure illustrates comparing postings with transaction records. The Chase guide illustrates a conditional merchant step. The FedNow guide gives an example of settlement performed by a payment rail."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000644> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-cash-application> .
 
@@ -661,16 +697,20 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-close> .
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/otc-receive-payments> a dsbp:ValueStreamProcess ;
-    skos:definition "This process contains the sub-processes associated with the receiving of customer payment information - usually through a bank lock-box interface.  This is a fundamental input to support the cash application process (i.e., apply receipts)."@en ;
+    dcterms:source <https://explore.fednow.org/resources/customer-payment-flow.pdf> ;
+    skos:definition "Identify payments received from customers from evidence that the funds have been received, and record them so they can be applied to the appropriate receivables."@en ;
     skos:notation "p-otc-receive-payments"^^xsd:string ;
     skos:prefLabel "Receive Payments"@en ;
+    skos:scopeNote "The grouping is a model interpretation. The FedNow guide illustrates the distinction between a notification and availability of funds for one payment rail."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000640> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-cash-application> .
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/otc-receive-remittance-advice> a dsbp:ValueStreamProcess ;
-    skos:definition "This process contains the sub-processes associated with receiving of customer remittance information to support effective and efficient execution of cash application activities (i.e., apply receipts)."@en ;
+    dcterms:source <https://service.unece.org/trade/untdid/d11a/trmd/remadv_c.htm> ;
+    skos:definition "Receive the payer's notice of a payment and capture the documents it references and the amounts it states as due and as to be remitted, for use in cash application. Receipt of the advice does not establish receipt of funds."@en ;
     skos:notation "p-otc-receive-remittance-advice"^^xsd:string ;
     skos:prefLabel "Receive Remittance Advice"@en ;
+    skos:scopeNote "The remittance notice can arrive before the payment."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000641> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-cash-application> .
 
@@ -797,11 +837,25 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dcterms:title "NIST Handbook 44, Section 3.30, Liquid-Measuring Devices"@en ;
     dsbp:accessDate "2026-12-03"^^xsd:date .
 
+<https://www.sec.gov/Archives/edgar/data/1562039/000156203913000011/a09-2012ex107csta2.htm> a dcterms:BibliographicResource ;
+    dcterms:description "Exhibit B § 6(c) sets the quantity basis used to calculate the seller's invoice under the agreement."@en ;
+    dcterms:hasVersion "SEC exhibit 10.7, agreement with Exhibit B"@en ;
+    dcterms:publisher "Valero and CST Marketing and Supply Company"@en ;
+    dcterms:title "Valero and CST sale agreement"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
 <https://www.worksafebc.com/en/law-policy/occupational-health-safety/searchable-ohs-regulation/ohs-guidelines/guidelines-part-04#SectionNumber:G4.22.2> a dcterms:BibliographicResource ;
     dcterms:hasVersion "G4.22.2-1 reissued September 22, 2008"@en ;
     dcterms:publisher "WorkSafeBC"@en ;
     dcterms:title "G4.22.2-1 Mandatory prepayment for fuel"@en ;
     dsbp:accessDate "2026-12-03"^^xsd:date .
+
+<https://explore.fednow.org/resources/customer-payment-flow.pdf> a dcterms:BibliographicResource ;
+    dcterms:description "Steps 6–9 distinguish settlement by the rail, advice, funds availability and confirmation of posting."@en ;
+    dcterms:hasVersion "Published guide as read on access date"@en ;
+    dcterms:publisher "Federal Reserve Banks"@en ;
+    dcterms:title "FedNow Readiness Guide: Customer Payment Flow"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/capability/commercial-risk-position-management> a dsbp:Capability ;
     skos:definition "EOD valuation of positions against closing prices; official daily P&L, VaR, and risk metrics."@en ;
@@ -887,6 +941,14 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000263> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/commercial-risk-position-management> .
 
+<https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02006L0112-20201126> a dcterms:BibliographicResource ;
+    dcterms:description "Articles 193 and 242 govern the persons liable for VAT and the obligation to maintain sufficient accounts in that jurisdiction."@en ;
+    dcterms:hasVersion "Consolidated text, 26 November 2020"@en ;
+    dcterms:issued "2020-11-26"^^xsd:date ;
+    dcterms:publisher "Council of the European Union"@en ;
+    dcterms:title "Council Directive 2006/112/EC on the common system of value added tax"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
 <https://service.unece.org/trade/untdid/d11a/trmd/partin_c.htm> a dcterms:BibliographicResource ;
     dcterms:description "§ 1.3 Trading-partner identification and maintaining party master data files."@en ;
     dcterms:hasVersion "D.11A"@en ;
@@ -901,11 +963,25 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dcterms:title "Product data message (PRODAT)"@en ;
     dsbp:accessDate "2026-12-04"^^xsd:date .
 
+<https://service.unece.org/trade/untdid/d11a/trmd/remadv_c.htm> a dcterms:BibliographicResource ;
+    dcterms:description "§ 1.3 defines remittance advice. § 4.1.2 segments 0210 and 0220 identify referenced documents and the amounts due or to be remitted."@en ;
+    dcterms:hasVersion "D.11A"@en ;
+    dcterms:publisher "UNECE"@en ;
+    dcterms:title "Remittance advice message (REMADV)"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
 <https://service.unece.org/trade/untdid/d11a/trmd/retins_c.htm> a dcterms:BibliographicResource ;
     dcterms:description "§ 1.1 states the function of advising whether and how goods shall be returned."@en ;
     dcterms:hasVersion "D.11A"@en ;
     dcterms:publisher "UNECE"@en ;
     dcterms:title "Instruction for returns message (RETINS)"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
+<https://standards.aasb.gov.au/aasb-15-mar-2020> a dcterms:BibliographicResource ;
+    dcterms:description "Paragraph 108 defines a receivable by the unconditional right to consideration."@en ;
+    dcterms:hasVersion "AASB 15, March 2020 compilation"@en ;
+    dcterms:publisher "Australian Accounting Standards Board"@en ;
+    dcterms:title "Revenue from Contracts with Customers"@en ;
     dsbp:accessDate "2026-12-04"^^xsd:date .
 
 <https://unece.org/fileadmin/DAM/trade/untdid/d17a/trmd/delfor_c.htm> a dcterms:BibliographicResource ;
@@ -934,11 +1010,25 @@ dsbp:MeasureLink a owl:Class ;
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000400> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/market-intelligence> .
 
+<https://www.chase.com/business/support/payments/pos-terminal> a dcterms:BibliographicResource ;
+    dcterms:description "Settling open transactions describes manual batch settlement for merchants using this terminal when automatic settlement is disabled."@en ;
+    dcterms:hasVersion "Published guide as read on access date"@en ;
+    dcterms:publisher "Chase Payment Solutions"@en ;
+    dcterms:title "Online POS Terminal Support"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
 <https://www.omg.org/spec/BPMN/2.0.2/PDF> a dcterms:BibliographicResource ;
     dcterms:description "Chapter 10 describes process activities, events, gateways and sequence flows."@en ;
     dcterms:hasVersion "2.0.2"@en ;
     dcterms:publisher "Object Management Group"@en ;
     dcterms:title "Business Process Model and Notation"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
+<https://dof.ca.gov/media/docs/accounting/fiscal-resources-for-accounting/Accounts-Receivable-and-Reimbursement-Reconciliation.pdf> a dcterms:BibliographicResource ;
+    dcterms:description "The reconciliation instructions distinguish comparing cash receipt postings with subsidiary records from reconciling subsidiary balances to the general ledger."@en ;
+    dcterms:hasVersion "Published procedure as read on access date"@en ;
+    dcterms:publisher "California Department of Finance"@en ;
+    dcterms:title "Accounts Receivable and Reimbursement Reconciliation"@en ;
     dsbp:accessDate "2026-12-04"^^xsd:date .
 
 <https://unece.org/fileadmin/DAM/trade/untdid/d17a/trmd/pricat_c.htm> a dcterms:BibliographicResource ;
@@ -948,6 +1038,13 @@ dsbp:MeasureLink a owl:Class ;
     dcterms:title "Price/sales catalogue message (PRICAT)"@en ;
     dsbp:accessDate "2026-12-04"^^xsd:date .
 
+<https://www.rfsuny.org/media/rfsuny/procedures/cash_monitoring-reconciling-unapplied-cash-receipts_pro.pdf> a dcterms:BibliographicResource ;
+    dcterms:description "Posting and monitoring examples distinguish unapplied receipts from receipts posted to outstanding invoices."@en ;
+    dcterms:hasVersion "Published procedure as read on access date"@en ;
+    dcterms:publisher "Research Foundation for SUNY"@en ;
+    dcterms:title "Monitoring and Reconciling Unapplied Cash Receipts"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
 <https://x12.org/products/transaction-sets> a dcterms:BibliographicResource ;
     dcterms:description "830 forecast exchange, 869 order status inquiry, 870 order and forecast status reporting, and 945 order and shipment quantity reconciliation."@en ;
     dcterms:hasVersion "Public catalogue as read on the access date"@en ;
@@ -955,18 +1052,14 @@ dsbp:MeasureLink a owl:Class ;
     dcterms:title "X12 Transaction Sets"@en ;
     dsbp:accessDate "2026-12-04"^^xsd:date .
 
-<https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> a dcterms:BibliographicResource ;
-    dcterms:description "Order and Order Response (§§ 3.2.46 and 3.2.49), Order Change and Order Cancellation (§§ 2.3.3.4.5 and 2.3.3.4.6), despatch and receipt (§§ 2.3.5.1.1 and 2.3.5.1.3)."@en ;
-    dcterms:hasVersion "2.3"@en ;
-    dcterms:issued "2021-06-15"^^xsd:date ;
-    dcterms:publisher "OASIS"@en ;
-    dcterms:title "Universal Business Language"@en ;
-    dsbp:accessDate "2026-12-04"^^xsd:date .
-
 <https://w3id.org/ds-bp/ontology/capability/otc-billing> a dsbp:Capability ;
-    skos:definition "This process group houses the processes involved in the creation, distribution, and management of billings."@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html>,
+        <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02006L0112-20201126>,
+        <https://standards.aasb.gov.au/aasb-15-mar-2020> ;
+    skos:definition "Ability to prepare and issue invoices to customers, issue invoices for billing cases that need separate handling, record amounts due from self-billed invoices that customers issue on the seller's behalf, and determine the tax treatment of invoiced supplies and record the resulting tax liabilities."@en ;
     skos:notation "cap-otc-billing"^^xsd:string ;
     skos:prefLabel "Billing"@en ;
+    skos:scopeNote "The grouping is a model interpretation. UBL describes invoice exchange and self-billing. AASB 15 illustrates accounting for amounts due under one framework. The EU VAT Directive supplies an example of liability and recordkeeping rules."@en ;
     dsbp:alignsToProcessGroup <https://w3id.org/ds-bp/ontology/process/DSBP-P-000633> .
 
 <https://w3id.org/ds-bp/ontology/capability/otc-close> a dsbp:Capability ;
@@ -990,9 +1083,14 @@ dsbp:ValueStream a owl:Class ;
     skos:definition "An end-to-end sequence of stages that delivers an outcome, from a trigger, cutting across the process hierarchy. It references processes; it is never their parent."@en .
 
 <https://w3id.org/ds-bp/ontology/capability/otc-cash-application> a dsbp:Capability ;
-    skos:definition "This process group houses the processes involved in the execution of receiving and applying payments, settling other tender type transactions (e.g., credit cards), and performing high frequency reconciliations (e.g., daily) in the course of the business."@en ;
+    dcterms:source <https://dof.ca.gov/media/docs/accounting/fiscal-resources-for-accounting/Accounts-Receivable-and-Reimbursement-Reconciliation.pdf>,
+        <https://service.unece.org/trade/untdid/d11a/trmd/remadv_c.htm>,
+        <https://www.chase.com/business/support/payments/pos-terminal>,
+        <https://www.rfsuny.org/media/rfsuny/procedures/cash_monitoring-reconciling-unapplied-cash-receipts_pro.pdf> ;
+    skos:definition "Ability to identify and record payments received from customers, use payers' remittance advice to allocate them, apply receipts to receivables, investigate receipts that cannot yet be applied, compare payment and settlement records with transaction records, and complete any transaction settlement step the payment arrangement leaves to the seller."@en ;
     skos:notation "cap-otc-cash-application"^^xsd:string ;
     skos:prefLabel "Receipt"@en ;
+    skos:scopeNote "The grouping is a model interpretation. REMADV describes the advice. The SUNY Research Foundation procedure illustrates unapplied receipts, the California procedure illustrates reconciliation, and the Chase terminal guide illustrates a merchant settlement step for one arrangement."@en ;
     dsbp:alignsToProcessGroup <https://w3id.org/ds-bp/ontology/process/DSBP-P-000639> .
 
 <https://w3id.org/ds-bp/ontology/capability/otc-collections> a dsbp:Capability ;
@@ -1040,6 +1138,14 @@ dsbp:ValueStream a owl:Class ;
     skos:notation "cap-otc-quote-sale"^^xsd:string ;
     skos:prefLabel "Quote and Sale"@en ;
     dsbp:alignsToProcessGroup <https://w3id.org/ds-bp/ontology/process/DSBP-P-000604> .
+
+<https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> a dcterms:BibliographicResource ;
+    dcterms:description "Order and Order Response (§§ 3.2.46 and 3.2.49), Order Change and Order Cancellation (§§ 2.3.3.4.5 and 2.3.3.4.6), despatch and receipt (§§ 2.3.5.1.1 and 2.3.5.1.3)."@en ;
+    dcterms:hasVersion "2.3"@en ;
+    dcterms:issued "2021-06-15"^^xsd:date ;
+    dcterms:publisher "OASIS"@en ;
+    dcterms:title "Universal Business Language"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
 
 dsbp:Stage a owl:Class ;
     rdfs:label "value-stream stage"@en ;

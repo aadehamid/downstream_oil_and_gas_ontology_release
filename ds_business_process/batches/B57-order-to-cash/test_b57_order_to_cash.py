@@ -93,7 +93,88 @@ MASTER_DATA_MANAGEMENT = [
     ),
 ]
 
-DEFINITIONS = ORDER_AND_FULFILMENT + MASTER_DATA_MANAGEMENT
+BILLING_AND_RECEIPT = [
+    (
+        "stage/otc-billing",
+        "Prepare and issue invoices to customers, issue invoices for billing cases that need separate "
+        "handling, record amounts due from self-billed invoices that customers issue on the seller's behalf, "
+        "and determine the tax treatment of invoiced supplies and record the resulting tax liabilities.",
+    ),
+    (
+        "capability/otc-billing",
+        "Ability to prepare and issue invoices to customers, issue invoices for billing cases that need "
+        "separate handling, record amounts due from self-billed invoices that customers issue on the seller's "
+        "behalf, and determine the tax treatment of invoiced supplies and record the resulting tax "
+        "liabilities.",
+    ),
+    (
+        "value-stream-process/otc-accounting-self-billing",
+        "Use the self-billed invoices the customer issues on the seller's behalf under a self-billing "
+        "arrangement to record, under the applicable accounting rules, the amounts due from the customer.",
+    ),
+    (
+        "value-stream-process/otc-create-distribute-bill",
+        "Prepare the invoice to the customer and send it, using the billing basis and supporting information "
+        "that apply to the transaction.",
+    ),
+    (
+        "value-stream-process/otc-create-exception-invoice",
+        "Issue the invoice document for a billing case that needs handling separate from standard invoice "
+        "creation, including a further or corrective invoice where the applicable invoicing rules provide for "
+        "one, and coordinate it with any related credit or debit document as those rules allow. Credit memos "
+        "and separately issued debit documents are outside this process, whatever prompts them.",
+    ),
+    (
+        "value-stream-process/otc-determine-taxability",
+        "Determine how the applicable tax rules treat the supplies covered by an invoice and record the "
+        "seller's resulting tax liabilities, if any, as those rules provide.",
+    ),
+    (
+        "stage/otc-receipt",
+        "Identify and record payments received from customers, receive payers' remittance advice, apply "
+        "receipts to the receivables they pay, investigate receipts that cannot yet be applied, compare "
+        "payment and settlement records with transaction records, and complete any transaction settlement step "
+        "the payment arrangement leaves to the seller.",
+    ),
+    (
+        "capability/otc-cash-application",
+        "Ability to identify and record payments received from customers, use payers' remittance advice to "
+        "allocate them, apply receipts to receivables, investigate receipts that cannot yet be applied, "
+        "compare payment and settlement records with transaction records, and complete any transaction "
+        "settlement step the payment arrangement leaves to the seller.",
+    ),
+    (
+        "value-stream-process/otc-apply-receipts",
+        "Match payments received from customers to the open receivables they pay and post each application to "
+        "those receivables.",
+    ),
+    (
+        "value-stream-process/otc-manage-unapplied-receipts",
+        "Identify receipts, or parts of receipts, that cannot yet be applied, whether because the receipt "
+        "cannot be identified or because it does not match an open receivable, investigate what they relate "
+        "to, and determine where to apply them or how else to resolve them.",
+    ),
+    (
+        "value-stream-process/otc-perform-reconciliations-settlements",
+        "Compare payment and settlement records with the corresponding transaction records, investigate "
+        "differences, and complete any transaction settlement step the payment arrangement leaves to the "
+        "seller. Funds movements that a processor or financial institution executes, and reconciliation of "
+        "receivables to the general ledger at period close, are outside this process.",
+    ),
+    (
+        "value-stream-process/otc-receive-payments",
+        "Identify payments received from customers from evidence that the funds have been received, and record "
+        "them so they can be applied to the appropriate receivables.",
+    ),
+    (
+        "value-stream-process/otc-receive-remittance-advice",
+        "Receive the payer's notice of a payment and capture the documents it references and the amounts it "
+        "states as due and as to be remitted, for use in cash application. Receipt of the advice does not "
+        "establish receipt of funds.",
+    ),
+]
+
+DEFINITIONS = ORDER_AND_FULFILMENT + MASTER_DATA_MANAGEMENT + BILLING_AND_RECEIPT
 
 
 @pytest.fixture(scope="module")
@@ -146,7 +227,15 @@ def test_the_rewritten_terms_have_complete_public_provenance(module, baseline, b
 
 def test_only_rewritten_terms_change_map_disposition(builder):
     expected = {NS + term for term, _ in DEFINITIONS}
-    order_and_fulfilment = {term for term, _ in ORDER_AND_FULFILMENT}
+    decisions = {
+        NS + term: decision
+        for definitions, decision in (
+            (ORDER_AND_FULFILMENT, "DSBP-DEC-0137"),
+            (MASTER_DATA_MANAGEMENT, "DSBP-DEC-0138"),
+            (BILLING_AND_RECEIPT, "DSBP-DEC-0139"),
+        )
+        for term, _ in definitions
+    }
     inherited = list(csv.DictReader(builder.b34.build()["map"].splitlines()))
     with builder.OUT["map"].open(newline="", encoding="utf-8") as source:
         current = list(csv.DictReader(source))
@@ -156,8 +245,7 @@ def test_only_rewritten_terms_change_map_disposition(builder):
     for before, after in zip(inherited, current, strict=True):
         if after["new_iri"] in expected:
             assert after["status"] == "modified"
-            decision = "DSBP-DEC-0137" if after["new_iri"][len(NS):] in order_and_fulfilment else "DSBP-DEC-0138"
-            assert decision in after["note"]
+            assert decisions[after["new_iri"]] in after["note"]
         else:
             assert after == before
 
