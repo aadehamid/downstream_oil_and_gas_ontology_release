@@ -1078,6 +1078,12 @@ dsbp:Organization a owl:Class ;
     skos:prefLabel "Transfer"@en ;
     skos:topConceptOf dsbp:transaction-kind .
 
+<https://www.eia.gov/dnav/pet/TblDefs/pet_move_wkly_tbldef2.asp> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "online table definitions as read"@en ;
+    dcterms:publisher "U.S. Energy Information Administration"@en ;
+    dcterms:title "Table Definitions, Sources, and Explanatory Notes"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
 <https://www.iea.org/articles/oil-market-report-glossary> a dcterms:BibliographicResource ;
     dcterms:hasVersion "online glossary as read"@en ;
     dcterms:publisher "International Energy Agency"@en ;
@@ -1151,18 +1157,19 @@ dsbp:SiteBrandAssignment a owl:Class ;
     dcterms:bibliographicCitation "the decision of 2026-10-21, What follows, item 4; the decision of 2026-10-21"@en ;
     dcterms:source <https://uscode.house.gov/us/usc/t15/s2802/>,
         <https://www.law.cornell.edu/uscode/text/15/2801> ;
-    skos:definition "A dated association of a site with a brand under an agreement that authorizes use of that brand."@en ;
-    skos:scopeNote "Record a renewal or a site conversion when the governing agreement or a separate decision establishes it."@en .
+    skos:definition "An association of a site with a brand under an agreement that authorizes use of that brand."@en ;
+    skos:scopeNote "In this model the assignment records the dates of authorized brand use. Record a renewal or site conversion only when the governing agreement or a separate decision establishes it. For U.S. motor-fuel franchises covered by the Petroleum Marketing Practices Act the statute distinguishes termination before the end of the stated term from nonrenewal."@en .
 
 <https://w3id.org/ds-bp/ontology/product/gasoline> a skos:Concept,
         dsbp:Product ;
-    dcterms:source <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf> ;
+    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_move_wkly_tbldef2.asp>,
+        <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf> ;
     skos:closeMatch <https://openenergyplatform.org/ontology/oeo/OEO_00000286> ;
-    skos:definition "A petroleum product family that includes finished motor gasoline and the blendstocks used to make it."@en ;
+    skos:definition "A petroleum product family that includes finished motor gasoline and motor gasoline blending components (blendstocks)."@en ;
     skos:inScheme dsbp:product ;
     skos:notation "gasoline" ;
     skos:prefLabel "Gasoline"@en ;
-    skos:scopeNote "The finished products and the blendstocks are distinguished in EIA petroleum statistics."@en ;
+    skos:scopeNote "EIA groups both under Total Motor Gasoline and distinguishes finished motor gasoline from its blending components."@en ;
     skos:topConceptOf dsbp:product .
 
 dsbp:ExternalIdentifier a owl:Class ;

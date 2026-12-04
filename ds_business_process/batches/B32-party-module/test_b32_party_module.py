@@ -350,9 +350,9 @@ def test_p5_each_change_has_a_public_source_and_a_quotation(module, baseline):
     assert p5(module, baseline) == []
 
 
-def test_p5_fails_on_a_copy_without_the_glossary(module, baseline):
+def test_p5_fails_on_a_copy_without_gasoline_sources(module, baseline):
     bad = copy(module)
-    bad.remove((None, DCTERMS.source, URIRef("https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf")))
+    bad.remove((new("product/gasoline"), DCTERMS.source, None))
     assert any("product/gasoline" in f for f in p5(bad, baseline))
 
 
@@ -360,10 +360,16 @@ def test_product_families_and_site_brand_assignment_match_their_scope(module):
     gasoline = new("product/gasoline")
     assert (new("product/blend-grade-gasoline"), SKOS.broader, gasoline) in module
     assert "blendstocks" in str(module.value(gasoline, SKOS.definition))
+    assert (gasoline, DCTERMS.source,
+            URIRef("https://www.eia.gov/dnav/pet/TblDefs/pet_move_wkly_tbldef2.asp")) in module
     distillates = new("product/distillates")
     assert (new("product/jet-fuel"), SKOS.broader, distillates) in module
     assert "jet kerosene" in str(module.value(distillates, SKOS.definition))
-    assert "converts" not in str(module.value(new("SiteBrandAssignment"), SKOS.definition))
+    assignment = new("SiteBrandAssignment")
+    assert "converts" not in str(module.value(assignment, SKOS.definition))
+    assert str(module.value(assignment, SKOS.scopeNote)).startswith(
+        "In this model the assignment records the dates of authorized brand use."
+    )
 
 
 def test_the_quotations_name_real_sources_and_how_they_were_read(module):

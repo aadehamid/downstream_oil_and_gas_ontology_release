@@ -296,6 +296,8 @@ def test_terminal_transfer_covers_loading_and_its_controls(module):
     expected = {"DSBP-P-000427", "DSBP-P-000428", "DSBP-P-000430"}
     actual = {d.local_id(str(p)) for p in module.subjects(d.DSBP.transportMode, transfer)}
     assert actual == expected
+    scheme_note = str(module.value(d.DSBP.TransportModes, SKOS.note))
+    assert "Placement requires work specific to the method or terminal transfer." in scheme_note
 
 
 def test_t5_placements_follow_the_labels(module, core):

@@ -211,7 +211,7 @@ dsbp:TransportModes a skos:ConceptScheme ;
         <https://w3id.org/ds-bp/ontology/transport-mode/rail>,
         <https://w3id.org/ds-bp/ontology/transport-mode/terminal-transfer>,
         <https://w3id.org/ds-bp/ontology/transport-mode/truck> ;
-    skos:note "The values are not declared disjoint, and a process may have more than one. The four methods are those by which the U.S. Energy Information Administration counts refinery receipts of crude oil, with its tanker and barge kept together as marine. A process is placed only where its label names a mode, so some processes that are specific to one mode by their definitions carry none, such as the road-delivery fleet and secondary distribution (truck) and the lifting forecasts and nominations at terminals; no mode on a process does not mean it is not specific to one."@en .
+    skos:note "The values are not declared disjoint, and a process may have more than one. The four methods are those by which the U.S. Energy Information Administration counts refinery receipts of crude oil, with its tanker and barge kept together as marine. A label can identify a candidate. Placement requires work specific to the method or terminal transfer. A process without a placement may still be specific to a mode."@en .
 
 <https://w3id.org/ds-bp/ontology/transport-mode/pipeline> a skos:Concept,
         dsbp:TransportMode ;
