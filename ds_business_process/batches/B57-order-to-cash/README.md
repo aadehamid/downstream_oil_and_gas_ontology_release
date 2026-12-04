@@ -1,0 +1,19 @@
+# B57 Order to Cash public evidence
+
+B57 continues VS-3 on the frozen B34 value-stream build. DSBP-DEC-0137 covers the Order and Fulfilment stage, capability and six processes. The builder updates definitions, scope notes and source annotations. The tests check that labels, identifiers, stages, relations, mappings and the two Q10 answers are conserved.
+
+## Order and Fulfilment
+
+| Term | Basis | Scope boundary |
+|---|---|---|
+| Stage and capability | Model interpretations informed by the six processes. | The applicable agreement and seller's controls determine the activities for a particular order. Forecasts are communicated by the buyer. |
+| Capture and Validate Order | OASIS UBL 2.3 §§ 3.2.46 and 3.2.49 describe the buyer's order and the response. | A specific validation policy or credit check is outside the definition. |
+| Allocate and Release Order | Model grouping. World Fuel Services' Refined Products General Terms and Conditions, p. 1, makes supply subject to applicable allocation programs. CHS's Branded Refined Fuels terms, p. 1, and CITGO's distributor agreement, § 8, give other operator examples. | Allocation depends on the applicable terms or program. Commercial release is a model term. Dispatch instructions, reservation and terminal permission are separate. |
+| Change / Cancel Order | OASIS UBL 2.3 §§ 2.3.3.4.5–6 describe the buyer's order change and cancellation under the agreement. | The sources do not establish cutoffs, fees or a seller-initiated action. |
+| Manage Fulfillment | Model grouping. OASIS UBL 2.3 §§ 2.3.5.1.1 and 2.3.5.1.3 and X12 945 support the despatch, receipt and quantity distinctions. | Coordinating fulfilment and reconciling quantities are in scope. Physical execution and exception remedies have separate decisions and owners. |
+| Manage Returns | Model grouping. UNECE RETANN and RETINS D.11A § 1.1 distinguish announcing goods for return from the decision whether and how they are to be returned. | The sale terms must allow a return. Physical return and disposition remain with their accountable processes. |
+| Track and Forecast Order | Model grouping. X12 869 and 870 support inquiry and reporting. X12 830 supports forecast exchange. UNECE DELFOR D.17A § 1.3.1 separates firm delivery dates and quantities from forecast requirements. | Keep order status and buyer-communicated forecasts distinct. No seller-side estimation method is established. |
+
+The cited standards and operator terms were checked on 2026-12-04. The [source register](../../registers/sources.csv) records editions and dates. The [evidence ledger](order-and-fulfilment-passages.md) records the exact passages used for the definition review. The first OASIS forecasting lead pointed to its vendor-managed inventory introduction. The applicable forecasting passage is § 2.3.2.1.1. It leaves the seller's own forecast method open.
+
+The release, revision of stage order, new links and placement of dispatch instructions are outside DSBP-DEC-0137. Return windows, refunds and freight terms have no general rule in this batch. APQC stays in the crosswalk.

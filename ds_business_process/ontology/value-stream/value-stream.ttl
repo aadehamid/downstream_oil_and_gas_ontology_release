@@ -177,6 +177,13 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     rdfs:range dsbp:Capability ;
     skos:definition "A capability the value stream's stages use."@en .
 
+<https://unece.org/fileadmin/DAM/trade/untdid/d11a/trmd/retann_c.htm> a dcterms:BibliographicResource ;
+    dcterms:description "§ 1.1 states the function of announcing goods for return."@en ;
+    dcterms:hasVersion "D.11A"@en ;
+    dcterms:publisher "UNECE"@en ;
+    dcterms:title "Announcement for returns message (RETANN)"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
 <https://w3id.org/ds-bp/ontology/capability/planning-optimization> a dsbp:Capability ;
     dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
@@ -294,9 +301,14 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dsbp:sequence 1 .
 
 <https://w3id.org/ds-bp/ontology/stage/otc-order-fulfilment> a dsbp:Stage ;
-    skos:definition "This process group houses the processes involved in key components of order management (i.e., capture & validation, allocation & release, monitoring and changing orders) and fulfillment.  In addition, it also addresses reverse orders (i.e., returns) and the analytics deployed across the order book."@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html>,
+        <https://service.unece.org/trade/untdid/d11a/trmd/retins_c.htm>,
+        <https://unece.org/fileadmin/DAM/trade/untdid/d17a/trmd/delfor_c.htm>,
+        <https://x12.org/products/transaction-sets> ;
+    skos:definition "Manage customer orders from capture and acceptance through commercial release and coordination of fulfilment, including order changes, order status and forecasts, and any returns the terms provide for. The sequence describes the stream's arrangement. The applicable agreement and the seller's controls determine what applies to each order."@en ;
     skos:notation "stg-otc-order-fulfilment"^^xsd:string ;
     skos:prefLabel "Order and Fulfilment"@en ;
+    skos:scopeNote "The stage and its sequence are model interpretations. Commercial release means the seller's decision to fulfil quantities. Dispatch instructions and terminal lifting permission are separate controls. Forecasts in this stage are the buyer's communicated forecasts. Returns depend on the terms of sale."@en ;
     dsbp:hasProcess <https://w3id.org/ds-bp/ontology/value-stream-process/otc-allocate-release-order>,
         <https://w3id.org/ds-bp/ontology/value-stream-process/otc-capture-validate-order>,
         <https://w3id.org/ds-bp/ontology/value-stream-process/otc-change-cancel-order>,
@@ -371,9 +383,11 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-billing> .
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/otc-allocate-release-order> a dsbp:ValueStreamProcess ;
-    skos:definition "This process contains the sub-processes to confirm product availability, perform product allocation, and release the order for fulfillment and shipment."@en ;
+    dcterms:source <https://www.worldfuel.com/wp-content/uploads/2026/09/202609_GSD_OTH_NAM_PDF_land-refined-products-north-america-general-terms-and-conditions.pdf> ;
+    skos:definition "Apply any allocation that the applicable agreement or allocation program places on the order, and commercially release the quantities the seller will fulfil."@en ;
     skos:notation "p-otc-allocate-release-order"^^xsd:string ;
     skos:prefLabel "Allocate and Release Order"@en ;
+    skos:scopeNote "The grouping and commercial release are model interpretations. Use allocation only when the agreement or allocation program applies it to the order. Examples include World Fuel Services’ refined-products terms, CHS’s branded fuels terms and CITGO’s 1993 distributor franchise agreement. Dispatch instructions, inventory reservation and terminal lifting permission are separate controls."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000613> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-order-management> .
 
@@ -406,14 +420,16 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-cash-application> .
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/otc-capture-validate-order> a dsbp:ValueStreamProcess ;
-    skos:definition "This process contains sub-processes associated with capturing customer orders, which can be automated (e.g., EDI, online) or manual (e.g., phone, fax, email), and performing key validations, mostly related to master data (e.g., customer, product, pricing, discounts), before accepting the order."@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
+    skos:definition "Record a buyer's order and check whether it can be accepted under the applicable terms and controls."@en ;
     skos:notation "p-otc-capture-validate-order"^^xsd:string ;
     skos:prefLabel "Capture and Validate Order"@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000612> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-order-management> .
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/otc-change-cancel-order> a dsbp:ValueStreamProcess ;
-    skos:definition "This process contains the sub-processes to perform and manage order changes and cancelations.  This includes the sub-processes to interact with customers and other functions within the business and flows through to the fulfillment or returns process."@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
+    skos:definition "Act on a buyer's request to change or cancel an existing order under the applicable agreement."@en ;
     skos:notation "p-otc-change-cancel-order"^^xsd:string ;
     skos:prefLabel "Change / Cancel Order"@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000614> ;
@@ -561,16 +577,22 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-master-data-management> .
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/otc-manage-fulfillment> a dsbp:ValueStreamProcess ;
-    skos:definition "The process contains the sub-processes associated with fulfilling orders.  It is largely focused on the interactions between the order management team and the fulfillment team in support of accuracy, timeliness, and exceptions resolution."@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html>,
+        <https://x12.org/products/transaction-sets> ;
+    skos:definition "Coordinate fulfilment of accepted orders, and use despatch and receipt information to reconcile ordered, despatched and received quantities and identify shortages and rejected quantities. Physical execution belongs to its accountable processes."@en ;
     skos:notation "p-otc-manage-fulfillment"^^xsd:string ;
     skos:prefLabel "Manage Fulfillment"@en ;
+    skos:scopeNote "The placement of commercial fulfilment coordination is a model interpretation."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000615> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-order-management> .
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/otc-manage-returns> a dsbp:ValueStreamProcess ;
-    skos:definition "This process contains the sub-processes associated with managing product returns - including setting returns budget for return to stock (RTS) products as well as receiving, approving, and creating the return authorization (RA) across all return types (e.g., RTS, defective, shipment integrity)."@en ;
+    dcterms:source <https://service.unece.org/trade/untdid/d11a/trmd/retins_c.htm>,
+        <https://unece.org/fileadmin/DAM/trade/untdid/d11a/trmd/retann_c.htm> ;
+    skos:definition "Where the sale terms allow returns, review requests, determine whether a return is authorized and coordinate the authorized return."@en ;
     skos:notation "p-otc-manage-returns"^^xsd:string ;
     skos:prefLabel "Manage Returns"@en ;
+    skos:scopeNote "The grouping is a model interpretation. Physical return and disposition belong to the processes accountable for them."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000617> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-order-management> .
 
@@ -668,9 +690,12 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-disputes> .
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/otc-track-forecast-order> a dsbp:ValueStreamProcess ;
-    skos:definition "This process contains the sub-processes to monitor the customer order status and respond to their inquiries including backorder management.  Additionally, the process also includes the use of the order book as a predictor of product demand and revenues."@en ;
+    dcterms:source <https://unece.org/fileadmin/DAM/trade/untdid/d17a/trmd/delfor_c.htm>,
+        <https://x12.org/products/transaction-sets> ;
+    skos:definition "Track order status, and maintain forecast quantities and timing for expected orders separately from firm ordered quantities and dates."@en ;
     skos:notation "p-otc-track-forecast-order"^^xsd:string ;
     skos:prefLabel "Track and Forecast Order"@en ;
+    skos:scopeNote "The grouping is a model interpretation. This scope covers forecasts the buyer communicates and their status."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000616> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-order-management> .
 
@@ -847,6 +872,20 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000263> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/commercial-risk-position-management> .
 
+<https://service.unece.org/trade/untdid/d11a/trmd/retins_c.htm> a dcterms:BibliographicResource ;
+    dcterms:description "§ 1.1 states the function of advising whether and how goods shall be returned."@en ;
+    dcterms:hasVersion "D.11A"@en ;
+    dcterms:publisher "UNECE"@en ;
+    dcterms:title "Instruction for returns message (RETINS)"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
+<https://unece.org/fileadmin/DAM/trade/untdid/d17a/trmd/delfor_c.htm> a dcterms:BibliographicResource ;
+    dcterms:description "§ 1.3.1 distinguishes firm delivery dates and quantities from forecasted production requirements."@en ;
+    dcterms:hasVersion "D.17A"@en ;
+    dcterms:publisher "UNECE"@en ;
+    dcterms:title "Delivery schedule message (DELFOR)"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
 dsbp:MeasureLink a owl:Class ;
     rdfs:label "measure link"@en ;
     dcterms:bibliographicCitation "1.2's value-stream schema, its measures field; 1.2's decision of 2026-10-18"@en ;
@@ -865,6 +904,21 @@ dsbp:MeasureLink a owl:Class ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000003>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000400> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/market-intelligence> .
+
+<https://x12.org/products/transaction-sets> a dcterms:BibliographicResource ;
+    dcterms:description "830 forecast exchange, 869 order status inquiry, 870 order and forecast status reporting, and 945 order and shipment quantity reconciliation."@en ;
+    dcterms:hasVersion "Public catalogue as read on the access date"@en ;
+    dcterms:publisher "X12"@en ;
+    dcterms:title "X12 Transaction Sets"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
+<https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> a dcterms:BibliographicResource ;
+    dcterms:description "Order and Order Response (§§ 3.2.46 and 3.2.49), Order Change and Order Cancellation (§§ 2.3.3.4.5 and 2.3.3.4.6), despatch and receipt (§§ 2.3.5.1.1 and 2.3.5.1.3)."@en ;
+    dcterms:hasVersion "2.3"@en ;
+    dcterms:issued "2021-06-15"^^xsd:date ;
+    dcterms:publisher "OASIS"@en ;
+    dcterms:title "Universal Business Language"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/capability/otc-billing> a dsbp:Capability ;
     skos:definition "This process group houses the processes involved in the creation, distribution, and management of billings."@en ;
@@ -923,9 +977,14 @@ dsbp:ValueStream a owl:Class ;
     dsbp:alignsToProcessGroup <https://w3id.org/ds-bp/ontology/process/DSBP-P-000618> .
 
 <https://w3id.org/ds-bp/ontology/capability/otc-order-management> a dsbp:Capability ;
-    skos:definition "This process group houses the processes involved in key components of order management (i.e., capture & validation, allocation & release, monitoring and changing orders) and fulfillment.  In addition, it also addresses reverse orders (i.e., returns) and the analytics deployed across the order book."@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html>,
+        <https://service.unece.org/trade/untdid/d11a/trmd/retins_c.htm>,
+        <https://unece.org/fileadmin/DAM/trade/untdid/d17a/trmd/delfor_c.htm>,
+        <https://x12.org/products/transaction-sets> ;
+    skos:definition "Ability to capture and validate customer orders, manage changes and commercial release, coordinate fulfilment, track order status and forecasts, and manage returns when the applicable terms allow them."@en ;
     skos:notation "cap-otc-order-management"^^xsd:string ;
     skos:prefLabel "Order and Fulfilment"@en ;
+    skos:scopeNote "The grouping is a model interpretation. This scope covers forecasts the buyer communicates and their status. Physical execution belongs to the processes accountable for it."@en ;
     dsbp:alignsToProcessGroup <https://w3id.org/ds-bp/ontology/process/DSBP-P-000611> .
 
 <https://w3id.org/ds-bp/ontology/capability/otc-quote-sale> a dsbp:Capability ;
