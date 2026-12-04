@@ -5,3 +5,4 @@
 ## 1.0.0 (candidate, not released)
 
 - Batch B34 (DSBP-DEC-0109): the module moves to the new namespace, its labels write out "&" and abbreviations, its links point at the core's processes, and its internal sources leave. See `batches/B34-value-stream-module/README.md`.
+- Batch B57 (DSBP-DEC-0137 to DSBP-DEC-0144): Order to Cash definitions and scope use public evidence. The model retains the existing terms and links. See `batches/B57-order-to-cash/README.md`.

@@ -357,7 +357,8 @@ def register_figures() -> tuple[int, int, int]:
              "batches/B48-refining-depth/sources.csv",  # batch B48, DSBP-DEC-0128, adds 9
              "batches/B49-renewable-fuels/sources.csv",  # batch B49, DSBP-DEC-0129, adds 4
              "batches/B34-value-stream-module/sources.csv",
-             "batches/B56-core-review-corrections/sources.csv"}
+             "batches/B56-core-review-corrections/sources.csv",
+             "batches/B57-order-to-cash/sources.csv"}
     with (HERE.parents[1] / "registers" / "sources.csv").open(newline="", encoding="utf-8") as fh:
         rows = [r for r in csv.DictReader(fh) if r["listed_in"] not in later and r["key"] not in LATER_KEYS]
     return len(rows), sum(1 for r in rows if int(r["cited_by"])), sum(1 for r in rows if r["flag"])

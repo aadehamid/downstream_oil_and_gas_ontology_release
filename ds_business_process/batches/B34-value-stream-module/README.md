@@ -1,5 +1,7 @@
 # Batch B34: the value-stream module
 
+This page records the B34 build and its figures at that batch. [B57](../B57-order-to-cash/README.md) supersedes B34's live Order to Cash definitions and writes the current module, term map, approved list, manifest and changelog.
+
 This batch brings 1.2's value-stream module across to the new namespace, through the ontology skill's `references/new-module.md`, the second module after the core. It follows the migration path for the lane module (DSBP-DEC-0102). DSBP-DEC-0133 limits the candidate to the two inherited streams.
 
 Status: applied as a candidate, DSBP-DEC-0109 (decided, delegated under DSBP-DEC-0040, after two review rounds and a quick check). There is no release: the module's 1.0.0 waits for the owner's approval (`new-module.md`, rule 4). `build_candidate.py` writes the module, its shapes, manifest and change log under `../../ontology/value-stream/`, the module's map, its approved list and its files map under `../../migration/`, and competency question 10's two queries and answers under `../../regression/`.
