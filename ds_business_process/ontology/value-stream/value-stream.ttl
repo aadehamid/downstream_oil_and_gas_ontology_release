@@ -363,7 +363,6 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
         <https://service.unece.org/trade/untdid/d11a/trmd/retins_c.htm>,
         <https://unece.org/fileadmin/DAM/trade/untdid/d11a/trmd/retann_c.htm>,
         <https://unece.org/fileadmin/DAM/trade/untdid/d17a/trmd/delfor_c.htm>,
-        <https://www.worldfuel.com/wp-content/uploads/2026/09/202609_GSD_OTH_NAM_PDF_land-refined-products-north-america-general-terms-and-conditions.pdf>,
         <https://x12.org/products/transaction-sets> ;
     skos:definition "Manage customer orders from capture and acceptance through commercial release and coordination of fulfilment, including order changes, order status and forecasts, and any returns the terms provide for. The sequence describes the stream's arrangement. The applicable agreement and the seller's controls determine what applies to each order."@en ;
     skos:notation "stg-otc-order-fulfilment"^^xsd:string ;
@@ -543,7 +542,7 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     skos:definition "Request the credit memo that an approved claim or deduction requires, or raise the trade chargeback for a rejected deduction. Refer any debit adjustment that approved billing rules require to the accountable billing process."@en ;
     skos:notation "p-otc-create-credit-memo-chargeback"^^xsd:string ;
     skos:prefLabel "Create Credit Memo / Charge Back"@en ;
-    skos:scopeNote "The current Create Credit Memo realization covers credit issuance under DSBP-P-000637. DSBP-P-000638 covers debit adjustments required by approved billing rules. Whether a rejected-deduction chargeback requires a debit document and who issues it remain open. A chargeback here is a trade adjustment."@en ;
+    skos:scopeNote "The current Create Credit Memo realization covers credit issuance under DSBP-P-000637. DSBP-P-000638 covers debit adjustments required by approved billing rules. Whether a rejected-deduction chargeback requires a debit document and who issues it remain open. A chargeback here is a trade adjustment. Manage Receivables Disputes (DSBP-P-000647) supplies the request. The existing Create Credit Memo realization covers document issuance."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000637> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-disputes> .
 
@@ -777,7 +776,7 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     skos:definition "Identify a request for a customer concession and route it to the authority that can consider it separately from adjudication of the billed amount."@en ;
     skos:notation "p-otc-perform-appeasements"^^xsd:string ;
     skos:prefLabel "Perform Appeasements"@en ;
-    skos:scopeNote "The accountable Commercial, Credit, Finance, Legal or delegated authority decides whether to grant the concession. Any resulting credit is issued through controlled billing. Routing the concession is separate from deciding the validity of a billed amount."@en ;
+    skos:scopeNote "The accountable Commercial, Credit, Finance, Legal or delegated authority decides whether to grant the concession. Any resulting credit is issued through controlled billing. Routing the concession is separate from deciding the validity of a billed amount. A concession is not a billing dispute outcome."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000647> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-disputes> .
 
@@ -787,7 +786,7 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     skos:definition "Compare payment and settlement records with recorded receipts and receivable transactions, investigate differences, and pass unresolved differences to the applicable process."@en ;
     skos:notation "p-otc-perform-reconciliations-settlements"^^xsd:string ;
     skos:prefLabel "Perform Reconciliations and Settlements"@en ;
-    skos:scopeNote "Settlement here means reconciling bank or acquirer records with receivable positions. Treasury or other accountable processes perform funds movement, commodity settlement and any seller-side settlement steps. Period-end reconciliation to the general ledger belongs to Close."@en ;
+    skos:scopeNote "Settlement here means reconciling bank or acquirer settlement files with receivable positions. Trading Settlement, physical commodity settlement, funds movement and any separate payment settlement step are outside this scope. The scope makes no claim about who performs those steps or about reconciliation frequency. Period-end reconciliation to the general ledger belongs to Close."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000644> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-cash-application> .
 
@@ -805,7 +804,7 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     skos:definition "Assess expected credit losses on receivables and record the required loss allowance and changes to it under the applicable accounting framework."@en ;
     skos:notation "p-otc-process-bad-debt"^^xsd:string ;
     skos:prefLabel "Process Bad Debt"@en ;
-    skos:scopeNote "The grouping is a model interpretation. AASB 9 illustrates the loss allowance for qualifying receivables. The realized core process also performs approved write-offs under the applicable accounting framework. Collection and recovery are separate."@en ;
+    skos:scopeNote "The grouping is a model interpretation. AASB 9 illustrates the loss allowance for qualifying receivables. The realized core process also performs approved write-offs under the applicable accounting framework. Collection and recovery execution belong to DSBP-P-000648."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000649> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-close> .
 
@@ -874,7 +873,7 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     skos:definition "Track order status, and maintain forecast quantities and timing for expected orders separately from firm ordered quantities and dates."@en ;
     skos:notation "p-otc-track-forecast-order"^^xsd:string ;
     skos:prefLabel "Track and Forecast Order"@en ;
-    skos:scopeNote "The grouping is a model interpretation. This scope covers forecasts the buyer communicates and their status. This scope covers the communicated forecast. A seller's forecast method is outside this definition."@en ;
+    skos:scopeNote "The grouping is a model interpretation. This scope covers forecasts the buyer communicates and their status. A seller's forecast method is outside this definition."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000616> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-order-management> .
 
@@ -1340,7 +1339,7 @@ dsbp:ValueStream a owl:Class ;
         <https://service.unece.org/trade/untdid/d11a/trmd/comdis_c.htm>,
         <https://service.unece.org/trade/untdid/d11a/trmd/remadv_c.htm>,
         <https://x12.org/products/transaction-sets> ;
-    skos:definition "Ability to investigate claims and deductions, carry out authorized resolutions, instruct the related billing actions, and identify the causes of substantiated issues for corrective action."@en ;
+    skos:definition "Ability to investigate claims and deductions, coordinate authorized resolutions, instruct the related billing actions, and identify the causes of substantiated issues for corrective action."@en ;
     skos:notation "cap-otc-disputes"^^xsd:string ;
     skos:prefLabel "Dispute"@en ;
     skos:scopeNote "The grouping is a model interpretation. COMDIS and REMADV describe claims and adjustment exchanges. X12 describes trade adjustments. The ISO Auditing Practices Group describes causes and corrective actions for substantiated nonconformities. Dispute instructs authorized billing under DSBP-DEC-0139."@en ;

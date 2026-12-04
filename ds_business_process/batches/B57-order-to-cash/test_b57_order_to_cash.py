@@ -225,7 +225,7 @@ DISPUTE_AND_CLOSE = [
     ),
     (
         "capability/otc-disputes",
-        "Ability to investigate claims and deductions, carry out authorized resolutions, instruct the related "
+        "Ability to investigate claims and deductions, coordinate authorized resolutions, instruct the related "
         "billing actions, and identify the causes of substantiated issues for corrective action.",
     ),
     (
@@ -534,6 +534,7 @@ def test_only_rewritten_terms_change_map_disposition(builder):
         for term, _ in definitions
     }
     amended = {
+        "capability/otc-disputes",
         "capability/otc-billing",
         "capability/otc-cash-application",
         "capability/otc-collections",
@@ -617,6 +618,7 @@ def test_the_decisions_cover_the_entire_inherited_order_to_cash_stream(baseline)
 
 def test_manifest_records_only_the_other_streams_definition_review_as_owed(builder):
     manifest = json.loads(builder.OUT["manifest"].read_text(encoding="utf-8"))
+    assert manifest["decisions"][-8:] == [f"DSBP-DEC-{n:04d}" for n in range(137, 145)]
     assert "Order to Cash definitions reviewed under VS-3" in manifest["evidence"]
     assert manifest["owed"]["definition-review"] == (
         "Review the inherited Commercial Hydrocarbon Lifecycle definitions before release."
@@ -635,10 +637,12 @@ def test_the_written_module_and_manifest_match_a_fresh_build(builder, tmp_path):
 
 
 def test_invoice_issue_alone_does_not_post_a_receivable(module):
-    invoicing = URIRef(NS + "value-stream-process/otc-create-distribute-bill")
-    definition = str(module.value(invoicing, SKOS.definition, any=False))
-    scope = str(module.value(invoicing, SKOS.scopeNote, any=False))
-    assert "accounts receivable" not in definition.lower()
+    for term in ("otc-create-distribute-bill", "otc-create-exception-invoice"):
+        invoicing = URIRef(NS + "value-stream-process/" + term)
+        definition = str(module.value(invoicing, SKOS.definition, any=False))
+        assert "receivable" not in definition.lower()
+    ordinary_invoice = URIRef(NS + "value-stream-process/otc-create-distribute-bill")
+    scope = str(module.value(ordinary_invoice, SKOS.scopeNote, any=False))
     assert "Issuing the invoice records the invoicing event." in scope
     assert "the receivable requires an unconditional right to consideration" in scope
 

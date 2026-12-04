@@ -7,7 +7,6 @@ import hashlib
 import importlib.util
 import io
 import json
-import re
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -30,6 +29,7 @@ WFS = URIRef(
 )
 
 
+REVIEW_DECISIONS = tuple(f"DSBP-DEC-{n:04d}" for n in range(137, 145))
 ORDER_TO_CASH = URIRef(str(b34.d.DSBP) + "stream/order-to-cash")
 REVIEW_CREDIT = URIRef(str(b34.d.DSBP) + "value-stream-process/otc-review-credit-limit-risk-code")
 REVIEW_CREDIT_SCOPE = Literal(
@@ -113,8 +113,8 @@ def rewrite_definitions(module: Graph, urls: dict[str, URIRef]) -> dict[str, dic
             term = URIRef(str(b34.d.DSBP) + row["term"])
             if term not in stream_terms:
                 raise ValueError(f"{term}: outside the inherited Order to Cash stream")
-            if not re.fullmatch(r"DSBP-DEC-\d{4}", row["decision"]):
-                raise ValueError(f"{term}: the decision ID is missing or invalid")
+            if row["decision"] not in REVIEW_DECISIONS or row["initial_decision"] not in REVIEW_DECISIONS:
+                raise ValueError(f"{term}: expected recorded B57 decisions")
             source_keys = row["sources"].split()
             if not source_keys or len(source_keys) != len(set(source_keys)) or set(source_keys) - urls.keys():
                 raise ValueError(f"{term}: expected distinct known public sources")
@@ -160,7 +160,10 @@ def term_map(baseline: str, changed: dict[str, dict[str, str]]) -> str:
             if term == ORDER_TO_CASH:
                 changes.append("rewrote trigger, outcome and evidence note")
             prior = row["note"].removeprefix("kept as 1.2 has it; ")
-            current = ", ".join(changes) + f" ({rewrite['decision']})"
+            decision = rewrite["initial_decision"]
+            if decision != rewrite["decision"]:
+                decision += f", amended by {rewrite['decision']}"
+            current = ", ".join(changes) + f" ({decision})"
             row["note"] = f"{prior}; {current}" if prior else current
             mapped.add(row["new_iri"])
     if mapped != changed.keys():
@@ -182,8 +185,7 @@ def build() -> dict[str, str]:
     update_stream_metadata(module)
     module_text = module.serialize(format="turtle")
     manifest = json.loads(below["manifest"])
-    for decision in sorted({row["decision"] for row in changed.values()} - set(manifest["decisions"])):
-        manifest["decisions"].append(decision)
+    manifest["decisions"].extend(decision for decision in REVIEW_DECISIONS if decision not in manifest["decisions"])
     manifest["evidence"] = (
         "Evidence class I. Order to Cash definitions reviewed under VS-3. "
         "Commercial Hydrocarbon Lifecycle definitions still await their public-evidence review. "
