@@ -146,11 +146,11 @@ dsbp:raciLevel a owl:ObjectProperty ;
 <https://w3id.org/ds-bp/ontology/role-type/governing-body> a skos:Concept,
         org:Role ;
     dcterms:source <https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-J/section-23.600> ;
-    skos:definition "A role held by a board of directors, a body performing a function similar to a board of directors, or any committee of such a board or body; or, where the registered swaps activities are wholly contained in a separately identifiable division, the chief executive officer of the organization, or any such board, body, committee or officer of that division. The governing body reviews and approves the risk tolerance limits."@en ;
+    skos:definition "A role held by a board of directors, a body performing a function similar to a board of directors, or any committee of such a board or body; or, where the registered swaps activities are wholly contained in a separately identifiable division, the chief executive officer of the organization, or any such board, body, committee or officer of that division."@en ;
     skos:inScheme dsbp:RoleTypes ;
     skos:notation "role-type/governing-body" ;
     skos:prefLabel "governing body"@en ;
-    skos:scopeNote "Defined from a U.S. rule that binds swap dealers and major swap participants (17 CFR 23.600). A downstream company that is not one of them is not bound by it; the term is reused for its definition only. \"The organization\" stands for the rule's \"registrant\"."@en ;
+    skos:scopeNote "Defined from a U.S. rule that binds swap dealers and major swap participants (17 CFR 23.600). A downstream company that is not one of them is not bound by it; the term is reused for its definition only. \"The organization\" stands for the rule's \"registrant\". Under § 23.600(c)(1)(i), the governing body of a covered registrant must review and approve its risk tolerance limits annually."@en ;
     skos:topConceptOf dsbp:RoleTypes .
 
 <https://w3id.org/ds-bp/ontology/role-type/laboratory-chemist> a skos:Concept,
@@ -197,11 +197,11 @@ dsbp:raciLevel a owl:ObjectProperty ;
 <https://w3id.org/ds-bp/ontology/role-type/senior-management> a skos:Concept,
         org:Role ;
     dcterms:source <https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-J/section-23.600> ;
-    skos:definition "A role held by the officers whom the governing body specifically grants the authority and responsibility to fulfil the requirements of senior management, such as reviewing and approving the risk tolerance limits each quarter."@en ;
+    skos:definition "A role held by the officers whom the governing body specifically grants the authority and responsibility to fulfil the requirements of senior management."@en ;
     skos:inScheme dsbp:RoleTypes ;
     skos:notation "role-type/senior-management" ;
     skos:prefLabel "senior management"@en ;
-    skos:scopeNote "Defined from a U.S. rule that binds swap dealers and major swap participants (17 CFR 23.600). A downstream company that is not one of them is not bound by it; the term is reused for its definition only."@en ;
+    skos:scopeNote "Defined from a U.S. rule that binds swap dealers and major swap participants (17 CFR 23.600). A downstream company that is not one of them is not bound by it; the term is reused for its definition only. Under § 23.600(c)(1)(i), senior management of a covered registrant must review and approve its risk tolerance limits quarterly."@en ;
     skos:topConceptOf dsbp:RoleTypes .
 
 <https://w3id.org/ds-bp/ontology/role-type/tank-car-truck-and-ship-loader> a skos:Concept,

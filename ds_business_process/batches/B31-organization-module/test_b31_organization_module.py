@@ -576,6 +576,23 @@ def test_each_definition_term_is_checked_against_its_passage(module):
     assert definition_term_fails(module, read("definition-terms.csv"), read("quotes.csv")) == []
 
 
+def test_swap_registrant_approval_duties_are_scoped_to_the_correct_role(module):
+    roles = {row["slug"]: row for row in built_rows()}
+    duties = (
+        ("governing-body", "the governing body", "annually"),
+        ("senior-management", "senior management", "quarterly"),
+    )
+    for slug, actor, cadence in duties:
+        role = term_iri(roles[slug])
+        definition = str(module.value(role, SKOS.definition))
+        scope_note = str(module.value(role, SKOS.scopeNote))
+        assert "risk tolerance limits" not in definition
+        assert (
+            f"Under § 23.600(c)(1)(i), {actor} of a covered registrant "
+            f"must review and approve its risk tolerance limits {cadence}."
+        ) in scope_note
+
+
 def test_the_definition_term_check_fails_on_a_duty_read_as_a_definition(module):
     """Review round 1, finding 1: a duty the rule gives someone else is not the term's definition."""
     rows = read("definition-terms.csv") + [
