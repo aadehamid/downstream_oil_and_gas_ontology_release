@@ -1,6 +1,6 @@
 # B57 Order to Cash public evidence
 
-B57 continues VS-3 on the frozen B34 value-stream build. DSBP-DEC-0137 covers the Order and Fulfilment stage, capability and six processes. The builder updates definitions, scope notes and source annotations. The tests check that labels, identifiers, stages, relations, mappings and the two Q10 answers are conserved.
+B57 continues VS-3 on the frozen B34 value-stream build. DSBP-DEC-0137 through DSBP-DEC-0144 cover the Order to Cash stream, its stages, capabilities and processes. The builder updates definitions, scope notes and source annotations. The tests check that labels, identifiers, stages, relations, mappings and the two Q10 answers are conserved.
 
 ## Order and Fulfilment
 
@@ -24,7 +24,7 @@ DSBP-DEC-0138 applies the rewrite to the stage, capability and five processes. P
 
 ## Billing and Receipt
 
-DSBP-DEC-0139 applies the rewrite to the two stages and capabilities and their nine processes. The model distinguishes invoices from self-billed invoices, receipt of funds from remittance advice, and transaction-level reconciliation from the accounting close. A merchant completes a settlement step only where its payment arrangement leaves one to the merchant. The [evidence ledger](billing-and-receipt-passages.md) gives the applicable standards and the limited scope of individual agreements, procedures and payment rails.
+DSBP-DEC-0139 applies the rewrite to the two stages and capabilities and their nine processes. The model distinguishes invoices from self-billed invoices, receipt of funds from remittance advice, and transaction-level reconciliation from the accounting close. Settlement in Receipt covers reconciliation of payment and settlement records with recorded receipts and receivable transactions. The [evidence ledger](billing-and-receipt-passages.md) gives the applicable standards and the limited scope of individual agreements, procedures and payment rails.
 
 ## Collection
 
@@ -40,4 +40,6 @@ DSBP-DEC-0142 applies sixteen definitions and scope notes. Financing stays condi
 
 ## Order to Cash stream
 
-DSBP-DEC-0143 applies the stream definition, scope, trigger and outcome. The [stream evidence ledger](order-to-cash-passages.md) records why one transaction trigger is insufficient. The tests pin all 65 reviewed terms, verify their public provenance and conserve the existing topology and both Q10 answers.
+DSBP-DEC-0143, as amended by DSBP-DEC-0144, applies the stream definition, scope, trigger and outcome. The [stream evidence ledger](order-to-cash-passages.md) records why one transaction trigger is insufficient. The tests pin all 65 reviewed terms, verify their public provenance and conserve the existing topology and both Q10 answers.
+
+The [term decision ledger](definitions.csv) records the approved wording, scope and source attribution for all 65 terms. For the public sources behind each stage, use the separate passage ledgers linked above. The tests pin definitions independently and compare the written scope notes and provenance with the approved ledger.

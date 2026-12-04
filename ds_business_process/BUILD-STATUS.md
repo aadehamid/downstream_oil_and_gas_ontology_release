@@ -2,7 +2,7 @@
 
 The build follows the `ontology` skill in personal-agent-skills (`skills/data/ontology/SKILL.md`), with its references, templates and scripts. For each module after `core`, `references/new-module.md` narrows the steps. Where the skill falls short, the gap goes in `registers/skill-gaps.csv` at the point we hit it, and the skill updates come from that log.
 
-Status as of 2026-12-02. The owner's answers to the review pack of 2026-11-27 are DSBP-DEC-0044 to 0046, and to the follow-up decision card on Q-P2, DSBP-DEC-0047.
+Status as of 2026-12-04. The owner's answers to the review pack of 2026-11-27 are DSBP-DEC-0044 to 0046, and to the follow-up decision card on Q-P2, DSBP-DEC-0047.
 
 **Current step: Step 0, with Step 8 run early as the skill orders.** Open gate: the survey register is drafted and the registry searches are done; ISO 14224 is surveyed (2026-11-28); APQC's Downstream Petroleum 7.2.2 is re-checked and OSDU's reference-data lists are read (2026-11-29); the APQC departure rows are written (2026-11-29); the cross-industry APQC 8.0 and the leads still named in the survey register are open.
 
@@ -19,11 +19,11 @@ Status as of 2026-12-02. The owner's answers to the review pack of 2026-11-27 ar
 
 ### Value-stream candidate
 
-On the B34 integration branch, value-stream started: B34 applied as a candidate (DSBP-DEC-0109, amended by DSBP-DEC-0133). The module's 127 terms move to the new namespace through their migration rows. The candidate holds the two inherited streams and 58 value-stream processes. VS-3, backcasting integration, and the KPI and data-product dependencies remain open.
+On the B34 integration branch, value-stream started: B34 applied as a candidate (DSBP-DEC-0109, amended by DSBP-DEC-0133). The module's 127 terms move to the new namespace through their migration rows. The candidate holds the two inherited streams and 58 value-stream processes. The Commercial Hydrocarbon Lifecycle definition review, backcasting integration, and the KPI and data-product dependencies remain open.
+
+B57 applies DSBP-DEC-0137 through DSBP-DEC-0144 to the Order to Cash stream, its 9 stages and 9 capabilities, and 46 processes. The definitions and scope notes distinguish quotations from orders, transaction credit from credit-loss accounting, commercial order release from dispatch and terminal lifting, self-billing from seller invoicing, remittance advice from funds received, and payment reconciliation from period close. The stream records several entry points and conditional outcomes. Public sources support individual claims. Stage order is a model choice. The two Q10 answers stay the same.
 
 ### Card-credit relationship
-
-B57 applies DSBP-DEC-0137 through DSBP-DEC-0143 to the Order to Cash stream, its 9 stages and 9 capabilities, and 46 processes. The definitions and scope notes distinguish quotations from orders, transaction credit from credit-loss accounting, commercial order release from dispatch and terminal lifting, self-billing from seller invoicing, remittance advice from funds received, and payment reconciliation from period close. The stream records several entry points and conditional outcomes. Public sources support individual claims. Stage order is a model choice. The two Q10 answers stay the same.
 
 B56 holds the unqualified DSBP-F-000002 assertion under DSBP-DEC-0135. The earlier restoration remains in the B25 evidence ledger. The current core retains DSBP-F-000001.
 

@@ -138,7 +138,7 @@ https://w3id.org/ds-bp/ontology/value-stream-process/supply-procurement-strategy
 https://w3id.org/ds-bp/ontology/value-stream-process/terminal-transport-operations
 https://www.accaglobal.com/content/dam/ACCA_Global/Technical/Guides/Budgeting.doc
 https://www.accaglobal.com/content/dam/ACCA_Global/Technical/fin/Profitability-and-cost-analysis-An-Eye-on-Value.pdf
-https://www.chase.com/business/support/payments/pos-terminal
+https://www.chsinc.com/wp-content/uploads/2026/08/Branded-refined-fuels-terms-and-conditions.pdf
 https://www.ecfr.gov/current/title-31/subtitle-B/chapter-IX/part-904/section-904.1
 https://www.ecfr.gov/current/title-41/part-105-55
 https://www.eia.gov/energyexplained/gasoline/factors-affecting-gasoline-prices.php
@@ -149,6 +149,7 @@ https://www.nist.gov/system/files/documents/2026/01/02/2026-HB-44-Full_Document-
 https://www.omg.org/spec/BPMN/2.0.2/PDF
 https://www.phillips66lubricants.com/terms-conditions/
 https://www.rfsuny.org/media/rfsuny/procedures/cash_monitoring-reconciling-unapplied-cash-receipts_pro.pdf
+https://www.sec.gov/Archives/edgar/data/1361709/000119312506109368/dex109.htm
 https://www.sec.gov/Archives/edgar/data/1510295/000151029525000012/mpc-20241231.htm
 https://www.sec.gov/Archives/edgar/data/1534701/000153470125000074/psx-20241231.htm
 https://www.sec.gov/Archives/edgar/data/1552000/000155200016000145/ex105supplyagreement.htm

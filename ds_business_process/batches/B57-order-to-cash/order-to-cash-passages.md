@@ -15,3 +15,7 @@ The [batch evidence tables](README.md) identify the source records, accepted dis
 ## Public counterexample to a single order trigger
 
 The GCE and ExxonMobil renewable diesel agreement, filed with the SEC, § 3.1(a) requires one party to provide a quarterly estimate and the buyer to give notice “nominating the volume of Product for each of the three months of delivery”. § 3.1(b) provides for a monthly delivery schedule and states “Products shall be considered sold and transferred to ExxonMobil hereunder when delivery is made pursuant to Section 3.2 below.” This is a single agreement's contract-and-schedule pattern. It gives a counterexample to an assumption that a new purchase order must start each delivery in every arrangement. It does not mandate nominations, a planning cadence, or contractual title transfer at a single point across the industry. [SEC exhibit](https://www.sec.gov/Archives/edgar/data/748790/000152013821000283/gceh-20210331_10qex10z1.htm)
+
+## Preserved limits
+
+The model preserves the accounting focus of the inherited outcome. Delivery and transfer are covered in Order and Fulfilment. The Treasury or processor funds-movement outcome remains separate. An open item can remain recorded at period close. The definition and metadata record a reference expectation, with no universal processing sequence or revenue trigger. The credit and commercial policies can start separately as a model interpretation of supporting work, with reference-data maintenance and period accounting supported by their own source clauses.

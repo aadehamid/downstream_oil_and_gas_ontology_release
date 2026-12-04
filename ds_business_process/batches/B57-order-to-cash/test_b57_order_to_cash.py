@@ -1,6 +1,9 @@
 """Definition checks for the Order to Cash public-evidence rewrite."""
 import csv
 import importlib.util
+import json
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -66,7 +69,8 @@ MASTER_DATA_MANAGEMENT = [
     ),
     (
         "capability/otc-master-data-management",
-        "Ability to maintain the reference data and workflow definitions used to carry out Order to Cash transactions.",
+        "Ability to maintain the customer, product, price and discount, and tax reference data that "
+        "transactions use, and to maintain workflow definitions.",
     ),
     (
         "value-stream-process/otc-maintain-customer-master",
@@ -98,19 +102,21 @@ BILLING_AND_RECEIPT = [
         "stage/otc-billing",
         "Prepare and issue invoices to customers, issue invoices for billing cases that need separate "
         "handling, record amounts due from self-billed invoices that customers issue on the seller's behalf, "
-        "and determine the tax treatment of invoiced supplies and record the resulting tax liabilities.",
+        "and apply the applicable tax determinations and record the resulting tax liabilities, where "
+        "applicable.",
     ),
     (
         "capability/otc-billing",
         "Ability to prepare and issue invoices to customers, issue invoices for billing cases that need "
         "separate handling, record amounts due from self-billed invoices that customers issue on the seller's "
-        "behalf, and determine the tax treatment of invoiced supplies and record the resulting tax "
-        "liabilities.",
+        "behalf, and apply the applicable tax determinations and record the resulting tax liabilities, where "
+        "applicable.",
     ),
     (
         "value-stream-process/otc-accounting-self-billing",
-        "Use the self-billed invoices the customer issues on the seller's behalf under a self-billing "
-        "arrangement to record, under the applicable accounting rules, the amounts due from the customer.",
+        "Validate customer-issued billing documents against fulfilment evidence, governed prices and the terms "
+        "of the applicable self-billing arrangement, and record the validated amounts under the applicable "
+        "accounting rules.",
     ),
     (
         "value-stream-process/otc-create-distribute-bill",
@@ -119,29 +125,25 @@ BILLING_AND_RECEIPT = [
     ),
     (
         "value-stream-process/otc-create-exception-invoice",
-        "Issue the invoice document for a billing case that needs handling separate from standard invoice "
-        "creation, including a further or corrective invoice where the applicable invoicing rules provide for "
-        "one, and coordinate it with any related credit or debit document as those rules allow. Credit memos "
-        "and separately issued debit documents are outside this process, whatever prompts them.",
+        "Issue the invoice or debit adjustment that an approved billing exception or correction calls for "
+        "under the applicable billing rules.",
     ),
     (
         "value-stream-process/otc-determine-taxability",
-        "Determine how the applicable tax rules treat the supplies covered by an invoice and record the "
-        "seller's resulting tax liabilities, if any, as those rules provide.",
+        "Apply the applicable tax determinations and governed data to calculate and record the tax on invoiced "
+        "supplies, including any tax liability the seller must record.",
     ),
     (
         "stage/otc-receipt",
         "Identify and record payments received from customers, receive payers' remittance advice, apply "
-        "receipts to the receivables they pay, investigate receipts that cannot yet be applied, compare "
-        "payment and settlement records with transaction records, and complete any transaction settlement step "
-        "the payment arrangement leaves to the seller.",
+        "receipts to the receivables they pay, investigate receipts that cannot yet be applied, and compare "
+        "payment and settlement records with transaction records.",
     ),
     (
         "capability/otc-cash-application",
         "Ability to identify and record payments received from customers, use payers' remittance advice to "
-        "allocate them, apply receipts to receivables, investigate receipts that cannot yet be applied, "
-        "compare payment and settlement records with transaction records, and complete any transaction "
-        "settlement step the payment arrangement leaves to the seller.",
+        "allocate them, apply receipts to receivables, investigate receipts that cannot yet be applied, and "
+        "compare payment and settlement records with transaction records.",
     ),
     (
         "value-stream-process/otc-apply-receipts",
@@ -156,10 +158,8 @@ BILLING_AND_RECEIPT = [
     ),
     (
         "value-stream-process/otc-perform-reconciliations-settlements",
-        "Compare payment and settlement records with the corresponding transaction records, investigate "
-        "differences, and complete any transaction settlement step the payment arrangement leaves to the "
-        "seller. Funds movements that a processor or financial institution executes, and reconciliation of "
-        "receivables to the general ledger at period close, are outside this process.",
+        "Compare payment and settlement records with recorded receipts and receivable transactions, "
+        "investigate differences, and pass unresolved differences to the applicable process.",
     ),
     (
         "value-stream-process/otc-receive-payments",
@@ -184,8 +184,8 @@ COLLECTION = [
     (
         "capability/otc-collections",
         "Ability to assess unpaid receivables by age, set attainable collection goals, follow up on overdue "
-        "amounts, negotiate authorized settlements, and refer unpaid amounts for legal action. Disputed "
-        "balances stay with their dispute owners.",
+        "amounts, negotiate authorized settlements of undisputed balances, and refer unpaid amounts for legal "
+        "action where law and authority allow. Disputed balances stay with their dispute owners.",
     ),
     (
         "value-stream-process/otc-analyze-ar-aging",
@@ -230,14 +230,14 @@ DISPUTE_AND_CLOSE = [
     ),
     (
         "value-stream-process/otc-create-credit-memo-chargeback",
-        "Where a document is required, issue the credit memo for an approved claim or deduction on authority "
-        "through the core credit memo process, or raise the trade chargeback to recover a rejected deduction "
-        "and instruct authorized billing for any debit document.",
+        "Request the credit memo that an approved claim or deduction requires, or raise the trade chargeback "
+        "for a rejected deduction. Refer any debit adjustment that approved billing rules require to the "
+        "accountable billing process.",
     ),
     (
         "value-stream-process/otc-perform-appeasements",
-        "Assess and arrange an authorized customer concession, separate from settling a valid contractual "
-        "claim, offered to resolve a complaint or dispute.",
+        "Identify a request for a customer concession and route it to the authority that can consider it "
+        "separately from adjudication of the billed amount.",
     ),
     (
         "value-stream-process/otc-receive-validate-queries",
@@ -318,7 +318,7 @@ QUOTE_AND_CREDIT = [
     ),
     (
         "value-stream-process/otc-establish-commercial-terms-contracts",
-        "Prepare and agree with the customer the commercial terms that govern a sale or supply arrangement, "
+        "Prepare and agree with the customer the standing commercial terms under which the customer transacts, "
         "and record the resulting agreement.",
     ),
     (
@@ -379,10 +379,10 @@ QUOTE_AND_CREDIT = [
 ORDER_TO_CASH_STREAM = [
     (
         "stream/order-to-cash",
-        "Maintain the reference data and commercial terms that support sales, issue quotations, manage customer "
-        "orders and coordinate fulfilment, issue or record invoices, receive customer payments and apply them to "
-        "receivables, and complete the period's receivables and revenue accounting. Manage customer credit, "
-        "collection of unpaid receivables and disputes where they apply.",
+        "Maintain the reference data and commercial terms that support sales, issue quotations, manage "
+        "customer orders and coordinate fulfilment, issue or record invoices, receive customer payments and "
+        "apply them to receivables, and complete the period's receivables and revenue accounting. Manage "
+        "customer credit, collection of unpaid receivables and disputes where they apply.",
     ),
 ]
 
@@ -393,8 +393,8 @@ DEFINITIONS = (
 
 STREAM_METADATA = {
     URIRef(NS + "trigger"): Literal(
-        "The seller starts commercial work on a prospective or agreed sale. Reference-data setup and "
-        "period-close work can start separately.", datatype=XSD.string,
+        "The seller starts commercial work on a prospective or agreed sale. Reference-data setup, work on "
+        "commercial terms and credit policy, and period close are supporting work that can start separately where it occurs.", datatype=XSD.string,
     ),
     URIRef(NS + "outcome"): Literal(
         "Sales and receivables are accounted for under the applicable rules. Payments received are applied "
@@ -404,7 +404,9 @@ STREAM_METADATA = {
     SKOS.note: Literal(
         "Evidence class I (interpretation). The grouping of work into stages and the stages' sorting order "
         "are the model's arrangement, not a sequence every sale follows. Public evidence for the linked processes "
-        "varies. VS-3 reviewed the inherited Order to Cash definitions under DSBP-DEC-0143.",
+        "varies. The Order to Cash review is complete across DSBP-DEC-0137 through DSBP-DEC-0143, as amended by "
+        "DSBP-DEC-0144. The Commercial Hydrocarbon Lifecycle review is owed separately. The inherited stage "
+        "structure follows DSBP-DEC-0109 and decision pack 2, MV-S-4 and MV-S-6.",
         lang="en",
     ),
 }
@@ -433,7 +435,7 @@ def baseline(builder):
     return Graph().parse(data=builder.b34.build()["module"], format="turtle")
 
 
-def test_only_rewritten_annotations_and_public_records_change(module, baseline):
+def assert_only_rewritten_annotations_and_public_records_change(module, baseline):
     terms = {URIRef(NS + term) for term, _ in DEFINITIONS}
     annotations = {SKOS.definition, SKOS.scopeNote, DCTERMS.source}
     old, new = set(baseline), set(module)
@@ -451,23 +453,69 @@ def test_only_rewritten_annotations_and_public_records_change(module, baseline):
     )
     source_records = set(module.subjects(RDF.type, DCTERMS.BibliographicResource))
     new_records = source_records - set(baseline.subjects(RDF.type, DCTERMS.BibliographicResource))
+    bibliography = {DCTERMS.title, DCTERMS.publisher, DCTERMS.hasVersion, DCTERMS.description, DCTERMS.issued,
+                    URIRef(NS + "accessDate")}
     assert all(
         (subject in terms and predicate in annotations)
         or (subject == stream and predicate in STREAM_METADATA)
-        or subject in new_records
-        for subject, predicate, _ in new - old
+        or (subject in new_records and (predicate in bibliography or
+                                         (predicate == RDF.type and obj == DCTERMS.BibliographicResource)))
+        for subject, predicate, obj in new - old
     )
     assert new_records.isdisjoint(baseline.subjects())
 
 
-def test_the_rewritten_terms_have_complete_public_provenance(module, baseline, builder):
+def test_only_rewritten_annotations_and_public_records_change(module, baseline):
+    assert_only_rewritten_annotations_and_public_records_change(module, baseline)
+
+
+def test_a_bibliographic_resource_cannot_inject_a_business_relationship(module, baseline):
+    broken = module + Graph()
+    source = next(
+        url for url in module.subjects(RDF.type, DCTERMS.BibliographicResource)
+        if (url, None, None) not in baseline
+    )
+    broken.add((source, URIRef(NS + "hasStage"), URIRef(NS + "stage/otc-billing")))
+    with pytest.raises(AssertionError):
+        assert_only_rewritten_annotations_and_public_records_change(broken, baseline)
+
+
+def assert_reviewed_annotations(module, builder):
     d = builder.b34.d
     core = d.load(d.WORKING_CORE)
+    records = module + core
+    with (HERE / "sources.csv").open(newline="", encoding="utf-8") as source:
+        urls = {row["key"]: URIRef(row["url"]) for row in csv.DictReader(source)}
+    urls["wfs-refined-products"] = URIRef(
+        "https://www.worldfuel.com/wp-content/uploads/2026/09/"
+        "202609_GSD_OTH_NAM_PDF_land-refined-products-north-america-general-terms-and-conditions.pdf"
+    )
+    with (HERE / "definitions.csv").open(newline="", encoding="utf-8") as source:
+        decisions = {row["term"]: row for row in csv.DictReader(source)}
+    assert decisions.keys() == {term for term, _ in DEFINITIONS}
     for term, _ in DEFINITIONS:
-        sources = set(module.objects(URIRef(NS + term), DCTERMS.source))
-        assert sources
-        assert all("apqc" not in str(source).lower() for source in sources)
-    assert d.evidence(baseline, module, [], records=module + core) == []
+        subject = URIRef(NS + term)
+        row = decisions[term]
+        actual = set(module.objects(subject, DCTERMS.source))
+        expected = {urls[key] for key in row["sources"].split()}
+        assert actual == expected
+        assert actual
+        assert not any("apqc" in str(source).lower() for source in actual)
+        assert all((source, RDF.type, DCTERMS.BibliographicResource) in records and not d._public(records, source)
+                   for source in actual)
+        assert set(module.objects(subject, SKOS.scopeNote)) == {Literal(row["scope_note"], lang="en")}
+
+
+def test_the_rewritten_terms_have_their_reviewed_scope_notes_and_sources(module, builder):
+    assert_reviewed_annotations(module, builder)
+
+
+@pytest.mark.parametrize("predicate", (SKOS.scopeNote, DCTERMS.source))
+def test_a_missing_scope_or_source_fails_the_reviewed_annotations_check(module, builder, predicate):
+    broken = module + Graph()
+    broken.remove((URIRef(NS + "value-stream-process/otc-manage-returns"), predicate, None))
+    with pytest.raises(AssertionError):
+        assert_reviewed_annotations(broken, builder)
 
 
 def test_only_rewritten_terms_change_map_disposition(builder):
@@ -485,6 +533,28 @@ def test_only_rewritten_terms_change_map_disposition(builder):
         )
         for term, _ in definitions
     }
+    amended = {
+        "capability/otc-billing",
+        "capability/otc-cash-application",
+        "capability/otc-collections",
+        "capability/otc-master-data-management",
+        "capability/otc-quote-sale",
+        "stage/otc-billing",
+        "stage/otc-quote-sale",
+        "stage/otc-receipt",
+        "stream/order-to-cash",
+        "value-stream-process/otc-accounting-self-billing",
+        "value-stream-process/otc-create-credit-memo-chargeback",
+        "value-stream-process/otc-create-distribute-bill",
+        "value-stream-process/otc-create-exception-invoice",
+        "value-stream-process/otc-determine-taxability",
+        "value-stream-process/otc-establish-commercial-terms-contracts",
+        "value-stream-process/otc-monitor-credit-against-limit",
+        "value-stream-process/otc-perform-appeasements",
+        "value-stream-process/otc-perform-reconciliations-settlements",
+        "value-stream-process/otc-process-bad-debt",
+    }
+    decisions.update({NS + term: "DSBP-DEC-0144" for term in amended})
     inherited = list(csv.DictReader(builder.b34.build()["map"].splitlines()))
     with builder.OUT["map"].open(newline="", encoding="utf-8") as source:
         current = list(csv.DictReader(source))
@@ -495,6 +565,14 @@ def test_only_rewritten_terms_change_map_disposition(builder):
         if after["new_iri"] in expected:
             assert after["status"] == "modified"
             assert decisions[after["new_iri"]] in after["note"]
+            assert "kept as 1.2 has it" not in after["note"]
+            if after["new_iri"] == NS + "stream/order-to-cash":
+                assert "trigger, outcome and evidence note" in after["note"]
+            if after["new_iri"] == NS + "value-stream-process/otc-review-credit-limit-risk-code":
+                assert "replaced inherited scope note" in after["note"]
+        elif after["baseline_iri"] == "https://w3id.org/mpc/ontology/source/value-stream-order-to-cash":
+            assert after["status"] == before["status"] == "excluded"
+            assert "definitions now cite public evidence" in after["note"]
         else:
             assert after == before
 
@@ -512,8 +590,8 @@ def test_credit_review_scope_distinguishes_the_inherited_model_controls(module):
     term = URIRef(NS + "value-stream-process/otc-review-credit-limit-risk-code")
     scope = str(module.value(term, SKOS.scopeNote, any=False))
     assert "conditional on the seller's policy" in scope
-    assert "model scope includes periodic and event-triggered reviews under its policy" in scope
-    assert "Monitor Credit Against Limit (DSBP-P-000621) watches exposure" in scope
+    assert "event-triggered reviews under the model decision of 2026-10-23" in scope
+    assert "Monitor Credit Against Limit (DSBP-P-000621) monitors the exposure" in scope
 
 
 def test_stream_metadata_matches_the_same_scope_as_its_definition(module):
@@ -537,7 +615,47 @@ def test_the_decisions_cover_the_entire_inherited_order_to_cash_stream(baseline)
     assert {URIRef(NS + term) for term, _ in DEFINITIONS} == {stream} | stages | capabilities | processes
 
 
-def test_the_written_module_and_manifest_match_a_fresh_build(builder):
-    output = builder.build()
-    for key, path in builder.OUT.items():
-        assert path.read_bytes() == output[key].encode("utf-8")
+def test_manifest_records_only_the_other_streams_definition_review_as_owed(builder):
+    manifest = json.loads(builder.OUT["manifest"].read_text(encoding="utf-8"))
+    assert "Order to Cash definitions reviewed under VS-3" in manifest["evidence"]
+    assert manifest["owed"]["definition-review"] == (
+        "Review the inherited Commercial Hydrocarbon Lifecycle definitions before release."
+    )
+
+
+def test_the_written_module_and_manifest_match_a_fresh_build(builder, tmp_path):
+    subprocess.run(
+        [sys.executable, str(HERE / "build_candidate.py"), "--out-dir", str(tmp_path)],
+        check=True,
+    )
+    for path in builder.OUT.values():
+        written = path.read_bytes()
+        assert written == (tmp_path / path.relative_to(DSBP_ROOT)).read_bytes()
+        assert b"\r" not in written
+
+
+def test_invoice_issue_alone_does_not_post_a_receivable(module):
+    invoicing = URIRef(NS + "value-stream-process/otc-create-distribute-bill")
+    definition = str(module.value(invoicing, SKOS.definition, any=False))
+    scope = str(module.value(invoicing, SKOS.scopeNote, any=False))
+    assert "accounts receivable" not in definition.lower()
+    assert "Issuing the invoice records the invoicing event." in scope
+    assert "the receivable requires an unconditional right to consideration" in scope
+
+
+def test_incomplete_source_cannot_hide_beside_a_valid_source(module, builder):
+    broken = module + Graph()
+    term = URIRef(NS + "value-stream-process/otc-capture-validate-order")
+    broken.add((term, DCTERMS.source, URIRef("https://example.org/unregistered")))
+    with pytest.raises(AssertionError):
+        assert_reviewed_annotations(broken, builder)
+
+
+def test_registry_contains_every_new_cited_source():
+    with (HERE / "sources.csv").open(newline="", encoding="utf-8") as source:
+        expected = {row["key"]: row["url"] for row in csv.DictReader(source)}
+    with (DSBP_ROOT / "registers" / "sources.csv").open(newline="", encoding="utf-8") as register:
+        batch = f"batches/{HERE.name}/sources.csv"
+        current = {row["key"]: row for row in csv.DictReader(register) if row["listed_in"] == batch}
+    assert {key: row["address"] for key, row in current.items()} == expected
+    assert all(int(row["cited_by"]) > 0 for row in current.values())
