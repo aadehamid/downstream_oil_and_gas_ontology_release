@@ -131,10 +131,25 @@ dsbp:sequence a owl:DatatypeProperty ;
         <https://w3id.org/ds-bp/ontology/capability/terminal-transport-execution> .
 
 <https://w3id.org/ds-bp/ontology/stream/order-to-cash> a dsbp:ValueStream ;
-    skos:definition "Customer-triggered value stream from master data readiness and quote through order, fulfillment, billing, cash application, collections, disputes, and sub-ledger close."@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html>,
+        <https://dof.ca.gov/media/docs/accounting/fiscal-resources-for-accounting/Accounts-Receivable-and-Reimbursement-Reconciliation.pdf>,
+        <https://explore.fednow.org/resources/customer-payment-flow.pdf>,
+        <https://nacm.org/pdfs/webinars/Credit-Policy-Webinar-20181105.pdf>,
+        <https://service.unece.org/trade/untdid/d11a/trmd/comdis_c.htm>,
+        <https://service.unece.org/trade/untdid/d11a/trmd/partin_c.htm>,
+        <https://service.unece.org/trade/untdid/d11a/trmd/prodat_c.htm>,
+        <https://standards.aasb.gov.au/aasb-15-mar-2020>,
+        <https://standards.aasb.gov.au/node/3451>,
+        <https://unece.org/fileadmin/DAM/trade/untdid/d17a/trmd/pricat_c.htm>,
+        <https://www.ecfr.gov/current/title-41/part-105-55>,
+        <https://www.gov.uk/government/publications/help-with-vat-compliance-controls-guidelines-for-compliance-gfc8/vat-reporting-part-7>,
+        <https://www.rfsuny.org/media/rfsuny/procedures/cash_monitoring-reconciling-unapplied-cash-receipts_pro.pdf>,
+        <https://x12.org/products/transaction-sets> ;
+    skos:definition "Maintain the reference data and commercial terms that support sales, issue quotations, manage customer orders and coordinate fulfilment, issue or record invoices, receive customer payments and apply them to receivables, and complete the period's receivables and revenue accounting. Manage customer credit, collection of unpaid receivables and disputes where they apply."@en ;
     skos:notation "vs-order-to-cash"^^xsd:string ;
-    skos:note "Evidence class I (interpretation): each value-stream process links to retained core processes. Public evidence for those processes varies. The grouping into stages and their order are the modeller's. The inherited definitions still need a public-evidence review (VS-3; DSBP-DEC-0109; decision pack 2, MV-S-4 and MV-S-6)."@en ;
+    skos:note "Evidence class I (interpretation). The grouping of work into stages and the stages' sorting order are the model's arrangement, not a sequence every sale follows. Public evidence for the linked processes varies. VS-3 reviewed the inherited Order to Cash definitions under DSBP-DEC-0143."@en ;
     skos:prefLabel "Order to Cash"@en ;
+    skos:scopeNote "This reference value stream describes the seller's work that supports sales and the receivables that result. The stage order is the reference model's arrangement. The stream has several entry points. A request for quotation or an order can start its respective exchange under the applicable terms. Reference data, commercial terms, credit policy and period close can serve several transactions and may begin independently of a request for quotation or an order. The applicable agreement, the seller's controls and the reporting framework determine which activities apply and when."@en ;
     dsbp:hasStage <https://w3id.org/ds-bp/ontology/stage/otc-billing>,
         <https://w3id.org/ds-bp/ontology/stage/otc-close>,
         <https://w3id.org/ds-bp/ontology/stage/otc-collection>,
@@ -144,8 +159,8 @@ dsbp:sequence a owl:DatatypeProperty ;
         <https://w3id.org/ds-bp/ontology/stage/otc-order-fulfilment>,
         <https://w3id.org/ds-bp/ontology/stage/otc-quote-sale>,
         <https://w3id.org/ds-bp/ontology/stage/otc-receipt> ;
-    dsbp:outcome "Cash collected, disputes resolved, revenue recognized, AR sub-ledger closed"^^xsd:string ;
-    dsbp:trigger "Customer quote request / order"^^xsd:string ;
+    dsbp:outcome "Sales and receivables are accounted for under the applicable rules. Payments received are applied where possible. Outstanding and unapplied amounts and any open disputes have a recorded status."^^xsd:string ;
+    dsbp:trigger "The seller starts commercial work on a prospective or agreed sale. Reference-data setup and period-close work can start separately."^^xsd:string ;
     dsbp:usesCapabilityInStream <https://w3id.org/ds-bp/ontology/capability/otc-billing>,
         <https://w3id.org/ds-bp/ontology/capability/otc-cash-application>,
         <https://w3id.org/ds-bp/ontology/capability/otc-close>,
@@ -295,9 +310,17 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dsbp:sequence 7 .
 
 <https://w3id.org/ds-bp/ontology/stage/otc-credit-risk> a dsbp:Stage ;
-    skos:definition "This process group houses the processes involved in assessing, measuring, and managing credit risk. It also includes maintaining policies and analyzing portfolio credit risk."@en ;
+    dcterms:source <https://nacm.org/pdfs/webinars/Credit-Policy-Webinar-20181105.pdf>,
+        <https://v.icbc.com.cn/userfiles/resources/icbc/haiwai/abudhabi/abudhabifinancialstatementsfortheyearended31december2023.pdf>,
+        <https://www.phillips66lubricants.com/terms-conditions/>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029525000012/mpc-20241231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470125000074/psx-20241231.htm>,
+        <https://www.valero.com/sites/default/files/valero-documents/2023-Valero-GTC-US-Domestic-Final.pdf>,
+        <https://www.worldfuel.com/wp-content/uploads/2026/09/202609_GSD_OTH_NAM_PDF_land-refined-products-north-america-general-terms-and-conditions.pdf> ;
+    skos:definition "Maintain credit policies, assess customers' creditworthiness, establish credit limits and credit risk classifications, review credit limits and, where the credit policy provides for it, credit risk classifications, monitor credit exposure against limits, withdraw and restore eligibility to buy on credit, and assess aggregate credit exposure and its concentration across the seller's customers."@en ;
     skos:notation "stg-otc-credit-risk"^^xsd:string ;
     skos:prefLabel "Credit and Risk"@en ;
+    skos:scopeNote "The grouping is a model interpretation. The operator disclosures illustrate credit exposure and limits. NACM guidance describes credit policy and risk profiles. Reviewing a risk classification applies where the seller's policy provides for it. Collecting unpaid receivables and accounting for credit losses are separate."@en ;
     dsbp:hasProcess <https://w3id.org/ds-bp/ontology/value-stream-process/otc-analyze-portfolio-credit-risk>,
         <https://w3id.org/ds-bp/ontology/value-stream-process/otc-customer-closure-reinstatement>,
         <https://w3id.org/ds-bp/ontology/value-stream-process/otc-establish-credit-limit-risk-code>,
@@ -356,9 +379,18 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dsbp:sequence 4 .
 
 <https://w3id.org/ds-bp/ontology/stage/otc-quote-sale> a dsbp:Stage ;
-    skos:definition "This process group houses the processes involved with supporting and executing commercial transactions (i.e., policies, terms & contracts, financing & payment methods, quotes & renewals) along with managing the revenue plan and analyzing customer profitability."@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html>,
+        <https://fuel.premierpetroleum.com/tindell-marketing-financing-solutions/>,
+        <https://www.accaglobal.com/content/dam/ACCA_Global/Technical/Guides/Budgeting.doc>,
+        <https://www.accaglobal.com/content/dam/ACCA_Global/Technical/fin/Profitability-and-cost-analysis-An-Eye-on-Value.pdf>,
+        <https://www.legislation.gov.au/F2017L00223/2025-02-22/2025-02-22/text/original/epub/OEBPS/document_1/document_1.html>,
+        <https://www.sec.gov/Archives/edgar/data/1552000/000155200016000145/ex105supplyagreement.htm>,
+        <https://www.valero.com/sites/default/files/valero-documents/2023-Valero-GTC-US-Domestic-Final.pdf>,
+        <https://www.worldfuel.com/wp-content/uploads/2026/09/202609_GSD_OTH_NAM_PDF_land-refined-products-north-america-general-terms-and-conditions.pdf> ;
+    skos:definition "Maintain the seller's commercial policies and payment methods, plus customer financing options where part of the commercial offering. Issue quotations and renewal terms, establish agreed commercial terms and contracts, prepare and monitor the revenue plan, and analyze customer profitability."@en ;
     skos:notation "stg-otc-quote-sale"^^xsd:string ;
     skos:prefLabel "Quote and Sale"@en ;
+    skos:scopeNote "The grouping is a model interpretation. UBL describes quotations. The applicable terms and law govern contracts and renewal. Financing is conditional and separate from deciding customer credit. The revenue plan and profitability analysis support commercial work."@en ;
     dsbp:hasProcess <https://w3id.org/ds-bp/ontology/value-stream-process/otc-analyze-customer-profitability>,
         <https://w3id.org/ds-bp/ontology/value-stream-process/otc-define-financing-payment-methods>,
         <https://w3id.org/ds-bp/ontology/value-stream-process/otc-develop-monitor-revenue-plan>,
@@ -447,16 +479,20 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-collections> .
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/otc-analyze-customer-profitability> a dsbp:ValueStreamProcess ;
-    skos:definition "This process contains the sub-processes to analyze the costs of customers against the revenue they provide, and generate insights that may inform changes or adjustments in commercial terms in specific accounts or more broadly inform the strategy associated with commercial terms."@en ;
+    dcterms:source <https://www.accaglobal.com/content/dam/ACCA_Global/Technical/fin/Profitability-and-cost-analysis-An-Eye-on-Value.pdf> ;
+    skos:definition "Allocate revenues and costs to customers on an agreed basis and compare them to assess customer profitability."@en ;
     skos:notation "p-otc-analyze-customer-profitability"^^xsd:string ;
     skos:prefLabel "Analyze Customer Profitability"@en ;
+    skos:scopeNote "The accounting guidance illustrates allocation and comparison by customer. The period and allocation basis follow the defined analysis."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000609> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-quote-sale> .
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/otc-analyze-portfolio-credit-risk> a dsbp:ValueStreamProcess ;
-    skos:definition "This process contains the sub-processes associated analyzing and developing insights associated with the health of the AR portfolio.  Additionally, contains the sub-processes for defining and refining the parameters for risk tolerances within the portfolio as well as approvals and escalations for exceptions."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1534701/000153470125000074/psx-20241231.htm> ;
+    skos:definition "Assess aggregate credit exposure and its concentration across the seller's customers."@en ;
     skos:notation "p-otc-analyze-portfolio-credit-risk"^^xsd:string ;
     skos:prefLabel "Analyze Portfolio Credit Risk"@en ;
+    skos:scopeNote "The grouping is a model interpretation. The Phillips 66 disclosure illustrates concentration in a trade receivables portfolio. The calculation and portfolio boundaries follow the applicable credit arrangements. Credit-loss accounting belongs to Close."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000622> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-customer-credit> .
 
@@ -526,16 +562,27 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-billing> .
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/otc-customer-closure-reinstatement> a dsbp:ValueStreamProcess ;
-    skos:definition "This process contains the sub-processes to perform customer credit line closure and reinstatements as it relates to the ability to accept and process orders to a specific customer on a credit basis."@en ;
+    dcterms:source <https://www.phillips66lubricants.com/terms-conditions/>,
+        <https://www.sec.gov/Archives/edgar/data/1562039/000156203913000011/a09-2012ex107csta2.htm>,
+        <https://www.valero.com/sites/default/files/valero-documents/2023-Valero-GTC-US-Domestic-Final.pdf>,
+        <https://www.worldfuel.com/wp-content/uploads/2026/09/202609_GSD_OTH_NAM_PDF_land-refined-products-north-america-general-terms-and-conditions.pdf> ;
+    skos:definition "Withdraw or suspend a customer's eligibility to buy on credit where the applicable credit terms or policy allow, and restore it only through a credit approval under those terms or policy."@en ;
     skos:notation "p-otc-customer-closure-reinstatement"^^xsd:string ;
     skos:prefLabel "Perform Customer Closure and Reinstatement"@en ;
+    skos:scopeNote "Eligibility concerns buying on credit. The examples illustrate withdrawal of credit availability and approval under the applicable terms. Resuming deliveries or approving an individual transaction does not reinstate a closed credit line. The conditions for reinstating a closed line remain open."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000623> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-customer-credit> .
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/otc-define-financing-payment-methods> a dsbp:ValueStreamProcess ;
-    skos:definition "This process contains the sub-processes to define payment methods and financing options being made available to the customers in the stages leading to pricing and quoting activities with the potential customers."@en ;
+    dcterms:source <https://fuel.premierpetroleum.com/tindell-marketing-financing-solutions/>,
+        <https://www.legislation.gov.au/F2017L00223/2025-02-22/2025-02-22/text/original/epub/OEBPS/document_1/document_1.html>,
+        <https://www.sec.gov/Archives/edgar/data/1562039/000156203913000011/a09-2012ex107csta2.htm>,
+        <https://www.valero.com/sites/default/files/valero-documents/2023-Valero-GTC-US-Domestic-Final.pdf>,
+        <https://www.worldfuel.com/wp-content/uploads/2026/09/202609_GSD_OTH_NAM_PDF_land-refined-products-north-america-general-terms-and-conditions.pdf> ;
+    skos:definition "Define the payment methods and payment conditions the seller makes available to customers under its commercial terms and, where a customer financing arrangement forms part of its commercial offering, the financing options it offers or arranges for customers."@en ;
     skos:notation "p-otc-define-financing-payment-methods"^^xsd:string ;
     skos:prefLabel "Define Financing and Payment Methods"@en ;
+    skos:scopeNote "The placement is a model interpretation. The Oilcode and operator terms illustrate payment conditions. The Premier Petroleum programme illustrates a separate equipment and working-capital financing arrangement. Trade credit and credit support follow their own terms."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000608> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-quote-sale> .
 
@@ -549,9 +596,11 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-billing> .
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/otc-develop-monitor-revenue-plan> a dsbp:ValueStreamProcess ;
-    skos:definition "This process contains the sub-processes to develop and monitor the revenue plan on the basis of past, actual and expected future sales, to guide quote development, support product allocation, and promotion development.  Additionally, this is a key part of monthly, quarterly, and annual planning and forecasting processes."@en ;
+    dcterms:source <https://www.accaglobal.com/content/dam/ACCA_Global/Technical/Guides/Budgeting.doc> ;
+    skos:definition "Prepare the seller's plan of expected sales revenue from its sales forecasts and compare actual revenue with the plan over the planning period."@en ;
     skos:notation "p-otc-develop-monitor-revenue-plan"^^xsd:string ;
     skos:prefLabel "Develop and Monitor Revenue Plan"@en ;
+    skos:scopeNote "The placement and sales revenue planning period are model choices. ACCA guidance illustrates using a forecast to prepare a plan and comparing actual income with budget. The seller's plan is distinct from an order forecast communicated by the buyer."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000607> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-quote-sale> .
 
@@ -565,16 +614,23 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-collections> .
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/otc-establish-commercial-terms-contracts> a dsbp:ValueStreamProcess ;
-    skos:definition "This process contains the sub-processes to establish and execute commercial contracts, licenses, agreements with customers and/or partners.  It incorporates the steps of drafting, approving, executing and sending the commercial contract with the commercial terms and conditions to be included in commercial contracts."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1552000/000155200016000145/ex105supplyagreement.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1562039/000156203913000011/a09-2012ex107csta2.htm> ;
+    skos:definition "Prepare and agree with the customer the commercial terms that govern a sale or supply arrangement, and record the resulting agreement."@en ;
     skos:notation "p-otc-establish-commercial-terms-contracts"^^xsd:string ;
     skos:prefLabel "Establish Commercial Terms and Contracts"@en ;
+    skos:scopeNote "The commercial terms and applicable law govern when an agreement is formed. The operator agreements illustrate the terms of individual transactions."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000605> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-quote-sale> .
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/otc-establish-credit-limit-risk-code> a dsbp:ValueStreamProcess ;
-    skos:definition "This process contains the sub-processes to assess the customer's creditworthiness in order to establish the customer's credit limit and assign a risk code (e.g., risk rating and risk category). The credit assessment is largely based on customer financials and third party credit agency scores."@en ;
+    dcterms:source <https://nacm.org/pdfs/webinars/Credit-Policy-Webinar-20181105.pdf>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029525000012/mpc-20241231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470125000074/psx-20241231.htm> ;
+    skos:definition "Assess a customer's creditworthiness, set its credit limit and assign its credit risk classification."@en ;
     skos:notation "p-otc-establish-credit-limit-risk-code"^^xsd:string ;
     skos:prefLabel "Establish Credit Limit and Risk Code"@en ;
+    skos:scopeNote "NACM describes trade credit risk profiles. The operator disclosures illustrate credit assessment and setting a counterparty limit. The applicable policy governs the method and sources used."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000620> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-customer-credit> .
 
@@ -598,16 +654,21 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-collections> .
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/otc-issue-quotes-renewals> a dsbp:ValueStreamProcess ;
-    skos:definition "This process contains the sub-processes to initiate, issue and close quotes and renewals when requested by, or targeted to the customer for a particular product and service. It also includes managing responses to RFPs and creating sale contracts."@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html>,
+        <https://www.legislation.gov.au/F2017L00223/2025-02-22/2025-02-22/text/original/epub/OEBPS/document_1/document_1.html> ;
+    skos:definition "Prepare and communicate quotations to customers, and communicate the terms on which an existing sales arrangement may be renewed or extended where renewal is available."@en ;
     skos:notation "p-otc-issue-quotes-renewals"^^xsd:string ;
     skos:prefLabel "Issue Quotes and Renewals"@en ;
+    skos:scopeNote "UBL describes the quotation exchange. The Australian Oilcode illustrates the conditions for renewing a fuel re-selling agreement in that jurisdiction. The applicable terms govern whether renewal is available."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000606> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-quote-sale> .
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/otc-maintain-credit-policies> a dsbp:ValueStreamProcess ;
-    skos:definition "This process contains the sub-processes to maintain the customer credit policies and aims at driving the strategic and tactical use of credit as a tool to support the sales strategy while managing credit related losses (i.e., bad debt) to the desired target."@en ;
+    dcterms:source <https://nacm.org/pdfs/webinars/Credit-Policy-Webinar-20181105.pdf> ;
+    skos:definition "Maintain the seller's rules for assessing customer credit risk, establishing and extending credit limits, setting credit payment terms and approving credit decisions."@en ;
     skos:notation "p-otc-maintain-credit-policies"^^xsd:string ;
     skos:prefLabel "Maintain Credit Policies"@en ;
+    skos:scopeNote "The trade association guidance describes possible policy content. The applicable policy assigns decision authority."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000619> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-customer-credit> .
 
@@ -686,9 +747,12 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-cash-application> .
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/otc-monitor-credit-against-limit> a dsbp:ValueStreamProcess ;
-    skos:definition "This process contains the sub-processes to monitor, evaluate, and release credit order blocks - i.e., orders “held” in queue due to systematic holds triggered by credit based violations usually set based on the credit risk category (a customer master attribute).  It also triggers potential reviews and revisions of the credit limit."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1534701/000153470125000074/psx-20241231.htm>,
+        <https://www.valero.com/sites/default/files/valero-documents/2023-Valero-GTC-US-Domestic-Final.pdf> ;
+    skos:definition "Compare a customer's credit exposure with its approved credit limit and, when the limit is exceeded, decide or refer the response allowed by the applicable credit terms or policy."@en ;
     skos:notation "p-otc-monitor-credit-against-limit"^^xsd:string ;
     skos:prefLabel "Monitor Credit Against Limit"@en ;
+    skos:scopeNote "The operator passages give examples of monitoring exposure and responding where the credit limit is exceeded. Applying a hold to an individual order belongs to the processes that apply the approved controls."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000621> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-customer-credit> .
 
@@ -776,10 +840,14 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-close> .
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/otc-review-credit-limit-risk-code> a dsbp:ValueStreamProcess ;
-    skos:definition "This process contains the sub-processes to review the existing customers' creditworthiness to revise the customer's credit limit and risk code.  The credit assessment is conducted based on information from customer financials, third party credit agencies and past order / credit history with the organization."@en ;
+    dcterms:source <https://nacm.org/pdfs/webinars/Credit-Policy-Webinar-20181105.pdf>,
+        <https://v.icbc.com.cn/userfiles/resources/icbc/haiwai/abudhabi/abudhabifinancialstatementsfortheyearended31december2023.pdf>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029525000012/mpc-20241231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470125000074/psx-20241231.htm> ;
+    skos:definition "Reassess a customer's creditworthiness and decide whether to keep or change its credit limit and, where the seller's credit policy provides for it, its credit risk classification."@en ;
     skos:notation "p-otc-review-credit-limit-risk-code"^^xsd:string ;
     skos:prefLabel "Review Credit Limit and Risk Code"@en ;
-    skos:scopeNote "Realizes Establish Credit Limit & Risk Code (DSBP-P-000620), whose scope includes periodic and event-triggered reviews of the limit and risk code (1.2's decision of 2026-10-23). Monitor Credit Against Limit (DSBP-P-000621) watches exposure against a limit and does not revise it."@en ;
+    skos:scopeNote "Reviewing a risk classification is a model choice conditional on the seller's policy. The banking example illustrates reassessing an assigned rating. The operator filings support reassessing creditworthiness. The evidence leaves the trigger and timing to policy. The existing realization is Establish Credit Limit & Risk Code (DSBP-P-000620), whose model scope includes periodic and event-triggered reviews under its policy. Monitor Credit Against Limit (DSBP-P-000621) watches exposure against a limit."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000620> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-customer-credit> .
 
@@ -896,25 +964,11 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dcterms:title "NIST Handbook 44, Section 3.30, Liquid-Measuring Devices"@en ;
     dsbp:accessDate "2026-12-03"^^xsd:date .
 
-<https://www.sec.gov/Archives/edgar/data/1562039/000156203913000011/a09-2012ex107csta2.htm> a dcterms:BibliographicResource ;
-    dcterms:description "Exhibit B § 6(c) sets the quantity basis used to calculate the seller's invoice under the agreement."@en ;
-    dcterms:hasVersion "SEC exhibit 10.7, agreement with Exhibit B"@en ;
-    dcterms:publisher "Valero and CST Marketing and Supply Company"@en ;
-    dcterms:title "Valero and CST sale agreement"@en ;
-    dsbp:accessDate "2026-12-04"^^xsd:date .
-
 <https://www.worksafebc.com/en/law-policy/occupational-health-safety/searchable-ohs-regulation/ohs-guidelines/guidelines-part-04#SectionNumber:G4.22.2> a dcterms:BibliographicResource ;
     dcterms:hasVersion "G4.22.2-1 reissued September 22, 2008"@en ;
     dcterms:publisher "WorkSafeBC"@en ;
     dcterms:title "G4.22.2-1 Mandatory prepayment for fuel"@en ;
     dsbp:accessDate "2026-12-03"^^xsd:date .
-
-<https://explore.fednow.org/resources/customer-payment-flow.pdf> a dcterms:BibliographicResource ;
-    dcterms:description "Steps 6–9 distinguish settlement by the rail, advice, funds availability and confirmation of posting."@en ;
-    dcterms:hasVersion "Published guide as read on access date"@en ;
-    dcterms:publisher "Federal Reserve Banks"@en ;
-    dcterms:title "FedNow Readiness Guide: Customer Payment Flow"@en ;
-    dsbp:accessDate "2026-12-04"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/capability/commercial-risk-position-management> a dsbp:Capability ;
     skos:definition "EOD valuation of positions against closing prices; official daily P&L, VaR, and risk metrics."@en ;
@@ -987,9 +1041,13 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000427> .
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/otc-maintain-commercial-policies> a dsbp:ValueStreamProcess ;
-    skos:definition "This process contains the sub-processes associated with maintaining the underlying policies associated with commercial terms (e.g., payment terms, discounts, rebates).  It aims at establishing a common standard understanding of the commercial terms to establish contracts between seller, partners, and buyer."@en ;
+    dcterms:source <https://www.phillips66lubricants.com/terms-conditions/>,
+        <https://www.valero.com/sites/default/files/valero-documents/2023-Valero-GTC-US-Domestic-Final.pdf>,
+        <https://www.worldfuel.com/wp-content/uploads/2026/09/202609_GSD_OTH_NAM_PDF_land-refined-products-north-america-general-terms-and-conditions.pdf> ;
+    skos:definition "Maintain the seller's standing commercial terms and the rules for which of those terms it offers to customers."@en ;
     skos:notation "p-otc-maintain-commercial-policies"^^xsd:string ;
     skos:prefLabel "Maintain Commercial Policies"@en ;
+    skos:scopeNote "The grouping is a model interpretation. The operator terms give examples of standing commercial terms. Credit policy governs whether a customer may buy on credit."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000602> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-quote-sale> .
 
@@ -1016,25 +1074,25 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dcterms:title "Council Directive 2006/112/EC on the common system of value added tax"@en ;
     dsbp:accessDate "2026-12-04"^^xsd:date .
 
+<https://explore.fednow.org/resources/customer-payment-flow.pdf> a dcterms:BibliographicResource ;
+    dcterms:description "Steps 6–9 distinguish settlement by the rail, advice, funds availability and confirmation of posting."@en ;
+    dcterms:hasVersion "Published guide as read on access date"@en ;
+    dcterms:publisher "Federal Reserve Banks"@en ;
+    dcterms:title "FedNow Readiness Guide: Customer Payment Flow"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
+<https://fuel.premierpetroleum.com/tindell-marketing-financing-solutions/> a dcterms:BibliographicResource ;
+    dcterms:description "The programme offers equipment financing and leasing to Premier Petroleum customers as a distinct commercial offering."@en ;
+    dcterms:hasVersion "Published customer programme as read on access date"@en ;
+    dcterms:publisher "Premier Petroleum"@en ;
+    dcterms:title "Tindell Marketing – Financing Solutions"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
 <https://nacm.org/pdfs/white-papers/Whitepaper-Metrics-apr23.pdf> a dcterms:BibliographicResource ;
     dcterms:description "Key Findings gives an example of goal-setting for DSO. How Others Measure Credit Department Performance lists collections relative to the amount available to collect for the month."@en ;
     dcterms:hasVersion "April 2023 web copy"@en ;
     dcterms:publisher "National Association of Credit Management"@en ;
     dcterms:title "The Art of Measuring Modern Credit Department Performance"@en ;
-    dsbp:accessDate "2026-12-04"^^xsd:date .
-
-<https://service.unece.org/trade/untdid/d11a/trmd/partin_c.htm> a dcterms:BibliographicResource ;
-    dcterms:description "§ 1.3 Trading-partner identification and maintaining party master data files."@en ;
-    dcterms:hasVersion "D.11A"@en ;
-    dcterms:publisher "UNECE"@en ;
-    dcterms:title "Party information message (PARTIN)"@en ;
-    dsbp:accessDate "2026-12-04"^^xsd:date .
-
-<https://service.unece.org/trade/untdid/d11a/trmd/prodat_c.htm> a dcterms:BibliographicResource ;
-    dcterms:description "§ 1.1 Product identity and description as master data and updates to submitted product information."@en ;
-    dcterms:hasVersion "D.11A"@en ;
-    dcterms:publisher "UNECE"@en ;
-    dcterms:title "Product data message (PRODAT)"@en ;
     dsbp:accessDate "2026-12-04"^^xsd:date .
 
 <https://service.unece.org/trade/untdid/d11a/trmd/retins_c.htm> a dcterms:BibliographicResource ;
@@ -1044,18 +1102,18 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dcterms:title "Instruction for returns message (RETINS)"@en ;
     dsbp:accessDate "2026-12-04"^^xsd:date .
 
-<https://standards.aasb.gov.au/node/3451> a dcterms:BibliographicResource ;
-    dcterms:description "Paragraph 5.5.15 addresses loss allowances for qualifying receivables and contract assets. Paragraph 5.4.4 separately addresses write-off."@en ;
-    dcterms:hasVersion "December 2022 compilation"@en ;
-    dcterms:publisher "Australian Accounting Standards Board"@en ;
-    dcterms:title "AASB 9 Financial Instruments, Chapter 5 Measurement"@en ;
-    dsbp:accessDate "2026-12-04"^^xsd:date .
-
 <https://unece.org/fileadmin/DAM/trade/untdid/d17a/trmd/delfor_c.htm> a dcterms:BibliographicResource ;
     dcterms:description "§ 1.3.1 distinguishes firm delivery dates and quantities from forecasted production requirements."@en ;
     dcterms:hasVersion "D.17A"@en ;
     dcterms:publisher "UNECE"@en ;
     dcterms:title "Delivery schedule message (DELFOR)"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
+<https://v.icbc.com.cn/userfiles/resources/icbc/haiwai/abudhabi/abudhabifinancialstatementsfortheyearended31december2023.pdf> a dcterms:BibliographicResource ;
+    dcterms:description "Credit risk describes reviewing counterparty credit quality and revising the assigned risk ratings in this bank's model."@en ;
+    dcterms:hasVersion "2023 financial statements"@en ;
+    dcterms:publisher "Industrial and Commercial Bank of China, Abu Dhabi Branch"@en ;
+    dcterms:title "ICBC Abu Dhabi financial statements for 2023"@en ;
     dsbp:accessDate "2026-12-04"^^xsd:date .
 
 dsbp:MeasureLink a owl:Class ;
@@ -1077,6 +1135,20 @@ dsbp:MeasureLink a owl:Class ;
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000400> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/market-intelligence> .
 
+<https://www.accaglobal.com/content/dam/ACCA_Global/Technical/Guides/Budgeting.doc> a dcterms:BibliographicResource ;
+    dcterms:description "Sections 2 and 6 address sales forecasts for budgets and comparing actual income with budget."@en ;
+    dcterms:hasVersion "Published guide as read on access date"@en ;
+    dcterms:publisher "ACCA"@en ;
+    dcterms:title "Budgeting"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
+<https://www.accaglobal.com/content/dam/ACCA_Global/Technical/fin/Profitability-and-cost-analysis-An-Eye-on-Value.pdf> a dcterms:BibliographicResource ;
+    dcterms:description "The report describes allocating revenues and costs to dimensions and analyzing customer and channel profitability."@en ;
+    dcterms:hasVersion "2016 report"@en ;
+    dcterms:publisher "ACCA and KPMG"@en ;
+    dcterms:title "Profitability and Cost Analysis: An Eye on Value"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
 <https://www.chase.com/business/support/payments/pos-terminal> a dcterms:BibliographicResource ;
     dcterms:description "Settling open transactions describes manual batch settlement for merchants using this terminal when automatic settlement is disabled."@en ;
     dcterms:hasVersion "Published guide as read on access date"@en ;
@@ -1091,6 +1163,41 @@ dsbp:MeasureLink a owl:Class ;
     dcterms:title "31 CFR 904.1, Prompt referral"@en ;
     dsbp:accessDate "2026-12-04"^^xsd:date .
 
+<https://www.omg.org/spec/BPMN/2.0.2/PDF> a dcterms:BibliographicResource ;
+    dcterms:description "Chapter 10 describes process activities, events, gateways and sequence flows."@en ;
+    dcterms:hasVersion "2.0.2"@en ;
+    dcterms:publisher "Object Management Group"@en ;
+    dcterms:title "Business Process Model and Notation"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
+<https://www.sec.gov/Archives/edgar/data/1552000/000155200016000145/ex105supplyagreement.htm> a dcterms:BibliographicResource ;
+    dcterms:description "Sections 3 and 4 state quantity and price terms under this agreement, including relevant terminals."@en ;
+    dcterms:hasVersion "SEC exhibit 10.5"@en ;
+    dcterms:publisher "Marathon Petroleum Company and HSM"@en ;
+    dcterms:title "Guaranteed Supply Agreement"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
+<https://service.unece.org/trade/untdid/d11a/trmd/partin_c.htm> a dcterms:BibliographicResource ;
+    dcterms:description "§ 1.3 Trading-partner identification and maintaining party master data files."@en ;
+    dcterms:hasVersion "D.11A"@en ;
+    dcterms:publisher "UNECE"@en ;
+    dcterms:title "Party information message (PARTIN)"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
+<https://service.unece.org/trade/untdid/d11a/trmd/prodat_c.htm> a dcterms:BibliographicResource ;
+    dcterms:description "§ 1.1 Product identity and description as master data and updates to submitted product information."@en ;
+    dcterms:hasVersion "D.11A"@en ;
+    dcterms:publisher "UNECE"@en ;
+    dcterms:title "Product data message (PRODAT)"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
+<https://standards.aasb.gov.au/node/3451> a dcterms:BibliographicResource ;
+    dcterms:description "Paragraph 5.5.15 addresses loss allowances for qualifying receivables and contract assets. Paragraph 5.4.4 separately addresses write-off."@en ;
+    dcterms:hasVersion "December 2022 compilation"@en ;
+    dcterms:publisher "Australian Accounting Standards Board"@en ;
+    dcterms:title "AASB 9 Financial Instruments, Chapter 5 Measurement"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
 <https://www.gov.uk/government/publications/help-with-vat-compliance-controls-guidelines-for-compliance-gfc8/vat-reporting-part-7> a dcterms:BibliographicResource ;
     dcterms:description "Reconciliation checks, control point 1, calls for reconciling VAT reports to ledger VAT accounts and documenting differences."@en ;
     dcterms:hasVersion "GFC8 public guidance as read on access date"@en ;
@@ -1099,11 +1206,34 @@ dsbp:MeasureLink a owl:Class ;
     dcterms:title "VAT reporting (part 7)"@en ;
     dsbp:accessDate "2026-12-04"^^xsd:date .
 
-<https://www.omg.org/spec/BPMN/2.0.2/PDF> a dcterms:BibliographicResource ;
-    dcterms:description "Chapter 10 describes process activities, events, gateways and sequence flows."@en ;
-    dcterms:hasVersion "2.0.2"@en ;
-    dcterms:publisher "Object Management Group"@en ;
-    dcterms:title "Business Process Model and Notation"@en ;
+<https://www.legislation.gov.au/F2017L00223/2025-02-22/2025-02-22/text/original/epub/OEBPS/document_1/document_1.html> a dcterms:BibliographicResource ;
+    dcterms:description "Clauses 31 and 32 and Schedule 1 items 12 and 21.4 illustrate payment conditions and renewal under the specified fuel resale arrangements."@en ;
+    dcterms:hasVersion "Consolidated text, 22 February 2025"@en ;
+    dcterms:issued "2025-02-22"^^xsd:date ;
+    dcterms:publisher "Commonwealth of Australia"@en ;
+    dcterms:title "Competition and Consumer (Industry Codes—Oil) Regulations 2017"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
+<https://www.phillips66lubricants.com/terms-conditions/> a dcterms:BibliographicResource ;
+    dcterms:description "Payment; Credit describes conditions permitting suspension of deliveries or requiring cash in advance."@en ;
+    dcterms:hasVersion "Published terms as read on access date"@en ;
+    dcterms:publisher "Phillips 66 Lubricants"@en ;
+    dcterms:title "Terms & Conditions"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
+<https://www.sec.gov/Archives/edgar/data/1510295/000151029525000012/mpc-20241231.htm> a dcterms:BibliographicResource ;
+    dcterms:description "MPLX Counterparty Risk describes assessing customer financial condition before transactions and monitoring the appropriateness of credit terms."@en ;
+    dcterms:hasVersion "2024 annual filing"@en ;
+    dcterms:issued "2025-02-27"^^xsd:date ;
+    dcterms:publisher "Marathon Petroleum Corporation"@en ;
+    dcterms:title "Marathon Petroleum Corporation Form 10-K for 2024"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
+<https://www.sec.gov/Archives/edgar/data/1562039/000156203913000011/a09-2012ex107csta2.htm> a dcterms:BibliographicResource ;
+    dcterms:description "Exhibit B § 6(c) sets the quantity basis used to calculate the seller's invoice under the agreement."@en ;
+    dcterms:hasVersion "SEC exhibit 10.7, agreement with Exhibit B"@en ;
+    dcterms:publisher "Valero and CST Marketing and Supply Company"@en ;
+    dcterms:title "Valero and CST sale agreement"@en ;
     dsbp:accessDate "2026-12-04"^^xsd:date .
 
 <https://service.unece.org/trade/untdid/d11a/trmd/comdis_c.htm> a dcterms:BibliographicResource ;
@@ -1118,20 +1248,6 @@ dsbp:MeasureLink a owl:Class ;
     dcterms:hasVersion "D.17A"@en ;
     dcterms:publisher "UNECE"@en ;
     dcterms:title "Price/sales catalogue message (PRICAT)"@en ;
-    dsbp:accessDate "2026-12-04"^^xsd:date .
-
-<https://www.ecfr.gov/current/title-41/part-105-55> a dcterms:BibliographicResource ;
-    dcterms:description "§ 105-55.009(a) covers agency follow-up. § 105-55.020 covers compromise and the written agreement used in the stated installment case."@en ;
-    dcterms:hasVersion "eCFR as read on access date"@en ;
-    dcterms:publisher "US General Services Administration"@en ;
-    dcterms:title "41 CFR Part 105-55, Collection of Claims Owed the United States"@en ;
-    dsbp:accessDate "2026-12-04"^^xsd:date .
-
-<https://www.rfsuny.org/media/rfsuny/procedures/cash_monitoring-reconciling-unapplied-cash-receipts_pro.pdf> a dcterms:BibliographicResource ;
-    dcterms:description "Posting and monitoring examples distinguish unapplied receipts from receipts posted to outstanding invoices."@en ;
-    dcterms:hasVersion "Published procedure as read on access date"@en ;
-    dcterms:publisher "Research Foundation for SUNY"@en ;
-    dcterms:title "Monitoring and Reconciling Unapplied Cash Receipts"@en ;
     dsbp:accessDate "2026-12-04"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/capability/otc-billing> a dsbp:Capability ;
@@ -1156,18 +1272,32 @@ dsbp:MeasureLink a owl:Class ;
     dsbp:alignsToProcessGroup <https://w3id.org/ds-bp/ontology/process/DSBP-P-000639>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000651> .
 
+<https://www.ecfr.gov/current/title-41/part-105-55> a dcterms:BibliographicResource ;
+    dcterms:description "§ 105-55.009(a) covers agency follow-up. § 105-55.020 covers compromise and the written agreement used in the stated installment case."@en ;
+    dcterms:hasVersion "eCFR as read on access date"@en ;
+    dcterms:publisher "US General Services Administration"@en ;
+    dcterms:title "41 CFR Part 105-55, Collection of Claims Owed the United States"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
+<https://www.rfsuny.org/media/rfsuny/procedures/cash_monitoring-reconciling-unapplied-cash-receipts_pro.pdf> a dcterms:BibliographicResource ;
+    dcterms:description "Posting and monitoring examples distinguish unapplied receipts from receipts posted to outstanding invoices."@en ;
+    dcterms:hasVersion "Published procedure as read on access date"@en ;
+    dcterms:publisher "Research Foundation for SUNY"@en ;
+    dcterms:title "Monitoring and Reconciling Unapplied Cash Receipts"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
+<https://nacm.org/pdfs/webinars/Credit-Policy-Webinar-20181105.pdf> a dcterms:BibliographicResource ;
+    dcterms:description "Credit Risk Management and Credit Policy Structure address credit policy, setting and extending limits, risk profiles, payment terms and approval."@en ;
+    dcterms:hasVersion "2018 webinar materials"@en ;
+    dcterms:publisher "National Association of Credit Management"@en ;
+    dcterms:title "Creating a Company Credit Policy"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
 <https://service.unece.org/trade/untdid/d11a/trmd/remadv_c.htm> a dcterms:BibliographicResource ;
     dcterms:description "§ 1.3 defines remittance advice. § 4.1.2 segments 0210 and 0220 identify referenced documents and the amounts due or to be remitted. Segment 0310 describes adjustment amounts for each reference document."@en ;
     dcterms:hasVersion "D.11A"@en ;
     dcterms:publisher "UNECE"@en ;
     dcterms:title "Remittance advice message (REMADV)"@en ;
-    dsbp:accessDate "2026-12-04"^^xsd:date .
-
-<https://standards.aasb.gov.au/aasb-15-mar-2020> a dcterms:BibliographicResource ;
-    dcterms:description "Paragraph 108 defines a receivable by the unconditional right to consideration. Paragraph 31 addresses revenue recognition on satisfying performance obligations. Paragraph 107 distinguishes the contract asset from amounts presented as a receivable."@en ;
-    dcterms:hasVersion "AASB 15, March 2020 compilation"@en ;
-    dcterms:publisher "Australian Accounting Standards Board"@en ;
-    dcterms:title "Revenue from Contracts with Customers"@en ;
     dsbp:accessDate "2026-12-04"^^xsd:date .
 
 dsbp:MeasureRelationship a skos:ConceptScheme ;
@@ -1227,10 +1357,33 @@ dsbp:ValueStream a owl:Class ;
     skos:scopeNote "The grouping is a model interpretation. The standards describe the information and workflow definitions. The capability covers workflow definitions alongside reference data."@en ;
     dsbp:alignsToProcessGroup <https://w3id.org/ds-bp/ontology/process/DSBP-P-000596> .
 
+<https://www.sec.gov/Archives/edgar/data/1534701/000153470125000074/psx-20241231.htm> a dcterms:BibliographicResource ;
+    dcterms:description "Market Risk and the financial statements describe counterparty credit review, limits, exposure monitoring and concentration in trade receivables."@en ;
+    dcterms:hasVersion "2024 annual filing"@en ;
+    dcterms:issued "2025-02-21"^^xsd:date ;
+    dcterms:publisher "Phillips 66"@en ;
+    dcterms:title "Phillips 66 Form 10-K for 2024"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
+<https://standards.aasb.gov.au/aasb-15-mar-2020> a dcterms:BibliographicResource ;
+    dcterms:description "Paragraph 108 defines a receivable by the unconditional right to consideration. Paragraph 31 addresses revenue recognition on satisfying performance obligations. Paragraph 107 distinguishes the contract asset from amounts presented as a receivable."@en ;
+    dcterms:hasVersion "AASB 15, March 2020 compilation"@en ;
+    dcterms:publisher "Australian Accounting Standards Board"@en ;
+    dcterms:title "Revenue from Contracts with Customers"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
 <https://w3id.org/ds-bp/ontology/capability/otc-customer-credit> a dsbp:Capability ;
-    skos:definition "This process group houses the processes involved in assessing, measuring, and managing credit risk. It also includes maintaining policies and analyzing portfolio credit risk."@en ;
+    dcterms:source <https://nacm.org/pdfs/webinars/Credit-Policy-Webinar-20181105.pdf>,
+        <https://v.icbc.com.cn/userfiles/resources/icbc/haiwai/abudhabi/abudhabifinancialstatementsfortheyearended31december2023.pdf>,
+        <https://www.phillips66lubricants.com/terms-conditions/>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029525000012/mpc-20241231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470125000074/psx-20241231.htm>,
+        <https://www.valero.com/sites/default/files/valero-documents/2023-Valero-GTC-US-Domestic-Final.pdf>,
+        <https://www.worldfuel.com/wp-content/uploads/2026/09/202609_GSD_OTH_NAM_PDF_land-refined-products-north-america-general-terms-and-conditions.pdf> ;
+    skos:definition "Ability to maintain credit policy, assess customer credit risk, establish credit limits and credit risk classifications, review credit limits and, where the credit policy provides for it, credit risk classifications, monitor exposure against limits, withdraw and restore eligibility to buy on credit, and assess aggregate credit exposure and its concentration across the seller's customers."@en ;
     skos:notation "cap-otc-customer-credit"^^xsd:string ;
     skos:prefLabel "Credit and Risk"@en ;
+    skos:scopeNote "The grouping is a model interpretation. The operator disclosures illustrate credit exposure and limits. NACM guidance describes credit policy and risk profiles. Reviewing a risk classification applies where the seller's policy provides for it. Collecting unpaid receivables and accounting for credit losses are separate."@en ;
     dsbp:alignsToProcessGroup <https://w3id.org/ds-bp/ontology/process/DSBP-P-000618> .
 
 <https://w3id.org/ds-bp/ontology/capability/otc-order-management> a dsbp:Capability ;
@@ -1245,10 +1398,26 @@ dsbp:ValueStream a owl:Class ;
     dsbp:alignsToProcessGroup <https://w3id.org/ds-bp/ontology/process/DSBP-P-000611> .
 
 <https://w3id.org/ds-bp/ontology/capability/otc-quote-sale> a dsbp:Capability ;
-    skos:definition "This process group houses the processes involved with supporting and executing commercial transactions (i.e., policies, terms & contracts, financing & payment methods, quotes & renewals) along with managing the revenue plan and analyzing customer profitability."@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html>,
+        <https://fuel.premierpetroleum.com/tindell-marketing-financing-solutions/>,
+        <https://www.accaglobal.com/content/dam/ACCA_Global/Technical/Guides/Budgeting.doc>,
+        <https://www.accaglobal.com/content/dam/ACCA_Global/Technical/fin/Profitability-and-cost-analysis-An-Eye-on-Value.pdf>,
+        <https://www.legislation.gov.au/F2017L00223/2025-02-22/2025-02-22/text/original/epub/OEBPS/document_1/document_1.html>,
+        <https://www.sec.gov/Archives/edgar/data/1552000/000155200016000145/ex105supplyagreement.htm>,
+        <https://www.valero.com/sites/default/files/valero-documents/2023-Valero-GTC-US-Domestic-Final.pdf>,
+        <https://www.worldfuel.com/wp-content/uploads/2026/09/202609_GSD_OTH_NAM_PDF_land-refined-products-north-america-general-terms-and-conditions.pdf> ;
+    skos:definition "Ability to maintain commercial policies and payment methods, plus customer financing options where part of the commercial offering. The capability also covers issuing quotations and renewal terms, establishing agreed commercial terms and contracts, planning and monitoring sales revenue, and analyzing customer profitability."@en ;
     skos:notation "cap-otc-quote-sale"^^xsd:string ;
     skos:prefLabel "Quote and Sale"@en ;
+    skos:scopeNote "The grouping is a model interpretation. UBL describes quotations. The applicable terms and law govern contracts and renewal. Financing is conditional and separate from deciding customer credit. The revenue plan and profitability analysis support commercial work."@en ;
     dsbp:alignsToProcessGroup <https://w3id.org/ds-bp/ontology/process/DSBP-P-000604> .
+
+<https://www.valero.com/sites/default/files/valero-documents/2023-Valero-GTC-US-Domestic-Final.pdf> a dcterms:BibliographicResource ;
+    dcterms:description "Section 7.1 addresses credit approval, limit exceptions and conditional prepayment or credit support."@en ;
+    dcterms:hasVersion "2023 edition"@en ;
+    dcterms:publisher "Valero Energy"@en ;
+    dcterms:title "General Terms and Conditions for US Domestic Petroleum Product Purchases and Sales"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
 
 <https://x12.org/products/transaction-sets> a dcterms:BibliographicResource ;
     dcterms:description "830 forecast exchange, 869 order status inquiry, 870 order and forecast status reporting, and 945 order and shipment quantity reconciliation. 812 describes trade credit or debit adjustment and billback messages."@en ;
@@ -1257,19 +1426,19 @@ dsbp:ValueStream a owl:Class ;
     dcterms:title "X12 Transaction Sets"@en ;
     dsbp:accessDate "2026-12-04"^^xsd:date .
 
-<https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> a dcterms:BibliographicResource ;
-    dcterms:description "Order and Order Response (§§ 3.2.46 and 3.2.49), Order Change and Order Cancellation (§§ 2.3.3.4.5 and 2.3.3.4.6), despatch and receipt (§§ 2.3.5.1.1 and 2.3.5.1.3)."@en ;
-    dcterms:hasVersion "2.3"@en ;
-    dcterms:issued "2021-06-15"^^xsd:date ;
-    dcterms:publisher "OASIS"@en ;
-    dcterms:title "Universal Business Language"@en ;
-    dsbp:accessDate "2026-12-04"^^xsd:date .
-
 <https://dof.ca.gov/media/docs/accounting/fiscal-resources-for-accounting/Accounts-Receivable-and-Reimbursement-Reconciliation.pdf> a dcterms:BibliographicResource ;
     dcterms:description "The reconciliation instructions distinguish comparing cash receipt postings with subsidiary records from reconciling subsidiary balances to the general ledger. The accounting standards section cites SAM § 8294 on aging by amounts due and past due."@en ;
     dcterms:hasVersion "Published procedure as read on access date"@en ;
     dcterms:publisher "California Department of Finance"@en ;
     dcterms:title "Accounts Receivable and Reimbursement Reconciliation"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
+<https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> a dcterms:BibliographicResource ;
+    dcterms:description "Order and Order Response (§§ 3.2.46 and 3.2.49), Order Change and Order Cancellation (§§ 2.3.3.4.5 and 2.3.3.4.6), despatch and receipt (§§ 2.3.5.1.1 and 2.3.5.1.3). § 2.3.3.3 describes the quotation exchange and § 2.3.7.1 describes invoicing and self-billing."@en ;
+    dcterms:hasVersion "2.3"@en ;
+    dcterms:issued "2021-06-15"^^xsd:date ;
+    dcterms:publisher "OASIS"@en ;
+    dcterms:title "Universal Business Language"@en ;
     dsbp:accessDate "2026-12-04"^^xsd:date .
 
 dsbp:Stage a owl:Class ;

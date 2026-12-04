@@ -695,8 +695,8 @@ def fresh(tmp_path_factory):
     return out
 
 
-# B57 compares the current module, manifest, map and approved list with its fresh build.
-@pytest.mark.parametrize("key", sorted(set(b34.OUT) - {"module", "manifest", "map", "approved"}))
+# B57 compares the current module, manifest, map, approved list and changelog with its fresh build.
+@pytest.mark.parametrize("key", sorted(set(b34.OUT) - {"module", "manifest", "map", "approved", "changelog"}))
 def test_the_written_file_is_what_the_script_writes(fresh, key):
     path = b34.OUT[key]
     written = path.read_bytes()

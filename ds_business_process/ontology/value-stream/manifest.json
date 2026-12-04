@@ -23,7 +23,9 @@
     "DSBP-DEC-0138",
     "DSBP-DEC-0139",
     "DSBP-DEC-0140",
-    "DSBP-DEC-0141"
+    "DSBP-DEC-0141",
+    "DSBP-DEC-0142",
+    "DSBP-DEC-0143"
   ],
   "questions": {
     "10": [
@@ -38,10 +40,10 @@
     "kpi": "the range of measure (the kpi module's measure class) and six measure links that wait for it: crack spreads twice, refining margin per barrel twice, refining operating expense per barrel and turnaround cost per barrel (decision pack 2: 5 re-pointed when the kpi batch lands, turnaround cost stays held)",
     "data-product": "the produces and consumes links of 1.2's value-stream processes and the 12 scope notes that name a data product"
   },
-  "triples": 1132,
+  "triples": 1290,
   "approved_by": null,
   "files": {
     "value-stream-shapes.ttl": "81ffd6230a77c8df9b2969a43a8d7ccd37f89d7a2c85e74acaaac419a498401c",
-    "value-stream.ttl": "1e97f47e87ad507d1080ec6d4ebaa79a5184794afa0efe7206eb412a4ffb29ee"
+    "value-stream.ttl": "5ceeca3ff65c9c67cc3252540c1e2cd9d1ea9fe013eab7727f275ad7e020221a"
   }
 }

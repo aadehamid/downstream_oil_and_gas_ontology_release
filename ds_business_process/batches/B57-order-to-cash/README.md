@@ -33,3 +33,11 @@ DSBP-DEC-0140 applies the seven definitions and scope notes. The model groups an
 ## Dispute and Close
 
 DSBP-DEC-0141 applies thirteen definitions and scope notes. Dispute validates claims and deductions, instructs authorized billing and plans corrective action for substantiated issues. Close groups revenue and credit-loss accounting with receivables and tax reconciliation. The [evidence ledger](dispute-and-close-passages.md) records the scope of each standard and example.
+
+## Quote and Sale and Credit and Risk
+
+DSBP-DEC-0142 applies sixteen definitions and scope notes. Financing stays conditional on the commercial offering. A credit classification can be reviewed where policy provides for it. Restoring credit eligibility requires approval. The [evidence ledger](commercial-and-credit-passages.md) ties public passages to the parts of the definitions they support.
+
+## Order to Cash stream
+
+DSBP-DEC-0143 applies the stream definition, scope, trigger and outcome. The [stream evidence ledger](order-to-cash-passages.md) records why one transaction trigger is insufficient. The tests pin all 65 reviewed terms, verify their public provenance and conserve the existing topology and both Q10 answers.

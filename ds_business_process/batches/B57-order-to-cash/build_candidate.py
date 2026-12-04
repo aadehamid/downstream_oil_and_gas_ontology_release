@@ -20,11 +20,46 @@ spec = importlib.util.spec_from_file_location("b57_b34_build_candidate", BELOW)
 b34 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(b34)
 
-OUT = {key: b34.OUT[key] for key in ("module", "manifest", "map", "approved")}
+OUT = {key: b34.OUT[key] for key in ("module", "manifest", "map", "approved", "changelog")}
 WFS = URIRef(
     "https://www.worldfuel.com/wp-content/uploads/2026/09/"
     "202609_GSD_OTH_NAM_PDF_land-refined-products-north-america-general-terms-and-conditions.pdf"
 )
+
+
+ORDER_TO_CASH = URIRef(str(b34.d.DSBP) + "stream/order-to-cash")
+REVIEW_CREDIT = URIRef(str(b34.d.DSBP) + "value-stream-process/otc-review-credit-limit-risk-code")
+REVIEW_CREDIT_SCOPE = Literal(
+    "Realizes Establish Credit Limit & Risk Code (DSBP-P-000620), whose scope includes periodic and event-triggered "
+    "reviews of the limit and risk code (1.2's decision of 2026-10-23). Monitor Credit Against Limit (DSBP-P-000621) "
+    "watches exposure against a limit and does not revise it.",
+    lang="en",
+)
+STREAM_METADATA = {
+    b34.d.DSBP.trigger: Literal(
+        "The seller starts commercial work on a prospective or agreed sale. Reference-data setup and "
+        "period-close work can start separately.", datatype=XSD.string,
+    ),
+    b34.d.DSBP.outcome: Literal(
+        "Sales and receivables are accounted for under the applicable rules. Payments received are applied "
+        "where possible. Outstanding and unapplied amounts and any open disputes have a recorded status.",
+        datatype=XSD.string,
+    ),
+    SKOS.note: Literal(
+        "Evidence class I (interpretation). The grouping of work into stages and the stages' sorting order "
+        "are the model's arrangement, not a sequence every sale follows. Public evidence for the linked processes "
+        "varies. VS-3 reviewed the inherited Order to Cash definitions under DSBP-DEC-0143.",
+        lang="en",
+    ),
+}
+
+
+def update_stream_metadata(module: Graph) -> None:
+    for predicate, value in STREAM_METADATA.items():
+        old = list(module.objects(ORDER_TO_CASH, predicate))
+        if len(old) != 1 or old[0].datatype != value.datatype or old[0].language != value.language:
+            raise ValueError(f"{ORDER_TO_CASH}: expected one inherited value of the same type at {predicate}")
+        module.set((ORDER_TO_CASH, predicate, value))
 
 
 def public_sources(module: Graph) -> dict[str, URIRef]:
@@ -63,9 +98,10 @@ def rewrite_definitions(module: Graph, urls: dict[str, URIRef]) -> dict[str, str
             terms[str(term)] = row["decision"]
             module.set((term, SKOS.definition, definition))
             if row["scope_note"]:
-                if (term, SKOS.scopeNote, None) in module:
-                    raise ValueError(f"{term}: review the inherited scope note before adding another")
-                module.add((term, SKOS.scopeNote, Literal(row["scope_note"], lang="en")))
+                inherited_scope = {REVIEW_CREDIT_SCOPE} if term == REVIEW_CREDIT else set()
+                if set(module.objects(term, SKOS.scopeNote)) != inherited_scope:
+                    raise ValueError(f"{term}: unexpected inherited scope note")
+                module.set((term, SKOS.scopeNote, Literal(row["scope_note"], lang="en")))
             for source_key in row["sources"].split():
                 module.add((term, DCTERMS.source, urls[source_key]))
     return terms
@@ -99,6 +135,7 @@ def build() -> dict[str, str]:
     changed = rewrite_definitions(module, sources)
     approved = set(below["approved"].splitlines()) | changed.keys()
     approved |= {str(url) for url in sources.values() if url != WFS}
+    update_stream_metadata(module)
     module_text = module.serialize(format="turtle")
     manifest = json.loads(below["manifest"])
     manifest["decisions"].extend(sorted(set(changed.values())))
@@ -109,6 +146,11 @@ def build() -> dict[str, str]:
         "manifest": json.dumps(manifest, indent=2) + "\n",
         "map": term_map(below["map"], changed),
         "approved": "".join(f"{item}\n" for item in sorted(approved)),
+        "changelog": below["changelog"] + (
+            "- Batch B57 (DSBP-DEC-0137 to DSBP-DEC-0143): Order to Cash definitions and scope use public evidence. "
+            "The model retains the existing terms and links. "
+            "See `batches/B57-order-to-cash/README.md`.\n"
+        ),
     }
 
 

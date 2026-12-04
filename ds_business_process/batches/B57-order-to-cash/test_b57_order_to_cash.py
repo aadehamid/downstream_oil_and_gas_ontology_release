@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 from rdflib import Graph, Literal, URIRef
-from rdflib.namespace import DCTERMS, RDF, SKOS
+from rdflib.namespace import DCTERMS, RDF, SKOS, XSD
 
 HERE = Path(__file__).resolve().parent
 DSBP_ROOT = HERE.parents[1]
@@ -286,9 +286,128 @@ DISPUTE_AND_CLOSE = [
     ),
 ]
 
+QUOTE_AND_CREDIT = [
+    (
+        "stage/otc-quote-sale",
+        "Maintain the seller's commercial policies and payment methods, plus customer financing options where "
+        "part of the commercial offering. Issue quotations and renewal terms, establish agreed commercial "
+        "terms and contracts, prepare and monitor the revenue plan, and analyze customer profitability.",
+    ),
+    (
+        "capability/otc-quote-sale",
+        "Ability to maintain commercial policies and payment methods, plus customer financing options where "
+        "part of the commercial offering. The capability also covers issuing quotations and renewal terms, "
+        "establishing agreed commercial terms and contracts, planning and monitoring sales revenue, and "
+        "analyzing customer profitability.",
+    ),
+    (
+        "value-stream-process/otc-analyze-customer-profitability",
+        "Allocate revenues and costs to customers on an agreed basis and compare them to assess customer "
+        "profitability.",
+    ),
+    (
+        "value-stream-process/otc-define-financing-payment-methods",
+        "Define the payment methods and payment conditions the seller makes available to customers under its "
+        "commercial terms and, where a customer financing arrangement forms part of its commercial offering, "
+        "the financing options it offers or arranges for customers.",
+    ),
+    (
+        "value-stream-process/otc-develop-monitor-revenue-plan",
+        "Prepare the seller's plan of expected sales revenue from its sales forecasts and compare actual "
+        "revenue with the plan over the planning period.",
+    ),
+    (
+        "value-stream-process/otc-establish-commercial-terms-contracts",
+        "Prepare and agree with the customer the commercial terms that govern a sale or supply arrangement, "
+        "and record the resulting agreement.",
+    ),
+    (
+        "value-stream-process/otc-issue-quotes-renewals",
+        "Prepare and communicate quotations to customers, and communicate the terms on which an existing sales "
+        "arrangement may be renewed or extended where renewal is available.",
+    ),
+    (
+        "value-stream-process/otc-maintain-commercial-policies",
+        "Maintain the seller's standing commercial terms and the rules for which of those terms it offers to "
+        "customers.",
+    ),
+    (
+        "stage/otc-credit-risk",
+        "Maintain credit policies, assess customers' creditworthiness, establish credit limits and credit risk "
+        "classifications, review credit limits and, where the credit policy provides for it, credit risk "
+        "classifications, monitor credit exposure against limits, withdraw and restore eligibility to buy on "
+        "credit, and assess aggregate credit exposure and its concentration across the seller's customers.",
+    ),
+    (
+        "capability/otc-customer-credit",
+        "Ability to maintain credit policy, assess customer credit risk, establish credit limits and credit "
+        "risk classifications, review credit limits and, where the credit policy provides for it, credit risk "
+        "classifications, monitor exposure against limits, withdraw and restore eligibility to buy on credit, "
+        "and assess aggregate credit exposure and its concentration across the seller's customers.",
+    ),
+    (
+        "value-stream-process/otc-analyze-portfolio-credit-risk",
+        "Assess aggregate credit exposure and its concentration across the seller's customers.",
+    ),
+    (
+        "value-stream-process/otc-customer-closure-reinstatement",
+        "Withdraw or suspend a customer's eligibility to buy on credit where the applicable credit terms or "
+        "policy allow, and restore it only through a credit approval under those terms or policy.",
+    ),
+    (
+        "value-stream-process/otc-establish-credit-limit-risk-code",
+        "Assess a customer's creditworthiness, set its credit limit and assign its credit risk classification.",
+    ),
+    (
+        "value-stream-process/otc-maintain-credit-policies",
+        "Maintain the seller's rules for assessing customer credit risk, establishing and extending credit "
+        "limits, setting credit payment terms and approving credit decisions.",
+    ),
+    (
+        "value-stream-process/otc-monitor-credit-against-limit",
+        "Compare a customer's credit exposure with its approved credit limit and, when the limit is exceeded, "
+        "decide or refer the response allowed by the applicable credit terms or policy.",
+    ),
+    (
+        "value-stream-process/otc-review-credit-limit-risk-code",
+        "Reassess a customer's creditworthiness and decide whether to keep or change its credit limit and, "
+        "where the seller's credit policy provides for it, its credit risk classification.",
+    ),
+]
+
+
+ORDER_TO_CASH_STREAM = [
+    (
+        "stream/order-to-cash",
+        "Maintain the reference data and commercial terms that support sales, issue quotations, manage customer "
+        "orders and coordinate fulfilment, issue or record invoices, receive customer payments and apply them to "
+        "receivables, and complete the period's receivables and revenue accounting. Manage customer credit, "
+        "collection of unpaid receivables and disputes where they apply.",
+    ),
+]
+
 DEFINITIONS = (
     ORDER_AND_FULFILMENT + MASTER_DATA_MANAGEMENT + BILLING_AND_RECEIPT + COLLECTION + DISPUTE_AND_CLOSE
+    + QUOTE_AND_CREDIT + ORDER_TO_CASH_STREAM
 )
+
+STREAM_METADATA = {
+    URIRef(NS + "trigger"): Literal(
+        "The seller starts commercial work on a prospective or agreed sale. Reference-data setup and "
+        "period-close work can start separately.", datatype=XSD.string,
+    ),
+    URIRef(NS + "outcome"): Literal(
+        "Sales and receivables are accounted for under the applicable rules. Payments received are applied "
+        "where possible. Outstanding and unapplied amounts and any open disputes have a recorded status.",
+        datatype=XSD.string,
+    ),
+    SKOS.note: Literal(
+        "Evidence class I (interpretation). The grouping of work into stages and the stages' sorting order "
+        "are the model's arrangement, not a sequence every sale follows. Public evidence for the linked processes "
+        "varies. VS-3 reviewed the inherited Order to Cash definitions under DSBP-DEC-0143.",
+        lang="en",
+    ),
+}
 
 
 @pytest.fixture(scope="module")
@@ -319,11 +438,23 @@ def test_only_rewritten_annotations_and_public_records_change(module, baseline):
     annotations = {SKOS.definition, SKOS.scopeNote, DCTERMS.source}
     old, new = set(baseline), set(module)
     assert {subject for subject, predicate, _ in old - new if predicate == SKOS.definition} == terms
-    assert all(subject in terms and predicate == SKOS.definition for subject, predicate, _ in old - new)
+    stream = URIRef(NS + "stream/order-to-cash")
+    credit_review = URIRef(NS + "value-stream-process/otc-review-credit-limit-risk-code")
+    assert {predicate for subject, predicate, _ in old - new if subject == stream} == {
+        SKOS.definition, *STREAM_METADATA
+    }
+    assert all(
+        (subject in terms and predicate == SKOS.definition)
+        or (subject == stream and predicate in STREAM_METADATA)
+        or (subject == credit_review and predicate == SKOS.scopeNote)
+        for subject, predicate, _ in old - new
+    )
     source_records = set(module.subjects(RDF.type, DCTERMS.BibliographicResource))
     new_records = source_records - set(baseline.subjects(RDF.type, DCTERMS.BibliographicResource))
     assert all(
-        (subject in terms and predicate in annotations) or subject in new_records
+        (subject in terms and predicate in annotations)
+        or (subject == stream and predicate in STREAM_METADATA)
+        or subject in new_records
         for subject, predicate, _ in new - old
     )
     assert new_records.isdisjoint(baseline.subjects())
@@ -349,6 +480,8 @@ def test_only_rewritten_terms_change_map_disposition(builder):
             (BILLING_AND_RECEIPT, "DSBP-DEC-0139"),
             (COLLECTION, "DSBP-DEC-0140"),
             (DISPUTE_AND_CLOSE, "DSBP-DEC-0141"),
+            (QUOTE_AND_CREDIT, "DSBP-DEC-0142"),
+            (ORDER_TO_CASH_STREAM, "DSBP-DEC-0143"),
         )
         for term, _ in definitions
     }
@@ -373,6 +506,35 @@ def test_q10_answers_are_unchanged(module, builder):
     assert d.competency_questions(
         graph, regression / "queries", regression / "answers", list(builder.b34.QUERIES)
     ) == []
+
+
+def test_credit_review_scope_distinguishes_the_inherited_model_controls(module):
+    term = URIRef(NS + "value-stream-process/otc-review-credit-limit-risk-code")
+    scope = str(module.value(term, SKOS.scopeNote, any=False))
+    assert "conditional on the seller's policy" in scope
+    assert "model scope includes periodic and event-triggered reviews under its policy" in scope
+    assert "Monitor Credit Against Limit (DSBP-P-000621) watches exposure" in scope
+
+
+def test_stream_metadata_matches_the_same_scope_as_its_definition(module):
+    stream = URIRef(NS + "stream/order-to-cash")
+    for predicate, literal in STREAM_METADATA.items():
+        assert set(module.objects(stream, predicate)) == {literal}
+    scope = module.value(stream, SKOS.scopeNote, any=False)
+    assert "A request for quotation or an order can start its respective exchange" in str(scope)
+    assert "may begin independently of a request for quotation or an order" in str(scope)
+
+
+def test_the_decisions_cover_the_entire_inherited_order_to_cash_stream(baseline):
+    stream = URIRef(NS + "stream/order-to-cash")
+    stages = set(baseline.objects(stream, URIRef(NS + "hasStage")))
+    capabilities = set(baseline.objects(stream, URIRef(NS + "usesCapabilityInStream")))
+    processes = {
+        process for stage in stages
+        for process in baseline.objects(stage, URIRef(NS + "hasProcess"))
+    }
+    assert (len(stages), len(capabilities), len(processes)) == (9, 9, 46)
+    assert {URIRef(NS + term) for term, _ in DEFINITIONS} == {stream} | stages | capabilities | processes
 
 
 def test_the_written_module_and_manifest_match_a_fresh_build(builder):
