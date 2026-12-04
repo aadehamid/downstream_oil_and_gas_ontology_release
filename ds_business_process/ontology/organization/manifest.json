@@ -35,10 +35,10 @@
   ],
   "evidence": "each role type and unit type rests on a tier 1 public source, an occupational standard (O*NET), a regulation or government guidance (the UK data roles), whose passages are recorded word for word; the RACI pattern and the control relationship keep 1.2's definitions",
   "quotations": "the passages each term rests on are in batch B31's quotes.csv, which stays out of the package",
-  "triples": 371,
+  "triples": 379,
   "approved_by": null,
   "files": {
     "organization-shapes.ttl": "0a004c79c89300758431b442ab97d3bb66046db83a0ce2fc6839d09089ed761e",
-    "organization.ttl": "3ccd966f50c15d562251bb9a188c37be30b0a06c1d101420d7f4abeef2a146f6"
+    "organization.ttl": "23fa31c27ff72ae475086884fd2a44499f539636d8f22e2e972c262e4b60e545"
   }
 }

@@ -195,7 +195,7 @@ def sources() -> dict:
     """Each source key the batch cites, with its record: the batch's own list first, then the register's."""
     with (DSBP_ROOT / "registers" / "sources.csv").open(newline="", encoding="utf-8") as fh:
         register = {r["key"]: r for r in csv.DictReader(fh)}
-    batch = {r["key"]: r | {"address": r["url"]} for r in read("sources.csv")}
+    batch = {r["key"]: r | {"address": r["url"], "batch_access_date": r["access_date"]} for r in read("sources.csv")}
     return {k: register.get(k, {}) | batch.get(k, {}) for k in set(register) | set(batch)}
 
 
@@ -222,7 +222,7 @@ def add_source(g: rdflib.Graph, rec: dict) -> URIRef:
         g.add((s, DCTERMS.hasVersion, Literal(rec["version"], lang="en")))
     if rec.get("issued"):
         g.add((s, DCTERMS.issued, Literal(rec["issued"], datatype=XSD.date)))
-    g.add((s, d.DSBP.accessDate, Literal(ACCESS, datatype=XSD.date)))
+    g.add((s, d.DSBP.accessDate, Literal(rec.get("batch_access_date") or ACCESS, datatype=XSD.date)))
     return s
 
 

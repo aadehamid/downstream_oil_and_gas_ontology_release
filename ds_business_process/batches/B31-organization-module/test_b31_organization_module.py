@@ -579,13 +579,15 @@ def test_each_definition_term_is_checked_against_its_passage(module):
 def test_swap_registrant_approval_duties_are_scoped_to_the_correct_role(module):
     roles = {row["slug"]: row for row in built_rows()}
     duties = (
-        ("governing-body", "the governing body", "annually"),
-        ("senior-management", "senior management", "quarterly"),
+        ("governing-body", "the governing body", "annually", "supports management with strategic guidance"),
+        ("senior-management", "senior management", "quarterly",
+         "implements board policies on risk management and internal control"),
     )
-    for slug, actor, cadence in duties:
+    for slug, actor, cadence, responsibility in duties:
         role = term_iri(roles[slug])
         definition = str(module.value(role, SKOS.definition))
         scope_note = str(module.value(role, SKOS.scopeNote))
+        assert responsibility in definition
         assert "risk tolerance limits" not in definition
         assert (
             f"Under § 23.600(c)(1)(i), {actor} of a covered registrant "
@@ -707,7 +709,8 @@ def passage_fails(quotes: list[dict], hashes: list[dict]) -> list[str]:
         key = (q["term"], q["source"], q["section"])
         if q["source"] not in srcs or not q["quote"].strip() or not q["section"].strip():
             fails.append(f"{key}: no source, passage or section")
-        if "2026-12-02" not in q["how_read"] or not re.search(r"copied (whole|as one unbroken run)", q["how_read"]):
+        if not re.search(r"Read on \d{4}-\d{2}-\d{2}", q["how_read"]) or not re.search(
+                r"copied (whole|as one unbroken run)", q["how_read"]):
             fails.append(f"{key}: the record of how it was read is incomplete")
         if "..." in q["quote"] or "…" in q["quote"]:
             fails.append(f"{key}: an ellipsis")
