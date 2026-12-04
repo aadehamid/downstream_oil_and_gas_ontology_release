@@ -2,7 +2,7 @@
 
 The sources DS_Business_Process lists and cites, in one place. `build_source_register.py` writes this page and `sources.csv` from the lists below and the working release, the core and the modules after it; edit those lists, never this page. Its test fails when the register is stale, or when the working release cites a source that no list holds.
 
-310 rows. The working release cites 272 of them. A row's count of citations is the number of things in the working release that cite it: processes and other concepts, and properties. The standards-by-module rows name a module's standards together, as the survey register lists them. APQC's process elements, which the core links as a crosswalk by `dcterms:references`, are counted in the survey register, not here.
+311 rows. The working release cites 273 of them. A row's count of citations is the number of things in the working release that cite it: processes and other concepts, and properties. The standards-by-module rows name a module's standards together, as the survey register lists them. APQC's process elements, which the core links as a crosswalk by `dcterms:references`, are counted in the survey register, not here.
 
 | Listed in | Rows |
 |---|---|
@@ -11,7 +11,7 @@ The sources DS_Business_Process lists and cites, in one place. `build_source_reg
 | `batches/B26-relationship-vocabulary/sources.csv` | 2 |
 | `batches/B29-lane-module/sources.csv` | 1 |
 | `batches/B30-system-module/sources.csv` | 13 |
-| `batches/B31-organization-module/sources.csv` | 11 |
+| `batches/B31-organization-module/sources.csv` | 12 |
 | `batches/B32-party-module/sources.csv` | 15 |
 | `batches/B34-value-stream-module/sources.csv` | 3 |
 | `batches/B36-ehs-processes/sources.csv` | 29 |

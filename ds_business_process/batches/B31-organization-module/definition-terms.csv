@@ -6,10 +6,8 @@ governing-body,chief executive officer,ecfr-17-23-600,(a)(4)(4),chief executive 
 governing-body,wholly contained in a separately identifiable division,ecfr-17-23-600,(a)(4)(4),wholly contained separately identifiable division,defined term,yes,,
 governing-body,registered swaps activities,ecfr-17-23-600,(a)(4)(4),swaps activities registration,defined term,yes,,
 governing-body,of the organization,ecfr-17-23-600,(a)(4)(4),registrant,defined term,yes,organization,"""The organization"" stands for 17 CFR 23.600's ""registrant"", as the term's scope note says"
-governing-body,governing body reviews and approves the risk tolerance limits,ecfr-17-23-600,(c)(1)(i),risk tolerance limits reviewed approved annually governing body,governing body,yes,,
 senior-management,officers,ecfr-17-23-600,(a)(6),officer officers,defined term,yes,,
 senior-management,governing body specifically grants the authority and responsibility,ecfr-17-23-600,(a)(6),specifically granted authority responsibility governing body,defined term,yes,,
-senior-management,reviewing and approving the risk tolerance limits each quarter,ecfr-17-23-600,(c)(1)(i),risk tolerance limits reviewed approved quarterly,senior management,yes,,
 senior-management,fulfil the requirements of senior management,ecfr-17-23-600,(a)(6),fulfill requirements senior management,defined term,yes,,
 chief-compliance-officer,individual designated to serve as chief compliance officer,ecfr-17-3-3,(a),designate individual serve chief compliance officer,defined term,yes,,
 chief-compliance-officer,reports to the board of directors or the senior officer,ecfr-17-3-3,(a)(1),report board directors senior officer,The chief compliance officer,yes,,
@@ -90,3 +88,5 @@ incident-investigation-team,which the employer shall investigate,src-osha-psm-00
 incident-investigation-team,"which resulted in, or could reasonably have resulted in",src-osha-psm-001,(m)(1),incident resulted could reasonably,The employer,no,,
 incident-investigation-team,established and consists of,src-osha-psm-001,(m)(3),established consist,An incident investigation team,yes,,
 incident-investigation-team,other persons,src-osha-psm-001,(m)(3),other persons,An incident investigation team,yes,,
+governing-body,supports management with strategic guidance,frc-governance-code-guidance-2024,228,board support management strategic guidance,board,yes,,
+senior-management,implements board policies on risk management and internal control,frc-governance-code-guidance-2024,226,management implement board policies risk management internal control,management,yes,,
