@@ -579,9 +579,12 @@ def test_each_definition_term_is_checked_against_its_passage(module):
 def test_swap_registrant_approval_duties_are_scoped_to_the_correct_role(module):
     roles = {row["slug"]: row for row in built_rows()}
     duties = (
-        ("governing-body", "the governing body", "annually", "supports management with strategic guidance"),
+        ("governing-body", "the governing body", "annually",
+         "The board can support management with constructive challenge, strategic guidance "
+         "and specialist advice and hold management to account."),
         ("senior-management", "senior management", "quarterly",
-         "implements board policies on risk management and internal control"),
+         "As management, the officers implement board policies on risk management and internal control "
+         "and take day-to-day responsibility for those policies."),
     )
     for slug, actor, cadence, responsibility in duties:
         role = term_iri(roles[slug])

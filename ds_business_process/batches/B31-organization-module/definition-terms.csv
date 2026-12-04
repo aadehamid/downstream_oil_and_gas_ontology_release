@@ -88,5 +88,6 @@ incident-investigation-team,which the employer shall investigate,src-osha-psm-00
 incident-investigation-team,"which resulted in, or could reasonably have resulted in",src-osha-psm-001,(m)(1),incident resulted could reasonably,The employer,no,,
 incident-investigation-team,established and consists of,src-osha-psm-001,(m)(3),established consist,An incident investigation team,yes,,
 incident-investigation-team,other persons,src-osha-psm-001,(m)(3),other persons,An incident investigation team,yes,,
-governing-body,supports management with strategic guidance,frc-governance-code-guidance-2024,228,board support management strategic guidance,board,yes,,
-senior-management,implements board policies on risk management and internal control,frc-governance-code-guidance-2024,226,management implement board policies risk management internal control,management,yes,,
+governing-body,"can support management with constructive challenge, strategic guidance and specialist advice and hold management to account",frc-governance-code-guidance-2024,228,board can support management constructive challenge strategic guidance specialist advice hold account,board,no,,
+senior-management,implement board policies on risk management and internal control,frc-governance-code-guidance-2024,226,management implement board policies risk management internal control,management,no,,
+senior-management,take day-to-day responsibility,frc-governance-code-guidance-2024,226,management take day-to-day responsibility,management,no,,
