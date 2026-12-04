@@ -648,6 +648,20 @@ def test_invoice_issue_alone_does_not_post_a_receivable(module):
     assert "the receivable requires an unconditional right to consideration" in scope
 
 
+def test_credit_memo_scope_keeps_chargeback_document_authority_open(module):
+    term = URIRef(NS + "value-stream-process/otc-create-credit-memo-chargeback")
+    realizes = URIRef(NS + "realizes")
+    scope = str(module.value(term, SKOS.scopeNote, any=False))
+    assert set(module.objects(term, realizes)) == {URIRef(NS + "process/DSBP-P-000637")}
+    assert "Whether it requires a debit document and who issues it remain open." in scope
+
+    ubl = URIRef("https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html")
+    assert (term, DCTERMS.source, ubl) in module
+    description = str(module.value(ubl, DCTERMS.description, any=False))
+    assert "§ 2.3.7.1.3.1" in description
+    assert "credit note or debit note" in description
+
+
 def test_incomplete_source_cannot_hide_beside_a_valid_source(module, builder):
     broken = module + Graph()
     term = URIRef(NS + "value-stream-process/otc-capture-validate-order")
