@@ -588,6 +588,7 @@ def test_swap_registrant_approval_duties_are_scoped_to_the_correct_role(module):
         definition = str(module.value(role, SKOS.definition))
         scope_note = str(module.value(role, SKOS.scopeNote))
         assert responsibility in definition
+        assert "This rule covers swap dealers and major swap participants." in scope_note
         assert "risk tolerance limits" not in definition
         assert (
             f"Under § 23.600(c)(1)(i), {actor} of a covered registrant "
