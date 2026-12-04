@@ -4,7 +4,7 @@ DSBP-DEC-0135 holds the unqualified card-credit assertion. Its evidence supports
 
 Current definitions and scope notes refer to the retained processes by their neutral IDs. The build handles dotted, hyphenated and abbreviated sibling references. When the migration excludes a referenced step, the active scope note states the underlying business distinction without a dead reference. Historical editorial notes retain the terms used in the record at the time.
 
-DSBP-P-000554 describes franchise site training. Three independent operator disclosures support the generic activity. A filed franchise agreement provides an example of certification when the agreement requires it. The other disclosures support training and evaluation, so the general definition leaves certification conditional. The source passages were checked on 2026-12-03.
+DSBP-P-000554 describes franchise site training. Three independent operator disclosures support the generic activity. A filed franchise agreement provides an example of certification when the agreement requires it. The definition, scope note, inputs, output, purpose and parent process reference all keep certification conditional on the franchise agreement. The source passages were checked on 2026-12-03.
 
 | Source | Passage |
 |---|---|

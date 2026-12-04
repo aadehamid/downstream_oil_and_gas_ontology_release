@@ -87,6 +87,8 @@ def update_current_references(graph, process_rows):
 
 def revise_process_wording(graph):
     training = TRAINING
+    training_parent = graph.value(training, SKOS.broader, any=False)
+    requirement = "where the franchise agreement requires certification"
     graph.set((training, SKOS.prefLabel, Literal("Train Franchise Site Managers", lang="en")))
     graph.remove((training, SKOS.altLabel, None))
     graph.set((training, SKOS.definition, Literal(
@@ -95,6 +97,19 @@ def revise_process_wording(graph):
     graph.set((training, SKOS.editorialNote, Literal(
         "The earlier company-specific label was generalized under the review correction. Franchise training "
         "and certification where required by agreement are covered.", lang="en")))
+    graph.set((training, d.DSBP.primaryPurpose, Literal(
+        "Prepare franchise site managers to operate to brand standards and certify them "
+        f"{requirement}.", lang="en")))
+    graph.set((training, d.DSBP.primaryOutputFlow, Literal(
+        "Trained franchise site managers with training records and certification records "
+        f"{requirement}", lang="en")))
+    for before, after in (
+        ("certification records", f"certification records {requirement}"),
+        ("Brand and operating standards (CM-1-3-6-7, CM-1-3-3-6-4)",
+         "Brand and operating standards (DSBP-P-000590, DSBP-P-000490)"),
+    ):
+        graph.remove((training, d.DSBP.keyInputFlow, Literal(before, lang="en")))
+        graph.add((training, d.DSBP.keyInputFlow, Literal(after, lang="en")))
     graph.remove((training, DCTERMS.source, None))
     approved = set()
     for record in b49.read_sources(HERE / "sources.csv").values():
@@ -108,6 +123,16 @@ def revise_process_wording(graph):
                 "training and certification program for franchise or branded-site managers.",
                 "Covers training in brand and operating standards for franchise or branded-site managers. "
                 "Certification and recertification apply where the agreement requires them.")
+            updated = updated.replace(
+                "administers certification and recertification with records",
+                "administers any certification or recertification the franchise agreement requires and maintains records")
+            updated = updated.replace(
+                "administer certification and recertification with records",
+                "administer any certification or recertification the franchise agreement requires and maintain records")
+        elif subject == training_parent:
+            updated = updated.replace(
+                "training and certifying franchise site managers (DSBP-P-000554)",
+                f"training franchise site managers and certifying them {requirement} (DSBP-P-000554)")
         if updated != str(note):
             graph.remove((subject, SKOS.scopeNote, note))
             graph.add((subject, SKOS.scopeNote, Literal(updated, lang=note.language)))
@@ -121,7 +146,7 @@ def revise_process_wording(graph):
         "Convert renewable feedstocks into fuels such as renewable diesel, renewable jet fuel, renewable naphtha "
         "and biodiesel at dedicated plants or at petroleum refineries converted for renewable fuel production. "
         "Examples include hydrotreating oils and fats and transesterification for biodiesel.", lang="en")))
-    approved.update(d.local_id(str(term)) for term in (training, pretreat, production))
+    approved.update(d.local_id(str(term)) for term in (training, training_parent, pretreat, production))
     return approved
 
 

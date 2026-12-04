@@ -565,7 +565,7 @@ def test_b48s_records_hand_the_release_files_over():
     assert "(Note of 2026-12-02: batch B49's test takes the release files over, DSBP-DEC-0129;" in readme
     assert "(Note of 2026-12-02: batch B49's test compares the release files now, DSBP-DEC-0129.)" in readme
     test = (HERE.parent / "B48-refining-depth" / "test_b48_refining_depth.py").read_text(encoding="utf-8")
-    assert not re.search(r"^CORE_FILES = ", test, re.MULTILINE)
+    assert not re.search(r"^RELEASE_FILES = ", test, re.MULTILINE)
 
 
 def test_no_file_of_the_batch_holds_a_number_sign_before_digits():

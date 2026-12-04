@@ -58,6 +58,28 @@ def test_training_has_a_general_label_and_public_evidence(built):
                    for text in graph.objects(None, predicate))
 
 
+def test_franchise_certification_is_conditional_in_every_training_field(built):
+    graph, *_ = built
+    training = b56.TRAINING
+    parent = graph.value(training, SKOS.broader, any=False)
+    requirement = "where the franchise agreement requires certification"
+    scope = str(graph.value(training, SKOS.scopeNote, any=False))
+    assert requirement in str(graph.value(training, SKOS.definition, any=False))
+    assert "administers any certification or recertification the franchise agreement requires" in scope
+    assert "administer any certification or recertification the franchise agreement requires" in scope
+    assert requirement in str(graph.value(training, d.DSBP.primaryOutputFlow, any=False))
+    assert requirement in str(graph.value(training, d.DSBP.primaryPurpose, any=False))
+    assert {str(value) for value in graph.objects(training, d.DSBP.keyInputFlow)} == {
+        "Brand and operating standards (DSBP-P-000590, DSBP-P-000490)",
+        "agreement training obligations",
+        f"certification records {requirement}",
+    }
+    assert (
+        f"training franchise site managers and certifying them {requirement} (DSBP-P-000554)"
+        in str(graph.value(parent, SKOS.scopeNote, any=False))
+    )
+
+
 def test_b49_coprocessing_boundary_still_applies(built):
     graph, *_ = built
     term = URIRef(f"{d.NEW_PROC}DSBP-P-000863")
