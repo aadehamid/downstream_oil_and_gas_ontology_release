@@ -66,10 +66,9 @@ SCHEME_DEFINITION = ("The methods of transportation of crude oil and petroleum p
                      "truck, and the transfer between them at a terminal.")
 SCHEME_NOTE = ("The values are not declared disjoint, and a process may have more than one. The four methods are those "
                "by which the U.S. Energy Information Administration counts refinery receipts of crude oil, with its "
-               "tanker and barge kept together as marine. A process is placed only where its label names a mode, so "
-               "some processes that are specific to one mode by their definitions carry none, such as the road-delivery "
-               "fleet and secondary distribution (truck) and the lifting forecasts and nominations at terminals; no "
-               "mode on a process does not mean it is not specific to one.")
+               "tanker and barge kept together as marine. A label can identify a candidate. Placement requires work "
+               "specific to the method or terminal transfer. A process without a placement may still be specific "
+               "to a mode.")
 PROPERTY_DEFINITION = ("The method of transportation, or the transfer between methods at a terminal, that a process is "
                        "specific to. The label identifies a candidate. A process qualifies when its work is specific to that transport "
                        "method or terminal transfer, including work that supports that service. Children do not inherit the placement.")

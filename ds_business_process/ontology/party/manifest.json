@@ -43,10 +43,10 @@
   },
   "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary, FIBO or the OECD Competition Committee's road fuel report, or three independent companies for the cardlock",
   "quotations": "the passages each term cites are in batch B32's quotes.csv, which stays out of the package: they are the sources' text, quoted for citation, not CC BY 4.0",
-  "triples": 1223,
+  "triples": 1229,
   "approved_by": null,
   "files": {
     "party-shapes.ttl": "a4dcad9a3d8f39e76aaa47718578d8a33c3bab40e15cae3244d9850f8b9c53e9",
-    "party.ttl": "d56737f19e8078d8a8cd11aeda2dd4bb8852125e955e32f66e62457430cb9461"
+    "party.ttl": "03a86638f2a6d1046ef9e3bc5119f8e8ad4825a924d6b3d3bf7308ac20463e04"
   }
 }
