@@ -174,7 +174,49 @@ BILLING_AND_RECEIPT = [
     ),
 ]
 
-DEFINITIONS = ORDER_AND_FULFILMENT + MASTER_DATA_MANAGEMENT + BILLING_AND_RECEIPT
+COLLECTION = [
+    (
+        "stage/otc-collection",
+        "Analyze the age of unpaid receivables, set attainable collection goals, follow up on overdue amounts, "
+        "negotiate authorized settlements of undisputed amounts, and refer unpaid amounts for legal action "
+        "where law and authority allow.",
+    ),
+    (
+        "capability/otc-collections",
+        "Ability to assess unpaid receivables by age, set attainable collection goals, follow up on overdue "
+        "amounts, negotiate authorized settlements, and refer unpaid amounts for legal action. Disputed "
+        "balances stay with their dispute owners.",
+    ),
+    (
+        "value-stream-process/otc-analyze-ar-aging",
+        "Classify open receivables by the length of time amounts have been due or past due, on a recorded age "
+        "basis, and use the classification to monitor receivables and inform collection work.",
+    ),
+    (
+        "value-stream-process/otc-establish-collection-targets",
+        "Set attainable goals for collecting receivables, each stated against a chosen collection measure and "
+        "period.",
+    ),
+    (
+        "value-stream-process/otc-execute-collections",
+        "Follow up with customers on overdue receivables and record the actions taken. Legal referral and "
+        "legal execution are outside this process.",
+    ),
+    (
+        "value-stream-process/otc-initiate-legal-action",
+        "Refer unpaid receivables, under the applicable law and authority, to the party accountable for legal "
+        "action. Conducting the legal action is outside this process.",
+    ),
+    (
+        "value-stream-process/otc-negotiate-settlements",
+        "Negotiate with the customer, under the applicable authority, terms that resolve an undisputed overdue "
+        "receivable, and record any agreement reached. Settlement here means the agreed resolution of the "
+        "obligation between the organization and the customer. Moving the payment and resolving disputed "
+        "amounts are outside this process.",
+    ),
+]
+
+DEFINITIONS = ORDER_AND_FULFILMENT + MASTER_DATA_MANAGEMENT + BILLING_AND_RECEIPT + COLLECTION
 
 
 @pytest.fixture(scope="module")
@@ -233,6 +275,7 @@ def test_only_rewritten_terms_change_map_disposition(builder):
             (ORDER_AND_FULFILMENT, "DSBP-DEC-0137"),
             (MASTER_DATA_MANAGEMENT, "DSBP-DEC-0138"),
             (BILLING_AND_RECEIPT, "DSBP-DEC-0139"),
+            (COLLECTION, "DSBP-DEC-0140"),
         )
         for term, _ in definitions
     }

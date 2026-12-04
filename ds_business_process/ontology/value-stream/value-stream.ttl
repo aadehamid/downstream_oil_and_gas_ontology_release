@@ -184,6 +184,13 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dcterms:title "Peppol International model for Billing"@en ;
     dsbp:accessDate "2026-12-04"^^xsd:date .
 
+<https://service.unece.org/trade/untdid/d11a/trmd/debrec_c.htm> a dcterms:BibliographicResource ;
+    dcterms:description "§§ 1.1 and 1.3 support exchanging information and requests for processing actions on debt recovery cases."@en ;
+    dcterms:hasVersion "D.11A"@en ;
+    dcterms:publisher "UNECE"@en ;
+    dcterms:title "Debts recovery message (DEBREC)"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
 <https://unece.org/fileadmin/DAM/trade/untdid/d11a/trmd/retann_c.htm> a dcterms:BibliographicResource ;
     dcterms:description "§ 1.1 states the function of announcing goods for return."@en ;
     dcterms:hasVersion "D.11A"@en ;
@@ -267,9 +274,14 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dsbp:sequence 9 .
 
 <https://w3id.org/ds-bp/ontology/stage/otc-collection> a dsbp:Stage ;
-    skos:definition "This process group houses the processes involved in executing and managing collections - including short-term forecast."@en ;
+    dcterms:source <https://dof.ca.gov/media/docs/accounting/fiscal-resources-for-accounting/Accounts-Receivable-and-Reimbursement-Reconciliation.pdf>,
+        <https://nacm.org/pdfs/white-papers/Whitepaper-Metrics-apr23.pdf>,
+        <https://www.ecfr.gov/current/title-31/subtitle-B/chapter-IX/part-904/section-904.1>,
+        <https://www.ecfr.gov/current/title-41/part-105-55> ;
+    skos:definition "Analyze the age of unpaid receivables, set attainable collection goals, follow up on overdue amounts, negotiate authorized settlements of undisputed amounts, and refer unpaid amounts for legal action where law and authority allow."@en ;
     skos:notation "stg-otc-collection"^^xsd:string ;
     skos:prefLabel "Collection"@en ;
+    skos:scopeNote "The grouping is a model interpretation. The California procedure illustrates aging, the NACM report illustrates goal-setting, and US federal debt rules illustrate follow-up, compromise and legal referral in their own scopes."@en ;
     dsbp:hasProcess <https://w3id.org/ds-bp/ontology/value-stream-process/otc-analyze-ar-aging>,
         <https://w3id.org/ds-bp/ontology/value-stream-process/otc-establish-collection-targets>,
         <https://w3id.org/ds-bp/ontology/value-stream-process/otc-execute-collections>,
@@ -416,9 +428,11 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-order-management> .
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/otc-analyze-ar-aging> a dsbp:ValueStreamProcess ;
-    skos:definition "This process contains the sub-processes associated with deploying analytics to identify opportunities to optimize collections efforts and more proactively manage the effectiveness of the collections process."@en ;
+    dcterms:source <https://dof.ca.gov/media/docs/accounting/fiscal-resources-for-accounting/Accounts-Receivable-and-Reimbursement-Reconciliation.pdf> ;
+    skos:definition "Classify open receivables by the length of time amounts have been due or past due, on a recorded age basis, and use the classification to monitor receivables and inform collection work."@en ;
     skos:notation "p-otc-analyze-ar-aging"^^xsd:string ;
     skos:prefLabel "Analyze AR Aging"@en ;
+    skos:scopeNote "The California procedure illustrates classification by age. The age basis is recorded for the analysis."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000648> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-collections> .
 
@@ -528,9 +542,11 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-quote-sale> .
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/otc-establish-collection-targets> a dsbp:ValueStreamProcess ;
-    skos:definition "This process contains the sub-processes to determine collection targets used to optimize collections activities. This allows operations to focus resources on the accounts that are most likely to pay and help improve the effectiveness of the collections process by recovering a higher amount of outstanding balances."@en ;
+    dcterms:source <https://nacm.org/pdfs/white-papers/Whitepaper-Metrics-apr23.pdf> ;
+    skos:definition "Set attainable goals for collecting receivables, each stated against a chosen collection measure and period."@en ;
     skos:notation "p-otc-establish-collection-targets"^^xsd:string ;
     skos:prefLabel "Establish Collection Targets"@en ;
+    skos:scopeNote "The goal, measure and period are local choices. The NACM report illustrates a monthly measure and setting attainable goals."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000648> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-collections> .
 
@@ -549,16 +565,21 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-customer-credit> .
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/otc-execute-collections> a dsbp:ValueStreamProcess ;
-    skos:definition "This process contains the sub-processes associated with collecting overdue receivables thru engagement with customers."@en ;
+    dcterms:source <https://service.unece.org/trade/untdid/d11a/trmd/debrec_c.htm>,
+        <https://www.ecfr.gov/current/title-41/part-105-55> ;
+    skos:definition "Follow up with customers on overdue receivables and record the actions taken. Legal referral and legal execution are outside this process."@en ;
     skos:notation "p-otc-execute-collections"^^xsd:string ;
     skos:prefLabel "Execute Collections"@en ;
+    skos:scopeNote "The US rule illustrates follow-up for claims of or referred to GSA. DEBREC supports communication about actions in debt recovery cases."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000648> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-collections> .
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/otc-initiate-legal-action> a dsbp:ValueStreamProcess ;
-    skos:definition "This process includes the sub-processes associated with initiating and managing customer accounts where legal action has or is to be taken to address unpaid balances."@en ;
+    dcterms:source <https://www.ecfr.gov/current/title-31/subtitle-B/chapter-IX/part-904/section-904.1> ;
+    skos:definition "Refer unpaid receivables, under the applicable law and authority, to the party accountable for legal action. Conducting the legal action is outside this process."@en ;
     skos:notation "p-otc-initiate-legal-action"^^xsd:string ;
     skos:prefLabel "Initiate Legal Action"@en ;
+    skos:scopeNote "The grouping is a model interpretation. The United States federal agency referral rule illustrates the separation of referral from litigation."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000648> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-collections> .
 
@@ -658,9 +679,11 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-customer-credit> .
 
 <https://w3id.org/ds-bp/ontology/value-stream-process/otc-negotiate-settlements> a dsbp:ValueStreamProcess ;
-    skos:definition "This process includes the sub-processes associated with negotiated settlements with customers who are in an overdue position.  Reviews and approvals are sometimes part of the settlement process."@en ;
+    dcterms:source <https://www.ecfr.gov/current/title-41/part-105-55> ;
+    skos:definition "Negotiate with the customer, under the applicable authority, terms that resolve an undisputed overdue receivable, and record any agreement reached. Settlement here means the agreed resolution of the obligation between the organization and the customer. Moving the payment and resolving disputed amounts are outside this process."@en ;
     skos:notation "p-otc-negotiate-settlements"^^xsd:string ;
     skos:prefLabel "Negotiate Settlements"@en ;
+    skos:scopeNote "The grouping is a model interpretation. The GSA rule illustrates compromise of a debt and documenting an installment agreement under its own conditions."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000648> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-collections> .
 
@@ -949,6 +972,13 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dcterms:title "Council Directive 2006/112/EC on the common system of value added tax"@en ;
     dsbp:accessDate "2026-12-04"^^xsd:date .
 
+<https://nacm.org/pdfs/white-papers/Whitepaper-Metrics-apr23.pdf> a dcterms:BibliographicResource ;
+    dcterms:description "Key Findings gives an example of goal-setting for DSO. How Others Measure Credit Department Performance lists collections relative to the amount available to collect for the month."@en ;
+    dcterms:hasVersion "April 2023 web copy"@en ;
+    dcterms:publisher "National Association of Credit Management"@en ;
+    dcterms:title "The Art of Measuring Modern Credit Department Performance"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
 <https://service.unece.org/trade/untdid/d11a/trmd/partin_c.htm> a dcterms:BibliographicResource ;
     dcterms:description "§ 1.3 Trading-partner identification and maintaining party master data files."@en ;
     dcterms:hasVersion "D.11A"@en ;
@@ -1017,6 +1047,13 @@ dsbp:MeasureLink a owl:Class ;
     dcterms:title "Online POS Terminal Support"@en ;
     dsbp:accessDate "2026-12-04"^^xsd:date .
 
+<https://www.ecfr.gov/current/title-31/subtitle-B/chapter-IX/part-904/section-904.1> a dcterms:BibliographicResource ;
+    dcterms:description "§ 904.1(a)–(b) distinguishes referral by an agency from litigation under Department of Justice jurisdiction."@en ;
+    dcterms:hasVersion "eCFR as read on access date"@en ;
+    dcterms:publisher "US Department of the Treasury and Department of Justice"@en ;
+    dcterms:title "31 CFR 904.1, Prompt referral"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
 <https://www.omg.org/spec/BPMN/2.0.2/PDF> a dcterms:BibliographicResource ;
     dcterms:description "Chapter 10 describes process activities, events, gateways and sequence flows."@en ;
     dcterms:hasVersion "2.0.2"@en ;
@@ -1024,18 +1061,18 @@ dsbp:MeasureLink a owl:Class ;
     dcterms:title "Business Process Model and Notation"@en ;
     dsbp:accessDate "2026-12-04"^^xsd:date .
 
-<https://dof.ca.gov/media/docs/accounting/fiscal-resources-for-accounting/Accounts-Receivable-and-Reimbursement-Reconciliation.pdf> a dcterms:BibliographicResource ;
-    dcterms:description "The reconciliation instructions distinguish comparing cash receipt postings with subsidiary records from reconciling subsidiary balances to the general ledger."@en ;
-    dcterms:hasVersion "Published procedure as read on access date"@en ;
-    dcterms:publisher "California Department of Finance"@en ;
-    dcterms:title "Accounts Receivable and Reimbursement Reconciliation"@en ;
-    dsbp:accessDate "2026-12-04"^^xsd:date .
-
 <https://unece.org/fileadmin/DAM/trade/untdid/d17a/trmd/pricat_c.htm> a dcterms:BibliographicResource ;
     dcterms:description "§ 1.1 Catalogue pricing and details. Segments 00750 and 01090 describe tax and discount data."@en ;
     dcterms:hasVersion "D.17A"@en ;
     dcterms:publisher "UNECE"@en ;
     dcterms:title "Price/sales catalogue message (PRICAT)"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-41/part-105-55> a dcterms:BibliographicResource ;
+    dcterms:description "§ 105-55.009(a) covers agency follow-up. § 105-55.020 covers compromise and the written agreement used in the stated installment case."@en ;
+    dcterms:hasVersion "eCFR as read on access date"@en ;
+    dcterms:publisher "US General Services Administration"@en ;
+    dcterms:title "41 CFR Part 105-55, Collection of Claims Owed the United States"@en ;
     dsbp:accessDate "2026-12-04"^^xsd:date .
 
 <https://www.rfsuny.org/media/rfsuny/procedures/cash_monitoring-reconciling-unapplied-cash-receipts_pro.pdf> a dcterms:BibliographicResource ;
@@ -1094,9 +1131,14 @@ dsbp:ValueStream a owl:Class ;
     dsbp:alignsToProcessGroup <https://w3id.org/ds-bp/ontology/process/DSBP-P-000639> .
 
 <https://w3id.org/ds-bp/ontology/capability/otc-collections> a dsbp:Capability ;
-    skos:definition "This process group houses the processes involved in executing and managing collections - including short-term forecast."@en ;
+    dcterms:source <https://dof.ca.gov/media/docs/accounting/fiscal-resources-for-accounting/Accounts-Receivable-and-Reimbursement-Reconciliation.pdf>,
+        <https://nacm.org/pdfs/white-papers/Whitepaper-Metrics-apr23.pdf>,
+        <https://www.ecfr.gov/current/title-31/subtitle-B/chapter-IX/part-904/section-904.1>,
+        <https://www.ecfr.gov/current/title-41/part-105-55> ;
+    skos:definition "Ability to assess unpaid receivables by age, set attainable collection goals, follow up on overdue amounts, negotiate authorized settlements, and refer unpaid amounts for legal action. Disputed balances stay with their dispute owners."@en ;
     skos:notation "cap-otc-collections"^^xsd:string ;
     skos:prefLabel "Collection"@en ;
+    skos:scopeNote "The grouping is a model interpretation. The California procedure illustrates aging, the NACM report illustrates goal-setting, and US federal debt rules illustrate follow-up, compromise and legal referral in their own scopes."@en ;
     dsbp:alignsToProcessGroup <https://w3id.org/ds-bp/ontology/process/DSBP-P-000646> .
 
 <https://w3id.org/ds-bp/ontology/capability/otc-disputes> a dsbp:Capability ;
@@ -1115,6 +1157,13 @@ dsbp:ValueStream a owl:Class ;
     skos:prefLabel "Master Data Management"@en ;
     skos:scopeNote "The grouping is a model interpretation. The standards describe the information and workflow definitions. The capability covers workflow definitions alongside reference data."@en ;
     dsbp:alignsToProcessGroup <https://w3id.org/ds-bp/ontology/process/DSBP-P-000596> .
+
+<https://dof.ca.gov/media/docs/accounting/fiscal-resources-for-accounting/Accounts-Receivable-and-Reimbursement-Reconciliation.pdf> a dcterms:BibliographicResource ;
+    dcterms:description "The reconciliation instructions distinguish comparing cash receipt postings with subsidiary records from reconciling subsidiary balances to the general ledger. The accounting standards section cites SAM § 8294 on aging by amounts due and past due."@en ;
+    dcterms:hasVersion "Published procedure as read on access date"@en ;
+    dcterms:publisher "California Department of Finance"@en ;
+    dcterms:title "Accounts Receivable and Reimbursement Reconciliation"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/capability/otc-customer-credit> a dsbp:Capability ;
     skos:definition "This process group houses the processes involved in assessing, measuring, and managing credit risk. It also includes maintaining policies and analyzing portfolio credit risk."@en ;

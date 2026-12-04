@@ -25,3 +25,7 @@ DSBP-DEC-0138 applies the rewrite to the stage, capability and five processes. P
 ## Billing and Receipt
 
 DSBP-DEC-0139 applies the rewrite to the two stages and capabilities and their nine processes. The model distinguishes invoices from self-billed invoices, receipt of funds from remittance advice, and transaction-level reconciliation from the accounting close. A merchant completes a settlement step only where its payment arrangement leaves one to the merchant. The [evidence ledger](billing-and-receipt-passages.md) gives the applicable standards and the limited scope of individual agreements, procedures and payment rails.
+
+## Collection
+
+DSBP-DEC-0140 applies the seven definitions and scope notes. The model groups analysis of receivables by age, goal-setting, follow-up, terms to resolve an overdue balance, and referral for legal action. The [evidence ledger](collection-passages.md) gives the scoped agency, regulatory and trade association examples.
