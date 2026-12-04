@@ -6,6 +6,7 @@ https://w3id.org/ds-bp/ontology/role-type/data-custodian,data custodian,https://
 https://w3id.org/ds-bp/ontology/role-type/data-owner,data owner,https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model,
 https://w3id.org/ds-bp/ontology/role-type/data-steward,data steward,https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model,
 https://w3id.org/ds-bp/ontology/role-type/governing-body,governing body,https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-J/section-23.600,
+https://w3id.org/ds-bp/ontology/role-type/governing-body,governing body,https://www.frc.org.uk/library/standards-codes-policy/corporate-governance/corporate-governance-code-guidance/,
 https://w3id.org/ds-bp/ontology/role-type/laboratory-chemist,laboratory chemist,https://www.onetonline.org/link/summary/19-2031.00,https://www.onetonline.org/link/summary/19-2031.00
 https://w3id.org/ds-bp/ontology/role-type/logistics-analyst,logistics analyst,https://www.onetonline.org/link/summary/13-1081.02,https://www.onetonline.org/link/summary/13-1081.02
 https://w3id.org/ds-bp/ontology/role-type/pipeline-controller,pipeline controller,https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-A/section-195.2,
@@ -13,4 +14,5 @@ https://w3id.org/ds-bp/ontology/role-type/process-safety-compliance-auditor,proc
 https://w3id.org/ds-bp/ontology/role-type/purchasing-agent,purchasing agent,https://www.onetonline.org/link/summary/13-1023.00,https://www.onetonline.org/link/summary/13-1023.00
 https://w3id.org/ds-bp/ontology/role-type/refinery-operator,refinery operator,https://www.onetonline.org/link/summary/51-8093.00,https://www.onetonline.org/link/summary/51-8093.00
 https://w3id.org/ds-bp/ontology/role-type/senior-management,senior management,https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-J/section-23.600,
+https://w3id.org/ds-bp/ontology/role-type/senior-management,senior management,https://www.frc.org.uk/library/standards-codes-policy/corporate-governance/corporate-governance-code-guidance/,
 https://w3id.org/ds-bp/ontology/role-type/tank-car-truck-and-ship-loader,"tank car, truck and ship loader",https://www.onetonline.org/link/summary/53-7121.00,https://www.onetonline.org/link/summary/53-7121.00

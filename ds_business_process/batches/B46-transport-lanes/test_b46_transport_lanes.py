@@ -291,6 +291,15 @@ def t5(module: rdflib.Graph, core: rdflib.Graph, rows: list[dict]) -> list[str]:
     return fails
 
 
+def test_terminal_transfer_covers_loading_and_its_controls(module):
+    transfer = mode("terminal-transfer")
+    expected = {"DSBP-P-000427", "DSBP-P-000428", "DSBP-P-000430"}
+    actual = {d.local_id(str(p)) for p in module.subjects(d.DSBP.transportMode, transfer)}
+    assert actual == expected
+    scheme_note = str(module.value(d.DSBP.TransportModes, SKOS.note))
+    assert "Placement requires work specific to the method or terminal transfer." in scheme_note
+
+
 def test_t5_placements_follow_the_labels(module, core):
     assert t5(module, core, read_csv("placements.csv")) == []
 
@@ -399,7 +408,7 @@ def test_t9_manifest_hashes_match():
     m = json.loads(b46.OUT["manifest"].read_text(encoding="utf-8"))
     for name, digest in m["files"].items():
         assert hashlib.sha256((b46.OUT["manifest"].parent / name).read_bytes()).hexdigest() == digest
-    assert m["module"] == "transport-mode" and m["baseline"] is None and m["decisions"] == [DECISION]
+    assert m["module"] == "transport-mode" and m["baseline"] is None and m["decisions"] == [DECISION, b46.PLACEMENT_DECISION]
 
 
 # T-10 --------------------------------------------------------------------------------------------------------------
@@ -410,8 +419,11 @@ def test_t10_decision_row_cites_the_owner_and_the_figures():
     assert row is not None
     assert "All as recommended" in row and "2026-12-02" in row
     c = b46.counts()
-    assert f"{c['placements']} placements" in row
-    assert f"{c['excluded']} processes" in row
+    amendment = next(line for line in text.splitlines()
+                     if line.startswith(f"| {b46.PLACEMENT_DECISION} |"))
+    assert f"{c['placements']} placements" in amendment
+    assert f"{c['excluded']} processes" in amendment
+    assert b46.PLACEMENT_DECISION in row
 
 
 # T-11 --------------------------------------------------------------------------------------------------------------

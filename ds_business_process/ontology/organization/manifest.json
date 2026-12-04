@@ -17,7 +17,8 @@
     "path": "business_architecture/ontology/releases/organization/2.2.0/organization.ttl"
   },
   "decisions": [
-    "DSBP-DEC-0106"
+    "DSBP-DEC-0106",
+    "DSBP-DEC-0136"
   ],
   "questions": {
     "60": [
@@ -34,10 +35,10 @@
   ],
   "evidence": "each role type and unit type rests on a tier 1 public source, an occupational standard (O*NET), a regulation or government guidance (the UK data roles), whose passages are recorded word for word; the RACI pattern and the control relationship keep 1.2's definitions",
   "quotations": "the passages each term rests on are in batch B31's quotes.csv, which stays out of the package",
-  "triples": 371,
+  "triples": 379,
   "approved_by": null,
   "files": {
     "organization-shapes.ttl": "0a004c79c89300758431b442ab97d3bb66046db83a0ce2fc6839d09089ed761e",
-    "organization.ttl": "f33e7daf01c31c7456a921715c085e9516eb05d7a581b11dba291626ab3550b1"
+    "organization.ttl": "5d9c408f73e31f146fce91354428e2b819afa426e82e494449c9e177dd23b610"
   }
 }

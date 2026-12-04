@@ -5,6 +5,7 @@ governing-body,ecfr-17-23-600,(a)(4)(1),0b1f41a26a4569703ac2fa583b04d492b55985ff
 governing-body,ecfr-17-23-600,(a)(4)(4),ea5921e3f5fc97fe99930842f6e8e50fbdac5793f4b157d9100c5ade124e2d2f
 governing-body,ecfr-17-23-600,(a)(4)(3),a0e1fab8cfe8dbce2c39c380bd56f9a0877129411a617f9a2a1976eea20f6a71
 senior-management,ecfr-17-23-600,(a)(6),915d54079fa23a92fa89e4d668f0b124875de22967c7387b7f36e07fd5838bfa
+governing-body,ecfr-17-23-600,(c)(1)(i),92b9e6870351c5858d339547af081934aba743ca76c1fb65595502a64025a1c4
 senior-management,ecfr-17-23-600,(c)(1)(i),92b9e6870351c5858d339547af081934aba743ca76c1fb65595502a64025a1c4
 chief-compliance-officer,ecfr-17-3-3,(a),47757be5f28b16a58d203abfe8c1cbbc7cc13314eb1d586c9ec4d01185588c34
 chief-compliance-officer,ecfr-17-3-3,(a)(1),fd684f6aa9aabcc4d68b374588ff4d19a8b10642d04d8e032691f937bdb5c929
@@ -33,3 +34,5 @@ RoleTypes,w3c-org-2014,org:Role,faac6091596ebfa0c0ef9e69827c2f2a01fff47e3a67c06d
 RoleTypes,w3c-org-2014,org:Post,28b32df0b8fc07d97422c7622c72fe56937bc750808727e6aba292bc4babfa07
 OrganizationalUnitTypes,w3c-org-2014,org:classification,8d373d02ed1f24d6b60e0813891965dd7ac5a626166fd2b981d52ba632dafa50
 OrganizationalUnitTypes,w3c-org-2014,org:OrganizationalUnit,b9c316716b1d2a76d353300192cf73120c0bb02bc3e687158945f65b9a598a15
+governing-body,frc-governance-code-guidance-2024,228,f35566083caa1e6c6ae7a4f306fb315d75b4defb2cda73202a90069602091604
+senior-management,frc-governance-code-guidance-2024,226,f7daf08223e493e1d30307d12041b0c104622cec3041e301b613472fb999f160

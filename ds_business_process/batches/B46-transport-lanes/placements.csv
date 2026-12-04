@@ -17,13 +17,13 @@ DSBP-P-000299,Perform Railcar Actualization,rail,placed,the label names the rail
 DSBP-P-000311,Settle Rail,rail,placed,the label names rail
 DSBP-P-000298,Perform Truck Actualization,truck,placed,the label names the truck
 DSBP-P-000320,Settle Trucks,truck,placed,the label names the truck
-DSBP-P-000301,Perform Terminal/Storage Actualization,terminal-transfer,placed,the label names the terminal
-DSBP-P-000312,Settle Terminal/Storage,terminal-transfer,placed,the label names the terminal
-DSBP-P-000694,Terminal Services,terminal-transfer,placed,the label names the terminal
-DSBP-P-000695,Manage Terminal Service Agreements,terminal-transfer,placed,the label names the terminal
-DSBP-P-000696,Bill Terminal Services,terminal-transfer,placed,the label names the terminal
-DSBP-P-000395,Terminal Operations Management,terminal-transfer,placed,the label names the terminal
-DSBP-P-000398,"Manage Site Assets (Tank, Rack, Etc.)",terminal-transfer,placed,the label names the rack
+DSBP-P-000301,Perform Terminal/Storage Actualization,,excluded,"actualizes receipts, storage balances and service charges across terminal and storage work"
+DSBP-P-000312,Settle Terminal/Storage,,excluded,"settles storage, blending, handling and ancillary charges as well as throughput"
+DSBP-P-000694,Terminal Services,,excluded,"covers storage and blending as well as receipt, transfer and delivery"
+DSBP-P-000695,Manage Terminal Service Agreements,,excluded,manages agreements and their fees for terminal services whose coverage is broader than transfer
+DSBP-P-000696,Bill Terminal Services,,excluded,"bills terminal agreements, including minimum fees and deficiency payments that do not require a transfer"
+DSBP-P-000395,Terminal Operations Management,,excluded,operates terminal and fleet assets as well as facilities for loading
+DSBP-P-000398,"Manage Site Assets (Tank, Rack, Etc.)",,excluded,"manages asset condition and availability, including infrastructure beyond loading racks"
 DSBP-P-000427,Terminal Loading,terminal-transfer,placed,the label names the terminal; its definition controls lifting at the loading rack
 DSBP-P-000428,Set Up and Maintain Terminal Customer Authorization,terminal-transfer,placed,the label names the terminal; it authorizes who may lift at the rack
 DSBP-P-000430,Manage Terminal Lifting Allocation,terminal-transfer,placed,the label names the terminal; it enforces how much each customer may lift

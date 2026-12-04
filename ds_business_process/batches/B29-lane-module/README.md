@@ -40,7 +40,7 @@ The company content leaves the module:
 - 1.2's internal list of the lanes, which each lane cited, leaves; the map excludes its record. Each lane now cites the CCRO white paper below.
 - The three citations that named 1.2's working files name them in words, each date kept.
 
-The module also states CC BY 4.0 in `dcterms:rights` (DSBP-DEC-0009). No label, definition, notation, lane or placement changes, and nothing is deprecated. The class, the code list and the operations lane gain a note on what the paper supports, below.
+The module records its pre-release status in `dcterms:rights`. CC BY 4.0 applies on release (DSBP-DEC-0009, decision pack 2, H-4). No label, definition, notation, lane or placement changes, and nothing is deprecated. The class, the code list and the operations lane gain a note on what the paper supports, below.
 
 ## The supporting source for each lane
 

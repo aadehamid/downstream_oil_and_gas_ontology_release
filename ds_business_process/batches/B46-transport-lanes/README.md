@@ -56,14 +56,11 @@ Each definition cites tier 1 sources only, and the evidence rule asks for no mor
 
 ## The placements
 
-A process is placed in a mode when its label names that mode. This is the same rule the office lanes follow: only the node that names a lane has one, and its children do not inherit it. `placements.csv` lists every process of the working core whose label names a mode, as the test finds them (pipeline, marine, vessel, barge, tanker, rail, railcar, truck, terminal or rack, as whole words). There are 30 such processes. 28 are placed: pipeline 9, marine 5, rail 2, truck 2, terminal transfer 10. Two are excluded with a reason:
+The label identifies a candidate. A process qualifies when its work is specific to that transport method or terminal transfer, including work that supports that service. General storage and site management do not qualify. Children do not inherit placements. `placements.csv` records the disposition and reason for all 30 candidates.
 
-| Process | Why it is not placed |
-|---|---|
-| DSBP-P-000431 Capture Terminal Sales Deal | It records a sale of product whose delivery point is a terminal (rack and spot sales and their pricing): a sales record, not a terminal service, a transfer or a control on lifting. |
-| DSBP-P-000556 Manage Sales Pipeline | Here "pipeline" means the list of sales opportunities, not a transport pipeline. |
+DSBP-DEC-0134 retains 21 placements: pipeline 9, marine 5, rail 2, truck 2 and Terminal Transfer 3. The transfer placements cover loading, loading authorization and lifting allocation. Nine processes are excluded. The seven new exclusions cover terminal and storage settlement or actualization, broader terminal services and agreements, or terminal and fleet assets. The earlier exclusions for sales processes still apply.
 
-The label rule leaves out some processes that are specific to one mode by their definitions, though their labels name none: Manage Fleet (Own/Third Party) (DSBP-P-000397, the road-delivery fleet) and the secondary distribution processes (DSBP-P-000123, 000125, 000126 and 000127, delivery from terminals by vehicle), which are truck work; Process Customer Lifting Forecasts and Nominations (DSBP-P-000429), at terminals; and Administer Scheduled Shipment Loading (DSBP-P-000106), at refineries and terminals. The code list's note says so, so that no mode on a process is not read as "not specific to a mode". Placing them by definition is a later choice. Terminal Operations Management (DSBP-P-000395) is placed in terminal transfer, though its definition also covers the distribution fleet at the terminals.
+The label search leaves out some work whose definition names a mode, including road-delivery fleet work. A missing placement is not evidence that a process is generic. Expansion beyond the present candidates remains open.
 
 Processes that cover every mode at once, such as Plan & Execute Nominations, Manage Carrier Contracts and Crude/Feed Transportation Management, name no single mode in their labels and are not placed. Placing them in all four modes would add nothing.
 
@@ -89,7 +86,7 @@ The module has no 1.2 predecessor, so the checks' module mode (`dsbp_checks.py -
 - **T-2:** exactly the five values, each with one label, notation and definition, in the list and named by it.
 - **T-3, check V6:** every definition cites a complete public source, counting every definition as new, and every cited source is tier 1 and listed.
 - **T-4:** the term check, as above.
-- **T-5:** the placements are exactly `placements.csv`'s placed rows, each on a process of the working core whose label names its mode; every process whose label names a mode is listed.
+- **T-5:** the placements are exactly `placements.csv`'s placed rows, and the Terminal Transfer placements are the three processes that control loading and lifting. Every process whose label names a mode is listed.
 - **T-6:** nothing about a core process but its mode, and no file of the core or the migration folder changes.
 - **T-7, check V4:** the shapes conform on the module and the working core, and reject a value off the list and a value with no notation.
 - **T-8, check V8:** HermiT finds the module consistent.

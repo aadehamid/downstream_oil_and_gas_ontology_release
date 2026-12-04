@@ -28,7 +28,7 @@ Of its 25 source records, 2 move: the vendor pages of the AVEVA PI System and of
 
 The links go too: all 306 of 1.2's supports links leave. The stand-in counted 285 that pointed at processes already out of the core; the other 21 were leads, not evidence. 1 of the 21 came back on a public source, LexisNexis Bridger Insight's link to the KYC process, now sanctions screening to DSBP-P-000624; the other 3 links below are new. The other 20 leads were not searched one by one; they stay leads, listed by the baseline's `supports` statements on retained processes.
 
-The module's own IRI is `https://w3id.org/ds-bp/ontology/modules/system`, for now. It is provisional, as the lane module's is: the release batch settles it with the core's own IRI. The title becomes "Downstream Oil and Gas Business Process Ontology: System". The module states CC BY 4.0 in `dcterms:rights` (DSBP-DEC-0009).
+The module's own IRI is `https://w3id.org/ds-bp/ontology/modules/system`, for now. It is provisional, as the lane module's is: the release batch settles it with the core's own IRI. The title becomes "Downstream Oil and Gas Business Process Ontology: System". The module records its pre-release status in `dcterms:rights`. CC BY 4.0 applies on release (DSBP-DEC-0009, decision pack 2, H-4).
 
 ## What is new
 
@@ -43,7 +43,7 @@ The names follow the naming rule. The value-stream module (batch B34) already us
 | Supervisory control and data acquisition (SCADA) | none | NIST glossary (SCADA, from SP 800-82r3); 49 CFR 195.446 supports its link only |
 | Data historian | none | NIST glossary (Data Historian, from SP 800-82r3) |
 | Laboratory informatics | none | ASTM E1578-18 |
-| Terminal automation | none | California Type Evaluation Program certificate 5521-07 |
+| Terminal loading automation | none | California Type Evaluation Program certificate 5521-07 |
 | Sanctions screening | none | OFAC's SDN list FAQs |
 | Retail point of sale and back office | none | Conexxus POS/Back Office standards page |
 
@@ -59,7 +59,7 @@ Each link rests on a public source that ties the capability to the process's wor
 
 | Capability | Process | Label | Source | Passage |
 |---|---|---|---|---|
-| Terminal automation | DSBP-P-000427 | Terminal Loading | CDFA certificate 5521-07, page 2 | "The terminal automation system is comprised of two versions of loading rack terminal operations." |
+| Terminal loading automation | DSBP-P-000427 | Terminal Loading | CDFA certificate 5521-07, page 2 | "The terminal automation system is comprised of two versions of loading rack terminal operations." |
 | SCADA | DSBP-P-000737 | Manage Pipeline Control Room | 49 CFR 195.446(a) | "This section applies to each operator of a pipeline facility with a controller working in a control room who monitors and controls all or part of a pipeline facility through a SCADA system." |
 | Sanctions screening | DSBP-P-000624 | Perform KYC Due Diligence | OFAC FAQ 23 | "Is your customer located in the same general area as the SDN or another entry on one of OFAC's sanctions lists?" |
 | Retail point of sale and back office | DSBP-P-000714 | Retail | Conexxus, document categories, Site | "A retail site is a physical location in which products and services are offered for sale to the public." |
@@ -139,7 +139,7 @@ The stand-in answered the two questions this batch left open (decision pack 7, 2
 - **The module IRI and the pin to the core**, as for the lane module (SG-34).
 - **A tier 1 source for six structural terms.** `SystemKind`, `systemKind`, `systemCapability` and `capabilityUsedIn` cite only a secondary copy of ArchiMate 3.2's definitions (goodea.eu), registered at tier 3; The Open Group's own page needs a sign-in. The passage quoted for the two kind terms defines an application component, which does not support a list of kinds. The kinds application and office tool keep 1.2's definitions with no source, and S-2 checks that they still cite none, so a source added later is a reviewed change. All six are kept by pack 1, decision 3, with a tier 1 source owed; NIST's glossary defines "application" as "A software program hosted by an information system" (from SP 800-137), a lead.
 - **A firmer source for manufacturing execution.** ISA's overview says MES "manage manufacturing operations", which passes the names-or-defines test narrowly; ISA-95 Part 1's own text is owed.
-- **A second source for terminal automation.** Its definition comes from one product's type-approval certificate, a regulator's document; the features it lists may be that product's. A second source is owed (pack 1 names ILTA).
+- **A second source for terminal automation.** The regulator's certificate supports the loading-rack use. The scope note identifies printing and temperature correction as certified implementation features. A second source is owed (pack 1 names ILTA).
 - **The owed-source exception.** The build and test allow the four structural terms in `SOURCE_OWED` to cite tier 3 sources only (today the ArchiMate copy is the batch's one tier 3 source), and fail once one cites a source of any other tier, so a term that gains a tier 1 source must leave the list. The module does not mark which of a capability's sources backs its definition and which its link; this README and `links.csv` do.
 - **Two shape gaps.** No shape asks a level for a label, definition and source, or stops a capability from being both under a level and a top concept; the batch test checks both.
 - **The cross-module test.** On this branch it sees the core and the lane module only; the claim that value-stream uses `dsbp:Capability` is checked when the modules meet.

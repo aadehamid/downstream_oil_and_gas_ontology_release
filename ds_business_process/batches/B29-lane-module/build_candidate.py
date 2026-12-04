@@ -77,8 +77,7 @@ DESCRIPTION = ("The four office lanes of a trading organization as a code list, 
                "them. A process has a lane only where it is placed; its children do not inherit it. Generalized from "
                "the lane module of KPI Store 1.2, which this module's notes call \"1.2\"; the migration map pairs each "
                "of its terms and placements with its new IRI.")
-RIGHTS = ("Licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0), "
-          "https://creativecommons.org/licenses/by/4.0/.")
+RIGHTS = "Pre-release working copy. On release this module is licensed under CC BY 4.0."
 # The citations that named 1.2's working files, each rewritten in words with its date kept (generalization.md, rule 6).
 CITATIONS = {
     "business_architecture/business_process/downstream_process_map.json, officeLane; competency question 9; the "

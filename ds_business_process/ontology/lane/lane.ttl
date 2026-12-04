@@ -7,7 +7,7 @@
 
 <https://w3id.org/ds-bp/ontology/modules/lane> a owl:Ontology ;
     dcterms:description "The four office lanes of a trading organization as a code list, and the processes of the core placed in them. A process has a lane only where it is placed; its children do not inherit it. Generalized from the lane module of KPI Store 1.2, which this module's notes call \"1.2\"; the migration map pairs each of its terms and placements with its new IRI."@en ;
-    dcterms:rights "Licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/."@en ;
+    dcterms:rights "Pre-release working copy. On release this module is licensed under CC BY 4.0."@en ;
     dcterms:title "Downstream Oil and Gas Business Process Ontology: Lane"@en .
 
 dsbp:officeLane a owl:ObjectProperty ;

@@ -206,7 +206,7 @@ def test_p2_the_map_has_one_row_per_item_with_its_decided_status(map_rows, basel
 # Every departure from the research's status, as the README lists them. A new decision that departs from the research
 # (such as one keeping a held item) fails here until it is listed, and so in the README, too.
 DEPARTURES = {
-    ("retained", "modified"): {"Brand", "CustomerAccount", "Site", "agreement-type/fuel-supply", "atSite", "classValue",
+    ("retained", "modified"): {"Brand", "CustomerAccount", "Site", "SiteBrandAssignment", "agreement-type/fuel-supply", "atSite", "classValue",
                                "coversBrand", "customer-class", "customer-class/commercial-industrial-end-user",
                                "party-role/supplier"},
     ("modified", "retained"): {"accountFacet", "creditTerms", "stageProcess"},
@@ -350,10 +350,26 @@ def test_p5_each_change_has_a_public_source_and_a_quotation(module, baseline):
     assert p5(module, baseline) == []
 
 
-def test_p5_fails_on_a_copy_without_the_glossary(module, baseline):
+def test_p5_fails_on_a_copy_without_gasoline_sources(module, baseline):
     bad = copy(module)
-    bad.remove((None, DCTERMS.source, URIRef("https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf")))
+    bad.remove((new("product/gasoline"), DCTERMS.source, None))
     assert any("product/gasoline" in f for f in p5(bad, baseline))
+
+
+def test_product_families_and_site_brand_assignment_match_their_scope(module):
+    gasoline = new("product/gasoline")
+    assert (new("product/blend-grade-gasoline"), SKOS.broader, gasoline) in module
+    assert "blendstocks" in str(module.value(gasoline, SKOS.definition))
+    assert (gasoline, DCTERMS.source,
+            URIRef("https://www.eia.gov/dnav/pet/TblDefs/pet_move_wkly_tbldef2.asp")) in module
+    distillates = new("product/distillates")
+    assert (new("product/jet-fuel"), SKOS.broader, distillates) in module
+    assert "jet kerosene" in str(module.value(distillates, SKOS.definition))
+    assignment = new("SiteBrandAssignment")
+    assert "converts" not in str(module.value(assignment, SKOS.definition))
+    assert str(module.value(assignment, SKOS.scopeNote)).startswith(
+        "In this model the assignment records the dates of authorized brand use."
+    )
 
 
 def test_the_quotations_name_real_sources_and_how_they_were_read(module):
@@ -362,7 +378,7 @@ def test_the_quotations_name_real_sources_and_how_they_were_read(module):
     assert len({q["id"] for q in quotes}) == len(quotes)
     for q in quotes:
         assert q["source"] in by_key, q
-        assert q["quote"].strip() and q["section"].strip() and "2026-12-02" in q["how_read"], q
+        assert q["quote"].strip() and q["section"].strip() and by_key[q["source"]]["access_date"] in q["how_read"], q
         assert "..." not in q["quote"] and "…" not in q["quote"], q  # a joined or cut quote is not a quote
         for term in q["terms"].split(";"):
             assert (new(term), None, None) in module, term
@@ -752,7 +768,7 @@ def test_the_manifest_names_the_core_the_questions_and_hashes_its_files(outputs)
     m = json.loads(outputs["manifest"])
     assert m["ontology_iri"] == str(b32.ONTOLOGY) and m["release_candidate"] is True and m["approved_by"] is None
     assert m["requires"]["core"]["path"] == "ds_business_process/ontology/core/core.ttl"
-    assert set(m["files"]) == {"party.ttl", "party-shapes.ttl"} and m["decisions"] == [b32.DECISION]
+    assert set(m["files"]) == {"party.ttl", "party-shapes.ttl"} and m["decisions"] == [b32.DECISION, b32.REVIEW_DECISION]
     assert m["questions"] == b32.QUESTIONS and m["ontology_iri_status"].startswith("provisional")
     assert m["baseline"] == {"module": "party", "version": "2.1.0",
                              "path": "business_architecture/ontology/releases/party/2.1.0/party.ttl"}
@@ -853,7 +869,7 @@ def test_the_decision_row_holds_the_figures(counts):
     assert cells[2].endswith(" Proposed (delegated under DSBP-DEC-0040), pending the independent review.") or \
         cells[2].endswith(" Decided (delegated under DSBP-DEC-0040).")
     assert figures(r"`migration/party-term-map.csv` has N rows: N retained, N relabeled, N modified and N excluded",
-                   cells[2]) == [c["rows"], c["retained"], c["relabeled"], c["modified"], c["excluded"]]
+                   row("DSBP-DEC-0136")) == [c["rows"], c["retained"], c["relabeled"], c["modified"], c["excluded"]]
     assert figures(r"adds N new terms", cells[2]) == [c["new"]]
     assert figures(r"`migration/party-files.csv` holds the module's N rows", cells[2]) == [c["files"]]
     assert "decided by stand-in" in cells[3] and "decision pack 2" in cells[3]

@@ -522,7 +522,8 @@ def definition_term_fails(module: rdflib.Graph, rows: list[dict], quotes: list[d
         fails.append("the terms checked are not the built ones")
     for slug, b in types.items():
         text = str(module.value(term_iri(b), SKOS.definition))
-        left = uncovered(text, [r["phrase"] for r in rows if r["term"] == slug])
+        sourced_text = text.removeprefix("A role held by ") if b["kind"] == "role type" else text
+        left = uncovered(sourced_text, [r["phrase"] for r in rows if r["term"] == slug])
         if left:
             fails.append(f"{slug}: no checked phrase holds {left}")
     for r in rows:
@@ -565,8 +566,37 @@ def definition_term_fails(module: rdflib.Graph, rows: list[dict], quotes: list[d
     return fails
 
 
+def test_role_definitions_distinguish_a_role_from_its_holder(module):
+    for subject in module.subjects(RDF.type, URIRef("http://www.w3.org/ns/org#Role")):
+        definition = str(module.value(subject, SKOS.definition))
+        assert definition.startswith("A role held by "), f"{subject} describes its holder instead of the role"
+
+
 def test_each_definition_term_is_checked_against_its_passage(module):
     assert definition_term_fails(module, read("definition-terms.csv"), read("quotes.csv")) == []
+
+
+def test_swap_registrant_approval_duties_are_scoped_to_the_correct_role(module):
+    roles = {row["slug"]: row for row in built_rows()}
+    duties = (
+        ("governing-body", "the governing body", "annually",
+         "The board can support management with constructive challenge, strategic guidance "
+         "and specialist advice and hold management to account."),
+        ("senior-management", "senior management", "quarterly",
+         "As management, the officers implement board policies on risk management and internal control "
+         "and take day-to-day responsibility for those policies."),
+    )
+    for slug, actor, cadence, responsibility in duties:
+        role = term_iri(roles[slug])
+        definition = str(module.value(role, SKOS.definition))
+        scope_note = str(module.value(role, SKOS.scopeNote))
+        assert responsibility in definition
+        assert "This rule covers swap dealers and major swap participants." in scope_note
+        assert "risk tolerance limits" not in definition
+        assert (
+            f"Under § 23.600(c)(1)(i), {actor} of a covered registrant "
+            f"must review and approve its risk tolerance limits {cadence}."
+        ) in scope_note
 
 
 def test_the_definition_term_check_fails_on_a_duty_read_as_a_definition(module):
@@ -683,7 +713,8 @@ def passage_fails(quotes: list[dict], hashes: list[dict]) -> list[str]:
         key = (q["term"], q["source"], q["section"])
         if q["source"] not in srcs or not q["quote"].strip() or not q["section"].strip():
             fails.append(f"{key}: no source, passage or section")
-        if "2026-12-02" not in q["how_read"] or not re.search(r"copied (whole|as one unbroken run)", q["how_read"]):
+        if not re.search(r"Read on \d{4}-\d{2}-\d{2}", q["how_read"]) or not re.search(
+                r"copied (whole|as one unbroken run)", q["how_read"]):
             fails.append(f"{key}: the record of how it was read is incomplete")
         if "..." in q["quote"] or "…" in q["quote"]:
             fails.append(f"{key}: an ellipsis")
@@ -1008,7 +1039,7 @@ def test_the_module_adds_no_taxonomy_failure():
 
 def manifest_fails(m: dict) -> list[str]:
     want = {"ontology_iri": str(b31.ONTOLOGY), "release_candidate": True, "approved_by": None,
-            "decisions": [b31.DECISION], "questions": {"60": ["q60a-role-types"]}, "owed": b31.OWED}
+            "decisions": [b31.DECISION, b31.REVIEW_DECISION], "questions": {"60": ["q60a-role-types"]}, "owed": b31.OWED}
     fails = [f"{k} is {m.get(k)!r}" for k, v in want.items() if m.get(k) != v]
     if m.get("requires", {}).get("core", {}).get("path") != "ds_business_process/ontology/core/core.ttl":
         fails.append("it does not name the working core")
