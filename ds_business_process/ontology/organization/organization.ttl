@@ -146,7 +146,7 @@ dsbp:raciLevel a owl:ObjectProperty ;
 <https://w3id.org/ds-bp/ontology/role-type/governing-body> a skos:Concept,
         org:Role ;
     dcterms:source <https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-J/section-23.600> ;
-    skos:definition "A role held by a board of directors, a body performing a function similar to a board of directors, or any committee of such a board or body; or, where the registered swaps activities are wholly contained in a separately identifiable division, the chief executive officer of the organization, or any such board, body, committee or officer of that division."@en ;
+    skos:definition "A role held by a board of directors, a body performing a function similar to a board of directors, or any committee of such a board or body; or, where the registered swaps activities are wholly contained in a separately identifiable division, the chief executive officer of the organization, or any such board, body, committee or officer of that division. The governing body reviews and approves the risk tolerance limits."@en ;
     skos:inScheme dsbp:RoleTypes ;
     skos:notation "role-type/governing-body" ;
     skos:prefLabel "governing body"@en ;
