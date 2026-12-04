@@ -113,8 +113,9 @@ def rewrite_definitions(module: Graph, urls: dict[str, URIRef]) -> dict[str, dic
             term = URIRef(str(b34.d.DSBP) + row["term"])
             if term not in stream_terms:
                 raise ValueError(f"{term}: outside the inherited Order to Cash stream")
-            if row["decision"] not in REVIEW_DECISIONS or row["initial_decision"] not in REVIEW_DECISIONS:
-                raise ValueError(f"{term}: expected recorded B57 decisions")
+            initial = row["initial_decision"]
+            if initial not in REVIEW_DECISIONS[:-1] or row["decision"] not in {initial, REVIEW_DECISIONS[-1]}:
+                raise ValueError(f"{term}: expected its original B57 decision and any applicable amendment")
             source_keys = row["sources"].split()
             if not source_keys or len(source_keys) != len(set(source_keys)) or set(source_keys) - urls.keys():
                 raise ValueError(f"{term}: expected distinct known public sources")

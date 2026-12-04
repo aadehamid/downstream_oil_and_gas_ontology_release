@@ -534,6 +534,8 @@ def test_only_rewritten_terms_change_map_disposition(builder):
         for term, _ in definitions
     }
     amended = {
+        "stage/otc-order-fulfilment",
+        "value-stream-process/otc-track-forecast-order",
         "capability/otc-disputes",
         "capability/otc-billing",
         "capability/otc-cash-application",
@@ -639,8 +641,9 @@ def test_the_written_module_and_manifest_match_a_fresh_build(builder, tmp_path):
 def test_invoice_issue_alone_does_not_post_a_receivable(module):
     for term in ("otc-create-distribute-bill", "otc-create-exception-invoice"):
         invoicing = URIRef(NS + "value-stream-process/" + term)
-        definition = str(module.value(invoicing, SKOS.definition, any=False))
-        assert "receivable" not in definition.lower()
+        definition = module.value(invoicing, SKOS.definition, any=False)
+        assert isinstance(definition, Literal)
+        assert "receivable" not in str(definition).lower()
     ordinary_invoice = URIRef(NS + "value-stream-process/otc-create-distribute-bill")
     scope = str(module.value(ordinary_invoice, SKOS.scopeNote, any=False))
     assert "Issuing the invoice records the invoicing event." in scope
