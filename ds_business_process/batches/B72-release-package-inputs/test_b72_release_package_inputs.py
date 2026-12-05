@@ -1,0 +1,166 @@
+"""Verify the package selection shared by release consumers."""
+from hashlib import sha256
+import importlib.util
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+import pytest
+
+
+SCRIPT = Path(__file__).with_name("build_index.py")
+SPEC = importlib.util.spec_from_file_location("b72_index", SCRIPT)
+INDEX = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(INDEX)
+COMMIT = "a" * 40
+CANDIDATE = "1.0.0-rc.1"
+
+
+def write_package(tree, module, version, *, dependencies=None):
+    folder = tree / "releases" / module / version
+    folder.mkdir(parents=True)
+    files = {}
+    for name in (f"{module}.ttl", "catalog.ttl", "shapes.ttl", "CHANGELOG.md"):
+        payload = f"# {module}/{version}/{name}\n".encode()
+        (folder / name).write_bytes(payload)
+        files[name] = sha256(payload).hexdigest()
+    iri = INDEX.MODULE_NAMESPACE + module
+    manifest = {"module": module, "version": version, "ontology_iri": iri,
+                "version_iri": f"{iri}/{version}", "files": files, "depends_on": dependencies or {}}
+    (folder / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    return folder
+
+
+@pytest.fixture
+def full_selection(tmp_path):
+    tree = tmp_path / "tree"
+    pins = dict.fromkeys(INDEX.MODULES, CANDIDATE)
+    for module, version in pins.items():
+        dependencies = {} if module == "core" else {"core": version}
+        write_package(tree, module, version, dependencies=dependencies)
+    return tree, INDEX.release_index(tree, pins, COMMIT)
+
+
+def test_index_binds_all_graphs_and_exact_manifest_bytes(full_selection):
+    tree, document = full_selection
+    assert document["modules"] == sorted(INDEX.MODULES)
+    assert INDEX.verify_index(tree, document) == document
+    for row in document["inputs"]:
+        records = [row, *document["packageRecords"][row["module"]].values()]
+        assert len(records) == 4
+        for source in records:
+            assert sha256((tree / source["path"]).read_bytes()).hexdigest() == source["sha256"]
+
+
+@pytest.mark.parametrize("marker", [False, None, 1, "true"])
+def test_preview_requires_a_true_marker_and_explicit_permission(tmp_path, marker):
+    write_package(tmp_path, "core", CANDIDATE)
+    document = INDEX.release_index(tmp_path, {"core": CANDIDATE}, COMMIT)
+    with pytest.raises(ValueError, match="complete package selection"):
+        INDEX.verify_index(tmp_path, document, allow_preview=True)
+    with pytest.raises(ValueError, match="preview marker"):
+        INDEX.verify_index(tmp_path, {**document, "preview": marker}, allow_preview=True)
+    document["preview"] = True
+    with pytest.raises(ValueError, match="Use --preview"):
+        INDEX.verify_index(tmp_path, document)
+    assert INDEX.verify_index(tmp_path, document, allow_preview=True) == document
+
+
+def test_preview_refuses_an_issued_or_mixed_selection(tmp_path):
+    write_package(tmp_path, "core", "1.0.0")
+    document = INDEX.release_index(tmp_path, {"core": "1.0.0"}, COMMIT)
+    with pytest.raises(ValueError, match="candidate package versions"):
+        INDEX.verify_index(tmp_path, {**document, "preview": True}, allow_preview=True)
+    write_package(tmp_path, "party", CANDIDATE)
+    with pytest.raises(ValueError, match="cannot mix"):
+        INDEX.release_index(tmp_path, {"core": "1.0.0", "party": CANDIDATE}, COMMIT)
+
+
+@pytest.mark.parametrize("field", ["shapes", "catalog"])
+def test_package_manifest_cannot_hide_unreviewed_support(full_selection, field):
+    tree, reviewed = full_selection
+    selected = reviewed["packageRecords"]["core"]
+    changed = tree / selected[field]["path"]
+    changed.write_bytes(changed.read_bytes() + b"# New statements\n")
+    with pytest.raises(ValueError, match="Manifest hash does not match"):
+        INDEX.verify_index(tree, reviewed)
+    manifest_path = tree / selected["manifest"]["path"]
+    manifest = json.loads(manifest_path.read_bytes())
+    manifest["files"][changed.name] = sha256(changed.read_bytes()).hexdigest()
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    with pytest.raises(ValueError, match="differ from the reviewed package index"):
+        INDEX.verify_index(tree, reviewed)
+
+
+@pytest.mark.parametrize(("key", "value", "error"), [
+    ("version_iri", "urn:other-package", "identity does not match"),
+    ("depends_on", {"core": "1.0.0"}, "dependencies do not match"),
+])
+def test_package_identity_and_dependencies_are_checked(full_selection, key, value, error):
+    tree, reviewed = full_selection
+    manifest_path = tree / reviewed["packageRecords"]["party"]["manifest"]["path"]
+    manifest = json.loads(manifest_path.read_bytes())
+    manifest[key] = value
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    with pytest.raises(ValueError, match=error):
+        INDEX.verify_index(tree, reviewed)
+
+
+def test_unselected_package_and_symlinked_input_are_rejected(tmp_path):
+    core = write_package(tmp_path, "core", CANDIDATE)
+    unselected = write_package(tmp_path, "party", CANDIDATE)
+    pins = {"core": CANDIDATE}
+    with pytest.raises(ValueError, match="does not match the pins"):
+        INDEX.release_index(tmp_path, pins, COMMIT)
+    unselected.rename(tmp_path / "outside")
+    file = core / "core.ttl"
+    moved = file.rename(tmp_path / "original.ttl")
+    try:
+        file.symlink_to(moved)
+    except OSError:
+        pytest.skip("This workstation does not allow symlinks.")
+    with pytest.raises(ValueError, match="regular package file"):
+        INDEX.release_index(tmp_path, pins, COMMIT)
+
+
+def test_file_only_projection_recipe_uses_same_inputs(full_selection, tmp_path):
+    tree, reviewed = full_selection
+    template = tmp_path / "template.json"
+    run = tmp_path / "run.json"
+    settings = {"projection_config": "projection.json", "out": "output"}
+    template.write_text(json.dumps(settings), encoding="utf-8")
+    result = INDEX.projection_run(reviewed, tree, template, run)
+    assert result["candidate"] is True
+    assert result["data"] == ["tree/" + row["path"] for row in reviewed["inputs"]]
+    assert result["shapes"] == ["tree/" + reviewed["packageRecords"][m]["shapes"]["path"]
+                                for m in reviewed["modules"]]
+    assert result["release_graphs"] == ["shapes", "catalog"]
+    with pytest.raises(ValueError, match="complete unmarked"):
+        INDEX.projection_run({**reviewed, "preview": True}, tree, template, run)
+    for forbidden in ("jena", "neo4j_env", "databricks"):
+        template.write_text(json.dumps({**settings, forbidden: "unused"}), encoding="utf-8")
+        with pytest.raises(ValueError, match="does not allow these store settings"):
+            INDEX.projection_run(reviewed, tree, template, run)
+
+
+def test_cli_retains_byte_exact_index_and_protects_package_files(tmp_path):
+    tree = tmp_path / "tree"
+    package = write_package(tree, "core", CANDIDATE)
+    pins = tmp_path / "pins.txt"
+    pins.write_text(f"core {CANDIDATE}\n", encoding="utf-8")
+    index_path = tmp_path / "index.json"
+    command = [sys.executable, str(SCRIPT), "--source", str(tree), "--pins", str(pins),
+               "--commit", COMMIT, "--preview", "--out"]
+    subprocess.run([*command, str(index_path)], check=True, capture_output=True)
+    subprocess.run([*command, str(index_path), "--verify"], check=True, capture_output=True)
+    crlf = index_path.read_bytes().replace(b"\n", b"\r\n")
+    index_path.write_bytes(crlf)
+    stale = subprocess.run([*command, str(index_path), "--verify"], capture_output=True)
+    assert stale.returncode != 0 and b"Selection changed" in stale.stderr
+    assert index_path.read_bytes() == crlf
+    protected = package / "core.ttl"
+    original = protected.read_bytes()
+    refused = subprocess.run([*command, str(protected)], capture_output=True)
+    assert refused.returncode != 0 and b"outside the selected package folders" in refused.stderr
+    assert protected.read_bytes() == original
