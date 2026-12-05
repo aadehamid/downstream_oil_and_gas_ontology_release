@@ -41,21 +41,21 @@ ex:high a dsbp:IssuedAssessmentVersion ;
     dcterms:publisher ex:publisher ;
     dsbp:issuedPriceKind ex:highKind ;
     dcterms:source ex:highPublication ;
-    dcterms:issued "2026-09-15T15:05:00Z"^^xsd:dateTime .
+    dcterms:issued "2026-09-15T14:45:00Z"^^xsd:dateTime .
 
 ex:anotherDelivery a dsbp:IssuedAssessmentVersion ;
     dsbp:versionOfAssessment ex:anotherAssessment ;
     dcterms:publisher ex:publisher ;
     dsbp:issuedPriceKind ex:close ;
     dcterms:source ex:anotherDeliveryPublication ;
-    dcterms:issued "2026-09-15T15:10:00Z"^^xsd:dateTime .
+    dcterms:issued "2026-09-15T14:50:00Z"^^xsd:dateTime .
 
 ex:anotherIssue a dsbp:IssuedAssessmentVersion ;
     dsbp:versionOfAssessment ex:assessment ;
     dcterms:publisher ex:anotherPublisher ;
     dsbp:issuedPriceKind ex:close ;
     dcterms:source ex:anotherPublisherPublication ;
-    dcterms:issued "2026-09-15T15:15:00Z"^^xsd:dateTime .
+    dcterms:issued "2026-09-15T14:55:00Z"^^xsd:dateTime .
 
 ex:methodology a dcterms:BibliographicResource ; dcterms:title "Synthetic methodology" .
 ex:originalPublication a dcterms:BibliographicResource ; dcterms:title "Synthetic original issue" .
