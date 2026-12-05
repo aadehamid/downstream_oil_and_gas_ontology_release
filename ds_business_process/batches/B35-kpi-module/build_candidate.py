@@ -1063,7 +1063,7 @@ def build_module(quotes: dict[str, dict], core: rdflib.Graph) -> tuple[rdflib.Gr
         for x in mine:
             if not x["process_notation"]:
                 g.add((s, SKOS.editorialNote, Literal(
-                    f"Waiting link: it will also inform \"{x['gap_process']}\" when the core adds it; until then "
+                    f"Waiting link: it will also inform \"{x['gap_process']}\" when the intended link is applied; until then "
                     f"its one link to {prim[0]['process_notation']}, the nearest existing process, is its "
                     f"is-measure-of link ({DECISION}).", lang="en")))
                 pending.append({"measure": keys[r["key"]], "measure_key": r["key"], "link": "informsProcess",
@@ -1076,8 +1076,8 @@ def build_module(quotes: dict[str, dict], core: rdflib.Graph) -> tuple[rdflib.Gr
             if x["gap_process"]:
                 kind = "is a measure of" if x["primary"] == "yes" else "informs"
                 g.add((s, SKOS.editorialNote, Literal(
-                    f"Waiting link: it {kind} {x['process_notation']}, the nearest existing process, until the core "
-                    f"adds \"{x['gap_process']}\" ({DECISION}).", lang="en")))
+                    f"Waiting link: it {kind} {x['process_notation']}, the nearest existing process, pending the link to "
+                    f"\"{x['gap_process']}\" ({DECISION}).", lang="en")))
                 pending.append({"measure": keys[r["key"]], "measure_key": r["key"],
                                 "link": "isMeasureOf" if x["primary"] == "yes" else "informsProcess",
                                 "current_process": x["process_notation"], "gap_process": x["gap_process"]})
@@ -1352,8 +1352,7 @@ QUERY_TEXT = {
         + "SELECT ?other WHERE { ?crack skos:prefLabel \"Crack spread\"@en ; dsbp:notToBeConfusedWith ?other }",
     "q33b-measure-of-process": "# CQ 33 and the owner's ruling of 2026-12-02: the process each measure is a measure "
         "of.\n" + PREFIX + "SELECT ?notation ?process WHERE { ?m dsbp:isMeasureOf ?process ; skos:notation ?notation }",
-    "q33c-waiting-links": "# Decision pack 4, K-1: the measures whose process link waits for a process the core does "
-        "not have yet.\n" + PREFIX + "SELECT DISTINCT ?notation WHERE { ?m skos:notation ?notation ; "
+    "q33c-waiting-links": "# Decision pack 4, K-1: measures with a process link that awaits re-pointing.\n" + PREFIX + "SELECT DISTINCT ?notation WHERE { ?m skos:notation ?notation ; "
         "skos:editorialNote ?n FILTER STRSTARTS(STR(?n), \"Waiting link\") }",
     "q34b-measure-components": "# CQ 14 and 34: each measure that is built from other measures, its parts and "
         "their roles.\n" + PREFIX + "SELECT DISTINCT ?notation ?part ?role WHERE { ?m skos:notation ?notation ; "
@@ -1490,8 +1489,8 @@ def changelog(c: dict) -> str:
         f"- {c['ready']} measure definitions built from downstream industry evidence, each with one nature, one or "
         f"more roles and a reason for each; {c['typical_kpi']} play the typical-KPI role ({DECISION}).\n"
         "- Each measure is a measure of one process of the core; "
-        f"{c['measures_waiting']} measures have {c['waiting_links']} links that wait for a process the core does not "
-        "have yet (decision pack 4, K-1).\n"
+        f"{c['measures_waiting']} measures have {c['waiting_links']} links that await re-pointing "
+        "(decision pack 4, K-1).\n"
         "- 1.2's measure kinds, planning personas, KPI-candidate flag and company measure codes leave the module.\n")
 
 

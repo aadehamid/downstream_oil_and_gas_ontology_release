@@ -1,4 +1,4 @@
-# Decision pack 4, K-1: the measures whose process link waits for a process the core does not have yet.
+# Decision pack 4, K-1: measures with a process link that awaits re-pointing.
 PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 SELECT DISTINCT ?notation WHERE { ?m skos:notation ?notation ; skos:editorialNote ?n FILTER STRSTARTS(STR(?n), "Waiting link") }

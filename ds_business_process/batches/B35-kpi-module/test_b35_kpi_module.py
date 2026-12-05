@@ -891,12 +891,12 @@ def test_the_decision_row_holds_the_figures(counts):
         cells[2].endswith(" Decided (delegated under DSBP-DEC-0040).")
     assert figures(r"builds N measures", cells[2]) == [c["ready"]]
     assert figures(r"N play the typical-KPI role", cells[2]) == [c["typical_kpi"]]
-    assert figures(r"N links of N measures wait", cells[2]) == [c["waiting_links"], c["measures_waiting"]]
+    assert figures(r"N links of N measures (?:wait|await)", cells[2]) == [c["waiting_links"], c["measures_waiting"]]
     owner = cells[3]
     assert "KPI is a role" in owner or "Keep KPI a role" in owner
     assert owner.endswith("Applying it: delegated under DSBP-DEC-0040.") or \
         ("Applying it: delegated under DSBP-DEC-0040. Independent reviewer:" in owner
-         and owner.endswith("only the status of this decision changed, here, in B35's README and in BUILD-STATUS."))
+         and "On the original branch, d344319 recorded the decision status after that review." in owner)
     assert not re.search(r"\d held", text)
     if cells[2].endswith(" Decided (delegated under DSBP-DEC-0040)."):
         # The reviewer's agreement is quoted word for word, from a quick check that approved it.
