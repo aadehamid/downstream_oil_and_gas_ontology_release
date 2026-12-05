@@ -507,13 +507,14 @@ def assert_reviewed_annotations(module, builder):
         assert set(module.objects(subject, SKOS.scopeNote)) == {Literal(row["scope_note"], lang="en")}
 
 
-def test_the_rewritten_terms_have_their_reviewed_scope_notes_and_sources(module, builder):
-    assert_reviewed_annotations(module, builder)
+def test_the_rewritten_terms_have_their_reviewed_scope_notes_and_sources(builder):
+    historical = Graph().parse(data=builder.build()["module"], format="turtle")
+    assert_reviewed_annotations(historical, builder)
 
 
 @pytest.mark.parametrize("predicate", (SKOS.scopeNote, DCTERMS.source))
-def test_a_missing_scope_or_source_fails_the_reviewed_annotations_check(module, builder, predicate):
-    broken = module + Graph()
+def test_a_missing_scope_or_source_fails_the_reviewed_annotations_check(builder, predicate):
+    broken = Graph().parse(data=builder.build()["module"], format="turtle")
     broken.remove((URIRef(NS + "value-stream-process/otc-manage-returns"), predicate, None))
     with pytest.raises(AssertionError):
         assert_reviewed_annotations(broken, builder)
@@ -668,8 +669,8 @@ def test_credit_memo_scope_keeps_chargeback_document_authority_open(module):
     assert "credit note or debit note" in description
 
 
-def test_incomplete_source_cannot_hide_beside_a_valid_source(module, builder):
-    broken = module + Graph()
+def test_incomplete_source_cannot_hide_beside_a_valid_source(builder):
+    broken = Graph().parse(data=builder.build()["module"], format="turtle")
     term = URIRef(NS + "value-stream-process/otc-capture-validate-order")
     broken.add((term, DCTERMS.source, URIRef("https://example.org/unregistered")))
     with pytest.raises(AssertionError):

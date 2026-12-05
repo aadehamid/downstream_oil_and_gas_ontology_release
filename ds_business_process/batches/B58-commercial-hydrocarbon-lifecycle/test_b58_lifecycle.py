@@ -1,12 +1,14 @@
 """Check the applied Lifecycle evidence, historical scope, and competency answers."""
+import csv
+import hashlib
 import importlib.util
 import json
 from pathlib import Path
 
 import pytest
 from pyshacl import validate
-from rdflib import Graph, Literal
-from rdflib.namespace import DCTERMS, SKOS
+from rdflib import Graph, Literal, URIRef
+from rdflib.namespace import DCTERMS, RDF, SKOS
 
 HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("b58_lifecycle", HERE / "build_candidate.py")
@@ -30,9 +32,32 @@ def test_lifecycle_has_the_reviewed_terms_and_withholds_only_the_three_decided_f
     reviewed = Graph().parse(HERE / "reviewed-lifecycle.ttl")
     terms = set(reviewed.subjects(SKOS.definition))
     assert len(terms) == 28
-    assert all(set(reviewed.predicate_objects(term)) <= set(after.predicate_objects(term)) for term in terms)
-    common_predicates = builder.STREAM_ANNOTATIONS
+    with (HERE / "scope-amendments.csv").open(encoding="utf-8", newline="") as file:
+        amendments = {URIRef(row["term"]): Literal(row["scope"], lang="en") for row in csv.DictReader(file)}
+    approved = set(reviewed)
+    for term, scope in amendments.items():
+        approved = {(s, p, o) for s, p, o in approved if (s, p) != (term, SKOS.scopeNote)}
+        approved.add((term, SKOS.scopeNote, scope))
+    stage_source = (
+        builder.DSBP["stage/execution-operations"], DCTERMS.source,
+        URIRef("https://www.ecfr.gov/current/title-40/section-1090.1310"),
+    )
+    approved.add(stage_source)
     otc_note = (builder.DSBP["stream/order-to-cash"], SKOS.note)
+    note = Literal(
+        "Evidence class I (interpretation). The grouping of work into stages and the stages' sorting order are the "
+        "model's arrangement, not a sequence every sale follows. Public evidence for the linked processes varies. "
+        "The Order to Cash review is complete across DSBP-DEC-0137 through DSBP-DEC-0143, as amended by "
+        "DSBP-DEC-0144. The Commercial Hydrocarbon Lifecycle definition review is recorded in DSBP-DEC-0146 to "
+        "DSBP-DEC-0149. Its flow dispositions are recorded in DSBP-DEC-0158. The inherited stage structure "
+        "follows DSBP-DEC-0109 and decision pack 2, MV-S-4 and MV-S-6.",
+        lang="en",
+    )
+    approved.add((*otc_note, note))
+    assert approved <= set(after)
+    assert set(after - before) <= approved
+    for predicate in (SKOS.definition, SKOS.scopeNote):
+        assert set(before.objects(builder.RETAIL, predicate)) == set(after.objects(builder.RETAIL, predicate))
     ns = builder.DSBP
     expected_removed = {
         (ns["value-stream-process/performance-tracking-analysis"], ns.feeds,
@@ -43,10 +68,9 @@ def test_lifecycle_has_the_reviewed_terms_and_withholds_only_the_three_decided_f
          ns["value-stream-process/market-intelligence-planning"]),
     }
     removed_relationships = {(s, p, o) for s, p, o in before - after
-                             if not ((s in terms and p in common_predicates) or (s, p) == otc_note)}
+                             if not ((s in terms and p in builder.STREAM_ANNOTATIONS)
+                                     or (s, p) == otc_note or (s in amendments and p == SKOS.scopeNote))}
     assert removed_relationships == expected_removed
-    assert all(predicate in common_predicates or (None, DCTERMS.source, subject) in reviewed
-               for subject, predicate, _ in after - before)
 
 
 def test_incomplete_citations_and_inserted_business_links_are_rejected(outputs):
@@ -70,8 +94,7 @@ def test_incomplete_citations_and_inserted_business_links_are_rejected(outputs):
 
 def test_lifecycle_preserves_competency_answers_and_conforms(outputs):
     graph = Graph().parse(data=outputs["module"], format="turtle")
-    for name in builder.DEPENDENCIES:
-        graph.parse(builder.ROOT / "ontology" / name / f"{name}.ttl")
+    graph.parse(builder.ROOT / "ontology/core/core.ttl")
     shapes = Graph().parse(builder.ROOT / "ontology/value-stream/value-stream-shapes.ttl")
     ok, _, report = validate(graph, shacl_graph=shapes, inference="none")
     assert ok, report
@@ -81,7 +104,10 @@ def test_lifecycle_preserves_competency_answers_and_conforms(outputs):
     ) == []
     manifest = json.loads(outputs["manifest"])
     assert set(manifest["requires"]) == set(builder.DEPENDENCIES)
-    assert "DSBP-DEC-0158" in manifest["decisions"]
+    assert {"DSBP-DEC-0158", "DSBP-DEC-0159", "DSBP-DEC-0160"} <= set(manifest["decisions"])
+    assert manifest["files"]["value-stream.ttl"] == hashlib.sha256(outputs["module"].encode()).hexdigest()
+    assert manifest["triples"] == len(Graph().parse(data=outputs["module"], format="turtle"))
+    assert all(manifest["requires"][name]["purpose"] == "public source records" for name in ("kpi", "party"))
 
 
 @pytest.mark.parametrize(("change", "message"), [
@@ -95,8 +121,6 @@ def test_lifecycle_preserves_competency_answers_and_conforms(outputs):
     ("absent", "Lifecycle flow absent from the candidate"),
 ])
 def test_invalid_flow_dispositions_leave_the_graph_untouched(change, message):
-    import csv
-
     base = builder.b57.build()
     graph = Graph().parse(data=base["module"], format="turtle")
     baseline = builder.b57.b34.load_baseline()
@@ -117,9 +141,42 @@ def test_invalid_flow_dispositions_leave_the_graph_untouched(change, message):
     elif change == "wrong predecessor":
         rows[0]["baseline_object"] = rows[0]["baseline_subject"]
     elif change == "absent":
-        from rdflib import URIRef
         graph.remove(tuple(URIRef(rows[0][name]) for name in ("subject", "predicate", "object")))
     before = set(graph)
     with pytest.raises(ValueError, match=message):
         builder.withhold_unsupported_flows(graph, baseline, term_map, rows)
     assert set(graph) == before
+
+
+
+def test_source_passages_and_records_cover_the_reviewed_citations(outputs):
+    reviewed = Graph().parse(HERE / "reviewed-lifecycle.ttl")
+    cites = {str(url) for url in reviewed.objects(None, DCTERMS.source)}
+    with (HERE / "source-passages.csv").open(encoding="utf-8", newline="") as file:
+        passages = list(csv.DictReader(file))
+    assert {row["url"] for row in passages} == cites
+    assert all(row["locator"].strip() and row["quote"].strip() and row["supported_use_and_limit"].strip()
+               for row in passages)
+    assert len({row["passage"] for row in passages}) == len(passages)
+    with (HERE / "sources.csv").open(encoding="utf-8", newline="") as file:
+        owned = {row["url"]: row for row in csv.DictReader(file)}
+    assert set(owned) == {str(node) for node in reviewed.subjects(RDF.type, DCTERMS.BibliographicResource)}
+    approved = set(outputs["approved"].splitlines())
+    for url, row in owned.items():
+        assert url in approved
+        assert str(reviewed.value(URIRef(url), DCTERMS.title)) == row["title"]
+        assert str(reviewed.value(URIRef(url), DCTERMS.publisher)) == row["publisher"]
+        assert str(reviewed.value(URIRef(url), DCTERMS.hasVersion)) == row["version"]
+        assert str(reviewed.value(URIRef(url), builder.DSBP.accessDate)) == row["access_date"]
+
+
+def test_term_map_carries_each_current_review_decision(outputs):
+    mapped = {URIRef(row["new_iri"]): row for row in csv.DictReader(outputs["map"].splitlines()) if row["new_iri"]}
+    for decision, names in builder.DEFINITION_REVIEWS.items():
+        for name in names:
+            row = mapped[builder.DSBP[name]]
+            assert row["status"] == "modified"
+            assert decision in row["note"]
+            assert "label and definition kept as 1.2 has them" not in row["note"]
+    assert "B34 definition and scope retained" in mapped[builder.RETAIL]["note"]
+    assert "editorial note" in mapped[builder.OTC]["note"]

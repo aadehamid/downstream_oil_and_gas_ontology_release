@@ -130,7 +130,7 @@ dsbp:sequence a owl:DatatypeProperty ;
     skos:notation "vs-commercial-hydrocarbon-lifecycle"^^xsd:string ;
     skos:note "Evidence class I. The grouping and stage order represent the model's arrangement of work. Applicable activities depend on the trade, contract, logistics and channel. Evidence for the related core process definitions varies. Public passages support particular activities and examples."@en ;
     skos:prefLabel "Commercial Hydrocarbon Lifecycle"@en ;
-    skos:scopeNote "The stage groupings and sort order express a model interpretation. Risk management, planning and quality work can recur across stages. The applicable contract, operating role and transport mode determine which activities apply. Some sales stop before retail. Refinery operations retain their separate core processes. The cited US requirements in 17 CFR 23.600 concern the swaps activities of swap dealers and major swap participants."@en ;
+    skos:scopeNote "The stage groupings and sort order express a model interpretation. Risk management, planning and quality work can recur across stages. The applicable contract, operating role and transport mode determine which activities apply. Some sales stop before retail. Refinery operations retain their separate core processes. The cited US requirements in 17 CFR 23.600 concern the swaps activities of swap dealers and major swap participants. The April 2012 ISDA paper covers OTC commodity derivatives processing. Its physical oil section describes settlement under individual purchase and sale contracts."@en ;
     dsbp:hasStage <https://w3id.org/ds-bp/ontology/stage/execution-operations>,
         <https://w3id.org/ds-bp/ontology/stage/market-strategy-formation>,
         <https://w3id.org/ds-bp/ontology/stage/risk-performance-control> ;
@@ -254,6 +254,7 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
 
 <https://w3id.org/ds-bp/ontology/stage/execution-operations> a dsbp:Stage ;
     dcterms:source <https://www.colpipe.com/wp-content/uploads/2026/06/FERC-98.74.0.pdf>,
+        <https://www.ecfr.gov/current/title-40/section-1090.1310>,
         <https://www.eia.gov/energyexplained/gasoline/factors-affecting-gasoline-prices.php>,
         <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf>,
         <https://www.energy.gov/sites/default/files/2023-08/Pipeline%20Backgrounder_FINAL_508.pdf>,
@@ -264,7 +265,7 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     skos:definition "The part of the stream that schedules and carries out petroleum movements, checks petroleum quality and, where they apply, sets rack prices and makes retail sales."@en ;
     skos:notation "stg-execution-operations"^^xsd:string ;
     skos:prefLabel "Execution and Operations"@en ;
-    skos:scopeNote "Stage placement is a model interpretation. A nomination, a terminal loading authorization, the physical movement and its measured quantity are distinct. Blending, rack pricing and retail payment apply where the operating arrangement calls for them. The pipeline guide and tariff describe carrier requirements. The terminal access agreement, posted-price contract and rack-pricing testimony are individual examples. The EIA example concerns US gasoline. The retail payment rule concerns British Columbia."@en ;
+    skos:scopeNote "Stage placement is a model interpretation. A nomination, a terminal loading authorization, the physical movement and its measured quantity are distinct. Blending, rack pricing and retail payment apply where the operating arrangement calls for them. The pipeline guide and tariff describe carrier requirements. The terminal access agreement, posted-price contract and rack-pricing testimony are individual examples. The EIA example concerns US gasoline. The retail payment rule concerns British Columbia. For US fuel manufacturers, fuel additive manufacturers and regulated blendstock producers, 40 CFR 1090.1310 sets batch testing requirements. Paragraph (f) and 40 CFR 1090.1315 specify exceptions."@en ;
     dsbp:hasProcess <https://w3id.org/ds-bp/ontology/value-stream-process/logistics-planning-scheduling>,
         <https://w3id.org/ds-bp/ontology/value-stream-process/quality-assessment-blending>,
         <https://w3id.org/ds-bp/ontology/value-stream-process/rack-price-setting>,
@@ -282,7 +283,7 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     skos:definition "The part of the stream that draws on market information to plan supply, determine applicable pricing inputs, and agree and record trades."@en ;
     skos:notation "stg-market-strategy-formation"^^xsd:string ;
     skos:prefLabel "Market and Strategy Formation"@en ;
-    skos:scopeNote "Stage placement is a model interpretation. Market observation, planning, price-input determination and trade agreement serve different decisions and may recur. The US swap recordkeeping example applies to the specified swap transactions of swap dealers and major swap participants. The EIA outlook is a dated forecast. IOSCO covers the stated oil price assessments. The company filings and contracts illustrate individual pricing and trading arrangements. The Phillips 66 example concerns one company’s response to changed market conditions."@en ;
+    skos:scopeNote "Stage placement is a model interpretation. Market observation, planning, price-input determination and trade agreement serve different decisions and may recur. The US swap recordkeeping example applies to the specified swap transactions of swap dealers and major swap participants. The EIA outlook is a dated forecast. IOSCO covers the stated oil price assessments. The company filings and contracts illustrate individual pricing and trading arrangements. The cited operator account describes one company’s response to changed market conditions."@en ;
     dsbp:hasProcess <https://w3id.org/ds-bp/ontology/value-stream-process/deal-negotiation-capture>,
         <https://w3id.org/ds-bp/ontology/value-stream-process/market-intelligence-planning>,
         <https://w3id.org/ds-bp/ontology/value-stream-process/market-price-calculation-validation>,
@@ -457,7 +458,7 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     skos:definition "The part of the stream that monitors commercial positions, settles and reconciles trades, and analyzes variances against plans."@en ;
     skos:notation "stg-risk-performance-control"^^xsd:string ;
     skos:prefLabel "Risk, Performance, and Control"@en ;
-    skos:scopeNote "Stage placement is a model interpretation. Risk controls can apply before execution and while other work proceeds. Settlement and plan-versus-actual analysis serve different outcomes. The cited US rule, 17 CFR 23.600, applies to the swaps activities of swap dealers and major swap participants. The settlement sources describe individual contracts, carrier arrangements and examples for particular products. The refiner disclosures cover segment-level financial comparisons. The Department of Energy guide concerns energy management across sectors."@en ;
+    skos:scopeNote "Stage placement is a model interpretation. Risk controls can apply before execution and while other work proceeds. Settlement and plan-versus-actual analysis serve different outcomes. The cited US rule, 17 CFR 23.600, applies to the swaps activities of swap dealers and major swap participants. The settlement sources describe individual contracts, carrier arrangements and examples for particular products. The refiner disclosures cover segment-level financial comparisons. The Department of Energy guide concerns energy management across sectors. The April 2012 ISDA paper covers OTC commodity derivatives processing. Its physical oil section describes settlement under individual purchase and sale contracts."@en ;
     dsbp:hasProcess <https://w3id.org/ds-bp/ontology/value-stream-process/performance-tracking-analysis>,
         <https://w3id.org/ds-bp/ontology/value-stream-process/risk-management-position-monitoring>,
         <https://w3id.org/ds-bp/ontology/value-stream-process/settlement-post-trade-reconciliation> ;
@@ -532,7 +533,7 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     skos:definition "Apply any allocation that the applicable agreement or allocation program places on the order, and commercially release the quantities the seller will fulfil."@en ;
     skos:notation "p-otc-allocate-release-order"^^xsd:string ;
     skos:prefLabel "Allocate and Release Order"@en ;
-    skos:scopeNote "The grouping and commercial release are model interpretations. Use allocation only when the agreement or allocation program applies it to the order. Examples include World Fuel Services’ refined-products terms, CHS’s branded fuels terms and CITGO’s 1993 distributor franchise agreement. Dispatch instructions, inventory reservation and terminal lifting permission are separate controls."@en ;
+    skos:scopeNote "The grouping and commercial release are model interpretations. Use allocation only when the agreement or allocation program applies it to the order. The cited refined-products terms, branded-fuels terms and distributor franchise agreement illustrate different allocation provisions. Dispatch instructions, inventory reservation and terminal lifting permission are separate controls."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000613> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-order-management> .
 
@@ -559,7 +560,7 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     skos:definition "Assess aggregate credit exposure and its concentration across the seller's customers."@en ;
     skos:notation "p-otc-analyze-portfolio-credit-risk"^^xsd:string ;
     skos:prefLabel "Analyze Portfolio Credit Risk"@en ;
-    skos:scopeNote "The grouping is a model interpretation. The Phillips 66 disclosure illustrates concentration in one trade receivables portfolio. The example provides no general threshold, ownership rule, calculation method or review frequency. Credit-loss accounting belongs to Close."@en ;
+    skos:scopeNote "The grouping is a model interpretation. The cited issuer disclosure illustrates concentration in one trade receivables portfolio. The example provides no general threshold, ownership rule, calculation method or review frequency. Credit-loss accounting belongs to Close."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000622> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-customer-credit> .
 
@@ -619,7 +620,7 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     skos:definition "Prepare the invoice to the customer and send it, using the billing basis and supporting information that apply to the transaction."@en ;
     skos:notation "p-otc-create-distribute-bill"^^xsd:string ;
     skos:prefLabel "Create and Distribute Bill"@en ;
-    skos:scopeNote "UBL describes the exchange. In the cited Valero and CST agreement, the relevant terminal quantity is the billing basis for that contract. Issuing the invoice records the invoicing event. Under AASB 15 the receivable requires an unconditional right to consideration."@en ;
+    skos:scopeNote "UBL describes the exchange. In the cited supply agreement, the relevant terminal quantity is the billing basis for that contract. Issuing the invoice records the invoicing event. Under AASB 15 the receivable requires an unconditional right to consideration."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000634> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-billing> .
 
@@ -654,7 +655,7 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     skos:definition "Define the payment methods and payment conditions the seller makes available to customers under its commercial terms and, where a customer financing arrangement forms part of its commercial offering, the financing options it offers or arranges for customers."@en ;
     skos:notation "p-otc-define-financing-payment-methods"^^xsd:string ;
     skos:prefLabel "Define Financing and Payment Methods"@en ;
-    skos:scopeNote "The placement is a model interpretation. The Oilcode and operator terms illustrate payment conditions. The Premier Petroleum programme illustrates equipment and working-capital financing made available to customers under its programme. A financing arrangement stays separate from trade credit, prepayment, letters of credit and other credit support. The example leaves financing of product sales, lender identity and approval authority outside the definition."@en ;
+    skos:scopeNote "The placement is a model interpretation. The Oilcode and operator terms illustrate payment conditions. The cited supplier programme illustrates equipment and working-capital financing offered to customers. A financing arrangement stays separate from trade credit, prepayment, letters of credit and other credit support. The example leaves financing of product sales, lender identity and approval authority outside the definition."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000608> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-quote-sale> .
 
@@ -1023,7 +1024,7 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     skos:definition "Reconcile trade terms with actual movement, invoice and adjustment records, and settle amounts due under the applicable terms."@en ;
     skos:notation "p-settlement-post-trade-reconciliation"^^xsd:string ;
     skos:prefLabel "Settlement and Post-Trade Reconciliation"@en ;
-    skos:scopeNote "The contract or tariff sets the quantity basis and payment conditions. Where the contract allows, a seller may issue a provisional invoice when the price or quantity is not yet final, and a final invoice follows. Carrier delivery adjustments are settled under the carrier's tariff."@en ;
+    skos:scopeNote "The contract or tariff sets the quantity basis and payment conditions. Where the contract allows, a seller may issue a provisional invoice when the price or quantity is not yet final, and a final invoice follows. Carrier delivery adjustments are settled under the carrier's tariff. The April 2012 ISDA paper covers OTC commodity derivatives processing. Its physical oil section describes settlement under individual purchase and sale contracts."@en ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000295>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000305> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/settlement-reconciliation> .
@@ -1175,7 +1176,7 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     skos:definition "Ability to assess petroleum quality against applicable specifications and distinguish physical and apparent product losses at petroleum storage installations."@en ;
     skos:notation "cap-product-quality-loss-management"^^xsd:string ;
     skos:prefLabel "Product Quality and Loss Management"@en ;
-    skos:scopeNote "The Energy Institute overview describes physical loss and apparent loss from measurement error or accounting procedures. Sampling and testing follow the relevant specifications and the applicable terms."@en ;
+    skos:scopeNote "The Energy Institute's public HM 32 overview distinguishes physical product loss from apparent product loss caused by measurement errors or incorrect or inadequate accounting procedures. HM 32 excludes crude oil storage and handling. Sampling and testing follow the relevant specifications and terms."@en ;
     dsbp:alignsToProcessGroup <https://w3id.org/ds-bp/ontology/process/DSBP-P-000359>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000377> .
 
@@ -1187,7 +1188,7 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     skos:definition "Ability to reconcile trade and movement records and settle amounts due under the applicable terms."@en ;
     skos:notation "cap-settlement-reconciliation"^^xsd:string ;
     skos:prefLabel "Settlement and Reconciliation"@en ;
-    skos:scopeNote "The terms determine the quantity basis, allowable adjustments and payment obligations. A carrier volume adjustment serves a different purpose from settling the underlying product sale."@en ;
+    skos:scopeNote "The terms determine the quantity basis, allowable adjustments and payment obligations. A carrier volume adjustment serves a different purpose from settling the underlying product sale. The April 2012 ISDA paper covers OTC commodity derivatives processing. Its physical oil section describes settlement under individual purchase and sale contracts."@en ;
     dsbp:alignsToProcessGroup <https://w3id.org/ds-bp/ontology/process/DSBP-P-000295>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000305> .
 

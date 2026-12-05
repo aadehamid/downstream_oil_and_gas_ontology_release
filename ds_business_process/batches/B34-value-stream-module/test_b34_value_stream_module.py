@@ -416,6 +416,8 @@ def module_args() -> list[str]:
             "--term-map", str(MIGRATION / "value-stream-term-map.csv"),
             "--approved", str(MIGRATION / "value-stream-approved.txt"),
             "--shapes", str(VS_DIR / "value-stream-shapes.ttl"),
+            "--source-records", str(DSBP_ROOT / "ontology/kpi/kpi.ttl"),
+            "--source-records", str(DSBP_ROOT / "ontology/party/party.ttl"),
             "--queries", str(DSBP_ROOT / "regression" / "queries"),
             "--answers", str(DSBP_ROOT / "regression" / "answers")]
 
@@ -736,7 +738,7 @@ def fresh(tmp_path_factory):
     return out
 
 
-# B57 compares the current module, manifest, map, approved list and changelog with its fresh build.
+# B58 checks the revised module outputs. B57 pins its earlier build through the recorded hashes.
 @pytest.mark.parametrize("key", sorted(set(b34.OUT) - {"module", "manifest", "map", "approved", "changelog"}))
 def test_the_written_file_is_what_the_script_writes(fresh, key):
     path = b34.OUT[key]

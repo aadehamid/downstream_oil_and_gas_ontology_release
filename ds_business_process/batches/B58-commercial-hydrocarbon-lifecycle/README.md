@@ -9,3 +9,5 @@ Of the 36 cited sources, 18 have records in this batch. Value Stream, Core, KPI 
 The December 2026 EIA archive identifies refiner prices for resale as a historical series. The Heminger testimony describes rack pricing at one company. The ISDA white paper describes over-the-counter commodity derivatives. The Phillips 66 article describes one company's response to disruption. Perplexity Context opened the four primary sources on December 5, 2026.
 
 DSBP-DEC-0158 withholds three exact inherited handoffs. The [migration ledger](../../migration/value-stream-flow-map.csv) records the predecessor and candidate triples, sources and reasons. The [flow evidence](flow-evidence.md) records the passages and limits. The stream retains its membership and stage order.
+
+The [definition review](definition-review.md) records the later scope amendments and source limits. The [source passages](source-passages.csv) record a locator, checked text and scope for each cited source.

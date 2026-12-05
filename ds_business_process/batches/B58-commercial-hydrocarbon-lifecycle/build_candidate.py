@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 from rdflib import Graph, Literal, Namespace, URIRef
-from rdflib.namespace import DCTERMS, RDF, SKOS
+from rdflib.namespace import DCTERMS, RDF, SKOS, XSD
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -25,6 +25,30 @@ STREAM_ANNOTATIONS = ANNOTATIONS | {SKOS.note, DSBP.trigger, DSBP.outcome}
 SOURCE_PROPERTIES = {DCTERMS.title, DCTERMS.publisher, DCTERMS.hasVersion, DSBP.accessDate}
 DEPENDENCIES = ("core", "kpi", "party")
 FLOW_DECISION = "DSBP-DEC-0158"
+DEFINITION_REVIEWS = {
+    "DSBP-DEC-0146": (
+        "stream/commercial-hydrocarbon-lifecycle", "stage/market-strategy-formation",
+        "capability/market-intelligence", "capability/supply-trading-strategy", "capability/price-management",
+        "capability/deal-capture-contracting", "capability/planning-optimization",
+        "value-stream-process/market-intelligence-planning", "value-stream-process/supply-procurement-strategy",
+        "value-stream-process/market-price-calculation-validation", "value-stream-process/deal-negotiation-capture",
+    ),
+    "DSBP-DEC-0147": (
+        "stage/execution-operations", "capability/logistics-planning-scheduling",
+        "capability/terminal-transport-execution", "capability/product-quality-loss-management",
+        "capability/channel-pricing-sales", "value-stream-process/logistics-planning-scheduling",
+        "value-stream-process/terminal-transport-operations", "value-stream-process/quality-assessment-blending",
+        "value-stream-process/rack-price-setting", "value-stream-process/retail-sales-payment",
+    ),
+    "DSBP-DEC-0148": (
+        "stage/risk-performance-control", "capability/commercial-risk-position-management",
+        "capability/settlement-reconciliation", "capability/performance-management-backcasting",
+        "value-stream-process/risk-management-position-monitoring",
+        "value-stream-process/settlement-post-trade-reconciliation", "value-stream-process/performance-tracking-analysis",
+    ),
+}
+RETAIL = DSBP["value-stream-process/retail-sales-payment"]
+OTC = DSBP["stream/order-to-cash"]
 APPROVED_FLOWS = {
     (DSBP["value-stream-process/performance-tracking-analysis"], DSBP.feeds,
      DSBP["value-stream-process/market-intelligence-planning"]):
@@ -38,7 +62,7 @@ APPROVED_FLOWS = {
 }
 
 
-def revised_map(text, terms, flows):
+def revised_map(text, reviews, flows, scopes):
     reader = csv.DictReader(io.StringIO(text))
     buffer = io.StringIO()
     writer = csv.DictWriter(buffer, fieldnames=reader.fieldnames, lineterminator="\n")
@@ -49,19 +73,32 @@ def revised_map(text, terms, flows):
         for row in flows
     }
     for row in reader:
-        if row["new_iri"] in terms:
+        term = URIRef(row["new_iri"])
+        if term in reviews:
             if row["status"] not in {"retained", "relabeled", "modified"}:
                 raise ValueError(f"Cannot rewrite an inactive term: {row['new_iri']}")
             row["status"] = "modified"
             previous = row["note"].removeprefix("kept as 1.2 has it; ").strip()
-            note = "Commercial Hydrocarbon Lifecycle public-evidence review (B58)"
-            row["note"] = note if previous == "kept as 1.2 has it" else ". ".join(filter(None, (previous, note)))
+            previous = previous.removeprefix("label and definition kept as 1.2 has them; ")
+            note = f"Public-evidence definition, scope and provenance under {reviews[term]}."
+            if term == RETAIL:
+                note = f"B34 definition and scope retained under {reviews[term]}. Citation coverage reviewed."
+            elif term == STREAM:
+                note += " The review also covers the trigger and outcome."
+            row["note"] = ". ".join(filter(None, (previous.rstrip("."), note)))
             if row["new_iri"] in flow_notes:
-                row["note"] += ". " + flow_notes[row["new_iri"]]
-            mapped.add(row["new_iri"])
+                row["note"] += " " + flow_notes[row["new_iri"]]
+            mapped.add(term)
+        elif term == OTC:
+            row["note"] += " Lifecycle review references updated in its editorial note under DSBP-DEC-0149 and DSBP-DEC-0158."
+        elif row["baseline_iri"] == "https://w3id.org/mpc/ontology/source/value-stream-commercial-lifecycle":
+            row["note"] = ("The internal slides and taxonomy remain excluded under DSBP-DEC-0109. "
+                           "The Lifecycle definitions use public evidence under DSBP-DEC-0146 to DSBP-DEC-0149.")
+        if term in scopes:
+            row["note"] += f" Scope qualified under {scopes[term]}."
         writer.writerow(row)
-    if mapped != terms:
-        raise ValueError(f"Lifecycle terms missing from the migration map: {sorted(terms - mapped)}")
+    if mapped != reviews.keys():
+        raise ValueError(f"Lifecycle terms missing from the migration map: {sorted(reviews.keys() - mapped)}")
     return buffer.getvalue()
 
 
@@ -78,20 +115,43 @@ def apply_reviewed_annotations(graph, reviewed, dependencies):
         if set(reviewed.predicates(term)) != allowed:
             raise ValueError(f"Unexpected or incomplete Lifecycle annotations on {term}")
         for predicate in allowed - {DCTERMS.source}:
-            if len(set(reviewed.objects(term, predicate))) != 1:
+            values = set(reviewed.objects(term, predicate))
+            if len(values) != 1:
                 raise ValueError(f"Expected one reviewed value for {predicate} on {term}")
+            value = next(iter(values))
+            if not isinstance(value, Literal) or not str(value).strip():
+                raise ValueError(f"Expected non-empty annotation text for {predicate} on {term}")
+            if predicate in {DSBP.trigger, DSBP.outcome}:
+                if value.datatype != XSD.string:
+                    raise ValueError(f"Expected xsd:string for {predicate} on {term}")
+            elif value.language != "en":
+                raise ValueError(f"Expected English annotation text for {predicate} on {term}")
         for predicate in allowed:
             graph.remove((term, predicate, None))
     citations = set(reviewed.objects(None, DCTERMS.source))
     if new_sources - citations or len(citations) != 36:
         raise ValueError("The reviewed citations are incomplete or contain unused source records")
     for source in new_sources:
+        if not isinstance(source, URIRef) or not str(source).startswith(("https://", "http://")):
+            raise ValueError(f"Lifecycle source must use a public URL: {source}")
+        if str(source).split("/")[2] in {"w3id.org", "apqc.org", "www.apqc.org"}:
+            raise ValueError(f"Lifecycle source must cite the publisher's document: {source}")
         if (source, None, None) in graph or (source, None, None) in dependencies:
             raise ValueError(f"Lifecycle source is already owned: {source}")
         if set(reviewed.objects(source, RDF.type)) != {DCTERMS.BibliographicResource}:
             raise ValueError(f"Unexpected source type: {source}")
         if set(reviewed.predicates(source)) - (SOURCE_PROPERTIES | {RDF.type, DCTERMS.issued}):
             raise ValueError(f"Unexpected source properties: {source}")
+        for predicate in (DCTERMS.title, DCTERMS.publisher, DCTERMS.hasVersion):
+            value = reviewed.value(source, predicate, any=False)
+            if not isinstance(value, Literal) or value.language != "en" or not str(value).strip():
+                raise ValueError(f"Lifecycle source must have English {predicate}: {source}")
+        for predicate in (DSBP.accessDate, DCTERMS.issued):
+            value = reviewed.value(source, predicate, any=False)
+            if predicate == DCTERMS.issued and value is None:
+                continue
+            if not isinstance(value, Literal) or value.datatype != XSD.date or value.toPython() == value:
+                raise ValueError(f"Lifecycle source must have a valid date for {predicate}: {source}")
     closure = graph + dependencies + reviewed
     for source in citations:
         if (source, RDF.type, DCTERMS.BibliographicResource) not in closure:
@@ -129,6 +189,33 @@ def withhold_unsupported_flows(graph, baseline, term_map, rows):
         graph.remove(triple)
 
 
+def apply_scope_amendments(graph):
+    with (HERE / "scope-amendments.csv").open(encoding="utf-8", newline="") as file:
+        rows = list(csv.DictReader(file))
+    decisions = {}
+    for row in rows:
+        term = URIRef(row["term"])
+        if term in decisions or row["decision"] not in {"DSBP-DEC-0159", "DSBP-DEC-0160"}:
+            raise ValueError(f"Invalid scope amendment on {term}")
+        before = set(graph.objects(term, SKOS.scopeNote))
+        if before != {Literal(row["previous_scope"], lang="en")} or not row["scope"].strip():
+            raise ValueError(f"The prior scope does not match the reviewed amendment on {term}")
+        graph.set((term, SKOS.scopeNote, Literal(row["scope"], lang="en")))
+        decisions[term] = row["decision"]
+    if len(decisions) != 11:
+        raise ValueError("The reviewed scope amendments must cover the eleven approved terms")
+    graph.add((DSBP["stage/execution-operations"], DCTERMS.source,
+               URIRef("https://www.ecfr.gov/current/title-40/section-1090.1310")))
+    return decisions
+
+
+def definition_decisions(terms):
+    reviews = {DSBP[term]: decision for decision, names in DEFINITION_REVIEWS.items() for term in names}
+    if reviews.keys() != terms:
+        raise ValueError("Lifecycle approvals do not cover the inherited stream, stages, capabilities and processes")
+    return reviews
+
+
 def build():
     outputs = b57.build()
     graph = Graph().parse(data=outputs["module"], format="turtle")
@@ -141,9 +228,12 @@ def build():
         manifest["requires"].setdefault(name, {
             "path": str(path.relative_to(ROOT.parent)),
             "version": "working module; pin the exact package at release",
+            "purpose": "public source records",
         })
     terms, new_sources = apply_reviewed_annotations(graph, reviewed, closure)
-    otc = DSBP["stream/order-to-cash"]
+    reviews = definition_decisions(terms)
+    scopes = apply_scope_amendments(graph)
+    otc = OTC
     note = Graph().parse(HERE / "reviewed-order-to-cash-note.ttl")
     value = note.value(otc, SKOS.note, any=False)
     if len(note) != 1 or value is None:
@@ -164,20 +254,24 @@ def build():
         "Each value-stream process realizes retained core processes. Public evidence varies by target."
     )
     del manifest["owed"]["definition-review"]
-    manifest["decisions"].append(FLOW_DECISION)
+    manifest["owed"]["kpi"] = ("KPI is required for bibliography. Reconnect the measure range and eligible measure "
+                                "links in the separate KPI relationship batch. Turnaround cost stays held.")
+    manifest["decisions"].extend((FLOW_DECISION, "DSBP-DEC-0159", "DSBP-DEC-0160"))
     manifest["triples"] = len(graph)
     manifest["files"]["value-stream.ttl"] = hashlib.sha256(module.encode("utf-8")).hexdigest()
     approved = set(outputs["approved"].splitlines()) | {str(item) for item in terms | new_sources}
     return {
         "module": module,
         "manifest": json.dumps(manifest, indent=2) + "\n",
-        "map": revised_map(outputs["map"], {str(term) for term in terms}, flows),
+        "map": revised_map(outputs["map"], reviews, flows, scopes),
         "flows": flow_text,
         "approved": "".join(f"{item}\n" for item in sorted(approved)),
         "changelog": outputs["changelog"] + (
             "- Batch B58: Apply the reviewed Commercial Hydrocarbon Lifecycle definitions and public sources. "
             "Withhold three unsupported inherited flow assertions under DSBP-DEC-0158. "
             "See `migration/value-stream-flow-map.csv`.\n"
+            "- Clarify the scope of selected public citations and name the bibliography dependencies (DSBP-DEC-0159). "
+            "Use neutral wording for five cited company cases (DSBP-DEC-0160).\n"
         ),
     }
 

@@ -7,3 +7,4 @@
 - Batch B34 (DSBP-DEC-0109): the module moves to the new namespace, its labels write out "&" and abbreviations, its links point at the core's processes, and its internal sources leave. See `batches/B34-value-stream-module/README.md`.
 - Batch B57 (DSBP-DEC-0137 to DSBP-DEC-0144): Order to Cash definitions and scope use public evidence. The model retains the existing terms and links. See `batches/B57-order-to-cash/README.md`.
 - Batch B58: Apply the reviewed Commercial Hydrocarbon Lifecycle definitions and public sources. Withhold three unsupported inherited flow assertions under DSBP-DEC-0158. See `migration/value-stream-flow-map.csv`.
+- Clarify the scope of selected public citations and name the bibliography dependencies (DSBP-DEC-0159). Use neutral wording for five cited company cases (DSBP-DEC-0160).

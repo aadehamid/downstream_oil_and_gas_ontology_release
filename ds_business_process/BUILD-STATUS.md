@@ -25,7 +25,7 @@ B51 applies the recorded DSBP-DEC-0131 outcomes in the working candidate. Eighty
 
 ### Value-stream candidate
 
-On the B34 integration branch, value-stream started: B34 applied as a candidate (DSBP-DEC-0109, amended by DSBP-DEC-0133). The module's 127 terms move to the new namespace through their migration rows. The candidate holds the two inherited streams and 58 value-stream processes. The Commercial Hydrocarbon Lifecycle definition review, backcasting integration, and the KPI and data-product dependencies remain open.
+On the B34 integration branch, value-stream started: B34 applied as a candidate (DSBP-DEC-0109, amended by DSBP-DEC-0133). The module's 127 terms move to the new namespace through their migration rows. The candidate holds the two inherited streams and 58 value-stream processes. The B58 candidate records the Commercial Hydrocarbon Lifecycle definition review and the disposition of three inherited flows. Backcasting, KPI relationship integration and data-product relationships remain open.
 
 B57 applies DSBP-DEC-0137 through DSBP-DEC-0144 to the Order to Cash stream, its 9 stages and 9 capabilities, and 46 processes. The definitions and scope notes distinguish quotations from orders, transaction credit from credit-loss accounting, commercial order release from dispatch and terminal lifting, self-billing from seller invoicing, remittance advice from funds received, and payment reconciliation from period close. The stream records several entry points and conditional outcomes. Public sources support individual claims. Stage order is a model choice. The two Q10 answers stay the same.
 
