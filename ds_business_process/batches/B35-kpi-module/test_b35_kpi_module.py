@@ -19,7 +19,7 @@ fails it.
   and a member of the measure list that is not typed as a measure.
 * K-7 one name has one meaning (TECH-Q5): no term is declared twice across the core, the lane module and this one,
   and no label is shared with them.
-* K-8 every source a measure cites is a complete public record here or in the core, and rests on an evidence row
+* K-8 every source a measure cites is a complete record here or in a declared source dependency, and rests on an evidence row
   checked word for word, or on search snippets only where no row was checked; the cited rows meet the evidence rule
   (a tier 1 row or three companies; a typical KPI on a standard or three companies' headline reports); each public
   formula cites the row that states it.
@@ -829,6 +829,30 @@ def test_check_v2_accepts_only_a_neutral_id_for_a_moved_measure():
     assert not d.new_iri_allowed(str(OLD_NS) + "grain", f"{DS}measure/DSBP-M-000032")
 
 
+@pytest.mark.parametrize("legacy", (
+    "https://w3id.org/mpc/ontology/modules/kpi/measure/crack-spreads",
+    "https://w3id.org/mpc/ontology/modules/population/populationEvidence",
+))
+def test_v2_and_v3_reject_reintroduced_legacy_comparison_keys(legacy, module, baseline, map_rows, core):
+    moved = URIRef(d.moved_iri(legacy))
+    approved = d.read_approved(b35.OUT["approved"])
+    assert str(moved) not in approved
+    broken = copy(module)
+    broken.add((moved, RDF.type, SKOS.Concept))
+    assert any(str(moved) in f for f in d.module_moved(baseline, map_rows, broken, [], OLD_NS))
+    excluded = d.map_approved_removals(map_rows, OLD_NS)
+    assert any(str(moved) in f for f in d.only_approved_changed(
+        baseline, broken, [], approved, module=True, excluded=excluded,
+    ))
+
+
+def test_the_builder_rejects_an_inflated_company_count(monkeypatch):
+    key = ("crude-unit-utilization", "operational")
+    monkeypatch.setitem(b35.REASON_FIXES, key, "99 companies report the rate.")
+    with pytest.raises(ValueError, match=r"crude-unit-utilization: .*more than"):
+        b35.build()
+
+
 def test_the_change_log_names_its_predecessor_and_the_map(outputs):
     lines = outputs["changelog"].splitlines()
     first = next(x for x in lines[1:] if x.strip())
@@ -879,7 +903,7 @@ def test_the_readme_states_the_figures(counts):
         c["nature_risk"], c["nature_forecast"]]
     assert figures(r"N links of N measures wait for a process", text) == [c["waiting_links"], c["measures_waiting"]]
     assert figures(r"N missing processes", text) == [c["missing"]]
-    assert figures(r"the map has N rows", text) == [c["rows"]]
+    assert figures(r"The map has N rows", text) == [c["rows"]]
     for k in ("K-1", "K-2", "W7-F", "SASB", "Deviations", "Owed"):
         assert k in text
 

@@ -95,12 +95,13 @@ def test_each_batch_on_the_core_chain_names_the_one_below_it():
 
 
 def test_a_change_to_a_batch_up_the_core_chain_marks_the_ones_built_on_it_as_changed():
-    manifest = fresh()
-    frozen = set(s.frozen_batches(manifest))
-    prefix = list(takewhile(frozen.__contains__, (b.name for b in s.chain())))
-    assert s.unchanged(manifest) == prefix
+    # Reproduce the state after a fresh freeze, including batches absent from the recorded snapshot.
+    chain = s.chain()[:-1]
+    manifest = {p: s.sha256(p) for b in chain for p in s.folder_files(b)}
+    assert s.unchanged(manifest) == [b.name for b in chain]
     for upstream, downstream in (("B41-hr-it-additions", "B43-procurement-lubricants"),
                                  ("B37-core-c2-processes", "B41-hr-it-additions")):
+        assert {upstream, downstream} <= set(s.unchanged(manifest))
         changed = next(p for p in manifest if p.startswith(f"ds_business_process/batches/{upstream}/"))
         left = s.unchanged({**manifest, changed: "0" * 64})
         assert upstream not in left and downstream not in left

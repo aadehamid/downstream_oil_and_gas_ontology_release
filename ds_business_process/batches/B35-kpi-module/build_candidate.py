@@ -11,9 +11,9 @@ It builds the module from the KPI research's tables (`inputs/`, copied from the 
 * every measure the research marks ready becomes a `dsbp:MeasureDefinition` at a neutral IRI, `dsbp:measure/DSBP-M-
   000123` (stand-in KPI-S-1, as DSBP-DEC-0031 set for processes), with its name, definition, unit, nature, roles (a
   reason for each), direction, construction kind, additivity, components, public formula and sources;
-* each measure has one `dsbp:isMeasureOf` link to the process whose work it counts, or to the nearest existing process
-  that contains that work, and `dsbp:informsProcess` links to the other processes that use it. A link that waits for a
-  process the core does not have yet carries an editorial note and a row in `pending-repoint.csv` (stand-in decision
+* each measure has one `dsbp:isMeasureOf` link to the process whose work it counts or to the provisional parent chosen
+  in the original research. `dsbp:informsProcess` records the other processes that use it. A link awaiting its target
+  carries an editorial note and a row in `pending-repoint.csv` (stand-in decision
   pack 4, K-1); no placeholder process is added;
 * the nature, role, direction, construction-kind, additivity and component-role code lists come from the measure
   composition design approved on 2026-11-27 (DSBP-DEC-0040) and the category definitions of `wave1/kpi/CATEGORIES.md`,
@@ -95,13 +95,12 @@ DESCRIPTION = ("Definitions of the measures downstream oil and gas companies, re
                "process whose work it counts. A company designates its own KPIs, targets and owners in its company "
                "layer. Built from public evidence; the kpi module of KPI Store 1.2, which this module's notes call "
                "\"1.2\", was a lead, and the migration map pairs each of its terms with its successor.")
-RIGHTS = ("Licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0), "
-          "https://creativecommons.org/licenses/by/4.0/.")
+RIGHTS = "Pre-release working copy. On release this module is licensed under CC BY 4.0."
 
 # ---------------------------------------------------------------------------------------------------------------------
 # Sources. quotes.csv holds each evidence row a measure or code-list value cites (the research's rows, checked word for
 # word, plus the rows this batch opened on 2026-12-02: the B35 rows, kimball and apqc-pcf8), and sources.csv holds one
-# record for each source the module cites that the core and the lane module do not already describe; the module cites a
+# record for each source the module cites that the core and party module do not already describe; the module cites a
 # source those describe by its address and adds nothing to its record, so that one source has one record.
 
 # Rows this batch opened and adds to a measure's evidence (quotes.csv). Decision pack 3, W1: each measure whose only
@@ -1064,7 +1063,7 @@ def build_module(quotes: dict[str, dict], core: rdflib.Graph) -> tuple[rdflib.Gr
             if not x["process_notation"]:
                 g.add((s, SKOS.editorialNote, Literal(
                     f"Waiting link: it will also inform \"{x['gap_process']}\" when the intended link is applied; until then "
-                    f"its one link to {prim[0]['process_notation']}, the nearest existing process, is its "
+                    f"the provisional process, {prim[0]['process_notation']}, remains its "
                     f"is-measure-of link ({DECISION}).", lang="en")))
                 pending.append({"measure": keys[r["key"]], "measure_key": r["key"], "link": "informsProcess",
                                 "current_process": "", "gap_process": x["gap_process"]})
@@ -1076,7 +1075,7 @@ def build_module(quotes: dict[str, dict], core: rdflib.Graph) -> tuple[rdflib.Gr
             if x["gap_process"]:
                 kind = "is a measure of" if x["primary"] == "yes" else "informs"
                 g.add((s, SKOS.editorialNote, Literal(
-                    f"Waiting link: it {kind} {x['process_notation']}, the nearest existing process, pending the link to "
+                    f"Waiting link: the candidate records that it {kind} {x['process_notation']}, pending the link to "
                     f"\"{x['gap_process']}\" ({DECISION}).", lang="en")))
                 pending.append({"measure": keys[r["key"]], "measure_key": r["key"],
                                 "link": "isMeasureOf" if x["primary"] == "yes" else "informsProcess",
@@ -1088,8 +1087,8 @@ def build_module(quotes: dict[str, dict], core: rdflib.Graph) -> tuple[rdflib.Gr
         sb = next((x for x in rows if legacy.get(x["key"], {}).get("old_measure") == b), None)
         if sa and sb:
             g.add((m_iri(keys[sa["key"]]), DS.notToBeConfusedWith, m_iri(keys[sb["key"]])))
-    if problems := module_text_problems(g):
-        raise ValueError("the module's own text: " + "; ".join(problems[:20]))
+    if text_errors := module_text_problems(g):
+        raise ValueError("the module's own text: " + "; ".join(text_errors[:20]))
     if unused := set(REASON_FIXES) - used:
         raise ValueError(f"REASON_FIXES entries that match no classification: {sorted(unused)}")
     if problems:
@@ -1226,6 +1225,10 @@ def term_rows(base: rdflib.Graph) -> list[dict]:
     out = []
     legacy = {r["old_measure"]: r for r in read("legacy-map.csv")}
     for t in sorted(d.module_terms(base, OLD_NS), key=str):
+        if str(t) in d.KPI_POPULATION_TERMS:
+            out.append({"baseline_iri": str(t), "new_iri": "", "status": "excluded",
+                        "note": f"The company layer defines the population counted by an implementation ({DECISION})."})
+            continue
         local = str(t)[len(str(OLD_NS)):]
         if local.startswith("measure/"):
             slug = local.split("/", 1)[1]
@@ -1266,14 +1269,9 @@ def term_rows(base: rdflib.Graph) -> list[dict]:
     return out
 
 
-def approved(base: rdflib.Graph, module: rdflib.Graph) -> list[str]:
-    """Approve candidate subjects and the old V3 comparison keys for moved or foreign terms."""
-    subjects = {str(s) for s in module.subjects() if isinstance(s, URIRef)}
-    moved = {d.moved_iri(r["baseline_iri"]) for r in term_rows(base)
-             if r["new_iri"] and r["new_iri"] != d.moved_iri(r["baseline_iri"])}
-    population = "https://w3id.org/mpc/ontology/modules/population/"
-    former_declarations = {d.moved_iri(population + name) for name in ("includes", "excludes", "populationEvidence")}
-    return sorted(subjects | moved | former_declarations)
+def approved(module: rdflib.Graph) -> list[str]:
+    """Approve candidate subjects. The term map accounts for removed comparison keys."""
+    return sorted({str(s) for s in module.subjects() if isinstance(s, URIRef)})
 
 
 def file_rows() -> list[dict]:
@@ -1510,14 +1508,16 @@ def build() -> dict:
     out = {"module": module_text.decode("utf-8"), "shapes": shapes_text.decode("utf-8"),
            "manifest": manifest(module_text, shapes_text, len(module), c), "changelog": changelog(c),
            "map": dict_csv(MAP_COLUMNS, term_rows(base)),
-           "approved": "".join(f"{x}\n" for x in approved(base, module)),
+           "approved": "".join(f"{x}\n" for x in approved(module)),
            "files": dict_csv(FILE_COLUMNS + COUNT_COLUMNS, file_rows()),
            "ids": csv_text(["key", "notation", "iri"], [(r["key"], ids[r["key"]], str(m_iri(ids[r["key"]])))
                                                          for r in rows]),
            "links": csv_text(["notation", "measure_key", "link", "process", "match", "reason", "waits_for"],
                              sorted((ids[x["measure_key"]], x["measure_key"],
                                      "isMeasureOf" if x["primary"] == "yes" else "informsProcess",
-                                     x["process_notation"], x["match_type"], x["link_reason"], x["gap_process"])
+                                     x["process_notation"], x["match_type"],
+                                     (f"Reason from the original research. {x['link_reason']}" if x["gap_process"]
+                                      else x["link_reason"]), x["gap_process"])
                                     for x in links() if x["measure_key"] in ids
                                     and x["measure_key"] in {r["key"] for r in rows})),
            "pending": dict_csv(["measure", "measure_key", "link", "current_process", "gap_process", "proposed_id",

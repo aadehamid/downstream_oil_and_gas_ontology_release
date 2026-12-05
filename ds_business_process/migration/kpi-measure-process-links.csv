@@ -1,18 +1,18 @@
 notation,measure_key,link,process,match,reason,waits_for
 DSBP-M-000001,crude-unit-gross-input,informsProcess,DSBP-P-000221,exact,The production schedule sets the crude unit charge rates that this input is then measured against.,
-DSBP-M-000001,crude-unit-gross-input,informsProcess,DSBP-P-000684,gap,"Crude unit charge is set and held by unit operators, a process the tree does not yet have.",Operate Refinery Process Units
+DSBP-M-000001,crude-unit-gross-input,informsProcess,DSBP-P-000684,gap,"Reason from the original research. Crude unit charge is set and held by unit operators, a process the tree does not yet have.",Operate Refinery Process Units
 DSBP-M-000001,crude-unit-gross-input,isMeasureOf,DSBP-P-000217,exact,Production accounting reconciles the daily charge metered into each crude unit into the refinery's material balance.,
 DSBP-M-000002,crude-unit-operable-capacity,isMeasureOf,DSBP-P-000152,exact,Crude unit capacity is one of the unit limits compiled as the feasible envelope for each production case.,
 DSBP-M-000003,crude-unit-utilization,informsProcess,DSBP-P-000369,exact,The feedstock slate and run-rate recommendation sets the crude rate that drives utilization.,
-DSBP-M-000003,crude-unit-utilization,isMeasureOf,DSBP-P-000684,gap,Utilization counts the crude unit's own throughput against its capacity.,Operate Refinery Process Units
+DSBP-M-000003,crude-unit-utilization,isMeasureOf,DSBP-P-000684,gap,Reason from the original research. Utilization counts the crude unit's own throughput against its capacity.,Operate Refinery Process Units
 DSBP-M-000004,refinery-throughput,informsProcess,DSBP-P-000684,parent-rollup,Refining reports total throughput as the volume base for its per-barrel economics.,
 DSBP-M-000004,refinery-throughput,isMeasureOf,DSBP-P-000217,exact,"Production accounting closes the daily balance of all crude and feeds processed, which is the throughput figure.",
 DSBP-M-000005,refinery-net-production,informsProcess,DSBP-P-000223,exact,Scheduling performance compares the products actually made with the production plan.,
 DSBP-M-000005,refinery-net-production,isMeasureOf,DSBP-P-000217,exact,"Production accounting reconciles each product made, net of its reuse as feed, into the accounted balance.",
 DSBP-M-000006,refinery-yield,informsProcess,DSBP-P-000155,exact,Scenario analysis in the refinery optimization model compares yields across crude and operating cases.,
-DSBP-M-000006,refinery-yield,informsProcess,DSBP-P-000684,gap,"Unit yields are steered by unit operators, a process the tree does not yet have.",Operate Refinery Process Units
+DSBP-M-000006,refinery-yield,informsProcess,DSBP-P-000684,gap,"Reason from the original research. Unit yields are steered by unit operators, a process the tree does not yet have.",Operate Refinery Process Units
 DSBP-M-000006,refinery-yield,isMeasureOf,DSBP-P-000217,exact,Production accounting records unit and refinery yields as part of the accounted material balance.,
-DSBP-M-000007,processing-gain,informsProcess,DSBP-P-000684,gap,"Volume gain depends on how conversion units are run, a process the tree does not yet have.",Operate Refinery Process Units
+DSBP-M-000007,processing-gain,informsProcess,DSBP-P-000684,gap,"Reason from the original research. Volume gain depends on how conversion units are run, a process the tree does not yet have.",Operate Refinery Process Units
 DSBP-M-000007,processing-gain,isMeasureOf,DSBP-P-000217,exact,Production accounting computes processing gain as output volume less input volume in the daily balance.,
 DSBP-M-000008,equipment-availability,informsProcess,DSBP-P-000152,exact,Planned outages and unavailable equipment are compiled as limits on each production case.,
 DSBP-M-000008,equipment-availability,informsProcess,DSBP-P-000706,exact,Return-to-service estimates set when unavailable units come back.,
@@ -27,7 +27,7 @@ DSBP-M-000012,refining-opex-per-barrel,informsProcess,DSBP-P-000687,exact,Financ
 DSBP-M-000012,refining-opex-per-barrel,isMeasureOf,DSBP-P-000684,parent-rollup,Opex per barrel summarises refining cost performance across refineries.,
 DSBP-M-000013,turnaround-expense,informsProcess,DSBP-P-000703,exact,Turnaround scope planning sets the work whose cost becomes turnaround expense.,
 DSBP-M-000013,turnaround-expense,isMeasureOf,DSBP-P-000707,exact,Turnaround cost reconciliation records and reviews the actual spend on each turnaround.,
-DSBP-M-000014,margin-capture-rate,informsProcess,DSBP-P-000002,gap,Refinery backcasting reviews realized margin against the benchmark.,Refinery Backcasting
+DSBP-M-000014,margin-capture-rate,informsProcess,DSBP-P-000002,gap,Reason from the original research. Refinery backcasting reviews realized margin against the benchmark.,Refinery Backcasting
 DSBP-M-000014,margin-capture-rate,informsProcess,DSBP-P-000687,exact,Financial planning and performance management monitors capture against plan.,
 DSBP-M-000014,margin-capture-rate,isMeasureOf,DSBP-P-000684,parent-rollup,Capture rate compares realized refining margin with a market benchmark across all refinery activity.,
 DSBP-M-000015,renewable-fuel-compliance-cost,informsProcess,DSBP-P-000345,exact,RIN reporting reconciles the obligation and position that drive the cost.,
@@ -35,24 +35,24 @@ DSBP-M-000015,renewable-fuel-compliance-cost,isMeasureOf,DSBP-P-000348,exact,Com
 DSBP-M-000016,energy-intensity-index,informsProcess,DSBP-P-000684,parent-rollup,Refining reports the index as a refinery-wide efficiency benchmark.,
 DSBP-M-000016,energy-intensity-index,isMeasureOf,DSBP-P-000227,exact,Plant energy balance planning sets the refinery energy targets that the index benchmarks.,
 DSBP-M-000017,refinery-energy-intensity,isMeasureOf,DSBP-P-000227,exact,Plant energy balance planning sets the energy use per barrel the schedule is built around.,
-DSBP-M-000018,tier1-pse-count,isMeasureOf,DSBP-P-000678,gap,"Tier 1 events are counted and investigated in process safety management, which the tree does not yet have.",Manage Process Safety
-DSBP-M-000019,tier1-pse-rate,isMeasureOf,DSBP-P-000678,gap,"The Tier 1 rate is the headline process safety KPI, steered in process safety management, which the tree does not yet have.",Manage Process Safety
-DSBP-M-000020,tier2-pse-count,isMeasureOf,DSBP-P-000678,gap,"Tier 2 events are counted and investigated in process safety management, which the tree does not yet have.",Manage Process Safety
-DSBP-M-000021,tier2-pse-rate,isMeasureOf,DSBP-P-000678,gap,"The Tier 2 rate is steered in process safety management, which the tree does not yet have.",Manage Process Safety
-DSBP-M-000022,total-work-hours,isMeasureOf,DSBP-P-000678,gap,"Hours worked are the base of the injury and illness rates, so the measure belongs to occupational health and safety; a human-resources process built for one input would be structure without a use. (decision pack 4, K-2)",Manage Occupational Health and Safety
+DSBP-M-000018,tier1-pse-count,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. Tier 1 events are counted and investigated in process safety management, which the tree does not yet have.",Manage Process Safety
+DSBP-M-000019,tier1-pse-rate,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. The Tier 1 rate is the headline process safety KPI, steered in process safety management, which the tree does not yet have.",Manage Process Safety
+DSBP-M-000020,tier2-pse-count,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. Tier 2 events are counted and investigated in process safety management, which the tree does not yet have.",Manage Process Safety
+DSBP-M-000021,tier2-pse-rate,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. The Tier 2 rate is steered in process safety management, which the tree does not yet have.",Manage Process Safety
+DSBP-M-000022,total-work-hours,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. Hours worked are the base of the injury and illness rates, so the measure belongs to occupational health and safety; a human-resources process built for one input would be structure without a use. (decision pack 4, K-2)",Manage Occupational Health and Safety
 DSBP-M-000023,recordable-case-count,informsProcess,DSBP-P-000715,exact,Regulatory reporting files the OSHA injury and illness records built from these cases.,
-DSBP-M-000023,recordable-case-count,isMeasureOf,DSBP-P-000678,gap,"Recordable cases are classified and logged in occupational safety management, which the tree does not yet have.",Manage Occupational Health and Safety
+DSBP-M-000023,recordable-case-count,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. Recordable cases are classified and logged in occupational safety management, which the tree does not yet have.",Manage Occupational Health and Safety
 DSBP-M-000024,total-recordable-incident-rate,informsProcess,DSBP-P-000715,exact,Regulatory reporting submits the annual injury and illness summary from which the rate is computed.,
-DSBP-M-000024,total-recordable-incident-rate,isMeasureOf,DSBP-P-000678,gap,"TRIR is the headline personal safety KPI, steered in occupational safety management, which the tree does not yet have.",Manage Occupational Health and Safety
+DSBP-M-000024,total-recordable-incident-rate,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. TRIR is the headline personal safety KPI, steered in occupational safety management, which the tree does not yet have.",Manage Occupational Health and Safety
 DSBP-M-000025,dart-rate,informsProcess,DSBP-P-000715,exact,Regulatory reporting submits the OSHA summary that holds the DART case counts.,
-DSBP-M-000025,dart-rate,isMeasureOf,DSBP-P-000678,gap,"The DART rate is steered in occupational safety management, which the tree does not yet have.",Manage Occupational Health and Safety
+DSBP-M-000025,dart-rate,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. The DART rate is steered in occupational safety management, which the tree does not yet have.",Manage Occupational Health and Safety
 DSBP-M-000026,scope1-ghg-emissions,informsProcess,DSBP-P-000228,exact,Emissions trading support uses Scope 1 emissions to set the allowance position.,
 DSBP-M-000026,scope1-ghg-emissions,informsProcess,DSBP-P-000715,exact,Regulatory reporting files the greenhouse gas reports that carry Scope 1 emissions.,
-DSBP-M-000026,scope1-ghg-emissions,isMeasureOf,DSBP-P-000678,gap,"Scope 1 emissions are quantified in air emissions and greenhouse gas management, which the tree does not yet have.",Manage Air Emissions and Greenhouse Gases
+DSBP-M-000026,scope1-ghg-emissions,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. Scope 1 emissions are quantified in air emissions and greenhouse gas management, which the tree does not yet have.",Manage Air Emissions and Greenhouse Gases
 DSBP-M-000027,scope2-ghg-emissions,informsProcess,DSBP-P-000226,exact,Choosing between internal and purchased energy decides the purchased power and steam behind Scope 2.,
-DSBP-M-000027,scope2-ghg-emissions,isMeasureOf,DSBP-P-000678,gap,"Scope 2 emissions are quantified in greenhouse gas management, which the tree does not yet have.",Manage Air Emissions and Greenhouse Gases
+DSBP-M-000027,scope2-ghg-emissions,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. Scope 2 emissions are quantified in greenhouse gas management, which the tree does not yet have.",Manage Air Emissions and Greenhouse Gases
 DSBP-M-000028,ghg-emissions-intensity,informsProcess,DSBP-P-000227,exact,Plant energy balance planning weighs emissions exposure when it sets energy targets.,
-DSBP-M-000028,ghg-emissions-intensity,isMeasureOf,DSBP-P-000678,gap,"Emissions intensity is a greenhouse gas KPI steered in emissions management, which the tree does not yet have.",Manage Air Emissions and Greenhouse Gases
+DSBP-M-000028,ghg-emissions-intensity,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. Emissions intensity is a greenhouse gas KPI steered in emissions management, which the tree does not yet have.",Manage Air Emissions and Greenhouse Gases
 DSBP-M-000029,crude-oil-spot-price,informsProcess,DSBP-P-000149,exact,Crude evaluation values each candidate grade from its spot price.,
 DSBP-M-000029,crude-oil-spot-price,informsProcess,DSBP-P-000288,exact,Curve management loads assessed spot prices into the price curves used to value positions.,
 DSBP-M-000029,crude-oil-spot-price,isMeasureOf,DSBP-P-000151,exact,The optimization case takes crude spot prices as its market reference prices.,
@@ -88,7 +88,7 @@ DSBP-M-000040,working-storage-capacity,informsProcess,DSBP-P-000152,exact,Tankag
 DSBP-M-000040,working-storage-capacity,isMeasureOf,DSBP-P-000701,exact,Storage agreement and capacity management records the usable tank space each agreement commits.,
 DSBP-M-000041,pipeline-throughput,informsProcess,DSBP-P-000692,exact,Shipment scheduling plans the volumes that make up throughput.,
 DSBP-M-000041,pipeline-throughput,informsProcess,DSBP-P-000693,exact,Pipeline billing charges shippers on the barrels moved.,
-DSBP-M-000041,pipeline-throughput,isMeasureOf,DSBP-P-000690,gap,"Pipeline services move the barrels, but the tree has no process that operates the pipeline and measures what it moves.",Operate Pipeline Systems
+DSBP-M-000041,pipeline-throughput,isMeasureOf,DSBP-P-000690,gap,"Reason from the original research. Pipeline services move the barrels, but the tree has no process that operates the pipeline and measures what it moves.",Operate Pipeline Systems
 DSBP-M-000042,terminal-throughput,informsProcess,DSBP-P-000430,exact,Lifting allocation steers how much each customer may load through the rack.,
 DSBP-M-000042,terminal-throughput,informsProcess,DSBP-P-000696,exact,Terminal billing charges customers on throughput volumes.,
 DSBP-M-000042,terminal-throughput,isMeasureOf,DSBP-P-000395,exact,Terminal operations load and unload the product that throughput counts.,
@@ -97,7 +97,7 @@ DSBP-M-000044,product-sales-volume,informsProcess,DSBP-P-000545,exact,Marketing 
 DSBP-M-000044,product-sales-volume,informsProcess,DSBP-P-000616,exact,Order book tracking forecasts the volumes customers will lift.,
 DSBP-M-000044,product-sales-volume,isMeasureOf,DSBP-P-000555,exact,Sales volume is the output of sales execution; 562 is proposed for merge into 545.,
 DSBP-M-000045,retail-fuel-margin-per-gallon,informsProcess,DSBP-P-000564,exact,Sales price setting sets pump prices that drive cents-per-gallon margin.,
-DSBP-M-000045,retail-fuel-margin-per-gallon,isMeasureOf,DSBP-P-000714,gap,Retail fuel margin summarises the economics of all retail sites.,Set Retail Fuel Prices
+DSBP-M-000045,retail-fuel-margin-per-gallon,isMeasureOf,DSBP-P-000714,gap,Reason from the original research. Retail fuel margin summarises the economics of all retail sites.,Set Retail Fuel Prices
 DSBP-M-000046,same-store-fuel-volume,informsProcess,DSBP-P-000464,exact,Pricing performance analysis reads same-store volume to judge pricing moves.,
 DSBP-M-000046,same-store-fuel-volume,isMeasureOf,DSBP-P-000714,exact,"Retail is defined as running the fuel stations and convenience stores where the company sells fuel and goods to consumers; a child that operates retail sites would repeat its parent. (decision pack 4, K-2)",
 DSBP-M-000047,merchandise-margin-percent,isMeasureOf,DSBP-P-000714,exact,"Retail is defined as running the fuel stations and convenience stores where the company sells fuel and goods to consumers; a child that operates retail sites would repeat its parent. (decision pack 4, K-2)",
@@ -118,7 +118,7 @@ DSBP-M-000053,crude-input-api-gravity,informsProcess,DSBP-P-000149,exact,Crude e
 DSBP-M-000053,crude-input-api-gravity,isMeasureOf,DSBP-P-000217,exact,Production accounting records the gravity-weighted mix of crude actually run.,
 DSBP-M-000054,crude-input-sulfur,informsProcess,DSBP-P-000149,exact,Crude evaluation checks candidate grades' sulfur against desulfurization capacity.,
 DSBP-M-000054,crude-input-sulfur,isMeasureOf,DSBP-P-000217,exact,Production accounting records the sulfur-weighted mix of crude actually run.,
-DSBP-M-000055,downstream-charge-capacity,informsProcess,DSBP-P-000684,gap,"Unit charge rates are held by unit operators, a process the tree does not yet have.",Operate Refinery Process Units
+DSBP-M-000055,downstream-charge-capacity,informsProcess,DSBP-P-000684,gap,"Reason from the original research. Unit charge rates are held by unit operators, a process the tree does not yet have.",Operate Refinery Process Units
 DSBP-M-000055,downstream-charge-capacity,isMeasureOf,DSBP-P-000152,exact,Downstream unit capacities are compiled as limits on each production case.,
 DSBP-M-000056,refinery-fuel-consumed,informsProcess,DSBP-P-000217,exact,Production accounting records own-use fuel as a line in the material balance.,
 DSBP-M-000056,refinery-fuel-consumed,isMeasureOf,DSBP-P-000227,exact,Plant energy balance planning sets the fuel the refinery expects to burn.,
@@ -131,7 +131,7 @@ DSBP-M-000061,refiner-acquisition-cost,informsProcess,DSBP-P-000331,exact,Produc
 DSBP-M-000061,refiner-acquisition-cost,isMeasureOf,DSBP-P-000151,exact,The optimization case uses crude acquisition cost to value feed.,
 DSBP-M-000062,crude-oil-acquired-volume,informsProcess,DSBP-P-000296,exact,Actualization records the actual barrels of crude acquired on each trade.,
 DSBP-M-000062,crude-oil-acquired-volume,informsProcess,DSBP-P-000307,exact,Crude settlement pays for the barrels acquired.,
-DSBP-M-000062,crude-oil-acquired-volume,isMeasureOf,DSBP-P-000374,gap,It counts the output of buying crude.,Source and Contract Crude and Feedstock
+DSBP-M-000062,crude-oil-acquired-volume,isMeasureOf,DSBP-P-000374,gap,Reason from the original research. It counts the output of buying crude.,Source and Contract Crude and Feedstock
 DSBP-M-000063,petroleum-imports,informsProcess,DSBP-P-000010,exact,Regional optimization weighs import supply when allocating crude and products.,
 DSBP-M-000063,petroleum-imports,isMeasureOf,DSBP-P-000404,exact,Market analysis tracks national imports as a supply signal.,
 DSBP-M-000064,petroleum-exports,informsProcess,DSBP-P-000010,exact,Regional optimization weighs export outlets when allocating products.,
@@ -148,9 +148,9 @@ DSBP-M-000069,shell-storage-capacity,informsProcess,DSBP-P-000398,exact,Site ass
 DSBP-M-000069,shell-storage-capacity,isMeasureOf,DSBP-P-000701,exact,Storage capacity management records each tank's design volume.,
 DSBP-M-000070,inter-region-movements,informsProcess,DSBP-P-000021,exact,"Finished product allocation assigns product to regions, which drives inter-regional movements.",
 DSBP-M-000070,inter-region-movements,isMeasureOf,DSBP-P-000010,exact,Regional optimization decides the volumes moved between regions.,
-DSBP-M-000071,pipeline-miles-operated,isMeasureOf,DSBP-P-000690,gap,"Miles operated describe the pipeline system the company runs, which the tree has no operating process for.",Operate Pipeline Systems
+DSBP-M-000071,pipeline-miles-operated,isMeasureOf,DSBP-P-000690,gap,"Reason from the original research. Miles operated describe the pipeline system the company runs, which the tree has no operating process for.",Operate Pipeline Systems
 DSBP-M-000072,pipeline-transport-work,informsProcess,DSBP-P-000693,exact,Pipeline billing charges for barrels moved over distance.,
-DSBP-M-000072,pipeline-transport-work,isMeasureOf,DSBP-P-000690,gap,"Barrel-miles count transport work done by pipeline operations, which the tree does not yet have.",Operate Pipeline Systems
+DSBP-M-000072,pipeline-transport-work,isMeasureOf,DSBP-P-000690,gap,"Reason from the original research. Barrel-miles count transport work done by pipeline operations, which the tree does not yet have.",Operate Pipeline Systems
 DSBP-M-000073,pipeline-cost-of-service,isMeasureOf,DSBP-P-000691,exact,Tariff management uses the cost of service to justify and set pipeline rates.,
 DSBP-M-000075,renewable-volume-obligation,informsProcess,DSBP-P-000348,exact,Compliance credit management determines the obligation each fuel program creates.,
 DSBP-M-000075,renewable-volume-obligation,isMeasureOf,DSBP-P-000345,exact,RIN reporting assembles and reconciles the renewable volume obligation.,
@@ -166,83 +166,83 @@ DSBP-M-000079,advanced-biofuels-revenue,isMeasureOf,DSBP-P-000607,exact,"The com
 DSBP-M-000080,advanced-biofuels-market-share,informsProcess,DSBP-P-000380,exact,Market attractiveness evaluation sizes the addressable market and the company's share of it.,
 DSBP-M-000080,advanced-biofuels-market-share,informsProcess,DSBP-P-000404,exact,Market analysis tracks share against the total addressable market.,
 DSBP-M-000080,advanced-biofuels-market-share,isMeasureOf,DSBP-P-000607,exact,"It is the company's own share, monitored with its revenue plan, like advanced biofuels revenue.",
-DSBP-M-000081,tier3-pse-rate,informsProcess,DSBP-P-000684,gap,"Excursions start in unit operations, a process the tree does not yet have.",Operate Refinery Process Units
-DSBP-M-000081,tier3-pse-rate,isMeasureOf,DSBP-P-000678,gap,"Tier 3 challenges to safety systems are a leading indicator steered in process safety management, which the tree does not yet have.",Manage Process Safety
-DSBP-M-000082,safe-operating-limit-excursions,informsProcess,DSBP-P-000684,gap,"Unit operators keep processes inside safe operating limits, a process the tree does not yet have.",Operate Refinery Process Units
-DSBP-M-000082,safe-operating-limit-excursions,isMeasureOf,DSBP-P-000678,gap,"Excursions are tracked in process safety management, which the tree does not yet have.",Manage Process Safety
-DSBP-M-000083,demands-on-safety-systems,informsProcess,DSBP-P-000684,gap,"Safety systems are challenged during unit operations, a process the tree does not yet have.",Operate Refinery Process Units
-DSBP-M-000083,demands-on-safety-systems,isMeasureOf,DSBP-P-000678,gap,"Demands on safety systems are a leading indicator tracked in process safety management, which the tree does not yet have.",Manage Process Safety
+DSBP-M-000081,tier3-pse-rate,informsProcess,DSBP-P-000684,gap,"Reason from the original research. Excursions start in unit operations, a process the tree does not yet have.",Operate Refinery Process Units
+DSBP-M-000081,tier3-pse-rate,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. Tier 3 challenges to safety systems are a leading indicator steered in process safety management, which the tree does not yet have.",Manage Process Safety
+DSBP-M-000082,safe-operating-limit-excursions,informsProcess,DSBP-P-000684,gap,"Reason from the original research. Unit operators keep processes inside safe operating limits, a process the tree does not yet have.",Operate Refinery Process Units
+DSBP-M-000082,safe-operating-limit-excursions,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. Excursions are tracked in process safety management, which the tree does not yet have.",Manage Process Safety
+DSBP-M-000083,demands-on-safety-systems,informsProcess,DSBP-P-000684,gap,"Reason from the original research. Safety systems are challenged during unit operations, a process the tree does not yet have.",Operate Refinery Process Units
+DSBP-M-000083,demands-on-safety-systems,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. Demands on safety systems are a leading indicator tracked in process safety management, which the tree does not yet have.",Manage Process Safety
 DSBP-M-000084,safety-critical-inspection-completion,informsProcess,DSBP-P-000703,exact,Turnaround scope planning includes the inspections that fall due at the outage.,
-DSBP-M-000084,safety-critical-inspection-completion,isMeasureOf,DSBP-P-000678,gap,"On-time inspection of safety-critical equipment is a mechanical integrity measure in process safety management, which the tree does not yet have.",Maintain Mechanical Integrity
-DSBP-M-000085,ps-action-item-closure,informsProcess,,gap,Each compliance audit finding needs a documented response and correction.,Audit Process Safety Compliance
-DSBP-M-000085,ps-action-item-closure,informsProcess,,gap,Incident report findings must be promptly resolved and documented.,Investigate Process Safety Incidents
-DSBP-M-000085,ps-action-item-closure,isMeasureOf,DSBP-P-000678,gap,"Action items from investigations and hazard reviews are closed out in process safety management, which the tree does not yet have.",Manage Process Safety
-DSBP-M-000086,emergency-drill-completion,isMeasureOf,DSBP-P-000678,gap,"Drills are scheduled and tracked in emergency preparedness, which the tree does not yet have.",Plan Process Emergency Response
+DSBP-M-000084,safety-critical-inspection-completion,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. On-time inspection of safety-critical equipment is a mechanical integrity measure in process safety management, which the tree does not yet have.",Maintain Mechanical Integrity
+DSBP-M-000085,ps-action-item-closure,informsProcess,,gap,Reason from the original research. Each compliance audit finding needs a documented response and correction.,Audit Process Safety Compliance
+DSBP-M-000085,ps-action-item-closure,informsProcess,,gap,Reason from the original research. Incident report findings must be promptly resolved and documented.,Investigate Process Safety Incidents
+DSBP-M-000085,ps-action-item-closure,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. Action items from investigations and hazard reviews are closed out in process safety management, which the tree does not yet have.",Manage Process Safety
+DSBP-M-000086,emergency-drill-completion,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. Drills are scheduled and tracked in emergency preparedness, which the tree does not yet have.",Plan Process Emergency Response
 DSBP-M-000087,work-related-fatalities,informsProcess,DSBP-P-000715,exact,Regulatory reporting files the required fatality reports.,
-DSBP-M-000087,work-related-fatalities,isMeasureOf,DSBP-P-000678,gap,"Fatalities are investigated and counted in occupational safety management, which the tree does not yet have.",Manage Occupational Health and Safety
-DSBP-M-000088,fatality-rate,isMeasureOf,DSBP-P-000678,gap,"The fatality rate is steered in occupational safety management, which the tree does not yet have.",Manage Occupational Health and Safety
-DSBP-M-000089,lost-time-injury-rate,isMeasureOf,DSBP-P-000678,gap,"LTIR is steered in occupational safety management, which the tree does not yet have.",Manage Occupational Health and Safety
-DSBP-M-000090,near-miss-frequency-rate,isMeasureOf,DSBP-P-000678,gap,"Near misses are reported and trended in occupational safety management, which the tree does not yet have.",Manage Occupational Health and Safety
+DSBP-M-000087,work-related-fatalities,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. Fatalities are investigated and counted in occupational safety management, which the tree does not yet have.",Manage Occupational Health and Safety
+DSBP-M-000088,fatality-rate,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. The fatality rate is steered in occupational safety management, which the tree does not yet have.",Manage Occupational Health and Safety
+DSBP-M-000089,lost-time-injury-rate,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. LTIR is steered in occupational safety management, which the tree does not yet have.",Manage Occupational Health and Safety
+DSBP-M-000090,near-miss-frequency-rate,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. Near misses are reported and trended in occupational safety management, which the tree does not yet have.",Manage Occupational Health and Safety
 DSBP-M-000091,severe-vehicle-crash-rate,isMeasureOf,DSBP-P-000397,exact,"Manage Fleet covers the safety and compliance of the road-delivery fleet. (decision pack 4, K-2)",
 DSBP-M-000092,transport-fatalities,informsProcess,DSBP-P-000397,exact,Fleet management runs the vehicles involved.,
 DSBP-M-000092,transport-fatalities,isMeasureOf,DSBP-P-000678,parent-rollup,"The measure sums fatalities across transport modes, so it stays on Environment, Health & Safety as a roll-up. (decision pack 4, K-2)",
 DSBP-M-000093,pipeline-reportable-accidents,informsProcess,DSBP-P-000715,exact,Regulatory reporting files the PHMSA accident reports.,
-DSBP-M-000093,pipeline-reportable-accidents,isMeasureOf,DSBP-P-000690,gap,"Pipeline accidents are investigated and prevented in pipeline integrity management, which the tree does not yet have.",Manage Pipeline Integrity
-DSBP-M-000094,pipeline-significant-incidents,isMeasureOf,DSBP-P-000690,gap,"Significant incidents are tracked in pipeline integrity management, which the tree does not yet have.",Manage Pipeline Integrity
-DSBP-M-000095,pipeline-significant-share,isMeasureOf,DSBP-P-000690,gap,"The significant share is a pipeline integrity KPI, which the tree has no process for.",Manage Pipeline Integrity
-DSBP-M-000096,pipeline-serious-incidents,isMeasureOf,DSBP-P-000690,gap,"Serious incidents are tracked in pipeline integrity management, which the tree does not yet have.",Manage Pipeline Integrity
-DSBP-M-000097,pipeline-serious-incident-rate,isMeasureOf,DSBP-P-000690,gap,"The serious incident rate per mile is a pipeline integrity KPI, which the tree has no process for.",Manage Pipeline Integrity
-DSBP-M-000098,pipeline-accidents-people-environment-rate,isMeasureOf,DSBP-P-000690,gap,"Accidents per mile are a pipeline integrity KPI, which the tree has no process for.",Manage Pipeline Integrity
-DSBP-M-000099,pipeline-spill-volume-per-barrel-mile,isMeasureOf,DSBP-P-000690,gap,"Spill volume per barrel-mile is a pipeline integrity KPI, which the tree has no process for.",Manage Pipeline Integrity
-DSBP-M-000100,pipeline-miles-inspected,isMeasureOf,DSBP-P-000690,gap,"Inspection miles count work done in pipeline integrity management, which the tree does not yet have.",Manage Pipeline Integrity
-DSBP-M-000101,rail-hazmat-releases,informsProcess,DSBP-P-000682,gap,"SASB counts releases in transit, including loading and unloading.",Load and Unload Rail Tank Cars
+DSBP-M-000093,pipeline-reportable-accidents,isMeasureOf,DSBP-P-000690,gap,"Reason from the original research. Pipeline accidents are investigated and prevented in pipeline integrity management, which the tree does not yet have.",Manage Pipeline Integrity
+DSBP-M-000094,pipeline-significant-incidents,isMeasureOf,DSBP-P-000690,gap,"Reason from the original research. Significant incidents are tracked in pipeline integrity management, which the tree does not yet have.",Manage Pipeline Integrity
+DSBP-M-000095,pipeline-significant-share,isMeasureOf,DSBP-P-000690,gap,"Reason from the original research. The significant share is a pipeline integrity KPI, which the tree has no process for.",Manage Pipeline Integrity
+DSBP-M-000096,pipeline-serious-incidents,isMeasureOf,DSBP-P-000690,gap,"Reason from the original research. Serious incidents are tracked in pipeline integrity management, which the tree does not yet have.",Manage Pipeline Integrity
+DSBP-M-000097,pipeline-serious-incident-rate,isMeasureOf,DSBP-P-000690,gap,"Reason from the original research. The serious incident rate per mile is a pipeline integrity KPI, which the tree has no process for.",Manage Pipeline Integrity
+DSBP-M-000098,pipeline-accidents-people-environment-rate,isMeasureOf,DSBP-P-000690,gap,"Reason from the original research. Accidents per mile are a pipeline integrity KPI, which the tree has no process for.",Manage Pipeline Integrity
+DSBP-M-000099,pipeline-spill-volume-per-barrel-mile,isMeasureOf,DSBP-P-000690,gap,"Reason from the original research. Spill volume per barrel-mile is a pipeline integrity KPI, which the tree has no process for.",Manage Pipeline Integrity
+DSBP-M-000100,pipeline-miles-inspected,isMeasureOf,DSBP-P-000690,gap,"Reason from the original research. Inspection miles count work done in pipeline integrity management, which the tree does not yet have.",Manage Pipeline Integrity
+DSBP-M-000101,rail-hazmat-releases,informsProcess,DSBP-P-000682,gap,"Reason from the original research. SASB counts releases in transit, including loading and unloading.",Load and Unload Rail Tank Cars
 DSBP-M-000101,rail-hazmat-releases,informsProcess,DSBP-P-000715,exact,Regulatory reporting files the hazardous materials incident reports.,
-DSBP-M-000101,rail-hazmat-releases,isMeasureOf,DSBP-P-000678,gap,"Rail has no process in the core and none is proposed; it is a Midstream item for the thin-area research. (decision pack 4, K-2)",Rail Transportation Safety
+DSBP-M-000101,rail-hazmat-releases,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. Rail has no process in the core and none is proposed; it is a Midstream item for the thin-area research. (decision pack 4, K-2)",Rail Transportation Safety
 DSBP-M-000102,air-pollutant-emissions,informsProcess,DSBP-P-000715,exact,Regulatory reporting files the emissions inventories and permit reports.,
-DSBP-M-000102,air-pollutant-emissions,isMeasureOf,DSBP-P-000678,gap,"Pollutant emissions are quantified in air emissions management, which the tree does not yet have.",Manage Air Emissions and Greenhouse Gases
+DSBP-M-000102,air-pollutant-emissions,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. Pollutant emissions are quantified in air emissions management, which the tree does not yet have.",Manage Air Emissions and Greenhouse Gases
 DSBP-M-000103,scope1-methane-emissions,informsProcess,DSBP-P-000715,exact,Regulatory reporting files the greenhouse gas reports that carry methane.,
-DSBP-M-000103,scope1-methane-emissions,isMeasureOf,DSBP-P-000678,gap,"Methane is quantified in greenhouse gas management, which the tree does not yet have.",Manage Air Emissions and Greenhouse Gases
-DSBP-M-000104,scope1-methane-share,isMeasureOf,DSBP-P-000678,gap,"The methane share is a greenhouse gas KPI, which the tree has no process for.",Manage Air Emissions and Greenhouse Gases
+DSBP-M-000103,scope1-methane-emissions,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. Methane is quantified in greenhouse gas management, which the tree does not yet have.",Manage Air Emissions and Greenhouse Gases
+DSBP-M-000104,scope1-methane-share,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. The methane share is a greenhouse gas KPI, which the tree has no process for.",Manage Air Emissions and Greenhouse Gases
 DSBP-M-000105,scope1-regulated-share,informsProcess,DSBP-P-000228,exact,Emissions trading support manages the allowances that cover regulated emissions.,
-DSBP-M-000105,scope1-regulated-share,isMeasureOf,DSBP-P-000678,gap,"The regulated share is assessed in greenhouse gas management, which the tree does not yet have.",Manage Air Emissions and Greenhouse Gases
+DSBP-M-000105,scope1-regulated-share,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. The regulated share is assessed in greenhouse gas management, which the tree does not yet have.",Manage Air Emissions and Greenhouse Gases
 DSBP-M-000106,flared-gas-volume,informsProcess,DSBP-P-000227,exact,Plant energy balance planning counts fuel gas that would otherwise be flared.,
-DSBP-M-000106,flared-gas-volume,isMeasureOf,DSBP-P-000678,gap,"Flaring is monitored in air emissions management, which the tree does not yet have.",Manage Air Emissions and Greenhouse Gases
+DSBP-M-000106,flared-gas-volume,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. Flaring is monitored in air emissions management, which the tree does not yet have.",Manage Air Emissions and Greenhouse Gases
 DSBP-M-000107,flare-tip-velocity,informsProcess,DSBP-P-000715,exact,Regulatory reporting files the refinery flare compliance reports.,
-DSBP-M-000107,flare-tip-velocity,isMeasureOf,DSBP-P-000678,gap,"Flare velocity is monitored against the federal limit in air emissions management, which the tree does not yet have.",Manage Air Emissions and Greenhouse Gases
+DSBP-M-000107,flare-tip-velocity,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. Flare velocity is monitored against the federal limit in air emissions management, which the tree does not yet have.",Manage Air Emissions and Greenhouse Gases
 DSBP-M-000108,flare-combustion-zone-nhv,informsProcess,DSBP-P-000715,exact,Regulatory reporting files the refinery flare compliance reports.,
-DSBP-M-000108,flare-combustion-zone-nhv,isMeasureOf,DSBP-P-000678,gap,"Combustion zone heating value is monitored in air emissions management, which the tree does not yet have.",Manage Air Emissions and Greenhouse Gases
+DSBP-M-000108,flare-combustion-zone-nhv,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. Combustion zone heating value is monitored in air emissions management, which the tree does not yet have.",Manage Air Emissions and Greenhouse Gases
 DSBP-M-000109,flare-visible-emissions-events,informsProcess,DSBP-P-000715,exact,Regulatory reporting files the flare deviation reports.,
-DSBP-M-000109,flare-visible-emissions-events,isMeasureOf,DSBP-P-000678,gap,"Visible emissions events are tracked in air emissions management, which the tree does not yet have.",Manage Air Emissions and Greenhouse Gases
+DSBP-M-000109,flare-visible-emissions-events,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. Visible emissions events are tracked in air emissions management, which the tree does not yet have.",Manage Air Emissions and Greenhouse Gases
 DSBP-M-000110,fenceline-benzene-delta-c,informsProcess,DSBP-P-000715,exact,Regulatory reporting files the fenceline monitoring results.,
-DSBP-M-000110,fenceline-benzene-delta-c,isMeasureOf,DSBP-P-000678,gap,"Fenceline monitoring is part of air emissions management, which the tree does not yet have.",Manage Air Emissions and Greenhouse Gases
+DSBP-M-000110,fenceline-benzene-delta-c,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. Fenceline monitoring is part of air emissions management, which the tree does not yet have.",Manage Air Emissions and Greenhouse Gases
 DSBP-M-000111,fenceline-action-level-exceedances,informsProcess,DSBP-P-000715,exact,Regulatory reporting files the exceedance and corrective action reports.,
-DSBP-M-000111,fenceline-action-level-exceedances,isMeasureOf,DSBP-P-000678,gap,"Exceedances trigger root-cause work in air emissions management, which the tree does not yet have.",Manage Air Emissions and Greenhouse Gases
+DSBP-M-000111,fenceline-action-level-exceedances,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. Exceedances trigger root-cause work in air emissions management, which the tree does not yet have.",Manage Air Emissions and Greenhouse Gases
 DSBP-M-000112,tri-releases,isMeasureOf,DSBP-P-000715,exact,Regulatory reporting files the TRI Form R.,
 DSBP-M-000113,rmp-accidental-releases,informsProcess,DSBP-P-000715,exact,Regulatory reporting files the RMP accident history.,
-DSBP-M-000113,rmp-accidental-releases,isMeasureOf,DSBP-P-000678,gap,"Accidental releases from covered processes are investigated in process safety management, which the tree does not yet have.",Manage Process Safety
+DSBP-M-000113,rmp-accidental-releases,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. Accidental releases from covered processes are investigated in process safety management, which the tree does not yet have.",Manage Process Safety
 DSBP-M-000114,reportable-oil-discharges,informsProcess,DSBP-P-000715,exact,Regulatory reporting notifies agencies of each reportable discharge.,
-DSBP-M-000114,reportable-oil-discharges,isMeasureOf,DSBP-P-000678,gap,"Discharges are prevented and responded to in spill management, which the tree does not yet have.",Prevent and Respond to Spills and Releases
+DSBP-M-000114,reportable-oil-discharges,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. Discharges are prevented and responded to in spill management, which the tree does not yet have.",Prevent and Respond to Spills and Releases
 DSBP-M-000115,reportable-oil-discharge-volume,informsProcess,DSBP-P-000715,exact,Regulatory reporting reports the volume discharged.,
-DSBP-M-000115,reportable-oil-discharge-volume,isMeasureOf,DSBP-P-000678,gap,"Discharge volume is recorded in spill management, which the tree does not yet have.",Prevent and Respond to Spills and Releases
-DSBP-M-000116,hydrocarbon-spills,isMeasureOf,DSBP-P-000678,gap,"Spills are counted in spill management, which the tree does not yet have.",Prevent and Respond to Spills and Releases
-DSBP-M-000117,hydrocarbon-spill-volume,isMeasureOf,DSBP-P-000678,gap,"Spill volume is recorded in spill management, which the tree does not yet have.",Prevent and Respond to Spills and Releases
-DSBP-M-000118,spill-volume-recovered,isMeasureOf,DSBP-P-000678,gap,"Recovery is done in spill response, which the tree does not yet have.",Prevent and Respond to Spills and Releases
-DSBP-M-000119,water-withdrawn,isMeasureOf,DSBP-P-000678,gap,"Withdrawals are metered in water management, which the tree does not yet have.",Manage Water and Waste
-DSBP-M-000120,water-consumed,isMeasureOf,DSBP-P-000678,gap,"Consumption is computed in water management, which the tree does not yet have.",Manage Water and Waste
+DSBP-M-000115,reportable-oil-discharge-volume,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. Discharge volume is recorded in spill management, which the tree does not yet have.",Prevent and Respond to Spills and Releases
+DSBP-M-000116,hydrocarbon-spills,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. Spills are counted in spill management, which the tree does not yet have.",Prevent and Respond to Spills and Releases
+DSBP-M-000117,hydrocarbon-spill-volume,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. Spill volume is recorded in spill management, which the tree does not yet have.",Prevent and Respond to Spills and Releases
+DSBP-M-000118,spill-volume-recovered,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. Recovery is done in spill response, which the tree does not yet have.",Prevent and Respond to Spills and Releases
+DSBP-M-000119,water-withdrawn,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. Withdrawals are metered in water management, which the tree does not yet have.",Manage Water and Waste
+DSBP-M-000120,water-consumed,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. Consumption is computed in water management, which the tree does not yet have.",Manage Water and Waste
 DSBP-M-000121,water-stress-share,informsProcess,DSBP-P-000146,exact,Site business risk management weighs water stress as a local risk.,
-DSBP-M-000121,water-stress-share,isMeasureOf,DSBP-P-000678,gap,"The water-stressed share is assessed in water management, which the tree does not yet have.",Manage Water and Waste
-DSBP-M-000122,water-recycled-rate,isMeasureOf,DSBP-P-000678,gap,"Recycling rate is steered in water management, which the tree does not yet have.",Manage Water and Waste
+DSBP-M-000121,water-stress-share,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. The water-stressed share is assessed in water management, which the tree does not yet have.",Manage Water and Waste
+DSBP-M-000122,water-recycled-rate,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. Recycling rate is steered in water management, which the tree does not yet have.",Manage Water and Waste
 DSBP-M-000123,waste-generated,informsProcess,DSBP-P-000715,exact,Regulatory reporting files the hazardous waste reports.,
-DSBP-M-000123,waste-generated,isMeasureOf,DSBP-P-000678,gap,"Waste is tracked in waste management, which the tree does not yet have.",Manage Water and Waste
-DSBP-M-000124,hazardous-waste-recycled,isMeasureOf,DSBP-P-000678,gap,"Recycled hazardous waste is tracked in waste management, which the tree does not yet have.",Manage Water and Waste
-DSBP-M-000125,hazardous-waste-recycled-share,isMeasureOf,DSBP-P-000678,gap,"The recycled share is steered in waste management, which the tree does not yet have.",Manage Water and Waste
+DSBP-M-000123,waste-generated,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. Waste is tracked in waste management, which the tree does not yet have.",Manage Water and Waste
+DSBP-M-000124,hazardous-waste-recycled,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. Recycled hazardous waste is tracked in waste management, which the tree does not yet have.",Manage Water and Waste
+DSBP-M-000125,hazardous-waste-recycled-share,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. The recycled share is steered in waste management, which the tree does not yet have.",Manage Water and Waste
 DSBP-M-000126,underground-storage-tanks,isMeasureOf,DSBP-P-000714,exact,"Retail is defined as running the fuel stations and convenience stores where the company sells fuel and goods to consumers; a child that operates retail sites would repeat its parent. (decision pack 4, K-2)",
 DSBP-M-000127,ust-releases,informsProcess,DSBP-P-000714,exact,"Retail is defined as running the fuel stations and convenience stores where the company sells fuel and goods to consumers; a child that operates retail sites would repeat its parent. (decision pack 4, K-2)",
-DSBP-M-000127,ust-releases,isMeasureOf,DSBP-P-000678,gap,"Tank releases needing clean-up are handled in spill management, which the tree does not yet have.",Prevent and Respond to Spills and Releases
+DSBP-M-000127,ust-releases,isMeasureOf,DSBP-P-000678,gap,"Reason from the original research. Tank releases needing clean-up are handled in spill management, which the tree does not yet have.",Prevent and Respond to Spills and Releases
 DSBP-M-000128,price-manipulation-legal-losses,informsProcess,DSBP-P-000341,exact,External trading compliance monitoring guards against the conduct behind these losses.,
-DSBP-M-000128,price-manipulation-legal-losses,isMeasureOf,DSBP-P-000681,gap,"Legal losses come from litigation management, which the tree does not yet have.",Manage Litigation and Regulatory Proceedings
+DSBP-M-000128,price-manipulation-legal-losses,isMeasureOf,DSBP-P-000681,gap,"Reason from the original research. Legal losses come from litigation management, which the tree does not yet have.",Manage Litigation and Regulatory Proceedings
 DSBP-M-000129,pipeline-regulatory-legal-losses,informsProcess,DSBP-P-000691,exact,Tariff management handles the FERC filings these proceedings often concern.,
-DSBP-M-000129,pipeline-regulatory-legal-losses,isMeasureOf,DSBP-P-000681,gap,"Legal losses come from litigation and regulatory proceedings, which the tree does not yet have.",Manage Litigation and Regulatory Proceedings
+DSBP-M-000129,pipeline-regulatory-legal-losses,isMeasureOf,DSBP-P-000681,gap,"Reason from the original research. Legal losses come from litigation and regulatory proceedings, which the tree does not yet have.",Manage Litigation and Regulatory Proceedings
 DSBP-M-000130,refinery-complexity-index,informsProcess,DSBP-P-000144,exact,Strategic business planning uses complexity to compare refineries and choose investments.,
 DSBP-M-000130,refinery-complexity-index,isMeasureOf,DSBP-P-000684,parent-rollup,The complexity index rolls up the capacity of all conversion units into one rating for each refinery.,
 DSBP-M-000131,crude-slate-composition,informsProcess,DSBP-P-000217,exact,Production accounting records the crude mix actually processed.,
@@ -253,15 +253,15 @@ DSBP-M-000132,retail-site-count,isMeasureOf,DSBP-P-000476,exact,Network design s
 DSBP-M-000133,fuel-gallons-per-store,informsProcess,DSBP-P-000477,exact,The network measurement framework uses throughput per store to judge sites.,
 DSBP-M-000133,fuel-gallons-per-store,isMeasureOf,DSBP-P-000714,exact,"Retail is defined as running the fuel stations and convenience stores where the company sells fuel and goods to consumers; a child that operates retail sites would repeat its parent. (decision pack 4, K-2)",
 DSBP-M-000134,fuel-sulfur-content,informsProcess,DSBP-P-000111,exact,Lot and batch inventory management keeps the certified sulfur result with each batch.,
-DSBP-M-000134,fuel-sulfur-content,isMeasureOf,DSBP-P-000684,gap,"Batch sulfur is tested and certified in product blending and quality, which the tree does not yet have.",Blend and Certify Finished Fuels
+DSBP-M-000134,fuel-sulfur-content,isMeasureOf,DSBP-P-000684,gap,"Reason from the original research. Batch sulfur is tested and certified in product blending and quality, which the tree does not yet have.",Blend and Certify Finished Fuels
 DSBP-M-000135,fuel-benzene-content,informsProcess,DSBP-P-000111,exact,Lot and batch inventory management keeps the certified benzene result with each batch.,
-DSBP-M-000135,fuel-benzene-content,isMeasureOf,DSBP-P-000684,gap,"Batch benzene is tested and certified in product blending and quality, which the tree does not yet have.",Blend and Certify Finished Fuels
+DSBP-M-000135,fuel-benzene-content,isMeasureOf,DSBP-P-000684,gap,"Reason from the original research. Batch benzene is tested and certified in product blending and quality, which the tree does not yet have.",Blend and Certify Finished Fuels
 DSBP-M-000136,reid-vapor-pressure,informsProcess,DSBP-P-000111,exact,Lot and batch inventory management keeps the certified RVP with each batch.,
 DSBP-M-000136,reid-vapor-pressure,informsProcess,DSBP-P-000395,exact,Terminal operations check RVP when switching seasonal gasoline grades.,
-DSBP-M-000136,reid-vapor-pressure,isMeasureOf,DSBP-P-000684,gap,"Batch vapor pressure is tested and certified in product blending and quality, which the tree does not yet have.",Blend and Certify Finished Fuels
-DSBP-M-000137,gasoline-sulfur-annual-average,informsProcess,DSBP-P-000684,gap,"Batch sulfur comes from blending and certification, which the tree does not yet have.",Blend and Certify Finished Fuels
+DSBP-M-000136,reid-vapor-pressure,isMeasureOf,DSBP-P-000684,gap,"Reason from the original research. Batch vapor pressure is tested and certified in product blending and quality, which the tree does not yet have.",Blend and Certify Finished Fuels
+DSBP-M-000137,gasoline-sulfur-annual-average,informsProcess,DSBP-P-000684,gap,"Reason from the original research. Batch sulfur comes from blending and certification, which the tree does not yet have.",Blend and Certify Finished Fuels
 DSBP-M-000137,gasoline-sulfur-annual-average,isMeasureOf,DSBP-P-000715,exact,Regulatory reporting files the annual gasoline sulfur average with EPA.,
-DSBP-M-000138,gasoline-benzene-annual-average,informsProcess,DSBP-P-000684,gap,"Batch benzene comes from blending and certification, which the tree does not yet have.",Blend and Certify Finished Fuels
+DSBP-M-000138,gasoline-benzene-annual-average,informsProcess,DSBP-P-000684,gap,"Reason from the original research. Batch benzene comes from blending and certification, which the tree does not yet have.",Blend and Certify Finished Fuels
 DSBP-M-000138,gasoline-benzene-annual-average,isMeasureOf,DSBP-P-000715,exact,Regulatory reporting files the annual gasoline benzene average with EPA.,
 DSBP-M-000139,compliance-sulfur-value,informsProcess,DSBP-P-000348,exact,Compliance credit management uses the value to decide credits needed or generated.,
 DSBP-M-000139,compliance-sulfur-value,isMeasureOf,DSBP-P-000715,exact,Regulatory reporting computes and files the compliance sulfur value.,
@@ -270,17 +270,17 @@ DSBP-M-000140,sulfur-credits,isMeasureOf,DSBP-P-000348,exact,"Compliance credit 
 DSBP-M-000141,benzene-credits,informsProcess,DSBP-P-000715,exact,Regulatory reporting files the credit transactions with EPA.,
 DSBP-M-000141,benzene-credits,isMeasureOf,DSBP-P-000348,exact,"Compliance credit management generates, banks and trades benzene credits.",
 DSBP-M-000142,octane-rating,informsProcess,DSBP-P-000155,exact,Scenario analysis in the optimization model sets octane targets for gasoline blends.,
-DSBP-M-000142,octane-rating,isMeasureOf,DSBP-P-000684,gap,"Octane is tested and certified in product blending and quality, which the tree does not yet have.",Blend and Certify Finished Fuels
+DSBP-M-000142,octane-rating,isMeasureOf,DSBP-P-000684,gap,"Reason from the original research. Octane is tested and certified in product blending and quality, which the tree does not yet have.",Blend and Certify Finished Fuels
 DSBP-M-000143,renewable-fuel-blended,informsProcess,DSBP-P-000348,exact,Blending renewable fuel separates the RINs that compliance credit management uses.,
 DSBP-M-000143,renewable-fuel-blended,informsProcess,DSBP-P-000395,exact,Terminal operations blend ethanol at the rack.,
-DSBP-M-000143,renewable-fuel-blended,isMeasureOf,DSBP-P-000684,gap,"Ethanol and biodiesel are blended in product blending, which the tree does not yet have.",Blend and Certify Finished Fuels
+DSBP-M-000143,renewable-fuel-blended,isMeasureOf,DSBP-P-000684,gap,"Reason from the original research. Ethanol and biodiesel are blended in product blending, which the tree does not yet have.",Blend and Certify Finished Fuels
 DSBP-M-000144,renewable-blend-share,informsProcess,DSBP-P-000348,exact,Compliance credit management uses the blend share to forecast RIN generation.,
-DSBP-M-000144,renewable-blend-share,isMeasureOf,DSBP-P-000684,gap,"Blend share is steered in product blending, which the tree does not yet have.",Blend and Certify Finished Fuels
+DSBP-M-000144,renewable-blend-share,isMeasureOf,DSBP-P-000684,gap,"Reason from the original research. Blend share is steered in product blending, which the tree does not yet have.",Blend and Certify Finished Fuels
 DSBP-M-000145,net-standard-volume,informsProcess,DSBP-P-000108,exact,Load discharge and reconciliation settles each movement on net standard barrels.,
 DSBP-M-000145,net-standard-volume,informsProcess,DSBP-P-000217,exact,Production accounting balances the refinery on net standard volumes.,
 DSBP-M-000145,net-standard-volume,isMeasureOf,DSBP-P-000117,exact,Inventory measurement converts gauged and metered volumes to net standard volume.,
 DSBP-M-000148,excise-taxes-collected,informsProcess,DSBP-P-000344,exact,Trading tax compliance checks excise taxes on trading sales.,
-DSBP-M-000148,excise-taxes-collected,informsProcess,DSBP-P-000679,gap,Excise taxes collected are remitted under fuel excise registration.,Manage Fuel Excise Taxes and Registrations
+DSBP-M-000148,excise-taxes-collected,informsProcess,DSBP-P-000679,gap,Reason from the original research. Excise taxes collected are remitted under fuel excise registration.,Manage Fuel Excise Taxes and Registrations
 DSBP-M-000148,excise-taxes-collected,isMeasureOf,DSBP-P-000655,exact,Indirect tax reconciliation reports and remits the excise taxes collected.,
 DSBP-M-000149,clean-fuel-production-credit,isMeasureOf,DSBP-P-000349,exact,Clean-fuel production tax credit management determines and claims the credit.,
 DSBP-M-000150,lcfs-credits-deficits,informsProcess,DSBP-P-000365,exact,Carbon intensity evidence sets how many credits each fuel earns.,
@@ -307,21 +307,21 @@ DSBP-M-000159,futures-open-interest,informsProcess,DSBP-P-000262,exact,Trading s
 DSBP-M-000159,futures-open-interest,isMeasureOf,DSBP-P-000404,exact,Market analysis reads open interest by trader category to gauge positioning.,
 DSBP-M-000160,fuel-carbon-intensity,informsProcess,DSBP-P-000348,exact,Carbon intensity against the benchmark sets the credits and deficits this process manages.,
 DSBP-M-000160,fuel-carbon-intensity,isMeasureOf,DSBP-P-000365,exact,"The process holds each fuel pathway's carbon-intensity evidence, which is this value.",
-DSBP-M-000161,gdf-monthly-throughput,isMeasureOf,DSBP-P-000714,gap,"Dispensed volume is measured at the site, a process the tree does not yet have.",Manage Site Fuel Inventory and Tank Compliance
-DSBP-M-000162,maintenance-production-loss,informsProcess,DSBP-P-000684,gap,The lost output is the unit's.,Operate Refinery Process Units
+DSBP-M-000161,gdf-monthly-throughput,isMeasureOf,DSBP-P-000714,gap,"Reason from the original research. Dispensed volume is measured at the site, a process the tree does not yet have.",Manage Site Fuel Inventory and Tank Compliance
+DSBP-M-000162,maintenance-production-loss,informsProcess,DSBP-P-000684,gap,Reason from the original research. The lost output is the unit's.,Operate Refinery Process Units
 DSBP-M-000162,maintenance-production-loss,informsProcess,DSBP-P-000706,exact,Return-to-service dates bound the period of lost output.,
-DSBP-M-000162,maintenance-production-loss,isMeasureOf,DSBP-P-000688,gap,"Unit output lost to maintenance is recorded where the maintenance is done, a process the tree does not yet have.",Manage Equipment Reliability and Maintenance
-DSBP-M-000163,scada-safety-point-exceptions,isMeasureOf,DSBP-P-000690,gap,The monthly review of safety points is control-room work (49 CFR 195.446).,Manage Pipeline Control Room
+DSBP-M-000162,maintenance-production-loss,isMeasureOf,DSBP-P-000688,gap,"Reason from the original research. Unit output lost to maintenance is recorded where the maintenance is done, a process the tree does not yet have.",Manage Equipment Reliability and Maintenance
+DSBP-M-000163,scada-safety-point-exceptions,isMeasureOf,DSBP-P-000690,gap,Reason from the original research. The monthly review of safety points is control-room work (49 CFR 195.446).,Manage Pipeline Control Room
 DSBP-M-000164,gross-product-worth,informsProcess,DSBP-P-000151,exact,Its inputs are the captured spot prices.,
 DSBP-M-000164,gross-product-worth,isMeasureOf,DSBP-P-000149,exact,Crude evaluation values a barrel by its product yield at spot prices.,
 DSBP-M-000165,crude-days-forward-cover,informsProcess,DSBP-P-000110,exact,Crude inventory policy sets the cover target.,
 DSBP-M-000165,crude-days-forward-cover,isMeasureOf,DSBP-P-000113,exact,Days of cover is a monitored inventory position.,
 DSBP-M-000166,minimum-operating-inventory,informsProcess,DSBP-P-000116,exact,The same floor applies to finished product inventory.,
 DSBP-M-000166,minimum-operating-inventory,isMeasureOf,DSBP-P-000110,exact,"Inventory policy sets the minimum operating level, including tank bottoms and line fill.",
-DSBP-M-000168,employee-count,isMeasureOf,DSBP-P-000680,gap,Workforce reporting produces the headcount.,Report on the Workforce
-DSBP-M-000169,employees-covered-by-collective-bargaining,isMeasureOf,DSBP-P-000680,gap,Labor relations covers the agreements and the employees under them.,Manage Employee and Labor Relations
+DSBP-M-000168,employee-count,isMeasureOf,DSBP-P-000680,gap,Reason from the original research. Workforce reporting produces the headcount.,Report on the Workforce
+DSBP-M-000169,employees-covered-by-collective-bargaining,isMeasureOf,DSBP-P-000680,gap,Reason from the original research. Labor relations covers the agreements and the employees under them.,Manage Employee and Labor Relations
 DSBP-M-000170,transport-work-by-mode,informsProcess,DSBP-P-000690,exact,Pipeline is one mode.,
 DSBP-M-000170,transport-work-by-mode,informsProcess,DSBP-P-000697,exact,Marine is one mode.,
 DSBP-M-000170,transport-work-by-mode,isMeasureOf,DSBP-P-000682,parent-rollup,"It sums transport work across the pipeline, marine, rail and truck modes.",
-DSBP-M-000171,rack-vapor-emission-rate,informsProcess,DSBP-P-000678,gap,It is an air emission limit.,Manage Air Emissions and Greenhouse Gases
-DSBP-M-000171,rack-vapor-emission-rate,isMeasureOf,DSBP-P-000395,gap,The performance test is run on the loading rack.,Load Products at the Loading Rack
+DSBP-M-000171,rack-vapor-emission-rate,informsProcess,DSBP-P-000678,gap,Reason from the original research. It is an air emission limit.,Manage Air Emissions and Greenhouse Gases
+DSBP-M-000171,rack-vapor-emission-rate,isMeasureOf,DSBP-P-000395,gap,Reason from the original research. The performance test is run on the loading rack.,Load Products at the Loading Rack

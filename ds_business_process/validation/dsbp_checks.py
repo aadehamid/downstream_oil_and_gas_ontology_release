@@ -304,13 +304,23 @@ def nothing_lost(baseline: rdflib.Graph, rows: list[dict], candidate: rdflib.Gra
     return fails
 
 
+KPI_POPULATION_TERMS = frozenset(
+    OLD_MODULES + "population/" + name for name in ("includes", "excludes", "populationEvidence")
+)
+
+
+def in_module_term_map(iri: str, ns: rdflib.Namespace) -> bool:
+    """The KPI baseline also declares three population properties under a separate namespace."""
+    return iri.startswith(str(ns)) or (str(ns) == OLD_MODULES + "kpi/" and iri in KPI_POPULATION_TERMS)
+
+
 def module_terms(g: rdflib.Graph, ns: rdflib.Namespace = CORE) -> set[URIRef]:
     """The module's own terms under the old module namespace: every subject there with an rdf:type, such as a
     property, a class, a code list's scheme or one of its values. The ontology header's version IRIs have no type and
     stay with the header. The ontology's own IRI (`.../modules/core`, typed as owl:Ontology and as the processes'
     skos:ConceptScheme) is not under the namespace, which ends in a slash, so it is not a module term either: it stays
     for the release batch."""
-    return {s for s in g.subjects(RDF.type, None) if isinstance(s, URIRef) and str(s).startswith(str(ns))}
+    return {s for s in g.subjects(RDF.type, None) if isinstance(s, URIRef) and in_module_term_map(str(s), ns)}
 
 
 def moved_iri(old: str) -> str:
@@ -546,7 +556,7 @@ def split_module_rows(term_rows: list[dict], ns: rdflib.Namespace) -> tuple[list
     terms, sources, placements, other = [], [], [], []
     for r in term_rows:
         old = r["baseline_iri"]
-        (terms if old.startswith(str(ns)) else sources if old.startswith(OLD_SOURCE)
+        (terms if in_module_term_map(old, ns) else sources if old.startswith(OLD_SOURCE)
          else placements if old.startswith(OLD_PROC) else other).append(r)
     return terms, sources, placements, other
 
@@ -639,9 +649,12 @@ def module_moved(baseline: rdflib.Graph, term_rows: list[dict], candidate: rdfli
     # (decision pack 8, Part 8, under DSBP-DEC-0104; batch B32's quick check, findings 1 and 2).
     used = {x for t in candidate for x in t if isinstance(x, URIRef)}
     for r in terms + sources:
-        if r["status"] != "excluded":
-            continue
         moved = _same_predicate(URIRef(r["baseline_iri"]))
+        if r["status"] != "excluded":
+            new = r.get("new_iri", "")
+            if new and str(moved) != new and new_iri_allowed(r["baseline_iri"], new) and moved in used:
+                fails.append(f"V2: {r['baseline_iri']} has a new neutral IRI {new}, but {moved} is still in the candidate")
+            continue
         if moved in used:
             fails.append(f"V2: {r['baseline_iri']} is excluded, but its new IRI {moved} is in the candidate")
         if not (r.get("note") or "").strip():
@@ -758,6 +771,9 @@ def map_approved_removals(term_rows: list[dict], ns: rdflib.Namespace) -> frozen
     out = {r["baseline_iri"] for r in term_rows if r["status"] == "excluded"}
     out |= {r["baseline_iri"] for r in term_rows if r["baseline_iri"].startswith(OLD_SOURCE) and r.get("new_iri")
             and r["new_iri"] != str(_same_predicate(URIRef(r["baseline_iri"])))}
+    out |= {r["baseline_iri"] for r in term_rows if r["status"] in KEEPS_IRI
+            and r.get("new_iri") and r["new_iri"] != moved_iri(r["baseline_iri"])
+            and new_iri_allowed(r["baseline_iri"], r["new_iri"])}
     return frozenset(out | {str(ns).rstrip("/")})
 
 
