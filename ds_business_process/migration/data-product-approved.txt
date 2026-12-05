@@ -1,0 +1,2 @@
+https://w3id.org/ds-bp/ontology/modules/data-product
+https://www.omg.org/spec/DPROD/20260601/dprod-ontology.ttl

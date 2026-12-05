@@ -1,0 +1,7 @@
+product,input,inputKind,status,domain
+https://example.org/data-product-fixture/owned,https://example.org/data-product-fixture/declaredInput,https://www.omg.org/spec/DPROD/inputDataset,https://example.org/data-product-fixture/active,https://example.org/data-product-fixture/finance
+https://example.org/data-product-fixture/owned,https://example.org/data-product-fixture/declaredPort,https://www.omg.org/spec/DPROD/inputPort,https://example.org/data-product-fixture/active,https://example.org/data-product-fixture/finance
+https://example.org/data-product-fixture/consumerOnly,https://example.org/data-product-fixture/declaredInput,https://www.omg.org/spec/DPROD/inputDataset,,
+https://example.org/data-product-fixture/runOnly,,,,
+https://example.org/data-product-fixture/unowned,,,,
+https://example.org/data-product-fixture/directlyOwned,,,,

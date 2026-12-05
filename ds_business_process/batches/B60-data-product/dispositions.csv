@@ -1,0 +1,150 @@
+baseline_iri,disposition,reference_successor,reason
+https://w3id.org/mpc/ontology/modules/data-product/DataProduct,standard successor,https://www.omg.org/spec/DPROD/DataProduct,The proposed profile selects the published DPROD class. The read edition is 1.0 beta 2.
+https://w3id.org/mpc/ontology/modules/data-product/DataProductKind,company layer,,The company layer records the legacy classification of platform data products.
+https://w3id.org/mpc/ontology/modules/data-product/DataProductLine,company layer,,The company layer records portfolio product lines.
+https://w3id.org/mpc/ontology/modules/data-product/DataProducts,company layer,,The company layer owns the portfolio and all its members.
+https://w3id.org/mpc/ontology/modules/data-product/Layer,company layer,,The company layer records physical platform layers.
+https://w3id.org/mpc/ontology/modules/data-product/PlatformColumn,company layer,,The company layer describes physical platform columns.
+https://w3id.org/mpc/ontology/modules/data-product/PlatformDataProduct,company layer,,The company layer describes deployed platform data products.
+https://w3id.org/mpc/ontology/modules/data-product/PlatformTable,company layer,,The company layer describes physical platform tables.
+https://w3id.org/mpc/ontology/modules/data-product/PlatformTables,company layer,,The company layer records physical tables and views.
+https://w3id.org/mpc/ontology/modules/data-product/PortfolioSegment,company layer,,The company layer records the company portfolio segments.
+https://w3id.org/mpc/ontology/modules/data-product/PortfolioStatus,company layer,,The company layer records the status of entries in the legacy portfolio.
+https://w3id.org/mpc/ontology/modules/data-product/agent/crack-spread-price-analytics,company layer,,The company layer records actual software agents.
+https://w3id.org/mpc/ontology/modules/data-product/agent/executive-summary-kpis-analytics,company layer,,The company layer records actual software agents.
+https://w3id.org/mpc/ontology/modules/data-product/anchoredIn,company layer,,The company layer relates a portfolio segment to the parts of the process map it serves.
+https://w3id.org/mpc/ontology/modules/data-product/classificationReason,company layer,,The company layer records the legacy classification of platform data products.
+https://w3id.org/mpc/ontology/modules/data-product/classificationTest,company layer,,The company layer records the legacy classification of platform data products.
+https://w3id.org/mpc/ontology/modules/data-product/column/gold-mips-mpr-executive-summary-fact--assessment_amount,company layer,,The company layer records physical columns and their lineage.
+https://w3id.org/mpc/ontology/modules/data-product/column/gold-mips-mpr-executive-summary-fact--changevalue,company layer,,The company layer records physical columns and their lineage.
+https://w3id.org/mpc/ontology/modules/data-product/column/gold-mips-mpr-executive-summary-fact--previous_amount,company layer,,The company layer records physical columns and their lineage.
+https://w3id.org/mpc/ontology/modules/data-product/column/gold-mpr-mips-crack-spread-price-fact--crack_spread_price_amount,company layer,,The company layer records physical columns and their lineage.
+https://w3id.org/mpc/ontology/modules/data-product/column/silver-mips-price-assessment-fact--assessment_amount,company layer,,The company layer records physical columns and their lineage.
+https://w3id.org/mpc/ontology/modules/data-product/column/silver-mips-price-assessment-fact--previous_amount,company layer,,The company layer records physical columns and their lineage.
+https://w3id.org/mpc/ontology/modules/data-product/column/silver-mpr-price-detail-fact--settle_price_amount,company layer,,The company layer records physical columns and their lineage.
+https://w3id.org/mpc/ontology/modules/data-product/column/view-mips-mpr-benchmark-prices-fact-vw--settle_price_amount,company layer,,The company layer records physical columns and their lineage.
+https://w3id.org/mpc/ontology/modules/data-product/columnName,company layer,,The company layer records physical columns and their lineage.
+https://w3id.org/mpc/ontology/modules/data-product/columnOf,company layer,,The company layer records physical columns and their lineage.
+https://w3id.org/mpc/ontology/modules/data-product/consumedBy,retire reference predicate,https://w3id.org/ds-bp/ontology/consumes,The candidate proposes the forward relation from a process or value stream step to the product. The old predicate has no assertions.
+https://w3id.org/mpc/ontology/modules/data-product/copiesSystem,company layer,,The company layer links a replica table to the system whose records it copies.
+https://w3id.org/mpc/ontology/modules/data-product/dataProductKind,company layer,,The company layer records the legacy classification of platform data products.
+https://w3id.org/mpc/ontology/modules/data-product/dependsOnSystem,company layer,,The company layer records the systems that feed a view through its replica tables.
+https://w3id.org/mpc/ontology/modules/data-product/fullName,company layer,,The company layer records physical tables and views.
+https://w3id.org/mpc/ontology/modules/data-product/kind/derived,company layer,,The company layer records the legacy classification of platform data products.
+https://w3id.org/mpc/ontology/modules/data-product/kind/foundational,company layer,,The company layer records the legacy classification of platform data products.
+https://w3id.org/mpc/ontology/modules/data-product/layer,company layer,,The company layer records physical platform layers.
+https://w3id.org/mpc/ontology/modules/data-product/layer/gold,company layer,,The company layer records physical platform layers.
+https://w3id.org/mpc/ontology/modules/data-product/layer/metric-view,company layer,,The company layer records physical platform layers.
+https://w3id.org/mpc/ontology/modules/data-product/layer/replica,company layer,,The company layer records physical platform layers.
+https://w3id.org/mpc/ontology/modules/data-product/layer/silver,company layer,,The company layer records physical platform layers.
+https://w3id.org/mpc/ontology/modules/data-product/line/data-platforms,company layer,,The company layer records portfolio product lines.
+https://w3id.org/mpc/ontology/modules/data-product/line/energy-trading-risk-management,company layer,,The company layer records portfolio product lines.
+https://w3id.org/mpc/ontology/modules/data-product/line/ess-law,company layer,,The company layer records portfolio product lines.
+https://w3id.org/mpc/ontology/modules/data-product/line/finance,company layer,,The company layer records portfolio product lines.
+https://w3id.org/mpc/ontology/modules/data-product/line/hr,company layer,,The company layer records portfolio product lines.
+https://w3id.org/mpc/ontology/modules/data-product/line/infrastructure-platforms,company layer,,The company layer records portfolio product lines.
+https://w3id.org/mpc/ontology/modules/data-product/line/it,company layer,,The company layer records portfolio product lines.
+https://w3id.org/mpc/ontology/modules/data-product/line/market-structure-logistics-management,company layer,,The company layer records portfolio product lines.
+https://w3id.org/mpc/ontology/modules/data-product/line/marketing-sales,company layer,,The company layer records portfolio product lines.
+https://w3id.org/mpc/ontology/modules/data-product/line/midstream-back-office,company layer,,The company layer records portfolio product lines.
+https://w3id.org/mpc/ontology/modules/data-product/line/midstream-logistics,company layer,,The company layer records portfolio product lines.
+https://w3id.org/mpc/ontology/modules/data-product/line/ng-ngl,company layer,,The company layer records portfolio product lines.
+https://w3id.org/mpc/ontology/modules/data-product/line/pipelines,company layer,,The company layer records portfolio product lines.
+https://w3id.org/mpc/ontology/modules/data-product/line/planning-optimization,company layer,,The company layer records portfolio product lines.
+https://w3id.org/mpc/ontology/modules/data-product/line/reliability,company layer,,The company layer records portfolio product lines.
+https://w3id.org/mpc/ontology/modules/data-product/line/sbd,company layer,,The company layer records portfolio product lines.
+https://w3id.org/mpc/ontology/modules/data-product/line/software-development-platforms,company layer,,The company layer records portfolio product lines.
+https://w3id.org/mpc/ontology/modules/data-product/line/supply-chain,company layer,,The company layer records portfolio product lines.
+https://w3id.org/mpc/ontology/modules/data-product/line/terminals,company layer,,The company layer records portfolio product lines.
+https://w3id.org/mpc/ontology/modules/data-product/portfolioStatus,company layer,,The company layer records the status of entries in the legacy portfolio.
+https://w3id.org/mpc/ontology/modules/data-product/producedBy,retire reference predicate,https://w3id.org/ds-bp/ontology/produces,The candidate proposes the forward Value Stream relation for declared products. The company owns the old instance links.
+https://w3id.org/mpc/ontology/modules/data-product/product/backcasting-refining-ci,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/bpa,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/brand-data-integration,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/commercial-risk,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/customer-master,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/devsecops,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/ess,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/external-market-data,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/field-operations,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/gathering-compression,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/gis,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/hess,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/hr,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/it,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/legal,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/local-production-planning-crude-scheduling,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/logistic-execution,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/loss-control,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/marine-rail-ops,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/master-pricing,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/measurement-lab,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/midstream-quality-assurance,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/operational-margin,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/operations-administration,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/ops-intel,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/ops-support,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/ot-communication-platform,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/ot-compute-platforms,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/ot-platform-development,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/ot-windows-platforms,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/physical-trading,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/pipeline-ops-integrity,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/pipeline-ot,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/pipeline-ras,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/processing-fractionation,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/product-availability-allocations,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/quality-assurance,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/rack-pricing,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/regional-production-distribution-planning,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/reliability-center,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/retail-payments,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/revenue-accounting-scheduling,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/sbd,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/service-management,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/supply-chain,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/terminal-automation,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/terminal-ops-it,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/terminal-ot,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/product/truck-ops,company layer,,The company layer records individual portfolio products.
+https://w3id.org/mpc/ontology/modules/data-product/sandbox,company layer,,The company layer records physical tables and views.
+https://w3id.org/mpc/ontology/modules/data-product/segment/commercial,company layer,,The company layer records the company portfolio segments.
+https://w3id.org/mpc/ontology/modules/data-product/segment/corporate,company layer,,The company layer records the company portfolio segments.
+https://w3id.org/mpc/ontology/modules/data-product/segment/midstream,company layer,,The company layer records the company portfolio segments.
+https://w3id.org/mpc/ontology/modules/data-product/servesMeasure,company layer,,The company layer links a metric view to the measure whose values it supplies.
+https://w3id.org/mpc/ontology/modules/data-product/status/active,company layer,,The company layer records the status of entries in the legacy portfolio.
+https://w3id.org/mpc/ontology/modules/data-product/status/defined-only,company layer,,The company layer records the status of entries in the legacy portfolio.
+https://w3id.org/mpc/ontology/modules/data-product/status/open-decision,company layer,,The company layer records the status of entries in the legacy portfolio.
+https://w3id.org/mpc/ontology/modules/data-product/table/gold-mips-mpr-executive-summary-fact,company layer,,The company layer records physical tables and views.
+https://w3id.org/mpc/ontology/modules/data-product/table/gold-mpr-mips-crack-spread-price-fact,company layer,,The company layer records physical tables and views.
+https://w3id.org/mpc/ontology/modules/data-product/table/replica-kittyhawk-deliveryperiodcategory,company layer,,The company layer records physical tables and views.
+https://w3id.org/mpc/ontology/modules/data-product/table/replica-kittyhawk-holidaycalendar,company layer,,The company layer records physical tables and views.
+https://w3id.org/mpc/ontology/modules/data-product/table/replica-kittyhawk-priceservice,company layer,,The company layer records physical tables and views.
+https://w3id.org/mpc/ontology/modules/data-product/table/replica-mips-currency,company layer,,The company layer records physical tables and views.
+https://w3id.org/mpc/ontology/modules/data-product/table/replica-mips-priceassessment,company layer,,The company layer records physical tables and views.
+https://w3id.org/mpc/ontology/modules/data-product/table/replica-mips-priceassessmentgroup,company layer,,The company layer records physical tables and views.
+https://w3id.org/mpc/ontology/modules/data-product/table/replica-mips-pricebatch,company layer,,The company layer records physical tables and views.
+https://w3id.org/mpc/ontology/modules/data-product/table/replica-mips-pricegroup,company layer,,The company layer records physical tables and views.
+https://w3id.org/mpc/ontology/modules/data-product/table/replica-mips-pricesheet,company layer,,The company layer records physical tables and views.
+https://w3id.org/mpc/ontology/modules/data-product/table/replica-mips-unitofmeasure,company layer,,The company layer records physical tables and views.
+https://w3id.org/mpc/ontology/modules/data-product/table/replica-mpr-areastate,company layer,,The company layer records physical tables and views.
+https://w3id.org/mpc/ontology/modules/data-product/table/replica-mpr-attribute,company layer,,The company layer records physical tables and views.
+https://w3id.org/mpc/ontology/modules/data-product/table/replica-mpr-attributeref,company layer,,The company layer records physical tables and views.
+https://w3id.org/mpc/ontology/modules/data-product/table/replica-mpr-category,company layer,,The company layer records physical tables and views.
+https://w3id.org/mpc/ontology/modules/data-product/table/replica-mpr-city,company layer,,The company layer records physical tables and views.
+https://w3id.org/mpc/ontology/modules/data-product/table/replica-mpr-country,company layer,,The company layer records physical tables and views.
+https://w3id.org/mpc/ontology/modules/data-product/table/replica-mpr-facility,company layer,,The company layer records physical tables and views.
+https://w3id.org/mpc/ontology/modules/data-product/table/replica-mpr-frequency,company layer,,The company layer records physical tables and views.
+https://w3id.org/mpc/ontology/modules/data-product/table/replica-mpr-pricedetail,company layer,,The company layer records physical tables and views.
+https://w3id.org/mpc/ontology/modules/data-product/table/replica-mpr-pricemaster,company layer,,The company layer records physical tables and views.
+https://w3id.org/mpc/ontology/modules/data-product/table/replica-mpr-pricetype,company layer,,The company layer records physical tables and views.
+https://w3id.org/mpc/ontology/modules/data-product/table/silver-mips-price-assessment-fact,company layer,,The company layer records physical tables and views.
+https://w3id.org/mpc/ontology/modules/data-product/table/silver-mips-price-assessment-group-dim,company layer,,The company layer records physical tables and views.
+https://w3id.org/mpc/ontology/modules/data-product/table/silver-mips-price-batch-dim,company layer,,The company layer records physical tables and views.
+https://w3id.org/mpc/ontology/modules/data-product/table/silver-mips-price-group-dim,company layer,,The company layer records physical tables and views.
+https://w3id.org/mpc/ontology/modules/data-product/table/silver-mips-price-sheet-dim,company layer,,The company layer records physical tables and views.
+https://w3id.org/mpc/ontology/modules/data-product/table/silver-mpr-price-detail-fact,company layer,,The company layer records physical tables and views.
+https://w3id.org/mpc/ontology/modules/data-product/table/silver-mpr-price-master-dim,company layer,,The company layer records physical tables and views.
+https://w3id.org/mpc/ontology/modules/data-product/table/view-mips-mpr-benchmark-prices-fact-vw,company layer,,The company layer records physical tables and views.
+https://w3id.org/mpc/ontology/modules/data-product/table/view-mips-mpr-executive-summary-fact-vw,company layer,,The company layer records physical tables and views.
+https://w3id.org/mpc/ontology/modules/data-product/table/view-mpr-mips-crack-spread-price-fact-metrics-vw,company layer,,The company layer records physical tables and views.

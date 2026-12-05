@@ -1,0 +1,63 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dprod: <https://www.omg.org/spec/DPROD/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix process: <https://w3id.org/ds-bp/ontology/process/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix ex: <https://example.org/data-product-fixture/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+ex:owned a dprod:DataProduct ;
+    dprod:inputDataset ex:declaredInput ;
+    dprod:inputPort ex:declaredPort ;
+    dprod:outputPort ex:publishedPort ;
+    dprod:lifecycleStatus ex:active ;
+    dprod:domain ex:finance .
+
+ex:reviewStream a dsbp:ValueStream ;
+    skos:prefLabel "Inventory Reporting Fixture"@en ;
+    skos:notation "TEST-STREAM" ;
+    dsbp:hasStage ex:reviewStage ;
+    dsbp:usesCapabilityInStream ex:reviewCapability .
+
+ex:reviewStage a dsbp:Stage ;
+    skos:prefLabel "Inventory Review Fixture"@en ;
+    skos:notation "TEST-STAGE" ;
+    dsbp:sequence 1 ;
+    dsbp:hasProcess ex:reviewProcess .
+
+ex:reviewCapability a dsbp:Capability ;
+    skos:prefLabel "Inventory Analysis Fixture"@en ;
+    skos:notation "TEST-CAPABILITY" .
+
+ex:reviewProcess a dsbp:ValueStreamProcess ;
+    skos:prefLabel "Review Inventory Fixture"@en ;
+    skos:notation "TEST-STEP" ;
+    dsbp:usesCapability ex:reviewCapability ;
+    dsbp:realizes process:DSBP-P-000217 ;
+    dsbp:produces ex:owned ;
+    dsbp:consumes ex:consumerOnly .
+
+ex:consumerOnly a dprod:DataProduct ;
+    dprod:inputDataset ex:declaredInput .
+
+process:DSBP-P-000840 dsbp:produces ex:directlyOwned .
+
+ex:directlyOwned a dprod:DataProduct .
+
+ex:unowned a dprod:DataProduct .
+
+ex:runOnly a dprod:DataProduct ;
+    dprod:outputDataset ex:runOutput .
+
+ex:runOutput a dcat:Dataset ;
+    prov:wasGeneratedBy ex:recordedRun .
+
+ex:recordedRun a prov:Activity .
+
+ex:declaredInput a dcat:Dataset .
+
+ex:declaredPort a dcat:DataService .
+
+ex:active a dprod:DataProductLifecycleStatus .
+
+ex:publishedPort a dcat:DataService .

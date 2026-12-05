@@ -1,0 +1,57 @@
+{
+  "module": "data-product",
+  "version": "1.0.0",
+  "release_candidate": true,
+  "released": false,
+  "ontology_iri": "https://w3id.org/ds-bp/ontology/modules/data-product",
+  "ontology_iri_status": "provisional pending the release namespace decision",
+  "requires": {
+    "core": {
+      "path": "ds_business_process/ontology/core/core.ttl",
+      "version": "the working core",
+      "purpose": "Core process identifiers and the source access-date property."
+    }
+  },
+  "baseline": {
+    "module": "data-product",
+    "version": "1.2.0",
+    "path": "business_architecture/ontology/releases/data-product/1.2.0/data-product.ttl"
+  },
+  "proposed_decisions": [
+    "DSBP-DEC-0153"
+  ],
+  "owed": {
+    "owner": [
+      "Adopt the named DPROD beta for this profile.",
+      "Approve the file map's company portfolio and pricing exclusions."
+    ],
+    "value-stream": [
+      "Update the production and consumption property declarations for both process placements."
+    ],
+    "package": [
+      "README.html",
+      "CHANGELOG.md",
+      "catalog.ttl",
+      "data-product.jsonld"
+    ]
+  },
+  "questions": {
+    "7": [
+      "q07a-process-data-products",
+      "q07b-no-owning-process"
+    ],
+    "59": [
+      "q59a-declared-input-status-domain"
+    ]
+  },
+  "reference_vocabulary": {
+    "version_iri": "https://www.omg.org/spec/DPROD/2026-06-01/",
+    "status": "1.0 beta 2"
+  },
+  "triples": 12,
+  "approved_by": null,
+  "files": {
+    "data-product-shapes.ttl": "f7650c818106feace830c723971cad05c14bd2e7cf1f16088e818741beebfe3c",
+    "data-product.ttl": "2d348760a71ec1d01d9c99e1dbb1744e9d7b0ade5ad92c8e6e75c91b3fe2dc96"
+  }
+}

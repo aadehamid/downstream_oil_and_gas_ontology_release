@@ -1,0 +1,9 @@
+baseline_iri,new_iri,status,note,reference_successor
+https://w3id.org/mpc/ontology/source/data-product-portfolio,,excluded,The company layer owns the portfolio.,
+https://w3id.org/mpc/ontology/source/databricks-medallion-architecture,,excluded,The reference profile does not prescribe a storage architecture.,
+https://w3id.org/mpc/ontology/source/datamesh-architecture-innoq,,excluded,The reference profile cites the specification for the terms it uses.,
+https://w3id.org/mpc/ontology/source/decision-owner-pricing-assets-2026-10-25,,excluded,The company layer owns the pricing assets and the decision about them.,
+https://w3id.org/mpc/ontology/source/dehghani-data-mesh-2019,,excluded,The reference profile cites the specification for the terms it uses.,
+https://w3id.org/mpc/ontology/source/odps-4-0,,excluded,The proposed reference profile selects the DPROD vocabulary.,
+https://w3id.org/mpc/ontology/source/purview-data-products,,excluded,The reference profile does not prescribe a catalog product.,
+https://w3id.org/mpc/ontology/source/w3c-prov-o,,excluded,The reference profile makes no assertions about actual runs.,

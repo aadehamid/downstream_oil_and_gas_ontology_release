@@ -359,7 +359,7 @@ def register_figures(graph) -> tuple[int, int, int]:
              "batches/B34-value-stream-module/sources.csv",
              "batches/B35-kpi-module/sources.csv",
              "batches/B56-core-review-corrections/sources.csv",
-             "batches/B57-order-to-cash/sources.csv"}
+             "batches/B57-order-to-cash/sources.csv", "batches/B60-data-product/sources.csv"}
     with (HERE.parents[1] / "registers" / "sources.csv").open(newline="", encoding="utf-8") as fh:
         rows = [r for r in csv.DictReader(fh) if r["listed_in"] not in later and r["key"] not in LATER_KEYS]
     cited = set(graph.objects(None, DCTERMS.source))

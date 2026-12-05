@@ -1,0 +1,19 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/ds-bp/ontology/modules/data-product> a owl:Ontology ;
+    dcterms:title "Data product reference profile"@en ;
+    dcterms:description "An application profile for the declared inputs, lifecycle status and domain of a data product in the downstream reference ontology."@en ;
+    dcterms:rights "Pre-release working copy. On release this module is licensed under CC BY 4.0."@en ;
+    dcterms:references <https://www.omg.org/spec/DPROD/2026-06-01/> ;
+    dcterms:source <https://www.omg.org/spec/DPROD/20260601/dprod-ontology.ttl> ;
+    skos:scopeNote "A declared input describes the data product. An execution record can describe actual use separately. This candidate proposes use of the cited vocabulary by IRI."@en .
+
+<https://www.omg.org/spec/DPROD/20260601/dprod-ontology.ttl> a dcterms:BibliographicResource ;
+    dcterms:title "The Data Product (DPROD) Ontology"@en ;
+    dcterms:publisher "Object Management Group"@en ;
+    dcterms:hasVersion "1.0 beta 2, ontology dated 2026-06-01"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .

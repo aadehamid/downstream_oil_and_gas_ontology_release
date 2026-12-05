@@ -44,8 +44,8 @@ V6  evidence                every new or changed definition, on any subject, cit
                             source is recorded")
 V7  relationships_kept      the baseline's process-to-process statements (core properties, skos:related) still hold,
                             unless one end is excluded or the batch lists the statement as an approved removal
-V8  logic                   the candidate, without its owl:imports, is consistent under the HermiT reasoner (needs Java
-                            and owlready2)
+V8  logic                   the supplied graph is consistent under HermiT (needs Java and owlready2). The check strips
+                            owl:imports and adds the working core and example for a profile fixture
 V9  competency_questions    with --queries and --answers, each competency question's query, run on the candidate (and,
                             for a module, the working core it requires), returns exactly the rows its answer file
                             records; a query with no answer file, an answer file with no query, an answer of no rows
@@ -59,7 +59,9 @@ still the core's process map; --term-map is the module's map, with one row for e
 record it names under the old source namespace, and for each process it places (a placement row pairs the placed
 process's old IRI with the new IRI the core's process map gives it). V2 then checks the module's terms, sources and
 placements (module_moved), and that each retained term keeps its labels (skos:prefLabel, rdfs:label), definition, notation, scheme, top-concept link and range; V3 compares the module's subjects, approving by its map row each excluded term or re-pointed source record the module removes, and the 1.2 header; V4 runs the
-module's shapes over the module and the core together; V5, V6 and V8 read the module; V7 has nothing to compare, since a module holds no process-to-process
+module's shapes over the module and the core together. V5 reads the module, and V6 can use the core's source records.
+V8 reads the module. With --query-fixture, V5 and V8 also read the example and V8 includes the core.
+V7 has nothing to compare, since a module holds no process-to-process
 statement of the core.
 
 Usage, from the repository root:
@@ -101,7 +103,8 @@ MODULE_BASELINES = {"kpi": RELEASES / "kpi" / "1.3.0" / "kpi.ttl",
                     "party": RELEASES / "party" / "2.1.0" / "party.ttl",
                     "system": RELEASES / "system" / "1.5.0" / "system.ttl",
                     "organization": RELEASES / "organization" / "2.2.0" / "organization.ttl",
-                    "value-stream": RELEASES / "value-stream" / "1.2.0" / "value-stream.ttl"}
+                    "value-stream": RELEASES / "value-stream" / "1.2.0" / "value-stream.ttl",
+                    "data-product": RELEASES / "data-product" / "1.2.0" / "data-product.ttl"}
 WORKING_CORE = Path(__file__).resolve().parents[1] / "ontology" / "core" / "core.ttl"
 TERMS = Path(__file__).resolve().parents[1] / "registers" / "company-terms.csv"
 ALLOWED = Path(__file__).resolve().parents[1] / "registers" / "company-terms-allowed.csv"
@@ -1291,11 +1294,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--module", choices=sorted(MODULE_BASELINES),
                     help="check a module after the core: the candidate is the module's file, --term-map its map")
     ap.add_argument("--core", type=Path, default=WORKING_CORE,
-                    help="with --module: the working core the module requires (shapes and V9 read it too)")
+                    help="with --module: working core for V4, V6 and V9, and V8 for a profile fixture")
     ap.add_argument("--source-records", action="append", type=Path, default=[],
                     help="with --module: a required module that supplies public source records (V6)")
     ap.add_argument("--queries", type=Path, help="the competency questions' queries (V9)")
     ap.add_argument("--answers", type=Path, help="the competency questions' expected answers (V9)")
+    ap.add_argument("--query-fixture", type=Path, help="example RDF for the profile checks V4, V5, V8 and V9")
     ap.add_argument("--ignore", nargs="*", default=[],
                     help="predicates V3 leaves out, as full IRIs or skos:/dcterms:/rdfs:/owl: names, such as "
                          "skos:notation, which the ID batch moves to the migration map (DSBP-DEC-0031)")
@@ -1303,18 +1307,30 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     if a.module and not a.term_map:
         ap.error("--module needs --term-map, the module's map")
+    fixture_modules = {"data-product"}
+    if a.module in fixture_modules and not a.query_fixture:
+        ap.error(f"--module {a.module} needs --query-fixture")
+    if a.query_fixture and a.module not in fixture_modules:
+        ap.error("--query-fixture is available only for profile modules with example competency data")
+    if a.query_fixture and (not all((a.shapes, a.queries, a.answers)) or {"V4", "V5", "V9"} & set(a.skip)):
+        ap.error("--query-fixture needs shapes, queries and answers, with V4, V5 and V9 enabled")
+    if a.query_fixture and a.shapes.resolve() != a.candidate.with_name(f"{a.module}-shapes.ttl").resolve():
+        ap.error("--query-fixture needs the profile shapes beside the candidate")
+
     baseline_path = a.baseline or (MODULE_BASELINES[a.module] if a.module else BASELINE_CORE)
     baseline, candidate, rows = load(baseline_path), load(a.candidate), read_map(a.map)
     approved = read_approved(a.approved)
     removals = read_removals(a.removals)
     ignore = frozenset(expand(x) for x in a.ignore)
+    fixture = load(a.query_fixture) if a.query_fixture else None
+    validation_graph = candidate + fixture if fixture is not None else candidate
 
     def v9() -> list[str]:
         if not (a.queries and a.answers):
             return ["V9: no competency-question queries and answers given (--queries, --answers)"]
-        if not a.module:
-            return competency_questions(candidate, a.queries, a.answers)
-        return competency_questions(candidate + load(a.core), a.queries, a.answers, module_questions(a.candidate))
+        if a.module:
+            return competency_questions(validation_graph + core, a.queries, a.answers, module_questions(a.candidate))
+        return competency_questions(candidate, a.queries, a.answers)
 
     if a.module:
         ns = module_namespace(a.module)
@@ -1325,16 +1341,23 @@ def main(argv: list[str] | None = None) -> int:
         term_rows = read_map(a.term_map)
         placements = split_module_rows(term_rows, ns)[2]
         excluded = map_approved_removals(term_rows, ns)
+        def v4() -> list[str]:
+            findings = structure(validation_graph, a.shapes, core)
+            if a.module == "data-product":
+                value_stream_shapes = WORKING_CORE.parents[1] / "value-stream" / "value-stream-shapes.ttl"
+                findings.extend(structure(validation_graph, value_stream_shapes, core))
+            return findings
+
         checks = {
             "V1": lambda: baseline_untouched(),
             "V2": lambda: module_moved(baseline, term_rows, candidate, rows, ns),
             "V3": lambda: only_approved_changed(baseline, candidate, placements, approved, ignore, module=True,
                                                 excluded=excluded, refs=rows),
-            "V4": lambda: structure(candidate, a.shapes, core),
-            "V5": lambda: company_neutral(candidate),
+            "V4": v4,
+            "V5": lambda: company_neutral(validation_graph),
             "V6": lambda: evidence(baseline, candidate, term_rows, ns, records),
             "V7": lambda: relationships_kept(baseline, candidate, placements, removals),
-            "V8": lambda: logic(candidate),
+            "V8": lambda: logic(validation_graph + core if a.query_fixture else validation_graph),
             "V9": v9,
         }
         return _run(checks, a.skip)

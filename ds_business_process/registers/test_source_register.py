@@ -87,7 +87,7 @@ def test_every_list_row_is_read(rows):
         table = [ln for ln in section.splitlines() if ln.lstrip().startswith("|") or " | " in ln]
         assert len(reg._table(text, heading, table[0][:12], width)) == len(table) - 2
     listed = Counter(r["listed_in"] for r in rows)
-    assert listed["foundations/survey-register.md"] == 20 + 10
+    assert listed["foundations/survey-register.md"] == 21 + 10
     for path in reg.BATCHES.glob("*/sources.csv"):
         with path.open(newline="", encoding="utf-8") as fh:
             assert listed[f"batches/{path.parent.name}/sources.csv"] == len(list(csv.DictReader(fh)))

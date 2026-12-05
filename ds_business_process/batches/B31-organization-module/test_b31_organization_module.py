@@ -997,7 +997,9 @@ def test_v8_passes_on_the_module_as_written_and_without_the_date_range(module, c
 
 
 def test_the_records_keep_the_decision_on_the_asof_range_owed():
-    status = flat(DSBP_ROOT / "BUILD-STATUS.md").split("organization started: B31")[1].split("; the other")[0]
+    after_heading = flat(DSBP_ROOT / "BUILD-STATUS.md").split("organization started: B31", 1)[1]
+    status, owed, _ = after_heading.partition("(DSBP-DEC-0107; the range itself is owed)")
+    assert owed
     for text in (flat(HERE / "README.md"), row(b31.DECISION), status):
         assert "V1 to V7 and V9" in text and "V8" in text and "V1 to V9 pass" not in text
         assert "passes checks V1 to V9" not in text

@@ -37,9 +37,8 @@ ROOT = HERE.parent
 BATCHES = ROOT / "batches"
 B6 = BATCHES / "B6-sources" / "register.csv"
 SURVEY = ROOT / "foundations" / "survey-register.md"
-# The batch keys that may take a surveyed standard's address from the survey register's row: ISO 14224, cited by
-# batch B37 (DSBP-DEC-0112).
-HANDOVER = {"iso-14224-2016"}
+# The batch keys that may take an address from the survey row: DPROD in B60 and ISO 14224 in B37.
+HANDOVER = {"dprod-20260601", "iso-14224-2016"}
 CORE = ROOT / "ontology" / "core" / "core.ttl"
 OUT_CSV = HERE / "sources.csv"
 OUT_MD = HERE / "sources.md"
