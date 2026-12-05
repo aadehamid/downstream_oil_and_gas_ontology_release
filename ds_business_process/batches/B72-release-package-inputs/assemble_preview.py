@@ -1,0 +1,144 @@
+"""Build the complete file-only preview from one committed ontology checkout."""
+
+from argparse import ArgumentParser
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+from rdflib import Graph, URIRef
+from rdflib.compare import isomorphic
+from rdflib.namespace import DCTERMS
+import yaml
+
+import build_index
+
+HERE = Path(__file__).resolve().parent
+PROJECT = HERE.parents[1]
+REPO = PROJECT.parent
+MODULE_DIR = PROJECT / "ontology"
+NOTICE = HERE.parent / "B75-release-rights/APQC-NOTICE.txt"
+RIGHTS = "Pre-release working copy. On release this module is licensed under CC BY 4.0."
+
+sys.path.insert(0, str(REPO / "skills/ontology/scripts"))
+import build_catalog  # noqa: E402
+import build_package  # noqa: E402
+
+CORE_SPEC = importlib.util.spec_from_file_location(
+    "assembly_core", HERE.parent / "B70-core-release-shapes/stage_core.py")
+core_stage = importlib.util.module_from_spec(CORE_SPEC)
+CORE_SPEC.loader.exec_module(core_stage)
+
+
+def git(*args):
+    return subprocess.check_output(["git", "--no-replace-objects", *args], cwd=REPO, text=True).strip()
+
+
+def inputs():
+    planned = {}
+    for module in sorted(build_index.MODULES):
+        directory = MODULE_DIR / module
+        files = (directory / f"{module}.ttl", directory / f"{module}-shapes.ttl")
+        dependencies = set()
+        if module != "core":
+            path = directory / "manifest.json"
+            manifest = json.loads(path.read_bytes())
+            if manifest["module"] != module:
+                raise ValueError(f"The working manifest does not name {module}.")
+            for file in files:
+                if hashlib.sha256(file.read_bytes()).hexdigest() != manifest["files"].get(file.name):
+                    raise ValueError(f"The working {module} manifest does not match {file.name}.")
+            dependencies = set(manifest["requires"])
+        planned[module] = (*files, dependencies)
+    return planned
+
+
+def assembly_order(planned):
+    remaining = dict(planned)
+    placed = set()
+    while remaining:
+        eligible = sorted(name for name, (_, _, dependencies) in remaining.items() if dependencies <= placed)
+        if not eligible:
+            raise ValueError(f"Unresolved package dependencies: {', '.join(sorted(remaining))}")
+        for name in eligible:
+            placed.add(name)
+            del remaining[name]
+            yield name
+
+
+def assemble(out, version):
+    if not build_index.candidate_phase([version]):
+        raise ValueError("Use a candidate version for the file-only preview.")
+    out = out.resolve()
+    if out.is_relative_to(REPO) or out.exists():
+        raise ValueError("Use a new output directory outside the checkout.")
+    if git("status", "--porcelain", "--untracked-files=all", "--", "ds_business_process", "skills"):
+        raise ValueError("Commit the ontology, assembly tools and checked-in skills before staging.")
+    commit = git("rev-parse", "HEAD")
+    planned = inputs()
+    order = list(assembly_order(planned))
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=out.parent) as temp:
+        temp = Path(temp)
+        stage = temp / "preview"
+        stage.mkdir()
+        releases = stage / "releases"
+        shutil.copyfile(NOTICE, stage / NOTICE.name)
+        pins = {}
+        for module in order:
+            source, shapes, dependencies = planned[module]
+            graph = Graph().parse(source)
+            selected_source = source
+            if module == "core":
+                graph = core_stage.prepare_core(graph)
+                selected_source = temp / "core.ttl"
+                graph.serialize(selected_source, format="turtle")
+            iri = URIRef(build_index.MODULE_NAMESPACE + module)
+            answers = {
+                "module": module, "version": version, "ontology_iri": str(iri),
+                "title": str(graph.value(iri, DCTERMS.title, any=False) or ""),
+                "description": str(graph.value(iri, DCTERMS.description, any=False) or ""),
+                "sources": [str(selected_source)], "shapes": [str(shapes)],
+                "requires": {name: pins[name] for name in sorted(dependencies)},
+                "rights": RIGHTS, "notice": str(stage / NOTICE.name),
+                "changes": ["Package the working module for file-only review."],
+                "known_gaps": [{"gap": "Release acceptance", "reason": "The working preview awaits review.",
+                                "record": "ds_business_process/GOAL.md"}],
+            }
+            config = temp / f"answers-{module}.yaml"
+            config.write_text(yaml.safe_dump(answers), encoding="utf-8")
+            prepared = build_package.read_answers(config)
+            problems = build_package.write(prepared, releases) or build_package.verify(prepared, releases)
+            if problems:
+                raise ValueError(f"{module}: " + "; ".join(problems))
+            folder = releases / module / version
+            if (not isomorphic(Graph().parse(folder / f"{module}.ttl"), Graph().parse(folder / f"{module}.jsonld"))
+                    or not isomorphic(Graph().parse(shapes), Graph().parse(folder / "shapes.ttl"))):
+                raise ValueError(f"{module}: a packaged RDF or shapes graph differs on round trip.")
+            pins[module] = version
+            print(f"{module}: package bytes and RDF round trips verified", flush=True)
+        catalog, findings = build_catalog.build(releases, "Downstream Oil and Gas Business Process Ontology 1.0",
+                                                "File-only preview of the working ontology modules.")
+        if findings:
+            raise ValueError("Catalog: " + "; ".join(findings))
+        (releases / "catalog.ttl").write_text(catalog, encoding="utf-8", newline="\n")
+        if git("rev-parse", "HEAD") != commit or git(
+                "status", "--porcelain", "--untracked-files=all", "--", "ds_business_process", "skills"):
+            raise ValueError("The checkout changed during assembly.")
+        index = build_index.release_index(stage, pins, commit)
+        index_path = stage / "preview-index.json"
+        index_path.write_bytes(build_index.document_bytes({**index, "preview": True}))
+        build_index.verify_reviewed_index(stage, index_path, allow_preview=True)
+        stage.rename(out)
+
+
+if __name__ == "__main__":
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--version", default="1.0.0-rc.2")
+    options = parser.parse_args()
+    assemble(options.out, options.version)
