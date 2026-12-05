@@ -130,9 +130,13 @@ shp:ProductPlacementStep a sh:NodeShape ;
             sh:path [ sh:inversePath dsbp:hasProcess ] ],
         [ sh:maxCount 0 ;
             sh:path dsbp:taxonomyLevel ] ;
-    sh:targetSubjectsOf dsbp:consumes,
-        dsbp:measureLink,
-        dsbp:produces .
+    sh:targetSubjectsOf dsbp:measureLink .
+
+# Data Product validates eligible link subjects. Integration adds stage
+# requirements when the subject is a value-stream process.
+shp:ProductPlacementStage a sh:NodeShape ;
+    sh:or ( [ sh:not [ sh:class dsbp:ValueStreamProcess ] ] shp:ProductPlacementStep ) ;
+    sh:targetSubjectsOf dsbp:consumes, dsbp:produces .
 
 shp:SourceDecision a sh:NodeShape ;
     sh:property [ sh:maxCount 1 ;

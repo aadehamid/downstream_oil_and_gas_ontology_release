@@ -23,12 +23,29 @@ def test_who_answers_for_a_deployed_object():
     ontology = PROJECT / "ontology"
     graph = Graph().parse(HERE / "fixtures/deployed-accountability.ttl")
     shapes = Graph()
-    for module in ("core", "organization", "value-stream", "data-product", "technical-graph"):
+    modules = ("core", "organization", "value-stream", "data-product", "technical-graph", "integration")
+    for module in modules:
         graph.parse(ontology / module / f"{module}.ttl")
         if module != "core":
             shapes.parse(ontology / module / f"{module}-shapes.ttl")
     conforms, _, report = validate(graph, shacl_graph=shapes, inference="none")
     assert conforms, report
+
+    core_consumes = (PROCESS["DSBP-P-000217"], DSBP.consumes, EX.adjustmentProduct)
+    graph.add(core_consumes)
+    conforms, _, report = validate(graph, shacl_graph=shapes, inference="none")
+    assert conforms, report
+    graph.remove(core_consumes)
+
+    # A step must satisfy Integration's stage placement rule even when its
+    # Data Product link and realization are valid.
+    stage_sequence = (EX.adjustmentStage, DSBP.sequence, Literal(1))
+    assert stage_sequence in graph
+    graph.remove(stage_sequence)
+    conforms, _, report = validate(graph, shacl_graph=shapes, inference="none")
+    assert not conforms
+    assert "ProductPlacementStage" in report
+    graph.add(stage_sequence)
 
     queries = PROJECT / "regression/queries"
     name = "q49-who-answers"
