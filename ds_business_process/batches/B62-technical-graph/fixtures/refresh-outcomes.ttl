@@ -1,0 +1,39 @@
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix ex: <https://example.org/technical-graph-fixture/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix result: <https://w3id.org/ds-bp/ontology/check-result/> .
+@prefix severity: <https://w3id.org/ds-bp/ontology/check-severity/> .
+@prefix status: <https://w3id.org/ds-bp/ontology/run-status/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:asset a dsbp:Table ; dsbp:builtBy ex:builder .
+ex:uncheckedAsset a dsbp:Table ; dsbp:builtBy ex:builder .
+ex:builder a dsbp:Job .
+ex:unrelatedBuilder a dsbp:Job .
+
+ex:completedRun a prov:Activity ;
+    dsbp:runStatus status:completed ;
+    prov:endedAtTime "2026-09-17T12:00:00Z"^^xsd:dateTime ;
+    prov:qualifiedAssociation [ a prov:Association ; prov:hadPlan ex:builder ] .
+
+ex:failedRun a prov:Activity ;
+    dsbp:runStatus status:failed ;
+    prov:endedAtTime "2026-09-18T12:00:00Z"^^xsd:dateTime ;
+    prov:qualifiedAssociation [ a prov:Association ; prov:hadPlan ex:builder ] .
+
+ex:unrelatedRun a prov:Activity ;
+    dsbp:runStatus status:completed ;
+    prov:endedAtTime "2026-09-19T12:00:00Z"^^xsd:dateTime ;
+    prov:qualifiedAssociation [ a prov:Association ; prov:hadPlan ex:unrelatedBuilder ] .
+
+ex:recordedVersion a prov:Entity ; dsbp:versionOf ex:asset ; prov:wasGeneratedBy ex:completedRun .
+ex:failedVersion a prov:Entity ; dsbp:versionOf ex:asset ; prov:wasGeneratedBy ex:failedRun .
+ex:unrelatedVersion a prov:Entity ; dsbp:versionOf ex:asset ; prov:wasGeneratedBy ex:unrelatedRun .
+ex:uncheckedVersion a prov:Entity ; dsbp:versionOf ex:uncheckedAsset ; prov:wasGeneratedBy ex:completedRun .
+
+ex:warningObservation a dsbp:CheckObservation ; dsbp:forVersion ex:recordedVersion ; dsbp:inRun ex:completedRun ;
+    dsbp:evaluates ex:populationCheck ; dsbp:checkResult result:fail ; dsbp:severity severity:warning .
+ex:unknownObservation a dsbp:CheckObservation ; dsbp:forVersion ex:recordedVersion ; dsbp:inRun ex:completedRun ;
+    dsbp:evaluates ex:rangeCheck ; dsbp:checkResult result:unknown .
+ex:populationCheck a dsbp:QualityCheck .
+ex:rangeCheck a dsbp:QualityCheck .

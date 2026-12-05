@@ -1,0 +1,15 @@
+# Q45. A run can use inputs that did not contribute to a particular output.
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT DISTINCT ?report ?measure ?output ?run ?input ?asset WHERE {
+  ?report a dsbp:ReportedMeasure ; dsbp:reportsMeasure ?measure ; dsbp:reportedVersion ?output .
+  OPTIONAL { ?output prov:wasGeneratedBy ?run . }
+  OPTIONAL {
+    { ?output prov:wasDerivedFrom ?input . }
+    UNION {
+      ?output prov:qualifiedDerivation ?derivation ; prov:wasGeneratedBy ?run .
+      ?derivation a prov:Derivation ; prov:entity ?input ; prov:hadActivity ?run .
+    }
+    ?input a prov:Entity ; dsbp:versionOf ?asset .
+  }
+}

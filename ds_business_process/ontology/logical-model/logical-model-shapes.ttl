@@ -1,0 +1,190 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix key: <https://w3id.org/ds-bp/ontology/logical-key/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shp: <https://w3id.org/ds-bp/ontology/modules/logical-model/shapes/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shp:AttributeMappingPlacement a sh:NodeShape ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+            sh:message "Record the business term on a property shape attached to a node shape for the entity." ;
+            sh:prefixes shp:Prefixes ;
+            sh:select """
+SELECT $this (dcterms:subject AS ?path) WHERE {
+  $this dcterms:subject ?term .
+  {
+    $this a owl:DatatypeProperty ; rdfs:domain ?entity .
+  } UNION {
+    { $this sh:targetClass ?entity } UNION {
+      $this sh:path ?attribute .
+      ?attribute rdfs:domain ?entity .
+    }
+    FILTER NOT EXISTS {
+      ?shape sh:targetClass ?entity ; sh:property $this .
+      FILTER(!sameTerm(?shape, $this))
+    }
+  }
+  ?entity dsbp:inModel ?model .
+}""" ] ;
+    sh:targetSubjectsOf dcterms:subject .
+
+shp:EntityAnnotation a sh:NodeShape ;
+    sh:class owl:Class ;
+    sh:nodeKind sh:IRI ;
+    sh:property [ sh:node shp:LogicalAttributeShape ;
+            sh:path ( [ sh:inversePath sh:targetClass ] sh:property ) ],
+        [ sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:or ( [ sh:class skos:Concept ] [ sh:class owl:Class ] ) ;
+            sh:path dsbp:describes ],
+        [ sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:or ( [ sh:class dsbp:System ] [ sh:class dsbp:SystemCapability ] ) ;
+            sh:path dsbp:sourceSystem ],
+        [ sh:class dsbp:LogicalModel ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path dsbp:inModel ],
+        [ sh:minCount 0 ;
+            sh:nodeKind sh:IRI ;
+            sh:path dsbp:logicalKey ],
+        [ sh:minCount 0 ;
+            sh:nodeKind sh:IRI ;
+            sh:not [ sh:class skos:Concept ] ;
+            sh:path dsbp:implementedBy ] ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+            sh:message "Each key attribute belongs to the entity." ;
+            sh:prefixes shp:Prefixes ;
+            sh:select """
+SELECT DISTINCT $this WHERE {
+  $this dsbp:logicalKey/dsbp:keyAttributes/rdf:rest*/rdf:first ?attribute .
+  FILTER (isIRI(?attribute))
+  FILTER NOT EXISTS { ?attribute a owl:DatatypeProperty ; rdfs:domain $this . FILTER (isIRI(?attribute)) }
+}""" ],
+        [ a sh:SPARQLConstraint ;
+            sh:message "The entity has at most one primary key." ;
+            sh:prefixes shp:Prefixes ;
+            sh:select """
+SELECT DISTINCT $this WHERE {
+  $this dsbp:logicalKey ?first, ?second .
+  ?first dsbp:logicalKeyKind key:primary .
+  ?second dsbp:logicalKeyKind key:primary .
+  FILTER (?first != ?second)
+}""" ],
+        [ a sh:SPARQLConstraint ;
+            sh:message "Each declared attribute is an IRI with only datatype ranges and no other property kind." ;
+            sh:prefixes shp:Prefixes ;
+            sh:select """
+SELECT DISTINCT $this WHERE {
+  ?attribute a owl:DatatypeProperty ; rdfs:domain $this .
+  FILTER (
+    !isIRI(?attribute)
+    || EXISTS { ?attribute a ?propertyKind . FILTER (?propertyKind IN (owl:ObjectProperty, owl:AnnotationProperty)) }
+    || EXISTS {
+      ?attribute rdfs:range ?range .
+      FILTER (!isIRI(?range) || EXISTS { ?range a owl:Class }
+        || !(?range IN (xsd:string, xsd:normalizedString, xsd:token, xsd:language, xsd:Name,
+        xsd:NCName, xsd:NMTOKEN, xsd:boolean, xsd:decimal, xsd:integer,
+        xsd:nonNegativeInteger, xsd:nonPositiveInteger, xsd:positiveInteger, xsd:negativeInteger, xsd:long,
+        xsd:int, xsd:short, xsd:byte, xsd:unsignedLong, xsd:unsignedInt,
+        xsd:unsignedShort, xsd:unsignedByte, xsd:float, xsd:double, xsd:date,
+        xsd:dateTime, xsd:dateTimeStamp, xsd:time, xsd:gYear, xsd:gYearMonth,
+        xsd:gMonth, xsd:gMonthDay, xsd:gDay, xsd:duration, xsd:dayTimeDuration,
+        xsd:yearMonthDuration, xsd:hexBinary, xsd:base64Binary, xsd:anyURI, rdf:langString,
+        rdf:XMLLiteral, rdf:HTML, rdf:dirLangString) || EXISTS { ?range a rdfs:Datatype }))
+    }
+  )
+}""" ],
+        [ a sh:SPARQLConstraint ;
+            sh:message "A field with a business term maps one declared attribute of the entity." ;
+            sh:prefixes shp:Prefixes ;
+            sh:select """
+SELECT DISTINCT $this WHERE {
+  ?shape sh:targetClass $this ; sh:property ?field .
+  ?field dcterms:subject ?term ; sh:path ?attribute .
+  FILTER NOT EXISTS { ?attribute a owl:DatatypeProperty ; rdfs:domain $this . FILTER (isIRI(?attribute)) }
+}""" ] ;
+    sh:targetSubjectsOf dsbp:describes,
+        dsbp:implementedBy,
+        dsbp:inModel,
+        dsbp:logicalKey,
+        dsbp:sourceSystem .
+
+shp:LogicalKey a sh:NodeShape ;
+    sh:nodeKind sh:IRI ;
+    sh:property [ sh:in ( key:primary key:alternate ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path dsbp:logicalKeyKind ],
+        [ sh:class owl:Class ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path [ sh:inversePath dsbp:logicalKey ] ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path dsbp:keyAttributes ] ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+            sh:message "The declared key has one ordered list of distinct attribute IRIs." ;
+            sh:prefixes shp:Prefixes ;
+            sh:select """
+SELECT DISTINCT $this WHERE {
+  $this dsbp:keyAttributes ?start .
+  ?start rdf:rest* ?cell .
+  FILTER (?start = rdf:nil
+    || (?cell = rdf:nil && (EXISTS { rdf:nil rdf:first ?item } || EXISTS { rdf:nil rdf:rest ?nextCell }))
+    || (?cell != rdf:nil && (
+    NOT EXISTS { ?cell rdf:first ?attribute . FILTER (isIRI(?attribute)) }
+    || NOT EXISTS { ?cell rdf:rest ?next }
+    || EXISTS { ?cell rdf:rest+ ?cell }
+    || EXISTS { ?cell rdf:first ?a, ?b . FILTER (?a != ?b) }
+    || EXISTS { ?cell rdf:rest ?a, ?b . FILTER (?a != ?b) }
+    || EXISTS { ?cell rdf:first ?value . ?cell rdf:rest+/rdf:first ?value }
+  )))
+}""" ] ;
+    sh:targetObjectsOf dsbp:logicalKey ;
+    sh:targetSubjectsOf dsbp:keyAttributes,
+        dsbp:logicalKeyKind .
+
+shp:LogicalModel a sh:NodeShape ;
+    sh:nodeKind sh:IRI ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path dcterms:identifier ],
+        [ sh:datatype rdf:langString ;
+            sh:minCount 1 ;
+            sh:path rdfs:label ;
+            sh:uniqueLang true ] ;
+    sh:targetClass dsbp:LogicalModel .
+
+shp:LogicalAttributeShape a sh:NodeShape ;
+    sh:property [ sh:class skos:Concept ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcterms:subject ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path sh:path ] .
+
+shp:Prefixes sh:declare [ sh:namespace "http://www.w3.org/2002/07/owl#"^^xsd:anyURI ;
+            sh:prefix "owl" ],
+        [ sh:namespace "http://purl.org/dc/terms/"^^xsd:anyURI ;
+            sh:prefix "dcterms" ],
+        [ sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ;
+            sh:prefix "xsd" ],
+        [ sh:namespace "https://w3id.org/ds-bp/ontology/"^^xsd:anyURI ;
+            sh:prefix "dsbp" ],
+        [ sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI ;
+            sh:prefix "rdf" ],
+        [ sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ;
+            sh:prefix "rdfs" ],
+        [ sh:namespace "http://www.w3.org/ns/shacl#"^^xsd:anyURI ;
+            sh:prefix "sh" ],
+        [ sh:namespace "https://w3id.org/ds-bp/ontology/logical-key/"^^xsd:anyURI ;
+            sh:prefix "key" ] .
+

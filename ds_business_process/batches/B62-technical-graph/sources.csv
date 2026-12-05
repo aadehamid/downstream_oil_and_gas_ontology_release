@@ -1,0 +1,6 @@
+key,url,title,publisher,version,issued,access_date,tier,kind
+openlineage-run-event-2-0-2,https://openlineage.io/spec/2-0-2/OpenLineage.json,OpenLineage RunEvent,OpenLineage,schema 2-0-2,,2026-12-05,1,OpenLineage JSON Schema
+openlineage-assertions-1-2-0,https://openlineage.io/spec/facets/1-2-0/DataQualityAssertionsDatasetFacet.json,OpenLineage Data Quality Assertions Dataset Facet,OpenLineage,schema 1-2-0,,2026-12-05,1,OpenLineage JSON Schema
+dcterms-replaces,https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/replaces/,DCMI Metadata Terms: replaces,Dublin Core Metadata Initiative,"DCMI Metadata Terms, replaces entry",,2026-12-05,1,DCMI term specification
+postgresql-18-create-view,https://www.postgresql.org/docs/18/sql-createview.html,CREATE VIEW,PostgreSQL Global Development Group,PostgreSQL 18 documentation,,2026-12-05,,implementation documentation
+w3c-tabular-data-model,https://www.w3.org/TR/tabular-data-model/,Model for Tabular Data and Metadata on the Web,W3C,"W3C Recommendation, 17 December 2015",,2026-12-05,1,W3C Recommendation

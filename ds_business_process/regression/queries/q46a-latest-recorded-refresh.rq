@@ -1,0 +1,23 @@
+# Q46. Return the latest completed write by the asset's recorded builder and its recorded checks.
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX status: <https://w3id.org/ds-bp/ontology/run-status/>
+SELECT DISTINCT ?asset ?version ?run ?completedAt ?observation ?check ?result ?severity WHERE {
+  {
+    SELECT ?asset ?builder (MAX(?finished) AS ?completedAt) WHERE {
+      ?asset dsbp:builtBy ?builder .
+      ?candidateVersion dsbp:versionOf ?asset ; prov:wasGeneratedBy ?candidateRun .
+      ?candidateRun dsbp:runStatus status:completed ; prov:endedAtTime ?finished ;
+          prov:qualifiedAssociation/prov:hadPlan ?builder .
+    }
+    GROUP BY ?asset ?builder
+  }
+  ?version dsbp:versionOf ?asset ; prov:wasGeneratedBy ?run .
+  ?run dsbp:runStatus status:completed ; prov:endedAtTime ?completedAt ;
+      prov:qualifiedAssociation/prov:hadPlan ?builder .
+  OPTIONAL {
+    ?observation a dsbp:CheckObservation ; dsbp:forVersion ?version ; dsbp:inRun ?run ; dsbp:evaluates ?check .
+    OPTIONAL { ?observation dsbp:checkResult ?result }
+    OPTIONAL { ?observation dsbp:severity ?severity }
+  }
+}

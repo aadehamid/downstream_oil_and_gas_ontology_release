@@ -1,0 +1,39 @@
+{
+  "module": "logical-model",
+  "version": "1.0.0",
+  "release_candidate": true,
+  "released": false,
+  "ontology_iri": "https://w3id.org/ds-bp/ontology/modules/logical-model",
+  "baseline": {
+    "module": "logical-model",
+    "version": "1.0.0",
+    "path": "business_architecture/ontology/releases/logical-model/1.0.0/logical-model.ttl"
+  },
+  "requires": {
+    "core": {
+      "path": "ds_business_process/ontology/core/core.ttl",
+      "version": "the working core module"
+    },
+    "party": {
+      "path": "ds_business_process/ontology/party/party.ttl",
+      "version": "the working party module"
+    },
+    "system": {
+      "path": "ds_business_process/ontology/system/system.ttl",
+      "version": "the working system module"
+    }
+  },
+  "triples": 78,
+  "approved_by": null,
+  "files": {
+    "logical-model.ttl": "9c60688697c713699929859b99cf9660a1f2d7da2eb7097f0a2979c1316e0d64",
+    "logical-model-shapes.ttl": "cb6080177a1d15885a0a46ee0e0ddd602c8a0e60a2c65930a9e2d1080dc09342"
+  },
+  "recovered_from": {
+    "assembly_commit": "125061eadd2ad3a9909d12f0d16dc8e153fdea38",
+    "reviewed_index_sha256": "0ce38b7f815f36e78c468295c71e3a646a93486d7ae9f27a95e36e15e03f0884",
+    "ontology_sha256": "205a9906222f864eedbffdce219c32959bdb5639f025282fda2b3132e299403d",
+    "manifest_sha256": "762cee33fb9207a5d6a6fb9194645f049a4475f0b587c4f89d04fbefdd265169",
+    "package_version": "1.0.0-rc.1"
+  }
+}

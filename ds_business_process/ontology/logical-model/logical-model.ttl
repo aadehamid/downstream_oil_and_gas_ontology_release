@@ -1,0 +1,99 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dsbp:LogicalModel a owl:Class ;
+    rdfs:label "logical model"@en ;
+    dcterms:source <https://www.omg.org/spec/CWM/1.1/PDF/> ;
+    rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/logical-model> ;
+    skos:definition "A named description of data entities, their attributes, keys and relationships, independent of their physical implementation."@en .
+
+dsbp:describes a owl:AnnotationProperty ;
+    rdfs:label "describes business concept"@en ;
+    dcterms:source <https://www.omg.org/spec/CWM/1.1/PDF/> ;
+    rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/logical-model> ;
+    skos:definition "Names the business concept that the entity holds data about."@en .
+
+dsbp:implementedBy a owl:AnnotationProperty ;
+    rdfs:label "implemented by"@en ;
+    dcterms:source <https://www.omg.org/spec/CWM/1.1/PDF/> ;
+    rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/logical-model> ;
+    skos:definition "Links a logical entity to a known data product or platform table that implements it."@en ;
+    skos:scopeNote "An absent link means that the graph records no implementation."@en .
+
+dsbp:inModel a owl:AnnotationProperty ;
+    rdfs:label "in logical model"@en ;
+    dcterms:source <https://www.omg.org/spec/CWM/1.1/PDF/> ;
+    rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/logical-model> ;
+    skos:definition "Links an entity description to the logical model that defines it."@en .
+
+dsbp:keyAttributes a owl:AnnotationProperty ;
+    rdfs:label "key attributes"@en ;
+    dcterms:source <https://www.omg.org/spec/CWM/1.1/PDF/> ;
+    rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/logical-model> ;
+    skos:definition "The ordered list of attributes that jointly identify an instance under the declared key."@en .
+
+dsbp:logicalKey a owl:AnnotationProperty ;
+    rdfs:label "logical key"@en ;
+    dcterms:source <https://www.omg.org/spec/CWM/1.1/PDF/> ;
+    rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/logical-model> ;
+    skos:definition "Links an entity description to a declared key whose attributes identify an instance of the entity."@en .
+
+dsbp:logicalKeyKind a owl:AnnotationProperty ;
+    rdfs:label "logical key kind"@en ;
+    dcterms:source <https://www.omg.org/spec/CWM/1.1/PDF/> ;
+    rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/logical-model> ;
+    skos:definition "Identifies whether the declared logical key is the selected primary key or an alternate."@en .
+
+dsbp:sourceSystem a owl:AnnotationProperty ;
+    rdfs:label "logical entity source system"@en ;
+    dcterms:source <https://www.omg.org/spec/CWM/1.1/PDF/> ;
+    rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/logical-model> ;
+    skos:definition "Names the source system from which the entity's data come. A reference model may name a system category."@en .
+
+<https://w3id.org/ds-bp/ontology/logical-key/alternate> a skos:Concept ;
+    dcterms:source <https://www.omg.org/spec/CWM/1.1/PDF/> ;
+    rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/logical-model> ;
+    skos:definition "A declared key that also identifies an instance of the logical entity and has not been chosen as the primary key."@en ;
+    skos:inScheme dsbp:LogicalKeyKinds ;
+    skos:notation "alternate" ;
+    skos:prefLabel "alternate logical key"@en ;
+    skos:topConceptOf dsbp:LogicalKeyKinds .
+
+<https://w3id.org/ds-bp/ontology/logical-key/primary> a skos:Concept ;
+    dcterms:source <https://www.omg.org/spec/CWM/1.1/PDF/> ;
+    rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/logical-model> ;
+    skos:definition "The declared key chosen as the main way to identify an instance of the logical entity."@en ;
+    skos:inScheme dsbp:LogicalKeyKinds ;
+    skos:notation "primary" ;
+    skos:prefLabel "primary logical key"@en ;
+    skos:topConceptOf dsbp:LogicalKeyKinds .
+
+<https://www.dublincore.org/specifications/dublin-core/dcmi-terms/> a dcterms:BibliographicResource ;
+    dcterms:issued "2020-01-20"^^xsd:date ;
+    dcterms:publisher "Dublin Core Metadata Initiative"@en ;
+    dcterms:title "DCMI Metadata Terms"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
+dsbp:LogicalKeyKinds a skos:ConceptScheme ;
+    dcterms:source <https://www.w3.org/TR/skos-reference/> ;
+    skos:definition "Code list of the roles of keys that identify instances of a logical entity."@en ;
+    skos:hasTopConcept <https://w3id.org/ds-bp/ontology/logical-key/alternate>,
+        <https://w3id.org/ds-bp/ontology/logical-key/primary> ;
+    skos:prefLabel "logical key kinds"@en .
+
+<https://w3id.org/ds-bp/ontology/modules/logical-model> a owl:Ontology ;
+    dcterms:description "A profile for logical entities, attributes, keys and their source and implementation links."@en ;
+    dcterms:references <https://www.dublincore.org/specifications/dublin-core/dcmi-terms/> ;
+    dcterms:rights "Pre-release working copy. On release this module is licensed under CC BY 4.0."@en ;
+    dcterms:title "Logical Model"@en .
+
+<https://www.omg.org/spec/CWM/1.1/PDF/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "1.1"@en ;
+    dcterms:publisher "Object Management Group"@en ;
+    dcterms:title "Common Warehouse Metamodel Specification"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+

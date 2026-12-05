@@ -1,0 +1,39 @@
+{
+  "module": "technical-graph",
+  "version": "1.0.0",
+  "release_candidate": true,
+  "released": false,
+  "ontology_iri": "https://w3id.org/ds-bp/ontology/modules/technical-graph",
+  "baseline": {
+    "module": "technical-graph",
+    "version": "1.1.0",
+    "path": "business_architecture/ontology/releases/technical-graph/1.1.0/technical-graph.ttl"
+  },
+  "requires": {
+    "core": {
+      "path": "ds_business_process/ontology/core/core.ttl",
+      "version": "the working core module"
+    },
+    "kpi": {
+      "path": "ds_business_process/ontology/kpi/kpi.ttl",
+      "version": "the working kpi module"
+    },
+    "system": {
+      "path": "ds_business_process/ontology/system/system.ttl",
+      "version": "the working system module"
+    }
+  },
+  "triples": 259,
+  "approved_by": null,
+  "files": {
+    "technical-graph.ttl": "cac628ee391815c5a42aa7aa432b34c53bedcbdc6f23b2ec3bf5d7a40f0ae04a",
+    "technical-graph-shapes.ttl": "471b93337a142f45d59dbd2f87501ecfbbfcc99f47b607cf1ec72104361985a0"
+  },
+  "recovered_from": {
+    "assembly_commit": "125061eadd2ad3a9909d12f0d16dc8e153fdea38",
+    "reviewed_index_sha256": "0ce38b7f815f36e78c468295c71e3a646a93486d7ae9f27a95e36e15e03f0884",
+    "ontology_sha256": "fa2860c37a873cb20483015d89d0cfaa302bf1acaffa9bdd8f756321f5f526f3",
+    "manifest_sha256": "b82a08e2f447bdfbfd733d2d82d398cd455145b7d3d828bc33a473e0f9fb885b",
+    "package_version": "1.0.0-rc.1"
+  }
+}
