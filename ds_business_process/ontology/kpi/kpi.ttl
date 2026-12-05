@@ -3702,7 +3702,7 @@ m:DSBP-M-000171 a skos:Concept,
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-17/chapter-II/part-244/section-244.101> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "68 FR 4832, January 30, 2003. Earliest version in the eCFR section history: 2016-12-31, with no later version listed." ;
+    dcterms:hasVersion "Earliest version in the eCFR section history: 2016-12-31, with no later version listed." ;
     dcterms:publisher "U.S. SEC via eCFR"@en ;
     dcterms:title "17 CFR 244.101 Definitions (Regulation G)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
