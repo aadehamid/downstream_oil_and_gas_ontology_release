@@ -1,4 +1,4 @@
-"""Batch B39: the trading additions and trims (C4), applied on top of batch B28 by script (DSBP-DEC-0114).
+"""Batch B39: the trading additions and trims (C4), replayed on top of batch B56 (DSBP-DEC-0114).
 
 The owner approved the balance sweep's ready processes on the decision card of 2026-12-02 02:19 UTC ("Add the 29
 ready ones now") and its merges and lifts on the card of 02:20 UTC ("Merges and lifts; moves one by one"). This batch
@@ -131,7 +131,7 @@ def read_merges() -> list[dict]:
     return merges
 
 
-def check_fidelity(g: rdflib.Graph, merges: list[dict], fidelity: list[dict]) -> None:
+def check_fidelity(g: rdflib.Graph, merges: list[dict], fidelity: list[dict], reference_targets=None) -> None:
     """Refuses a merge whose removed process has no fidelity rows, or whose listed words are not in the survivor's
     named field (the owner's rule: the merge does not happen)."""
     survivor = {m["removed"]: m["survivor"] for m in merges}
@@ -144,7 +144,10 @@ def check_fidelity(g: rdflib.Graph, merges: list[dict], fidelity: list[dict]) ->
             raise ValueError(f"{f['removed']}: a fidelity row for a process this batch does not remove")
         s = node(survivor[f["removed"]])
         text = " ".join(str(o) for o in g.objects(s, FIELDS[f["survivor_field"]]))
-        if f["words"].casefold() not in text.casefold():
+        words = f["words"]
+        if reference_targets is not None:
+            words = PREVIOUS.translate_references(words, reference_targets)
+        if words.casefold() not in text.casefold():
             raise ValueError(f"{f['removed']}: {f['words']!r} is not in {d.local_id(str(s))}'s {f['survivor_field']}")
 
 
@@ -335,7 +338,9 @@ def repoint(g: rdflib.Graph, merges: list[dict], renamed: dict[str, tuple[str, s
     phrases = {code_of[i] for i in kept} | {dotted(code_of[i]) for i in kept} | {f"DSBP-P-{i}" for i in kept}
     phrases |= {f"{final.get(i, label_of[i])} ({code_of[i]})" for i in kept}
     phrases |= {f"{dotted(code_of[i])} {final.get(i, label_of[i])}" for i in kept}
-    phrases = sorted(phrases, key=len, reverse=True)
+    phrases |= {f"{final.get(i, label_of[i])} (DSBP-P-{i})" for i in kept}
+    phrases |= {f"DSBP-P-{i} {final.get(i, label_of[i])}" for i in kept}
+    phrases = sorted(phrases, key=lambda phrase: (-len(phrase), phrase))
     changed = []
     for s in sorted(d.processes(g), key=str):
         for p in (f for f in TEXT_FIELDS if f not in skip.get(s, ())):
@@ -395,6 +400,39 @@ def update_map(rows: list[dict], merges: list[dict], survivors: list[dict], rela
     return rows
 
 
+NEUTRAL_SHORT_RUN = re.compile(r"\b(DSBP-P-\d{6})((?:/\d+)+)\b")
+NEUTRAL_SHORT_RANGE = re.compile(r"\b(DSBP-P-\d{6}) through -(\d+)\b")
+
+
+def expand_neutral_short_runs(graph, codes_by_id, targets):
+    """Expand numeric sibling suffixes left by predecessor reference normalization."""
+    def resolve(match):
+        neutral, suffixes = match.groups()
+        predecessor = codes_by_id[neutral].rsplit("-", 1)[0]
+        siblings = [targets[f"{predecessor}-{suffix}"] for suffix in suffixes.split("/")[1:]]
+        return ", ".join(dict.fromkeys([neutral, *siblings]))
+
+    def resolve_range(match):
+        neutral, last = match.groups()
+        stem, first = codes_by_id[neutral].rsplit("-", 1)
+        if int(last) < int(first):
+            raise ValueError(f"Invalid predecessor reference range: {match.group()}")
+        return ", ".join(dict.fromkeys(targets[f"{stem}-{number}"] for number in range(int(first), int(last) + 1)))
+
+    changed = set()
+    for subject in d.processes(graph):
+        for predicate in TEXT_FIELDS:
+            for literal in list(graph.objects(subject, predicate)):
+                expanded = NEUTRAL_SHORT_RUN.sub(resolve, str(literal))
+                updated = NEUTRAL_SHORT_RANGE.sub(resolve_range, expanded)
+                if updated != str(literal):
+                    graph.remove((subject, predicate, literal))
+                    graph.add((subject, predicate, Literal(updated, lang=literal.language, datatype=literal.datatype)))
+                    changed.add(d.local_id(str(subject)))
+    return changed
+
+
+
 def apply(g: rdflib.Graph, rows: list[dict]) -> tuple[list[dict], set[str], list[str]]:
     """Applies the batch to g in place. Returns the new migration map, what check V3 must approve, and the neutral IDs
     of the other processes whose text a re-point changed."""
@@ -418,8 +456,13 @@ def apply(g: rdflib.Graph, rows: list[dict]) -> tuple[list[dict], set[str], list
     tidy(g, _rows("input-tidy.csv"), {m["survivor"] for m in merges})
     successor = {str(node(m["removed"])): str(node(m["survivor"])) for m in merges}
     text_rows = [{**row, "new_iri": successor.get(row["new_iri"], row["new_iri"])} for row in rows]
-    normalized = PREVIOUS.update_current_references(g, text_rows)
-    changed = sorted(set(changed) | {ident.removeprefix("DSBP-P-") for ident in normalized})
+    targets = PREVIOUS.current_reference_targets(text_rows)
+    normalized = PREVIOUS.update_current_references(g, text_rows, predicates=TEXT_FIELDS)
+    normalized |= expand_neutral_short_runs(g, {f"DSBP-P-{ident}": code for ident, code in code_of.items()}, targets)
+    check_fidelity(g, merges, fidelity, targets)
+    active_ids = {d.local_id(str(subject)) for subject in d.processes(g)}
+    preexisting_ids = active_ids - {f"DSBP-P-{addition['id']}" for addition in additions}
+    changed = sorted(set(changed) | {ident.removeprefix("DSBP-P-") for ident in normalized & preexisting_ids})
     for ident in sorted({s["id"] for s in survivors} | {r["id"] for r in relabels} | {e["id"] for e in edits}
                         | set(changed) | {x for r in related for x in (r["a"], r["b"])}):
         n = node(ident)
@@ -461,8 +504,6 @@ if __name__ == "__main__":
             w.writeheader()
             w.writerows(data)
     a.approved_out.write_text("".join(f"{x}\n" for x in sorted(approved)), encoding="utf-8", newline="\n")
-    # The removals are check V7's: direct triples between processes. A merged-away process's triples go with it, which
-    # V7 allows for an excluded end, so the list and its header are B28's.
-    a.removals_out.write_text("# Direct triples batch B22 removes and batches B24 and B25 do not restore, as `subject "
-                              "predicate object` in the baseline's local IDs, for check V7 (DSBP-DEC-0093, DSBP-DEC-0095, "
-                              "DSBP-DEC-0096)\n" + "".join(f"{x}\n" for x in removals), encoding="utf-8", newline="\n")
+    a.removals_out.write_text(
+        f"# Direct triples absent from the candidate, including the held card relationship ({PREVIOUS.DECISION}).\n"
+        + "".join(f"{entry}\n" for entry in removals), encoding="utf-8", newline="\n")

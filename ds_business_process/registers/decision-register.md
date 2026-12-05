@@ -145,6 +145,10 @@ IDs are given in the order the decisions were recorded, so a decision can carry 
 | DSBP-DEC-0152 | Transport placements after the trading merges | Remove eight transport mode associations when the trading merges apply. Six belonged to retired processes and two pipeline associations described only the former scope of the two broader survivors. Retain all five mode values. The remaining 13 placements are seven pipeline, three marine and three terminal transfer. Rail and truck have no dedicated placement in this candidate. | The owner selected 2A with “1A , 2A” in the project thread. | 2026-12-04, project thread |
 | DSBP-DEC-0153 | Proposed data product reference profile (B60) | Use the Object Management Group's Data Product Ontology 1.0 beta 2 for declared product inputs, outputs, lifecycle status and domain. Preserve the competency question's core-process and value-stream production routes. Hold the company portfolio and pricing implementation files in the company layer. The candidate records the unresolved Value Stream schema update and package work. | Proposed for owner review. The model, migration dispositions and public evidence remain subject to independent review. | 2026-12-04, B60 |
 
+B39 originally ran on B28. DSBP-DEC-0114 preserves the reviewed counts from that run. The working replay follows B56. Its current counts and evidence checks are in [the B39 README](../batches/B39-trading-additions/README.md).
+
+DSBP-DEC-0152 updates the placement count recorded in DSBP-DEC-0126 and DSBP-DEC-0134 when the trading merges apply. The earlier counts describe the B46 snapshot.
+
 ## Open questions
 
 A question a review raised that a later decision must close. As the ontology skill's human gate says, no approved concept has an open question, so a question against a concept is closed before the batch that writes the concept is applied.

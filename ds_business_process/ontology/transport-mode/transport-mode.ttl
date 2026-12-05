@@ -133,7 +133,7 @@ dsbp:transportMode a owl:ObjectProperty ;
     skos:inScheme dsbp:TransportModes ;
     skos:notation "marine"^^xsd:string ;
     skos:prefLabel "Marine"@en ;
-    skos:scopeNote "The U.S. Energy Information Administration reports refinery receipts of crude oil by tanker and by barge as two methods of transportation; the value covers both, as the core's processes for vessel and barge actualization and settlement do, and its label follows the core's Marine Transportation Services. Under the U.S. fuel excise tax rules (26 CFR 48.4081-1), a bulk transfer is any transfer of taxable fuel (gasoline, diesel fuel and kerosene) by pipeline or vessel, so pipeline and marine are the two modes of bulk transfer there."@en ;
+    skos:scopeNote "The U.S. Energy Information Administration reports refinery receipts of crude oil by tanker and by barge as two methods of transportation; the value covers both and its label follows the core's Marine Transportation Services. Under the U.S. fuel excise tax rules (26 CFR 48.4081-1), a bulk transfer is any transfer of taxable fuel (gasoline, diesel fuel and kerosene) by pipeline or vessel, so pipeline and marine are the two modes of bulk transfer there."@en ;
     skos:topConceptOf dsbp:TransportModes .
 
 <https://w3id.org/ds-bp/ontology/transport-mode/terminal-transfer> a skos:Concept,

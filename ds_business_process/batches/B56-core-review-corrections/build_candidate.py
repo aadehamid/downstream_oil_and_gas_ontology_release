@@ -61,23 +61,30 @@ def hold_card_fact(graph, fact_rows, removals):
     removals.sort()
 
 
-def update_current_references(graph, process_rows):
-    targets = {d.local_id(row["baseline_iri"]): d.local_id(row["new_iri"])
-               for row in process_rows if row["new_iri"]}
+def current_reference_targets(process_rows):
+    return {d.local_id(row["baseline_iri"]): d.local_id(row["new_iri"])
+            for row in process_rows if row["new_iri"]}
 
+
+def translate_references(text, targets):
     def reference(match):
         codes = re.sub(r"[ .]+", "-", match.group()).split("/-")
         ancestor = codes[0].rsplit("-", 1)[0]
         return ", ".join(targets[code] for code in [codes[0], *(f"{ancestor}-{x}" for x in codes[1:])])
 
+    return REFERENCE.sub(reference, text)
+
+
+def update_current_references(graph, process_rows, predicates=(SKOS.scopeNote, SKOS.definition)):
+    targets = current_reference_targets(process_rows)
     changed = set()
-    for predicate in (SKOS.scopeNote, SKOS.definition):
+    for predicate in predicates:
         for subject, old in list(graph.subject_objects(predicate)):
             ident = d.local_id(str(subject))
             updated = str(old)
             for before, after in EXCLUDED_WORDING.get(ident, {}).items():
                 updated = updated.replace(before, after)
-            updated = REFERENCE.sub(reference, updated)
+            updated = translate_references(updated, targets)
             if updated != str(old):
                 graph.remove((subject, predicate, old))
                 graph.add((subject, predicate, Literal(updated, lang=old.language, datatype=old.datatype)))

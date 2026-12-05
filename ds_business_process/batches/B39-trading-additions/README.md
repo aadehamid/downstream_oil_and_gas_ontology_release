@@ -53,7 +53,7 @@ The related links (`skos:related`, both ways) join the trading credit processes 
 
 The survivors DSBP-P-000289 and DSBP-P-000342 had no complete public source for their new definitions. They now cite the Committee of Chief Risk Officers' governance and controls white paper (2002, `source-records.csv`; the source register lists it once, from batch B29's list, as `ccro-gc-2002`), with the passages in `quotes.csv`, read on sec.gov on 2026-12-02: the daily risk monitoring cycle that ends in a close-of-business lockdown, daily P&L with month-to-date results, and, for DSBP-P-000342, the front office's duty to comply with personal trading restrictions and the risk oversight committee's annual review of trading policies and codes of ethics. It is an industry body's paper, a supporting source only; for DSBP-P-000342 it supports the policies and controls monitored, not the monitoring itself.
 
-The script then re-points citations in 50 processes, survivors' key inputs among them: "Old Label (CM-...)" becomes "New Label (CM-...)", a removed code becomes its survivor's, in the dashed form, 1.2's dotted form and short runs such as `CM-1-2-4-1-12/-13/-4/-5`, and a survivor named twice in one list is named once. 29 sentences are edited by hand (`text-edits.csv`), where the merge changed the meaning of a boundary or the round 1 and round 2 reviews found a boundary left unsaid on one side. A survivor's key input that, after the merge, is its own output or repeats another of its inputs is dropped by `input-tidy.csv` (7 rows, each with its reason). Editorial and change notes are history and stay as written.
+The script then re-points citations in 254 processes, survivors' key inputs among them: "Old Label (CM-...)" becomes "New Label (CM-...)", a removed code becomes its survivor's, in the dashed form, 1.2's dotted form and short runs such as `CM-1-2-4-1-12/-13/-4/-5`, and a survivor named twice in one list is named once. 29 sentences are edited by hand (`text-edits.csv`), where the merge changed the meaning of a boundary or the round 1 and round 2 reviews found a boundary left unsaid on one side. A survivor's key input that, after the merge, is its own output or repeats another of its inputs is dropped by `input-tidy.csv` (7 rows, each with its reason). Editorial and change notes are history and stay as written.
 
 ## Fidelity
 
@@ -88,12 +88,12 @@ The fidelity table has 174 rows (`fidelity.csv`): for each removed process, its 
 - `merges.csv`, `survivors.csv`, `fidelity.csv`, `additions.csv`, `relabels.csv`, `related.csv`, `text-edits.csv`, `input-tidy.csv`, `source-records.csv`, `quotes.csv`: the declarative lists the script applies.
 - `content-words.csv`: the reviewed allow-list of the fidelity test's content words, each with its reason.
 - `expected-changes.csv`: the changes in batch B3's columns.
-- `build_candidate.py`: applies the lists on top of batch B28. It refuses an unknown or removed survivor, a removed process with children, a process removed twice, a new ID outside the reserved range or already held, a new label another process holds, a source the core does not hold with an access date, a text edit whose old text is not in its field exactly once, a merge whose fidelity words are missing, and an input-tidy row for a process that is not a survivor or a key input the survivor does not hold.
+- `build_candidate.py`: applies the lists on top of batch B56. It refuses an unknown or removed survivor, a removed process with children, a process removed twice, a new ID outside the reserved range or already held, a new label another process holds, a source the core does not hold with an access date, a text edit whose old text is not in its field exactly once, a merge whose fidelity words are missing, and an input-tidy row for a process that is not a survivor or a key input the survivor does not hold.
 - `test_b39_trading_additions.py`: the tests, written before the release files were rebuilt.
 
 ## Results
 
-- In the B56-based replay, V5 stays at 3. V6 still reports three predecessor definitions without public citations. The release must clear both checks.
+- In the B56-based replay, V5 stays at 3. B64 supplies public citation evidence for the three predecessor domain definitions. The release still needs the final neutral Core header.
 - No process's definition, scope note, key inputs, output or purpose cites a removed process any more, by code or by label.
 - The release files are what `build_candidate.py` writes, byte for byte.
 
@@ -103,7 +103,7 @@ The fidelity table has 174 rows (`fidelity.csv`): for each removed process, its 
 - DSBP-P-000289's and DSBP-P-000342's new definitions pass V6 on a supporting source only (the CCRO white paper), so they join DSBP-P-000618, 000308 and 000323 as still owing a primary source.
 - The CCRO paper's access date is 2026-12-02 in this batch's `source-records.csv`, the day its passages were read for this batch; the source register lists each URL once, from the first batch that lists it, so it keeps batch B29's row and that batch's access date, 2026-12-01.
 - Re-chain on the batch merged before this one (C1, C2, C3), by changing `PREVIOUS`.
-- C7's boundary notes cite DSBP-P-000298, 000299, 000311 and 000320, which this batch merges into DSBP-P-000297 and 000310: re-point them when C7 lands.
+- The replay redirects active boundary references from the retired actualization and settlement processes to DSBP-P-000297 and DSBP-P-000310. Historical notes retain the original citations.
 - KPI measures linked to a removed process move to its survivor.
 - DSBP-P-000618 still needs its own source (decision pack 7, Part 8); DSBP-P-000308 and 000323 still owe evidence (NAESB, the RTO tariff).
 - The power-trading scope notes on DSBP-P-000234, 000237 and 000253 belong to the H-10 batch.

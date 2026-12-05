@@ -15,11 +15,12 @@ first, DSBP-DEC-0011).
 * Checks V2 to V4 and V6 to V8 pass (V8 where Java runs), V5 stays at 3; expected-changes.csv matches the lists; the README, the decision
   row and BUILD-STATUS state the figures, each computed from the data.
 * The release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050). This batch's test takes that
-  comparison over from B28's.
+  comparison over from B56's.
 """
 from __future__ import annotations
 
 import csv
+import hashlib
 import importlib.util
 import json
 import re
@@ -283,6 +284,30 @@ def test_the_short_runs_and_dotted_codes_are_re_pointed():
     assert b39.collapse("Settle X (CM-1), Settle X (CM-1) and Settle X (CM-1)", "Settle X (CM-1)") == "Settle X (CM-1)"
 
 
+def test_replay_collapses_merged_citations_and_preserves_both_claim_steps(built):
+    graph = built[0]
+    scope = str(graph.value(node("000256"), SKOS.scopeNote, any=False))
+    phrase = "Manage Product Exchange Agreements and Utilization (DSBP-P-000392)"
+    assert phrase in scope and f"{phrase} and {phrase}" not in scope
+    claims = str(graph.value(node("000351"), SKOS.scopeNote, any=False))
+    assert claims.count("(DSBP-P-000352, DSBP-P-000355)") == 2
+    assert ", -5" not in claims
+
+
+def test_active_fields_have_no_legacy_codes_or_broken_slash_suffixes(built):
+    graph = built[0]
+    assert not [
+        (str(subject), str(text))
+        for subject in d.processes(graph)
+        for predicate in b39.TEXT_FIELDS
+        for text in graph.objects(subject, predicate)
+        if any(pattern.search(str(text)) for pattern in
+               (b39.PREVIOUS.REFERENCE, b39.NEUTRAL_SHORT_RUN, b39.NEUTRAL_SHORT_RANGE))
+    ]
+    strategy = str(graph.value(node("000426"), SKOS.scopeNote, any=False))
+    assert "DSBP-P-000432, DSBP-P-000455" in strategy
+
+
 def test_history_is_left_as_written(before, built):
     g0, g = before[0], built[0]
     for s in d.processes(g):
@@ -308,7 +333,9 @@ def test_each_addition_sits_under_its_parent_with_its_sources_and_quotes(built, 
     assert all(re.search(r"'s FY2025 Form 10-K \([^)]+\) says: \"", x) for x in examples)
     companies = {x.split("'s FY2025")[0] for x in examples}
     assert len(companies) >= 3
-    assert Literal(b39.ADDED_NOTE, lang="en") in set(g.objects(n, SKOS.changeNote))
+    notes = set(g.objects(n, SKOS.changeNote))
+    assert Literal(b39.ADDED_NOTE, lang="en") in notes
+    assert Literal(b39.CHANGE_NOTE, lang="en") not in notes
 
 
 def test_the_relabels_keep_their_definitions(before, built):
@@ -336,10 +363,15 @@ def test_the_new_source_is_cited_where_quoted(built):
 
 # Refusals -----------------------------------------------------------------------------------------------------------
 
-def test_a_merge_whose_fidelity_words_are_missing_is_refused(built):
-    f = dict(FIDELITY[0], words="a phrase no survivor holds")
-    with pytest.raises(ValueError, match="is not in"):
-        b39.check_fidelity(built[0], MERGES, [f, *FIDELITY[1:]])
+def test_a_merge_whose_fidelity_words_are_missing_is_refused(built, code_of):
+    redirects = {entry["removed"]: entry["survivor"] for entry in MERGES}
+    target_ids = {code: f"DSBP-P-{redirects.get(ident, ident)}" for ident, code in code_of.items()}
+    graph = built[0]
+    b39.check_fidelity(graph, MERGES, FIDELITY, target_ids)
+    original = next(entry for entry in FIDELITY if "(CM-" in entry["words"])
+    mutated = {**original, "words": "a phrase no survivor holds"}
+    with pytest.raises(ValueError, match=f"{original['removed']}:.*is not in"):
+        b39.check_fidelity(graph, MERGES, [mutated if entry is original else entry for entry in FIDELITY], target_ids)
 
 
 def test_a_removed_process_without_fidelity_rows_is_refused(built):
@@ -494,24 +526,36 @@ def test_build_status_records_the_batch(counts):
         c["removed"], c["survivors"], c["added"]]
 
 
-def test_transport_followup_preserves_only_live_placements_and_all_modes(before, built):
+@pytest.fixture(scope="module")
+def transport_followup():
+    spec = importlib.util.spec_from_file_location("b39_transport_followup", HERE / "build_transport_followup.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_transport_followup_preserves_only_live_placements_and_all_modes(before, built, transport_followup):
     from pyshacl import validate
 
-    spec = importlib.util.spec_from_file_location("b39_transport_followup", HERE / "build_transport_followup.py")
-    followup = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(followup)
-    original_builder = followup.load("b46_transport_before_b39", HERE.parent / "B46-transport-lanes/build_candidate.py")
+    original_builder = transport_followup.load("b46_transport_before_b39", HERE.parent / "B46-transport-lanes/build_candidate.py")
     original = original_builder.build_module(before[0])
-    outputs = followup.build()
+    outputs = transport_followup.build()
     graph = rdflib.Graph().parse(data=outputs["transport-mode.ttl"], format="turtle")
     removed = {
         ("000297", "pipeline"), ("000298", "truck"), ("000299", "rail"), ("000300", "marine"),
         ("000310", "pipeline"), ("000311", "rail"), ("000320", "truck"), ("000321", "marine"),
     }
-    assert set(original) - set(graph) == {
-        (node(process), d.DSBP.transportMode, d.DSBP[f"transport-mode/{mode}"]) for process, mode in removed
-    }
-    assert not set(graph) - set(original)
+    marine = d.DSBP["transport-mode/marine"]
+    old_note = original.value(marine, SKOS.scopeNote, any=False)
+    new_note = graph.value(marine, SKOS.scopeNote, any=False)
+    assert "processes for vessel and barge actualization" in str(old_note)
+    assert "processes for vessel and barge actualization" not in str(new_note)
+    assert "reports refinery receipts of crude oil by tanker and by barge" in str(new_note)
+    placements = {(node(process), d.DSBP.transportMode, d.DSBP[f"transport-mode/{mode}"]) for process, mode in removed}
+    assert set(original) - set(graph) == placements | {(marine, SKOS.scopeNote, old_note)}
+    assert set(graph) - set(original) == {(marine, SKOS.scopeNote, new_note)}
+    for mode in ("rail", "truck"):
+        assert not list(graph.subjects(d.DSBP.transportMode, d.DSBP[f"transport-mode/{mode}"]))
     assert set(graph.subjects(RDF.type, SKOS.Concept)) == {
         d.DSBP[f"transport-mode/{mode}"] for mode in ("pipeline", "marine", "rail", "truck", "terminal-transfer")
     }
@@ -521,9 +565,33 @@ def test_transport_followup_preserves_only_live_placements_and_all_modes(before,
         assert (working / filename).read_bytes() == content.encode("utf-8")
     manifest = json.loads(outputs["manifest.json"])
     assert manifest["decisions"] == ["DSBP-DEC-0126", "DSBP-DEC-0134", "DSBP-DEC-0152"]
+    assert manifest["triples"] == len(graph)
+    assert manifest["files"] == {
+        name: hashlib.sha256(content.encode("utf-8")).hexdigest()
+        for name, content in outputs.items() if name.endswith(".ttl")
+    }
+    assert d.company_neutral(graph) == []
+    assert d.evidence(rdflib.Graph(), graph, [], records=graph + built[0]) == []
     shapes = rdflib.Graph().parse(data=outputs["transport-mode-shapes.ttl"], format="turtle")
     conforms, _, report = validate(graph + built[0], shacl_graph=shapes, advanced=True)
     assert conforms, report
+
+
+@pytest.mark.parametrize("problem, message", [
+    ("duplicate", "must occur once"),
+    ("unknown placement", "must occur once"),
+    ("dangling", "Retired processes still have Transport Mode placements"),
+])
+def test_transport_followup_rejects_invalid_placement_dispositions(transport_followup, problem, message):
+    placements = rows("transport-placements.csv")
+    if problem == "duplicate":
+        placements.append(dict(placements[0]))
+    elif problem == "unknown placement":
+        placements[0]["process"] = "DSBP-P-999999"
+    else:
+        placements = [placement for placement in placements if placement["process"] != "DSBP-P-000298"]
+    with pytest.raises(ValueError, match=message):
+        transport_followup.build(placements)
 
 
 # The applied batch: the release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050) -----------
