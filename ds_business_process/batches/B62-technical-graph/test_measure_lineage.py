@@ -5,6 +5,7 @@ from pathlib import Path
 
 from pyshacl import validate
 from rdflib import Graph, Namespace
+from rdflib.namespace import DCTERMS
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
@@ -44,3 +45,17 @@ def test_latest_refresh_distinguishes_failed_unknown_and_absent_check_outcomes()
     with (PROJECT / "regression/answers/q46a-latest-recorded-refresh.csv").open(newline="", encoding="utf-8") as stream:
         expected = {tuple(row.values()) for row in csv.DictReader(stream)}
     assert {tuple(str(value) if value is not None else "" for value in row) for row in graph.query(query)} == expected
+
+
+def test_observed_impact_distinguishes_direct_derivation_from_reachability():
+    graph = Graph().parse(HERE / "fixtures/measure-lineage.ttl")
+    query = (PROJECT / "regression/queries/q47a-observed-technical-impact.rq").read_text(encoding="utf-8")
+    with (PROJECT / "regression/answers/q47a-observed-technical-impact.csv").open(newline="", encoding="utf-8") as stream:
+        expected = {tuple(row.values()) for row in csv.DictReader(stream)}
+
+    def answers():
+        return {tuple(map(str, row)) for row in graph.query(query)}
+
+    assert answers() == expected
+    graph.add((EX.downstreamAsset, DCTERMS.replaces, EX.otherAsset))
+    assert answers() == expected

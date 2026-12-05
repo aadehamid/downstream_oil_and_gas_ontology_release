@@ -1,0 +1,6 @@
+changedAsset,changedVersion,affectedAsset,affectedVersion,directDerivation
+https://example.org/technical-graph-fixture/sourceAsset,https://example.org/technical-graph-fixture/directInput,https://example.org/technical-graph-fixture/metricsAsset,https://example.org/technical-graph-fixture/publishedOutput,true
+https://example.org/technical-graph-fixture/sourceAsset,https://example.org/technical-graph-fixture/directInput,https://example.org/technical-graph-fixture/downstreamAsset,https://example.org/technical-graph-fixture/downstreamOutput,false
+https://example.org/technical-graph-fixture/sourceAsset,https://example.org/technical-graph-fixture/qualifiedInput,https://example.org/technical-graph-fixture/metricsAsset,https://example.org/technical-graph-fixture/publishedOutput,true
+https://example.org/technical-graph-fixture/sourceAsset,https://example.org/technical-graph-fixture/qualifiedInput,https://example.org/technical-graph-fixture/downstreamAsset,https://example.org/technical-graph-fixture/downstreamOutput,false
+https://example.org/technical-graph-fixture/metricsAsset,https://example.org/technical-graph-fixture/publishedOutput,https://example.org/technical-graph-fixture/downstreamAsset,https://example.org/technical-graph-fixture/downstreamOutput,true

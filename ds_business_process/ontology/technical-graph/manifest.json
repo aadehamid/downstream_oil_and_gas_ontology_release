@@ -35,5 +35,16 @@
     "ontology_sha256": "fa2860c37a873cb20483015d89d0cfaa302bf1acaffa9bdd8f756321f5f526f3",
     "manifest_sha256": "b82a08e2f447bdfbfd733d2d82d398cd455145b7d3d828bc33a473e0f9fb885b",
     "package_version": "1.0.0-rc.1"
+  },
+  "questions": {
+    "45": [
+      "q45a-reported-measure-lineage"
+    ],
+    "46": [
+      "q46a-latest-recorded-refresh"
+    ],
+    "47": [
+      "q47a-observed-technical-impact"
+    ]
   }
 }

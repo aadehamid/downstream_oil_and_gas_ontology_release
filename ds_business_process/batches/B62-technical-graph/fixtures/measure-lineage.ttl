@@ -39,3 +39,8 @@ ex:otherSource a dsbp:Table .
 ex:directInput a prov:Entity ; dsbp:versionOf ex:sourceAsset .
 ex:qualifiedInput a prov:Entity ; dsbp:versionOf ex:sourceAsset .
 ex:otherInput a prov:Entity ; dsbp:versionOf ex:otherSource .
+
+ex:downstreamAsset a dsbp:Table .
+ex:downstreamOutput a prov:Entity ;
+    dsbp:versionOf ex:downstreamAsset ;
+    prov:wasDerivedFrom ex:publishedOutput .
