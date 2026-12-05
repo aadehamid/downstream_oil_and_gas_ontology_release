@@ -5120,8 +5120,8 @@ m:DSBP-M-000094 a skos:Concept,
     dsbp:isMeasureOf process:DSBP-P-000690 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measurePopulation [ dcterms:source <https://www.phmsa.dot.gov/data-and-statistics/pipeline/pipeline-incident-20-year-trends> ;
-            dsbp:excludes "This trend excludes gas distribution incidents caused by a nearby fire or explosion that impacted the pipeline system."@en ;
-            dsbp:includes "The PHMSA 20-year trend includes incidents with any of these conditions: a fatality or injury requiring inpatient hospitalization, at least $50,000 in total costs in 1984 dollars, at least 5 barrels of highly volatile liquid or 50 barrels of other liquid released, or a liquid release that results in an unintentional fire or explosion."@en ] ;
+            dsbp:excludes "The trend excludes gas distribution incidents caused by a nearby fire or explosion that affected the pipeline system, accidents on hazardous liquid gravity lines (49 CFR 195.13) or reporting-regulated-only hazardous liquid gathering lines (49 CFR 195.15), and incidents on Type R gas gathering lines (49 CFR 192.8(c)(3))."@en ;
+            dsbp:includes "PHMSA's Significant Incident 20-year trend includes incidents with any of these conditions: a fatality or injury requiring inpatient hospitalization, at least $50,000 in total costs in 1984 dollars, at least 5 barrels of highly volatile liquid or 50 barrels of other liquid released, or a liquid release that results in an unintentional fire or explosion."@en ] ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis>,
         <https://w3id.org/ds-bp/ontology/measure-role/benchmark> ;
     dsbp:unitOfMeasure "count" .

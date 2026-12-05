@@ -857,6 +857,23 @@ def test_q28_keeps_the_boundaries_of_different_sources_separate(outputs):
     }
 
 
+def test_q28_preserves_the_phmsa_significant_incident_trend_exclusions(module, outputs):
+    rows = d.answer_rows(module, outputs["query:q28-measure-population"])[1]
+    phmsa = [row for row in rows if row[0] == "DSBP-M-000094"]
+    assert phmsa == [(
+        "DSBP-M-000094",
+        "https://www.phmsa.dot.gov/data-and-statistics/pipeline/pipeline-incident-20-year-trends",
+        "PHMSA's Significant Incident 20-year trend includes incidents with any of these conditions: "
+        "a fatality or injury requiring inpatient hospitalization, at least $50,000 in total costs in 1984 dollars, "
+        "at least 5 barrels of highly volatile liquid or 50 barrels of other liquid released, or a liquid release "
+        "that results in an unintentional fire or explosion.",
+        "The trend excludes gas distribution incidents caused by a nearby fire or explosion that affected "
+        "the pipeline system, accidents on hazardous liquid gravity lines (49 CFR 195.13) or "
+        "reporting-regulated-only hazardous liquid gathering lines (49 CFR 195.15), and incidents "
+        "on Type R gas gathering lines (49 CFR 192.8(c)(3)).",
+    )]
+
+
 @pytest.mark.parametrize("defect", (
     "two sources", "no sources", "no boundary", "two owners", "direct note", "uncited source",
     "repeated source", "no language", "blank boundary", "non-measure owner",
@@ -957,15 +974,26 @@ def test_k8_rejects_an_unowned_boundary(module, source_records, research, ids):
 
 def test_files_map_covers_the_predecessor_population_folder():
     predecessor = b35.REPO / "business_architecture/ontology/population"
-    names = {path.name for path in predecessor.iterdir() if path.is_file() and not path.name.startswith(".")}
+    names = {
+        path.relative_to(predecessor).as_posix()
+        for path in predecessor.rglob("*")
+        if path.is_file()
+        and not any(part.startswith(".") or part == "__pycache__" for part in path.relative_to(predecessor).parts)
+    }
     assert names == {
         "README.md", "README.html", "population.csv", "population.ttl", "build_population.py",
         "test_population.py", "vocabulary.ttl",
     }
     base = "business_architecture/ontology"
     paths = {f"{base}/population/{name}" for name in names}
-    paths.add(f"{base}/regression/queries/q28-population.rq")
-    rows = [row for row in b35.file_rows() if row["path"] in paths]
+    predecessor_q28 = f"{base}/regression/queries/q28-population.rq"
+    paths.add(predecessor_q28)
+    rows = [
+        row for row in b35.file_rows()
+        if row["path"].startswith(f"{base}/population/")
+        or row["path"] == predecessor_q28
+        or b35.POPULATION_DECISION in row["basis"]
+    ]
     assert len(rows) == len(paths)
     assert {row["path"] for row in rows} == paths
     built = {
@@ -974,21 +1002,26 @@ def test_files_map_covers_the_predecessor_population_folder():
         "vocabulary.ttl": "ds_business_process/ontology/kpi/kpi.ttl",
         "q28-population.rq": "ds_business_process/regression/queries/q28-measure-population.rq",
     }
+    guide_kinds = {"README.md": "generalized", "README.html": "rebuilt"}
     for row in rows:
         name = Path(row["path"]).name
-        if name in {"README.md", "README.html"}:
+        if name in guide_kinds:
             assert row["disposition"] == "migrate-generalized"
             assert row["target_path"] == f"ds_business_process/ontology/kpi/{name}"
-            assert "not built by batch B35" in row["basis"] and "Step 10" in row["basis"]
+            assert row["kind"] == guide_kinds[name]
+            assert row["basis"] == (
+                "DSBP-DEC-0151; implementation of the approved scope; "
+                "not built by batch B35: written with the module's first release (Step 10)"
+            )
         elif name in built:
             assert row["disposition"] == "superseded" and row["kind"] == "excluded"
             assert row["target_path"] == built[name]
-            assert row["basis"].endswith("(built by batch B35)")
+            assert row["basis"] == "DSBP-DEC-0151; implementation of the approved scope (built by batch B35)"
             assert (b35.REPO / row["target_path"]).is_file()
         else:
             assert row["disposition"] == "exclude" and row["kind"] == "excluded"
             assert not row["target_path"]
-            assert row["basis"].endswith("owner approved")
+            assert row["basis"] == "DSBP-DEC-0151, owner approved"
 
 
 def test_builder_rejects_a_verified_passage_the_measure_did_not_cite(monkeypatch):
