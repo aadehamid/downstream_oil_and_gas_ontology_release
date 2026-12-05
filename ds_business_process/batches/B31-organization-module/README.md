@@ -95,7 +95,7 @@ No typical RACI row is in the module. 12 typical RACI rows are owed, each in `ow
 - 4 rest on 29 CFR 1910.119 and name a process-safety process (ORG-S-7). The core now has each of them (batch B36: DSBP-P-000718, DSBP-P-000721, DSBP-P-000726 and DSBP-P-000728), so each row names its process, and linking the rows is owed to a follow-up batch; 1 of them also waits for the party module's contract employer.
 - 1 rests on 49 CFR 195.2 and names control room management (ORG-S-7), now in the core as Manage Pipeline Control Room (DSBP-P-000737, batch B37) under Midstream & Logistics; its link is owed to the same follow-up batch.
 
-The predecessor has 6 RACI queries. The batch runs 5 of them from the saved files on the new namespace, against a worked example of 3 rows. Separate checks cover a missing accountable role and invalid assignment targets. The live reference graph contains the role types. Add an organization's assignments to answer who holds a responsibility. Question 49 still awaits a verified mapping from a deployed object to a design, a product and the process accountable for it. Question 60's final part uses `q04a` once the typical rows land.
+The predecessor has 6 RACI queries. The batch runs 5 of them from the saved files on the new namespace, against a worked example of 3 rows. Separate checks cover a missing accountable role and invalid assignment targets. The live reference graph contains the role types. Add an organization's assignments to answer who holds a responsibility. Question 49 joins a deployed object to its design, the data product, the producing Core process and its accountable role. The [Technical Graph example](../B62-technical-graph/README.md#deployed-object-accountability) shows the deployment assertions it requires. Question 60's final part uses `q04a` once the typical rows land.
 
 ## Owed
 
@@ -111,7 +111,7 @@ Follow-up batch: the processes of the 5 ORG-S-7 rows of `owed-raci.csv` are now 
 
 - 1.2's builders, source tables, source Turtle files (`vocabulary.ttl`, `roles.ttl`, `shapes.ttl`) and tests are superseded by this batch's script, `role-types.csv`, module, shapes and test, where the draft migrated them to a `source/` folder;
 - the 2 README files go to `ontology/organization/`, not `ontology/organization/source/`;
-- the 5 Organization queries go to `regression/queries/`. Question 49 awaits the cross-module mapping above;
+- the 5 Organization queries go to `regression/queries/` alongside the cross-module question 49;
 - the release's shapes file becomes `organization-shapes.ttl`, as the lane's did;
 - the 7 release-history files are `exclude` rows, where the draft has them `superseded` with no successor, which the stand-in's F-6 reads as an exclusion.
 

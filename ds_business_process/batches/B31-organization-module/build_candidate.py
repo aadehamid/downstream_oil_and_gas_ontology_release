@@ -498,8 +498,8 @@ def file_rows() -> list[dict]:
                      f"ds_business_process/regression/queries/{q}.rq", "the new prefix (migrated_query)", raci_query))
     rows.append((f"{ba}/ontology/regression/queries/q49-who-answers.rq", "migrate-generalized", "generalized",
                  "ds_business_process/regression/queries/q49-who-answers.rq",
-                 "the new prefix; it also reads the technical modules", f"{DECISION}; not built by batch B31: it "
-                 "waits for typical RACI rows and for the technical-graph and data-product modules"))
+                 "joins deployment design links to product production and Core process accountability",
+                 "DSBP-DEC-0163; the Q49 regression uses synthetic deployment assertions"))
     for name, disposition, kind, target, reason, basis in (
             ("CHANGELOG.md", "migrate-generalized", "rebuilt", f"{home}/CHANGELOG.md",
              "the package's change log, which opens with its 1.2 predecessor", built),

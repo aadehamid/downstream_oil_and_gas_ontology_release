@@ -1,0 +1,47 @@
+# Q49. Which role is accountable for the process that produces the product implemented by a deployed data object?
+# Load Core, Organization, Value Stream, Data Product, Technical Graph and the deployment assertions.
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dprod: <https://www.omg.org/spec/DPROD/>
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX kind: <https://w3id.org/ds-bp/ontology/concept-kind/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX process: <https://w3id.org/ds-bp/ontology/process/>
+PREFIX raci: <https://w3id.org/ds-bp/ontology/raci-level/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX relation: <https://w3id.org/ds-bp/ontology/relation-role/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT DISTINCT ?object ?design ?product ?process ?role WHERE {
+  ?object a/rdfs:subClassOf* dsbp:DataObject ;
+    dcat:qualifiedRelation ?implementation .
+  ?implementation a dcat:Relationship ;
+    dcat:hadRole relation:implements-design ;
+    dcterms:relation ?design .
+  ?design dcterms:isPartOf? ?product .
+  ?product a dprod:DataProduct .
+
+  {
+    ?process dsbp:produces ?product .
+  } UNION {
+    ?step a dsbp:ValueStreamProcess ;
+      dsbp:produces ?product ;
+      dsbp:realizes ?process .
+    FILTER(isIRI(?step) && !STRSTARTS(STR(?step), STR(process:)))
+    FILTER NOT EXISTS { ?step owl:deprecated ?retiredStep . FILTER(?retiredStep = true) }
+  }
+  ?process a skos:Concept ; dsbp:taxonomyLevel ?level .
+  FILTER(isIRI(?process) && STRSTARTS(STR(?process), STR(process:)) &&
+    REGEX(STRAFTER(STR(?process), STR(process:)), "^DSBP-P-[0-9]{6}$"))
+  FILTER NOT EXISTS { ?process owl:deprecated ?retired . FILTER(?retired = true) }
+  FILTER NOT EXISTS { ?process dsbp:conceptKind kind:structural-anchor }
+
+  ?assignment a dsbp:ResponsibilityAssignment ;
+    dsbp:forProcess ?process ;
+    dsbp:raciLevel raci:accountable ;
+    dsbp:assignedRole ?role .
+  ?role a org:Role .
+  FILTER NOT EXISTS { ?role owl:deprecated ?retiredRole . FILTER(?retiredRole = true) }
+}
+ORDER BY ?object ?design ?product ?process ?role
