@@ -56,6 +56,18 @@ def test_package_alias_resolves_only_to_the_verified_target(tmp_path, predecesso
     assert builder.audit(rows, {old}, tmp_path, tmp_path)[2]
 
 
+@pytest.mark.parametrize("predecessor", ("catalog.ttl", "core/2.4.0/core.ttl", "core/2.4.0/counts.json"))
+@pytest.mark.parametrize("target", ("docs/summary.md", "skills/ontology/SKILL.md", "ds_business_process/viewer/index.html"))
+def test_package_artifact_cannot_be_credited_as_another_kind_of_file(tmp_path, predecessor, target):
+    bogus = tmp_path / target
+    bogus.parent.mkdir(parents=True)
+    bogus.write_text("valid file unrelated to the package artifact")
+    old = f"business_architecture/ontology/releases/{predecessor}"
+    alias = target.removeprefix("ds_business_process/")
+    with pytest.raises(ValueError, match="Package artifact target does not match its predecessor"):
+        builder.audit([row(old, target)], {old}, tmp_path, tmp_path, {alias: target})
+
+
 def test_reports_each_missing_duplicate_and_unexpected_path(tmp_path):
     target = tmp_path / "valid.txt"
     target.write_text("target")
@@ -103,8 +115,10 @@ def test_older_ledger_resolves_its_shapes_by_selected_package():
     old = "business_architecture/ontology/releases/lane/1.1.0/shapes.ttl"
     target = "ds_business_process/ontology/lane/lane-shapes.ttl"
     assert builder.package_alias(row(old, target)) == "releases/lane/shapes.ttl"
-    assert builder.package_alias(row(old, "ds_business_process/ontology/core/core.ttl")) is None
-    assert builder.package_alias(row(old, target, "migrate-as-is")) is None
+    with pytest.raises(ValueError, match="Package artifact target does not match its predecessor"):
+        builder.package_alias(row(old, "ds_business_process/ontology/core/core.ttl"))
+    with pytest.raises(ValueError, match="Invalid package artifact disposition"):
+        builder.package_alias(row(old, target, "migrate-as-is", "as-is"))
 
 
 def test_superseded_rows_can_reference_a_successor_but_exclusions_cannot(tmp_path):

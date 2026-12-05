@@ -216,32 +216,33 @@ def verified_skill_targets(root, repo, tracked):
 
 
 def package_alias(row):
-    """Resolve the older ledgers' module-local names to their packaged artifacts."""
+    """Resolve a predecessor package artifact to the corresponding assembled artifact."""
     target = row["target_path"]
     source = PurePosixPath(row["path"]).parts
-    if target.startswith("releases/"):
-        if row["disposition"] != "migrate-generalized":
-            raise ValueError(f"Invalid package artifact disposition: {row['path']}")
-        if source == ("business_architecture", "ontology", "releases", "catalog.ttl"):
-            expected = "releases/catalog.ttl"
-        elif len(source) == 6 and source[:3] == ("business_architecture", "ontology", "releases"):
-            expected = f"releases/{source[3]}/{source[-1]}"
-        else:
-            expected = None
-        if target != expected:
-            raise ValueError(f"Package artifact target does not match its predecessor: {row['path']} -> {target}")
-        return target
-    if len(source) != 6 or source[:3] != ("business_architecture", "ontology", "releases"):
+    prefix = ("business_architecture", "ontology", "releases")
+    expected = None
+    aliases = set()
+    if source == (*prefix, "catalog.ttl"):
+        expected = "releases/catalog.ttl"
+    if len(source) == 6 and source[:3] == prefix:
+        _, _, _, module, _, name = source
+        packaged = {"CHANGELOG.md", "catalog.ttl", "manifest.json", "shapes.ttl",
+                    f"{module}.ttl", f"{module}.jsonld"}
+        if name in packaged:
+            working = f"ds_business_process/ontology/{module}/"
+            aliases.add(working + name)
+            if name == "shapes.ttl":
+                aliases.add(working + f"{module}-shapes.ttl")
+        if (name in packaged or target.startswith("releases/")
+                or (module == "core" and name in {"canonical-facts.csv", "counts.json"})):
+            expected = f"releases/{module}/{name}"
+    if expected is None and not target.startswith("releases/"):
         return None
-    _, _, _, module, _, name = source
-    artifacts = {"CHANGELOG.md", "catalog.ttl", "manifest.json", "shapes.ttl", f"{module}.ttl", f"{module}.jsonld"}
-    if row["disposition"] != "migrate-generalized" or name not in artifacts:
-        return None
-    local_path = f"ds_business_process/ontology/{module}/"
-    local_name = f"{module}-shapes.ttl" if name == "shapes.ttl" else name
-    if target in (local_path + name, local_path + local_name):
-        return f"releases/{module}/{name}"
-    return None
+    if row["disposition"] != "migrate-generalized":
+        raise ValueError(f"Invalid package artifact disposition: {row['path']}")
+    if target not in aliases and target != expected:
+        raise ValueError(f"Package artifact target does not match its predecessor: {row['path']} -> {target}")
+    return expected
 
 
 def audit(rows, expected, repo, release=None, release_targets=None, *, tracked_targets=None, predecessor_modes=None):
@@ -270,12 +271,12 @@ def audit(rows, expected, repo, release=None, release_targets=None, *, tracked_t
                 if row["kind"] not in kinds:
                     findings.append(f"Wrong migration kind: {old} -> {row['kind']}")
             release_name = target.removeprefix("ds_business_process/")
-            if old in VIEWER_MIGRATIONS or old.startswith("skills/"):
-                alias = old
-            elif release_name in VIEWER_MIGRATIONS or target.startswith("skills/"):
-                alias = release_name
-            else:
-                alias = package_alias(row)
+            alias = package_alias(row)
+            if alias is None:
+                if old in VIEWER_MIGRATIONS or old.startswith("skills/"):
+                    alias = old
+                elif release_name in VIEWER_MIGRATIONS or target.startswith("skills/"):
+                    alias = release_name
             root = release if alias else repo
             if alias:
                 target = (release_targets or {}).get(alias, "")
