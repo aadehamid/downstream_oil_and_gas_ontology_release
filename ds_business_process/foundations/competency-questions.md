@@ -112,3 +112,4 @@ Before a question is locked, every list of values a question names (fields, cate
 - Q71. Which data objects replace earlier objects, and do any of the replacement links form a cycle?
 - Q72. Which job or pipeline plan is designated to write each object?
 - Q73. Which operator recorded a fuel transaction, and which consignment, quantities, declaration and certificate does that transaction reference?
+- Q74. For the given assessment, publisher and price kind, which issue was available at the cutoff? (DSBP-DEC-0170)

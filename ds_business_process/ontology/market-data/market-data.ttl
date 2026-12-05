@@ -797,3 +797,79 @@ dsbp:Series a skos:ConceptScheme ;
         <https://w3id.org/ds-bp/ontology/series/crack-nymex-3-2-1>,
         <https://w3id.org/ds-bp/ontology/series/crack-usgc-lls-3-2-1> .
 
+
+dsbp:IssuedAssessmentVersion a owl:Class ;
+    rdfs:label "issued assessment version"@en ;
+    dcterms:source <https://www.spglobal.com/content/dam/spglobal/ci/en/documents/platts/en/our-methodology/methodology-specifications/platts-assessments-methodology-guide.pdf>,
+        <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx>,
+        <https://www.opis.com/wp-content/uploads/2026/08/OPIS-Spot-Price-Assessment-General-Methodology.pdf> ;
+    skos:definition "A record identifying one issue of a market assessment by its publisher for an observation and price kind."@en ;
+    skos:scopeNote "Each successive issue has its own identity. The value stays in the external price record. A correction link requires evidence identifying the earlier issue."@en .
+
+dsbp:versionOfAssessment a owl:ObjectProperty ;
+    rdfs:label "version of assessment"@en ;
+    rdfs:domain dsbp:IssuedAssessmentVersion ;
+    rdfs:range dsbp:MarketObservation ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx> ;
+    skos:definition "A relation from an issued assessment version to the market observation it reports."@en .
+
+dsbp:issuedPriceKind a owl:ObjectProperty ;
+    rdfs:label "issued price kind"@en ;
+    rdfs:domain dsbp:IssuedAssessmentVersion ;
+    dcterms:source <https://www.spglobal.com/energy/en/pricing-benchmarks/our-methodology/subscriber-notes/071026-platts-corrects-july-9-fob-med-gasoline-assessment> ;
+    skos:definition "A relation from an issued assessment version to the price variant it reports, such as a high or low."@en ;
+    skos:scopeNote "Use a consistent identifier for each price kind across the issues of an assessment. The provider can supply the identifiers."@en .
+
+dsbp:assessmentIssuedAt a owl:DatatypeProperty ;
+    rdfs:label "assessment issued at"@en ;
+    rdfs:domain dsbp:IssuedAssessmentVersion ;
+    dcterms:source <https://www.spglobal.com/energy/en/pricing-benchmarks/our-methodology/subscriber-notes/111026-platts-corrects-brazilian-gasoline-assessments-for-nov-9>,
+        <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx> ;
+    skos:definition "A publication date or timestamp for the version of the assessment that this record identifies."@en ;
+    skos:scopeNote "Use a date if the evidence supports only day precision. Use a timestamp with an offset when the evidence supports its use. The associated source records the evidence for this issue."@en .
+
+dsbp:externalPriceRecord a owl:ObjectProperty ;
+    rdfs:label "external price record"@en ;
+    rdfs:domain dsbp:IssuedAssessmentVersion ;
+    dcterms:source <https://www.spglobal.com/energy/en/pricing-benchmarks/our-methodology/subscriber-notes/111026-platts-corrects-brazilian-gasoline-assessments-for-nov-9> ;
+    skos:definition "A relation from an issued assessment version to its price record maintained outside the reference graph."@en ;
+    skos:scopeNote "Use a record identifier that resolves to this issue in the applicable source or licensed system."@en .
+
+dsbp:correctsIssuedVersion a owl:ObjectProperty ;
+    rdfs:label "corrects issued version"@en ;
+    rdfs:domain dsbp:IssuedAssessmentVersion ;
+    rdfs:range dsbp:IssuedAssessmentVersion ;
+    dcterms:source <https://www.spglobal.com/content/dam/spglobal/ci/en/documents/platts/en/our-methodology/methodology-specifications/platts-assessments-methodology-guide.pdf>,
+        <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx>,
+        <https://www.opis.com/wp-content/uploads/2026/08/OPIS-Spot-Price-Assessment-General-Methodology.pdf> ;
+    skos:definition "A relation from a corrected issue to an earlier issued version it corrects for the same publisher, observation and price kind."@en .
+
+<https://www.spglobal.com/content/dam/spglobal/ci/en/documents/platts/en/our-methodology/methodology-specifications/platts-assessments-methodology-guide.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "June 2026"@en ;
+    dcterms:publisher "S&P Global Energy"@en ;
+    dcterms:title "Platts Assessments Methodology Guide"@en ;
+    dsbp:accessDate "2026-12-05"^^xsd:date .
+
+<https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "November 2026"@en ;
+    dcterms:publisher "Argus Media"@en ;
+    dcterms:title "Argus US Products Methodology and Specifications Guide"@en ;
+    dsbp:accessDate "2026-12-05"^^xsd:date .
+
+<https://www.opis.com/wp-content/uploads/2026/08/OPIS-Spot-Price-Assessment-General-Methodology.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "August 2026"@en ;
+    dcterms:publisher "Oil Price Information Service (OPIS)"@en ;
+    dcterms:title "OPIS Spot Price Assessment General Methodology"@en ;
+    dsbp:accessDate "2026-12-05"^^xsd:date .
+
+<https://www.spglobal.com/energy/en/pricing-benchmarks/our-methodology/subscriber-notes/071026-platts-corrects-july-9-fob-med-gasoline-assessment> a dcterms:BibliographicResource ;
+    dcterms:issued "2026-07-10"^^xsd:date ;
+    dcterms:publisher "S&P Global Energy"@en ;
+    dcterms:title "Platts corrects July 9 FOB MED gasoline assessment"@en ;
+    dsbp:accessDate "2026-12-05"^^xsd:date .
+
+<https://www.spglobal.com/energy/en/pricing-benchmarks/our-methodology/subscriber-notes/111026-platts-corrects-brazilian-gasoline-assessments-for-nov-9> a dcterms:BibliographicResource ;
+    dcterms:issued "2026-11-10"^^xsd:date ;
+    dcterms:publisher "S&P Global Energy"@en ;
+    dcterms:title "Platts corrects Brazilian Gasoline assessments for Nov. 9"@en ;
+    dsbp:accessDate "2026-12-05"^^xsd:date .

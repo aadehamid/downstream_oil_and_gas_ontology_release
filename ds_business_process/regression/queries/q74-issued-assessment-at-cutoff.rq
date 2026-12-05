@@ -1,0 +1,62 @@
+# Q74. Which issue of the specified market assessment was available at the cutoff?
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX ex: <https://example.org/market-version-fixture/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?cutoff ?result ?version ?priceRecord WHERE {
+    VALUES (?observation ?publisher ?kind ?cutoff) {
+        (ex:assessment ex:publisher ex:close "2026-09-15T14:00:00Z"^^xsd:dateTime)
+        (ex:assessment ex:publisher ex:close "2026-09-15T15:00:00Z"^^xsd:dateTime)
+        (ex:assessment ex:publisher ex:close "2026-09-15T16:00:00Z"^^xsd:dateTime)
+        (ex:assessment ex:publisher ex:close "2026-09-15T16:30:00Z"^^xsd:dateTime)
+    }
+
+    OPTIONAL {
+        ?candidate a dsbp:IssuedAssessmentVersion ;
+            dsbp:versionOfAssessment ?observation ;
+            dcterms:publisher ?publisher ;
+            dsbp:issuedPriceKind ?kind ;
+            dsbp:assessmentIssuedAt ?time .
+        FILTER (DATATYPE(?time) = xsd:dateTime && ?time <= ?cutoff)
+        FILTER NOT EXISTS {
+            ?later a dsbp:IssuedAssessmentVersion ;
+                dsbp:versionOfAssessment ?observation ;
+                dcterms:publisher ?publisher ;
+                dsbp:issuedPriceKind ?kind ;
+                dsbp:assessmentIssuedAt ?laterTime .
+            FILTER (DATATYPE(?laterTime) = xsd:dateTime && ?laterTime > ?time && ?laterTime <= ?cutoff)
+        }
+    }
+
+    # A date without a timezone may cover midnight in any offset from +14 to -14.
+    # Ignore a coarse date only when it is entirely ahead of the cutoff or behind the latest timed issue.
+    BIND(EXISTS {
+        ?uncertain a dsbp:IssuedAssessmentVersion ;
+            dsbp:versionOfAssessment ?observation ;
+            dcterms:publisher ?publisher ;
+            dsbp:issuedPriceKind ?kind .
+        OPTIONAL { ?uncertain dsbp:assessmentIssuedAt ?date }
+        FILTER (
+            !BOUND(?date) ||
+            (DATATYPE(?date) = xsd:date &&
+             xsd:dateTime(CONCAT(STR(?date), "T00:00:00+14:00")) <= ?cutoff &&
+             (!BOUND(?time) ||
+              xsd:dateTime(CONCAT(STR(?date), "T00:00:00-14:00")) +
+                  "P1D"^^xsd:dayTimeDuration > ?time))
+        )
+    } || (BOUND(?candidate) && EXISTS {
+        ?tied a dsbp:IssuedAssessmentVersion ;
+            dsbp:versionOfAssessment ?observation ;
+            dcterms:publisher ?publisher ;
+            dsbp:issuedPriceKind ?kind ;
+            dsbp:assessmentIssuedAt ?tiedTime .
+        FILTER (?tied != ?candidate && ?tiedTime = ?time)
+    }) AS ?uncertainOrder)
+
+    BIND(IF(?uncertainOrder, "indeterminate", IF(BOUND(?candidate), "issued", "no-known-issue")) AS ?result)
+    BIND(IF(?result = "issued", ?candidate, ?unbound) AS ?version)
+    OPTIONAL {
+        ?candidate dsbp:externalPriceRecord ?priceRecord .
+        FILTER (?result = "issued")
+    }
+}

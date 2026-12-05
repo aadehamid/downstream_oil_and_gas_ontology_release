@@ -32,3 +32,82 @@ def test_market_observation_requires_assessment_time_and_methodology_version():
         assert not validate(missing, shacl_graph=shapes, inference="none")[0]
     graph.add((OBSERVATION, DS.priceValue, Literal("1.23", datatype=XSD.decimal)))
     assert not validate(graph, shacl_graph=shapes, inference="none")[0]
+
+
+FIXTURE = Path(__file__).with_name("fixtures") / "issued-assessment-versions.ttl"
+EX = Namespace("https://example.org/market-version-fixture/")
+ISSUANCE = DS.assessmentIssuedAt
+QUESTION = "q74-issued-assessment-at-cutoff"
+
+
+def test_issued_versions_use_their_own_shape_and_evidence():
+    ontology = PROJECT / "ontology/market-data"
+    shapes = Graph().parse(ontology / "market-data-shapes.ttl")
+    data = Graph().parse(ontology / "market-data.ttl").parse(FIXTURE)
+    conforms, _, report = validate(data, shacl_graph=shapes, inference="none")
+    assert conforms, report
+
+    for predicate, value in (
+        (ISSUANCE, Literal("2026-09-15T16:00:00", datatype=XSD.dateTime)),
+        (ISSUANCE, Literal("2026-09-15T14:00:00Z", datatype=XSD.dateTime)),
+        (DS.versionOfAssessment, EX.anotherAssessment),
+        (DS.issuedPriceKind, EX.highKind),
+        (DCTERMS.publisher, EX.anotherPublisher),
+        (DS.correctsIssuedVersion, EX.correction),
+        (DS.priceValue, Literal("1.23", datatype=XSD.decimal)),
+    ):
+        altered = data + Graph()
+        altered.set((EX.correction, predicate, value))
+        assert not validate(altered, shacl_graph=shapes, inference="none")[0], predicate
+
+    untyped = data + Graph()
+    untyped.remove((EX.correction, RDF.type, DS.IssuedAssessmentVersion))
+    assert not validate(untyped, shacl_graph=shapes, inference="none")[0]
+
+    data.remove((EX.correction, DCTERMS.source, None))
+    assert not validate(data, shacl_graph=shapes, inference="none")[0]
+    data.add((EX.correction, DCTERMS.source, EX.correctedPublication))
+    data.remove((EX.correction, ISSUANCE, None))
+    data.remove((EX.correction, DS.externalPriceRecord, None))
+    assert validate(data, shacl_graph=shapes, inference="none")[0]
+
+
+def test_at_cutoff_orders_issued_versions_and_retains_uncertainty():
+    from ds_business_process.validation.dsbp_checks import competency_questions
+
+    regression = PROJECT / "regression"
+    data = Graph().parse(FIXTURE)
+    assert competency_questions(data, regression / "queries", regression / "answers", [QUESTION]) == []
+    query = (regression / "queries" / f"{QUESTION}.rq").read_text()
+
+    def answers(graph):
+        rows = list(graph.query(query))
+        keyed = {row.cutoff.toPython().strftime("%H:%M"): (str(row.result), row.version, row.priceRecord)
+                 for row in rows}
+        assert len(keyed) == len(rows) == 4
+        return keyed
+
+    original = ("issued", EX.original, EX.originalPriceRecord)
+    uncertain = ("indeterminate", None, None)
+    missing = ("no-known-issue", None, None)
+    date_only = data + Graph()
+    date_only.set((EX.correction, ISSUANCE, Literal("2026-09-15", datatype=XSD.date)))
+    assert set(answers(date_only).values()) == {uncertain}
+    date_only.set((EX.correction, ISSUANCE, Literal("2026-09-17", datatype=XSD.date)))
+    assert answers(date_only)["16:30"] == original
+    date_only.set((EX.correction, ISSUANCE, Literal("2026-09-16", datatype=XSD.date)))
+    # September 16 in UTC+14 can already have started by the UTC afternoon of September 15.
+    assert answers(date_only)["14:00"] == uncertain
+    date_only.set((EX.correction, ISSUANCE, Literal("2026-09-14", datatype=XSD.date)))
+    assert answers(date_only)["15:00"] == original
+
+    unknown = data + Graph()
+    unknown.remove((EX.correction, ISSUANCE, None))
+    assert set(answers(unknown).values()) == {uncertain}
+    tied = data + Graph()
+    tied.set((EX.correction, ISSUANCE, Literal("2026-09-15T14:10:00Z", datatype=XSD.dateTime)))
+    assert answers(tied) == {"14:00": missing, "15:00": uncertain, "16:00": uncertain, "16:30": uncertain}
+
+    only_identity = data + Graph()
+    only_identity.remove((EX.correction, DS.externalPriceRecord, None))
+    assert answers(only_identity)["16:30"] == ("issued", EX.correction, None)

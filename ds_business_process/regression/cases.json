@@ -237,5 +237,16 @@
     "fixtures": [
       "batches/B61-logical-model/fixtures/fuel-sustainability-evidence.ttl"
     ]
+  },
+  "market-issuance": {
+    "modules": [
+      "market-data"
+    ],
+    "queries": [
+      "q74-issued-assessment-at-cutoff"
+    ],
+    "fixtures": [
+      "batches/B33-market-data-module/fixtures/issued-assessment-versions.ttl"
+    ]
   }
 }
