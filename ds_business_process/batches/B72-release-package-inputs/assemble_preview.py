@@ -16,6 +16,7 @@ from rdflib.namespace import DCTERMS
 import yaml
 
 import build_index
+from core_reports import write_reports
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
@@ -125,6 +126,10 @@ def assemble(out, version):
             if (not isomorphic(Graph().parse(folder / f"{module}.ttl"), Graph().parse(folder / f"{module}.jsonld"))
                     or not isomorphic(Graph().parse(shapes), Graph().parse(folder / "shapes.ttl"))):
                 raise ValueError(f"{module}: a packaged RDF or shapes graph differs on round trip.")
+            if module == "core":
+                write_reports(folder)
+                if problems := build_package.check_packages.check_package(releases, module, version):
+                    raise ValueError("Core reports: " + "; ".join(problems))
             pins[module] = version
             print(f"{module}: package bytes and RDF round trips verified", flush=True)
         catalog, findings = build_catalog.build(releases, "Downstream Oil and Gas Business Process Ontology 1.0",

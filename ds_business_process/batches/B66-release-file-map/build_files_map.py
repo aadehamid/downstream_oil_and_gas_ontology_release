@@ -81,13 +81,14 @@ def verify_package_artifacts(root, index, index_builder):
     from rdflib.compare import isomorphic
     from rdflib.namespace import DCAT, DCTERMS, OWL, RDF
 
-    scripts = REPO / "skills/ontology/scripts"
-    sys.path.insert(0, str(scripts))
+    scripts = [str(REPO / "skills/ontology/scripts"), str(HERE.parent / "B72-release-package-inputs")]
+    sys.path[:0] = scripts
     try:
         import build_catalog
         import build_package
+        from core_reports import verify_reports
     finally:
-        sys.path.remove(str(scripts))
+        del sys.path[:len(scripts)]
 
     spec = importlib.util.spec_from_file_location(
         "migration_core_stage", HERE.parent / "B70-core-release-shapes/stage_core.py")
@@ -153,6 +154,10 @@ def verify_package_artifacts(root, index, index_builder):
         jsonld = index_builder.read_package_file(root, relative.with_suffix(".jsonld"))
         if jsonld != build_package.jsonld(build_package.stable_graph(actual)).encode("utf-8"):
             raise ValueError(f"{module}: JSON-LD differs from the packaged ontology graph.")
+        if module == "core":
+            contents = turtle(index_builder.read_package_file(root, records["catalog"]["path"]))
+            verify_reports(actual, contents, manifest,
+                           lambda name: index_builder.read_package_file(root, relative.with_name(name)))
 
 
 def indexed_targets(root, path, *, preview=False, expected_commit=None):

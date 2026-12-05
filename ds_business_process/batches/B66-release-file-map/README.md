@@ -20,4 +20,4 @@ The [history check](verify_core_fact_history.py) verifies the predecessor's publ
 python3 ds_business_process/batches/B66-release-file-map/verify_core_fact_history.py
 ```
 
-The current Core package reports will describe the neutral graph. Their counts will use definitions for that graph. The predecessor's exact report files stay at the pinned baseline. [DCAT distributions](https://www.w3.org/TR/vocab-dcat-3/#Class:Distribution)
+The Core package includes two [reports from its neutral graph](../B72-release-package-inputs/core_reports.py). `canonical-facts.csv` gives one row for each canonical fact, including its relationship, evidence basis, evidence source IRIs and citation IRIs. `counts.json` counts concepts with a taxonomy level, the deprecated subset, canonical facts by predicate and distinct evidence sources across the facts. These are counts of the current graph. The predecessor's exact report files stay at the pinned baseline. [DCAT distributions](https://www.w3.org/TR/vocab-dcat-3/#Class:Distribution)
