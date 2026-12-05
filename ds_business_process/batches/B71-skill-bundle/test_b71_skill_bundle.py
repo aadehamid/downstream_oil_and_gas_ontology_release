@@ -1,0 +1,75 @@
+"""Check the copied skill content, preserved modes and exact predecessor coverage."""
+
+import csv
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import subprocess
+
+import pytest
+
+HERE = Path(__file__).resolve().parent
+spec = importlib.util.spec_from_file_location("b71_skills", HERE / "stage_skills.py")
+bundle = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(bundle)
+
+
+def test_stage_copies_pinned_blobs_and_maps_every_predecessor_skill_file(tmp_path):
+    shared = tmp_path / "shared"
+    shared.mkdir()
+    subprocess.run(["git", "init", "-q", str(shared)], check=True)
+    bundle.git(shared, "config", "core.autocrlf", "false")
+    baseline = bundle.tracked(bundle.REPO, bundle.BASELINE, "skills")
+    changed = "skills/ontology/SKILL.md"
+    for source, target in bundle.SKILL_ROOTS.items():
+        for path, (mode, blob) in baseline.items():
+            if not path.startswith(target + "/") or path in bundle.LOCAL_COPIES:
+                continue
+            output = shared / (source + path.removeprefix(target))
+            output.parent.mkdir(parents=True, exist_ok=True)
+            contents = bundle.git(bundle.REPO, "cat-file", "blob", blob)
+            output.write_bytes(contents + b"\nChanged in the approved example.\n" if path == changed else contents)
+            output.chmod(int(mode, 8) & 0o777)
+    bundle.git(shared, "add", "skills")
+    bundle.git(shared, "-c", "user.name=fixture", "-c", "user.email=fixture@example.org",
+               "commit", "-qm", "Fixture skill source")
+    head = bundle.git(shared, "rev-parse", "HEAD").decode().strip()
+    out = tmp_path / "bundle"
+    assert bundle.stage(shared, head, out) == len(baseline)
+    manifest = json.loads((out / "migration/skills-source.json").read_text(encoding="utf-8"))
+    with (out / "migration/skills-files.csv").open(encoding="utf-8", newline="") as stream:
+        rows = {row["path"]: row for row in csv.DictReader(stream)}
+    assert rows.keys() == baseline.keys()
+    assert rows[changed]["disposition"] == "migrate-generalized"
+    assert {path for path, row in rows.items() if row["disposition"] != "migrate-as-is"} == {changed}
+    for entry in manifest:
+        file = out / entry["path"]
+        assert hashlib.sha256(file.read_bytes()).hexdigest() == entry["sha256"]
+        if os.name != "nt":
+            assert file.stat().st_mode & 0o777 == int(entry["mode"], 8) & 0o777
+    with pytest.raises(ValueError, match="already exists"):
+        bundle.stage(shared, head, out)
+
+    receipt = tmp_path / "expected-source.json"
+    receipt.write_bytes((out / "migration/skills-source.json").read_bytes())
+    assert bundle.verify(out, receipt) == {entry["path"] for entry in manifest}
+
+    changed_file = out / changed
+    original = changed_file.read_bytes()
+    changed_file.write_bytes(original + b"unreviewed content")
+    with pytest.raises(ValueError, match="differs from its receipt"):
+        bundle.verify(out, receipt)
+    changed_file.write_bytes(original)
+
+    unexpected = out / "skills" / "unrecorded.py"
+    unexpected.touch()
+    with pytest.raises(ValueError, match="Unrecorded files: skills/unrecorded.py"):
+        bundle.verify(out, receipt)
+    unexpected.unlink()
+
+    if os.name != "nt":
+        changed_file.chmod(0o755 if changed_file.stat().st_mode & 0o111 == 0 else 0o644)
+        with pytest.raises(ValueError, match="wrong Git mode"):
+            bundle.verify(out, receipt)

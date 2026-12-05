@@ -115,6 +115,21 @@ def verified_viewer_targets(root, index, *, preview):
     return verified
 
 
+def verified_skill_targets(root, repo, tracked):
+    receipt = "ds_business_process/migration/skills-source.json"
+    committed = regular_target(repo, receipt)
+    assembled = root / "migration" / "skills-source.json"
+    if not assembled.exists() and not assembled.is_symlink() and not (root / "skills").exists():
+        return {}
+    if committed is None or (tracked is not None and receipt not in tracked):
+        raise ValueError("Skill verification needs the source checkout's tracked receipt.")
+    spec = importlib.util.spec_from_file_location(
+        "release_skills", HERE.parent / "B71-skill-bundle/stage_skills.py")
+    skills = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(skills)
+    return {path: path for path in skills.verify(root, committed)}
+
+
 def package_alias(row):
     """Resolve the older ledgers' module-local names to their packaged artifacts."""
     target = row["target_path"]
@@ -147,6 +162,8 @@ def audit(rows, expected, repo, release=None, release_targets=None, *, tracked_t
         if old in VIEWER_MIGRATIONS and (disposition, row["kind"], target) != (
                 "migrate-generalized", "rebuilt", f"ds_business_process/{old}"):
             findings.append(f"Invalid assembled viewer disposition: {old}")
+        if old.startswith("skills/") and disposition in ("migrate-as-is", "migrate-generalized") and target != old:
+            findings.append(f"Invalid assembled skill target: {old} -> {target}")
         if disposition == "exclude":
             if row["kind"] != "excluded" or target:
                 findings.append(f"Invalid exclusion: {old}")
@@ -157,7 +174,7 @@ def audit(rows, expected, repo, release=None, release_targets=None, *, tracked_t
                 kinds = {"as-is"} if disposition == "migrate-as-is" else {"generalized", "rebuilt"}
                 if row["kind"] not in kinds:
                     findings.append(f"Wrong migration kind: {old} -> {row['kind']}")
-            alias = old if old in VIEWER_MIGRATIONS else package_alias(row)
+            alias = old if old in VIEWER_MIGRATIONS or old.startswith("skills/") else package_alias(row)
             root = release if alias else repo
             if alias:
                 target = (release_targets or {}).get(alias, "")
@@ -227,6 +244,7 @@ def main():
                                    expected_commit=commit if not args.inventory else None) if release else {})
         if release:
             aliases.update(verified_viewer_targets(release, args.package_index.resolve(), preview=args.preview))
+            aliases.update(verified_skill_targets(release, repo, tracked))
         resolved, missing, findings = audit(
             rows, expected, repo, release, aliases, tracked_targets=tracked, predecessor_modes=predecessor_modes)
     except (OSError, ValueError, subprocess.CalledProcessError) as error:

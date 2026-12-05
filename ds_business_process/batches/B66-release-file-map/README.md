@@ -7,3 +7,5 @@ For a package target, record `releases/<module>/<artifact>` in the ledger. The b
 The final file map requires full coverage and an assembled release with a verified index for the same source commit. The migration review still needs to confirm exclusion decisions and the semantic equivalence of each replacement. File existence alone does not prove that a migration preserves behavior.
 
 A superseded row may identify a successor. The inventory verifies that successor like any other target. In final-map mode the builder checks that the migration ledgers and source-tree targets belong to the selected Git commit. A successor path is a trace of the replacement. Release approval follows the migration review.
+
+The audit reads skill targets from the assembled bundle. The source checkout's skill receipt pins the expected paths, file bytes and Git modes, and the bundle carries its own matching copy.
