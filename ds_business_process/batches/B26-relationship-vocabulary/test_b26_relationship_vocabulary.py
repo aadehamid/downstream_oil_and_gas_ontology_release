@@ -332,6 +332,7 @@ LATER = {"batches/B30-system-module/sources.csv", "batches/B31-organization-modu
          "batches/B40-finance-tax/sources.csv",  # batch B40, DSBP-DEC-0115, adds 3
          "batches/B50-lact-boundary/sources.csv",  # batch B50, DSBP-DEC-0130, adds 3
          "batches/B42-logistics-operations/sources.csv",
+         "batches/B58-commercial-hydrocarbon-lifecycle/sources.csv",
          "batches/B46-transport-lanes/sources.csv",
          "batches/B47-handoff-chain/sources.csv",
          "batches/B48-refining-depth/sources.csv",

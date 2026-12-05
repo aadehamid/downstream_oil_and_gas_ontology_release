@@ -1,0 +1,5 @@
+cf1635195036ce876169d814e91987f04f7f9bb85d8f40c98474f1a15330eaed  ontology/value-stream/value-stream.ttl
+daf7ef06cc80425fc62f21812f1ee76145d64e5224a417da2071aaa8f830d46c  ontology/value-stream/manifest.json
+9fdf62970d8fb1bc7c3aaf954533cf5bb81b9983ddf699dcacb733a710bc551b  ontology/value-stream/CHANGELOG.md
+30d4e85b29a04166a8a22b99fe78f7331e066bd458ca91e40a6a7d91afe12764  migration/value-stream-term-map.csv
+6d1d47b763f2509ae714bf190c3c3840d500135bc7001aa88420497535aecc54  migration/value-stream-approved.txt

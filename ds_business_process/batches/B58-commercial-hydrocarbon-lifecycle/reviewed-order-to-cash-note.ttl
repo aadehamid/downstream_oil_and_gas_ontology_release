@@ -1,0 +1,3 @@
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<https://w3id.org/ds-bp/ontology/stream/order-to-cash> skos:note "Evidence class I (interpretation). The grouping of work into stages and the stages' sorting order are the model's arrangement, not a sequence every sale follows. Public evidence for the linked processes varies. The Order to Cash review is complete across DSBP-DEC-0137 through DSBP-DEC-0143, as amended by DSBP-DEC-0144. The Commercial Hydrocarbon Lifecycle review is recorded separately in DSBP-DEC-0146 to DSBP-DEC-0149. The inherited stage structure follows DSBP-DEC-0109 and decision pack 2, MV-S-4 and MV-S-6."@en .
