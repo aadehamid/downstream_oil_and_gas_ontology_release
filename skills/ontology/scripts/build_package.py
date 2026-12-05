@@ -243,8 +243,13 @@ def jsonld(g):
                 for subject in g.subjects()}
     converted = {identifier: {"@id": identifier} for identifier in subjects.values()}
     for subject, identifier in subjects.items():
+        node = converted[identifier]
         for predicate, value in g.predicate_objects(subject):
-            converter.add_to_node(g, subject, predicate, value, converted[identifier], converted)
+            if predicate == RDF.type and not isinstance(value, URIRef):
+                # JSON-LD @type accepts strings. Use the full predicate for RDF terms that need an object.
+                node.setdefault(str(RDF.type), []).append(converter.to_raw_value(g, subject, value, converted))
+            else:
+                converter.add_to_node(g, subject, predicate, value, node, converted)
     nodes = list(converted.values())
     for node in nodes:
         for key, value in node.items():
