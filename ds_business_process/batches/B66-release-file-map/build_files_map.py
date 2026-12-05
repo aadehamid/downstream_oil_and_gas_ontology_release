@@ -1,0 +1,174 @@
+"""Verify the file migration against the frozen predecessor and the assembled release."""
+
+import argparse
+from collections import Counter
+import csv
+import importlib.util
+import json
+from pathlib import Path, PurePosixPath
+import subprocess
+import tempfile
+
+HERE = Path(__file__).resolve().parent
+PROJECT = HERE.parents[1]
+REPO = PROJECT.parent
+BASELINE = "ddf6b68b614c8ae5cdaeb935fe435562bf2678d0"
+COLUMNS = (
+    "path", "disposition", "kind", "target_path", "reason", "basis",
+    "company_terms", "env_names", "old_ns_iris", "credential_like",
+)
+
+
+def baseline_git(repo, *args):
+    return subprocess.check_output(["git", "--no-replace-objects", *args], cwd=repo)
+
+
+def baseline_paths(repo):
+    raw = baseline_git(repo, "ls-tree", "-rz", "--name-only", BASELINE)
+    return {path.decode("utf-8") for path in raw.split(bytes(1)) if path}
+
+
+def collect(shards):
+    rows = []
+    for shard in shards:
+        with shard.open(newline="", encoding="utf-8") as stream:
+            reader = csv.DictReader(stream)
+            if reader.fieldnames != list(COLUMNS):
+                raise ValueError(f"Unexpected file map columns: {shard}")
+            for row in reader:
+                if None in row or any(value is None for value in row.values()):
+                    raise ValueError(f"Incomplete file map row: {shard}:{reader.line_num}")
+                rows.append(row)
+    return sorted(rows, key=lambda row: row["path"])
+
+
+def regular_target(root, name):
+    relative = PurePosixPath(name)
+    if (not name or relative.is_absolute() or relative.as_posix() != name
+            or ".." in relative.parts or ":" in name or chr(92) in name):
+        return None
+    path = root.joinpath(*relative.parts)
+    return path if path.resolve() == path and path.is_file() else None
+
+
+def indexed_targets(root, path, *, preview=False, expected_commit=None):
+    spec = importlib.util.spec_from_file_location(
+        "migration_package_index", HERE.parent / "B72-release-package-inputs/build_index.py")
+    index_builder = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(index_builder)
+    index = index_builder.verify_reviewed_index(root, path, allow_preview=preview)
+    if expected_commit and index["commit"] != expected_commit:
+        raise ValueError("The verified package index does not describe the source checkout commit.")
+    files = {}
+    for module, records in index["packageRecords"].items():
+        manifest_path = PurePosixPath(records["manifest"]["path"])
+        manifest = json.loads(index_builder.read_package_file(root, manifest_path))
+        for name in (*manifest["files"], manifest_path.name):
+            files[f"releases/{module}/{name}"] = manifest_path.with_name(name).as_posix()
+    return files
+
+
+
+def package_alias(row):
+    """Resolve the older ledgers' module-local names to their packaged artifacts."""
+    target = row["target_path"]
+    if target.startswith("releases/"):
+        return target
+    source = PurePosixPath(row["path"]).parts
+    if len(source) != 6 or source[:3] != ("business_architecture", "ontology", "releases"):
+        return None
+    _, _, _, module, _, name = source
+    artifacts = {"CHANGELOG.md", "catalog.ttl", "manifest.json", "shapes.ttl", f"{module}.ttl", f"{module}.jsonld"}
+    if row["disposition"] != "migrate-generalized" or name not in artifacts:
+        return None
+    local_path = f"ds_business_process/ontology/{module}/"
+    local_name = f"{module}-shapes.ttl" if name == "shapes.ttl" else name
+    if target in (local_path + name, local_path + local_name):
+        return f"releases/{module}/{name}"
+    return None
+
+
+def audit(rows, expected, repo, release=None, package_targets=None):
+    counts = Counter(row["path"] for row in rows)
+    missing = sorted(expected - counts.keys())
+    findings = [f"Unknown predecessor path: {path}" for path in sorted(counts.keys() - expected)]
+    findings += [f"Duplicate disposition: {path}" for path, count in sorted(counts.items()) if count > 1]
+    resolved = []
+    for row in rows:
+        old, target, disposition = (row[name] for name in ("path", "target_path", "disposition"))
+        if not row["reason"].strip() or not row["basis"].strip():
+            findings.append(f"Missing reason or basis: {old}")
+        if disposition in ("exclude", "superseded"):
+            if row["kind"] != "excluded" or target:
+                findings.append(f"Invalid exclusion or supersession: {old}")
+        elif disposition in ("migrate-as-is", "migrate-generalized"):
+            root = repo
+            alias = package_alias(row)
+            if alias:
+                root = release
+                target = (package_targets or {}).get(alias, "")
+            artifact = regular_target(root, target) if root else None
+            if artifact is None:
+                findings.append(f"Missing or unsafe target: {old} -> {row['target_path']}")
+            elif disposition == "migrate-as-is" and old in expected:
+                if artifact.read_bytes() != baseline_git(repo, "cat-file", "blob", f"{BASELINE}:{old}"):
+                    findings.append(f"As-is target differs from the predecessor: {old}")
+        else:
+            findings.append(f"Unknown disposition: {old} -> {disposition}")
+        resolved.append(dict(row, target_path=target))
+    return resolved, missing, findings
+
+
+def write_map(path, rows):
+    with tempfile.NamedTemporaryFile(mode="w", newline="", encoding="utf-8", dir=path.parent,
+                                     delete=False) as stream:
+        temporary = Path(stream.name)
+        try:
+            writer = csv.DictWriter(stream, fieldnames=COLUMNS, lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(rows)
+            stream.flush()
+            temporary.replace(path)
+        finally:
+            temporary.unlink(missing_ok=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--inventory", action="store_true", help="print an audit without writing a file map")
+    parser.add_argument("--preview", action="store_true", help="allow a marked preview index during an inventory")
+    parser.add_argument("--release-tree", type=Path)
+    parser.add_argument("--package-index", type=Path)
+    parser.add_argument("--out", type=Path, default=PROJECT / "migration/files.csv")
+    args = parser.parse_args()
+    if bool(args.release_tree) != bool(args.package_index) or (args.preview and not args.inventory):
+        parser.error("Provide the release tree and package index together. --preview requires --inventory.")
+    if not args.inventory and not args.release_tree:
+        parser.error("The final map requires an assembled release and its verified package index.")
+    repo = REPO.resolve()
+    release = args.release_tree.resolve() if args.release_tree else None
+    try:
+        rows = collect(sorted((PROJECT / "migration").glob("*-files.csv")))
+        expected = baseline_paths(repo)
+        commit = baseline_git(repo, "rev-parse", "HEAD").decode().strip()
+        if not args.inventory and baseline_git(repo, "status", "--porcelain", "--untracked-files=no"):
+            raise ValueError("The final file map requires a clean tracked source checkout.")
+        aliases = (indexed_targets(release, args.package_index, preview=args.preview,
+                                   expected_commit=commit if not args.inventory else None) if release else {})
+        resolved, missing, findings = audit(rows, expected, repo, release, aliases)
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        parser.exit(1, f"{error}\n")
+    print(f"{len(expected) - len(missing)} of {len(expected)} predecessor paths recorded.")
+    for path in missing:
+        print(f"Missing predecessor path: {path}")
+    for finding in findings:
+        print(finding)
+    if missing or findings:
+        return 1
+    if not args.inventory:
+        write_map(args.out, resolved)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

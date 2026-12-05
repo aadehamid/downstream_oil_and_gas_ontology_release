@@ -1,0 +1,7 @@
+# Predecessor file migration
+
+The inventory reads the pinned KPI Store 1.2 Git tree and the current file ledgers. It reports missing or duplicate predecessor entries, invalid dispositions, and missing or unsafe targets. Files marked as-is must match the frozen predecessor byte for byte.
+
+For a package target, record `releases/<module>/<artifact>` in the ledger. The builder resolves it to the exact version and bytes from the verified package index. Older ledgers that point from a versioned package to the corresponding module-local artifact use the same package resolution. Use `--inventory` to inspect partial coverage and `--preview` to audit an explicitly marked preview index.
+
+The final file map requires full coverage and an assembled release with a verified index for the same source commit. The migration review still needs to confirm exclusion decisions and the semantic equivalence of each replacement. File existence alone does not prove that a migration preserves behavior.

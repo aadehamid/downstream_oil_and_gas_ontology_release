@@ -1,0 +1,9 @@
+path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like
+business_architecture/ontology/market-data/shapes.ttl,migrate-generalized,generalized,ds_business_process/ontology/market-data/market-data-shapes.ttl,"Validate the generalized market observations, price bases and calculation recipes.",GOAL.md done line 5,,,,
+business_architecture/ontology/market-data/vocabulary.ttl,migrate-generalized,generalized,ds_business_process/ontology/market-data/market-data.ttl,"Define market terms, recipes and related concepts in the reference namespace.",GOAL.md done line 5,,,,
+business_architecture/ontology/releases/market-data/1.1.0/CHANGELOG.md,migrate-generalized,rebuilt,releases/market-data/CHANGELOG.md,Rebuild this artifact from the selected neutral module package.,GOAL.md done line 5,,,,
+business_architecture/ontology/releases/market-data/1.1.0/catalog.ttl,migrate-generalized,rebuilt,releases/market-data/catalog.ttl,Rebuild this artifact from the selected neutral module package.,GOAL.md done line 5,,,,
+business_architecture/ontology/releases/market-data/1.1.0/manifest.json,migrate-generalized,rebuilt,releases/market-data/manifest.json,Rebuild this artifact from the selected neutral module package.,GOAL.md done line 5,,,,
+business_architecture/ontology/releases/market-data/1.1.0/market-data.jsonld,migrate-generalized,rebuilt,releases/market-data/market-data.jsonld,Rebuild this artifact from the selected neutral module package.,GOAL.md done line 5,,,,
+business_architecture/ontology/releases/market-data/1.1.0/market-data.ttl,migrate-generalized,rebuilt,releases/market-data/market-data.ttl,Rebuild this artifact from the selected neutral module package.,GOAL.md done line 5,,,,
+business_architecture/ontology/releases/market-data/1.1.0/shapes.ttl,migrate-generalized,rebuilt,releases/market-data/shapes.ttl,Rebuild this artifact from the selected neutral module package.,GOAL.md done line 5,,,,

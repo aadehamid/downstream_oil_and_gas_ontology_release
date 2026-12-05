@@ -1,0 +1,3 @@
+path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like
+.gitattributes,migrate-as-is,as-is,.gitattributes,Keep the predecessor repository's text and binary file rules.,GOAL.md done line 5,,,,
+conftest.py,migrate-as-is,as-is,conftest.py,Keep the predecessor test discovery setup.,GOAL.md done line 5,,,,
