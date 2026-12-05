@@ -1,0 +1,12 @@
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix process: <https://w3id.org/ds-bp/ontology/process/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+process:DSBP-P-999999 a skos:Concept ;
+    skos:prefLabel "Release shape example"@en ;
+    skos:notation "DSBP-P-999999" ;
+    skos:inScheme <https://w3id.org/ds-bp/ontology/modules/core> ;
+    dsbp:taxonomyLevel 0 ;
+    dsbp:governanceStatus <https://w3id.org/ds-bp/ontology/governance-status/candidate> ;
+    dsbp:holdStatus <https://w3id.org/ds-bp/ontology/hold-status/no-hold> ;
+    dsbp:lifecycleStatus <https://w3id.org/ds-bp/ontology/lifecycle-status/active> .
