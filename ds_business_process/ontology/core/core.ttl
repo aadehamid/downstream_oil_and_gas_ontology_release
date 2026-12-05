@@ -6809,7 +6809,7 @@ Out of scope: Enterprise KPI approval, publication, and governance (KPI Store wo
     dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/marketing> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
     dsbp:keyInputFlow "KPI Store classification rules"@en,
-        "The channel-communication strategies (DSBP-P-000479..-6)"@en,
+        "The channel-communication strategies (DSBP-P-000479, DSBP-P-000480, DSBP-P-000481, DSBP-P-000482, DSBP-P-000483, DSBP-P-000484)"@en,
         "stewarded metric definitions (DSBP-P-000426)"@en ;
     dsbp:planningLevel <https://w3id.org/ds-bp/ontology/planning-level/tactical> ;
     dsbp:primaryOutputFlow "The communications measurement framework (evidence-layer, KPI Store-routed)"@en ;
@@ -7760,7 +7760,7 @@ Out of scope: Execution (DSBP-P-000570) | release authorization (accountable app
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
     dsbp:keyInputFlow "Campaign packages (DSBP-P-000534)"@en,
         "approval status (accountable approvers)"@en,
-        "brand direction and standards (DSBP-P-000433, via -3-7)"@en ;
+        "brand direction and standards (DSBP-P-000433, via DSBP-P-000537)"@en ;
     dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/event-driven> ;
     dsbp:primaryOutputFlow "Release-ready brand deliverables handed to execution with recorded readiness"@en ;
     dsbp:primaryPurpose "The brand's voice produced and released exactly as approved."@en ;

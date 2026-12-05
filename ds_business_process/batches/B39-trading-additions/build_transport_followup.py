@@ -39,6 +39,9 @@ def build(placements=None):
     dangling = sorted(str(process) for process in set(graph.subjects(DS.transportMode)) - current_processes)
     if dangling:
         raise ValueError(f"Retired processes still have Transport Mode placements: {', '.join(dangling)}")
+    multi_mode = {DS["process/DSBP-P-000297"], DS["process/DSBP-P-000310"]}
+    if still_tagged := sorted(str(process) for process in multi_mode if (process, DS.transportMode, None) in graph):
+        raise ValueError(f"Multi-mode survivors still have Transport Mode placements: {', '.join(still_tagged)}")
     marine = DS["transport-mode/marine"]
     note = graph.value(marine, SKOS.scopeNote, any=False)
     if note is None or str(note).count(STALE_MARINE_NOTE) != 1:

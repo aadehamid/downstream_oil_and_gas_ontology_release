@@ -23,10 +23,9 @@ declarative lists the script applies, so the integrator can re-chain it on anoth
   compliance monitoring), with the passages read on sec.gov.
 * `text-edits.csv`: exact sentence edits to other processes, each refused when its old text is not in the field once.
 
-After the lists, every other process's definition, scope note, key inputs, primary output and primary purpose that
-cites a removed process is re-pointed to the survivor: "Old Label (CM-...)" becomes "New Label (CM-...)", a bare removed
-code becomes the survivor's code, and a repeated survivor in one list collapses to one. A relabeled process's old label,
-cited with its code, takes its new label the same way. History (editorial notes, change notes) is left as written.
+The script expands inherited compact references against the predecessor IDs. It redirects active references to the
+surviving processes and writes them with stable process IDs. It checks the required source phrases again after
+normalization. Editorial notes and change notes retain their historical citations.
 
 A removed process leaves the core. Its labels become the survivor's alternative labels, its sources, key inputs,
 cadences and examples join the survivor's, its editorial notes are kept on the survivor with a prefix naming it, and a
@@ -401,41 +400,44 @@ def update_map(rows: list[dict], merges: list[dict], survivors: list[dict], rela
 
 
 NEUTRAL_SHORT_RUN = re.compile(r"\b(DSBP-P-\d{6})((?:/\d+)+)\b")
-NEUTRAL_SHORT_RANGE = re.compile(r"\b(DSBP-P-\d{6}) through -(\d+)\b")
+NEUTRAL_SHORT_RANGE = re.compile(r"\b(DSBP-P-\d{6})(?: through |\.\.)-(\d+)\b")
+LEGACY_SHORT_RUN = re.compile(r"\b(CM-\d+(?:-\d+)*)((?:/\d+)+)\b")
+LEGACY_SHORT_RANGE = re.compile(r"\b(CM-\d+(?:-\d+)*)(?: through |\.\.)-(\d+)\b")
 
 
-def expand_neutral_short_runs(graph, codes_by_id, targets):
-    """Expand numeric sibling suffixes left by predecessor reference normalization."""
-    def resolve(match):
-        neutral, suffixes = match.groups()
-        predecessor = codes_by_id[neutral].rsplit("-", 1)[0]
-        siblings = [targets[f"{predecessor}-{suffix}"] for suffix in suffixes.split("/")[1:]]
-        return ", ".join(dict.fromkeys([neutral, *siblings]))
+def expand_compact_references(graph, code_of):
+    """Expand references against their original stems before merges redirect individual IDs."""
+    codes_by_id = {f"DSBP-P-{ident}": code for ident, code in code_of.items()}
+    ids_by_code = {code: ident for ident, code in codes_by_id.items()}
 
-    def resolve_range(match):
-        neutral, last = match.groups()
-        stem, first = codes_by_id[neutral].rsplit("-", 1)
+    def resolve_run(code, suffixes):
+        stem = code.rsplit("-", 1)[0]
+        return ", ".join([ids_by_code[code], *(ids_by_code[f"{stem}-{suffix}"] for suffix in suffixes.split("/")[1:])])
+
+    def resolve_range(code, last):
+        stem, first = code.rsplit("-", 1)
         if int(last) < int(first):
-            raise ValueError(f"Invalid predecessor reference range: {match.group()}")
-        return ", ".join(dict.fromkeys(targets[f"{stem}-{number}"] for number in range(int(first), int(last) + 1)))
+            raise ValueError(f"Invalid predecessor reference range: {code} through -{last}")
+        return ", ".join(ids_by_code[f"{stem}-{number}"] for number in range(int(first), int(last) + 1))
 
     changed = set()
-    for subject in d.processes(graph):
-        for predicate in TEXT_FIELDS:
-            for literal in list(graph.objects(subject, predicate)):
-                expanded = NEUTRAL_SHORT_RUN.sub(resolve, str(literal))
-                updated = NEUTRAL_SHORT_RANGE.sub(resolve_range, expanded)
-                if updated != str(literal):
-                    graph.remove((subject, predicate, literal))
-                    graph.add((subject, predicate, Literal(updated, lang=literal.language, datatype=literal.datatype)))
-                    changed.add(d.local_id(str(subject)))
+    for predicate in TEXT_FIELDS:
+        for subject, literal in list(graph.subject_objects(predicate)):
+            updated = NEUTRAL_SHORT_RUN.sub(lambda m: resolve_run(codes_by_id[m[1]], m[2]), str(literal))
+            updated = LEGACY_SHORT_RUN.sub(lambda m: resolve_run(m[1], m[2]), updated)
+            updated = NEUTRAL_SHORT_RANGE.sub(lambda m: resolve_range(codes_by_id[m[1]], m[2]), updated)
+            updated = LEGACY_SHORT_RANGE.sub(lambda m: resolve_range(m[1], m[2]), updated)
+            if updated != str(literal):
+                graph.remove((subject, predicate, literal))
+                graph.add((subject, predicate, Literal(updated, lang=literal.language, datatype=literal.datatype)))
+                changed.add(d.local_id(str(subject)))
     return changed
 
 
 
 def apply(g: rdflib.Graph, rows: list[dict]) -> tuple[list[dict], set[str], list[str]]:
     """Applies the batch to g in place. Returns the new migration map, what check V3 must approve, and the neutral IDs
-    of the other processes whose text a re-point changed."""
+    of the processes whose active references changed."""
     merges, survivors = read_merges(), _rows("survivors.csv")
     relabels, additions = _rows("relabels.csv"), _rows("additions.csv")
     related, edits, fidelity = _rows("related.csv"), _rows("text-edits.csv"), _rows("fidelity.csv")
@@ -452,13 +454,14 @@ def apply(g: rdflib.Graph, rows: list[dict]) -> tuple[list[dict], set[str], list
     cited = cite(g, _rows("quotes.csv"))
     written = (SKOS.definition, SKOS.scopeNote, d.DSBP.primaryPurpose, d.DSBP.primaryOutputFlow)
     skip = {node(s["id"]): written for s in survivors} | {node(a["id"]): TEXT_FIELDS for a in additions}
+    expanded = expand_compact_references(g, code_of)
     changed = repoint(g, merges, renamed, code_of, label_of, skip)
     tidy(g, _rows("input-tidy.csv"), {m["survivor"] for m in merges})
     successor = {str(node(m["removed"])): str(node(m["survivor"])) for m in merges}
     text_rows = [{**row, "new_iri": successor.get(row["new_iri"], row["new_iri"])} for row in rows]
     targets = PREVIOUS.current_reference_targets(text_rows)
     normalized = PREVIOUS.update_current_references(g, text_rows, predicates=TEXT_FIELDS)
-    normalized |= expand_neutral_short_runs(g, {f"DSBP-P-{ident}": code for ident, code in code_of.items()}, targets)
+    normalized |= expanded
     check_fidelity(g, merges, fidelity, targets)
     active_ids = {d.local_id(str(subject)) for subject in d.processes(g)}
     preexisting_ids = active_ids - {f"DSBP-P-{addition['id']}" for addition in additions}
@@ -477,7 +480,7 @@ def apply(g: rdflib.Graph, rows: list[dict]) -> tuple[list[dict], set[str], list
 
 def build() -> tuple:
     """B56's core with this batch applied, with its term, source and fact maps and removals list; the migration map and
-    approved list with this batch's rows; and the IDs a re-point changed."""
+    approved list with this batch's rows; and the IDs whose active references changed."""
     g, rows, approved, term_rows, source_rows, fact_rows, removals, _ = before()
     rows, added, changed = apply(g, rows)
     DOMAIN_EVIDENCE.enrich(g)

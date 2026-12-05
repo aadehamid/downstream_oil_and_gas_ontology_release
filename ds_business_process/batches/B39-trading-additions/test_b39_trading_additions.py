@@ -294,18 +294,41 @@ def test_replay_collapses_merged_citations_and_preserves_both_claim_steps(built)
     assert ", -5" not in claims
 
 
-def test_active_fields_have_no_legacy_codes_or_broken_slash_suffixes(built):
+def test_active_fields_have_no_legacy_or_stranded_suffixes(built):
+    import re
+
     graph = built[0]
+    stranded = re.compile(r"DSBP-P-\d{6}(?:(?:/\d+)|(?: through |\.\.)-\d+|, via -\d)")
+    legacy = re.compile(r"\bCM[- ]\d+(?:[-.]\d+)+")
     assert not [
         (str(subject), str(text))
         for subject in d.processes(graph)
         for predicate in b39.TEXT_FIELDS
         for text in graph.objects(subject, predicate)
-        if any(pattern.search(str(text)) for pattern in
-               (b39.PREVIOUS.REFERENCE, b39.NEUTRAL_SHORT_RUN, b39.NEUTRAL_SHORT_RANGE))
+        if stranded.search(str(text)) or legacy.search(str(text))
     ]
+    assert Literal("The channel-communication strategies (DSBP-P-000479, DSBP-P-000480, DSBP-P-000481, "
+                   "DSBP-P-000482, DSBP-P-000483, DSBP-P-000484)", lang="en") in set(
+        graph.objects(node("000485"), d.DSBP.keyInputFlow)
+    )
+    assert Literal("brand direction and standards (DSBP-P-000433, via DSBP-P-000537)", lang="en") in set(
+        graph.objects(node("000531"), d.DSBP.keyInputFlow)
+    )
     strategy = str(graph.value(node("000426"), SKOS.scopeNote, any=False))
     assert "DSBP-P-000432, DSBP-P-000455" in strategy
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("DSBP-P-000384/3", "DSBP-P-000392, DSBP-P-000385"),
+    ("DSBP-P-000298 through -6", "DSBP-P-000297, DSBP-P-000302"),
+    ("CM-1-2-3-1-2..-6", "DSBP-P-000297, DSBP-P-000302"),
+])
+def test_a_compact_reference_uses_the_retired_heads_predecessor_stem(before, text, expected):
+    graph = copy(before[0])
+    subject = node("000485")
+    graph.add((subject, d.DSBP.keyInputFlow, Literal(f"Inputs ({text})", lang="en")))
+    b39.apply(graph, before[1])
+    assert (subject, d.DSBP.keyInputFlow, Literal(f"Inputs ({expected})", lang="en")) in graph
 
 
 def test_history_is_left_as_written(before, built):
@@ -372,6 +395,29 @@ def test_a_merge_whose_fidelity_words_are_missing_is_refused(built, code_of):
     mutated = {**original, "words": "a phrase no survivor holds"}
     with pytest.raises(ValueError, match=f"{original['removed']}:.*is not in"):
         b39.check_fidelity(graph, MERGES, [mutated if entry is original else entry for entry in FIDELITY], target_ids)
+
+
+def test_apply_rejects_corrupted_reference_after_fidelity_normalization(before, monkeypatch):
+    from re import search
+
+    original = next(row for row in FIDELITY if "(CM-" in row["words"])
+    code = search(r"CM-\d+(?:-\d+)*", original["words"])[0]
+    survivor = next(row["survivor"] for row in MERGES if row["removed"] == original["removed"])
+    field = b39.FIELDS[original["survivor_field"]]
+    update = b39.PREVIOUS.update_current_references
+
+    def damage_active_field(graph, rows, predicates):
+        changed = update(graph, rows, predicates)
+        target = b39.PREVIOUS.current_reference_targets(rows)[code]
+        subject = node(survivor)
+        old = next(value for value in graph.objects(subject, field) if target in str(value))
+        graph.remove((subject, field, old))
+        graph.add((subject, field, Literal(str(old).replace(target, "DSBP-P-999999"), lang=old.language)))
+        return changed
+
+    monkeypatch.setattr(b39.PREVIOUS, "update_current_references", damage_active_field)
+    with pytest.raises(ValueError, match=rf"{original['removed']}:.*is not in"):
+        b39.apply(copy(before[0]), before[1])
 
 
 def test_a_removed_process_without_fidelity_rows_is_refused(built):
@@ -496,7 +542,7 @@ def test_the_readme_states_the_figures(counts):
     assert figures(r"relabels N processes", text) == [c["relabels"]]
     assert figures(r"links N pairs", text) == [c["related"]]
     assert figures(r"The fidelity table has N rows", text) == [c["fidelity"]]
-    assert figures(r"re-points citations in N processes", text) == [c["repointed"]]
+    assert figures(r"updates active references in N processes", text) == [c["repointed"]]
     assert figures(r"from N processes to N", text) == [c["before"], c["after"]]
     assert figures(r"V5 stays at N", text) == [V5]
     assert figures(r"N sentences are edited by hand", text) == [len(rows("text-edits.csv"))]
@@ -583,6 +629,8 @@ def test_transport_followup_preserves_only_live_placements_and_all_modes(before,
     ("duplicate", "must occur once"),
     ("unknown placement", "must occur once"),
     ("dangling", "Retired processes still have Transport Mode placements"),
+    ("000297", "Multi-mode survivors still have Transport Mode placements"),
+    ("000310", "Multi-mode survivors still have Transport Mode placements"),
 ])
 def test_transport_followup_rejects_invalid_placement_dispositions(transport_followup, problem, message):
     placements = rows("transport-placements.csv")
@@ -591,9 +639,31 @@ def test_transport_followup_rejects_invalid_placement_dispositions(transport_fol
     elif problem == "unknown placement":
         placements[0]["process"] = "DSBP-P-999999"
     else:
-        placements = [placement for placement in placements if placement["process"] != "DSBP-P-000298"]
+        omitted = "000298" if problem == "dangling" else problem
+        placements = [placement for placement in placements if placement["process"] != f"DSBP-P-{omitted}"]
     with pytest.raises(ValueError, match=message):
         transport_followup.build(placements)
+
+
+def test_transport_followup_refuses_an_unrecognized_marine_note(transport_followup, monkeypatch):
+    load = transport_followup.load
+
+    def with_changed_note(name, path):
+        module = load(name, path)
+        if name == "transport_predecessor":
+            build_module = module.build_module
+
+            def build_changed_module(core):
+                graph = build_module(core)
+                graph.set((d.DSBP["transport-mode/marine"], SKOS.scopeNote, Literal("Changed note", lang="en")))
+                return graph
+
+            monkeypatch.setattr(module, "build_module", build_changed_module)
+        return module
+
+    monkeypatch.setattr(transport_followup, "load", with_changed_note)
+    with pytest.raises(ValueError, match="historical Marine scope note changed"):
+        transport_followup.build()
 
 
 # The applied batch: the release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050) -----------
@@ -617,7 +687,7 @@ def fresh_build(tmp_path_factory):
     return paths
 
 
-# B42 owns the working Core byte comparison. B39 still reproduces its reviewed predecessor snapshot.
+# B42 compares the working files. These hashes pin the corrected B39 build before B42.
 def test_the_historical_core_snapshot_is_reproduced(fresh_build):
     expected = {
         "core-approved.txt": "44d2104d1c956c68eec7d31f551f6fc68a2136bf4f6846c4982d010337db2d14",
@@ -626,7 +696,7 @@ def test_the_historical_core_snapshot_is_reproduced(fresh_build):
         "core-removals.txt": "05f7df059e6bee94fd0c9e381dfb60f4ea917d075a216b60bb770c8aa70311f4",
         "core-source-map.csv": "9419f2b14258f38b1115eba52676b2c675487e73b4137f62b848d1506a598fe1",
         "core-term-map.csv": "2348870649aea4c4208097ba757bc750d3729e5b7007d3daee6592a4a9aa2a91",
-        "core.ttl": "eb1e41b1370b68ea2fd3507dfedb99b90d50529dddc60c8455aacd2f6edce874",
+        "core.ttl": "dd6c276066edef43532d623c9a9a4a982d290698d45b5ea5ba984868e86caa96",
     }
     assert {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in fresh_build.values()} == expected
 
