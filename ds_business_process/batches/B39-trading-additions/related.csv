@@ -1,0 +1,9 @@
+a,b,trim,why
+000265,000620,T28,"both assess creditworthiness: of trading counterparties (Perform Counterparty Credit Reviews) and of customers (Establish Credit Limit & Risk Code); decision pack 7, Part 8"
+000266,000620,T28,"both set credit limits: for trading counterparties and for customers; decision pack 7, Part 8"
+000268,000621,T28,"both calculate credit exposure: for trading counterparties and for customers; decision pack 7, Part 8"
+000271,000621,T28,"both monitor exposure against limits: for trading counterparties and for customers; decision pack 7, Part 8"
+000270,000622,T28,"both analyze credit risk at portfolio level, with concentrations and stress: for trading and for customer credit; decision pack 7, Part 8"
+000338,000642,T28,both apply cash receipts to open receivables: trading receivables and governed customer receivables; enabling H-5
+000239,000597,T9,"trading counterparty records and commercial customer master records are kept apart, each by its own process; commercial H15"
+000239,000624,T9,counterparty onboarding initiates the sanctions and KYC clearances that KYC due diligence executes; commercial H15

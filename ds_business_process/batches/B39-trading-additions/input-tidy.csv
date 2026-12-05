@@ -1,0 +1,8 @@
+id,input,why
+000352,Registered inbound claims,the survivor registers inbound claims itself since T8
+000352,own actualized time facts (CM-1-2-3-1-1),repeats 'actualized time facts (CM-1-2-3-1-1)'
+000392,Exchange positions and entitlements,the survivor monitors exchange positions itself since T11
+000307,contract and index prices,repeats 'contract and index pricing terms'
+000307,contract and index pricing,repeats 'contract and index pricing terms'
+000307,contract pricing,repeats 'contract and index pricing terms'
+000307,contract pricing terms,repeats 'contract and index pricing terms'
