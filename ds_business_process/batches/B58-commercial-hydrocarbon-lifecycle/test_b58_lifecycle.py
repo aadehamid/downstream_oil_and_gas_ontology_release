@@ -82,3 +82,44 @@ def test_lifecycle_preserves_competency_answers_and_conforms(outputs):
     manifest = json.loads(outputs["manifest"])
     assert set(manifest["requires"]) == set(builder.DEPENDENCIES)
     assert "DSBP-DEC-0158" in manifest["decisions"]
+
+
+@pytest.mark.parametrize(("change", "message"), [
+    ("empty", "Incomplete Lifecycle flow dispositions"),
+    ("duplicate", "Unapproved or repeated Lifecycle flow"),
+    ("wrong scope", "Unapproved or repeated Lifecycle flow"),
+    ("wrong decision", "Invalid Lifecycle flow disposition"),
+    ("no source", "Invalid Lifecycle flow evidence"),
+    ("empty reason", "Invalid Lifecycle flow evidence"),
+    ("wrong predecessor", "Lifecycle flow does not trace to its predecessor"),
+    ("absent", "Lifecycle flow absent from the candidate"),
+])
+def test_invalid_flow_dispositions_leave_the_graph_untouched(change, message):
+    import csv
+
+    base = builder.b57.build()
+    graph = Graph().parse(data=base["module"], format="turtle")
+    baseline = builder.b57.b34.load_baseline()
+    term_map = list(csv.DictReader(base["map"].splitlines()))
+    rows = list(csv.DictReader((HERE / "flow-dispositions.csv").read_text(encoding="utf-8").splitlines()))
+    if change == "empty":
+        rows.clear()
+    elif change == "duplicate":
+        rows.append(dict(rows[0]))
+    elif change == "wrong scope":
+        rows[0]["subject"] = str(builder.DSBP["value-stream-process/otc-create-distribute-bill"])
+    elif change == "wrong decision":
+        rows[0]["decision"] = "DSBP-DEC-0149"
+    elif change == "no source":
+        rows[0]["primary_source"] = ""
+    elif change == "empty reason":
+        rows[0]["reason"] = " "
+    elif change == "wrong predecessor":
+        rows[0]["baseline_object"] = rows[0]["baseline_subject"]
+    elif change == "absent":
+        from rdflib import URIRef
+        graph.remove(tuple(URIRef(rows[0][name]) for name in ("subject", "predicate", "object")))
+    before = set(graph)
+    with pytest.raises(ValueError, match=message):
+        builder.withhold_unsupported_flows(graph, baseline, term_map, rows)
+    assert set(graph) == before
