@@ -873,6 +873,8 @@ def test_refresh_keeps_the_rechecked_phmsa_passage_and_source_date(tmp_path, mon
     refresh_inputs.write(scratch_batch / "rechecked-rows.csv", refresh_inputs.QUOTE_COLUMNS, [rechecked])
     research = tmp_path / "research"
     research.mkdir()
+    for name in refresh_inputs.COPIED:
+        copyfile(HERE / "inputs" / name, research / name)
     fields = ("id", "final_url", "source_url", "title", "publisher", "date_or_version", "access_date",
               "verify_verdict", "tier", "verified_passage", "passage", "read_method", "read_mode")
     old = {"id": "WC3", "title": "An earlier, much longer publisher heading for the trend and incident resources",
@@ -886,7 +888,7 @@ def test_refresh_keeps_the_rechecked_phmsa_passage_and_source_date(tmp_path, mon
         writer.writerow({**old, "id": "WA92", "verify_verdict": "snippet", "read_method": "search-snippet",
                          "passage": "An unopened result.", "access_date": "2026-12-05"})
 
-    refresh_inputs.main(research, copy=False)
+    refresh_inputs.main(research)
 
     quote, = [row for row in read_csv(scratch_batch / "quotes.csv") if row["id"] == "WC3"]
     assert quote == rechecked
