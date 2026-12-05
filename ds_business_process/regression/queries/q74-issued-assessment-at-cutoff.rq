@@ -11,50 +11,78 @@ SELECT DISTINCT ?cutoff ?result ?version ?priceRecord WHERE {
         (ex:assessment ex:publisher ex:close "2026-09-15T16:30:00Z"^^xsd:dateTime)
     }
 
+    # A timestamp is a point. An unzoned publication date may span UTC+14 through UTC-14.
+    # Its upper bound is exclusive. An invalid or ambiguous date supplies no bounds.
     OPTIONAL {
         ?candidate a dsbp:IssuedAssessmentVersion ;
             dsbp:versionOfAssessment ?observation ;
             dcterms:publisher ?publisher ;
-            dsbp:issuedPriceKind ?kind ;
-            dcterms:issued ?time .
-        FILTER (DATATYPE(?time) = xsd:dateTime && ?time <= ?cutoff)
+            dsbp:issuedPriceKind ?kind .
+        OPTIONAL {
+            ?candidate dcterms:issued ?candidateTime .
+            FILTER NOT EXISTS {
+                ?candidate dcterms:issued ?secondValue .
+                FILTER (!sameTerm(?candidateTime, ?secondValue))
+            }
+        }
+        BIND(DATATYPE(?candidateTime) = xsd:date && REGEX(STR(?candidateTime), "^[0-9]{4}-[0-9]{2}-[0-9]{2}$") AS ?candidateDay)
+        BIND(IF(DATATYPE(?candidateTime) = xsd:dateTime && REGEX(STR(?candidateTime), "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]+)?(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))$"),
+                 xsd:dateTime(STR(?candidateTime)), ?unbound) AS ?candidateInstant)
+        BIND(IF(?candidateDay, xsd:dateTime(CONCAT(STR(?candidateTime), "T00:00:00+14:00")),
+                 ?candidateInstant) AS ?candidateStart)
+        BIND(IF(?candidateDay, xsd:dateTime(CONCAT(STR(?candidateTime), "T00:00:00-14:00")),
+                 ?unbound) AS ?candidateMidnight)
+        FILTER (IF(?candidateDay, ?candidateMidnight <= (?cutoff - "P1D"^^xsd:dayTimeDuration),
+                                 ?candidateInstant <= ?cutoff))
         FILTER NOT EXISTS {
-            ?later a dsbp:IssuedAssessmentVersion ;
+            ?other a dsbp:IssuedAssessmentVersion ;
                 dsbp:versionOfAssessment ?observation ;
                 dcterms:publisher ?publisher ;
-                dsbp:issuedPriceKind ?kind ;
-                dcterms:issued ?laterTime .
-            FILTER (DATATYPE(?laterTime) = xsd:dateTime && ?laterTime > ?time && ?laterTime <= ?cutoff)
+                dsbp:issuedPriceKind ?kind .
+            OPTIONAL {
+                ?other dcterms:issued ?otherTime .
+                FILTER NOT EXISTS {
+                    ?other dcterms:issued ?secondValue .
+                    FILTER (!sameTerm(?otherTime, ?secondValue))
+                }
+            }
+            BIND(DATATYPE(?otherTime) = xsd:date && REGEX(STR(?otherTime), "^[0-9]{4}-[0-9]{2}-[0-9]{2}$") AS ?otherDay)
+            BIND(IF(DATATYPE(?otherTime) = xsd:dateTime && REGEX(STR(?otherTime), "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]+)?(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))$"),
+                     xsd:dateTime(STR(?otherTime)), ?unbound) AS ?otherInstant)
+            BIND(IF(?otherDay, xsd:dateTime(CONCAT(STR(?otherTime), "T00:00:00+14:00")),
+                     ?otherInstant) AS ?otherStart)
+            BIND(IF(?otherDay, xsd:dateTime(CONCAT(STR(?otherTime), "T00:00:00-14:00")),
+                     ?unbound) AS ?otherMidnight)
+            FILTER (?other != ?candidate)
+            # All possible instants of a competing issue must be after the cutoff or before the candidate.
+            FILTER (
+                !(BOUND(?otherStart) && ?otherStart > ?cutoff) &&
+                !COALESCE(IF(?otherDay, ?otherMidnight <= (?candidateStart - "P1D"^^xsd:dayTimeDuration),
+                                       ?otherInstant < ?candidateStart), false)
+            )
         }
     }
 
-    # A date without a timezone may cover midnight in any offset from +14 to -14.
-    # Ignore a coarse date only when it is entirely ahead of the cutoff or behind the latest timed issue.
-    BIND(EXISTS {
-        ?uncertain a dsbp:IssuedAssessmentVersion ;
+    BIND(IF(BOUND(?candidate), "issued", IF(EXISTS {
+        ?possible a dsbp:IssuedAssessmentVersion ;
             dsbp:versionOfAssessment ?observation ;
             dcterms:publisher ?publisher ;
             dsbp:issuedPriceKind ?kind .
-        OPTIONAL { ?uncertain dcterms:issued ?date }
-        FILTER (
-            !BOUND(?date) ||
-            (DATATYPE(?date) = xsd:date &&
-             xsd:dateTime(CONCAT(STR(?date), "T00:00:00+14:00")) <= ?cutoff &&
-             (!BOUND(?time) ||
-              xsd:dateTime(CONCAT(STR(?date), "T00:00:00-14:00")) +
-                  "P1D"^^xsd:dayTimeDuration > ?time))
-        )
-    } || (BOUND(?candidate) && EXISTS {
-        ?tied a dsbp:IssuedAssessmentVersion ;
-            dsbp:versionOfAssessment ?observation ;
-            dcterms:publisher ?publisher ;
-            dsbp:issuedPriceKind ?kind ;
-            dcterms:issued ?tiedTime .
-        FILTER (?tied != ?candidate && ?tiedTime = ?time)
-    }) AS ?uncertainOrder)
-
-    BIND(IF(?uncertainOrder, "indeterminate", IF(BOUND(?candidate), "issued", "no-known-issue")) AS ?result)
-    BIND(IF(?result = "issued", ?candidate, ?unbound) AS ?version)
+        OPTIONAL {
+            ?possible dcterms:issued ?possibleTime .
+            FILTER NOT EXISTS {
+                ?possible dcterms:issued ?secondValue .
+                FILTER (!sameTerm(?possibleTime, ?secondValue))
+            }
+        }
+        BIND(DATATYPE(?possibleTime) = xsd:date && REGEX(STR(?possibleTime), "^[0-9]{4}-[0-9]{2}-[0-9]{2}$") AS ?possibleDay)
+        BIND(IF(DATATYPE(?possibleTime) = xsd:dateTime && REGEX(STR(?possibleTime), "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]+)?(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))$"),
+                 xsd:dateTime(STR(?possibleTime)), ?unbound) AS ?possibleInstant)
+        BIND(IF(?possibleDay, xsd:dateTime(CONCAT(STR(?possibleTime), "T00:00:00+14:00")),
+                 ?possibleInstant) AS ?possibleStart)
+        FILTER (!BOUND(?possibleStart) || ?possibleStart <= ?cutoff)
+    }, "indeterminate", "no-known-issue")) AS ?result)
+    BIND(?candidate AS ?version)
     OPTIONAL {
         ?candidate dsbp:externalPriceRecord ?priceRecord .
         FILTER (?result = "issued")

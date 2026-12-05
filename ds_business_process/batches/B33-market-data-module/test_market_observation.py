@@ -72,6 +72,34 @@ def test_issued_versions_use_their_own_shape_and_evidence():
     assert validate(data, shacl_graph=shapes, inference="none")[0]
 
 
+
+def test_correction_chain_rejects_provably_backwards_issuance():
+    ontology = PROJECT / "ontology/market-data"
+    shapes = Graph().parse(ontology / "market-data-shapes.ttl")
+    graph = Graph().parse(ontology / "market-data.ttl").parse(FIXTURE)
+    graph.set((EX.correction, ISSUANCE, Literal("2026-09-14", datatype=XSD.date)))
+    graph.set((EX.original, ISSUANCE, Literal("2026-09-15T14:00:00Z", datatype=XSD.dateTime)))
+    conforms, _, report = validate(graph, shacl_graph=shapes, inference="none")
+    assert not conforms
+    assert "earlier version of the same publisher" in report
+
+    # Missing precision on the middle link cannot hide an impossible order across the chain.
+    graph.remove((EX.original, ISSUANCE, None))
+    graph.set((EX.correction, ISSUANCE, Literal("2026-09-15T14:00:00Z", datatype=XSD.dateTime)))
+    ancestor = EX.older
+    for predicate in (RDF.type, DS.versionOfAssessment, DCTERMS.publisher, DS.issuedPriceKind, DCTERMS.source):
+        graph.add((ancestor, predicate, graph.value(EX.original, predicate)))
+    graph.add((EX.original, DS.correctsIssuedVersion, ancestor))
+    graph.add((ancestor, ISSUANCE, Literal("2026-09-17", datatype=XSD.date)))
+    conforms, _, report = validate(graph, shacl_graph=shapes, inference="none")
+    assert not conforms
+    assert "earlier version of the same publisher" in report
+
+    graph.set((ancestor, ISSUANCE, Literal("2026-09-16", datatype=XSD.date)))
+    conforms, _, report = validate(graph, shacl_graph=shapes, inference="none")
+    assert conforms, report
+
+
 def test_issued_version_fixtures_supply_core_citation_metadata():
     data = Graph().parse(FIXTURE)
     shapes = Graph().parse(PROJECT / "ontology/core/core-shapes.ttl")
@@ -114,6 +142,27 @@ def test_at_cutoff_orders_issued_versions_and_retains_uncertainty():
     assert answers(date_only)["14:00"] == uncertain
     date_only.set((EX.correction, ISSUANCE, Literal("2026-09-14", datatype=XSD.date)))
     assert answers(date_only)["15:00"] == original
+    assert answers(date_only)["14:00"] == ("issued", EX.correction, EX.correctedPriceRecord)
+
+    date_only.set((EX.original, ISSUANCE, Literal("2026-09-11", datatype=XSD.date)))
+    date_only.set((EX.correction, ISSUANCE, Literal("2026-09-13", datatype=XSD.date)))
+    assert set(answers(date_only).values()) == {uncertain}
+    date_only.set((EX.original, ISSUANCE, Literal("2026-09-10", datatype=XSD.date)))
+    assert set(answers(date_only).values()) == {("issued", EX.correction, EX.correctedPriceRecord)}
+
+    for invalid in (
+        Literal("2026-09-15T16:00:00", datatype=XSD.dateTime, normalize=False),
+        Literal("2026-09-15Z", datatype=XSD.date, normalize=False),
+        Literal("2026-09-15T16:00:00+15:00", datatype=XSD.dateTime, normalize=False),
+        Literal("2026-09-31", datatype=XSD.date, normalize=False),
+    ):
+        malformed = data + Graph()
+        malformed.set((EX.correction, ISSUANCE, invalid))
+        assert set(answers(malformed).values()) == {uncertain}, invalid
+
+    duplicate = data + Graph()
+    duplicate.add((EX.correction, ISSUANCE, Literal("2026-09-17T16:00:00Z", datatype=XSD.dateTime)))
+    assert set(answers(duplicate).values()) == {uncertain}
 
     unknown = data + Graph()
     unknown.remove((EX.correction, ISSUANCE, None))

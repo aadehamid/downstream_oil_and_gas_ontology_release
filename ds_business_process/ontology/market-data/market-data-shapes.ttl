@@ -250,12 +250,17 @@ shp:IssuedAssessmentVersion a sh:NodeShape ;
                             dsbp:issuedPriceKind ?kind .
                     }
                 } UNION {
-                    $this dsbp:correctsIssuedVersion ?earlier ;
+                    $this dsbp:correctsIssuedVersion+ ?earlier ;
                         dcterms:issued ?correctionTime .
                     ?earlier dcterms:issued ?originalTime .
-                    FILTER (DATATYPE(?correctionTime) = xsd:dateTime &&
-                            DATATYPE(?originalTime) = xsd:dateTime &&
-                            ?correctionTime < ?originalTime)
+                    BIND(DATATYPE(?correctionTime) = xsd:date AS ?correctionDay)
+                    BIND(IF(?correctionDay, xsd:dateTime(CONCAT(STR(?correctionTime), "T00:00:00-14:00")),
+                            ?unbound) AS ?correctionMidnight)
+                    BIND(IF(DATATYPE(?originalTime) = xsd:date,
+                            xsd:dateTime(CONCAT(STR(?originalTime), "T00:00:00+14:00")),
+                            ?originalTime) AS ?originalStart)
+                    FILTER (IF(?correctionDay, ?correctionMidnight <= (?originalStart - "P1D"^^xsd:dayTimeDuration),
+                             ?correctionTime < ?originalStart))
                 }
             }
         """
