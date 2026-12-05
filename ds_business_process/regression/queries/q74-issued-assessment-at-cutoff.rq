@@ -1,4 +1,4 @@
-# Q74. Which issue of the specified market assessment was available at the cutoff?
+# Q74. Which known issue of the specified market assessment was available at the cutoff?
 PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
 PREFIX ex: <https://example.org/market-version-fixture/>
@@ -16,14 +16,14 @@ SELECT DISTINCT ?cutoff ?result ?version ?priceRecord WHERE {
             dsbp:versionOfAssessment ?observation ;
             dcterms:publisher ?publisher ;
             dsbp:issuedPriceKind ?kind ;
-            dsbp:assessmentIssuedAt ?time .
+            dcterms:issued ?time .
         FILTER (DATATYPE(?time) = xsd:dateTime && ?time <= ?cutoff)
         FILTER NOT EXISTS {
             ?later a dsbp:IssuedAssessmentVersion ;
                 dsbp:versionOfAssessment ?observation ;
                 dcterms:publisher ?publisher ;
                 dsbp:issuedPriceKind ?kind ;
-                dsbp:assessmentIssuedAt ?laterTime .
+                dcterms:issued ?laterTime .
             FILTER (DATATYPE(?laterTime) = xsd:dateTime && ?laterTime > ?time && ?laterTime <= ?cutoff)
         }
     }
@@ -35,7 +35,7 @@ SELECT DISTINCT ?cutoff ?result ?version ?priceRecord WHERE {
             dsbp:versionOfAssessment ?observation ;
             dcterms:publisher ?publisher ;
             dsbp:issuedPriceKind ?kind .
-        OPTIONAL { ?uncertain dsbp:assessmentIssuedAt ?date }
+        OPTIONAL { ?uncertain dcterms:issued ?date }
         FILTER (
             !BOUND(?date) ||
             (DATATYPE(?date) = xsd:date &&
@@ -49,7 +49,7 @@ SELECT DISTINCT ?cutoff ?result ?version ?priceRecord WHERE {
             dsbp:versionOfAssessment ?observation ;
             dcterms:publisher ?publisher ;
             dsbp:issuedPriceKind ?kind ;
-            dsbp:assessmentIssuedAt ?tiedTime .
+            dcterms:issued ?tiedTime .
         FILTER (?tied != ?candidate && ?tiedTime = ?time)
     }) AS ?uncertainOrder)
 

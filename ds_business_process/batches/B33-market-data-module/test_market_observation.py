@@ -36,7 +36,7 @@ def test_market_observation_requires_assessment_time_and_methodology_version():
 
 FIXTURE = Path(__file__).with_name("fixtures") / "issued-assessment-versions.ttl"
 EX = Namespace("https://example.org/market-version-fixture/")
-ISSUANCE = DS.assessmentIssuedAt
+ISSUANCE = DCTERMS.issued
 QUESTION = "q74-issued-assessment-at-cutoff"
 
 
@@ -70,6 +70,20 @@ def test_issued_versions_use_their_own_shape_and_evidence():
     data.remove((EX.correction, ISSUANCE, None))
     data.remove((EX.correction, DS.externalPriceRecord, None))
     assert validate(data, shacl_graph=shapes, inference="none")[0]
+
+
+def test_issued_version_fixtures_supply_core_citation_metadata():
+    data = Graph().parse(FIXTURE)
+    shapes = Graph().parse(PROJECT / "ontology/core/core-shapes.ttl")
+    cited_source = f"{DS}modules/core/shapes/CitedSource"
+    options = dict(shacl_graph=shapes, use_shapes=[cited_source], inference="none")
+    conforms, _, report = validate(data, **options)
+    assert conforms, report
+
+    data.remove((EX.correctedPublication, DCTERMS.title, None))
+    conforms, _, report = validate(data, **options)
+    assert not conforms
+    assert str(EX.correctedPublication) in report or "correctedPublication" in report
 
 
 def test_at_cutoff_orders_issued_versions_and_retains_uncertainty():

@@ -820,14 +820,6 @@ dsbp:issuedPriceKind a owl:ObjectProperty ;
     skos:definition "A relation from an issued assessment version to the price variant it reports, such as a high or low."@en ;
     skos:scopeNote "Use a consistent identifier for each price kind across the issues of an assessment. The provider can supply the identifiers."@en .
 
-dsbp:assessmentIssuedAt a owl:DatatypeProperty ;
-    rdfs:label "assessment issued at"@en ;
-    rdfs:domain dsbp:IssuedAssessmentVersion ;
-    dcterms:source <https://www.spglobal.com/energy/en/pricing-benchmarks/our-methodology/subscriber-notes/111026-platts-corrects-brazilian-gasoline-assessments-for-nov-9>,
-        <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx> ;
-    skos:definition "A publication date or timestamp for the version of the assessment that this record identifies."@en ;
-    skos:scopeNote "Use a date if the evidence supports only day precision. Use a timestamp with an offset when the evidence supports its use. The associated source records the evidence for this issue."@en .
-
 dsbp:externalPriceRecord a owl:ObjectProperty ;
     rdfs:label "external price record"@en ;
     rdfs:domain dsbp:IssuedAssessmentVersion ;

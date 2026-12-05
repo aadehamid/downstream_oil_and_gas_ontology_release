@@ -24,7 +24,7 @@ ex:original a dsbp:IssuedAssessmentVersion ;
     dcterms:publisher ex:publisher ;
     dsbp:issuedPriceKind ex:close ;
     dcterms:source ex:originalPublication ;
-    dsbp:assessmentIssuedAt "2026-09-15T10:10:00-04:00"^^xsd:dateTime ;
+    dcterms:issued "2026-09-15T10:10:00-04:00"^^xsd:dateTime ;
     dsbp:externalPriceRecord ex:originalPriceRecord .
 
 ex:correction a dsbp:IssuedAssessmentVersion ;
@@ -32,7 +32,7 @@ ex:correction a dsbp:IssuedAssessmentVersion ;
     dcterms:publisher ex:publisher ;
     dsbp:issuedPriceKind ex:close ;
     dcterms:source ex:correctedPublication ;
-    dsbp:assessmentIssuedAt "2026-09-15T16:00:00Z"^^xsd:dateTime ;
+    dcterms:issued "2026-09-15T16:00:00Z"^^xsd:dateTime ;
     dsbp:correctsIssuedVersion ex:original ;
     dsbp:externalPriceRecord ex:correctedPriceRecord .
 
@@ -41,18 +41,25 @@ ex:high a dsbp:IssuedAssessmentVersion ;
     dcterms:publisher ex:publisher ;
     dsbp:issuedPriceKind ex:highKind ;
     dcterms:source ex:highPublication ;
-    dsbp:assessmentIssuedAt "2026-09-15T15:05:00Z"^^xsd:dateTime .
+    dcterms:issued "2026-09-15T15:05:00Z"^^xsd:dateTime .
 
 ex:anotherDelivery a dsbp:IssuedAssessmentVersion ;
     dsbp:versionOfAssessment ex:anotherAssessment ;
     dcterms:publisher ex:publisher ;
     dsbp:issuedPriceKind ex:close ;
     dcterms:source ex:anotherDeliveryPublication ;
-    dsbp:assessmentIssuedAt "2026-09-15T15:10:00Z"^^xsd:dateTime .
+    dcterms:issued "2026-09-15T15:10:00Z"^^xsd:dateTime .
 
 ex:anotherIssue a dsbp:IssuedAssessmentVersion ;
     dsbp:versionOfAssessment ex:assessment ;
     dcterms:publisher ex:anotherPublisher ;
     dsbp:issuedPriceKind ex:close ;
     dcterms:source ex:anotherPublisherPublication ;
-    dsbp:assessmentIssuedAt "2026-09-15T15:15:00Z"^^xsd:dateTime .
+    dcterms:issued "2026-09-15T15:15:00Z"^^xsd:dateTime .
+
+ex:methodology a dcterms:BibliographicResource ; dcterms:title "Synthetic methodology" .
+ex:originalPublication a dcterms:BibliographicResource ; dcterms:title "Synthetic original issue" .
+ex:correctedPublication a dcterms:BibliographicResource ; dcterms:title "Synthetic corrected issue" .
+ex:highPublication a dcterms:BibliographicResource ; dcterms:title "Synthetic high assessment issue" .
+ex:anotherDeliveryPublication a dcterms:BibliographicResource ; dcterms:title "Synthetic issue for a different delivery period" .
+ex:anotherPublisherPublication a dcterms:BibliographicResource ; dcterms:title "Synthetic issue from another publisher" .

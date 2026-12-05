@@ -188,7 +188,7 @@ shp:SpotLocation a sh:NodeShape ;
 
 shp:IssuedAssessmentVersion a sh:NodeShape ;
     sh:targetClass dsbp:IssuedAssessmentVersion ;
-    sh:targetSubjectsOf dsbp:versionOfAssessment, dsbp:issuedPriceKind, dsbp:assessmentIssuedAt,
+    sh:targetSubjectsOf dsbp:versionOfAssessment, dsbp:issuedPriceKind,
         dsbp:externalPriceRecord, dsbp:correctsIssuedVersion ;
     sh:class dsbp:IssuedAssessmentVersion ;
     sh:closed true ;
@@ -215,7 +215,7 @@ shp:IssuedAssessmentVersion a sh:NodeShape ;
         sh:nodeKind sh:IRI ;
         sh:minCount 1
     ], [
-        sh:path dsbp:assessmentIssuedAt ;
+        sh:path dcterms:issued ;
         sh:maxCount 1 ;
         sh:or (
             [ sh:datatype xsd:date ; sh:pattern "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" ]
@@ -251,8 +251,8 @@ shp:IssuedAssessmentVersion a sh:NodeShape ;
                     }
                 } UNION {
                     $this dsbp:correctsIssuedVersion ?earlier ;
-                        dsbp:assessmentIssuedAt ?correctionTime .
-                    ?earlier dsbp:assessmentIssuedAt ?originalTime .
+                        dcterms:issued ?correctionTime .
+                    ?earlier dcterms:issued ?originalTime .
                     FILTER (DATATYPE(?correctionTime) = xsd:dateTime &&
                             DATATYPE(?originalTime) = xsd:dateTime &&
                             ?correctionTime < ?originalTime)
