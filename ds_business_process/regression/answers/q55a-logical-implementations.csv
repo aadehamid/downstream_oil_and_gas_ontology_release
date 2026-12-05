@@ -1,0 +1,3 @@
+model,entity,implementation,kind
+https://example.org/logical-model-fixture/catalogExport,https://example.org/logical-model-fixture/customerEntity,https://example.org/logical-model-fixture/sampleCustomerTable,https://w3id.org/ds-bp/ontology/Table
+https://example.org/logical-model-fixture/catalogExport,https://example.org/logical-model-fixture/abstractEntity,,

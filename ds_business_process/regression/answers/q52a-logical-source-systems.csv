@@ -1,0 +1,3 @@
+model,entity,system
+https://example.org/logical-model-fixture/catalogExport,https://example.org/logical-model-fixture/customerEntity,https://example.org/logical-model-fixture/customerSystemCategory
+https://example.org/logical-model-fixture/catalogExport,https://example.org/logical-model-fixture/abstractEntity,

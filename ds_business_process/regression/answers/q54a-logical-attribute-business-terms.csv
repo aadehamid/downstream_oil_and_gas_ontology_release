@@ -1,0 +1,4 @@
+model,entity,attribute,term
+https://example.org/logical-model-fixture/catalogExport,https://example.org/logical-model-fixture/customerEntity,https://example.org/logical-model-fixture/accountNumber,https://w3id.org/ds-bp/ontology/party-role/bill-to
+https://example.org/logical-model-fixture/catalogExport,https://example.org/logical-model-fixture/customerEntity,https://example.org/logical-model-fixture/partitionCode,
+https://example.org/logical-model-fixture/catalogExport,https://example.org/logical-model-fixture/customerEntity,https://example.org/logical-model-fixture/externalIdentifier,

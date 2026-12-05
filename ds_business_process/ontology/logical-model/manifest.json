@@ -35,5 +35,22 @@
     "ontology_sha256": "205a9906222f864eedbffdce219c32959bdb5639f025282fda2b3132e299403d",
     "manifest_sha256": "762cee33fb9207a5d6a6fb9194645f049a4475f0b587c4f89d04fbefdd265169",
     "package_version": "1.0.0-rc.1"
+  },
+  "questions": {
+    "51": [
+      "q51a-entities-about-party"
+    ],
+    "52": [
+      "q52a-logical-source-systems"
+    ],
+    "53": [
+      "q53a-logical-customer-keys"
+    ],
+    "54": [
+      "q54a-logical-attribute-business-terms"
+    ],
+    "55": [
+      "q55a-logical-implementations"
+    ]
   }
 }

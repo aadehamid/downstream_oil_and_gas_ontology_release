@@ -1,0 +1,7 @@
+# A source-system link gives the same association in either direction.
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT DISTINCT ?model ?entity ?system WHERE {
+  ?entity a owl:Class ; dsbp:inModel ?model .
+  OPTIONAL { ?entity dsbp:sourceSystem ?system . }
+}

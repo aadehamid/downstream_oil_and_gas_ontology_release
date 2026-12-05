@@ -27,3 +27,17 @@ ex:alternateKey dsbp:logicalKeyKind key:alternate ;
 ex:partitionCode a owl:DatatypeProperty ; rdfs:domain ex:customerEntity ; rdfs:range xsd:string .
 ex:accountNumber a owl:DatatypeProperty ; rdfs:domain ex:customerEntity ; rdfs:range xsd:string .
 ex:externalIdentifier a owl:DatatypeProperty ; rdfs:domain ex:customerEntity ; rdfs:range xsd:string .
+
+ex:customerEntity dsbp:implementedBy ex:sampleCustomerTable .
+ex:sampleCustomerTable a dsbp:Table .
+
+ex:abstractEntity a owl:Class ;
+    dsbp:inModel ex:catalogExport ;
+    dsbp:describes dsbp:System .
+
+ex:customerShape a <http://www.w3.org/ns/shacl#NodeShape> ;
+    <http://www.w3.org/ns/shacl#targetClass> ex:customerEntity ;
+    <http://www.w3.org/ns/shacl#property> [
+        <http://www.w3.org/ns/shacl#path> ex:accountNumber ;
+        dcterms:subject <https://w3id.org/ds-bp/ontology/party-role/bill-to>
+    ] .
