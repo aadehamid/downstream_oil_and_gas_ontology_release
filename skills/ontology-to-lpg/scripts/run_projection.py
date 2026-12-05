@@ -459,13 +459,29 @@ def input_list(export_dir, data, shapes, names, graph_of=None):
 
 # The rebuild's two checks ---------------------------------------------------------------------------
 
-def literal_terms(path):
+def literal_terms(path, format="nt"):
     from rdflib import Graph, Literal
     from rdflib.namespace import XSD
 
     def plain(t):
         return Literal(str(t)) if isinstance(t, Literal) and t.datatype == XSD.string else t
-    return {tuple(plain(t) for t in triple) for triple in Graph().parse(path, format="nt")}
+    return {tuple(plain(t) for t in triple) for triple in Graph().parse(path, format=format)}
+
+
+def check_export_files(originals, exports):
+    """Check the Turtle files the rebuild will parse against their pinned source graphs."""
+    from rdflib import Graph
+    from rdflib.compare import isomorphic
+
+    def graph(path):
+        result = Graph()
+        for triple in literal_terms(path, format="turtle"):
+            result.add(triple)
+        return result
+
+    for original, exported in zip(originals, exports, strict=True):
+        if original != exported and not isomorphic(graph(original), graph(exported)):
+            raise Failed(f"the candidate export graph differs from its pinned input: {q(original)}")
 
 
 def compare_triples(rebuild, baseline):
@@ -560,6 +576,7 @@ class Driver:
         # The package files the release records read and the manifest that proves them; a rebuild keeps the original's,
         # with catalog.ttl and shapes.ttl beside them, because a store's export holds each graph as a file of its own.
         self.package_files = self.data
+        self.rule_shapes = self.shapes
         self.package_manifest = self.out_file("run-manifest.json")
         self.copied = False
         self.jena = None
@@ -704,7 +721,10 @@ class Driver:
         releases = [] if self.files else ["--releases", self.cfg["releases"]]
         if candidate:
             releases.append("--candidate")
-        self.py("check_projection_rules.py", "check_projection_rules.py", "--config", c, *sh, *releases, *self.data)
+        rule_shapes = [arg for path in self.rule_shapes for arg in ("--shapes", path)] if candidate else sh
+        rule_data = self.package_files if candidate else self.data
+        self.py("check_projection_rules.py", "check_projection_rules.py", "--config", c,
+                *rule_shapes, *releases, *rule_data)
         self.py("validate_data.py", "validate_data.py", "--config", c, *sh, *self.data)
         self.py("build.py merge", "build.py", "merge", "--output", o("merged.ttl"), *self.data)
         self.call("ROBOT reason", ["java", "-jar", jar, "reason", "--reasoner", "ELK", "--input", o("merged.ttl"),
@@ -726,8 +746,7 @@ class Driver:
         """Runs load_verify.py on the local Neo4j, which empties that database first, then has build.py
         check the report against the manifest of the project step. It needs that step's four files."""
         self.need(*PROJECTION_FILES)
-        if self.cfg.get("candidate"):
-            self.same_source()
+        self.check_candidate_source()
         records = self.out_file(RECORDS)
         if os.path.isfile(records):   # the records describe the load they were written for
             os.remove(records)
@@ -750,6 +769,7 @@ class Driver:
         return ["--separator", self.cfg["separator"]] if "separator" in self.cfg else []
 
     def step_review(self):
+        self.check_candidate_source()
         self.py("model_review.py", "model_review.py", *self.local(), "--report", self.out_file("model-review.json"),
                 *self.sep_args())
 
@@ -763,10 +783,12 @@ class Driver:
         self.py("module_tags.py modules", "module_tags.py", "modules", *target, *self.plain(), *self.sep_args(), *self.data)
 
     def step_tags(self):
+        self.check_candidate_source()
         self.need("inferred.nt")
         self.tag_checks(self.local(), write=True)
 
     def step_release_record(self):
+        self.check_candidate_source()
         self.need("projection-report.json")
         self.py("release_record.py records", "release_record.py", "records", "--report", self.out_file("projection-report.json"),
                 "--manifest", self.package_manifest,
@@ -780,10 +802,12 @@ class Driver:
                     *target)
 
     def step_graph_type(self):
+        self.check_candidate_source()
         self.py("build.py graph-type", "build.py", "graph-type", "--config", self.cfg["projection_config"],
                 *self.shape_args(), "--output", self.out_file("graph-type.cypher"), *self.sep_args(), *self.data)
 
     def step_triplestore(self):
+        self.check_candidate_source()
         self.need("inferred.nt", "projection-report.json")
         ds = self.fuseki("triplestore_fuseki")
         self.py("triplestore.py", "triplestore.py", "--gsp", ds, "--query", ds + "/query",
@@ -791,6 +815,7 @@ class Driver:
                 "--report", self.out_file("triplestore-report.json"), *self.data)
 
     def step_copy(self):
+        self.check_candidate_source()
         self.need("projection-report.json", "inferred.nt")
         target_env = self.cfg["target_env"]
         replace = ["--replace"] if self.cfg.get("replace_target") else []
@@ -805,6 +830,7 @@ class Driver:
                 *self.sep_args())
 
     def step_jena(self):
+        self.check_candidate_source()
         os.makedirs(self.out, exist_ok=True)   # rdfstore.py needs its report's folder, and --only jena may be first
         ds = self.jena = self.fuseki("jena")
         self.rdfstore("rdfstore.py roundtrip (Jena)", "roundtrip", "--store", "fuseki", "--gsp", ds + "/data",
@@ -812,6 +838,7 @@ class Driver:
                       *self.store_args())
 
     def step_explore(self):
+        self.check_candidate_source()
         self.need("inferred.nt")
         inferred = self.out_file("inferred.nt")
         ds = self.fuseki("explore_fuseki")
@@ -856,6 +883,8 @@ class Driver:
                               [] if self.files else self.cfg["release_graphs"], graph_of)
             data = [p for kind, p, _ in rows if kind == "data"]
             shapes = [p for kind, p, _ in rows if kind == "shapes"]
+            if self.cfg.get("candidate"):
+                check_export_files(self.data + self.shapes, data + shapes)
             # each exported file keeps its original's graph name
             graphs = {new: self.graphs[old] for old, new in zip(self.data, data)} if self.files else {}
             for kind, p, repo in rows:
@@ -865,6 +894,7 @@ class Driver:
                        inputs=(data, shapes, graphs))
         child.default_shapes = self.default_shapes
         child.package_files = self.package_files
+        child.rule_shapes = self.rule_shapes
         child.package_manifest = self.package_manifest
         steps = ["project", "load", "compare", "tags"] + ([] if self.files else ["release-record"]) + \
                 (["copy"] if "target_env" in self.cfg else []) + \
@@ -883,14 +913,23 @@ class Driver:
                 self.log(f"== rebuild: {q(step)}")
                 getattr(child, "step_" + step.replace("-", "_"))()
 
+    def check_candidate_source(self):
+        if self.cfg.get("candidate"):
+            self.same_source()
+
     def same_source(self):
         """The rebuild compares with out's run, so the inputs must be the ones that run read: every SHA-256
         in out/run-manifest.json still holds."""
         path = self.out_file("run-manifest.json")
         if not os.path.isfile(path):
             raise Failed("no run-manifest.json in out: run project first")
-        with open(path, encoding="utf-8") as f:
-            manifest = json.load(f)
+        try:
+            with open(path, encoding="utf-8") as f:
+                manifest = json.load(f)
+        except (OSError, ValueError) as exc:
+            raise Failed(f"cannot read the run manifest: {q(path)}") from exc
+        if not isinstance(manifest, dict):
+            raise Failed("the run manifest must be a JSON object")
         if self.cfg.get("candidate"):
             if manifest.get("candidate") is not True:
                 raise Failed("the run manifest does not record a completed candidate project run")
@@ -899,10 +938,18 @@ class Driver:
                 raise Failed("the candidate projection configuration differs from the completed project run")
             if manifest.get("projection_files") != {name: sha256_file(self.out_file(name)) for name in PROJECTION_FILES}:
                 raise Failed("the candidate projection files differ from the completed project run")
-        recorded = {e["path"]: e["sha256"] for e in manifest["data"] + manifest["shapes"]}
-        now = {p: sha256_file(p) for p in self.data + self.shapes if os.path.isfile(p)}
-        if recorded != now:
-            raise Failed("the inputs differ from the ones out/run-manifest.json records: run project again first")
+        for key, paths in (("data", self.data), ("shapes", self.shapes)):
+            records = manifest.get(key)
+            if not isinstance(records, list) or any(not isinstance(entry, dict) or
+                    not isinstance(entry.get("path"), str) or not isinstance(entry.get("sha256"), str)
+                    for entry in records):
+                raise Failed(f"the run manifest has invalid {key} records")
+            recorded = [(entry["path"], entry["sha256"]) for entry in records]
+            now = [(p, sha256_file(p)) for p in paths if os.path.isfile(p)]
+            if not self.cfg.get("candidate"):
+                recorded, now = sorted(recorded), sorted(now)
+            if recorded != now:
+                raise Failed(f"the inputs differ from the ones out/run-manifest.json records ({key}): run project again first")
         catalogs = {c: sha256_file(c) for c in self.catalogs()}
         if {e["path"]: e["sha256"] for e in manifest.get("catalogs", [])} != catalogs:
             raise Failed("the catalogs differ from the ones out/run-manifest.json records: run project again first")

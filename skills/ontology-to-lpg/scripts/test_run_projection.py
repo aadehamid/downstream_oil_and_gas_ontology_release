@@ -288,6 +288,23 @@ class Steps(Base):
         self.assertFalse(os.path.exists(os.path.join(d.out, "run-manifest.json")))
 
 
+    def test_candidate_post_project_steps_refuse_reordered_shapes_before_opening_stores(self):
+        base = "candidate/a/1.0.0-rc.1"
+        self.write(f"{base}/a.ttl", HEAD.format(m="a"))
+        self.write(f"{base}/shapes.ttl", "")
+        self.write("config.json", json.dumps({"packages": {"a": "1.0.0-rc.1"}}))
+        cfg = self.run_config(candidate=True, releases="candidate", data=[f"{base}/a.ttl"],
+                              shapes=[f"{base}/shapes.ttl", "whole/shapes.ttl"])
+        fake = FakeRun()
+        driver = self.driver(cfg, fake)
+        driver.step_project()
+        fake.calls.clear()
+        driver.shapes.reverse()
+        for step in ("load", "review", "tags", "release_record", "graph_type", "triplestore", "copy", "jena", "explore"):
+            with self.subTest(step=step), self.assertRaisesRegex(rp.Failed, r"inputs differ.*shapes"):
+                getattr(driver, "step_" + step)()
+        self.assertEqual(fake.calls, [])
+
     def test_a_full_run_calls_every_script_in_order_and_starts_no_server(self):
         fake = FakeRun()
         d = self.driver(self.run_config(), fake)
@@ -566,6 +583,45 @@ class Rebuild(Base):
         loads = [cmd for cmd, _, _ in fake.calls if any(c.endswith("load_verify.py") for c in cmd)]
         self.assertEqual([cmd[cmd.index("--env") + 1] for cmd in loads], [os.path.join(self.tmp, "local.env")] * 2)
         self.assertEqual({cmd[0] for cmd, _, _ in fake.calls}, {"uv", "java"})
+
+    def test_candidate_rebuild_checks_pinned_paths_and_projects_the_verified_export(self):
+        version = "1.0.0-rc.1"
+        base = f"candidate/a/{version}"
+        data = HEAD.format(m="a").replace("1.0.0", version)
+        self.write(f"{base}/a.ttl", data)
+        self.write(f"{base}/shapes.ttl", "")
+        self.write("config.json", json.dumps({
+            "packages": {"a": version}, "rule4": "4a", "rule4_reason": "Use explicit relations.",
+            "prefixes": {"ex": "https://x.org/", "owl": "http://www.w3.org/2002/07/owl#",
+                         "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#"},
+            "own_namespaces": ["https://x.org/"],
+        }))
+        cfg = self.run_config(candidate=True, releases="candidate", data=[f"{base}/a.ttl"],
+                              shapes=[f"{base}/shapes.ttl"], rebuild={"source": "jena", "out": "re"})
+        graphs = [(f"https://x.org/a/{version}", data), (f"https://x.org/a/{version}/shapes", "")]
+        fake = FakeRun(graphs=graphs)
+
+        def run_rules(cmd, **kwargs):
+            from check_projection_rules import main
+            for index, arg in enumerate(cmd):
+                if arg.endswith("check_projection_rules.py"):
+                    status = main(cmd[index + 1:])
+                    if status:
+                        return status, ""
+            return fake(cmd, **kwargs)
+
+        driver = self.driver(cfg, run_rules)
+        driver.run_steps(["project", "load", "rebuild"])
+        rules = [cmd for cmd, _, _ in fake.calls if any(arg.endswith("check_projection_rules.py") for arg in cmd)]
+        self.assertEqual(len(rules), 2)
+        self.assertEqual(rules[0], rules[1])
+        self.assertIn(os.path.realpath(cfg["data"][0]), rules[1])
+        merge = [cmd for cmd, _, _ in fake.calls if "merge" in cmd][-1]
+        self.assertEqual(merge[-1], os.path.join(cfg["rebuild"]["out"], "jena-export", "ttl", "graph-1.ttl"))
+
+        fake.graphs[0] = (graphs[0][0], data + TRIPLE)
+        with self.assertRaisesRegex(rp.Failed, "export graph differs"):
+            driver.step_rebuild()
 
     def test_a_rebuild_from_jena_loads_jena_first_and_only_once(self):
         fake = FakeRun()

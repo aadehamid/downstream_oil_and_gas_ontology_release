@@ -166,14 +166,17 @@ def test_cli_retains_byte_exact_index_and_protects_package_files(tmp_path):
     assert protected.read_bytes() == original
 
 
-def test_generated_candidate_plan_runs_through_the_projection_cli(full_selection, tmp_path):
+def test_generated_candidate_inputs_reach_the_projection_driver(full_selection, tmp_path, monkeypatch):
     tree, reviewed = full_selection
     pins = tmp_path / "pins.txt"
     pins.write_text("".join(f"{module} {CANDIDATE}\n" for module in reviewed["modules"]), encoding="utf-8")
     template = tmp_path / "template.json"
-    template.write_text('{"projection_config":"projection.json","out":"output"}', encoding="utf-8")
-    (tmp_path / "projection.json").write_text(json.dumps({"packages": dict.fromkeys(reviewed["modules"], CANDIDATE)}),
-                                              encoding="utf-8")
+    template.write_text(json.dumps({
+        "projection_config": "projection.json", "out": "output", "robot_jar": "robot.jar",
+    }), encoding="utf-8")
+    (tmp_path / "robot.jar").touch()
+    projection = tmp_path / "projection.json"
+    projection.write_text(json.dumps({"packages": dict.fromkeys(reviewed["modules"], CANDIDATE)}), encoding="utf-8")
     run = tmp_path / "run.json"
     index = tmp_path / "index.json"
     subprocess.run([sys.executable, str(SCRIPT), "--source", str(tree), "--pins", str(pins),
@@ -183,8 +186,20 @@ def test_generated_candidate_plan_runs_through_the_projection_cli(full_selection
     runner = SCRIPT.resolve().parents[3] / "skills/ontology-to-lpg/scripts/run_projection.py"
     command = [sys.executable, str(runner), "--config", str(run), "--only", "project", "--plan"]
     plan = subprocess.run(command, capture_output=True, text=True, check=True)
-    assert "project" in plan.stdout
-    assert all(not (tmp_path / name).exists() for name in ("output", "run-manifest.json"))
+    assert "project: runs" in plan.stdout
+    monkeypatch.syspath_prepend(str(runner.parent))
+    runner_spec = importlib.util.spec_from_file_location("b72_projection_driver", runner)
+    module = importlib.util.module_from_spec(runner_spec)
+    runner_spec.loader.exec_module(module)
+    config = module.read_config(run)
+    driver = module.Driver(config)
+    assert driver.data == [str(tree / row["path"]) for row in reviewed["inputs"]]
+    assert driver.shapes == [str(tree / reviewed["packageRecords"][name]["shapes"]["path"])
+                             for name in reviewed["modules"]]
+    projection.write_text(json.dumps({"packages": {"core": CANDIDATE}}), encoding="utf-8")
+    with pytest.raises(module.Failed, match="has a release .* but no pin"):
+        module.Driver(config)
+    assert not Path(config["out"]).exists()
 
 
 @pytest.mark.parametrize("name", INDEX.BUNDLE_FILES)
