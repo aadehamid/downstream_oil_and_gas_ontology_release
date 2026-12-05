@@ -342,7 +342,8 @@ LATER = {"batches/B26-relationship-vocabulary/sources.csv", "batches/B29-lane-mo
          "batches/B57-order-to-cash/sources.csv", "batches/B60-data-product/sources.csv"}
 # rows that a later part of batch B7 added to its own list after this batch: part 16, DSBP-DEC-0099, adds 3, and
 # the change that cites them alters no other row's count
-LATER_KEYS = {"pbf-10q-q3-2026", "dk-10q-q3-2026", "sun-10q-q3-2026"}
+LATER_KEYS = {"pbf-10q-q3-2026", "dk-10q-q3-2026", "sun-10q-q3-2026",
+              "survey-omg-data-product-ontology"}  # Added to the survey during B60.
 SHARED_CLAUSE = "plus the outstanding balance (including Transactions authorized but not yet posted)"
 
 

@@ -371,7 +371,8 @@ def register_figures(graph) -> tuple[int, int, int]:
 ANSWERS = len(SOURCES)  # the source author's answers, whose register rows go with the sequences
 # rows that a later part of batch B7 added to its own list after this batch: part 16, DSBP-DEC-0099, adds 3, and
 # the change that cites them alters no other row's count
-LATER_KEYS = {"pbf-10q-q3-2026", "dk-10q-q3-2026", "sun-10q-q3-2026"}
+LATER_KEYS = {"pbf-10q-q3-2026", "dk-10q-q3-2026", "sun-10q-q3-2026",
+              "survey-omg-data-product-ontology"}  # Added to the survey during B60.
 
 
 def test_the_readme_states_the_counts(built):

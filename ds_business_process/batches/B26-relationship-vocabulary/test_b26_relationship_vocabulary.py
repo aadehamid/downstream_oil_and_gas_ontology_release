@@ -321,7 +321,8 @@ REGISTER = HERE.parents[1] / "registers" / "sources.csv"
 # not by the core; batch B32, DSBP-DEC-0107, adds 11, cited by the party module, not by the core; batch B36,
 # DSBP-DEC-0111, adds 27, and cites 2 rows already cited; batch B37, DSBP-DEC-0112, adds 16, and cites 8 rows already
 # cited; batch B31, DSBP-DEC-0106, adds 11, which only the organization module cites
-LATER_KEYS = {"pbf-10q-q3-2026", "dk-10q-q3-2026", "sun-10q-q3-2026", "ccro-gc-2002"}
+LATER_KEYS = {"pbf-10q-q3-2026", "dk-10q-q3-2026", "sun-10q-q3-2026", "ccro-gc-2002",
+              "survey-omg-data-product-ontology"}  # Added to the survey during B60.
 # batch B49, DSBP-DEC-0129, adds 4, and cites 7 rows already cited
 LATER = {"batches/B30-system-module/sources.csv", "batches/B31-organization-module/sources.csv",
          "batches/B32-party-module/sources.csv",
