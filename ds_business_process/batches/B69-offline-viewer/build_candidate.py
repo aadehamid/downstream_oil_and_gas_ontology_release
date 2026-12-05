@@ -241,13 +241,16 @@ def write_or_check(outputs: dict[Path, str], check: bool) -> int:
 
 
 def read_index(path: Path, preview: bool, source: Path | None = None) -> dict:
-    index = json.loads(path.read_text(encoding="utf-8"))
+    if path.is_symlink() or not path.is_file():
+        raise ValueError(f"Expected a regular index file: {path}")
+    raw = path.read_bytes()
+    index = json.loads(raw)
     if not isinstance(index, dict) or type(index.get("preview", False)) is not bool:
         raise ValueError("The viewer index must be a JSON object with a boolean preview flag.")
     if index.get("preview", False) != preview:
         raise ValueError("Use --preview with a preview index and omit it for a release index.")
-    if source is not None and preview and "packageRecords" in index:
-        return package_index_builder().verify_index(source, index, allow_preview=True)
+    if source is not None and "packageRecords" in index:
+        return package_index_builder().verify_index_bytes(source, raw, allow_preview=preview)
     return index
 
 

@@ -43,7 +43,7 @@ RELEASE_MODULES = {
 }
 
 
-def assemble(path, *, preview=True, complete=False):
+def assemble(path, *, preview=True, complete=False, structured=False):
     version = "1.0.0-rc.1" if preview else "1.0.0"
     pins = {name: version for name in (RELEASE_MODULES if complete or not preview else {"core"})}
     notice = path / "APQC-NOTICE.txt"
@@ -56,8 +56,10 @@ def assemble(path, *, preview=True, complete=False):
     a <http://purl.org/dc/terms/BibliographicResource> ;
     <http://purl.org/dc/terms/rights> "Used with attribution per the APQC/IBM license."@en .
 '''
+        rights = (f"<{iri}> <http://purl.org/dc/terms/license> "
+                  "[ <urn:terms> [ <urn:detail> \"See the accompanying notice\" ] ] .\n") if structured else ""
         ttl.write_text(f"<{iri}> a <http://www.w3.org/2002/07/owl#Ontology> .\n"
-                       + (source if module == "core" else ""), encoding="utf-8")
+                       + (source if module == "core" else "") + rights, encoding="utf-8")
         answers = {
             "module": module, "version": version, "ontology_iri": iri, "title": module, "description": "Fixture.",
             "notice": notice.name, "sources": [ttl.name], "shapes": [], "requires": {}, "known_gaps": [],
@@ -259,4 +261,15 @@ def test_aggregate_catalog_refuses_extra_datasets(tmp_path):
     with path.open("a", encoding="utf-8") as stream:
         stream.write("<urn:unselected> a <http://www.w3.org/ns/dcat#Dataset> .\n")
     with pytest.raises(ValueError, match="catalog datasets differ"):
+        RIGHTS.check(tmp_path, index(tmp_path, pins), preview=True)
+
+
+def test_structured_rights_match_ontology_across_package_catalogs(tmp_path):
+    pins = assemble(tmp_path, structured=True)
+    RIGHTS.check(tmp_path, index(tmp_path, pins), preview=True)
+    catalog = tmp_path / "releases/catalog.ttl"
+    data = catalog.read_bytes()
+    assert b"See the accompanying notice" in data
+    catalog.write_bytes(data.replace(b"See the accompanying notice", b"Different terms"))
+    with pytest.raises(ValueError, match="must carry the ontology header rights"):
         RIGHTS.check(tmp_path, index(tmp_path, pins), preview=True)

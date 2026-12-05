@@ -120,7 +120,7 @@ def test_unselected_package_and_symlinked_input_are_rejected(tmp_path):
         file.symlink_to(moved)
     except OSError:
         pytest.skip("This workstation does not allow symlinks.")
-    with pytest.raises(ValueError, match="regular package file"):
+    with pytest.raises(ValueError, match="regular file"):
         INDEX.release_index(tmp_path, pins, COMMIT)
 
 
@@ -162,7 +162,7 @@ def test_cli_retains_byte_exact_index_and_protects_package_files(tmp_path):
     protected = package / "core.ttl"
     original = protected.read_bytes()
     refused = subprocess.run([*command, str(protected)], capture_output=True)
-    assert refused.returncode != 0 and b"outside the selected package folders" in refused.stderr
+    assert refused.returncode != 0 and b"protected input" in refused.stderr
     assert protected.read_bytes() == original
 
 
@@ -185,3 +185,60 @@ def test_generated_candidate_plan_runs_through_the_projection_cli(full_selection
     plan = subprocess.run(command, capture_output=True, text=True, check=True)
     assert "project" in plan.stdout
     assert all(not (tmp_path / name).exists() for name in ("output", "run-manifest.json"))
+
+
+@pytest.mark.parametrize("name", INDEX.BUNDLE_FILES)
+def test_reviewed_index_binds_top_level_bundle_files(tmp_path, name):
+    pins = {"core": CANDIDATE}
+    write_package(tmp_path, "core", CANDIDATE)
+    file = tmp_path / name
+    file.write_bytes(b"reviewed")
+    document = {**INDEX.release_index(tmp_path, pins, COMMIT), "preview": True}
+    reviewed = INDEX.document_bytes(document)
+    assert INDEX.verify_index_bytes(tmp_path, reviewed, allow_preview=True) == document
+    with pytest.raises(ValueError, match="exact bytes"):
+        INDEX.verify_index_bytes(tmp_path, reviewed.replace(b"  ", b" "), allow_preview=True)
+    file.write_bytes(b"changed")
+    with pytest.raises(ValueError, match="differ from the reviewed"):
+        INDEX.verify_index_bytes(tmp_path, reviewed, allow_preview=True)
+    file.unlink()
+    with pytest.raises(ValueError, match="differ from the reviewed"):
+        INDEX.verify_index_bytes(tmp_path, reviewed, allow_preview=True)
+
+
+def test_bundle_outputs_cannot_overwrite_other_inputs_or_use_links(tmp_path):
+    bundle = tmp_path / "bundle"
+    write_package(bundle, "core", CANDIDATE)
+    pins = bundle / "pins.txt"
+    pins.write_text(f"core {CANDIDATE}\n", encoding="utf-8")
+    command = [sys.executable, str(SCRIPT), "--source", str(bundle), "--pins", str(pins),
+               "--commit", COMMIT, "--preview", "--out"]
+    notice = bundle / "APQC-NOTICE.txt"
+    extra = bundle / "other.txt"
+    for path in (notice, extra):
+        path.write_bytes(b"keep")
+        attempted = subprocess.run([*command, str(path)], capture_output=True)
+        assert attempted.returncode and b"protected" in attempted.stderr
+        assert path.read_bytes() == b"keep"
+
+    target = bundle / "package-index.json"
+    subprocess.run([*command, str(target)], check=True, capture_output=True)
+    link = tmp_path / "linked-index.json"
+    try:
+        link.symlink_to(target)
+    except OSError:
+        pytest.skip("This workstation does not allow symlinks.")
+    attempted = subprocess.run([*command, str(link), "--verify"], capture_output=True)
+    assert attempted.returncode and b"protected input" in attempted.stderr
+    with pytest.raises(ValueError, match="regular file"):
+        INDEX.verify_reviewed_index(bundle, link, allow_preview=True)
+
+
+def test_case_sensitive_files_can_have_distinct_paths(tmp_path):
+    lower = tmp_path / "index.json"
+    upper = tmp_path / "INDEX.json"
+    lower.touch()
+    upper.touch()
+    if lower.samefile(upper):
+        pytest.skip("This volume uses case-insensitive file names.")
+    assert not INDEX.same_path(lower, upper)

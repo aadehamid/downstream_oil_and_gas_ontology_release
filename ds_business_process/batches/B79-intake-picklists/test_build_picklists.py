@@ -187,6 +187,16 @@ def test_graph_reader_checks_the_same_bytes_it_parses(tmp_path):
     with pytest.raises(ValueError, match="changed after verification"):
         BUILD.read_graph(tmp_path, record)
 
+    with pytest.raises(ValueError, match="within the assembled release"):
+        BUILD.read_graph(tmp_path, {**record, "path": "../core.ttl"})
+    linked = tmp_path / "linked.ttl"
+    try:
+        linked.symlink_to(graph)
+    except OSError:
+        pytest.skip("This workstation does not allow symlinks.")
+    with pytest.raises(ValueError, match="regular file"):
+        BUILD.read_graph(tmp_path, {**record, "path": linked.name})
+
 
 @pytest.mark.parametrize("value", [
     '"1_0"^^<http://www.w3.org/2001/XMLSchema#integer>',

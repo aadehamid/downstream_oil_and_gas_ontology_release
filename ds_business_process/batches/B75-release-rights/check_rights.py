@@ -8,7 +8,7 @@ import importlib.util
 import json
 from pathlib import Path
 
-from rdflib import Graph, Literal, Namespace, URIRef
+from rdflib import BNode, Graph, Literal, Namespace, URIRef
 from rdflib.compare import isomorphic
 from rdflib.exceptions import ParserError
 from rdflib.namespace import DCTERMS, OWL, RDF, XSD
@@ -32,10 +32,16 @@ def verify_index(source, index, preview):
     spec = importlib.util.spec_from_file_location("b75_package_index", path)
     builder = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(builder)
-    verified = builder.verify_index(source, index, allow_preview=preview)
+    if isinstance(index, Path):
+        verified = builder.verify_reviewed_index(source, index, allow_preview=preview)
+    else:
+        verified = builder.verify_index(source, index, allow_preview=preview)
     for row in verified["inputs"]:
         if builder.selector.package_version(row["version"]) == preview:
             raise ValueError(f"{row['module']}: package version must match the selected release phase")
+    if set(verified.get("bundleFiles", {})) != set(builder.BUNDLE_FILES):
+        raise ValueError("The reviewed index needs hashes for the combined catalog and APQC notice")
+    return verified
 
 
 def read_regular(source, path, digest=None):
@@ -101,18 +107,43 @@ def read_graph(source, path, digest, format):
 
 
 def check_statement(graph, subject, statement, where):
-    if set(graph.objects(subject, DCTERMS.rights)) != {statement}:
+    def direct(field):
+        return {value for value in graph.objects(subject, field)
+                if not isinstance(value, BNode)}
+
+    if direct(DCTERMS.rights) != {statement}:
         raise ValueError(f"{where}: expected the {statement}")
-    licenses = set(graph.objects(subject, DCTERMS.license))
+    licenses = direct(DCTERMS.license)
     if licenses - ({CC_BY} if statement == RIGHTS else set()):
         raise ValueError(f"{where}: license conflicts with the package rights")
 
 
-def check_other_claims(graph, statement, where, *, bibliographic=False):
+def rights_graph(graph, subject):
+    """Compare a rights statement and its nested blank nodes across serializations."""
+    root = URIRef("urn:dsbp:rights-check:subject")
+    result = Graph()
+    for field in (DCTERMS.rights, DCTERMS.license):
+        for value in graph.objects(subject, field):
+            result.add((root, field, value))
+    pending = [value for value in result.objects(root) if isinstance(value, BNode)]
+    visited = set()
+    while pending:
+        node = pending.pop()
+        if node in visited:
+            continue
+        visited.add(node)
+        for triple in graph.triples((node, None, None)):
+            result.add(triple)
+            if isinstance(triple[2], BNode):
+                pending.append(triple[2])
+    return result
+
+
+def check_other_claims(graph, statement, where, *, bibliographic=False, checked=()):
     """Permit separately attributed source rights as well as the package's own statement."""
     licensed = {CC_BY} if statement == RIGHTS else set()
     for subject in set(graph.subjects(DCTERMS.rights)) | set(graph.subjects(DCTERMS.license)):
-        if bibliographic and (subject, RDF.type, DCTERMS.BibliographicResource) in graph:
+        if subject in checked or (bibliographic and (subject, RDF.type, DCTERMS.BibliographicResource) in graph):
             continue
         claims = set(graph.objects(subject, DCTERMS.rights))
         if claims - {statement} or set(graph.objects(subject, DCTERMS.license)) - licensed:
@@ -134,7 +165,7 @@ def check_ontology(graph, row, issued, statement, where):
                              or set(graph.objects(APQC_SOURCE, DCTERMS.rights)) != {APQC_RIGHTS}
                              or set(graph.objects(APQC_SOURCE, DCTERMS.license))):
         raise ValueError(f"{where}: the APQC source must retain its own rights statement")
-    check_other_claims(graph, statement, where, bibliographic=True)
+    check_other_claims(graph, statement, where, bibliographic=True, checked={header})
 
 
 def catalog_selection(graph, datasets, where):
@@ -153,12 +184,11 @@ def catalog_selection(graph, datasets, where):
     return catalog
 
 
-def check_catalog(graph, row, issued, statement, where):
+def check_catalog(graph, row, issued, expected_rights, where):
     module, version = row["module"], row["version"]
     dataset = URIRef(f"{MODULE_ROOT}{module}/{version}")
     if (dataset, RDF.type, DCAT.Dataset) not in graph:
         raise ValueError(f"{where}: missing the selected DCAT dataset")
-    check_statement(graph, dataset, statement, where)
     if set(graph.objects(dataset, DCTERMS.issued)) != issued:
         raise ValueError(f"{where}: dataset dates differ from the package manifest")
     distributions = set(graph.objects(dataset, DCAT.distribution))
@@ -167,23 +197,27 @@ def check_catalog(graph, row, issued, statement, where):
     notice = URIRef(f"{MODULE_ROOT}{module}/releases/{version}/{NOTICE_NAME}")
     if distributions != expected:
         raise ValueError(f"{where}: the catalog must name the three packaged distributions")
+    for subject in sorted({dataset, *distributions}):
+        if not isomorphic(rights_graph(graph, subject), expected_rights):
+            raise ValueError(f"{where}: {subject} must carry the ontology header rights")
     for distribution in sorted(distributions):
         if ((distribution, RDF.type, DCAT.Distribution) not in graph
                 or set(graph.objects(distribution, DCAT.downloadURL)) != {distribution}):
             raise ValueError(f"{where}: {distribution} must download its own packaged file")
-        check_statement(graph, distribution, statement, str(distribution))
         if (distribution, DCTERMS.references, notice) not in graph:
             raise ValueError(f"{where}: the catalog must link each distribution to {NOTICE_NAME}")
+    return {dataset, *distributions}
 
 
 def check(source, index, preview=False):
     source = source.resolve(strict=True)
-    verify_index(source, index, preview)
+    index = verify_index(source, index, preview)
+    bundle = index["bundleFiles"]
     statement = PREVIEW_RIGHTS if preview else RIGHTS
     notice = NOTICE.read_bytes()
-    if read_regular(source, NOTICE_NAME) != notice:
+    if read_regular(source, NOTICE_NAME, bundle[NOTICE_NAME]) != notice:
         raise ValueError(f"{NOTICE_NAME} differs from the APQC/IBM notice")
-    aggregate = read_graph(source, "releases/catalog.ttl", None, "turtle")
+    aggregate = read_graph(source, "releases/catalog.ttl", bundle["releases/catalog.ttl"], "turtle")
     datasets = {URIRef(f"{MODULE_ROOT}{row['module']}/{row['version']}") for row in index["inputs"]}
     catalog_header = catalog_selection(aggregate, datasets, "releases/catalog.ttl")
     union = Graph()
@@ -216,19 +250,20 @@ def check(source, index, preview=False):
         dataset = URIRef(f"{MODULE_ROOT}{module}/{version}")
         if catalog_selection(catalog, {dataset}, str(catalog_path)) != catalog_header:
             raise ValueError(f"{catalog_path}: its catalog differs from the combined catalog")
-        check_catalog(catalog, row, issued, statement, str(catalog_path))
-        check_catalog(aggregate, row, issued, statement, "releases/catalog.ttl")
-        check_other_claims(catalog, statement, str(catalog_path))
+        expected_rights = rights_graph(turtle_graph, URIRef(MODULE_ROOT + module))
+        checked = check_catalog(catalog, row, issued, expected_rights, str(catalog_path))
+        check_catalog(aggregate, row, issued, expected_rights, "releases/catalog.ttl")
+        check_other_claims(catalog, statement, str(catalog_path), checked=checked)
         union += catalog
-    extra = aggregate - union
-    permitted = {DCTERMS.title, DCTERMS.description}
-    if any(subject != catalog_header or predicate not in permitted or not isinstance(value, Literal)
-           for subject, predicate, value in extra):
-        raise ValueError("releases/catalog.ttl has statements outside the selected package catalogs")
-    if any(len(set(aggregate.objects(catalog_header, field))) > 1 for field in permitted):
-        raise ValueError("releases/catalog.ttl repeats the catalog title or description")
-    if len(union - aggregate):
-        raise ValueError("releases/catalog.ttl omits statements in the selected package catalogs")
+    for field in (DCTERMS.title, DCTERMS.description):
+        values = set(aggregate.objects(catalog_header, field))
+        if len(values) > 1 or any(not isinstance(value, Literal) for value in values):
+            raise ValueError("releases/catalog.ttl needs at most one literal title and description")
+        for value in values:
+            if not any(union.objects(catalog_header, field)):
+                union.add((catalog_header, field, value))
+    if not isomorphic(aggregate, union):
+        raise ValueError("releases/catalog.ttl differs from the selected package catalogs")
 
 
 def main() -> int:
@@ -238,8 +273,7 @@ def main() -> int:
     parser.add_argument("--preview", action="store_true", help="check pre-release rights on a preview index")
     args = parser.parse_args()
     try:
-        index = json.loads(args.index.read_text(encoding="utf-8"))
-        check(args.source, index, preview=args.preview)
+        check(args.source, args.index, preview=args.preview)
     except (OSError, ValueError) as exc:
         parser.exit(1, f"{exc}\n")
     print("Package rights and APQC/IBM attribution checks passed")

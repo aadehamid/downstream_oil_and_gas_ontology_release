@@ -6,7 +6,9 @@ Copy `APQC-NOTICE.txt` to the root of the assembled bundle. Set every package bu
 
 Use `Pre-release working copy. On release this module is licensed under CC BY 4.0.` in the package answers for every candidate. Build a complete candidate index without a preview marker. For a partial file preview, pass `--preview` to the index builder. Pass `--preview` to the rights check for either candidate selection. To check an issued release after owner approval, use the complete B72 index and omit `--preview`. Set each issued package's rights to `Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).` The checker verifies that package metadata records a date and approval. The owner's release decision establishes actual approval.
 
+Build the index after assembling the combined catalog and copying the APQC notice. The rights check uses the hash of each file from the index and verifies the index against the exact JSON written by the builder.
+
 ```sh usage=ds_business_process/batches/B75-release-rights/check_rights.py
-uv run --with rdflib python ds_business_process/batches/B75-release-rights/check_rights.py \
+uv run --no-project --with rdflib python ds_business_process/batches/B75-release-rights/check_rights.py \
   --source "$bundle" --index "$bundle/package-index.json"
 ```

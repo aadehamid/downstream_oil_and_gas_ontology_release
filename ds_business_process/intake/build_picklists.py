@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 from collections import Counter
+from functools import cache
 import importlib.util
 import json
 from pathlib import Path
@@ -313,6 +314,7 @@ def term_index(graphs: dict[str, Graph], measure_ids: set[str]) -> list[dict]:
     return terms
 
 
+@cache
 def package_index():
     spec = importlib.util.spec_from_file_location("intake_package_index", INDEX)
     index_builder = importlib.util.module_from_spec(spec)
@@ -322,7 +324,7 @@ def package_index():
 
 def read_graph(source: Path, record: dict) -> Graph:
     path = source.resolve() / record["path"]
-    data = path.read_bytes()
+    data = package_index().read_package_file(source, record["path"])
     if hashlib.sha256(data).hexdigest() != record["sha256"]:
         raise ValueError(f"The selected graph changed after verification: {record['path']}")
     # Preserve typed literals as written so integer validation can see invalid lexical forms.
@@ -342,8 +344,9 @@ class LexicalTurtleSink(RDFSink):
 
 
 def build(source: Path, reviewed_index: Path, *, preview: bool = False) -> dict:
-    index_bytes = reviewed_index.read_bytes()
-    verified = package_index().verify_index(source, json.loads(index_bytes), allow_preview=preview)
+    builder = package_index()
+    index_bytes = builder.read_regular(reviewed_index)
+    verified = builder.verify_index_bytes(source, index_bytes, allow_preview=preview)
     if preview and not verified.get("preview"):
         raise ValueError("--preview needs a marked preview index")
     inputs = {row["module"]: row for row in verified["inputs"]}
