@@ -1266,9 +1266,14 @@ def term_rows(base: rdflib.Graph) -> list[dict]:
     return out
 
 
-def approved(module: rdflib.Graph) -> list[str]:
-    """Approve candidate subjects. V3 reads excluded subjects from the term map."""
-    return sorted({str(s) for s in module.subjects() if isinstance(s, URIRef)})
+def approved(base: rdflib.Graph, module: rdflib.Graph) -> list[str]:
+    """Approve candidate subjects and the old V3 comparison keys for moved or foreign terms."""
+    subjects = {str(s) for s in module.subjects() if isinstance(s, URIRef)}
+    moved = {d.moved_iri(r["baseline_iri"]) for r in term_rows(base)
+             if r["new_iri"] and r["new_iri"] != d.moved_iri(r["baseline_iri"])}
+    population = "https://w3id.org/mpc/ontology/modules/population/"
+    former_declarations = {d.moved_iri(population + name) for name in ("includes", "excludes", "populationEvidence")}
+    return sorted(subjects | moved | former_declarations)
 
 
 def file_rows() -> list[dict]:
@@ -1506,7 +1511,7 @@ def build() -> dict:
     out = {"module": module_text.decode("utf-8"), "shapes": shapes_text.decode("utf-8"),
            "manifest": manifest(module_text, shapes_text, len(module), c), "changelog": changelog(c),
            "map": dict_csv(MAP_COLUMNS, term_rows(base)),
-           "approved": "".join(f"{x}\n" for x in approved(module)),
+           "approved": "".join(f"{x}\n" for x in approved(base, module)),
            "files": dict_csv(FILE_COLUMNS + COUNT_COLUMNS, file_rows()),
            "ids": csv_text(["key", "notation", "iri"], [(r["key"], ids[r["key"]], str(m_iri(ids[r["key"]])))
                                                          for r in rows]),

@@ -90,7 +90,7 @@ Three of the newest measures, employee count, employees covered by collective ba
 
 The six reviewed commits through `d344319` supplied the measure definitions, migration map and expected answers. The integration rebuilt those artifacts against the current core. The source register now reuses eleven records added by other batches. Keep their citations in `quotes.csv` and run the source check with the party module supplied through `--source-records`.
 
-The approved list contains the candidate's subjects. The migration map accounts for the legacy terms that the candidate excludes. B51 applies the separate decisions about the waiting links.
+The approved list contains the candidate's subjects and the V3 comparison keys for six measures that move to neutral IDs and three former population property declarations. The migration map accounts for the legacy KPI terms that the candidate excludes. B51 applies the separate decisions about the waiting links.
 
 ## Tests
 
