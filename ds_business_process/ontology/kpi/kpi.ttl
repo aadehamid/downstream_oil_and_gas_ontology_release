@@ -4318,7 +4318,7 @@ m:DSBP-M-000014 a skos:Concept,
     dsbp:unitOfMeasure "percent" .
 
 <https://www.api.org/-/media/files/publications/2024-catalog/2024-petroleum-measurement.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2024 catalog; MPMS Ch. 12.2" ;
+    dcterms:hasVersion "2024 catalog; MPMS Ch. 12" ;
     dcterms:publisher "API"@en ;
     dcterms:title "API Publications Catalog 2024: Petroleum Measurement"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
@@ -5346,7 +5346,7 @@ m:DSBP-M-000152 a skos:Concept,
 <https://www.bls.gov/opub/hom/cfoi/calculation.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Last Modified Date: February 25, 2025" ;
     dcterms:publisher "U.S. Bureau of Labor Statistics"@en ;
-    dcterms:title "Census of Fatal Occupational Injuries: Calculation (Handbook of Methods)"@en ;
+    dcterms:title "Census of Fatal Occupational Injuries: Calculation"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.businesswire.com/news/home/20250225084029/en/Delek-US-Holdings-Reports-Fourth-Quarter-2024-Results/> a dcterms:BibliographicResource ;
@@ -5386,10 +5386,10 @@ m:DSBP-M-000152 a skos:Concept,
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.iosco.org/library/pubdocs/pdf/IOSCOPD391.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "5 October 2012" ;
+    dcterms:hasVersion "2012-10-05" ;
     dcterms:publisher "IOSCO"@en ;
     dcterms:title "Principles for Oil Price Reporting Agencies - Final Report"@en ;
-    dsbp:accessDate "2026-12-02"^^xsd:date .
+    dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.pbfenergy.com/wp-content/uploads/2026/08/2025-PBF-Energy-Sustainability-Data-Supplement.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "2025 data supplement" ;
@@ -5613,7 +5613,7 @@ m:DSBP-M-000071 a skos:Concept,
     dsbp:unitOfMeasure "miles" .
 
 <https://www.eia.gov/dnav/pet/tbldefs/pet_pnp_unc_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "no date shown" ;
+    dcterms:hasVersion "accessed 2026-12-02" ;
     dcterms:publisher "U.S. EIA"@en ;
     dcterms:title "Table Definitions, Sources, and Explanatory Notes (Refinery Utilization and Capacity)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
@@ -5701,7 +5701,7 @@ m:DSBP-M-000029 a skos:Concept,
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/TblDefs/pet_sum_sndw_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "undated on page" ;
+    dcterms:hasVersion "accessed 2026-12-02" ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:title "Table Definitions, Sources, and Explanatory Notes (Weekly Supply Estimates)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
@@ -5715,7 +5715,7 @@ m:DSBP-M-000029 a skos:Concept,
 <https://www.sec.gov/Archives/edgar/data/1035002/000103500225000060/a6302025exh9901earningsrel.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "news release of 2025-07-24" ;
     dcterms:publisher "Valero Energy Corporation"@en ;
-    dcterms:title "Valero Energy Reports Second Quarter 2025 Results (8-K Ex. 99.01)"@en ;
+    dcterms:title "Valero Energy Reports Second Quarter 2025 Results (Exhibit 99.01)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 m:DSBP-M-000026 a skos:Concept,

@@ -874,14 +874,16 @@ def test_refresh_keeps_the_rechecked_phmsa_passage_and_source_date(tmp_path, mon
     research.mkdir()
     fields = ("id", "final_url", "source_url", "title", "publisher", "date_or_version", "access_date",
               "verify_verdict", "tier", "verified_passage", "passage", "read_method", "read_mode")
-    old = {key: rechecked[key] for key in ("id", "title", "publisher", "tier", "read_method")}
-    old.update(final_url=rechecked["url"], date_or_version=rechecked["version"], access_date="2026-12-02",
-               verify_verdict="verified", verified_passage="The earlier partial excerpt.")
+    old = {"id": "WC3", "title": "An earlier, much longer publisher heading for the trend and incident resources",
+           "publisher": "An earlier attribution", "tier": "company", "read_method": "chrome-fetch",
+           "final_url": rechecked["url"], "date_or_version": "An earlier and obsolete publication version description",
+           "access_date": "2026-12-02", "verify_verdict": "verified", "verified_passage": "The earlier partial excerpt."}
     with (research / "evidence.csv").open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=fields)
         writer.writeheader()
         writer.writerow(old)
-        writer.writerow({**old, "id": "WA92"})
+        writer.writerow({**old, "id": "WA92", "verify_verdict": "snippet", "read_method": "search-snippet",
+                         "passage": "An unopened result.", "access_date": "2026-12-05"})
 
     refresh_inputs.main(research, copy=False)
 
@@ -889,18 +891,48 @@ def test_refresh_keeps_the_rechecked_phmsa_passage_and_source_date(tmp_path, mon
     assert quote == rechecked
     source, = [row for row in read_csv(scratch_batch / "sources.csv") if row["url"] == rechecked["url"]]
     assert source["key"] == "kpi-wa92"
-    assert source["access_date"] == rechecked["access_date"] == "2026-12-04"
+    for field in ("title", "publisher", "version", "access_date"):
+        assert source[field] == rechecked[field]
+    assert source["access_date"] == "2026-12-04"
     assert quote["read_method"] == "tinyfish-markdown"
+    assert quote == b35.read_quotes()["WC3"]
 
 
-def test_owned_source_dates_match_the_latest_usable_passages():
-    quotes_by_url = {}
-    for row in read_csv(HERE / "quotes.csv"):
-        if row["verdict"] in {"verified", "corrected", "snippet"}:
-            quotes_by_url.setdefault(row["url"], []).append(row["access_date"])
+@pytest.mark.parametrize("changes", (
+    {"id": "unknown"},
+    {"url": "https://example.org/different-page"},
+    {"access_date": "2026-12-99"},
+    {"access_date": "2026-12-01"},
+    {"verdict": "snippet"},
+    {"read_method": "search-snippet"},
+    {"passage": ""},
+))
+def test_refresh_rejects_invalid_rechecks(monkeypatch, changes):
+    monkeypatch.syspath_prepend(str(HERE))
+    import refresh_inputs
+
+    row, = read_csv(HERE / "rechecked-rows.csv")
+    old = dict(row, access_date="2026-12-02")
+    with pytest.raises(ValueError, match="recheck needs"):
+        refresh_inputs.apply_rechecks([old], [{**row, **changes}])
+    with pytest.raises(ValueError, match="recheck needs"):
+        refresh_inputs.apply_rechecks([old], [row, row])
+    link_only = dict(row, id="WE29")
+    with pytest.raises(ValueError, match="recheck needs"):
+        refresh_inputs.apply_rechecks([link_only], [link_only])
+
+
+def test_owned_source_dates_match_the_latest_opened_passage():
+    opened_by_url = {}
+    snippets_by_url = {}
+    for row in b35.read_quotes().values():
+        if row["verdict"] in {"verified", "corrected"} or b35.opened_earlier(row):
+            opened_by_url.setdefault(row["url"], []).append(row["access_date"])
+        elif row["verdict"] == "snippet":
+            snippets_by_url.setdefault(row["url"], []).append(row["access_date"])
     for row in read_csv(HERE / "sources.csv"):
-        if row["url"] in quotes_by_url:
-            assert row["access_date"] == max(quotes_by_url[row["url"]]), row["url"]
+        url = row["url"]
+        assert row["access_date"] == max(opened_by_url.get(url) or snippets_by_url[url]), url
 
 
 def test_q28_preserves_the_phmsa_significant_incident_trend_exclusions(module, outputs):

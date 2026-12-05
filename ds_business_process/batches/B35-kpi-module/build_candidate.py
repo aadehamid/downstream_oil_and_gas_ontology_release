@@ -70,6 +70,14 @@ QUOTED = {"verified", "corrected"}  # passages checked word for word on the open
 EARLIER = "not re-checked by the KPI thread"  # quoted from the opened page by an earlier research sweep
 
 
+def checked_passage(row: dict) -> bool:
+    method = row["read_method"]
+    return (row["verdict"] in QUOTED and d._is_date(row["access_date"]) and bool(row["passage"].strip())
+            and (method in {"tinyfish-markdown", "chrome-fetch", "firecrawl-directQuote", "firecrawl-markdown",
+                            "curl-pdftotext"}
+                 or method.startswith(("TinyFish fetch_content, ", "opened PDF, "))))
+
+
 def opened_earlier(q: dict) -> bool:
     """A row an earlier research sweep quoted from the page it opened, which the KPI research did not check again."""
     return q["verdict"].startswith(EARLIER) and ("opened" in q["read_method"] or "word for word" in q["read_method"])
@@ -645,6 +653,9 @@ def read(name: str) -> list[dict]:
 def read_quotes() -> dict[str, dict]:
     with (HERE / "quotes.csv").open(newline="", encoding="utf-8") as fh:
         quotes = {r["id"]: r for r in csv.DictReader(fh)}
+    for row in quotes.values():
+        if row["verdict"] in QUOTED and not checked_passage(row):
+            raise ValueError(f"{row['id']}: verified evidence needs an opened passage and an access date")
     if SRC1_EXCLUDED & set(quotes):
         raise ValueError(f"quotes.csv holds ISO text SRC-1 excludes: {sorted(SRC1_EXCLUDED & set(quotes))}")
     for i in HC6_LINK_ONLY & set(quotes):
@@ -1572,8 +1583,7 @@ def manifest(module_text: bytes, shapes_text: bytes, triples: int, counts: dict)
         "measures": counts,
         "release_gate": "the release fails while pending-repoint.csv in batch B35 holds a row, unless the owner "
                         "declined the process it waits for (decision pack 4, K-1).",
-        "quotations": "the passages each measure rests on are in batch B35's quotes.csv, which stays out of the "
-                      "package: they are each publisher's text, quoted for citation, not CC BY 4.0",
+        "quotations": "B35's quotes.csv and its input quotation ledgers stay outside the package. They contain quoted publisher text.",
         "triples": triples, "approved_by": None,
         "files": {f"{MODULE}-shapes.ttl": hashlib.sha256(shapes_text).hexdigest(),
                   f"{MODULE}.ttl": hashlib.sha256(module_text).hexdigest()},

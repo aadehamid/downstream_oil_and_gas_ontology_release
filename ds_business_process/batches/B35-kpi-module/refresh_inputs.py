@@ -7,8 +7,8 @@ The research folder is the project's `wave1/kpi/`, outside the repository. The s
 `measure-process-links.csv`, `legacy-map.csv` and `ready-keys.txt` into `inputs/`; gives each ready measure that has
 none the next neutral ID in `inputs/measure-ids.csv`, so an ID once given never moves; writes `quotes.csv`, the evidence
 rows the ready measures and the code lists cite, from the research's `evidence.csv`, this batch's own rows below and
-`opened-rows.csv` (the rows it opened in review round 1), with failed rows' passages blanked and one address for each
-source. Rechecked rows replace the matching research rows, so the next refresh keeps the later passage. The script
+`opened-rows.csv`, `population-method.csv` and `rechecked-rows.csv`. Later rechecks replace matching evidence IDs.
+The refresh keeps the approved URL and clears passages with a failed or link-only verdict. The script
 writes `sources.csv`, one record for each source a usable row is from that the core and the party module do not already
 describe. With `--prune`, after a build, it keeps only the source records the module cites. build_candidate.py reads only `inputs/`, `quotes.csv` and `sources.csv`, so its test needs no research folder.
 
@@ -25,7 +25,8 @@ from pathlib import Path
 import rdflib
 from rdflib.namespace import DCTERMS
 
-from build_candidate import described
+from build_candidate import checked_passage, described, opened_earlier
+from dsbp_checks import _is_date
 
 HERE = Path(__file__).resolve().parent
 DSBP_ROOT = HERE.parents[1]
@@ -123,11 +124,12 @@ def apply_rechecks(quotes: list[dict], rechecked: list[dict]) -> list[dict]:
     for row in rechecked:
         quote_id = row["id"]
         old = by_id.get(quote_id)
-        if (quote_id in seen or old is None or old["url"] != row["url"]
-                or row["verdict"] not in ("verified", "corrected")
-                or row["access_date"] < old["access_date"] or not row["passage"].strip()):
+        url = SAME_SOURCE.get(row["url"], row["url"])
+        if (quote_id in seen or quote_id in HC6_LINK_ONLY or old is None or old["url"] != url
+                or not checked_passage(row) or not _is_date(old["access_date"])
+                or row["access_date"] < old["access_date"]):
             raise ValueError(f"{quote_id}: recheck needs the same evidence ID and URL, a checked passage and a current date")
-        by_id[quote_id] = row
+        by_id[quote_id] = {**row, "url": url}
         seen.add(quote_id)
     return list(by_id.values())
 
@@ -174,30 +176,37 @@ def main(research: Path, copy: bool = True) -> None:
 
     core = rdflib.Graph().parse(DSBP_ROOT / "ontology" / "core" / "core.ttl")
     existing_sources = described(core)
+    sources = source_records(quotes, existing_sources)
+    write(HERE / "sources.csv", SOURCE_COLUMNS, sources)
+    print(f"{len(ready)} ready measures, {len(ids)} IDs, {len(quotes)} evidence rows, {len(sources)} source records")
+
+
+def source_records(quotes: list[dict], existing_sources: set) -> list[dict]:
     by_url: dict[str, list[dict]] = {}
     for q in quotes:
-        usable = q["verdict"] in ("verified", "corrected", "snippet") or (
-            q["verdict"].startswith("not re-checked by the KPI thread")
-            and ("opened" in q["read_method"] or "word for word" in q["read_method"]))
+        if q["verdict"] in ("verified", "corrected") and not checked_passage(q):
+            raise ValueError(f"{q['id']}: verified evidence needs an opened passage and an access date")
+        usable = checked_passage(q) or opened_earlier(q) or q["verdict"] == "snippet"
+        if usable and not _is_date(q["access_date"]):
+            raise ValueError(f"{q['id']}: the source record needs a valid access date")
         if usable and q["url"] not in existing_sources:
             by_url.setdefault(q["url"], []).append(q)
     sources = []
     for url, rows in by_url.items():
-        best = max(rows, key=lambda q: (q["verdict"] in ("verified", "corrected"), len(q["title"])))
-        versions = [q["version"] for q in rows if q["version"] and "accessed" not in q["version"].lower()]
+        opened = [q for q in rows if checked_passage(q) or opened_earlier(q)]
+        best = max(opened or rows, key=lambda q: (q["access_date"], bool(q["version"] and
+                   "accessed" not in q["version"].lower()), len(q["title"])))
         tier = min(TIER[q["tier"]] for q in rows)
         first = min((q["id"] for q in rows), key=id_order)
         sources.append({"key": "kpi-" + re.sub(r"[^a-z0-9]+", "-", first.lower()).strip("-"), "url": url,
                         "title": DOCUMENT_TITLES.get(url, best["title"]),
                         "publisher": publisher(best["publisher"]) or PUBLISHER_BY_HOST.get(
-                            url.split("/")[2], ""), "version": max(versions, key=len) if versions
-                        else best["version"], "issued": "", "access_date": max(q["access_date"] for q in rows),
+                            url.split("/")[2], ""), "version": best["version"], "issued": "", "access_date": best["access_date"],
                         "tier": tier, "kind": KIND[tier]})
     sources.sort(key=lambda s: s["key"])
     if len({s["key"] for s in sources}) != len(sources):
         raise ValueError("two sources share a key")
-    write(HERE / "sources.csv", SOURCE_COLUMNS, sources)
-    print(f"{len(ready)} ready measures, {len(ids)} IDs, {len(quotes)} evidence rows, {len(sources)} source records")
+    return sources
 
 
 def prune() -> None:
