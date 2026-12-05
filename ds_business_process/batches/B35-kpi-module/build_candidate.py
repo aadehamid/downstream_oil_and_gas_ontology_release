@@ -381,14 +381,26 @@ REASON_FIXES = {
         "Three companies report it as the headline fuel result each quarter."),
 }
 # A count of companies in a reason may not exceed the independent companies the measure cites.
-_REASON_COUNT = re.compile(r"(?<!not )(?<![Nn]ot just )\b(one|two|three|four|five|six|seven|eight|nine|ten|\d+) "
-                           r"(?:\w+ )?(?:compan(?:y|ies)|refiners|operators|retailers)\b", re.I)
+_REASON_NUMBERS = {
+    **{word: value for value, word in NUMBER.items()},
+    **dict(zip("eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split(), range(11, 21))),
+}
+_REASON_COUNT = re.compile(
+    rf"(?<!not )(?<![Nn]ot just )\b({'|'.join(_REASON_NUMBERS)}|\d+) "
+    r"(?:(?:U\.S\.|independent|refining|mid-sized|large|major|integrated|separate|other|downstream|public) ){0,3}"
+    r"(?:compan(?:y|ies)|refiners|operators|retailers)\b",
+    re.I,
+)
 
 
 def count_problems(key: str, text: str, n: int) -> list[str]:
-    words = {v: k for k, v in NUMBER.items()}
-    return [f"{key}: {m.group(0)!r} is more than the {n} companies it cites" for m in _REASON_COUNT.finditer(text)
-            if (words.get(m.group(1).lower()) or int(m.group(1))) > n]
+    problems = []
+    for match in _REASON_COUNT.finditer(text):
+        number = match.group(1).lower()
+        count = int(number) if number.isdecimal() else _REASON_NUMBERS[number]
+        if count > n:
+            problems.append(f"{key}: {match.group(0)!r} is more than the {n} companies it cites")
+    return problems
 
 
 _COUNT = r"(one company|(?:two|three|four|five|six|seven|eight|nine|ten|\d+) companies)"
@@ -1395,19 +1407,19 @@ def expected_answers(pending: list[dict]) -> dict[str, list[tuple]]:
 
 
 def pending_row(p: dict, table: dict[str, dict]) -> dict:
-    """A waiting link as decision pack 4, K-1, lists it: the measure, its link and current process, and the missing
-    process by name, with the ID, level and parent the research proposes for it."""
+    """A waiting link as decision pack 4, K-1, lists it: the measure, its link and current process, and the proposed
+    target by name, with the ID, level and parent the research proposes for it."""
     e = table[p["gap_process"].casefold()]
     if p["gap_process"] in NO_PROPOSAL:
         return {**p, "proposed_id": "", "proposed_level": "", "proposed_parent": "",
                 "proposal": "none: decision pack 4, K-2, proposes no process"}
     if not e["level"] or not e["parent"]:
-        raise ValueError(f"{p['measure_key']}: the missing process {p['gap_process']!r} has no level or parent")
+        raise ValueError(f"{p['measure_key']}: the target {p['gap_process']!r} has no proposed level or parent")
     return {**p, "proposed_id": e["id"], "proposed_level": e["level"], "proposed_parent": e["parent"], "proposal": ""}
 
 
 def with_parent_status(rows: list[dict], core: rdflib.Graph) -> list[dict]:
-    """Where each missing process's parent is: in the core, among the missing processes of this file, or proposed
+    """Where each target's parent is: in the core, among the targets in this file, or proposed
     elsewhere in the research and in neither yet; a "(proposed ID)" in the parent's name moves to the status."""
     core_labels = {str(o) for s, _ in core.subject_objects(DS.taxonomyLevel) for o in core.objects(s, SKOS.prefLabel)}
     missing = {r["gap_process"] for r in rows}
@@ -1416,7 +1428,7 @@ def with_parent_status(rows: list[dict], core: rdflib.Graph) -> list[dict]:
         parent, proposed = r["proposed_parent"], ""
         if m := re.fullmatch(r"(.*?) \(proposed ([^)]+)\)", parent):
             parent, proposed = m.group(1), m.group(2)
-        status = ("" if not parent else "core" if parent in core_labels else "missing, in this file"
+        status = ("" if not parent else "core" if parent in core_labels else "target in this file"
                   if parent in missing else "proposed elsewhere" + (f" ({proposed})" if proposed else "")
                   + ", in neither the core nor this file")
         out.append({**r, "proposed_parent": parent, "parent_status": status})
@@ -1519,7 +1531,7 @@ def build() -> dict:
                              sorted((ids[x["measure_key"]], x["measure_key"],
                                      "isMeasureOf" if x["primary"] == "yes" else "informsProcess",
                                      x["process_notation"], x["match_type"],
-                                     (f"Reason from the original research. {x['link_reason']}" if x["gap_process"]
+                                     (f"Reason from the original research. {x['link_reason']}" if x["gap_process"] and not x["link_reason"].endswith("(decision pack 4, K-2)")
                                       else x["link_reason"]), x["gap_process"])
                                     for x in links() if x["measure_key"] in ids
                                     and x["measure_key"] in {r["key"] for r in rows})),

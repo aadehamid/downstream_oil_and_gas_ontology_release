@@ -479,7 +479,7 @@ def test_k5_each_measure_is_a_measure_of_one_core_process(module, core, pending)
         elif p["proposed_parent"] in core_labels:
             assert p["parent_status"] == "core", p
         elif p["proposed_parent"] in gaps:
-            assert p["parent_status"] == "missing, in this file", p
+            assert p["parent_status"] == "target in this file", p
         else:
             assert p["parent_status"].startswith("proposed elsewhere") and "(" not in p["proposed_parent"], p
 
@@ -713,7 +713,7 @@ def test_k8_fails_on_a_copy_citing_a_failed_row_or_an_incomplete_record(module, 
 
 
 def reason_counts(module: rdflib.Graph) -> list[str]:
-    """A count of companies in a measure's text may not exceed the independent companies whose rows it cites."""
+    """A count in a measure's classification reason may not exceed the independent companies it cites."""
     by_url: dict[str, list[dict]] = {}
     for q in read_csv(HERE / "quotes.csv"):
         by_url.setdefault(q["url"], []).append(q)
@@ -835,6 +835,15 @@ def test_check_v2_accepts_only_a_neutral_id_for_a_moved_measure():
     assert not d.new_iri_allowed(str(OLD_NS) + "grain", f"{DS}measure/DSBP-M-000032")
 
 
+def test_v2_rejects_two_legacy_measures_mapped_to_one_neutral_id(baseline, module, map_rows):
+    rows = [dict(row) for row in map_rows]
+    moved = [row for row in rows if row["new_iri"].startswith(f"{DS}measure/DSBP-M-")]
+    assert len(moved) == 6
+    moved[1]["new_iri"] = moved[0]["new_iri"]
+    failures = d.terms_moved(baseline, rows, module, OLD_NS)
+    assert any("destination of 2 module terms" in failure for failure in failures)
+
+
 @pytest.mark.parametrize("legacy", (
     "https://w3id.org/mpc/ontology/modules/kpi/measure/crack-spreads",
     "https://w3id.org/mpc/ontology/modules/population/populationEvidence",
@@ -852,9 +861,15 @@ def test_v2_and_v3_reject_reintroduced_legacy_comparison_keys(legacy, module, ba
     ))
 
 
-def test_the_builder_rejects_an_inflated_company_count(monkeypatch):
+@pytest.mark.parametrize("claim", (
+    "99 companies report the rate.",
+    "Four U.S. refiners report the rate.",
+    "Five independent refining companies report the rate.",
+    "Eleven mid-sized operators report the rate.",
+))
+def test_the_builder_rejects_an_inflated_company_count(monkeypatch, claim):
     key = ("crude-unit-utilization", "operational")
-    monkeypatch.setitem(b35.REASON_FIXES, key, "99 companies report the rate.")
+    monkeypatch.setitem(b35.REASON_FIXES, key, claim)
     with pytest.raises(ValueError, match=r"crude-unit-utilization: .*more than"):
         b35.build()
 

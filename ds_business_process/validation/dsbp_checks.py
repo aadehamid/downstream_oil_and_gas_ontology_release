@@ -358,21 +358,25 @@ def terms_moved(baseline: rdflib.Graph, term_rows: list[dict], candidate: rdflib
     fails = []
     terms = {str(t) for t in module_terms(baseline, ns)}
     seen: dict[str, int] = {}
+    targets: dict[str, int] = {}
     for r in term_rows:
         old = r["baseline_iri"]
         seen[old] = seen.get(old, 0) + 1
         if r["status"] not in STATUSES:
             fails.append(f"V2: term {old} has unknown status {r['status']!r}")
         if r["status"] in KEEPS_IRI:
-            if not new_iri_allowed(old, r.get("new_iri", "")):
+            target = r.get("new_iri", "")
+            if not new_iri_allowed(old, target):
                 fails.append(f"V2: term {old} is {r['status']} but its new IRI {r.get('new_iri', '')!r} is not "
                              f"{moved_iri(old)} (DSBP-DEC-0091) or an allowed KPI measure IRI (DSBP-DEC-0110)")
-            elif candidate is not None:
-                want = set(baseline.objects(URIRef(old), RDF.type))
-                got = {_same_predicate(t) for t in candidate.objects(URIRef(r["new_iri"]), RDF.type)}
-                if {_same_predicate(t) for t in want} != got:
-                    fails.append(f"V2: term {local_id(old)} is {r['status']} but its new IRI does not carry its "
-                                 f"types in the candidate")
+            else:
+                targets[target] = targets.get(target, 0) + 1
+                if candidate is not None:
+                    want = {_same_predicate(t) for t in baseline.objects(URIRef(old), RDF.type)}
+                    got = {_same_predicate(t) for t in candidate.objects(URIRef(target), RDF.type)}
+                    if want != got:
+                        fails.append(f"V2: term {local_id(old)} is {r['status']} but its new IRI does not carry its "
+                                     "types in the candidate")
         if r["status"] == "excluded":
             if not r.get("note", "").strip():
                 fails.append(f"V2: term {old} is excluded with no reason in the note column")
@@ -384,6 +388,8 @@ def terms_moved(baseline: rdflib.Graph, term_rows: list[dict], candidate: rdflib
             fails.append(f"V2: term {old} has a row in the term map but its old IRI is still in the candidate")
     fails += [f"V2: term {t} has {seen.get(t, 0)} rows in the term map; it needs exactly one"
               for t in sorted(terms) if seen.get(t, 0) != 1]
+    fails += [f"V2: {target} is the destination of {n} module terms; each needs its own"
+              for target, n in sorted(targets.items()) if n > 1]
     fails += [f"V2: term map row {x} is not a module term of the baseline" for x in sorted(set(seen) - terms)]
     if candidate is not None:
         fails += [f"V2: {t} is a term in the old module namespace, which the term map moves"

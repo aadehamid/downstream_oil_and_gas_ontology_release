@@ -337,7 +337,7 @@ def row(ident: str) -> str:
     return next(line for line in register.splitlines() if line.startswith(f"| {ident} |"))
 
 
-def register_figures() -> tuple[int, int, int]:
+def register_figures(graph) -> tuple[int, int, int]:
     """The source register's rows, cited rows and flagged rows, read from sources.csv, as this batch left it: the rows
     a later batch's list added are left out (batch B24, DSBP-DEC-0095, adds 4, and batch B25, DSBP-DEC-0096, 4 more; batch B31,
     DSBP-DEC-0106, adds 11, which only the organization module cites)."""
@@ -362,7 +362,10 @@ def register_figures() -> tuple[int, int, int]:
              "batches/B57-order-to-cash/sources.csv"}
     with (HERE.parents[1] / "registers" / "sources.csv").open(newline="", encoding="utf-8") as fh:
         rows = [r for r in csv.DictReader(fh) if r["listed_in"] not in later and r["key"] not in LATER_KEYS]
-    return len(rows), sum(1 for r in rows if int(r["cited_by"])), sum(1 for r in rows if r["flag"])
+    cited = set(graph.objects(None, DCTERMS.source))
+    citing_rows = sum(any(URIRef(address) in cited for address in (r["address"], *r["also_cited_as"].split()))
+                      for r in rows)
+    return len(rows), citing_rows, sum(1 for r in rows if r["flag"])
 
 
 ANSWERS = len(SOURCES)  # the source author's answers, whose register rows go with the sequences
@@ -405,7 +408,7 @@ def test_the_readme_states_the_counts(built):
     assert figures(r"N of V5's N failures are IRIs", text) == [OLD_HEADER, V5_AFTER]
     assert figures(r"failing on exactly those N without it", text) == [FACTS]
     assert figures(r"the source author's N answers", text) == [ANSWERS]
-    n, cited, flagged = register_figures()
+    n, cited, flagged = register_figures(built[0])
     assert figures(r"from N to N rows, from N to N cited, and from N to N flagged", text) == [
         n + ANSWERS, n, cited + ANSWERS, cited, flagged + ANSWERS, flagged]
     assert figures(r"its N properties or the N scope-unit values", text) == [7, 10]
@@ -427,7 +430,7 @@ def test_the_readmes_table_matches_the_dispositions(built):
     assert got == TABLE
 
 
-def test_the_decision_row_holds_the_rule_and_the_figures():
+def test_the_decision_row_holds_the_rule_and_the_figures(built):
     text = row(b22.DECISION)
     decision = text.split(" | ")[2]
     assert decision.endswith(" Proposed (delegated under DSBP-DEC-0040), pending the independent review.") or \
@@ -453,7 +456,7 @@ def test_the_decision_row_holds_the_rule_and_the_figures():
     assert figures(r"names the N direct triples", decision) == [FACTS]
     assert figures(r"losing only the N records' IRI failures; the N IRIs left", decision) == [
         FACTS + SEQUENCES, OLD_HEADER]
-    n, cited, flagged = register_figures()
+    n, cited, flagged = register_figures(built[0])
     assert figures(r"the N author's answers", decision) == [ANSWERS]
     assert figures(r"N to N rows, N to N cited, N to N flagged", decision) == [
         n + ANSWERS, n, cited + ANSWERS, cited, flagged + ANSWERS, flagged]

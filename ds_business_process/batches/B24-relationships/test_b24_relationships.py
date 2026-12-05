@@ -369,6 +369,9 @@ def counts(built, restored):
         register = [r for r in csv.DictReader(fh) if r["listed_in"] not in LATER and r["key"] not in LATER_KEYS]
     new = [r for r in register if r["listed_in"] == LISTED_IN]
     g = built[0]
+    cited = set(g.objects(None, DCTERMS.source))
+    cited_rows = [r for r in register
+                  if any(URIRef(address) in cited for address in (r["address"], *r["also_cited_as"].split()))]
     procs = d.processes(g)
     restored_ids = {r["baseline_iri"] for r in restored}
     assert restored_ids <= {r["record"] for r in held}
@@ -382,8 +385,8 @@ def counts(built, restored):
         "stay": len(held) - len(restored_ids),
         "companies": companies.pop(),
         "cq39": sum(r["predicate"] in CQ39 for r in held),
-        "rows": len(register), "cited": sum(int(r["cited_by"]) > 0 for r in register),
-        "new_rows": len(new), "new_cited": sum(int(r["cited_by"]) > 0 for r in new),
+        "rows": len(register), "cited": len(cited_rows),
+        "new_rows": len(new), "new_cited": sum(r in cited_rows for r in new),
         "psx": len(set(g.subjects(DCTERMS.source, URIRef(PSX)))),
         "psx_new": sum(PSX in b24.source_keys(r) for r in restored),
         "processes": len(procs), "uncited": sum((p, DCTERMS.source, None) not in g for p in procs),

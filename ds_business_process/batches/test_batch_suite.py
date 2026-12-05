@@ -71,7 +71,7 @@ def test_a_changed_file_unfreezes_its_batch_and_every_later_one():
 
 
 def test_the_batch_that_holds_release_files_is_the_newest():
-    """The core chain is not in number order (B37, B41, B43, B40, B47, B48, B49): the batch whose test compares the
+    """The core chain is not in number order (B37, B41, B43, B40, B47, B48, B49, B56): the batch whose test compares the
     release files ends the chain, is never frozen, and none of its tests is listed as one that may be left out."""
     release = s.release_batch()
     assert release and s.newest() == release == s.chain()[-1].name
@@ -92,19 +92,22 @@ def test_each_batch_on_the_core_chain_names_the_one_below_it():
     assert "B40-finance-tax" in s.chained_on(names["B47-handoff-chain"])
     assert "B47-handoff-chain" in s.chained_on(names["B48-refining-depth"])
     assert "B48-refining-depth" in s.chained_on(names["B49-renewable-fuels"])
+    assert "B49-renewable-fuels" in s.chained_on(names["B56-core-review-corrections"])
 
 
 def test_a_change_to_a_batch_up_the_core_chain_marks_the_ones_built_on_it_as_changed():
     # Reproduce the state after a fresh freeze, including batches absent from the recorded snapshot.
     chain = s.chain()[:-1]
-    manifest = {p: s.sha256(p) for b in chain for p in s.folder_files(b)}
-    assert s.unchanged(manifest) == [b.name for b in chain]
+    order = [b.name for b in chain]
+    manifest = fresh()
+    manifest.update({p: s.sha256(p) for b in chain for p in s.folder_files(b)})
+    assert s.unchanged(manifest) == order
     for upstream, downstream in (("B41-hr-it-additions", "B43-procurement-lubricants"),
                                  ("B37-core-c2-processes", "B41-hr-it-additions")):
         assert {upstream, downstream} <= set(s.unchanged(manifest))
         changed = next(p for p in manifest if p.startswith(f"ds_business_process/batches/{upstream}/"))
         left = s.unchanged({**manifest, changed: "0" * 64})
-        assert upstream not in left and downstream not in left
+        assert left == order[:order.index(upstream)]
 
 
 def _tree(tmp_path, monkeypatch, scripts: dict[str, str], release: str) -> None:
