@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import os
 from pathlib import Path, PurePosixPath
 import re
 import sys
@@ -33,36 +34,20 @@ def package_index_builder():
 
 
 def check_release_index(index: dict, source: Path) -> dict:
-    """Recompute the reviewed index from the selected package folders."""
-    builder = package_index_builder()
-    modules = index.get("modules")
-    if (not isinstance(modules, list) or not all(isinstance(module, str) for module in modules)
-            or len(modules) != len(builder.MODULES) or set(modules) != builder.MODULES):
-        raise ValueError("The release viewer requires all reviewed release modules. Mark partial builds as previews.")
-    rows, commit = index.get("inputs"), index.get("commit")
-    if not isinstance(commit, str) or not re.fullmatch(r"[0-9a-f]{40}", commit):
-        raise ValueError("The viewer index needs a full Git commit SHA.")
-    if not isinstance(rows, list) or not all(
-        isinstance(row, dict) and isinstance(row.get("module"), str) and isinstance(row.get("version"), str)
-        for row in rows
-    ):
-        raise ValueError("The release viewer index needs input module and version records.")
-    pins = {}
-    for row in rows:
-        name, version = row["module"], row["version"]
-        if pins.setdefault(name, version) != version:
-            raise ValueError(f"Multiple viewer input versions for module {name}.")
-    if set(pins) != builder.MODULES:
-        raise ValueError("The release viewer index needs inputs for every reviewed module.")
-    expected = builder.release_index(source, pins, commit)
-    if (expected.get("preview", False) is not False
-            or {key: value for key, value in expected.items() if key != "preview"}
-            != {key: value for key, value in index.items() if key != "preview"}):
-        raise ValueError("The release viewer input index differs from the selected packages.")
-    return expected["packageRecords"]
+    """Use the common package verifier for complete and preview indexes."""
+    return package_index_builder().verify_index(source, index, allow_preview=True)["packageRecords"]
+
+def read_manifest(source, module, version, record):
+    path = source / "releases" / module / version / "manifest.json"
+    if record["path"] != path.relative_to(source).as_posix() or path.resolve() != path or not path.is_file():
+        raise ValueError(f"The {module} manifest must use its pinned package path.")
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != record["sha256"]:
+        raise ValueError(f"The {module} package manifest changed after verification.")
+    return json.loads(raw)
 
 
-def check_release_header(index, records, source, module, data, node):
+def check_release_header(index, manifest, module, data, node):
     version = next(row["version"] for row in index["inputs"] if row["module"] == module)
     version_iri = TERM_NAMESPACE + "modules/" + module + "/" + version
     values = module_values(data, node, module)
@@ -73,16 +58,9 @@ def check_release_header(index, records, source, module, data, node):
         statements = [value for value in values if value["p"] == DCTERMS + field]
         if len(statements) != 1 or not statements[0]["literal"] or not statements[0]["v"].strip():
             raise ValueError(f"The {module} ontology header needs one literal {field}.")
-    manifest = records[module]["manifest"]
-    path = source / "releases" / module / version / "manifest.json"
-    if manifest["path"] != path.relative_to(source).as_posix() or path.resolve() != path:
-        raise ValueError(f"The {module} manifest must use its pinned package path.")
-    raw = path.read_bytes()
-    if hashlib.sha256(raw).hexdigest() != manifest["sha256"]:
-        raise ValueError(f"The {module} package manifest changed after verification.")
     dependencies = {
         TERM_NAMESPACE + "modules/" + name + "/" + pin
-        for name, pin in (json.loads(raw).get("depends_on") or {}).items()
+        for name, pin in (manifest.get("depends_on") or {}).items()
     }
     if any(value["p"] == OWL + "imports" for value in values):
         raise ValueError(f"The {module} ontology header must declare dependencies with dcterms:requires.")
@@ -119,7 +97,7 @@ def module_headers(data: dict, modules: list[str], preview: bool) -> dict:
     return headers
 
 
-def inputs(index: dict, source: Path, records=None) -> tuple[list, dict]:
+def inputs(index: dict, source: Path, records=None, manifests=None) -> tuple[list, dict]:
     source = source.resolve()
     rows = index["inputs"]
     modules = set(index["modules"])
@@ -139,24 +117,34 @@ def inputs(index: dict, source: Path, records=None) -> tuple[list, dict]:
         for row in rows:
             module, version = row["module"], row["version"]
             record = records[module]
-            if not isinstance(record, dict):
-                raise ValueError(f"The {module} needs package file records.")
             for role, filename in SUPPORT_FILES.items():
                 entry = record.get(role)
                 expected = f"releases/{module}/{version}/{filename}"
                 if not isinstance(entry, dict) or entry.get("path") != expected:
                     raise ValueError(f"The {module} {role} must use its pinned package path.")
                 selected.append(({**entry, "module": module, "version": version}, role))
+            folder = PurePosixPath("releases", module, version)
+            known = {f"{module}.ttl", *SUPPORT_FILES.values()}
+            for name, digest in sorted(manifests[module]["files"].items()):
+                if name.endswith(".ttl") and name not in known:
+                    selected.append(({"path": (folder / name).as_posix(), "sha256": digest,
+                                      "module": module, "version": version}, "support"))
+        aggregate = "releases/catalog.ttl"
+        if aggregate in index.get("bundleFiles", {}):
+            selected.append(({"path": aggregate, "sha256": index["bundleFiles"][aggregate],
+                              "module": None, "version": index["release"]}, "catalog"))
+    elif any(PurePosixPath(row["path"]).parts[:1] == ("releases",) for row in rows):
+        raise ValueError("Viewer inputs under releases/ need a verified package index.")
     for row, role in selected:
         filename = row["path"]
         module = row["module"]
         version = row["version"]
-        if not isinstance(module, str) or not re.fullmatch(r"[a-z][a-z0-9-]*", module):
+        if module is not None and (not isinstance(module, str) or not re.fullmatch(r"[a-z][a-z0-9-]*", module)):
             raise ValueError(f"Invalid module name: {module!r}")
         relative = PurePosixPath(filename)
         path = (source / filename).resolve()
         if (relative.is_absolute() or filename != relative.as_posix() or ".." in relative.parts or "\\" in filename
-                or path in contents or not path.is_relative_to(source) or path.suffix != ".ttl"
+                or path in contents or not path.is_relative_to(source) or path.suffix != ".ttl" or not path.is_file()
                 or path.relative_to(source).as_posix() != filename):
             raise ValueError(f"Invalid or duplicate viewer input: {filename}")
         raw = path.read_bytes()
@@ -164,29 +152,32 @@ def inputs(index: dict, source: Path, records=None) -> tuple[list, dict]:
             raise ValueError(f"Viewer input hash differs: {filename}")
         if not version.strip():
             raise ValueError(f"A module version is required for {filename}")
-        if versions.setdefault(module, version) != version:
+        if module is not None and versions.setdefault(module, version) != version:
             raise ValueError(f"Multiple viewer input versions for module {module}.")
         contents[path] = raw
         sources.append((path, module, version, role))
     if versions.keys() != modules:
         raise ValueError("The viewer inputs and declared module set differ.")
-    return sorted(sources), contents
+    return sorted(sources, key=lambda row: row[0]), contents
 
 
 def build_data(index: dict, source: Path) -> dict:
     source = source.resolve()
     if not isinstance(index, dict):
         raise ValueError("The viewer index must be a JSON object.")
-    preview = index.get("preview", False)
-    if type(preview) is not bool:
-        raise ValueError("The viewer index preview flag must be true or false.")
-    records = index.get("packageRecords") if preview else check_release_index(index, source)
-    sources, contents = inputs(index, source, records)
+    preview = preview_marker(index)
+    records = check_release_index(index, source) if not preview or "packageRecords" in index else None
+    manifests = {}
+    if records is not None:
+        for row in index["inputs"]:
+            module = row["module"]
+            manifests[module] = read_manifest(source, module, row["version"], records[module]["manifest"])
+    sources, contents = inputs(index, source, records, manifests)
     data = viewer.build_data(source, sources, release=index["release"], verified_contents=contents)
     data["sourceCommit"] = index["commit"]
     data["preview"] = preview
     data["termNamespace"] = TERM_NAMESPACE
-    data["moduleHeaders"] = module_headers(data, index["modules"], data["preview"])
+    data["moduleHeaders"] = module_headers(data, index["modules"], preview and records is None)
     nodes = {node["id"]: node for node in data["nodes"]}
     versions = {row["module"]: row["version"] for row in index["inputs"]}
     data["moduleLinkIris"] = {}
@@ -199,8 +190,8 @@ def build_data(index: dict, source: Path) -> dict:
                for value in node["values"] for i in value["sourceIndices"]):
             raise ValueError(f"The {module} ontology header has metadata asserted by another module or supporting file.")
         values = module_values(data, node, module)
-        if not preview:
-            check_release_header(index, records, source, module, data, nodes[iri])
+        if records is not None:
+            check_release_header(index, manifests[module], module, data, nodes[iri])
         aliases.update(value["v"] for value in values
                        if not value["literal"] and value["p"] == OWL + "versionIRI")
         if data["preview"] and iri == LEGACY_MODULE_ROOT + "core":
@@ -240,14 +231,35 @@ def write_or_check(outputs: dict[Path, str], check: bool) -> int:
     return 0
 
 
+def preview_marker(index):
+    if "preview" in index and index["preview"] is not True:
+        raise ValueError("The viewer index preview marker must be true when present.")
+    return "preview" in index
+
+
+def protect_outputs(paths, index_path, index, source):
+    root = source.resolve()
+    package_tree = root / "releases"
+    protected = [index_path.resolve(), *(root / row["path"] for row in index["inputs"]),
+                 root / "APQC-NOTICE.txt"]
+    for path in paths:
+        destination = path.resolve()
+        if (path.is_symlink() or destination.is_relative_to(package_tree)
+                or Path(os.path.abspath(path)).is_relative_to(package_tree)
+                or any(destination == input_path or
+                       (destination.is_file() and input_path.is_file() and destination.samefile(input_path))
+                       for input_path in protected)):
+            raise ValueError(f"Viewer output would replace a protected input: {path}")
+
+
 def read_index(path: Path, preview: bool, source: Path | None = None) -> dict:
     if path.is_symlink() or not path.is_file():
         raise ValueError(f"Expected a regular index file: {path}")
     raw = path.read_bytes()
     index = json.loads(raw)
-    if not isinstance(index, dict) or type(index.get("preview", False)) is not bool:
-        raise ValueError("The viewer index must be a JSON object with a boolean preview flag.")
-    if index.get("preview", False) != preview:
+    if not isinstance(index, dict):
+        raise ValueError("The viewer index must be a JSON object.")
+    if preview_marker(index) != preview:
         raise ValueError("Use --preview with a preview index and omit it for a release index.")
     if source is not None and "packageRecords" in index:
         return package_index_builder().verify_index_bytes(source, raw, allow_preview=preview)
@@ -264,6 +276,7 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     index = read_index(args.index, args.preview, args.source)
     page, data = render(index, args.source)
+    protect_outputs([args.out], args.index, index, args.source)
     result = write_or_check({args.out: page}, args.check)
     if args.check:
         return result

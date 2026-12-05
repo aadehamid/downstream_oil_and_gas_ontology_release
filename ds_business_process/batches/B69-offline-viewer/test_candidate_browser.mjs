@@ -51,6 +51,8 @@ if (!allowedPreview) {
 }
 if (values.index) {
   const selected = JSON.parse(readFileSync(values.index, "utf8"));
+  assert.ok(!Object.hasOwn(selected, "preview") || selected.preview === true,
+    "The viewer index preview marker must be true when present");
   assert.ok((selected.preview === true) === allowedPreview, "Use --preview with a preview index only");
 }
 if (values.source) {

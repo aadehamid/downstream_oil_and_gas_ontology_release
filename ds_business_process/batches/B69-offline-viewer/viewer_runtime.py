@@ -8,6 +8,7 @@ import html
 import json
 from pathlib import Path
 import re
+from urllib.parse import quote
 
 import rdflib
 from rdflib import BNode, Graph, Literal, OWL, RDF, RDFS, SKOS
@@ -64,10 +65,11 @@ def _build_data(root, sources, release, verified_contents):
     for path, module, version, role in sources:
         path = Path(path).resolve()
         raw = verified_contents[path]
-        part = to_canonical_graph(Graph().parse(data=raw, publicID=path.as_uri(), format="turtle"))
+        relative = path.relative_to(root).as_posix()
+        base_iri = "https://w3id.org/ds-bp/ontology/" + quote(relative)
+        part = to_canonical_graph(Graph().parse(data=raw, publicID=base_iri, format="turtle"))
         # Canonical blank IDs from different files must remain scoped to their file.
-        # Forward slashes on every system, so Windows builds the same page.
-        prefix = hashlib.sha256(path.relative_to(root).as_posix().encode()).hexdigest()[:16]
+        prefix = hashlib.sha256(relative.encode()).hexdigest()[:16]
 
         def scoped(node):
             return BNode(prefix + str(node)) if isinstance(node, BNode) else node
@@ -81,7 +83,7 @@ def _build_data(root, sources, release, verified_contents):
                 membership[triple[0]].add((module, version))
         inputs.append(
             {
-                "path": path.relative_to(root).as_posix(),
+                "path": relative,
                 "sha256": hashlib.sha256(raw).hexdigest(),
                 "module": module,
                 "version": version,

@@ -53,10 +53,12 @@ def main(argv=None) -> int:
     parser.add_argument("--check", action="store_true", help="compare the page and build record without writing")
     parser.add_argument("--preview", action="store_true", help="accept an index marked as a preview")
     args = parser.parse_args(argv)
-    page, record = render(candidate.read_index(args.index, args.preview, args.source), args.source)
+    index = candidate.read_index(args.index, args.preview, args.source)
+    page, record = render(index, args.source)
     outputs = {args.out / "index.html": page, args.out / "build.json": record}
     for name in ("LICENSE.txt", "NOTICE.txt"):
         outputs[args.out / name] = (viewer.ASSETS / f"horoi-{name}").read_bytes().decode("utf-8")
+    candidate.protect_outputs(outputs, args.index, index, args.source)
     return candidate.write_or_check(outputs, args.check)
 
 

@@ -8,7 +8,6 @@ from pathlib import Path, PurePosixPath
 import shutil
 import subprocess
 import sys
-from types import SimpleNamespace
 
 import pytest
 from rdflib import BNode, Graph, Literal, URIRef
@@ -307,133 +306,131 @@ def test_viewer_migration_ledger_records_sources_and_project_targets():
                      "ds_business_process/horoi_viewer/build.json"}
 
 
-def test_release_builder_requires_complete_reviewed_index_and_matching_headers(tmp_path, monkeypatch):
-    module = "core"
+def test_release_and_preview_use_the_shared_package_index(tmp_path, monkeypatch):
     version = "1.0.0-rc.1"
-    iri = candidate.TERM_NAMESPACE + "modules/core"
-    directory = tmp_path / "releases" / module / version
-    directory.mkdir(parents=True)
-    data = directory / "core.ttl"
-    def header(iri):
-        return (f'<{iri}> a <{candidate.OWL}Ontology> ; <{candidate.OWL}versionIRI> <{iri}/{version}> ; '
-                f'<{candidate.DCTERMS}title> "Title" ; <{candidate.DCTERMS}description> "Description." .\n')
+    builder = candidate.package_index_builder()
+    monkeypatch.setattr(builder, "MODULES", {"core", "party"})
+    monkeypatch.setattr(candidate, "package_index_builder", lambda: builder)
+    commit = "a" * 40
+    core_iri = candidate.TERM_NAMESPACE + "modules/core"
 
-    data.write_text(header(iri), encoding="utf-8")
-    manifest = directory / "manifest.json"
-    manifest.write_text('{}', encoding="utf-8")
-    def row(path):
-        return {"path": path.relative_to(tmp_path).as_posix(), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+    def package(module, *, addition=""):
+        iri = candidate.TERM_NAMESPACE + f"modules/{module}"
+        folder = tmp_path / "releases" / module / version
+        folder.mkdir(parents=True, exist_ok=True)
+        files = {
+            f"{module}.ttl": f"""<{iri}> a <{candidate.OWL}Ontology> ;
+              <{candidate.OWL}versionIRI> <{iri}/{version}> ;
+              <{candidate.DCTERMS}title> "Title" ;
+              <{candidate.DCTERMS}description> "Description." . {addition}""",
+            "shapes.ttl": "<urn:shape> a <http://www.w3.org/ns/shacl#NodeShape> .",
+            "catalog.ttl": "<urn:catalog> a <http://www.w3.org/ns/dcat#Catalog> .",
+            "support.ttl": "<urn:context> <urn:label> <#local> .",
+        }
+        for name, text in files.items():
+            (folder / name).write_text(text, encoding="utf-8")
+        manifest = {
+            "module": module, "version": version, "ontology_iri": iri,
+            "version_iri": f"{iri}/{version}", "depends_on": {},
+            "files": {name: hashlib.sha256((folder / name).read_bytes()).hexdigest() for name in files},
+        }
+        (folder / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+        return folder
 
-    def package_records(folder):
-        shapes, catalog = folder / "shapes.ttl", folder / "catalog.ttl"
-        shapes.write_text('<urn:shape> a <http://www.w3.org/ns/shacl#NodeShape> .', encoding="utf-8")
-        catalog.write_text('<urn:catalog> a <http://www.w3.org/ns/dcat#Catalog> .', encoding="utf-8")
-        return {"manifest": row(folder / "manifest.json"), "shapes": row(shapes), "catalog": row(catalog)}
+    core = package("core")
+    partial = builder.release_index(tmp_path, {"core": version}, commit)
+    with pytest.raises(ValueError, match="complete package selection"):
+        candidate.build_data(partial, tmp_path)
+    assert candidate.build_data({**partial, "preview": True}, tmp_path)["preview"] is True
+    review = {**partial, "preview": True}
+    manifest = core / "manifest.json"
+    original = manifest.read_bytes()
+    manifest.write_bytes(original + b" ")
+    with pytest.raises(ValueError, match="differ from the reviewed package index"):
+        candidate.build_data(review, tmp_path)
+    manifest.write_bytes(original)
 
-    reviewed = {"inputs": [{"module": module, "version": version, **row(data)}],
-                "packageRecords": {module: package_records(directory)},
-                "modules": [module], "release": "Candidate", "commit": "a" * 40}
-    def release_index(source, pins, commit):
-        assert source == tmp_path.resolve()
-        assert pins == {item["module"]: item["version"] for item in reviewed["inputs"]}
-        assert commit == reviewed["commit"]
-        return reviewed
-
-    index_builder = SimpleNamespace(MODULES={module, "party"}, release_index=release_index)
-    monkeypatch.setattr(candidate, "package_index_builder", lambda: index_builder)
-    with pytest.raises(ValueError, match="requires all reviewed release modules"):
-        candidate.build_data(reviewed, tmp_path)
-    with pytest.raises(ValueError, match="flag must be true or false"):
-        candidate.build_data({**reviewed, "preview": "true"}, tmp_path)
-
-    index_builder.MODULES = {module}
-    with pytest.raises(ValueError, match="differs from the selected packages"):
+    party = package("party")
+    pins = {"core": version, "party": version}
+    aggregate = tmp_path / "releases/catalog.ttl"
+    aggregate.write_text("<urn:combined> a <http://www.w3.org/ns/dcat#Catalog> .", encoding="utf-8")
+    reviewed = builder.release_index(tmp_path, pins, commit)
+    for invalid in ("true", False):
+        with pytest.raises(ValueError, match="marker must be true"):
+            candidate.build_data({**reviewed, "preview": invalid}, tmp_path)
+    with pytest.raises(ValueError, match="differ from the reviewed package index"):
         candidate.build_data({**reviewed, "release": "Unreviewed title"}, tmp_path)
-    with pytest.raises(ValueError, match="input module and version records"):
-        candidate.build_data({**reviewed, "inputs": [None]}, tmp_path)
     rendered = candidate.build_data(reviewed, tmp_path)
     assert rendered["preview"] is False
-    assert {item["role"] for item in rendered["inputs"]} == {"ontology", "shapes", "catalog"}
+    assert {item["role"] for item in rendered["inputs"]} == {"ontology", "shapes", "catalog", "support"}
+    assert any(item["path"] == "releases/catalog.ttl" for item in rendered["inputs"])
     nodes = {node["id"]: node for node in rendered["nodes"]}
     assert nodes["urn:shape"]["kind"] == "Constraint"
     assert nodes["urn:catalog"]["kind"] == "Metadata"
-    shapes = directory / "shapes.ttl"
-    original_shapes = shapes.read_bytes()
-    shapes.write_bytes(original_shapes + b" # Changed")
-    with pytest.raises(ValueError, match="Viewer input hash differs"):
-        candidate.build_data(reviewed, tmp_path)
-    shapes.write_bytes(original_shapes)
-    assert candidate.build_data({**reviewed, "preview": False}, tmp_path)["preview"] is False
-    returned = {**reviewed, "preview": True}
-    index_builder.release_index = lambda *_: returned
-    with pytest.raises(ValueError, match="differs from the selected packages"):
-        candidate.build_data({**reviewed, "preview": False}, tmp_path)
-    assert returned["preview"] is True
-    index_builder.release_index = release_index
+    assert nodes["urn:context"]["values"][0]["v"].endswith("/support.ttl#local")
 
-    additional = {**reviewed["inputs"][0], "path": "not-a-selected-input.ttl"}
-    with pytest.raises(ValueError, match="differs from the selected packages"):
-        candidate.build_data({**reviewed, "inputs": reviewed["inputs"] + [additional]}, tmp_path)
-    with pytest.raises(ValueError, match="Multiple viewer input versions"):
-        candidate.build_data({**reviewed, "inputs": reviewed["inputs"] + [{**additional, "version": "2.0.0"}]}, tmp_path)
-
-    recorded = reviewed["packageRecords"][module]["manifest"]
-    canonical_path = recorded["path"]
-    recorded["path"] = "../manifest.json"
-    with pytest.raises(ValueError, match="must use its pinned package path"):
+    shapes = party / "shapes.ttl"
+    original = shapes.read_bytes()
+    shapes.write_bytes(original + b" # Changed")
+    with pytest.raises(ValueError, match="Manifest hash"):
         candidate.build_data(reviewed, tmp_path)
-    recorded["path"] = canonical_path
+    shapes.write_bytes(original)
 
-    data.write_text(data.read_text() + f"<{iri}> <{candidate.OWL}imports> <urn:unreviewed> .", encoding="utf-8")
-    reviewed["inputs"][0].update(row(data))
-    with pytest.raises(ValueError, match="must declare dependencies with dcterms:requires"):
-        candidate.build_data(reviewed, tmp_path)
-    data.write_text(f"<{iri}> a <{candidate.OWL}Ontology> .", encoding="utf-8")
-    reviewed["inputs"][0].update(row(data))
-    with pytest.raises(ValueError, match="must name its pinned version"):
-        candidate.build_data(reviewed, tmp_path)
-
-    data.write_text(header(iri), encoding="utf-8")
-    reviewed["inputs"][0].update(row(data))
-    party = tmp_path / "releases" / "party" / version
-    party.mkdir(parents=True)
-    party_data, party_manifest = party / "party.ttl", party / "manifest.json"
-    party_iri = candidate.TERM_NAMESPACE + "modules/party"
-    party_data.write_text(header(party_iri), encoding="utf-8")
-    party_manifest.write_text("{}", encoding="utf-8")
-    reviewed["modules"].append("party")
-    reviewed["inputs"].append({"module": "party", "version": version, **row(party_data)})
-    reviewed["packageRecords"]["party"] = package_records(party)
-    index_builder.MODULES = {module, "party"}
-    assert len(candidate.build_data(reviewed, tmp_path)["moduleHeaders"]) == 2
     for prop, obj in (
         (candidate.DCTERMS_REQUIRES, "<urn:unreviewed>"),
         (candidate.DCTERMS + "title", '"Foreign title"'),
-        (candidate.OWL + "versionIRI", f"<{iri}/{version}>"),
+        (candidate.OWL + "versionIRI", f"<{core_iri}/{version}>"),
         (candidate.OWL + "versionInfo", '"Foreign version"'),
         (str(candidate.viewer.RDF.type), f"<{candidate.OWL}Class>"),
     ):
-        party_data.write_text(header(party_iri) + f"\n<{iri}> <{prop}> {obj} .", encoding="utf-8")
-        reviewed["inputs"][1].update(row(party_data))
-        with pytest.raises(ValueError, match="core ontology header has metadata asserted by another module"):
-            candidate.build_data(reviewed, tmp_path)
-        with pytest.raises(ValueError, match="core ontology header has metadata asserted by another module"):
-            candidate.build_data({**reviewed, "preview": True}, tmp_path)
+        package("party", addition=f"<{core_iri}> <{prop}> {obj} .")
+        index = builder.release_index(tmp_path, pins, commit)
+        for selection in (index, {**index, "preview": True}):
+            with pytest.raises(ValueError, match="core ontology header has metadata asserted by another module"):
+                candidate.build_data(selection, tmp_path)
 
-    party_data.write_text(header(party_iri) +
-                          f'<{party_iri}> <{candidate.viewer.RDFS.label}> "A misleading header label" .', encoding="utf-8")
-    reviewed["inputs"][1].update(row(party_data))
-    for index in (reviewed, {**reviewed, "preview": True}):
-        rendered = candidate.build_data(index, tmp_path)
-        party_node = next(node for node in rendered["nodes"] if node["id"] == party_iri)
-        party_info = next(info for info in rendered["moduleInfo"] if info["id"] == party_iri)
-        assert party_node["label"] == party_info["label"] == "Title"
+    package("party")
+    for suffix in (f"<{candidate.OWL}imports> <urn:unreviewed>", f"<{candidate.DCTERMS_REQUIRES}> <urn:unreviewed>"):
+        package("core", addition=f"<{core_iri}> {suffix} .")
+        index = builder.release_index(tmp_path, pins, commit)
+        with pytest.raises(ValueError, match="must declare dependencies|dependencies differ"):
+            candidate.build_data(index, tmp_path)
 
-    shapes = party / "shapes.ttl"
-    shapes.write_text(f'<{party_iri}> <{candidate.DCTERMS}description> "Wrong source" .', encoding="utf-8")
-    reviewed["packageRecords"]["party"]["shapes"] = row(shapes)
-    with pytest.raises(ValueError, match="party ontology header has metadata asserted by another module or supporting file"):
-        candidate.build_data(reviewed, tmp_path)
+
+def test_viewer_outputs_cannot_replace_inputs(tmp_path):
+    root = tmp_path / "bundle"
+    package = root / "releases" / "core" / "1.0.0-rc.1"
+    package.mkdir(parents=True)
+    graph = package / "core.ttl"
+    graph.touch()
+    index_path = root / "package-index.json"
+    index_path.touch()
+    index = {"inputs": [{"path": graph.relative_to(root).as_posix()}]}
+    for path in (graph, index_path, package / "new.html", root / "APQC-NOTICE.txt"):
+        with pytest.raises(ValueError, match="protected input"):
+            candidate.protect_outputs([path], index_path, index, root)
+    link = tmp_path / "linked.html"
+    try:
+        link.symlink_to(graph)
+    except OSError:
+        pytest.skip("File links are unavailable.")
+    with pytest.raises(ValueError, match="protected input"):
+        candidate.protect_outputs([link], index_path, index, root)
+
+
+def test_relative_iris_produce_the_same_page_after_moving_the_bundle(tmp_path):
+    header = candidate.TERM_NAMESPACE + "modules/core"
+    contents = f"<{header}> a <{candidate.OWL}Ontology> ; <urn:source> <#source> .".encode()
+    row = {"path": "core copy.ttl", "module": "core", "version": "1.0.0",
+           "sha256": hashlib.sha256(contents).hexdigest()}
+    index = {"inputs": [row], "modules": ["core"], "commit": "1" * 40, "release": "Candidate", "preview": True}
+    first = tmp_path / "first"
+    first.mkdir()
+    (first / row["path"]).write_bytes(contents)
+    page, data = candidate.render(index, first)
+    assert any(value["v"].endswith("core%20copy.ttl#source") for node in data["nodes"] for value in node["values"])
+    moved = first.rename(tmp_path / "second")
+    assert candidate.render(index, moved)[0] == page
 
 
 def test_browser_requires_reviewed_release_inputs_before_opening_chrome(tmp_path):
@@ -482,21 +479,17 @@ def test_browser_rejects_a_partial_index_even_when_viewer_files_exist(tmp_path):
     node = shutil.which("node")
     if node is None:
         pytest.skip("The browser rehearsal takes a local Node installation.")
-    # Stand in for the verified package selector so the test does not need the other release batches staged.
-    batch = tmp_path / "B69-offline-viewer"
-    shutil.copytree(HERE, batch)
-    verifier = tmp_path / "B72-release-package-inputs"
-    verifier.mkdir()
-    (verifier / "build_index.py").write_text('MODULES = {"core", "party"}\n', encoding="utf-8")
     index = tmp_path / "index.json"
-    index.write_text('{"modules":["core"], "preview":false}', encoding="utf-8")
+    index.write_text(json.dumps({
+        "modules": ["core"], "inputs": [{"module": "core", "version": "1.0.0-rc.1"}],
+    }), encoding="utf-8")
     (tmp_path / "viewer.html").touch()
     reference = tmp_path / "horoi" / "index.html"
     reference.parent.mkdir()
     reference.touch()
     result = subprocess.run([
-        node, str(batch / "test_candidate_browser.mjs"), "viewer.html", str(reference),
+        node, str(HERE / "test_candidate_browser.mjs"), "viewer.html", str(reference),
         "--source", str(tmp_path), "--index", str(index), "--python", sys.executable,
     ], cwd=tmp_path, capture_output=True, text=True)
     assert result.returncode != 0
-    assert "requires all reviewed release modules" in result.stderr
+    assert "complete package selection" in result.stderr

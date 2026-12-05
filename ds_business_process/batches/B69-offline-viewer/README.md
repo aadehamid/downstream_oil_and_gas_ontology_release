@@ -1,6 +1,6 @@
 # Build and check the offline viewers
 
-Both viewers read the approved package selection and embed the verified Turtle, including the package shapes and catalogs. Readers can search by label or IRI, open a term directly and follow its stated relationships into another module. The pages show the assembly commit and the inputs they used.
+Both viewers read the approved package selection and embed the verified Turtle, including the package shapes, catalogs and other Turtle files listed in each manifest. The build uses the combined catalog when the package index records its hash. Relative Turtle IRIs use the package path under the ontology namespace, so builds do not expose local paths. Readers can search by label or IRI, open a term directly and follow its stated relationships into another module. The pages show the assembly commit and the inputs they used.
 
 Build both pages outside the selected package directories. Use an unmarked index that lists the complete release candidate.
 
