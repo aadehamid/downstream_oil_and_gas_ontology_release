@@ -740,21 +740,26 @@ def gap_table(labels: list[str]) -> dict[str, dict]:
                                                 m.group(1).strip())
     levels = core_levels()
 
+    resolved_levels: dict[str, str] = {}
+
     def resolve_level(name: str, trail: tuple[str, ...] = ()) -> str:
         if name in trail:
             raise ValueError(f"proposed process hierarchy has a cycle: {' -> '.join((*trail, name))}")
+        if name in resolved_levels:
+            return resolved_levels[name]
         entry = table[name]
         parent = proposed_parent(entry["parent"])[0].casefold()
+        # Walk the proposed hierarchy even when core supplies the level.
+        parent_level = resolve_level(parent, (*trail, name)) if parent in table else ""
         if parent in levels:
             # The current core takes precedence over a proposed level in a research label.
-            entry["level"] = f"L{levels[parent] + 1}"
-        elif parent in table:
-            if parent_level := resolve_level(parent, (*trail, name)):
-                entry["level"] = f"L{int(parent_level[1:]) + 1}"
-        return entry["level"]
+            parent_level = f"L{levels[parent]}"
+        level = f"L{int(parent_level[1:]) + 1}" if parent_level else entry["level"]
+        resolved_levels[name] = level
+        return level
 
     for name, entry in table.items():
-        resolve_level(name)
+        entry["level"] = resolve_level(name)
         label, code = proposed_parent(entry["parent"])
         if parent := table.get(label.casefold()):
             entry["parent"] = parent["name"] + (f" (proposed {code})" if code else "")

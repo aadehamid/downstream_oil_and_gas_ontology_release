@@ -968,8 +968,9 @@ def test_gap_level_follows_a_chain_of_parents_independent_of_labels(monkeypatch)
 
 
 @pytest.mark.parametrize("target", ("A step (under B step)", "A step (L2 under B step)", "A step (L2 under A step)"))
-def test_gap_level_rejects_a_cycle_even_when_a_level_is_given(target, monkeypatch):
-    monkeypatch.setattr(b35, "core_levels", dict)
+@pytest.mark.parametrize("core_levels", ({}, {"a step": 2}, {"a step": 2, "b step": 3}))
+def test_gap_level_rejects_a_cycle_even_when_a_level_is_given(target, core_levels, monkeypatch):
+    monkeypatch.setattr(b35, "core_levels", lambda: core_levels)
     with pytest.raises(ValueError, match="proposed process hierarchy has a cycle"):
         b35.gap_table([target, "B step (under A step)"])
 
