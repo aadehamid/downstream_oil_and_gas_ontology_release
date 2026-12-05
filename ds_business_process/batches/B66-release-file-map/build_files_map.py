@@ -23,9 +23,13 @@ def baseline_git(repo, *args):
     return subprocess.check_output(["git", "--no-replace-objects", *args], cwd=repo)
 
 
+def tree_paths(repo, ref):
+    raw = baseline_git(repo, "ls-tree", "-rz", "--name-only", ref)
+    return {path.decode("utf-8") for path in raw.split(b"\0") if path}
+
+
 def baseline_paths(repo):
-    raw = baseline_git(repo, "ls-tree", "-rz", "--name-only", BASELINE)
-    return {path.decode("utf-8") for path in raw.split(bytes(1)) if path}
+    return tree_paths(repo, BASELINE)
 
 
 def collect(shards):
@@ -88,7 +92,7 @@ def package_alias(row):
     return None
 
 
-def audit(rows, expected, repo, release=None, package_targets=None):
+def audit(rows, expected, repo, release=None, package_targets=None, *, tracked_targets=None):
     counts = Counter(row["path"] for row in rows)
     missing = sorted(expected - counts.keys())
     findings = [f"Unknown predecessor path: {path}" for path in sorted(counts.keys() - expected)]
@@ -98,22 +102,29 @@ def audit(rows, expected, repo, release=None, package_targets=None):
         old, target, disposition = (row[name] for name in ("path", "target_path", "disposition"))
         if not row["reason"].strip() or not row["basis"].strip():
             findings.append(f"Missing reason or basis: {old}")
-        if disposition in ("exclude", "superseded"):
+        if disposition == "exclude":
             if row["kind"] != "excluded" or target:
-                findings.append(f"Invalid exclusion or supersession: {old}")
-        elif disposition in ("migrate-as-is", "migrate-generalized"):
-            root = repo
+                findings.append(f"Invalid exclusion: {old}")
+        elif disposition == "superseded" and row["kind"] != "excluded":
+            findings.append(f"Invalid supersession: {old}")
+        elif disposition in ("migrate-as-is", "migrate-generalized") or (disposition == "superseded" and target):
+            if disposition in ("migrate-as-is", "migrate-generalized"):
+                kinds = {"as-is"} if disposition == "migrate-as-is" else {"generalized", "rebuilt"}
+                if row["kind"] not in kinds:
+                    findings.append(f"Wrong migration kind: {old} -> {row['kind']}")
             alias = package_alias(row)
+            root = release if alias else repo
             if alias:
-                root = release
                 target = (package_targets or {}).get(alias, "")
+            elif tracked_targets is not None and target not in tracked_targets:
+                findings.append(f"Target not recorded at the source commit: {old} -> {target}")
             artifact = regular_target(root, target) if root else None
             if artifact is None:
                 findings.append(f"Missing or unsafe target: {old} -> {row['target_path']}")
             elif disposition == "migrate-as-is" and old in expected:
                 if artifact.read_bytes() != baseline_git(repo, "cat-file", "blob", f"{BASELINE}:{old}"):
                     findings.append(f"As-is target differs from the predecessor: {old}")
-        else:
+        elif disposition != "superseded":
             findings.append(f"Unknown disposition: {old} -> {disposition}")
         resolved.append(dict(row, target_path=target))
     return resolved, missing, findings
@@ -148,14 +159,22 @@ def main():
     repo = REPO.resolve()
     release = args.release_tree.resolve() if args.release_tree else None
     try:
-        rows = collect(sorted((PROJECT / "migration").glob("*-files.csv")))
+        shards = sorted((PROJECT / "migration").glob("*-files.csv"))
         expected = baseline_paths(repo)
         commit = baseline_git(repo, "rev-parse", "HEAD").decode().strip()
-        if not args.inventory and baseline_git(repo, "status", "--porcelain", "--untracked-files=no"):
-            raise ValueError("The final file map requires a clean tracked source checkout.")
+        tracked = None
+        if not args.inventory:
+            if baseline_git(repo, "status", "--porcelain", "--untracked-files=no"):
+                raise ValueError("The final file map requires a clean tracked source checkout.")
+            tracked = tree_paths(repo, commit)
+            uncommitted = sorted(path.relative_to(REPO).as_posix() for path in shards
+                                 if path.relative_to(REPO).as_posix() not in tracked)
+            if uncommitted:
+                raise ValueError(f"Migration ledgers absent from the source commit: {', '.join(uncommitted)}")
+        rows = collect(shards)
         aliases = (indexed_targets(release, args.package_index, preview=args.preview,
                                    expected_commit=commit if not args.inventory else None) if release else {})
-        resolved, missing, findings = audit(rows, expected, repo, release, aliases)
+        resolved, missing, findings = audit(rows, expected, repo, release, aliases, tracked_targets=tracked)
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"{error}\n")
     print(f"{len(expected) - len(missing)} of {len(expected)} predecessor paths recorded.")

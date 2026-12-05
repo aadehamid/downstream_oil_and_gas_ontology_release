@@ -5,3 +5,5 @@ The inventory reads the pinned KPI Store 1.2 Git tree and the current file ledge
 For a package target, record `releases/<module>/<artifact>` in the ledger. The builder resolves it to the exact version and bytes from the verified package index. Older ledgers that point from a versioned package to the corresponding module-local artifact use the same package resolution. Use `--inventory` to inspect partial coverage and `--preview` to audit an explicitly marked preview index.
 
 The final file map requires full coverage and an assembled release with a verified index for the same source commit. The migration review still needs to confirm exclusion decisions and the semantic equivalence of each replacement. File existence alone does not prove that a migration preserves behavior.
+
+A superseded row may identify a successor. The inventory verifies that successor like any other target. In final-map mode the builder checks that the migration ledgers and source-tree targets belong to the selected Git commit. A successor path is a trace of the replacement. Release approval follows the migration review.

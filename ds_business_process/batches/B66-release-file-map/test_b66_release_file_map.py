@@ -77,3 +77,35 @@ def test_older_ledger_resolves_its_shapes_by_selected_package():
     assert builder.package_alias(row(old, target)) == "releases/lane/shapes.ttl"
     assert builder.package_alias(row(old, "ds_business_process/ontology/core/core.ttl")) is None
     assert builder.package_alias(row(old, target, "migrate-as-is")) is None
+
+
+def test_superseded_rows_can_reference_a_successor_but_exclusions_cannot(tmp_path):
+    target = "ds_business_process/migration/current.txt"
+    counterpart = tmp_path / target
+    counterpart.parent.mkdir(parents=True)
+    counterpart.write_text("successor")
+    rows = [
+        row("one", target, "superseded", "excluded"),
+        row("two", "", "superseded", "excluded"),
+    ]
+    resolved, missing, findings = builder.audit(rows, {"one", "two"}, tmp_path)
+    assert not missing and not findings
+    assert resolved[0]["target_path"] == target
+    counterpart.unlink()
+    assert builder.audit(rows, {"one", "two"}, tmp_path)[2] == [f"Missing or unsafe target: one -> {target}"]
+    assert builder.audit([row("one", target, "exclude", "excluded")], {"one"}, tmp_path)[2] == [
+        "Invalid exclusion: one",
+    ]
+
+
+def test_final_audit_checks_committed_targets_for_migrations_and_supersessions(tmp_path):
+    target = "ds_business_process/current.txt"
+    artifact = tmp_path / target
+    artifact.parent.mkdir()
+    artifact.write_text("successor")
+    rows = [row("one", target), row("two", target, "superseded", "excluded")]
+    assert builder.audit(rows, {"one", "two"}, tmp_path, tracked_targets=set())[2] == [
+        f"Target not recorded at the source commit: one -> {target}",
+        f"Target not recorded at the source commit: two -> {target}",
+    ]
+    assert not builder.audit(rows, {"one", "two"}, tmp_path, tracked_targets={target})[2]
