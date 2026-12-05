@@ -1,0 +1,65 @@
+{
+  "module": "kpi",
+  "version": "1.0.0",
+  "release_candidate": true,
+  "released": false,
+  "ontology_iri": "https://w3id.org/ds-bp/ontology/modules/kpi",
+  "ontology_iri_status": "provisional: the release batch settles it with the core's own IRI, and changes the module, the shapes prefix and the approved list together",
+  "requires": {
+    "core": {
+      "path": "ds_business_process/ontology/core/core.ttl",
+      "version": "the working core; no release yet, so no version or checksum to pin"
+    },
+    "party": {
+      "path": "ds_business_process/ontology/party/party.ttl",
+      "version": "the working party module",
+      "purpose": "public source records"
+    }
+  },
+  "baseline": {
+    "module": "kpi",
+    "version": "1.3.0",
+    "path": "business_architecture/ontology/releases/kpi/1.3.0/kpi.ttl"
+  },
+  "decisions": [
+    "DSBP-DEC-0110"
+  ],
+  "questions": {
+    "13": [
+      "q13c-measure-natures"
+    ],
+    "27": [
+      "q27b-typical-kpis"
+    ],
+    "32": [
+      "q32b-crack-is-not"
+    ],
+    "33": [
+      "q33b-measure-of-process",
+      "q33c-waiting-links"
+    ],
+    "34": [
+      "q34b-measure-components"
+    ]
+  },
+  "measures": {
+    "measures_waiting": 82,
+    "nature_financial": 19,
+    "nature_forecast": 1,
+    "nature_market": 12,
+    "nature_observation": 13,
+    "nature_operational": 115,
+    "nature_risk": 6,
+    "ready": 166,
+    "typical_kpi": 14,
+    "waiting_links": 90
+  },
+  "release_gate": "the release fails while pending-repoint.csv in batch B35 holds a row, unless the owner declined the process it waits for (decision pack 4, K-1)",
+  "quotations": "the passages each measure rests on are in batch B35's quotes.csv, which stays out of the package: they are each publisher's text, quoted for citation, not CC BY 4.0",
+  "triples": 6398,
+  "approved_by": null,
+  "files": {
+    "kpi-shapes.ttl": "c7d60e09b0c6ccbec96da36bd6c04876da9029eca4d99d61703028ed66af449c",
+    "kpi.ttl": "2bfca4c8319eb8f0530ecfdab8d81273f7b901fb945375322a492c32843e32b3"
+  }
+}

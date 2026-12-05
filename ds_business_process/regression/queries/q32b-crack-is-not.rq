@@ -1,0 +1,4 @@
+# CQ 32 and 36: what the crack spread is not to be confused with.
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?other WHERE { ?crack skos:prefLabel "Crack spread"@en ; dsbp:notToBeConfusedWith ?other }

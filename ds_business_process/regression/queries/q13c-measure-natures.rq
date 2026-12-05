@@ -1,0 +1,4 @@
+# CQ 13 and 56: how many measures each nature holds; every measure has exactly one.
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?nature (COUNT(?m) AS ?measures) WHERE { ?m a dsbp:MeasureDefinition ; dsbp:measureNature ?nature } GROUP BY ?nature

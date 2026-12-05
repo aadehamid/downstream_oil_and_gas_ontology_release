@@ -96,7 +96,8 @@ ROOT = Path(__file__).resolve().parents[2]
 RELEASES = ROOT / "business_architecture" / "ontology" / "releases"
 BASELINE_CORE = RELEASES / "core" / "2.4.0" / "core.ttl"
 # The 1.2 release each migrated module starts from (generalization.md, rule 1); V1 guards each one's manifest.
-MODULE_BASELINES = {"lane": RELEASES / "lane" / "1.1.0" / "lane.ttl",
+MODULE_BASELINES = {"kpi": RELEASES / "kpi" / "1.3.0" / "kpi.ttl",
+                    "lane": RELEASES / "lane" / "1.1.0" / "lane.ttl",
                     "party": RELEASES / "party" / "2.1.0" / "party.ttl",
                     "system": RELEASES / "system" / "1.5.0" / "system.ttl",
                     "organization": RELEASES / "organization" / "2.2.0" / "organization.ttl",
@@ -317,6 +318,15 @@ def moved_iri(old: str) -> str:
     return str(_same_predicate(URIRef(old)))
 
 
+def new_iri_allowed(old: str, new: str) -> bool:
+    """V2 accepts the normal move and the neutral KPI measure IDs approved in DSBP-DEC-0110."""
+    if new == moved_iri(old):
+        return True
+    return old.startswith(OLD_MODULES + "kpi/measure/") and bool(
+        re.fullmatch(re.escape(str(DSBP)) + r"measure/DSBP-M-[0-9]{6}", new)
+    )
+
+
 def source_records(g: rdflib.Graph) -> set[URIRef]:
     """The source records under the old source namespace: every subject there typed dcterms:BibliographicResource,
     such as a cited standard or one element of APQC's framework."""
@@ -344,9 +354,9 @@ def terms_moved(baseline: rdflib.Graph, term_rows: list[dict], candidate: rdflib
         if r["status"] not in STATUSES:
             fails.append(f"V2: term {old} has unknown status {r['status']!r}")
         if r["status"] in KEEPS_IRI:
-            if r.get("new_iri", "") != moved_iri(old):
+            if not new_iri_allowed(old, r.get("new_iri", "")):
                 fails.append(f"V2: term {old} is {r['status']} but its new IRI {r.get('new_iri', '')!r} is not "
-                             f"{moved_iri(old)} (DSBP-DEC-0091)")
+                             f"{moved_iri(old)} (DSBP-DEC-0091) or an allowed KPI measure IRI (DSBP-DEC-0110)")
             elif candidate is not None:
                 want = set(baseline.objects(URIRef(old), RDF.type))
                 got = {_same_predicate(t) for t in candidate.objects(URIRef(r["new_iri"]), RDF.type)}
@@ -1260,6 +1270,8 @@ def main(argv: list[str] | None = None) -> int:
                     help="check a module after the core: the candidate is the module's file, --term-map its map")
     ap.add_argument("--core", type=Path, default=WORKING_CORE,
                     help="with --module: the working core the module requires (shapes and V9 read it too)")
+    ap.add_argument("--source-records", action="append", type=Path, default=[],
+                    help="with --module: a required module that supplies public source records (V6)")
     ap.add_argument("--queries", type=Path, help="the competency questions' queries (V9)")
     ap.add_argument("--answers", type=Path, help="the competency questions' expected answers (V9)")
     ap.add_argument("--ignore", nargs="*", default=[],
@@ -1285,6 +1297,9 @@ def main(argv: list[str] | None = None) -> int:
     if a.module:
         ns = module_namespace(a.module)
         core = load(a.core)
+        records = candidate + core
+        for path in a.source_records:
+            records += load(path)
         term_rows = read_map(a.term_map)
         placements = split_module_rows(term_rows, ns)[2]
         excluded = map_approved_removals(term_rows, ns)
@@ -1295,7 +1310,7 @@ def main(argv: list[str] | None = None) -> int:
                                                 excluded=excluded, refs=rows),
             "V4": lambda: structure(candidate, a.shapes, core),
             "V5": lambda: company_neutral(candidate),
-            "V6": lambda: evidence(baseline, candidate, term_rows, ns, candidate + core),
+            "V6": lambda: evidence(baseline, candidate, term_rows, ns, records),
             "V7": lambda: relationships_kept(baseline, candidate, placements, removals),
             "V8": lambda: logic(candidate),
             "V9": v9,
