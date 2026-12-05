@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 from pyshacl import validate
-from rdflib import Dataset, Graph, Namespace
-from rdflib.namespace import RDF
+from rdflib import Dataset, Graph, Namespace, URIRef
+from rdflib.namespace import DCTERMS, RDF
 
 from ds_business_process.validation.dsbp_checks import competency_questions
 
@@ -80,16 +80,43 @@ def test_fuel_sustainability_example_links_evidence_to_the_same_consignment():
 
     fixture = Namespace("https://example.org/fuel-sustainability-fixture/")
     query = (queries / f"{question}.rq").read_text(encoding="utf-8")
-    graph.add((fixture.otherConsignment, RDF.type, fixture.FuelConsignment))
-    graph.set((fixture.exampleProof, fixture.declaredFor, fixture.otherConsignment))
-    assert not list(graph.query(query))
+    expected = set(map(tuple, graph.query(query)))
 
-    graph.set((fixture.exampleProof, fixture.declaredFor, fixture.exampleConsignment))
-    graph.remove((fixture.exampleProof, fixture.basedOnCertificate, fixture.exampleCertificate))
-    assert not list(graph.query(query))
+    cross_consignment = graph + Graph()
+    cross_consignment.add((fixture.otherConsignment, RDF.type, fixture.FuelConsignment))
+    cross_consignment.set((fixture.exampleProof, fixture.declaredFor, fixture.otherConsignment))
+    assert not list(cross_consignment.query(query))
+    cross_consignment.add((fixture.exampleProof, fixture.declaredFor, fixture.exampleConsignment))
+    assert set(map(tuple, cross_consignment.query(query))) == expected
 
-    # A resource with both types and every required link still cannot be its own certificate.
-    graph.add((fixture.exampleProof, RDF.type, fixture.OperatorCertificate))
-    graph.add((fixture.exampleProof, fixture.issuedBy, fixture.exampleCertificationBody))
-    graph.set((fixture.exampleProof, fixture.basedOnCertificate, fixture.exampleProof))
-    assert not list(graph.query(query))
+    missing_certificate = graph + Graph()
+    certificate = (fixture.exampleProof, fixture.basedOnCertificate, fixture.exampleCertificate)
+    assert certificate in missing_certificate
+    missing_certificate.remove(certificate)
+    assert not list(missing_certificate.query(query))
+
+    # Give the proof the certificate type and issuer so the identity guard is the only difference.
+    self_certificate = graph + Graph()
+    self_certificate.add((fixture.exampleProof, RDF.type, fixture.OperatorCertificate))
+    self_certificate.add((fixture.exampleProof, fixture.issuedBy, fixture.exampleCertificationBody))
+    self_certificate.set((fixture.exampleProof, fixture.basedOnCertificate, fixture.exampleProof))
+    assert not list(self_certificate.query(query))
+    without_identity_guard = query.replace("  FILTER(!sameTerm(?proof, ?certificate))", "")
+    assert without_identity_guard != query
+    assert len(list(self_certificate.query(without_identity_guard))) == 1
+    self_certificate.add(certificate)
+    assert set(map(tuple, self_certificate.query(query))) == expected
+
+
+def test_fuel_sustainability_example_supplies_core_citation_metadata():
+    example = Graph().parse(HERE / "fixtures/fuel-sustainability-evidence.ttl")
+    shapes = Graph().parse(PROJECT / "ontology/core/core-shapes.ttl")
+    options = dict(shacl_graph=shapes, use_shapes=[f"{DS}modules/core/shapes/CitedSource"], inference="none")
+    conforms, _, report = validate(example, **options)
+    assert conforms, report
+
+    source = URIRef("https://eur-lex.europa.eu/eli/reg_impl/2022/996/2025-02-24/eng")
+    example.remove((source, DCTERMS.title, None))
+    conforms, _, report = validate(example, **options)
+    assert not conforms
+    assert str(source) in report

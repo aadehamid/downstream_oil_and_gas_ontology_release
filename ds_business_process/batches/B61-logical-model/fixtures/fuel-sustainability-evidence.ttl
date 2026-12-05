@@ -10,6 +10,9 @@ ex:model a dsbp:LogicalModel ;
     rdfs:label "Sample fuel sustainability model"@en ;
     dcterms:source <https://eur-lex.europa.eu/eli/reg_impl/2022/996/2025-02-24/eng> .
 
+<https://eur-lex.europa.eu/eli/reg_impl/2022/996/2025-02-24/eng> a dcterms:BibliographicResource ;
+    dcterms:title "Commission Implementing Regulation (EU) 2022/996, consolidated 24 February 2025"@en .
+
 ex:EconomicOperator a owl:Class ; dsbp:inModel ex:model .
 ex:Transaction a owl:Class ; dsbp:inModel ex:model .
 ex:FuelConsignment a owl:Class ; dsbp:inModel ex:model .
