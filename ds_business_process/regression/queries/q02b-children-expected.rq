@@ -1,0 +1,12 @@
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX mod: <https://w3id.org/ds-bp/ontology/modules/>
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+SELECT DISTINCT ?process ?planned WHERE {
+  ?node skos:inScheme mod:core ; skos:notation ?process ; dsbp:plannedChildNote ?planned .
+  FILTER NOT EXISTS { ?node owl:deprecated true }
+  FILTER NOT EXISTS {
+    ?child skos:inScheme mod:core ; skos:broader ?node .
+    FILTER NOT EXISTS { ?child owl:deprecated true }
+  }
+}

@@ -1,0 +1,13 @@
+process,planned
+DSBP-P-000020,Allocate Spot Crude Volumes
+DSBP-P-000020,Allocate Term Crude Volumes
+DSBP-P-000020,Reallocate Crude on Supply Disruption
+DSBP-P-000021,Allocate Constrained Product Supply
+DSBP-P-000021,Allocate Exchange & Third-Party Volumes
+DSBP-P-000021,Define Product Allocation Priority Rules
+DSBP-P-000022,Maintain Planning Capacity & Rate Parameters
+DSBP-P-000022,Maintain Planning Network Data
+DSBP-P-000022,Maintain Planning Yield Data
+DSBP-P-000023,Plan Inventory for Constrained Supply
+DSBP-P-000023,Plan Seasonal Inventory Build
+DSBP-P-000023,Set Regional Inventory Targets

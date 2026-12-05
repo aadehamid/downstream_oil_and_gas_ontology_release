@@ -1,0 +1,26 @@
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX mod: <https://w3id.org/ds-bp/ontology/modules/>
+# A root needs an explicit topConceptOf statement. Every other process needs an active parent and a path to a root.
+SELECT DISTINCT (COALESCE(STR(?orphan), "none") AS ?process) WHERE {
+  OPTIONAL {
+    ?orphan skos:inScheme mod:core .
+    FILTER NOT EXISTS { ?orphan owl:deprecated true }
+    FILTER (
+      NOT EXISTS {
+        ?orphan skos:broader* ?root .
+        ?root skos:inScheme mod:core ; skos:topConceptOf mod:core .
+        FILTER NOT EXISTS { ?root owl:deprecated true }
+      }
+      || (!EXISTS { ?orphan skos:topConceptOf mod:core } && NOT EXISTS {
+        ?orphan skos:broader ?parent .
+        ?parent skos:inScheme mod:core .
+        FILTER NOT EXISTS { ?parent owl:deprecated true }
+      })
+      || EXISTS {
+        ?orphan skos:broader ?parent .
+        FILTER (NOT EXISTS { ?parent skos:inScheme mod:core } || EXISTS { ?parent owl:deprecated true })
+      }
+    )
+  }
+}
