@@ -217,10 +217,24 @@ shp:IssuedAssessmentVersion a sh:NodeShape ;
     ], [
         sh:path dcterms:issued ;
         sh:maxCount 1 ;
+        sh:datatype xsd:string ;
         sh:or (
-            [ sh:datatype xsd:date ; sh:pattern "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" ]
-            [ sh:datatype xsd:dateTime ; sh:pattern "(Z|[+-][0-9]{2}:[0-9]{2})$" ]
-        )
+            [ sh:pattern "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" ]
+            [ sh:pattern "^[0-9]{4}-[0-9]{2}-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]([.][0-9]{1,6})?(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))$" ]
+        ) ;
+        sh:sparql [
+            sh:message "The issue date or timestamp must use a valid calendar date." ;
+            sh:select """
+                PREFIX dcterms: <http://purl.org/dc/terms/>
+                PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+                SELECT $this ?value WHERE {
+                    $this dcterms:issued ?value .
+                    BIND(REPLACE(STR(?value), "^([0-9]{4}-[0-9]{2}-[0-9]{2})$", "$1T00:00:00Z") AS ?time)
+                    BIND(xsd:dateTime(?time) AS ?parsed)
+                    FILTER (!BOUND(?parsed) || STRSTARTS(?time, "0000-"))
+                }
+            """
+        ]
     ], [
         sh:path dsbp:externalPriceRecord ;
         sh:nodeKind sh:IRI ;
@@ -253,14 +267,14 @@ shp:IssuedAssessmentVersion a sh:NodeShape ;
                     $this dsbp:correctsIssuedVersion+ ?earlier ;
                         dcterms:issued ?correctionTime .
                     ?earlier dcterms:issued ?originalTime .
-                    BIND(DATATYPE(?correctionTime) = xsd:date AS ?correctionDay)
+                    BIND(REGEX(STR(?correctionTime), "^[0-9]{4}-[0-9]{2}-[0-9]{2}$") AS ?correctionDay)
                     BIND(IF(?correctionDay, xsd:dateTime(CONCAT(STR(?correctionTime), "T00:00:00-14:00")),
                             ?unbound) AS ?correctionMidnight)
-                    BIND(IF(DATATYPE(?originalTime) = xsd:date,
+                    BIND(IF(REGEX(STR(?originalTime), "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"),
                             xsd:dateTime(CONCAT(STR(?originalTime), "T00:00:00+14:00")),
-                            ?originalTime) AS ?originalStart)
+                            xsd:dateTime(STR(?originalTime))) AS ?originalStart)
                     FILTER (IF(?correctionDay, ?correctionMidnight <= (?originalStart - "P1D"^^xsd:dayTimeDuration),
-                             ?correctionTime < ?originalStart))
+                             xsd:dateTime(STR(?correctionTime)) < ?originalStart))
                 }
             }
         """

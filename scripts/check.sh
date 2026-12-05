@@ -144,7 +144,7 @@ if runs all no-suite dsbp; then
   if [ "$MODE" = dsbp ]; then
     uv_xdist=(--with pytest-xdist==3.8.0) pytest_xdist=(-n "${CHECK_WORKERS:-auto}" --maxprocesses=8 --dist load)
   fi
-  run uv run -q --no-project --with pytest==9.2.0 ${uv_xdist[@]+"${uv_xdist[@]}"} --with rdflib==7.6.0 --with pyshacl==0.40.2 --with owlready2==0.51 --with openpyxl==3.1.5 --with jsonschema==4.26.0 --with pyyaml==6.0.3 \
+  run uv run -q --no-project --with pytest==9.2.0 ${uv_xdist[@]+"${uv_xdist[@]}"} --with rdflib==7.6.0 --with pyshacl==0.40.2 --with owlready2==0.51 --with openpyxl==3.1.5 --with jsonschema==4.26.0 --with pyyaml==6.0.3 --with pyoxigraph==0.5.13 \
     python -m pytest -q -p no:cacheprovider ${pytest_xdist[@]+"${pytest_xdist[@]}"} --rootdir "$ROOT" --confcutdir "$ROOT" ds_business_process/validation/test_dsbp_checks.py \
     "${BATCH_TESTS[@]}" \
     ds_business_process/validation/test_dsbp_graph.py ds_business_process/registers/test_source_register.py \

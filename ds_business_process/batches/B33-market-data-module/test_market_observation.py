@@ -2,6 +2,8 @@
 
 from pathlib import Path
 
+import pytest
+from pyoxigraph import RdfFormat, Store
 from pyshacl import validate
 from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import DCTERMS, RDF, XSD
@@ -48,8 +50,8 @@ def test_issued_versions_use_their_own_shape_and_evidence():
     assert conforms, report
 
     for predicate, value in (
-        (ISSUANCE, Literal("2026-09-15T16:00:00", datatype=XSD.dateTime)),
-        (ISSUANCE, Literal("2026-09-15T14:00:00Z", datatype=XSD.dateTime)),
+        (ISSUANCE, Literal("2026-09-15T16:00:00")),
+        (ISSUANCE, Literal("2026-09-15T14:00:00Z")),
         (DS.versionOfAssessment, EX.anotherAssessment),
         (DS.issuedPriceKind, EX.highKind),
         (DCTERMS.publisher, EX.anotherPublisher),
@@ -77,25 +79,25 @@ def test_correction_chain_rejects_provably_backwards_issuance():
     ontology = PROJECT / "ontology/market-data"
     shapes = Graph().parse(ontology / "market-data-shapes.ttl")
     graph = Graph().parse(ontology / "market-data.ttl").parse(FIXTURE)
-    graph.set((EX.correction, ISSUANCE, Literal("2026-09-14", datatype=XSD.date)))
-    graph.set((EX.original, ISSUANCE, Literal("2026-09-15T14:00:00Z", datatype=XSD.dateTime)))
+    graph.set((EX.correction, ISSUANCE, Literal("2026-09-14")))
+    graph.set((EX.original, ISSUANCE, Literal("2026-09-15T14:00:00Z")))
     conforms, _, report = validate(graph, shacl_graph=shapes, inference="none")
     assert not conforms
     assert "earlier version of the same publisher" in report
 
     # Missing precision on the middle link cannot hide an impossible order across the chain.
     graph.remove((EX.original, ISSUANCE, None))
-    graph.set((EX.correction, ISSUANCE, Literal("2026-09-15T14:00:00Z", datatype=XSD.dateTime)))
+    graph.set((EX.correction, ISSUANCE, Literal("2026-09-15T14:00:00Z")))
     ancestor = EX.older
     for predicate in (RDF.type, DS.versionOfAssessment, DCTERMS.publisher, DS.issuedPriceKind, DCTERMS.source):
         graph.add((ancestor, predicate, graph.value(EX.original, predicate)))
     graph.add((EX.original, DS.correctsIssuedVersion, ancestor))
-    graph.add((ancestor, ISSUANCE, Literal("2026-09-17", datatype=XSD.date)))
+    graph.add((ancestor, ISSUANCE, Literal("2026-09-17")))
     conforms, _, report = validate(graph, shacl_graph=shapes, inference="none")
     assert not conforms
     assert "earlier version of the same publisher" in report
 
-    graph.set((ancestor, ISSUANCE, Literal("2026-09-16", datatype=XSD.date)))
+    graph.set((ancestor, ISSUANCE, Literal("2026-09-16")))
     conforms, _, report = validate(graph, shacl_graph=shapes, inference="none")
     assert conforms, report
 
@@ -114,6 +116,28 @@ def test_issued_version_fixtures_supply_core_citation_metadata():
     assert str(EX.correctedPublication) in report or "correctedPublication" in report
 
 
+def cutoff_answers(graph, query, turtle=None):
+    # Compare the actual query in both engines, including the stored lexical form.
+    rdf_rows = {
+        (str(row.cutoff)[:19], str(row.result), row.version, row.priceRecord)
+        for row in graph.query(query)
+    }
+    store = Store()
+    store.load(turtle if turtle is not None else graph.serialize(format="turtle"), RdfFormat.TURTLE)
+    ox_rows = {
+        (row["cutoff"].value[:19], row["result"].value,
+         URIRef(row["version"].value) if row["version"] else None,
+         URIRef(row["priceRecord"].value) if row["priceRecord"] else None)
+        for row in store.query(query)
+    }
+    assert rdf_rows == ox_rows
+    rows = [(cutoff, result, version, record) for cutoff, result, version, record in rdf_rows
+            if cutoff[:10] == "2026-09-15" and cutoff[11:13] < "17"]
+    keyed = {cutoff[11:16]: (result, version, record) for cutoff, result, version, record in rows}
+    assert len(keyed) == len(rows) == 4
+    return keyed
+
+
 def test_at_cutoff_orders_issued_versions_and_retains_uncertainty():
     from ds_business_process.validation.dsbp_checks import competency_questions
 
@@ -123,56 +147,83 @@ def test_at_cutoff_orders_issued_versions_and_retains_uncertainty():
     query = (regression / "queries" / f"{QUESTION}.rq").read_text()
 
     def answers(graph):
-        # Mutate only the timed series. The saved answers also cover the separate date-only series.
-        rows = [row for row in graph.query(query)
-                if row.cutoff.toPython().day == 15 and row.cutoff.toPython().hour < 17]
-        keyed = {row.cutoff.toPython().strftime("%H:%M"): (str(row.result), row.version, row.priceRecord)
-                 for row in rows}
-        assert len(keyed) == len(rows) == 4
-        return keyed
+        return cutoff_answers(graph, query)
 
     original = ("issued", EX.original, EX.originalPriceRecord)
     uncertain = ("indeterminate", None, None)
     missing = ("no-known-issue", None, None)
     date_only = data + Graph()
-    date_only.set((EX.correction, ISSUANCE, Literal("2026-09-15", datatype=XSD.date)))
+    date_only.set((EX.correction, ISSUANCE, Literal("2026-09-15")))
     assert set(answers(date_only).values()) == {uncertain}
-    date_only.set((EX.correction, ISSUANCE, Literal("2026-09-17", datatype=XSD.date)))
+    date_only.set((EX.correction, ISSUANCE, Literal("2026-09-17")))
     assert answers(date_only)["16:30"] == original
-    date_only.set((EX.correction, ISSUANCE, Literal("2026-09-16", datatype=XSD.date)))
+    date_only.set((EX.correction, ISSUANCE, Literal("2026-09-16")))
     # September 16 in UTC+14 can already have started by the UTC afternoon of September 15.
     assert answers(date_only)["14:00"] == uncertain
-    date_only.set((EX.correction, ISSUANCE, Literal("2026-09-14", datatype=XSD.date)))
+    date_only.set((EX.correction, ISSUANCE, Literal("2026-09-14")))
     assert answers(date_only)["15:00"] == original
     assert answers(date_only)["14:00"] == ("issued", EX.correction, EX.correctedPriceRecord)
 
-    date_only.set((EX.original, ISSUANCE, Literal("2026-09-11", datatype=XSD.date)))
-    date_only.set((EX.correction, ISSUANCE, Literal("2026-09-13", datatype=XSD.date)))
+    date_only.set((EX.original, ISSUANCE, Literal("2026-09-11")))
+    date_only.set((EX.correction, ISSUANCE, Literal("2026-09-13")))
     assert set(answers(date_only).values()) == {uncertain}
-    date_only.set((EX.original, ISSUANCE, Literal("2026-09-10", datatype=XSD.date)))
+    date_only.set((EX.original, ISSUANCE, Literal("2026-09-10")))
     assert set(answers(date_only).values()) == {("issued", EX.correction, EX.correctedPriceRecord)}
 
     for invalid in (
-        Literal("2026-09-15T16:00:00", datatype=XSD.dateTime, normalize=False),
-        Literal("2026-09-15Z", datatype=XSD.date, normalize=False),
-        Literal("2026-09-15T16:00:00+15:00", datatype=XSD.dateTime, normalize=False),
-        Literal("2026-09-31", datatype=XSD.date, normalize=False),
+        Literal("2026-09-15T16:00:00"),
+        Literal("2026-09-15Z"),
+        Literal("2026-09-15T16:00:00+15:00"),
+        Literal("2026-09-31"),
     ):
         malformed = data + Graph()
         malformed.set((EX.correction, ISSUANCE, invalid))
         assert set(answers(malformed).values()) == {uncertain}, invalid
 
     duplicate = data + Graph()
-    duplicate.add((EX.correction, ISSUANCE, Literal("2026-09-17T16:00:00Z", datatype=XSD.dateTime)))
+    duplicate.add((EX.correction, ISSUANCE, Literal("2026-09-17T16:00:00Z")))
     assert set(answers(duplicate).values()) == {uncertain}
 
     unknown = data + Graph()
     unknown.remove((EX.correction, ISSUANCE, None))
     assert set(answers(unknown).values()) == {uncertain}
     tied = data + Graph()
-    tied.set((EX.correction, ISSUANCE, Literal("2026-09-15T14:10:00Z", datatype=XSD.dateTime)))
+    tied.set((EX.correction, ISSUANCE, Literal("2026-09-15T14:10:00Z")))
     assert answers(tied) == {"14:00": missing, "15:00": uncertain, "16:00": uncertain, "16:30": uncertain}
 
     only_identity = data + Graph()
     only_identity.remove((EX.correction, DS.externalPriceRecord, None))
     assert answers(only_identity)["16:30"] == ("issued", EX.correction, None)
+
+
+@pytest.mark.parametrize(("text", "expected"), [
+    ('"2026-09-17Z"', "indeterminate"),
+    ('"2026-09-15T16:00:00.0000001Z"', "indeterminate"),
+    ('"2026-09-15T24:00:00Z"', "indeterminate"),
+    ('"2026-09-15T16:00:00-15:00"', "indeterminate"),
+    ('"2026-09-15T16:00:00+14:01"', "indeterminate"),
+    ('"2026-09-15 16:00:00Z"', "indeterminate"),
+    ('"2026-09-15T16:00Z"', "indeterminate"),
+    ('"2026-09-31"', "indeterminate"),
+    ('"2026-09-31T16:00:00Z"', "indeterminate"),
+    ('"0000-09-15"', "indeterminate"),
+    ('"2026-09-15T16:00:00Z"^^xsd:dateTime', "indeterminate"),
+    ('"2026-09-15"@en', "indeterminate"),
+    ("ex:correctedPublication", "indeterminate"),
+    ('"2026-09-15T16:00:00.000001Z"', "issued"),
+])
+def test_cutoff_checks_source_text_before_a_date_cast(text, expected):
+    query = (PROJECT / "regression/queries" / f"{QUESTION}.rq").read_text()
+    original = 'dcterms:issued "2026-09-15T16:00:00Z"'
+    fixture = FIXTURE.read_text()
+    assert fixture.count(original) == 1
+    turtle = fixture.replace(original, f"dcterms:issued {text}")
+    data = Graph().parse(data=turtle, format="turtle")
+    result, version, _ = cutoff_answers(data, query, turtle)["16:00"]
+    assert result == expected
+    assert version == (EX.original if expected == "issued" else None)
+    market = PROJECT / "ontology/market-data"
+    data.parse(market / "market-data.ttl")
+    shapes = Graph().parse(market / "market-data-shapes.ttl")
+    conforms, _, report = validate(data, shacl_graph=shapes, inference="none")
+    assert conforms == (expected == "issued"), report
