@@ -19,7 +19,7 @@ Status as of 2026-12-04. The owner's answers to the review pack of 2026-11-27 ar
 
 ### KPI candidate
 
-kpi started: B35 applied as a candidate (DSBP-DEC-0110, decided): 166 measures with public evidence, including 14 in the typical-KPI role. The term map records every term from the 1.2 KPI module. The measures point to the working core. The pending ledger lists the original links awaiting integration decisions and records their proposed targets. The owner approved the population profile and its initial evidence in DSBP-DEC-0151.
+kpi started: B35 applied as a candidate (DSBP-DEC-0110, decided): 166 measures with public evidence, including 14 in the typical-KPI role. The term map records every term from the 1.2 KPI module. The measures point to the working core. The pending ledger lists the original links awaiting integration decisions and records their proposed targets. In DSBP-DEC-0151 the owner approved the population profile, the initial EIA and PHMSA population records, and keeping the eight predecessor records in the company layer.
 
 ### Value-stream candidate
 
