@@ -1,9 +1,11 @@
-"""Write `fixtures/core-targets-b047fd9.ttl`: the processes batch B51 re-points to, as the core on ds-business-process/1.0
-at b047fd9 (PR 121) holds them: notation, label, parent and level. The tests merge it into the working core of batch
-B35's branch, whose core predates the processes, so the re-points are tested against the core they will land on.
+"""Write the historical Core target fixture for batch B51.
 
-Run from the repository: `python ds_business_process/batches/B51-kpi-waiting-links/make_fixture.py`. It reads the core
-with `git show`, so the commit must be present.
+The fixture records process types, notations, labels, parents, schemes and levels
+from Core at b047fd9. The B51 tests use it to exercise repoints when their target
+processes are absent from the predecessor graph.
+
+Run this file with Python from the repository. The pinned Core commit must be
+available locally.
 """
 from __future__ import annotations
 
