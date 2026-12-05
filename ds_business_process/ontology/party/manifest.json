@@ -39,6 +39,12 @@
     ],
     "25": [
       "q25-measure-binding"
+    ],
+    "24": [
+      "q24a-one-party-many-roles"
+    ],
+    "26": [
+      "q26-one-role-per-order"
     ]
   },
   "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary, FIBO or the OECD Competition Committee's road fuel report, or three independent companies for the cardlock",

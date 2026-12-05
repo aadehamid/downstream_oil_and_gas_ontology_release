@@ -62,7 +62,8 @@ process's old IRI with the new IRI the core's process map gives it). V2 then che
 placements (module_moved), and that each retained term keeps its labels (skos:prefLabel, rdfs:label), definition, notation, scheme, top-concept link and range; V3 compares the module's subjects, approving by its map row each excluded term or re-pointed source record the module removes, and the 1.2 header; V4 runs the
 module's shapes over the module and the core together. V5 reads the module, and V6 can use the core's source records.
 For a profile using --query-fixture, V4 and V9 read the profile, fixture and core. V5 reads the profile and fixture,
-V6 checks the profile header's source records, and V8 reasons over the profile, fixture and core.
+Data Product V6 checks its profile header's source records. Its V8 reasons over the profile, fixture and core.
+Party V6 checks mapped terms. Party V8 reads Party and Core, and V4 checks the dated Party fixture.
 V7 has nothing to compare, since a module holds no process-to-process
 statement of the core.
 
@@ -1335,7 +1336,7 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     if a.module and not a.term_map:
         ap.error("--module needs --term-map, the module's map")
-    fixture_modules = {"data-product"}
+    fixture_modules = {"data-product", "party"}
     if a.module in fixture_modules and not a.query_fixture:
         ap.error(f"--module {a.module} needs --query-fixture")
     if a.query_fixture and a.module not in fixture_modules:
@@ -1384,10 +1385,12 @@ def main(argv: list[str] | None = None) -> int:
                                                 excluded=excluded, refs=rows),
             "V4": lambda: structure(validation_graph, a.shapes, core, companion_shapes=companion_shapes),
             "V5": lambda: company_neutral(validation_graph),
-            "V6": lambda: (profile_evidence(candidate, records, a.module) if a.module in fixture_modules else
+            "V6": lambda: (profile_evidence(candidate, records, a.module) if a.module == "data-product" else
                            evidence(baseline, candidate, term_rows, ns, records)),
             "V7": lambda: relationships_kept(baseline, candidate, placements, removals),
-            "V8": lambda: logic(validation_graph + core if a.query_fixture else validation_graph),
+            # Party dates are validated by SHACL. HermiT's OWL 2 datatype map does not accept xsd:date assertions.
+            "V8": lambda: logic(validation_graph + core if a.module == "data-product"
+                                else candidate + core if a.module == "party" else candidate),
             "V9": v9,
         }
         return _run(checks, a.skip)

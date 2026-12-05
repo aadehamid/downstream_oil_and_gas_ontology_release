@@ -2,8 +2,14 @@
 # Run on the Party ontology plus ontology/party/examples.ttl.
 PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
 PREFIX role: <https://w3id.org/ds-bp/ontology/party-role/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 SELECT DISTINCT ?party ?buyer ?supplier ?exchange WHERE {
+  dsbp:plays rdfs:domain dsbp:Party ; rdfs:range dsbp:PartyRole .
+  dsbp:roleType rdfs:domain dsbp:PartyRole .
+  dsbp:worksUnderAgreement rdfs:domain dsbp:PartyRole ; rdfs:range dsbp:Agreement .
+  dsbp:validFrom rdfs:range xsd:date .
   ?party dsbp:plays ?buyer, ?supplier, ?exchange .
   ?buyer dsbp:roleType role:sold-to .
   ?supplier dsbp:roleType role:supplier .

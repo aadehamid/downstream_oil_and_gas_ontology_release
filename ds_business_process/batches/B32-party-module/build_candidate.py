@@ -72,6 +72,7 @@ QUESTIONS = {"19": ["q19-party-vs-account"], "20": ["q20-roles-one-party"],
              "21": ["q21a-roles-are-dated", "q21b-ship-to-is-a-site"], "22": ["q22-loading-authorized-party"],
              "23": ["q23-where-credit-sits"], "25": ["q25-measure-binding"]}
 QUERIES = tuple(q for names in QUESTIONS.values() for q in names)
+QUESTIONS.update({"24": ["q24a-one-party-many-roles"], "26": ["q26-one-role-per-order"]})
 NEGATIVE = ("q21c-no-ship-to-role", "q24b-no-customer-class")
 
 OUT = {"module": DSBP_ROOT / "ontology" / MODULE / f"{MODULE}.ttl",

@@ -17,7 +17,7 @@
 @prefix ct: <https://w3id.org/ds-bp/ontology/contact-type/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-# ---- 1. A branded jobber: Jobber, Buyer, Payer and Bill-To on one account ----
+# ---- 1. A branded jobber: Jobber, Buyer, Payer and Invoicee on one account ----
 
 ex:jobber-co a party:Organization ; party:partyType pt:organization ; party:legalName "Example Jobber Co." ;
     party:identifiedBy ex:jobber-co-tax ; party:locatedAt ex:jobber-co-office ; party:reachableAt ex:jobber-co-phone ;
@@ -65,7 +65,7 @@ ex:trader-co-class a party:CustomerClass ; party:classValue cls:wholesale-market
 ex:trader-exchange a party:Agreement ; party:agreementType agt:exchange-buy-sell .
 ex:trader-transfer a party:PartyTransactionAssociation ; party:transactionKind tk:transfer ; party:transactionReference "DEAL-1" .
 
-# ---- 3. A pipeline shipper: Throughput Holder and Payer ----
+# ---- 3. A pipeline shipper: Shipper and Payer ----
 
 ex:shipper-co a party:Organization ; party:partyType pt:organization ; party:legalName "Example Shipper Inc." ;
     party:plays ex:shipper-co-throughput, ex:shipper-co-payer ;
@@ -96,7 +96,7 @@ ex:rack-co-class a party:CustomerClass ; party:classValue cls:terminal-rack-cust
 ex:rack-lifting a party:PartyTransactionAssociation ; party:transactionKind tk:ticket-bol ; party:transactionReference "BOL-1" ;
     party:forAccount ex:rack-co-account .
 
-# ---- 5. A carrier that is also a supplier and a surety, and guarantees the jobber ----
+# ---- 5. A carrier that is also a supplier and a guarantor, and guarantees the jobber ----
 
 ex:carrier-co a party:Organization ; party:partyType pt:organization ; party:legalName "Example Carrier Ltd." ;
     party:plays ex:carrier-co-carrier, ex:carrier-co-supplier, ex:carrier-co-surety .

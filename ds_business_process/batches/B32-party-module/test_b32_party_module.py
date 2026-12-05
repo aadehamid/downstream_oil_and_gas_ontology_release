@@ -556,8 +556,15 @@ def test_migrated_party_examples_conform_and_answer_q24a(module, core, shapes):
     parties = list(examples.subjects(RDF.type, new("Organization")))
     assert len(parties) == 5
     for party in parties:
-        assert len(set(examples.objects(party, new("plays")))) >= 2
-    assert all(not str(term).startswith(str(b32.OLD_NS)) for triple in examples for term in triple)
+        roles = set(examples.objects(party, new("plays")))
+        assert len(roles) >= 2
+        for role in roles:
+            assert set(examples.subjects(new("plays"), role)) == {party}
+    assert p1(examples, [(PARTY_DIR / "examples.ttl").read_text(encoding="utf-8")]) == []
+    used = {term for triple in examples for term in triple
+            if isinstance(term, URIRef) and str(term).startswith(str(d.DSBP))}
+    declared = set((module + core).subjects())
+    assert used <= declared
     assert shacl(module + core + examples, shapes) == (True, [])
 
     regression = DSBP_ROOT / "regression"
@@ -565,6 +572,9 @@ def test_migrated_party_examples_conform_and_answer_q24a(module, core, shapes):
     query = (regression / "queries" / f"{query_name}.rq").read_text(encoding="utf-8")
     assert d.competency_questions(module + examples, regression / "queries", regression / "answers", [query_name]) == []
     assert not list(module.query(query))
+    bad = copy(module)
+    bad.remove((new("roleType"), RDFS.domain, new("PartyRole")))
+    assert not list((bad + examples).query(query))
     exchange_role = URIRef("https://example.org/dsbp/party/trader-co-exchange")
     examples.remove((exchange_role, new("worksUnderAgreement"), None))
     assert not list((module + examples).query(query))
@@ -723,7 +733,8 @@ def module_args() -> list[str]:
             "--map", str(MIGRATION / "core-process-map.csv"), "--term-map", str(MIGRATION / "party-term-map.csv"),
             "--approved", str(MIGRATION / "party-approved.txt"), "--shapes", str(PARTY_DIR / "party-shapes.ttl"),
             "--queries", str(DSBP_ROOT / "regression" / "queries"),
-            "--answers", str(DSBP_ROOT / "regression" / "answers")]
+            "--answers", str(DSBP_ROOT / "regression" / "answers"),
+            "--query-fixture", str(PARTY_DIR / "examples.ttl")]
 
 
 def test_p11_the_module_passes_checks_v1_to_v9(capsys):
