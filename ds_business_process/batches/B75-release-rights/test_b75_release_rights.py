@@ -29,6 +29,7 @@ sys.path.insert(0, str(SCRIPTS))
 try:
     PACKAGE = load("b75_package", SCRIPTS / "build_package.py")
     CATALOG = load("b75_catalog", SCRIPTS / "build_catalog.py")
+    CORE_REPORTS = load("b75_core_reports", HERE.parent / "B72-release-package-inputs/core_reports.py")
 finally:
     sys.path.pop(0)
 
@@ -75,6 +76,8 @@ def assemble(path, *, preview=True, complete=False, structured=False):
         folder.mkdir(parents=True)
         for name, body in built.items():
             (folder / name).write_bytes(body.encode("utf-8"))
+        if module == "core":
+            CORE_REPORTS.write_reports(folder)
     aggregate = Graph()
     for module in pins:
         aggregate.parse(path / "releases" / module / version / "catalog.ttl", format="turtle")

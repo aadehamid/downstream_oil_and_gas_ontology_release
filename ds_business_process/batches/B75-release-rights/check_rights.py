@@ -193,10 +193,12 @@ def check_catalog(graph, row, issued, expected_rights, where):
         raise ValueError(f"{where}: dataset dates differ from the package manifest")
     distributions = set(graph.objects(dataset, DCAT.distribution))
     names = {f"{module}.ttl", f"{module}.jsonld", "shapes.ttl"}
+    if module == "core":
+        names.update(("canonical-facts.csv", "counts.json"))
     expected = {URIRef(f"{MODULE_ROOT}{module}/releases/{version}/{name}") for name in names}
     notice = URIRef(f"{MODULE_ROOT}{module}/releases/{version}/{NOTICE_NAME}")
     if distributions != expected:
-        raise ValueError(f"{where}: the catalog must name the three packaged distributions")
+        raise ValueError(f"{where}: the catalog must name the expected packaged distributions")
     for subject in sorted({dataset, *distributions}):
         if not isomorphic(rights_graph(graph, subject), expected_rights):
             raise ValueError(f"{where}: {subject} must carry the ontology header rights")
