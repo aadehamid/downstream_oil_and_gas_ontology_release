@@ -5,6 +5,7 @@ from collections import Counter
 import csv
 import importlib.util
 import json
+import stat
 from pathlib import Path, PurePosixPath
 import subprocess
 import sys
@@ -37,8 +38,18 @@ def tree_paths(repo, ref):
     return {path.decode("utf-8") for path in raw.split(b"\0") if path}
 
 
+def baseline_modes(repo):
+    raw = baseline_git(repo, "ls-tree", "-rz", BASELINE)
+    modes = {}
+    for entry in raw.split(b"\0"):
+        if entry:
+            metadata, name = entry.split(b"\t", 1)
+            modes[name.decode("utf-8")] = metadata.split(b" ", 1)[0]
+    return modes
+
+
 def baseline_paths(repo):
-    return tree_paths(repo, BASELINE)
+    return set(baseline_modes(repo))
 
 
 def collect(shards):
@@ -123,7 +134,7 @@ def package_alias(row):
     return None
 
 
-def audit(rows, expected, repo, release=None, release_targets=None, *, tracked_targets=None):
+def audit(rows, expected, repo, release=None, release_targets=None, *, tracked_targets=None, predecessor_modes=None):
     counts = Counter(row["path"] for row in rows)
     missing = sorted(expected - counts.keys())
     findings = [f"Unknown predecessor path: {path}" for path in sorted(counts.keys() - expected)]
@@ -158,6 +169,11 @@ def audit(rows, expected, repo, release=None, release_targets=None, *, tracked_t
             elif disposition == "migrate-as-is" and old in expected:
                 if artifact.read_bytes() != baseline_git(repo, "cat-file", "blob", f"{BASELINE}:{old}"):
                     findings.append(f"As-is target differs from the predecessor: {old}")
+                if predecessor_modes is not None:
+                    previous = predecessor_modes[old]
+                    mode = b"100755" if artifact.stat().st_mode & stat.S_IXUSR else b"100644"
+                    if mode != previous:
+                        findings.append(f"As-is target changes the predecessor's Git file mode: {old}")
         elif disposition != "superseded":
             findings.append(f"Unknown disposition: {old} -> {disposition}")
         resolved.append(dict(row, target_path=target))
@@ -194,7 +210,8 @@ def main():
     release = args.release_tree.resolve() if args.release_tree else None
     try:
         shards = sorted((PROJECT / "migration").glob("*-files.csv"))
-        expected = baseline_paths(repo)
+        predecessor_modes = baseline_modes(repo)
+        expected = set(predecessor_modes)
         commit = baseline_git(repo, "rev-parse", "HEAD").decode().strip()
         tracked = None
         if not args.inventory:
@@ -210,7 +227,8 @@ def main():
                                    expected_commit=commit if not args.inventory else None) if release else {})
         if release:
             aliases.update(verified_viewer_targets(release, args.package_index.resolve(), preview=args.preview))
-        resolved, missing, findings = audit(rows, expected, repo, release, aliases, tracked_targets=tracked)
+        resolved, missing, findings = audit(
+            rows, expected, repo, release, aliases, tracked_targets=tracked, predecessor_modes=predecessor_modes)
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"{error}\n")
     print(f"{len(expected) - len(missing)} of {len(expected)} predecessor paths recorded.")

@@ -74,6 +74,21 @@ def test_as_is_uses_the_frozen_blob_bytes(monkeypatch, tmp_path):
     ]
 
 
+def test_as_is_keeps_the_frozen_executable_mode(monkeypatch, tmp_path):
+    target = tmp_path / "tool.sh"
+    text = b"#!/bin/sh\n"
+    target.write_bytes(text)
+    target.chmod(0o644)
+    monkeypatch.setattr(builder, "baseline_git", lambda *args: text)
+    rows = [row("old.sh", "tool.sh", "migrate-as-is", "as-is")]
+    modes = {"old.sh": b"100755"}
+    assert builder.audit(rows, {"old.sh"}, tmp_path, predecessor_modes=modes)[2] == [
+        "As-is target changes the predecessor's Git file mode: old.sh",
+    ]
+    target.chmod(0o755)
+    assert not builder.audit(rows, {"old.sh"}, tmp_path, predecessor_modes=modes)[2]
+
+
 def test_older_ledger_resolves_its_shapes_by_selected_package():
     old = "business_architecture/ontology/releases/lane/1.1.0/shapes.ttl"
     target = "ds_business_process/ontology/lane/lane-shapes.ttl"
