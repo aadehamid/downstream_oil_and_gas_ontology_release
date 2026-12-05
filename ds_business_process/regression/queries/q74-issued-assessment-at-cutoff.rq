@@ -9,6 +9,8 @@ SELECT DISTINCT ?cutoff ?result ?version ?priceRecord WHERE {
         (ex:assessment ex:publisher ex:close "2026-09-15T15:00:00Z"^^xsd:dateTime)
         (ex:assessment ex:publisher ex:close "2026-09-15T16:00:00Z"^^xsd:dateTime)
         (ex:assessment ex:publisher ex:close "2026-09-15T16:30:00Z"^^xsd:dateTime)
+        (ex:dateAssessment ex:publisher ex:close "2026-09-15T17:00:00Z"^^xsd:dateTime)
+        (ex:dateAssessment ex:publisher ex:close "2026-09-16T14:00:00Z"^^xsd:dateTime)
     }
 
     # A timestamp is a point. An unzoned publication date may span UTC+14 through UTC-14.

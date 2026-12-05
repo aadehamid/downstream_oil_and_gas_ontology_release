@@ -63,3 +63,45 @@ ex:correctedPublication a dcterms:BibliographicResource ; dcterms:title "Synthet
 ex:highPublication a dcterms:BibliographicResource ; dcterms:title "Synthetic high assessment issue" .
 ex:anotherDeliveryPublication a dcterms:BibliographicResource ; dcterms:title "Synthetic issue for a different delivery period" .
 ex:anotherPublisherPublication a dcterms:BibliographicResource ; dcterms:title "Synthetic issue from another publisher" .
+
+ex:anotherSeries a dsbp:MarketObservation ;
+    dsbp:observationOf <https://w3id.org/ds-bp/ontology/price/usgc-jet> ;
+    dsbp:assessedFor "2026-09-15T14:00:00Z"^^xsd:dateTime ;
+    dsbp:deliveryPeriod "October 2026" ;
+    dsbp:priceUnit "US dollars per gallon" ;
+    dcterms:source ex:methodology ;
+    dsbp:methodologyVersion "Synthetic edition" .
+
+ex:otherSeriesIssue a dsbp:IssuedAssessmentVersion ;
+    dsbp:versionOfAssessment ex:anotherSeries ;
+    dcterms:publisher ex:publisher ;
+    dsbp:issuedPriceKind ex:close ;
+    dcterms:source ex:otherSeriesPublication ;
+    dcterms:issued "2026-09-15T14:40:00Z"^^xsd:dateTime .
+
+ex:dateAssessment a dsbp:MarketObservation ;
+    dsbp:observationOf <https://w3id.org/ds-bp/ontology/price/nyh-ulsd> ;
+    dsbp:assessedFor "2026-09-12T10:00:00Z"^^xsd:dateTime ;
+    dsbp:deliveryPeriod "October 2026" ;
+    dsbp:priceUnit "US dollars per gallon" ;
+    dcterms:source ex:methodology ;
+    dsbp:methodologyVersion "Synthetic edition" .
+
+ex:dateOriginal a dsbp:IssuedAssessmentVersion ;
+    dsbp:versionOfAssessment ex:dateAssessment ;
+    dcterms:publisher ex:publisher ;
+    dsbp:issuedPriceKind ex:close ;
+    dcterms:source ex:dateOriginalPublication ;
+    dcterms:issued "2026-09-12"^^xsd:date .
+
+ex:dateCorrection a dsbp:IssuedAssessmentVersion ;
+    dsbp:versionOfAssessment ex:dateAssessment ;
+    dcterms:publisher ex:publisher ;
+    dsbp:issuedPriceKind ex:close ;
+    dcterms:source ex:dateCorrectionPublication ;
+    dcterms:issued "2026-09-15"^^xsd:date ;
+    dsbp:correctsIssuedVersion ex:dateOriginal .
+
+ex:otherSeriesPublication a dcterms:BibliographicResource ; dcterms:title "Synthetic issue for a different price series" .
+ex:dateOriginalPublication a dcterms:BibliographicResource ; dcterms:title "Synthetic original with a publication date" .
+ex:dateCorrectionPublication a dcterms:BibliographicResource ; dcterms:title "Synthetic correction with a publication date" .

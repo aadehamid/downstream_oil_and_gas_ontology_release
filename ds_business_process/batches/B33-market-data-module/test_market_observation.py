@@ -123,7 +123,9 @@ def test_at_cutoff_orders_issued_versions_and_retains_uncertainty():
     query = (regression / "queries" / f"{QUESTION}.rq").read_text()
 
     def answers(graph):
-        rows = list(graph.query(query))
+        # Mutate only the timed series. The saved answers also cover the separate date-only series.
+        rows = [row for row in graph.query(query)
+                if row.cutoff.toPython().day == 15 and row.cutoff.toPython().hour < 17]
         keyed = {row.cutoff.toPython().strftime("%H:%M"): (str(row.result), row.version, row.priceRecord)
                  for row in rows}
         assert len(keyed) == len(rows) == 4
