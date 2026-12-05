@@ -1360,6 +1360,8 @@ def file_rows() -> list[dict]:
     built = f"{DECISION} (built by batch B35)"
     later = f"{DECISION}; not built by batch B35: written with the module's first release (Step 10)"
     population_basis = f"{POPULATION_DECISION}, owner approved"
+    built_population = f"{population_basis} (built by batch B35)"
+    later_population = f"{population_basis}; not built by batch B35: written with the module's first release (Step 10)"
     history = "owner's card of 2026-12-02 (HC-3): \"Exclude, note the predecessor\""
     rows = [
         (f"{ba}/kpi/README.html", "migrate-generalized", "rebuilt", f"{kpi}/README.html", "the module's guide, "
@@ -1387,11 +1389,11 @@ def file_rows() -> list[dict]:
          "the batch test checks the module", built),
         (f"{ba}/kpi/vocabulary.ttl", "superseded", "excluded", f"{kpi}/kpi.ttl", "its terms are in the module", built),
         (f"{ba}/population/README.md", "migrate-generalized", "generalized", f"{kpi}/README.md",
-         "The KPI guide consolidates the public population guidance.", population_basis),
+         "Consolidate the public population guidance in the KPI guide at the release cut.", later_population),
         (f"{ba}/population/README.html", "migrate-generalized", "rebuilt", f"{kpi}/README.html",
-         "The rendered KPI guide consolidates the public population guidance.", population_basis),
+         "Render the consolidated KPI population guidance at the release cut.", later_population),
         (f"{ba}/population/build_population.py", "superseded", "excluded", f"{batch}/build_candidate.py",
-         "The KPI builder validates and emits source-scoped population records.", population_basis),
+         "The KPI builder validates and emits source-scoped population records.", built_population),
         (f"{ba}/population/population.csv", "exclude", "excluded", "",
          "All eight rows describe company measures or their reviewed implementation boundaries. Keep them in the company layer.",
          population_basis),
@@ -1399,12 +1401,12 @@ def file_rows() -> list[dict]:
          "The generated company population graph stays with those eight records.",
          population_basis),
         (f"{ba}/population/test_population.py", "superseded", "excluded", f"{batch}/test_b35_kpi_module.py",
-         "The batch tests verify public boundaries, source pairing and the migration dispositions.", population_basis),
+         "The batch tests verify public boundaries, source pairing and the migration dispositions.", built_population),
         (f"{ba}/population/vocabulary.ttl", "superseded", "excluded", f"{kpi}/kpi.ttl",
-         "The KPI module carries the published population terms. The term map records the old evidence string.", population_basis),
+         "The KPI module carries the published population terms. The term map records the old evidence string.", built_population),
         (f"{ba}/regression/queries/q28-population.rq", "superseded", "excluded",
          "ds_business_process/regression/queries/q28-measure-population.rq",
-         "The query retrieves the included and excluded populations from the same published source record.", population_basis),
+         "The query retrieves the included and excluded populations from the same published source record.", built_population),
         (f"{ba}/releases/kpi/CHANGELOG.md", "superseded", "excluded", "", "1.2's cumulative change log of the module; "
          "release history", history),
     ]

@@ -67,7 +67,7 @@ Each measure has exactly one `dsbp:isMeasureOf` link: the process whose work it 
 
 ## Published population boundaries
 
-Question 28 reads each measure's published population record with its source. A record can state what the measure includes, what it excludes, or both. The initial coverage includes the EIA refiner acquisition cost table and PHMSA's significant incident trend. The two statements on each record come from that record's cited publication. Eurostat's metadata handbook supports documenting the statistical population and explicit exclusions. The project defines its own RDF properties. The shape checks that each record has one measure owner. The eight company records remain in their own layer. The owner approved the profile, this initial coverage and the disposition of the eight company records (DSBP-DEC-0151).
+Question 28 reads each measure's published population record with its source. A record can state what the measure includes, what it excludes, or both. The initial coverage includes the EIA refiner acquisition cost table and PHMSA's significant incident trend. The two statements on each record come from that record's cited publication. Eurostat's handbook asks publishers to define the target statistical population. Its farm-structure example shows how a threshold can limit which holdings the population covers. The project defines its own RDF properties. The shape checks that each record has one measure owner. The eight company records remain in their own layer. The owner approved the profile, this initial coverage and the disposition of the eight company records (DSBP-DEC-0151).
 
 ## Deviations from the approved measure design
 

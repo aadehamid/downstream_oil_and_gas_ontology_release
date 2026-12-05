@@ -960,11 +960,15 @@ def test_files_map_covers_the_predecessor_population_folder():
     predecessor = b35.REPO / "business_architecture/ontology/population"
     expected = {path.relative_to(b35.REPO).as_posix() for path in predecessor.rglob("*")
                 if path.is_file() and not any(part.startswith(("__", ".")) for part in path.relative_to(predecessor).parts)}
-    mapped = [row["path"] for row in rows if row["path"].startswith(
-        "business_architecture/ontology/population/"
-    )]
-    assert len(mapped) == len(expected)
-    assert set(mapped) == expected
+    population_rows = [row for row in rows if row["path"].startswith("business_architecture/ontology/population/")]
+    assert len(population_rows) == len(expected)
+    assert {row["path"] for row in population_rows} == expected
+    for row in population_rows:
+        if row["path"].endswith(("README.md", "README.html")):
+            assert "not built by batch B35" in row["basis"] and "Step 10" in row["basis"]
+        elif row["target_path"]:
+            assert "built by batch B35" in row["basis"]
+            assert (b35.REPO / row["target_path"]).is_file()
 
 
 def test_builder_rejects_a_verified_passage_the_measure_did_not_cite(monkeypatch):

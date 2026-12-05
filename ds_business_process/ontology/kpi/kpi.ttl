@@ -4534,7 +4534,7 @@ m:DSBP-M-000014 a skos:Concept,
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://ec.europa.eu/eurostat/documents/3859598/13925930/KS-GQ-21-021-EN-N.pdf/143394de-e5a0-31ac-2c90-2aa9c15803f0> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2021 edition" ;
+    dcterms:hasVersion "2021 re-edition" ;
     dcterms:publisher "Eurostat"@en ;
     dcterms:title "European Statistical System handbook for quality and metadata reports"@en ;
     dsbp:accessDate "2026-12-04"^^xsd:date .
