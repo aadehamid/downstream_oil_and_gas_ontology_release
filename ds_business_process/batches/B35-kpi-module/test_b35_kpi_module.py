@@ -221,6 +221,12 @@ def test_k2_every_ready_measure_is_in_the_module_at_a_neutral_id(module, researc
     notations = sorted(ids.values())
     assert notations == [f"DSBP-M-{i:06d}" for i in range(1, len(notations) + 1)]
     assert len(measures(module)) == 166
+    policy, = module.objects(DS.Measures, SKOS.scopeNote)
+    assert "DSBP-M-" in str(policy)
+    assert "KPI-" not in str(policy) and "OPM-" not in str(policy)
+    for notation, measure in measures(module).items():
+        assert list(module.objects(measure, SKOS.notation)) == [Literal(notation)]
+        assert not list(module.objects(measure, DCTERMS.identifier))
 
 
 def test_k2_fails_on_a_copy_missing_a_measure_or_with_a_kept_out_one(module, research, ids):

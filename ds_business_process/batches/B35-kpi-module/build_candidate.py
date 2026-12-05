@@ -941,8 +941,8 @@ def build_module(quotes: dict[str, dict], core: rdflib.Graph) -> tuple[rdflib.Gr
             if p in (DCTERMS.bibliographicCitation,) or (local in MODIFIED_TERMS and p in (SKOS.definition, RDFS.domain,
                                                                                             RDFS.range)):
                 continue
-            if p == SKOS.hasTopConcept:
-                continue  # 1.2's measures leave the scheme; the module's measures are added below
+            if p == SKOS.hasTopConcept or (local == "Measures" and p == SKOS.scopeNote):
+                continue  # Replace the predecessor's scheme membership and identifier policy.
             g.add((DS[local], p, d._same_predicate(o) if isinstance(o, URIRef) else o))
         if local in MODIFIED_TERMS:
             g.add((DS[local], SKOS.definition, Literal(MODIFIED_TERMS[local], lang="en")))
@@ -953,6 +953,9 @@ def build_module(quotes: dict[str, dict], core: rdflib.Graph) -> tuple[rdflib.Gr
             g.add((DS[local], DCTERMS.bibliographicCitation,
                    Literal("1.2's kpi module, release 1.3.0, kept unchanged", lang="en")))
         g.add((DS[local], RDFS.isDefinedBy, ONTOLOGY))
+    g.add((DS.Measures, SKOS.scopeNote, Literal(
+        "Each measure has a stable SKOS notation in the form DSBP-M- followed by six digits. The notation stays "
+        "the same when the measure's role changes.", lang="en")))
     g.add((DS.informsProcess, SKOS.scopeNote, Literal(
         "In this module, the processes other than the one the measure is a measure of (isMeasureOf) that use the "
         "measure.", lang="en")))
