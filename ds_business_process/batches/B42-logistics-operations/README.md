@@ -171,3 +171,5 @@ merged process's map row points to its survivor.
   updates those sentences.
 * Batch C3 should confirm it does not change Inventory Management (DSBP-P-000109), whose notes this batch edits.
 * Skill gap SG-37 (renumbered on a clash): a scope note's "Includes" list should name the process's children.
+
+Under DSBP-DEC-0162, Transport Mode cites the 49 CFR 195.2 record supplied by Organization and the 26 CFR 48.4081-1 record supplied by Party. The working manifest pins both dependencies at packaging. The B46 source lists and passages retain the evidence trail.

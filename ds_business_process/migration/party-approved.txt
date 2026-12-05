@@ -91,6 +91,5 @@ https://www.eia.gov/dnav/pet/TblDefs/pet_move_wkly_tbldef2.asp
 https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf
 https://www.gs1.org/sites/gs1/files/docs/eancom/ean02s3/part3/dc38.htm
 https://www.iea.org/articles/oil-market-report-glossary
-https://www.law.cornell.edu/uscode/text/15/2801
 https://www.petrocard.com/fleet-cards/cardlock-network/
 https://www.quickfuel.com/

@@ -1355,12 +1355,6 @@ dsbp:transaction-kind a skos:ConceptScheme ;
     dcterms:title "EANCOM 2002 S3, Part III, data element 3035 Party function code qualifier"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
-<https://www.law.cornell.edu/uscode/text/15/2801> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "current text as read on the access date"@en ;
-    dcterms:publisher "U.S. Congress (U.S. Code text via Cornell LII)"@en ;
-    dcterms:title "15 U.S.C. 2801, Definitions (Petroleum Marketing Practices Act)"@en ;
-    dsbp:accessDate "2026-12-01"^^xsd:date .
-
 dsbp:Product a owl:Class ;
     rdfs:label "product"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21; the decision of 2026-10-23"@en ;

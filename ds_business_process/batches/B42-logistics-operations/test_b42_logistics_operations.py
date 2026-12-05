@@ -623,6 +623,11 @@ def test_transport_uses_the_canonical_marine_source(built):
     assert list(mode.subjects(DCTERMS.source, transport.RULE))
     assert list(graph.predicate_objects(transport.RULE))
     assert not list(mode.predicate_objects(transport.RULE))
+    for owner, source in transport.SHARED.items():
+        owner_graph = d.load(DSBP_ROOT / "ontology" / owner / f"{owner}.ttl")
+        assert not d._public(owner_graph, source)
+        assert (None, DCTERMS.source, source) in mode
+        assert not list(mode.predicate_objects(source))
     for name, text in artifacts.items():
         assert (DSBP_ROOT / "ontology/transport-mode" / name).read_bytes() == text.encode("utf-8")
 

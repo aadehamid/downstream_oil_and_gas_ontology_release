@@ -330,13 +330,14 @@ def changed_terms(module: rdflib.Graph, baseline: rdflib.Graph) -> list[URIRef]:
     return out
 
 
-def p5(module: rdflib.Graph, baseline: rdflib.Graph) -> list[str]:
+def p5(module: rdflib.Graph, baseline: rdflib.Graph, core: rdflib.Graph) -> list[str]:
     fails = []
     quotes = read("quotes.csv")
     by_url = sources_by_url()
+    records = module + core
     for s in changed_terms(module, baseline):
         term = str(s)[len(str(d.DSBP)):]
-        cited = [x for x in module.objects(s, DCTERMS.source) if not d._public(module, x)]
+        cited = [x for x in module.objects(s, DCTERMS.source) if not d._public(records, x)]
         if not cited:
             fails.append(f"{term} has a new or changed definition or label without a complete public source")
             continue
@@ -346,14 +347,25 @@ def p5(module: rdflib.Graph, baseline: rdflib.Graph) -> list[str]:
     return fails
 
 
-def test_p5_each_change_has_a_public_source_and_a_quotation(module, baseline):
-    assert p5(module, baseline) == []
+def test_p5_each_change_has_a_public_source_and_a_quotation(module, baseline, core):
+    assert p5(module, baseline, core) == []
 
 
-def test_p5_fails_on_a_copy_without_gasoline_sources(module, baseline):
+def test_party_resolves_the_act_through_core(module, core, baseline):
+    url = URIRef(b32.sources()["pmpa-2801"]["url"])
+    assert (None, DCTERMS.source, url) in module
+    assert not list(module.predicate_objects(url))
+    assert not d._public(core, url)
+    missing = copy(core)
+    missing.remove((url, None, None))
+    with pytest.raises(ValueError, match="owning module must supply"):
+        b32.build_module(baseline, b32.term_rows(baseline), missing)
+
+
+def test_p5_fails_on_a_copy_without_gasoline_sources(module, baseline, core):
     bad = copy(module)
     bad.remove((new("product/gasoline"), DCTERMS.source, None))
-    assert any("product/gasoline" in f for f in p5(bad, baseline))
+    assert any("product/gasoline" in f for f in p5(bad, baseline, core))
 
 
 def test_product_families_and_site_brand_assignment_match_their_scope(module):
@@ -823,7 +835,7 @@ def test_the_manifest_names_the_core_the_questions_and_hashes_its_files(outputs)
     m = json.loads(outputs["manifest"])
     assert m["ontology_iri"] == str(b32.ONTOLOGY) and m["release_candidate"] is True and m["approved_by"] is None
     assert m["requires"]["core"]["path"] == "ds_business_process/ontology/core/core.ttl"
-    assert set(m["files"]) == {"party.ttl", "party-shapes.ttl"} and m["decisions"] == [b32.DECISION, b32.REVIEW_DECISION]
+    assert set(m["files"]) == {"party.ttl", "party-shapes.ttl"} and m["decisions"] == [b32.DECISION, b32.REVIEW_DECISION, "DSBP-DEC-0162"]
     assert m["questions"] == b32.QUESTIONS and m["ontology_iri_status"].startswith("provisional")
     assert m["baseline"] == {"module": "party", "version": "2.1.0",
                              "path": "business_architecture/ontology/releases/party/2.1.0/party.ttl"}

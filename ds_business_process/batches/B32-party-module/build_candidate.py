@@ -283,6 +283,8 @@ def build_module(baseline: rdflib.Graph, rows: list[dict], core: rdflib.Graph) -
     g.add((ONTOLOGY, DCTERMS.title, Literal(TITLE, lang="en")))
     g.add((ONTOLOGY, DCTERMS.description, Literal(DESCRIPTION, lang="en")))
     g.add((ONTOLOGY, DCTERMS.rights, Literal(RIGHTS, lang="en")))
+    for key in B7_KEYS:
+        d.reuse_public_bibliography(g, core, URIRef(srcs[key]["url"]))
     for term in sorted(d.module_terms(baseline, OLD_NS), key=str):
         if term not in gone and d._same_predicate(term) in used:
             raise ValueError(f"{term}: its new IRI is already used by the core or the lane module")
@@ -592,7 +594,7 @@ def manifest(module_text: bytes, shapes_text: bytes, triples: int) -> str:
                               "version": "the working core; no release yet, so no version or checksum to pin"}},
         "baseline": {"module": MODULE, "version": "2.1.0",
                      "path": "business_architecture/ontology/releases/party/2.1.0/party.ttl"},
-        "decisions": [DECISION, REVIEW_DECISION],
+        "decisions": [DECISION, REVIEW_DECISION, "DSBP-DEC-0162"],
         "questions": QUESTIONS,
         "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through "
                     "GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary, "

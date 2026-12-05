@@ -1,34 +1,48 @@
-"""Build Transport Mode with the shared marine applicability citation supplied by Core."""
+"""Build the working Transport Mode module with shared bibliography owners."""
 
 import argparse
 import hashlib
 import importlib.util
 import json
 from pathlib import Path
+import sys
 
 from rdflib import Graph, URIRef
-from rdflib.namespace import DCTERMS
 
 HERE = Path(__file__).resolve().parent
+PROJECT = HERE.parents[1]
+sys.path.insert(0, str(PROJECT / "validation"))
+import dsbp_checks as d  # noqa: E402
 TRANSPORT = HERE.parent / "B39-trading-additions/build_transport_followup.py"
 RULE = URIRef("https://www.ecfr.gov/current/title-33/section-154.100")
 
 
-def build(core):
+SHARED = {
+    "organization": URIRef("https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-A/section-195.2"),
+    "party": URIRef("https://www.ecfr.gov/current/title-26/chapter-I/subchapter-D/part-48/subpart-H/subject-group-ECFRfec64af5287e9f1/section-48.4081-1"),
+}
+
+
+def build(core, *, organization=None, party=None):
     spec = importlib.util.spec_from_file_location("b39_transport_snapshot", TRANSPORT)
     preceding = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(preceding)
     outputs = preceding.build()
     graph = Graph().parse(data=outputs["transport-mode.ttl"], format="turtle")
-    owned = set(graph.triples((RULE, None, None)))
-    if not owned or not owned.issubset(core):
-        raise ValueError("Core must supply the complete marine applicability source record.")
-    if not list(graph.subjects(DCTERMS.source, RULE)):
-        raise ValueError("Transport Mode must still cite the shared applicability rule.")
-    graph.remove((RULE, None, None))
-    module = graph.serialize(format="turtle")
+    d.reuse_public_bibliography(graph, core, RULE)
+    owners = {"organization": organization, "party": party}
     manifest = json.loads(outputs["manifest.json"])
-    manifest["decisions"].append("DSBP-DEC-0117")
+    for name, source in SHARED.items():
+        path = PROJECT / "ontology" / name / f"{name}.ttl"
+        owner = owners[name] if owners[name] is not None else d.load(path)
+        d.reuse_public_bibliography(graph, owner, source)
+        manifest["requires"][name] = {
+            "path": path.relative_to(PROJECT.parent).as_posix(),
+            "version": "working module; pin the exact package at release",
+            "purpose": "public source records",
+        }
+    module = graph.serialize(format="turtle")
+    manifest["decisions"].extend(("DSBP-DEC-0117", "DSBP-DEC-0162"))
     manifest["triples"] = len(graph)
     manifest["files"]["transport-mode.ttl"] = hashlib.sha256(module.encode("utf-8")).hexdigest()
     return {**outputs, "transport-mode.ttl": module, "manifest.json": json.dumps(manifest, indent=2) + "\n"}

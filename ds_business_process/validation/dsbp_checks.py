@@ -1093,6 +1093,18 @@ def _public(g: rdflib.Graph, src: URIRef) -> list[str]:
     return missing
 
 
+def reuse_public_bibliography(consumer: rdflib.Graph, owner: rdflib.Graph, source: URIRef) -> None:
+    """Keep the citation and let the named owner supply the public source record."""
+    if (source, RDF.type, DCTERMS.BibliographicResource) not in owner or _public(owner, source):
+        raise ValueError(f"The owning module must supply the complete public bibliography for {source}.")
+    if (None, DCTERMS.source, source) not in consumer:
+        raise ValueError(f"The consumer must cite the shared source {source}.")
+    for predicate in (DCTERMS.title, DCTERMS.publisher, DCTERMS.hasVersion, DCTERMS.issued):
+        if set(consumer.objects(source, predicate)) != set(owner.objects(source, predicate)):
+            raise ValueError(f"Shared source metadata does not agree for {source}: {predicate}.")
+    consumer.remove((source, None, None))
+
+
 def _unmoved(iri: str, ns: rdflib.Namespace) -> str:
     """The old module namespace's IRI that _same_predicate moves to ``iri``, a renamed path (RENAMED_PATHS) included."""
     if not iri.startswith(str(DSBP)):
