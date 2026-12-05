@@ -129,7 +129,11 @@ def _invalid(cat, lists, answers, question):
     if question["type"] not in CHOICE_TYPES:
         return []
     offered = {o["id"]: o for o in rules.options(cat, lists, question, hidden=True)}
-    under = {o["id"] for o in rules.options(cat, lists, question, answers, hidden=True)} if question.get("under") else None
+    # Area mismatch has its own explanation in _derived. Check ancestry here.
+    ancestry_answers = answers
+    if question.get("effective_area_only"):
+        ancestry_answers = {key: value for key, value in answers.items() if key != question["narrow_by"]}
+    under = {o["id"] for o in rules.options(cat, lists, question, ancestry_answers, hidden=True)} if question.get("under") else None
     out = []
     held = rules.values(answers, question["id"])
     if question["type"] == "choice" and len(held) > 1:
@@ -199,7 +203,7 @@ def _example(lists, notation, name, definition):
     still equal the measure's label and definition. Once either one changes, the file is a new request, and None
     comes back. A file that is still the example adds nothing new, so letting it pass does no harm."""
     for measure in lists["measures"]:
-        if (notation and measure.get("notation") == notation and _norm(name) == _norm(measure["label"])
+        if (notation and measure.get("notation") == notation and _norm(name) == _norm(measure.get("preferred_name", measure["label"]))
                 and _norm(definition) and _norm(definition) == _norm(measure.get("definition", ""))):
             return measure
     return None
@@ -227,7 +231,7 @@ def _derived(cat, lists, terms, intake, report):
     if name:
         wanted = _norm(name)
         for measure in lists["measures"]:
-            names = [measure["label"]] + measure.get("other_names", [])
+            names = [measure.get("preferred_name", measure["label"])] + measure.get("other_names", [])
             exact = wanted in {_norm(n) for n in names}
             same_text = bool(definition) and _norm(definition) == _norm(measure.get("definition", ""))
             close = max(difflib.SequenceMatcher(None, wanted, _norm(n)).ratio() for n in names)
@@ -256,11 +260,16 @@ def _derived(cat, lists, terms, intake, report):
                     report.say(f'    Its definition differs: "{_short(term["definition"], 160)}" '
                                "The Domain Owner decides between the two and signs.")
     area = "".join(rules.real_values(answers, "1.1")[:1])
-    process = "".join((rules.real_values(answers, "1.3") or rules.real_values(answers, "1.2"))[:1])
+    selected_step = rules.real_values(answers, "1.3")
+    process = "".join((selected_step or rules.real_values(answers, "1.2"))[:1])
     by_id = {p["id"]: p for p in lists["processes"]}
     if area and process in by_id:
         entry = by_id[process]
-        areas = [entry["area"]] if entry["area"] else entry["areas"]
+        strict_area = cat.by_id.get("1.3", {}).get("effective_area_only")
+        if strict_area:
+            areas = [entry["area"]] if entry["area"] else []
+        else:
+            areas = [entry["area"]] if entry["area"] else entry["areas"]
         names = {a["id"]: a["label"] for a in lists["business-areas"]}
         if areas and area not in areas:
             found = True
@@ -272,6 +281,8 @@ def _derived(cat, lists, terms, intake, report):
             found = True
             report.say(f'  Area and process: the process "{entry["label"]}" carries no business area in the ontology, '
                        "so the answer to 1.1 could not be compared.")
+            if strict_area:
+                report.block("The selected process has no effective business area for 1.1.")
     register = {r["id"] for r in lists["roles"] if r.get("group") == "Role register"}
     outside = [r for r in rules.real_values(answers, "6.1") if r in register]
     if outside:
@@ -351,13 +362,16 @@ def _reference_item(lists, terms, intake, report):
         if problem:
             lines.append(f'{key}: "{_short(text)}": {problem}')
     if kind == "system" and name:
-        system_ns = "https://w3id.org/mpc/ontology/modules/system/system/"
+        systems = {item["id"]: item for item in lists["systems"]}
         held = {}
         for term in terms:
-            if term["id"].startswith(system_ns):
+            if term["id"] in systems:
                 for n in term["names"]:
                     held.setdefault(n.casefold(), n)
-        keys = {i["id"].rsplit("/", 1)[-1] for i in lists["systems"]}
+        for system in systems.values():
+            for alias in system.get("names", []):
+                held.setdefault(alias.casefold(), alias)
+        keys = {identifier.rsplit("/", 1)[-1] for identifier in systems}
         key = slug_of("system", name)
         if not key:
             lines.append(f'R1: "{_short(name)}" has no letter or digit to make the short key of the system from')
@@ -544,7 +558,7 @@ def check(cat, data, intake, stale=None):
         report.say("Note: " + line)
     report.say()
     _sections(cat, lists, intake, report)
-    if intake.form == "kpi-intake":
+    if intake.form == "kpi-intake" and cat.kind_rules:
         rule = rules.kind(cat, intake.answers)
         if rule:
             report.say(f'Kind of measure: {rule["kind"]} (decided by {rule["question"]}, test {rule["test"]}).'
@@ -558,6 +572,10 @@ def check(cat, data, intake, stale=None):
     if intake.form == "kpi-intake":
         more, conflict = _derived(cat, lists, terms, intake, report)
         consult |= more
+        if cat.version == "dsbp-1.0":
+            from ds_business_process.intake import classification
+            for error in classification.answer_errors(intake.answers, lists["processes"]):
+                report.block(error)
     if intake.form == "term-change":
         _term_change(lists, intake, report)
     if intake.form == "reference-item":
@@ -572,7 +590,10 @@ def check(cat, data, intake, stale=None):
         report.say(f"Result: not complete. {count} {'thing' if count == 1 else 'things'} to settle:")
         for line in report.blocking:
             report.say("  - " + line)
-    report.say(PROPOSE.format(FORMS[intake.form] if intake.form == "kpi-intake" else FORMS[intake.form].lower()))
+    if cat.version == "dsbp-1.0":
+        report.say("This check records the intake disposition. It makes no changes to the ontology.")
+    else:
+        report.say(PROPOSE.format(FORMS[intake.form] if intake.form == "kpi-intake" else FORMS[intake.form].lower()))
     return report
 
 

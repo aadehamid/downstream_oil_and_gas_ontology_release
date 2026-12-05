@@ -102,7 +102,8 @@ def build(cat, lists, examples=None, intake=None, others=None):
         for row, label in enumerate(labels, 2):
             lists_ws.cell(row=row, column=column, value=label)
         letter = get_column_letter(column)
-        ranges[question["id"]] = f"={LISTS}!${letter}$2:${letter}${len(labels) + 1}"
+        if labels:
+            ranges[question["id"]] = f"={LISTS}!${letter}$2:${letter}${len(labels) + 1}"
 
     def label_of(question, value):
         offered = {o["id"]: o["label"] for o in rules.options(cat, lists, question, hidden=True)}
@@ -140,7 +141,8 @@ def build(cat, lists, examples=None, intake=None, others=None):
                         value = question["default"]
                     if question["type"] in CHOICE_TYPES:
                         value = label_of(question, value) if value else ""
-                        validations.setdefault(question["id"], []).append(f"D{row}")
+                        if question["id"] in ranges:
+                            validations.setdefault(question["id"], []).append(f"D{row}")
                 put(ws, row, ANSWER_COLUMN, value, answer=True)
         for question_id, cells in validations.items():
             dv = DataValidation(type="list", formula1=ranges[question_id], allow_blank=True)

@@ -64,6 +64,7 @@ class Catalogue:
     architect_notes: list = field(default_factory=list)
     pick_lists: dict = field(default_factory=dict)   # {list name: {hide, hide_tiers, keep_only, add}} from settings.toml
     by_id: dict = field(default_factory=dict)
+    ontology_lists: tuple = ONTOLOGY_LISTS
 
     def section(self, section_id):
         return next(s for s in self.sections if s["id"] == section_id)
@@ -166,6 +167,12 @@ def load(folder=PACK):
         request_fields=raw["request_field"], kind_rules=raw["kind_rule"], explainer=raw["explainer"],
         facts=raw["fact"], gaps=raw["gap"], architect_notes=raw.get("architect", {}).get("notes", []),
         pick_lists=settings.get("pick_list", {}))
+    return validate(cat)
+
+
+def validate(cat):
+    """Index and check a catalogue before rendering or reading its forms."""
+    cat.by_id = {}
     for question in cat.questions:
         cat.by_id.setdefault(question.get("id"), question)
     problems = _problems(cat)
@@ -226,8 +233,8 @@ def _problems(cat):
                 held = {"choices": cat.choices, "settings": cat.settings_lists}.get(kind)
                 if held is None or name not in held:
                     out.append(f"{where} names the list {source!r}, which does not exist")
-            elif source not in ONTOLOGY_LISTS:
-                out.append(f"{where} names the list {source!r}; the ontology's lists are {', '.join(ONTOLOGY_LISTS)}")
+            elif source not in cat.ontology_lists:
+                out.append(f"{where} names the list {source!r}; the ontology's lists are {', '.join(cat.ontology_lists)}")
         elif source:
             out.append(f"{where} is not a choice, so it takes no `source`")
         option_ids = [o.get("id", "") for o in q.get("option", [])]

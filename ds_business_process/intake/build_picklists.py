@@ -1,0 +1,393 @@
+"""Build the intake's process and measure pick lists from the verified candidate packages."""
+
+import argparse
+import hashlib
+from collections import Counter
+import importlib.util
+import json
+from pathlib import Path
+import re
+import sys
+
+from rdflib import Graph, Literal, Namespace, URIRef
+from rdflib.namespace import DCTERMS, ORG, OWL, RDF, RDFS, SKOS, XSD
+from rdflib.plugins.parsers.notation3 import RDFSink, SinkParser
+
+HERE = Path(__file__).resolve().parent
+INDEX = HERE.parent / "batches" / "B72-release-package-inputs" / "build_index.py"
+DS = Namespace("https://w3id.org/ds-bp/ontology/")
+ANCHOR = DS["concept-kind/structural-anchor"]
+MARKET = DS["measure-nature/market"]
+TYPICAL_KPI = DS["measure-role/typical-kpi"]
+
+if __name__ == "__main__" and not __package__:
+    sys.path.insert(0, str(HERE.parents[1]))
+
+
+def text(graph: Graph, term: URIRef, predicate: URIRef) -> str:
+    values = list(graph.objects(term, predicate))
+    if len(values) != 1 or not isinstance(values[0], Literal) or not str(values[0]).strip():
+        raise ValueError(f"{term} needs one literal for {predicate}")
+    return str(values[0])
+
+
+DEPRECATED_MARK = " (deprecated)"
+
+
+def choices(graph: Graph, terms) -> dict:
+    if any(not isinstance(term, URIRef) for term in terms):
+        raise ValueError("Pick list entries must have IRIs")
+    labels = {}
+    for term in sorted(terms):
+        label = text(graph, term, SKOS.prefLabel)
+        if (term, OWL.deprecated, Literal(True)) in graph:
+            label += DEPRECATED_MARK
+        labels[str(term)] = label
+    return labels
+
+
+def items(labels: dict) -> list[dict]:
+    return [{"id": iri, "label": label}
+            for iri, label in sorted(labels.items(), key=lambda entry: (entry[1].casefold(), entry[0]))]
+
+
+def display_label(row: dict, suffix: str = "", limit: int | None = None) -> str:
+    label = row["label"]
+    retired = DEPRECATED_MARK if label.endswith(DEPRECATED_MARK) else ""
+    base = label.removesuffix(retired) if retired else label
+    available = limit - len(suffix) - len(retired) if limit is not None else len(base)
+    if len(base) > available:
+        base = base[:available - 3].rstrip() + "..."
+    return base + suffix + retired
+
+
+def unique_items(rows: list[dict], limit: int | None = None) -> list[dict]:
+    """Give each workbook choice an unambiguous display label."""
+    first_labels = {row["id"]: display_label(row, limit=limit) for row in rows}
+    label_counts = Counter(label.casefold() for label in first_labels.values())
+    used = set(label_counts)
+    serials = Counter()
+    for row in sorted(rows, key=lambda item: item["id"]):
+        label = first_labels[row["id"]]
+        key = label.casefold()
+        if label_counts[key] == 1:
+            row["label"] = label
+            continue
+        while True:
+            serials[key] += 1
+            candidate = display_label(row, f" [{serials[key]}]", limit)
+            if candidate.casefold() not in used:
+                row.setdefault("preferred_name", row["label"].removesuffix(DEPRECATED_MARK))
+                row["label"] = candidate
+                used.add(candidate.casefold())
+                break
+    return sorted(rows, key=lambda row: (row["label"].casefold(), row["id"]))
+
+
+def iris(graph: Graph, term: URIRef, predicate: URIRef) -> list[URIRef]:
+    values = list(graph.objects(term, predicate))
+    if any(not isinstance(value, URIRef) for value in values):
+        raise ValueError(f"{term} needs IRI values for {predicate}")
+    return sorted(values)
+
+
+def linked_iri(graph: Graph, term: URIRef, predicate: URIRef, *, required=False) -> URIRef | None:
+    values = iris(graph, term, predicate)
+    if len(values) > 1 or required and not values:
+        raise ValueError(f"{term} needs {'one' if required else 'at most one'} IRI for {predicate}")
+    return values[0] if values else None
+
+
+def process_level(graph: Graph, term: URIRef) -> int:
+    values = list(graph.objects(term, DS.taxonomyLevel))
+    value = values[0] if len(values) == 1 else None
+    if (not isinstance(value, Literal) or value.datatype != XSD.integer
+            or value.ill_typed or not re.fullmatch(r"[+-]?[0-9]+", str(value)) or int(value) < 0):
+        raise ValueError(f"{term} needs a nonnegative integer taxonomy level")
+    return int(value)
+
+
+def process_areas(processes: list[dict]) -> set[str]:
+    """Find the nearest stated domain and the areas covered by each subtree."""
+    by_id = {row["id"]: row for row in processes}
+    ordered = sorted(processes, key=lambda row: row["level"])
+    active_areas = {}
+    for row in ordered:
+        inherited = active_areas.get(row["parent"], "")
+        row["area"] = row["business_domain"] or inherited
+        active = not row["label"].endswith(DEPRECATED_MARK)
+        active_areas[row["id"]] = row["area"] if active else inherited
+        row["areas"] = {row["area"]} if active and row["area"] else set()
+    for row in reversed(ordered):
+        if row["parent"] is not None:
+            by_id[row["parent"]]["areas"].update(row["areas"])
+    for row in processes:
+        row["areas"] = sorted(row["areas"])
+    return {row["area"] for row in processes if row["area"] and not row["label"].endswith(DEPRECATED_MARK)}
+
+
+def pick_lists(core: Graph, kpi: Graph) -> dict:
+    processes = choices(core, set(core.subjects(DS.taxonomyLevel, None)))
+    if not processes:
+        raise ValueError("The selected Core has no classified processes")
+    domains = choices(core, set(core.subjects(SKOS.inScheme, DS.BusinessDomain)))
+    natures = choices(kpi, set(kpi.subjects(SKOS.inScheme, DS.MeasureNature)))
+    roles = choices(kpi, set(kpi.subjects(SKOS.inScheme, DS.MeasureRole)))
+    anchors = set(core.subjects(DS.conceptKind, ANCHOR))
+    measures = []
+    measure_terms = choices(kpi, set(kpi.subjects(RDF.type, DS.MeasureDefinition)))
+    for identifier, label in measure_terms.items():
+        term = URIRef(identifier)
+        process = linked_iri(kpi, term, DS.isMeasureOf, required=True)
+        nature = linked_iri(kpi, term, DS.measureNature, required=True)
+        measure_roles = iris(kpi, term, DS.measureRole)
+        informs = iris(kpi, term, DS.informsProcess)
+        if str(process) not in processes or any(str(target) not in processes for target in informs):
+            raise ValueError(f"{term} has a link to a process absent from the selected Core")
+        if process in informs or anchors.intersection([process, *informs]):
+            raise ValueError(f"{term} repeats the measured process or links to a structural anchor")
+        if str(nature) not in natures or not measure_roles or any(str(value) not in roles for value in measure_roles):
+            raise ValueError(f"{term} has an unknown nature or role")
+        if nature == MARKET and TYPICAL_KPI in measure_roles:
+            raise ValueError(f"{term} assigns the typical KPI role to a market measure")
+        measures.append({
+            "id": identifier,
+            "label": label,
+            "preferred_name": text(kpi, term, SKOS.prefLabel),
+            "notation": text(kpi, term, SKOS.notation),
+            "definition": text(kpi, term, SKOS.definition),
+            "other_names": sorted({str(value) for value in kpi.objects(term, SKOS.altLabel)}),
+            "nature": str(nature),
+            "roles": [str(value) for value in measure_roles],
+            "process": str(process),
+            "informs": [str(value) for value in informs],
+        })
+    if not measures:
+        raise ValueError("The selected KPI package has no measure definitions")
+    process_rows = items(processes)
+    for item in process_rows:
+        term = URIRef(item["id"])
+        parent = linked_iri(core, term, SKOS.broader)
+        area = linked_iri(core, term, DS.businessDomain)
+        level = process_level(core, term)
+        if parent is not None and str(parent) not in processes:
+            raise ValueError(f"{term} has a parent absent from the selected Core")
+        if (level == 0 and parent is not None) or (
+            level > 0 and (parent is None or process_level(core, parent) != level - 1)
+        ):
+            raise ValueError(f"{term} has an invalid parent for taxonomy level {level}")
+        item.update(
+            notation=text(core, term, SKOS.notation),
+            level=level,
+            parent=str(parent) if parent else None,
+            business_domain=str(area) if area else None,
+            structural_anchor=term in anchors,
+        )
+        if area is not None and str(area) not in domains:
+            raise ValueError(f"{term} has an unknown business domain")
+        item["label"] = f'{item["notation"]} {item["label"]}'
+    in_use = process_areas(process_rows)
+    area_rows = items(domains)
+    for item in area_rows:
+        item["in_use"] = item["id"] in in_use
+    return {
+        "business-areas": unique_items(area_rows),
+        "processes": unique_items(process_rows),
+        "measure-natures": unique_items(items(natures)),
+        "measure-roles": unique_items(items(roles)),
+        "measures": unique_items(measures),
+    }
+
+
+def module_lists(organization: Graph, kpi: Graph, system: Graph, stream: Graph) -> dict:
+    roles = items(choices(organization, set(organization.subjects(RDF.type, ORG.Role))))
+    register_names = {item["label"].removesuffix(DEPRECATED_MARK).casefold() for item in roles}
+    for item in roles:
+        item["group"] = "Role register"
+    for item in items(choices(kpi, set(kpi.subjects(RDF.type, ORG.Role)))):
+        item["group"] = "Planning persona"
+        name = item["label"].removesuffix(DEPRECATED_MARK)
+        if name.casefold() in register_names:
+            item["preferred_name"] = name
+            item["label"] = display_label(item, " (planning persona)")
+        roles.append(item)
+    steps = items(choices(stream, set(stream.subjects(RDF.type, DS.ValueStreamProcess))))
+    for step in steps:
+        stage = stream.value(predicate=DS.hasProcess, object=URIRef(step["id"]), any=False)
+        if stage is None:
+            raise ValueError(f'{step["id"]} has no value stream stage')
+        value_stream = stream.value(predicate=DS.hasStage, object=stage, any=False)
+        if value_stream is None:
+            raise ValueError(f"{stage} has no value stream")
+        step["stage"] = text(stream, stage, SKOS.prefLabel)
+        step["group"] = text(stream, value_stream, SKOS.prefLabel)
+    relationships = items(choices(stream, set(stream.subjects(SKOS.inScheme, DS.MeasureRelationship))))
+    for item in relationships:
+        definition = text(stream, URIRef(item["id"]), SKOS.definition)
+        item["preferred_name"] = item["label"].removesuffix(DEPRECATED_MARK)
+        item["label"] = display_label(item, f": {definition}")
+    systems = items(choices(system, set(system.subjects(RDF.type, DS.System))))
+    for item in systems:
+        term = URIRef(item["id"])
+        item["names"] = sorted({text(system, term, SKOS.prefLabel)}
+                               | {str(value) for value in system.objects(term, SKOS.altLabel)})
+    return {name: unique_items(rows) for name, rows in {
+        "roles": roles,
+        "value-stream-steps": steps,
+        "measure-relationships": relationships,
+        "systems": systems,
+        "system-kinds": items(choices(system, set(system.subjects(SKOS.inScheme, DS.SystemKind)))),
+    }.items()}
+
+
+def source_lists(graphs: dict[str, Graph]) -> dict:
+    """Join the integration policy to the one package owning each cited source."""
+    authorities = graphs["integration"]
+    tiers = set(authorities.subjects(SKOS.inScheme, DS.EvidencePriorityTiers))
+    assignments = set(authorities.subjects(DS.evidenceTier, None))
+    owners = {}
+    for module, graph in graphs.items():
+        for source in assignments.intersection(graph.subjects(RDF.type, DCTERMS.BibliographicResource)):
+            if source in owners:
+                raise ValueError(f"{source} has bibliographic owners in {owners[source]} and {module}")
+            owners[source] = module
+    rows = []
+    for source in sorted(assignments):
+        if source not in owners:
+            raise ValueError(f"{source} has an evidence tier but no selected bibliographic record")
+        tier = authorities.value(source, DS.evidenceTier, any=False)
+        if not isinstance(source, URIRef) or tier not in tiers:
+            raise ValueError(f"{source} has an invalid evidence assignment")
+        owner = owners[source]
+        owner_graph = graphs[owner]
+        title = text(owner_graph, source, DCTERMS.title)
+        if (source, OWL.deprecated, Literal(True)) in owner_graph:
+            title += DEPRECATED_MARK
+        rows.append({
+            "id": str(source),
+            "label": title,
+            "owner": owner,
+            "tier": str(tier).rsplit("/", 1)[-1],
+        })
+    rows = unique_items(rows, limit=200)
+
+    system = graphs["system"]
+    system_documents = set(system.objects(None, DS.namedBy))
+    system_documents.update(system.objects(None, DCTERMS.source))
+    return {
+        "sources": rows,
+        "system-sources": [row.copy() for row in rows if URIRef(row["id"]) in system_documents],
+    }
+
+
+def reference_table_lists(source: Path, graphs: dict[str, Graph]) -> dict:
+    """Offer the types and fields that the reference-table workflow accepts."""
+    from kpi_store.change import new_module
+
+    held = new_module.Release(source, graphs=graphs, namespace=str(DS))
+    classes = new_module.offered_classes(held)
+    return {
+        "classes": unique_items(classes, limit=200),
+        "properties": unique_items(new_module.offered_properties(held, classes), limit=200),
+    }
+
+
+def term_index(graphs: dict[str, Graph], measure_ids: set[str]) -> list[dict]:
+    terms = []
+    excluded = {term for graph in graphs.values() for kind in (DCTERMS.BibliographicResource, OWL.Ontology)
+                for term in graph.subjects(RDF.type, kind)}
+    for module, graph in sorted(graphs.items()):
+        names = {}
+        for predicate in (SKOS.prefLabel, SKOS.altLabel, RDFS.label):
+            for term, label in graph.subject_objects(predicate):
+                if isinstance(term, URIRef) and str(term) not in measure_ids and term not in excluded:
+                    names.setdefault(term, set()).add(str(label))
+        for term, labels in sorted(names.items()):
+            definitions = sorted({str(value) for value in graph.objects(term, SKOS.definition)})
+            terms.append({
+                "id": str(term),
+                "module": module,
+                "names": sorted(labels),
+                "definition": definitions[0] if definitions else "",
+            })
+    return terms
+
+
+def package_index():
+    spec = importlib.util.spec_from_file_location("intake_package_index", INDEX)
+    index_builder = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(index_builder)
+    return index_builder
+
+
+def read_graph(source: Path, record: dict) -> Graph:
+    path = source.resolve() / record["path"]
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() != record["sha256"]:
+        raise ValueError(f"The selected graph changed after verification: {record['path']}")
+    # Preserve typed literals as written so integer validation can see invalid lexical forms.
+    graph = Graph()
+    parser = SinkParser(LexicalTurtleSink(graph), baseURI=path.as_uri(), turtle=True)
+    parser.loadBuf(data.decode("utf-8-sig"))
+    for prefix, namespace in parser._bindings.items():
+        graph.bind(prefix, namespace)
+    return graph
+
+
+class LexicalTurtleSink(RDFSink):
+    """Read typed Turtle literals without changing their lexical spelling."""
+
+    def newLiteral(self, value, datatype, language):
+        return Literal(value, datatype=datatype, lang=language, normalize=False)
+
+
+def build(source: Path, reviewed_index: Path, *, preview: bool = False) -> dict:
+    index_bytes = reviewed_index.read_bytes()
+    verified = package_index().verify_index(source, json.loads(index_bytes), allow_preview=preview)
+    if preview and not verified.get("preview"):
+        raise ValueError("--preview needs a marked preview index")
+    inputs = {row["module"]: row for row in verified["inputs"]}
+    required = {"core", "kpi", "organization", "system", "value-stream", "integration"}
+    if missing := sorted(required - inputs.keys()):
+        raise ValueError(f"Intake needs these packages: {', '.join(missing)}")
+    graphs = {name: read_graph(source, row) for name, row in inputs.items()}
+    lists = pick_lists(graphs["core"], graphs["kpi"])
+    lists.update(module_lists(graphs["organization"], graphs["kpi"], graphs["system"], graphs["value-stream"]))
+    lists.update(source_lists(graphs))
+    lists.update(reference_table_lists(source, graphs))
+    lists["modules"] = [{"id": name, "label": name} for name in sorted(inputs)]
+    lists["areas-and-modules"] = [
+        {"id": row["id"], "label": f'Business area: {row["label"]}'}
+        for row in lists["business-areas"]
+    ] + [{"id": f"module:{name}", "label": f"Module: {name}"} for name in sorted(inputs)]
+    return {
+        **({"preview": True} if preview else {}),
+        "release": verified["release"],
+        "commit": verified["commit"],
+        "packageIndexSha256": hashlib.sha256(index_bytes).hexdigest(),
+        "inputs": verified["inputs"],
+        "versions": {name: inputs[name]["version"] for name in sorted(inputs)},
+        "lists": lists,
+        "terms": term_index(graphs, {row["id"] for row in lists["measures"]}),
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source", type=Path, required=True)
+    parser.add_argument("--index", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--preview", action="store_true", help="use a marked, file-only preview index")
+    parser.add_argument("--verify", action="store_true")
+    args = parser.parse_args()
+    try:
+        index = package_index()
+        index.protect_output_paths([args.out], [args.index], args.source)
+        document = build(args.source, args.index, preview=args.preview)
+        index.write_outputs([(args.out, document)], args.verify, ensure_ascii=False)
+    except (OSError, ValueError) as exc:
+        parser.exit(1, f"{exc}\n")
+
+
+if __name__ == "__main__":
+    main()
