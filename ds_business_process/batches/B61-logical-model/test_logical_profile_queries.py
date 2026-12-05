@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 from pyshacl import validate
 from rdflib import Dataset, Graph, Namespace
+from rdflib.namespace import RDF
 
 from ds_business_process.validation.dsbp_checks import competency_questions
 
@@ -79,9 +80,16 @@ def test_fuel_sustainability_example_links_evidence_to_the_same_consignment():
 
     fixture = Namespace("https://example.org/fuel-sustainability-fixture/")
     query = (queries / f"{question}.rq").read_text(encoding="utf-8")
+    graph.add((fixture.otherConsignment, RDF.type, fixture.FuelConsignment))
     graph.set((fixture.exampleProof, fixture.declaredFor, fixture.otherConsignment))
     assert not list(graph.query(query))
 
     graph.set((fixture.exampleProof, fixture.declaredFor, fixture.exampleConsignment))
     graph.remove((fixture.exampleProof, fixture.basedOnCertificate, fixture.exampleCertificate))
+    assert not list(graph.query(query))
+
+    # A resource with both types and every required link still cannot be its own certificate.
+    graph.add((fixture.exampleProof, RDF.type, fixture.OperatorCertificate))
+    graph.add((fixture.exampleProof, fixture.issuedBy, fixture.exampleCertificationBody))
+    graph.set((fixture.exampleProof, fixture.basedOnCertificate, fixture.exampleProof))
     assert not list(graph.query(query))

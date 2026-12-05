@@ -7,13 +7,15 @@
 
 ex:model a dsbp:LogicalModel ;
     dcterms:identifier "sample-fuel-sustainability-model" ;
-    rdfs:label "Sample fuel sustainability model"@en .
+    rdfs:label "Sample fuel sustainability model"@en ;
+    dcterms:source <https://eur-lex.europa.eu/eli/reg_impl/2022/996/2025-02-24/eng> .
 
 ex:EconomicOperator a owl:Class ; dsbp:inModel ex:model .
 ex:Transaction a owl:Class ; dsbp:inModel ex:model .
 ex:FuelConsignment a owl:Class ; dsbp:inModel ex:model .
 ex:ProofOfSustainability a owl:Class ; dsbp:inModel ex:model .
 ex:OperatorCertificate a owl:Class ; dsbp:inModel ex:model .
+ex:CertificationBody a owl:Class ; dsbp:inModel ex:model .
 
 ex:recordedBy a owl:ObjectProperty ;
     rdfs:domain ex:Transaction ;
@@ -30,6 +32,12 @@ ex:declaredFor a owl:ObjectProperty ;
 ex:basedOnCertificate a owl:ObjectProperty ;
     rdfs:domain ex:ProofOfSustainability ;
     rdfs:range ex:OperatorCertificate .
+ex:declaredBy a owl:ObjectProperty ;
+    rdfs:domain ex:ProofOfSustainability ;
+    rdfs:range ex:EconomicOperator .
+ex:issuedBy a owl:ObjectProperty ;
+    rdfs:domain ex:OperatorCertificate ;
+    rdfs:range ex:CertificationBody .
 ex:energyInMJ a owl:DatatypeProperty ;
     rdfs:domain ex:Transaction ;
     rdfs:range xsd:decimal .
@@ -42,15 +50,21 @@ ex:lifeCycleGHGPerMJ a owl:DatatypeProperty ;
     rdfs:comment "Grams of carbon dioxide equivalent per megajoule in the synthetic example."@en .
 
 ex:exampleOperator a ex:EconomicOperator .
+ex:exampleDeclarationIssuer a ex:EconomicOperator .
+ex:exampleCertificationBody a ex:CertificationBody .
 ex:exampleTransaction a ex:Transaction ;
     ex:recordedBy ex:exampleOperator ;
     ex:concernsConsignment ex:exampleConsignment ;
     ex:usesProof ex:exampleProof ;
-    ex:energyInMJ 1000.0 .
+    ex:energyInMJ 1200.0 .
 ex:exampleConsignment a ex:FuelConsignment .
 ex:exampleProof a ex:ProofOfSustainability ;
+    dcterms:identifier "EX-POS-1" ;
+    ex:declaredBy ex:exampleDeclarationIssuer ;
     ex:declaredFor ex:exampleConsignment ;
     ex:basedOnCertificate ex:exampleCertificate ;
     ex:declaredEnergyInMJ 1000.0 ;
     ex:lifeCycleGHGPerMJ 35.0 .
-ex:exampleCertificate a ex:OperatorCertificate .
+ex:exampleCertificate a ex:OperatorCertificate ;
+    dcterms:identifier "EX-CERT-1" ;
+    ex:issuedBy ex:exampleCertificationBody .
