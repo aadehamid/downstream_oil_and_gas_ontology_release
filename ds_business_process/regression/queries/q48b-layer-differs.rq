@@ -1,0 +1,21 @@
+# Q48b. Which recorded pairs assign different layers to an object and its design?
+# Replace the example profile namespace with the deployment's profile namespace.
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX profile: <https://example.org/deployment-profile/>
+PREFIX relation: <https://w3id.org/ds-bp/ontology/relation-role/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?object ?design ?builtLayer ?designedLayer WHERE {
+  ?object a/rdfs:subClassOf* dsbp:DataObject ;
+    profile:actualLayer ?builtLayer ;
+    dcat:qualifiedRelation [
+      a dcat:Relationship ;
+      dcat:hadRole relation:implements-design ;
+      dcterms:relation ?design
+    ] .
+  ?design profile:declaredLayer ?designedLayer .
+  FILTER(!sameTerm(?builtLayer, ?designedLayer))
+}
+ORDER BY ?object ?design ?builtLayer ?designedLayer
