@@ -228,6 +228,6 @@ if __name__ == "__main__":
     args = parser.parse_args()
     core = b35.d.load(args.core)
     outputs = build(b35.build(core), core)
-    paths = {name: args.out_dir / path.relative_to(HERE.parents[1]) for name, path in b35.OUT.items()}
-    paths["report"] = args.out_dir / "b51-link-results.csv"
+    targets = {**b35.OUT, "report": HERE / "link-results.csv"}
+    paths = {name: args.out_dir / path.relative_to(HERE.parents[1]) for name, path in targets.items()}
     b35.write(outputs, paths)
