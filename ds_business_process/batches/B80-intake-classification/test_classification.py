@@ -26,6 +26,10 @@ def test_catalogue_classifies_by_nature_role_and_process():
     cat = CLASSIFICATION.apply(baseline)
     assert baseline.kind_rules
     assert cat.kind_rules == []
+    facts = {fact["id"]: fact for fact in cat.facts}
+    assert len(facts) == len(cat.facts)
+    assert facts["F28"]["name"] == "Market series behind it"
+    assert facts[CLASSIFICATION.DIRECTION_FACT]["supplied_by"] == [CLASSIFICATION.DIRECTION]
     assert "4.3" not in cat.by_id
     answers = {"4.1": "yes", CLASSIFICATION.MEASURE_NATURE: CLASSIFICATION.MARKET}
     assert rules.is_asked(cat, answers, cat.by_id["6.7"])
@@ -106,6 +110,11 @@ def test_process_selector_and_area_check_distinguish_a_subtree_from_a_selected_s
     assert not report.complete
     assert report.blocking == ["The selected process has no effective business area for 1.1."]
 
+    root.update(area="", areas=["operations"])
+    report = check.Report()
+    check._derived(cat, lists, [], Intake(form="kpi-intake", answers={"1.1": "operations", "1.2": root["id"]}), report)
+    assert report.complete
+
     root["structural_anchor"] = True
     for key in ("1.2", "D8", "T6", CLASSIFICATION.MEASURED_PROCESS):
         assert check._invalid(cat, lists, {key: root["id"]}, cat.by_id[key])
@@ -174,6 +183,10 @@ def test_rejects_market_kpi_missing_reasons_and_duplicate_process_links():
     assert "The measured process must belong to the business area selected in 1.1." in output
     assert rules.is_asked(cat, answers, cat.by_id[CLASSIFICATION.DIRECTION])
     assert CLASSIFICATION.DIRECTION in output
+    answers.pop("6.2")
+    answers["1.2"] = PROCESS
+    report = check.check(cat, data, Intake(form="kpi-intake", answers=answers))
+    assert "The measured process cannot also be an explicit process the measure informs." in report.text()
 
 
 def test_non_measure_request_routes_without_an_ontology_proposal():
@@ -181,3 +194,22 @@ def test_non_measure_request_routes_without_an_ontology_proposal():
     report = check.check(cat, fixture_data(), Intake(form="kpi-intake", answers={"4.1": "no"}))
     assert "Ask the Architect to review this request" in report.text()
     assert "python -m kpi_store.propose" not in report.text()
+
+
+
+def test_term_change_checks_the_ontology_name_with_a_disambiguated_label():
+    data = fixture_data()
+    measure = {"id": BASE + "measure/one", "label": "Count [1]", "preferred_name": "Count",
+               "other_names": []}
+    data["lists"]["measures"] = [measure]
+    for answers, expected in (
+        ({"T2": "Count"}, "is the measure's name already"),
+        ({"T4": ["Count"]}, "is the measure's name, so it cannot be an other name too"),
+    ):
+        intake = Intake(form="term-change", answers={"T1": measure["id"], **answers})
+        report = check.Report()
+        check._term_change(data["lists"], intake, report)
+        assert expected in report.text()
+    base = catalogue.load(LEGACY)
+    assert "m.preferred_name || m.label" in page.render(base, data, {})
+    assert "m.preferred_name || m.label" not in page.render(base, fixture_data(), {})

@@ -261,11 +261,12 @@ def _derived(cat, lists, terms, intake, report):
                                "The Domain Owner decides between the two and signs.")
     area = "".join(rules.real_values(answers, "1.1")[:1])
     selected_step = rules.real_values(answers, "1.3")
-    process = "".join((selected_step or rules.real_values(answers, "1.2"))[:1])
+    question = "1.3" if selected_step else "1.2"
+    process = "".join(rules.real_values(answers, question)[:1])
     by_id = {p["id"]: p for p in lists["processes"]}
     if area and process in by_id:
         entry = by_id[process]
-        strict_area = cat.by_id.get("1.3", {}).get("effective_area_only")
+        strict_area = cat.by_id.get(question, {}).get("effective_area_only")
         if strict_area:
             areas = [entry["area"]] if entry["area"] else []
         else:
@@ -313,7 +314,8 @@ def _term_change(lists, intake, report):
     gained, lost = rules.values(answers, "T4"), rules.values(answers, "T5")
     if measure:
         others = measure.get("other_names", [])
-        if name == measure["label"]:
+        preferred = measure.get("preferred_name", measure["label"])
+        if name == preferred:
             lines.append(f'T2: "{name}" is the measure\'s name already. Leave T2 empty to keep it')
         elif name in others and name not in lost:
             lines.append(f'T2: "{name}" is an other name of the measure. List it under T5 too, so it stops being one')
@@ -324,7 +326,7 @@ def _term_change(lists, intake, report):
                 lines.append(f'T4: "{_short(other)}" holds a semicolon, which the ontology\'s tables use between other names')
             elif other in others:
                 lines.append(f'T4: "{other}" is an other name of the measure already')
-            elif other == (name or measure["label"]):   # the old name may stay as an other name after a rename
+            elif other == (name or preferred):   # the old name may stay as an other name after a rename
                 lines.append(f'T4: "{other}" is the measure\'s name, so it cannot be an other name too')
         for other in lost:
             if other not in others:
@@ -572,9 +574,8 @@ def check(cat, data, intake, stale=None):
     if intake.form == "kpi-intake":
         more, conflict = _derived(cat, lists, terms, intake, report)
         consult |= more
-        if cat.version == "dsbp-1.0":
-            from ds_business_process.intake import classification
-            for error in classification.answer_errors(intake.answers, lists["processes"]):
+        if cat.measure_answer_errors is not None:
+            for error in cat.measure_answer_errors(intake.answers, lists["processes"]):
                 report.block(error)
     if intake.form == "term-change":
         _term_change(lists, intake, report)

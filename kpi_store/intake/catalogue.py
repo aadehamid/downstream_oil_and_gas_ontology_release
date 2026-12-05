@@ -16,6 +16,8 @@ and validates those settings. picklists.apply_settings marks the lists with them
 Standard library only (tomllib).
 """
 import tomllib
+from collections import Counter
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -65,6 +67,7 @@ class Catalogue:
     pick_lists: dict = field(default_factory=dict)   # {list name: {hide, hide_tiers, keep_only, add}} from settings.toml
     by_id: dict = field(default_factory=dict)
     ontology_lists: tuple = ONTOLOGY_LISTS
+    measure_answer_errors: Callable[[dict, list], list[str]] | None = None
 
     def section(self, section_id):
         return next(s for s in self.sections if s["id"] == section_id)
@@ -284,6 +287,9 @@ def _problems(cat):
     for rule in cat.kind_rules:
         if rule.get("question") not in cat.by_id:
             out.append(f"a kind rule names the question {rule.get('question')!r}, which does not exist")
+    for fact_id, count in Counter(fact["id"] for fact in cat.facts).items():
+        if count > 1:
+            out.append(f"fact {fact_id!r} occurs more than once")
     for fact in cat.facts:
         for qid in fact.get("supplied_by", []):
             if qid not in cat.by_id:

@@ -91,5 +91,6 @@ def render(cat, built, examples):
     template = template.replace(AREA_MATCH, "q.effective_area_only ? i.area === area : " if strict_areas else "")
     template = template.replace(STRICT_AREA, " || (q.effective_area_only && area)" if strict_areas else "")
     template = template.replace(HIDE_AREA_OVERRIDE, "q.effective_area_only || " if strict_areas else "")
-    template = template.replace(MEASURE_NAME, "m.preferred_name || " if not cat.kind_rules else "")
+    labeled_measures = any(row.get("preferred_name") for row in built["lists"]["measures"])
+    template = template.replace(MEASURE_NAME, "m.preferred_name || " if labeled_measures else "")
     return template.replace(MARK, embed(data(cat, built, examples)))

@@ -12,6 +12,7 @@ MARKET = "https://w3id.org/ds-bp/ontology/measure-nature/market"
 TYPICAL_KPI = "https://w3id.org/ds-bp/ontology/measure-role/typical-kpi"
 ROLE_REASONS = "4.13"
 DIRECTION = "4.14"
+DIRECTION_FACT = "F30"
 NATURE_REASON = "4.8"
 
 
@@ -21,6 +22,7 @@ def apply(base):
     cat.release = "Downstream Oil and Gas Business Process Ontology 1.0"
     cat.ontology_lists += ("measure-natures", "measure-roles")
     cat.kind_rules = []
+    cat.measure_answer_errors = answer_errors
     cat.choices["measure-directions"] = [
         {"id": "https://w3id.org/ds-bp/ontology/direction/" + name, "label": label}
         for name, label in (
@@ -103,7 +105,7 @@ def apply(base):
             "ask_when": [{"question": MEASURE_ROLES, "is": TYPICAL_KPI}],
             "why": "A typical KPI states its direction of better.",
             "feeds": "`dsbp:directionOfBetter`.",
-            "fact": ["F28"],
+            "fact": [DIRECTION_FACT],
         },
     ])
     old = cat.by_id
@@ -159,7 +161,7 @@ def apply(base):
     facts["F11"]["supplied_by"] = ["3.5"]
     facts["F12"]["property"] = "`dsbp:informsProcess`, any number"
     cat.facts.append({
-        "id": "F28", "name": "Direction of better", "property": "`dsbp:directionOfBetter`, at most one",
+        "id": DIRECTION_FACT, "name": "Direction of better", "property": "`dsbp:directionOfBetter`, at most one",
         "module": "kpi", "status": "required for a typical KPI", "supplied_by": [DIRECTION],
     })
     cat.gaps = [gap for gap in cat.gaps if gap["fact"] != "The direction of a good value"]
@@ -191,7 +193,7 @@ def answer_errors(answers, processes):
         if index >= len(reasons) or len(reasons[index]) < 10:
             errors.append(f"Give a reason of at least 10 characters for role {index + 1}.")
     measured = set(rules.real_values(answers, MEASURED_PROCESS))
-    context = set(rules.real_values(answers, "1.3") + rules.real_values(answers, "6.2"))
+    context = {process for key in ("1.2", "1.3", "6.2") for process in rules.real_values(answers, key)}
     if measured & context:
         errors.append("The measured process cannot also be an explicit process the measure informs.")
     area = rules.real_values(answers, "1.1")
