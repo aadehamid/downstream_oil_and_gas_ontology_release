@@ -710,7 +710,7 @@ def test_k8_fails_without_the_declared_party_source_records(module, core, resear
 
 def test_k8_every_cited_source_is_complete_and_rests_on_checked_evidence(module, source_records, research, ids):
     assert k8(module, source_records, research, ids) == []
-    snippet_only = {"minimum-volume-commitment", "third-party-purchase-volume", "futures-open-interest"}
+    snippet_only = {"minimum-volume-commitment", "third-party-purchase-volume"}
     quotes = {r["id"]: r for r in read_csv(HERE / "quotes.csv")}
     for r in research:
         if r["key"] in snippet_only:
@@ -865,11 +865,12 @@ def test_refresh_keeps_the_rechecked_phmsa_passage_and_source_date(tmp_path, mon
 
     scratch_batch = tmp_path / "batch"
     copytree(HERE / "inputs", scratch_batch / "inputs")
-    for name in ("opened-rows.csv", "population-method.csv", "rechecked-rows.csv"):
+    for name in ("opened-rows.csv", "population-method.csv", "publication-versions.csv"):
         copyfile(HERE / name, scratch_batch / name)
     monkeypatch.setattr(refresh_inputs, "HERE", scratch_batch)
 
-    rechecked, = read_csv(HERE / "rechecked-rows.csv")
+    rechecked = next(row for row in read_csv(HERE / "rechecked-rows.csv") if row["id"] == "WC3")
+    refresh_inputs.write(scratch_batch / "rechecked-rows.csv", refresh_inputs.QUOTE_COLUMNS, [rechecked])
     research = tmp_path / "research"
     research.mkdir()
     fields = ("id", "final_url", "source_url", "title", "publisher", "date_or_version", "access_date",
@@ -911,7 +912,7 @@ def test_refresh_rejects_invalid_rechecks(monkeypatch, changes):
     monkeypatch.syspath_prepend(str(HERE))
     import refresh_inputs
 
-    row, = read_csv(HERE / "rechecked-rows.csv")
+    row = next(row for row in read_csv(HERE / "rechecked-rows.csv") if row["id"] == "WC3")
     old = dict(row, access_date="2026-12-02")
     with pytest.raises(ValueError, match="recheck needs"):
         refresh_inputs.apply_rechecks([old], [{**row, **changes}])
@@ -939,14 +940,14 @@ def test_refresh_separates_the_publisher_version_from_the_latest_read_date(monke
     monkeypatch.syspath_prepend(str(HERE))
     import refresh_inputs
 
-    earlier, = read_csv(HERE / "rechecked-rows.csv")
+    earlier = next(row for row in read_csv(HERE / "rechecked-rows.csv") if row["id"] == "WC3")
     earlier = dict(earlier, access_date="2026-12-02", version="Revision 2")
     latest = dict(earlier, id="WE44", access_date="2026-12-04", version="accessed 2026-12-04")
     snippet = dict(latest, id="WE45", access_date="2026-12-05", version="Revision 3", verdict="snippet")
     source, = refresh_inputs.source_records([earlier, latest, snippet], set())
     assert (source["version"], source["access_date"]) == ("Revision 2", "2026-12-04")
     unknown, = refresh_inputs.source_records([latest, snippet], set())
-    assert (unknown["version"], unknown["access_date"]) == ("no version or date shown", "2026-12-04")
+    assert (unknown["version"], unknown["access_date"]) == ("Version not recorded", "2026-12-04")
 
 
 def test_eia_table_definition_records_keep_their_publisher_notes(module):
@@ -956,6 +957,28 @@ def test_eia_table_definition_records_keep_their_publisher_notes(module):
         assert source["access_date"] == "2026-12-02"
         assert source["version"] == version
         assert set(module.objects(URIRef(source["url"]), DCTERMS.hasVersion)) == {Literal(version)}
+
+
+def test_committed_source_versions_match_the_rdf_without_read_dates(module):
+    versions = read_csv(HERE / "publication-versions.csv")
+    assert len({row["url"] for row in versions}) == len(versions)
+    metadata = {row["url"]: row for row in versions}
+    for row in read_csv(HERE / "sources.csv"):
+        version = row["version"]
+        assert not re.search(r"\b(?:accessed|retrieved|consulted|viewed)\b", version, re.I), row["key"]
+        assert set(module.objects(URIRef(row["url"]), DCTERMS.hasVersion)) == {Literal(version)}
+        if row["url"] in metadata:
+            assert version == metadata[row["url"]]["version"]
+
+
+def test_futures_open_interest_cites_the_opened_cftc_pages(module, ids):
+    measure = by_key(module, ids)["futures-open-interest"]
+    quotes = b35.read_quotes()
+    sources = {URIRef(quotes[key]["url"]) for key in ("WH1", "WH3")}
+    assert all(str(source).startswith("https://www.cftc.gov/") for source in sources)
+    assert all(str(source).endswith("/index.htm") for source in sources)
+    assert set(module.objects(measure, DCTERMS.source)) == sources
+    assert all(b35.checked_passage(quotes[key]) for key in ("WH1", "WH3"))
 
 
 def test_owned_source_records_reproduce_from_the_committed_quotes(monkeypatch):

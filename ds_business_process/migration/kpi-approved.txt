@@ -1,8 +1,4 @@
-http://cftc.gov/MarketReports/CommitmentsofTraders/DisaggregatedExplanatoryNotes
 https://caplp.gcs-web.com/node/12656/pdf
-https://cftc.gov/MarketReports/CommitmentsofTraders/ExplanatoryNotes
-https://cftc.gov/PressRoom/PressReleases/5760-09
-https://cftc.gov/sites/default/files/idc/groups/public/@commitmentsoftraders/documents/file/disaggregatedcotexplanatorynot.pdf
 https://content.edgar-online.com/ExternalLink/EDGAR/0001510295-25-000054.html?dest=mpc-20250630xex101_htm&hash=b503aa125161176acf67beb824c5e1a54575e1a8005239900ca8b010f0473833
 https://content.edgar-online.com/ExternalLink/EDGAR/0001915657-22-000011.html?hash=cd13c181c5df052f5635082799d867c17d6c9f96629fc6d13e4df90fe7b7b99d&dest=hfsex101formindemnificatio_htm
 https://corporate.couche-tard.com/2026-11-24-ALIMENTATION-COUCHE-TARD-ANNOUNCES-ITS-RESULTS-FOR-ITS-SECOND-QUARTER-OF-FISCAL-YEAR-2027
@@ -288,6 +284,8 @@ https://www.bls.gov/opub/hom/cfoi/calculation.htm
 https://www.businesswire.com/news/home/20250225084029/en/Delek-US-Holdings-Reports-Fourth-Quarter-2024-Results/
 https://www.businesswire.com/news/home/20250725262078/en/Phillips-66-Reports-Second-Quarter-Results
 https://www.businesswire.com/news/home/20251029017719/en/Phillips-66-Highlights-Strong-3Q-Results-Attractive-Growth-Opportunities
+https://www.cftc.gov/MarketReports/CommitmentsofTraders/DisaggregatedExplanatoryNotes/index.htm
+https://www.cftc.gov/MarketReports/CommitmentsofTraders/ExplanatoryNotes/index.htm
 https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-306/subject-group-ECFR63541141e6a1d80/section-306.0
 https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-306/subject-group-ECFR989c00c4fe7c248/section-306.10
 https://www.ecfr.gov/current/title-17/chapter-II/part-229/subpart-229.300/section-229.305

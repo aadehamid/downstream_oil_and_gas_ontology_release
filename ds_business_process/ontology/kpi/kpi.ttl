@@ -195,35 +195,11 @@ dsbp:unitOfMeasure a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     skos:definition "The unit the measure's values are stated in, in words, such as barrels per day."@en .
 
-<http://cftc.gov/MarketReports/CommitmentsofTraders/DisaggregatedExplanatoryNotes> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "current web page" ;
-    dcterms:publisher "U.S. Commodity Futures Trading Commission"@en ;
-    dcterms:title "Disaggregated Explanatory Notes"@en ;
-    dsbp:accessDate "2026-12-02"^^xsd:date .
-
 <https://caplp.gcs-web.com/node/12656/pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Q3 2025 press release" ;
     dcterms:publisher "CrossAmerica Partners"@en ;
     dcterms:title "CrossAmerica Partners LP Reports Third Quarter 2025 Results"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
-
-<https://cftc.gov/MarketReports/CommitmentsofTraders/ExplanatoryNotes> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "current web page" ;
-    dcterms:publisher "U.S. Commodity Futures Trading Commission"@en ;
-    dcterms:title "Explanatory Notes (Commitments of Traders)"@en ;
-    dsbp:accessDate "2026-12-02"^^xsd:date .
-
-<https://cftc.gov/PressRoom/PressReleases/5760-09> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "press release 5760-09" ;
-    dcterms:publisher "U.S. Commodity Futures Trading Commission"@en ;
-    dcterms:title "CFTC Announces Additional Markets to be Disaggregated in Commitments of Traders Reports"@en ;
-    dsbp:accessDate "2026-12-02"^^xsd:date .
-
-<https://cftc.gov/sites/default/files/idc/groups/public/@commitmentsoftraders/documents/file/disaggregatedcotexplanatorynot.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "PDF dated 2009-12-08" ;
-    dcterms:publisher "U.S. Commodity Futures Trading Commission"@en ;
-    dcterms:title "Disaggregated Commitments of Traders explanatory notes"@en ;
-    dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://content.edgar-online.com/ExternalLink/EDGAR/0001510295-25-000054.html?dest=mpc-20250630xex101_htm&hash=b503aa125161176acf67beb824c5e1a54575e1a8005239900ca8b010f0473833> a dcterms:BibliographicResource ;
     dcterms:hasVersion "10-Q Q2 2025" ;
@@ -3386,12 +3362,9 @@ m:DSBP-M-000158 a skos:Concept,
 
 m:DSBP-M-000159 a skos:Concept,
         dsbp:MeasureDefinition ;
-    dcterms:source <http://cftc.gov/MarketReports/CommitmentsofTraders/DisaggregatedExplanatoryNotes>,
-        <https://cftc.gov/MarketReports/CommitmentsofTraders/ExplanatoryNotes>,
-        <https://cftc.gov/PressRoom/PressReleases/5760-09>,
-        <https://cftc.gov/sites/default/files/idc/groups/public/@commitmentsoftraders/documents/file/disaggregatedcotexplanatorynot.pdf> ;
+    dcterms:source <https://www.cftc.gov/MarketReports/CommitmentsofTraders/DisaggregatedExplanatoryNotes/index.htm>,
+        <https://www.cftc.gov/MarketReports/CommitmentsofTraders/ExplanatoryNotes/index.htm> ;
     skos:definition "The number of futures and options contracts open in a commodity market at a report date, by trader category (producer, merchant, processor or user, swap dealer, managed money, other). Market and category are dimensions."@en ;
-    skos:editorialNote "Its evidence is search-result excerpts only, allowed and marked (DSBP-DEC-0110); each passage is owed a word-for-word check on the opened page."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000159" ;
     skos:prefLabel "Futures open interest by trader category"@en ;
@@ -3693,7 +3666,7 @@ m:DSBP-M-000171 a skos:Concept,
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.apqc.org/How-Do-You-Benchmark-Process-Efficiency> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "web page" ;
+    dcterms:hasVersion "Created October 2026, per the page's citation" ;
     dcterms:publisher "APQC"@en ;
     dcterms:title "How Do You Benchmark Process Efficiency?"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
@@ -3710,6 +3683,18 @@ m:DSBP-M-000171 a skos:Concept,
     dcterms:title "Phillips 66 Highlights Strong 3Q Results"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
+<https://www.cftc.gov/MarketReports/CommitmentsofTraders/DisaggregatedExplanatoryNotes/index.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "no date shown" ;
+    dcterms:publisher "U.S. Commodity Futures Trading Commission"@en ;
+    dcterms:title "Disaggregated Explanatory Notes"@en ;
+    dsbp:accessDate "2026-12-05"^^xsd:date .
+
+<https://www.cftc.gov/MarketReports/CommitmentsofTraders/ExplanatoryNotes/index.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "no date shown" ;
+    dcterms:publisher "U.S. Commodity Futures Trading Commission"@en ;
+    dcterms:title "Explanatory Notes"@en ;
+    dsbp:accessDate "2026-12-05"^^xsd:date .
+
 <https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-306/subject-group-ECFR989c00c4fe7c248/section-306.10> a dcterms:BibliographicResource ;
     dcterms:hasVersion "eCFR current, up to date as of 11/30/2026" ;
     dcterms:publisher "U.S. Federal Trade Commission (eCFR, 16 CFR part 306)"@en ;
@@ -3717,7 +3702,7 @@ m:DSBP-M-000171 a skos:Concept,
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-17/chapter-II/part-244/section-244.101> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR current as displayed" ;
+    dcterms:hasVersion "68 FR 4832, January 30, 2003. Earliest version in the eCFR section history: 2016-12-31, with no later version listed." ;
     dcterms:publisher "U.S. SEC via eCFR"@en ;
     dcterms:title "17 CFR 244.101 Definitions (Regulation G)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
@@ -3777,37 +3762,37 @@ m:DSBP-M-000171 a skos:Concept,
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-F/section-195.446> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR current" ;
+    dcterms:hasVersion "Section last amended 2017-05-31, per eCFR's section history" ;
     dcterms:publisher "PHMSA via eCFR"@en ;
     dcterms:title "49 CFR 195.446 Control room management"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/TblDefs/pet_cons_wpsup_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accessed live page, undated" ;
+    dcterms:hasVersion "live page, undated" ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
     dcterms:title "Table Definitions, Sources, and Explanatory Notes"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/TblDefs/pet_move_exp_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accessed live page, undated" ;
+    dcterms:hasVersion "live page, undated" ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
     dcterms:title "Table Definitions, Sources, and Explanatory Notes"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/TblDefs/pet_move_imp_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accessed live page, undated" ;
+    dcterms:hasVersion "live page, undated" ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
     dcterms:title "Table Definitions, Sources, and Explanatory Notes"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/TblDefs/pet_pnp_cap1_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accessed live page, undated" ;
+    dcterms:hasVersion "live page, undated" ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
     dcterms:title "Table Definitions, Sources, and Explanatory Notes"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/TblDefs/pet_pnp_capchg_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accessed live page, undated" ;
+    dcterms:hasVersion "live page, undated" ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
     dcterms:title "Table Definitions, Sources, and Explanatory Notes"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
@@ -3819,25 +3804,25 @@ m:DSBP-M-000171 a skos:Concept,
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_dist_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accessed live page, undated" ;
+    dcterms:hasVersion "live page, undated" ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
     dcterms:title "Table Definitions, Sources, and Explanatory Notes"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_gnd_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accessed live page, undated" ;
+    dcterms:hasVersion "live page, undated" ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
     dcterms:title "EIA Glossary"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/TblDefs/pet_stoc_typ_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accessed live page, undated" ;
+    dcterms:hasVersion "live page, undated" ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
     dcterms:title "Table Definitions, Sources, and Explanatory Notes"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/TblDefs/pet_stoc_wstk_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accessed live page, undated" ;
+    dcterms:hasVersion "live page, undated" ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
     dcterms:title "Table Definitions, Sources, and Explanatory Notes"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
@@ -3849,13 +3834,13 @@ m:DSBP-M-000171 a skos:Concept,
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/finance/markets/crudeoil/financial_markets.php> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "no version or date shown" ;
+    dcterms:hasVersion "Version not recorded" ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:title "What drives crude oil prices: Financial Markets"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.eia.gov/finance/markets/crudeoil/spot_prices.php> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "no version or date shown" ;
+    dcterms:hasVersion "Version not recorded" ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:title "What drives crude oil prices: Spot Prices"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
@@ -3873,7 +3858,7 @@ m:DSBP-M-000171 a skos:Concept,
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/petroleum/gasdiesel/gas_proc-methods.php> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accessed live page, undated" ;
+    dcterms:hasVersion "live page, undated" ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
     dcterms:title "Methodology for EIA Weekly Retail Gasoline Price Estimates"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
@@ -3891,19 +3876,19 @@ m:DSBP-M-000171 a skos:Concept,
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.eia.gov/tools/glossary/index.php?id=Processing%20gain> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "no version or date shown" ;
+    dcterms:hasVersion "Version not recorded" ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:title "EIA Glossary: Processing gain"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/tools/glossary/index.php?id=S> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accessed live page, undated" ;
+    dcterms:hasVersion "live page, undated" ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
     dcterms:title "EIA Glossary"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/tools/glossary/index.php?id=W> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accessed live page, undated" ;
+    dcterms:hasVersion "live page, undated" ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
     dcterms:title "EIA Glossary"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
@@ -3915,7 +3900,7 @@ m:DSBP-M-000171 a skos:Concept,
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.energystar.gov/industrial_plants/earn-recognition/plant-certification/how-to-apply> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "no version or date shown" ;
+    dcterms:hasVersion "Version not recorded" ;
     dcterms:publisher "U.S. EPA ENERGY STAR"@en ;
     dcterms:title "How to Apply for Plant Certification"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
@@ -3927,7 +3912,7 @@ m:DSBP-M-000171 a skos:Concept,
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.epa.gov/ghgreporting/subpart-y-petroleum-refineries> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "web page" ;
+    dcterms:hasVersion "Publisher page last modified 2026-07-16" ;
     dcterms:publisher "U.S. EPA Greenhouse Gas Reporting Program"@en ;
     dcterms:title "Subpart Y - Petroleum Refineries"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
@@ -4203,7 +4188,7 @@ m:DSBP-M-000171 a skos:Concept,
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.solomoninsight.com/blog/turnaround-maintenance-insights> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "blog" ;
+    dcterms:hasVersion "Article dated September 5, 2024" ;
     dcterms:publisher "Solomon (HSB Solomon Associates)"@en ;
     dcterms:title "Turnaround Maintenance Insights"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
@@ -4227,7 +4212,7 @@ m:DSBP-M-000171 a skos:Concept,
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://ghgptechassistance.zendesk.com/hc/en-us/articles/27680240285460-How-does-the-GHG-Protocol-define-and-categorize-emissions> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "web page" ;
+    dcterms:hasVersion "Article updated 2026-04-07" ;
     dcterms:publisher "GHG Protocol (WRI/WBCSD)"@en ;
     dcterms:title "Corporate Standard Frequently Asked Questions"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
@@ -4324,7 +4309,7 @@ m:DSBP-M-000014 a skos:Concept,
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.bls.gov/iif/definitions/occupational-safety-and-health-definitions.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "web page" ;
+    dcterms:hasVersion "Last Modified Date: November 8, 2023" ;
     dcterms:publisher "U.S. Bureau of Labor Statistics"@en ;
     dcterms:title "Occupational Safety and Health Definitions"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
@@ -4390,25 +4375,25 @@ m:DSBP-M-000014 a skos:Concept,
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/TblDefs/pet_move_neti_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accessed live page, undated" ;
+    dcterms:hasVersion "live page, undated" ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
     dcterms:title "Table Definitions, Sources, and Explanatory Notes"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/TblDefs/pet_move_ptb_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accessed live page, undated" ;
+    dcterms:hasVersion "live page, undated" ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
     dcterms:title "Table Definitions, Sources, and Explanatory Notes"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/TblDefs/pet_pnp_crq_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accessed live page, undated" ;
+    dcterms:hasVersion "live page, undated" ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
     dcterms:title "Table Definitions, Sources, and Explanatory Notes"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_rac2_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accessed live page, undated" ;
+    dcterms:hasVersion "live page, undated" ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
     dcterms:title "Table Definitions, Sources, and Explanatory Notes"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
@@ -4450,7 +4435,7 @@ m:DSBP-M-000014 a skos:Concept,
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.eia.gov/tools/glossary/index.php?id=spot+price> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "glossary" ;
+    dcterms:hasVersion "Version not recorded" ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:title "Glossary: Spot price"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
@@ -5368,7 +5353,7 @@ m:DSBP-M-000152 a skos:Concept,
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/TblDefs/pet_pnp_capfuel_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accessed live page, undated" ;
+    dcterms:hasVersion "live page, undated" ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
     dcterms:title "Table Definitions, Sources, and Explanatory Notes"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
@@ -5477,7 +5462,7 @@ m:DSBP-M-000030 a skos:Concept,
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/TblDefs/pet_pnp_inpt2_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accessed live page, undated" ;
+    dcterms:hasVersion "live page, undated" ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:title "Table Definitions, Sources, and Explanatory Notes (Refinery & Blender Net Input)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
@@ -5814,7 +5799,7 @@ dsbp:ConstructionKind a skos:ConceptScheme ;
     skos:topConceptOf dsbp:Direction .
 
 <https://www.idemitsu.com/en/sustainability/comparative_table/sasb/index.html> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "web page" ;
+    dcterms:hasVersion "Version not recorded" ;
     dcterms:publisher "Idemitsu Kosan"@en ;
     dcterms:title "SASB comparison table"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .

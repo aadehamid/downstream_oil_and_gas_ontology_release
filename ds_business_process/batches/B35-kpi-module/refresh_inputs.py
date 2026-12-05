@@ -47,6 +47,10 @@ DOCUMENT_TITLES = {
 }
 # One source at two addresses: each row uses the address the module cites.
 SAME_SOURCE = {
+    "https://cftc.gov/MarketReports/CommitmentsofTraders/ExplanatoryNotes":
+        "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ExplanatoryNotes/index.htm",
+    "http://cftc.gov/MarketReports/CommitmentsofTraders/DisaggregatedExplanatoryNotes":
+        "https://www.cftc.gov/MarketReports/CommitmentsofTraders/DisaggregatedExplanatoryNotes/index.htm",
     "https://law.cornell.edu/cfr/text/17/229.305": "https://www.law.cornell.edu/cfr/text/17/229.305",
     "https://iosco.org/library/pubdocs/pdf/ioscopd391.pdf": "https://www.iosco.org/library/pubdocs/pdf/IOSCOPD391.pdf",
     "https://www.energystar.gov/industrial_plants/measure-track-and-benchmark/energy-star-energy-10":
@@ -186,10 +190,13 @@ def main(research: Path, copy: bool = True) -> None:
 
 def publication_version(note: str) -> str:
     """Keep the publisher's version note apart from the evidence row's read date."""
-    return re.sub(
+    note = re.sub(
         r"(?:[,;]\s*|\s+as\s+|\s+|^)\(?accessed\s+\d{4}-\d{2}-\d{2}\)?\.?$",
         "", note.strip(), flags=re.IGNORECASE,
-    ).strip()
+    ).strip().removeprefix("accessed ")
+    if note.lower() in {"web page", "current web page", "blog", "glossary"}:
+        return ""
+    return note
 
 
 def source_records(quotes: list[dict], existing_sources: set) -> list[dict]:
@@ -202,6 +209,7 @@ def source_records(quotes: list[dict], existing_sources: set) -> list[dict]:
             raise ValueError(f"{q['id']}: the source record needs a valid access date")
         if usable and q["url"] not in existing_sources:
             by_url.setdefault(q["url"], []).append(q)
+    publisher_versions = {row["url"]: row["version"] for row in read(HERE / "publication-versions.csv")}
     sources = []
     for url, rows in by_url.items():
         opened = [q for q in rows if builder.checked_passage(q) or builder.opened_earlier(q)]
@@ -212,7 +220,8 @@ def source_records(quotes: list[dict], existing_sources: set) -> list[dict]:
             bool(publication_version(q["version"])), q["access_date"],
             "accessed" not in q["version"].lower(), len(q["title"]),
         ))
-        version = publication_version(version_row["version"]) or "no version or date shown"
+        version = (publisher_versions.get(url) or publication_version(version_row["version"])
+                   or "Version not recorded")
         tier = min(TIER[q["tier"]] for q in rows)
         first = min((q["id"] for q in rows), key=id_order)
         sources.append({"key": "kpi-" + re.sub(r"[^a-z0-9]+", "-", first.lower()).strip("-"), "url": url,

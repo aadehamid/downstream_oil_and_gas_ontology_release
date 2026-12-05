@@ -74,7 +74,7 @@ def checked_passage(row: dict) -> bool:
     method = row["read_method"]
     return (row["verdict"] in QUOTED and d._is_date(row["access_date"]) and bool(row["passage"].strip())
             and (method in {"tinyfish-markdown", "chrome-fetch", "firecrawl-directQuote", "firecrawl-markdown",
-                            "curl-pdftotext"}
+                            "curl-pdftotext", "perplexity-context-markdown"}
                  or method.startswith(("TinyFish fetch_content, ", "opened PDF, "))))
 
 
@@ -866,7 +866,7 @@ def add_source(g: rdflib.Graph, url: str, s: dict) -> URIRef:
     g.add((u, RDF.type, DCTERMS.BibliographicResource))
     g.add((u, DCTERMS.title, Literal(s["title"], lang="en")))
     g.add((u, DCTERMS.publisher, Literal(s["publisher"], lang="en")))
-    g.add((u, DCTERMS.hasVersion, Literal(s["version"] or "no version or date shown")))
+    g.add((u, DCTERMS.hasVersion, Literal(s["version"] or "Version not recorded")))
     g.add((u, DS.accessDate, Literal(s["access_date"], datatype=XSD.date)))
     return u
 
