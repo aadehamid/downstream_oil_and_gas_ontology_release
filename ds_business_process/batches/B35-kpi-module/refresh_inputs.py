@@ -1,6 +1,7 @@
 """Copy the KPI research's tables into this batch, and write the batch's evidence rows and source records from them.
 
-    python refresh_inputs.py [--keep-inputs] <research folder>
+    python refresh_inputs.py <research folder>
+    python refresh_inputs.py --keep-inputs
     python build_candidate.py && python refresh_inputs.py --prune && python build_candidate.py
 
 The research folder is the project's `wave1/kpi/`, outside the repository. The script copies `measures.csv`,
@@ -11,6 +12,8 @@ rows the ready measures and the code lists cite, from the research's `evidence.c
 The refresh keeps the approved URL and clears passages with a failed or link-only verdict. The script
 writes `sources.csv`, one record for each source a usable row is from that the core and the party module do not already
 describe. With `--prune`, after a build, it keeps only the source records the module cites. build_candidate.py reads only `inputs/`, `quotes.csv` and `sources.csv`, so its test needs no research folder.
+
+With --keep-inputs the script rebuilds only sources.csv from the saved quotes and publication versions.
 
 Decision pack 5's SRC-1 rows are left out, and the iso.org rows keep a link and title only (HC-6).
 """
@@ -141,8 +144,21 @@ def apply_rechecks(quotes: list[dict], rechecked: list[dict]) -> list[dict]:
     return list(by_id.values())
 
 
+def write_sources(quotes: list[dict]) -> int:
+    core = rdflib.Graph().parse(DSBP_ROOT / "ontology" / "core" / "core.ttl")
+    sources = source_records(quotes, builder.described(core))
+    write(HERE / "sources.csv", SOURCE_COLUMNS, sources)
+    return len(sources)
+
+
 def main(research: Path, copy: bool = True) -> None:
-    for name in COPIED if copy else ():
+    if not copy:
+        quotes = read(HERE / "quotes.csv")
+        written = write_sources(quotes)
+        print(f"{written} source records from {len(quotes)} saved evidence rows")
+        return
+
+    for name in COPIED:
         shutil.copyfile(research / name, HERE / "inputs" / name)
     measures = read(HERE / "inputs" / "measures.csv")
     ready = [r for r in measures if r["status"] == "ready"]
@@ -181,11 +197,8 @@ def main(research: Path, copy: bool = True) -> None:
     quotes = apply_rechecks(quotes, read(HERE / "rechecked-rows.csv"))
     write(HERE / "quotes.csv", QUOTE_COLUMNS, quotes)
 
-    core = rdflib.Graph().parse(DSBP_ROOT / "ontology" / "core" / "core.ttl")
-    existing_sources = builder.described(core)
-    sources = source_records(quotes, existing_sources)
-    write(HERE / "sources.csv", SOURCE_COLUMNS, sources)
-    print(f"{len(ready)} ready measures, {len(ids)} IDs, {len(quotes)} evidence rows, {len(sources)} source records")
+    written = write_sources(quotes)
+    print(f"{len(ready)} ready measures, {len(ids)} IDs, {len(quotes)} evidence rows, {written} source records")
 
 
 def publication_version(note: str) -> str:
@@ -246,5 +259,5 @@ def prune() -> None:
 if __name__ == "__main__":
     if sys.argv[1] == "--prune":
         prune()
-    else:  # --keep-inputs: rewrite quotes.csv and sources.csv from the inputs already copied
+    else:
         main(Path(sys.argv[-1]), copy="--keep-inputs" not in sys.argv)

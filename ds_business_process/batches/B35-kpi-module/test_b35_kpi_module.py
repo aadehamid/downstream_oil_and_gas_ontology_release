@@ -936,6 +936,40 @@ def test_owned_source_dates_match_the_latest_opened_passage():
         assert row["access_date"] == max(opened_by_url.get(url) or snippets_by_url[url]), url
 
 
+def test_keep_inputs_rebuilds_sources_from_the_frozen_quotes(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(HERE))
+    import refresh_inputs
+
+    quotes = tmp_path / "quotes.csv"
+    frozen = (HERE / "quotes.csv").read_bytes()
+    quotes.write_bytes(frozen)
+    editions = HERE / "publication-versions.csv"
+    (tmp_path / editions.name).write_bytes(editions.read_bytes())
+    monkeypatch.setattr(refresh_inputs, "HERE", tmp_path)
+    refresh_inputs.main(tmp_path / "missing-research", copy=False)
+    assert quotes.read_bytes() == frozen
+    catalogue = {row["url"]: row for row in read_csv(tmp_path / "sources.csv")}
+    for owned in read_csv(HERE / "sources.csv"):
+        assert catalogue[owned["url"]] == owned
+
+
+def test_gap_level_follows_a_chain_of_parents_independent_of_labels(monkeypatch):
+    monkeypatch.setattr(b35, "core_levels", lambda: {"known root": 0})
+    gaps = b35.gap_table([
+        "A child (under B parent)", "B parent (under C parent)", "C parent (under Known Root)",
+    ])
+    assert {name: gap["level"] for name, gap in gaps.items()} == {
+        "a child": "L3", "b parent": "L2", "c parent": "L1",
+    }
+    assert gaps["a child"]["parent"] == "B Parent"
+
+
+def test_gap_level_rejects_a_cycle_without_an_explicit_level(monkeypatch):
+    monkeypatch.setattr(b35, "core_levels", dict)
+    with pytest.raises(ValueError, match="proposed process hierarchy has a cycle"):
+        b35.gap_table(["A step (under B step)", "B step (under A step)"])
+
+
 def test_refresh_separates_the_publisher_version_from_the_latest_read_date(monkeypatch):
     monkeypatch.syspath_prepend(str(HERE))
     import refresh_inputs
