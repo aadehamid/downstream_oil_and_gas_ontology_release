@@ -7,6 +7,7 @@ import importlib.util
 import json
 from pathlib import Path, PurePosixPath
 import subprocess
+import sys
 import tempfile
 
 HERE = Path(__file__).resolve().parent
@@ -17,6 +18,14 @@ COLUMNS = (
     "path", "disposition", "kind", "target_path", "reason", "basis",
     "company_terms", "env_names", "old_ns_iris", "credential_like",
 )
+VIEWER_OUTPUTS = {
+    "build_candidate.py": ("viewer/index.html", ("viewer/index.html",)),
+    "build_reference.py": ("horoi_viewer", (
+        "horoi_viewer/index.html", "horoi_viewer/build.json",
+        "horoi_viewer/LICENSE.txt", "horoi_viewer/NOTICE.txt",
+    )),
+}
+VIEWER_MIGRATIONS = {"viewer/index.html", "horoi_viewer/index.html", "horoi_viewer/build.json"}
 
 
 def baseline_git(repo, *args):
@@ -73,6 +82,28 @@ def indexed_targets(root, path, *, preview=False, expected_commit=None):
 
 
 
+def verified_viewer_targets(root, index, *, preview):
+    """Resolve assembled outputs only after the viewer builders verify their bytes."""
+    verified = {}
+    scripts = HERE.parent / "B69-offline-viewer"
+    preview_flag = ["--preview"] if preview else []
+    for script, (destination, outputs) in VIEWER_OUTPUTS.items():
+        paths = [root / output for output in outputs]
+        if not any(path.exists() or path.is_symlink() for path in paths):
+            continue
+        if not all(regular_target(root, output) for output in outputs):
+            raise ValueError(f"Missing or unsafe viewer output under {destination}.")
+        result = subprocess.run(
+            [sys.executable, str(scripts / script), "--source", str(root), "--index", str(index),
+             "--out", str(root / destination), "--check", *preview_flag],
+            capture_output=True, text=True,
+        )
+        if result.returncode:
+            raise ValueError(f"Assembled viewer failed verification: {destination}\n{result.stderr.strip()}")
+        verified.update({output: output for output in outputs if output in VIEWER_MIGRATIONS})
+    return verified
+
+
 def package_alias(row):
     """Resolve the older ledgers' module-local names to their packaged artifacts."""
     target = row["target_path"]
@@ -92,7 +123,7 @@ def package_alias(row):
     return None
 
 
-def audit(rows, expected, repo, release=None, package_targets=None, *, tracked_targets=None):
+def audit(rows, expected, repo, release=None, release_targets=None, *, tracked_targets=None):
     counts = Counter(row["path"] for row in rows)
     missing = sorted(expected - counts.keys())
     findings = [f"Unknown predecessor path: {path}" for path in sorted(counts.keys() - expected)]
@@ -102,6 +133,9 @@ def audit(rows, expected, repo, release=None, package_targets=None, *, tracked_t
         old, target, disposition = (row[name] for name in ("path", "target_path", "disposition"))
         if not row["reason"].strip() or not row["basis"].strip():
             findings.append(f"Missing reason or basis: {old}")
+        if old in VIEWER_MIGRATIONS and (disposition, row["kind"], target) != (
+                "migrate-generalized", "rebuilt", f"ds_business_process/{old}"):
+            findings.append(f"Invalid assembled viewer disposition: {old}")
         if disposition == "exclude":
             if row["kind"] != "excluded" or target:
                 findings.append(f"Invalid exclusion: {old}")
@@ -112,10 +146,10 @@ def audit(rows, expected, repo, release=None, package_targets=None, *, tracked_t
                 kinds = {"as-is"} if disposition == "migrate-as-is" else {"generalized", "rebuilt"}
                 if row["kind"] not in kinds:
                     findings.append(f"Wrong migration kind: {old} -> {row['kind']}")
-            alias = package_alias(row)
+            alias = old if old in VIEWER_MIGRATIONS else package_alias(row)
             root = release if alias else repo
             if alias:
-                target = (package_targets or {}).get(alias, "")
+                target = (release_targets or {}).get(alias, "")
             elif tracked_targets is not None and target not in tracked_targets:
                 findings.append(f"Target not recorded at the source commit: {old} -> {target}")
             artifact = regular_target(root, target) if root else None
@@ -174,6 +208,8 @@ def main():
         rows = collect(shards)
         aliases = (indexed_targets(release, args.package_index, preview=args.preview,
                                    expected_commit=commit if not args.inventory else None) if release else {})
+        if release:
+            aliases.update(verified_viewer_targets(release, args.package_index.resolve(), preview=args.preview))
         resolved, missing, findings = audit(rows, expected, repo, release, aliases, tracked_targets=tracked)
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"{error}\n")

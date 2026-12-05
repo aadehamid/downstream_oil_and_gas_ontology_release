@@ -19,3 +19,5 @@ The reference viewer build writes `LICENSE.txt` and `NOTICE.txt` beside the page
 Use `test_candidate_browser.mjs` with local Chrome and playwright-core. Pass both page paths, `--source "$bundle"` and `--index "$bundle/package-index.json"`. The script checks the built files and notices before it opens Chrome. It checks search, direct links, keyboard navigation and cross-module links with network access blocked.
 
 For a file preview, use a marked preview index and add `--preview` to both build commands and the browser check. A partial preview can exercise readers' navigation before the complete candidate exists. The [viewer file ledger](../../migration/viewer-files.csv) records the predecessor paths and the assembled outputs.
+
+The file migration audit looks for the assembled pages under `viewer/` and `horoi_viewer/` in the bundle. It checks their bytes with both builders before crediting those paths. Keep the license and notice beside the Horoi page so the audit can check those files as well.

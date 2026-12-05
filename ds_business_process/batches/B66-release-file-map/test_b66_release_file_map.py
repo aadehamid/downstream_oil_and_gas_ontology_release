@@ -2,6 +2,9 @@
 
 import importlib.util
 from pathlib import Path
+import subprocess
+
+import pytest
 
 HERE = Path(__file__).resolve().parent
 SPEC = importlib.util.spec_from_file_location("file_migration", HERE / "build_files_map.py")
@@ -109,3 +112,57 @@ def test_final_audit_checks_committed_targets_for_migrations_and_supersessions(t
         f"Target not recorded at the source commit: two -> {target}",
     ]
     assert not builder.audit(rows, {"one", "two"}, tmp_path, tracked_targets={target})[2]
+
+
+def test_viewer_migration_requires_a_verified_release_output(tmp_path):
+    output = "viewer/index.html"
+    tracked = f"ds_business_process/{output}"
+    local = tmp_path / tracked
+    local.parent.mkdir(parents=True)
+    local.write_text("working preview")
+    release = tmp_path / "release"
+    saved = release / output
+    saved.parent.mkdir(parents=True)
+    saved.write_text("verified release page")
+    rows = [row(output, tracked, kind="rebuilt")]
+    assert builder.audit(rows, {output}, tmp_path, release, tracked_targets={tracked})[2] == [
+        f"Missing or unsafe target: {output} -> {tracked}",
+    ]
+    resolved, missing, findings = builder.audit(
+        rows, {output}, tmp_path, release, {output: output}, tracked_targets=set())
+    assert not missing and not findings
+    assert resolved[0]["target_path"] == output
+    rows[0]["target_path"] = "draft/index.html"
+    assert builder.audit(rows, {output}, tmp_path, release, {output: output})[2] == [
+        f"Invalid assembled viewer disposition: {output}",
+    ]
+
+
+def test_verifier_refuses_to_credit_partial_or_stale_viewers(tmp_path, monkeypatch):
+    index = tmp_path / "preview-index.json"
+    index.write_text("{}")
+    assert builder.verified_viewer_targets(tmp_path, index, preview=True) == {}
+    page = tmp_path / "horoi_viewer/index.html"
+    page.parent.mkdir()
+    page.write_text("page")
+    with pytest.raises(ValueError, match="Missing or unsafe viewer output"):
+        builder.verified_viewer_targets(tmp_path, index, preview=True)
+    for name in ("build.json", "LICENSE.txt", "NOTICE.txt"):
+        page.with_name(name).write_text(name)
+    calls = []
+
+    def check(argv, **kwargs):
+        calls.append(argv)
+        return subprocess.CompletedProcess(argv, 0, "", "")
+
+    monkeypatch.setattr(builder.subprocess, "run", check)
+    assert builder.verified_viewer_targets(tmp_path, index, preview=True) == {
+        "horoi_viewer/build.json": "horoi_viewer/build.json",
+        "horoi_viewer/index.html": "horoi_viewer/index.html",
+    }
+    assert len(calls) == 1
+    assert calls[0][-3:] == [str(page.parent), "--check", "--preview"]
+    monkeypatch.setattr(builder.subprocess, "run",
+                        lambda argv, **kwargs: subprocess.CompletedProcess(argv, 1, "", "stale"))
+    with pytest.raises(ValueError, match="Assembled viewer failed verification"):
+        builder.verified_viewer_targets(tmp_path, index, preview=True)
