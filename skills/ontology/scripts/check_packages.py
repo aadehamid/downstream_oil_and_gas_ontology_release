@@ -2,10 +2,11 @@
 """Step 9 and 10: every written release package is intact and conforms to its own shapes over its released
 closure (references/shacl.md, rule 9; references/release.md, rules 8, 10 and 12).
 
-Run: uv run --no-project --with rdflib --with pyshacl python check_packages.py --releases <dir> --expect <packages.txt>
+Run: uv run --no-project --with rdflib --with pyshacl python3 check_packages.py --releases <dir> --expect <packages.txt>
 
 Layout (release.md, rule 8): <dir>/<module>/<version>/ holds <module>.ttl, shapes.ttl and manifest.json,
-and may hold other files the manifest lists. <version> is X.Y.Z with an optional pre-release (1.0.0-rc.1);
+and may hold other files the manifest lists. <version> is X.Y.Z, a prerelease such as 1.0.0-rc.1,
+or an issued correction such as 1.0.0-correction.1;
 other folder names are not packages. The manifest is a JSON object with "files" ({"<file name>":
 "<sha-256>"}, every file of the package but the manifest) and "depends_on" ({"<module>": "<version>"},
 the releases the package requires; absent means none). <packages.txt> pins the packages by hand, one
@@ -16,9 +17,9 @@ For each package:
   intact      the files in the folder are exactly the manifest's "files" plus manifest.json, and each
               hash matches (a released package never changes)
   closure     the releases it requires, and theirs, read from each chosen release's own manifest; where
-              two paths reach different releases of one module, only the highest is loaded (semantic
-              versioning precedence, so 1.0.0-rc.2 < 1.0.0-rc.10 < 1.0.0), and only the chosen releases'
-              requirements count
+              two paths reach different releases of one module, only the highest is loaded. A
+              prerelease sorts below its base release and an issued correction sorts above it.
+              Each correction number sorts numerically. Only the chosen releases' requirements count.
   conforms    the package, with its closure loaded, gives no SHACL result at any severity (and holds no
               sh:rule; see check_shapes.py)
 
@@ -29,26 +30,24 @@ import argparse
 import hashlib
 import json
 import os
-import re
 import sys
 
-from rdflib import Graph
+from rdflib import BNode, Graph
+from rdflib.compare import to_canonical_graph
 
 from check_shapes import describe, results
+from package_versions import valid_version, version_key
 
-VERSION = re.compile(r"^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$")
 
-
-def version_key(version):
-    """Semantic versioning precedence (semver.org, item 11): numbers first; a release above its
-    pre-releases; pre-release identifiers compared one by one, numeric ones as numbers and below
-    alphanumeric ones, and a longer list above its own prefix."""
-    core, _, pre = version.partition("-")
-    nums = tuple(int(n) for n in core.split("."))
-    if not pre:
-        return nums, 1, ()
-    ids = tuple((0, int(i), "") if i.isdigit() else (1, 0, i) for i in pre.split("."))
-    return nums, 0, ids
+def stable_graph(graph):
+    """Keep the graph's triples and namespaces with stable blank-node identifiers."""
+    if not any(isinstance(term, BNode) for term in graph.all_nodes()):
+        return graph
+    stable = Graph(bind_namespaces="none")
+    for prefix, namespace in graph.namespaces():
+        stable.bind(prefix, namespace)
+    stable += to_canonical_graph(graph)
+    return stable
 
 
 def read_manifest(releases, module, version):
@@ -74,7 +73,8 @@ def closure(releases, depends_on):
         sources = [dict(depends_on)] + [read_manifest(releases, m, v).get("depends_on") or {} for m, v in chosen.items()]
         for deps in sources:
             for module, version in deps.items():
-                if module not in want or version_key(version) > version_key(want[module]):
+                key = version_key(version)
+                if module not in want or key > version_key(want[module]):
                     want[module] = version
         if want == chosen:
             return chosen
@@ -133,7 +133,7 @@ def read_expected(path):
             if not line:
                 continue
             parts = line.split()
-            if len(parts) != 2 or not VERSION.match(parts[1]):
+            if len(parts) != 2 or not valid_version(parts[1]):
                 raise ValueError(f"{path}: expected '<module> <version>', got {line!r}")
             pins.add(tuple(parts))
     return pins
@@ -142,7 +142,7 @@ def read_expected(path):
 def on_disk(releases):
     return {(m, v) for m in os.listdir(releases) if os.path.isdir(os.path.join(releases, m))
             for v in os.listdir(os.path.join(releases, m))
-            if os.path.isdir(os.path.join(releases, m, v)) and VERSION.match(v)}
+            if os.path.isdir(os.path.join(releases, m, v)) and valid_version(v)}
 
 
 def main(argv):

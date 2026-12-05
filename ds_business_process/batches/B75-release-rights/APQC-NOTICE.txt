@@ -1,0 +1,9 @@
+COPYRIGHT AND ATTRIBUTION
+
+This Industry Process Classification Framework was jointly developed by APQC and IBM to facilitate improvement through process management and benchmarking.
+
+©2025 APQC and IBM reserve all rights in this work except as expressly granted herein.
+
+APQC and IBM hereby grant you a perpetual, worldwide, royalty-free license to use, copy, publish, modify, and create derivative works of the PCF, provided that all copies of the PCF include this notice, and any derivative works contain the following attribution:
+
+This work is based in part on an Industry Process Classification Framework (“PCF”), an open standard developed by APQC and IBM to promote benchmarking and best practices worldwide. The PCF is intended to facilitate organizational improvement through process management and benchmarking, regardless of industry, size, or geography. To download the full PCF or other industry-specific versions of the PCF, as well as associated measures and benchmarking, please visit www.apqc.org/pcf.
