@@ -4924,7 +4924,6 @@ m:DSBP-M-000062 a skos:Concept,
         dsbp:MeasureDefinition ;
     dcterms:source <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf> ;
     skos:definition "The volume of crude oil a refiner acquires for its own account in a period, including crude processed for it by another refinery."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000374, pending the link to \"Source and Contract Crude and Feedstock\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000062" ;
     skos:prefLabel "Crude oil acquired volume"@en ;
@@ -4937,7 +4936,7 @@ m:DSBP-M-000062 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
     dsbp:informsProcess process:DSBP-P-000296,
         process:DSBP-P-000307 ;
-    dsbp:isMeasureOf process:DSBP-P-000374 ;
+    dsbp:isMeasureOf process:DSBP-P-000760 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/input> ;
     dsbp:unitOfMeasure "barrels" .

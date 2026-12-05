@@ -18,7 +18,6 @@ DSBP-M-000028,ghg-emissions-intensity,isMeasureOf,DSBP-P-000678,Manage Air Emiss
 DSBP-M-000041,pipeline-throughput,isMeasureOf,DSBP-P-000690,Operate Pipeline Systems,,L3,Pipeline Transportation Services,core,
 DSBP-M-000045,retail-fuel-margin-per-gallon,isMeasureOf,DSBP-P-000714,Set Retail Fuel Prices,G5(a),L4,Retail,core,
 DSBP-M-000055,downstream-charge-capacity,informsProcess,DSBP-P-000684,Operate Refinery Process Units,C2-UNITS,L2,Refining,core,
-DSBP-M-000062,crude-oil-acquired-volume,isMeasureOf,DSBP-P-000374,Source and Contract Crude and Feedstock,G1,L5,Crude/Feed Supply Management,core,
 DSBP-M-000071,pipeline-miles-operated,isMeasureOf,DSBP-P-000690,Operate Pipeline Systems,,L3,Pipeline Transportation Services,core,
 DSBP-M-000072,pipeline-transport-work,isMeasureOf,DSBP-P-000690,Operate Pipeline Systems,,L3,Pipeline Transportation Services,core,
 DSBP-M-000081,tier3-pse-rate,informsProcess,DSBP-P-000684,Operate Refinery Process Units,C2-UNITS,L2,Refining,core,

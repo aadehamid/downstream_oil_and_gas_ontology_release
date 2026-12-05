@@ -237,12 +237,12 @@ https://w3id.org/mpc/ontology/process/CM-1-2-1-1-4,https://w3id.org/ds-bp/ontolo
 https://w3id.org/mpc/ontology/process/CM-1-2-1-1-5,https://w3id.org/ds-bp/ontology/process/DSBP-P-000236,retained,notation CM 1.2.1.1.5
 https://w3id.org/mpc/ontology/process/CM-1-2-1-1-6,https://w3id.org/ds-bp/ontology/process/DSBP-P-000237,retained,notation CM 1.2.1.1.6
 https://w3id.org/mpc/ontology/process/CM-1-2-1-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000238,retained,notation CM 1.2.1.2
-https://w3id.org/mpc/ontology/process/CM-1-2-1-2-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000239,retained,notation CM 1.2.1.2.1
+https://w3id.org/mpc/ontology/process/CM-1-2-1-2-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000239,modified,"notation CM 1.2.1.2.1; absorbs DSBP-P-000242, DSBP-P-000243 by batch B39 under DSBP-DEC-0114, trim T9"
 https://w3id.org/mpc/ontology/process/CM-1-2-1-2-10,https://w3id.org/ds-bp/ontology/process/DSBP-P-000240,retained,notation CM 1.2.1.2.10
 https://w3id.org/mpc/ontology/process/CM-1-2-1-2-11,https://w3id.org/ds-bp/ontology/process/DSBP-P-000241,retained,notation CM 1.2.1.2.11
-https://w3id.org/mpc/ontology/process/CM-1-2-1-2-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000242,retained,notation CM 1.2.1.2.2
-https://w3id.org/mpc/ontology/process/CM-1-2-1-2-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000243,retained,notation CM 1.2.1.2.3
-https://w3id.org/mpc/ontology/process/CM-1-2-1-2-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000244,retained,notation CM 1.2.1.2.4
+https://w3id.org/mpc/ontology/process/CM-1-2-1-2-2,,excluded,"notation CM 1.2.1.2.2; merged into DSBP-P-000239 (Manage Counterparty Lifecycle) by batch B39 under DSBP-DEC-0114, trim T9"
+https://w3id.org/mpc/ontology/process/CM-1-2-1-2-3,,excluded,"notation CM 1.2.1.2.3; merged into DSBP-P-000239 (Manage Counterparty Lifecycle) by batch B39 under DSBP-DEC-0114, trim T9"
+https://w3id.org/mpc/ontology/process/CM-1-2-1-2-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000244,relabeled,notation CM 1.2.1.2.4; relabeled from Manage M&A Activity by batch B39 under DSBP-DEC-0114
 https://w3id.org/mpc/ontology/process/CM-1-2-1-2-5,https://w3id.org/ds-bp/ontology/process/DSBP-P-000245,retained,notation CM 1.2.1.2.5
 https://w3id.org/mpc/ontology/process/CM-1-2-1-2-6,https://w3id.org/ds-bp/ontology/process/DSBP-P-000246,retained,notation CM 1.2.1.2.6
 https://w3id.org/mpc/ontology/process/CM-1-2-1-2-7,https://w3id.org/ds-bp/ontology/process/DSBP-P-000247,retained,notation CM 1.2.1.2.7
@@ -287,39 +287,39 @@ https://w3id.org/mpc/ontology/process/CM-1-2-2-3-14,https://w3id.org/ds-bp/ontol
 https://w3id.org/mpc/ontology/process/CM-1-2-2-3-15,https://w3id.org/ds-bp/ontology/process/DSBP-P-000286,retained,notation CM 1.2.2.3.15
 https://w3id.org/mpc/ontology/process/CM-1-2-2-3-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000287,retained,notation CM 1.2.2.3.2
 https://w3id.org/mpc/ontology/process/CM-1-2-2-3-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000288,retained,notation CM 1.2.2.3.3
-https://w3id.org/mpc/ontology/process/CM-1-2-2-3-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000289,retained,notation CM 1.2.2.3.4
-https://w3id.org/mpc/ontology/process/CM-1-2-2-3-5,https://w3id.org/ds-bp/ontology/process/DSBP-P-000290,retained,notation CM 1.2.2.3.5
+https://w3id.org/mpc/ontology/process/CM-1-2-2-3-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000289,modified,"notation CM 1.2.2.3.4; absorbs DSBP-P-000290 by batch B39 under DSBP-DEC-0114, trim T5"
+https://w3id.org/mpc/ontology/process/CM-1-2-2-3-5,,excluded,"notation CM 1.2.2.3.5; merged into DSBP-P-000289 (Perform End-of-Day and End-of-Month Risk Close) by batch B39 under DSBP-DEC-0114, trim T5"
 https://w3id.org/mpc/ontology/process/CM-1-2-2-3-6,https://w3id.org/ds-bp/ontology/process/DSBP-P-000291,retained,notation CM 1.2.2.3.6
 https://w3id.org/mpc/ontology/process/CM-1-2-2-3-7,https://w3id.org/ds-bp/ontology/process/DSBP-P-000292,retained,notation CM 1.2.2.3.7
 https://w3id.org/mpc/ontology/process/CM-1-2-2-3-8,https://w3id.org/ds-bp/ontology/process/DSBP-P-000293,retained,notation CM 1.2.2.3.8
 https://w3id.org/mpc/ontology/process/CM-1-2-2-3-9,https://w3id.org/ds-bp/ontology/process/DSBP-P-000294,retained,notation CM 1.2.2.3.9
 https://w3id.org/mpc/ontology/process/CM-1-2-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000295,relabeled,notation CM 1.2.3; relabeled (DSBP-DEC-0081)
 https://w3id.org/mpc/ontology/process/CM-1-2-3-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000296,retained,notation CM 1.2.3.1
-https://w3id.org/mpc/ontology/process/CM-1-2-3-1-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000297,retained,notation CM 1.2.3.1.1
-https://w3id.org/mpc/ontology/process/CM-1-2-3-1-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000298,retained,notation CM 1.2.3.1.2
-https://w3id.org/mpc/ontology/process/CM-1-2-3-1-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000299,retained,notation CM 1.2.3.1.3
-https://w3id.org/mpc/ontology/process/CM-1-2-3-1-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000300,retained,notation CM 1.2.3.1.4
-https://w3id.org/mpc/ontology/process/CM-1-2-3-1-5,https://w3id.org/ds-bp/ontology/process/DSBP-P-000301,retained,notation CM 1.2.3.1.5
+https://w3id.org/mpc/ontology/process/CM-1-2-3-1-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000297,modified,"notation CM 1.2.3.1.1; absorbs DSBP-P-000298, DSBP-P-000299, DSBP-P-000300, DSBP-P-000301 by batch B39 under DSBP-DEC-0114, trim T4"
+https://w3id.org/mpc/ontology/process/CM-1-2-3-1-2,,excluded,"notation CM 1.2.3.1.2; merged into DSBP-P-000297 (Perform Physical Movement Actualization) by batch B39 under DSBP-DEC-0114, trim T4"
+https://w3id.org/mpc/ontology/process/CM-1-2-3-1-3,,excluded,"notation CM 1.2.3.1.3; merged into DSBP-P-000297 (Perform Physical Movement Actualization) by batch B39 under DSBP-DEC-0114, trim T4"
+https://w3id.org/mpc/ontology/process/CM-1-2-3-1-4,,excluded,"notation CM 1.2.3.1.4; merged into DSBP-P-000297 (Perform Physical Movement Actualization) by batch B39 under DSBP-DEC-0114, trim T4"
+https://w3id.org/mpc/ontology/process/CM-1-2-3-1-5,,excluded,"notation CM 1.2.3.1.5; merged into DSBP-P-000297 (Perform Physical Movement Actualization) by batch B39 under DSBP-DEC-0114, trim T4"
 https://w3id.org/mpc/ontology/process/CM-1-2-3-1-6,https://w3id.org/ds-bp/ontology/process/DSBP-P-000302,retained,notation CM 1.2.3.1.6
 https://w3id.org/mpc/ontology/process/CM-1-2-3-1-7,https://w3id.org/ds-bp/ontology/process/DSBP-P-000303,retained,notation CM 1.2.3.1.7
 https://w3id.org/mpc/ontology/process/CM-1-2-3-1-8,https://w3id.org/ds-bp/ontology/process/DSBP-P-000304,retained,notation CM 1.2.3.1.8
 https://w3id.org/mpc/ontology/process/CM-1-2-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000305,retained,notation CM 1.2.4
 https://w3id.org/mpc/ontology/process/CM-1-2-4-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000306,retained,notation CM 1.2.4.1
-https://w3id.org/mpc/ontology/process/CM-1-2-4-1-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000307,retained,notation CM 1.2.4.1.1
+https://w3id.org/mpc/ontology/process/CM-1-2-4-1-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000307,modified,"notation CM 1.2.4.1.1; absorbs DSBP-P-000313, DSBP-P-000316, DSBP-P-000317, DSBP-P-000318 by batch B39 under DSBP-DEC-0114, trim T2"
 https://w3id.org/mpc/ontology/process/CM-1-2-4-1-10,https://w3id.org/ds-bp/ontology/process/DSBP-P-000308,retained,notation CM 1.2.4.1.10
 https://w3id.org/mpc/ontology/process/CM-1-2-4-1-11,https://w3id.org/ds-bp/ontology/process/DSBP-P-000309,retained,notation CM 1.2.4.1.11
-https://w3id.org/mpc/ontology/process/CM-1-2-4-1-12,https://w3id.org/ds-bp/ontology/process/DSBP-P-000310,retained,notation CM 1.2.4.1.12
-https://w3id.org/mpc/ontology/process/CM-1-2-4-1-13,https://w3id.org/ds-bp/ontology/process/DSBP-P-000311,retained,notation CM 1.2.4.1.13
-https://w3id.org/mpc/ontology/process/CM-1-2-4-1-14,https://w3id.org/ds-bp/ontology/process/DSBP-P-000312,retained,notation CM 1.2.4.1.14
-https://w3id.org/mpc/ontology/process/CM-1-2-4-1-15,https://w3id.org/ds-bp/ontology/process/DSBP-P-000313,retained,notation CM 1.2.4.1.15
+https://w3id.org/mpc/ontology/process/CM-1-2-4-1-12,https://w3id.org/ds-bp/ontology/process/DSBP-P-000310,modified,"notation CM 1.2.4.1.12; absorbs DSBP-P-000311, DSBP-P-000312, DSBP-P-000320, DSBP-P-000321 by batch B39 under DSBP-DEC-0114, trim T1"
+https://w3id.org/mpc/ontology/process/CM-1-2-4-1-13,,excluded,"notation CM 1.2.4.1.13; merged into DSBP-P-000310 (Settle Transportation and Storage Charges) by batch B39 under DSBP-DEC-0114, trim T1"
+https://w3id.org/mpc/ontology/process/CM-1-2-4-1-14,,excluded,"notation CM 1.2.4.1.14; merged into DSBP-P-000310 (Settle Transportation and Storage Charges) by batch B39 under DSBP-DEC-0114, trim T1"
+https://w3id.org/mpc/ontology/process/CM-1-2-4-1-15,,excluded,"notation CM 1.2.4.1.15; merged into DSBP-P-000307 (Settle Physical Commodity Trades) by batch B39 under DSBP-DEC-0114, trim T2"
 https://w3id.org/mpc/ontology/process/CM-1-2-4-1-16,https://w3id.org/ds-bp/ontology/process/DSBP-P-000314,retained,notation CM 1.2.4.1.16
 https://w3id.org/mpc/ontology/process/CM-1-2-4-1-17,https://w3id.org/ds-bp/ontology/process/DSBP-P-000315,retained,notation CM 1.2.4.1.17
-https://w3id.org/mpc/ontology/process/CM-1-2-4-1-18,https://w3id.org/ds-bp/ontology/process/DSBP-P-000316,retained,notation CM 1.2.4.1.18
-https://w3id.org/mpc/ontology/process/CM-1-2-4-1-19,https://w3id.org/ds-bp/ontology/process/DSBP-P-000317,retained,notation CM 1.2.4.1.19
-https://w3id.org/mpc/ontology/process/CM-1-2-4-1-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000318,retained,notation CM 1.2.4.1.2
+https://w3id.org/mpc/ontology/process/CM-1-2-4-1-18,,excluded,"notation CM 1.2.4.1.18; merged into DSBP-P-000307 (Settle Physical Commodity Trades) by batch B39 under DSBP-DEC-0114, trim T2"
+https://w3id.org/mpc/ontology/process/CM-1-2-4-1-19,,excluded,"notation CM 1.2.4.1.19; merged into DSBP-P-000307 (Settle Physical Commodity Trades) by batch B39 under DSBP-DEC-0114, trim T2"
+https://w3id.org/mpc/ontology/process/CM-1-2-4-1-2,,excluded,"notation CM 1.2.4.1.2; merged into DSBP-P-000307 (Settle Physical Commodity Trades) by batch B39 under DSBP-DEC-0114, trim T2"
 https://w3id.org/mpc/ontology/process/CM-1-2-4-1-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000319,retained,notation CM 1.2.4.1.3
-https://w3id.org/mpc/ontology/process/CM-1-2-4-1-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000320,retained,notation CM 1.2.4.1.4
-https://w3id.org/mpc/ontology/process/CM-1-2-4-1-5,https://w3id.org/ds-bp/ontology/process/DSBP-P-000321,retained,notation CM 1.2.4.1.5
+https://w3id.org/mpc/ontology/process/CM-1-2-4-1-4,,excluded,"notation CM 1.2.4.1.4; merged into DSBP-P-000310 (Settle Transportation and Storage Charges) by batch B39 under DSBP-DEC-0114, trim T1"
+https://w3id.org/mpc/ontology/process/CM-1-2-4-1-5,,excluded,"notation CM 1.2.4.1.5; merged into DSBP-P-000310 (Settle Transportation and Storage Charges) by batch B39 under DSBP-DEC-0114, trim T1"
 https://w3id.org/mpc/ontology/process/CM-1-2-4-1-6,https://w3id.org/ds-bp/ontology/process/DSBP-P-000322,retained,notation CM 1.2.4.1.6
 https://w3id.org/mpc/ontology/process/CM-1-2-4-1-7,https://w3id.org/ds-bp/ontology/process/DSBP-P-000323,retained,notation CM 1.2.4.1.7
 https://w3id.org/mpc/ontology/process/CM-1-2-4-1-8,https://w3id.org/ds-bp/ontology/process/DSBP-P-000324,retained,notation CM 1.2.4.1.8
@@ -335,13 +335,13 @@ https://w3id.org/mpc/ontology/process/CM-1-2-4-2-4,https://w3id.org/ds-bp/ontolo
 https://w3id.org/mpc/ontology/process/CM-1-2-4-2-5,https://w3id.org/ds-bp/ontology/process/DSBP-P-000334,retained,notation CM 1.2.4.2.5
 https://w3id.org/mpc/ontology/process/CM-1-2-4-2-6,https://w3id.org/ds-bp/ontology/process/DSBP-P-000335,retained,notation CM 1.2.4.2.6
 https://w3id.org/mpc/ontology/process/CM-1-2-4-2-7,https://w3id.org/ds-bp/ontology/process/DSBP-P-000336,retained,notation CM 1.2.4.2.7
-https://w3id.org/mpc/ontology/process/CM-1-2-4-2-8,https://w3id.org/ds-bp/ontology/process/DSBP-P-000337,retained,notation CM 1.2.4.2.8
+https://w3id.org/mpc/ontology/process/CM-1-2-4-2-8,https://w3id.org/ds-bp/ontology/process/DSBP-P-000337,relabeled,notation CM 1.2.4.2.8; relabeled from Manage Financial System/GL by batch B39 under DSBP-DEC-0114
 https://w3id.org/mpc/ontology/process/CM-1-2-4-2-9,https://w3id.org/ds-bp/ontology/process/DSBP-P-000338,retained,notation CM 1.2.4.2.9
 https://w3id.org/mpc/ontology/process/CM-1-2-4-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000339,retained,notation CM 1.2.4.3; moved from DSBP-P-000305 to DSBP-P-000229 (DSBP-DEC-0077)
 https://w3id.org/mpc/ontology/process/CM-1-2-4-3-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000340,retained,notation CM 1.2.4.3.1
 https://w3id.org/mpc/ontology/process/CM-1-2-4-3-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000341,retained,notation CM 1.2.4.3.2
-https://w3id.org/mpc/ontology/process/CM-1-2-4-3-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000342,retained,notation CM 1.2.4.3.3
-https://w3id.org/mpc/ontology/process/CM-1-2-4-3-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000343,retained,notation CM 1.2.4.3.4
+https://w3id.org/mpc/ontology/process/CM-1-2-4-3-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000342,modified,"notation CM 1.2.4.3.3; absorbs DSBP-P-000343 by batch B39 under DSBP-DEC-0114, trim T7"
+https://w3id.org/mpc/ontology/process/CM-1-2-4-3-4,,excluded,"notation CM 1.2.4.3.4; merged into DSBP-P-000342 (Monitor Internal Trading Compliance and Controls) by batch B39 under DSBP-DEC-0114, trim T7"
 https://w3id.org/mpc/ontology/process/CM-1-2-4-3-5,https://w3id.org/ds-bp/ontology/process/DSBP-P-000344,retained,notation CM 1.2.4.3.5
 https://w3id.org/mpc/ontology/process/CM-1-2-4-3-6,https://w3id.org/ds-bp/ontology/process/DSBP-P-000345,retained,notation CM 1.2.4.3.6
 https://w3id.org/mpc/ontology/process/CM-1-2-4-3-7,https://w3id.org/ds-bp/ontology/process/DSBP-P-000346,retained,notation CM 1.2.4.3.7
@@ -350,13 +350,13 @@ https://w3id.org/mpc/ontology/process/CM-1-2-4-3-8-1,https://w3id.org/ds-bp/onto
 https://w3id.org/mpc/ontology/process/CM-1-2-4-3-8-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000349,retained,notation CM 1.2.4.3.8.2
 https://w3id.org/mpc/ontology/process/CM-1-2-4-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000350,retained,notation CM 1.2.4.4
 https://w3id.org/mpc/ontology/process/CM-1-2-4-4-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000351,retained,notation CM 1.2.4.4.1
-https://w3id.org/mpc/ontology/process/CM-1-2-4-4-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000352,retained,notation CM 1.2.4.4.2
-https://w3id.org/mpc/ontology/process/CM-1-2-4-4-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000353,retained,notation CM 1.2.4.4.3
-https://w3id.org/mpc/ontology/process/CM-1-2-4-4-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000354,retained,notation CM 1.2.4.4.4
-https://w3id.org/mpc/ontology/process/CM-1-2-4-4-5,https://w3id.org/ds-bp/ontology/process/DSBP-P-000355,retained,notation CM 1.2.4.4.5
-https://w3id.org/mpc/ontology/process/CM-1-2-4-4-6,https://w3id.org/ds-bp/ontology/process/DSBP-P-000356,retained,notation CM 1.2.4.4.6
-https://w3id.org/mpc/ontology/process/CM-1-2-4-4-7,https://w3id.org/ds-bp/ontology/process/DSBP-P-000357,retained,notation CM 1.2.4.4.7
-https://w3id.org/mpc/ontology/process/CM-1-2-4-4-8,https://w3id.org/ds-bp/ontology/process/DSBP-P-000358,retained,notation CM 1.2.4.4.8
+https://w3id.org/mpc/ontology/process/CM-1-2-4-4-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000352,modified,"notation CM 1.2.4.4.2; absorbs DSBP-P-000353, DSBP-P-000354 by batch B39 under DSBP-DEC-0114, trim T8"
+https://w3id.org/mpc/ontology/process/CM-1-2-4-4-3,,excluded,"notation CM 1.2.4.4.3; merged into DSBP-P-000352 (Prepare Outbound and Assess Inbound Delay Compensation Claims) by batch B39 under DSBP-DEC-0114, trim T8"
+https://w3id.org/mpc/ontology/process/CM-1-2-4-4-4,,excluded,"notation CM 1.2.4.4.4; merged into DSBP-P-000352 (Prepare Outbound and Assess Inbound Delay Compensation Claims) by batch B39 under DSBP-DEC-0114, trim T8"
+https://w3id.org/mpc/ontology/process/CM-1-2-4-4-5,https://w3id.org/ds-bp/ontology/process/DSBP-P-000355,modified,"notation CM 1.2.4.4.5; absorbs DSBP-P-000356 by batch B39 under DSBP-DEC-0114, trim T8"
+https://w3id.org/mpc/ontology/process/CM-1-2-4-4-6,,excluded,"notation CM 1.2.4.4.6; merged into DSBP-P-000355 (Negotiate Delay Compensation Claims) by batch B39 under DSBP-DEC-0114, trim T8"
+https://w3id.org/mpc/ontology/process/CM-1-2-4-4-7,https://w3id.org/ds-bp/ontology/process/DSBP-P-000357,modified,"notation CM 1.2.4.4.7; absorbs DSBP-P-000358 by batch B39 under DSBP-DEC-0114, trim T8"
+https://w3id.org/mpc/ontology/process/CM-1-2-4-4-8,,excluded,"notation CM 1.2.4.4.8; merged into DSBP-P-000357 (Invoice and Process Agreed Delay Compensation Claims) by batch B39 under DSBP-DEC-0114, trim T8"
 https://w3id.org/mpc/ontology/process/CM-1-2-5,https://w3id.org/ds-bp/ontology/process/DSBP-P-000359,retained,notation CM 1.2.5
 https://w3id.org/mpc/ontology/process/CM-1-2-5-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000360,retained,notation CM 1.2.5.1
 https://w3id.org/mpc/ontology/process/CM-1-2-5-1-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000361,retained,notation CM 1.2.5.1.1
@@ -382,7 +382,7 @@ https://w3id.org/mpc/ontology/process/CM-1-2-6-1-2,https://w3id.org/ds-bp/ontolo
 https://w3id.org/mpc/ontology/process/CM-1-2-6-1-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000381,retained,notation CM 1.2.6.1.3
 https://w3id.org/mpc/ontology/process/CM-1-2-6-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000382,retained,notation CM 1.2.6.2; moved from DSBP-P-000377 to DSBP-P-000229 (DSBP-DEC-0077)
 https://w3id.org/mpc/ontology/process/CM-1-2-6-2-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000383,retained,notation CM 1.2.6.2.1
-https://w3id.org/mpc/ontology/process/CM-1-2-6-2-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000384,retained,notation CM 1.2.6.2.2
+https://w3id.org/mpc/ontology/process/CM-1-2-6-2-2,,excluded,"notation CM 1.2.6.2.2; merged into DSBP-P-000392 (Manage Product Exchange Agreements and Utilization) by batch B39 under DSBP-DEC-0114, trim T11"
 https://w3id.org/mpc/ontology/process/CM-1-2-6-2-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000385,retained,notation CM 1.2.6.2.3
 https://w3id.org/mpc/ontology/process/CM-1-2-6-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000386,retained,notation CM 1.2.6.3
 https://w3id.org/mpc/ontology/process/CM-1-2-6-3-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000387,retained,notation CM 1.2.6.3.1
@@ -390,7 +390,7 @@ https://w3id.org/mpc/ontology/process/CM-1-2-6-3-2,https://w3id.org/ds-bp/ontolo
 https://w3id.org/mpc/ontology/process/CM-1-2-6-3-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000389,retained,notation CM 1.2.6.3.3
 https://w3id.org/mpc/ontology/process/CM-1-2-7,https://w3id.org/ds-bp/ontology/process/DSBP-P-000390,retained,notation CM 1.2.7
 https://w3id.org/mpc/ontology/process/CM-1-2-7-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000391,retained,notation CM 1.2.7.1
-https://w3id.org/mpc/ontology/process/CM-1-2-7-1-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000392,retained,notation CM 1.2.7.1.1
+https://w3id.org/mpc/ontology/process/CM-1-2-7-1-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000392,modified,"notation CM 1.2.7.1.1; absorbs DSBP-P-000384 by batch B39 under DSBP-DEC-0114, trim T11"
 https://w3id.org/mpc/ontology/process/CM-1-2-7-1-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000393,retained,notation CM 1.2.7.1.2
 https://w3id.org/mpc/ontology/process/CM-1-2-7-1-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000394,retained,notation CM 1.2.7.1.3
 https://w3id.org/mpc/ontology/process/CM-1-2-7-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000395,retained,notation CM 1.2.7.2; moved from DSBP-P-000390 to DSBP-P-000694 (DSBP-DEC-0077)

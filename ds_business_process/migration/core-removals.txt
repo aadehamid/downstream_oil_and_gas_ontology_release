@@ -1,4 +1,4 @@
-# Direct triples absent from the candidate, including the held card relationship (DSBP-DEC-0135).
+# Direct triples batch B22 removes and batches B24 and B25 do not restore, as `subject predicate object` in the baseline's local IDs, for check V7 (DSBP-DEC-0093, DSBP-DEC-0095, DSBP-DEC-0096)
 CM-1-1-1-1-1 precedes CM-1-1-1-1-2
 CM-1-1-1-1-2 precedes CM-1-1-1-1-3
 CM-1-1-1-1-3 precedes CM-1-1-1-1-4

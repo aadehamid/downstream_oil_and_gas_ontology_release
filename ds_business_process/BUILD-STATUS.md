@@ -31,6 +31,10 @@ B57 applies DSBP-DEC-0137 through DSBP-DEC-0144 to the Order to Cash stream, its
 
 B56 holds the unqualified DSBP-F-000002 assertion under DSBP-DEC-0135. The earlier restoration remains in the B25 evidence ledger. The current core retains DSBP-F-000001.
 
+### Trading and transport candidate
+
+B39 applied on top (DSBP-DEC-0114, after B56) in the local integration candidate. Trading batch B39 merges 21 processes into 10 survivors and adds 2 processes. The working core has 590 processes. DSBP-DEC-0152 removes eight transport placements and keeps all five mode entries. Crude oil acquired volume points to Source and Contract Crude and Feedstock.
+
 ### Data product candidate
 
 B60 prepares the data product reference profile and its migration map. DSBP-DEC-0153 is proposed. The draft has examples for both process placement routes, and awaits the Value Stream schema update and release package.

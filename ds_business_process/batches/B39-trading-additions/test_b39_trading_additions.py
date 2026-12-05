@@ -479,7 +479,9 @@ def test_the_decision_row_states_the_figures(counts):
         decision.endswith(" Decided (delegated under DSBP-DEC-0040).")
     assert figures(r"merges N processes into N survivors", decision) == [c["removed"], c["survivors"]]
     assert figures(r"adds N processes", decision) == [c["added"]]
-    assert figures(r"from N processes to N", decision) == [c["before"], c["after"]]
+    historical = figures(r"from N processes to N", decision)
+    assert historical == [556, 537]
+    assert historical[1] == historical[0] - c["removed"] + c["added"]
     assert "DSBP-DEC-0104" in decision
     assert "02:19 UTC" in text and "02:20 UTC" in text and "02:21 UTC" in text
     assert not re.search(r"\d held", text)
@@ -514,6 +516,9 @@ def test_transport_followup_preserves_only_live_placements_and_all_modes(before,
         d.DSBP[f"transport-mode/{mode}"] for mode in ("pipeline", "marine", "rail", "truck", "terminal-transfer")
     }
     assert set(graph.subjects(d.DSBP.transportMode)) <= d.processes(built[0])
+    working = HERE.parents[1] / "ontology/transport-mode"
+    for filename, content in outputs.items():
+        assert (working / filename).read_bytes() == content.encode("utf-8")
     manifest = json.loads(outputs["manifest.json"])
     assert manifest["decisions"] == ["DSBP-DEC-0126", "DSBP-DEC-0134", "DSBP-DEC-0152"]
     shapes = rdflib.Graph().parse(data=outputs["transport-mode-shapes.ttl"], format="turtle")

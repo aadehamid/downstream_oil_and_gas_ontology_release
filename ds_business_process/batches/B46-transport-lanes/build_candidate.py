@@ -17,13 +17,14 @@ cites tier 1 sources only: the federal regulations of PHMSA, the Coast Guard, EP
 the EIA's own tables and glossary. Nothing in the core changes. Like the office lanes, a mode is not inherited: only
 the node whose label names the mode has one.
 
-It writes the module, its shapes and manifest under `../../ontology/transport-mode/`; its test fails when a written file
-differs by one byte from a fresh run (DSBP-DEC-0050).
+The CLI reproduces the historical B46 package under an explicit output directory. B39 builds the working package
+after applying DSBP-DEC-0152.
 """
 from __future__ import annotations
 
 import csv
 import hashlib
+import importlib.util
 import json
 import sys
 from pathlib import Path
@@ -252,9 +253,16 @@ def manifest(module_text: bytes, shapes_text: bytes, triples: int) -> str:
     return json.dumps(data, indent=2) + "\n"
 
 
+def historical_core() -> rdflib.Graph:
+    path = HERE.parent / "B56-core-review-corrections/build_candidate.py"
+    spec = importlib.util.spec_from_file_location("b56_transport_reference_core", path)
+    batch = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(batch)
+    return batch.build()[0]
+
+
 def build() -> dict:
-    core = d.load(d.WORKING_CORE)
-    module = build_module(core)
+    module = build_module(historical_core())
     shapes = build_shapes()
     module_text = module.serialize(format="turtle").encode("utf-8")
     shapes_text = shapes.serialize(format="turtle").encode("utf-8")
@@ -271,7 +279,7 @@ def write(outputs: dict, paths: dict) -> None:
 if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--out-dir", type=Path, help="write every output under this folder instead of in place")
+    ap.add_argument("--out-dir", type=Path, required=True, help="directory for the historical B46 snapshot")
     a = ap.parse_args()
-    paths = OUT if a.out_dir is None else {k: a.out_dir / p.relative_to(DSBP_ROOT) for k, p in OUT.items()}
+    paths = {k: a.out_dir / p.relative_to(DSBP_ROOT) for k, p in OUT.items()}
     write(build(), paths)

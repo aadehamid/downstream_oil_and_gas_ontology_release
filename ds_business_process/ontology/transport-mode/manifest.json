@@ -15,14 +15,15 @@
   "baseline_note": "a new module with no predecessor in KPI Store 1.2, so it has no migration map",
   "decisions": [
     "DSBP-DEC-0126",
-    "DSBP-DEC-0134"
+    "DSBP-DEC-0134",
+    "DSBP-DEC-0152"
   ],
   "questions": {},
   "evidence": "12 tier 1 sources (federal regulations read through eCFR, and the EIA's tables and glossary), 20 quoted passages in batch B46's evidence.csv",
-  "triples": 179,
+  "triples": 171,
   "approved_by": null,
   "files": {
     "transport-mode-shapes.ttl": "be4e12a352531dc6d1af9704dc0c8b5cd4a8c0fe30591b5ffb240b0be3639147",
-    "transport-mode.ttl": "7d36fe4f35cce29ba684742fb8036a65824ff8aa17bc22b514b7706757e9b5bc"
+    "transport-mode.ttl": "5183f94486ff9ae8aeb831b0abb87dd6fcd561db1fa281e926829ea5050bf548"
   }
 }

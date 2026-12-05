@@ -1,6 +1,7 @@
 """The current core omits the held card-credit assertion and preserves the order fulfilment assertion."""
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 from pathlib import Path
 
@@ -14,7 +15,15 @@ b56 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(b56)
 d = b56.d
 
-RELEASE_FILES = b56.OUT
+HISTORICAL_HASHES = {
+    "core-approved.txt": "7424131fda968cc5fa2307131834f65e86145ea449b18a1516ce90b92fd55e07",
+    "core-fact-map.csv": "525a413be1ee59c1e69c0c6bf5c23ae66ea9eaa6afed090686764ba4d781dbc3",
+    "core-process-map.csv": "5462babac2c56b4d445834106f73695f084c3c46306bd11029f712bc39d8656b",
+    "core-removals.txt": "05f7df059e6bee94fd0c9e381dfb60f4ea917d075a216b60bb770c8aa70311f4",
+    "core-source-map.csv": "9419f2b14258f38b1115eba52676b2c675487e73b4137f62b848d1506a598fe1",
+    "core-term-map.csv": "2348870649aea4c4208097ba757bc750d3729e5b7007d3daee6592a4a9aa2a91",
+    "core.ttl": "0d8d204d54a46d6c65fb85b4650ab6a3fc43655aebc713707f96bb97acab86ab",
+}
 
 
 @pytest.fixture(scope="module")
@@ -100,7 +109,8 @@ def test_the_built_core_passes_v3_approval_check(built):
     assert d.only_approved_changed(baseline, graph, process_rows, approved, frozenset({SKOS.notation})) == []
 
 
-def test_the_release_file_is_what_the_script_writes(tmp_path):
+def test_the_builder_reproduces_the_merged_b56_snapshot(tmp_path):
     b56.write(tmp_path)
-    for path in RELEASE_FILES.values():
-        assert path.read_bytes() == (tmp_path / path.name).read_bytes()
+    assert {path.name for path in b56.OUT.values()} == set(HISTORICAL_HASHES)
+    for name, digest in HISTORICAL_HASHES.items():
+        assert hashlib.sha256((tmp_path / name).read_bytes()).hexdigest() == digest

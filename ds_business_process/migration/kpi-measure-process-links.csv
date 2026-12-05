@@ -131,7 +131,7 @@ DSBP-M-000061,refiner-acquisition-cost,informsProcess,DSBP-P-000331,exact,Produc
 DSBP-M-000061,refiner-acquisition-cost,isMeasureOf,DSBP-P-000151,exact,The optimization case uses crude acquisition cost to value feed.,
 DSBP-M-000062,crude-oil-acquired-volume,informsProcess,DSBP-P-000296,exact,Actualization records the actual barrels of crude acquired on each trade.,
 DSBP-M-000062,crude-oil-acquired-volume,informsProcess,DSBP-P-000307,exact,Crude settlement pays for the barrels acquired.,
-DSBP-M-000062,crude-oil-acquired-volume,isMeasureOf,DSBP-P-000374,gap,Reason from the original research. It counts the output of buying crude.,Source and Contract Crude and Feedstock
+DSBP-M-000062,crude-oil-acquired-volume,isMeasureOf,DSBP-P-000760,exact,It counts crude oil bought through Source and Contract Crude and Feedstock.,
 DSBP-M-000063,petroleum-imports,informsProcess,DSBP-P-000010,exact,Regional optimization weighs import supply when allocating crude and products.,
 DSBP-M-000063,petroleum-imports,isMeasureOf,DSBP-P-000404,exact,Market analysis tracks national imports as a supply signal.,
 DSBP-M-000064,petroleum-exports,informsProcess,DSBP-P-000010,exact,Regional optimization weighs export outlets when allocating products.,
