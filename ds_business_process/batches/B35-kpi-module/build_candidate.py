@@ -1359,7 +1359,7 @@ def file_rows() -> list[dict]:
     batch = "ds_business_process/batches/B35-kpi-module"
     built = f"{DECISION} (built by batch B35)"
     later = f"{DECISION}; not built by batch B35: written with the module's first release (Step 10)"
-    population_basis = f"{POPULATION_DECISION}, proposed for owner approval"
+    population_basis = f"{POPULATION_DECISION}, owner approved"
     history = "owner's card of 2026-12-02 (HC-3): \"Exclude, note the predecessor\""
     rows = [
         (f"{ba}/kpi/README.html", "migrate-generalized", "rebuilt", f"{kpi}/README.html", "the module's guide, "
@@ -1562,14 +1562,12 @@ def manifest(module_text: bytes, shapes_text: bytes, triples: int, counts: dict)
                                "purpose": "public source records"}},
         "baseline": {"module": MODULE, "version": "1.3.0",
                      "path": "business_architecture/ontology/releases/kpi/1.3.0/kpi.ttl"},
-        "decisions": [DECISION],
-        "proposed_decisions": [POPULATION_DECISION],
+        "decisions": [DECISION, POPULATION_DECISION],
         "questions": {"13": ["q13c-measure-natures"], "27": ["q27b-typical-kpis"], "28": ["q28-measure-population"], "32": ["q32b-crack-is-not"],
                       "33": ["q33b-measure-of-process", "q33c-waiting-links"], "34": ["q34b-measure-components"]},
         "measures": counts,
         "release_gate": "the release fails while pending-repoint.csv in batch B35 holds a row, unless the owner "
-                        "declined the process it waits for (decision pack 4, K-1). The proposed population profile awaits "
-                        f"the owner’s decision ({POPULATION_DECISION}).",
+                        "declined the process it waits for (decision pack 4, K-1).",
         "quotations": "the passages each measure rests on are in batch B35's quotes.csv, which stays out of the "
                       "package: they are each publisher's text, quoted for citation, not CC BY 4.0",
         "triples": triples, "approved_by": None,
@@ -1600,7 +1598,7 @@ def changelog(c: dict) -> str:
         f"{c['measures_waiting']} measures have {c['waiting_links']} links that await re-pointing "
         "(decision pack 4, K-1).\n"
         "- 1.2's measure kinds, planning personas, KPI-candidate flag and company measure codes leave the module.\n"
-        f"- The proposed population profile records published inclusions and exclusions ({POPULATION_DECISION}).\n")
+        f"- The population profile records published inclusions and exclusions ({POPULATION_DECISION}).\n")
 
 
 def build() -> dict:
