@@ -1302,7 +1302,7 @@ def term_rows(base: rdflib.Graph) -> list[dict]:
             owned = str(t).rsplit("/", 1)[-1] in {"includes", "excludes"}
             out.append({"baseline_iri": str(t), "new_iri": d.moved_iri(str(t)) if owned else "",
                         "status": "modified" if owned else "excluded",
-                        "note": (f"The public boundary moves to a published population record ({POPULATION_DECISION})." if owned
+                        "note": (f"The boundary moves from the measure to its published population record. The label and definition identify that scope. The text uses an English language tag, with ownership checked by SHACL ({POPULATION_DECISION})." if owned
                                  else f"The population record cites its published source with dcterms:source ({POPULATION_DECISION}).")})
             continue
         local = str(t)[len(str(OLD_NS)):]
@@ -1386,9 +1386,11 @@ def file_rows() -> list[dict]:
         (f"{ba}/kpi/test_measures.py", "superseded", "excluded", f"{batch}/test_b35_kpi_module.py",
          "the batch test checks the module", built),
         (f"{ba}/kpi/vocabulary.ttl", "superseded", "excluded", f"{kpi}/kpi.ttl", "its terms are in the module", built),
-        (f"{ba}/population/README.md", "migrate-generalized", "generalized", f"{batch}/README.md",
-         "The batch guide describes public measure boundaries and their evidence.", population_basis),
-        (f"{ba}/population/build_population.py", "migrate-generalized", "rebuilt", f"{batch}/build_candidate.py",
+        (f"{ba}/population/README.md", "migrate-generalized", "generalized", f"{kpi}/README.md",
+         "The KPI guide consolidates the public population guidance.", population_basis),
+        (f"{ba}/population/README.html", "migrate-generalized", "rebuilt", f"{kpi}/README.html",
+         "The rendered KPI guide consolidates the public population guidance.", population_basis),
+        (f"{ba}/population/build_population.py", "superseded", "excluded", f"{batch}/build_candidate.py",
          "The KPI builder validates and emits source-scoped population records.", population_basis),
         (f"{ba}/population/population.csv", "exclude", "excluded", "",
          "All eight rows describe company measures or their reviewed implementation boundaries. Keep them in the company layer.",
@@ -1396,11 +1398,11 @@ def file_rows() -> list[dict]:
         (f"{ba}/population/population.ttl", "exclude", "excluded", "",
          "The generated company population graph stays with those eight records.",
          population_basis),
-        (f"{ba}/population/test_population.py", "migrate-generalized", "rebuilt", f"{batch}/test_b35_kpi_module.py",
+        (f"{ba}/population/test_population.py", "superseded", "excluded", f"{batch}/test_b35_kpi_module.py",
          "The batch tests verify public boundaries, source pairing and the migration dispositions.", population_basis),
-        (f"{ba}/population/vocabulary.ttl", "migrate-generalized", "generalized", f"{kpi}/kpi.ttl",
+        (f"{ba}/population/vocabulary.ttl", "superseded", "excluded", f"{kpi}/kpi.ttl",
          "The KPI module carries the published population terms. The term map records the old evidence string.", population_basis),
-        (f"{ba}/regression/queries/q28-population.rq", "migrate-generalized", "rebuilt",
+        (f"{ba}/regression/queries/q28-population.rq", "superseded", "excluded",
          "ds_business_process/regression/queries/q28-measure-population.rq",
          "The query retrieves the included and excluded populations from the same published source record.", population_basis),
         (f"{ba}/releases/kpi/CHANGELOG.md", "superseded", "excluded", "", "1.2's cumulative change log of the module; "

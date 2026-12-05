@@ -660,6 +660,10 @@ def k8(module: rdflib.Graph, source_records: rdflib.Graph, research: list[dict],
     records = module + source_records
     fails = []
     got = by_key(module, ids)
+    for record in set(module.subjects(DS.includes)) | set(module.subjects(DS.excludes)):
+        owners = set(module.subjects(DS.measurePopulation, record))
+        if len(owners) != 1 or any((owner, RDF.type, DS.MeasureDefinition) not in module for owner in owners):
+            fails.append("The population record needs one measure owner")
     for r in research:
         m = got.get(r["key"])
         if m is None:
@@ -686,6 +690,8 @@ def k8(module: rdflib.Graph, source_records: rdflib.Graph, research: list[dict],
             sources = set(module.objects(record, DCTERMS.source))
             if len(sources) != 1 or any(str(source) not in cited or d._public(records, source) for source in sources):
                 fails.append(f"{r['key']}: its population needs one complete public record cited by the measure")
+            elif next(iter(map(str, sources))) not in {quote["url"] for quote in checked}:
+                fails.append(f"{r['key']}: its population source needs a verified passage")
         fails += [f"{r['key']}: {u} is not a complete public record" for u in cited
                   if d._public(records, URIRef(u))]
     return fails
@@ -854,6 +860,7 @@ def test_q28_keeps_the_boundaries_of_different_sources_separate(outputs):
 @pytest.mark.parametrize("defect", (
     "two sources", "no sources", "no boundary", "two owners", "direct note", "uncited source",
     "repeated source", "no language", "blank boundary", "non-measure owner",
+    "foreign exclusion", "two exclusions", "literal source",
 ))
 def test_population_shape_rejects_bad_records(defect, module, core, shapes, ids):
     broken = copy(module)
@@ -887,6 +894,14 @@ def test_population_shape_rejects_bad_records(defect, module, core, shapes, ids)
         broken.set((record, DS.includes, Literal("A note without a language.")))
     elif defect == "blank boundary":
         broken.set((record, DS.includes, Literal("   ", lang="en")))
+    elif defect == "foreign exclusion":
+        broken.set((record, DS.excludes, Literal("Hors du champ.", lang="fr")))
+    elif defect == "two exclusions":
+        broken.add((record, DS.excludes, Literal("An extra boundary.", lang="en")))
+    elif defect == "literal source":
+        wrong = Literal("A source must have an identifier.")
+        broken.set((record, DCTERMS.source, wrong))
+        broken.add((measure, DCTERMS.source, wrong))
     elif defect == "non-measure owner":
         broken.remove((measure, DS.measurePopulation, record))
         broken.add((unrelated, DS.measurePopulation, record))
@@ -910,16 +925,46 @@ def test_population_shape_rejects_bad_records(defect, module, core, shapes, ids)
         "no language": b35.SH.DatatypeConstraintComponent,
         "blank boundary": b35.SH.PatternConstraintComponent,
         "non-measure owner": b35.SH.ClassConstraintComponent,
+        "foreign exclusion": b35.SH.LanguageInConstraintComponent,
+        "two exclusions": b35.SH.MaxCountConstraintComponent,
+        "literal source": b35.SH.NodeKindConstraintComponent,
     }
-    assert expected[defect] in components
+    want = {expected[defect]}
+    if defect == "no language":
+        want.add(b35.SH.LanguageInConstraintComponent)
+    assert components == want
 
 
 def test_k8_rejects_a_population_source_the_measure_does_not_cite(module, source_records, research, ids):
     broken = copy(module)
     measure = by_key(broken, ids)["refiner-acquisition-cost"]
     record = broken.value(measure, DS.measurePopulation, any=False)
-    broken.set((record, DCTERMS.source, URIRef("https://example.org/not-cited")))
-    assert any("its population" in failure for failure in k8(broken, source_records, research, ids))
+    all_records = broken + source_records
+    uncited = next(src for src in all_records.subjects(RDF.type, DCTERMS.BibliographicResource)
+                   if src not in set(broken.objects(measure, DCTERMS.source)) and not d._public(all_records, src))
+    broken.set((record, DCTERMS.source, uncited))
+    assert k8(broken, source_records, research, ids) == [
+        "refiner-acquisition-cost: its population needs one complete public record cited by the measure"
+    ]
+
+
+
+def test_k8_rejects_an_unowned_boundary(module, source_records, research, ids):
+    broken = copy(module)
+    broken.add((BNode(), DS.excludes, Literal("An unowned exclusion.", lang="en")))
+    assert k8(broken, source_records, research, ids) == ["The population record needs one measure owner"]
+
+
+def test_files_map_covers_the_predecessor_population_folder():
+    rows = b35.file_rows()
+    predecessor = b35.REPO / "business_architecture/ontology/population"
+    expected = {path.relative_to(b35.REPO).as_posix() for path in predecessor.rglob("*")
+                if path.is_file() and not any(part.startswith(("__", ".")) for part in path.relative_to(predecessor).parts)}
+    mapped = [row["path"] for row in rows if row["path"].startswith(
+        "business_architecture/ontology/population/"
+    )]
+    assert len(mapped) == len(expected)
+    assert set(mapped) == expected
 
 
 def test_builder_rejects_a_verified_passage_the_measure_did_not_cite(monkeypatch):
@@ -1027,7 +1072,9 @@ def test_the_manifest_names_the_core_and_hashes_its_files(outputs):
     assert m["ontology_iri"] == str(b35.ONTOLOGY) and m["release_candidate"] is True and m["approved_by"] is None
     assert m["ontology_iri_status"].startswith("provisional")
     assert set(m["files"]) == {"kpi.ttl", "kpi-shapes.ttl"} and "not CC BY 4.0" in m["quotations"]
-    assert m["decisions"] == [b35.DECISION]
+    assert m["decisions"] == [b35.DECISION, b35.POPULATION_DECISION]
+    assert "proposed_decisions" not in m
+    assert b35.POPULATION_DECISION not in m["release_gate"]
     assert m["requires"]["party"]["path"] == "ds_business_process/ontology/party/party.ttl"
 
 

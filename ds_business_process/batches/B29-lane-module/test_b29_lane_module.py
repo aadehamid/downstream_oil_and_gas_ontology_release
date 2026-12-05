@@ -599,7 +599,7 @@ def test_the_source_register_lists_the_ccro_paper_with_its_citations(module):
     with (DSBP_ROOT / "registers" / "sources.csv").open(newline="", encoding="utf-8") as fh:
         rows = {r["key"]: r for r in csv.DictReader(fh)}
     assert rows["ccro-gc-2002"]["address"] == str(CCRO)
-    assert set(module.subjects(DCTERMS.source, CCRO))
+    assert int(rows["ccro-gc-2002"]["cited_by"]) >= len(set(module.subjects(DCTERMS.source, CCRO))) > 0
 
 
 # The applied batch: the files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050) ------------------

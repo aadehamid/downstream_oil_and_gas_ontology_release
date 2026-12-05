@@ -531,12 +531,52 @@ def test_the_shapes_hold_no_orphan_nodes(shapes):
     assert (loose, SH.path, dsbp("measureKind")) in bad and loose not in reached
 
 
-def test_the_batch_skill_gaps_remain_traceable():
-    with (DSBP_ROOT / "registers" / "skill-gaps.csv").open(newline="", encoding="utf-8") as fh:
-        rows = {r["id"]: r for r in csv.DictReader(fh)}
-    for sg in ("SG-56", "SG-57", "SG-58", "SG-59"):
-        assert rows[sg]["need"] and rows[sg]["status"], sg
-    assert "PR 144 at a7c70ad" in rows["SG-57"]["status"]
+B34_GAPS = {
+    "SG-56": "Move a module whose old local paths collide",
+    "SG-57": "Let a module cite a source whose record the core",
+    "SG-58": "Migrate a module whose links point at terms of modules not yet built",
+    "SG-59": "Make the migration checks fail, for a module, on a dropped link",
+}
+SG57_COMPLETION = (
+    "done 2026-12-04 in the ontology skill "
+    "(maintained skills commit a7c70ad0329c133c7a718b25d519aef87074a225)"
+)
+
+
+def b34_gap_errors(rows):
+    errors = []
+    for ident, need in B34_GAPS.items():
+        row = rows.get(ident, {})
+        history = row.get("what_we_did_instead", "")
+        status = row.get("status", "")
+        if not row.get("need", "").startswith(need) or "Batch B34" not in history or "DSBP-DEC-0109" not in history:
+            errors.append((ident, "origin"))
+        if ident == "SG-57":
+            valid_status = status == SG57_COMPLETION
+        else:
+            valid_status = status == "open" or bool(re.fullmatch(
+                r"done \d{4}-\d{2}-\d{2} in the ontology skill \(maintained skills commit [0-9a-f]{40}\)", status
+            ))
+        if not valid_status:
+            errors.append((ident, "status"))
+    return errors
+
+
+@pytest.fixture(scope="module")
+def recorded_skill_gaps():
+    with (DSBP_ROOT / "registers" / "skill-gaps.csv").open(newline="", encoding="utf-8") as stream:
+        return {row["id"]: row for row in csv.DictReader(stream)}
+
+
+def test_the_batch_skill_gaps_remain_traceable(recorded_skill_gaps):
+    assert b34_gap_errors(recorded_skill_gaps) == []
+
+
+def test_the_skill_gap_check_rejects_a_shifted_row_and_unverified_completion(recorded_skill_gaps):
+    broken = recorded_skill_gaps.copy()
+    broken["SG-57"] = recorded_skill_gaps["SG-66"]
+    broken["SG-58"] = {**broken["SG-58"], "status": "closed"}
+    assert b34_gap_errors(broken) == [("SG-57", "origin"), ("SG-58", "status")]
 
 
 def test_the_citations_name_no_working_file(module):
