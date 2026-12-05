@@ -1,0 +1,18 @@
+This documentation uses the Horoi page styles of Horoi
+version 0.3.2 (commit 57212c7edf35d1ee6016284010eee8e935754f5d, released 2026-11-16).
+Source: https://github.com/kvistgaard/horoi
+The styles were first taken from commit 33caa8cc916e7efb767a5c2831216ff1cb11c509
+on 2026-11-07. Version 0.3.2 removes the sidebar's toggle and hides the term
+list's scrollbar, and this page takes both. It leaves the licence unchanged.
+Horoi is licensed under the Apache License, Version 2.0 (LICENSE.txt).
+
+The navigation, guided overview, RDF rendering, search, and relationship views
+are adaptations for the DS Business Process ontology.
+These adaptations do not change the released ontology.
+
+The candidate's reference builder renders this page from its Horoi template.
+This notice covers the adapted styles in the template and the rendered page.
+
+The software license does not replace the rights and source notices in the
+ontology packages. Those notices remain available in the term facts and the
+release documents.
