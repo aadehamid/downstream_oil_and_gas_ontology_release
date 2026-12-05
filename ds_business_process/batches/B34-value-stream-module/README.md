@@ -82,7 +82,7 @@ The retail term cites the EIA gasoline price page, WorkSafeBC and NIST Handbook 
 `migration/value-stream-files.csv` holds the module's 25 rows: 13 migrate-generalized and 12 superseded, in the columns, disposition values and kinds of the full files map's draft (`wave1/files/files.csv`). 11 rows name what this batch built.
 
 - 1.2's value-stream builder, source graph, vocabulary, shapes and test are superseded by this batch's script, module, shapes and test.
-- 1.2's two process-authority JSON files and the schema keep the draft's values: they migrate generalized, but this batch does not build them, since migrating files still read them.
+- The two process-authority JSON files and their schema are available through the [Value Stream export](../../process-authority/README.md).
 - 1.2's module README and its HTML, and the release's catalog and JSON-LD, migrate too; they are built later.
 - The 7 rows of the module's release history (its change log and release 1.1.0) are superseded. They cite HC-3, the owner's card: "Exclude, note the predecessor".
 

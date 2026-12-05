@@ -1,0 +1,139 @@
+"""Check the process-authority files against the candidate and the locked questions."""
+
+import csv
+import importlib.util
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+from jsonschema import Draft202012Validator, FormatChecker
+import pytest
+from rdflib import Graph, Literal, URIRef
+from rdflib.namespace import DCTERMS, RDF, SKOS
+
+ROOT = Path(__file__).resolve().parents[2]
+AUTHORITY = ROOT / "process-authority"
+spec = importlib.util.spec_from_file_location("value_stream_authority", AUTHORITY / "build_value_streams.py")
+exporter = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(exporter)
+DS = exporter.DS
+
+
+@pytest.fixture(scope="module")
+def graphs():
+    return tuple(Graph().parse(ROOT / "ontology" / name / f"{name}.ttl")
+                 for name in ("value-stream", "core", "data-product", "kpi"))
+
+
+@pytest.fixture(scope="module")
+def documents():
+    return {name: json.loads((AUTHORITY / name).read_text(encoding="utf-8"))
+            for name in exporter.STREAM_FILES.values()}
+
+
+def test_real_exports_validate_and_the_cli_reproduces_them(documents, tmp_path):
+    schema = json.loads((AUTHORITY / "schema/value_stream.schema.json").read_text(encoding="utf-8"))
+    Draft202012Validator.check_schema(schema)
+    validate = Draft202012Validator(schema, format_checker=FormatChecker())
+    subprocess.run([sys.executable, str(AUTHORITY / "build_value_streams.py"), "--out-dir", str(tmp_path)], check=True)
+    for name, doc in documents.items():
+        validate.validate(doc)
+        assert (tmp_path / name).read_bytes() == (AUTHORITY / name).read_bytes()
+    changed = dict(next(iter(documents.values())), domain="Commercial")
+    assert list(validate.iter_errors(changed))
+
+
+def test_export_preserves_both_locked_competency_answers(documents):
+    q10a, q10b = set(), set()
+    for doc in documents.values():
+        caps = {cap["id"]: cap["iri"] for cap in doc["capabilities"]}
+        for stage in doc["stages"]:
+            for step in stage["processes"]:
+                for process in step["linkedProcessIds"]:
+                    target = str(DS[f"process/{process}"])
+                    q10a.add((caps[step["capabilityId"]], step["iri"], target))
+                    q10b.add((doc["iri"], target))
+    for name, actual, expected_rows in (
+        ("q10a-capability-processes", q10a, 73), ("q10b-value-stream-processes", q10b, 64)
+    ):
+        with (ROOT / f"regression/answers/{name}.csv").open(encoding="utf-8", newline="") as file:
+            rows = set(map(tuple, list(csv.reader(file))[1:]))
+        assert actual == rows and len(actual) == expected_rows
+
+
+def test_export_preserves_exact_graph_members_and_flows(graphs, documents):
+    graph = graphs[0]
+    for stream, filename in exporter.STREAM_FILES.items():
+        doc = documents[filename]
+        stages = {URIRef(item["iri"]): item for item in doc["stages"]}
+        assert set(stages) == set(graph.objects(stream, DS.hasStage))
+        assert [stage["sequence"] for stage in doc["stages"]] == list(range(1, len(stages) + 1))
+        ids = {}
+        for uri, stage in stages.items():
+            steps = {URIRef(step["iri"]): step["id"] for step in stage["processes"]}
+            assert steps.keys() == set(graph.objects(uri, DS.hasProcess))
+            ids.update(steps)
+        expected = {(ids[start], ids[end], kind) for pred, kind in exporter.FLOWS.items()
+                    for start, end in graph.subject_objects(pred) if start in ids and end in ids}
+        assert {(row["from"], row["to"], row["kind"]) for row in doc["flows"]} == expected
+    lifecycle = documents[exporter.STREAM_FILES[DS["stream/commercial-hydrocarbon-lifecycle"]]]
+    assert lifecycle["flows"] == []
+
+
+@pytest.mark.parametrize("change, message", [
+    ("sequence", "not consecutive"),
+    ("unresolved", "Unknown Core process"),
+    ("external flow", "Flow crosses a stream boundary"),
+    ("external capability", "must use a capability in"),
+])
+def test_export_rejects_unsupported_references(graphs, change, message):
+    graph = Graph() + graphs[0]
+    stream = DS["stage/execution-operations"]
+    step = DS["value-stream-process/rack-price-setting"]
+    otc = DS["value-stream-process/otc-capture-validate-order"]
+    if change == "sequence":
+        graph.set((stream, DS.sequence, Literal(1)))
+    elif change == "unresolved":
+        graph.add((step, DS.realizes, DS["process/DSBP-P-999999"]))
+    elif change == "external flow":
+        graph.add((step, DS.feeds, otc))
+    elif change == "external capability":
+        graph.set((step, DS.usesCapability, DS["capability/otc-order-management"]))
+    with pytest.raises(ValueError, match=message):
+        exporter.build_documents(graph, *graphs[1:])
+
+
+def test_export_carries_approved_link_shapes_without_inventing_links(graphs):
+    graph, core, products, kpi = graphs
+    graph = Graph() + graph
+    products = Graph() + products
+    process = DS["value-stream-process/rack-price-setting"]
+    product = DS["product/export-test"]
+    products.add((product, RDF.type, DS.DataProduct))
+    graph.add((process, DS.produces, product))
+    link = DS["measure-link/export-test"]
+    graph.add((process, DS.measureLink, link))
+    for predicate, value in (
+        (RDF.type, DS.MeasureLink), (DS.measure, DS["measure/DSBP-M-000001"]),
+        (DS.relationship, DS["measure-relationship/informs"]), (DCTERMS.bibliographicCitation, Literal("Fixture"))
+    ):
+        graph.add((link, predicate, value))
+    doc = exporter.build_documents(graph, core, products, kpi)["value_stream_commercial_lifecycle.json"]
+    step = next(p for stage in doc["stages"] for p in stage["processes"] if p["iri"] == str(process))
+    assert step["produces"] == [str(product)] and step["consumes"] == []
+    assert step["measures"] == [{"measureId": "DSBP-M-000001", "relationship": "informs", "basis": "Fixture"}]
+
+
+def test_predecessor_gap_ledger_traces_each_archived_entry():
+    with (ROOT / "migration/value-stream-predecessor-gaps.csv").open(encoding="utf-8", newline="") as file:
+        ledger = list(csv.DictReader(file))
+    traced = {(row["predecessor_file"], row["predecessor_pointer"], row["predecessor_item"]) for row in ledger}
+    expected = set()
+    for name in exporter.STREAM_FILES.values():
+        file = f"business_architecture/business_process/{name}"
+        original = json.loads((ROOT.parent / file).read_text(encoding="utf-8"))
+        expected.update((file, f"/gapAnalysis/{index}", gap["item"])
+                        for index, gap in enumerate(original["gapAnalysis"]))
+    assert expected == traced and len(ledger) == len(traced)
+    assert all(row["current_record"].strip() for row in ledger)

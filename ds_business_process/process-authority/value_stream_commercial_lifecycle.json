@@ -1,0 +1,537 @@
+{
+  "id": "vs-commercial-hydrocarbon-lifecycle",
+  "iri": "https://w3id.org/ds-bp/ontology/stream/commercial-hydrocarbon-lifecycle",
+  "name": "Commercial Hydrocarbon Lifecycle",
+  "description": "A commercial value stream for arranging crude oil and petroleum-product supply and sales, coordinating relevant physical movements, and managing commercial exposure, settlement and performance.",
+  "sources": [
+    "https://bp.com/content/dam/bp/business-sites/en/global/bp-supply-trading-and-shipping/documents/goa-gtc-2020.pdf",
+    "https://gosenergy.com/fuel-supply-planning-for-peak-demand-periods/",
+    "https://www.buckeye.com/wp-content/uploads/2026/10/Master-Agreement-without-confirmation-attached.doc",
+    "https://www.colpipe.com/wp-content/uploads/2026/06/FERC-98.74.0.pdf",
+    "https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-J/section-23.600",
+    "https://www.eia.gov/energyexplained/gasoline/factors-affecting-gasoline-prices.php",
+    "https://www.eia.gov/outlooks/steo/archives/nov26.pdf",
+    "https://www.eia.gov/petroleum/marketing/monthly/archive/2026/2026_12/pmm_2026_12.php",
+    "https://www.energy.gov/sites/default/files/2023-08/Pipeline%20Backgrounder_FINAL_508.pdf",
+    "https://www.isda.org/a/d0DDE/commoditieslifecycleevents-april-25.pdf",
+    "https://www.phillips66.com/newsroom/how-commercial-helps-phillips-66/",
+    "https://www.repsol.com/content/dam/repsol-corporate/es/productos-y-servicios/productos/oil-gas-trading/trading-general-terms-conditions-sales-purchases-crude-oil-petroleum-products.pdf",
+    "https://www.sec.gov/Archives/edgar/data/0001510295/000151029526000071/mpc-20260930.htm",
+    "https://www.sec.gov/Archives/edgar/data/1035002/000162828026067679/vlo-20260930.htm",
+    "https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm",
+    "https://www.sec.gov/Archives/edgar/data/1534701/000153470126000037/psx-20260930.htm",
+    "https://www.sec.gov/Archives/edgar/data/1694426/000162828026028274/dk-20260331.htm",
+    "https://www1.eere.energy.gov/manufacturing/eguide/iso_step_4_1.html"
+  ],
+  "scopeNote": "The stage groupings and sort order express a model interpretation. Risk management, planning and quality work can recur across stages. The applicable contract, operating role and transport mode determine which activities apply. Some sales stop before retail. Refinery operations retain their separate core processes. The cited US requirements in 17 CFR 23.600 concern the swaps activities of swap dealers and major swap participants. The April 2012 ISDA paper covers OTC commodity derivatives processing. Its physical oil section describes settlement under individual purchase and sale contracts.",
+  "meta": {
+    "ontology": "https://w3id.org/ds-bp/ontology/modules/value-stream"
+  },
+  "trigger": "New or revised market information, a supply or demand requirement, or an existing agreement to perform can initiate related commercial work.",
+  "outcome": "Supply, movement and sales commitments are managed under the applicable terms. Commercial exposures, unsettled amounts and performance variances are identified for action.",
+  "capabilities": [
+    {
+      "id": "cap-channel-pricing-sales",
+      "iri": "https://w3id.org/ds-bp/ontology/capability/channel-pricing-sales",
+      "name": "Channel Pricing and Sales",
+      "description": "Ability to determine prices for applicable wholesale sales and to sell fuel and complete payment at retail where the business plays that role.",
+      "sources": [
+        "https://www.eia.gov/energyexplained/gasoline/factors-affecting-gasoline-prices.php",
+        "https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf",
+        "https://www.hsgac.senate.gov/wp-content/uploads/imo/media/doc/heminger.pdf",
+        "https://www.sec.gov/Archives/edgar/data/2080921/000119312526015868/d928360dex109.htm",
+        "https://www.worksafebc.com/en/law-policy/occupational-health-safety/searchable-ohs-regulation/ohs-guidelines/guidelines-part-04#SectionNumber:G4.22.2"
+      ],
+      "scopeNote": "Rack prices and retail prices are different price categories. A retail outlet may be operated by a refiner or by an independent business that buys fuel for resale.",
+      "alignsToProcessGroups": [
+        "DSBP-P-000549"
+      ]
+    },
+    {
+      "id": "cap-commercial-risk-position-management",
+      "iri": "https://w3id.org/ds-bp/ontology/capability/commercial-risk-position-management",
+      "name": "Commercial Risk and Position Management",
+      "description": "Ability to measure and monitor commercial positions and exposures against the applicable risk limits.",
+      "sources": [
+        "https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-J/section-23.600",
+        "https://www.sec.gov/Archives/edgar/data/1694426/000162828026028274/dk-20260331.htm"
+      ],
+      "scopeNote": "Methods and reporting intervals depend on the activity and applicable controls. The cited US requirements in 17 CFR 23.600 concern the swaps activities of swap dealers and major swap participants.",
+      "alignsToProcessGroups": [
+        "DSBP-P-000263"
+      ]
+    },
+    {
+      "id": "cap-deal-capture-contracting",
+      "iri": "https://w3id.org/ds-bp/ontology/capability/deal-capture-contracting",
+      "name": "Deal Capture and Contracting",
+      "description": "Ability to agree trade terms with a counterparty under the governing agreement, record the executed trade and confirm its terms.",
+      "sources": [
+        "https://www.buckeye.com/wp-content/uploads/2026/10/Master-Agreement-without-confirmation-attached.doc",
+        "https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-F/section-23.202",
+        "https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-I/section-23.501"
+      ],
+      "scopeNote": "Agreement, trade recording and confirmation are distinct. The form and timing of an enforceable agreement or confirmation depend on the relevant terms and law. 17 CFR 23.202 and 23.501 govern the specified swap transactions of swap dealers and major swap participants. They illustrate the distinction and set no timing for physical trades.",
+      "alignsToProcessGroups": [
+        "DSBP-P-000230"
+      ]
+    },
+    {
+      "id": "cap-logistics-planning-scheduling",
+      "iri": "https://w3id.org/ds-bp/ontology/capability/logistics-planning-scheduling",
+      "name": "Logistics Planning and Scheduling",
+      "description": "Ability to plan and schedule petroleum movements, including coordinating nominations and planned shipment times where they apply.",
+      "sources": [
+        "https://www.colpipe.com/wp-content/uploads/2026/06/FERC-98.74.0.pdf",
+        "https://www.energy.gov/sites/default/files/2023-08/Pipeline%20Backgrounder_FINAL_508.pdf",
+        "https://www.valero.com/sites/default/files/valero-documents/CAA-VMSC-6-21-2022.pdf"
+      ],
+      "scopeNote": "A nomination expresses a requested or planned movement. The carrier or terminal applies its own scheduling and access requirements.",
+      "alignsToProcessGroups": [
+        "DSBP-P-000087",
+        "DSBP-P-000390"
+      ]
+    },
+    {
+      "id": "cap-market-intelligence",
+      "iri": "https://w3id.org/ds-bp/ontology/capability/market-intelligence",
+      "name": "Market Intelligence",
+      "description": "Ability to analyze petroleum supply, demand and price information to support commercial planning.",
+      "sources": [
+        "https://gosenergy.com/fuel-supply-planning-for-peak-demand-periods/",
+        "https://www.eia.gov/outlooks/steo/archives/nov26.pdf",
+        "https://www.eia.gov/petroleum/marketing/monthly/archive/2026/2026_12/pmm_2026_12.php"
+      ],
+      "scopeNote": "Source coverage and the planning interval depend on the market and purpose. EIA publishes market data and outlooks. The model applies those types of information to commercial planning.",
+      "alignsToProcessGroups": [
+        "DSBP-P-000003",
+        "DSBP-P-000400"
+      ]
+    },
+    {
+      "id": "cap-performance-management-backcasting",
+      "iri": "https://w3id.org/ds-bp/ontology/capability/performance-management-backcasting",
+      "name": "Performance Management and Plan-versus-Actual Analysis",
+      "description": "Ability to compare commercial and operational results with the applicable plan, identify and analyze important variances and use findings to improve later plans.",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/0001510295/000151029526000071/mpc-20260930.htm",
+        "https://www.sec.gov/Archives/edgar/data/1035002/000162828026067679/vlo-20260930.htm",
+        "https://www.sec.gov/Archives/edgar/data/1534701/000153470126000037/psx-20260930.htm",
+        "https://www1.eere.energy.gov/manufacturing/eguide/iso_step_4_1.html"
+      ],
+      "scopeNote": "Use the plan and assumptions that applied to the period under review. Measures, reporting frequency and any separate hindsight model depend on the business.",
+      "alignsToProcessGroups": [
+        "DSBP-P-000156",
+        "DSBP-P-000208"
+      ]
+    },
+    {
+      "id": "cap-planning-optimization",
+      "iri": "https://w3id.org/ds-bp/ontology/capability/planning-optimization",
+      "name": "Planning and Optimization",
+      "description": "Ability to coordinate supply and product movements with refinery operations to make better use of available supply and processing capacity.",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm",
+        "https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm",
+        "https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm"
+      ],
+      "scopeNote": "This capability applies across the lifecycle. The cited operator disclosures describe specific refinery, supply and distribution choices. The scope imposes no planning software, algorithm, cadence or ownership. Wholesale supply can come from refinery output or product purchases.",
+      "alignsToProcessGroups": [
+        "DSBP-P-000002"
+      ]
+    },
+    {
+      "id": "cap-price-management",
+      "iri": "https://w3id.org/ds-bp/ontology/capability/price-management",
+      "name": "Price Management",
+      "description": "Ability to establish and check the market-based price inputs used in petroleum purchases and sales.",
+      "sources": [
+        "https://www.iosco.org/library/pubdocs/pdf/IOSCOPD391.pdf",
+        "https://www.sec.gov/Archives/edgar/data/1323468/000110465926021381/glp-20251231x10k.htm",
+        "https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm"
+      ],
+      "scopeNote": "The scope distinguishes obtaining or using a market assessment from publishing the assessment. Rack Price Setting and Retail Sales and Payment are separate terms of this stream.",
+      "alignsToProcessGroups": [
+        "DSBP-P-000455",
+        "DSBP-P-000549"
+      ]
+    },
+    {
+      "id": "cap-product-quality-loss-management",
+      "iri": "https://w3id.org/ds-bp/ontology/capability/product-quality-loss-management",
+      "name": "Product Quality and Loss Management",
+      "description": "Ability to assess petroleum quality against applicable specifications and distinguish physical and apparent product losses at petroleum storage installations.",
+      "sources": [
+        "https://www.colpipe.com/wp-content/uploads/2026/06/FERC-98.74.0.pdf",
+        "https://www.energyinst.org/technical/publications/topics/hydrocarbon-management/hm-32.-guide-to-hydrocarbon-management-at-petroleum-product-marketing-and-distribution-terminals",
+        "https://www.spr.doe.gov/reports/docs/crudeoilassaymanual.pdf"
+      ],
+      "scopeNote": "The Energy Institute's public HM 32 overview distinguishes physical product loss from apparent product loss caused by measurement errors or incorrect or inadequate accounting procedures. HM 32 excludes crude oil storage and handling. Sampling and testing follow the relevant specifications and terms.",
+      "alignsToProcessGroups": [
+        "DSBP-P-000359",
+        "DSBP-P-000377"
+      ]
+    },
+    {
+      "id": "cap-settlement-reconciliation",
+      "iri": "https://w3id.org/ds-bp/ontology/capability/settlement-reconciliation",
+      "name": "Settlement and Reconciliation",
+      "description": "Ability to reconcile trade and movement records and settle amounts due under the applicable terms.",
+      "sources": [
+        "https://www.buckeye.com/wp-content/uploads/2026/10/Master-Agreement-without-confirmation-attached.doc",
+        "https://www.colpipe.com/wp-content/uploads/2026/06/FERC-98.74.0.pdf",
+        "https://www.isda.org/a/d0DDE/commoditieslifecycleevents-april-25.pdf",
+        "https://www.repsol.com/content/dam/repsol-corporate/es/productos-y-servicios/productos/oil-gas-trading/trading-general-terms-conditions-sales-purchases-crude-oil-petroleum-products.pdf"
+      ],
+      "scopeNote": "The terms determine the quantity basis, allowable adjustments and payment obligations. A carrier volume adjustment serves a different purpose from settling the underlying product sale. The April 2012 ISDA paper covers OTC commodity derivatives processing. Its physical oil section describes settlement under individual purchase and sale contracts.",
+      "alignsToProcessGroups": [
+        "DSBP-P-000295",
+        "DSBP-P-000305"
+      ]
+    },
+    {
+      "id": "cap-supply-trading-strategy",
+      "iri": "https://w3id.org/ds-bp/ontology/capability/supply-trading-strategy",
+      "name": "Supply and Trading Strategy",
+      "description": "Ability to choose how to source and trade petroleum supply, such as through term, spot or exchange arrangements, in view of commercial requirements and the feasible sources and terms.",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm",
+        "https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm",
+        "https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm"
+      ],
+      "scopeNote": "The model groups planning choices. The cited disclosures concern feedstock purchasing. Trading approaches outside those arrangements are not evidenced here. Agreeing and executing an individual purchase is a separate activity.",
+      "alignsToProcessGroups": [
+        "DSBP-P-000230",
+        "DSBP-P-000359"
+      ]
+    },
+    {
+      "id": "cap-terminal-transport-execution",
+      "iri": "https://w3id.org/ds-bp/ontology/capability/terminal-transport-execution",
+      "name": "Terminal and Transport Execution",
+      "description": "Ability to receive, load and move petroleum products under the applicable terminal and transport controls.",
+      "sources": [
+        "https://www.colpipe.com/wp-content/uploads/2026/06/FERC-98.74.0.pdf",
+        "https://www.valero.com/sites/default/files/valero-documents/CAA-VMSC-6-21-2022.pdf"
+      ],
+      "scopeNote": "Access, loading and release requirements depend on the facility and mode. Measurement records the actual movement. Loading authorization and scheduling are separate controls.",
+      "alignsToProcessGroups": [
+        "DSBP-P-000295",
+        "DSBP-P-000390",
+        "DSBP-P-000427"
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "stg-market-strategy-formation",
+      "iri": "https://w3id.org/ds-bp/ontology/stage/market-strategy-formation",
+      "name": "Market and Strategy Formation",
+      "description": "The part of the stream that draws on market information to plan supply, determine applicable pricing inputs, and agree and record trades.",
+      "sources": [
+        "https://www.buckeye.com/wp-content/uploads/2026/10/Master-Agreement-without-confirmation-attached.doc",
+        "https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-F/section-23.202",
+        "https://www.eia.gov/outlooks/steo/archives/nov26.pdf",
+        "https://www.iosco.org/library/pubdocs/pdf/IOSCOPD391.pdf",
+        "https://www.phillips66.com/newsroom/how-commercial-helps-phillips-66/",
+        "https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm"
+      ],
+      "scopeNote": "Stage placement is a model interpretation. Market observation, planning, price-input determination and trade agreement serve different decisions and may recur. The US swap recordkeeping example applies to the specified swap transactions of swap dealers and major swap participants. The EIA outlook is a dated forecast. IOSCO covers the stated oil price assessments. The company filings and contracts illustrate individual pricing and trading arrangements. The cited operator account describes one company’s response to changed market conditions.",
+      "sequence": 1,
+      "processes": [
+        {
+          "id": "p-deal-negotiation-capture",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/deal-negotiation-capture",
+          "name": "Deal Negotiation and Capture",
+          "description": "Agree the trade terms with the counterparty and record the executed transaction so its terms can be confirmed and administered.",
+          "sources": [
+            "https://www.buckeye.com/wp-content/uploads/2026/10/Master-Agreement-without-confirmation-attached.doc",
+            "https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-F/section-23.202",
+            "https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-I/section-23.501"
+          ],
+          "scopeNote": "An applicable agreement or law determines which record confirms the trade and when the terms bind. Trade capture and confirmation record the agreed terms. Shipment and payment are evidenced separately, so neither record shows a completed sale. 17 CFR 23.202 and 23.501 govern the specified swap transactions of swap dealers and major swap participants. Physical trades follow their applicable terms and law.",
+          "capabilityId": "cap-deal-capture-contracting",
+          "linkedProcessIds": [
+            "DSBP-P-000238",
+            "DSBP-P-000250"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-market-intelligence-planning",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/market-intelligence-planning",
+          "name": "Market Intelligence and Planning",
+          "description": "Review relevant petroleum supply, demand and price information to prepare or revise commercial planning assumptions.",
+          "sources": [
+            "https://gosenergy.com/fuel-supply-planning-for-peak-demand-periods/",
+            "https://www.eia.gov/outlooks/steo/archives/nov26.pdf",
+            "https://www.eia.gov/petroleum/marketing/monthly/archive/2026/2026_12/pmm_2026_12.php",
+            "https://www.phillips66.com/newsroom/how-commercial-helps-phillips-66/"
+          ],
+          "scopeNote": "Market information supports planning. The business sets the planning interval and data coverage for the decision at hand. Inventory readings and historical consumption may contribute where appropriate.",
+          "capabilityId": "cap-market-intelligence",
+          "linkedProcessIds": [
+            "DSBP-P-000003",
+            "DSBP-P-000400"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-market-price-calculation-validation",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/market-price-calculation-validation",
+          "name": "Market Price Calculation and Validation",
+          "description": "Determine and check market-based price inputs for purchases and sales against the applicable product, market and pricing terms.",
+          "sources": [
+            "https://www.iosco.org/library/pubdocs/pdf/IOSCOPD391.pdf",
+            "https://www.sec.gov/Archives/edgar/data/1323468/000110465926021381/glp-20251231x10k.htm",
+            "https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm"
+          ],
+          "scopeNote": "The reference market value and the price agreed with a customer can differ. Terms may set a fixed price or use an assessment and agreed adjustments. Price-reporting agencies apply their own assessment methods.",
+          "capabilityId": "cap-price-management",
+          "linkedProcessIds": [
+            "DSBP-P-000461",
+            "DSBP-P-000563",
+            "DSBP-P-000604"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-supply-procurement-strategy",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/supply-procurement-strategy",
+          "name": "Supply and Procurement Strategy",
+          "description": "Decide how to source petroleum feedstocks or products by considering supply needs, available sources and feasible commercial arrangements.",
+          "sources": [
+            "https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm",
+            "https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm",
+            "https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm",
+            "https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm"
+          ],
+          "scopeNote": "Term contracts, spot purchases and exchanges are examples. The feasible sources and arrangements vary by site and market. Individual purchases and trades are agreed under Deal Negotiation and Capture.",
+          "capabilityId": "cap-supply-trading-strategy",
+          "linkedProcessIds": [
+            "DSBP-P-000010",
+            "DSBP-P-000262",
+            "DSBP-P-000359"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        }
+      ]
+    },
+    {
+      "id": "stg-execution-operations",
+      "iri": "https://w3id.org/ds-bp/ontology/stage/execution-operations",
+      "name": "Execution and Operations",
+      "description": "The part of the stream that schedules and carries out petroleum movements, checks petroleum quality and, where they apply, sets rack prices and makes retail sales.",
+      "sources": [
+        "https://www.colpipe.com/wp-content/uploads/2026/06/FERC-98.74.0.pdf",
+        "https://www.ecfr.gov/current/title-40/section-1090.1310",
+        "https://www.eia.gov/energyexplained/gasoline/factors-affecting-gasoline-prices.php",
+        "https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf",
+        "https://www.energy.gov/sites/default/files/2023-08/Pipeline%20Backgrounder_FINAL_508.pdf",
+        "https://www.hsgac.senate.gov/wp-content/uploads/imo/media/doc/heminger.pdf",
+        "https://www.sec.gov/Archives/edgar/data/2080921/000119312526015868/d928360dex109.htm",
+        "https://www.valero.com/sites/default/files/valero-documents/CAA-VMSC-6-21-2022.pdf",
+        "https://www.worksafebc.com/en/law-policy/occupational-health-safety/searchable-ohs-regulation/ohs-guidelines/guidelines-part-04#SectionNumber:G4.22.2"
+      ],
+      "scopeNote": "Stage placement is a model interpretation. A nomination, a terminal loading authorization, the physical movement and its measured quantity are distinct. Blending, rack pricing and retail payment apply where the operating arrangement calls for them. The pipeline guide and tariff describe carrier requirements. The terminal access agreement, posted-price contract and rack-pricing testimony are individual examples. The EIA example concerns US gasoline. The retail payment rule concerns British Columbia. For US fuel manufacturers, fuel additive manufacturers and regulated blendstock producers, 40 CFR 1090.1310 sets batch testing requirements. Paragraph (f) and 40 CFR 1090.1315 specify exceptions.",
+      "sequence": 2,
+      "processes": [
+        {
+          "id": "p-logistics-planning-scheduling",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/logistics-planning-scheduling",
+          "name": "Logistics Planning and Scheduling",
+          "description": "Arrange petroleum movements with the applicable carriers or terminals and coordinate nominations and planned shipment times.",
+          "sources": [
+            "https://www.colpipe.com/wp-content/uploads/2026/06/FERC-98.74.0.pdf",
+            "https://www.energy.gov/sites/default/files/2023-08/Pipeline%20Backgrounder_FINAL_508.pdf",
+            "https://www.valero.com/sites/default/files/valero-documents/CAA-VMSC-6-21-2022.pdf"
+          ],
+          "scopeNote": "A nomination requests a movement. The carrier or terminal sets its own schedule and may revise it. Loading authorization and recording actual volumes are distinct controls.",
+          "capabilityId": "cap-logistics-planning-scheduling",
+          "linkedProcessIds": [
+            "DSBP-P-000104",
+            "DSBP-P-000390",
+            "DSBP-P-000429"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-quality-assessment-blending",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/quality-assessment-blending",
+          "name": "Quality Assessment and Blending Operations",
+          "description": "Assess crude or product quality against the applicable specifications and coordinate quality checks for blending where blending applies.",
+          "sources": [
+            "https://www.colpipe.com/wp-content/uploads/2026/06/FERC-98.74.0.pdf",
+            "https://www.ecfr.gov/current/title-40/section-1090.1310",
+            "https://www.eia.gov/energyexplained/gasoline/factors-affecting-gasoline-prices.php",
+            "https://www.spr.doe.gov/reports/docs/crudeoilassaymanual.pdf"
+          ],
+          "scopeNote": "The applicable contract or rule assigns sampling, testing, release and blending responsibilities. Keep quality properties, quantity measurement and product-loss accounting distinct. Under 40 CFR 1090.1310(b), US fuel manufacturers, fuel additive manufacturers and regulated blendstock producers perform the specified measurements before the batch leaves the facility, subject to paragraph (f) and § 1090.1315. Paragraph (e) sets specific checks for gasoline produced at a fuel blending or transmix processing facility.",
+          "capabilityId": "cap-product-quality-loss-management",
+          "linkedProcessIds": [
+            "DSBP-P-000360",
+            "DSBP-P-000377"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-rack-price-setting",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/rack-price-setting",
+          "name": "Rack Price Setting",
+          "description": "Determine the wholesale price a seller offers for a petroleum product at a terminal rack and post it or otherwise make it available to buyers.",
+          "sources": [
+            "https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf",
+            "https://www.hsgac.senate.gov/wp-content/uploads/imo/media/doc/heminger.pdf",
+            "https://www.sec.gov/Archives/edgar/data/1641472/000119312515273122/d900375dex104.htm",
+            "https://www.sec.gov/Archives/edgar/data/1741220/000164117225025975/form1-sa.htm",
+            "https://www.sec.gov/Archives/edgar/data/2080921/000119312526015868/d928360dex109.htm"
+          ],
+          "scopeNote": "The rack price is a wholesale price. How a seller calculates and authorizes it varies by company and is outside this definition. A posted rack price can be a component of the amount charged under a contract. Contracts differ on which posted price applies, for example the price in effect at delivery or when loading begins, and on adjustments. A benchmark assessment and a retail pump price are different prices.",
+          "capabilityId": "cap-channel-pricing-sales",
+          "linkedProcessIds": [
+            "DSBP-P-000563"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-retail-sales-payment",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/retail-sales-payment",
+          "name": "Retail Sales and Payment",
+          "description": "Retail sale of fuel to the public and completion of the payment transaction.",
+          "sources": [
+            "https://www.eia.gov/energyexplained/gasoline/factors-affecting-gasoline-prices.php",
+            "https://www.nist.gov/system/files/documents/2026/01/02/2026-HB-44-Full_Document-20260102.pdf",
+            "https://www.worksafebc.com/en/law-policy/occupational-health-safety/searchable-ohs-regulation/ohs-guidelines/guidelines-part-04#SectionNumber:G4.22.2"
+          ],
+          "scopeNote": "A retail outlet may be operated by a refiner or by an independent retailer. One condition of the NIST Handbook 44 exemption for dispensers offering a post-delivery unit-price discount is that all purchases of fuel are accompanied by a receipt recorded by the system.",
+          "capabilityId": "cap-channel-pricing-sales",
+          "linkedProcessIds": [
+            "DSBP-P-000549",
+            "DSBP-P-000574"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-terminal-transport-operations",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/terminal-transport-operations",
+          "name": "Terminal and Transport Operations",
+          "description": "Carry out scheduled petroleum receipts, loading or movement under the applicable controls and record the measured quantity of each movement.",
+          "sources": [
+            "https://bp.com/content/dam/bp/business-sites/en/global/bp-supply-trading-and-shipping/documents/goa-gtc-2020.pdf",
+            "https://www.colpipe.com/wp-content/uploads/2026/06/FERC-98.74.0.pdf",
+            "https://www.valero.com/sites/default/files/valero-documents/CAA-VMSC-6-21-2022.pdf"
+          ],
+          "scopeNote": "Terminal access and loading rules depend on the facility and mode. The terminal or carrier measures the physical movement as applicable. Applying a measured quantity to a trade for invoicing follows the contract and belongs to settlement.",
+          "capabilityId": "cap-terminal-transport-execution",
+          "linkedProcessIds": [
+            "DSBP-P-000295",
+            "DSBP-P-000395",
+            "DSBP-P-000427"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        }
+      ]
+    },
+    {
+      "id": "stg-risk-performance-control",
+      "iri": "https://w3id.org/ds-bp/ontology/stage/risk-performance-control",
+      "name": "Risk, Performance, and Control",
+      "description": "The part of the stream that monitors commercial positions, settles and reconciles trades, and analyzes variances against plans.",
+      "sources": [
+        "https://www.buckeye.com/wp-content/uploads/2026/10/Master-Agreement-without-confirmation-attached.doc",
+        "https://www.colpipe.com/wp-content/uploads/2026/06/FERC-98.74.0.pdf",
+        "https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-J/section-23.600",
+        "https://www.isda.org/a/d0DDE/commoditieslifecycleevents-april-25.pdf",
+        "https://www.sec.gov/Archives/edgar/data/0001510295/000151029526000071/mpc-20260930.htm",
+        "https://www.sec.gov/Archives/edgar/data/1035002/000162828026067679/vlo-20260930.htm",
+        "https://www.sec.gov/Archives/edgar/data/1534701/000153470126000037/psx-20260930.htm",
+        "https://www.sec.gov/Archives/edgar/data/1694426/000162828026028274/dk-20260331.htm",
+        "https://www1.eere.energy.gov/manufacturing/eguide/iso_step_4_1.html"
+      ],
+      "scopeNote": "Stage placement is a model interpretation. Risk controls can apply before execution and while other work proceeds. Settlement and plan-versus-actual analysis serve different outcomes. The cited US rule, 17 CFR 23.600, applies to the swaps activities of swap dealers and major swap participants. The settlement sources describe individual contracts, carrier arrangements and examples for particular products. The refiner disclosures cover segment-level financial comparisons. The Department of Energy guide concerns energy management across sectors. The April 2012 ISDA paper covers OTC commodity derivatives processing. Its physical oil section describes settlement under individual purchase and sale contracts.",
+      "sequence": 3,
+      "processes": [
+        {
+          "id": "p-performance-tracking-analysis",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/performance-tracking-analysis",
+          "name": "Performance Tracking and Analysis",
+          "description": "Compare commercial and operational results with the applicable plan for the completed period, identify and analyze important variances and use the findings to improve future plans.",
+          "sources": [
+            "https://www.sec.gov/Archives/edgar/data/0001510295/000151029526000071/mpc-20260930.htm",
+            "https://www.sec.gov/Archives/edgar/data/1035002/000162828026067679/vlo-20260930.htm",
+            "https://www.sec.gov/Archives/edgar/data/1534701/000153470126000037/psx-20260930.htm",
+            "https://www1.eere.energy.gov/manufacturing/eguide/iso_step_4_1.html"
+          ],
+          "scopeNote": "Use the plan and assumptions in force for the period being assessed. A separate hindsight or retrospective model, where a business uses one, is outside this definition. The definition names no process that receives the findings. The core retains Regional Backcasting and Distribution Backcasting as distinct comparisons.",
+          "capabilityId": "cap-performance-management-backcasting",
+          "linkedProcessIds": [
+            "DSBP-P-000156",
+            "DSBP-P-000208"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-risk-management-position-monitoring",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/risk-management-position-monitoring",
+          "name": "Risk Management and Position Monitoring",
+          "description": "Measure and monitor market and counterparty credit exposures on commercial positions against applicable risk limits.",
+          "sources": [
+            "https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-J/section-23.600",
+            "https://www.sec.gov/Archives/edgar/data/1694426/000162828026028274/dk-20260331.htm"
+          ],
+          "scopeNote": "The trading activity and relevant controls determine the valuation sources, measures, timing and escalation rules. In the United States, the independent risk management unit and the specified measurement obligations in 17 CFR 23.600 apply to the swaps activities of swap dealers and major swap participants.",
+          "capabilityId": "cap-commercial-risk-position-management",
+          "linkedProcessIds": [
+            "DSBP-P-000263"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-settlement-post-trade-reconciliation",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/settlement-post-trade-reconciliation",
+          "name": "Settlement and Post-Trade Reconciliation",
+          "description": "Reconcile trade terms with actual movement, invoice and adjustment records, and settle amounts due under the applicable terms.",
+          "sources": [
+            "https://bp.com/content/dam/bp/business-sites/en/global/bp-supply-trading-and-shipping/documents/goa-gtc-2020.pdf",
+            "https://www.buckeye.com/wp-content/uploads/2026/10/Master-Agreement-without-confirmation-attached.doc",
+            "https://www.colpipe.com/wp-content/uploads/2026/06/FERC-98.74.0.pdf",
+            "https://www.isda.org/a/d0DDE/commoditieslifecycleevents-april-25.pdf",
+            "https://www.repsol.com/content/dam/repsol-corporate/es/productos-y-servicios/productos/oil-gas-trading/trading-general-terms-conditions-sales-purchases-crude-oil-petroleum-products.pdf"
+          ],
+          "scopeNote": "The contract or tariff sets the quantity basis and payment conditions. Where the contract allows, a seller may issue a provisional invoice when the price or quantity is not yet final, and a final invoice follows. Carrier delivery adjustments are settled under the carrier's tariff. The April 2012 ISDA paper covers OTC commodity derivatives processing. Its physical oil section describes settlement under individual purchase and sale contracts.",
+          "capabilityId": "cap-settlement-reconciliation",
+          "linkedProcessIds": [
+            "DSBP-P-000295",
+            "DSBP-P-000305"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        }
+      ]
+    }
+  ],
+  "flows": []
+}

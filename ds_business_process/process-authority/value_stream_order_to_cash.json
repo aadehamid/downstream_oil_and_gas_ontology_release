@@ -1,0 +1,1168 @@
+{
+  "id": "vs-order-to-cash",
+  "iri": "https://w3id.org/ds-bp/ontology/stream/order-to-cash",
+  "name": "Order to Cash",
+  "description": "Maintain the reference data and commercial terms that support sales, issue quotations, manage customer orders and coordinate fulfilment, issue or record invoices, receive customer payments and apply them to receivables, and complete the period's receivables and revenue accounting. Manage customer credit, collection of unpaid receivables and disputes where they apply.",
+  "sources": [
+    "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html",
+    "https://dof.ca.gov/media/docs/accounting/fiscal-resources-for-accounting/Accounts-Receivable-and-Reimbursement-Reconciliation.pdf",
+    "https://explore.fednow.org/resources/customer-payment-flow.pdf",
+    "https://nacm.org/pdfs/webinars/Credit-Policy-Webinar-20181105.pdf",
+    "https://service.unece.org/trade/untdid/d11a/trmd/comdis_c.htm",
+    "https://service.unece.org/trade/untdid/d11a/trmd/partin_c.htm",
+    "https://service.unece.org/trade/untdid/d11a/trmd/prodat_c.htm",
+    "https://service.unece.org/trade/untdid/d11a/trmd/remadv_c.htm",
+    "https://standards.aasb.gov.au/aasb-15-mar-2020",
+    "https://standards.aasb.gov.au/node/3451",
+    "https://unece.org/fileadmin/DAM/trade/untdid/d17a/trmd/pricat_c.htm",
+    "https://www.ecfr.gov/current/title-41/part-105-55",
+    "https://www.gov.uk/government/publications/help-with-vat-compliance-controls-guidelines-for-compliance-gfc8/vat-reporting-part-7",
+    "https://www.rfsuny.org/media/rfsuny/procedures/cash_monitoring-reconciling-unapplied-cash-receipts_pro.pdf",
+    "https://www.sec.gov/Archives/edgar/data/1552000/000155200016000145/ex105supplyagreement.htm",
+    "https://www.worldfuel.com/wp-content/uploads/2026/09/202609_GSD_OTH_NAM_PDF_land-refined-products-north-america-general-terms-and-conditions.pdf",
+    "https://x12.org/products/transaction-sets"
+  ],
+  "scopeNote": "This reference value stream describes the seller's work that supports sales and the receivables that result. The stage order is the reference model's arrangement. The stream has several entry points. A request for quotation or an order can start its respective exchange under the applicable terms. Reference data, commercial terms, credit policy and period close can serve several transactions and may begin independently of a request for quotation or an order. The applicable agreement, the seller's controls and the reporting framework determine which activities apply and when.",
+  "meta": {
+    "ontology": "https://w3id.org/ds-bp/ontology/modules/value-stream"
+  },
+  "trigger": "The seller starts commercial work on a prospective or agreed sale. Reference-data setup, work on commercial terms and credit policy, and period close are supporting work that can start separately where it occurs.",
+  "outcome": "Sales and receivables are accounted for under the applicable rules. Payments received are applied where possible. Outstanding and unapplied amounts and any open disputes have a recorded status.",
+  "capabilities": [
+    {
+      "id": "cap-otc-billing",
+      "iri": "https://w3id.org/ds-bp/ontology/capability/otc-billing",
+      "name": "Billing",
+      "description": "Ability to prepare and issue invoices to customers, issue invoices for billing cases that need separate handling, record amounts due from self-billed invoices that customers issue on the seller's behalf, and apply the applicable tax determinations and record the resulting tax liabilities, where applicable.",
+      "sources": [
+        "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html",
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02006L0112-20201126",
+        "https://standards.aasb.gov.au/aasb-15-mar-2020"
+      ],
+      "scopeNote": "The grouping is a model interpretation. UBL describes invoice exchange and self-billing. AASB 15 illustrates accounting for amounts due under one framework. The EU VAT Directive supplies an example of liability and recordkeeping rules. The model assigns applying governed tax determinations here. The Tax function sets the tax positions and rules.",
+      "alignsToProcessGroups": [
+        "DSBP-P-000633"
+      ]
+    },
+    {
+      "id": "cap-otc-cash-application",
+      "iri": "https://w3id.org/ds-bp/ontology/capability/otc-cash-application",
+      "name": "Receipt",
+      "description": "Ability to identify and record payments received from customers, use payers' remittance advice to allocate them, apply receipts to receivables, investigate receipts that cannot yet be applied, and compare payment and settlement records with transaction records.",
+      "sources": [
+        "https://dof.ca.gov/media/docs/accounting/fiscal-resources-for-accounting/Accounts-Receivable-and-Reimbursement-Reconciliation.pdf",
+        "https://explore.fednow.org/resources/customer-payment-flow.pdf",
+        "https://service.unece.org/trade/untdid/d11a/trmd/remadv_c.htm",
+        "https://www.rfsuny.org/media/rfsuny/procedures/cash_monitoring-reconciling-unapplied-cash-receipts_pro.pdf"
+      ],
+      "scopeNote": "The grouping is a model interpretation. REMADV describes advice. The FedNow example distinguishes payment availability and notification. The SUNY and California procedures illustrate unapplied receipts and reconciliation. Settlement here means reconciling bank or acquirer files with receivable positions.",
+      "alignsToProcessGroups": [
+        "DSBP-P-000639"
+      ]
+    },
+    {
+      "id": "cap-otc-close",
+      "iri": "https://w3id.org/ds-bp/ontology/capability/otc-close",
+      "name": "Close",
+      "description": "Ability to complete period-end receivables and revenue accounting, assess credit losses, and reconcile the receivables subledger and indirect tax balances.",
+      "sources": [
+        "https://dof.ca.gov/media/docs/accounting/fiscal-resources-for-accounting/Accounts-Receivable-and-Reimbursement-Reconciliation.pdf",
+        "https://standards.aasb.gov.au/aasb-15-mar-2020",
+        "https://standards.aasb.gov.au/node/3451",
+        "https://www.gov.uk/government/publications/help-with-vat-compliance-controls-guidelines-for-compliance-gfc8/vat-reporting-part-7"
+      ],
+      "scopeNote": "The grouping is a model interpretation. The California procedure illustrates subledger reconciliation. AASB standards illustrate revenue and credit-loss accounting. HMRC guidance illustrates VAT reconciliation in its regime. The applicable accounting and tax rules govern the work.",
+      "alignsToProcessGroups": [
+        "DSBP-P-000639",
+        "DSBP-P-000651"
+      ]
+    },
+    {
+      "id": "cap-otc-collections",
+      "iri": "https://w3id.org/ds-bp/ontology/capability/otc-collections",
+      "name": "Collection",
+      "description": "Ability to assess unpaid receivables by age, set attainable collection goals, follow up on overdue amounts, negotiate authorized settlements of undisputed balances, and refer unpaid amounts for legal action where law and authority allow. Disputed balances stay with their dispute owners.",
+      "sources": [
+        "https://dof.ca.gov/media/docs/accounting/fiscal-resources-for-accounting/Accounts-Receivable-and-Reimbursement-Reconciliation.pdf",
+        "https://nacm.org/pdfs/white-papers/Whitepaper-Metrics-apr23.pdf",
+        "https://www.ecfr.gov/current/title-31/subtitle-B/chapter-IX/part-904/section-904.1",
+        "https://www.ecfr.gov/current/title-41/part-105-55"
+      ],
+      "scopeNote": "The grouping is a model interpretation. The California procedure illustrates aging, the NACM report illustrates goal-setting, and US federal debt rules illustrate follow-up, compromise and legal referral in their own scopes.",
+      "alignsToProcessGroups": [
+        "DSBP-P-000646"
+      ]
+    },
+    {
+      "id": "cap-otc-customer-credit",
+      "iri": "https://w3id.org/ds-bp/ontology/capability/otc-customer-credit",
+      "name": "Credit and Risk",
+      "description": "Ability to maintain credit policy, assess customer credit risk, establish credit limits and credit risk classifications, review credit limits and, where the credit policy provides for it, credit risk classifications, monitor exposure against limits, withdraw and restore eligibility to buy on credit, and assess aggregate credit exposure and its concentration across the seller's customers.",
+      "sources": [
+        "https://nacm.org/pdfs/webinars/Credit-Policy-Webinar-20181105.pdf",
+        "https://v.icbc.com.cn/userfiles/resources/icbc/haiwai/abudhabi/abudhabifinancialstatementsfortheyearended31december2023.pdf",
+        "https://www.phillips66lubricants.com/terms-conditions/",
+        "https://www.sec.gov/Archives/edgar/data/1510295/000151029525000012/mpc-20241231.htm",
+        "https://www.sec.gov/Archives/edgar/data/1534701/000153470125000074/psx-20241231.htm",
+        "https://www.sec.gov/Archives/edgar/data/1562039/000156203913000011/a09-2012ex107csta2.htm",
+        "https://www.valero.com/sites/default/files/valero-documents/2023-Valero-GTC-US-Domestic-Final.pdf",
+        "https://www.worldfuel.com/wp-content/uploads/2026/09/202609_GSD_OTH_NAM_PDF_land-refined-products-north-america-general-terms-and-conditions.pdf"
+      ],
+      "scopeNote": "The grouping is a model interpretation. The operator disclosures illustrate credit exposure and limits. NACM guidance describes credit policy and risk profiles. Reviewing a risk classification applies where the seller's policy provides for it. Collecting unpaid receivables and accounting for credit losses are separate.",
+      "alignsToProcessGroups": [
+        "DSBP-P-000618"
+      ]
+    },
+    {
+      "id": "cap-otc-disputes",
+      "iri": "https://w3id.org/ds-bp/ontology/capability/otc-disputes",
+      "name": "Dispute",
+      "description": "Ability to investigate claims and deductions, coordinate authorized resolutions, instruct the related billing actions, and identify the causes of substantiated issues for corrective action.",
+      "sources": [
+        "https://committee.iso.org/files/live/sites/tc176/files/PDF%20APG%20New%20Disclaimer%2012-2023/ISO-TC%20176-TF_APG-CustomerComplaints.pdf",
+        "https://service.unece.org/trade/untdid/d11a/trmd/comdis_c.htm",
+        "https://service.unece.org/trade/untdid/d11a/trmd/remadv_c.htm",
+        "https://x12.org/products/transaction-sets"
+      ],
+      "scopeNote": "The grouping is a model interpretation. COMDIS and REMADV describe claims and adjustment exchanges. X12 describes trade adjustments. The ISO Auditing Practices Group describes causes and corrective actions for substantiated nonconformities. Dispute instructs authorized billing under DSBP-DEC-0139.",
+      "alignsToProcessGroups": [
+        "DSBP-P-000646"
+      ]
+    },
+    {
+      "id": "cap-otc-master-data-management",
+      "iri": "https://w3id.org/ds-bp/ontology/capability/otc-master-data-management",
+      "name": "Master Data Management",
+      "description": "Ability to maintain the customer, product, price and discount, and tax reference data that transactions use, and to maintain workflow definitions.",
+      "sources": [
+        "https://service.unece.org/trade/untdid/d11a/trmd/partin_c.htm",
+        "https://service.unece.org/trade/untdid/d11a/trmd/prodat_c.htm",
+        "https://unece.org/fileadmin/DAM/trade/untdid/d17a/trmd/pricat_c.htm",
+        "https://www.omg.org/spec/BPMN/2.0.2/PDF"
+      ],
+      "scopeNote": "The grouping is a model interpretation. The standards describe the information and workflow definitions. The capability covers workflow definitions alongside reference data.",
+      "alignsToProcessGroups": [
+        "DSBP-P-000596"
+      ]
+    },
+    {
+      "id": "cap-otc-order-management",
+      "iri": "https://w3id.org/ds-bp/ontology/capability/otc-order-management",
+      "name": "Order and Fulfilment",
+      "description": "Ability to capture and validate customer orders, manage changes and commercial release, coordinate fulfilment, track order status and forecasts, and manage returns when the applicable terms allow them.",
+      "sources": [
+        "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html",
+        "https://service.unece.org/trade/untdid/d11a/trmd/retins_c.htm",
+        "https://unece.org/fileadmin/DAM/trade/untdid/d11a/trmd/retann_c.htm",
+        "https://unece.org/fileadmin/DAM/trade/untdid/d17a/trmd/delfor_c.htm",
+        "https://x12.org/products/transaction-sets"
+      ],
+      "scopeNote": "The grouping is a model interpretation. This scope covers forecasts the buyer communicates and their status. Physical execution belongs to the processes accountable for it.",
+      "alignsToProcessGroups": [
+        "DSBP-P-000611"
+      ]
+    },
+    {
+      "id": "cap-otc-quote-sale",
+      "iri": "https://w3id.org/ds-bp/ontology/capability/otc-quote-sale",
+      "name": "Quote and Sale",
+      "description": "Ability to maintain commercial policies and payment methods, plus customer financing options where part of the commercial offering. The capability also covers issuing quotations and renewal terms, establishing agreed commercial terms and contracts, planning and monitoring sales revenue, and analyzing customer profitability.",
+      "sources": [
+        "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html",
+        "https://fuel.premierpetroleum.com/tindell-marketing-financing-solutions/",
+        "https://www.accaglobal.com/content/dam/ACCA_Global/Technical/Guides/Budgeting.doc",
+        "https://www.accaglobal.com/content/dam/ACCA_Global/Technical/fin/Profitability-and-cost-analysis-An-Eye-on-Value.pdf",
+        "https://www.legislation.gov.au/F2017L00223/2025-02-22/2025-02-22/text/original/epub/OEBPS/document_1/document_1.html",
+        "https://www.phillips66lubricants.com/terms-conditions/",
+        "https://www.sec.gov/Archives/edgar/data/1552000/000155200016000145/ex105supplyagreement.htm",
+        "https://www.sec.gov/Archives/edgar/data/1562039/000156203913000011/a09-2012ex107csta2.htm",
+        "https://www.valero.com/sites/default/files/valero-documents/2023-Valero-GTC-US-Domestic-Final.pdf",
+        "https://www.worldfuel.com/wp-content/uploads/2026/09/202609_GSD_OTH_NAM_PDF_land-refined-products-north-america-general-terms-and-conditions.pdf"
+      ],
+      "scopeNote": "The grouping is a model interpretation. UBL describes quotations. The applicable terms and law govern contracts and renewal. Financing is conditional and separate from deciding customer credit. The revenue plan and profitability analysis support commercial work.",
+      "alignsToProcessGroups": [
+        "DSBP-P-000604"
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "stg-otc-master-data",
+      "iri": "https://w3id.org/ds-bp/ontology/stage/otc-master-data",
+      "name": "Master Data Management",
+      "description": "Maintain the customer, price and discount, product, and tax reference data used in Order to Cash, and maintain the definitions of the workflows that support its transactions.",
+      "sources": [
+        "https://service.unece.org/trade/untdid/d11a/trmd/partin_c.htm",
+        "https://service.unece.org/trade/untdid/d11a/trmd/prodat_c.htm",
+        "https://unece.org/fileadmin/DAM/trade/untdid/d17a/trmd/pricat_c.htm",
+        "https://www.omg.org/spec/BPMN/2.0.2/PDF"
+      ],
+      "scopeNote": "This supporting stage and its place in the sequence are model interpretations. Maintenance can recur while transactions are in progress. The cited standards describe the data and workflow definitions, and the model places their maintenance here.",
+      "sequence": 1,
+      "processes": [
+        {
+          "id": "p-otc-maintain-customer-master",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-maintain-customer-master",
+          "name": "Maintain Customer Master",
+          "description": "Create and update customer reference records that identify the customer and describe the party information used in commercial transactions.",
+          "sources": [
+            "https://service.unece.org/trade/untdid/d11a/trmd/partin_c.htm"
+          ],
+          "scopeNote": "The reference records support transactions. Transaction approval and decisions about credit and tax treatment are separate activities.",
+          "capabilityId": "cap-otc-master-data-management",
+          "linkedProcessIds": [
+            "DSBP-P-000597"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-otc-maintain-price-discount-master",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-maintain-price-discount-master",
+          "name": "Maintain Price and Discount Master",
+          "description": "Maintain the reference prices and discounts offered for products and the standing conditions under which they apply.",
+          "sources": [
+            "https://unece.org/fileadmin/DAM/trade/untdid/d17a/trmd/pricat_c.htm"
+          ],
+          "scopeNote": "Standing conditions are a model interpretation. Negotiating terms for a specific sale and investigating a disputed price are separate activities.",
+          "capabilityId": "cap-otc-master-data-management",
+          "linkedProcessIds": [
+            "DSBP-P-000598"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-otc-maintain-product-master",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-maintain-product-master",
+          "name": "Maintain Product Master",
+          "description": "Create and maintain the reference data used to identify and describe the products offered to customers.",
+          "sources": [
+            "https://service.unece.org/trade/untdid/d11a/trmd/prodat_c.htm"
+          ],
+          "scopeNote": "Commercial terms are covered by the applicable commercial processes. This process covers product identity and description.",
+          "capabilityId": "cap-otc-master-data-management",
+          "linkedProcessIds": [
+            "DSBP-P-000599"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-otc-maintain-tax-master",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-maintain-tax-master",
+          "name": "Maintain Tax Master",
+          "description": "Maintain the tax types, categories, rates and exemptions held as reference data for Order to Cash transactions.",
+          "sources": [
+            "https://unece.org/fileadmin/DAM/trade/untdid/d17a/trmd/pricat_c.htm"
+          ],
+          "scopeNote": "PRICAT supports the field meanings. Determining or posting tax for an individual transaction belongs to separate processes.",
+          "capabilityId": "cap-otc-master-data-management",
+          "linkedProcessIds": [
+            "DSBP-P-000600"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-otc-maintain-workflows",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-maintain-workflows",
+          "name": "Maintain Workflows",
+          "description": "Maintain the definitions of the workflows that support Order to Cash transactions, including their activities, sequence and branching points.",
+          "sources": [
+            "https://www.omg.org/spec/BPMN/2.0.2/PDF"
+          ],
+          "scopeNote": "BPMN supports the represented activities and flow. Maintaining the definitions and placing that maintenance in this stage are model interpretations. Deciding an individual transaction is separate.",
+          "capabilityId": "cap-otc-master-data-management",
+          "linkedProcessIds": [
+            "DSBP-P-000601"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        }
+      ]
+    },
+    {
+      "id": "stg-otc-quote-sale",
+      "iri": "https://w3id.org/ds-bp/ontology/stage/otc-quote-sale",
+      "name": "Quote and Sale",
+      "description": "Maintain the seller's commercial policies and payment methods, plus customer financing options where part of the commercial offering. Issue quotations and renewal terms, establish agreed commercial terms and contracts, prepare and monitor the revenue plan, and analyze customer profitability.",
+      "sources": [
+        "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html",
+        "https://fuel.premierpetroleum.com/tindell-marketing-financing-solutions/",
+        "https://www.accaglobal.com/content/dam/ACCA_Global/Technical/Guides/Budgeting.doc",
+        "https://www.accaglobal.com/content/dam/ACCA_Global/Technical/fin/Profitability-and-cost-analysis-An-Eye-on-Value.pdf",
+        "https://www.legislation.gov.au/F2017L00223/2025-02-22/2025-02-22/text/original/epub/OEBPS/document_1/document_1.html",
+        "https://www.phillips66lubricants.com/terms-conditions/",
+        "https://www.sec.gov/Archives/edgar/data/1552000/000155200016000145/ex105supplyagreement.htm",
+        "https://www.sec.gov/Archives/edgar/data/1562039/000156203913000011/a09-2012ex107csta2.htm",
+        "https://www.valero.com/sites/default/files/valero-documents/2023-Valero-GTC-US-Domestic-Final.pdf",
+        "https://www.worldfuel.com/wp-content/uploads/2026/09/202609_GSD_OTH_NAM_PDF_land-refined-products-north-america-general-terms-and-conditions.pdf"
+      ],
+      "scopeNote": "The grouping is a model interpretation. UBL describes quotations. The applicable terms and law govern contracts and renewal. Financing is conditional and separate from deciding customer credit. The revenue plan and profitability analysis support commercial work.",
+      "sequence": 2,
+      "processes": [
+        {
+          "id": "p-otc-analyze-customer-profitability",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-analyze-customer-profitability",
+          "name": "Analyze Customer Profitability",
+          "description": "Allocate revenues and costs to customers on an agreed basis and compare them to assess customer profitability.",
+          "sources": [
+            "https://www.accaglobal.com/content/dam/ACCA_Global/Technical/fin/Profitability-and-cost-analysis-An-Eye-on-Value.pdf"
+          ],
+          "scopeNote": "The accounting guidance illustrates allocation and comparison by customer. The period and allocation basis follow the defined analysis.",
+          "capabilityId": "cap-otc-quote-sale",
+          "linkedProcessIds": [
+            "DSBP-P-000609"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-otc-define-financing-payment-methods",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-define-financing-payment-methods",
+          "name": "Define Financing and Payment Methods",
+          "description": "Define the payment methods and payment conditions the seller makes available to customers under its commercial terms and, where a customer financing arrangement forms part of its commercial offering, the financing options it offers or arranges for customers.",
+          "sources": [
+            "https://fuel.premierpetroleum.com/tindell-marketing-financing-solutions/",
+            "https://www.legislation.gov.au/F2017L00223/2025-02-22/2025-02-22/text/original/epub/OEBPS/document_1/document_1.html",
+            "https://www.sec.gov/Archives/edgar/data/1562039/000156203913000011/a09-2012ex107csta2.htm",
+            "https://www.valero.com/sites/default/files/valero-documents/2023-Valero-GTC-US-Domestic-Final.pdf",
+            "https://www.worldfuel.com/wp-content/uploads/2026/09/202609_GSD_OTH_NAM_PDF_land-refined-products-north-america-general-terms-and-conditions.pdf"
+          ],
+          "scopeNote": "The placement is a model interpretation. The Oilcode and operator terms illustrate payment conditions. The cited supplier programme illustrates equipment and working-capital financing offered to customers. A financing arrangement stays separate from trade credit, prepayment, letters of credit and other credit support. The example leaves financing of product sales, lender identity and approval authority outside the definition.",
+          "capabilityId": "cap-otc-quote-sale",
+          "linkedProcessIds": [
+            "DSBP-P-000608"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-otc-develop-monitor-revenue-plan",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-develop-monitor-revenue-plan",
+          "name": "Develop and Monitor Revenue Plan",
+          "description": "Prepare the seller's plan of expected sales revenue from its sales forecasts and compare actual revenue with the plan over the planning period.",
+          "sources": [
+            "https://www.accaglobal.com/content/dam/ACCA_Global/Technical/Guides/Budgeting.doc"
+          ],
+          "scopeNote": "The placement and sales revenue planning period are model choices. ACCA guidance illustrates using a forecast to prepare a plan and comparing actual income with budget. The seller's plan is distinct from an order forecast communicated by the buyer.",
+          "capabilityId": "cap-otc-quote-sale",
+          "linkedProcessIds": [
+            "DSBP-P-000607"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-otc-establish-commercial-terms-contracts",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-establish-commercial-terms-contracts",
+          "name": "Establish Commercial Terms and Contracts",
+          "description": "Prepare and agree with the customer the standing commercial terms under which the customer transacts, and record the resulting agreement.",
+          "sources": [
+            "https://www.sec.gov/Archives/edgar/data/1552000/000155200016000145/ex105supplyagreement.htm",
+            "https://www.sec.gov/Archives/edgar/data/1562039/000156203913000011/a09-2012ex107csta2.htm"
+          ],
+          "scopeNote": "Standing terms cover a continuing arrangement, such as its term, volume and price. Deal-level contracting and order acceptance belong to DSBP-P-000560.",
+          "capabilityId": "cap-otc-quote-sale",
+          "linkedProcessIds": [
+            "DSBP-P-000605"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-otc-issue-quotes-renewals",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-issue-quotes-renewals",
+          "name": "Issue Quotes and Renewals",
+          "description": "Prepare and communicate quotations to customers, and communicate the terms on which an existing sales arrangement may be renewed or extended where renewal is available.",
+          "sources": [
+            "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html",
+            "https://www.legislation.gov.au/F2017L00223/2025-02-22/2025-02-22/text/original/epub/OEBPS/document_1/document_1.html"
+          ],
+          "scopeNote": "UBL describes the quotation exchange. The Australian Oilcode illustrates the conditions for renewing a fuel re-selling agreement in that jurisdiction. The applicable terms govern whether renewal is available.",
+          "capabilityId": "cap-otc-quote-sale",
+          "linkedProcessIds": [
+            "DSBP-P-000606"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-otc-maintain-commercial-policies",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-maintain-commercial-policies",
+          "name": "Maintain Commercial Policies",
+          "description": "Maintain the seller's standing commercial terms and the rules for which of those terms it offers to customers.",
+          "sources": [
+            "https://www.phillips66lubricants.com/terms-conditions/",
+            "https://www.valero.com/sites/default/files/valero-documents/2023-Valero-GTC-US-Domestic-Final.pdf",
+            "https://www.worldfuel.com/wp-content/uploads/2026/09/202609_GSD_OTH_NAM_PDF_land-refined-products-north-america-general-terms-and-conditions.pdf"
+          ],
+          "scopeNote": "The grouping is a model interpretation. The operator terms give examples of standing commercial terms. Credit policy governs whether a customer may buy on credit.",
+          "capabilityId": "cap-otc-quote-sale",
+          "linkedProcessIds": [
+            "DSBP-P-000602"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        }
+      ]
+    },
+    {
+      "id": "stg-otc-credit-risk",
+      "iri": "https://w3id.org/ds-bp/ontology/stage/otc-credit-risk",
+      "name": "Credit and Risk",
+      "description": "Maintain credit policies, assess customers' creditworthiness, establish credit limits and credit risk classifications, review credit limits and, where the credit policy provides for it, credit risk classifications, monitor credit exposure against limits, withdraw and restore eligibility to buy on credit, and assess aggregate credit exposure and its concentration across the seller's customers.",
+      "sources": [
+        "https://nacm.org/pdfs/webinars/Credit-Policy-Webinar-20181105.pdf",
+        "https://v.icbc.com.cn/userfiles/resources/icbc/haiwai/abudhabi/abudhabifinancialstatementsfortheyearended31december2023.pdf",
+        "https://www.phillips66lubricants.com/terms-conditions/",
+        "https://www.sec.gov/Archives/edgar/data/1510295/000151029525000012/mpc-20241231.htm",
+        "https://www.sec.gov/Archives/edgar/data/1534701/000153470125000074/psx-20241231.htm",
+        "https://www.sec.gov/Archives/edgar/data/1562039/000156203913000011/a09-2012ex107csta2.htm",
+        "https://www.valero.com/sites/default/files/valero-documents/2023-Valero-GTC-US-Domestic-Final.pdf",
+        "https://www.worldfuel.com/wp-content/uploads/2026/09/202609_GSD_OTH_NAM_PDF_land-refined-products-north-america-general-terms-and-conditions.pdf"
+      ],
+      "scopeNote": "The grouping is a model interpretation. The operator disclosures illustrate credit exposure and limits. NACM guidance describes credit policy and risk profiles. Reviewing a risk classification applies where the seller's policy provides for it. Collecting unpaid receivables and accounting for credit losses are separate.",
+      "sequence": 3,
+      "processes": [
+        {
+          "id": "p-otc-analyze-portfolio-credit-risk",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-analyze-portfolio-credit-risk",
+          "name": "Analyze Portfolio Credit Risk",
+          "description": "Assess aggregate credit exposure and its concentration across the seller's customers.",
+          "sources": [
+            "https://www.sec.gov/Archives/edgar/data/1534701/000153470125000074/psx-20241231.htm"
+          ],
+          "scopeNote": "The grouping is a model interpretation. The cited issuer disclosure illustrates concentration in one trade receivables portfolio. The example provides no general threshold, ownership rule, calculation method or review frequency. Credit-loss accounting belongs to Close.",
+          "capabilityId": "cap-otc-customer-credit",
+          "linkedProcessIds": [
+            "DSBP-P-000622"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-otc-customer-closure-reinstatement",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-customer-closure-reinstatement",
+          "name": "Perform Customer Closure and Reinstatement",
+          "description": "Withdraw or suspend a customer's eligibility to buy on credit where the applicable credit terms or policy allow, and restore it only through a credit approval under those terms or policy.",
+          "sources": [
+            "https://www.phillips66lubricants.com/terms-conditions/",
+            "https://www.sec.gov/Archives/edgar/data/1562039/000156203913000011/a09-2012ex107csta2.htm",
+            "https://www.valero.com/sites/default/files/valero-documents/2023-Valero-GTC-US-Domestic-Final.pdf",
+            "https://www.worldfuel.com/wp-content/uploads/2026/09/202609_GSD_OTH_NAM_PDF_land-refined-products-north-america-general-terms-and-conditions.pdf"
+          ],
+          "scopeNote": "Eligibility concerns buying on credit. The examples illustrate withdrawal of credit availability and approval under the applicable terms. Resuming deliveries or approving an individual transaction does not reinstate a closed credit line. The conditions for reinstating a closed line remain open.",
+          "capabilityId": "cap-otc-customer-credit",
+          "linkedProcessIds": [
+            "DSBP-P-000623"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-otc-establish-credit-limit-risk-code",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-establish-credit-limit-risk-code",
+          "name": "Establish Credit Limit and Risk Code",
+          "description": "Assess a customer's creditworthiness, set its credit limit and assign its credit risk classification.",
+          "sources": [
+            "https://nacm.org/pdfs/webinars/Credit-Policy-Webinar-20181105.pdf",
+            "https://www.sec.gov/Archives/edgar/data/1510295/000151029525000012/mpc-20241231.htm",
+            "https://www.sec.gov/Archives/edgar/data/1534701/000153470125000074/psx-20241231.htm"
+          ],
+          "scopeNote": "NACM describes trade credit risk profiles. The operator disclosures illustrate credit assessment and setting a counterparty limit. The applicable policy governs the method and sources used.",
+          "capabilityId": "cap-otc-customer-credit",
+          "linkedProcessIds": [
+            "DSBP-P-000620"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-otc-maintain-credit-policies",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-maintain-credit-policies",
+          "name": "Maintain Credit Policies",
+          "description": "Maintain the seller's rules for assessing customer credit risk, establishing and extending credit limits, setting credit payment terms and approving credit decisions.",
+          "sources": [
+            "https://nacm.org/pdfs/webinars/Credit-Policy-Webinar-20181105.pdf"
+          ],
+          "scopeNote": "The trade association guidance describes possible policy content. The applicable policy assigns decision authority.",
+          "capabilityId": "cap-otc-customer-credit",
+          "linkedProcessIds": [
+            "DSBP-P-000619"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-otc-monitor-credit-against-limit",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-monitor-credit-against-limit",
+          "name": "Monitor Credit Against Limit",
+          "description": "Compare a customer's credit exposure with its approved credit limit and, when the limit is exceeded, decide or refer the response allowed by the applicable credit terms or policy.",
+          "sources": [
+            "https://www.sec.gov/Archives/edgar/data/1534701/000153470125000074/psx-20241231.htm",
+            "https://www.valero.com/sites/default/files/valero-documents/2023-Valero-GTC-US-Domestic-Final.pdf"
+          ],
+          "scopeNote": "The operator passages give examples of monitoring exposure and responding where the credit limit is exceeded. Applying a hold to an individual order belongs to the processes that apply the approved controls. Watches exposure against a limit and does not revise it. Revising the limit is a credit decision (DSBP-P-000620).",
+          "capabilityId": "cap-otc-customer-credit",
+          "linkedProcessIds": [
+            "DSBP-P-000621"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-otc-review-credit-limit-risk-code",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-review-credit-limit-risk-code",
+          "name": "Review Credit Limit and Risk Code",
+          "description": "Reassess a customer's creditworthiness and decide whether to keep or change its credit limit and, where the seller's credit policy provides for it, its credit risk classification.",
+          "sources": [
+            "https://nacm.org/pdfs/webinars/Credit-Policy-Webinar-20181105.pdf",
+            "https://v.icbc.com.cn/userfiles/resources/icbc/haiwai/abudhabi/abudhabifinancialstatementsfortheyearended31december2023.pdf",
+            "https://www.sec.gov/Archives/edgar/data/1510295/000151029525000012/mpc-20241231.htm",
+            "https://www.sec.gov/Archives/edgar/data/1534701/000153470125000074/psx-20241231.htm"
+          ],
+          "scopeNote": "Reviewing a risk classification is a model choice conditional on the seller's policy. The banking example illustrates reassessing an assigned rating. The operator filings support reassessing creditworthiness. The banking example supplies no petroleum review rule or cadence. The existing realization is Establish Credit Limit & Risk Code (DSBP-P-000620), whose model scope includes periodic and event-triggered reviews under the model decision of 2026-10-23. Monitor Credit Against Limit (DSBP-P-000621) monitors the exposure. The applicable credit authority decides changes to the limit.",
+          "capabilityId": "cap-otc-customer-credit",
+          "linkedProcessIds": [
+            "DSBP-P-000620"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        }
+      ]
+    },
+    {
+      "id": "stg-otc-order-fulfilment",
+      "iri": "https://w3id.org/ds-bp/ontology/stage/otc-order-fulfilment",
+      "name": "Order and Fulfilment",
+      "description": "Manage customer orders from capture and acceptance through commercial release and coordination of fulfilment, including order changes, order status and forecasts, and any returns the terms provide for. The sequence describes the stream's arrangement. The applicable agreement and the seller's controls determine what applies to each order.",
+      "sources": [
+        "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html",
+        "https://service.unece.org/trade/untdid/d11a/trmd/retins_c.htm",
+        "https://unece.org/fileadmin/DAM/trade/untdid/d11a/trmd/retann_c.htm",
+        "https://unece.org/fileadmin/DAM/trade/untdid/d17a/trmd/delfor_c.htm",
+        "https://x12.org/products/transaction-sets"
+      ],
+      "scopeNote": "The stage and its sequence are model interpretations. Commercial release means the seller's decision to fulfil quantities. Dispatch instructions and terminal lifting permission are separate controls. Forecasts in this stage are the buyer's communicated forecasts. Returns depend on the terms of sale.",
+      "sequence": 4,
+      "processes": [
+        {
+          "id": "p-otc-allocate-release-order",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-allocate-release-order",
+          "name": "Allocate and Release Order",
+          "description": "Apply any allocation that the applicable agreement or allocation program places on the order, and commercially release the quantities the seller will fulfil.",
+          "sources": [
+            "https://www.chsinc.com/wp-content/uploads/2026/08/Branded-refined-fuels-terms-and-conditions.pdf",
+            "https://www.sec.gov/Archives/edgar/data/1361709/000119312506109368/dex109.htm",
+            "https://www.worldfuel.com/wp-content/uploads/2026/09/202609_GSD_OTH_NAM_PDF_land-refined-products-north-america-general-terms-and-conditions.pdf"
+          ],
+          "scopeNote": "The grouping and commercial release are model interpretations. Use allocation only when the agreement or allocation program applies it to the order. The cited refined-products terms, branded-fuels terms and distributor franchise agreement illustrate different allocation provisions. Dispatch instructions, inventory reservation and terminal lifting permission are separate controls.",
+          "capabilityId": "cap-otc-order-management",
+          "linkedProcessIds": [
+            "DSBP-P-000613"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-otc-capture-validate-order",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-capture-validate-order",
+          "name": "Capture and Validate Order",
+          "description": "Record a buyer's order and check whether it can be accepted under the applicable terms and controls.",
+          "sources": [
+            "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html"
+          ],
+          "scopeNote": "Validation follows the applicable terms and controls. A specific credit check or validation policy is outside this definition.",
+          "capabilityId": "cap-otc-order-management",
+          "linkedProcessIds": [
+            "DSBP-P-000612"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-otc-change-cancel-order",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-change-cancel-order",
+          "name": "Change / Cancel Order",
+          "description": "Act on a buyer's request to change or cancel an existing order under the applicable agreement.",
+          "sources": [
+            "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html"
+          ],
+          "scopeNote": "This scope covers acting on a buyer's request. Seller-initiated changes, cutoffs, fees and request channels depend on separate terms or controls.",
+          "capabilityId": "cap-otc-order-management",
+          "linkedProcessIds": [
+            "DSBP-P-000614"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-otc-manage-fulfillment",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-manage-fulfillment",
+          "name": "Manage Fulfillment",
+          "description": "Coordinate fulfilment of accepted orders, and use despatch and receipt information to reconcile ordered, despatched and received quantities and identify shortages and rejected quantities. Physical execution belongs to its accountable processes.",
+          "sources": [
+            "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html",
+            "https://x12.org/products/transaction-sets"
+          ],
+          "scopeNote": "The placement of commercial fulfilment coordination is a model interpretation.",
+          "capabilityId": "cap-otc-order-management",
+          "linkedProcessIds": [
+            "DSBP-P-000615"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-otc-manage-returns",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-manage-returns",
+          "name": "Manage Returns",
+          "description": "Where the sale terms allow returns, review requests, determine whether a return is authorized and coordinate the authorized return.",
+          "sources": [
+            "https://service.unece.org/trade/untdid/d11a/trmd/retins_c.htm",
+            "https://unece.org/fileadmin/DAM/trade/untdid/d11a/trmd/retann_c.htm"
+          ],
+          "scopeNote": "The grouping is a model interpretation. Physical return and disposition belong to the processes accountable for them.",
+          "capabilityId": "cap-otc-order-management",
+          "linkedProcessIds": [
+            "DSBP-P-000617"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-otc-track-forecast-order",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-track-forecast-order",
+          "name": "Track and Forecast Order",
+          "description": "Track order status, and maintain forecast quantities and timing for expected orders separately from firm ordered quantities and dates.",
+          "sources": [
+            "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html",
+            "https://unece.org/fileadmin/DAM/trade/untdid/d17a/trmd/delfor_c.htm",
+            "https://x12.org/products/transaction-sets"
+          ],
+          "scopeNote": "The grouping is a model interpretation. This scope covers forecasts the buyer communicates and their status. A seller's forecast method is outside this definition.",
+          "capabilityId": "cap-otc-order-management",
+          "linkedProcessIds": [
+            "DSBP-P-000616"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        }
+      ]
+    },
+    {
+      "id": "stg-otc-billing",
+      "iri": "https://w3id.org/ds-bp/ontology/stage/otc-billing",
+      "name": "Billing",
+      "description": "Prepare and issue invoices to customers, issue invoices for billing cases that need separate handling, record amounts due from self-billed invoices that customers issue on the seller's behalf, and apply the applicable tax determinations and record the resulting tax liabilities, where applicable.",
+      "sources": [
+        "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html",
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02006L0112-20201126",
+        "https://standards.aasb.gov.au/aasb-15-mar-2020"
+      ],
+      "scopeNote": "The grouping is a model interpretation. UBL describes invoice exchange and self-billing. AASB 15 illustrates accounting for amounts due under one framework. The EU VAT Directive supplies an example of liability and recordkeeping rules. The model assigns applying governed tax determinations here. The Tax function sets the tax positions and rules.",
+      "sequence": 5,
+      "processes": [
+        {
+          "id": "p-otc-accounting-self-billing",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-accounting-self-billing",
+          "name": "Perform Accounting for Self-Billing",
+          "description": "Validate customer-issued billing documents against fulfilment evidence, governed prices and the terms of the applicable self-billing arrangement, and record the validated amounts under the applicable accounting rules.",
+          "sources": [
+            "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html",
+            "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02006L0112-20201126",
+            "https://standards.aasb.gov.au/aasb-15-mar-2020"
+          ],
+          "scopeNote": "The customer issues the billing document on the seller's behalf under an executed arrangement. EU VAT article 224 illustrates prior agreement and supplier acceptance requirements in its jurisdiction. The applicable reporting framework determines when a receivable or revenue is recognized.",
+          "capabilityId": "cap-otc-billing",
+          "linkedProcessIds": [
+            "DSBP-P-000635"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-otc-create-distribute-bill",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-create-distribute-bill",
+          "name": "Create and Distribute Bill",
+          "description": "Prepare the invoice to the customer and send it, using the billing basis and supporting information that apply to the transaction.",
+          "sources": [
+            "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html",
+            "https://standards.aasb.gov.au/aasb-15-mar-2020",
+            "https://www.sec.gov/Archives/edgar/data/1562039/000156203913000011/a09-2012ex107csta2.htm"
+          ],
+          "scopeNote": "UBL describes the exchange. In the cited supply agreement, the relevant terminal quantity is the billing basis for that contract. Issuing the invoice records the invoicing event. Under AASB 15 the receivable requires an unconditional right to consideration.",
+          "capabilityId": "cap-otc-billing",
+          "linkedProcessIds": [
+            "DSBP-P-000634"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-otc-create-exception-invoice",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-create-exception-invoice",
+          "name": "Create Exception Invoice",
+          "description": "Issue the invoice or debit adjustment that an approved billing exception or correction calls for under the applicable billing rules.",
+          "sources": [
+            "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html",
+            "https://docs.peppol.eu/poac/pint/pint/bis/"
+          ],
+          "scopeNote": "Includes the debit adjustment that DSBP-P-000638 creates as a controlled document under approved rules. Credit memo issuance belongs to DSBP-P-000637. A debit document follows only when the applicable billing rules require it.",
+          "capabilityId": "cap-otc-billing",
+          "linkedProcessIds": [
+            "DSBP-P-000638"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-otc-determine-taxability",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-determine-taxability",
+          "name": "Determine Taxability and Record Tax Liabilities",
+          "description": "Apply the applicable tax determinations and governed data to calculate and record the tax on invoiced supplies, including any tax liability the seller must record.",
+          "sources": [
+            "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02006L0112-20201126"
+          ],
+          "scopeNote": "The Tax function decides positions, interpretations and rules. Billing applies Tax-approved determinations and effective-dated tax master data to produce invoice tax lines. Tax return, remittance and accounting posting duties follow the applicable regime and assigned responsibilities. The EU VAT example is jurisdiction-specific.",
+          "capabilityId": "cap-otc-billing",
+          "linkedProcessIds": [
+            "DSBP-P-000636"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        }
+      ]
+    },
+    {
+      "id": "stg-otc-receipt",
+      "iri": "https://w3id.org/ds-bp/ontology/stage/otc-receipt",
+      "name": "Receipt",
+      "description": "Identify and record payments received from customers, receive payers' remittance advice, apply receipts to the receivables they pay, investigate receipts that cannot yet be applied, and compare payment and settlement records with transaction records.",
+      "sources": [
+        "https://dof.ca.gov/media/docs/accounting/fiscal-resources-for-accounting/Accounts-Receivable-and-Reimbursement-Reconciliation.pdf",
+        "https://explore.fednow.org/resources/customer-payment-flow.pdf",
+        "https://service.unece.org/trade/untdid/d11a/trmd/remadv_c.htm",
+        "https://www.rfsuny.org/media/rfsuny/procedures/cash_monitoring-reconciling-unapplied-cash-receipts_pro.pdf"
+      ],
+      "scopeNote": "The grouping is a model interpretation. REMADV describes advice. The FedNow example distinguishes payment availability and notification. The SUNY and California procedures illustrate unapplied receipts and reconciliation. Settlement here means reconciling bank or acquirer files with receivable positions.",
+      "sequence": 6,
+      "processes": [
+        {
+          "id": "p-otc-apply-receipts",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-apply-receipts",
+          "name": "Apply Receipts",
+          "description": "Match payments received from customers to the open receivables they pay and post each application to those receivables.",
+          "sources": [
+            "https://dof.ca.gov/media/docs/accounting/fiscal-resources-for-accounting/Accounts-Receivable-and-Reimbursement-Reconciliation.pdf",
+            "https://www.rfsuny.org/media/rfsuny/procedures/cash_monitoring-reconciling-unapplied-cash-receipts_pro.pdf"
+          ],
+          "scopeNote": "The grouping is a model interpretation. The SUNY Research Foundation and California procedures are examples of recording and reconciling payment postings.",
+          "capabilityId": "cap-otc-cash-application",
+          "linkedProcessIds": [
+            "DSBP-P-000642"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-otc-manage-unapplied-receipts",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-manage-unapplied-receipts",
+          "name": "Manage Unapplied Receipts",
+          "description": "Identify receipts, or parts of receipts, that cannot yet be applied, whether because the receipt cannot be identified or because it does not match an open receivable, investigate what they relate to, and determine where to apply them or how else to resolve them.",
+          "sources": [
+            "https://www.rfsuny.org/media/rfsuny/procedures/cash_monitoring-reconciling-unapplied-cash-receipts_pro.pdf"
+          ],
+          "scopeNote": "The grouping is a model interpretation. The SUNY Research Foundation procedure illustrates unmatched or unidentified payments.",
+          "capabilityId": "cap-otc-cash-application",
+          "linkedProcessIds": [
+            "DSBP-P-000643"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-otc-perform-reconciliations-settlements",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-perform-reconciliations-settlements",
+          "name": "Perform Reconciliations and Settlements",
+          "description": "Compare payment and settlement records with recorded receipts and receivable transactions, investigate differences, and pass unresolved differences to the applicable process.",
+          "sources": [
+            "https://dof.ca.gov/media/docs/accounting/fiscal-resources-for-accounting/Accounts-Receivable-and-Reimbursement-Reconciliation.pdf",
+            "https://explore.fednow.org/resources/customer-payment-flow.pdf"
+          ],
+          "scopeNote": "Settlement here means reconciling bank or acquirer settlement files with receivable positions. Trading Settlement, physical commodity settlement, funds movement and any separate payment settlement step are outside this scope. The scope makes no claim about who performs those steps or about reconciliation frequency. Period-end reconciliation to the general ledger belongs to Close.",
+          "capabilityId": "cap-otc-cash-application",
+          "linkedProcessIds": [
+            "DSBP-P-000644"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-otc-receive-payments",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-receive-payments",
+          "name": "Receive Payments",
+          "description": "Identify payments received from customers from evidence that the funds have been received, and record them so they can be applied to the appropriate receivables.",
+          "sources": [
+            "https://explore.fednow.org/resources/customer-payment-flow.pdf"
+          ],
+          "scopeNote": "The grouping is a model interpretation. The FedNow guide illustrates the distinction between a notification and availability of funds for one payment rail.",
+          "capabilityId": "cap-otc-cash-application",
+          "linkedProcessIds": [
+            "DSBP-P-000640"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-otc-receive-remittance-advice",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-receive-remittance-advice",
+          "name": "Receive Remittance Advice",
+          "description": "Receive the payer's notice of a payment and capture the documents it references and the amounts it states as due and as to be remitted, for use in cash application. Receipt of the advice does not establish receipt of funds.",
+          "sources": [
+            "https://service.unece.org/trade/untdid/d11a/trmd/remadv_c.htm"
+          ],
+          "scopeNote": "The remittance notice can arrive before the payment.",
+          "capabilityId": "cap-otc-cash-application",
+          "linkedProcessIds": [
+            "DSBP-P-000641"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        }
+      ]
+    },
+    {
+      "id": "stg-otc-collection",
+      "iri": "https://w3id.org/ds-bp/ontology/stage/otc-collection",
+      "name": "Collection",
+      "description": "Analyze the age of unpaid receivables, set attainable collection goals, follow up on overdue amounts, negotiate authorized settlements of undisputed amounts, and refer unpaid amounts for legal action where law and authority allow.",
+      "sources": [
+        "https://dof.ca.gov/media/docs/accounting/fiscal-resources-for-accounting/Accounts-Receivable-and-Reimbursement-Reconciliation.pdf",
+        "https://nacm.org/pdfs/white-papers/Whitepaper-Metrics-apr23.pdf",
+        "https://www.ecfr.gov/current/title-31/subtitle-B/chapter-IX/part-904/section-904.1",
+        "https://www.ecfr.gov/current/title-41/part-105-55"
+      ],
+      "scopeNote": "The grouping is a model interpretation. The California procedure illustrates aging, the NACM report illustrates goal-setting, and US federal debt rules illustrate follow-up, compromise and legal referral in their own scopes.",
+      "sequence": 7,
+      "processes": [
+        {
+          "id": "p-otc-analyze-ar-aging",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-analyze-ar-aging",
+          "name": "Analyze AR Aging",
+          "description": "Classify open receivables by the length of time amounts have been due or past due, on a recorded age basis, and use the classification to monitor receivables and inform collection work.",
+          "sources": [
+            "https://dof.ca.gov/media/docs/accounting/fiscal-resources-for-accounting/Accounts-Receivable-and-Reimbursement-Reconciliation.pdf"
+          ],
+          "scopeNote": "The California procedure illustrates classification by age. The age basis is recorded for the analysis.",
+          "capabilityId": "cap-otc-collections",
+          "linkedProcessIds": [
+            "DSBP-P-000648"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-otc-establish-collection-targets",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-establish-collection-targets",
+          "name": "Establish Collection Targets",
+          "description": "Set attainable goals for collecting receivables, each stated against a chosen collection measure and period.",
+          "sources": [
+            "https://nacm.org/pdfs/white-papers/Whitepaper-Metrics-apr23.pdf"
+          ],
+          "scopeNote": "The goal, measure and period are local choices. The NACM report illustrates a monthly measure and setting attainable goals.",
+          "capabilityId": "cap-otc-collections",
+          "linkedProcessIds": [
+            "DSBP-P-000648"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-otc-execute-collections",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-execute-collections",
+          "name": "Execute Collections",
+          "description": "Follow up with customers on overdue receivables and record the actions taken. Legal referral and legal execution are outside this process.",
+          "sources": [
+            "https://service.unece.org/trade/untdid/d11a/trmd/debrec_c.htm",
+            "https://www.ecfr.gov/current/title-41/part-105-55"
+          ],
+          "scopeNote": "The US rule illustrates follow-up for claims of or referred to GSA. DEBREC supports communication about actions in debt recovery cases.",
+          "capabilityId": "cap-otc-collections",
+          "linkedProcessIds": [
+            "DSBP-P-000648"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-otc-initiate-legal-action",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-initiate-legal-action",
+          "name": "Initiate Legal Action",
+          "description": "Refer unpaid receivables, under the applicable law and authority, to the party accountable for legal action. Conducting the legal action is outside this process.",
+          "sources": [
+            "https://www.ecfr.gov/current/title-31/subtitle-B/chapter-IX/part-904/section-904.1"
+          ],
+          "scopeNote": "The grouping is a model interpretation. The United States federal agency referral rule illustrates the separation of referral from litigation.",
+          "capabilityId": "cap-otc-collections",
+          "linkedProcessIds": [
+            "DSBP-P-000648"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-otc-negotiate-settlements",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-negotiate-settlements",
+          "name": "Negotiate Settlements",
+          "description": "Negotiate with the customer, under the applicable authority, terms that resolve an undisputed overdue receivable, and record any agreement reached. Settlement here means the agreed resolution of the obligation between the organization and the customer. Moving the payment and resolving disputed amounts are outside this process.",
+          "sources": [
+            "https://www.ecfr.gov/current/title-41/part-105-55"
+          ],
+          "scopeNote": "The grouping is a model interpretation. The GSA rule illustrates compromise of a debt and documenting an installment agreement under its own conditions.",
+          "capabilityId": "cap-otc-collections",
+          "linkedProcessIds": [
+            "DSBP-P-000648"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        }
+      ]
+    },
+    {
+      "id": "stg-otc-dispute",
+      "iri": "https://w3id.org/ds-bp/ontology/stage/otc-dispute",
+      "name": "Dispute",
+      "description": "Receive customer queries and claims, validate disputed amounts and deductions, coordinate authorized resolutions and instruct the related billing actions, and identify the causes of substantiated issues that require corrective action.",
+      "sources": [
+        "https://committee.iso.org/files/live/sites/tc176/files/PDF%20APG%20New%20Disclaimer%2012-2023/ISO-TC%20176-TF_APG-CustomerComplaints.pdf",
+        "https://service.unece.org/trade/untdid/d11a/trmd/comdis_c.htm",
+        "https://service.unece.org/trade/untdid/d11a/trmd/remadv_c.htm",
+        "https://x12.org/products/transaction-sets"
+      ],
+      "scopeNote": "The grouping is a model interpretation. COMDIS and REMADV describe claims and adjustment exchanges. X12 describes trade adjustments. The ISO Auditing Practices Group describes causes and corrective actions for substantiated nonconformities. Dispute instructs authorized billing under DSBP-DEC-0139.",
+      "sequence": 8,
+      "processes": [
+        {
+          "id": "p-otc-create-credit-memo-chargeback",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-create-credit-memo-chargeback",
+          "name": "Create Credit Memo / Charge Back",
+          "description": "Issue the credit memo required by an authorized resolution of a customer claim or deduction.",
+          "sources": [
+            "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html",
+            "https://docs.peppol.eu/poac/pint/pint/bis/",
+            "https://x12.org/products/transaction-sets"
+          ],
+          "scopeNote": "Manage Receivables Disputes (DSBP-P-000647) supplies the instruction. Create Credit Memo (DSBP-P-000637) issues the credit memo. A chargeback here refers to a trade adjustment for a rejected deduction. Whether it requires a debit document and who issues it remain open. DSBP-P-000638 covers debit adjustments required by approved billing rules.",
+          "capabilityId": "cap-otc-disputes",
+          "linkedProcessIds": [
+            "DSBP-P-000637"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-otc-perform-appeasements",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-perform-appeasements",
+          "name": "Perform Appeasements",
+          "description": "Identify a request for a customer concession and route it to the authority that can consider it separately from adjudication of the billed amount.",
+          "sources": [
+            "https://www.financial-ombudsman.org.uk/decision/DRN-3678060.pdf"
+          ],
+          "scopeNote": "The accountable Commercial, Credit, Finance, Legal or delegated authority decides whether to grant the concession. Any resulting credit is issued through controlled billing. Routing the concession is separate from deciding the validity of a billed amount. A concession is not a billing dispute outcome.",
+          "capabilityId": "cap-otc-disputes",
+          "linkedProcessIds": [
+            "DSBP-P-000647"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-otc-receive-validate-queries",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-receive-validate-queries",
+          "name": "Receive and Validate Queries",
+          "description": "Receive a customer query or claim, identify the transactions it concerns, and review the available information to determine whether it can proceed for resolution.",
+          "sources": [
+            "https://service.unece.org/trade/untdid/d11a/trmd/comdis_c.htm"
+          ],
+          "scopeNote": "Only the notice and its references are evidenced by COMDIS. Reviewing whether the query can proceed is a model interpretation.",
+          "capabilityId": "cap-otc-disputes",
+          "linkedProcessIds": [
+            "DSBP-P-000647"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-otc-root-cause-action-plan",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-root-cause-action-plan",
+          "name": "Develop Root Cause Analysis and Action Plan",
+          "description": "Analyze the causes of substantiated issues and define corrective actions for the processes that can prevent recurrence.",
+          "sources": [
+            "https://committee.iso.org/files/live/sites/tc176/files/PDF%20APG%20New%20Disclaimer%2012-2023/ISO-TC%20176-TF_APG-CustomerComplaints.pdf"
+          ],
+          "scopeNote": "The placement and issue selection are model interpretations. The cited ISO Auditing Practices Group guidance covers nonconformity causing a complaint. This process ends with the corrective action plan.",
+          "capabilityId": "cap-otc-disputes",
+          "linkedProcessIds": [
+            "DSBP-P-000650"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-otc-validate-deductions",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-validate-deductions",
+          "name": "Validate Deductions",
+          "description": "Review an amount a customer has withheld from payment, assess its basis against the relevant documents and terms, and record the outcome for any required follow-up.",
+          "sources": [
+            "https://service.unece.org/trade/untdid/d11a/trmd/comdis_c.htm",
+            "https://service.unece.org/trade/untdid/d11a/trmd/remadv_c.htm"
+          ],
+          "scopeNote": "REMADV and COMDIS support adjustment and dispute details. The model groups reviewing a deduction, assessing its basis and recording the outcome. Any follow-up depends on that outcome and the applicable terms.",
+          "capabilityId": "cap-otc-disputes",
+          "linkedProcessIds": [
+            "DSBP-P-000647"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        }
+      ]
+    },
+    {
+      "id": "stg-otc-close",
+      "iri": "https://w3id.org/ds-bp/ontology/stage/otc-close",
+      "name": "Close",
+      "description": "Complete the period's receivables and revenue accounting, including estimating credit losses and reconciling the receivables subledger and indirect tax balances.",
+      "sources": [
+        "https://dof.ca.gov/media/docs/accounting/fiscal-resources-for-accounting/Accounts-Receivable-and-Reimbursement-Reconciliation.pdf",
+        "https://standards.aasb.gov.au/aasb-15-mar-2020",
+        "https://standards.aasb.gov.au/node/3451",
+        "https://www.gov.uk/government/publications/help-with-vat-compliance-controls-guidelines-for-compliance-gfc8/vat-reporting-part-7"
+      ],
+      "scopeNote": "The grouping is a model interpretation. The California procedure illustrates subledger reconciliation. AASB standards illustrate revenue and credit-loss accounting. HMRC guidance illustrates VAT reconciliation in its regime. The applicable accounting and tax rules govern the work.",
+      "sequence": 9,
+      "processes": [
+        {
+          "id": "p-otc-close-ar-sub-ledger",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-close-ar-sub-ledger",
+          "name": "Close AR Sub Ledger",
+          "description": "Close receivables for the accounting period, reconcile the subledger to the general ledger, and resolve or document outstanding differences under the applicable procedures.",
+          "sources": [
+            "https://dof.ca.gov/media/docs/accounting/fiscal-resources-for-accounting/Accounts-Receivable-and-Reimbursement-Reconciliation.pdf"
+          ],
+          "scopeNote": "The grouping is a model interpretation. The California procedure exemplifies reconciliation to the general ledger. Payment application and transaction reconciliation are separate.",
+          "capabilityId": "cap-otc-close",
+          "linkedProcessIds": [
+            "DSBP-P-000652",
+            "DSBP-P-000653"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-otc-perform-revenue-accounting",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-perform-revenue-accounting",
+          "name": "Perform Revenue Accounting",
+          "description": "Determine and record the revenue-related amounts required by the applicable accounting framework, including contract assets or receivables where appropriate.",
+          "sources": [
+            "https://standards.aasb.gov.au/aasb-15-mar-2020"
+          ],
+          "scopeNote": "The grouping is a model interpretation. AASB 15 illustrates recognition, contract asset and receivable concepts. Classification and recognition follow the applicable accounting framework.",
+          "capabilityId": "cap-otc-close",
+          "linkedProcessIds": [
+            "DSBP-P-000645"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-otc-process-bad-debt",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-process-bad-debt",
+          "name": "Process Bad Debt",
+          "description": "Assess expected credit losses on receivables and record the required loss allowance and changes to it under the applicable accounting framework.",
+          "sources": [
+            "https://standards.aasb.gov.au/node/3451"
+          ],
+          "scopeNote": "The grouping is a model interpretation. AASB 9 illustrates the loss allowance for qualifying receivables. The realized core process also performs approved write-offs under the applicable accounting framework. Collection and recovery execution belong to DSBP-P-000648.",
+          "capabilityId": "cap-otc-close",
+          "linkedProcessIds": [
+            "DSBP-P-000649"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        },
+        {
+          "id": "p-otc-reconcile-indirect-tax",
+          "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/otc-reconcile-indirect-tax",
+          "name": "Reconcile Indirect Tax",
+          "description": "Compare recorded indirect tax amounts with the underlying transactions and tax reporting records, investigate differences, and resolve or explain and document them.",
+          "sources": [
+            "https://www.gov.uk/government/publications/help-with-vat-compliance-controls-guidelines-for-compliance-gfc8/vat-reporting-part-7"
+          ],
+          "scopeNote": "The grouping is a model interpretation. The HMRC example concerns UK VAT reporting. This process covers reconciliation of tax on Order to Cash transactions. Determining tax on a transaction is separate.",
+          "capabilityId": "cap-otc-close",
+          "linkedProcessIds": [
+            "DSBP-P-000655"
+          ],
+          "produces": [],
+          "consumes": [],
+          "measures": []
+        }
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "from": "p-otc-root-cause-action-plan",
+      "to": "p-otc-maintain-commercial-policies",
+      "kind": "feeds"
+    }
+  ]
+}
