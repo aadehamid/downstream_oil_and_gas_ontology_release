@@ -1,0 +1,47 @@
+{
+  "module": "integration",
+  "version": "1.0.0",
+  "release_candidate": true,
+  "released": false,
+  "ontology_iri": "https://w3id.org/ds-bp/ontology/modules/integration",
+  "baseline": {
+    "module": "integration",
+    "version": "2.5.0",
+    "path": "business_architecture/ontology/releases/integration/2.5.0/integration.ttl"
+  },
+  "requires": {
+    "core": {
+      "path": "ds_business_process/ontology/core/core.ttl",
+      "version": "the working core module"
+    },
+    "kpi": {
+      "path": "ds_business_process/ontology/kpi/kpi.ttl",
+      "version": "the working kpi module"
+    },
+    "lane": {
+      "path": "ds_business_process/ontology/lane/lane.ttl",
+      "version": "the working lane module"
+    },
+    "market-data": {
+      "path": "ds_business_process/ontology/market-data/market-data.ttl",
+      "version": "the working market-data module"
+    },
+    "value-stream": {
+      "path": "ds_business_process/ontology/value-stream/value-stream.ttl",
+      "version": "the working value-stream module"
+    }
+  },
+  "triples": 125,
+  "approved_by": null,
+  "files": {
+    "integration.ttl": "7006f263c4622484ce6377e64304b08c7f65310020fe9199237d1b449bf0c2e1",
+    "integration-shapes.ttl": "22c17e23f60641ccdfe5fe1b456e5e0c36d03c34df34cee9e5dba9b9b3f6c293"
+  },
+  "recovered_from": {
+    "assembly_commit": "125061eadd2ad3a9909d12f0d16dc8e153fdea38",
+    "reviewed_index_sha256": "0ce38b7f815f36e78c468295c71e3a646a93486d7ae9f27a95e36e15e03f0884",
+    "ontology_sha256": "3113ef65af84c8d8c56507a6c530c86e92c28ac392974cb67be09afe5637e2ac",
+    "manifest_sha256": "f626a0dc174478cde927a3b0980ee6f38c9cf506a0c17aaa16b135feda2718e9",
+    "package_version": "1.0.0-rc.1"
+  }
+}

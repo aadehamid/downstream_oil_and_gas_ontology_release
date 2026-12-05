@@ -1,0 +1,195 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shp: <https://w3id.org/ds-bp/ontology/modules/integration/shapes/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shp:EvidencePriorityTiers a sh:NodeShape ;
+    sh:property [ sh:node shp:EvidenceTier ;
+            sh:path [ sh:alternativePath ( skos:hasTopConcept [ sh:inversePath skos:inScheme ] ) ] ] ;
+    sh:targetNode dsbp:EvidencePriorityTiers .
+
+shp:EvidenceTierAssignment a sh:NodeShape ;
+    sh:class dcterms:BibliographicResource ;
+    sh:nodeKind sh:IRI ;
+    sh:property [ sh:class skos:Concept ;
+            sh:maxCount 1 ;
+            sh:node shp:EvidenceTier ;
+            sh:nodeKind sh:IRI ;
+            sh:path dsbp:evidenceTier ] ;
+    sh:targetSubjectsOf dsbp:evidenceTier .
+
+shp:MeasurePlacement a sh:NodeShape ;
+    sh:sparql [ sh:message "Measure definitions can only carry context, never ownership or certification." ;
+            sh:select """
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX kind: <https://w3id.org/ds-bp/ontology/placement-kind/>
+SELECT DISTINCT $this WHERE {
+  { $this ?relation ?target }
+  UNION
+  { ?target ?relation $this }
+  UNION
+  { ?target ?relation ?link . ?link dsbp:measure $this }
+  FILTER (?relation = dsbp:produces || EXISTS {
+    ?relation dsbp:placementKind ?kind .
+    FILTER (?kind IN (kind:owning-process, kind:certification))
+  })
+}
+""" ] ;
+    sh:targetClass dsbp:MeasureDefinition .
+
+shp:OfficialWording a sh:NodeShape ;
+    sh:property [ sh:class dcat:Resource ;
+            sh:maxCount 1 ;
+            sh:node shp:Publication ;
+            sh:nodeKind sh:IRI ;
+            sh:path dsbp:officialWordingPublication ] ;
+    sh:sparql [ sh:message "A copy of a designated wording publication cannot also serve as a wording authority." ;
+            sh:select """
+            PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+            PREFIX prov: <http://www.w3.org/ns/prov#>
+            SELECT $this WHERE {
+              $this dsbp:officialWordingPublication ?copy .
+              ?copy prov:wasDerivedFrom+ ?authority .
+              ?term dsbp:officialWordingPublication ?authority .
+            }
+        """ ],
+        [ sh:message "An official wording landing page cannot also identify a derived copy." ;
+            sh:select """
+            PREFIX dcat: <http://www.w3.org/ns/dcat#>
+            PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+            PREFIX prov: <http://www.w3.org/ns/prov#>
+            SELECT $this WHERE {
+              $this dsbp:officialWordingPublication/dcat:landingPage ?page .
+              ?copy dcat:landingPage ?page ; prov:wasDerivedFrom+ ?authority .
+              ?term dsbp:officialWordingPublication ?authority .
+            }
+        """ ],
+        [ sh:message "A derived publication needs a named catalog record and one landing page distinct from every wording authority." ;
+            sh:select """
+            PREFIX dcat: <http://www.w3.org/ns/dcat#>
+            PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+            PREFIX prov: <http://www.w3.org/ns/prov#>
+            SELECT $this WHERE {
+              $this dsbp:officialWordingPublication ?authority .
+              ?copy prov:wasDerivedFrom+ ?authority .
+              FILTER (
+                !isIRI(?copy)
+                || NOT EXISTS { ?copy a dcat:Resource }
+                || NOT EXISTS { ?copy dcat:landingPage ?page . FILTER(isIRI(?page)) }
+                || EXISTS {
+                  ?term dsbp:officialWordingPublication/dcat:landingPage ?page .
+                  ?copy dcat:landingPage ?page .
+                }
+                || EXISTS {
+                  ?copy dcat:landingPage ?firstPage, ?secondPage .
+                  FILTER(!sameTerm(?firstPage, ?secondPage))
+                }
+              )
+            }
+        """ ] ;
+    sh:targetSubjectsOf dsbp:officialWordingPublication .
+
+shp:PlacementClaims a sh:NodeShape ;
+    sh:property [ sh:in ( <https://w3id.org/ds-bp/ontology/placement-kind/context> <https://w3id.org/ds-bp/ontology/placement-kind/owning-process> ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path dsbp:placementKind ] ;
+    sh:sparql [ sh:message "Only production carries ownership. Other placements carry context." ;
+            sh:select """
+            PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+            PREFIX kind: <https://w3id.org/ds-bp/ontology/placement-kind/>
+            SELECT $this WHERE {
+              $this dsbp:placementKind ?kind .
+              FILTER (($this = dsbp:produces && ?kind != kind:owning-process)
+                   || ($this != dsbp:produces && ?kind != kind:context))
+            }
+        """ ] ;
+    sh:targetNode dsbp:consumes,
+        dsbp:informsProcess,
+        dsbp:isMeasureOf,
+        dsbp:measureLink,
+        dsbp:officeLane,
+        dsbp:priceOf,
+        dsbp:produces,
+        dsbp:realizes,
+        dsbp:region,
+        dsbp:seriesOf,
+        dsbp:usesCapability ;
+    sh:targetSubjectsOf dsbp:placementKind .
+
+shp:ProductPlacementStep a sh:NodeShape ;
+    sh:class dsbp:ValueStreamProcess ;
+    sh:not [ sh:class skos:Concept ] ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:node shp:PlacementStage ;
+            sh:path [ sh:inversePath dsbp:hasProcess ] ],
+        [ sh:maxCount 0 ;
+            sh:path dsbp:taxonomyLevel ] ;
+    sh:targetSubjectsOf dsbp:consumes,
+        dsbp:measureLink,
+        dsbp:produces .
+
+shp:SourceDecision a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:node shp:Adjudication ;
+            sh:path dsbp:sourceDecision ] ;
+    sh:sparql [ sh:message "The adopted source must be a citation of the term." ;
+            sh:select """
+            SELECT $this WHERE {
+              $this <https://w3id.org/ds-bp/ontology/sourceDecision> ?decision .
+              ?decision <https://w3id.org/ds-bp/ontology/adoptedSource> ?source .
+              FILTER NOT EXISTS { $this <http://purl.org/dc/terms/source> ?source }
+            }
+        """ ] ;
+    sh:targetSubjectsOf dsbp:sourceDecision .
+
+shp:Adjudication a sh:NodeShape ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:languageIn ( "en" ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path dcterms:description ;
+            sh:pattern "^\\s*\\S[\\s\\S]*$" ],
+        [ sh:class dcterms:BibliographicResource ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path dsbp:adoptedSource ] ;
+    sh:targetSubjectsOf dsbp:adoptedSource .
+
+shp:PlacementStage a sh:NodeShape ;
+    sh:class dsbp:Stage ;
+    sh:property [ sh:class dsbp:ValueStream ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path [ sh:inversePath dsbp:hasStage ] ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:minInclusive 1 ;
+            sh:path dsbp:sequence ] .
+
+shp:Publication a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcat:landingPage ] .
+
+shp:EvidenceTier a sh:NodeShape ;
+    sh:class skos:Concept ;
+    sh:nodeKind sh:IRI ;
+    sh:property [ sh:hasValue dsbp:EvidencePriorityTiers ;
+            sh:path skos:inScheme ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:maxInclusive 4 ;
+            sh:minCount 1 ;
+            sh:minInclusive 1 ;
+            sh:path dsbp:rank ] ;
+    sh:targetSubjectsOf dsbp:rank .
+

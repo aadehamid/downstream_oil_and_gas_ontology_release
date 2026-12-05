@@ -1,0 +1,164 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix kind: <https://w3id.org/ds-bp/ontology/placement-kind/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix tier: <https://w3id.org/ds-bp/ontology/evidence-tier/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dsbp:adoptedSource a owl:ObjectProperty ;
+    rdfs:label "adopted definition source"@en ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
+    rdfs:range dcterms:BibliographicResource ;
+    skos:definition "A relationship linking a recorded choice to the cited source it adopts for the definition."@en .
+
+dsbp:consumes dsbp:placementKind kind:context .
+
+dsbp:evidenceTier a owl:ObjectProperty ;
+    rdfs:label "evidence review tier"@en ;
+    dcterms:source <https://www.w3.org/TR/skos-reference/>,
+        <https://www.w3.org/TR/vocab-dqv/> ;
+    rdfs:domain dcterms:BibliographicResource ;
+    rdfs:range skos:Concept ;
+    skos:definition "A relationship assigning a bibliographic source to its tier under the project's evidence policy."@en .
+
+dsbp:informsProcess dsbp:placementKind kind:context .
+
+dsbp:isMeasureOf dsbp:placementKind kind:context .
+
+dsbp:measureLink dsbp:placementKind kind:context .
+
+<https://w3id.org/ds-bp/ontology/modules/integration> a owl:Ontology ;
+    dcterms:description "Process placement, definition dependencies, official wording and evidence review in the downstream reference."@en ;
+    dcterms:references <https://www.w3.org/TR/prov-o/>,
+        <https://www.w3.org/TR/skos-reference/>,
+        <https://www.w3.org/TR/vocab-dcat-3/>,
+        <https://www.w3.org/TR/vocab-dqv/> ;
+    dcterms:rights "Pre-release working copy. On release this module is licensed under CC BY 4.0."@en ;
+    dcterms:title "Reference Integration"@en .
+
+dsbp:officeLane dsbp:placementKind kind:context .
+
+dsbp:officialWordingPublication a owl:ObjectProperty ;
+    rdfs:label "official wording publication"@en ;
+    dcterms:source <https://www.w3.org/TR/vocab-dcat-3/> ;
+    rdfs:range dcat:Resource ;
+    skos:definition "A relationship that identifies the publication where the project provides the term's official wording."@en .
+
+dsbp:placementKind a owl:AnnotationProperty ;
+    rdfs:label "placement claim kind"@en ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
+    skos:definition "An annotation that names the claim made by a placement relation."@en .
+
+dsbp:priceOf dsbp:placementKind kind:context .
+
+dsbp:produces dsbp:placementKind kind:owning-process .
+
+dsbp:rank a owl:DatatypeProperty ;
+    rdfs:label "evidence review rank"@en ;
+    dcterms:source <https://www.w3.org/TR/skos-reference/> ;
+    rdfs:domain skos:Concept ;
+    rdfs:range xsd:integer ;
+    skos:definition "An integer that specifies the order in which the project reviews evidence tiers."@en .
+
+dsbp:realizes dsbp:placementKind kind:context .
+
+dsbp:region dsbp:placementKind kind:context .
+
+dsbp:seriesOf dsbp:placementKind kind:context .
+
+dsbp:sourceDecision a owl:ObjectProperty ;
+    rdfs:label "definition source decision"@en ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
+    skos:definition "A relationship linking a term to the recorded choice of its authoritative cited source."@en .
+
+dsbp:usesCapability dsbp:placementKind kind:context .
+
+tier:generic-frameworks a skos:Concept ;
+    dcterms:source <https://www.w3.org/TR/skos-reference/>,
+        <https://www.w3.org/TR/vocab-dqv/> ;
+    skos:definition "An evidence tier for generic frameworks used to cross-reference reference terms."@en ;
+    skos:inScheme dsbp:EvidencePriorityTiers ;
+    skos:notation "4" ;
+    skos:prefLabel "Generic reference frameworks"@en ;
+    skos:topConceptOf dsbp:EvidencePriorityTiers ;
+    dsbp:rank 4 .
+
+tier:public-disclosures a skos:Concept ;
+    dcterms:source <https://www.w3.org/TR/skos-reference/>,
+        <https://www.w3.org/TR/vocab-dqv/> ;
+    skos:definition "An evidence tier for company disclosures that verify reference practice alongside independent sources."@en ;
+    skos:inScheme dsbp:EvidencePriorityTiers ;
+    skos:notation "2" ;
+    skos:prefLabel "Public company disclosures"@en ;
+    skos:topConceptOf dsbp:EvidencePriorityTiers ;
+    dsbp:rank 2 .
+
+tier:sector-sources a skos:Concept ;
+    dcterms:source <https://www.w3.org/TR/skos-reference/>,
+        <https://www.w3.org/TR/vocab-dqv/> ;
+    skos:definition "An evidence tier for sources such as government agencies and price reporting agencies under the project policy."@en ;
+    skos:inScheme dsbp:EvidencePriorityTiers ;
+    skos:notation "3" ;
+    skos:prefLabel "Sector-specific sources"@en ;
+    skos:topConceptOf dsbp:EvidencePriorityTiers ;
+    dsbp:rank 3 .
+
+kind:owning-process a skos:Concept ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
+    skos:definition "A data product placement that identifies its producing process as an owner."@en ;
+    skos:inScheme dsbp:ProcessPlacementKinds ;
+    skos:notation "owning-process" ;
+    skos:prefLabel "Owning process placement"@en ;
+    skos:scopeNote "Production is the basis of ownership for this placement rule. The project's rule supplies that inference."@en ;
+    skos:topConceptOf dsbp:ProcessPlacementKinds .
+
+<https://www.w3.org/TR/vocab-dcat-3/> a dcterms:BibliographicResource ;
+    dcterms:issued "2024-08-22"^^xsd:date ;
+    dcterms:publisher "World Wide Web Consortium (W3C)"@en ;
+    dcterms:title "Data Catalog Vocabulary (DCAT) - Version 3"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date ;
+    dsbp:evidenceTier tier:standards .
+
+dsbp:ProcessPlacementKinds a skos:ConceptScheme ;
+    dcterms:source <https://www.w3.org/TR/skos-reference/> ;
+    skos:definition "A concept scheme for the claim made by a process placement."@en ;
+    skos:hasTopConcept kind:context,
+        kind:owning-process ;
+    skos:prefLabel "Process placement kinds"@en .
+
+tier:standards a skos:Concept ;
+    dcterms:source <https://www.w3.org/TR/skos-reference/>,
+        <https://www.w3.org/TR/vocab-dqv/> ;
+    skos:definition "An evidence tier for standards and sector-body material that inform the reference design."@en ;
+    skos:inScheme dsbp:EvidencePriorityTiers ;
+    skos:notation "1" ;
+    skos:prefLabel "Standards and sector bodies"@en ;
+    skos:topConceptOf dsbp:EvidencePriorityTiers ;
+    dsbp:rank 1 .
+
+<https://www.w3.org/TR/prov-o/> dsbp:evidenceTier tier:standards .
+
+dsbp:EvidencePriorityTiers a skos:ConceptScheme ;
+    dcterms:source <https://www.w3.org/TR/skos-reference/>,
+        <https://www.w3.org/TR/vocab-dqv/> ;
+    skos:definition "A concept scheme that orders public evidence for review under the project's evidence policy."@en ;
+    skos:hasTopConcept tier:generic-frameworks,
+        tier:public-disclosures,
+        tier:sector-sources,
+        tier:standards ;
+    skos:prefLabel "Evidence priority tiers"@en ;
+    skos:scopeNote "The evidence policy determines the categories and their review order."@en .
+
+<https://www.w3.org/TR/skos-reference/> dsbp:evidenceTier tier:standards .
+
+kind:context a skos:Concept ;
+    dcterms:source <https://www.w3.org/TR/skos-reference/> ;
+    skos:definition "A placement that indicates use, applicability or measure scope."@en ;
+    skos:inScheme dsbp:ProcessPlacementKinds ;
+    skos:notation "context" ;
+    skos:prefLabel "Contextual placement"@en ;
+    skos:topConceptOf dsbp:ProcessPlacementKinds .
+
