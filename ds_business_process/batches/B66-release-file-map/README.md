@@ -11,3 +11,13 @@ A superseded row may identify a successor. The inventory verifies that successor
 The audit reads skill targets from the assembled bundle. The source checkout's skill receipt pins the expected paths, file bytes and Git modes, and the bundle carries its own matching copy.
 
 The package inventory also checks the migrated release files against the source commit named by the index. It compares the ontology and shapes with the committed graphs and checks the packaged ontology's identity, dependency pins and JSON-LD. It rebuilds the collection catalog from the selected package records. A matching file hash alone does not establish that an artifact came from the declared source.
+
+## Predecessor Core facts
+
+The [history check](verify_core_fact_history.py) verifies the predecessor's published fact table and counts against their release manifest. It joins every fact row to one approved disposition. The optional CSV keeps the predecessor's mentions, row IDs, raw verbs and notes for the internal migration audit. Keep that CSV outside the release tree.
+
+```sh usage=ds_business_process/batches/B66-release-file-map/verify_core_fact_history.py
+python3 ds_business_process/batches/B66-release-file-map/verify_core_fact_history.py
+```
+
+The current Core package reports will describe the neutral graph. Their counts will use definitions for that graph. The predecessor's exact report files stay at the pinned baseline. [DCAT distributions](https://www.w3.org/TR/vocab-dcat-3/#Class:Distribution)
