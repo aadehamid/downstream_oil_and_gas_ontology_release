@@ -278,7 +278,13 @@ try {
     for (const module of selectedModules) {
       await referencePage.goto(reference + "#module=" + module);
       await referencePage.getByRole("heading", { name: "Start here" }).waitFor();
-      assert.ok(await referencePage.locator('#content a.tile[href^="#term="]').count());
+      const tiles = referencePage.locator('#content a.tile[href^="#term="]');
+      assert.ok(await tiles.count(), "The module has a featured entry: " + module);
+      if (module === "data-product") {
+        await tiles.filter({ hasText: "DeclaredDataProduct" }).click();
+        await referencePage.getByRole("heading", {name: "DeclaredDataProduct"}).waitFor();
+        assert.equal(await referencePage.locator(".term-head .badge").innerText(), "Constraint");
+      }
     }
     await referencePage.goto(reference + "#about");
     const references = referencePage.locator('#content a[href="build.json"], #content a[href="NOTICE.txt"]');

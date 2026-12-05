@@ -312,7 +312,6 @@ function modulePage(m) {
   const candidates = data.nodes.filter(n => referenceTerms.has(n.id) && moduleNames(n).includes(m));
   const preferred = {
     party:["Party","CustomerAccount","PartyRole","Person","Organization"],
-    "data-product":["DataProduct","DataProductLine","PlatformDataProduct"],
     "value-stream":["ValueStream","Stage","ValueStreamProcess","Capability"],
     "technical-graph":["TechnicalObject","DataObject","PipelineStep","Agent"],
     organization:["ResponsibilityAssignment","ControlRelationship"],
@@ -325,11 +324,14 @@ function modulePage(m) {
     : (preferred[m]||[]).map(name=>owned.find(n=>short(n.id)===name)).filter(Boolean);
   const featured=selected.length?selected:owned.filter(n=>n.kind!=="Property").slice(0,5);
   if(!featured.length) featured.push(...candidates.slice(0,5));
+  if(!featured.length) featured.push(...data.nodes.filter(n =>
+    n.kind==="Constraint" && !n.id.startsWith("_:") && moduleNames(n).includes(m)).slice(0,5));
+  if(!featured.length && nodes.has(info.id)) featured.push(nodes.get(info.id));
   return `${crumb([e(moduleLabel(m))])}<div class="eyebrow">${e(m)} · ${e(info.version)}</div><h1>${e(moduleLabel(m))}</h1><p class="lead">${e(info.description)}</p>
   <div class="actions"><a class="primary" href="${e(pageLink(m))}">Browse this module</a><a href="#connections=${e(m)}">Follow connections to other modules</a></div>
   ${m==="core"?'<p><a href="#process">Walk the process tree in the Process explorer</a></p>':m==="party"?'<p><a href="#customer">Walk through the Customer lifecycle</a></p>':""}
   ${m==="kpi"?`<p><a href="#measures">Walk from a measure to its connected processes</a></p>${measureCatalogue()}`:""}
-  <section class="section"><h2>Start here</h2><div class="grid">${featured.map(n=>`<a class="tile" href="${e(termHref(n.id))}"><h3>${e(n.label)}</h3><p>${e(definition(n))}</p><span class="go">Read ${e(n.label)} →</span></a>`).join("")}</div></section>
+  <section class="section"><h2>Start here</h2><div class="grid">${featured.map(n=>`<a class="tile" href="${e(termHref(n.id))}"><h3>${e(n.label)}</h3><p>${e(n.kind==="Constraint" ? "Read the conditions this rule checks." : definition(n))}</p><span class="go">Read ${e(n.label)} →</span></a>`).join("")}</div></section>
   <section class="section"><h2>Read the module in layers</h2>${layersHtml(m)}</section>
   <section class="section"><h2>Required modules</h2><p>These are declared package dependencies. They do not by themselves describe a business relationship.</p>${dependencies(info)}</section>`;
 }
