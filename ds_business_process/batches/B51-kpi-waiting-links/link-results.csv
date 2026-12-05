@@ -1,0 +1,91 @@
+measure,link,gap_process,outcome,process
+DSBP-M-000062,isMeasureOf,Source and Contract Crude and Feedstock,already re-pointed,DSBP-P-000760
+DSBP-M-000001,informsProcess,Operate Refinery Process Units,re-pointed,DSBP-P-000733
+DSBP-M-000003,isMeasureOf,Operate Refinery Process Units,re-pointed,DSBP-P-000733
+DSBP-M-000006,informsProcess,Operate Refinery Process Units,re-pointed,DSBP-P-000733
+DSBP-M-000007,informsProcess,Operate Refinery Process Units,re-pointed,DSBP-P-000733
+DSBP-M-000014,informsProcess,Refinery Backcasting,declined,DSBP-P-000002
+DSBP-M-000018,isMeasureOf,Manage Process Safety,re-pointed,DSBP-P-000716
+DSBP-M-000019,isMeasureOf,Manage Process Safety,re-pointed,DSBP-P-000716
+DSBP-M-000020,isMeasureOf,Manage Process Safety,re-pointed,DSBP-P-000716
+DSBP-M-000021,isMeasureOf,Manage Process Safety,re-pointed,DSBP-P-000716
+DSBP-M-000022,isMeasureOf,Manage Occupational Health and Safety,re-pointed,DSBP-P-000729
+DSBP-M-000023,isMeasureOf,Manage Occupational Health and Safety,re-pointed,DSBP-P-000729
+DSBP-M-000024,isMeasureOf,Manage Occupational Health and Safety,re-pointed,DSBP-P-000729
+DSBP-M-000025,isMeasureOf,Manage Occupational Health and Safety,re-pointed,DSBP-P-000729
+DSBP-M-000026,isMeasureOf,Manage Air Emissions and Greenhouse Gases,re-pointed,DSBP-P-000730
+DSBP-M-000027,isMeasureOf,Manage Air Emissions and Greenhouse Gases,re-pointed,DSBP-P-000730
+DSBP-M-000028,isMeasureOf,Manage Air Emissions and Greenhouse Gases,re-pointed,DSBP-P-000730
+DSBP-M-000041,isMeasureOf,Operate Pipeline Systems,re-pointed,DSBP-P-000736
+DSBP-M-000045,isMeasureOf,Set Retail Fuel Prices,declined,DSBP-P-000714
+DSBP-M-000055,informsProcess,Operate Refinery Process Units,re-pointed,DSBP-P-000733
+DSBP-M-000071,isMeasureOf,Operate Pipeline Systems,re-pointed,DSBP-P-000736
+DSBP-M-000072,isMeasureOf,Operate Pipeline Systems,re-pointed,DSBP-P-000736
+DSBP-M-000081,informsProcess,Operate Refinery Process Units,re-pointed,DSBP-P-000733
+DSBP-M-000081,isMeasureOf,Manage Process Safety,re-pointed,DSBP-P-000716
+DSBP-M-000082,informsProcess,Operate Refinery Process Units,re-pointed,DSBP-P-000733
+DSBP-M-000082,isMeasureOf,Manage Process Safety,re-pointed,DSBP-P-000716
+DSBP-M-000083,informsProcess,Operate Refinery Process Units,re-pointed,DSBP-P-000733
+DSBP-M-000083,isMeasureOf,Manage Process Safety,re-pointed,DSBP-P-000716
+DSBP-M-000084,isMeasureOf,Maintain Mechanical Integrity,re-pointed,DSBP-P-000723
+DSBP-M-000085,informsProcess,Audit Process Safety Compliance,re-pointed,DSBP-P-000728
+DSBP-M-000085,informsProcess,Investigate Process Safety Incidents,re-pointed,DSBP-P-000726
+DSBP-M-000085,isMeasureOf,Manage Process Safety,re-pointed,DSBP-P-000716
+DSBP-M-000086,isMeasureOf,Plan Process Emergency Response,re-pointed,DSBP-P-000727
+DSBP-M-000087,isMeasureOf,Manage Occupational Health and Safety,re-pointed,DSBP-P-000729
+DSBP-M-000088,isMeasureOf,Manage Occupational Health and Safety,re-pointed,DSBP-P-000729
+DSBP-M-000089,isMeasureOf,Manage Occupational Health and Safety,re-pointed,DSBP-P-000729
+DSBP-M-000090,isMeasureOf,Manage Occupational Health and Safety,re-pointed,DSBP-P-000729
+DSBP-M-000093,isMeasureOf,Manage Pipeline Integrity,re-pointed,DSBP-P-000735
+DSBP-M-000094,isMeasureOf,Manage Pipeline Integrity,re-pointed,DSBP-P-000735
+DSBP-M-000095,isMeasureOf,Manage Pipeline Integrity,re-pointed,DSBP-P-000735
+DSBP-M-000096,isMeasureOf,Manage Pipeline Integrity,re-pointed,DSBP-P-000735
+DSBP-M-000097,isMeasureOf,Manage Pipeline Integrity,re-pointed,DSBP-P-000735
+DSBP-M-000098,isMeasureOf,Manage Pipeline Integrity,re-pointed,DSBP-P-000735
+DSBP-M-000099,isMeasureOf,Manage Pipeline Integrity,re-pointed,DSBP-P-000735
+DSBP-M-000100,isMeasureOf,Manage Pipeline Integrity,re-pointed,DSBP-P-000735
+DSBP-M-000101,informsProcess,Load and Unload Rail Tank Cars,re-pointed,DSBP-P-000797
+DSBP-M-000101,isMeasureOf,Rail Transportation Safety,declined,DSBP-P-000678
+DSBP-M-000102,isMeasureOf,Manage Air Emissions and Greenhouse Gases,re-pointed,DSBP-P-000730
+DSBP-M-000103,isMeasureOf,Manage Air Emissions and Greenhouse Gases,re-pointed,DSBP-P-000730
+DSBP-M-000104,isMeasureOf,Manage Air Emissions and Greenhouse Gases,re-pointed,DSBP-P-000730
+DSBP-M-000105,isMeasureOf,Manage Air Emissions and Greenhouse Gases,re-pointed,DSBP-P-000730
+DSBP-M-000106,isMeasureOf,Manage Air Emissions and Greenhouse Gases,re-pointed,DSBP-P-000730
+DSBP-M-000107,isMeasureOf,Manage Air Emissions and Greenhouse Gases,re-pointed,DSBP-P-000730
+DSBP-M-000108,isMeasureOf,Manage Air Emissions and Greenhouse Gases,re-pointed,DSBP-P-000730
+DSBP-M-000109,isMeasureOf,Manage Air Emissions and Greenhouse Gases,re-pointed,DSBP-P-000730
+DSBP-M-000110,isMeasureOf,Manage Air Emissions and Greenhouse Gases,re-pointed,DSBP-P-000730
+DSBP-M-000111,isMeasureOf,Manage Air Emissions and Greenhouse Gases,re-pointed,DSBP-P-000730
+DSBP-M-000113,isMeasureOf,Manage Process Safety,re-pointed,DSBP-P-000716
+DSBP-M-000114,isMeasureOf,Prevent and Respond to Spills and Releases,re-pointed,DSBP-P-000731
+DSBP-M-000115,isMeasureOf,Prevent and Respond to Spills and Releases,re-pointed,DSBP-P-000731
+DSBP-M-000116,isMeasureOf,Prevent and Respond to Spills and Releases,re-pointed,DSBP-P-000731
+DSBP-M-000117,isMeasureOf,Prevent and Respond to Spills and Releases,re-pointed,DSBP-P-000731
+DSBP-M-000118,isMeasureOf,Prevent and Respond to Spills and Releases,re-pointed,DSBP-P-000731
+DSBP-M-000119,isMeasureOf,Manage Water and Waste,re-pointed,DSBP-P-000732
+DSBP-M-000120,isMeasureOf,Manage Water and Waste,re-pointed,DSBP-P-000732
+DSBP-M-000121,isMeasureOf,Manage Water and Waste,re-pointed,DSBP-P-000732
+DSBP-M-000122,isMeasureOf,Manage Water and Waste,re-pointed,DSBP-P-000732
+DSBP-M-000123,isMeasureOf,Manage Water and Waste,re-pointed,DSBP-P-000732
+DSBP-M-000124,isMeasureOf,Manage Water and Waste,re-pointed,DSBP-P-000732
+DSBP-M-000125,isMeasureOf,Manage Water and Waste,re-pointed,DSBP-P-000732
+DSBP-M-000127,isMeasureOf,Prevent and Respond to Spills and Releases,re-pointed,DSBP-P-000731
+DSBP-M-000128,isMeasureOf,Manage Litigation and Regulatory Proceedings,re-pointed,DSBP-P-000738
+DSBP-M-000129,isMeasureOf,Manage Litigation and Regulatory Proceedings,re-pointed,DSBP-P-000738
+DSBP-M-000134,isMeasureOf,Blend and Certify Finished Fuels,re-pointed,DSBP-P-000734
+DSBP-M-000135,isMeasureOf,Blend and Certify Finished Fuels,re-pointed,DSBP-P-000734
+DSBP-M-000136,isMeasureOf,Blend and Certify Finished Fuels,re-pointed,DSBP-P-000734
+DSBP-M-000137,informsProcess,Blend and Certify Finished Fuels,re-pointed,DSBP-P-000734
+DSBP-M-000138,informsProcess,Blend and Certify Finished Fuels,re-pointed,DSBP-P-000734
+DSBP-M-000142,isMeasureOf,Blend and Certify Finished Fuels,re-pointed,DSBP-P-000734
+DSBP-M-000143,isMeasureOf,Blend and Certify Finished Fuels,re-pointed,DSBP-P-000734
+DSBP-M-000144,isMeasureOf,Blend and Certify Finished Fuels,re-pointed,DSBP-P-000734
+DSBP-M-000148,informsProcess,Manage Fuel Excise Taxes and Registrations,re-pointed,DSBP-P-000773
+DSBP-M-000161,isMeasureOf,Manage Site Fuel Inventory and Tank Compliance,declined,DSBP-P-000714
+DSBP-M-000162,informsProcess,Operate Refinery Process Units,re-pointed,DSBP-P-000733
+DSBP-M-000162,isMeasureOf,Manage Equipment Reliability and Maintenance,re-pointed,DSBP-P-000739
+DSBP-M-000163,isMeasureOf,Manage Pipeline Control Room,re-pointed,DSBP-P-000737
+DSBP-M-000168,isMeasureOf,Report on the Workforce,re-pointed,DSBP-P-000784
+DSBP-M-000169,isMeasureOf,Manage Employee and Labor Relations,re-pointed,DSBP-P-000783
+DSBP-M-000171,informsProcess,Manage Air Emissions and Greenhouse Gases,re-pointed,DSBP-P-000730
+DSBP-M-000171,isMeasureOf,Load Products at the Loading Rack,re-pointed,DSBP-P-000801

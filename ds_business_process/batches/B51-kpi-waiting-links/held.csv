@@ -1,0 +1,7 @@
+measure,measure_key,link,current_process,gap_process,new_process,waits_for_batch
+DSBP-M-000062,crude-oil-acquired-volume,isMeasureOf,DSBP-P-000374,Source and Contract Crude and Feedstock,DSBP-P-000760,B39
+DSBP-M-000101,rail-hazmat-releases,informsProcess,DSBP-P-000682,Load and Unload Rail Tank Cars,DSBP-P-000797,B42
+DSBP-M-000148,excise-taxes-collected,informsProcess,DSBP-P-000679,Manage Fuel Excise Taxes and Registrations,DSBP-P-000773,B40
+DSBP-M-000168,employee-count,isMeasureOf,DSBP-P-000680,Report on the Workforce,DSBP-P-000784,B41
+DSBP-M-000169,employees-covered-by-collective-bargaining,isMeasureOf,DSBP-P-000680,Manage Employee and Labor Relations,DSBP-P-000783,B41
+DSBP-M-000171,rack-vapor-emission-rate,isMeasureOf,DSBP-P-000395,Load Products at the Loading Rack,DSBP-P-000801,B42

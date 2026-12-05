@@ -389,7 +389,6 @@ m:DSBP-M-000003 a skos:Concept,
         <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000003/mpcq42025earningsrelease.htm> ;
     skos:altLabel "Crude Utilization"@en ;
     skos:definition "Gross input to the atmospheric crude distillation units as a share of their operable capacity."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000684, pending the link to \"Operate Refinery Process Units\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000003" ;
     skos:prefLabel "Crude unit utilization rate"@en ;
@@ -410,7 +409,7 @@ m:DSBP-M-000003 a skos:Concept,
     dsbp:hasComponentMeasure m:DSBP-M-000001,
         m:DSBP-M-000002 ;
     dsbp:informsProcess process:DSBP-P-000369 ;
-    dsbp:isMeasureOf process:DSBP-P-000684 ;
+    dsbp:isMeasureOf process:DSBP-P-000733 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis>,
         <https://w3id.org/ds-bp/ontology/measure-role/benchmark> ;
@@ -428,7 +427,6 @@ m:DSBP-M-000006 a skos:Concept,
         <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
     skos:definition "The output of one product, or product group, as a share of the refinery's net input of crude and other feeds. The product is a dimension, not a separate measure."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it informs DSBP-P-000684, pending the link to \"Operate Refinery Process Units\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000006" ;
     skos:prefLabel "Refinery yield"@en ;
@@ -439,13 +437,13 @@ m:DSBP-M-000006 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
         [ dsbp:classificationReason "Explains margin through product mix (two companies define yield). Two companies report yield by product group."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
-    dsbp:hasComponent [ dsbp:componentMeasure m:DSBP-M-000005 ;
-            dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/numerator> ],
-        [ dsbp:componentLabel "refinery net input" ;
-            dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/denominator> ] ;
+    dsbp:hasComponent [ dsbp:componentLabel "refinery net input" ;
+            dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/denominator> ],
+        [ dsbp:componentMeasure m:DSBP-M-000005 ;
+            dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/numerator> ] ;
     dsbp:hasComponentMeasure m:DSBP-M-000005 ;
     dsbp:informsProcess process:DSBP-P-000155,
-        process:DSBP-P-000684 ;
+        process:DSBP-P-000733 ;
     dsbp:isMeasureOf process:DSBP-P-000217 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
@@ -458,7 +456,6 @@ m:DSBP-M-000007 a skos:Concept,
     dcterms:source <https://www.eia.gov/dnav/pet/tbldefs/pet_pnp_pct_tbldef2.asp>,
         <https://www.eia.gov/tools/glossary/index.php?id=Processing%20gain> ;
     skos:definition "The amount by which the volume of products leaving a refinery exceeds the volume of feeds entering it, because products are less dense."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it informs DSBP-P-000684, pending the link to \"Operate Refinery Process Units\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000007" ;
     skos:prefLabel "Refinery processing gain"@en ;
@@ -473,7 +470,7 @@ m:DSBP-M-000007 a skos:Concept,
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/minuend> ],
         [ dsbp:componentLabel "total refinery input" ;
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/subtrahend> ] ;
-    dsbp:informsProcess process:DSBP-P-000684 ;
+    dsbp:informsProcess process:DSBP-P-000733 ;
     dsbp:isMeasureOf process:DSBP-P-000217 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
@@ -674,7 +671,6 @@ m:DSBP-M-000019 a skos:Concept,
         <https://www.pbfenergy.com/wp-content/uploads/2026/08/2025-PBF-Energy-Sustainability-Data-Supplement.pdf>,
         <https://www.valero.com/sites/default/files/valero-documents/2026-08/2026%20GPR%20FINAL%20Digital.pdf> ;
     skos:definition "Tier 1 process safety events per 200,000 work hours."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Manage Process Safety\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000019" ;
     skos:prefLabel "Tier 1 process safety event rate"@en ;
@@ -694,7 +690,7 @@ m:DSBP-M-000019 a skos:Concept,
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/denominator> ] ;
     dsbp:hasComponentMeasure m:DSBP-M-000018,
         m:DSBP-M-000022 ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000716 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/benchmark>,
         <https://w3id.org/ds-bp/ontology/measure-role/typical-kpi> ;
@@ -708,7 +704,6 @@ m:DSBP-M-000021 a skos:Concept,
         <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-refining-and-marketing.pdf>,
         <https://www.api.org/-/media/files/oil-and-natural-gas/refining/process%20safety/api-guide-to-report-pses-2022.pdf> ;
     skos:definition "Tier 2 process safety events per 200,000 work hours."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Manage Process Safety\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000021" ;
     skos:prefLabel "Tier 2 process safety event rate"@en ;
@@ -730,7 +725,7 @@ m:DSBP-M-000021 a skos:Concept,
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/denominator> ] ;
     dsbp:hasComponentMeasure m:DSBP-M-000020,
         m:DSBP-M-000022 ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000716 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis>,
         <https://w3id.org/ds-bp/ontology/measure-role/benchmark>,
@@ -752,7 +747,6 @@ m:DSBP-M-000024 a skos:Concept,
         <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
         <https://www.valero.com/sites/default/files/valero-documents/2026-08/2026%20GPR%20FINAL%20Digital.pdf> ;
     skos:definition "Recordable injury and illness cases per 200,000 hours worked (100 full-time workers for a year)."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Manage Occupational Health and Safety\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000024" ;
     skos:prefLabel "Total recordable incident rate"@en ;
@@ -773,7 +767,7 @@ m:DSBP-M-000024 a skos:Concept,
     dsbp:hasComponentMeasure m:DSBP-M-000022,
         m:DSBP-M-000023 ;
     dsbp:informsProcess process:DSBP-P-000715 ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000729 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/benchmark>,
         <https://w3id.org/ds-bp/ontology/measure-role/typical-kpi> ;
@@ -786,7 +780,6 @@ m:DSBP-M-000025 a skos:Concept,
     dcterms:source <https://www.bls.gov/iif/overview/compute-nonfatal-incidence-rates.htm>,
         <https://www.osha.gov/sites/default/files/CPL_2-0_131fig2-8.pdf> ;
     skos:definition "Cases with days away from work, restricted work or job transfer, per 200,000 hours worked."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Manage Occupational Health and Safety\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000025" ;
     skos:prefLabel "Days away, restricted or transferred (DART) rate"@en ;
@@ -806,7 +799,7 @@ m:DSBP-M-000025 a skos:Concept,
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/denominator> ] ;
     dsbp:hasComponentMeasure m:DSBP-M-000022 ;
     dsbp:informsProcess process:DSBP-P-000715 ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000729 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis>,
         <https://w3id.org/ds-bp/ontology/measure-role/benchmark> ;
@@ -818,7 +811,6 @@ m:DSBP-M-000027 a skos:Concept,
         dsbp:MeasureDefinition ;
     dcterms:source <https://ghgptechassistance.zendesk.com/hc/en-us/articles/27680240285460-How-does-the-GHG-Protocol-define-and-categorize-emissions> ;
     skos:definition "Greenhouse gases from the generation of electricity, steam, heat or cooling a company buys."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Manage Air Emissions and Greenhouse Gases\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000027" ;
     skos:prefLabel "Scope 2 greenhouse gas emissions"@en ;
@@ -833,7 +825,7 @@ m:DSBP-M-000027 a skos:Concept,
         [ dsbp:classificationReason "Numerator of GHG intensity."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
     dsbp:informsProcess process:DSBP-P-000226 ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000730 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis>,
         <https://w3id.org/ds-bp/ontology/measure-role/input> ;
@@ -847,7 +839,6 @@ m:DSBP-M-000028 a skos:Concept,
         <https://www.pbfenergy.com/wp-content/uploads/2026/08/2025-PBF-Energy-Sustainability-Data-Supplement.pdf>,
         <https://www.valero.com/sites/default/files/valero-documents/2026-08/2026%20GPR%20FINAL%20Digital.pdf> ;
     skos:definition "Scope 1 (or Scope 1 and 2) emissions divided by a measure of refinery activity. The denominator varies: thousand barrels of oil equivalent, manufacturing inputs, or throughput."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Manage Air Emissions and Greenhouse Gases\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000028" ;
     skos:prefLabel "Greenhouse gas emissions intensity"@en ;
@@ -868,7 +859,7 @@ m:DSBP-M-000028 a skos:Concept,
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/denominator> ] ;
     dsbp:hasComponentMeasure m:DSBP-M-000026 ;
     dsbp:informsProcess process:DSBP-P-000227 ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000730 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis>,
         <https://w3id.org/ds-bp/ontology/measure-role/typical-kpi> ;
@@ -1084,7 +1075,6 @@ m:DSBP-M-000041 a skos:Concept,
         <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000038/mplx-20260630.htm>,
         <https://www.sec.gov/Archives/edgar/data/1552797/000155279725000019/dkl-20241231.htm> ;
     skos:definition "The volume of crude oil or product a pipeline moves in a period."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000690, pending the link to \"Operate Pipeline Systems\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000041" ;
     skos:prefLabel "Pipeline throughput"@en ;
@@ -1099,7 +1089,7 @@ m:DSBP-M-000041 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
     dsbp:informsProcess process:DSBP-P-000692,
         process:DSBP-P-000693 ;
-    dsbp:isMeasureOf process:DSBP-P-000690 ;
+    dsbp:isMeasureOf process:DSBP-P-000736 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis>,
         <https://w3id.org/ds-bp/ontology/measure-role/input> ;
@@ -1145,7 +1135,7 @@ m:DSBP-M-000045 a skos:Concept,
         <https://www.sec.gov/Archives/edgar/data/1823794/000119312526071464/arko-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/726958/000072695826000046/casy-20260430.htm> ;
     skos:definition "Retail fuel revenue less the cost of the fuel sold, divided by gallons sold."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000714, pending the link to \"Set Retail Fuel Prices\" (DSBP-DEC-0110)."@en ;
+    skos:editorialNote "Intended link: it is a measure of DSBP-P-000714, the nearest existing process. The core has no process \"Set Retail Fuel Prices\", and the owner chose to keep this link (DSBP-DEC-0131)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000045" ;
     skos:prefLabel "Retail fuel margin per gallon"@en ;
@@ -1763,8 +1753,6 @@ m:DSBP-M-000081 a skos:Concept,
         <https://www.api.org/~/media/files/oil-and-natural-gas/refining/754%20webinars/webinarsession1notes.pdf>,
         <https://www.idemitsu.com/en/sustainability/comparative_table/sasb/index.html> ;
     skos:definition "The rate of Tier 3 events: challenges to safety systems, such as safe operating limit excursions and demands on safety systems, that did not reach Tier 2."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it informs DSBP-P-000684, pending the link to \"Operate Refinery Process Units\" (DSBP-DEC-0110)."@en,
-        "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Manage Process Safety\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000081" ;
     skos:prefLabel "Tier 3 challenges to safety systems rate"@en ;
@@ -1781,8 +1769,8 @@ m:DSBP-M-000081 a skos:Concept,
         [ dsbp:componentMeasure m:DSBP-M-000022 ;
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/denominator> ] ;
     dsbp:hasComponentMeasure m:DSBP-M-000022 ;
-    dsbp:informsProcess process:DSBP-P-000684 ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:informsProcess process:DSBP-P-000733 ;
+    dsbp:isMeasureOf process:DSBP-P-000716 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:unitOfMeasure "events per 200,000 work hours" .
@@ -1791,8 +1779,6 @@ m:DSBP-M-000082 a skos:Concept,
         dsbp:MeasureDefinition ;
     dcterms:source <https://www.api.org/~/media/files/oil-and-natural-gas/refining/754%20webinars/webinarsession1notes.pdf> ;
     skos:definition "The number of times a process goes beyond its safe operating limits in a period."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it informs DSBP-P-000684, pending the link to \"Operate Refinery Process Units\" (DSBP-DEC-0110)."@en,
-        "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Manage Process Safety\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000082" ;
     skos:prefLabel "Safe operating limit excursions"@en ;
@@ -1805,8 +1791,8 @@ m:DSBP-M-000082 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ],
         [ dsbp:classificationReason "A Tier 3 event type."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
-    dsbp:informsProcess process:DSBP-P-000684 ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:informsProcess process:DSBP-P-000733 ;
+    dsbp:isMeasureOf process:DSBP-P-000716 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis>,
         <https://w3id.org/ds-bp/ontology/measure-role/input> ;
@@ -1817,8 +1803,6 @@ m:DSBP-M-000083 a skos:Concept,
     dcterms:source <https://api.org/-/media/files/ehs/climate-change/ipieca_sustainability-guide-2020.pdf>,
         <https://www.api.org/~/media/files/oil-and-natural-gas/refining/754%20webinars/webinarsession1notes.pdf> ;
     skos:definition "The number of times a safety system, such as a relief valve or safety instrumented system, acts to stop a loss of containment."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it informs DSBP-P-000684, pending the link to \"Operate Refinery Process Units\" (DSBP-DEC-0110)."@en,
-        "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Manage Process Safety\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000083" ;
     skos:prefLabel "Demands on safety systems"@en ;
@@ -1831,8 +1815,8 @@ m:DSBP-M-000083 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ],
         [ dsbp:classificationReason "A Tier 3 event type."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
-    dsbp:informsProcess process:DSBP-P-000684 ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:informsProcess process:DSBP-P-000733 ;
+    dsbp:isMeasureOf process:DSBP-P-000716 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis>,
         <https://w3id.org/ds-bp/ontology/measure-role/input> ;
@@ -1843,7 +1827,6 @@ m:DSBP-M-000084 a skos:Concept,
     dcterms:source <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-refining-and-marketing.pdf>,
         <https://www.api.org/~/media/files/oil-and-natural-gas/refining/754%20webinars/webinarsession1notes.pdf> ;
     skos:definition "Safety-critical equipment inspection completed on time as a share of what was due in the period."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Maintain Mechanical Integrity\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000084" ;
     skos:prefLabel "Safety-critical equipment inspection completion"@en ;
@@ -1859,7 +1842,7 @@ m:DSBP-M-000084 a skos:Concept,
         [ dsbp:componentLabel "items due" ;
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/denominator> ] ;
     dsbp:informsProcess process:DSBP-P-000703 ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000723 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:unitOfMeasure "percent" .
@@ -1869,9 +1852,6 @@ m:DSBP-M-000085 a skos:Concept,
     dcterms:source <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-refining-and-marketing.pdf>,
         <https://www.api.org/~/media/files/oil-and-natural-gas/refining/754%20webinars/webinarsession1notes.pdf> ;
     skos:definition "Process safety action item completed on time as a share of what was due in the period."@en ;
-    skos:editorialNote "Waiting link: it will also inform \"Audit Process Safety Compliance\" when the intended link is applied; until then the provisional process, DSBP-P-000678, remains its is-measure-of link (DSBP-DEC-0110)."@en,
-        "Waiting link: it will also inform \"Investigate Process Safety Incidents\" when the intended link is applied; until then the provisional process, DSBP-P-000678, remains its is-measure-of link (DSBP-DEC-0110)."@en,
-        "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Manage Process Safety\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000085" ;
     skos:prefLabel "Process safety action item closure"@en ;
@@ -1886,7 +1866,9 @@ m:DSBP-M-000085 a skos:Concept,
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/numerator> ],
         [ dsbp:componentLabel "items due" ;
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/denominator> ] ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:informsProcess process:DSBP-P-000726,
+        process:DSBP-P-000728 ;
+    dsbp:isMeasureOf process:DSBP-P-000716 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:unitOfMeasure "percent" .
@@ -1896,7 +1878,6 @@ m:DSBP-M-000086 a skos:Concept,
     dcterms:source <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-refining-and-marketing.pdf>,
         <https://www.api.org/~/media/files/oil-and-natural-gas/refining/754%20webinars/webinarsession1notes.pdf> ;
     skos:definition "Emergency response drill completed on time as a share of what was due in the period."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Plan Process Emergency Response\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000086" ;
     skos:prefLabel "Emergency response drill completion"@en ;
@@ -1911,7 +1892,7 @@ m:DSBP-M-000086 a skos:Concept,
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/numerator> ],
         [ dsbp:componentLabel "items due" ;
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/denominator> ] ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000727 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:unitOfMeasure "percent" .
@@ -1922,7 +1903,6 @@ m:DSBP-M-000088 a skos:Concept,
         <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/sasb-ed-2025-1-bc-proposed-amends.pdf>,
         <https://www.bls.gov/opub/hom/cfoi/calculation.htm> ;
     skos:definition "Work-related fatalities per 200,000,000 hours worked (100,000 full-time workers). Other hour bases (Ipieca's 100 million hours) convert exactly; the fatal accident rate against the fatal incident rate is a named variant."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Manage Occupational Health and Safety\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000088" ;
     skos:prefLabel "Fatality rate"@en ;
@@ -1942,7 +1922,7 @@ m:DSBP-M-000088 a skos:Concept,
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/denominator> ] ;
     dsbp:hasComponentMeasure m:DSBP-M-000022,
         m:DSBP-M-000087 ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000729 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis>,
         <https://w3id.org/ds-bp/ontology/measure-role/benchmark> ;
@@ -1954,7 +1934,6 @@ m:DSBP-M-000089 a skos:Concept,
         dsbp:MeasureDefinition ;
     dcterms:source <https://api.org/-/media/files/ehs/climate-change/ipieca_sustainability-guide-2020.pdf> ;
     skos:definition "Lost time injuries to employees and contractors per 1,000,000 hours worked."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Manage Occupational Health and Safety\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000089" ;
     skos:prefLabel "Lost time injury rate"@en ;
@@ -1972,7 +1951,7 @@ m:DSBP-M-000089 a skos:Concept,
         [ dsbp:componentMeasure m:DSBP-M-000022 ;
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/denominator> ] ;
     dsbp:hasComponentMeasure m:DSBP-M-000022 ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000729 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis>,
         <https://w3id.org/ds-bp/ontology/measure-role/benchmark> ;
@@ -1984,7 +1963,6 @@ m:DSBP-M-000090 a skos:Concept,
         <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/sasb-ed-2025-1-bc-proposed-amends.pdf>,
         <https://www.idemitsu.com/en/sustainability/comparative_table/sasb/index.html> ;
     skos:definition "Near misses (unplanned events that did not cause injury, illness or damage but could have) per a fixed number of hours worked."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Manage Occupational Health and Safety\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000090" ;
     skos:prefLabel "Near miss frequency rate"@en ;
@@ -2000,7 +1978,7 @@ m:DSBP-M-000090 a skos:Concept,
         [ dsbp:componentMeasure m:DSBP-M-000022 ;
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/denominator> ] ;
     dsbp:hasComponentMeasure m:DSBP-M-000022 ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000729 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:unitOfMeasure "near misses per 200,000 work hours" .
@@ -2053,7 +2031,6 @@ m:DSBP-M-000095 a skos:Concept,
     dcterms:source <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/sasb-ed-2025-1-bc-proposed-amends.pdf>,
         <https://www.phmsa.dot.gov/data-and-statistics/pipeline/pipeline-incident-20-year-trends> ;
     skos:definition "Significant pipeline incidents as a share of reportable pipeline accidents."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000690, pending the link to \"Manage Pipeline Integrity\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000095" ;
     skos:prefLabel "Share of reportable pipeline accidents that are significant"@en ;
@@ -2070,7 +2047,7 @@ m:DSBP-M-000095 a skos:Concept,
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/denominator> ] ;
     dsbp:hasComponentMeasure m:DSBP-M-000093,
         m:DSBP-M-000094 ;
-    dsbp:isMeasureOf process:DSBP-P-000690 ;
+    dsbp:isMeasureOf process:DSBP-P-000735 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:unitOfMeasure "percent" .
@@ -2079,7 +2056,6 @@ m:DSBP-M-000097 a skos:Concept,
         dsbp:MeasureDefinition ;
     dcterms:source <https://www.phmsa.dot.gov/data-and-statistics/pipeline/national-pipeline-performance-measures> ;
     skos:definition "Pipeline serious incidents per mile of pipeline."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000690, pending the link to \"Manage Pipeline Integrity\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000097" ;
     skos:prefLabel "Pipeline serious incident rate"@en ;
@@ -2099,7 +2075,7 @@ m:DSBP-M-000097 a skos:Concept,
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/denominator> ] ;
     dsbp:hasComponentMeasure m:DSBP-M-000071,
         m:DSBP-M-000096 ;
-    dsbp:isMeasureOf process:DSBP-P-000690 ;
+    dsbp:isMeasureOf process:DSBP-P-000735 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/benchmark>,
         <https://w3id.org/ds-bp/ontology/measure-role/typical-kpi> ;
@@ -2109,7 +2085,6 @@ m:DSBP-M-000098 a skos:Concept,
         dsbp:MeasureDefinition ;
     dcterms:source <https://www.phmsa.dot.gov/data-and-statistics/pipeline/national-pipeline-performance-measures> ;
     skos:definition "Hazardous liquid pipeline accidents that affect people or the environment, per mile of pipeline."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000690, pending the link to \"Manage Pipeline Integrity\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000098" ;
     skos:prefLabel "Pipeline accidents impacting people or the environment per mile"@en ;
@@ -2128,7 +2103,7 @@ m:DSBP-M-000098 a skos:Concept,
         [ dsbp:componentMeasure m:DSBP-M-000071 ;
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/denominator> ] ;
     dsbp:hasComponentMeasure m:DSBP-M-000071 ;
-    dsbp:isMeasureOf process:DSBP-P-000690 ;
+    dsbp:isMeasureOf process:DSBP-P-000735 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/benchmark>,
         <https://w3id.org/ds-bp/ontology/measure-role/typical-kpi> ;
@@ -2138,7 +2113,6 @@ m:DSBP-M-000099 a skos:Concept,
         dsbp:MeasureDefinition ;
     dcterms:source <https://www.phmsa.dot.gov/data-and-statistics/pipeline/national-pipeline-performance-measures> ;
     skos:definition "The volume a hazardous liquid pipeline spills in accidents impacting people or the environment, per barrel-mile transported."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000690, pending the link to \"Manage Pipeline Integrity\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000099" ;
     skos:prefLabel "Pipeline spill volume per barrel-mile"@en ;
@@ -2157,7 +2131,7 @@ m:DSBP-M-000099 a skos:Concept,
         [ dsbp:componentMeasure m:DSBP-M-000072 ;
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/denominator> ] ;
     dsbp:hasComponentMeasure m:DSBP-M-000072 ;
-    dsbp:isMeasureOf process:DSBP-P-000690 ;
+    dsbp:isMeasureOf process:DSBP-P-000735 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/benchmark>,
         <https://w3id.org/ds-bp/ontology/measure-role/typical-kpi> ;
@@ -2167,7 +2141,6 @@ m:DSBP-M-000100 a skos:Concept,
         dsbp:MeasureDefinition ;
     dcterms:source <https://www.phmsa.dot.gov/data-and-statistics/pipeline/national-pipeline-performance-measures> ;
     skos:definition "Miles of pipeline inspected in a period. Inspection method (in-line inspection, pressure test, other) is a dimension."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000690, pending the link to \"Manage Pipeline Integrity\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000100" ;
     skos:prefLabel "Pipeline miles inspected"@en ;
@@ -2178,7 +2151,7 @@ m:DSBP-M-000100 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
         [ dsbp:classificationReason "Integrity programme coverage (PHMSA performance measures)."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
-    dsbp:isMeasureOf process:DSBP-P-000690 ;
+    dsbp:isMeasureOf process:DSBP-P-000735 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:unitOfMeasure "miles" .
@@ -2188,8 +2161,7 @@ m:DSBP-M-000101 a skos:Concept,
     dcterms:source <https://d3flraxduht3gu.cloudfront.net/latest_standards/oil-and-gas-midstream-standard_en-gb.pdf>,
         <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-midstream.pdf> ;
     skos:definition "Unintended releases of hazardous materials in rail transport, including loading and unloading, that are not accidents."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it informs DSBP-P-000682, pending the link to \"Load and Unload Rail Tank Cars\" (DSBP-DEC-0110)."@en,
-        "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Rail Transportation Safety\" (DSBP-DEC-0110)."@en ;
+    skos:editorialNote "Intended link: it is a measure of DSBP-P-000678, the nearest existing process. The core has no process \"Rail Transportation Safety\", and the owner chose to keep this link (DSBP-DEC-0131)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000101" ;
     skos:prefLabel "Rail hazardous material releases"@en ;
@@ -2200,8 +2172,8 @@ m:DSBP-M-000101 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
         [ dsbp:classificationReason "Rail logistics safety."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
-    dsbp:informsProcess process:DSBP-P-000682,
-        process:DSBP-P-000715 ;
+    dsbp:informsProcess process:DSBP-P-000715,
+        process:DSBP-P-000797 ;
     dsbp:isMeasureOf process:DSBP-P-000678 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
@@ -2214,7 +2186,6 @@ m:DSBP-M-000102 a skos:Concept,
         <https://www.epa.gov/air-emissions-inventories/national-emissions-inventory-nei>,
         <https://www.idemitsu.com/en/sustainability/comparative_table/sasb/index.html> ;
     skos:definition "The mass of an air pollutant a facility releases in a period. The pollutant (NOx, SOx, VOCs, particulate matter, hazardous air pollutants, and H2S as its own member) is a dimension."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Manage Air Emissions and Greenhouse Gases\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000102" ;
     skos:prefLabel "Air pollutant emissions"@en ;
@@ -2227,7 +2198,7 @@ m:DSBP-M-000102 a skos:Concept,
         [ dsbp:classificationReason "SASB and Ipieca ask for it by pollutant; EPA's National Emissions Inventory estimates it by facility. One company reports H2S separately."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
     dsbp:informsProcess process:DSBP-P-000715 ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000730 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:unitOfMeasure "tonnes" .
@@ -2237,7 +2208,6 @@ m:DSBP-M-000104 a skos:Concept,
     dcterms:source <https://d3flraxduht3gu.cloudfront.net/latest_standards/oil-and-gas-midstream-standard_en-gb.pdf>,
         <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-midstream.pdf> ;
     skos:definition "Scope 1 methane emissions as a share of total Scope 1 emissions."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Manage Air Emissions and Greenhouse Gases\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000104" ;
     skos:prefLabel "Methane share of Scope 1 emissions"@en ;
@@ -2254,7 +2224,7 @@ m:DSBP-M-000104 a skos:Concept,
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/denominator> ] ;
     dsbp:hasComponentMeasure m:DSBP-M-000026,
         m:DSBP-M-000103 ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000730 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:unitOfMeasure "percent" .
@@ -2264,7 +2234,6 @@ m:DSBP-M-000105 a skos:Concept,
     dcterms:source <https://d3flraxduht3gu.cloudfront.net/latest_standards/oil-and-gas-refining-and-marketing-standard_en-gb.pdf>,
         <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-refining-and-marketing.pdf> ;
     skos:definition "Scope 1 emissions subject to emissions-limiting regulation, as a share of total Scope 1 emissions."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Manage Air Emissions and Greenhouse Gases\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000105" ;
     skos:prefLabel "Share of Scope 1 emissions under emissions-limiting rules"@en ;
@@ -2281,7 +2250,7 @@ m:DSBP-M-000105 a skos:Concept,
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/denominator> ] ;
     dsbp:hasComponentMeasure m:DSBP-M-000026 ;
     dsbp:informsProcess process:DSBP-P-000228 ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000730 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/risk> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:unitOfMeasure "percent" .
@@ -2290,7 +2259,6 @@ m:DSBP-M-000106 a skos:Concept,
         dsbp:MeasureDefinition ;
     dcterms:source <https://api.org/-/media/files/ehs/climate-change/ipieca_sustainability-guide-2020.pdf> ;
     skos:definition "The mass of hydrocarbon sent to flare systems and burned in a period. Volume in cubic metres is a named variant, because converting needs the gas composition."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Manage Air Emissions and Greenhouse Gases\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000106" ;
     skos:prefLabel "Flared gas volume"@en ;
@@ -2302,7 +2270,7 @@ m:DSBP-M-000106 a skos:Concept,
         [ dsbp:classificationReason "Ipieca asks for it by business activity, refining included."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
     dsbp:informsProcess process:DSBP-P-000227 ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000730 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:unitOfMeasure "tonnes" .
@@ -2311,7 +2279,6 @@ m:DSBP-M-000107 a skos:Concept,
         dsbp:MeasureDefinition ;
     dcterms:source <https://www.ecfr.gov/current/title-40/section-63.670> ;
     skos:definition "The speed of gas leaving a flare tip, monitored against the federal limit (generally 60 feet per second)."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Manage Air Emissions and Greenhouse Gases\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000107" ;
     skos:prefLabel "Flare tip velocity"@en ;
@@ -2325,7 +2292,7 @@ m:DSBP-M-000107 a skos:Concept,
         [ dsbp:classificationReason "To deviation counts."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
     dsbp:informsProcess process:DSBP-P-000715 ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000730 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/observation> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis>,
         <https://w3id.org/ds-bp/ontology/measure-role/input> ;
@@ -2335,7 +2302,6 @@ m:DSBP-M-000108 a skos:Concept,
         dsbp:MeasureDefinition ;
     dcterms:source <https://www.ecfr.gov/current/title-40/section-63.670> ;
     skos:definition "The net heating value of the gas in a flare's combustion zone, kept at or above 270 Btu per standard cubic foot over 15 minutes."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Manage Air Emissions and Greenhouse Gases\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000108" ;
     skos:prefLabel "Flare combustion zone net heating value"@en ;
@@ -2349,7 +2315,7 @@ m:DSBP-M-000108 a skos:Concept,
         [ dsbp:classificationReason "To deviation counts."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
     dsbp:informsProcess process:DSBP-P-000715 ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000730 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/observation> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis>,
         <https://w3id.org/ds-bp/ontology/measure-role/input> ;
@@ -2359,7 +2325,6 @@ m:DSBP-M-000109 a skos:Concept,
         dsbp:MeasureDefinition ;
     dcterms:source <https://www.ecfr.gov/current/title-40/section-63.670> ;
     skos:definition "The number of periods in which a flare shows visible emissions beyond the federal allowance (5 minutes in any 2 hours)."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Manage Air Emissions and Greenhouse Gases\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000109" ;
     skos:prefLabel "Flare visible emissions events"@en ;
@@ -2371,7 +2336,7 @@ m:DSBP-M-000109 a skos:Concept,
         [ dsbp:classificationReason "Flare compliance."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
     dsbp:informsProcess process:DSBP-P-000715 ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000730 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:unitOfMeasure "count" .
@@ -2380,7 +2345,6 @@ m:DSBP-M-000110 a skos:Concept,
         dsbp:MeasureDefinition ;
     dcterms:source <https://www.ecfr.gov/current/title-40/section-63.658> ;
     skos:definition "The annual rolling average of the difference between the highest and lowest benzene concentrations measured at a refinery's fenceline monitors."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Manage Air Emissions and Greenhouse Gases\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000110" ;
     skos:prefLabel "Fenceline benzene concentration difference"@en ;
@@ -2392,7 +2356,7 @@ m:DSBP-M-000110 a skos:Concept,
         [ dsbp:classificationReason "Compared against the 9 µg/m3 action level."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
     dsbp:informsProcess process:DSBP-P-000715 ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000730 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/observation> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:publicFormula [ dcterms:source <https://www.ecfr.gov/current/title-40/section-63.658> ;
@@ -2403,7 +2367,6 @@ m:DSBP-M-000111 a skos:Concept,
         dsbp:MeasureDefinition ;
     dcterms:source <https://www.ecfr.gov/current/title-40/section-63.658> ;
     skos:definition "The number of times the annual average benzene concentration difference exceeds the 9 µg/m3 action level."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Manage Air Emissions and Greenhouse Gases\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000111" ;
     skos:prefLabel "Fenceline benzene action level exceedances"@en ;
@@ -2415,7 +2378,7 @@ m:DSBP-M-000111 a skos:Concept,
         [ dsbp:classificationReason "Triggers root cause analysis and corrective action."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
     dsbp:informsProcess process:DSBP-P-000715 ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000730 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:unitOfMeasure "count" .
@@ -2444,7 +2407,6 @@ m:DSBP-M-000113 a skos:Concept,
         dsbp:MeasureDefinition ;
     dcterms:source <https://www.ecfr.gov/current/title-40/section-68.42> ;
     skos:definition "Accidental releases from covered processes that caused deaths, injuries or significant on-site damage, or known off-site effects, counted in the five-year accident history."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Manage Process Safety\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000113" ;
     skos:prefLabel "RMP accidental releases"@en ;
@@ -2456,7 +2418,7 @@ m:DSBP-M-000113 a skos:Concept,
         [ dsbp:classificationReason "A Risk Management Program filing."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
     dsbp:informsProcess process:DSBP-P-000715 ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000716 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:unitOfMeasure "count" .
@@ -2466,7 +2428,6 @@ m:DSBP-M-000114 a skos:Concept,
     dcterms:source <https://www.ecfr.gov/current/title-40/section-110.3>,
         <https://www.ecfr.gov/current/title-40/section-110.6> ;
     skos:definition "Discharges of oil that break water quality standards or cause a film, sheen or discoloration on water or shorelines, which must be reported to the National Response Center."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Prevent and Respond to Spills and Releases\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000114" ;
     skos:prefLabel "Reportable oil discharges to water"@en ;
@@ -2478,7 +2439,7 @@ m:DSBP-M-000114 a skos:Concept,
         [ dsbp:classificationReason "Water spill compliance."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
     dsbp:informsProcess process:DSBP-P-000715 ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000731 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:unitOfMeasure "count" .
@@ -2488,7 +2449,6 @@ m:DSBP-M-000115 a skos:Concept,
     dcterms:source <https://www.ecfr.gov/current/title-40/section-110.3>,
         <https://www.ecfr.gov/current/title-40/section-110.6> ;
     skos:definition "The volume of oil discharged to water in reportable discharges, in a period."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Prevent and Respond to Spills and Releases\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000115" ;
     skos:prefLabel "Reportable oil discharge volume"@en ;
@@ -2500,7 +2460,7 @@ m:DSBP-M-000115 a skos:Concept,
         [ dsbp:classificationReason "Water spill compliance."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
     dsbp:informsProcess process:DSBP-P-000715 ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000731 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:unitOfMeasure "barrels" .
@@ -2510,7 +2470,6 @@ m:DSBP-M-000116 a skos:Concept,
     dcterms:source <https://api.org/-/media/files/ehs/climate-change/ipieca_sustainability-guide-2020.pdf>,
         <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-midstream.pdf> ;
     skos:definition "The number of hydrocarbon spills larger than 1 barrel that reach the environment in a period."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Prevent and Respond to Spills and Releases\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000116" ;
     skos:prefLabel "Hydrocarbon spills to the environment"@en ;
@@ -2521,7 +2480,7 @@ m:DSBP-M-000116 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
         [ dsbp:classificationReason "SASB EM-MD-160a.4 and Ipieca ask for it."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000731 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:unitOfMeasure "count" .
@@ -2531,7 +2490,6 @@ m:DSBP-M-000117 a skos:Concept,
     dcterms:source <https://api.org/-/media/files/ehs/climate-change/ipieca_sustainability-guide-2020.pdf>,
         <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-midstream.pdf> ;
     skos:definition "The volume of hydrocarbon spills larger than 1 barrel that reach the environment in a period."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Prevent and Respond to Spills and Releases\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000117" ;
     skos:prefLabel "Hydrocarbon spill volume"@en ;
@@ -2542,7 +2500,7 @@ m:DSBP-M-000117 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
         [ dsbp:classificationReason "SASB EM-MD-160a.4 and Ipieca ask for it."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000731 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:unitOfMeasure "barrels" .
@@ -2552,7 +2510,6 @@ m:DSBP-M-000118 a skos:Concept,
     dcterms:source <https://api.org/-/media/files/ehs/climate-change/ipieca_sustainability-guide-2020.pdf>,
         <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-midstream.pdf> ;
     skos:definition "The volume of spilled hydrocarbon recovered in a period."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Prevent and Respond to Spills and Releases\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000118" ;
     skos:prefLabel "Spill volume recovered"@en ;
@@ -2563,7 +2520,7 @@ m:DSBP-M-000118 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
         [ dsbp:classificationReason "Response effectiveness."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000731 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:unitOfMeasure "barrels" .
@@ -2573,7 +2530,6 @@ m:DSBP-M-000120 a skos:Concept,
     dcterms:source <https://api.org/-/media/files/ehs/climate-change/ipieca_sustainability-guide-2020.pdf>,
         <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-refining-and-marketing.pdf> ;
     skos:definition "Water withdrawn and not returned: withdrawn less discharged."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Manage Water and Waste\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000120" ;
     skos:prefLabel "Water consumed"@en ;
@@ -2589,7 +2545,7 @@ m:DSBP-M-000120 a skos:Concept,
         [ dsbp:componentLabel "water discharged" ;
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/subtrahend> ] ;
     dsbp:hasComponentMeasure m:DSBP-M-000119 ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000732 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:publicFormula [ dcterms:source <https://api.org/-/media/files/ehs/climate-change/ipieca_sustainability-guide-2020.pdf> ;
@@ -2602,7 +2558,6 @@ m:DSBP-M-000121 a skos:Concept,
         <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-refining-and-marketing.pdf>,
         <https://www.ifrs.org/content/dam/ifrs/project/climate-related-disclosures/industry/extractives-and-minerals-processing/issb-exposure-draft-2022-2-b13-oil-and-gas-refining-and-marketing.pdf> ;
     skos:definition "Water withdrawn or consumed in water-stressed locations as a share of the total."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Manage Water and Waste\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000121" ;
     skos:prefLabel "Water withdrawn in water-stressed areas"@en ;
@@ -2619,7 +2574,7 @@ m:DSBP-M-000121 a skos:Concept,
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/denominator> ] ;
     dsbp:hasComponentMeasure m:DSBP-M-000119 ;
     dsbp:informsProcess process:DSBP-P-000146 ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000732 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/risk> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:unitOfMeasure "percent" .
@@ -2628,7 +2583,6 @@ m:DSBP-M-000122 a skos:Concept,
         dsbp:MeasureDefinition ;
     dcterms:source <https://www.ifrs.org/content/dam/ifrs/project/climate-related-disclosures/industry/extractives-and-minerals-processing/issb-exposure-draft-2022-2-b13-oil-and-gas-refining-and-marketing.pdf> ;
     skos:definition "Water recycled as a share of water withdrawn."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Manage Water and Waste\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000122" ;
     skos:prefLabel "Water recycled rate"@en ;
@@ -2644,7 +2598,7 @@ m:DSBP-M-000122 a skos:Concept,
         [ dsbp:componentMeasure m:DSBP-M-000119 ;
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/denominator> ] ;
     dsbp:hasComponentMeasure m:DSBP-M-000119 ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000732 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:publicFormula [ dcterms:source <https://www.ifrs.org/content/dam/ifrs/project/climate-related-disclosures/industry/extractives-and-minerals-processing/issb-exposure-draft-2022-2-b13-oil-and-gas-refining-and-marketing.pdf> ;
@@ -2656,7 +2610,6 @@ m:DSBP-M-000125 a skos:Concept,
     dcterms:source <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-refining-and-marketing.pdf>,
         <https://www.idemitsu.com/en/sustainability/comparative_table/sasb/index.html> ;
     skos:definition "Hazardous waste recycled as a share of hazardous waste generated."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Manage Water and Waste\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000125" ;
     skos:prefLabel "Share of hazardous waste recycled"@en ;
@@ -2674,7 +2627,7 @@ m:DSBP-M-000125 a skos:Concept,
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/denominator> ] ;
     dsbp:hasComponentMeasure m:DSBP-M-000123,
         m:DSBP-M-000124 ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000732 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:unitOfMeasure "percent" .
@@ -2705,7 +2658,6 @@ m:DSBP-M-000127 a skos:Concept,
     dcterms:source <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-refining-and-marketing.pdf>,
         <https://www.idemitsu.com/en/sustainability/comparative_table/sasb/index.html> ;
     skos:definition "Leaks, spills and overfills from underground storage tanks that need corrective action, in a period."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Prevent and Respond to Spills and Releases\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000127" ;
     skos:prefLabel "Underground storage tank releases requiring clean-up"@en ;
@@ -2717,7 +2669,7 @@ m:DSBP-M-000127 a skos:Concept,
         [ dsbp:classificationReason "Retail site environmental risk."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
     dsbp:informsProcess process:DSBP-P-000714 ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000731 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:unitOfMeasure "count" .
@@ -2727,7 +2679,6 @@ m:DSBP-M-000128 a skos:Concept,
     dcterms:source <https://d3flraxduht3gu.cloudfront.net/latest_standards/oil-and-gas-refining-and-marketing-standard_en-gb.pdf>,
         <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-refining-and-marketing.pdf> ;
     skos:definition "Monetary losses in a period from legal proceedings about price gouging, price fixing or price manipulation."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000681, pending the link to \"Manage Litigation and Regulatory Proceedings\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000128" ;
     skos:prefLabel "Legal losses from price manipulation proceedings"@en ;
@@ -2741,7 +2692,7 @@ m:DSBP-M-000128 a skos:Concept,
         [ dsbp:classificationReason "SASB EM-RM-520a.1 defines it the same way for every company."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/benchmark> ] ;
     dsbp:informsProcess process:DSBP-P-000341 ;
-    dsbp:isMeasureOf process:DSBP-P-000681 ;
+    dsbp:isMeasureOf process:DSBP-P-000738 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/financial> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis>,
         <https://w3id.org/ds-bp/ontology/measure-role/benchmark> ;
@@ -2752,7 +2703,6 @@ m:DSBP-M-000129 a skos:Concept,
     dcterms:source <https://d3flraxduht3gu.cloudfront.net/latest_standards/oil-and-gas-midstream-standard_en-gb.pdf>,
         <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-midstream.pdf> ;
     skos:definition "Monetary losses in a period from legal proceedings about pipeline and storage regulation related to competitive behaviour, such as rates, pipeline access, price gouging or price fixing."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000681, pending the link to \"Manage Litigation and Regulatory Proceedings\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000129" ;
     skos:prefLabel "Legal losses from pipeline and storage regulation"@en ;
@@ -2766,7 +2716,7 @@ m:DSBP-M-000129 a skos:Concept,
         [ dsbp:classificationReason "SASB EM-MD-520a.1 defines it the same way for every company."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/benchmark> ] ;
     dsbp:informsProcess process:DSBP-P-000691 ;
-    dsbp:isMeasureOf process:DSBP-P-000681 ;
+    dsbp:isMeasureOf process:DSBP-P-000738 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/financial> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis>,
         <https://w3id.org/ds-bp/ontology/measure-role/benchmark> ;
@@ -2870,7 +2820,6 @@ m:DSBP-M-000136 a skos:Concept,
         <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-J/section-1090.905>,
         <https://www.eia.gov/dnav/pet/TblDefs/pet_sum_sndw_tbldef2.asp> ;
     skos:definition "The tested Reid vapor pressure of a gasoline batch, measured by a standard test method."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000684, pending the link to \"Blend and Certify Finished Fuels\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000136" ;
     skos:prefLabel "Reid vapor pressure"@en ;
@@ -2886,7 +2835,7 @@ m:DSBP-M-000136 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
     dsbp:informsProcess process:DSBP-P-000111,
         process:DSBP-P-000395 ;
-    dsbp:isMeasureOf process:DSBP-P-000684 ;
+    dsbp:isMeasureOf process:DSBP-P-000734 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/observation> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis>,
         <https://w3id.org/ds-bp/ontology/measure-role/input> ;
@@ -2897,7 +2846,6 @@ m:DSBP-M-000137 a skos:Concept,
     dcterms:source <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-C/section-1090.205>,
         <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-J/section-1090.905> ;
     skos:definition "The volume-weighted average sulfur content of all gasoline a refiner or importer produces in a year, compared with the federal standard of 10 parts per million."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it informs DSBP-P-000684, pending the link to \"Blend and Certify Finished Fuels\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000137" ;
     skos:prefLabel "Gasoline sulfur compliance average"@en ;
@@ -2916,7 +2864,7 @@ m:DSBP-M-000137 a skos:Concept,
         [ dsbp:componentLabel "batch volume" ;
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/factor> ] ;
     dsbp:hasComponentMeasure m:DSBP-M-000134 ;
-    dsbp:informsProcess process:DSBP-P-000684 ;
+    dsbp:informsProcess process:DSBP-P-000734 ;
     dsbp:isMeasureOf process:DSBP-P-000715 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/observation> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis>,
@@ -2928,7 +2876,6 @@ m:DSBP-M-000138 a skos:Concept,
     dcterms:source <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-C/section-1090.210>,
         <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-H/section-1090.700> ;
     skos:definition "The volume-weighted average benzene content of a refiner's gasoline in a year, against the federal standard of 0.62 volume percent and the 1.30 volume percent maximum average."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it informs DSBP-P-000684, pending the link to \"Blend and Certify Finished Fuels\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000138" ;
     skos:prefLabel "Gasoline benzene compliance average"@en ;
@@ -2947,7 +2894,7 @@ m:DSBP-M-000138 a skos:Concept,
         [ dsbp:componentLabel "batch volume" ;
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/factor> ] ;
     dsbp:hasComponentMeasure m:DSBP-M-000135 ;
-    dsbp:informsProcess process:DSBP-P-000684 ;
+    dsbp:informsProcess process:DSBP-P-000734 ;
     dsbp:isMeasureOf process:DSBP-P-000715 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/observation> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis>,
@@ -3031,7 +2978,6 @@ m:DSBP-M-000142 a skos:Concept,
         <https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-306/subject-group-ECFR63541141e6a1d80/section-306.0>,
         <https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-306/subject-group-ECFR989c00c4fe7c248/section-306.10> ;
     skos:definition "A gasoline's anti-knock index: the average of its research and motor octane numbers, which must be posted at the pump."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000684, pending the link to \"Blend and Certify Finished Fuels\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000142" ;
     skos:prefLabel "Octane rating"@en ;
@@ -3045,7 +2991,7 @@ m:DSBP-M-000142 a skos:Concept,
         [ dsbp:classificationReason "To blending (FTC rule, ASTM D4814)."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
     dsbp:informsProcess process:DSBP-P-000155 ;
-    dsbp:isMeasureOf process:DSBP-P-000684 ;
+    dsbp:isMeasureOf process:DSBP-P-000734 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/observation> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis>,
         <https://w3id.org/ds-bp/ontology/measure-role/input> ;
@@ -3057,7 +3003,6 @@ m:DSBP-M-000144 a skos:Concept,
         dsbp:MeasureDefinition ;
     dcterms:source <https://www.eia.gov/todayinenergy/detail.php?id=63384> ;
     skos:definition "Renewable fuel blended as a share of the finished fuel volume."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000684, pending the link to \"Blend and Certify Finished Fuels\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000144" ;
     skos:prefLabel "Renewable fuel blend share"@en ;
@@ -3074,7 +3019,7 @@ m:DSBP-M-000144 a skos:Concept,
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/denominator> ] ;
     dsbp:hasComponentMeasure m:DSBP-M-000143 ;
     dsbp:informsProcess process:DSBP-P-000348 ;
-    dsbp:isMeasureOf process:DSBP-P-000684 ;
+    dsbp:isMeasureOf process:DSBP-P-000734 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:unitOfMeasure "percent" .
@@ -3109,7 +3054,6 @@ m:DSBP-M-000148 a skos:Concept,
         <https://www.sec.gov/Archives/edgar/data/1573516/000157351626000090/R11.htm>,
         <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/R12.htm> ;
     skos:definition "The fuel excise taxes a seller collects from customers, at the rate in effect, and remits to governments in a period. Companies show it either inside or outside revenue."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it informs DSBP-P-000679, pending the link to \"Manage Fuel Excise Taxes and Registrations\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000148" ;
     skos:prefLabel "Motor fuel excise taxes collected"@en ;
@@ -3121,7 +3065,7 @@ m:DSBP-M-000148 a skos:Concept,
         [ dsbp:classificationReason "Separates tax from revenue and margin; two companies report the amount, and three companies state how they treat it in revenue."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
     dsbp:informsProcess process:DSBP-P-000344,
-        process:DSBP-P-000679 ;
+        process:DSBP-P-000773 ;
     dsbp:isMeasureOf process:DSBP-P-000655 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/financial> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
@@ -3414,7 +3358,7 @@ m:DSBP-M-000161 a skos:Concept,
         dsbp:MeasureDefinition ;
     dcterms:source <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-63/subpart-CCCCCC/section-63.11132> ;
     skos:definition "The total volume of gasoline loaded into, or dispensed from, all gasoline storage tanks at a dispensing facility in a month; it sets which vapor control requirements apply."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000714, pending the link to \"Manage Site Fuel Inventory and Tank Compliance\" (DSBP-DEC-0110)."@en ;
+    skos:editorialNote "Intended link: it is a measure of DSBP-P-000714, the nearest existing process. The core has no process \"Manage Site Fuel Inventory and Tank Compliance\", and the owner chose to keep this link (DSBP-DEC-0131)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000161" ;
     skos:prefLabel "Gasoline dispensing facility monthly throughput"@en ;
@@ -3437,8 +3381,6 @@ m:DSBP-M-000162 a skos:Concept,
         dsbp:MeasureDefinition ;
     dcterms:source <https://www.energy.ca.gov/sites/default/files/2024-05/SBX1-2_Refinery_Maintenance_Guidelines_ada.pdf> ;
     skos:definition "The daily decrease in output of each affected refinery processing unit during planned or unplanned maintenance. Maintenance type and product component are dimensions."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it informs DSBP-P-000684, pending the link to \"Operate Refinery Process Units\" (DSBP-DEC-0110)."@en,
-        "Waiting link: the candidate records that it is a measure of DSBP-P-000688, pending the link to \"Manage Equipment Reliability and Maintenance\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000162" ;
     skos:prefLabel "Maintenance production loss by process unit"@en ;
@@ -3450,9 +3392,9 @@ m:DSBP-M-000162 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
         [ dsbp:classificationReason "Lost production from maintenance; the California Energy Commission requires refiners to report it by unit with halt and return dates."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
-    dsbp:informsProcess process:DSBP-P-000684,
-        process:DSBP-P-000706 ;
-    dsbp:isMeasureOf process:DSBP-P-000688 ;
+    dsbp:informsProcess process:DSBP-P-000706,
+        process:DSBP-P-000733 ;
+    dsbp:isMeasureOf process:DSBP-P-000739 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:unitOfMeasure "barrels per day" .
@@ -3461,7 +3403,6 @@ m:DSBP-M-000163 a skos:Concept,
         dsbp:MeasureDefinition ;
     dcterms:source <https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-F/section-195.446> ;
     skos:definition "The number of safety-related points in a pipeline control room's SCADA host that are off scan, have alarms inhibited, or generated false or stale alarms in a month."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000690, pending the link to \"Manage Pipeline Control Room\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000163" ;
     skos:prefLabel "SCADA safety point exceptions"@en ;
@@ -3472,7 +3413,7 @@ m:DSBP-M-000163 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
         [ dsbp:classificationReason "Alarm management; PHMSA requires operators to identify these points every month."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
-    dsbp:isMeasureOf process:DSBP-P-000690 ;
+    dsbp:isMeasureOf process:DSBP-P-000737 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:unitOfMeasure "count per month" .
@@ -3548,8 +3489,7 @@ m:DSBP-M-000168 a skos:Concept,
         dsbp:MeasureDefinition ;
     dcterms:source <https://www.ecfr.gov/current/title-17/section-229.101> ;
     skos:definition "The number of persons a company employs at a point in time."@en ;
-    skos:editorialNote "Its evidence was quoted from the opened page in an earlier research pass, and the KPI research has not checked it again."@en,
-        "Waiting link: the candidate records that it is a measure of DSBP-P-000680, pending the link to \"Report on the Workforce\" (DSBP-DEC-0110)."@en ;
+    skos:editorialNote "Its evidence was quoted from the opened page in an earlier research pass, and the KPI research has not checked it again."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000168" ;
     skos:prefLabel "Number of employees"@en ;
@@ -3563,7 +3503,7 @@ m:DSBP-M-000168 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ],
         [ dsbp:classificationReason "Denominator of the collective bargaining share and other per-employee rates."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
-    dsbp:isMeasureOf process:DSBP-P-000680 ;
+    dsbp:isMeasureOf process:DSBP-P-000784 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis>,
         <https://w3id.org/ds-bp/ontology/measure-role/input> ;
@@ -3576,8 +3516,7 @@ m:DSBP-M-000169 a skos:Concept,
         <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/>,
         <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
     skos:definition "The number of a company's employees covered by collective bargaining or similar agreements at a point in time."@en ;
-    skos:editorialNote "Its evidence was quoted from the opened page in an earlier research pass, and the KPI research has not checked it again."@en,
-        "Waiting link: the candidate records that it is a measure of DSBP-P-000680, pending the link to \"Manage Employee and Labor Relations\" (DSBP-DEC-0110)."@en ;
+    skos:editorialNote "Its evidence was quoted from the opened page in an earlier research pass, and the KPI research has not checked it again."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000169" ;
     skos:prefLabel "Employees covered by collective bargaining agreements"@en ;
@@ -3591,7 +3530,7 @@ m:DSBP-M-000169 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ],
         [ dsbp:classificationReason "Numerator of the collective bargaining share."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
-    dsbp:isMeasureOf process:DSBP-P-000680 ;
+    dsbp:isMeasureOf process:DSBP-P-000783 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis>,
         <https://w3id.org/ds-bp/ontology/measure-role/input> ;
@@ -3631,9 +3570,7 @@ m:DSBP-M-000171 a skos:Concept,
         dsbp:MeasureDefinition ;
     dcterms:source <https://www.ecfr.gov/current/title-40/section-60.502> ;
     skos:definition "The mass of total organic compounds that a loading rack's vapor collection system releases to the air for each liter of gasoline loaded into tank trucks, as measured in its performance test."@en ;
-    skos:editorialNote "Its evidence was quoted from the opened page in an earlier research pass, and the KPI research has not checked it again."@en,
-        "Waiting link: the candidate records that it informs DSBP-P-000678, pending the link to \"Manage Air Emissions and Greenhouse Gases\" (DSBP-DEC-0110)."@en,
-        "Waiting link: the candidate records that it is a measure of DSBP-P-000395, pending the link to \"Load Products at the Loading Rack\" (DSBP-DEC-0110)."@en ;
+    skos:editorialNote "Its evidence was quoted from the opened page in an earlier research pass, and the KPI research has not checked it again."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000171" ;
     skos:prefLabel "Loading rack vapor emission rate"@en ;
@@ -3644,8 +3581,8 @@ m:DSBP-M-000171 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/observation> ],
         [ dsbp:classificationReason "Shows whether the vapor collection and processing system meets its limit of 35 mg of total organic compounds per liter of gasoline loaded."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
-    dsbp:informsProcess process:DSBP-P-000678 ;
-    dsbp:isMeasureOf process:DSBP-P-000395 ;
+    dsbp:informsProcess process:DSBP-P-000730 ;
+    dsbp:isMeasureOf process:DSBP-P-000801 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/observation> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:publicFormula [ dcterms:source <https://www.ecfr.gov/current/title-40/section-60.502> ;
@@ -4277,7 +4214,7 @@ m:DSBP-M-000014 a skos:Concept,
         <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000003/mpcq42025earningsrelease.htm> ;
     skos:altLabel "Margin Capture"@en ;
     skos:definition "Realized refining margin as a share of a market margin benchmark. Companies use different benchmarks (their own margin indicator, or a crack spread)."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it informs DSBP-P-000002, pending the link to \"Refinery Backcasting\" (DSBP-DEC-0110)."@en ;
+    skos:editorialNote "Intended link: it informs DSBP-P-000002, the nearest existing process. The core has no process \"Refinery Backcasting\", and the owner chose to keep this link (DSBP-DEC-0131)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000014" ;
     skos:prefLabel "Refining margin capture rate"@en ;
@@ -4610,7 +4547,6 @@ m:DSBP-M-000018 a skos:Concept,
         dsbp:MeasureDefinition ;
     dcterms:source <https://www.api.org/-/media/files/oil-and-natural-gas/refining/process%20safety/api-guide-to-report-pses-2022.pdf> ;
     skos:definition "The number of Tier 1 process safety events in a period, as API RP 754 classifies them."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Manage Process Safety\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000018" ;
     skos:prefLabel "Tier 1 process safety event count"@en ;
@@ -4621,7 +4557,7 @@ m:DSBP-M-000018 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
         [ dsbp:classificationReason "Numerator of the Tier 1 PSE rate."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000716 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/input> ;
     dsbp:unitOfMeasure "count" .
@@ -4630,7 +4566,6 @@ m:DSBP-M-000020 a skos:Concept,
         dsbp:MeasureDefinition ;
     dcterms:source <https://www.api.org/-/media/files/oil-and-natural-gas/refining/process%20safety/api-guide-to-report-pses-2022.pdf> ;
     skos:definition "The number of Tier 2 process safety events in a period, as API RP 754 classifies them."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Manage Process Safety\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000020" ;
     skos:prefLabel "Tier 2 process safety event count"@en ;
@@ -4641,7 +4576,7 @@ m:DSBP-M-000020 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
         [ dsbp:classificationReason "Numerator of the Tier 2 PSE rate."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000716 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/input> ;
     dsbp:unitOfMeasure "count" .
@@ -4651,7 +4586,6 @@ m:DSBP-M-000023 a skos:Concept,
     dcterms:source <https://www.bls.gov/iif/definitions/occupational-safety-and-health-definitions.htm>,
         <https://www.bls.gov/iif/overview/compute-nonfatal-incidence-rates.htm> ;
     skos:definition "The number of work-related injuries and illnesses recordable under the OSHA rules in a period."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Manage Occupational Health and Safety\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000023" ;
     skos:prefLabel "Recordable injury and illness cases"@en ;
@@ -4663,7 +4597,7 @@ m:DSBP-M-000023 a skos:Concept,
         [ dsbp:classificationReason "Numerator of the total recordable incident rate."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
     dsbp:informsProcess process:DSBP-P-000715 ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000729 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/input> ;
     dsbp:unitOfMeasure "count" .
@@ -4800,7 +4734,6 @@ m:DSBP-M-000055 a skos:Concept,
         dsbp:MeasureDefinition ;
     dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pnp_capchg_tbldef2.asp> ;
     skos:definition "The input capacity of a refinery's downstream processing units, such as catalytic cracking, hydrocracking, coking, reforming and hydrotreating. The unit type is a dimension."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it informs DSBP-P-000684, pending the link to \"Operate Refinery Process Units\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000055" ;
     skos:prefLabel "Downstream charge capacity"@en ;
@@ -4814,7 +4747,7 @@ m:DSBP-M-000055 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ],
         [ dsbp:classificationReason "The capacity side of any unit-level utilization."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
-    dsbp:informsProcess process:DSBP-P-000684 ;
+    dsbp:informsProcess process:DSBP-P-000733 ;
     dsbp:isMeasureOf process:DSBP-P-000152 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis>,
@@ -4990,7 +4923,6 @@ m:DSBP-M-000072 a skos:Concept,
         dsbp:MeasureDefinition ;
     dcterms:source <https://www.ferc.gov/sites/default/files/2020-06/Form-6-6Q.pdf> ;
     skos:definition "The volume a pipeline moves multiplied by the distance moved, summed over a period. SASB's tonne-kilometres is a variant unit."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000690, pending the link to \"Operate Pipeline Systems\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000072" ;
     skos:prefLabel "Pipeline barrel-miles"@en ;
@@ -5004,7 +4936,7 @@ m:DSBP-M-000072 a skos:Concept,
         [ dsbp:classificationReason "The denominator of PHMSA's spill volume per barrel-mile."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
     dsbp:informsProcess process:DSBP-P-000693 ;
-    dsbp:isMeasureOf process:DSBP-P-000690 ;
+    dsbp:isMeasureOf process:DSBP-P-000736 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis>,
         <https://w3id.org/ds-bp/ontology/measure-role/input> ;
@@ -5039,7 +4971,6 @@ m:DSBP-M-000087 a skos:Concept,
         <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-refining-and-marketing.pdf>,
         <https://www.bls.gov/opub/hom/cfoi/calculation.htm> ;
     skos:definition "The number of workers who died from work-related injuries in a period."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Manage Occupational Health and Safety\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000087" ;
     skos:prefLabel "Work-related fatalities"@en ;
@@ -5052,7 +4983,7 @@ m:DSBP-M-000087 a skos:Concept,
         [ dsbp:classificationReason "Numerator of the fatality rate."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
     dsbp:informsProcess process:DSBP-P-000715 ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000729 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/input> ;
     dsbp:unitOfMeasure "count" .
@@ -5062,7 +4993,6 @@ m:DSBP-M-000093 a skos:Concept,
     dcterms:source <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/sasb-ed-2025-1-bc-proposed-amends.pdf>,
         <https://www.ecfr.gov/current/title-49/section-195.50> ;
     skos:definition "Failures in a hazardous liquid pipeline that release product and meet a federal reporting trigger: a fire or explosion, 5 gallons or more released, a death, a hospitalized injury, or damage above $50,000."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000690, pending the link to \"Manage Pipeline Integrity\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000093" ;
     skos:prefLabel "Reportable pipeline accidents"@en ;
@@ -5076,7 +5006,7 @@ m:DSBP-M-000093 a skos:Concept,
         [ dsbp:classificationReason "To PHMSA rates."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
     dsbp:informsProcess process:DSBP-P-000715 ;
-    dsbp:isMeasureOf process:DSBP-P-000690 ;
+    dsbp:isMeasureOf process:DSBP-P-000735 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis>,
         <https://w3id.org/ds-bp/ontology/measure-role/input> ;
@@ -5087,7 +5017,6 @@ m:DSBP-M-000094 a skos:Concept,
     dcterms:source <https://www.phmsa.dot.gov/data-and-statistics/pipeline/national-pipeline-performance-measures>,
         <https://www.phmsa.dot.gov/data-and-statistics/pipeline/pipeline-incident-20-year-trends> ;
     skos:definition "Pipeline incidents with a fatality or in-patient injury, $50,000 or more of cost (1984 dollars), a large liquid release, or an unintended fire or explosion, as PHMSA defines them."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000690, pending the link to \"Manage Pipeline Integrity\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000094" ;
     skos:prefLabel "Pipeline significant incidents"@en ;
@@ -5100,7 +5029,7 @@ m:DSBP-M-000094 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ],
         [ dsbp:classificationReason "PHMSA publishes 20-year trends."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/benchmark> ] ;
-    dsbp:isMeasureOf process:DSBP-P-000690 ;
+    dsbp:isMeasureOf process:DSBP-P-000735 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measurePopulation [ dcterms:source <https://www.phmsa.dot.gov/data-and-statistics/pipeline/pipeline-incident-20-year-trends> ;
             dsbp:excludes "The trend excludes gas distribution incidents caused by a nearby fire or explosion that affected the pipeline system, accidents on hazardous liquid gravity lines (49 CFR 195.13) or reporting-regulated-only hazardous liquid gathering lines (49 CFR 195.15), and incidents on Type R gas gathering lines (49 CFR 192.8(c)(3))."@en ;
@@ -5113,7 +5042,6 @@ m:DSBP-M-000096 a skos:Concept,
         dsbp:MeasureDefinition ;
     dcterms:source <https://www.phmsa.dot.gov/data-and-statistics/pipeline/national-pipeline-performance-measures> ;
     skos:definition "Pipeline incidents with a fatality or an injury needing in-patient hospitalization, as a count and per mile of pipeline."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000690, pending the link to \"Manage Pipeline Integrity\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000096" ;
     skos:prefLabel "Pipeline serious incidents"@en ;
@@ -5124,7 +5052,7 @@ m:DSBP-M-000096 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
         [ dsbp:classificationReason "Numerator of the serious incident rate (PHMSA)."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
-    dsbp:isMeasureOf process:DSBP-P-000690 ;
+    dsbp:isMeasureOf process:DSBP-P-000735 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/input> ;
     dsbp:unitOfMeasure "count" .
@@ -5134,7 +5062,6 @@ m:DSBP-M-000103 a skos:Concept,
     dcterms:source <https://d3flraxduht3gu.cloudfront.net/latest_standards/oil-and-gas-midstream-standard_en-gb.pdf>,
         <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-midstream.pdf> ;
     skos:definition "Methane released from sources a company owns or controls, in CO2 equivalent."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Manage Air Emissions and Greenhouse Gases\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000103" ;
     skos:prefLabel "Scope 1 methane emissions"@en ;
@@ -5146,7 +5073,7 @@ m:DSBP-M-000103 a skos:Concept,
         [ dsbp:classificationReason "Methane share in midstream and terminal operations."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
     dsbp:informsProcess process:DSBP-P-000715 ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000730 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:unitOfMeasure "tonnes CO2e" .
@@ -5156,7 +5083,6 @@ m:DSBP-M-000123 a skos:Concept,
     dcterms:source <https://api.org/-/media/files/ehs/climate-change/ipieca_sustainability-guide-2020.pdf>,
         <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-refining-and-marketing.pdf> ;
     skos:definition "The mass of waste a facility generates in a period. Class (hazardous, non-hazardous) and fate (disposed, recycled) are dimensions."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Manage Water and Waste\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000123" ;
     skos:prefLabel "Waste generated"@en ;
@@ -5168,7 +5094,7 @@ m:DSBP-M-000123 a skos:Concept,
         [ dsbp:classificationReason "SASB and Ipieca ask for it."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
     dsbp:informsProcess process:DSBP-P-000715 ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000732 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:unitOfMeasure "tonnes" .
@@ -5178,7 +5104,6 @@ m:DSBP-M-000124 a skos:Concept,
     dcterms:source <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-refining-and-marketing.pdf>,
         <https://www.idemitsu.com/en/sustainability/comparative_table/sasb/index.html> ;
     skos:definition "The mass of hazardous waste reused, recycled or recovered in a period."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Manage Water and Waste\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000124" ;
     skos:prefLabel "Hazardous waste recycled"@en ;
@@ -5189,7 +5114,7 @@ m:DSBP-M-000124 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
         [ dsbp:classificationReason "SASB asks for it; one company reports it."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000732 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:unitOfMeasure "tonnes" .
@@ -5228,7 +5153,6 @@ m:DSBP-M-000134 a skos:Concept,
         <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-C/section-1090.205>,
         <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-J/section-1090.905> ;
     skos:definition "The tested sulfur content of a fuel batch, measured by a standard test method."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000684, pending the link to \"Blend and Certify Finished Fuels\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000134" ;
     skos:prefLabel "Fuel sulfur content"@en ;
@@ -5243,7 +5167,7 @@ m:DSBP-M-000134 a skos:Concept,
         [ dsbp:classificationReason "To compliance averages and credits."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
     dsbp:informsProcess process:DSBP-P-000111 ;
-    dsbp:isMeasureOf process:DSBP-P-000684 ;
+    dsbp:isMeasureOf process:DSBP-P-000734 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/observation> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis>,
         <https://w3id.org/ds-bp/ontology/measure-role/input> ;
@@ -5254,7 +5178,6 @@ m:DSBP-M-000135 a skos:Concept,
     dcterms:source <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-C/section-1090.215>,
         <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-J/section-1090.905> ;
     skos:definition "The tested benzene content of a gasoline batch, measured by a standard test method."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000684, pending the link to \"Blend and Certify Finished Fuels\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000135" ;
     skos:prefLabel "Fuel benzene content"@en ;
@@ -5269,7 +5192,7 @@ m:DSBP-M-000135 a skos:Concept,
         [ dsbp:classificationReason "To compliance averages and credits."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
     dsbp:informsProcess process:DSBP-P-000111 ;
-    dsbp:isMeasureOf process:DSBP-P-000684 ;
+    dsbp:isMeasureOf process:DSBP-P-000734 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/observation> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis>,
         <https://w3id.org/ds-bp/ontology/measure-role/input> ;
@@ -5282,7 +5205,6 @@ m:DSBP-M-000143 a skos:Concept,
         <https://www.eia.gov/dnav/pet/TblDefs/pet_sum_sndw_tbldef2.asp>,
         <https://www.eia.gov/todayinenergy/detail.php?id=63384> ;
     skos:definition "The volume of fuel ethanol blended into gasoline, or biomass-based diesel blended into distillate, in a period. The fuel is a dimension."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000684, pending the link to \"Blend and Certify Finished Fuels\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000143" ;
     skos:prefLabel "Renewable fuel blended"@en ;
@@ -5297,7 +5219,7 @@ m:DSBP-M-000143 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
     dsbp:informsProcess process:DSBP-P-000348,
         process:DSBP-P-000395 ;
-    dsbp:isMeasureOf process:DSBP-P-000684 ;
+    dsbp:isMeasureOf process:DSBP-P-000734 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis>,
         <https://w3id.org/ds-bp/ontology/measure-role/input> ;
@@ -5495,7 +5417,6 @@ m:DSBP-M-000001 a skos:Concept,
         dsbp:MeasureDefinition ;
     dcterms:source <https://www.eia.gov/dnav/pet/tbldefs/pet_pnp_unc_tbldef2.asp> ;
     skos:definition "The volume of crude oil and other feeds charged to a refinery's atmospheric crude distillation units in a period."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it informs DSBP-P-000684, pending the link to \"Operate Refinery Process Units\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000001" ;
     skos:prefLabel "Gross input to atmospheric crude distillation units"@en ;
@@ -5507,7 +5428,7 @@ m:DSBP-M-000001 a skos:Concept,
         [ dsbp:classificationReason "The numerator of crude unit utilization (EIA)."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
     dsbp:informsProcess process:DSBP-P-000221,
-        process:DSBP-P-000684 ;
+        process:DSBP-P-000733 ;
     dsbp:isMeasureOf process:DSBP-P-000217 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/input> ;
@@ -5578,7 +5499,6 @@ m:DSBP-M-000071 a skos:Concept,
         <https://www.ferc.gov/sites/default/files/2020-06/Form-6-6Q.pdf>,
         <https://www.phmsa.dot.gov/data-and-statistics/pipeline/annual-report-mileage-hazardous-liquid-or-carbon-dioxide-systems> ;
     skos:definition "The length of pipeline an operator runs at year end. Commodity (crude oil, refined products, highly volatile liquids) and state are dimensions."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000690, pending the link to \"Operate Pipeline Systems\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000071" ;
     skos:prefLabel "Pipeline miles operated"@en ;
@@ -5590,7 +5510,7 @@ m:DSBP-M-000071 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
         [ dsbp:classificationReason "The denominator of PHMSA's per-mile incident rates. FERC Form 6 and SASB EM-MD-000.B also ask for it."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
-    dsbp:isMeasureOf process:DSBP-P-000690 ;
+    dsbp:isMeasureOf process:DSBP-P-000736 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/input> ;
     dsbp:unitOfMeasure "miles" .
@@ -5708,7 +5628,6 @@ m:DSBP-M-000026 a skos:Concept,
         <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-refining-and-marketing.pdf>,
         <https://www.epa.gov/ghgreporting/subpart-y-petroleum-refineries> ;
     skos:definition "Greenhouse gases released from sources a company owns or controls."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Manage Air Emissions and Greenhouse Gases\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000026" ;
     skos:prefLabel "Scope 1 greenhouse gas emissions"@en ;
@@ -5724,7 +5643,7 @@ m:DSBP-M-000026 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
     dsbp:informsProcess process:DSBP-P-000228,
         process:DSBP-P-000715 ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000730 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis>,
         <https://w3id.org/ds-bp/ontology/measure-role/input> ;
@@ -5736,7 +5655,6 @@ m:DSBP-M-000119 a skos:Concept,
         <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-refining-and-marketing.pdf>,
         <https://www.ifrs.org/content/dam/ifrs/project/climate-related-disclosures/industry/extractives-and-minerals-processing/issb-exposure-draft-2022-2-b13-oil-and-gas-refining-and-marketing.pdf> ;
     skos:definition "Water drawn from surface water, groundwater, seawater and third parties in a period."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Manage Water and Waste\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000119" ;
     skos:prefLabel "Water withdrawn"@en ;
@@ -5747,7 +5665,7 @@ m:DSBP-M-000119 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
         [ dsbp:classificationReason "SASB and Ipieca ask for it."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000732 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:unitOfMeasure "megalitres" .
@@ -5939,7 +5857,6 @@ m:DSBP-M-000022 a skos:Concept,
         <https://www.api.org/-/media/files/oil-and-natural-gas/refining/process%20safety/api-guide-to-report-pses-2022.pdf>,
         <https://www.bls.gov/iif/overview/compute-nonfatal-incidence-rates.htm> ;
     skos:definition "Hours worked by employees (and, by convention, contractors) in a period."@en ;
-    skos:editorialNote "Waiting link: the candidate records that it is a measure of DSBP-P-000678, pending the link to \"Manage Occupational Health and Safety\" (DSBP-DEC-0110)."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000022" ;
     skos:prefLabel "Total work hours"@en ;
@@ -5950,7 +5867,7 @@ m:DSBP-M-000022 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
         [ dsbp:classificationReason "Denominator of PSE and injury rates. SASB activity metric EM-RM-000.D."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
-    dsbp:isMeasureOf process:DSBP-P-000678 ;
+    dsbp:isMeasureOf process:DSBP-P-000729 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/input> ;
     dsbp:unitOfMeasure "hours" .

@@ -21,6 +21,8 @@ Status as of 2026-12-04. The owner's answers to the review pack of 2026-11-27 ar
 
 kpi started: B35 applied as a candidate (DSBP-DEC-0110, decided): 166 measures with public evidence, including 14 in the typical-KPI role. The term map records every term from the 1.2 KPI module. The measures point to the working core. The pending ledger lists the original links awaiting integration decisions and records their proposed targets. In DSBP-DEC-0151 the owner approved the population profile, the initial EIA and PHMSA population records, and keeping the eight predecessor records in the company layer.
 
+B51 applies the recorded DSBP-DEC-0131 outcomes in the working candidate. Eighty-six links point to their approved targets, including the crude oil acquisition link already applied in B39. Four keep the original process. The KPI waiting-list question returns no rows.
+
 ### Value-stream candidate
 
 On the B34 integration branch, value-stream started: B34 applied as a candidate (DSBP-DEC-0109, amended by DSBP-DEC-0133). The module's 127 terms move to the new namespace through their migration rows. The candidate holds the two inherited streams and 58 value-stream processes. The Commercial Hydrocarbon Lifecycle definition review, backcasting integration, and the KPI and data-product dependencies remain open.

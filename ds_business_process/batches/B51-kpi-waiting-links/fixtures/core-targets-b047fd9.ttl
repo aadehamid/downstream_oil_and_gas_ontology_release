@@ -1,0 +1,115 @@
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000723> a skos:Concept ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000716> ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000723" ;
+    skos:prefLabel "Maintain Mechanical Integrity"@en ;
+    dsbp:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000726> a skos:Concept ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000716> ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000726" ;
+    skos:prefLabel "Investigate Process Safety Incidents"@en ;
+    dsbp:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000727> a skos:Concept ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000716> ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000727" ;
+    skos:prefLabel "Plan Process Emergency Response"@en ;
+    dsbp:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000728> a skos:Concept ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000716> ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000728" ;
+    skos:prefLabel "Audit Process Safety Compliance"@en ;
+    dsbp:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000729> a skos:Concept ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000678> ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000729" ;
+    skos:prefLabel "Manage Occupational Health and Safety"@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000730> a skos:Concept ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000678> ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000730" ;
+    skos:prefLabel "Manage Air Emissions and Greenhouse Gases"@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000731> a skos:Concept ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000678> ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000731" ;
+    skos:prefLabel "Prevent and Respond to Spills and Releases"@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000732> a skos:Concept ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000678> ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000732" ;
+    skos:prefLabel "Manage Water and Waste"@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000733> a skos:Concept ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000684> ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000733" ;
+    skos:prefLabel "Operate Refinery Process Units"@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000734> a skos:Concept ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000684> ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000734" ;
+    skos:prefLabel "Blend and Certify Finished Fuels"@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000735> a skos:Concept ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000690> ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000735" ;
+    skos:prefLabel "Manage Pipeline Integrity"@en ;
+    dsbp:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000737> a skos:Concept ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000736> ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000737" ;
+    skos:prefLabel "Manage Pipeline Control Room"@en ;
+    dsbp:taxonomyLevel 4 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000738> a skos:Concept ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000681> ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000738" ;
+    skos:prefLabel "Manage Legal and Regulatory Proceedings"@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000739> a skos:Concept ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000688> ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000739" ;
+    skos:prefLabel "Manage Equipment Reliability and Maintenance"@en ;
+    dsbp:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000736> a skos:Concept ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000690> ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000736" ;
+    skos:prefLabel "Operate Pipeline Systems"@en ;
+    dsbp:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000716> a skos:Concept ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000678> ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000716" ;
+    skos:prefLabel "Manage Process Safety"@en ;
+    dsbp:taxonomyLevel 2 .

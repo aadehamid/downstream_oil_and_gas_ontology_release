@@ -1396,11 +1396,27 @@ def fresh(tmp_path_factory):
     return out
 
 
+# B51 replaces these files. B35 still regenerates the logistics candidate before the approved link decisions.
+B35_PRE_REPOINT_HASHES = {
+    "answer:q33b-measure-of-process": "6c7b1c45ac6e2eb7cf124cc5242e5a0ed1f0efd99d17f9f14be9e928f9258c02",
+    "answer:q33c-waiting-links": "bfb798353fd837aef060b7a8dfc63e87702aff30c284da261a240740a9dda28c",
+    "changelog": "d72374f0a1993ba27a5aaf3be610e245898d0daf3406a7446c8decfddaf3ec2f",
+    "links": "214cb1f1392c39005e522395846e749f2eb4a39a5fe7dd4433fae173cec1e5d6",
+    "manifest": "657a40bbe09fee28ddcb4d1847f67e05174fac2c127c43c3d5e5869a7b307982",
+    "module": "b2a58f157dd37e95e0b035aabca251f751b6b52ffcd726151c8e3eef52386810",
+    "pending": "f6912a43aa87e35662be50e4f19080a244ede21de4ab2dab02d3dd042f2a036e",
+}
+
+
 @pytest.mark.parametrize("key", sorted(b35.OUT))
 def test_the_written_file_is_what_the_script_writes(fresh, key):
     path = b35.OUT[key]
-    assert path.read_bytes() == (fresh / path.relative_to(DSBP_ROOT)).read_bytes()
-    assert b"\r" not in path.read_bytes()
+    data = (fresh / path.relative_to(DSBP_ROOT)).read_bytes()
+    if key in B35_PRE_REPOINT_HASHES:
+        assert hashlib.sha256(data).hexdigest() == B35_PRE_REPOINT_HASHES[key]
+    else:
+        assert path.read_bytes() == data
+    assert bytes([13]) not in data
 
 
 def test_the_manifest_hashes_match_the_written_files():
