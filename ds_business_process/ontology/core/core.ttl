@@ -11555,7 +11555,7 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000796" ;
     skos:prefLabel "Manage Railcar Fleet"@en ;
-    skos:scopeNote "Covers owned and leased tank cars, and their lease and fleet costs under the governing agreements. Loading and unloading them belongs to Load and Unload Rail Tank Cars, and settling rail freight and accessorial charges to Settle Rail."@en ;
+    skos:scopeNote "Covers owned and leased tank cars, and their lease and fleet costs under the governing agreements. Loading and unloading them belongs to Load and Unload Rail Tank Cars, and settling rail freight and accessorial charges to Settle Transportation and Storage Charges (DSBP-P-000310)."@en ;
     dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000797> a skos:Concept ;
@@ -11588,7 +11588,7 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000799" ;
     skos:prefLabel "Transfer Cargo at Marine Docks"@en ;
-    skos:scopeNote "Includes transfers at a refinery's own marine docks. The vessel's side of the transfer belongs to the carrier, in Marine Transportation Services. In the United States, 33 CFR part 154 applies to each facility able to transfer oil or hazardous materials in bulk to or from a vessel with a total capacity of 250 barrels or more. Recording vessel and barge movements against deals belongs to Perform Vessel & Barge Actualization in Supply & Trading."@en ;
+    skos:scopeNote "Includes transfers at a refinery's own marine docks. The vessel's side of the transfer belongs to the carrier, in Marine Transportation Services. In the United States, 33 CFR part 154 applies to each facility able to transfer oil or hazardous materials in bulk to or from a vessel with a total capacity of 250 barrels or more. Recording vessel and barge movements against deals belongs to Perform Physical Movement Actualization (DSBP-P-000297)."@en ;
     dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000800> a skos:Concept ;
@@ -12800,7 +12800,7 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000798" ;
     skos:prefLabel "Truck Transportation Services"@en ;
-    skos:scopeNote "Includes Manage Fleet (Own/Third Party), which keeps the fleet's vehicles, drivers and carriers qualified, safe and compliant. Covers trucking crude oil to pipelines or refineries as well as refined products. Route, load and delivery-window scheduling and dispatch belong to Secondary Distribution Management; loading at a terminal's rack belongs to Load Products at the Loading Rack; recording truck movements against deals and settling truck charges belong to Perform Truck Actualization and Settle Trucks in Supply & Trading. Where the fleet's vehicles are operated by a midstream, logistics or third-party business, that operator runs them, and Manage Fleet (Own/Third Party) manages their qualification and performance under the contract."@en ;
+    skos:scopeNote "Includes Manage Fleet (Own/Third Party), which keeps the fleet's vehicles, drivers and carriers qualified, safe and compliant. Covers trucking crude oil to pipelines or refineries as well as refined products. Route, load and delivery-window scheduling and dispatch belong to Secondary Distribution Management; loading at a terminal's rack belongs to Load Products at the Loading Rack; recording truck movements against deals belongs to Perform Physical Movement Actualization (DSBP-P-000297). Settling truck charges belongs to Settle Transportation and Storage Charges (DSBP-P-000310). Where the fleet's vehicles are operated by a midstream, logistics or third-party business, that operator runs them, and Manage Fleet (Own/Third Party) manages their qualification and performance under the contract."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000820> a skos:Concept ;
@@ -14573,7 +14573,7 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000795" ;
     skos:prefLabel "Rail Transportation Services"@en ;
-    skos:scopeNote "Includes Manage Railcar Fleet and Load and Unload Rail Tank Cars. Recording rail movements against deals belongs to Perform Railcar Actualization, and settling rail charges to Settle Rail, both in Supply & Trading; scheduling the movements belongs to Planning, Scheduling & Optimization. Loading railcars at a terminal's loading rack belongs to Load Products at the Loading Rack."@en ;
+    skos:scopeNote "Includes Manage Railcar Fleet and Load and Unload Rail Tank Cars. Recording rail movements against deals belongs to Perform Physical Movement Actualization (DSBP-P-000297). Settling rail charges belongs to Settle Transportation and Storage Charges (DSBP-P-000310); scheduling the movements belongs to Planning, Scheduling & Optimization. Loading railcars at a terminal's loading rack belongs to Load Products at the Loading Rack."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10136> a dcterms:BibliographicResource ;

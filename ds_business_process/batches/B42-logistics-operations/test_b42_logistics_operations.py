@@ -370,6 +370,23 @@ def test_the_new_texts_carry_no_working_codes(built):
             assert not re.search(r"\bB42\b|\bT(12|13|27)\b|\bHC-\d|\bQ-OM-\d|\bOM-[A-Z]", str(o)), (s, p)
 
 
+def test_new_logistics_boundaries_point_to_the_approved_trading_survivors(built):
+    graph = built[0]
+    expected = {
+        "DSBP-P-000795": {"DSBP-P-000297", "DSBP-P-000310"},
+        "DSBP-P-000796": {"DSBP-P-000310"},
+        "DSBP-P-000798": {"DSBP-P-000297", "DSBP-P-000310"},
+        "DSBP-P-000799": {"DSBP-P-000297"},
+    }
+    retired_labels = ("Perform Railcar Actualization", "Perform Truck Actualization",
+                      "Perform Vessel & Barge Actualization", "Settle Rail", "Settle Trucks")
+    for notation, targets in expected.items():
+        scope = str(graph.value(b42.node(notation), SKOS.scopeNote, any=False))
+        assert targets <= set(re.findall(r"DSBP-P-\d{6}", scope))
+        assert not any(old in scope for old in retired_labels)
+        assert {b42.node(target) for target in targets} <= d.processes(graph)
+
+
 # Nothing else changes ------------------------------------------------------------------------------------------------
 
 def test_only_the_named_processes_and_the_new_sources_change(before, built):

@@ -47,3 +47,11 @@ Use this example to check the Logical Model and the Commercial Hydrocarbon Lifec
 ### Process safety measures
 
 The working KPI module already distinguishes the Tier 1 and Tier 2 event counts and rates and specifies work hours in the rate definitions. Check that population boundaries and excluded categories can be represented for each publication before proposing a new measure. The current review found no need for duplicate count or rate concepts.
+
+### Mode-specific work in the logistics additions
+
+The new logistics processes give the Transport Mode review concrete candidates. The rail tank car process uses work specific to rail, including securing tracks and preventing car movement. The marine dock process covers a transfer between a vessel and shore. The truck services process covers cargo tank trucks. The loading rack process can serve trucks and railcars, so the presence of either vehicle does not by itself justify assigning its mode to the process.
+
+The U.S. sources establish specific operations within their jurisdiction and scope. Section 174.67 covers tank car unloading and specifies controls for transloading. Section 154.100 covers facilities capable of transferring oil or hazardous materials in bulk to or from qualifying vessels. Section 177.834(i) governs attendance at cargo tank loading and unloading, with exceptions. The references support reviewing placements for the new processes. The eight removals approved for the merged trading processes remain separate decisions.
+
+[49 CFR 174.67](https://www.ecfr.gov/current/title-49/section-174.67) · [33 CFR 154.100](https://www.ecfr.gov/current/title-33/section-154.100) · [49 CFR 177.834](https://www.ecfr.gov/current/title-49/section-177.834)
