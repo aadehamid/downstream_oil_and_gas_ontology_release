@@ -1,0 +1,8 @@
+# Q3. Who is Accountable / Responsible / Consulted / Informed for process P? (one row per process, level and role)
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+
+SELECT DISTINCT ?process ?level ?role ?roleName WHERE {
+  ?a a dsbp:ResponsibilityAssignment ; dsbp:forProcess ?process ; dsbp:raciLevel ?level ; dsbp:assignedRole ?role .
+  ?process dsbp:taxonomyLevel [] . ?role skos:prefLabel ?roleName }

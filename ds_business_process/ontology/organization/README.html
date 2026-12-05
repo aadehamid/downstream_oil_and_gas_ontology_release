@@ -155,13 +155,16 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
         <summary>Contents</summary>
         <p>Contents</p>
         <ul>
+<li class="l2"><a href="#responsibility-queries">Responsibility queries</a></li>
 <li class="l2"><a href="#files-and-checks">Files and checks</a></li>
         </ul>
       </details>
     </nav>
     <article>
 <p>The Organization module defines organization role types and the terms for assigning responsibility to a Core process. A responsibility assignment names the process, the role and a RACI level: Responsible, Accountable, Consulted or Informed. A role type describes a function that an organization can use in its own design.</p>
-<p>The reference graph lists the role types and their public sources. The candidate records typical process assignments as <a href="../../batches/B31-organization-module/owed-raci.csv">outstanding</a>. Until those assignments land, use the role type query to inspect coverage. Use a company's own assignment graph to answer who is accountable in that company.</p>
+<p>The reference graph lists the role types and their public sources. The candidate records typical process assignments as <a href="../../batches/B31-organization-module/owed-raci.csv">outstanding</a>. Until those assignments land, use the role type query to inspect coverage. Use a company's own assignment graph to answer who is accountable in that company. Load it with Organization and Core.</p>
+<h2 id="responsibility-queries">Responsibility queries<a class="hl" href="#responsibility-queries" aria-label="Link to this section">#</a></h2>
+<div class="tblwrap"><table><thead><tr><th>Query</th><th>Result</th></tr></thead><tbody><tr><td><a href="../../regression/queries/q03a-raci.rq">Question 3a</a></td><td>Lists the recorded role and level for each assignment.</td></tr><tr><td><a href="../../regression/queries/q03b-assignments-resolve.rq">Question 3b</a></td><td>Finds assignments whose process or named role cannot be resolved, or that point to a structural anchor.</td></tr><tr><td><a href="../../regression/queries/q04a-no-accountable.rq">Question 4a</a></td><td>Lists live Core processes without an accountable assignment.</td></tr><tr><td><a href="../../regression/queries/q04b-raci-has-accountable.rq">Question 4b</a></td><td>Finds records with at least one assignment but no accountable role.</td></tr><tr><td><a href="../../regression/queries/q05-roles.rq">Question 5</a></td><td>Lists the roles recorded for each process.</td></tr></tbody></table></div>
 <h2 id="files-and-checks">Files and checks<a class="hl" href="#files-and-checks" aria-label="Link to this section">#</a></h2>
 <div class="tblwrap"><table><thead><tr><th>File</th><th>Use</th></tr></thead><tbody><tr><td><a href="organization.ttl">organization.ttl</a></td><td>Read the role types, control relationships and responsibility assignment terms.</td></tr><tr><td><a href="organization-shapes.ttl">organization-shapes.ttl</a></td><td>Validate records with Core loaded.</td></tr><tr><td><a href="manifest.json">manifest.json</a></td><td>Check dependencies, questions and pending decisions.</td></tr><tr><td><a href="../../batches/B31-organization-module/README.md">Organization migration batch</a></td><td>Trace the generalized roles, evidence and worked RACI tests.</td></tr></tbody></table></div>
 <p><a href="../../regression/queries/q60a-role-types.rq">Question 60a</a> returns each retained role type and its supporting source, plus an O*NET match where one is recorded.</p>

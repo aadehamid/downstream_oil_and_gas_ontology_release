@@ -57,7 +57,7 @@ MODULE_DIR = DSBP_ROOT / "ontology" / "organization"
 MIGRATION = DSBP_ROOT / "migration"
 TAXONOMY = REPO / "skills" / "ontology" / "scripts" / "check_taxonomy.py"
 CORE_TAXONOMY_FAILS = 4  # B28's taxonomy-known.csv: TX-3's 2 and TX-4's 2
-RACI_QUERIES = ("q03a-raci", "q03b-assignments-resolve", "q04a-no-accountable", "q04b-raci-has-accountable", "q05-roles")
+RACI_QUERIES = b31.RACI_QUERIES
 COMPANY_WORDS = ("MPC", "Marathon", "MPLX", "RVCO", "CPVC", "GFVC", "CCI", "BP&A")
 HELD = {"commercial-scheduler", "refinery-planner", "head-of-finance", "head-of-legal", "head-of-refining",
         "head-of-commercial-supply-and-trading", "head-of-logistics", "head-of-human-resources",
@@ -749,7 +749,8 @@ def example_graph(module: rdflib.Graph, core: rdflib.Graph) -> rdflib.Graph:
 @pytest.mark.parametrize("name", RACI_QUERIES)
 def test_o9_the_raci_queries_answer_on_the_new_prefix(module, core, name):
     g = example_graph(module, core)
-    new = b31.migrated_query(name)
+    new = b31.OUT[f"query:{name}"].read_text(encoding="utf-8")
+    assert new == b31.migrated_query(name)
     old = (OLD_QUERIES / f"{name}.rq").read_text(encoding="utf-8")
     assert "w3id.org/mpc" not in new
     old_rows = {str(r[0]) for r in g.query(old)}
@@ -775,6 +776,15 @@ def test_o9_the_raci_queries_answer_on_the_new_prefix(module, core, name):
         live = {str(p) for p in d.processes(core) if (p, OWL.deprecated, Literal(True)) not in core
                 and (p, d.DSBP.conceptKind, URIRef(f"{d.DSBP}concept-kind/structural-anchor")) not in core}
         assert {r[0] for r in got} == live - {str(proc("DSBP-P-000230"))}
+
+
+def test_raci_assignment_resolution_query_reports_unknown_targets(module, core):
+    graph = example_graph(module, core)
+    assignment = example_assignment(graph, URIRef("https://example.org/unknown-process"), name="unknown-process")
+    invalid_role = example_assignment(graph, proc("DSBP-P-000230"), name="unknown-role")
+    graph.set((invalid_role, d.DSBP.assignedRole, URIRef("https://example.org/unknown-role")))
+    query = b31.OUT["query:q03b-assignments-resolve"].read_text(encoding="utf-8")
+    assert {row.a for row in graph.query(query)} == {assignment, invalid_role}
 
 
 # O-12: typical RACI rows owed -------------------------------------------------------------------------------------
@@ -1245,7 +1255,7 @@ README_FIGURES = [
     (r"N rest on 29 CFR 1910\.119 and name", ["owed_psm"]),
     (r"N of them also waits for the party module", ["owed_party"]),
     (r"N rests on 49 CFR 195\.2", ["owed_195"]),
-    (r"1\.2's N RACI queries move", ["raci_queries"]),
+    (r"The predecessor has N RACI queries", ["raci_queries"]),
     (r"runs N of them", ["raci_run"]),
     (r"a worked example of N rows", ["example_rows"]),
     (r"`migration/organization-term-map.csv` has N rows: N kept and N excluded", ["rows", "kept", "excluded"]),
@@ -1255,7 +1265,7 @@ README_FIGURES = [
     (r"N migrate-generalized, N superseded, each with its successor, and N excluded: N company-only files and N files "
      r"of release history", ["generalized", "superseded", "excluded_files", "company_files", "history"]),
     (r"the N README files", ["readmes"]),
-    (r"the N RACI queries go to", ["raci_queries"]),
+    (r"the N Organization queries go to", ["raci_run"]),
     (r"the N release-history files", ["history"]),
 ]
 ROW_FIGURES = [

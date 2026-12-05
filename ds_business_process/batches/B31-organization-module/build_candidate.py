@@ -58,6 +58,8 @@ BASELINE = d.MODULE_BASELINES[MODULE]
 BASELINE_SHAPES = BASELINE.parent / "shapes.ttl"
 BASELINE_QUERIES = REPO / "business_architecture" / "ontology" / "regression" / "queries"
 QUERY = "q60a-role-types"
+RACI_QUERIES = ("q03a-raci", "q03b-assignments-resolve", "q04a-no-accountable",
+                "q04b-raci-has-accountable", "q05-roles")
 OLD_ONTOLOGY = URIRef(str(OLD_NS).rstrip("/"))
 ONTOLOGY = URIRef(f"{d.DSBP}modules/{MODULE}")
 SHAPES_NS = rdflib.Namespace(f"{ONTOLOGY}/shapes/")
@@ -78,7 +80,8 @@ OUT = {"module": DSBP_ROOT / "ontology" / MODULE / f"{MODULE}.ttl",
        "approved": DSBP_ROOT / "migration" / f"{MODULE}-approved.txt",
        "files": DSBP_ROOT / "migration" / f"{MODULE}-files.csv",
        f"query:{QUERY}": DSBP_ROOT / "regression" / "queries" / f"{QUERY}.rq",
-       f"answer:{QUERY}": DSBP_ROOT / "regression" / "answers" / f"{QUERY}.csv"}
+       f"answer:{QUERY}": DSBP_ROOT / "regression" / "answers" / f"{QUERY}.csv",
+       **{f"query:{name}": DSBP_ROOT / "regression" / "queries" / f"{name}.rq" for name in RACI_QUERIES}}
 
 TITLE = "Downstream Oil and Gas Business Process Ontology: Organization"
 DESCRIPTION = ("The organization pattern of the ontology: the RACI pattern, which gives one role type one RACI level on "
@@ -457,8 +460,7 @@ def file_rows() -> list[dict]:
     history = ("HC-3 (owner card, 2026-12-02 00:42 UTC, \"Exclude, note the predecessor\"); the module's new change "
                "log names organization 2.2.0 and the migration map")
     company = f"decision pack 1, decision 1; {DECISION}"
-    owed = (f"{DECISION}; not built by batch B31: its answer would be empty until typical RACI rows land "
-            f"(owed-raci.csv); batch B31's test runs it on a worked example")
+    raci_query = f"{DECISION}; migrated query verified on synthetic assignments"
     rows = [
         (f"{ba}/ontology/organization/README.html", "migrate-generalized", "rebuilt", f"{home}/README.html",
          "the module's guide, regenerated from the Markdown", guide),
@@ -491,9 +493,9 @@ def file_rows() -> list[dict]:
         (f"{ba}/ontology/releases/organization/CHANGELOG.md", "exclude", "excluded", "",
          "1.2's cumulative change log of the module; release history", history),
     ]
-    for q in ("q03a-raci", "q03b-assignments-resolve", "q04a-no-accountable", "q04b-raci-has-accountable", "q05-roles"):
+    for q in RACI_QUERIES:
         rows.append((f"{ba}/ontology/regression/queries/{q}.rq", "migrate-generalized", "generalized",
-                     f"ds_business_process/regression/queries/{q}.rq", "the new prefix (migrated_query)", owed))
+                     f"ds_business_process/regression/queries/{q}.rq", "the new prefix (migrated_query)", raci_query))
     rows.append((f"{ba}/ontology/regression/queries/q49-who-answers.rq", "migrate-generalized", "generalized",
                  "ds_business_process/regression/queries/q49-who-answers.rq",
                  "the new prefix; it also reads the technical modules", f"{DECISION}; not built by batch B31: it "
@@ -632,7 +634,8 @@ def build() -> dict:
             "map": csv_text(map_rows, MAP_COLUMNS),
             "files": csv_text(file_rows(), FILE_COLUMNS + COUNT_COLUMNS),
             "approved": "".join(f"{x}\n" for x in approved(baseline, module, map_rows)),
-            f"query:{QUERY}": q60_query(), f"answer:{QUERY}": q60_answer()}
+            f"query:{QUERY}": q60_query(), f"answer:{QUERY}": q60_answer(),
+            **{f"query:{name}": migrated_query(name) for name in RACI_QUERIES}}
 
 
 def write(outputs: dict, paths: dict) -> None:

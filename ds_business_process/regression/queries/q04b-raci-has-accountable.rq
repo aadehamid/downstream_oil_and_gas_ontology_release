@@ -1,0 +1,9 @@
+# Q4. A process that has RACI has an accountable role (must be none)
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX raci: <https://w3id.org/ds-bp/ontology/raci-level/>
+
+SELECT DISTINCT ?process WHERE {
+  ?any dsbp:forProcess ?process .
+  FILTER NOT EXISTS { ?a dsbp:forProcess ?process ; dsbp:raciLevel raci:accountable } }
