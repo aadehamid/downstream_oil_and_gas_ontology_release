@@ -918,6 +918,7 @@ DSBP-P-000423
 DSBP-P-000424
 DSBP-P-000425
 DSBP-P-000426
+DSBP-P-000427
 DSBP-P-000428
 DSBP-P-000429
 DSBP-P-000430
@@ -1233,6 +1234,13 @@ DSBP-P-000784
 DSBP-P-000785
 DSBP-P-000786
 DSBP-P-000787
+DSBP-P-000795
+DSBP-P-000796
+DSBP-P-000797
+DSBP-P-000798
+DSBP-P-000799
+DSBP-P-000800
+DSBP-P-000801
 DSBP-P-000820
 DSBP-P-000821
 DSBP-P-000822
@@ -2059,6 +2067,7 @@ https://www.api.org/-/media/files/publications/2025-catalog/03_measurement_2025.
 https://www.api.org/products-and-services/engine-oil
 https://www.api.org/products-and-services/individual-certification-programs/certifications/api653
 https://www.api.org/products-and-services/standards/important-standards-announcements/recommended-practice-1160
+https://www.api.org/~/media/files/oil-and-natural-gas/refining/process%20safety/mechanical_integrity_standards_2019.pdf
 https://www.api.org/~/media/files/oil-and-natural-gas/refining/process%20safety/rp-754-fact-sheet.pdf
 https://www.api.org/~/media/files/publications/whats%20new/580_e3%20pa.pdf
 https://www.ascm.org/globalassets/ascm_website_assets/docs/ecm/ecm-cscp.pdf
@@ -2088,6 +2097,12 @@ https://www.ecfr.gov/current/title-17/section-229.103
 https://www.ecfr.gov/current/title-29/section-1904.0
 https://www.ecfr.gov/current/title-29/section-1904.4
 https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119
+https://www.ecfr.gov/current/title-33/chapter-I/subchapter-O/part-156/subpart-A/section-156.120
+https://www.ecfr.gov/current/title-33/chapter-I/subchapter-O/part-156/subpart-A/section-156.150
+https://www.ecfr.gov/current/title-33/section-154.100
+https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-60/subpart-Kb/section-60.112b
+https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-60/subpart-XX/section-60.502
+https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-63/subpart-BBBBBB/subject-group-ECFR6145e293d840b4d/section-63.11088
 https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-68/subpart-D/section-68.73
 https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-79
 https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1426
@@ -2095,6 +2110,8 @@ https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/s
 https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1452
 https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1454
 https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1464
+https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-112/subpart-B/section-112.8
+https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-L/section-1090.1110
 https://www.ecfr.gov/current/title-40/section-1090.1
 https://www.ecfr.gov/current/title-40/section-1090.1310
 https://www.ecfr.gov/current/title-40/section-110.6
@@ -2128,6 +2145,11 @@ https://www.ecfr.gov/current/title-49/section-195.446
 https://www.ecfr.gov/current/title-49/section-195.452
 https://www.ecfr.gov/current/title-49/section-195.50
 https://www.ecfr.gov/current/title-49/section-195.54
+https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-173/subpart-B/section-173.31
+https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-174/subpart-C/section-174.67
+https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-177/subpart-B/section-177.837
+https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-180/subpart-E/section-180.407
+https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-395/subpart-A/section-395.3
 https://www.eia.gov/analysis/requests/2007/SROOG200701.pdf
 https://www.eia.gov/dnav/pet/TblDefs/pet_pnp_refp2_tbldef2.asp
 https://www.eia.gov/energyexplained/biofuels/biodiesel-rd-other-basics.php

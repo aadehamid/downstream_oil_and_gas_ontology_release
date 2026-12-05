@@ -167,7 +167,18 @@ def working_release() -> rdflib.Graph:
 
 
 def build_rows(core: rdflib.Graph) -> list[dict]:
-    rows = _batch_rows() + _b6_rows() + _survey_rows()
+    batch_rows = _batch_rows()
+    marine_sources = [row for row in batch_rows if row["key"] == "ecfr-33-154-100"]
+    if len(marine_sources) == 2:
+        paths = {row["listed_in"]: row for row in marine_sources}
+        owner = "batches/B42-logistics-operations/sources.csv"
+        predecessor = "batches/B46-transport-lanes/sources.csv"
+        if (set(paths) != {owner, predecessor}
+                or any(paths[owner][field] != paths[predecessor][field]
+                       for field in marine_sources[0] if field != "listed_in")):
+            raise ValueError("Core and Transport Mode disagree on the shared marine applicability source.")
+        batch_rows.remove(paths[predecessor])
+    rows = batch_rows + _b6_rows() + _survey_rows()
     # A standard the survey register lists and a batch later cites keeps its survey row, but its address moves to the
     # batch's row, which counts its citations. Only the batch keys in HANDOVER may take a survey row's address; any
     # other address on two rows is still refused below.

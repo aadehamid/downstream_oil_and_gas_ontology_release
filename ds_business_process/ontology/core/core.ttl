@@ -516,14 +516,15 @@ Out of scope: Enterprise master-data policy and governance standards (Data Gover
     skos:altLabel "Finished Goods Inventory Planning"@en,
         "Finished Product Inventory Planning"@en ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000010> ;
+    skos:changeNote "Revised by batch B42 under DSBP-DEC-0117."@en ;
     skos:definition "Set and optimize the planned finished-product inventory levels and positions for the regional plan period, balancing supply availability, demand coverage, and working-capital cost within established inventory policy and storage constraints."@en ;
     skos:editorialNote "Boundary resolved per the subject matter expert's decision (2026-09-18, Option 1): this node owns the planned inventory level and position inside the regional plan, while the Inventory Management cluster under Distribution Planning & Scheduling (CM-1-1-3-7) retains policy, measurement, reconciliation, and replenishment. This preserves both approved scope notes — Regional Optimization explicitly names “inventory positioning” — and the locked SCM rule, by separating the plan-period target decision from ongoing inventory management. No tree change required. “Finished goods” retained from the existing label although “finished product” is the more common downstream term; alt labels carry both."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000023" ;
     skos:prefLabel "Plan Finished Goods Inventory"@en ;
-    skos:scopeNote """Covers the planning decision on how much finished product should be held, in which grades, and at which supply points and terminals across the regional plan horizon, including target and minimum operating positions, seasonal and pre-build positions, and the inventory consequences of allocation and production choices. Excludes the setting of inventory policy itself, and excludes inventory measurement, reconciliation, replenishment, consignment, commingled, and re-brand inventory management, all owned by the Inventory Management cluster under Distribution Planning & Scheduling. Excludes physical storage operation, owned by Midstream.
+    skos:scopeNote """Covers the planning decision on how much finished product should be held, in which grades, and at which supply points and terminals across the regional plan horizon, including target and minimum operating positions, seasonal and pre-build positions, and the inventory consequences of allocation and production choices. Excludes the setting of inventory policy itself, and excludes inventory measurement, reconciliation, replenishment, consignment, commingled, and re-designation inventory management, all owned by the Inventory Management cluster under Distribution Planning & Scheduling. Excludes physical storage operation, owned by Midstream.
 In scope: Planned finished-product inventory targets by grade and location | minimum operating and safety positions within policy | seasonal and pre-build inventory positioning | inventory implications of allocation and production plan choices | working-capital and storage-cost trade-offs in the plan
-Out of scope: Finished-product inventory policy setting (Develop Finished Product Inventory Policy, Inventory Management) | inventory measurement and reconciliation (Inventory Management) | replenishment execution (Manage Inventory Replenishment, Inventory Management) | consignment, commingled, lot/batch, and re-brand inventory management (Inventory Management) | physical tank and terminal storage operation (Midstream)"""@en ;
+Out of scope: Finished-product inventory policy setting (Develop Inventory Policy, Inventory Management) | inventory measurement and reconciliation (Inventory Management) | replenishment execution (Manage Inventory Replenishment, Inventory Management) | consignment, commingled, lot/batch, and re-designation inventory management (Inventory Management) | physical tank and terminal storage operation (Midstream)"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-source> ;
     dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/commercial> ;
     dsbp:cadence <https://w3id.org/ds-bp/ontology/cadence/monthly> ;
@@ -716,30 +717,47 @@ Out of scope: Physical discharge operation (terminal operator: Midstream or thir
     dsbp:taxonomyLevel 5 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000110> a skos:Concept ;
-    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10346> ;
+    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10346>,
+        <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16801> ;
     dcterms:source <https://www.ascm.org/globalassets/ascm_website_assets/docs/ecm/ecm-cscp.pdf>,
-        <https://www.energyinst.org/industry/publications/topics/hydrocarbon-management/hm-31.-guide-to-hydrocarbon-management-in-petroleum-refinery-operations> ;
-    skos:altLabel "Crude & Feedstock Inventory Policy"@en ;
+        <https://www.energyinst.org/industry/publications/topics/hydrocarbon-management/hm-31.-guide-to-hydrocarbon-management-in-petroleum-refinery-operations>,
+        <https://www.energyinst.org/technical/publications/topics/hydrocarbon-management/hm-32.-guide-to-hydrocarbon-management-at-petroleum-product-marketing-and-distribution-terminals> ;
+    skos:altLabel "Crude & Feedstock Inventory Policy"@en,
+        "Develop Crude/Feedstock Inventory Policy"@en,
+        "Develop Finished Product Inventory Policy"@en,
+        "Develop Intermediates Inventory Policy"@en,
+        "Finished Goods Inventory Policy"@en,
+        "Intermediates & Blendstock Inventory Policy"@en,
+        "Product Inventory Policy"@en ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000109> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en ;
-    skos:definition "Establish and maintain the policy governing crude and feedstock inventories — target and minimum operating levels, safety and strategic stock requirements, tankage and segregation rules, and review triggers — so feedstock supply to refineries is protected at an efficient working-capital cost."@en ;
-    skos:editorialNote "1.2's intake review of 2026-09-19. One of three sibling policy nodes split by material class; the split follows the physical flow (feedstock → intermediates → finished product), and each policy binds the processes managing that class. APQC 10346 is a WEAK delivery-service-policy candidate; comparative evidence only."@en ;
+    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+        "Revised by batch B42 under DSBP-DEC-0117."@en ;
+    skos:definition "Establish and maintain the policy governing inventories of each material class: crude oil and feedstocks, intermediates and blendstocks held between process units and blending, and finished products across refineries and the distribution network. It sets, as each class needs, target and minimum operating levels, safety and strategic stock, tankage, quality and brand segregation rules, and review triggers, so that feedstock supply to refineries is protected, conversion and blending operations are decoupled without trapping excess working capital, and customer supply reliability is protected, at an efficient working-capital cost."@en ;
+    skos:editorialNote "1.2's intake review of 2026-09-19 split this policy into three sibling processes by material class, following the physical flow (feedstock, intermediates, finished product); they are merged here, since each ran the same activity for one class, and the class is now a dimension of this process. 'Intermediates' is read as unfinished refinery streams and blend components held between processing and blending; 'finished product' is preferred in text, with 'finished goods' carried as an alternative label. APQC 10346 is a weak delivery-service-policy candidate and 16801 a finished-goods candidate; comparative evidence only. Operational accountability for intermediates, Refining or the planning domains, was left as a follow-up in 1.2's process-map work. The boundary with Plan Finished Goods Inventory was fixed on 2026-09-18 after a subject matter expert reviewed the documents: the policy here, the plan-period target decision there."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000110" ;
-    skos:prefLabel "Develop Crude/Feedstock Inventory Policy"@en ;
-    skos:scopeNote """Covers the recurring development, approval, and review of crude and feedstock inventory policy across refinery and terminal storage, including minimum operating and safety stock levels, quality-segregation requirements by grade, and the conditions that trigger policy review. Excludes day-to-day management of feedstock positions against the policy, which sits with Supply And Trading (Manage Feedstock Inventory, DSBP-P-000376) per the batch 04 decision; excludes plan-period inventory choices, owned by Regional Optimization (DSBP-P-000010); excludes physical tank operation, owned by Midstream and Refining.
-In scope: Set target, minimum operating, and safety stock levels for crude and feedstock | define segregation and tankage policy by grade | define policy review triggers and cadence | approve policy exceptions
-Out of scope: Day-to-day feedstock position management (Manage Feedstock Inventory, DSBP-P-000376) | plan-period inventory positioning (Regional Optimization, DSBP-P-000010) | crude purchasing (Supply And Trading) | physical storage operation (Midstream, Refining)"""@en ;
+    skos:prefLabel "Develop Inventory Policy"@en ;
+    skos:scopeNote """Material class is a dimension of this process, with three values: crude oil and feedstock; intermediates and blendstocks; finished products. For crude oil and feedstock, the policy covers refinery and terminal storage: target, minimum operating and safety stock levels, strategic stock, tankage and quality-segregation requirements by grade, and the conditions that trigger policy review. For intermediates and blendstocks, the unfinished streams held between refinery processing stages and blending, it covers working-level ranges that buffer unit outages and campaign changes, segregation rules that protect intermediate quality, and a review cadence tied to unit campaigns and turnarounds. For finished products, the saleable products at refinery rack, terminal and depot level, it covers service-level-driven safety stocks by product and location, seasonal and regulatory grade-transition stock rules, and segregation of branded versus unbranded stock. It sets the policy that Plan Finished Goods Inventory plans within, while the plan-period target decision itself is owned there, and the operating levels, safety stocks, segregation and review triggers within which Manage Inventory Replenishment operates; the recipient retains its other decisions and authorities. Excludes day-to-day management of feedstock positions against the policy, owned by Manage Feedstock Inventory in Supply & Trading; plan-period inventory choices, owned by Regional Optimization; the production decisions that generate intermediates, owned by Refinery Planning and Optimization and Refining; replenishment management, owned by Manage Inventory Replenishment; crude purchasing, owned by Supply & Trading; sales and offer decisions, owned by Marketing; and physical tank, transfer, storage and terminal operation, owned by Midstream & Logistics and Refining.
+In scope: Set target, minimum operating, and safety stock levels for each material class, by product and location | define tankage, quality-segregation and brand segregation rules by grade | set working-level ranges for intermediates and blendstocks | set seasonal and grade-transition stock rules | define policy review triggers and cadence | approve policy exceptions
+Out of scope: Day-to-day feedstock position management (Manage Feedstock Inventory) | plan-period inventory targets and positioning (Plan Finished Goods Inventory, Regional Optimization) | production planning of intermediates (Refinery Planning and Optimization) | replenishment management (Manage Inventory Replenishment) | crude purchasing (Supply & Trading) | sales and offer decisions (Marketing) | physical storage and tank operation (Midstream & Logistics, Refining)"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
     dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/commercial> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
-    dsbp:keyInputFlow "refinery feedstock requirements"@en,
+    dsbp:keyInputFlow "blending requirements"@en,
+        "demand forecast and service-level requirements"@en,
+        "intermediate tankage constraints"@en,
+        "quality-segregation requirements"@en,
+        "refinery feedstock requirements"@en,
+        "seasonal and regulatory grade calendars"@en,
         "supply lead times and variability"@en,
         "tankage and segregation constraints"@en,
+        "terminal tankage constraints"@en,
+        "unit campaign and turnaround plans"@en,
         "working-capital guidance"@en ;
     dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/periodic> ;
-    dsbp:primaryOutputFlow "approved crude and feedstock inventory policy"@en ;
-    dsbp:primaryPurpose "Set the binding policy for how much crude and feedstock is held, where, and under what rules."@en ;
+    dsbp:primaryOutputFlow "approved inventory policy for each material class: crude oil and feedstock, intermediates and blendstocks, and finished products"@en ;
+    dsbp:primaryPurpose "Set the binding policy for how much crude oil and feedstock, intermediates and blendstocks, and finished product is held across refineries and the network, where, and under what rules."@en ;
+    dsbp:priorPreferredLabel "Develop Crude/Feedstock Inventory Policy"@en ;
     dsbp:responsibleDomain "Commercial & Marketing"@en ;
     dsbp:taxonomyLevel 5 .
 
@@ -810,14 +828,15 @@ Out of scope: Storage agreement negotiation (Supply And Trading) | physical faci
         "Manage Inventory"@en ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000109> ;
     skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
-        "Revised by batch B15 under DSBP-DEC-0086."@en ;
+        "Revised by batch B15 under DSBP-DEC-0086."@en,
+        "Revised by batch B42 under DSBP-DEC-0117."@en ;
     skos:definition "Monitor and control actual and projected inventory positions for finished products and intermediates: identify operating-limit, availability, ownership, quality, location, and balance exceptions, coordinate timely response, and provide reliable current-position information to planning and operational stakeholders."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000113" ;
     skos:prefLabel "Monitor and Control Inventory Positions"@en ;
-    skos:scopeNote """Covers the recurring review of physical and book inventory positions, movements, and commitments; minimum, maximum, safety-stock, and operating-limit exceptions; short-term availability and imbalance risks; escalation and coordination of corrective actions; and maintenance of the operational inventory-position view that planning and execution consume — a recurring operational control rhythm that complements planning cycles. Excludes inventory-policy design (DSBP-P-000110, DSBP-P-000115, DSBP-P-000116), formal measurement methodology (DSBP-P-000117), reconciliation and adjustment governance (DSBP-P-000118), and replenishment planning (DSBP-P-000122); excludes the specialized consignment, commingled, re-brand, lot/batch, and third-party-storage arrangements (DSBP-P-000119, DSBP-P-000120, DSBP-P-000121, DSBP-P-000111, DSBP-P-000112), except where those arrangements create an operational position exception requiring response; excludes day-to-day crude and feedstock position management, owned by Manage Feedstock Inventory (DSBP-P-000376). When Monitor and Control Inventory Positions (DSBP-P-000113) identifies an actual or projected inventory shortfall against the applicable replenishment threshold, or another inventory exception assessed as requiring corrective resupply, it raises a replenishment referral to Manage Inventory Replenishment (DSBP-P-000122). Upper-limit breaches and other exceptions that do not require resupply do not trigger this handoff. Monitor and Control Inventory Positions (DSBP-P-000113) monitors positions against the target and minimum operating levels, safety stocks and review triggers set by Develop Finished Product Inventory Policy (DSBP-P-000116).
+    skos:scopeNote """Covers the recurring review of physical and book inventory positions, movements, and commitments; minimum, maximum, safety-stock, and operating-limit exceptions; short-term availability and imbalance risks; escalation and coordination of corrective actions; and maintenance of the operational inventory-position view that planning and execution consume — a recurring operational control rhythm that complements planning cycles. Excludes inventory-policy design (DSBP-P-000110), formal measurement methodology (DSBP-P-000117), reconciliation and adjustment governance (DSBP-P-000118), and replenishment planning (DSBP-P-000122); excludes the specialized consignment, commingled, re-designation, lot/batch, and third-party-storage arrangements (DSBP-P-000119, DSBP-P-000120, DSBP-P-000121, DSBP-P-000111, DSBP-P-000112), except where those arrangements create an operational position exception requiring response; excludes day-to-day crude and feedstock position management, owned by Manage Feedstock Inventory (DSBP-P-000376). When Monitor and Control Inventory Positions (DSBP-P-000113) identifies an actual or projected inventory shortfall against the applicable replenishment threshold, or another inventory exception assessed as requiring corrective resupply, it raises a replenishment referral to Manage Inventory Replenishment (DSBP-P-000122). Upper-limit breaches and other exceptions that do not require resupply do not trigger this handoff. Monitor and Control Inventory Positions (DSBP-P-000113) monitors positions against the target and minimum operating levels, safety stocks and review triggers set by Develop Inventory Policy (DSBP-P-000110).
 In scope: Review physical and book positions, movements, and commitments by location | detect operating-limit, availability, and balance exceptions | escalate and coordinate corrective actions | maintain the operational position view for planning and execution
-Out of scope: Inventory policy design (DSBP-P-000110, DSBP-P-000115, DSBP-P-000116) | measurement methodology (DSBP-P-000117) | reconciliation governance (DSBP-P-000118) | replenishment planning and decisions (DSBP-P-000122) | specialized arrangement controls (DSBP-P-000119, DSBP-P-000120, DSBP-P-000121, DSBP-P-000111, DSBP-P-000112) | feedstock position management (DSBP-P-000376)"""@en ;
+Out of scope: Inventory policy design (DSBP-P-000110) | measurement methodology (DSBP-P-000117) | reconciliation governance (DSBP-P-000118) | replenishment planning and decisions (DSBP-P-000122) | specialized arrangement controls (DSBP-P-000119, DSBP-P-000120, DSBP-P-000121, DSBP-P-000111, DSBP-P-000112) | feedstock position management (DSBP-P-000376)"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-source> ;
     dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/commercial> ;
     dsbp:cadence <https://w3id.org/ds-bp/ontology/cadence/daily> ;
@@ -844,63 +863,6 @@ Out of scope: Inventory policy design (DSBP-P-000110, DSBP-P-000115, DSBP-P-0001
     skos:prefLabel "Reconcile Movement Losses and Gains"@en ;
     skos:scopeNote "API MPMS Chapter 17.5 (marine cargo quantity differences) and Chapter 23 (loss and gain on non-marine systems) are the industry standards for this work. Produces the Loss Control data product (the decision of 2026-10-19)."@en,
         "Losses and gains between the measurements at each end of a movement into, out of or between refineries stay here; the losses inside a refinery's own balance are controlled under Control Refinery Hydrocarbon Losses."@en ;
-    dsbp:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000115> a skos:Concept ;
-    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10346> ;
-    dcterms:source <https://www.ascm.org/globalassets/ascm_website_assets/docs/ecm/ecm-cscp.pdf>,
-        <https://www.energyinst.org/industry/publications/topics/hydrocarbon-management/hm-31.-guide-to-hydrocarbon-management-in-petroleum-refinery-operations> ;
-    skos:altLabel "Intermediates & Blendstock Inventory Policy"@en ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000109> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en ;
-    skos:definition "Establish and maintain the policy governing intermediate and blendstock inventories held between process units and blending — target working levels, segregation and quality-protection rules, and review triggers — so conversion and blending operations are decoupled without trapping excess working capital."@en ;
-    skos:editorialNote "1.2's intake review of 2026-09-19. 'Intermediates' read as unfinished refinery streams and blend components held between processing and blending. Middle node of the three material-class policy siblings. Operational accountability for intermediates (Refining versus planning domains) is a follow-up noted in batch 04 of the process-map work; it does not affect this node's placement or definition."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000115" ;
-    skos:prefLabel "Develop Intermediates Inventory Policy"@en ;
-    skos:scopeNote """Covers policy for unfinished streams held between refinery processing stages and blending, including working-level ranges that buffer unit outages and campaign changes, segregation rules that protect intermediate quality, and policy review cadence tied to unit campaigns and turnarounds. Excludes intermediate tank and transfer operation, owned by Refining; excludes the production decisions that generate intermediates, owned by Refinery Planning and Optimization (DSBP-P-000128) and Refining; excludes finished-product policy, owned by Develop Finished Product Inventory Policy (DSBP-P-000116).
-In scope: Set working-level ranges for intermediates and blendstocks | define segregation and quality-protection rules | define review triggers tied to campaigns and turnarounds | approve policy exceptions
-Out of scope: Intermediate tank and transfer operation (Refining) | production planning of intermediates (Refinery Planning and Optimization, DSBP-P-000128) | finished-product policy (DSBP-P-000116) | crude and feedstock policy (DSBP-P-000110)"""@en ;
-    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
-    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/commercial> ;
-    dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
-    dsbp:keyInputFlow "blending requirements"@en,
-        "intermediate tankage constraints"@en,
-        "quality-segregation requirements"@en,
-        "unit campaign and turnaround plans"@en ;
-    dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/periodic> ;
-    dsbp:primaryOutputFlow "approved intermediates inventory policy"@en ;
-    dsbp:primaryPurpose "Set the binding policy for intermediate and blendstock holdings between processing and blending."@en ;
-    dsbp:responsibleDomain "Commercial & Marketing"@en ;
-    dsbp:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000116> a skos:Concept ;
-    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16801> ;
-    dcterms:source <https://www.ascm.org/globalassets/ascm_website_assets/docs/ecm/ecm-cscp.pdf>,
-        <https://www.energyinst.org/technical/publications/topics/hydrocarbon-management/hm-32.-guide-to-hydrocarbon-management-at-petroleum-product-marketing-and-distribution-terminals> ;
-    skos:altLabel "Finished Goods Inventory Policy"@en,
-        "Product Inventory Policy"@en ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000109> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en ;
-    skos:definition "Establish and maintain the policy governing finished-product inventories across refineries and the distribution network — target and minimum operating levels, safety stock by product and location, brand and quality segregation rules, and review triggers — so customer supply reliability is protected at an efficient working-capital cost."@en ;
-    skos:editorialNote "1.2's intake review of 2026-09-19. Boundary to CM-1-1-2-13 was fixed in batch 01 (a subject matter expert reviewing the documents, 2026-09-18): policy here, plan-period target decision there. 'Finished product' preferred in text; the batch-01 sibling retains 'finished goods' in its label, with both carried as alt labels there."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000116" ;
-    skos:prefLabel "Develop Finished Product Inventory Policy"@en ;
-    skos:scopeNote """Covers policy for saleable products at refinery rack, terminal, and depot level, including service-level-driven safety stocks, seasonal and regulatory grade-transition stock rules, and segregation of branded versus unbranded stock. Sets the policy that Plan Finished Goods Inventory (DSBP-P-000023) plans within — the plan-period target decision itself is owned there per its approved boundary. Excludes replenishment management, owned by Manage Inventory Replenishment (DSBP-P-000122); excludes physical terminal operation, owned by Midstream. Develop Finished Product Inventory Policy (DSBP-P-000116) maintains finished-product operating levels, safety-stock, segregation, and review-trigger policy within which Manage Inventory Replenishment (DSBP-P-000122) operates; the recipient retains its other decisions and authorities.
-In scope: Set target, minimum operating, and safety stock levels by product and location | define brand and grade segregation policy | set seasonal and grade-transition stock rules | define review triggers and cadence
-Out of scope: Plan-period inventory targets (Plan Finished Goods Inventory, DSBP-P-000023) | replenishment management (DSBP-P-000122) | physical storage operation (Midstream) | sales and offer decisions (Marketing)"""@en ;
-    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
-    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/commercial> ;
-    dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
-    dsbp:keyInputFlow "demand forecast and service-level requirements"@en,
-        "seasonal and regulatory grade calendars"@en,
-        "terminal tankage constraints"@en,
-        "working-capital guidance"@en ;
-    dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/periodic> ;
-    dsbp:primaryOutputFlow "approved finished-product inventory policy"@en ;
-    dsbp:primaryPurpose "Set the binding policy for finished-product holdings across the network."@en ;
-    dsbp:responsibleDomain "Commercial & Marketing"@en ;
     dsbp:taxonomyLevel 5 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000117> a skos:Concept ;
@@ -1025,29 +987,34 @@ Out of scope: Shared facility operation (Midstream or third-party operator) | ex
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000121> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12410> ;
-    dcterms:source <https://www.eia.gov/tools/glossary/>,
+    dcterms:source <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-L/section-1090.1110>,
+        <https://www.eia.gov/tools/glossary/>,
         <https://www.energyinst.org/technical/publications/topics/hydrocarbon-management/hm-32.-guide-to-hydrocarbon-management-at-petroleum-product-marketing-and-distribution-terminals> ;
-    skos:altLabel "Inventory Reclassification"@en,
+    skos:altLabel "Inventory Re-brand"@en,
+        "Inventory Reclassification"@en,
         "Product Re-designation"@en ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000109> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en ;
-    skos:definition "Manage the re-designation of existing inventory between brand, grade, or specification categories — such as converting unbranded stock to branded through additive treatment, or regrading product that qualifies against a different specification — so stock records, quality status, and documentation reflect what the product now is."@en ;
+    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+        "Revised by batch B42 under DSBP-DEC-0117."@en ;
+    skos:definition "Manage the re-designation of existing inventory between brand, grade, or specification categories — such as converting unbranded stock to branded through additive treatment, or regrading product that qualifies against a different specification — so stock records, quality status, and documentation, including the designation stated on product transfer documents, reflect what the product now is."@en ;
     skos:editorialNote "1.2's intake review of 2026-09-19. 'Re-brand' read in the fuels-inventory sense — controlled re-designation of existing stock between branded/unbranded, grade, commercial identity, or market designation categories — not consumer brand management. The node governs the redesignation decision and records; approved physical blending or additive work is execution by the operating asset. APQC 12410 'Develop and manage brands' scored STRONG lexically but is marketing brand management; treated as a false match, comparative evidence only."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000121" ;
-    skos:prefLabel "Manage Inventory Re-brands"@en ;
-    skos:scopeNote """Covers the decision and record-keeping process of re-designating stock: verifying the product qualifies for the target designation, authorizing the re-brand, updating inventory and quality records, and tracking re-brand volumes and reasons, subject to specification, contractual, tax, and inventory-accounting rules. The physical work — additive injection, blending, laboratory testing — is executed by the operating asset (Midstream terminals or Refining). Excludes brand strategy and consumer brand management, owned by Marketing; excludes off-spec and contaminated-product incident handling, which is an event-driven quality matter, not routine re-branding.
-In scope: Verify stock qualifies for the target designation | authorize and record re-brands | update inventory, quality, and documentation records | track re-brand volumes and reasons
-Out of scope: Physical additive injection, blending, and testing (Midstream, Refining) | brand strategy and brand management (Marketing) | off-spec and contaminated-product incident handling (event-driven quality process, not routine re-branding)"""@en ;
+    skos:prefLabel "Re-designate Inventory"@en ;
+    skos:scopeNote """Covers the decision and record-keeping process of re-designating stock: verifying the product qualifies for the target designation, authorizing the re-designation, updating inventory and quality records, and tracking re-designated volumes and reasons, subject to specification, contractual, tax, and inventory-accounting rules. The physical work — additive injection, blending, laboratory testing — is executed by the operating asset (Midstream terminals or Refining). Excludes brand strategy and consumer brand management, owned by Marketing; excludes off-spec and contaminated-product incident handling, which is an event-driven quality matter, not routine re-designation.
+In scope: Verify stock qualifies for the target designation | authorize and record re-designations | update inventory, quality, and documentation records | track re-designated volumes and reasons
+Out of scope: Physical additive injection, blending, and testing (Midstream, Refining) | brand strategy and brand management (Marketing) | off-spec and contaminated-product incident handling (event-driven quality process, not routine re-designation)"""@en,
+        "In the United States, the product transfer documents that go with each transfer of custody or title of gasoline state its designation under 40 CFR 1090.1010 (40 CFR 1090.1110), so a regrade that changes that designation changes the documents. Converting unbranded stock to branded stock, which the industry calls a re-brand, is a commercial re-designation: brand is not a designation under that rule."@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-source> ;
     dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/commercial> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
     dsbp:keyInputFlow "brand and grade specifications"@en,
-        "re-brand authorizations"@en,
+        "re-designation authorizations"@en,
         "stock quality certificates and test results"@en ;
     dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/event-driven> ;
     dsbp:primaryOutputFlow "authorized, recorded inventory re-designations"@en ;
     dsbp:primaryPurpose "Ensure re-designated stock is qualified, authorized, and correctly reflected in records."@en ;
+    dsbp:priorPreferredLabel "Manage Inventory Re-brands"@en ;
     dsbp:responsibleDomain "Commercial & Marketing"@en ;
     dsbp:taxonomyLevel 5 .
 
@@ -1058,13 +1025,14 @@ Out of scope: Physical additive injection, blending, and testing (Midstream, Ref
     skos:altLabel "Replenishment Management"@en,
         "Stock Replenishment Planning"@en ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000109> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en ;
+    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+        "Revised by batch B42 under DSBP-DEC-0117."@en ;
     skos:definition "Plan and trigger the replenishment of finished-product stock points across the distribution network — determining when and how much to resupply each terminal and depot within inventory policy and the approved plan — so locations stay between minimum and maximum operating levels without emergency movements."@en ;
     skos:editorialNote "1.2's intake review of 2026-09-19. Batch 01 already carved 'replenishment execution' out of Plan Finished Goods Inventory to this node; authored to receive that boundary. Scope is finished-product network replenishment; crude and feedstock resupply sits with Supply And Trading per the Q3 decision. Decision right confirmed in batch 04: this node owns the replenishment decision (when and how much); Monitor and Control Inventory Positions (CM-1-1-3-7-12) detects and escalates exceptions but does not own the decision; movement scheduling and physical execution remain excluded."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000122" ;
     skos:prefLabel "Manage Inventory Replenishment"@en ;
-    skos:scopeNote """Covers the recurring replenishment decision for network stock points: monitoring projected positions against policy levels, determining replenishment quantities and timing, issuing requirements to the scheduling processes, and managing replenishment exceptions and shortfall risk. Works within the approved regional and distribution plans and the policies set by the policy siblings. Excludes plan-period inventory positioning, owned by Plan Finished Goods Inventory (DSBP-P-000023); excludes scheduling the physical movements, owned by Physical Distribution Scheduling (DSBP-P-000104) and Secondary Distribution Management (DSBP-P-000123); excludes transport and terminal execution, owned by Midstream; excludes feedstock resupply, which sits with Supply And Trading per the batch 04 boundary. For each replenishment requirement or approved revision, Manage Inventory Replenishment (DSBP-P-000122) establishes and releases the required product, quantity, destination, and timing before Physical Distribution Scheduling (DSBP-P-000104) schedules the corresponding movement. Scheduling constraints may feed back into a revised replenishment requirement. Manage Inventory Replenishment (DSBP-P-000122) plans replenishment within the operating levels and safety stocks set by Develop Finished Product Inventory Policy (DSBP-P-000116).
+    skos:scopeNote """Covers the recurring replenishment decision for network stock points: monitoring projected positions against policy levels, determining replenishment quantities and timing, issuing requirements to the scheduling processes, and managing replenishment exceptions and shortfall risk. Works within the approved regional and distribution plans and the policies set by the policy siblings. Excludes plan-period inventory positioning, owned by Plan Finished Goods Inventory (DSBP-P-000023); excludes scheduling the physical movements, owned by Physical Distribution Scheduling (DSBP-P-000104) and Secondary Distribution Management (DSBP-P-000123); excludes transport and terminal execution, owned by Midstream; excludes feedstock resupply, which sits with Supply And Trading per the batch 04 boundary. For each replenishment requirement or approved revision, Manage Inventory Replenishment (DSBP-P-000122) establishes and releases the required product, quantity, destination, and timing before Physical Distribution Scheduling (DSBP-P-000104) schedules the corresponding movement. Scheduling constraints may feed back into a revised replenishment requirement. Manage Inventory Replenishment (DSBP-P-000122) plans replenishment within the operating levels and safety stocks set by Develop Inventory Policy (DSBP-P-000110).
 In scope: Monitor projected stock against policy levels by location | determine replenishment quantities and timing | issue replenishment requirements to scheduling | manage replenishment exceptions and shortfall risk
 Out of scope: Plan-period inventory targets (DSBP-P-000023) | movement scheduling (DSBP-P-000104, DSBP-P-000123) | transport and terminal execution (Midstream) | feedstock replenishment (Supply And Trading, per the batch 04 boundary)"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-source> ;
@@ -4931,10 +4899,11 @@ Out of scope: EHS policy, investigation governance, reportability assessment, an
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12944> ;
     dcterms:source <https://www.energyinst.org/technical/publications/topics/hydrocarbon-management/hm-32.-guide-to-hydrocarbon-management-at-petroleum-product-marketing-and-distribution-terminals>,
         <https://www.fmcsa.dot.gov/regulations> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000395> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000798> ;
     skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
         "Revised by batch B15 under DSBP-DEC-0086."@en,
-        "Revised by batch B39 under DSBP-DEC-0114."@en ;
+        "Revised by batch B39 under DSBP-DEC-0114."@en,
+        "Revised by batch B42 under DSBP-DEC-0117."@en ;
     skos:definition "Manage the capacity, readiness, safety, compliance, maintenance, and performance of company-operated and contracted road-delivery fleet resources so Secondary Distribution Management can assign safe, qualified, and available vehicles and carriers to approved delivery schedules."@en ;
     skos:editorialNote "1.2's intake review of 2026-09-20. The decision owner's consistency correction applied: where the company operates its own fleet, this function's vehicles and drivers execute the scheduled deliveries — execution is not categorically excluded; what stays excluded is the scheduling and dispatch decision (CM-1-1-3-8, batch 05 split). US transport-safety context spans two regimes: FMCSA motor-carrier safety regulations and PHMSA hazardous-materials/cargo-tank rules — different agencies; state, hours-of-service, CDL, drug/alcohol, inspection, and insurance requirements apply additionally; jurisdiction-specific elsewhere. Dispatch execution ownership after scheduling is an operating-model follow-up carried in batch 20 of the process-map work. APQC 'Manage third party bulk storage' scored STRONG in 1.2's definition triangulation but NO SOURCE — honored; storage candidate, not fleet."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -4954,7 +4923,7 @@ Out of scope: Route, load, and dispatch scheduling (DSBP-P-000123) | order captu
     dsbp:primaryOutputFlow "Execution-ready, compliant fleet capacity assigned through scheduling"@en ;
     dsbp:primaryPurpose "A safe, compliant, available fleet behind every scheduled delivery — driving it where the company operates it."@en ;
     dsbp:responsibleDomain "Commercial & Marketing"@en ;
-    dsbp:taxonomyLevel 4 .
+    dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000398> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/13930> ;
@@ -10851,12 +10820,13 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000697> ;
     skos:changeNote "Revised by batch B10 under DSBP-DEC-0081."@en,
         "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "Revised by batch B42 under DSBP-DEC-0117."@en,
         "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;
     skos:definition "Manage the fleet of vessels, such as towboats and tank barges, for the movements customers contract for: have each vessel's drydock and internal structural examinations made at the intervals that rules such as the U.S. Coast Guard's set, the drydock examination with the vessel out of the water, and do the fleet's other work, such as dispatching and directing the vessels, and taking them out of service for inspections, maintenance and repairs."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000698" ;
     skos:prefLabel "Manage Marine Fleet"@en ;
-    skos:scopeNote "Setting up and keeping the marine transportation agreements, charters among them, belongs to the sibling Manage Marine Transportation Agreements. Carrying the cargo is the work of the parent, Marine Transportation Services: dispatching and directing a vessel sends it to a movement and runs it, and the movement itself, the cargo carried, is the parent's. Road-delivery vehicles belong to Manage Fleet (Own/Third Party), under Terminal Operations Management."@en ;
+    skos:scopeNote "Setting up and keeping the marine transportation agreements, charters among them, belongs to the sibling Manage Marine Transportation Agreements. Carrying the cargo is the work of the parent, Marine Transportation Services: dispatching and directing a vessel sends it to a movement and runs it, and the movement itself, the cargo carried, is the parent's. Road-delivery vehicles belong to Manage Fleet (Own/Third Party), under Truck Transportation Services."@en ;
     dsbp:priorPreferredLabel "Manage Marine Fleet Availability"@en ;
     dsbp:taxonomyLevel 3 .
 
@@ -11573,6 +11543,89 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
     skos:prefLabel "Respond to Cybersecurity Incidents"@en ;
     skos:scopeNote "Responding to the physical results of an incident, such as a fire or a release, is emergency response under Environment, Health & Safety, such as Plan Process Emergency Response and Prevent and Respond to Spills and Releases; this process handles the incident in the information and control systems."@en ;
     dsbp:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000796> a skos:Concept ;
+    dcterms:source <https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-173/subpart-B/section-173.31>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000795> ;
+    skos:changeNote "Added by batch B42 under DSBP-DEC-0117."@en ;
+    skos:definition "Own or lease the rail tank cars needed for the movements planned, and keep each car fit for the hazardous material it carries under the tank car specification and packaging requirements that apply."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000796" ;
+    skos:prefLabel "Manage Railcar Fleet"@en ;
+    skos:scopeNote "Covers owned and leased tank cars, and their lease and fleet costs under the governing agreements. Loading and unloading them belongs to Load and Unload Rail Tank Cars, and settling rail freight and accessorial charges to Settle Rail."@en ;
+    dsbp:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000797> a skos:Concept ;
+    dcterms:source <https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-173/subpart-B/section-173.31>,
+        <https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-174/subpart-C/section-174.67>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/821483/000082148326000005/parr-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000795> ;
+    skos:changeNote "Added by batch B42 under DSBP-DEC-0117."@en ;
+    skos:definition "Load and unload rail tank cars at rail terminals and refinery rail facilities by hazmat employees responsible for the work, with access to the track secured against other rail equipment and the cars' hand brakes set and wheels blocked during the transfer."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000797" ;
+    skos:prefLabel "Load and Unload Rail Tank Cars"@en ;
+    skos:scopeNote "Covers tank cars spotted on track at rail terminals, transloading operations and refinery rail facilities. In the United States, 49 CFR 173.31(g) sets the rules for securing tank cars placed for loading or unloading, and 49 CFR 174.67 adds those for unloading at transloading operations. Loading railcars at a terminal's loading rack, where the rack serves trucks and railcars alike, belongs to Load Products at the Loading Rack."@en ;
+    dsbp:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000799> a skos:Concept ;
+    dcterms:source <https://www.ecfr.gov/current/title-33/chapter-I/subchapter-O/part-156/subpart-A/section-156.120>,
+        <https://www.ecfr.gov/current/title-33/chapter-I/subchapter-O/part-156/subpart-A/section-156.150>,
+        <https://www.ecfr.gov/current/title-33/section-154.100>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/821483/000082148326000005/parr-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000694> ;
+    skos:changeNote "Added by batch B42 under DSBP-DEC-0117."@en ;
+    skos:definition "Transfer crude oil, feedstocks and refined products in bulk between vessels and the shore at refinery and terminal docks: meet the vessel's person in charge, complete and sign the declaration of inspection with them before the transfer, and conduct the transfer under the transfer requirements to its end."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000799" ;
+    skos:prefLabel "Transfer Cargo at Marine Docks"@en ;
+    skos:scopeNote "Includes transfers at a refinery's own marine docks. The vessel's side of the transfer belongs to the carrier, in Marine Transportation Services. In the United States, 33 CFR part 154 applies to each facility able to transfer oil or hazardous materials in bulk to or from a vessel with a total capacity of 250 barrels or more. Recording vessel and barge movements against deals belongs to Perform Vessel & Barge Actualization in Supply & Trading."@en ;
+    dsbp:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000800> a skos:Concept ;
+    dcterms:source <https://www.api.org/~/media/files/oil-and-natural-gas/refining/process%20safety/mechanical_integrity_standards_2019.pdf>,
+        <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-60/subpart-Kb/section-60.112b>,
+        <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-112/subpart-B/section-112.8>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/821483/000082148326000005/parr-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000700> ;
+    skos:changeNote "Added by batch B42 under DSBP-DEC-0117."@en ;
+    skos:definition "Operate the aboveground tanks that store crude oil, intermediates and refined products, fitted with the emission controls their size and vapor pressure require, and test or inspect each tank for integrity on a regular schedule and whenever material repairs are made, by industry standards such as API Standard 653."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000800" ;
+    skos:prefLabel "Operate and Maintain Storage Tanks"@en ;
+    skos:scopeNote "Covers tanks at refineries, terminals and storage facilities. Coordinating the condition and business use of tanks at company-managed marketing terminals belongs to Manage Site Assets (Tank, Rack, Etc.), which works with this process; setting the official measured quantity in a tank belongs to Measure Inventory; the line-up of tanks that feed or receive from refinery process units belongs to refinery operations."@en ;
+    dsbp:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000801> a skos:Concept ;
+    dcterms:source <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-60/subpart-XX/section-60.502>,
+        <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-63/subpart-BBBBBB/subject-group-ECFR6145e293d840b4d/section-63.11088>,
+        <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-L/section-1090.1110>,
+        <https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-177/subpart-B/section-177.837>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/821483/000082148326000005/parr-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000395> ;
+    skos:changeNote "Added by batch B42 under DSBP-DEC-0117."@en ;
+    skos:definition "Load refined products into tank trucks, and into railcars where the rack serves them, at the terminal loading rack: keep the vehicle's engine stopped while loading unless it drives the pump and, for gasoline, collect the vapors the load displaces in the vapor collection system, meet the rack's emission limits and management practices, and give the product transfer documents with each load."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000801" ;
+    skos:prefLabel "Load Products at the Loading Rack"@en ;
+    skos:scopeNote "Terminal Loading decides who may lift product and how much; this process loads within those limits. The condition and availability of the rack's equipment is coordinated by Manage Site Assets (Tank, Rack, Etc.). In the United States, 40 CFR part 60 subpart XX and part 63 subpart BBBBBB set the vapor collection and emission rules for gasoline loading at bulk gasoline terminals, and 40 CFR 1090.1110 the product transfer documents. This process covers racks at terminals the company's marketing and distribution business operates; a rack at a terminal that a midstream or logistics business operates is run by that operator within Terminal Services, and a refinery's own truck rack follows the same rules and belongs to the refinery's operations."@en ;
+    dsbp:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000821> a skos:Concept ;
     dcterms:source <https://www.api.org/products-and-services/engine-oil> ;
@@ -12733,6 +12786,23 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     skos:scopeNote "Covers pumping, line operation and routine maintenance of the company's pipelines, by the manual of written procedures. Scheduling the shipments belongs to Schedule Pipeline Shipments; the integrity program belongs to Manage Pipeline Integrity; agreements, tariffs and billing stay with the other processes of Pipeline Transportation Services. Monitoring and controlling the pipeline from the control room is Manage Pipeline Control Room, part of this process."@en ;
     dsbp:taxonomyLevel 3 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000798> a skos:Concept ;
+    dcterms:source <https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-177/subpart-B/section-177.837>,
+        <https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-180/subpart-E/section-180.407>,
+        <https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-395/subpart-A/section-395.3>,
+        <https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/821483/000082148326000005/parr-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000682> ;
+    skos:changeNote "Added by batch B42 under DSBP-DEC-0117."@en ;
+    skos:definition "Move crude oil and refined products by cargo tank truck with company or contracted carriers: load and unload cargo tanks safely, keep each cargo tank tested and inspected, and keep drivers within hours-of-service limits."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000798" ;
+    skos:prefLabel "Truck Transportation Services"@en ;
+    skos:scopeNote "Includes Manage Fleet (Own/Third Party), which keeps the fleet's vehicles, drivers and carriers qualified, safe and compliant. Covers trucking crude oil to pipelines or refineries as well as refined products. Route, load and delivery-window scheduling and dispatch belong to Secondary Distribution Management; loading at a terminal's rack belongs to Load Products at the Loading Rack; recording truck movements against deals and settling truck charges belong to Perform Truck Actualization and Settle Trucks in Supply & Trading. Where the fleet's vehicles are operated by a midstream, logistics or third-party business, that operator runs them, and Manage Fleet (Own/Third Party) manages their qualification and performance under the contract."@en ;
+    dsbp:taxonomyLevel 2 .
+
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000820> a skos:Concept ;
     dcterms:source <https://investor.hfsinclair.com/investor-relations/press-releases/press-releases-details/2026/HF-Sinclair-Reports-2026-Third-Quarter-Results-and-Announces-Regular-Cash-Dividend/>,
         <https://www.api.org/products-and-services/engine-oil>,
@@ -12920,6 +12990,11 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:identifier "10344" ;
     dcterms:isPartOf <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2> ;
     dcterms:title "APQC Downstream Petroleum PCF v7.2.2, element 10344"@en .
+
+<https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10346> a dcterms:BibliographicResource ;
+    dcterms:identifier "10346" ;
+    dcterms:isPartOf <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2> ;
+    dcterms:title "APQC Downstream Petroleum PCF v7.2.2, element 10346"@en .
 
 <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10353> a dcterms:BibliographicResource ;
     dcterms:identifier "10353" ;
@@ -13533,6 +13608,13 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "API Recommended Practice 1160, 3rd Edition (announcement page)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
+<https://www.api.org/~/media/files/oil-and-natural-gas/refining/process%20safety/mechanical_integrity_standards_2019.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "January 2019; lists Std. 653, Tank Inspection, Repair, Alteration, and Reconstruction (Includes Addendum 1 (2018))"@en ;
+    dcterms:issued "2019-01"^^xsd:gYearMonth ;
+    dcterms:publisher "American Petroleum Institute"@en ;
+    dcterms:title "Mechanical Integrity: Fixed Equipment Standards & Recommended Practices"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
 <https://www.api.org/~/media/files/oil-and-natural-gas/refining/process%20safety/rp-754-fact-sheet.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "fact sheet dated September 2021; RP 754 third edition published August 2021"@en ;
     dcterms:publisher "American Petroleum Institute"@en ;
@@ -13611,6 +13693,36 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:hasVersion "section 1904.4 as last amended 2017-05-03, per eCFR's versions of title 29"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
     dcterms:title "29 CFR 1904.4, Recording criteria"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-33/chapter-I/subchapter-O/part-156/subpart-A/section-156.120> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 156.120 as last amended 2025-09-25, per eCFR's versions of title 33"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "33 CFR 156.120, Requirements for transfer"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-33/chapter-I/subchapter-O/part-156/subpart-A/section-156.150> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 156.150: no amendment in eCFR's versions of title 33, whose earliest version of it is dated 2016-12-31"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "33 CFR 156.150, Declaration of inspection"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-33/section-154.100> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 154.100: no amendment in eCFR's versions of title 33, whose earliest version of it is dated 2016-12-31"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "33 CFR 154.100, Applicability (Facilities transferring oil or hazardous material in bulk)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-60/subpart-XX/section-60.502> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 60.502: no amendment in eCFR's versions of title 40, whose earliest version of it is dated 2016-12-23"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "40 CFR 60.502, Standard for Volatile Organic Compound (VOC) emissions from bulk gasoline terminals"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-63/subpart-BBBBBB/subject-group-ECFR6145e293d840b4d/section-63.11088> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 63.11088 as last amended 2024-07-08, per eCFR's versions of title 40"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "40 CFR 63.11088, What requirements must I meet for gasoline loading racks if my facility is a bulk gasoline terminal?"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-68/subpart-D/section-68.73> a dcterms:BibliographicResource ;
@@ -13803,6 +13915,18 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:hasVersion "section 195.54 as last amended 2026-01-10, per eCFR's versions of title 49"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
     dcterms:title "49 CFR 195.54, Accident reports"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-180/subpart-E/section-180.407> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 180.407 as last amended 2026-02-13, per eCFR's versions of title 49"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "49 CFR 180.407, Requirements for test and inspection of specification cargo tanks"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-395/subpart-A/section-395.3> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 395.3 as last amended 2020-09-29, per eCFR's versions of title 49"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "49 CFR 395.3, Maximum driving time for property-carrying vehicles"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/TblDefs/pet_pnp_refp2_tbldef2.asp> a dcterms:BibliographicResource ;
@@ -14418,23 +14542,6 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     skos:scopeNote "The customer's side is DSBP-P-000297 Perform Physical Movement Actualization and DSBP-P-000310 Settle Transportation and Storage Charges."@en ;
     dsbp:taxonomyLevel 2 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000700> a skos:Concept ;
-    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
-    dcterms:source <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1176334/000117633426000012/mmlp-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000682> ;
-    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
-        "Revised by batch B39 under DSBP-DEC-0114."@en,
-        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;
-    skos:definition "Provide storage services, such as tank storage of crude oil and refined products."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000700" ;
-    skos:prefLabel "Storage Services"@en ;
-    skos:scopeNote "The customer's side is DSBP-P-000394 Negotiate Storage / Throughput Agreements, DSBP-P-000112 Manage Third Party Storage, DSBP-P-000297 Perform Physical Movement Actualization and DSBP-P-000310 Settle Transportation and Storage Charges."@en ;
-    dsbp:taxonomyLevel 2 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000785> a skos:Concept ;
     dcterms:source <https://www.law.cornell.edu/cfr/text/17/229.106>,
         <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
@@ -14449,6 +14556,24 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     skos:notation "DSBP-P-000785" ;
     skos:prefLabel "Manage Cybersecurity Risk"@en ;
     skos:scopeNote "Enterprise Risk Management sets the common way risks are assessed and reported; this process applies it to cyber threats. Securing operational technology and responding to incidents are its parts."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000795> a skos:Concept ;
+    dcterms:source <https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-173/subpart-B/section-173.31>,
+        <https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-174/subpart-C/section-174.67>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/821483/000082148326000005/parr-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000682> ;
+    skos:changeNote "Added by batch B42 under DSBP-DEC-0117."@en ;
+    skos:definition "Move crude oil, feedstocks and refined products by rail tank car: keep a fleet of owned or leased tank cars that meet the specification for the products carried, and load and unload them at rail facilities by the hazmat employees responsible for the work."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000795" ;
+    skos:prefLabel "Rail Transportation Services"@en ;
+    skos:scopeNote "Includes Manage Railcar Fleet and Load and Unload Rail Tank Cars. Recording rail movements against deals belongs to Perform Railcar Actualization, and settling rail charges to Settle Rail, both in Supply & Trading; scheduling the movements belongs to Planning, Scheduling & Optimization. Loading railcars at a terminal's loading rack belongs to Load Products at the Loading Rack."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10136> a dcterms:BibliographicResource ;
@@ -14495,11 +14620,6 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:identifier "10314" ;
     dcterms:isPartOf <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2> ;
     dcterms:title "APQC Downstream Petroleum PCF v7.2.2, element 10314"@en .
-
-<https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10346> a dcterms:BibliographicResource ;
-    dcterms:identifier "10346" ;
-    dcterms:isPartOf <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2> ;
-    dcterms:title "APQC Downstream Petroleum PCF v7.2.2, element 10346"@en .
 
 <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10464> a dcterms:BibliographicResource ;
     dcterms:identifier "10464" ;
@@ -14748,6 +14868,12 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "17 CFR 240.13a-1, Requirements of annual reports"@en ;
     dsbp:accessDate "2026-11-30"^^xsd:date .
 
+<https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-60/subpart-Kb/section-60.112b> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 60.112b: no amendment in eCFR's versions of title 40, whose earliest version of it is dated 2016-10-31"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "40 CFR 60.112b, Standard for volatile organic compounds (VOC) (subpart Kb, storage vessels)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1452> a dcterms:BibliographicResource ;
     dcterms:hasVersion "section 80.1452 as last amended 2026-06-15, per eCFR's versions of title 40"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
@@ -14760,6 +14886,18 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
     dcterms:title "40 CFR 80.1454, What are the recordkeeping requirements under the RFS program?"@en ;
     dsbp:accessDate "2026-11-30"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-112/subpart-B/section-112.8> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 112.8: no amendment in eCFR's versions of title 40, whose earliest version of it is dated 2016-12-28"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "40 CFR 112.8, Spill Prevention, Control, and Countermeasure Plan requirements for onshore facilities (excluding production facilities)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-L/section-1090.1110> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 1090.1110 as last amended 2025-07-01, per eCFR's versions of title 40"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "40 CFR 1090.1110, PTD requirements for gasoline, gasoline additives, and gasoline regulated blendstocks"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/section-60.100a> a dcterms:BibliographicResource ;
     dcterms:hasVersion "section 60.100a: no amendment in eCFR's versions of title 40, whose earliest version of it is dated 2016-10-31"@en ;
@@ -14783,6 +14921,18 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:hasVersion "section 195.402 as last amended 2023-08-01, per eCFR's versions of title 49"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
     dcterms:title "49 CFR 195.402, Procedural manual for operations, maintenance, and emergencies"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-174/subpart-C/section-174.67> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 174.67 as last amended 2026-09-03, per eCFR's versions of title 49"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "49 CFR 174.67, Tank car unloading"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-177/subpart-B/section-177.837> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 177.837 as last amended 2023-01-26, per eCFR's versions of title 49"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "49 CFR 177.837, Class 3 (flammable liquid) materials"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/energyexplained/biofuels/biodiesel-rd-other-basics.php> a dcterms:BibliographicResource ;
@@ -15394,30 +15544,31 @@ Out of scope: Contract record and lifecycle administration (DSBP-P-000238) | leg
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19948> ;
     dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119>,
         <https://www.energyinst.org/technical/publications/topics/hydrocarbon-management/hm-32.-guide-to-hydrocarbon-management-at-petroleum-product-marketing-and-distribution-terminals> ;
-    skos:altLabel "Company-Managed Terminal & Fleet Operations"@en ;
+    skos:altLabel "Company-Managed Terminal Operations"@en ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000694> ;
     skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
         "Revised by batch B39 under DSBP-DEC-0114."@en,
+        "Revised by batch B42 under DSBP-DEC-0117."@en,
         "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0049)."@en,
         "Revised by batch B9 under DSBP-DEC-0079."@en ;
-    skos:definition "The capability to operate and maintain company-managed marketing and distribution terminals, loading facilities, and associated distribution fleet assets where the business unit is the designated operating entity, including site safety execution, fleet capability management, and site-asset integrity and availability."@en ;
+    skos:definition "The capability to operate and maintain company-managed marketing and distribution terminals and their loading facilities where the business unit is the designated operating entity, including site safety execution, loading at the rack, and site-asset integrity and availability."@en ;
     skos:editorialNote "1.2's intake review of 2026-09-20. Q2 decision (the decision owner, narrowed): this capability applies where the company is the designated operator — never categorically 'the terminal operator', since the same legal entity may own a facility operated by a third party, Midstream, Refining, a joint venture, or a terminal services company. Every prior operator exclusion is preserved: for facilities operated elsewhere, the operator remains external to this cluster. Concept-type: capability per the batch 11 test. Which terminals, tanks, racks, and fleet assets are actually company-managed by Marketing/Distribution is an asset-inventory follow-up carried in batch 20 of the process-map work. APQC 'Analyze internal operations' scored NONE; comparative only."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000395" ;
     skos:prefLabel "Terminal Operations Management"@en ;
-    skos:scopeNote """Covers the management of company-managed marketing and distribution terminal and fleet operations under the Q2 reading: site safety management (DSBP-P-000396), fleet management (DSBP-P-000397), and site asset management (DSBP-P-000398), applied where the Marketing/Distribution business is the designated operating entity. Asset ownership alone does not determine scope: this capability applies only where the Marketing/Distribution business is operationally accountable for the site or fleet — Refining-operated, Midstream-operated, third-party-operated, and centrally operated assets remain with their designated operating domains or providers, and where the company owns but does not operate a facility, its interest is held through agreements (DSBP-P-000394), source-point coordination (DSBP-P-000387), storage administration (DSBP-P-000112), and settlement (DSBP-P-000310). The capability is located in Terminal Services, under Midstream & Logistics; its operational delivery may sit in a dedicated terminal operations, distribution operations, fleet, Midstream, engineering, or shared-services organization, depending on asset ownership and operating accountability. Scheduling remains with its owners (DSBP-P-000104, DSBP-P-000123, batch 05); EHS policy, regulatory reporting, and filings with EHS & Government Reporting under its locked rule. Excludes Refining-, Midstream-, centrally-, and third-party-operated assets (their designated operators, locked rules); movement and delivery scheduling (DSBP-P-000104, DSBP-P-000123); EHS policy and regulatory reporting (EHS & Government Reporting, locked rule); storage/terminal commercial agreements (DSBP-P-000394).
-In scope: Operate site safety programs within the enterprise EHS framework at company-managed sites | manage own and contracted fleet capability and compliance | manage site-asset integrity coordination and availability | keep company-managed operations safe, compliant, and available
+    skos:scopeNote """Covers the management of company-managed marketing and distribution terminal operations under the Q2 reading: site safety management (DSBP-P-000396), site asset management (DSBP-P-000398) and loading products at the rack, applied where the Marketing/Distribution business is the designated operating entity. Asset ownership alone does not determine scope: this capability applies only where the Marketing/Distribution business is operationally accountable for the site — Refining-operated, Midstream-operated, third-party-operated, and centrally operated assets remain with their designated operating domains or providers, and where the company owns but does not operate a facility, its interest is held through agreements (DSBP-P-000394), source-point coordination (DSBP-P-000387), storage administration (DSBP-P-000112), and settlement (DSBP-P-000310). The capability is located in Terminal Services, under Midstream & Logistics; its operational delivery may sit in a dedicated terminal operations, distribution operations, Midstream, engineering, or shared-services organization, depending on asset ownership and operating accountability. Scheduling remains with its owners (DSBP-P-000104, DSBP-P-000123, batch 05); EHS policy, regulatory reporting, and filings with EHS & Government Reporting under its locked rule. Excludes Refining-, Midstream-, centrally-, and third-party-operated assets (their designated operators, locked rules); movement and delivery scheduling (DSBP-P-000104, DSBP-P-000123); EHS policy and regulatory reporting (EHS & Government Reporting, locked rule); storage/terminal commercial agreements (DSBP-P-000394).
+In scope: Operate site safety programs within the enterprise EHS framework at company-managed sites | load products at the rack | manage site-asset integrity coordination and availability | keep company-managed operations safe, compliant, and available
 Out of scope: Refining-, Midstream-, centrally-, and third-party-operated assets (designated operators, locked rules) | movement and delivery scheduling (DSBP-P-000104, DSBP-P-000123) | EHS policy and regulatory reporting (EHS & Government Reporting, locked rule) | storage/terminal agreements (DSBP-P-000394)"""@en,
-        "It is part of Terminal Services, beside Terminal Loading, which controls who may lift product and how much; this capability runs the site, its fleet and its assets."@en ;
+        "It is part of Terminal Services, beside Terminal Loading, which controls who may lift product and how much; this capability runs the site, its loading rack and its assets. Fleet management (Manage Fleet (Own/Third Party)) belongs to Truck Transportation Services."@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-candidate> ;
     dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/commercial> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/capability> ;
     dsbp:keyInputFlow "Enterprise EHS framework and policies"@en,
-        "fleet and asset condition data"@en,
+        "asset condition data"@en,
         "supply and distribution requirements"@en ;
     dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/continuous> ;
-    dsbp:primaryOutputFlow "Safely and compliantly operated company-managed terminals and fleet"@en ;
-    dsbp:primaryPurpose "Company-managed terminals and fleet that are safe, compliant, and reliably available."@en ;
+    dsbp:primaryOutputFlow "Safely and compliantly operated company-managed terminals"@en ;
+    dsbp:primaryPurpose "Company-managed terminals that are safe, compliant, and reliably available."@en ;
     dsbp:responsibleDomain "Commercial & Marketing"@en ;
     dsbp:taxonomyLevel 3 .
 
@@ -15676,6 +15827,27 @@ Out of scope: Staffing, technology, capital, and service-level decisions (Their 
     dsbp:responsibleDomain "Commercial & Marketing"@en ;
     dsbp:taxonomyLevel 4 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000700> a skos:Concept ;
+    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
+    dcterms:source <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-60/subpart-Kb/section-60.112b>,
+        <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-112/subpart-B/section-112.8>,
+        <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1176334/000117633426000012/mmlp-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000682> ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "Revised by batch B39 under DSBP-DEC-0114."@en,
+        "Revised by batch B42 under DSBP-DEC-0117."@en,
+        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;
+    skos:definition "Provide storage services, such as tank storage of crude oil and refined products, and operate and maintain the tanks that provide them."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000700" ;
+    skos:prefLabel "Storage Services"@en ;
+    skos:scopeNote "The customer's side is DSBP-P-000394 Negotiate Storage / Throughput Agreements, DSBP-P-000112 Manage Third Party Storage, DSBP-P-000297 Perform Physical Movement Actualization and DSBP-P-000310 Settle Transportation and Storage Charges."@en,
+        "The line-up of tanks that feed or receive from refinery process units belongs to refinery operations."@en ;
+    dsbp:taxonomyLevel 2 .
+
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000739> a skos:Concept ;
     dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119>,
         <https://www.energy.ca.gov/sites/default/files/2024-05/SBX1-2_Refinery_Maintenance_Guidelines_ada.pdf>,
@@ -15810,6 +15982,12 @@ Out of scope: Staffing, technology, capital, and service-level decisions (Their 
     dcterms:rights "US market-conduct and anti-manipulation surveillance context for CFTC-jurisdictional markets. Does not cover FERC-jurisdictional conduct (18 CFR 1c), exchange-specific rules, or non-US regimes; does not prescribe internal surveillance design or organizational ownership; not a substitute for legal advice or interpretation. Evidence only, not text to copy."@en ;
     dcterms:title "17 CFR Part 180, Prohibition Against Manipulation"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-173/subpart-B/section-173.31> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 173.31 as last amended 2021-01-21, per eCFR's versions of title 49"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "49 CFR 173.31, Use of tank cars"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
@@ -16253,14 +16431,15 @@ Out of scope: Market-structure analysis (DSBP-P-000401) | competition-law compli
         <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000694> ;
-    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0021; DSBP-DEC-0049)."@en,
+    skos:changeNote "Revised by batch B42 under DSBP-DEC-0117."@en,
+        "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0021; DSBP-DEC-0049)."@en,
         "Revised by batch B9 under DSBP-DEC-0079."@en ;
     skos:definition "Control the lifting of product at a terminal: authorize the customers, carriers and drivers who may lift, take in customers' lifting forecasts and nominations, enforce at the loading rack how much each customer may lift, and capture the terminal sales deals behind the liftings, so that only authorized liftings within agreed limits take place."@en ;
     skos:editorialNote "The four controls are the work of its four children, as DSBP-DEC-0049 records."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000427" ;
     skos:prefLabel "Terminal Loading"@en ;
-    skos:scopeNote "It is part of Terminal Services. Running the terminal site, with its safety, fleet, tanks and racks, belongs to Terminal Operations Management, also part of Terminal Services. Plan-level allocation belongs to Allocate Finished Products, order-level allocation and release to Allocate & Release Order, and credit decisions and holds to Manage Credit & Risk; Terminal Loading enforces their results at the terminal."@en ;
+    skos:scopeNote "It is part of Terminal Services. Running the terminal site, with its safety, tanks and racks, and loading products at the rack within the limits this process enforces, belong to Terminal Operations Management, also part of Terminal Services; the road-delivery fleet belongs to Truck Transportation Services. Plan-level allocation belongs to Allocate Finished Products, order-level allocation and release to Allocate & Release Order, and credit decisions and holds to Manage Credit & Risk; Terminal Loading enforces their results at the terminal."@en ;
     dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000433> a skos:Concept ;
@@ -16584,25 +16763,6 @@ Out of scope: Credit-memo and correction issuance (DSBP-P-000633 controlled docu
     dsbp:responsibleDomain "Cross-functional"@en ;
     dsbp:taxonomyLevel 3 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000682> a skos:Concept ;
-    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19948> ;
-    dcterms:source <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1506307/000150630726000011/kmi-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000676> ;
-    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0025; DSBP-DEC-0046)."@en ;
-    skos:definition "Transport, terminal, store and handle crude oil, intermediates and refined products between supply points, refineries, terminals and distribution locations, so that product is where it is needed, in the quantity and quality agreed."@en ;
-    skos:editorialNote "DSBP-DEC-0046 places crude gathering and NGL fractionation here; a later batch adds them once their evidence row is cited."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000682" ;
-    skos:prefLabel "Midstream & Logistics"@en ;
-    skos:scopeNote "Includes pipeline, marine, rail and truck transportation; terminal and tank-farm operations, with the controls on who may lift product at a terminal; storage; and blending outside refinery process units. The asset owner, the asset operator, the service provider and the service customer are separate roles, and one party may hold several. What is bought, sold and delivered belongs to Supply & Trading, and planning volumes and timing belongs to Planning, Scheduling & Optimization."@en ;
-    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-candidate> ;
-    dsbp:priorPreferredLabel "Midstream"@en ;
-    dsbp:taxonomyLevel 1 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000684> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19948> ;
     dcterms:source <https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-inputs-and-outputs.php>,
@@ -16619,25 +16779,6 @@ Out of scope: Credit-memo and correction issuance (DSBP-P-000633 controlled docu
         "Where a company has Lubricants & Specialties or Petrochemicals as processes of their own, making base oils and finished lubricants, and making chemicals, synthetic rubber and plastics, belong there; Refining supplies them the distillate and residue streams and the petrochemical feedstocks they start from."@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-candidate> ;
     dsbp:taxonomyLevel 1 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000694> a skos:Concept ;
-    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
-    dcterms:source <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1176334/000117633426000012/mmlp-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000682> ;
-    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
-        "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0049)."@en,
-        "Scope note extended by batch B37 under DSBP-DEC-0112."@en,
-        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;
-    skos:definition "Provide the receipt, storage, throughput and delivery of products at terminals, with related services such as blending."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000694" ;
-    skos:prefLabel "Terminal Services"@en ;
-    skos:scopeNote "Blending at a terminal includes the sampling and testing of the blended fuel that fuel quality rules require of the blender, such as EPA's fuel quality rules in the United States."@en,
-        "This is the terminal's service to its customers and the running of the terminals that provide it. Terminal Operations Management, part of this process, runs the site, with its safety, fleet, tanks and racks, where the company's marketing and distribution business is the designated operator; Terminal Loading, also part of it, controls who may lift product and how much."@en ;
-    dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000860> a skos:Concept ;
     dcterms:source <https://ww2.arb.ca.gov/sites/default/files/2025-08/2025_lcfs_fro_oal-approved_unofficial_08112025.pdf>,
@@ -16954,6 +17095,27 @@ Out of scope: Price, terms, and rebate determination (their owners) | tax positi
     skos:scopeNote "Covers the carrier's side: agreements and tariffs, shipment scheduling, billing, and the operation, maintenance and integrity of the pipelines. The shipper's side is DSBP-P-000393 Manage Product Transport Agreements, DSBP-P-000105 Plan & Execute Nominations, DSBP-P-000297 Perform Physical Movement Actualization and DSBP-P-000310 Settle Transportation and Storage Charges."@en ;
     dsbp:taxonomyLevel 2 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000694> a skos:Concept ;
+    dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1176334/000117633426000012/mmlp-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000682> ;
+    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "Revised by batch B42 under DSBP-DEC-0117."@en,
+        "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0049)."@en,
+        "Scope note extended by batch B37 under DSBP-DEC-0112."@en,
+        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;
+    skos:definition "Provide the receipt, storage, throughput and delivery of products at terminals, with related services such as blending."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000694" ;
+    skos:prefLabel "Terminal Services"@en ;
+    skos:scopeNote "Blending at a terminal includes the sampling and testing of the blended fuel that fuel quality rules require of the blender, such as EPA's fuel quality rules in the United States."@en,
+        "Includes transfers of crude oil, feedstocks and refined products between vessels and the shore at marine docks, a refinery's own docks among them; the vessel's side of the transfer belongs to the carrier."@en,
+        "This is the terminal's service to its customers and the running of the terminals that provide it. Terminal Operations Management, part of this process, runs the site, with its safety, tanks and racks, where the company's marketing and distribution business is the designated operator; Terminal Loading, also part of it, controls who may lift product and how much."@en ;
+    dsbp:taxonomyLevel 2 .
+
 <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10106> a dcterms:BibliographicResource ;
     dcterms:identifier "10106" ;
     dcterms:isPartOf <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2> ;
@@ -17040,12 +17202,6 @@ Out of scope: Price, terms, and rebate determination (their owners) | tax positi
     dcterms:rights "US federal motor-fuels excise tax mechanics and terminology context. Does not cover state motor-fuel or non-US regimes, does not determine internal tax-function ownership or process design, and is not tax advice. Evidence only, not text to copy."@en ;
     dcterms:title "Publication 510, Excise Taxes"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
-
-<https://www.sec.gov/Archives/edgar/data/821483/000082148326000005/parr-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0000821483-26-000005"@en ;
-    dcterms:publisher "Par Pacific Holdings, Inc."@en ;
-    dcterms:title "Par Pacific Holdings, Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    dsbp:accessDate "2026-11-24"^^xsd:date .
 
 <https://www.w3.org/TR/prov-o/> a dcterms:BibliographicResource ;
     dcterms:hasVersion "W3C Recommendation"@en ;
@@ -17372,6 +17528,25 @@ Out of scope: The customer-request experience (DSBP-P-000625) | employment polic
     skos:scopeNote "Environmental, health and safety reports to regulators belong to Regulatory Reporting. Human Resources provides the employee, time, compensation and deduction inputs to payroll; Finance or a designated payroll service withholds, deposits and reports the employment taxes on the wages. Operational Accounting, part of this process, invoices the customers of the company's marketing sales and accounts for what they owe and pay. Billing the customers of the company's pipeline, terminal, storage and marine services belongs to those services' processes in Midstream & Logistics. Settling Supply & Trading's purchases, sales and trades, and accounting for that activity, belong to Settlements & Accounting, whose records the financial statements draw on. Applying the taxes on Supply & Trading's purchases, sales and trades, and recording them, belong to Manage Taxes, and settling the invoices that carry them to Settlements & Accounting. Where Operational Accounting's narrower processes name Finance as approving a policy, a method or a calendar, they mean the parts of Finance outside Operational Accounting."@en,
         "Manage Enterprise Taxes, part of this process, files the company's own tax returns and pays its taxes; Manage Taxes and Manage Tax Compliance in Supply & Trading feed it. File Energy Statistics Reports, part of this process, files the statistical reports that energy agencies require, from the figures that Perform Production Accounting and Inventory Management supply."@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-candidate> ;
+    dsbp:taxonomyLevel 1 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000682> a skos:Concept ;
+    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19948> ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1506307/000150630726000011/kmi-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000676> ;
+    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0025; DSBP-DEC-0046)."@en ;
+    skos:definition "Transport, terminal, store and handle crude oil, intermediates and refined products between supply points, refineries, terminals and distribution locations, so that product is where it is needed, in the quantity and quality agreed."@en ;
+    skos:editorialNote "DSBP-DEC-0046 places crude gathering and NGL fractionation here; a later batch adds them once their evidence row is cited."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000682" ;
+    skos:prefLabel "Midstream & Logistics"@en ;
+    skos:scopeNote "Includes pipeline, marine, rail and truck transportation; terminal and tank-farm operations, with the controls on who may lift product at a terminal; storage; and blending outside refinery process units. The asset owner, the asset operator, the service provider and the service customer are separate roles, and one party may hold several. What is bought, sold and delivered belongs to Supply & Trading, and planning volumes and timing belongs to Planning, Scheduling & Optimization."@en ;
+    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-candidate> ;
+    dsbp:priorPreferredLabel "Midstream"@en ;
     dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000688> a skos:Concept ;
@@ -17834,13 +18009,6 @@ Out of scope: Enterprise risk appetite, reserves, impairment, and bad-debt accou
     dcterms:title "Price Discrimination: Robinson-Patman Violations"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
 
-<https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001376139-26-000014"@en ;
-    dcterms:issued "2026-02-18"^^xsd:date ;
-    dcterms:publisher "CVR Energy, Inc."@en ;
-    dcterms:title "CVR Energy, Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    dsbp:accessDate "2026-11-29"^^xsd:date .
-
 <https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001628280-26-012666"@en ;
     dcterms:issued "2026-02-27"^^xsd:date ;
@@ -18009,11 +18177,52 @@ Out of scope: Communications strategy (DSBP-P-000478) | program execution/activa
     dcterms:title "Short-Term Energy Outlook"@en ;
     rdfs:comment "The outlook page; the model documentation 1.2 names was not on it. The page was read on 2026-11-28; the work itself was not."@en .
 
+<https://www.energyinst.org/industry/publications/topics/hydrocarbon-management/hm-31.-guide-to-hydrocarbon-management-in-petroleum-refinery-operations> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "3rd edition, ISBN 9781787252776"@en ;
+    dcterms:issued "2021-10"^^xsd:gYearMonth ;
+    dcterms:publisher "Energy Institute"@en ;
+    dcterms:rights "Refinery-side stock control practice; evidence only"@en ;
+    dcterms:title "HM 31. Guide to hydrocarbon management in petroleum refinery operations"@en ;
+    rdfs:comment "The publisher's product page; the text is sold, so only its overview was read"@en ;
+    dsbp:accessDate "2026-11-28"^^xsd:date .
+
 <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001070423-26-000014"@en ;
     dcterms:publisher "Plains All American Pipeline, L.P."@en ;
     dcterms:title "Plains All American Pipeline, L.P., Form 10-K for the fiscal year ended December 31, 2025"@en ;
     dsbp:accessDate "2026-11-24"^^xsd:date .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000109> a skos:Concept ;
+    dcterms:provenance "1.2's intake review of 2026-09-19. Q1 decision (the decision owner, Option A): capability, not process — the children are distinct recurring processes that jointly enable inventory stewardship, not stages of one cycle. The bare-noun label can denote the asset/state, a count, or the function; this node denotes the capability. 1.2's naming pass (2026-09-21): renamed to 'Inventory Management' ('Inventory' retained as altLabel); the L4-versus-L5 label collision is resolved — the L5 is now 'Monitor and Control Inventory Positions' ('Manage Inventory' retained as its altLabel). Placement rule: Supply Chain Management answers what should be held, moved, made, or replenished, where and when; this capability answers what inventory exists, under what identity, ownership, and entitlement, in what quantity and location, and whether it is controlled and reconciled; Midstream answers how bulk material is physically received, stored, transferred, and transported. Feedstock boundary constraint (Q3 decision, the decision owner, Option A): Manage Feedstock Inventory (CM-1-2-5-4-2) owns the day-to-day monitoring, control, and operational management of crude and refinery-feedstock inventory positions within Crude/Feed Supply Management; this cluster owns cross-material inventory policy, measurement, reconciliation, and specialized inventory-arrangement controls, and does not own day-to-day feedstock position management. A reciprocal note is recorded on CM-1-2-5-4-2. Hydrocarbon loss-control ownership beyond reconciliation reporting has no home in the current tree; playbook step 7 carries that question — deliberately not resolved here. 1.2's naming pass (2026-09-21): renamed from 'Inventory' to 'Inventory Management' — critical semantic-collision resolution. Prior label 'Inventory' retained as altLabel."@en ;
+    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12900> ;
+    dcterms:source <https://www.api.org/-/media/files/publications/2025-catalog/03_measurement_2025.pdf>,
+        <https://www.ascm.org/globalassets/ascm_website_assets/docs/ecm/ecm-cscp.pdf>,
+        <https://www.energyinst.org/technical/publications/topics/hydrocarbon-management/hm-32.-guide-to-hydrocarbon-management-at-petroleum-product-marketing-and-distribution-terminals> ;
+    skos:altLabel "Inventory"@en,
+        "Stock Management"@en ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000087> ;
+    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+        "Revised by batch B15 under DSBP-DEC-0086."@en,
+        "Revised by batch B42 under DSBP-DEC-0117."@en ;
+    skos:definition "The capability to govern, measure, reconcile, control, position, replenish, and account for petroleum feedstocks, intermediates, and refined products across the downstream network, including their quantity, quality, location, ownership, entitlement, identity, and availability."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000109" ;
+    skos:prefLabel "Inventory Management"@en ;
+    skos:scopeNote """Covers development and maintenance of inventory policies by material class; physical inventory measurement and the volumetric inputs to valuation; book-to-physical reconciliation; replenishment management; and stewardship of inventory held under consignment, commingling, third-party-storage, lot/batch, and re-designation arrangements, including controls over ownership, entitlement, product identity, custody, quality, location, and availability. Excludes setting plan-period finished-product inventory targets inside the regional plan, owned by Plan Finished Goods Inventory (DSBP-P-000023); excludes physical tank, terminal, and pipeline operation, owned by Midstream; excludes inventory valuation, accounting, and financial reporting, owned by Finance; excludes day-to-day crude and refinery-feedstock position management, owned by Manage Feedstock Inventory (DSBP-P-000376) per the batch 04 decision. Inventory Management (DSBP-P-000109) supplies controlled inventory availability, ownership, entitlement, and location records that Regional Optimization (DSBP-P-000010) consumes in its defined work.
+In scope: Inventory policy by material class | physical inventory measurement and volumetric inputs to valuation | book-to-physical reconciliation | replenishment management | consignment, commingled, re-designation, lot/batch, and third-party storage stewardship
+Out of scope: Plan-period inventory targets in the regional plan (Plan Finished Goods Inventory, DSBP-P-000023) | physical storage and movement operation (Midstream) | inventory valuation, accounting, and financial reporting (Finance) | day-to-day feedstock position management (Manage Feedstock Inventory, DSBP-P-000376) | trading inventory risk management (Supply And Trading)"""@en ;
+    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
+    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/commercial> ;
+    dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/capability> ;
+    dsbp:keyInputFlow "approved regional and distribution plans"@en,
+        "measured tank and meter data"@en,
+        "movement and transaction records"@en,
+        "storage and consignment agreements"@en ;
+    dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/continuous> ;
+    dsbp:primaryOutputFlow "governed, reconciled inventory positions and policies for the distribution network"@en ;
+    dsbp:primaryPurpose "Ensure the network's stock positions are governed by policy, measured accurately, reconciled, and managed across ownership and storage arrangements."@en ;
+    dsbp:responsibleDomain "Commercial & Marketing"@en ;
+    dsbp:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000250> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/14095> ;
@@ -18072,14 +18281,18 @@ Out of scope: Actualization (DSBP-P-000296) | AR/AP booking, cash application, a
     dsbp:responsibleDomain "Commercial & Marketing"@en ;
     dsbp:taxonomyLevel 4 .
 
-<https://www.energyinst.org/industry/publications/topics/hydrocarbon-management/hm-31.-guide-to-hydrocarbon-management-in-petroleum-refinery-operations> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "3rd edition, ISBN 9781787252776"@en ;
-    dcterms:issued "2021-10"^^xsd:gYearMonth ;
-    dcterms:publisher "Energy Institute"@en ;
-    dcterms:rights "Refinery-side stock control practice; evidence only"@en ;
-    dcterms:title "HM 31. Guide to hydrocarbon management in petroleum refinery operations"@en ;
-    rdfs:comment "The publisher's product page; the text is sold, so only its overview was read"@en ;
-    dsbp:accessDate "2026-11-28"^^xsd:date .
+<https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001376139-26-000014"@en ;
+    dcterms:issued "2026-02-18"^^xsd:date ;
+    dcterms:publisher "CVR Energy, Inc."@en ;
+    dcterms:title "CVR Energy, Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    dsbp:accessDate "2026-11-29"^^xsd:date .
+
+<https://www.sec.gov/Archives/edgar/data/821483/000082148326000005/parr-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0000821483-26-000005"@en ;
+    dcterms:publisher "Par Pacific Holdings, Inc."@en ;
+    dcterms:title "Par Pacific Holdings, Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    dsbp:accessDate "2026-11-24"^^xsd:date .
 
 <https://snf.no/media/2uvkatl3/r29_08.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "ISBN 978-82-491-0612-7"@en ;
@@ -18163,37 +18376,6 @@ Out of scope: Enterprise accounting policy, valuation policy, material technical
     skos:notation "business-domain/cross-functional" ;
     skos:prefLabel "Cross-functional"@en ;
     skos:topConceptOf dsbp:BusinessDomain .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000109> a skos:Concept ;
-    dcterms:provenance "1.2's intake review of 2026-09-19. Q1 decision (the decision owner, Option A): capability, not process — the children are distinct recurring processes that jointly enable inventory stewardship, not stages of one cycle. The bare-noun label can denote the asset/state, a count, or the function; this node denotes the capability. 1.2's naming pass (2026-09-21): renamed to 'Inventory Management' ('Inventory' retained as altLabel); the L4-versus-L5 label collision is resolved — the L5 is now 'Monitor and Control Inventory Positions' ('Manage Inventory' retained as its altLabel). Placement rule: Supply Chain Management answers what should be held, moved, made, or replenished, where and when; this capability answers what inventory exists, under what identity, ownership, and entitlement, in what quantity and location, and whether it is controlled and reconciled; Midstream answers how bulk material is physically received, stored, transferred, and transported. Feedstock boundary constraint (Q3 decision, the decision owner, Option A): Manage Feedstock Inventory (CM-1-2-5-4-2) owns the day-to-day monitoring, control, and operational management of crude and refinery-feedstock inventory positions within Crude/Feed Supply Management; this cluster owns cross-material inventory policy, measurement, reconciliation, and specialized inventory-arrangement controls, and does not own day-to-day feedstock position management. A reciprocal note is recorded on CM-1-2-5-4-2. Hydrocarbon loss-control ownership beyond reconciliation reporting has no home in the current tree; playbook step 7 carries that question — deliberately not resolved here. 1.2's naming pass (2026-09-21): renamed from 'Inventory' to 'Inventory Management' — critical semantic-collision resolution. Prior label 'Inventory' retained as altLabel."@en ;
-    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12900> ;
-    dcterms:source <https://www.api.org/-/media/files/publications/2025-catalog/03_measurement_2025.pdf>,
-        <https://www.ascm.org/globalassets/ascm_website_assets/docs/ecm/ecm-cscp.pdf>,
-        <https://www.energyinst.org/technical/publications/topics/hydrocarbon-management/hm-32.-guide-to-hydrocarbon-management-at-petroleum-product-marketing-and-distribution-terminals> ;
-    skos:altLabel "Inventory"@en,
-        "Stock Management"@en ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000087> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
-        "Revised by batch B15 under DSBP-DEC-0086."@en ;
-    skos:definition "The capability to govern, measure, reconcile, control, position, replenish, and account for petroleum feedstocks, intermediates, and refined products across the downstream network, including their quantity, quality, location, ownership, entitlement, identity, and availability."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000109" ;
-    skos:prefLabel "Inventory Management"@en ;
-    skos:scopeNote """Covers development and maintenance of inventory policies by material class; physical inventory measurement and the volumetric inputs to valuation; book-to-physical reconciliation; replenishment management; and stewardship of inventory held under consignment, commingling, third-party-storage, lot/batch, and re-brand arrangements, including controls over ownership, entitlement, product identity, custody, quality, location, and availability. Excludes setting plan-period finished-product inventory targets inside the regional plan, owned by Plan Finished Goods Inventory (DSBP-P-000023); excludes physical tank, terminal, and pipeline operation, owned by Midstream; excludes inventory valuation, accounting, and financial reporting, owned by Finance; excludes day-to-day crude and refinery-feedstock position management, owned by Manage Feedstock Inventory (DSBP-P-000376) per the batch 04 decision. Inventory Management (DSBP-P-000109) supplies controlled inventory availability, ownership, entitlement, and location records that Regional Optimization (DSBP-P-000010) consumes in its defined work.
-In scope: Inventory policy by material class | physical inventory measurement and volumetric inputs to valuation | book-to-physical reconciliation | replenishment management | consignment, commingled, re-brand, lot/batch, and third-party storage stewardship
-Out of scope: Plan-period inventory targets in the regional plan (Plan Finished Goods Inventory, DSBP-P-000023) | physical storage and movement operation (Midstream) | inventory valuation, accounting, and financial reporting (Finance) | day-to-day feedstock position management (Manage Feedstock Inventory, DSBP-P-000376) | trading inventory risk management (Supply And Trading)"""@en ;
-    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
-    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/commercial> ;
-    dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/capability> ;
-    dsbp:keyInputFlow "approved regional and distribution plans"@en,
-        "measured tank and meter data"@en,
-        "movement and transaction records"@en,
-        "storage and consignment agreements"@en ;
-    dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/continuous> ;
-    dsbp:primaryOutputFlow "governed, reconciled inventory positions and policies for the distribution network"@en ;
-    dsbp:primaryPurpose "Ensure the network's stock positions are governed by policy, measured accurately, reconciled, and managed across ownership and storage arrangements."@en ;
-    dsbp:responsibleDomain "Commercial & Marketing"@en ;
-    dsbp:taxonomyLevel 4 .
 
 <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001552000-26-000009"@en ;
@@ -18353,12 +18535,6 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     dcterms:title "Delek US Holdings, Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
-<https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001915657-26-000016"@en ;
-    dcterms:publisher "HF Sinclair Corporation"@en ;
-    dcterms:title "HF Sinclair Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    dsbp:accessDate "2026-11-24"^^xsd:date .
-
 <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119> a dcterms:BibliographicResource ;
     dcterms:hasVersion "section 1910.119 as last amended 2023-01-13, per eCFR's versions of title 29"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
@@ -18392,6 +18568,12 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     dcterms:title "CSCP Exam Content Manual"@en ;
     rdfs:comment "The page refused an automated read on 2026-11-28; 1.2 recorded reading it on 2026-09-18"@en .
 
+<https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001915657-26-000016"@en ;
+    dcterms:publisher "HF Sinclair Corporation"@en ;
+    dcterms:title "HF Sinclair Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    dsbp:accessDate "2026-11-24"^^xsd:date .
+
 <https://w3id.org/ds-bp/ontology/business-domain/finance> a skos:Concept ;
     skos:definition "The finance domain."@en ;
     skos:inScheme dsbp:BusinessDomain ;
@@ -18414,12 +18596,6 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     skos:prefLabel "Strategic"@en ;
     skos:topConceptOf dsbp:PlanningLevel .
 
-<https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001628280-26-011499"@en ;
-    dcterms:publisher "Valero Energy Corporation"@en ;
-    dcterms:title "Valero Energy Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    dsbp:accessDate "2026-11-24"^^xsd:date .
-
 <https://www.energyinst.org/technical/publications/topics/hydrocarbon-management/hm-32.-guide-to-hydrocarbon-management-at-petroleum-product-marketing-and-distribution-terminals> a dcterms:BibliographicResource ;
     dcterms:hasVersion "3rd edition, ISBN 9781787252394"@en ;
     dcterms:issued "2021-09"^^xsd:gYearMonth ;
@@ -18429,16 +18605,22 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     rdfs:comment "The publisher's product page; the text is sold, so only its overview was read"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
 
-<https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001534504-26-000010"@en ;
-    dcterms:publisher "PBF Energy Inc."@en ;
-    dcterms:title "PBF Energy Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    dsbp:accessDate "2026-11-24"^^xsd:date .
-
 <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001510295-26-000009"@en ;
     dcterms:publisher "Marathon Petroleum Corporation"@en ;
     dcterms:title "Marathon Petroleum Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    dsbp:accessDate "2026-11-24"^^xsd:date .
+
+<https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001628280-26-011499"@en ;
+    dcterms:publisher "Valero Energy Corporation"@en ;
+    dcterms:title "Valero Energy Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    dsbp:accessDate "2026-11-24"^^xsd:date .
+
+<https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001534504-26-000010"@en ;
+    dcterms:publisher "PBF Energy Inc."@en ;
+    dcterms:title "PBF Energy Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
     dsbp:accessDate "2026-11-24"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm> a dcterms:BibliographicResource ;

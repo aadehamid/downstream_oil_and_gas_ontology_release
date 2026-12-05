@@ -90,7 +90,16 @@ def test_every_list_row_is_read(rows):
     assert listed["foundations/survey-register.md"] == 21 + 10
     for path in reg.BATCHES.glob("*/sources.csv"):
         with path.open(newline="", encoding="utf-8") as fh:
-            assert listed[f"batches/{path.parent.name}/sources.csv"] == len(list(csv.DictReader(fh)))
+            entries = list(csv.DictReader(fh))
+        location = f"batches/{path.parent.name}/sources.csv"
+        if location == "batches/B46-transport-lanes/sources.csv":
+            shared, = (entry for entry in entries if entry["key"] == "ecfr-33-154-100")
+            canonical, = (entry for entry in rows if entry["key"] == shared["key"])
+            assert canonical["listed_in"] == "batches/B42-logistics-operations/sources.csv"
+            assert canonical["address"] == shared["url"] and canonical["version"] == shared["version"]
+            assert canonical["access_date"] == shared["access_date"]
+            entries.remove(shared)
+        assert listed[location] == len(entries)
     with reg.B6.open(newline="", encoding="utf-8") as fh:
         assert listed["batches/B6-sources/register.csv"] == len(list(csv.DictReader(fh)))
 

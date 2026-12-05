@@ -1,0 +1,63 @@
+removed_id,removed_label,change,item,kind,survivor_id,field,words
+DSBP-P-000115,Develop Intermediates Inventory Policy,merged into DSBP-P-000110,material class: intermediates and blendstocks,dimension value,DSBP-P-000110,skos:scopeNote,intermediates and blendstocks
+DSBP-P-000115,Develop Intermediates Inventory Policy,merged into DSBP-P-000110,unfinished streams between processing stages and blending,industry term,DSBP-P-000110,skos:scopeNote,unfinished streams held between refinery processing stages and blending
+DSBP-P-000115,Develop Intermediates Inventory Policy,merged into DSBP-P-000110,working-level ranges,industry term,DSBP-P-000110,skos:scopeNote,working-level ranges
+DSBP-P-000115,Develop Intermediates Inventory Policy,merged into DSBP-P-000110,trigger: unit outages and campaign changes,trigger,DSBP-P-000110,skos:scopeNote,buffer unit outages and campaign changes
+DSBP-P-000115,Develop Intermediates Inventory Policy,merged into DSBP-P-000110,segregation that protects intermediate quality,rule,DSBP-P-000110,skos:scopeNote,segregation rules that protect intermediate quality
+DSBP-P-000115,Develop Intermediates Inventory Policy,merged into DSBP-P-000110,review cadence tied to unit campaigns and turnarounds,trigger,DSBP-P-000110,skos:scopeNote,review cadence tied to unit campaigns and turnarounds
+DSBP-P-000115,Develop Intermediates Inventory Policy,merged into DSBP-P-000110,boundary: production decisions that generate intermediates,boundary,DSBP-P-000110,skos:scopeNote,"the production decisions that generate intermediates, owned by Refinery Planning and Optimization"
+DSBP-P-000115,Develop Intermediates Inventory Policy,merged into DSBP-P-000110,boundary: intermediate tank and transfer operation,boundary,DSBP-P-000110,skos:scopeNote,"physical tank, transfer, storage and terminal operation"
+DSBP-P-000115,Develop Intermediates Inventory Policy,merged into DSBP-P-000110,purpose: decouple conversion and blending,output,DSBP-P-000110,skos:definition,conversion and blending operations are decoupled
+DSBP-P-000115,Develop Intermediates Inventory Policy,merged into DSBP-P-000110,label,label,DSBP-P-000110,skos:altLabel,Develop Intermediates Inventory Policy
+DSBP-P-000115,Develop Intermediates Inventory Policy,merged into DSBP-P-000110,alternative label,label,DSBP-P-000110,skos:altLabel,Intermediates & Blendstock Inventory Policy
+DSBP-P-000115,Develop Intermediates Inventory Policy,merged into DSBP-P-000110,input: blending requirements,input,DSBP-P-000110,dsbp:keyInputFlow,blending requirements
+DSBP-P-000115,Develop Intermediates Inventory Policy,merged into DSBP-P-000110,input: intermediate tankage constraints,input,DSBP-P-000110,dsbp:keyInputFlow,intermediate tankage constraints
+DSBP-P-000115,Develop Intermediates Inventory Policy,merged into DSBP-P-000110,input: quality-segregation requirements,input,DSBP-P-000110,dsbp:keyInputFlow,quality-segregation requirements
+DSBP-P-000115,Develop Intermediates Inventory Policy,merged into DSBP-P-000110,input: unit campaign and turnaround plans,input,DSBP-P-000110,dsbp:keyInputFlow,unit campaign and turnaround plans
+DSBP-P-000115,Develop Intermediates Inventory Policy,merged into DSBP-P-000110,output: approved intermediates policy,output,DSBP-P-000110,dsbp:primaryOutputFlow,intermediates and blendstocks
+DSBP-P-000115,Develop Intermediates Inventory Policy,merged into DSBP-P-000110,source: EI HM 31,source,DSBP-P-000110,dcterms:source,hm-31
+DSBP-P-000115,Develop Intermediates Inventory Policy,merged into DSBP-P-000110,APQC crosswalk 10346,crosswalk,DSBP-P-000110,dcterms:references,element/10346
+DSBP-P-000116,Develop Finished Product Inventory Policy,merged into DSBP-P-000110,material class: finished products,dimension value,DSBP-P-000110,skos:scopeNote,finished products
+DSBP-P-000116,Develop Finished Product Inventory Policy,merged into DSBP-P-000110,"refinery rack, terminal and depot level",industry term,DSBP-P-000110,skos:scopeNote,"refinery rack, terminal and depot level"
+DSBP-P-000116,Develop Finished Product Inventory Policy,merged into DSBP-P-000110,service-level-driven safety stocks,rule,DSBP-P-000110,skos:scopeNote,service-level-driven safety stocks
+DSBP-P-000116,Develop Finished Product Inventory Policy,merged into DSBP-P-000110,seasonal and regulatory grade-transition stock rules,rule,DSBP-P-000110,skos:scopeNote,seasonal and regulatory grade-transition stock rules
+DSBP-P-000116,Develop Finished Product Inventory Policy,merged into DSBP-P-000110,branded versus unbranded segregation,industry term,DSBP-P-000110,skos:scopeNote,segregation of branded versus unbranded stock
+DSBP-P-000116,Develop Finished Product Inventory Policy,merged into DSBP-P-000110,boundary: Plan Finished Goods Inventory plans within the policy,boundary,DSBP-P-000110,skos:scopeNote,Plan Finished Goods Inventory plans within
+DSBP-P-000116,Develop Finished Product Inventory Policy,merged into DSBP-P-000110,boundary: Manage Inventory Replenishment operates within the policy,boundary,DSBP-P-000110,skos:scopeNote,within which Manage Inventory Replenishment operates
+DSBP-P-000116,Develop Finished Product Inventory Policy,merged into DSBP-P-000110,boundary: sales and offer decisions,boundary,DSBP-P-000110,skos:scopeNote,sales and offer decisions
+DSBP-P-000116,Develop Finished Product Inventory Policy,merged into DSBP-P-000110,"network-wide scope, customer supply reliability",output,DSBP-P-000110,skos:definition,customer supply reliability
+DSBP-P-000116,Develop Finished Product Inventory Policy,merged into DSBP-P-000110,brand segregation,rule,DSBP-P-000110,skos:definition,brand segregation
+DSBP-P-000116,Develop Finished Product Inventory Policy,merged into DSBP-P-000110,label,label,DSBP-P-000110,skos:altLabel,Develop Finished Product Inventory Policy
+DSBP-P-000116,Develop Finished Product Inventory Policy,merged into DSBP-P-000110,alternative label,label,DSBP-P-000110,skos:altLabel,Finished Goods Inventory Policy
+DSBP-P-000116,Develop Finished Product Inventory Policy,merged into DSBP-P-000110,alternative label,label,DSBP-P-000110,skos:altLabel,Product Inventory Policy
+DSBP-P-000116,Develop Finished Product Inventory Policy,merged into DSBP-P-000110,input: demand forecast and service-level requirements,input,DSBP-P-000110,dsbp:keyInputFlow,demand forecast and service-level requirements
+DSBP-P-000116,Develop Finished Product Inventory Policy,merged into DSBP-P-000110,input: seasonal and regulatory grade calendars,input,DSBP-P-000110,dsbp:keyInputFlow,seasonal and regulatory grade calendars
+DSBP-P-000116,Develop Finished Product Inventory Policy,merged into DSBP-P-000110,input: terminal tankage constraints,input,DSBP-P-000110,dsbp:keyInputFlow,terminal tankage constraints
+DSBP-P-000116,Develop Finished Product Inventory Policy,merged into DSBP-P-000110,output: approved finished-product policy,output,DSBP-P-000110,dsbp:primaryOutputFlow,finished products
+DSBP-P-000116,Develop Finished Product Inventory Policy,merged into DSBP-P-000110,source: EI HM 32,source,DSBP-P-000110,dcterms:source,hm-32
+DSBP-P-000116,Develop Finished Product Inventory Policy,merged into DSBP-P-000110,APQC crosswalk 16801,crosswalk,DSBP-P-000110,dcterms:references,element/16801
+DSBP-P-000110,Develop Crude/Feedstock Inventory Policy,relabelled as the survivor,material class: crude oil and feedstock,dimension value,DSBP-P-000110,skos:scopeNote,crude oil and feedstock
+DSBP-P-000110,Develop Crude/Feedstock Inventory Policy,relabelled as the survivor,refinery and terminal storage,industry term,DSBP-P-000110,skos:scopeNote,refinery and terminal storage
+DSBP-P-000110,Develop Crude/Feedstock Inventory Policy,relabelled as the survivor,strategic stock,rule,DSBP-P-000110,skos:scopeNote,strategic stock
+DSBP-P-000110,Develop Crude/Feedstock Inventory Policy,relabelled as the survivor,quality segregation by grade,rule,DSBP-P-000110,skos:scopeNote,quality-segregation requirements by grade
+DSBP-P-000110,Develop Crude/Feedstock Inventory Policy,relabelled as the survivor,boundary: Manage Feedstock Inventory owns day-to-day positions,boundary,DSBP-P-000110,skos:scopeNote,owned by Manage Feedstock Inventory in Supply & Trading
+DSBP-P-000110,Develop Crude/Feedstock Inventory Policy,relabelled as the survivor,boundary: crude purchasing,boundary,DSBP-P-000110,skos:scopeNote,crude purchasing
+DSBP-P-000110,Develop Crude/Feedstock Inventory Policy,relabelled as the survivor,purpose: feedstock supply to refineries,output,DSBP-P-000110,skos:definition,feedstock supply to refineries
+DSBP-P-000110,Develop Crude/Feedstock Inventory Policy,relabelled as the survivor,old label,label,DSBP-P-000110,skos:altLabel,Develop Crude/Feedstock Inventory Policy
+DSBP-P-000110,Develop Crude/Feedstock Inventory Policy,relabelled as the survivor,alternative label,label,DSBP-P-000110,skos:altLabel,Crude & Feedstock Inventory Policy
+DSBP-P-000121,Manage Inventory Re-brands,relabelled,old label,label,DSBP-P-000121,dsbp:priorPreferredLabel,Manage Inventory Re-brands
+DSBP-P-000121,Manage Inventory Re-brands,relabelled,converting unbranded stock to branded through additive treatment,industry term,DSBP-P-000121,skos:definition,converting unbranded stock to branded through additive treatment
+DSBP-P-000121,Manage Inventory Re-brands,relabelled,branded and unbranded as a kind of re-designation,industry term,DSBP-P-000121,skos:scopeNote,"Converting unbranded stock to branded stock, which the industry calls a re-brand, is a commercial re-designation"
+DSBP-P-000121,Manage Inventory Re-brands,relabelled,regulation: designation under 40 CFR 1090.1010,regulation,DSBP-P-000121,skos:scopeNote,40 CFR 1090.1010
+DSBP-P-000121,Manage Inventory Re-brands,relabelled,physical work by the operating asset,boundary,DSBP-P-000121,skos:scopeNote,"additive injection, blending, laboratory testing"
+DSBP-P-000395,Terminal Operations Management,fleet content moved with Manage Fleet,fleet management (CM-1-2-7-2-2),process,DSBP-P-000395,skos:scopeNote,Fleet management (Manage Fleet (Own/Third Party)) belongs to Truck Transportation Services
+DSBP-P-000395,Terminal Operations Management,fleet content moved with Manage Fleet,own and contracted fleet capability and compliance,rule,DSBP-P-000397,skos:scopeNote,Plan fleet capacity across own and contracted resources
+DSBP-P-000395,Terminal Operations Management,fleet content moved with Manage Fleet,fleet and asset condition data,input,DSBP-P-000397,dsbp:keyInputFlow,vehicle condition and compliance data
+DSBP-P-000395,Terminal Operations Management,fleet content moved with Manage Fleet,road-delivery fleet,industry term,DSBP-P-000397,skos:definition,road-delivery fleet
+DSBP-P-000395,Terminal Operations Management,fleet content moved with Manage Fleet,fleet safety and compliance,output,DSBP-P-000397,dsbp:primaryPurpose,"A safe, compliant, available fleet"
+DSBP-P-000115,Develop Intermediates Inventory Policy,merged into DSBP-P-000110,purpose: without trapping excess working capital,output,DSBP-P-000110,skos:definition,without trapping excess working capital
+DSBP-P-000115,Develop Intermediates Inventory Policy,merged into DSBP-P-000110,open follow-up: operational accountability for intermediates,record,DSBP-P-000110,skos:editorialNote,"Operational accountability for intermediates, Refining or the planning domains"
+DSBP-P-000116,Develop Finished Product Inventory Policy,merged into DSBP-P-000110,boundary fixed with Plan Finished Goods Inventory (2026-09-18),record,DSBP-P-000110,skos:editorialNote,The boundary with Plan Finished Goods Inventory was fixed on 2026-09-18
+DSBP-P-000121,Manage Inventory Re-brands,relabelled,industry term: re-brand,industry term,DSBP-P-000121,skos:altLabel,Inventory Re-brand
+DSBP-P-000121,Manage Inventory Re-brands,relabelled,"industry term: re-brand, as converting unbranded to branded stock",industry term,DSBP-P-000121,skos:scopeNote,which the industry calls a re-brand
+DSBP-P-000395,Terminal Operations Management,fleet content moved with Manage Fleet,operational accountability for the fleet,rule,DSBP-P-000798,skos:scopeNote,that operator runs them

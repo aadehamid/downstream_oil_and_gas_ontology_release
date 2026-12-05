@@ -73,12 +73,6 @@ dsbp:transportMode a owl:ObjectProperty ;
     skos:scopeNote "Under the U.S. fuel excise tax rules (26 CFR 48.4081-1), taxable fuel (gasoline, diesel fuel and kerosene) in a tank car, rail car, trailer or truck is not in the bulk transfer/terminal system."@en ;
     skos:topConceptOf dsbp:TransportModes .
 
-<https://www.ecfr.gov/current/title-33/section-154.100> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "section 154.100: no amendment in eCFR's versions of title 33, whose earliest version of it is dated 2016-12-31"@en ;
-    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
-    dcterms:title "33 CFR 154.100, Applicability (Facilities transferring oil or hazardous material in bulk)"@en ;
-    dsbp:accessDate "2026-12-02"^^xsd:date .
-
 <https://www.ecfr.gov/current/title-40/section-60.501> a dcterms:BibliographicResource ;
     dcterms:hasVersion "section 60.501: no amendment in eCFR's versions of title 40, whose earliest version of it is dated 2016-12-23"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;

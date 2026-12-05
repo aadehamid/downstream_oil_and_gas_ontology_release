@@ -43,7 +43,7 @@ DSBP-M-000097,pipeline-serious-incident-rate,isMeasureOf,DSBP-P-000690,Manage Pi
 DSBP-M-000098,pipeline-accidents-people-environment-rate,isMeasureOf,DSBP-P-000690,Manage Pipeline Integrity,,L3,Pipeline Transportation Services,core,
 DSBP-M-000099,pipeline-spill-volume-per-barrel-mile,isMeasureOf,DSBP-P-000690,Manage Pipeline Integrity,,L3,Pipeline Transportation Services,core,
 DSBP-M-000100,pipeline-miles-inspected,isMeasureOf,DSBP-P-000690,Manage Pipeline Integrity,,L3,Pipeline Transportation Services,core,
-DSBP-M-000101,rail-hazmat-releases,informsProcess,DSBP-P-000682,Load and Unload Rail Tank Cars,OM-RAIL-LOAD,L3,Rail Transportation Services,"proposed elsewhere, in neither the core nor this file",
+DSBP-M-000101,rail-hazmat-releases,informsProcess,DSBP-P-000682,Load and Unload Rail Tank Cars,OM-RAIL-LOAD,L3,Rail Transportation Services,core,
 DSBP-M-000101,rail-hazmat-releases,isMeasureOf,DSBP-P-000678,Rail Transportation Safety,,,,,"none: decision pack 4, K-2, proposes no process"
 DSBP-M-000102,air-pollutant-emissions,isMeasureOf,DSBP-P-000678,Manage Air Emissions and Greenhouse Gases,C1-AIR,L2,"Environment, Health & Safety",core,
 DSBP-M-000103,scope1-methane-emissions,isMeasureOf,DSBP-P-000678,Manage Air Emissions and Greenhouse Gases,C1-AIR,L2,"Environment, Health & Safety",core,

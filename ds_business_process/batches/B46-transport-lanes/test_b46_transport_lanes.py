@@ -413,7 +413,7 @@ def test_t9_manifest_hashes_match():
     for name, digest in m["files"].items():
         assert hashlib.sha256((b46.OUT["manifest"].parent / name).read_bytes()).hexdigest() == digest
     assert m["module"] == "transport-mode" and m["baseline"] is None
-    assert m["decisions"] == [DECISION, b46.PLACEMENT_DECISION, "DSBP-DEC-0152"]
+    assert m["decisions"] == [DECISION, b46.PLACEMENT_DECISION, "DSBP-DEC-0152", "DSBP-DEC-0117"]
 
 
 # T-10 --------------------------------------------------------------------------------------------------------------

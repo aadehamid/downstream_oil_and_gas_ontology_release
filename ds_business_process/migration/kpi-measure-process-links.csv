@@ -81,7 +81,7 @@ DSBP-M-000037,product-inventory,informsProcess,DSBP-P-000376,exact,Feedstock inv
 DSBP-M-000037,product-inventory,isMeasureOf,DSBP-P-000117,exact,Inventory measurement establishes the physical barrels held across the network.,
 DSBP-M-000038,product-supplied,informsProcess,DSBP-P-000404,exact,Market analysis tracks product supplied as the public measure of demand.,
 DSBP-M-000038,product-supplied,isMeasureOf,DSBP-P-000007,exact,Market intelligence on product supplied adjusts the statistical demand forecast.,
-DSBP-M-000039,days-of-supply,informsProcess,DSBP-P-000116,exact,Finished product inventory policy sets target days of supply.,
+DSBP-M-000039,days-of-supply,informsProcess,DSBP-P-000110,exact,Finished product inventory policy sets target days of supply. The inventory policy processes merged under DSBP-DEC-0117.,
 DSBP-M-000039,days-of-supply,isMeasureOf,DSBP-P-000113,exact,Inventory position monitoring flags stocks that fall below the days of cover required.,
 DSBP-M-000040,working-storage-capacity,informsProcess,DSBP-P-000101,exact,The short-term network plan fits movements within available working storage.,
 DSBP-M-000040,working-storage-capacity,informsProcess,DSBP-P-000152,exact,Tankage limits are compiled as constraints on each production case.,
@@ -316,7 +316,6 @@ DSBP-M-000164,gross-product-worth,informsProcess,DSBP-P-000151,exact,Its inputs 
 DSBP-M-000164,gross-product-worth,isMeasureOf,DSBP-P-000149,exact,Crude evaluation values a barrel by its product yield at spot prices.,
 DSBP-M-000165,crude-days-forward-cover,informsProcess,DSBP-P-000110,exact,Crude inventory policy sets the cover target.,
 DSBP-M-000165,crude-days-forward-cover,isMeasureOf,DSBP-P-000113,exact,Days of cover is a monitored inventory position.,
-DSBP-M-000166,minimum-operating-inventory,informsProcess,DSBP-P-000116,exact,The same floor applies to finished product inventory.,
 DSBP-M-000166,minimum-operating-inventory,isMeasureOf,DSBP-P-000110,exact,"Inventory policy sets the minimum operating level, including tank bottoms and line fill.",
 DSBP-M-000168,employee-count,isMeasureOf,DSBP-P-000680,gap,Reason from the original research. Workforce reporting produces the headcount.,Report on the Workforce
 DSBP-M-000169,employees-covered-by-collective-bargaining,isMeasureOf,DSBP-P-000680,gap,Reason from the original research. Labor relations covers the agreements and the employees under them.,Manage Employee and Labor Relations

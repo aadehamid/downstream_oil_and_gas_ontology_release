@@ -1041,7 +1041,7 @@ m:DSBP-M-000039 a skos:Concept,
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/denominator> ] ;
     dsbp:hasComponentMeasure m:DSBP-M-000037,
         m:DSBP-M-000038 ;
-    dsbp:informsProcess process:DSBP-P-000116 ;
+    dsbp:informsProcess process:DSBP-P-000110 ;
     dsbp:isMeasureOf process:DSBP-P-000113 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
@@ -3539,7 +3539,6 @@ m:DSBP-M-000166 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
         [ dsbp:classificationReason "Subtracted from stocks to get usable inventory and days of cover (IEA)."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
-    dsbp:informsProcess process:DSBP-P-000116 ;
     dsbp:isMeasureOf process:DSBP-P-000110 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/input> ;

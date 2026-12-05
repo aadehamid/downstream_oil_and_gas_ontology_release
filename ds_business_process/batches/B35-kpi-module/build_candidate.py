@@ -778,11 +778,17 @@ def gap_labels() -> list[str]:
     return [r["gap_process"] for r in read("measure-process-links.csv")] + [x[2] for x in K2.values()]
 
 
-def links() -> list[dict]:
+def links(core: rdflib.Graph | None = None) -> list[dict]:
     """The research's links with decision pack 4's K-2 applied: each row a measure, a process, primary or not, the
     match (exact, parent-rollup or gap), the reason, and the missing process a gap waits for."""
+    if core is None:
+        core = d.load(d.WORKING_CORE)
+    merged_policy = (p_iri("DSBP-P-000110"), SKOS.changeNote,
+                     Literal("Revised by batch B42 under DSBP-DEC-0117.", lang="en")) in core
     out = []
     research = read("measure-process-links.csv")
+    if malformed := [row["measure_key"] for row in research if None in row or None in row.values()]:
+        raise ValueError(f"Malformed measure-process link rows: {', '.join(malformed)}")
     unmatched = sorted(set(K2) - {(r["measure_key"], r["process_notation"]) for r in research})
     if unmatched:
         raise ValueError(f"K-2 entries that match no link of the research: {unmatched}")
@@ -796,6 +802,9 @@ def links() -> list[dict]:
             r.update(process_notation=new, match_type=match, gap_process=gap, link_reason=f"{why} (decision pack 4, K-2)")
         if key in K2_PRIMARY:
             r["primary"] = "yes" if proc == K2_PRIMARY[key] else "no"
+        if merged_policy and r["process_notation"] in {"DSBP-P-000115", "DSBP-P-000116"}:
+            r.update(process_notation="DSBP-P-000110", process_label="Develop Inventory Policy",
+                     link_reason=r["link_reason"] + " The inventory policy processes merged under DSBP-DEC-0117.")
         out.append(r)
     table = gap_table(gap_labels())
     for x in out:
@@ -1029,7 +1038,7 @@ def build_module(quotes: dict[str, dict], core: rdflib.Graph) -> tuple[rdflib.Gr
     legacy = {r["new_measure"]: r for r in read("legacy-map.csv") if r["old_measure"] in KEEPS_MEANING}
     old_labels = {str(s).rsplit("/", 1)[-1]: str(o) for s, o in base.subject_objects(SKOS.prefLabel)
                   if "/measure/" in str(s)}
-    link_rows = [x for x in links() if x["measure_key"] in keys]
+    link_rows = [x for x in links(core) if x["measure_key"] in keys]
     pending = []
     used: set[tuple[str, str]] = set()
     problems: list[str] = []
@@ -1635,10 +1644,11 @@ def changelog(c: dict) -> str:
         f"- The population profile records published inclusions and exclusions ({POPULATION_DECISION}).\n")
 
 
-def build() -> dict:
+def build(core: rdflib.Graph | None = None) -> dict:
     check_text_fixes()
     quotes = read_quotes()
-    core = d.load(d.WORKING_CORE)
+    if core is None:
+        core = d.load(d.WORKING_CORE)
     base = load_baseline()
     module, pending = build_module(quotes, core)
     shapes = build_shapes()
@@ -1661,7 +1671,7 @@ def build() -> dict:
                                      x["process_notation"], x["match_type"],
                                      (f"Reason from the original research. {x['link_reason']}" if x["gap_process"] and not x["link_reason"].endswith("(decision pack 4, K-2)")
                                       else x["link_reason"]), x["gap_process"])
-                                    for x in links() if x["measure_key"] in ids
+                                    for x in links(core) if x["measure_key"] in ids
                                     and x["measure_key"] in {r["key"] for r in rows})),
            "pending": dict_csv(["measure", "measure_key", "link", "current_process", "gap_process", "proposed_id",
                                 "proposed_level", "proposed_parent", "parent_status", "proposal"],
