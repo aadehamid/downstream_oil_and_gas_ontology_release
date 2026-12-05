@@ -304,9 +304,8 @@ def shorthand(text: str, to: dict[str, str]) -> str:
 
 def repoint(g: rdflib.Graph, merges: list[dict], renamed: dict[str, tuple[str, str]], code_of: dict[str, str],
             label_of: dict[str, str], skip: dict[URIRef, tuple]) -> list[str]:
-    """Re-points every citation of a removed or relabeled process in the work fields of the processes outside
-    ``skip`` maps a process to the fields this batch wrote whole, which are left as written: by label and code, in both the dashed and 1.2's dotted form of the code, by label alone in brackets, and
-    by code alone, a short run of codes included. Returns the neutral IDs it changed."""
+    """Re-point process references in active prose, including neutral IDs introduced by B56.
+    The skip map identifies fields with complete replacement text from this batch."""
     final = {i: after for i, (_, after) in renamed.items()}
     to = {code_of[m["removed"]]: code_of[m["survivor"]] for m in merges}
     pairs = [(label_of[m["removed"]], code_of[m["removed"]], final.get(m["survivor"], label_of[m["survivor"]]),
@@ -319,11 +318,20 @@ def repoint(g: rdflib.Graph, merges: list[dict], renamed: dict[str, tuple[str, s
                   (f"{old_label}, {old_code}", f"{new_label}, {new_code}"),
                   (f"{dotted(old_code)} {old_label}", f"{dotted(new_code)} {new_label}"),
                   (f"({old_label})", f"({new_label})")]
+    neutral = {m["removed"]: m["survivor"] for m in merges}
+    for old_id in sorted(renamed.keys() | neutral.keys()):
+        new_id = neutral.get(old_id, old_id)
+        old_ref, new_ref = f"DSBP-P-{old_id}", f"DSBP-P-{new_id}"
+        old_label, new_label = label_of[old_id], final.get(new_id, label_of[new_id])
+        swaps.extend(((f"{old_label} ({old_ref}", f"{new_label} ({new_ref}"),
+                      (f"{old_label}, {old_ref}", f"{new_label}, {new_ref}"),
+                      (f"{old_ref} {old_label}", f"{new_ref} {new_label}")))
     swaps.sort(key=lambda x: -len(x[0]))
     bare = [(re.compile(rf"(?<![-\d]){re.escape(a)}(?![-\d])"), b) for a, b in to.items()]
     bare += [(re.compile(rf"{re.escape(dotted(a))}(?!\d|\.\d)"), dotted(b)) for a, b in to.items()]
+    bare += [(re.compile(rf"(?<![\w-])DSBP-P-{a}(?![\w-])"), f"DSBP-P-{b}") for a, b in neutral.items()]
     kept = {m["survivor"] for m in merges}
-    phrases = {code_of[i] for i in kept} | {dotted(code_of[i]) for i in kept}
+    phrases = {code_of[i] for i in kept} | {dotted(code_of[i]) for i in kept} | {f"DSBP-P-{i}" for i in kept}
     phrases |= {f"{final.get(i, label_of[i])} ({code_of[i]})" for i in kept}
     phrases |= {f"{dotted(code_of[i])} {final.get(i, label_of[i])}" for i in kept}
     phrases = sorted(phrases, key=len, reverse=True)
@@ -344,7 +352,7 @@ def repoint(g: rdflib.Graph, merges: list[dict], renamed: dict[str, tuple[str, s
                 for ph in phrases:
                     text = collapse(text, ph)
                 g.remove((s, p, o))
-                g.add((s, p, Literal(text, lang=o.language)))
+                g.add((s, p, Literal(text, lang=o.language, datatype=o.datatype)))
                 ident = d.local_id(str(s))[len("DSBP-P-"):]
                 if ident not in changed:
                     changed.append(ident)
@@ -407,6 +415,10 @@ def apply(g: rdflib.Graph, rows: list[dict]) -> tuple[list[dict], set[str], list
     skip = {node(s["id"]): written for s in survivors} | {node(a["id"]): TEXT_FIELDS for a in additions}
     changed = repoint(g, merges, renamed, code_of, label_of, skip)
     tidy(g, _rows("input-tidy.csv"), {m["survivor"] for m in merges})
+    successor = {str(node(m["removed"])): str(node(m["survivor"])) for m in merges}
+    text_rows = [{**row, "new_iri": successor.get(row["new_iri"], row["new_iri"])} for row in rows]
+    normalized = PREVIOUS.update_current_references(g, text_rows)
+    changed = sorted(set(changed) | {ident.removeprefix("DSBP-P-") for ident in normalized})
     for ident in sorted({s["id"] for s in survivors} | {r["id"] for r in relabels} | {e["id"] for e in edits}
                         | set(changed) | {x for r in related for x in (r["a"], r["b"])}):
         n = node(ident)

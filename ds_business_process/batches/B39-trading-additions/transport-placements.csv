@@ -1,0 +1,9 @@
+process,mode,reason
+DSBP-P-000297,pipeline,The survivor covers physical movement actualization across modes.
+DSBP-P-000298,truck,Truck actualization moved into physical movement actualization.
+DSBP-P-000299,rail,Rail actualization moved into physical movement actualization.
+DSBP-P-000300,marine,Marine actualization moved into physical movement actualization.
+DSBP-P-000310,pipeline,The survivor settles transportation and storage charges across modes.
+DSBP-P-000311,rail,Rail settlement moved into transportation and storage settlement.
+DSBP-P-000320,truck,Truck settlement moved into transportation and storage settlement.
+DSBP-P-000321,marine,Marine settlement moved into transportation and storage settlement.

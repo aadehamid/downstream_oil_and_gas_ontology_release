@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import csv
 import importlib.util
+import json
 import re
 import shutil
 import subprocess
@@ -30,7 +31,7 @@ from pathlib import Path
 import pytest
 import rdflib
 from rdflib import Literal, URIRef
-from rdflib.namespace import DCTERMS, SKOS
+from rdflib.namespace import DCTERMS, RDF, SKOS
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "validation"))
@@ -74,6 +75,21 @@ def code_of(before):
     return b39.codes(before[1])
 
 
+@pytest.fixture(scope="module")
+def current_reference_text(code_of):
+    """Read the reviewed citations in the current notation, using the predecessor map."""
+    survivors = {m["removed"]: m["survivor"] for m in MERGES}
+    references = {code: f"DSBP-P-{survivors.get(ident, ident)}" for ident, code in code_of.items()}
+    mentions = re.compile(r"\bCM-\d+(?:-\d+)*(?:/-\d+)*\b")
+
+    def translate(match):
+        first, *rest = match.group().split("/-")
+        parent = first.rsplit("-", 1)[0]
+        return ", ".join(references[code] for code in [first, *(f"{parent}-{part}" for part in rest)])
+
+    return lambda text: mentions.sub(translate, text)
+
+
 def copy(g: rdflib.Graph) -> rdflib.Graph:
     out = rdflib.Graph()
     for t in g:
@@ -84,10 +100,10 @@ def copy(g: rdflib.Graph) -> rdflib.Graph:
 # Fidelity -------------------------------------------------------------------------------------------------------------
 
 @pytest.mark.parametrize("f", FIDELITY, ids=lambda f: f"{f['removed']}-{f['words'][:30]}")
-def test_each_distinctive_item_stands_in_its_survivor(built, f):
+def test_each_distinctive_item_stands_in_its_survivor(built, f, current_reference_text):
     survivor = next(m["survivor"] for m in MERGES if m["removed"] == f["removed"])
     text = " ".join(str(o) for o in built[0].objects(node(survivor), b39.FIELDS[f["survivor_field"]]))
-    assert f["words"].casefold() in text.casefold()
+    assert current_reference_text(f["words"]).casefold() in text.casefold()
 
 
 # Every content word (three letters or more) of a removed process's definition and scope note stands in its survivor's
@@ -125,14 +141,14 @@ def test_every_content_word_of_a_removed_process_stands_in_its_survivor_or_is_al
     assert unused == set(), "an allow-list row no longer names a missing word"
 
 
-def test_each_allow_list_reason_quotes_its_survivor_truly(built):
+def test_each_allow_list_reason_quotes_its_survivor_truly(built, current_reference_text):
     survivor = {m["removed"]: m["survivor"] for m in MERGES}
     for r in CONTENT_WORDS:
         assert r["why"], r
         text = survivor_text(built[0], survivor[r["removed"]]).casefold()
         for q in re.findall(r'"([^"]+)"', r["why"]):
             for part in q.split(" ... "):
-                assert part.casefold() in text, (r["removed"], r["word"], part)
+                assert current_reference_text(part).casefold() in text, (r["removed"], r["word"], part)
 
 
 def test_every_removed_process_has_fidelity_rows_and_kinds():
@@ -196,13 +212,13 @@ def test_each_tidied_input_was_on_its_survivor_and_has_a_reason(before, built):
         assert Literal(r["input"], lang="en") not in set(built[0].objects(node(r["id"]), d.DSBP.keyInputFlow))
 
 
-def test_each_survivor_carries_its_written_text_and_prior_label(before, built):
+def test_each_survivor_carries_its_written_text_and_prior_label(before, built, current_reference_text):
     g0, g = before[0], built[0]
     for s in SURVIVORS:
         n = node(s["id"])
         assert [str(x) for x in g.objects(n, SKOS.prefLabel)] == [s["label"]]
-        assert [str(x) for x in g.objects(n, SKOS.definition)] == [s["definition"]]
-        assert [str(x) for x in g.objects(n, SKOS.scopeNote)] == [s["scope_note"]]
+        assert [str(x) for x in g.objects(n, SKOS.definition)] == [current_reference_text(s["definition"])]
+        assert [str(x) for x in g.objects(n, SKOS.scopeNote)] == [current_reference_text(s["scope_note"])]
         assert [str(x) for x in g.objects(n, d.DSBP.primaryPurpose)] == [s["primary_purpose"]]
         assert [str(x) for x in g.objects(n, d.DSBP.primaryOutputFlow)] == [s["primary_output"]]
         assert g0.value(n, SKOS.prefLabel) in set(g.objects(n, d.DSBP.priorPreferredLabel))
@@ -222,11 +238,14 @@ def test_no_process_cites_a_removed_process_in_its_work_fields(before, built, co
     g0, g = before[0], built[0]
     codes = [code_of[m["removed"]] for m in MERGES]
     labels = [str(g0.value(node(m["removed"]), SKOS.prefLabel)) for m in MERGES]
+    retired = {f"DSBP-P-{m['removed']}" for m in MERGES}
     left = []
     for s in d.processes(g):
         for p in b39.TEXT_FIELDS:
             for o in g.objects(s, p):
                 t = str(o)
+                left.extend((d.local_id(str(s)), ident) for ident in retired.intersection(
+                    re.findall(r"\bDSBP-P-\d{6}\b", t)))
                 for c in codes:
                     if re.search(rf"(?<![-\d]){re.escape(c)}(?![-\d])", t) or \
                             re.search(rf"{re.escape(b39.dotted(c))}(?!\d|\.\d)", t):
@@ -301,12 +320,11 @@ def test_the_relabels_keep_their_definitions(before, built):
         assert g0.value(n, SKOS.prefLabel) in set(g.objects(n, d.DSBP.priorPreferredLabel))
 
 
-def test_the_related_links_run_both_ways(built):
-    g = built[0]
-    for r in RELATED:
-        assert (node(r["a"]), SKOS.related, node(r["b"])) in g
-        assert (node(r["b"]), SKOS.related, node(r["a"])) in g
-    assert len(list(g.triples((None, SKOS.related, None)))) == 2 * len(RELATED)
+def test_the_related_links_run_both_ways(before, built):
+    retired = {node(m["removed"]) for m in MERGES}
+    prior = {(s, o) for s, o in before[0].subject_objects(SKOS.related) if s not in retired and o not in retired}
+    forward = {(node(r["a"]), node(r["b"])) for r in RELATED}
+    assert set(built[0].subject_objects(SKOS.related)) == prior | forward | {(b, a) for a, b in forward}
 
 
 def test_the_new_source_is_cited_where_quoted(built):
@@ -472,6 +490,35 @@ def test_build_status_records_the_batch(counts):
     assert "B39 applied on top (DSBP-DEC-0114, " in status
     assert figures(r"batch B39 merges N processes into N survivors and adds N", status) == [
         c["removed"], c["survivors"], c["added"]]
+
+
+def test_transport_followup_preserves_only_live_placements_and_all_modes(before, built):
+    from pyshacl import validate
+
+    spec = importlib.util.spec_from_file_location("b39_transport_followup", HERE / "build_transport_followup.py")
+    followup = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(followup)
+    original_builder = followup.load("b46_transport_before_b39", HERE.parent / "B46-transport-lanes/build_candidate.py")
+    original = original_builder.build_module(before[0])
+    outputs = followup.build()
+    graph = rdflib.Graph().parse(data=outputs["transport-mode.ttl"], format="turtle")
+    removed = {
+        ("000297", "pipeline"), ("000298", "truck"), ("000299", "rail"), ("000300", "marine"),
+        ("000310", "pipeline"), ("000311", "rail"), ("000320", "truck"), ("000321", "marine"),
+    }
+    assert set(original) - set(graph) == {
+        (node(process), d.DSBP.transportMode, d.DSBP[f"transport-mode/{mode}"]) for process, mode in removed
+    }
+    assert not set(graph) - set(original)
+    assert set(graph.subjects(RDF.type, SKOS.Concept)) == {
+        d.DSBP[f"transport-mode/{mode}"] for mode in ("pipeline", "marine", "rail", "truck", "terminal-transfer")
+    }
+    assert set(graph.subjects(d.DSBP.transportMode)) <= d.processes(built[0])
+    manifest = json.loads(outputs["manifest.json"])
+    assert manifest["decisions"] == ["DSBP-DEC-0126", "DSBP-DEC-0134", "DSBP-DEC-0152"]
+    shapes = rdflib.Graph().parse(data=outputs["transport-mode-shapes.ttl"], format="turtle")
+    conforms, _, report = validate(graph + built[0], shacl_graph=shapes, advanced=True)
+    assert conforms, report
 
 
 # The applied batch: the release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050) -----------
