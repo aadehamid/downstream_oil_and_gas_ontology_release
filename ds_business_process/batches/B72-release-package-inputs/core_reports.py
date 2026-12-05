@@ -99,8 +99,6 @@ def write_reports(folder: Path):
 
 def verify_reports(graph, catalog, manifest, read_file):
     reported = MEDIA_TYPES.keys() & manifest["files"].keys()
-    if not reported:
-        return
     if reported != MEDIA_TYPES.keys():
         raise ValueError("The Core manifest must list both current graph-derived reports.")
     for name, expected in report_bytes(graph).items():

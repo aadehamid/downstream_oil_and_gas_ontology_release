@@ -235,6 +235,7 @@ def indexed_core_package(tmp_path, monkeypatch):
     import build_catalog
     import build_index
     import build_package
+    from core_reports import write_reports
 
     sources = {
         "core.ttl": b"""@prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -263,6 +264,7 @@ def indexed_core_package(tmp_path, monkeypatch):
     }), encoding="utf-8")
     answers = build_package.read_answers(answers_path)
     assert build_package.write(answers, release) == []
+    write_reports(release / "core" / version)
     catalog, findings = build_catalog.build(release, "Release catalog", "A fixture release.")
     assert findings == []
     (release / "catalog.ttl").write_text(catalog, encoding="utf-8")
@@ -310,4 +312,33 @@ def test_indexed_targets_rejects_a_resealed_graph_that_drops_a_source_fact(index
         manifest["files"][artifact.name] = hashlib.sha256(artifact.read_bytes()).hexdigest()
     manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
     with pytest.raises(ValueError, match="ontology graph differs from the source commit"):
+        builder.indexed_targets(root, reseal(), preview=True)
+
+
+def test_indexed_targets_rejects_resealed_core_without_either_report(indexed_core_package):
+    import build_catalog
+
+    root, folder, reseal, _ = indexed_core_package
+    files, _ = builder.indexed_targets(root, reseal(), preview=True)
+    manifest_path = folder / "manifest.json"
+    manifest = json.loads(manifest_path.read_bytes())
+    catalog_path = folder / "catalog.ttl"
+    catalog = Graph().parse(catalog_path)
+    for name in ("canonical-facts.csv", "counts.json"):
+        assert f"releases/core/{name}" in files
+        del manifest["files"][name]
+        (folder / name).unlink()
+        distribution = next(subject for subject in catalog.subjects(RDF.type, DCAT.Distribution)
+                            if str(subject).endswith(f"/{name}"))
+        catalog.remove((None, DCAT.distribution, distribution))
+        catalog.remove((distribution, None, None))
+    catalog.serialize(catalog_path, format="turtle")
+    manifest["files"]["catalog.ttl"] = hashlib.sha256(catalog_path.read_bytes()).hexdigest()
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    collection, findings = build_catalog.build(root / "releases", "Release catalog", "A fixture release.")
+    assert not findings
+    (root / "releases/catalog.ttl").write_text(collection, encoding="utf-8")
+
+    with pytest.raises(ValueError, match="must list both current graph-derived reports"):
         builder.indexed_targets(root, reseal(), preview=True)
