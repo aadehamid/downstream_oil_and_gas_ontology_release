@@ -11750,6 +11750,9 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/business-domain/it-services> a skos:Concept ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm> ;
     skos:definition "The IT services that support the commercial and marketing processes."@en ;
     skos:inScheme dsbp:BusinessDomain ;
     skos:notation "business-domain/it-services" ;
@@ -14823,7 +14826,7 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:issued "2002-11-19"^^xsd:date ;
     dcterms:publisher "Committee of Chief Risk Officers (CCRO)"@en ;
     dcterms:title "Governance and Controls, Volume 2 of 6: white paper of the Organizational Independence and Governance Working Group"@en ;
-    dsbp:accessDate "2026-12-02"^^xsd:date .
+    dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/789460/000078946026000015/wkc-20251231.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0000789460-26-000015"@en ;
@@ -18216,18 +18219,6 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     dcterms:title "Valero Energy Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
     dsbp:accessDate "2026-11-24"^^xsd:date .
 
-<https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001510295-26-000009"@en ;
-    dcterms:publisher "Marathon Petroleum Corporation"@en ;
-    dcterms:title "Marathon Petroleum Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    dsbp:accessDate "2026-11-24"^^xsd:date .
-
-<https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001534504-26-000010"@en ;
-    dcterms:publisher "PBF Energy Inc."@en ;
-    dcterms:title "PBF Energy Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    dsbp:accessDate "2026-11-24"^^xsd:date .
-
 <https://www.energyinst.org/technical/publications/topics/hydrocarbon-management/hm-32.-guide-to-hydrocarbon-management-at-petroleum-product-marketing-and-distribution-terminals> a dcterms:BibliographicResource ;
     dcterms:hasVersion "3rd edition, ISBN 9781787252394"@en ;
     dcterms:issued "2021-09"^^xsd:gYearMonth ;
@@ -18236,6 +18227,18 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     dcterms:title "HM 32. Guide to hydrocarbon management at petroleum product marketing and distribution terminals"@en ;
     rdfs:comment "The publisher's product page; the text is sold, so only its overview was read"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
+
+<https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001534504-26-000010"@en ;
+    dcterms:publisher "PBF Energy Inc."@en ;
+    dcterms:title "PBF Energy Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    dsbp:accessDate "2026-11-24"^^xsd:date .
+
+<https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001510295-26-000009"@en ;
+    dcterms:publisher "Marathon Petroleum Corporation"@en ;
+    dcterms:title "Marathon Petroleum Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    dsbp:accessDate "2026-11-24"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001534701-26-000006"@en ;
@@ -18301,6 +18304,9 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     skos:topConceptOf dsbp:ApqcMappingDecision .
 
 <https://w3id.org/ds-bp/ontology/business-domain/commercial> a skos:Concept ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm> ;
     skos:definition "The commercial work of the downstream business: planning and scheduling, and supply and trading (DSBP-P-000002, DSBP-P-000229)."@en ;
     skos:inScheme dsbp:BusinessDomain ;
     skos:notation "business-domain/commercial" ;
@@ -18315,6 +18321,9 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     skos:topConceptOf dsbp:OperatingMode .
 
 <https://w3id.org/ds-bp/ontology/business-domain/marketing> a skos:Concept ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm> ;
     skos:definition "The marketing work of the downstream business (DSBP-P-000399)."@en ;
     skos:inScheme dsbp:BusinessDomain ;
     skos:notation "business-domain/marketing" ;

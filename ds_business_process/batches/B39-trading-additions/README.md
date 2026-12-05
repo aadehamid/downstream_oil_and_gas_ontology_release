@@ -4,6 +4,8 @@ This batch is the trading part, C4, of the balance sweep the owner approved: it 
 
 The original review and DSBP-DEC-0114 cover B39 on B28. The current replay applies that change after B56. The B39 builder now writes the seven working Core files. B56 still reproduces its own snapshot by hash.
 
+Core holds the CCRO paper's bibliographic record, which Lane continues to cite. The record keeps the date Lane first read it. The trading quote ledger records when the trading passages were checked.
+
 The Transport Mode follow-up applies DSBP-DEC-0152. It removes six placements for retired processes and two placements from processes that now cover several modes. It keeps all five dictionary entries. Thirteen placements remain, including seven pipeline, three marine and three terminal transfer.
 
 ## Why

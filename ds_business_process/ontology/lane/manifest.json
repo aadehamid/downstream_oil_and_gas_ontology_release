@@ -8,7 +8,8 @@
   "requires": {
     "core": {
       "path": "ds_business_process/ontology/core/core.ttl",
-      "version": "the working core; no release yet, so no version or checksum to pin"
+      "version": "the working core; no release yet, so no version or checksum to pin",
+      "purpose": "Process targets and the CCRO source record."
     }
   },
   "baseline": {
@@ -18,7 +19,8 @@
   },
   "decisions": [
     "DSBP-DEC-0102",
-    "DSBP-DEC-0132"
+    "DSBP-DEC-0132",
+    "DSBP-DEC-0114"
   ],
   "questions": {
     "9": [
@@ -28,10 +30,10 @@
   },
   "evidence": "each lane rests on one supporting source, the CCRO white paper of 2002 (tier 4), below the evidence rule; the lanes are kept by the owner's choice; a source that meets the rule is owed",
   "quotations": "the passages each lane cites are in batch B29's quotes.csv, which stays out of the package: they are the CCRO's text, quoted for citation under its licence, not CC BY 4.0",
-  "triples": 72,
+  "triples": 67,
   "approved_by": null,
   "files": {
     "lane-shapes.ttl": "3292341e068234d2a6358345d7d7d2ba54603dd5de279deec3ee592fa7ba3604",
-    "lane.ttl": "d6dbe4711126e001fdb7db4bb9a9398567af760e9b2a13b9632248fe8c41d264"
+    "lane.ttl": "369231854b2640238f7b8fb0b974c3e0c51c522892bff8465365377fab1fcb0d"
   }
 }

@@ -471,11 +471,14 @@ def release_blocked(pending: list[dict], declined: set[str] = frozenset()) -> li
     return [f"{p['measure']} waits for {p['gap_process']}" for p in pending if p["gap_process"] not in declined]
 
 
-def test_k5_each_measure_is_a_measure_of_one_core_process(module, core, pending):
+def test_k5_each_measure_is_a_measure_of_one_core_process(module, core, pending, ids):
     assert k5(module, core, pending) == []
-    assert len(pending) == 90 and len({p["measure"] for p in pending}) == 82
+    measure = by_key(module, ids)["crude-oil-acquired-volume"]
+    assert set(module.objects(measure, DS.isMeasureOf)) == {URIRef(d.NEW_PROC + "DSBP-P-000760")}
+    assert not any(row["measure_key"] == "crude-oil-acquired-volume" for row in pending)
+    assert len(pending) == 89 and len({p["measure"] for p in pending}) == 81
     assert {(p["proposed_level"], p["proposed_parent"]) for p in pending} >= {("L2", "Refining")}
-    assert len({p["gap_process"] for p in pending}) == 26
+    assert len({p["gap_process"] for p in pending}) == 25
     names = {p["gap_process"].casefold(): p["gap_process"] for p in pending}
     assert len(names) == len({p["gap_process"] for p in pending}), "one missing process under two names"
     # A missing process sits one level below its parent, in the core or among the missing processes; a process the
@@ -490,7 +493,7 @@ def test_k5_each_measure_is_a_measure_of_one_core_process(module, core, pending)
         assert p["proposed_level"] in {"L2", "L3", "L4", "L5"} and not p["proposal"], p
         if p["proposed_parent"] in levels:
             assert int(p["proposed_level"][1:]) == levels[p["proposed_parent"]] + 1, p
-    assert len({p["gap_process"] for p in pending if p["gap_process"] not in b35.NO_PROPOSAL}) == 25
+    assert len({p["gap_process"] for p in pending if p["gap_process"] not in b35.NO_PROPOSAL}) == 24
     # Each parent says where it is; the re-pointing script needs it.
     core_labels = {str(lab) for s, _ in core.subject_objects(DS.taxonomyLevel) for lab in core.objects(s, SKOS.prefLabel)}
     gaps = {p["gap_process"] for p in pending}
@@ -1361,7 +1364,8 @@ def test_the_decision_row_holds_the_figures(counts):
         cells[2].endswith(" Decided (delegated under DSBP-DEC-0040).")
     assert figures(r"builds N measures", cells[2]) == [c["ready"]]
     assert figures(r"N play the typical-KPI role", cells[2]) == [c["typical_kpi"]]
-    assert figures(r"N links of N measures (?:wait|await)", cells[2]) == [c["waiting_links"], c["measures_waiting"]]
+    # The decision records B35 at approval. The current figures are checked against the working README.
+    assert figures(r"N links of N measures (?:wait|await)", cells[2]) == [90, 82]
     owner = cells[3]
     assert "KPI is a role" in owner or "Keep KPI a role" in owner
     assert owner.endswith("Applying it: delegated under DSBP-DEC-0040.") or \

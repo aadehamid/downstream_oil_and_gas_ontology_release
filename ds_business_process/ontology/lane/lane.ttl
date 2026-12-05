@@ -76,12 +76,6 @@ dsbp:OfficeLane a owl:Class ;
     skos:scopeNote "The cited white paper of the Committee of Chief Risk Officers (2002) lists actualization among the back office's functions (Section I, 3.3, and Section II, 1.4.1). DSBP-P-000295, Record Actual Quantities on Trades, stays in this lane by the owner's choice recorded in DSBP-DEC-0132: operations enters the actual quantities on the trades, and settlement (Settlements & Accounting, DSBP-P-000305, in the back office lane) uses them."@en ;
     skos:topConceptOf dsbp:OfficeLanes .
 
-<https://www.sec.gov/Archives/edgar/data/67646/000119312503054119/dex991.htm> a dcterms:BibliographicResource ;
-    dcterms:issued "2002-11-19"^^xsd:date ;
-    dcterms:publisher "Committee of Chief Risk Officers (CCRO)"@en ;
-    dcterms:title "Governance and Controls, Volume 2 of 6: white paper of the Organizational Independence and Governance Working Group"@en ;
-    dsbp:accessDate "2026-12-01"^^xsd:date .
-
 dsbp:OfficeLanes a skos:ConceptScheme ;
     rdfs:label "office lanes"@en ;
     dcterms:bibliographicCitation "1.2's list of the office lanes; the decision of 2026-10-19"@en ;

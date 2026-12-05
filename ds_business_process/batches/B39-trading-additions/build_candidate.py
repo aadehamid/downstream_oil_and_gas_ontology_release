@@ -80,6 +80,7 @@ def _load(name: str, folder: str):
 
 
 PREVIOUS = _load("b56_build_candidate", "B56-core-review-corrections")
+DOMAIN_EVIDENCE = _load("b64_core_domain_evidence", "B64-core-domain-evidence")
 BASELINE_SUPPORT = _load("b28_build_candidate", "B28-code-list-notations")
 MAP_COLUMNS = BASELINE_SUPPORT.MAP_COLUMNS
 B5 = BASELINE_SUPPORT.B27.B24.B5
@@ -436,6 +437,7 @@ def build() -> tuple:
     approved list with this batch's rows; and the IDs a re-point changed."""
     g, rows, approved, term_rows, source_rows, fact_rows, removals, _ = before()
     rows, added, changed = apply(g, rows)
+    DOMAIN_EVIDENCE.enrich(g)
     return g, rows, approved | added, term_rows, source_rows, fact_rows, removals, changed
 
 
