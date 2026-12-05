@@ -19,7 +19,21 @@ SELECT DISTINCT ?object ?design ?product ?process ?role WHERE {
   ?implementation a dcat:Relationship ;
     dcat:hadRole profile:implements-design ;
     dcterms:relation ?design .
-  ?design dcterms:isPartOf? ?product .
+  {
+    ?design a dprod:DataProduct .
+    BIND(?design AS ?product)
+  } UNION {
+    { ?design dcterms:isPartOf ?product }
+    UNION {
+      ?product dprod:outputDataset ?design .
+      ?design a dcat:Dataset .
+    }
+    UNION {
+      ?product dprod:outputPort ?design .
+      ?design a dcat:DataService .
+    }
+    FILTER NOT EXISTS { ?design a dprod:DataProduct }
+  }
   ?product a dprod:DataProduct .
 
   {

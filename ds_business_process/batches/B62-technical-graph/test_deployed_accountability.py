@@ -4,13 +4,14 @@ from pathlib import Path
 
 from pyshacl import validate
 from rdflib import Graph, Literal, Namespace
-from rdflib.namespace import DCTERMS, OWL
+from rdflib.namespace import DCTERMS, OWL, RDF
 
 from ds_business_process.validation.dsbp_checks import competency_questions
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
 DCAT = Namespace("http://www.w3.org/ns/dcat#")
+DPROD = Namespace("https://www.omg.org/spec/DPROD/")
 DSBP = Namespace("https://w3id.org/ds-bp/ontology/")
 PROCESS = Namespace(f"{DSBP}process/")
 RACI = Namespace(f"{DSBP}raci-level/")
@@ -63,6 +64,29 @@ def test_who_answers_for_a_deployed_object():
         graph.add(fact)
         assert answers() == only_adjustment, retired
         graph.remove(fact)
+
+    # The exact design product takes precedence over a containing product.
+    containing = (EX.adjustmentProduct, DCTERMS.isPartOf, EX.balanceProduct)
+    graph.add(containing)
+    assert answers() == expected
+    graph.remove(containing)
+
+    # A non-product design can use either of the two typed declared outputs.
+    membership = (EX.balanceDesign, DCTERMS.isPartOf, EX.balanceProduct)
+    graph.remove(membership)
+    for attachment, kind in ((DPROD.outputDataset, DCAT.Dataset), (DPROD.outputPort, DCAT.DataService)):
+        link = (EX.balanceProduct, attachment, EX.balanceDesign)
+        type_fact = (EX.balanceDesign, RDF.type, kind)
+        graph.add(link)
+        assert answers() == only_adjustment
+        graph.add(type_fact)
+        assert answers() == expected
+        graph.remove(link)
+        graph.remove(type_fact)
+    graph.add((EX.balanceProduct, DPROD.inputDataset, EX.balanceDesign))
+    graph.add((EX.balanceDesign, RDF.type, DCAT.Dataset))
+    assert answers() == only_adjustment
+    graph.add(membership)
 
     realization = (EX.adjustmentStep, DSBP.realizes, step_process)
     graph.remove(realization)
