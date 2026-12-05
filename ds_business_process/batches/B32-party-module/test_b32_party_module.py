@@ -551,6 +551,25 @@ def test_p9_the_shapes_conform_on_the_module_the_core_and_valid_records(module, 
     assert shacl(module + core + records(module), shapes) == (True, [])
 
 
+def test_migrated_party_examples_conform_and_answer_q24a(module, core, shapes):
+    examples = rdflib.Graph().parse(DSBP_ROOT / "ontology" / "party" / "examples.ttl")
+    parties = list(examples.subjects(RDF.type, new("Organization")))
+    assert len(parties) == 5
+    for party in parties:
+        assert len(set(examples.objects(party, new("plays")))) >= 2
+    assert all(not str(term).startswith(str(b32.OLD_NS)) for triple in examples for term in triple)
+    assert shacl(module + core + examples, shapes) == (True, [])
+
+    regression = DSBP_ROOT / "regression"
+    query_name = "q24a-one-party-many-roles"
+    query = (regression / "queries" / f"{query_name}.rq").read_text(encoding="utf-8")
+    assert d.competency_questions(module + examples, regression / "queries", regression / "answers", [query_name]) == []
+    assert not list(module.query(query))
+    exchange_role = URIRef("https://example.org/dsbp/party/trader-co-exchange")
+    examples.remove((exchange_role, new("worksUnderAgreement"), None))
+    assert not list((module + examples).query(query))
+
+
 def test_p9_the_shapes_reject_three_broken_copies(module, core, shapes):
     bad = records(module)
     bad.remove((EX.role, new("validFrom"), None))

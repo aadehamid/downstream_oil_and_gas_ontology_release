@@ -454,6 +454,7 @@ def file_rows() -> list[dict]:
     party = "ds_business_process/ontology/party"
     batch = "ds_business_process/batches/B32-party-module"
     built = f"{DECISION} (built by batch B32)"
+    fixture = f"{DECISION}; checked by Party SHACL and question 24a"
     later = f"{DECISION}; not built by batch B32: written with the module's first release (Step 10)"
     history = "owner card of 2026-12-02, \"Exclude, note the predecessor\" (HC-3)"
     company = f"{DECISION}; one company's customer systems, which leave the reference ontology (DSBP-DEC-0006)"
@@ -470,7 +471,7 @@ def file_rows() -> list[dict]:
         (f"{ba}/party/shapes.ttl", "superseded", "excluded", f"{party}/party-shapes.ttl",
          "the shapes the module keeps, in the module's shapes file", built),
         (f"{ba}/party/examples.ttl", "migrate-generalized", "generalized", f"{party}/examples.ttl",
-         "five invented multi-role organizations, the fixtures of competency question 24", later),
+         "five synthetic multi-role organizations, checked with competency question 24a", fixture),
     ]
     for name, reason in (("vocabulary.ttl", "its classes and properties are in the module"),
                          ("code-lists.ttl", "its code lists are in the module"),
@@ -504,7 +505,7 @@ def file_rows() -> list[dict]:
          "reads one company's own parties, which belong to a company layer", f"{DECISION}; GOAL.md, the company layer "
                                                                               "is out of scope"),
         (f"{ba}/regression/queries/q24a-one-party-many-roles.rq", "migrate-generalized", "generalized",
-         f"{q}/q24a-one-party-many-roles.rq", "needs the invented organizations of the module's examples", later),
+         f"{q}/q24a-one-party-many-roles.rq", "uses the synthetic organizations of the module's examples", fixture),
         (f"{ba}/regression/queries/q26-one-role-per-order.rq", "migrate-generalized", "generalized",
          f"{q}/q26-one-role-per-order.rq", "reads the consumer module's rule, which is not built yet",
          f"{DECISION}; not built by batch B32: written with the consumer module"),

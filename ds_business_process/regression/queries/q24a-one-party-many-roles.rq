@@ -1,0 +1,17 @@
+# Q24a. Which party holds Buyer, Supplier and Exchange Counterparty roles?
+# Run on the Party ontology plus ontology/party/examples.ttl.
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX role: <https://w3id.org/ds-bp/ontology/party-role/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT DISTINCT ?party ?buyer ?supplier ?exchange WHERE {
+  ?party dsbp:plays ?buyer, ?supplier, ?exchange .
+  ?buyer dsbp:roleType role:sold-to .
+  ?supplier dsbp:roleType role:supplier .
+  ?exchange dsbp:roleType role:exchange-counterparty ;
+            dsbp:worksUnderAgreement ?agreement .
+  ?agreement a dsbp:Agreement .
+  role:sold-to skos:inScheme dsbp:party-role .
+  role:supplier skos:inScheme dsbp:party-role .
+  role:exchange-counterparty skos:inScheme dsbp:party-role .
+}
+ORDER BY ?party ?buyer ?supplier ?exchange
