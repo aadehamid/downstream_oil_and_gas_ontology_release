@@ -21,7 +21,9 @@ ex:balanceTable a dsbp:Table ;
     ] ;
     prov:wasDerivedFrom ex:balanceProduct .
 ex:balanceDesign dcterms:isPartOf ex:balanceProduct .
-ex:balanceProduct a dprod:DataProduct .
+ex:balanceProduct a dprod:DataProduct ;
+    dprod:dataProductOwner ex:exampleProductOwner .
+ex:exampleProductOwner a prov:Agent .
 process:DSBP-P-000217 dsbp:produces ex:balanceProduct .
 
 ex:adjustmentTable a dsbp:Table ;
@@ -31,7 +33,23 @@ ex:adjustmentTable a dsbp:Table ;
         dcterms:relation ex:adjustmentProduct
     ] .
 ex:adjustmentProduct a dprod:DataProduct .
+ex:adjustmentStream a dsbp:ValueStream ;
+    skos:prefLabel "Example inventory adjustment stream"@en ;
+    skos:notation "TEST-ADJUSTMENT-STREAM" ;
+    dsbp:hasStage ex:adjustmentStage ;
+    dsbp:usesCapabilityInStream ex:adjustmentCapability .
+ex:adjustmentStage a dsbp:Stage ;
+    skos:prefLabel "Example inventory adjustment stage"@en ;
+    skos:notation "TEST-ADJUSTMENT-STAGE" ;
+    dsbp:sequence 1 ;
+    dsbp:hasProcess ex:adjustmentStep .
+ex:adjustmentCapability a dsbp:Capability ;
+    skos:prefLabel "Example adjustment capability"@en ;
+    skos:notation "TEST-ADJUSTMENT-CAPABILITY" .
 ex:adjustmentStep a dsbp:ValueStreamProcess ;
+    skos:prefLabel "Example inventory adjustment step"@en ;
+    skos:notation "TEST-ADJUSTMENT-STEP" ;
+    dsbp:usesCapability ex:adjustmentCapability ;
     dsbp:produces ex:adjustmentProduct ;
     dsbp:realizes process:DSBP-P-000840 .
 

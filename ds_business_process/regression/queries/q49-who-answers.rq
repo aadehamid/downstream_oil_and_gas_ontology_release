@@ -42,6 +42,9 @@ SELECT DISTINCT ?object ?design ?product ?process ?role WHERE {
     dsbp:raciLevel raci:accountable ;
     dsbp:assignedRole ?role .
   ?role a org:Role .
-  FILTER NOT EXISTS { ?role owl:deprecated ?retiredRole . FILTER(?retiredRole = true) }
+  FILTER NOT EXISTS {
+    ?retiredRecord owl:deprecated ?retiredFlag .
+    FILTER(?retiredFlag = true && ?retiredRecord IN (?object, ?design, ?product, ?assignment, ?role))
+  }
 }
 ORDER BY ?object ?design ?product ?process ?role

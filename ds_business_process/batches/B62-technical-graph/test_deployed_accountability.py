@@ -1,11 +1,12 @@
 """Check the links required to trace a deployed object to process accountability."""
 
-import csv
 from pathlib import Path
 
 from pyshacl import validate
 from rdflib import Graph, Literal, Namespace
 from rdflib.namespace import DCTERMS, OWL
+
+from ds_business_process.validation.dsbp_checks import competency_questions
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
@@ -20,20 +21,23 @@ EX = Namespace("https://example.org/deployment-accountability/")
 def test_who_answers_for_a_deployed_object():
     ontology = PROJECT / "ontology"
     graph = Graph().parse(HERE / "fixtures/deployed-accountability.ttl")
+    shapes = Graph()
     for module in ("core", "organization", "value-stream", "data-product", "technical-graph"):
         graph.parse(ontology / module / f"{module}.ttl")
-    shapes = Graph().parse(ontology / "organization/organization-shapes.ttl")
+        if module != "core":
+            shapes.parse(ontology / module / f"{module}-shapes.ttl")
     conforms, _, report = validate(graph, shacl_graph=shapes, inference="none")
     assert conforms, report
 
-    query = (PROJECT / "regression/queries/q49-who-answers.rq").read_text(encoding="utf-8")
-    with (PROJECT / "regression/answers/q49-who-answers.csv").open(newline="", encoding="utf-8") as stream:
-        expected = {tuple(row.values()) for row in csv.DictReader(stream)}
+    queries = PROJECT / "regression/queries"
+    name = "q49-who-answers"
+    assert competency_questions(graph, queries, PROJECT / "regression/answers", [name]) == []
+    query = (queries / f"{name}.rq").read_text(encoding="utf-8")
 
     def answers():
         return {tuple(map(str, row)) for row in graph.query(query)}
 
-    assert answers() == expected
+    expected = answers()
     balance_process = PROCESS["DSBP-P-000217"]
     step_process = PROCESS["DSBP-P-000840"]
     implementation = graph.value(EX.balanceTable, DCAT.qualifiedRelation)
@@ -49,6 +53,16 @@ def test_who_answers_for_a_deployed_object():
         graph.remove(fact)
         assert answers() == only_adjustment, fact
         graph.add(fact)
+
+    graph.set((EX.balanceAccountability, DSBP.raciLevel, RACI.responsible))
+    assert answers() == only_adjustment
+    graph.set((EX.balanceAccountability, DSBP.raciLevel, RACI.accountable))
+
+    for retired in (EX.balanceTable, EX.balanceDesign, EX.balanceProduct, EX.balanceAccountability):
+        fact = (retired, OWL.deprecated, Literal(True))
+        graph.add(fact)
+        assert answers() == only_adjustment, retired
+        graph.remove(fact)
 
     realization = (EX.adjustmentStep, DSBP.realizes, step_process)
     graph.remove(realization)
