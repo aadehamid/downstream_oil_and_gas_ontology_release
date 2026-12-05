@@ -55,8 +55,35 @@ def decisions() -> dict[tuple, tuple[str, dict]]:
     return out
 
 
+LINK_PROPERTIES = {"isMeasureOf": DS.isMeasureOf, "informsProcess": DS.informsProcess}
+OWNER_LABELS = {"DSBP-P-000738": "Manage Legal and Regulatory Proceedings"}
+
+
 def prop(link: str) -> URIRef:
-    return DS.isMeasureOf if link == "isMeasureOf" else DS.informsProcess
+    if link not in LINK_PROPERTIES:
+        raise ValueError(f"Unrecognized KPI process link: {link!r}")
+    return LINK_PROPERTIES[link]
+
+
+def check_target_label(decision: dict, core: rdflib.Graph, target: URIRef) -> None:
+    if decision.get("basis") == "owner":
+        expected = OWNER_LABELS.get(decision["new_process"])
+    else:
+        expected = decision["gap_process"]
+    label = core.value(target, SKOS.prefLabel, any=False)
+    if expected is None or str(label) != expected:
+        raise ValueError(f"{key(decision)}: process {decision['new_process']} has label {label!r}, "
+                         f"not the approved label {expected!r}")
+
+
+def check_declined(decision: dict, process_names: set[str], graph: rdflib.Graph, processes: set) -> None:
+    current = decision["current_process"]
+    target = b35.p_iri(current)
+    if not current or target not in processes or (b35.m_iri(decision["measure"]), prop(decision["link"]), target) not in graph:
+        raise ValueError(f"{key(decision)}: a declined decision must keep its live process link")
+    if decision["gap_process"].casefold() in process_names:
+        raise ValueError(f"{key(decision)}: a declined decision now has a process with the awaited label")
+
 
 
 def waiting_note(g: rdflib.Graph, m: URIRef, gap: str) -> Literal:
@@ -104,33 +131,65 @@ def apply(module: rdflib.Graph, pending: list[dict], links: list[dict], core: rd
     if missing := sorted(pending_keys - table.keys()):
         raise ValueError(f"waiting links with no decision: {missing}")
     procs = set(core.subjects(DS.taxonomyLevel, None))
+    process_names = {str(label).casefold() for process in procs for label in core.objects(process, SKOS.prefLabel)}
     g = rdflib.Graph()
     for p, n in module.namespaces():
         g.bind(p, n)
     for t in module:
         g.add(t)
     links = [dict(x) for x in links]
-    by_link = {(x["notation"], x["link"], x["waits_for"]): x for x in links if x["match"] == "gap"}
+    by_link = {}
+    for row in links:
+        prop(row["link"])
+        if row["match"] != "gap":
+            continue
+        identifier = row["notation"], row["link"], row["waits_for"]
+        if identifier in by_link:
+            raise ValueError(f"{identifier}: duplicate waiting link in the links ledger")
+        by_link[identifier] = row
+    if set(by_link) != pending_keys:
+        raise ValueError("The pending table and the links ledger disagree on waiting links")
+
     remaining, report = [], []
     for missing_key in sorted(table.keys() - pending_keys):
         kind, decision = table[missing_key]
         measure = b35.m_iri(decision["measure"])
         target = decision.get("new_process", decision["current_process"])
         relation = prop(decision["link"])
+        target_iri = b35.p_iri(target)
+        expected_match = "parent-rollup" if kind == "declined" else "exact"
         matching = [row for row in links
                     if (row["notation"], row["link"], row["process"]) == (decision["measure"], decision["link"], target)
-                    and row["measure_key"] == decision["measure_key"] and not row["waits_for"]]
-        if (b35.p_iri(target) not in procs or (measure, relation, b35.p_iri(target)) not in g
-                or len(matching) != 1):
+                    and row["measure_key"] == decision["measure_key"] and row["match"] == expected_match
+                    and not row["waits_for"]]
+        folded = (
+            kind != "declined" and relation == DS.informsProcess and (measure, relation, target_iri) not in g
+            and (measure, DS.isMeasureOf, target_iri) in g
+            and not any(row["notation"] == decision["measure"] and row["link"] == decision["link"]
+                        and row["process"] == target for row in links)
+            and sum(row["notation"] == decision["measure"] and row["measure_key"] == decision["measure_key"]
+                    and row["link"] == "isMeasureOf" and row["process"] == target
+                    and row["match"] == "exact" and not row["waits_for"] for row in links) == 1
+        )
+        direct_link = (measure, relation, target_iri) in g and len(matching) == 1
+        if target_iri not in procs or not (direct_link or folded):
             raise ValueError(f"{missing_key}: a decision row is absent without its approved process link")
-        if kind == "declined" and (measure, SKOS.editorialNote, intended_note(decision)) not in g:
-            raise ValueError(f"{missing_key}: a declined decision has no intended-link note")
+        if kind == "declined":
+            check_declined(decision, process_names, g, procs)
+            if (measure, SKOS.editorialNote, intended_note(decision)) not in g:
+                raise ValueError(f"{missing_key}: a declined decision has no intended-link note")
+        else:
+            check_target_label(decision, core, target_iri)
+            current = decision["current_process"]
+            if current and current != target and (measure, relation, b35.p_iri(current)) in g:
+                raise ValueError(f"{missing_key}: a completed decision still has its stand-in link")
         if any(str(note).startswith("Waiting link") and f'"{decision["gap_process"]}"' in str(note)
                for note in g.objects(measure, SKOS.editorialNote)):
             raise ValueError(f"{missing_key}: a completed decision still has a waiting note")
-        report.append({**key_dict(decision),
-                       "outcome": "declined" if kind == "declined" else "already re-pointed",
-                       "process": target})
+        outcome = "declined" if kind == "declined" else "already re-pointed"
+        if folded:
+            outcome = "folded into primary"
+        report.append({**key_dict(decision), "outcome": outcome, "process": target})
     for r in pending:
         kind, d = table[key(r)]
         m = b35.m_iri(r["measure"])
@@ -138,11 +197,13 @@ def apply(module: rdflib.Graph, pending: list[dict], links: list[dict], core: rd
             raise ValueError(f"{key(r)}: the table's current process {d['current_process']!r} is not B35's "
                              f"{r['current_process']!r}")
         row = by_link[key(r)]
+        if d["measure_key"] != r["measure_key"] or row["measure_key"] != r["measure_key"]:
+            raise ValueError(f"{key(r)}: the measure keys disagree")
+        if row["process"] != r["current_process"]:
+            raise ValueError(f"{key(r)}: the links ledger has the wrong current process")
         if kind != "declined" and b35.p_iri(d["new_process"]) in procs:
             target = b35.p_iri(d["new_process"])
-            label = core.value(target, SKOS.prefLabel, any=False)
-            if d.get("basis") != "owner" and str(label) != r["gap_process"]:
-                raise ValueError(f"{key(r)}: process {d['new_process']} has label {label!r}, not the approved label")
+            check_target_label(d, core, target)
             if r["current_process"]:
                 old = (m, prop(r["link"]), b35.p_iri(r["current_process"]))
                 if old not in g:
@@ -153,6 +214,7 @@ def apply(module: rdflib.Graph, pending: list[dict], links: list[dict], core: rd
             row.update(process=d["new_process"], match="exact", waits_for="", reason=repoint_reason(d))
             report.append({**key_dict(r), "outcome": "re-pointed", "process": d["new_process"]})
         elif kind == "declined":
+            check_declined(d, process_names, g, procs)
             g.remove((m, SKOS.editorialNote, waiting_note(g, m, r["gap_process"])))
             g.add((m, SKOS.editorialNote, intended_note(r)))
             row.update(match="parent-rollup", waits_for="", reason=declined_reason(d))
@@ -170,12 +232,17 @@ def apply(module: rdflib.Graph, pending: list[dict], links: list[dict], core: rd
         primary = str(g.value(m, DS.isMeasureOf)).rsplit("/", 1)[-1]
         g.add((m, SKOS.editorialNote, still_waiting_note(r["gap_process"], primary)))
     # A secondary link that now lands on the measure's own process folds into the primary link (as B35 folds them).
+    folded_links = set()
     for m, p in list(g.subject_objects(DS.isMeasureOf)):
         if (m, DS.informsProcess, p) in g:
             g.remove((m, DS.informsProcess, p))
             n = str(g.value(m, SKOS.notation))
-            links = [x for x in links if not (x["notation"] == n and x["link"] == "informsProcess"
-                                              and x["process"] == str(p).rsplit("/", 1)[-1])]
+            folded = n, "informsProcess", str(p).rsplit("/", 1)[-1]
+            links = [x for x in links if (x["notation"], x["link"], x["process"]) != folded]
+            folded_links.add(folded)
+    for row in report:
+        if row["outcome"] == "re-pointed" and (row["measure"], row["link"], row["process"]) in folded_links:
+            row["outcome"] = "folded into primary"
     return g, remaining, links, report
 
 
@@ -214,9 +281,11 @@ def build(outputs: dict, core: rdflib.Graph) -> dict:
 
 def changelog_entry(report: list[dict]) -> str:
     n = {k: sum(1 for r in report if r["outcome"] == k) for k in ("re-pointed", "already re-pointed", "declined", "waiting")}
+    folded = sum(r["outcome"] == "folded into primary" for r in report)
+    fold_note = f" Secondary links folded into their measure's primary link: {folded}." if folded else ""
     return (f"\n## Waiting links ({DECISION})\n\n{n['re-pointed'] + n['already re-pointed']} approved links "
             f"point at their intended processes. {n['declined']} stay at the nearest existing process, which the owner "
-            f"chose, and say so in a note. {n['waiting']} still wait for a process the core does not hold yet.\n")
+            f"chose, and say so in a note. {n['waiting']} still wait for a process the core does not hold yet.{fold_note}\n")
 
 
 if __name__ == "__main__":

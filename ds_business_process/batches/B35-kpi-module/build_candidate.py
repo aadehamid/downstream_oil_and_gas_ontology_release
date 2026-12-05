@@ -718,7 +718,7 @@ def proposed_parent(label: str) -> tuple[str, str]:
     return (match.group(1), match.group(2)) if match else (label, "")
 
 
-def gap_table(labels: list[str]) -> dict[str, dict]:
+def gap_table(labels: list[str], core: rdflib.Graph | None = None) -> dict[str, dict]:
     """Each missing process once, by its name case folded: its name in title case, as the core's labels are, and the
     proposed ID, level and parent that any of the research's labels for it gives. The research labels some missing
     processes in two ways (\"Operate refinery process units (L2 under Refining)\", \"Operate Refinery Process Units
@@ -738,7 +738,7 @@ def gap_table(labels: list[str]) -> dict[str, dict]:
         if m := re.search(r"under (.+?)(?:;|$)", rest):
             e["parent"] = e["parent"] or re.sub(r"^([A-Z][A-Z0-9]*-[A-Z0-9-]+) (.+)$", r"\2 (proposed \1)",
                                                 m.group(1).strip())
-    levels = core_levels()
+    levels = core_levels() if core is None else levels_in(core)
 
     resolved_levels: dict[str, str] = {}
 
@@ -769,7 +769,10 @@ def gap_table(labels: list[str]) -> dict[str, dict]:
 @functools.lru_cache(maxsize=1)
 def core_levels() -> dict[str, int]:
     """Each process of the working core by its label, case folded, with its level."""
-    core = d.load(d.WORKING_CORE)
+    return levels_in(d.load(d.WORKING_CORE))
+
+
+def levels_in(core: rdflib.Graph) -> dict[str, int]:
     return {str(core.value(p, SKOS.prefLabel)).casefold(): int(lv) for p, lv in core.subject_objects(DS.taxonomyLevel)}
 
 
@@ -806,7 +809,7 @@ def links(core: rdflib.Graph | None = None) -> list[dict]:
             r.update(process_notation="DSBP-P-000110", process_label="Develop Inventory Policy",
                      link_reason=r["link_reason"] + " The inventory policy processes merged under DSBP-DEC-0117.")
         out.append(r)
-    table = gap_table(gap_labels())
+    table = gap_table(gap_labels(), core)
     for x in out:
         x["gap_process"] = table[gap_name(x["gap_process"]).casefold()]["name"] if x["gap_process"] else ""
     # A secondary link that lands on the measure's own process (after K-2, or as a roll-up) is folded into the primary
@@ -1505,7 +1508,7 @@ QUERY_TEXT = {
 }
 
 
-def expected_answers(pending: list[dict]) -> dict[str, list[tuple]]:
+def expected_answers(pending: list[dict], core: rdflib.Graph) -> dict[str, list[tuple]]:
     """Each query's expected rows, computed from the research tables, not from the module, so that check V9 compares
     the module with its inputs."""
     ids = measure_ids()
@@ -1532,7 +1535,7 @@ def expected_answers(pending: list[dict]) -> dict[str, list[tuple]]:
     )
     out["q32b-crack-is-not"] = sorted((x,) for x in others)
     out["q33b-measure-of-process"] = sorted((keys[x["measure_key"]], str(p_iri(x["process_notation"])))
-                                            for x in links() if x["primary"] == "yes" and x["measure_key"] in keys)
+                                            for x in links(core) if x["primary"] == "yes" and x["measure_key"] in keys)
     out["q33c-waiting-links"] = sorted({(p["measure"],) for p in pending})
     comp = set()
     for r in rows:
@@ -1657,7 +1660,7 @@ def build(core: rdflib.Graph | None = None) -> dict:
     rows = ready_measures()
     c = counts(rows, pending)
     ids = measure_ids()
-    gaps = gap_table(gap_labels())
+    gaps = gap_table(gap_labels(), core)
     out = {"module": module_text.decode("utf-8"), "shapes": shapes_text.decode("utf-8"),
            "manifest": manifest(module_text, shapes_text, len(module), c), "changelog": changelog(c),
            "map": dict_csv(MAP_COLUMNS, term_rows(base)),
@@ -1679,7 +1682,7 @@ def build(core: rdflib.Graph | None = None) -> dict:
                                    (pending_row(p, gaps) for p in pending),
                                    key=lambda p: (p["measure"], p["link"], p["current_process"], p["gap_process"])),
                                    core))}
-    answers = expected_answers(pending)
+    answers = expected_answers(pending, core)
     for q in QUERIES:
         out[f"query:{q}"] = QUERY_TEXT[q] + "\n"
         out[f"answer:{q}"] = csv_text(HEADERS[q], answers[q])

@@ -1,7 +1,7 @@
 # Apply the approved KPI process-link decisions
 
-DSBP-DEC-0131 records 90 decisions. The original decision tables record 80 links with available targets, six awaiting other approved batches, and four that the owner chose to keep at their original processes. The historical fixture still tests that earlier state.
+DSBP-DEC-0131 records 90 decisions. The original decision tables record 80 links with available targets, six awaiting other approved batches, and four that the owner chose to keep at their original processes. The historical tests start with Core before the B36 and B37 target processes. They reuse the bibliography available when the KPI inputs were reviewed. The fixture adds the 16 target processes for the original landing case.
 
 On the current Core, B39 had already sent the crude oil acquired volume measure to its approved target. This batch applies the other 85 re-points and preserves the four declined links. The generated results record all 90 outcomes. The KPI waiting-list query expects no rows. A waiting note in the graph causes that test to fail.
 
-The working builder uses the current Core and writes the KPI graph, manifest, links ledger, and regression answers together. It requires a matching live process and the approved label for a deferred re-point. The two explicitly chosen legal proceedings matches follow the recorded decision.
+The working builder uses the current Core and writes the KPI graph, manifest, links ledger, and regression answers together. It checks live process identities and approved labels for both new and already applied re-points. It checks each retained link against the graph and confirms the awaited target is absent. The two legal proceedings decisions name an approved target whose label differs from the original proposal.

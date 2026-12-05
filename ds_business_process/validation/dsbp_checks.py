@@ -48,8 +48,9 @@ V8  logic                   the supplied graph is consistent under HermiT (needs
                             owl:imports and adds the working core and example for a profile fixture
 V9  competency_questions    with --queries and --answers, each competency question's query, run on the candidate (and,
                             for a module, the working core it requires), returns exactly the rows its answer file
-                            records; a query with no answer file, an answer file with no query, an answer of no rows
-                            and a query that does not run fail. A module runs only the queries its manifest lists
+                            records. Missing queries and answers, queries that fail to run, and empty answers fail.
+                            The waiting-list query may expect zero rows when the graph carries no waiting notes.
+                            A module runs only the queries its manifest lists
                             under `questions`. Without --queries and --answers it fails, unless skipped: an unbuilt
                             check never reads as a pass
 
@@ -1238,8 +1239,8 @@ def answer_rows(graph: rdflib.Graph, query: str) -> tuple[list[str], list[tuple]
 def competency_questions(graph: rdflib.Graph, queries: Path, answers: Path, only: list[str] | None = None) -> list[str]:
     """Each `*.rq` under ``queries`` has an answer file of the same name under ``answers`` (`.csv`: a header of the
     query's variables, then one row per expected result, values as IRIs or literal text), and the query run on the
-    graph returns exactly those rows, in any order. A query with no answer, an answer with no query, an answer of no
-    rows (it would prove nothing) and a query that does not run fail. ``only`` names the queries a module's manifest
+    graph returns exactly those rows, in any order. Missing files and invalid queries fail. Only the KPI waiting list
+    may expect zero rows, and only when the graph has no waiting notes. ``only`` names the queries a module's manifest
     lists for its questions: only those run, each must exist, and the folder's other files belong to other modules."""
     fails = []
     qs = {p.stem: p for p in sorted(queries.glob("*.rq"))}
@@ -1270,6 +1271,9 @@ def competency_questions(graph: rdflib.Graph, queries: Path, answers: Path, only
             missing, extra = sorted(set(want) - set(got)), sorted(set(got) - set(want))
             fails.append(f"V9: query {name}.rq returns {len(got)} rows, not the {len(want)} its answer records "
                          f"({len(missing)} missing, {len(extra)} not expected)")
+        elif name == "q33c-waiting-links" and not want:
+            if any(str(note).startswith("Waiting link") for note in graph.objects(None, SKOS.editorialNote)):
+                fails.append(f"V9: query {name}.rq returns no rows but the graph carries a waiting-link note")
     return fails
 
 

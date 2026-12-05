@@ -7,7 +7,7 @@ on 2026-12-02 as `proposals/kpi-waiting-links/expected-changes.csv` in the proje
 * W-2 each re-point's new process carries, in the core at b047fd9, the name the link waits for, but for the 2 links
   the owner sent to Manage Legal and Regulatory Proceedings; a held row's process is not in that core yet; a declined
   row's process is in neither core.
-* W-3 on the core the links will land on (B35's working core plus the fixture from b047fd9) the step re-points 80,
+* W-3 on the earlier Core with the target fixture from b047fd9 the step re-points 80,
   declines 4 and leaves 6 waiting, and the links and notes that change are exactly the tables' rows; each changed
   row of the links table gives the reason for its new process; a note still waiting names the measure's current
   process, not a stand-in it has left; a secondary link that lands on the primary's process folds into it.
@@ -17,8 +17,8 @@ on 2026-12-02 as `proposals/kpi-waiting-links/expected-changes.csv` in the proje
 * W-5 the notes the step writes pass B35's text rule, and each declined measure says its link is intended.
 * W-6 broken cases fail: a waiting link with no decision, a link in two tables, a table whose current process is not
   B35's, and a re-point to a process the core lacks (which stays waiting).
-* W-7 on B35's own branch, whose core predates the processes, the step re-points only the rows whose process that
-  core holds; applying the step twice changes nothing more.
+* W-7 before the B36 and B37 processes arrive, the earlier Core leaves their links waiting. Applying the step twice
+  to the landing Core keeps the same links.
 * W-8 `build()` brings the pending rows, the links table, the two link queries' answers, the manifest and the change
   log up to date.
 """
@@ -36,7 +36,7 @@ import pytest
 import rdflib
 from rdflib import URIRef
 from rdflib.compare import isomorphic
-from rdflib.namespace import SKOS
+from rdflib.namespace import DCTERMS, RDF, SKOS
 
 HERE = Path(__file__).resolve().parent
 DSBP_ROOT = HERE.parents[1]
@@ -72,14 +72,25 @@ def rows_of(text: str) -> list[dict]:
     return list(csv.DictReader(io.StringIO(text)))
 
 
+def historical_file(commit, path):
+    try:
+        return subprocess.check_output(["git", "show", f"{commit}:{path}"], cwd=REPO, stderr=subprocess.DEVNULL)
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        pytest.skip(f"Local Git history does not include {commit}:{path}")
+
+
 @pytest.fixture(scope="module")
-def outputs35(core35):
+def historical_links():
     source = "ds_business_process/batches/B35-kpi-module/inputs/measure-process-links.csv"
-    raw = subprocess.check_output(["git", "show", f"e5ecd7863e987edfbcbf689b81252d8f7355327b:{source}"],
-                                  cwd=REPO, text=True)
+    return historical_file("e5ecd7863e987edfbcbf689b81252d8f7355327b", source).decode("utf-8")
+
+
+@pytest.fixture(scope="module")
+def outputs35(core35, historical_links):
     read = b35.read
     with pytest.MonkeyPatch.context() as patch:
-        patch.setattr(b35, "read", lambda name: rows_of(raw) if name == "measure-process-links.csv" else read(name))
+        patch.setattr(b35, "read",
+                      lambda name: rows_of(historical_links) if name == "measure-process-links.csv" else read(name))
         return b35.build(core35)
 
 
@@ -100,8 +111,16 @@ def links35(outputs35):
 
 @pytest.fixture(scope="module")
 def core35():
-    raw = subprocess.check_output(["git", "show", f"{fixture_maker.COMMIT}:{fixture_maker.CORE}"], cwd=REPO)
-    return rdflib.Graph().parse(data=raw, format="turtle")
+    raw = historical_file("125a27306c10330dc1fed7bb6016eab5a16acfc8", fixture_maker.CORE)
+    before_targets = rdflib.Graph().parse(data=raw, format="turtle")
+    # B35's evidence reuses later Core bibliography. Carry only those source records into the earlier topology.
+    landing_raw = historical_file(fixture_maker.COMMIT, fixture_maker.CORE)
+    landing_core = rdflib.Graph().parse(data=landing_raw, format="turtle")
+    for source in landing_core.subjects(RDF.type, DCTERMS.BibliographicResource):
+        if (source, RDF.type, DCTERMS.BibliographicResource) not in before_targets:
+            for triple in landing_core.triples((source, None, None)):
+                before_targets.add(triple)
+    return before_targets
 
 
 @pytest.fixture(scope="module")
@@ -288,12 +307,13 @@ def test_w6_a_repoint_to_a_process_the_core_lacks_stays_waiting(module35, pendin
 
 # W-7 ------------------------------------------------------------------------------------------------------------------
 
-def test_w7_on_b35s_own_core_only_rows_it_holds_are_repointed(module35, pending35, links35, core35):
+def test_w7_before_targets_arrive_repoints_stay_pending(module35, pending35, links35, core35):
     _, _, _, report = b51.apply(module35, pending35, links35, core35)
     procs = {str(p).rsplit("/", 1)[-1] for p in core35.subjects(DS.taxonomyLevel, None)}
     expect = {b51.key(r) for r in read("repoints.csv") if r["new_process"] in procs}
     got = {(r["measure"], r["link"], r["gap_process"]) for r in report if r["outcome"] == "re-pointed"}
-    assert got == expect
+    assert got == expect == set()
+    assert sum(row["outcome"] == "waiting" for row in report) == 86
 
 
 def test_w7_applying_twice_changes_nothing_more(applied, landing):
@@ -426,3 +446,98 @@ def test_missing_waiting_row_needs_a_live_approved_successor():
     graph.set((b35.m_iri("DSBP-M-000062"), DS.isMeasureOf, b35.p_iri("DSBP-P-000374")))
     with pytest.raises(ValueError, match="a decision row is absent without its approved process link"):
         b51.apply(graph, rows_of(before["pending"]), rows_of(before["links"]), current_core)
+
+
+def test_a_pending_decision_requires_a_unique_ledger_row_and_matching_measure_key(
+    module35, pending35, links35, landing
+):
+    gap = next(row for row in links35 if row["match"] == "gap")
+    with pytest.raises(ValueError, match="duplicate waiting link"):
+        b51.apply(module35, pending35, links35 + [gap], landing)
+    altered = [{**row, "measure_key": "wrong"} if row is gap else row for row in links35]
+    with pytest.raises(ValueError, match="measure keys disagree"):
+        b51.apply(module35, pending35, altered, landing)
+    with pytest.raises(ValueError, match="Unrecognized KPI process link"):
+        b51.apply(module35, pending35, links35 + [{**gap, "link": "informProcess"}], landing)
+
+
+def test_a_declined_decision_requires_its_retained_link_and_missing_target(module35, pending35, links35, landing):
+    row = read("declined.csv")[0]
+    graph = rdflib.Graph() + module35
+    graph.remove((b35.m_iri(row["measure"]), b51.prop(row["link"]), b35.p_iri(row["current_process"])))
+    with pytest.raises(ValueError, match="keep its live process link"):
+        b51.apply(graph, pending35, links35, landing)
+    core = rdflib.Graph() + landing
+    candidate = b35.p_iri("DSBP-P-999999")
+    core.add((candidate, DS.taxonomyLevel, rdflib.Literal(3)))
+    core.add((candidate, SKOS.prefLabel, rdflib.Literal(row["gap_process"], lang="en")))
+    with pytest.raises(ValueError, match="now has a process with the awaited label"):
+        b51.apply(module35, pending35, links35, core)
+
+
+def test_an_owner_selected_target_must_keep_its_approved_label(module35, pending35, links35, landing):
+    altered = rdflib.Graph() + landing
+    altered.set((b35.p_iri("DSBP-P-000738"), SKOS.prefLabel, rdflib.Literal("Unrelated work", lang="en")))
+    with pytest.raises(ValueError, match="not the approved label"):
+        b51.apply(module35, pending35, links35, altered)
+
+
+def test_already_applied_decisions_require_correct_label_match_and_no_stand_in(applied, landing):
+    module, pending, links, _ = applied
+    decision = read("repoints.csv")[0]
+    target = b35.p_iri(decision["new_process"])
+    altered = rdflib.Graph() + landing
+    altered.set((target, SKOS.prefLabel, rdflib.Literal("Wrong label", lang="en")))
+    with pytest.raises(ValueError, match="not the approved label"):
+        b51.apply(module, pending, links, altered)
+    bad_match = [{**row, "match": "parent-rollup"} if (
+        row["notation"], row["link"], row["process"]
+    ) == (decision["measure"], decision["link"], decision["new_process"]) else row for row in links]
+    with pytest.raises(ValueError, match="absent without its approved process link"):
+        b51.apply(module, pending, bad_match, landing)
+    stale = rdflib.Graph() + module
+    stale.add((b35.m_iri(decision["measure"]), DS.informsProcess, b35.p_iri(decision["current_process"])))
+    with pytest.raises(ValueError, match="still has its stand-in link"):
+        b51.apply(stale, pending, links, landing)
+
+
+def test_historical_process_answers_match_the_historical_measure_links(core35, historical_links, monkeypatch):
+    read = b35.read
+
+    def alternative_research(name):
+        if name != "measure-process-links.csv":
+            return read(name)
+        rows = rows_of(historical_links)
+        for row in rows:
+            if row["measure_key"] == "minimum-operating-inventory":
+                row["primary"] = "yes" if row["process_notation"] == "DSBP-P-000116" else "no"
+        return rows
+
+    monkeypatch.setattr(b35, "read", alternative_research)
+    outputs35 = b35.build(core35)
+    module35 = rdflib.Graph().parse(data=outputs35["module"], format="turtle")
+    actual = {(str(module35.value(m, SKOS.notation)), str(p))
+              for m, p in module35.subject_objects(DS.isMeasureOf)}
+    answers = {(row["notation"], row["process"]) for row in rows_of(outputs35["answer:q33b-measure-of-process"])}
+    assert actual == answers
+    assert ("DSBP-M-000166", str(b35.p_iri("DSBP-P-000116"))) in answers
+
+
+def test_a_repointed_secondary_can_fold_and_replay_as_the_primary(module35, pending35, links35, landing):
+    decision = read("repoints.csv")[0]
+    measure = b35.m_iri(decision["measure"])
+    target = b35.p_iri(decision["new_process"])
+    before = rdflib.Graph() + module35
+    before.set((measure, DS.isMeasureOf, target))
+    ledger = [{**row, "process": decision["new_process"]} if row["notation"] == decision["measure"]
+              and row["link"] == "isMeasureOf" else row for row in links35]
+    new, pending, links, report = b51.apply(before, pending35, ledger, landing)
+    row = next(row for row in report if b51.key(row) == b51.key(decision))
+    assert row["outcome"] == "folded into primary"
+    assert (measure, DS.isMeasureOf, target) in new
+    assert (measure, DS.informsProcess, target) not in new
+    assert "Secondary links folded into their measure's primary link: 1." in b51.changelog_entry(report)
+    again, pending2, links2, replay = b51.apply(new, pending, links, landing)
+    assert isomorphic(new, again)
+    assert pending == pending2 and links == links2
+    assert next(row for row in replay if b51.key(row) == b51.key(decision)) == row

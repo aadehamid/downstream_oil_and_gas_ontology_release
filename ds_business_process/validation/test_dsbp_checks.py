@@ -1913,3 +1913,23 @@ def test_the_command_line_reads_the_modules_questions_from_its_manifest(tmp_path
     capsys.readouterr()
     assert d.main(args) == 0
     assert "V9: pass" in capsys.readouterr().out
+
+
+def test_v9_empty_kpi_waiting_list_checks_the_graph_independently(tmp_path):
+    graph = rdflib.Graph()
+    query = (d.ROOT / "ds_business_process/regression/queries/q33c-waiting-links.rq").read_text(encoding="utf-8")
+    queries, answers = _q(tmp_path, query, "notation\n")
+    (queries / "q.rq").rename(queries / "q33c-waiting-links.rq")
+    (answers / "q.csv").rename(answers / "q33c-waiting-links.csv")
+    assert d.competency_questions(graph, queries, answers) == []
+
+    measure = URIRef("urn:example:measure")
+    graph.add((measure, SKOS.notation, Literal("DSBP-M-000001")))
+    graph.add((measure, SKOS.editorialNote, Literal('Waiting link: process "Example".', lang="en")))
+    assert any("returns 1 rows" in issue for issue in d.competency_questions(graph, queries, answers))
+
+    (queries / "q33c-waiting-links.rq").write_text(query.replace("Waiting link", "Wrong prefix"), encoding="utf-8")
+    assert any("the graph carries a waiting-link note" in issue
+               for issue in d.competency_questions(graph, queries, answers))
+    (answers / "q33c-waiting-links.csv").write_text("wrong_header\n", encoding="utf-8")
+    assert any("records no rows" in issue for issue in d.competency_questions(graph, queries, answers))
