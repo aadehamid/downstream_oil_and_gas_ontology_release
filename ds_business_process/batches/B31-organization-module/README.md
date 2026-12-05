@@ -130,3 +130,5 @@ The independent reviewer's rounds are in `reviews/B31/` in the project files: ro
 ## Left open
 
 What the manifest's `owed` list names, the provisional module IRI and the module's 1.0.0 release, which is the owner's.
+
+Under DSBP-DEC-0161, Organization cites Core's bibliography records for 17 CFR 23.600 and 29 CFR 1910.119. The Organization evidence tables record the dates and excerpts used for its role definitions.

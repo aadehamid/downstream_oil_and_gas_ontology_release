@@ -384,7 +384,8 @@ def sources_by_key() -> dict:
     return {k: register.get(k, {}) | batch.get(k, {}) for k in set(register) | set(batch)}
 
 
-def o6(module: rdflib.Graph) -> list[str]:
+def o6(module: rdflib.Graph, core: rdflib.Graph) -> list[str]:
+    records = module + core
     fails = []
     srcs, quotes = sources_by_key(), read("quotes.csv")
     for r in built_rows():
@@ -399,8 +400,8 @@ def o6(module: rdflib.Graph) -> list[str]:
         if cited != want:
             fails.append(f"{r['slug']} cites {sorted(cited)}, not {sorted(want)}")
         for s in module.objects(t, DCTERMS.source):
-            if d._public(module, s):
-                fails.append(f"{r['slug']}'s source {s} lacks {d._public(module, s)}")
+            if missing := d._public(records, s):
+                fails.append(f"{r['slug']}'s source {s} lacks {missing}")
         for k in r["sources"].split():
             # The register leaves tier blank on sources carried from 1.2; a federal regulation on eCFR is tier 1.
             if srcs[k].get("tier") != "1" and srcs[k].get("publisher") != "Office of the Federal Register (eCFR)":
@@ -410,16 +411,16 @@ def o6(module: rdflib.Graph) -> list[str]:
     return fails
 
 
-def test_o6_each_role_and_unit_type_has_its_label_definition_and_tier_1_source(module):
-    assert o6(module) == []
+def test_o6_each_role_and_unit_type_has_its_label_definition_and_tier_1_source(module, core):
+    assert o6(module, core) == []
     assert len(built_rows()) == 19
     assert {r["slug"] for r in read("role-types.csv") if r["status"] == "held"} == HELD
 
 
-def test_o6_fails_on_a_copy_without_a_source(module):
+def test_o6_fails_on_a_copy_without_a_source(module, core):
     bad = copy(module)
     bad.remove((role("refinery-operator"), DCTERMS.source, None))
-    assert o6(bad) == ["refinery-operator cites [], not ['https://www.onetonline.org/link/summary/51-8093.00']"]
+    assert o6(bad, core) == ["refinery-operator cites [], not ['https://www.onetonline.org/link/summary/51-8093.00']"]
 
 
 def o11(module: rdflib.Graph) -> list[str]:
@@ -1041,7 +1042,7 @@ def test_the_module_adds_no_taxonomy_failure():
 
 def manifest_fails(m: dict) -> list[str]:
     want = {"ontology_iri": str(b31.ONTOLOGY), "release_candidate": True, "approved_by": None,
-            "decisions": [b31.DECISION, b31.REVIEW_DECISION], "questions": {"60": ["q60a-role-types"]}, "owed": b31.OWED}
+            "decisions": [b31.DECISION, b31.REVIEW_DECISION, b31.OWNERSHIP_DECISION], "questions": {"60": ["q60a-role-types"]}, "owed": b31.OWED}
     fails = [f"{k} is {m.get(k)!r}" for k, v in want.items() if m.get(k) != v]
     if m.get("requires", {}).get("core", {}).get("path") != "ds_business_process/ontology/core/core.ttl":
         fails.append("it does not name the working core")
@@ -1485,3 +1486,21 @@ def test_the_row_records_the_quick_check_of_the_integration():
     readme = flat(HERE / "README.md")
     assert FIX_CHECKED + " " + PR_NOTE in readme and PR_RECORDED in readme
     assert "reviews/B31/pr123-quick2.md" in readme and PR_QUOTE + " " + PR_RECORDED in readme
+
+
+
+def test_shared_regulations_are_cited_and_described_only_by_core(module, core):
+    for source in b31.CORE_SOURCES:
+        assert (source, RDF.type, DCTERMS.BibliographicResource) in core
+        assert (source, None, None) not in module
+        assert len(set(core.objects(source, d.DSBP.accessDate))) == 1
+        assert any(module.subjects(DCTERMS.source, source))
+        assert not d._public(core + module, source)
+
+
+def test_builder_refuses_a_missing_shared_regulatory_record(core, baseline):
+    altered = copy(core)
+    source = min(b31.CORE_SOURCES)
+    altered.remove((source, None, None))
+    with pytest.raises(ValueError, match="Core must supply the bibliography record"):
+        b31.build_module(baseline, altered)

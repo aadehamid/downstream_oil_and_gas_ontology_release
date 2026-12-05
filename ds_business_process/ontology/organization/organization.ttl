@@ -363,12 +363,6 @@ dsbp:ResponsibilityAssignment a owl:Class ;
     dcterms:bibliographicCitation "1.2's ontology playbook, Step 5; the decision of 2026-10-13"@en ;
     skos:definition "One role's RACI level on one process, as designed: who is responsible, accountable, consulted or informed. A node of its own, because a single property cannot bind a role, a process and a level together. Design-time responsibility, not a record of who did the work."@en .
 
-<https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "section 1910.119 as last amended 2023-01-13, per eCFR's versions of title 29"@en ;
-    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
-    dcterms:title "29 CFR 1910.119, Process safety management of highly hazardous chemicals"@en ;
-    dsbp:accessDate "2026-12-02"^^xsd:date .
-
 <https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model> a dcterms:BibliographicResource ;
     dcterms:hasVersion "published 16 April 2026"@en ;
     dcterms:issued "2026-04-16"^^xsd:date ;
@@ -393,12 +387,6 @@ dsbp:OrganizationalUnitType a owl:Class ;
     dcterms:source <https://www.w3.org/TR/vocab-org/> ;
     rdfs:subClassOf skos:Concept ;
     skos:definition "A kind of organizational unit, such as a team a regulation requires, used as the classification of a company's own organizational units."@en .
-
-<https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-J/section-23.600> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "section 23.600: no amendment in eCFR's versions of title 17, whose earliest version of it is dated 2016-12-27; latest citation in its source note 79 FR 41126, 2014-07-15"@en ;
-    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
-    dcterms:title "17 CFR 23.600, Risk Management Program for swap dealers and major swap participants"@en ;
-    dsbp:accessDate "2026-12-02"^^xsd:date .
 
 dsbp:OrganizationalUnitTypes a skos:ConceptScheme ;
     dcterms:source <https://www.w3.org/TR/vocab-org/> ;

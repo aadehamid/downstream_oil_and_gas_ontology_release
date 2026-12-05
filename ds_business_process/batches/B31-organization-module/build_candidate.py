@@ -213,8 +213,23 @@ def leaves(term) -> bool:
     return not is_vocabulary(term) or term == OLD_NS.sourceRoleText
 
 
-def add_source(g: rdflib.Graph, rec: dict) -> URIRef:
+CORE_SOURCES = {
+    URIRef("https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-J/section-23.600"),
+    URIRef("https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119"),
+}
+OWNERSHIP_DECISION = "DSBP-DEC-0161"
+
+
+def add_source(g: rdflib.Graph, rec: dict, core: rdflib.Graph) -> URIRef:
     s = URIRef(rec["address"])
+    if s in CORE_SOURCES:
+        if (s, RDF.type, DCTERMS.BibliographicResource) not in core or d._public(core, s):
+            raise ValueError(f"Core must supply the bibliography record for {s}")
+        for name, predicate in (("title", DCTERMS.title), ("publisher", DCTERMS.publisher),
+                                ("version", DCTERMS.hasVersion)):
+            if set(core.objects(s, predicate)) != {Literal(rec[name], lang="en")}:
+                raise ValueError(f"Core and Organization identify different {name} for {s}")
+        return s
     g.add((s, RDF.type, DCTERMS.BibliographicResource))
     g.add((s, DCTERMS.title, Literal(rec["title"], lang="en")))
     g.add((s, DCTERMS.publisher, Literal(rec["publisher"], lang="en")))
@@ -257,7 +272,7 @@ def build_module(baseline: rdflib.Graph, core: rdflib.Graph) -> rdflib.Graph:
     g.add((ONTOLOGY, DCTERMS.rights, Literal(RIGHTS, lang="en")))
 
     srcs = sources()
-    w3c = add_source(g, srcs[W3C_ORG])
+    w3c = add_source(g, srcs[W3C_ORG], core)
     for kind, (scheme, label, definition) in SCHEMES.items():
         g.add((scheme, RDF.type, SKOS.ConceptScheme))
         g.add((scheme, SKOS.prefLabel, Literal(label, lang="en")))
@@ -287,7 +302,7 @@ def build_module(baseline: rdflib.Graph, core: rdflib.Graph) -> rdflib.Graph:
         if r["close_match"]:
             g.add((t, SKOS.closeMatch, URIRef(r["close_match"])))
         for k in r["sources"].split():
-            g.add((t, DCTERMS.source, add_source(g, srcs[k])))
+            g.add((t, DCTERMS.source, add_source(g, srcs[k], core)))
     for slug, area in sorted(FAMILIES.items()):
         rows = [r for r in built_rows() if r["family"] == slug]
         if not rows or core.value(proc(area), d.DSBP.taxonomyLevel) != Literal(1):
@@ -563,7 +578,8 @@ def changelog() -> str:
         "- 1.2's company role titles and RACI rows leave for the company layer; role types and organizational unit "
         "types, each from a public occupational standard, a regulation or government guidance, and role families on the core's areas are "
         "added.\n"
-        "- No typical RACI row yet: the rows owed are listed in batch B31's `owed-raci.csv` (ORG-S-2, ORG-S-7).\n")
+        "- No typical RACI row yet: the rows owed are listed in batch B31's `owed-raci.csv` (ORG-S-2, ORG-S-7).\n"
+        f"- Reuse the Core bibliography for two federal regulations ({OWNERSHIP_DECISION}).\n")
 
 
 def manifest(module_text: bytes, shapes_text: bytes, triples: int) -> str:
@@ -579,7 +595,7 @@ def manifest(module_text: bytes, shapes_text: bytes, triples: int) -> str:
                               "version": "the working core; no release yet, so no version or checksum to pin"}},
         "baseline": {"module": MODULE, "version": "2.2.0",
                      "path": "business_architecture/ontology/releases/organization/2.2.0/organization.ttl"},
-        "decisions": [DECISION, REVIEW_DECISION],
+        "decisions": [DECISION, REVIEW_DECISION, OWNERSHIP_DECISION],
         "questions": {"60": [QUERY]},
         "owed": OWED,
         "evidence": "each role type and unit type rests on a tier 1 public source, an occupational standard (O*NET), "

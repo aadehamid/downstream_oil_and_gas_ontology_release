@@ -18,7 +18,8 @@
   },
   "decisions": [
     "DSBP-DEC-0106",
-    "DSBP-DEC-0136"
+    "DSBP-DEC-0136",
+    "DSBP-DEC-0161"
   ],
   "questions": {
     "60": [
@@ -35,10 +36,10 @@
   ],
   "evidence": "each role type and unit type rests on a tier 1 public source, an occupational standard (O*NET), a regulation or government guidance (the UK data roles), whose passages are recorded word for word; the RACI pattern and the control relationship keep 1.2's definitions",
   "quotations": "the passages each term rests on are in batch B31's quotes.csv, which stays out of the package",
-  "triples": 379,
+  "triples": 369,
   "approved_by": null,
   "files": {
     "organization-shapes.ttl": "0a004c79c89300758431b442ab97d3bb66046db83a0ce2fc6839d09089ed761e",
-    "organization.ttl": "5d9c408f73e31f146fce91354428e2b819afa426e82e494449c9e177dd23b610"
+    "organization.ttl": "7078a6fe81f03cfc5247fa954833e6e9d5822931d0f39414703de4533d79cca6"
   }
 }
