@@ -1583,7 +1583,8 @@ def manifest(module_text: bytes, shapes_text: bytes, triples: int, counts: dict)
         "measures": counts,
         "release_gate": "the release fails while pending-repoint.csv in batch B35 holds a row, unless the owner "
                         "declined the process it waits for (decision pack 4, K-1).",
-        "quotations": "B35's quotes.csv and its input quotation ledgers stay outside the package. They contain quoted publisher text.",
+        "quotations": "B35's quotes.csv, opened-rows.csv, population-method.csv and rechecked-rows.csv stay outside "
+                      "the package. Publisher terms govern the quoted passages.",
         "triples": triples, "approved_by": None,
         "files": {f"{MODULE}-shapes.ttl": hashlib.sha256(shapes_text).hexdigest(),
                   f"{MODULE}.ttl": hashlib.sha256(module_text).hexdigest()},

@@ -935,6 +935,16 @@ def test_owned_source_dates_match_the_latest_opened_passage():
         assert row["access_date"] == max(opened_by_url.get(url) or snippets_by_url[url]), url
 
 
+def test_owned_source_records_reproduce_from_the_committed_quotes(monkeypatch):
+    monkeypatch.syspath_prepend(str(HERE))
+    import refresh_inputs
+
+    stored = read_csv(HERE / "sources.csv")
+    owned = {row["key"] for row in stored}
+    produced = refresh_inputs.source_records(list(b35.read_quotes().values()), set())
+    assert [row for row in produced if row["key"] in owned] == stored
+
+
 def test_q28_preserves_the_phmsa_significant_incident_trend_exclusions(module, outputs):
     rows = d.answer_rows(module, outputs["query:q28-measure-population"])[1]
     phmsa = [row for row in rows if row[0] == "DSBP-M-000094"]
@@ -1206,7 +1216,14 @@ def test_the_manifest_names_the_core_and_hashes_its_files(outputs):
     m = json.loads(outputs["manifest"])
     assert m["ontology_iri"] == str(b35.ONTOLOGY) and m["release_candidate"] is True and m["approved_by"] is None
     assert m["ontology_iri_status"].startswith("provisional")
-    assert set(m["files"]) == {"kpi.ttl", "kpi-shapes.ttl"} and "not CC BY 4.0" in m["quotations"]
+    assert m["files"] == {
+        "kpi.ttl": hashlib.sha256(outputs["module"].encode()).hexdigest(),
+        "kpi-shapes.ttl": hashlib.sha256(outputs["shapes"].encode()).hexdigest(),
+    }
+    assert "Publisher terms govern the quoted passages." in m["quotations"]
+    assert "stay outside the package" in m["quotations"]
+    for name in ("quotes.csv", "opened-rows.csv", "population-method.csv", "rechecked-rows.csv"):
+        assert name in m["quotations"]
     assert m["decisions"] == [b35.DECISION, b35.POPULATION_DECISION]
     assert "proposed_decisions" not in m
     assert b35.POPULATION_DECISION not in m["release_gate"]

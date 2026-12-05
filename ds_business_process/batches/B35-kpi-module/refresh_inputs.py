@@ -17,6 +17,7 @@ Decision pack 5's SRC-1 rows are left out, and the iso.org rows keep a link and 
 from __future__ import annotations
 
 import csv
+import importlib.util
 import re
 import shutil
 import sys
@@ -25,10 +26,12 @@ from pathlib import Path
 import rdflib
 from rdflib.namespace import DCTERMS
 
-from build_candidate import checked_passage, described, opened_earlier
-from dsbp_checks import _is_date
-
 HERE = Path(__file__).resolve().parent
+spec = importlib.util.spec_from_file_location("b35_refresh_builder", HERE / "build_candidate.py")
+builder = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(builder)
+
+from dsbp_checks import _is_date
 DSBP_ROOT = HERE.parents[1]
 COPIED = ("measures.csv", "measure-process-links.csv", "legacy-map.csv", "ready-keys.txt")
 QUOTE_COLUMNS = ["id", "url", "title", "publisher", "version", "access_date", "verdict", "tier", "passage",
@@ -126,7 +129,7 @@ def apply_rechecks(quotes: list[dict], rechecked: list[dict]) -> list[dict]:
         old = by_id.get(quote_id)
         url = SAME_SOURCE.get(row["url"], row["url"])
         if (quote_id in seen or quote_id in HC6_LINK_ONLY or old is None or old["url"] != url
-                or not checked_passage(row) or not _is_date(old["access_date"])
+                or not builder.checked_passage(row) or not _is_date(old["access_date"])
                 or row["access_date"] < old["access_date"]):
             raise ValueError(f"{quote_id}: recheck needs the same evidence ID and URL, a checked passage and a current date")
         by_id[quote_id] = {**row, "url": url}
@@ -175,7 +178,7 @@ def main(research: Path, copy: bool = True) -> None:
     write(HERE / "quotes.csv", QUOTE_COLUMNS, quotes)
 
     core = rdflib.Graph().parse(DSBP_ROOT / "ontology" / "core" / "core.ttl")
-    existing_sources = described(core)
+    existing_sources = builder.described(core)
     sources = source_records(quotes, existing_sources)
     write(HERE / "sources.csv", SOURCE_COLUMNS, sources)
     print(f"{len(ready)} ready measures, {len(ids)} IDs, {len(quotes)} evidence rows, {len(sources)} source records")
@@ -184,16 +187,16 @@ def main(research: Path, copy: bool = True) -> None:
 def source_records(quotes: list[dict], existing_sources: set) -> list[dict]:
     by_url: dict[str, list[dict]] = {}
     for q in quotes:
-        if q["verdict"] in ("verified", "corrected") and not checked_passage(q):
+        if q["verdict"] in ("verified", "corrected") and not builder.checked_passage(q):
             raise ValueError(f"{q['id']}: verified evidence needs an opened passage and an access date")
-        usable = checked_passage(q) or opened_earlier(q) or q["verdict"] == "snippet"
+        usable = builder.checked_passage(q) or builder.opened_earlier(q) or q["verdict"] == "snippet"
         if usable and not _is_date(q["access_date"]):
             raise ValueError(f"{q['id']}: the source record needs a valid access date")
         if usable and q["url"] not in existing_sources:
             by_url.setdefault(q["url"], []).append(q)
     sources = []
     for url, rows in by_url.items():
-        opened = [q for q in rows if checked_passage(q) or opened_earlier(q)]
+        opened = [q for q in rows if builder.checked_passage(q) or builder.opened_earlier(q)]
         best = max(opened or rows, key=lambda q: (q["access_date"], bool(q["version"] and
                    "accessed" not in q["version"].lower()), len(q["title"])))
         tier = min(TIER[q["tier"]] for q in rows)
