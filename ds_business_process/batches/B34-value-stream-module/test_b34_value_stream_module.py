@@ -531,11 +531,12 @@ def test_the_shapes_hold_no_orphan_nodes(shapes):
     assert (loose, SH.path, dsbp("measureKind")) in bad and loose not in reached
 
 
-def test_the_new_skill_gaps_are_open():
+def test_the_batch_skill_gaps_remain_traceable():
     with (DSBP_ROOT / "registers" / "skill-gaps.csv").open(newline="", encoding="utf-8") as fh:
         rows = {r["id"]: r for r in csv.DictReader(fh)}
     for sg in ("SG-56", "SG-57", "SG-58", "SG-59"):
-        assert rows[sg]["status"] == "open", sg
+        assert rows[sg]["need"] and rows[sg]["status"], sg
+    assert "PR 144 at a7c70ad" in rows["SG-57"]["status"]
 
 
 def test_the_citations_name_no_working_file(module):
