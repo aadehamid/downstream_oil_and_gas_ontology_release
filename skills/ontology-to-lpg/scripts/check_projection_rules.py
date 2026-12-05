@@ -30,8 +30,8 @@ Checks (references/design-rules.md and references/inputs.md):
   rule-5     no two terms share a value of the configured lpg_name_property (when one is configured)
   refusal    no plain or xsd:string literal ends like a language tag, and every xsd:decimal survives
              as a double (references/pipeline.md, rule 3)
-  inputs     with --releases: each module's pin is an X.Y.Z release and its newest release folder
-             (<folder>/<module>/<X.Y.Z>/)
+  inputs     with --releases: each module's pin matches the newest eligible package folder.
+             With --candidate this includes pre-release versions. The driver checks file selection.
   exceptions a rule-1, rule-2 or rule-5 failure whose exact message is a key of release_exceptions is
              allowed (a key may name terms by full IRI or by CURIE); a listed exception that no longer occurs, has an empty fix, or names a failure
              of any other check, fails
@@ -58,6 +58,7 @@ from decimal import Decimal, InvalidOperation
 from rdflib import BNode, Graph, Literal, URIRef
 from rdflib.namespace import OWL, RDF, RDFS, SH, XSD
 
+from package_selection import candidate_inputs, check_package_pins
 from shell import q
 
 KINDS = (OWL.ObjectProperty, OWL.DatatypeProperty, OWL.AnnotationProperty)
@@ -73,7 +74,6 @@ PROPERTY_AXIOMS = (RDFS.domain, RDFS.range, RDFS.subPropertyOf)
 CLASS_OBJECTS = (RDFS.subClassOf, RDFS.domain, RDFS.range, OWL.equivalentClass, OWL.disjointWith)
 CLASS_KINDS = (OWL.Class, RDFS.Class)
 # A release folder's name: X.Y.Z, or a correction to a release, X.Y.Z-correction.N, which is newer than X.Y.Z.
-SEMVER = re.compile(r"(\d+)\.(\d+)\.(\d+)(?:-correction\.(\d+))?")   # applied with fullmatch
 # A string that ends like a BCP 47 language tag: n10s's keepLangTag stores "text@en", so such a
 # source string cannot be told apart from a tagged one on the way back.
 LANG_TAG_SUFFIX = re.compile(r"@[A-Za-z]{1,8}(-[A-Za-z0-9]{1,8})*$")
@@ -401,39 +401,19 @@ def roundtrip_refusals(data, cfg):
     return fails
 
 
-def check_packages(releases, cfg):
-    """Each module's pin must be its newest X.Y.Z folder under releases/<module>/."""
-    fails, newest = [], {}
-    for module in sorted(os.listdir(releases)):
-        folder = os.path.join(releases, module)
-        if not os.path.isdir(folder):
-            continue
-        versions = [v for v in os.listdir(folder) if SEMVER.fullmatch(v) and os.path.isdir(os.path.join(folder, v))]
-        if versions:
-            newest[module] = max(versions, key=lambda v: tuple(int(n or 0) for n in SEMVER.fullmatch(v).groups()))
-    for module, version in sorted(newest.items()):
-        pin = cfg.packages.get(module)
-        if pin is None:
-            fails.append(("inputs", f"Inputs: {module} has a release ({version}) but no pin"))
-        elif pin != version:
-            if os.path.isdir(os.path.join(releases, module, pin)):
-                fails.append(("inputs", f"Inputs: {module} is pinned at {pin} but its newest release is {version}"))
-    for module, pin in sorted(cfg.packages.items()):
-        if not SEMVER.fullmatch(pin):
-            fails.append(("inputs", f"Inputs: {module} is pinned at {pin}, which is not a release (X.Y.Z)"))
-        elif not os.path.isdir(os.path.join(releases, module, pin)):
-            fails.append(("inputs", f"Inputs: {module} is pinned at {pin}, which has no release folder"))
-    return fails
+def check_packages(releases, cfg, candidate=False):
+    """Check each pin against the selected package tree."""
+    return check_package_pins(releases, cfg.packages, candidate)
 
 
-def check(data, shapes, cfg, releases=None):
+def check(data, shapes, cfg, releases=None, candidate=False):
     """Return a list of (check name, message) pairs for every failure, after the release exceptions."""
     props = own_properties(data, cfg)
     found = (check_rule_1(data, cfg, props) + check_rule_2(shapes, cfg, used_own_properties(data, cfg))
              + check_rule_3(data, shapes, cfg)
              + check_rule_4a(data, shapes, cfg) + check_rule_5(data, cfg) + roundtrip_refusals(data, cfg))
     if releases is not None:
-        found += check_packages(releases, cfg)
+        found += check_packages(releases, cfg, candidate)
     names = {m: n for n, m in found}
     fails = [(n, m) for n, m in found if not (n in WAIVABLE and m in cfg.exceptions)]
     for message, fix in sorted(cfg.exceptions.items()):
@@ -455,11 +435,12 @@ def parse(paths):
 
 
 USAGE = ("usage: check_projection_rules.py --config <config.json> [--shapes <shapes.ttl>]... "
-         "[--releases <folder>] <data.ttl>...")
+         "[--releases <folder> [--candidate]] <data.ttl>...")
 
 
 def main(argv):
     config, shapes, releases, data = None, [], None, []
+    candidate = False
     args = list(argv)
     while args:
         a = args.pop(0)
@@ -474,12 +455,14 @@ def main(argv):
                 shapes.append(value)
             else:
                 releases = value
+        elif a == "--candidate":
+            candidate = True
         elif a.startswith("-"):
             print(q(USAGE), file=sys.stderr)
             return 2
         else:
             data.append(a)
-    if config is None or not data:
+    if config is None or not data or (candidate and releases is None):
         print(q(USAGE), file=sys.stderr)
         return 2
     try:
@@ -494,12 +477,18 @@ def main(argv):
     if releases is not None and not os.path.isdir(releases):
         print(f"ERROR {q(releases)} is not a folder", file=sys.stderr)
         return 2
+    if candidate:
+        data, shapes, findings = candidate_inputs(releases, cfg.packages, data, shapes)
+        if findings:
+            for name, message in findings:
+                print(f"FAIL {q(name)}: {q(message)}")
+            return 1
     try:
         data_graph, shapes_graph = parse(data), parse(shapes)
     except Exception as exc:  # rdflib raises several parser types; any of them stops the check
         print(f"ERROR cannot read the RDF files: {q(exc)}", file=sys.stderr)
         return 2
-    fails = check(data_graph, shapes_graph, cfg, releases)
+    fails = check(data_graph, shapes_graph, cfg, releases, candidate)
     for name, message in fails:
         print(f"FAIL {q(name)}: {q(message)}")
     if fails:

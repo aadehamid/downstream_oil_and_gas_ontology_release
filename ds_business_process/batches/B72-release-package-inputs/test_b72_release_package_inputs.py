@@ -164,3 +164,24 @@ def test_cli_retains_byte_exact_index_and_protects_package_files(tmp_path):
     refused = subprocess.run([*command, str(protected)], capture_output=True)
     assert refused.returncode != 0 and b"outside the selected package folders" in refused.stderr
     assert protected.read_bytes() == original
+
+
+def test_generated_candidate_plan_runs_through_the_projection_cli(full_selection, tmp_path):
+    tree, reviewed = full_selection
+    pins = tmp_path / "pins.txt"
+    pins.write_text("".join(f"{module} {CANDIDATE}\n" for module in reviewed["modules"]), encoding="utf-8")
+    template = tmp_path / "template.json"
+    template.write_text('{"projection_config":"projection.json","out":"output"}', encoding="utf-8")
+    (tmp_path / "projection.json").write_text(json.dumps({"packages": dict.fromkeys(reviewed["modules"], CANDIDATE)}),
+                                              encoding="utf-8")
+    run = tmp_path / "run.json"
+    index = tmp_path / "index.json"
+    subprocess.run([sys.executable, str(SCRIPT), "--source", str(tree), "--pins", str(pins),
+                    "--commit", COMMIT, "--out", str(index), "--store-template", str(template),
+                    "--store-run", str(run)], check=True, capture_output=True)
+    assert json.loads(index.read_bytes()) == reviewed
+    runner = SCRIPT.resolve().parents[3] / "skills/ontology-to-lpg/scripts/run_projection.py"
+    command = [sys.executable, str(runner), "--config", str(run), "--only", "project", "--plan"]
+    plan = subprocess.run(command, capture_output=True, text=True, check=True)
+    assert "project" in plan.stdout
+    assert all(not (tmp_path / name).exists() for name in ("output", "run-manifest.json"))
