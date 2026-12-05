@@ -82,7 +82,7 @@ dsbp:directionOfBetter a owl:ObjectProperty ;
 
 dsbp:excludes a owl:DatatypeProperty ;
     rdfs:label "population excludes"@en ;
-    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_rac2_tbldef2.asp> ;
+    dcterms:source <https://ec.europa.eu/eurostat/documents/3859598/13925930/KS-GQ-21-021-EN-N.pdf/143394de-e5a0-31ac-2c90-2aa9c15803f0> ;
     rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/kpi> ;
     rdfs:range rdf:langString ;
     skos:definition "What the measure leaves out in the scope described by this record's source."@en ;
@@ -127,7 +127,7 @@ dsbp:hasComponentMeasure a owl:ObjectProperty ;
 
 dsbp:includes a owl:DatatypeProperty ;
     rdfs:label "population includes"@en ;
-    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_rac2_tbldef2.asp> ;
+    dcterms:source <https://ec.europa.eu/eurostat/documents/3859598/13925930/KS-GQ-21-021-EN-N.pdf/143394de-e5a0-31ac-2c90-2aa9c15803f0> ;
     rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/kpi> ;
     rdfs:range rdf:langString ;
     skos:definition "What the measure counts in the scope described by this record's source."@en ;
@@ -160,7 +160,7 @@ dsbp:measureNature a owl:ObjectProperty ;
 
 dsbp:measurePopulation a owl:ObjectProperty ;
     rdfs:label "measure population"@en ;
-    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_rac2_tbldef2.asp> ;
+    dcterms:source <https://ec.europa.eu/eurostat/documents/3859598/13925930/KS-GQ-21-021-EN-N.pdf/143394de-e5a0-31ac-2c90-2aa9c15803f0> ;
     rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/kpi> ;
     skos:definition "Connects a measure to a published statement about what it counts or leaves out."@en .
 
@@ -4407,6 +4407,12 @@ m:DSBP-M-000014 a skos:Concept,
     dcterms:title "Table Definitions, Sources, and Explanatory Notes"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
+<https://www.eia.gov/dnav/pet/TblDefs/pet_pri_rac2_tbldef2.asp> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accessed live page, undated" ;
+    dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
+    dcterms:title "Table Definitions, Sources, and Explanatory Notes"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
 <https://www.eia.gov/dnav/pet/pet_pnp_capfuel_dcu_nus_a.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Release date 6/26/2026" ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
@@ -4526,6 +4532,12 @@ m:DSBP-M-000014 a skos:Concept,
     dcterms:publisher "Par Pacific Holdings, Inc."@en ;
     dcterms:title "Par Pacific Form 10-K FY2020 (glossary)"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
+
+<https://ec.europa.eu/eurostat/documents/3859598/13925930/KS-GQ-21-021-EN-N.pdf/143394de-e5a0-31ac-2c90-2aa9c15803f0> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2021 edition" ;
+    dcterms:publisher "Eurostat"@en ;
+    dcterms:title "European Statistical System handbook for quality and metadata reports"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
 
 <https://s29.q4cdn.com/769728925/files/doc_downloads/2025/10/2024_HF-Sinclair-Sustainability-Report.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "2024 report (published 2025)" ;
@@ -5599,12 +5611,6 @@ m:DSBP-M-000071 a skos:Concept,
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/input> ;
     dsbp:unitOfMeasure "miles" .
-
-<https://www.eia.gov/dnav/pet/TblDefs/pet_pri_rac2_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accessed live page, undated" ;
-    dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
-    dcterms:title "Table Definitions, Sources, and Explanatory Notes"@en ;
-    dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/tbldefs/pet_pnp_unc_tbldef2.asp> a dcterms:BibliographicResource ;
     dcterms:hasVersion "no date shown" ;

@@ -147,6 +147,7 @@ def main(research: Path, copy: bool = True) -> None:
     # The rows this batch opened in review round 1 (TinyFish fetch_content, 2026-12-02), each passage checked by
     # script to be an exact substring of the page text the fetch returned.
     quotes += [dict(r, access_date="2026-12-02", verdict="verified") for r in read(HERE / "opened-rows.csv")]
+    quotes += read(HERE / "population-method.csv")
     for q in quotes:
         q["url"] = SAME_SOURCE.get(q["url"], q["url"])
         if q["verdict"] == "failed":

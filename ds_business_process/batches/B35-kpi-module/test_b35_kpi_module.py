@@ -682,6 +682,10 @@ def k8(module: rdflib.Graph, source_records: rdflib.Graph, research: list[dict],
             src = module.value(f, DCTERMS.source)
             if src is None or str(src) not in cited:
                 fails.append(f"{r['key']}: its formula names no source the measure cites")
+        for record in module.objects(m, DS.measurePopulation):
+            sources = set(module.objects(record, DCTERMS.source))
+            if len(sources) != 1 or any(str(source) not in cited or d._public(records, source) for source in sources):
+                fails.append(f"{r['key']}: its population needs one complete public record cited by the measure")
         fails += [f"{r['key']}: {u} is not a complete public record" for u in cited
                   if d._public(records, URIRef(u))]
     return fails
@@ -848,7 +852,8 @@ def test_q28_keeps_the_boundaries_of_different_sources_separate(outputs):
 
 
 @pytest.mark.parametrize("defect", (
-    "two sources", "no boundary", "two owners", "direct note", "uncited source", "repeated source", "no language",
+    "two sources", "no sources", "no boundary", "two owners", "direct note", "uncited source",
+    "repeated source", "no language", "blank boundary", "non-measure owner",
 ))
 def test_population_shape_rejects_bad_records(defect, module, core, shapes, ids):
     broken = copy(module)
@@ -858,7 +863,10 @@ def test_population_shape_rejects_bad_records(defect, module, core, shapes, ids)
     source = broken.value(record, DCTERMS.source, any=False)
     unrelated = URIRef("https://example.org/unrelated")
     if defect == "two sources":
-        broken.add((record, DCTERMS.source, unrelated))
+        extra = next(x for x in broken.objects(measure, DCTERMS.source) if x != source)
+        broken.add((record, DCTERMS.source, extra))
+    elif defect == "no sources":
+        broken.remove((record, DCTERMS.source, None))
     elif defect == "no boundary":
         broken.remove((record, DS.includes, None))
         broken.remove((record, DS.excludes, None))
@@ -867,6 +875,7 @@ def test_population_shape_rejects_bad_records(defect, module, core, shapes, ids)
         broken.add((other, DCTERMS.source, source))
     elif defect == "direct note":
         broken.add((measure, DS.includes, Literal("A misplaced note.", lang="en")))
+        broken.set((measure, DCTERMS.source, source))
     elif defect == "uncited source":
         broken.set((record, DCTERMS.source, unrelated))
     elif defect == "repeated source":
@@ -876,14 +885,55 @@ def test_population_shape_rejects_bad_records(defect, module, core, shapes, ids)
         broken.add((duplicate, DS.includes, Literal("A repeated statement.", lang="en")))
     elif defect == "no language":
         broken.set((record, DS.includes, Literal("A note without a language.")))
+    elif defect == "blank boundary":
+        broken.set((record, DS.includes, Literal("   ", lang="en")))
+    elif defect == "non-measure owner":
+        broken.remove((measure, DS.measurePopulation, record))
+        broken.add((unrelated, DS.measurePopulation, record))
+        broken.add((unrelated, DCTERMS.source, source))
 
     import pyshacl
     ok, report, _ = pyshacl.validate(broken + core, shacl_graph=shapes, inference="none")
     assert not ok
-    assert any(b35.SHAPES_NS.PopulationRecord in set(report.objects(result, b35.SH.sourceShape))
-               or record in set(report.objects(result, b35.SH.focusNode))
-               or measure in set(report.objects(result, b35.SH.focusNode))
-               for result in report.objects(None, b35.SH.result))
+    focus = measure if defect == "direct note" else record
+    components = set()
+    for result in report.subjects(b35.SH.focusNode, focus):
+        components.update(report.objects(result, b35.SH.sourceConstraintComponent))
+    expected = {
+        "two sources": b35.SH.MaxCountConstraintComponent,
+        "no sources": b35.SH.MinCountConstraintComponent,
+        "no boundary": b35.SH.OrConstraintComponent,
+        "two owners": b35.SH.MaxCountConstraintComponent,
+        "direct note": b35.SH.MinCountConstraintComponent,
+        "uncited source": b35.SH.SPARQLConstraintComponent,
+        "repeated source": b35.SH.SPARQLConstraintComponent,
+        "no language": b35.SH.DatatypeConstraintComponent,
+        "blank boundary": b35.SH.PatternConstraintComponent,
+        "non-measure owner": b35.SH.ClassConstraintComponent,
+    }
+    assert expected[defect] in components
+
+
+def test_k8_rejects_a_population_source_the_measure_does_not_cite(module, source_records, research, ids):
+    broken = copy(module)
+    measure = by_key(broken, ids)["refiner-acquisition-cost"]
+    record = broken.value(measure, DS.measurePopulation, any=False)
+    broken.set((record, DCTERMS.source, URIRef("https://example.org/not-cited")))
+    assert any("its population" in failure for failure in k8(broken, source_records, research, ids))
+
+
+def test_builder_rejects_a_verified_passage_the_measure_did_not_cite(monkeypatch):
+    original = b35.read
+
+    def read(name):
+        if name == "populations.csv":
+            return [{"measure": "pipeline-serious-incidents", "quote": "WC4",
+                     "includes": "An out-of-scope definition", "excludes": ""}]
+        return original(name)
+
+    monkeypatch.setattr(b35, "read", read)
+    with pytest.raises(ValueError, match="needs a candidate measure and a verified passage"):
+        b35.build()
 
 
 def test_the_module_passes_checks_v1_to_v9(capsys):

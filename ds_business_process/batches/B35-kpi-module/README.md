@@ -2,7 +2,7 @@
 
 This batch builds the kpi module through the ontology skill's `references/new-module.md`. 1.2's kpi module (release 1.3.0) held 41 measure definitions in 8 kinds, most from one planning team's list. The owner asked for more than a move: every downstream measure the public evidence supports, each with one nature and one or more roles and a reason for each, each sitting in its process. So this batch builds the module from the KPI research's tables and maps 1.2's terms onto it.
 
-Status: applied as a candidate, DSBP-DEC-0110 (decided, delegated under DSBP-DEC-0040, after two review rounds and two quick checks). There is no release: the module's 1.0.0 waits for the owner's approval (`new-module.md`, rule 4). `build_candidate.py` writes the module, its shapes, manifest and change log under `../../ontology/kpi/`, the term map, approved list, files rows, measure IDs and process links under `../../migration/`, six competency-question queries and their answers under `../../regression/`, and `pending-repoint.csv` here.
+Status: applied as a candidate, DSBP-DEC-0110 (decided, delegated under DSBP-DEC-0040, after two review rounds and two quick checks). There is no release: the module's 1.0.0 waits for the owner's approval (`new-module.md`, rule 4). `build_candidate.py` writes the module, its shapes, manifest and change log under `../../ontology/kpi/`, the term map, approved list, files rows, measure IDs and process links under `../../migration/`, seven competency-question queries and their answers under `../../regression/`, and `pending-repoint.csv` here.
 
 ## The owner's rules this batch applies
 
@@ -59,7 +59,7 @@ Each measure has exactly one `dsbp:isMeasureOf` link: the process whose work it 
 
 `quotes.csv` holds every evidence row a measure or a code-list value cites, with its address, title, publisher, version, access date, verdict, tier, passage and read method. A measure cites the rows checked word for word on the opened page (verified or corrected); a measure with none cites its search snippets, allowed and marked (H-6): minimum volume commitment, third-party purchase volume and futures open interest. Failed rows are never cited. The quotations are each publisher's text, so `quotes.csv` stays out of the package.
 
-`sources.csv` lists the 205 sources this module describes. It also cites 29 sources described by the core and three described by the party module. The manifest records the dependency on the party module for source records. Several records still name a third-party host, as the address or in the publisher's name (filings.tools, EDGAR Online, Cornell LII, Business Wire, Yahoo Finance, Seeking Alpha, MarketScreener, The Motley Fool); they are owed a swap to the SEC, regulator or company address at release. Two official pages sit on a third-party host: the SASB standards on the IFRS Foundation's CloudFront address, and the GHG Protocol's help desk on Zendesk. `quotes.csv` uses one tier vocabulary: tier1, company, industry body (APQC, the IFRS Foundation's pages, a reproduction, an iso.org link), practitioner and vendor.
+`sources.csv` lists the 206 sources this module describes. It also cites 29 sources described by the core and three described by the party module. The manifest records the dependency on the party module for source records. Several records still name a third-party host, as the address or in the publisher's name (filings.tools, EDGAR Online, Cornell LII, Business Wire, Yahoo Finance, Seeking Alpha, MarketScreener, The Motley Fool); they are owed a swap to the SEC, regulator or company address at release. Two official pages sit on a third-party host: the SASB standards on the IFRS Foundation's CloudFront address, and the GHG Protocol's help desk on Zendesk. `quotes.csv` uses one tier vocabulary: tier1, company, industry body (APQC, the IFRS Foundation's pages, a reproduction, an iso.org link), practitioner and vendor.
 
 ## The map
 
@@ -67,7 +67,7 @@ Each measure has exactly one `dsbp:isMeasureOf` link: the process whose work it 
 
 ## Published population boundaries
 
-Question 28 reads each measure's published population record with its source. A record can state what the measure includes, what it excludes, or both. The draft covers the EIA refiner acquisition cost table and PHMSA's significant incident trend. The two statements on each record come from that record's cited publication. The eight company records remain in their own layer. The owner still needs to approve the profile, the initial coverage and the company record disposition (DSBP-DEC-0151).
+Question 28 reads each measure's published population record with its source. A record can state what the measure includes, what it excludes, or both. The draft covers the EIA refiner acquisition cost table and PHMSA's significant incident trend. The two statements on each record come from that record's cited publication. Eurostat's metadata handbook supports documenting the statistical population and explicit exclusions. The project defines its own RDF properties. The shape checks that each record has one measure owner. The eight company records remain in their own layer. The owner still needs to approve the profile, the initial coverage and the company record disposition (DSBP-DEC-0151).
 
 ## Deviations from the approved measure design
 

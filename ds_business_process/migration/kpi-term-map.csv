@@ -68,9 +68,9 @@ https://w3id.org/mpc/ontology/modules/kpi/planHorizon,,excluded,"a planning pers
 https://w3id.org/mpc/ontology/modules/kpi/planType,,excluded,"a planning persona's plan, tied to one team's tools; company layer (decision pack 2) (DSBP-DEC-0110)"
 https://w3id.org/mpc/ontology/modules/kpi/publicCounterpart,,excluded,it pointed at one company's evidence file; each measure now cites its public sources (DSBP-DEC-0110)
 https://w3id.org/mpc/ontology/modules/kpi/usedBy,,excluded,"who uses a measure is the audience link in the integration module (decision pack 1, decision 4) (DSBP-DEC-0110)"
-https://w3id.org/mpc/ontology/modules/population/excludes,https://w3id.org/ds-bp/ontology/excludes,modified,The public boundary moves to a published population record.
-https://w3id.org/mpc/ontology/modules/population/includes,https://w3id.org/ds-bp/ontology/includes,modified,The public boundary moves to a published population record.
-https://w3id.org/mpc/ontology/modules/population/populationEvidence,,excluded,The population record cites its published source with dcterms:source.
+https://w3id.org/mpc/ontology/modules/population/excludes,https://w3id.org/ds-bp/ontology/excludes,modified,The public boundary moves to a published population record (DSBP-DEC-0151).
+https://w3id.org/mpc/ontology/modules/population/includes,https://w3id.org/ds-bp/ontology/includes,modified,The public boundary moves to a published population record (DSBP-DEC-0151).
+https://w3id.org/mpc/ontology/modules/population/populationEvidence,,excluded,The population record cites its published source with dcterms:source (DSBP-DEC-0151).
 https://w3id.org/mpc/ontology/source/kpi-classification-evidence,,excluded,"an internal source of 1.2, not public; each measure now cites its public sources (DSBP-DEC-0110)"
 https://w3id.org/mpc/ontology/source/mpc-performance-measures-evidence,,excluded,"an internal source of 1.2, not public; each measure now cites its public sources (DSBP-DEC-0110)"
 https://w3id.org/mpc/ontology/source/planner-measure-list-2026-10-18,,excluded,"an internal source of 1.2, not public; each measure now cites its public sources (DSBP-DEC-0110)"

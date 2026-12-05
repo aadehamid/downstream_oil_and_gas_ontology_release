@@ -86,11 +86,15 @@ shp:PopulationRecord a sh:NodeShape ;
             sh:nodeKind sh:IRI ;
             sh:path dcterms:source ],
         [ sh:datatype rdf:langString ;
+            sh:languageIn ( "en" ) ;
+            sh:maxCount 1 ;
             sh:path dsbp:includes ;
-            sh:uniqueLang true ],
+            sh:pattern "\\S" ],
         [ sh:datatype rdf:langString ;
+            sh:languageIn ( "en" ) ;
+            sh:maxCount 1 ;
             sh:path dsbp:excludes ;
-            sh:uniqueLang true ] ;
+            sh:pattern "\\S" ] ;
     sh:sparql [ sh:message "A measure cites the population source and has only one population record per source" ;
             sh:select """SELECT $this WHERE {
       ?measure <https://w3id.org/ds-bp/ontology/measurePopulation> $this .
