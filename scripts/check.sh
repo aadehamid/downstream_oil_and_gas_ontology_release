@@ -315,7 +315,16 @@ run with_deps python scripts/build_docs_html.py --check
 if runs dsbp; then
   # The scoped check runs the code blocks of the DS_Business_Process documents only, and checks the tags, files and
   # parses of every other document without running them.
-  dsbp_docs="$(find ds_business_process -type f \( -name '*.md' -o -name '*.html' \) -not -path '*/__pycache__/*' | LC_ALL=C sort)"
+  dsbp_docs="$("$PYTHON" -c '
+import sys
+from pathlib import Path
+sys.path.insert(0, "scripts")
+from doc_snippets import documents, html_documents
+root = Path.cwd()
+for doc in sorted(documents(root) + html_documents(root)):
+    if doc.startswith("ds_business_process/"):
+        print(doc)
+')"
   DSBP_DOCS=(); while IFS= read -r d; do DSBP_DOCS+=("$d"); done <<<"$dsbp_docs"
   run with_deps python scripts/doc_snippets.py check "${DSBP_DOCS[@]}"
   run with_deps python scripts/doc_snippets.py check --static
