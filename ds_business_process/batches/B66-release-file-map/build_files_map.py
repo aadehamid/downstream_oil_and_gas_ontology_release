@@ -89,8 +89,7 @@ def indexed_targets(root, path, *, preview=False, expected_commit=None):
         manifest = json.loads(index_builder.read_package_file(root, manifest_path))
         for name in (*manifest["files"], manifest_path.name):
             files[f"releases/{module}/{name}"] = manifest_path.with_name(name).as_posix()
-    return files
-
+    return files, index.get("preview", False)
 
 
 def verified_viewer_targets(root, index, *, preview):
