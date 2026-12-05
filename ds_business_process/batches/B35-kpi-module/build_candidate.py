@@ -1360,8 +1360,8 @@ def file_rows() -> list[dict]:
     built = f"{DECISION} (built by batch B35)"
     later = f"{DECISION}; not built by batch B35: written with the module's first release (Step 10)"
     population_basis = f"{POPULATION_DECISION}, owner approved"
-    built_population = f"{population_basis} (built by batch B35)"
-    later_population = f"{population_basis}; not built by batch B35: written with the module's first release (Step 10)"
+    built_population = f"{POPULATION_DECISION}; implementation of the approved scope (built by batch B35)"
+    later_population = f"{POPULATION_DECISION}; implementation of the approved scope; not built by batch B35: written with the module's first release (Step 10)"
     history = "owner's card of 2026-12-02 (HC-3): \"Exclude, note the predecessor\""
     rows = [
         (f"{ba}/kpi/README.html", "migrate-generalized", "rebuilt", f"{kpi}/README.html", "the module's guide, "
