@@ -7,3 +7,9 @@ Question 53 reads primary and alternate keys from a validated export. The fixtur
 The competency tests cover questions 51 through 55 on a validated export. Question 51 uses the Party module as a named graph to establish which terms belong to it. Question 52 reads the recorded source-system link in either direction. Question 54 returns attributes with and without a recorded business term. Question 55 returns recorded implementations and leaves the link empty when the export records none.
 
 The predecessor file map, adapter and release package still need verification.
+
+## Fuel sustainability evidence
+
+[Question 55b](../../regression/queries/q55b-fuel-sustainability-evidence.rq) asks which operator recorded a fuel transaction and what evidence applies to the consignment. The [synthetic example](fixtures/fuel-sustainability-evidence.ttl) uses the existing Logical Model profile. It reads the transaction's energy and the declaration's covered energy in megajoules and reports the example declaration's life-cycle emissions in grams of carbon dioxide equivalent per megajoule. The operator declaration and the underlying certificate have different identifiers. The test requires the declaration to name the same consignment as the transaction.
+
+The example covers a few fields from the EU rules. Article 2(23) defines Proof of Sustainability, and Annex I lists information that accompanies the consignment and information specific to a transaction. The fixture uses local entity and field IRIs and synthetic values. Implementers need further fields and validation to apply the rules to a real deployment. [Implementing Regulation (EU) 2022/996, Article 2(23), Article 18 and Annex I](https://eur-lex.europa.eu/eli/reg_impl/2022/996/2025-02-24/eng)

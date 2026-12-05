@@ -1,0 +1,2 @@
+transaction,operator,consignment,energyMJ,proof,certificate,declaredEnergyMJ,emissionsPerMJ
+https://example.org/fuel-sustainability-fixture/exampleTransaction,https://example.org/fuel-sustainability-fixture/exampleOperator,https://example.org/fuel-sustainability-fixture/exampleConsignment,1000.0,https://example.org/fuel-sustainability-fixture/exampleProof,https://example.org/fuel-sustainability-fixture/exampleCertificate,1000.0,35.0
