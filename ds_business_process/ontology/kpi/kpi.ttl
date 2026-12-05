@@ -5401,7 +5401,7 @@ m:DSBP-M-000152 a skos:Concept,
     dcterms:hasVersion "Last updated Wednesday, August 27, 2025" ;
     dcterms:publisher "PHMSA (U.S. DOT)"@en ;
     dcterms:title "Pipeline Incident 20 Year Trends | PHMSA"@en ;
-    dsbp:accessDate "2026-12-02"^^xsd:date .
+    dsbp:accessDate "2026-12-04"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/0001558785/000155878518000019/cvrr2017form10-kx12312017.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "10-K for FY2017" ;

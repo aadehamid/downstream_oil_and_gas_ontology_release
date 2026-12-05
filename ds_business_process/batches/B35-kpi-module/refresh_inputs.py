@@ -8,7 +8,7 @@ The research folder is the project's `wave1/kpi/`, outside the repository. The s
 none the next neutral ID in `inputs/measure-ids.csv`, so an ID once given never moves; writes `quotes.csv`, the evidence
 rows the ready measures and the code lists cite, from the research's `evidence.csv`, this batch's own rows below and
 `opened-rows.csv` (the rows it opened in review round 1), with failed rows' passages blanked and one address for each
-source; and
+source. Rechecked rows replace the matching research rows, so the next refresh keeps the later passage. The script
 writes `sources.csv`, one record for each source a usable row is from that the core and the party module do not already
 describe. With `--prune`, after a build, it keeps only the source records the module cites. build_candidate.py reads only `inputs/`, `quotes.csv` and `sources.csv`, so its test needs no research folder.
 
@@ -115,6 +115,23 @@ def publisher(p: str) -> str:
     return re.sub(r"\s*\((?:via [^)]*|SEC EDGAR|SEC filing copy|SEC filing|10-K via [^)]*)\)", "", p).strip()
 
 
+def apply_rechecks(quotes: list[dict], rechecked: list[dict]) -> list[dict]:
+    by_id = {quote["id"]: quote for quote in quotes}
+    if len(by_id) != len(quotes):
+        raise ValueError("two quotes share an evidence ID")
+    seen = set()
+    for row in rechecked:
+        quote_id = row["id"]
+        old = by_id.get(quote_id)
+        if (quote_id in seen or old is None or old["url"] != row["url"]
+                or row["verdict"] not in ("verified", "corrected")
+                or row["access_date"] < old["access_date"] or not row["passage"].strip()):
+            raise ValueError(f"{quote_id}: recheck needs the same evidence ID and URL, a checked passage and a current date")
+        by_id[quote_id] = row
+        seen.add(quote_id)
+    return list(by_id.values())
+
+
 def main(research: Path, copy: bool = True) -> None:
     for name in COPIED if copy else ():
         shutil.copyfile(research / name, HERE / "inputs" / name)
@@ -152,6 +169,7 @@ def main(research: Path, copy: bool = True) -> None:
         q["url"] = SAME_SOURCE.get(q["url"], q["url"])
         if q["verdict"] == "failed":
             q["passage"] = ""  # a row that failed its check is never cited, so its text is not kept
+    quotes = apply_rechecks(quotes, read(HERE / "rechecked-rows.csv"))
     write(HERE / "quotes.csv", QUOTE_COLUMNS, quotes)
 
     core = rdflib.Graph().parse(DSBP_ROOT / "ontology" / "core" / "core.ttl")

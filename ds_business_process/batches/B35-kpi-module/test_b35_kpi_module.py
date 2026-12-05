@@ -857,6 +857,52 @@ def test_q28_keeps_the_boundaries_of_different_sources_separate(outputs):
     }
 
 
+def test_refresh_keeps_the_rechecked_phmsa_passage_and_source_date(tmp_path, monkeypatch):
+    from shutil import copytree, copyfile
+
+    monkeypatch.syspath_prepend(str(HERE))
+    import refresh_inputs
+
+    scratch_batch = tmp_path / "batch"
+    copytree(HERE / "inputs", scratch_batch / "inputs")
+    for name in ("opened-rows.csv", "population-method.csv", "rechecked-rows.csv"):
+        copyfile(HERE / name, scratch_batch / name)
+    monkeypatch.setattr(refresh_inputs, "HERE", scratch_batch)
+
+    rechecked, = read_csv(HERE / "rechecked-rows.csv")
+    research = tmp_path / "research"
+    research.mkdir()
+    fields = ("id", "final_url", "source_url", "title", "publisher", "date_or_version", "access_date",
+              "verify_verdict", "tier", "verified_passage", "passage", "read_method", "read_mode")
+    old = {key: rechecked[key] for key in ("id", "title", "publisher", "tier", "read_method")}
+    old.update(final_url=rechecked["url"], date_or_version=rechecked["version"], access_date="2026-12-02",
+               verify_verdict="verified", verified_passage="The earlier partial excerpt.")
+    with (research / "evidence.csv").open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer.writeheader()
+        writer.writerow(old)
+        writer.writerow({**old, "id": "WA92"})
+
+    refresh_inputs.main(research, copy=False)
+
+    quote, = [row for row in read_csv(scratch_batch / "quotes.csv") if row["id"] == "WC3"]
+    assert quote == rechecked
+    source, = [row for row in read_csv(scratch_batch / "sources.csv") if row["url"] == rechecked["url"]]
+    assert source["key"] == "kpi-wa92"
+    assert source["access_date"] == rechecked["access_date"] == "2026-12-04"
+    assert quote["read_method"] == "tinyfish-markdown"
+
+
+def test_owned_source_dates_match_the_latest_usable_passages():
+    quotes_by_url = {}
+    for row in read_csv(HERE / "quotes.csv"):
+        if row["verdict"] in {"verified", "corrected", "snippet"}:
+            quotes_by_url.setdefault(row["url"], []).append(row["access_date"])
+    for row in read_csv(HERE / "sources.csv"):
+        if row["url"] in quotes_by_url:
+            assert row["access_date"] == max(quotes_by_url[row["url"]]), row["url"]
+
+
 def test_q28_preserves_the_phmsa_significant_incident_trend_exclusions(module, outputs):
     rows = d.answer_rows(module, outputs["query:q28-measure-population"])[1]
     phmsa = [row for row in rows if row[0] == "DSBP-M-000094"]
