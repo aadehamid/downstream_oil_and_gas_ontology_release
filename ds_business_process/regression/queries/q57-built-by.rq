@@ -1,0 +1,11 @@
+# Q57. Which job or pipeline plan is designated to write each data object?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?object ?builder ?kind ?builderName WHERE {
+  ?object a/rdfs:subClassOf* dsbp:DataObject ; dsbp:builtBy ?builder .
+  ?builder a/rdfs:subClassOf* ?kind .
+  VALUES ?kind { dsbp:Job dsbp:Pipeline }
+  OPTIONAL { ?builder rdfs:label ?builderName }
+}
+ORDER BY ?object ?builder ?kind ?builderName

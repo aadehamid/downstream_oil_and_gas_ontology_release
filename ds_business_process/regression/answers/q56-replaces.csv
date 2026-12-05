@@ -1,0 +1,3 @@
+object,name,replaced,replacedName,design
+https://example.org/technical-asset-transition/currentTable,Current table,https://example.org/technical-asset-transition/previousTable,Previous table,https://example.org/technical-asset-transition/currentDesign
+https://example.org/technical-asset-transition/previousTable,Previous table,https://example.org/technical-asset-transition/archivedTable,,

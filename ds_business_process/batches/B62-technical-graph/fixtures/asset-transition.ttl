@@ -1,0 +1,30 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix ex: <https://example.org/technical-asset-transition/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix role: <https://w3id.org/ds-bp/ontology/relation-role/> .
+
+ex:currentTable a dsbp:Table ;
+    rdfs:label "Current table"@en ;
+    dsbp:builtBy ex:designatedPipeline ;
+    dcterms:replaces ex:previousTable ;
+    dcat:qualifiedRelation [
+        a dcat:Relationship ;
+        dcat:hadRole role:implements-design ;
+        dcterms:relation ex:currentDesign
+    ] .
+ex:designatedPipeline a dsbp:Pipeline ;
+    rdfs:label "Designated pipeline"@en .
+ex:previousTable a dsbp:Table ;
+    rdfs:label "Previous table"@en ;
+    dsbp:builtBy ex:designatedJob ;
+    dcterms:replaces ex:archivedTable .
+ex:designatedJob a dsbp:Job ;
+    rdfs:label "Designated job"@en .
+ex:archivedTable a dsbp:Table .
+
+# A derivation alone supplies neither a replacement nor a designated builder.
+ex:otherTable a dsbp:Table ;
+    prov:wasDerivedFrom ex:currentTable .

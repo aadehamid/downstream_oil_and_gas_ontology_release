@@ -1,0 +1,21 @@
+# Q56. Which data objects replace other data objects, and which designs do the replacements implement?
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX relation: <https://w3id.org/ds-bp/ontology/relation-role/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?object ?name ?replaced ?replacedName ?design WHERE {
+  ?object a/rdfs:subClassOf* dsbp:DataObject ; dcterms:replaces ?replaced .
+  ?replaced a/rdfs:subClassOf* dsbp:DataObject .
+  OPTIONAL { ?object rdfs:label ?name }
+  OPTIONAL { ?replaced rdfs:label ?replacedName }
+  OPTIONAL {
+    ?object dcat:qualifiedRelation [
+      a dcat:Relationship ;
+      dcat:hadRole relation:implements-design ;
+      dcterms:relation ?design
+    ] .
+  }
+}
+ORDER BY ?object ?name ?replaced ?replacedName ?design

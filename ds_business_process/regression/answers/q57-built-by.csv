@@ -1,0 +1,3 @@
+object,builder,kind,builderName
+https://example.org/technical-asset-transition/currentTable,https://example.org/technical-asset-transition/designatedPipeline,https://w3id.org/ds-bp/ontology/Pipeline,Designated pipeline
+https://example.org/technical-asset-transition/previousTable,https://example.org/technical-asset-transition/designatedJob,https://w3id.org/ds-bp/ontology/Job,Designated job
