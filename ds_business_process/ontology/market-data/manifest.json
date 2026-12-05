@@ -17,6 +17,11 @@
     "kpi": {
       "path": "ds_business_process/ontology/kpi/kpi.ttl",
       "version": "the working kpi module"
+    },
+    "party": {
+      "path": "ds_business_process/ontology/party/party.ttl",
+      "version": "the working party module",
+      "purpose": "public source record for the EIA Petroleum Marketing Monthly glossary"
     }
   },
   "triples": 707,

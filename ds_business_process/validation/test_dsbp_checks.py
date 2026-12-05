@@ -1933,3 +1933,46 @@ def test_v9_empty_kpi_waiting_list_checks_the_graph_independently(tmp_path):
                for issue in d.competency_questions(graph, queries, answers))
     (answers / "q33c-waiting-links.csv").write_text("wrong_header\n", encoding="utf-8")
     assert any("records no rows" in issue for issue in d.competency_questions(graph, queries, answers))
+
+
+def test_shared_bibliography_rejects_metadata_loss_and_preserves_citations():
+    source = URIRef("https://example.org/public-definition")
+    term = URIRef("https://example.org/term")
+    owner = rdflib.Graph()
+    owner.add((source, RDF.type, DCTERMS.BibliographicResource))
+    owner.add((source, DCTERMS.title, Literal("Public definition")))
+    owner.add((source, DCTERMS.publisher, Literal("Example publisher")))
+    owner.add((source, DCTERMS.issued, Literal("2025-01-01", datatype=XSD.date)))
+    owner.add((source, d.DSBP.accessDate, Literal("2026-11-26", datatype=XSD.date)))
+    consumer = rdflib.Graph() + owner
+    consumer.set((source, d.DSBP.accessDate, Literal("2026-11-27", datatype=XSD.date)))
+    citation = (term, DCTERMS.source, source)
+    consumer.add(citation)
+    edge = (source, DCTERMS.identifier, Literal("extra-edition-record"))
+    consumer.add(edge)
+    with pytest.raises(ValueError, match="metadata does not agree"):
+        d.reuse_public_bibliography(consumer, owner, source)
+    assert edge in consumer
+    consumer.remove(edge)
+    d.reuse_public_bibliography(consumer, owner, source)
+    assert set(consumer) == {citation}
+
+
+def test_complete_package_bibliography_validates_ownership_and_declared_dependencies():
+    source = URIRef("https://example.org/public-definition")
+    description = (source, RDF.type, DCTERMS.BibliographicResource)
+    owner = rdflib.Graph().add(description)
+    consumer = rdflib.Graph().add((URIRef("https://example.org/term"), DCTERMS.source, source))
+    graphs = {"owner": owner, "consumer": consumer}
+    direct = {"owner": set(), "consumer": {"owner"}}
+    assert d.package_bibliography(graphs, direct) == []
+    assert d.package_bibliography(graphs, {"owner": set(), "consumer": set()}) == [
+        f"consumer: declare owner as a direct bibliography dependency for {source}."
+    ]
+    consumer.add(description)
+    assert d.package_bibliography(graphs, direct) == [
+        f"{source}: bibliography is declared by consumer and owner."
+    ]
+    consumer.remove(description)
+    owner.remove(description)
+    assert d.package_bibliography(graphs, direct) == [f"consumer: no selected bibliography record for {source}."]

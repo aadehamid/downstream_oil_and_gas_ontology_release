@@ -621,7 +621,7 @@ def test_transport_uses_the_canonical_marine_source(built):
     artifacts = transport.build(graph)
     mode = rdflib.Graph().parse(data=artifacts["transport-mode.ttl"], format="turtle")
     assert list(mode.subjects(DCTERMS.source, transport.RULE))
-    assert list(graph.predicate_objects(transport.RULE))
+    assert not d._public(graph, transport.RULE)
     assert not list(mode.predicate_objects(transport.RULE))
     for owner, source in transport.SHARED.items():
         owner_graph = d.load(DSBP_ROOT / "ontology" / owner / f"{owner}.ttl")

@@ -24,9 +24,11 @@ MODULE_DIR = PROJECT / "ontology"
 NOTICE = HERE.parent / "B75-release-rights/APQC-NOTICE.txt"
 RIGHTS = "Pre-release working copy. On release this module is licensed under CC BY 4.0."
 
+sys.path.insert(0, str(PROJECT / "validation"))
 sys.path.insert(0, str(REPO / "skills/ontology/scripts"))
 import build_catalog  # noqa: E402
 import build_package  # noqa: E402
+from dsbp_checks import package_bibliography  # noqa: E402
 
 CORE_SPEC = importlib.util.spec_from_file_location(
     "assembly_core", HERE.parent / "B70-core-release-shapes/stage_core.py")
@@ -81,6 +83,10 @@ def assemble(out, version):
     commit = git("rev-parse", "HEAD")
     planned = inputs()
     order = list(assembly_order(planned))
+    graphs = {module: Graph().parse(source) for module, (source, _, _) in planned.items()}
+    dependencies = {module: requires for module, (_, _, requires) in planned.items()}
+    if failures := package_bibliography(graphs, dependencies):
+        raise ValueError("Package bibliography:\n" + "\n".join(failures))
     out.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=out.parent) as temp:
         temp = Path(temp)
@@ -91,7 +97,7 @@ def assemble(out, version):
         pins = {}
         for module in order:
             source, shapes, dependencies = planned[module]
-            graph = Graph().parse(source)
+            graph = graphs[module]
             selected_source = source
             if module == "core":
                 graph = core_stage.prepare_core(graph)

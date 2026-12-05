@@ -1099,10 +1099,33 @@ def reuse_public_bibliography(consumer: rdflib.Graph, owner: rdflib.Graph, sourc
         raise ValueError(f"The owning module must supply the complete public bibliography for {source}.")
     if (None, DCTERMS.source, source) not in consumer:
         raise ValueError(f"The consumer must cite the shared source {source}.")
-    for predicate in (DCTERMS.title, DCTERMS.publisher, DCTERMS.hasVersion, DCTERMS.issued):
-        if set(consumer.objects(source, predicate)) != set(owner.objects(source, predicate)):
-            raise ValueError(f"Shared source metadata does not agree for {source}: {predicate}.")
+    local = set(consumer.predicate_objects(source))
+    shared = set(owner.predicate_objects(source))
+    local_edition = {fact for fact in local if fact[0] != DSBP.accessDate}
+    shared_edition = {fact for fact in shared if fact[0] != DSBP.accessDate}
+    if local_edition != shared_edition:
+        raise ValueError(f"Shared source metadata does not agree for {source}.")
     consumer.remove((source, None, None))
+
+
+def package_bibliography(graphs: dict[str, rdflib.Graph], dependencies: dict[str, set[str]]) -> list[str]:
+    """Require one source owner and a direct dependency for each cross-module citation."""
+    owners = {}
+    failures = []
+    for module, graph in sorted(graphs.items()):
+        for source in sorted(set(graph.subjects(RDF.type, DCTERMS.BibliographicResource)), key=str):
+            if source in owners:
+                failures.append(f"{source}: bibliography is declared by {owners[source]} and {module}.")
+            else:
+                owners[source] = module
+    for module, graph in sorted(graphs.items()):
+        for source in sorted(set(graph.objects(None, DCTERMS.source)), key=str):
+            owner = owners.get(source)
+            if owner is None:
+                failures.append(f"{module}: no selected bibliography record for {source}.")
+            elif owner != module and owner not in dependencies[module]:
+                failures.append(f"{module}: declare {owner} as a direct bibliography dependency for {source}.")
+    return failures
 
 
 def _unmoved(iri: str, ns: rdflib.Namespace) -> str:
