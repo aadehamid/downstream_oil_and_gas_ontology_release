@@ -21,6 +21,7 @@ DCAT = Namespace("http://www.w3.org/ns/dcat#")
 MODULE_ROOT = "https://w3id.org/ds-bp/ontology/modules/"
 APQC_SOURCE = URIRef("https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2")
 APQC_RIGHTS = Literal("Used with attribution per the APQC/IBM license.", lang="en")
+CORE_REPORTS = {"canonical-facts.csv", "counts.json"}
 NOTICE_NAME = "APQC-NOTICE.txt"
 NOTICE = Path(__file__).with_name(NOTICE_NAME)
 
@@ -194,7 +195,7 @@ def check_catalog(graph, row, issued, expected_rights, where):
     distributions = set(graph.objects(dataset, DCAT.distribution))
     names = {f"{module}.ttl", f"{module}.jsonld", "shapes.ttl"}
     if module == "core":
-        names.update(("canonical-facts.csv", "counts.json"))
+        names.update(CORE_REPORTS)
     expected = {URIRef(f"{MODULE_ROOT}{module}/releases/{version}/{name}") for name in names}
     notice = URIRef(f"{MODULE_ROOT}{module}/releases/{version}/{NOTICE_NAME}")
     if distributions != expected:
@@ -231,6 +232,12 @@ def check(source, index, preview=False):
         issued = manifest_issued(module, manifest, preview)
         folder = Path("releases") / module / version
         files = manifest["files"]
+        if module == "core":
+            missing = sorted(CORE_REPORTS - files.keys())
+            if missing:
+                raise ValueError(f"core: the package manifest must list both Core reports: {', '.join(missing)}")
+            for name in sorted(CORE_REPORTS):
+                read_regular(source, folder / name, files[name])
         if NOTICE_NAME not in files or read_regular(source, folder / NOTICE_NAME, files[NOTICE_NAME]) != notice:
             raise ValueError(f"{module}: the package must carry the exact {NOTICE_NAME}")
         ontology, jsonld = f"{module}.ttl", f"{module}.jsonld"

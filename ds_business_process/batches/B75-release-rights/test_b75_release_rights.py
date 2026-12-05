@@ -276,3 +276,39 @@ def test_structured_rights_match_ontology_across_package_catalogs(tmp_path):
     catalog.write_bytes(data.replace(b"See the accompanying notice", b"Different terms"))
     with pytest.raises(ValueError, match="must carry the ontology header rights"):
         RIGHTS.check(tmp_path, index(tmp_path, pins), preview=True)
+
+
+@pytest.mark.parametrize("name", ["canonical-facts.csv", "counts.json"])
+def test_core_report_cannot_be_removed_from_a_resealed_manifest(tmp_path, name):
+    pins = assemble(tmp_path)
+    folder = tmp_path / "releases/core" / pins["core"]
+    manifest_file = folder / "manifest.json"
+    manifest = json.loads(manifest_file.read_bytes())
+    del manifest["files"][name]
+    manifest_file.write_text(json.dumps(manifest), encoding="utf-8")
+    (folder / name).unlink()
+
+    # Keep the catalogue claims intact and rebuild the file index from this broken package.
+    with pytest.raises(ValueError, match=f"the package manifest must list both Core reports: {name}"):
+        RIGHTS.check(tmp_path, index(tmp_path, pins), preview=True)
+
+
+def test_core_report_download_enforces_the_owning_package_and_notice(tmp_path):
+    pins = assemble(tmp_path, complete=True)
+    catalog = tmp_path / "releases/catalog.ttl"
+    graph = Graph().parse(catalog)
+    report = URIRef(f"{RIGHTS.MODULE_ROOT}core/releases/{pins['core']}/counts.json")
+    notice = URIRef(f"{RIGHTS.MODULE_ROOT}core/releases/{pins['core']}/{RIGHTS.NOTICE_NAME}")
+    citation = (report, DCTERMS.references, notice)
+    assert citation in graph
+    graph.remove(citation)
+    graph.serialize(catalog, format="turtle")
+    with pytest.raises(ValueError, match="link each distribution"):
+        RIGHTS.check(tmp_path, index(tmp_path, pins), preview=True)
+
+    graph.add(citation)
+    wrong_dataset = URIRef(f"{RIGHTS.MODULE_ROOT}party/{pins['party']}")
+    graph.add((wrong_dataset, RIGHTS.DCAT.distribution, report))
+    graph.serialize(catalog, format="turtle")
+    with pytest.raises(ValueError, match="expected packaged distributions"):
+        RIGHTS.check(tmp_path, index(tmp_path, pins), preview=True)
