@@ -5360,7 +5360,7 @@ m:DSBP-M-000152 a skos:Concept,
 <https://www.iosco.org/library/pubdocs/pdf/IOSCOPD391.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "5 October 2012" ;
     dcterms:publisher "IOSCO"@en ;
-    dcterms:title "Principles for Oil Price Reporting Agencies, Final Report FR06/12, Appendix A Glossary"@en ;
+    dcterms:title "Principles for Oil Price Reporting Agencies - Final Report"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.pbfenergy.com/wp-content/uploads/2026/08/2025-PBF-Energy-Sustainability-Data-Supplement.pdf> a dcterms:BibliographicResource ;

@@ -180,12 +180,17 @@ REGISTER = "ds_business_process/registers/decision-register.md"
 
 
 def test_a_test_that_read_the_register_runs_again_when_the_register_changes():
-    m = s.read_manifest()
-    assert REGISTER in m.drops[DECISION_ROW_TEST]  # freeze saw the test read the register
-    changed = lambda p: "0" * 64 if p == REGISTER else s.sha256(p)  # noqa: E731
-    left_out = s.droppable(m, sha=changed)
-    assert DECISION_ROW_TEST not in left_out
-    assert not [t for t in left_out if REGISTER in m.drops[t]]
+    recorded = s.read_manifest()
+    dependencies = recorded.drops[DECISION_ROW_TEST]
+    assert REGISTER in dependencies  # freeze saw the test read the register
+    hashes = {p: s.sha256(p) for b in s.chain()[:-1] for p in s.folder_files(b)}
+    fresh = s.Manifest(hashes, {p: s.sha256(p) for p in dependencies}, {DECISION_ROW_TEST: dependencies})
+    assert DECISION_ROW_TEST in s.droppable(fresh)
+
+    def changed(path):
+        return "0" * 64 if path == REGISTER else s.sha256(path)
+
+    assert DECISION_ROW_TEST not in s.droppable(fresh, sha=changed)
 
 
 def _copy(tmp_path) -> Path:
