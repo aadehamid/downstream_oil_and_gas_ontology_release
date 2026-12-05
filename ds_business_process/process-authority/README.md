@@ -12,4 +12,4 @@ From the repository root, run the exporter with RDFLib installed.
 uv run --no-project --with rdflib==7.6.0 python ds_business_process/process-authority/build_value_streams.py
 ```
 
-Use `--out-dir` for a separate output folder. Use `--ontology-root` to supply a folder that has each input module at `<module>/<module>.ttl`. Validate the files with [the JSON Schema](schema/value_stream.schema.json).
+Use `--out-dir` for a separate output folder. Use `--ontology-root` to supply a folder that has the Value Stream, Core, Data Product and KPI Turtle inputs at `<module>/<module>.ttl`. Validate the files with [the JSON Schema](schema/value_stream.schema.json).

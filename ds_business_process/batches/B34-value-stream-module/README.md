@@ -83,7 +83,7 @@ The retail term cites the EIA gasoline price page, WorkSafeBC and NIST Handbook 
 
 - 1.2's value-stream builder, source graph, vocabulary, shapes and test are superseded by this batch's script, module, shapes and test.
 - The two process-authority JSON files and their schema are available through the [Value Stream export](../../process-authority/README.md).
-- 1.2's module README and its HTML, and the release's catalog and JSON-LD, migrate too; they are built later.
+- The generalized module guide is available in Markdown and HTML. The catalog and JSON-LD are built with the release.
 - The 7 rows of the module's release history (its change log and release 1.1.0) are superseded. They cite HC-3, the owner's card: "Exclude, note the predecessor".
 
 The module's new change log opens with one line naming 1.2's value-stream release 1.2.0 and the migration map, as HC-3 asks.
