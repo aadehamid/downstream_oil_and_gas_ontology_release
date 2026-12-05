@@ -1338,8 +1338,8 @@ def row(ident: str) -> str:
 
 
 @pytest.fixture(scope="module")
-def counts(module, pending, map_rows):
-    m = json.loads((KPI_DIR / "manifest.json").read_text(encoding="utf-8"))["measures"]
+def counts(outputs, pending, map_rows):
+    m = json.loads(outputs["manifest"])["measures"]
     return {**m, "rows": len(map_rows), "missing": len({p["gap_process"] for p in pending})}
 
 
