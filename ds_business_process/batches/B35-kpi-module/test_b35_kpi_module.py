@@ -935,6 +935,29 @@ def test_owned_source_dates_match_the_latest_opened_passage():
         assert row["access_date"] == max(opened_by_url.get(url) or snippets_by_url[url]), url
 
 
+def test_refresh_separates_the_publisher_version_from_the_latest_read_date(monkeypatch):
+    monkeypatch.syspath_prepend(str(HERE))
+    import refresh_inputs
+
+    earlier, = read_csv(HERE / "rechecked-rows.csv")
+    earlier = dict(earlier, access_date="2026-12-02", version="Revision 2")
+    latest = dict(earlier, id="WE44", access_date="2026-12-04", version="accessed 2026-12-04")
+    snippet = dict(latest, id="WE45", access_date="2026-12-05", version="Revision 3", verdict="snippet")
+    source, = refresh_inputs.source_records([earlier, latest, snippet], set())
+    assert (source["version"], source["access_date"]) == ("Revision 2", "2026-12-04")
+    unknown, = refresh_inputs.source_records([latest, snippet], set())
+    assert (unknown["version"], unknown["access_date"]) == ("no version or date shown", "2026-12-04")
+
+
+def test_eia_table_definition_records_keep_their_publisher_notes(module):
+    sources = {row["key"]: row for row in read_csv(HERE / "sources.csv")}
+    for key, version in (("kpi-a1", "no date shown"), ("kpi-c7", "undated on page")):
+        source = sources[key]
+        assert source["access_date"] == "2026-12-02"
+        assert source["version"] == version
+        assert set(module.objects(URIRef(source["url"]), DCTERMS.hasVersion)) == {Literal(version)}
+
+
 def test_owned_source_records_reproduce_from_the_committed_quotes(monkeypatch):
     monkeypatch.syspath_prepend(str(HERE))
     import refresh_inputs

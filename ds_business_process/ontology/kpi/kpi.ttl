@@ -196,7 +196,7 @@ dsbp:unitOfMeasure a owl:DatatypeProperty ;
     skos:definition "The unit the measure's values are stated in, in words, such as barrels per day."@en .
 
 <http://cftc.gov/MarketReports/CommitmentsofTraders/DisaggregatedExplanatoryNotes> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "current web page (accessed 2026-12-02)" ;
+    dcterms:hasVersion "current web page" ;
     dcterms:publisher "U.S. Commodity Futures Trading Commission"@en ;
     dcterms:title "Disaggregated Explanatory Notes"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
@@ -208,7 +208,7 @@ dsbp:unitOfMeasure a owl:DatatypeProperty ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://cftc.gov/MarketReports/CommitmentsofTraders/ExplanatoryNotes> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "current web page (accessed 2026-12-02)" ;
+    dcterms:hasVersion "current web page" ;
     dcterms:publisher "U.S. Commodity Futures Trading Commission"@en ;
     dcterms:title "Explanatory Notes (Commitments of Traders)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
@@ -3693,7 +3693,7 @@ m:DSBP-M-000171 a skos:Concept,
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.apqc.org/How-Do-You-Benchmark-Process-Efficiency> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "web page, accessed 2026-12-02" ;
+    dcterms:hasVersion "web page" ;
     dcterms:publisher "APQC"@en ;
     dcterms:title "How Do You Benchmark Process Efficiency?"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
@@ -3717,7 +3717,7 @@ m:DSBP-M-000171 a skos:Concept,
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-17/chapter-II/part-244/section-244.101> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR current as displayed, accessed 2026-12-02" ;
+    dcterms:hasVersion "eCFR current as displayed" ;
     dcterms:publisher "U.S. SEC via eCFR"@en ;
     dcterms:title "17 CFR 244.101 Definitions (Regulation G)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
@@ -3777,7 +3777,7 @@ m:DSBP-M-000171 a skos:Concept,
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-F/section-195.446> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR current as accessed 2026-12-02" ;
+    dcterms:hasVersion "eCFR current" ;
     dcterms:publisher "PHMSA via eCFR"@en ;
     dcterms:title "49 CFR 195.446 Control room management"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
@@ -3849,13 +3849,13 @@ m:DSBP-M-000171 a skos:Concept,
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/finance/markets/crudeoil/financial_markets.php> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accessed 2026-12-01" ;
+    dcterms:hasVersion "no version or date shown" ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:title "What drives crude oil prices: Financial Markets"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.eia.gov/finance/markets/crudeoil/spot_prices.php> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accessed 2026-12-01" ;
+    dcterms:hasVersion "no version or date shown" ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:title "What drives crude oil prices: Spot Prices"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
@@ -3891,7 +3891,7 @@ m:DSBP-M-000171 a skos:Concept,
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.eia.gov/tools/glossary/index.php?id=Processing%20gain> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accessed 2026-12-02" ;
+    dcterms:hasVersion "no version or date shown" ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:title "EIA Glossary: Processing gain"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
@@ -3915,7 +3915,7 @@ m:DSBP-M-000171 a skos:Concept,
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.energystar.gov/industrial_plants/earn-recognition/plant-certification/how-to-apply> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accessed 2026-12-01" ;
+    dcterms:hasVersion "no version or date shown" ;
     dcterms:publisher "U.S. EPA ENERGY STAR"@en ;
     dcterms:title "How to Apply for Plant Certification"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
@@ -3927,7 +3927,7 @@ m:DSBP-M-000171 a skos:Concept,
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.epa.gov/ghgreporting/subpart-y-petroleum-refineries> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "web page, accessed 2026-12-01" ;
+    dcterms:hasVersion "web page" ;
     dcterms:publisher "U.S. EPA Greenhouse Gas Reporting Program"@en ;
     dcterms:title "Subpart Y - Petroleum Refineries"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
@@ -3945,7 +3945,7 @@ m:DSBP-M-000171 a skos:Concept,
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.irs.gov/businesses/small-businesses-self-employed/excise-summary-terminal-activity-reporting-system-exstars> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "live page, undated, accessed 2026-12-02" ;
+    dcterms:hasVersion "live page, undated" ;
     dcterms:publisher "Internal Revenue Service"@en ;
     dcterms:title "Excise Summary Terminal Activity Reporting System (ExSTARS)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
@@ -3963,7 +3963,7 @@ m:DSBP-M-000171 a skos:Concept,
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.oregon.gov/deq/ghgp/cfp/pages/cfp-overview.aspx> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "undated page, accessed 2026-12-02" ;
+    dcterms:hasVersion "undated page" ;
     dcterms:publisher "Oregon Department of Environmental Quality"@en ;
     dcterms:title "Clean Fuels Program Overview"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
@@ -4203,7 +4203,7 @@ m:DSBP-M-000171 a skos:Concept,
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.solomoninsight.com/blog/turnaround-maintenance-insights> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "blog, accessed 2026-12-01" ;
+    dcterms:hasVersion "blog" ;
     dcterms:publisher "Solomon (HSB Solomon Associates)"@en ;
     dcterms:title "Turnaround Maintenance Insights"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
@@ -4227,7 +4227,7 @@ m:DSBP-M-000171 a skos:Concept,
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://ghgptechassistance.zendesk.com/hc/en-us/articles/27680240285460-How-does-the-GHG-Protocol-define-and-categorize-emissions> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "web page, accessed 2026-12-01" ;
+    dcterms:hasVersion "web page" ;
     dcterms:publisher "GHG Protocol (WRI/WBCSD)"@en ;
     dcterms:title "Corporate Standard Frequently Asked Questions"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
@@ -4324,7 +4324,7 @@ m:DSBP-M-000014 a skos:Concept,
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.bls.gov/iif/definitions/occupational-safety-and-health-definitions.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "web page, accessed 2026-12-01" ;
+    dcterms:hasVersion "web page" ;
     dcterms:publisher "U.S. Bureau of Labor Statistics"@en ;
     dcterms:title "Occupational Safety and Health Definitions"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
@@ -4450,7 +4450,7 @@ m:DSBP-M-000014 a skos:Concept,
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.eia.gov/tools/glossary/index.php?id=spot+price> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "glossary, accessed 2026-12-01" ;
+    dcterms:hasVersion "glossary" ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:title "Glossary: Spot price"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
@@ -5477,7 +5477,7 @@ m:DSBP-M-000030 a skos:Concept,
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/TblDefs/pet_pnp_inpt2_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accessed 2026-12-02" ;
+    dcterms:hasVersion "accessed live page, undated" ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:title "Table Definitions, Sources, and Explanatory Notes (Refinery & Blender Net Input)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
@@ -5613,7 +5613,7 @@ m:DSBP-M-000071 a skos:Concept,
     dsbp:unitOfMeasure "miles" .
 
 <https://www.eia.gov/dnav/pet/tbldefs/pet_pnp_unc_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accessed 2026-12-02" ;
+    dcterms:hasVersion "no date shown" ;
     dcterms:publisher "U.S. EIA"@en ;
     dcterms:title "Table Definitions, Sources, and Explanatory Notes (Refinery Utilization and Capacity)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
@@ -5701,7 +5701,7 @@ m:DSBP-M-000029 a skos:Concept,
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/TblDefs/pet_sum_sndw_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accessed 2026-12-02" ;
+    dcterms:hasVersion "undated on page" ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:title "Table Definitions, Sources, and Explanatory Notes (Weekly Supply Estimates)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
@@ -5814,7 +5814,7 @@ dsbp:ConstructionKind a skos:ConceptScheme ;
     skos:topConceptOf dsbp:Direction .
 
 <https://www.idemitsu.com/en/sustainability/comparative_table/sasb/index.html> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "web page, accessed 2026-12-02" ;
+    dcterms:hasVersion "web page" ;
     dcterms:publisher "Idemitsu Kosan"@en ;
     dcterms:title "SASB comparison table"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
