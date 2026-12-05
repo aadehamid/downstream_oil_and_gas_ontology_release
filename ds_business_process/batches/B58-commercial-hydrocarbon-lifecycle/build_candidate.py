@@ -85,6 +85,20 @@ def apply_reviewed_annotations(graph, reviewed, dependencies):
     return terms, new_sources
 
 
+def withhold_unsupported_flows(graph):
+    with (HERE / "flow-dispositions.csv").open(encoding="utf-8", newline="") as file:
+        rows = list(csv.DictReader(file))
+    for row in rows:
+        triple = (
+            DSBP[f"value-stream-process/{row['subject']}"],
+            DSBP[row["predicate"]],
+            DSBP[f"value-stream-process/{row['object']}"],
+        )
+        if row["status"] != "withheld" or row["decision"] != "DSBP-DEC-0158" or triple not in graph:
+            raise ValueError(f"Unknown or already applied Lifecycle flow disposition: {row}")
+        graph.remove(triple)
+
+
 def build():
     outputs = b57.build()
     graph = Graph().parse(data=outputs["module"], format="turtle")
@@ -105,6 +119,7 @@ def build():
     if len(note) != 1 or value is None:
         raise ValueError("Expected exactly the reviewed Order to Cash editorial note")
     graph.set((otc, SKOS.note, value))
+    withhold_unsupported_flows(graph)
     module = graph.serialize(format="turtle")
     manifest["decisions"].extend(f"DSBP-DEC-{number:04d}" for number in range(146, 150))
     manifest["evidence"] = (
@@ -112,7 +127,7 @@ def build():
         "Each value-stream process realizes retained core processes. Public evidence varies by target."
     )
     del manifest["owed"]["definition-review"]
-    manifest["owed"]["lifecycle-flows"] = "Decide the release disposition of three inherited Lifecycle flow assertions."
+    manifest["decisions"].append("DSBP-DEC-0158")
     manifest["triples"] = len(graph)
     manifest["files"]["value-stream.ttl"] = hashlib.sha256(module.encode("utf-8")).hexdigest()
     approved = set(outputs["approved"].splitlines()) | {str(item) for item in terms | new_sources}
@@ -123,7 +138,8 @@ def build():
         "approved": "".join(f"{item}\n" for item in sorted(approved)),
         "changelog": outputs["changelog"] + (
             "- Batch B58: Apply the reviewed Commercial Hydrocarbon Lifecycle definitions and public sources. "
-            "The inherited relationships keep their working status pending the release disposition.\n"
+            "Withhold three unsupported inherited flow assertions under DSBP-DEC-0158. "
+            "See `batches/B58-commercial-hydrocarbon-lifecycle/flow-dispositions.csv`.\n"
         ),
     }
 

@@ -24,7 +24,7 @@ def test_the_written_files_match_the_build(outputs):
         assert path.read_bytes() == outputs[name].encode("utf-8")
 
 
-def test_lifecycle_has_the_reviewed_terms_and_no_new_relationships(outputs):
+def test_lifecycle_has_the_reviewed_terms_and_withholds_only_the_three_decided_flows(outputs):
     after = Graph().parse(data=outputs["module"], format="turtle")
     before = Graph().parse(data=builder.b57.build()["module"], format="turtle")
     reviewed = Graph().parse(HERE / "reviewed-lifecycle.ttl")
@@ -33,8 +33,18 @@ def test_lifecycle_has_the_reviewed_terms_and_no_new_relationships(outputs):
     assert all(set(reviewed.predicate_objects(term)) <= set(after.predicate_objects(term)) for term in terms)
     common_predicates = builder.STREAM_ANNOTATIONS
     otc_note = (builder.DSBP["stream/order-to-cash"], SKOS.note)
-    assert all((predicate in common_predicates and subject in terms) or (subject, predicate) == otc_note
-               for subject, predicate, _ in before - after)
+    ns = builder.DSBP
+    expected_removed = {
+        (ns["value-stream-process/performance-tracking-analysis"], ns.feeds,
+         ns["value-stream-process/market-intelligence-planning"]),
+        (ns["value-stream-process/rack-price-setting"], ns.informs,
+         ns["value-stream-process/risk-management-position-monitoring"]),
+        (ns["value-stream-process/settlement-post-trade-reconciliation"], ns.loopsTo,
+         ns["value-stream-process/market-intelligence-planning"]),
+    }
+    removed_relationships = {(s, p, o) for s, p, o in before - after
+                             if not ((s in terms and p in common_predicates) or (s, p) == otc_note)}
+    assert removed_relationships == expected_removed
     assert all(predicate in common_predicates or (None, DCTERMS.source, subject) in reviewed
                for subject, predicate, _ in after - before)
 
@@ -71,4 +81,4 @@ def test_lifecycle_preserves_competency_answers_and_conforms(outputs):
     ) == []
     manifest = json.loads(outputs["manifest"])
     assert set(manifest["requires"]) == set(builder.DEPENDENCIES)
-    assert "lifecycle-flows" in manifest["owed"]
+    assert "DSBP-DEC-0158" in manifest["decisions"]

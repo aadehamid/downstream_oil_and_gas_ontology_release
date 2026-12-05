@@ -38,7 +38,8 @@
     "DSBP-DEC-0146",
     "DSBP-DEC-0147",
     "DSBP-DEC-0148",
-    "DSBP-DEC-0149"
+    "DSBP-DEC-0149",
+    "DSBP-DEC-0158"
   ],
   "questions": {
     "10": [
@@ -50,13 +51,12 @@
   "owed": {
     "backcasting": "Repoint the capability when the core Backcasting process is available.",
     "kpi": "the range of measure (the kpi module's measure class) and six measure links that wait for it: crack spreads twice, refining margin per barrel twice, refining operating expense per barrel and turnaround cost per barrel (decision pack 2: 5 re-pointed when the kpi batch lands, turnaround cost stays held)",
-    "data-product": "the produces and consumes links of 1.2's value-stream processes and the 12 scope notes that name a data product",
-    "lifecycle-flows": "Decide the release disposition of three inherited Lifecycle flow assertions."
+    "data-product": "the produces and consumes links of 1.2's value-stream processes and the 12 scope notes that name a data product"
   },
-  "triples": 1559,
+  "triples": 1556,
   "approved_by": null,
   "files": {
     "value-stream-shapes.ttl": "81ffd6230a77c8df9b2969a43a8d7ccd37f89d7a2c85e74acaaac419a498401c",
-    "value-stream.ttl": "3d274d1d1a439cb97c63456448c94caead251a6f927ac289ec08722afa3da5ee"
+    "value-stream.ttl": "833794859da6d17025cf9a3f40ac7a4eeb51909961890a1fa68ddd678ea95340"
   }
 }

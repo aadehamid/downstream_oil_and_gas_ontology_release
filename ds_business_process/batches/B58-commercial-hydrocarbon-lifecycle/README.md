@@ -8,10 +8,4 @@ Of the 36 cited sources, 18 have records in this batch. Value Stream, Core, KPI 
 
 The December 2026 EIA archive identifies refiner prices for resale as a historical series. The Heminger testimony describes rack pricing at one company. The ISDA white paper describes over-the-counter commodity derivatives. The Phillips 66 article describes one company's response to disruption. Perplexity Context returned the four original documents on December 5, 2026 under request `2e1d0880-72fd-4559-bb6d-0abe6afd969f`.
 
-The release still needs a disposition for three inherited assertions.
-
-- Performance Tracking and Analysis `feeds` Market Intelligence and Planning.
-- Rack Price Setting `informs` Risk Management and Position Monitoring.
-- Settlement and Post-Trade Reconciliation `loopsTo` Market Intelligence and Planning.
-
-The evidence supports the definitions at their stated scopes. The listed relationships stay pending. Historical approvals covered the archived batch. This recovery needs independent review on the current ancestry.
+DSBP-DEC-0158 withholds three exact inherited handoffs. The [flow disposition ledger](flow-dispositions.csv) records each source and reason. Perplexity Context opened the original ExxonMobil role, QuikTrip role and ISDA paper on December 5, 2026 under request `fdad28b5-c997-4aed-a0c0-8a0c013636a7`. The delegated decision applies to the three links in the candidate. The stream retains its membership and stage order.

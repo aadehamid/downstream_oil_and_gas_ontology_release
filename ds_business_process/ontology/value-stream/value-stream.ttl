@@ -488,6 +488,19 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000429> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/logistics-planning-scheduling> .
 
+<https://w3id.org/ds-bp/ontology/value-stream-process/market-intelligence-planning> a dsbp:ValueStreamProcess ;
+    dcterms:source <https://gosenergy.com/fuel-supply-planning-for-peak-demand-periods/>,
+        <https://www.eia.gov/outlooks/steo/archives/nov26.pdf>,
+        <https://www.eia.gov/petroleum/marketing/monthly/archive/2026/2026_12/pmm_2026_12.php>,
+        <https://www.phillips66.com/newsroom/how-commercial-helps-phillips-66/> ;
+    skos:definition "Review relevant petroleum supply, demand and price information to prepare or revise commercial planning assumptions."@en ;
+    skos:notation "p-market-intelligence-planning"^^xsd:string ;
+    skos:prefLabel "Market Intelligence and Planning"@en ;
+    skos:scopeNote "Market information supports planning. The business sets the planning interval and data coverage for the decision at hand. Inventory readings and historical consumption may contribute where appropriate."@en ;
+    dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000003>,
+        <https://w3id.org/ds-bp/ontology/process/DSBP-P-000400> ;
+    dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/market-intelligence> .
+
 <https://w3id.org/ds-bp/ontology/value-stream-process/market-price-calculation-validation> a dsbp:ValueStreamProcess ;
     dcterms:source <https://www.iosco.org/library/pubdocs/pdf/IOSCOPD391.pdf>,
         <https://www.sec.gov/Archives/edgar/data/1323468/000110465926021381/glp-20251231x10k.htm>,
@@ -949,7 +962,6 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     skos:notation "p-performance-tracking-analysis"^^xsd:string ;
     skos:prefLabel "Performance Tracking and Analysis"@en ;
     skos:scopeNote "Use the plan and assumptions in force for the period being assessed. A separate hindsight or retrospective model, where a business uses one, is outside this definition. The definition names no process that receives the findings. The core retains Regional Backcasting and Distribution Backcasting as distinct comparisons."@en ;
-    dsbp:feeds <https://w3id.org/ds-bp/ontology/value-stream-process/market-intelligence-planning> ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000156>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000208> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/performance-management-backcasting> .
@@ -977,7 +989,6 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     skos:notation "p-rack-price-setting"^^xsd:string ;
     skos:prefLabel "Rack Price Setting"@en ;
     skos:scopeNote "The rack price is a wholesale price. How a seller calculates and authorizes it varies by company and is outside this definition. A posted rack price can be a component of the amount charged under a contract. Contracts differ on which posted price applies, for example the price in effect at delivery or when loading begins, and on adjustments. A benchmark assessment and a retail pump price are different prices."@en ;
-    dsbp:informs <https://w3id.org/ds-bp/ontology/value-stream-process/risk-management-position-monitoring> ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000563> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/channel-pricing-sales> .
 
@@ -993,6 +1004,16 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000574> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/channel-pricing-sales> .
 
+<https://w3id.org/ds-bp/ontology/value-stream-process/risk-management-position-monitoring> a dsbp:ValueStreamProcess ;
+    dcterms:source <https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-J/section-23.600>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026028274/dk-20260331.htm> ;
+    skos:definition "Measure and monitor market and counterparty credit exposures on commercial positions against applicable risk limits."@en ;
+    skos:notation "p-risk-management-position-monitoring"^^xsd:string ;
+    skos:prefLabel "Risk Management and Position Monitoring"@en ;
+    skos:scopeNote "The trading activity and relevant controls determine the valuation sources, measures, timing and escalation rules. In the United States, the independent risk management unit and the specified measurement obligations in 17 CFR 23.600 apply to the swaps activities of swap dealers and major swap participants."@en ;
+    dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000263> ;
+    dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/commercial-risk-position-management> .
+
 <https://w3id.org/ds-bp/ontology/value-stream-process/settlement-post-trade-reconciliation> a dsbp:ValueStreamProcess ;
     dcterms:source <https://bp.com/content/dam/bp/business-sites/en/global/bp-supply-trading-and-shipping/documents/goa-gtc-2020.pdf>,
         <https://www.buckeye.com/wp-content/uploads/2026/10/Master-Agreement-without-confirmation-attached.doc>,
@@ -1003,7 +1024,6 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     skos:notation "p-settlement-post-trade-reconciliation"^^xsd:string ;
     skos:prefLabel "Settlement and Post-Trade Reconciliation"@en ;
     skos:scopeNote "The contract or tariff sets the quantity basis and payment conditions. Where the contract allows, a seller may issue a provisional invoice when the price or quantity is not yet final, and a final invoice follows. Carrier delivery adjustments are settled under the carrier's tariff."@en ;
-    dsbp:loopsTo <https://w3id.org/ds-bp/ontology/value-stream-process/market-intelligence-planning> ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000295>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000305> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/settlement-reconciliation> .
@@ -1204,16 +1224,6 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000602> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-quote-sale> .
 
-<https://w3id.org/ds-bp/ontology/value-stream-process/risk-management-position-monitoring> a dsbp:ValueStreamProcess ;
-    dcterms:source <https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-J/section-23.600>,
-        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026028274/dk-20260331.htm> ;
-    skos:definition "Measure and monitor market and counterparty credit exposures on commercial positions against applicable risk limits."@en ;
-    skos:notation "p-risk-management-position-monitoring"^^xsd:string ;
-    skos:prefLabel "Risk Management and Position Monitoring"@en ;
-    skos:scopeNote "The trading activity and relevant controls determine the valuation sources, measures, timing and escalation rules. In the United States, the independent risk management unit and the specified measurement obligations in 17 CFR 23.600 apply to the swaps activities of swap dealers and major swap participants."@en ;
-    dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000263> ;
-    dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/commercial-risk-position-management> .
-
 <https://committee.iso.org/files/live/sites/tc176/files/PDF%20APG%20New%20Disclaimer%2012-2023/ISO-TC%20176-TF_APG-CustomerComplaints.pdf> a dcterms:BibliographicResource ;
     dcterms:description "The paragraph on clause 10.2.1 addresses identification of causes and corrective actions for nonconformity, including issues that arise from customer complaints."@en ;
     dcterms:hasVersion "13 January 2016 edition"@en ;
@@ -1287,19 +1297,6 @@ dsbp:MeasureLink a owl:Class ;
     skos:prefLabel "Channel Pricing and Sales"@en ;
     skos:scopeNote "Rack prices and retail prices are different price categories. A retail outlet may be operated by a refiner or by an independent business that buys fuel for resale."@en ;
     dsbp:alignsToProcessGroup <https://w3id.org/ds-bp/ontology/process/DSBP-P-000549> .
-
-<https://w3id.org/ds-bp/ontology/value-stream-process/market-intelligence-planning> a dsbp:ValueStreamProcess ;
-    dcterms:source <https://gosenergy.com/fuel-supply-planning-for-peak-demand-periods/>,
-        <https://www.eia.gov/outlooks/steo/archives/nov26.pdf>,
-        <https://www.eia.gov/petroleum/marketing/monthly/archive/2026/2026_12/pmm_2026_12.php>,
-        <https://www.phillips66.com/newsroom/how-commercial-helps-phillips-66/> ;
-    skos:definition "Review relevant petroleum supply, demand and price information to prepare or revise commercial planning assumptions."@en ;
-    skos:notation "p-market-intelligence-planning"^^xsd:string ;
-    skos:prefLabel "Market Intelligence and Planning"@en ;
-    skos:scopeNote "Market information supports planning. The business sets the planning interval and data coverage for the decision at hand. Inventory readings and historical consumption may contribute where appropriate."@en ;
-    dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000003>,
-        <https://w3id.org/ds-bp/ontology/process/DSBP-P-000400> ;
-    dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/market-intelligence> .
 
 <https://www.accaglobal.com/content/dam/ACCA_Global/Technical/Guides/Budgeting.doc> a dcterms:BibliographicResource ;
     dcterms:description "Sections 2 and 6 address sales forecasts for budgets and comparing actual income with budget."@en ;
