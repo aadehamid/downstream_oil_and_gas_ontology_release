@@ -1403,14 +1403,15 @@ def file_rows() -> list[dict]:
     batch = "ds_business_process/batches/B35-kpi-module"
     built = f"{DECISION} (built by batch B35)"
     later = f"{DECISION}; not built by batch B35: written with the module's first release (Step 10)"
+    guide = f"{DECISION}; module guide rendered by scripts/build_docs_html.py"
     population_basis = f"{POPULATION_DECISION}, owner approved"
     built_population = f"{POPULATION_DECISION}; implementation of the approved scope (built by batch B35)"
-    later_population = f"{POPULATION_DECISION}; implementation of the approved scope; not built by batch B35: written with the module's first release (Step 10)"
+    population_guide = f"{POPULATION_DECISION}; implementation of the approved scope; module guide rendered by scripts/build_docs_html.py"
     history = "owner's card of 2026-12-02 (HC-3): \"Exclude, note the predecessor\""
     rows = [
         (f"{ba}/kpi/README.html", "migrate-generalized", "rebuilt", f"{kpi}/README.html", "the module's guide, "
-         "regenerated from the Markdown", later),
-        (f"{ba}/kpi/README.md", "migrate-generalized", "generalized", f"{kpi}/README.md", "the module's guide", later),
+         "regenerated from the Markdown", guide),
+        (f"{ba}/kpi/README.md", "migrate-generalized", "generalized", f"{kpi}/README.md", "the module's guide", guide),
         (f"{ba}/kpi/build_measures.py", "superseded", "excluded", f"{batch}/build_candidate.py",
          "the batch script builds the module from the research tables", built),
         (f"{ba}/kpi/change-notes.csv", "superseded", "excluded", f"{kpi}/CHANGELOG.md",
@@ -1433,9 +1434,9 @@ def file_rows() -> list[dict]:
          "the batch test checks the module", built),
         (f"{ba}/kpi/vocabulary.ttl", "superseded", "excluded", f"{kpi}/kpi.ttl", "its terms are in the module", built),
         (f"{ba}/population/README.md", "migrate-generalized", "generalized", f"{kpi}/README.md",
-         "Consolidate the public population guidance in the KPI guide at the release cut.", later_population),
+         "Read the public population guidance in the KPI guide.", population_guide),
         (f"{ba}/population/README.html", "migrate-generalized", "rebuilt", f"{kpi}/README.html",
-         "Render the consolidated KPI population guidance at the release cut.", later_population),
+         "Read the rendered KPI guide with population guidance.", population_guide),
         (f"{ba}/population/build_population.py", "superseded", "excluded", f"{batch}/build_candidate.py",
          "The KPI builder validates and emits source-scoped population records.", built_population),
         (f"{ba}/population/population.csv", "exclude", "excluded", "",

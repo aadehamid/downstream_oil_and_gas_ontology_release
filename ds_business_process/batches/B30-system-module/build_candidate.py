@@ -540,14 +540,15 @@ def file_rows() -> list[dict]:
     batch = "ds_business_process/batches/B30-system-module"
     built = f"{DECISION} (built by batch B30)"
     later = f"{DECISION}; not built by batch B30: written with the module's first release (Step 10)"
+    guide = f"{DECISION}; module guide rendered by scripts/build_docs_html.py"
     history = ("the owner's card HC-3 of 2026-12-02, \"Exclude, note the predecessor\": release history stays in 1.2; "
                "the module's new change log names system 1.5.0 and the migration map")
     company = f"{DECISION}; company-only content (pack 1, decision 3)"
     rows = [
         (f"{ba}/system/README.html", "migrate-generalized", "rebuilt", f"{mod}/README.html",
-         "the module's guide, regenerated from the Markdown", later),
+         "the module's guide, regenerated from the Markdown", guide),
         (f"{ba}/system/README.md", "migrate-generalized", "generalized", f"{mod}/README.md",
-         "the module's guide, rewritten for the capability list", later),
+         "the module's guide, rewritten for the capability list", guide),
         (f"{ba}/system/build_systems.py", "superseded", "excluded", f"{batch}/build_candidate.py",
          "the batch script builds the module", built),
         (f"{ba}/system/definitions.csv", "exclude", "excluded", "",

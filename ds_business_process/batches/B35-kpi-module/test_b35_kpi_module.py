@@ -1187,7 +1187,7 @@ def test_files_map_covers_the_predecessor_population_folder():
             assert row["kind"] == guide_kinds[name]
             assert row["basis"] == (
                 "DSBP-DEC-0151; implementation of the approved scope; "
-                "not built by batch B35: written with the module's first release (Step 10)"
+                "module guide rendered by scripts/build_docs_html.py"
             )
         elif name in built:
             assert row["disposition"] == "superseded" and row["kind"] == "excluded"

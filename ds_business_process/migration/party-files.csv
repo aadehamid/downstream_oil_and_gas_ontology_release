@@ -1,6 +1,6 @@
 path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like
-business_architecture/ontology/party/README.html,migrate-generalized,rebuilt,ds_business_process/ontology/party/README.html,"the module's guide, regenerated from the Markdown",DSBP-DEC-0107; not built by batch B32: written with the module's first release (Step 10),,,,
-business_architecture/ontology/party/README.md,migrate-generalized,generalized,ds_business_process/ontology/party/README.md,the module's guide,DSBP-DEC-0107; not built by batch B32: written with the module's first release (Step 10),,,,
+business_architecture/ontology/party/README.html,migrate-generalized,rebuilt,ds_business_process/ontology/party/README.html,"the module's guide, regenerated from the Markdown",DSBP-DEC-0107; module guide rendered by scripts/build_docs_html.py,,,,
+business_architecture/ontology/party/README.md,migrate-generalized,generalized,ds_business_process/ontology/party/README.md,the module's guide,DSBP-DEC-0107; module guide rendered by scripts/build_docs_html.py,,,,
 business_architecture/ontology/party/attributes.csv,exclude,excluded,,the attributes of one company's customer systems,"DSBP-DEC-0107; one company's customer systems, which leave the reference ontology (DSBP-DEC-0006)",,,,
 business_architecture/ontology/party/build_party.py,superseded,excluded,ds_business_process/batches/B32-party-module/build_candidate.py,the batch script builds the module from 1.2's release,DSBP-DEC-0107 (built by batch B32),,,,
 business_architecture/ontology/party/change-notes.csv,exclude,excluded,,corrections to one company's customer systems and flows,"DSBP-DEC-0107; one company's customer systems, which leave the reference ontology (DSBP-DEC-0006)",,,,

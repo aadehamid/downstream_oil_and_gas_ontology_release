@@ -456,12 +456,13 @@ def file_rows() -> list[dict]:
     built = f"{DECISION} (built by batch B32)"
     fixture = f"{DECISION}; checked by Party SHACL and question 24a"
     later = f"{DECISION}; not built by batch B32: written with the module's first release (Step 10)"
+    guide = f"{DECISION}; module guide rendered by scripts/build_docs_html.py"
     history = "owner card of 2026-12-02, \"Exclude, note the predecessor\" (HC-3)"
     company = f"{DECISION}; one company's customer systems, which leave the reference ontology (DSBP-DEC-0006)"
     rows = [
         (f"{ba}/party/README.html", "migrate-generalized", "rebuilt", f"{party}/README.html",
-         "the module's guide, regenerated from the Markdown", later),
-        (f"{ba}/party/README.md", "migrate-generalized", "generalized", f"{party}/README.md", "the module's guide", later),
+         "the module's guide, regenerated from the Markdown", guide),
+        (f"{ba}/party/README.md", "migrate-generalized", "generalized", f"{party}/README.md", "the module's guide", guide),
         (f"{ba}/party/build_party.py", "superseded", "excluded", f"{batch}/build_candidate.py",
          "the batch script builds the module from 1.2's release", built),
         (f"{ba}/party/test_party.py", "superseded", "excluded", f"{batch}/test_b32_party_module.py",

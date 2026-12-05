@@ -8,7 +8,7 @@ The original source files remain in the frozen predecessor. The [predecessor gap
 
 From the repository root, run the exporter with RDFLib installed.
 
-```sh
+```sh usage=ds_business_process/process-authority/build_value_streams.py
 uv run --no-project --with rdflib==7.6.0 python ds_business_process/process-authority/build_value_streams.py
 ```
 

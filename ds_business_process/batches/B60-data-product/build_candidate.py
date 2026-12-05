@@ -45,7 +45,7 @@ def manifest() -> dict:
             "value-stream": [
                 "Update the production and consumption property declarations for both process placements.",
             ],
-            "package": ["README.html", "CHANGELOG.md", "catalog.ttl", "data-product.jsonld"],
+            "package": [ "CHANGELOG.md", "catalog.ttl", "data-product.jsonld"],
         },
         "questions": {
             "7": ["q07a-process-data-products", "q07b-no-owning-process"],

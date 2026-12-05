@@ -18,7 +18,7 @@ Use the [Commercial Hydrocarbon Lifecycle](../../process-authority/value_stream_
 
 Run from the repository root in a Python environment with `rdflib` installed.
 
-```sh
+```sh usage=ds_business_process/process-authority/build_value_streams.py
 python ds_business_process/process-authority/build_value_streams.py
 ```
 

@@ -29,7 +29,6 @@
       "Update the production and consumption property declarations for both process placements."
     ],
     "package": [
-      "README.html",
       "CHANGELOG.md",
       "catalog.ttl",
       "data-product.jsonld"

@@ -453,6 +453,7 @@ def file_rows() -> list[dict]:
     batch = "ds_business_process/batches/B31-organization-module"
     built = f"{DECISION} (built by batch B31)"
     later = f"{DECISION}; not built by batch B31: written with the module's first release (Step 10)"
+    guide = f"{DECISION}; module guide rendered by scripts/build_docs_html.py"
     history = ("HC-3 (owner card, 2026-12-02 00:42 UTC, \"Exclude, note the predecessor\"); the module's new change "
                "log names organization 2.2.0 and the migration map")
     company = f"decision pack 1, decision 1; {DECISION}"
@@ -460,9 +461,9 @@ def file_rows() -> list[dict]:
             f"(owed-raci.csv); batch B31's test runs it on a worked example")
     rows = [
         (f"{ba}/ontology/organization/README.html", "migrate-generalized", "rebuilt", f"{home}/README.html",
-         "the module's guide, regenerated from the Markdown", later),
+         "the module's guide, regenerated from the Markdown", guide),
         (f"{ba}/ontology/organization/README.md", "migrate-generalized", "generalized", f"{home}/README.md",
-         "the module's guide", later),
+         "the module's guide", guide),
         (f"{ba}/ontology/organization/assignments.ttl", "exclude", "excluded", "",
          "1.2's 940 RACI rows, each on a process the core's map excludes; company-only content", company),
         (f"{ba}/ontology/organization/raci-conservation.csv", "exclude", "excluded", "",

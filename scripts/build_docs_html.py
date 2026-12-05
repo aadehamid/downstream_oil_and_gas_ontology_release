@@ -157,13 +157,19 @@ def all_pages():
         src = f"{ONT}/{m}/README.md"
         out.append(single(src, f"The {m} folder of the ontology build: what it holds, "
                           "how it is built and checked, and its releases.", scope="Module"))
-    downstream_value_stream = single(
-        "ds_business_process/ontology/value-stream/README.md",
-        "How to read and regenerate the Commercial Hydrocarbon Lifecycle and Order to Cash exports.",
-        scope="DS_Business_Process module",
-    )
-    downstream_value_stream.update(guide="ds_business_process/README.md", legacy_decision_nav=False)
-    out.append(downstream_value_stream)
+    downstream_module_leads = {
+        "data-product": "How the reference profile describes declared inputs and process links.",
+        "kpi": "How to read measure definitions, calculations and population boundaries.",
+        "lane": "How the reference classifies commercial processes by office function.",
+        "organization": "How role types and responsibility assignments relate to Core processes.",
+        "party": "How to read parties, roles and accounts and run the synthetic examples.",
+        "system": "How system capabilities support Core processes.",
+        "value-stream": "How to read and regenerate the Commercial Hydrocarbon Lifecycle and Order to Cash exports.",
+    }
+    for module, lead in downstream_module_leads.items():
+        spec = single(f"ds_business_process/ontology/{module}/README.md", lead, scope="DS_Business_Process module")
+        spec.update(guide="ds_business_process/README.md", legacy_decision_nav=False)
+        out.append(spec)
     for path in sorted(glob.glob(os.path.join(ROOT, "business_architecture/business_process/proposals/*.md"))):
         rel = relpath(path, ROOT)
         out.append(single(rel, "A proposed change to the process map. A proposal is not applied until it is accepted.",

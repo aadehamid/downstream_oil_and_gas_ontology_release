@@ -231,6 +231,7 @@ def file_rows() -> list[dict]:
     batch = "ds_business_process/batches/B29-lane-module"
     built = f"{DECISION} (built by batch B29)"
     later = f"{DECISION}; not built by batch B29: written with the module's first release (Step 10)"
+    guide = f"{DECISION}; module guide rendered by scripts/build_docs_html.py"
     history = "pending owner (HC-3)"
     rows = [
         (f"{ba}/business_process/office_lanes.json", "migrate-as-is", "as-is",
@@ -240,9 +241,9 @@ def file_rows() -> list[dict]:
          f"{DECISION}; not built by batch B29: it migrates as it is, as the draft has it, since three migrating files "
          "read it (business_process/test_business_process.py, HOW-TO-UPDATE.md and kpi-intake/pick-lists.json)"),
         (f"{ba}/ontology/lane/README.html", "migrate-generalized", "rebuilt", f"{lane}/README.html",
-         "the module's guide, regenerated from the Markdown", later),
+         "the module's guide, regenerated from the Markdown", guide),
         (f"{ba}/ontology/lane/README.md", "migrate-generalized", "generalized", f"{lane}/README.md",
-         "the module's guide", later),
+         "the module's guide", guide),
         (f"{ba}/ontology/lane/build_lanes.py", "superseded", "excluded", f"{batch}/build_candidate.py",
          "the batch script builds the module from 1.2's release", built),
         (f"{ba}/ontology/lane/lanes.ttl", "superseded", "excluded", f"{lane}/lane.ttl",

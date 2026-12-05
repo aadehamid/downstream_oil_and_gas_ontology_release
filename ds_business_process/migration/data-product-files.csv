@@ -1,6 +1,6 @@
 path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like
 business_architecture/business_process/data_product_portfolio.json,exclude,excluded,,The legacy company portfolio or its pricing implementation stays in that company's layer.,File exclusion awaits owner approval,,,,
-business_architecture/ontology/data-product/README.html,migrate-generalized,generalized,ds_business_process/ontology/data-product/README.html,Render the reference profile guide.,Prepare at the release cut,,,,
+business_architecture/ontology/data-product/README.html,migrate-generalized,rebuilt,ds_business_process/ontology/data-product/README.html,The reference profile guide rendered from Markdown.,module guide rendered by scripts/build_docs_html.py,,,,
 business_architecture/ontology/data-product/README.md,migrate-generalized,generalized,ds_business_process/ontology/data-product/README.md,Describe declared data product inputs and process links.,Candidate profile,,,,
 business_architecture/ontology/data-product/build_data_products.py,superseded,excluded,ds_business_process/batches/B60-data-product/build_candidate.py,Build and verify the public reference package.,Candidate profile,,,,
 business_architecture/ontology/data-product/build_pricing.py,exclude,excluded,,The legacy company portfolio or its pricing implementation stays in that company's layer.,File exclusion awaits owner approval,,,,
