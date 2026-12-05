@@ -56,7 +56,9 @@ def test_package_alias_resolves_only_to_the_verified_target(tmp_path, predecesso
     assert builder.audit(rows, {old}, tmp_path, tmp_path)[2]
 
 
-@pytest.mark.parametrize("predecessor", ("catalog.ttl", "core/2.4.0/core.ttl", "core/2.4.0/counts.json"))
+@pytest.mark.parametrize("predecessor", (
+    "catalog.ttl", "core/2.4.0/core.ttl", "core/2.4.0/counts.json", "market-data/1.1.0/new-artifact.csv",
+))
 @pytest.mark.parametrize("target", ("docs/summary.md", "skills/ontology/SKILL.md", "ds_business_process/viewer/index.html"))
 def test_package_artifact_cannot_be_credited_as_another_kind_of_file(tmp_path, predecessor, target):
     bogus = tmp_path / target

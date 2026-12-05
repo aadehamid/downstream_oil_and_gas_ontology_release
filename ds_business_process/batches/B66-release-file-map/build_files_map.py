@@ -233,9 +233,7 @@ def package_alias(row):
             aliases.add(working + name)
             if name == "shapes.ttl":
                 aliases.add(working + f"{module}-shapes.ttl")
-        if (name in packaged or target.startswith("releases/")
-                or (module == "core" and name in {"canonical-facts.csv", "counts.json"})):
-            expected = f"releases/{module}/{name}"
+        expected = f"releases/{module}/{name}"
     if expected is None and not target.startswith("releases/"):
         return None
     if row["disposition"] != "migrate-generalized":
