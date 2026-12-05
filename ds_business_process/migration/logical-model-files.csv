@@ -1,4 +1,5 @@
 path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like
+business_architecture/ontology/logical-model/README.md,migrate-generalized,generalized,ds_business_process/ontology/logical-model/README.md,Document the neutral logical model profile and how its mappings and declared keys are checked.,GOAL.md done line 5,,,,
 business_architecture/ontology/logical-model/shapes.ttl,migrate-generalized,generalized,ds_business_process/ontology/logical-model/logical-model-shapes.ttl,"Validate the generalized logical model and the recorded roles, keys and mappings.",GOAL.md done line 5,,,,
 business_architecture/ontology/logical-model/vocabulary.ttl,migrate-generalized,generalized,ds_business_process/ontology/logical-model/logical-model.ttl,Use the generalized logical model vocabulary with the current module dependencies.,GOAL.md done line 5,,,,
 business_architecture/ontology/regression/queries/q51-entities-about-party.rq,migrate-generalized,generalized,ds_business_process/regression/queries/q51a-entities-about-party.rq,Limit results to concepts from the Party graph.,GOAL.md done lines 5 and 15,,,,
