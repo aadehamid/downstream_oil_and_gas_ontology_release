@@ -42,9 +42,6 @@ def manifest() -> dict:
                 "Adopt the named DPROD beta for this profile.",
                 "Approve the file map's company portfolio and pricing exclusions.",
             ],
-            "value-stream": [
-                "Update the production and consumption property declarations for both process placements.",
-            ],
             "package": [ "CHANGELOG.md", "catalog.ttl", "data-product.jsonld"],
         },
         "questions": {

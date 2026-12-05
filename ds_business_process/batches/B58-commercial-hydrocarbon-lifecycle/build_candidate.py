@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 from rdflib import Graph, Literal, Namespace, URIRef
-from rdflib.namespace import DCTERMS, RDF, SKOS, XSD
+from rdflib.namespace import DCTERMS, RDF, RDFS, SKOS, XSD
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -23,7 +23,19 @@ STREAM = DSBP["stream/commercial-hydrocarbon-lifecycle"]
 ANNOTATIONS = {SKOS.definition, SKOS.scopeNote, DCTERMS.source}
 STREAM_ANNOTATIONS = ANNOTATIONS | {SKOS.note, DSBP.trigger, DSBP.outcome}
 SOURCE_PROPERTIES = {DCTERMS.title, DCTERMS.publisher, DCTERMS.hasVersion, DSBP.accessDate}
-DEPENDENCIES = ("core", "kpi", "party")
+DEPENDENCIES = ("core", "data-product", "kpi", "party")
+PRODUCT_LINK_DECISION = "DSBP-DEC-0167"
+PRODUCT_SOURCE = URIRef("https://www.omg.org/spec/DPROD/20260601/dprod-ontology.ttl")
+PRODUCT_LINKS = {
+    DSBP.produces: Literal(
+        "Links a Core process or a Value Stream step to a data product that the process or step is designated to produce.",
+        lang="en",
+    ),
+    DSBP.consumes: Literal(
+        "Links a Core process or a Value Stream step to a data product declared as an input to that process or step.",
+        lang="en",
+    ),
+}
 FLOW_DECISION = "DSBP-DEC-0158"
 DEFINITION_REVIEWS = {
     "DSBP-DEC-0146": (
@@ -96,6 +108,9 @@ def revised_map(text, reviews, flows, scopes):
                            "The Lifecycle definitions use public evidence under DSBP-DEC-0146 to DSBP-DEC-0149.")
         if term in scopes:
             row["note"] += f" Scope qualified under {scopes[term]}."
+        if term in PRODUCT_LINKS:
+            row["status"] = "modified"
+            row["note"] = f"Allows both process placements under {PRODUCT_LINK_DECISION}. Data Product shapes check endpoints."
         writer.writerow(row)
     if mapped != reviews.keys():
         raise ValueError(f"Lifecycle terms missing from the migration map: {sorted(reviews.keys() - mapped)}")
@@ -247,6 +262,13 @@ def build():
     flow_text = (HERE / "flow-dispositions.csv").read_text(encoding="utf-8")
     flows = list(csv.DictReader(io.StringIO(flow_text)))
     withhold_unsupported_flows(graph, b57.b34.load_baseline(), csv.DictReader(io.StringIO(outputs["map"])), flows)
+    if (PRODUCT_SOURCE, RDF.type, DCTERMS.BibliographicResource) not in closure:
+        raise ValueError("Data Product must supply the DPROD bibliography record.")
+    for predicate, definition in PRODUCT_LINKS.items():
+        graph.remove((predicate, RDFS.domain, None))
+        graph.remove((predicate, RDFS.range, None))
+        graph.set((predicate, SKOS.definition, definition))
+        graph.add((predicate, DCTERMS.source, PRODUCT_SOURCE))
     module = graph.serialize(format="turtle")
     manifest["decisions"].extend(f"DSBP-DEC-{number:04d}" for number in range(146, 150))
     manifest["evidence"] = (
@@ -256,10 +278,13 @@ def build():
     del manifest["owed"]["definition-review"]
     manifest["owed"]["kpi"] = ("KPI is required for bibliography. Reconnect the measure range and eligible measure "
                                 "links in the separate KPI relationship batch. Turnaround cost stays held.")
-    manifest["decisions"].extend((FLOW_DECISION, "DSBP-DEC-0159", "DSBP-DEC-0160"))
+    manifest["decisions"].extend((FLOW_DECISION, "DSBP-DEC-0159", "DSBP-DEC-0160", PRODUCT_LINK_DECISION))
+    manifest["owed"]["data-product"] = (
+        "Review the inherited production and consumption assertions and the twelve scope notes that name a product."
+    )
     manifest["triples"] = len(graph)
     manifest["files"]["value-stream.ttl"] = hashlib.sha256(module.encode("utf-8")).hexdigest()
-    approved = set(outputs["approved"].splitlines()) | {str(item) for item in terms | new_sources}
+    approved = set(outputs["approved"].splitlines()) | {str(item) for item in terms | new_sources | PRODUCT_LINKS.keys()}
     return {
         "module": module,
         "manifest": json.dumps(manifest, indent=2) + "\n",
@@ -272,6 +297,7 @@ def build():
             "See `migration/value-stream-flow-map.csv`.\n"
             "- Clarify the scope of selected public citations and name the bibliography dependencies (DSBP-DEC-0159). "
             "Use neutral wording for five cited company cases (DSBP-DEC-0160).\n"
+            "- Validate the two data product links by their declared endpoint shapes (DSBP-DEC-0167).\n"
         ),
     }
 

@@ -4,7 +4,7 @@ from pathlib import Path
 import csv
 
 from rdflib import Graph, Literal, Namespace, RDF, URIRef
-from rdflib.namespace import DCTERMS, OWL
+from rdflib.namespace import DCTERMS, OWL, RDFS, SKOS
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -504,3 +504,25 @@ def test_data_product_uses_companion_shapes_beside_selected_core(tmp_path):
                          capture_output=True, text=True)
     assert run.returncode == 1 and "V4: FAIL" in run.stdout and "urn:fixture:shape" in run.stdout, run.stdout + run.stderr
     assert "V6: pass" in run.stdout and "V9: pass" in run.stdout
+
+
+
+def test_declared_product_links_preserve_core_and_product_types_after_rdfs():
+    from owlrl import DeductiveClosure, RDFS_Semantics
+
+    dsbp = Namespace("https://w3id.org/ds-bp/ontology/")
+    dprod = Namespace("https://www.omg.org/spec/DPROD/")
+    example = Namespace("https://example.org/data-product-fixture/")
+    folder = ROOT / "ds_business_process/ontology/value-stream"
+    graph = Graph().parse(folder / "value-stream.ttl")
+    graph.parse(HERE / "fixtures/data-products.ttl")
+    process = URIRef("https://w3id.org/ds-bp/ontology/process/DSBP-P-000840")
+    graph.add((process, RDF.type, SKOS.Concept))
+    graph.add((process, dsbp.consumes, example.declaredInputProduct))
+    graph.add((example.declaredInputProduct, RDF.type, dprod.DataProduct))
+
+    DeductiveClosure(RDFS_Semantics).expand(graph)
+    assert (process, RDF.type, dsbp.ValueStreamProcess) not in graph
+    for product in (example.directlyOwned, example.declaredInputProduct):
+        assert (product, RDF.type, SKOS.Concept) not in graph
+    assert (dsbp.feeds, RDFS.domain, dsbp.ValueStreamProcess) in graph

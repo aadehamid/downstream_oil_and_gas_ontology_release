@@ -416,6 +416,7 @@ def module_args() -> list[str]:
             "--term-map", str(MIGRATION / "value-stream-term-map.csv"),
             "--approved", str(MIGRATION / "value-stream-approved.txt"),
             "--shapes", str(VS_DIR / "value-stream-shapes.ttl"),
+            "--source-records", str(DSBP_ROOT / "ontology/data-product/data-product.ttl"),
             "--source-records", str(DSBP_ROOT / "ontology/kpi/kpi.ttl"),
             "--source-records", str(DSBP_ROOT / "ontology/party/party.ttl"),
             "--queries", str(DSBP_ROOT / "regression" / "queries"),
@@ -595,12 +596,16 @@ def test_the_module_adds_no_taxonomy_failure():
                              capture_output=True, text=True)
         return sorted(line for line in out.stdout.splitlines() if line.startswith("FAIL "))
     added = set(fails([d.WORKING_CORE, VS_DIR / "value-stream.ttl"])) - set(fails([d.WORKING_CORE]))
-    # Two kinds are known and named in the README: 1.2's trigger and outcome are typed xsd:string, as its
-    # shape requires, so the checker reads them as untagged; and measure's range waits for the kpi module.
-    known = re.compile(r"FAIL (untagged: <[^>]+/stream/[a-z-]+> dsbp:(trigger|outcome) "
-                       r"|domain-range: dsbp:measure has 0 rdfs:range values)")
-    assert [f for f in added if not known.match(f)] == []
-    assert sum(1 for f in added if "dsbp:measure" in f) == 1
+    # The working profile uses SHACL for the two polymorphic links (DSBP-DEC-0167).
+    product_links = {
+        f"FAIL domain-range: dsbp:{link} has 0 rdfs:{constraint} values; it needs exactly one"
+        for link in ("produces", "consumes") for constraint in ("domain", "range")
+    }
+    assert product_links <= added
+    legacy = re.compile(r"FAIL (untagged: <[^>]+/stream/[a-z-]+> dsbp:(trigger|outcome) "
+                        r"|domain-range: dsbp:measure has 0 rdfs:range values)")
+    assert [failure for failure in added - product_links if not legacy.match(failure)] == []
+    assert sum("dsbp:measure" in failure for failure in added) == 1
 
 
 def header_ok(g) -> bool:

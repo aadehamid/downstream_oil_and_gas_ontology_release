@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 from pyshacl import validate
 from rdflib import Graph, Literal, URIRef
-from rdflib.namespace import DCTERMS, RDF, SKOS
+from rdflib.namespace import DCTERMS, RDF, RDFS, SKOS
 
 HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("b58_lifecycle", HERE / "build_candidate.py")
@@ -54,6 +54,9 @@ def test_lifecycle_has_the_reviewed_terms_and_withholds_only_the_three_decided_f
         lang="en",
     )
     approved.add((*otc_note, note))
+    for predicate, definition in builder.PRODUCT_LINKS.items():
+        approved.add((predicate, SKOS.definition, definition))
+        approved.add((predicate, DCTERMS.source, builder.PRODUCT_SOURCE))
     assert approved <= set(after)
     assert set(after - before) <= approved
     for predicate in (SKOS.definition, SKOS.scopeNote):
@@ -70,6 +73,10 @@ def test_lifecycle_has_the_reviewed_terms_and_withholds_only_the_three_decided_f
     removed_relationships = {(s, p, o) for s, p, o in before - after
                              if not ((s in terms and p in builder.STREAM_ANNOTATIONS)
                                      or (s, p) == otc_note or (s in amendments and p == SKOS.scopeNote))}
+    expected_removed.update(
+        (s, p, o) for s, p, o in before
+        if s in builder.PRODUCT_LINKS and p in {SKOS.definition, RDFS.domain, RDFS.range}
+    )
     assert removed_relationships == expected_removed
 
 

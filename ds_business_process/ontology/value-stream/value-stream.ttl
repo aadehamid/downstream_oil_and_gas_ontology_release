@@ -15,9 +15,8 @@ dsbp:alignsToProcessGroup a owl:ObjectProperty ;
 dsbp:consumes a owl:ObjectProperty ;
     rdfs:label "consumes"@en ;
     dcterms:bibliographicCitation "1.2's value-stream schema, its consumes field; competency question 7"@en ;
-    rdfs:domain dsbp:ValueStreamProcess ;
-    rdfs:range skos:Concept ;
-    skos:definition "A data product, or a whole data product line, that the value-stream process critically depends on."@en .
+    dcterms:source <https://www.omg.org/spec/DPROD/20260601/dprod-ontology.ttl> ;
+    skos:definition "Links a Core process or a Value Stream step to a data product declared as an input to that process or step."@en .
 
 dsbp:feeds a owl:ObjectProperty ;
     rdfs:label "feeds"@en ;
@@ -82,9 +81,8 @@ dsbp:outcome a owl:DatatypeProperty ;
 dsbp:produces a owl:ObjectProperty ;
     rdfs:label "produces"@en ;
     dcterms:bibliographicCitation "1.2's value-stream schema, its produces field; competency question 7"@en ;
-    rdfs:domain dsbp:ValueStreamProcess ;
-    rdfs:range skos:Concept ;
-    skos:definition "A data product, or a whole data product line, that the value-stream process owns or publishes. The process is the data product's owning process."@en .
+    dcterms:source <https://www.omg.org/spec/DPROD/20260601/dprod-ontology.ttl> ;
+    skos:definition "Links a Core process or a Value Stream step to a data product that the process or step is designated to produce."@en .
 
 dsbp:realizes a owl:ObjectProperty ;
     rdfs:label "realizes"@en ;

@@ -13,3 +13,7 @@ The file map accounts for 33 predecessor files. The reference package still need
 From the repository root, run the batch builder to regenerate the manifest and term map. The batch test compares both files with a fresh build and validates the example graph with the profile shapes.
 
 The normal validator runs V1 through V9 on the draft. Its reasoner checks the draft and fixture with the selected Core graph. V4 checks both the Data Product and Value Stream shapes in one run. V6 checks the draft header’s source records. The query fixtures exercise both proposed placement routes.
+
+## Production and consumption links
+
+Core processes and Value Stream steps can declare products they produce or consume. The profile checks the two subject placements and the Data Product type with SHACL. The Value Stream definitions leave the RDFS domain and range open for these two properties. An asserted Core link therefore leaves the process's class as Core. This is the candidate rule under DSBP-DEC-0167. The review of which inherited product links to bring forward is still open. [RDF Schema domain and range](https://www.w3.org/TR/rdf-schema/#ch_domain) · [SHACL logical constraints](https://www.w3.org/TR/shacl/#OrConstraintComponent) · [OMG DPROD](https://www.omg.org/spec/DPROD/20260601/dprod-ontology.ttl)
