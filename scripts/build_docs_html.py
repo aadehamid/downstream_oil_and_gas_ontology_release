@@ -157,6 +157,13 @@ def all_pages():
         src = f"{ONT}/{m}/README.md"
         out.append(single(src, f"The {m} folder of the ontology build: what it holds, "
                           "how it is built and checked, and its releases.", scope="Module"))
+    downstream_value_stream = single(
+        "ds_business_process/ontology/value-stream/README.md",
+        "How to read and regenerate the Commercial Hydrocarbon Lifecycle and Order to Cash exports.",
+        scope="DS_Business_Process module",
+    )
+    downstream_value_stream.update(guide="ds_business_process/README.md", legacy_decision_nav=False)
+    out.append(downstream_value_stream)
     for path in sorted(glob.glob(os.path.join(ROOT, "business_architecture/business_process/proposals/*.md"))):
         rel = relpath(path, ROOT)
         out.append(single(rel, "A proposed change to the process map. A proposal is not applied until it is accepted.",
@@ -266,7 +273,7 @@ class Page:
         self.out_dir = os.path.dirname(self.out)
         self.generated = generated     # normalised Markdown path -> its page's path
         self.decisions = spec.get("decisions", False)
-        self.decisions_page = decisions_page  # whether decisions.html is built in this run; if not, nothing links to it
+        self.decisions_page = decisions_page and spec.get("legacy_decision_nav", True)
         self.toc, self.used = [], set()
 
     # ---- anchors and links
@@ -562,7 +569,7 @@ class Page:
             "{{SCOPE}}": html.escape(self.spec["scope"]),
             "{{LEAD}}": html.escape(self.spec["lead"]),
             "{{SOURCES}}": sources,
-            "{{GUIDE}}": html.escape(self.to(GUIDE)),
+            "{{GUIDE}}": html.escape(self.to(self.spec.get("guide", GUIDE))),
             "{{DECISIONS}}": html.escape(self.to(DECISIONS_PAGE) or "#top"),
             "{{TOC}}": toc,
             "{{BODY}}": body,

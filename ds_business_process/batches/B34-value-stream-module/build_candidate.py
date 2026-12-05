@@ -396,6 +396,7 @@ def file_rows() -> list[dict]:
     history = "HC-3 (owner's card, 2026-12-02): exclude, note the predecessor"
     authority = (f"{DECISION}; process authority export built by "
                  "process-authority/build_value_streams.py from the working ontology")
+    guide = f"{DECISION}; module guide rendered by scripts/build_docs_html.py"
     rows = [
         (f"{ba}/business_process/value_stream_commercial_lifecycle.json", "migrate-generalized", "generalized",
          "ds_business_process/process-authority/value_stream_commercial_lifecycle.json",
@@ -408,9 +409,9 @@ def file_rows() -> list[dict]:
          "Schema for the generalized process-authority export",
          authority),
         (f"{ba}/ontology/value-stream/README.html", "migrate-generalized", "rebuilt", f"{mod}/README.html",
-         "the module's guide, regenerated from the Markdown", later),
+         "the module's guide, regenerated from the Markdown", guide),
         (f"{ba}/ontology/value-stream/README.md", "migrate-generalized", "generalized", f"{mod}/README.md",
-         "the module's guide", later),
+         "the module's guide", guide),
         (f"{ba}/ontology/value-stream/build_value_streams.py", "superseded", "excluded", f"{batch}/build_candidate.py",
          "the batch script builds the module from 1.2's release", built),
         (f"{ba}/ontology/value-stream/value-streams.ttl", "superseded", "excluded", f"{mod}/{MODULE}.ttl",
