@@ -129,6 +129,15 @@ def test_a_surveyed_standard_a_batch_cites_keeps_its_row_with_its_address_on_the
                                    "iso-14224-2016, which counts its citations.")
 
 
+def test_dprod_survey_and_cited_artifact_have_distinct_addresses(rows):
+    by_key = {row["key"]: row for row in rows}
+    survey, artifact = by_key["survey-omg-data-product-ontology"], by_key["dprod-20260601"]
+    assert survey["address"] == "https://www.omg.org/spec/DPROD/"
+    assert artifact["address"] == "https://www.omg.org/spec/DPROD/20260601/dprod-ontology.ttl"
+    assert "dprod-20260601" in survey["note"]
+    assert int(artifact["cited_by"]) >= 1
+
+
 def test_a_survey_address_a_batch_key_outside_the_handover_set_holds_is_refused(core, tmp_path, monkeypatch):
     for path in reg.BATCHES.glob("*/sources.csv"):
         (tmp_path / "batches" / path.parent.name).mkdir(parents=True, exist_ok=True)

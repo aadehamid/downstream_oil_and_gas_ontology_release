@@ -149,12 +149,12 @@ def test_profile_and_queries_keep_declarations_separate_from_run_records():
     module = project / "ontology/data-product"
     ontology = Graph().parse(module / "data-product.ttl")
     shapes = Graph().parse(module / "data-product-shapes.ttl")
-    assert validate(graph + ontology, shacl_graph=shapes, inference="none")[0]
+    core = Graph().parse(project / "ontology/core/core.ttl")
+    assert validate(graph + ontology + core, shacl_graph=shapes, inference="none")[0]
     value_stream_shapes = Graph().parse(project / "ontology/value-stream/value-stream-shapes.ttl")
     assert validate(graph, shacl_graph=value_stream_shapes, inference="none")[0]
     core_process = URIRef("https://w3id.org/ds-bp/ontology/process/DSBP-P-000217")
     direct_process = URIRef("https://w3id.org/ds-bp/ontology/process/DSBP-P-000840")
-    core = Graph().parse(project / "ontology/core/core.ttl")
     assert core.value(direct_process, dsbp.taxonomyLevel) is not None
     assert core.value(direct_process, dsbp.conceptKind) is None
 
@@ -169,12 +169,23 @@ def test_profile_and_queries_keep_declarations_separate_from_run_records():
     }
     ownerless = {(example.consumerOnly,), (example.unowned,), (example.runOnly,)}
     assert answers("q07b-no-owning-process") == ownerless
+    capability = URIRef("https://w3id.org/ds-bp/ontology/process/DSBP-P-000109")
+    assert (capability, dsbp.conceptKind, dsbp["concept-kind/capability"]) in core
+    graph.add((capability, dsbp.produces, example.unowned))
+    assert (capability, None, example.unowned, dsbp.produces) in answers("q07a-process-data-products")
+    assert answers("q07b-no-owning-process") == ownerless - {(example.unowned,)}
+    assert validate(graph + core + ontology, shacl_graph=shapes, inference="none")[0]
+    graph.remove((capability, dsbp.produces, example.unowned))
     graph.add((example.untypedProducer, dsbp.produces, example.runOnly))
     assert answers("q07b-no-owning-process") == ownerless
     anchor = next(subject for subject in core.subjects(
         dsbp.conceptKind, dsbp["concept-kind/structural-anchor"]
     ) if core.value(subject, dsbp.taxonomyLevel) is not None)
     graph.add((anchor, dsbp.produces, example.runOnly))
+    graph.add((example.reviewProcess, dsbp.realizes, anchor))
+    graph.add((example.reviewProcess, dsbp.realizes, URIRef("https://w3id.org/ds-bp/ontology/process/DSBP-P-999999")))
+    placed = answers("q07a-process-data-products")
+    assert {process for process, step, _, _ in placed if step == example.reviewProcess} == {core_process}
     assert (anchor, None, example.runOnly, dsbp.produces) not in answers("q07a-process-data-products")
     assert answers("q07b-no-owning-process") == ownerless
     graph.add((example.reviewProcess, dsbp.produces, example.runOnly))
@@ -182,6 +193,7 @@ def test_profile_and_queries_keep_declarations_separate_from_run_records():
 
     graph.add((example.unmappedStep, RDF.type, dsbp.ValueStreamProcess))
     graph.add((example.unmappedStep, dsbp.produces, example.unowned))
+    graph.add((example.unmappedStep, dsbp.realizes, anchor))
     graph.add((direct_process, RDF.type, dsbp.ValueStreamProcess))
     assert (None, example.unmappedStep, example.unowned, dsbp.produces) in answers("q07a-process-data-products")
     assert (None, direct_process, example.directlyOwned, dsbp.produces) not in answers("q07a-process-data-products")
@@ -211,11 +223,12 @@ def test_profile_rejects_invalid_nodes_and_properties():
     module = ROOT / "ds_business_process/ontology/data-product"
     ontology = Graph().parse(module / "data-product.ttl")
     shapes = Graph().parse(module / "data-product-shapes.ttl")
+    core = Graph().parse(module.parent / "core/core.ttl")
     sh = Namespace("http://www.w3.org/ns/shacl#")
     for field in ("inputDataset", "inputPort", "outputDataset", "outputPort", "lifecycleStatus", "domain"):
         graph = Graph().parse(HERE / "fixtures" / "data-products.ttl")
         graph.set((example.owned, dprod[field], Literal("A literal where the profile expects an IRI.")))
-        conforms, report, _ = validate(graph + ontology, shacl_graph=shapes, inference="none")
+        conforms, report, _ = validate(graph + ontology + core, shacl_graph=shapes, inference="none")
         assert not conforms, field
         assert any((result, sh.resultPath, dprod[field]) in report
                    for result in report.subjects(sh.focusNode, example.owned)), field
@@ -223,7 +236,7 @@ def test_profile_rejects_invalid_nodes_and_properties():
     graph = Graph().parse(HERE / "fixtures" / "data-products.ttl")
     for field in ("inputDataset", "inputPort", "outputDataset", "outputPort", "lifecycleStatus"):
         graph.set((example.owned, dprod[field], example.mistypedNode))
-        conforms, report, _ = validate(graph + ontology, shacl_graph=shapes, inference="none")
+        conforms, report, _ = validate(graph + ontology + core, shacl_graph=shapes, inference="none")
         assert not conforms, field
         assert any((result, sh.resultPath, dprod[field]) in report
                    and report.value(result, sh.sourceConstraintComponent) == sh.ClassConstraintComponent
@@ -232,14 +245,14 @@ def test_profile_rejects_invalid_nodes_and_properties():
 
     graph = Graph().parse(HERE / "fixtures" / "data-products.ttl")
     graph.add((BNode(), RDF.type, dprod.DataProduct))
-    assert not validate(graph + ontology, shacl_graph=shapes, inference="none")[0]
+    assert not validate(graph + ontology + core, shacl_graph=shapes, inference="none")[0]
 
     dsbp = Namespace("https://w3id.org/ds-bp/ontology/")
     direct_process = URIRef("https://w3id.org/ds-bp/ontology/process/DSBP-P-000840")
     for relation in (dsbp.produces, dsbp.consumes):
         graph = Graph().parse(HERE / "fixtures" / "data-products.ttl")
         graph.set((direct_process, relation, example.mistypedNode))
-        conforms, report, _ = validate(graph + ontology, shacl_graph=shapes, inference="none")
+        conforms, report, _ = validate(graph + ontology + core, shacl_graph=shapes, inference="none")
         assert not conforms
         assert [(report.value(result, sh.focusNode), report.value(result, sh.resultPath),
                  report.value(result, sh.sourceConstraintComponent))
@@ -257,16 +270,51 @@ def test_profile_rejects_anonymous_producers_and_consumers():
     module = ROOT / "ds_business_process/ontology/data-product"
     ontology = Graph().parse(module / "data-product.ttl")
     shapes = Graph().parse(module / "data-product-shapes.ttl")
+    core = Graph().parse(module.parent / "core/core.ttl")
     product = URIRef("https://example.org/data-product-fixture/owned")
     for relation in (dsbp.produces, dsbp.consumes):
         graph = Graph().parse(HERE / "fixtures" / "data-products.ttl")
         anonymous = BNode()
         graph.add((anonymous, relation, product))
-        conforms, report, _ = validate(graph + ontology, shacl_graph=shapes, inference="none")
+        conforms, report, _ = validate(graph + ontology + core, shacl_graph=shapes, inference="none")
         assert not conforms
-        result, = report.subjects(RDF.type, sh.ValidationResult)
-        assert report.value(result, sh.focusNode) == anonymous
-        assert report.value(result, sh.sourceConstraintComponent) == sh.NodeKindConstraintComponent
+        assert any(report.value(result, sh.focusNode) == anonymous and
+                   report.value(result, sh.sourceConstraintComponent) == sh.NodeKindConstraintComponent
+                   for result in report.subjects(RDF.type, sh.ValidationResult))
+
+
+def test_process_product_link_shape_rejects_invalid_subjects_and_step_targets():
+    from pyshacl import validate
+
+    dsbp = Namespace("https://w3id.org/ds-bp/ontology/")
+    process = Namespace("https://w3id.org/ds-bp/ontology/process/")
+    example = Namespace("https://example.org/data-product-fixture/")
+    sh = Namespace("http://www.w3.org/ns/shacl#")
+    folder = ROOT / "ds_business_process/ontology"
+    profile = Graph().parse(folder / "data-product/data-product.ttl")
+    shapes = Graph().parse(folder / "data-product/data-product-shapes.ttl")
+    core = Graph().parse(folder / "core/core.ttl")
+    anchor = next(core.subjects(dsbp.conceptKind, dsbp["concept-kind/structural-anchor"]))
+    retired = process["DSBP-P-000840"]
+    missing = process["DSBP-P-999999"]
+    fixture = Graph().parse(HERE / "fixtures" / "data-products.ttl")
+    valid = profile + core + fixture
+    assert validate(valid, shacl_graph=shapes, inference="none")[0]
+    for subject in (example.untypedProducer, anchor, retired, missing):
+        for relation in (dsbp.produces, dsbp.consumes):
+            data = valid + Graph()
+            data.add((retired, OWL.deprecated, Literal(True)))
+            data.add((subject, relation, example.runOnly))
+            ok, report, _ = validate(data, shacl_graph=shapes, inference="none")
+            assert not ok
+            assert any(report.subjects(sh.focusNode, subject))
+    for target in (anchor, retired, missing, example.untypedTarget):
+        data = valid + Graph()
+        data.add((retired, OWL.deprecated, Literal(True)))
+        data.set((example.reviewProcess, dsbp.realizes, target))
+        ok, report, _ = validate(data, shacl_graph=shapes, inference="none")
+        assert not ok
+        assert any(report.subjects(sh.focusNode, example.reviewProcess))
 
 
 def test_baseline_sources_have_exactly_one_disposition():
@@ -407,3 +455,52 @@ def test_published_artifact_and_version_iri_are_recorded(tmp_path):
                         (DCTERMS.hasVersion, "version"),
                         (Namespace("https://w3id.org/ds-bp/ontology/").accessDate, "access_date")):
         assert [str(value) for value in graph.objects(source, prop)] == [row[field]]
+
+
+def test_v6_requires_complete_profile_header_citations():
+    import importlib.util
+
+    project = ROOT / "ds_business_process"
+    spec = importlib.util.spec_from_file_location("b60_profile_validator", project / "validation/dsbp_checks.py")
+    validation = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(validation)
+    graph = Graph().parse(project / "ontology/data-product/data-product.ttl")
+    header = URIRef("https://w3id.org/ds-bp/ontology/modules/data-product")
+    source, = graph.objects(header, DCTERMS.source)
+    assert validation.profile_evidence(graph, graph, "data-product") == []
+    for field in (DCTERMS.publisher, validation.DSBP.accessDate):
+        missing = graph + Graph()
+        missing.remove((source, field, None))
+        assert len(validation.profile_evidence(missing, missing, "data-product")) == 1
+    malformed = graph + Graph()
+    malformed.set((source, validation.DSBP.accessDate, Literal("2026-02-31")))
+    assert "access date" in validation.profile_evidence(malformed, malformed, "data-product")[0]
+    internal = URIRef("urn:private:vendor")
+    malformed.set((header, DCTERMS.source, internal))
+    assert "internal" in validation.profile_evidence(malformed, malformed, "data-product")[0]
+    malformed.remove((header, DCTERMS.source, internal))
+    assert "needs a public source" in validation.profile_evidence(malformed, malformed, "data-product")[0]
+
+
+def test_data_product_uses_companion_shapes_beside_selected_core(tmp_path):
+    import shutil
+    import subprocess
+
+    project = ROOT / "ds_business_process"
+    layout = tmp_path / "ontology"
+    core = layout / "core/core.ttl"
+    core.parent.mkdir(parents=True)
+    shutil.copyfile(project / "ontology/core/core.ttl", core)
+    companion = layout / "value-stream/value-stream-shapes.ttl"
+    companion.parent.mkdir()
+    companion.write_text(
+        "@prefix sh: <http://www.w3.org/ns/shacl#> . \n"
+        "<urn:fixture:shape> a sh:NodeShape ; sh:targetNode <urn:fixture:node> ;\n"
+        "sh:class <urn:fixture:class> .",
+        encoding="utf-8",
+    )
+    fixture = HERE / "fixtures/data-products.ttl"
+    run = subprocess.run(validation_command() + ["--skip", "V8", "--core", str(core), "--query-fixture", str(fixture)],
+                         capture_output=True, text=True)
+    assert run.returncode == 1 and "V4: FAIL" in run.stdout and "urn:fixture:shape" in run.stdout, run.stdout + run.stderr
+    assert "V6: pass" in run.stdout and "V9: pass" in run.stdout

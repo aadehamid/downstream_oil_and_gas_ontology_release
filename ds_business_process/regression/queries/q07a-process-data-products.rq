@@ -9,18 +9,22 @@ SELECT DISTINCT ?process ?step ?product ?relation WHERE {
   ?product a dprod:DataProduct .
   {
     ?step a dsbp:ValueStreamProcess ; ?relation ?product .
-    FILTER(!STRSTARTS(STR(?step), STR(process:)))
+    FILTER(isIRI(?step) && !STRSTARTS(STR(?step), STR(process:)))
     FILTER NOT EXISTS { ?step owl:deprecated ?retiredStep . FILTER(?retiredStep = true) }
-    OPTIONAL { ?step dsbp:realizes ?process }
+    OPTIONAL {
+      ?step dsbp:realizes ?process .
+      ?process a skos:Concept ; dsbp:taxonomyLevel ?realizedLevel .
+      FILTER(isIRI(?process) && STRSTARTS(STR(?process), STR(process:)) &&
+        REGEX(STRAFTER(STR(?process), STR(process:)), "^DSBP-P-[0-9]{6}$"))
+      FILTER NOT EXISTS { ?process owl:deprecated ?retired . FILTER(?retired = true) }
+      FILTER NOT EXISTS { ?process dsbp:conceptKind kind:structural-anchor }
+    }
   } UNION {
     ?process a skos:Concept ; dsbp:taxonomyLevel ?level ;
       ?relation ?product .
-    FILTER(STRSTARTS(STR(?process), STR(process:)) &&
+    FILTER(isIRI(?process) && STRSTARTS(STR(?process), STR(process:)) &&
       REGEX(STRAFTER(STR(?process), STR(process:)), "^DSBP-P-[0-9]{6}$"))
     FILTER NOT EXISTS { ?process owl:deprecated ?retired . FILTER(?retired = true) }
-    FILTER NOT EXISTS {
-      ?process dsbp:conceptKind ?excludedKind .
-      VALUES ?excludedKind { kind:capability kind:structural-anchor }
-    }
+    FILTER NOT EXISTS { ?process dsbp:conceptKind kind:structural-anchor }
   }
 }

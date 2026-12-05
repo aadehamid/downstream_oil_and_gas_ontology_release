@@ -60,7 +60,8 @@ record it names under the old source namespace, and for each process it places (
 process's old IRI with the new IRI the core's process map gives it). V2 then checks the module's terms, sources and
 placements (module_moved), and that each retained term keeps its labels (skos:prefLabel, rdfs:label), definition, notation, scheme, top-concept link and range; V3 compares the module's subjects, approving by its map row each excluded term or re-pointed source record the module removes, and the 1.2 header; V4 runs the
 module's shapes over the module and the core together. V5 reads the module, and V6 can use the core's source records.
-V8 reads the module. With --query-fixture, V5 and V8 also read the example and V8 includes the core.
+For a profile using --query-fixture, V4 and V9 read the profile, fixture and core. V5 reads the profile and fixture,
+V6 checks the profile header's source records, and V8 reasons over the profile, fixture and core.
 V7 has nothing to compare, since a module holds no process-to-process
 statement of the core.
 
@@ -847,7 +848,8 @@ def only_approved_changed(baseline: rdflib.Graph, candidate: rdflib.Graph, rows:
 
 
 # V4 ---------------------------------------------------------------------------------------------------------------
-def structure(candidate: rdflib.Graph, shapes: Path | None = None, closure: rdflib.Graph | None = None) -> list[str]:
+def structure(candidate: rdflib.Graph, shapes: Path | None = None, closure: rdflib.Graph | None = None,
+              *, companion_shapes: Path | None = None) -> list[str]:
     """``closure`` is what the candidate requires, such as the working core for a module: the shapes run over the
     candidate and it together, so a shape that reads a core term sees it."""
     fails = []
@@ -932,7 +934,10 @@ def structure(candidate: rdflib.Graph, shapes: Path | None = None, closure: rdfl
     if shapes is not None:
         import pyshacl
         data = candidate if closure is None else candidate + closure
-        ok, _, text = pyshacl.validate(data, shacl_graph=load(shapes), inference="none")
+        shape_graph = load(shapes)
+        if companion_shapes is not None:
+            shape_graph += load(companion_shapes)
+        ok, _, text = pyshacl.validate(data, shacl_graph=shape_graph, inference="none")
         if not ok:
             fails.append("V4: SHACL shapes do not conform:\n" + text[:2000])
     return fails
@@ -1121,6 +1126,23 @@ def evidence(baseline: rdflib.Graph, candidate: rdflib.Graph, rows: list[dict],
     return fails
 
 
+def profile_evidence(candidate: rdflib.Graph, records: rdflib.Graph, module: str) -> list[str]:
+    """V6 for a header-only profile. Require a public record for every declared artifact."""
+    header = URIRef(str(DSBP) + "modules/" + module)
+    citations = set(candidate.objects(header, DCTERMS.source))
+    if not citations:
+        return [f"V6: {module} profile header needs a public source"]
+    failures = []
+    for source in sorted(citations, key=str):
+        if not isinstance(source, URIRef):
+            failures.append(f"V6: {module} profile source must be an IRI")
+            continue
+        missing = _public(records, source)
+        if missing:
+            failures.append(f"V6: {module} profile source {source} lacks {', '.join(missing)}")
+    return failures
+
+
 # V7 ---------------------------------------------------------------------------------------------------------------
 def read_removals(path: Path | None) -> set[str]:
     """Approved removals, one per line as `<subject> <property> <object>` in old local IDs."""
@@ -1288,6 +1310,8 @@ def main(argv: list[str] | None = None) -> int:
                     help="the canonical facts' and scoped sequences' map (migration/core-fact-map.csv); V2 then checks "
                          "their dispositions too")
     ap.add_argument("--shapes", type=Path)
+    ap.add_argument("--value-stream-shapes", type=Path,
+                    help="companion shapes for the data-product fixture; defaults beside the selected core")
     ap.add_argument("--removals", type=Path, help="approved removals of statements, one `S P O` per line (V7)")
     ap.add_argument("--baseline", type=Path,
                     help="the baseline release file; by default the core's, or the module's with --module")
@@ -1317,6 +1341,14 @@ def main(argv: list[str] | None = None) -> int:
     if a.query_fixture and a.shapes.resolve() != a.candidate.with_name(f"{a.module}-shapes.ttl").resolve():
         ap.error("--query-fixture needs the profile shapes beside the candidate")
 
+    companion_shapes = None
+    if a.module == "data-product":
+        companion_shapes = a.value_stream_shapes or a.core.resolve().parents[1] / "value-stream/value-stream-shapes.ttl"
+        if not companion_shapes.is_file():
+            ap.error("data-product needs Value Stream shapes beside the selected core or via --value-stream-shapes")
+    elif a.value_stream_shapes:
+        ap.error("--value-stream-shapes is available only with --module data-product")
+
     baseline_path = a.baseline or (MODULE_BASELINES[a.module] if a.module else BASELINE_CORE)
     baseline, candidate, rows = load(baseline_path), load(a.candidate), read_map(a.map)
     approved = read_approved(a.approved)
@@ -1341,21 +1373,15 @@ def main(argv: list[str] | None = None) -> int:
         term_rows = read_map(a.term_map)
         placements = split_module_rows(term_rows, ns)[2]
         excluded = map_approved_removals(term_rows, ns)
-        def v4() -> list[str]:
-            findings = structure(validation_graph, a.shapes, core)
-            if a.module == "data-product":
-                value_stream_shapes = WORKING_CORE.parents[1] / "value-stream" / "value-stream-shapes.ttl"
-                findings.extend(structure(validation_graph, value_stream_shapes, core))
-            return findings
-
         checks = {
             "V1": lambda: baseline_untouched(),
             "V2": lambda: module_moved(baseline, term_rows, candidate, rows, ns),
             "V3": lambda: only_approved_changed(baseline, candidate, placements, approved, ignore, module=True,
                                                 excluded=excluded, refs=rows),
-            "V4": v4,
+            "V4": lambda: structure(validation_graph, a.shapes, core, companion_shapes=companion_shapes),
             "V5": lambda: company_neutral(validation_graph),
-            "V6": lambda: evidence(baseline, candidate, term_rows, ns, records),
+            "V6": lambda: (profile_evidence(candidate, records, a.module) if a.module in fixture_modules else
+                           evidence(baseline, candidate, term_rows, ns, records)),
             "V7": lambda: relationships_kept(baseline, candidate, placements, removals),
             "V8": lambda: logic(validation_graph + core if a.query_fixture else validation_graph),
             "V9": v9,
