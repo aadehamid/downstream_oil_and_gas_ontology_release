@@ -196,169 +196,169 @@ dsbp:unitOfMeasure a owl:DatatypeProperty ;
     skos:definition "The unit the measure's values are stated in, in words, such as barrels per day."@en .
 
 <https://caplp.gcs-web.com/node/12656/pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Q3 2025 press release" ;
+    dcterms:hasVersion "Q3 2025 press release"@en ;
     dcterms:publisher "CrossAmerica Partners"@en ;
     dcterms:title "CrossAmerica Partners LP Reports Third Quarter 2025 Results"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://content.edgar-online.com/ExternalLink/EDGAR/0001510295-25-000054.html?dest=mpc-20250630xex101_htm&hash=b503aa125161176acf67beb824c5e1a54575e1a8005239900ca8b010f0473833> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "10-Q Q2 2025" ;
+    dcterms:hasVersion "10-Q Q2 2025"@en ;
     dcterms:publisher "Marathon Petroleum (SEC filing via EDGAR Online)"@en ;
     dcterms:title "Marathon Petroleum Corp Form 10-Q (received 2025-08-05)"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://content.edgar-online.com/ExternalLink/EDGAR/0001915657-22-000011.html?hash=cd13c181c5df052f5635082799d867c17d6c9f96629fc6d13e4df90fe7b7b99d&dest=hfsex101formindemnificatio_htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "10-Q Q1 2022" ;
+    dcterms:hasVersion "10-Q Q1 2022"@en ;
     dcterms:publisher "HF Sinclair (SEC filing via EDGAR Online)"@en ;
     dcterms:title "HF Sinclair Corp Form 10-Q (received 2022-05-09)"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://corporate.couche-tard.com/2026-11-24-ALIMENTATION-COUCHE-TARD-ANNOUNCES-ITS-RESULTS-FOR-ITS-SECOND-QUARTER-OF-FISCAL-YEAR-2027> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2026-11-24" ;
+    dcterms:hasVersion "2026-11-24"@en ;
     dcterms:publisher "Alimentation Couche-Tard"@en ;
     dcterms:title "Alimentation Couche-Tard Announces Its Results for Its Second Quarter of Fiscal Year 2027"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://eia.gov/outlooks/aeo/pdf/AEO_Narrative.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "April 2026" ;
+    dcterms:hasVersion "April 2026"@en ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:title "Annual Energy Outlook 2026 Narrative"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://finance.yahoo.com/markets/stocks/articles/crossamerica-partners-lp-capl-q3-011139676.html> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2026-11-06" ;
+    dcterms:hasVersion "2026-11-06"@en ;
     dcterms:publisher "Yahoo Finance (reporting CrossAmerica call)"@en ;
     dcterms:title "CrossAmerica Partners LP (CAPL) (Q3 2026) Earnings Call Highlights"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://finance.yahoo.com/markets/stocks/articles/global-partners-q2-earnings-call-090344952.html> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2026-08-08" ;
+    dcterms:hasVersion "2026-08-08"@en ;
     dcterms:publisher "Yahoo Finance (reporting Global Partners call)"@en ;
     dcterms:title "Global Partners Q2 Earnings Call Highlights"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://fool.com/earnings/call-transcripts/2026/11/05/crossamerica-partners-capl-q3-2026-earnings-call-transcript> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2026-11-05" ;
+    dcterms:hasVersion "2026-11-05"@en ;
     dcterms:publisher "The Motley Fool (transcript)"@en ;
     dcterms:title "CrossAmerica Partners (CAPL) Q3 2026 Earnings Call Transcript"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://investor.caseys.com/news-releases/news-release-details/caseys-announces-first-quarter-results-3> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2026-09-08" ;
+    dcterms:hasVersion "2026-09-08"@en ;
     dcterms:publisher "Casey's General Stores"@en ;
     dcterms:title "Casey's Announces First Quarter Results"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://investor.caseys.com/node/7121/pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "press release (undated in snippet)" ;
+    dcterms:hasVersion "press release (undated in snippet)"@en ;
     dcterms:publisher "Casey's General Stores"@en ;
     dcterms:title "Casey's Finishes Year Strong with Record Results"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://investor.hfsinclair.com/investor-relations/press-releases/press-releases-details/2025/HF-Sinclair-Reports-2025-Third-Quarter-Results-and-Announces-Regular-Cash-Dividend> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Q3 2025 press release" ;
+    dcterms:hasVersion "Q3 2025 press release"@en ;
     dcterms:publisher "HF Sinclair"@en ;
     dcterms:title "HF Sinclair Reports 2025 Third Quarter Results and Announces Regular Cash Dividend"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://investors.cvrenergy.com/news/news-details/2025/CVR-Energy-Reports-Third-Quarter-2025-Results/default.aspx> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2025-10-29" ;
+    dcterms:hasVersion "2025-10-29"@en ;
     dcterms:publisher "CVR Energy"@en ;
     dcterms:title "CVR Energy Reports Third Quarter 2025 Results"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://investors.cvrenergy.com/news/news-details/2026/CVR-Energy-Reports-Third-Quarter-2026-Results> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2026-11-03" ;
+    dcterms:hasVersion "2026-11-03"@en ;
     dcterms:publisher "CVR Energy"@en ;
     dcterms:title "CVR Energy Reports Third Quarter 2026 Results"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://investorvalero.com/news/news-details/2026/Valero-Energy-Reports-Third-Quarter-2026-Results> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2026-10-22" ;
+    dcterms:hasVersion "2026-10-22"@en ;
     dcterms:publisher "Valero Energy"@en ;
     dcterms:title "Valero Energy Reports Third Quarter 2026 Results"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://ir.corporate.murphyusa.com/investor-relations/news-releases/press-release-details/2026/Murphy-USA-Inc--Reports-First-Quarter-2026-Results> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2026-04-29" ;
+    dcterms:hasVersion "2026-04-29"@en ;
     dcterms:publisher "Murphy USA"@en ;
     dcterms:title "Murphy USA Inc. Reports First Quarter 2026 Results"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://ir.corporate.murphyusa.com/investor-relations/news-releases/press-release-details/2026/Murphy-USA-Inc--Reports-Second-Quarter-2026-Results> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Q2 2026 press release" ;
+    dcterms:hasVersion "Q2 2026 press release"@en ;
     dcterms:publisher "Murphy USA"@en ;
     dcterms:title "Murphy USA Inc. Reports Second Quarter 2026 Results"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://phillips66.com/newsroom/energy-efficiency-advances-sustainability-at-phillips-66> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2026-07-27" ;
+    dcterms:hasVersion "2026-07-27"@en ;
     dcterms:publisher "Phillips 66"@en ;
     dcterms:title "Energy efficiency advances sustainability at Phillips 66"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://s203.q4cdn.com/138381933/files/doc_news/Delek-US-Holdings-Reports-Second-Quarter-2026-Results-2026.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2026-08-05" ;
+    dcterms:hasVersion "2026-08-05"@en ;
     dcterms:publisher "Delek US Holdings"@en ;
     dcterms:title "Delek US Holdings Reports Second Quarter 2026 Results"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://s204.q4cdn.com/601669363/files/doc_downloads/sustainability/reports/2024-DelekUS-Holdings-Corporate-Sustainability-Report.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2024 report" ;
+    dcterms:hasVersion "2024 report"@en ;
     dcterms:publisher "Delek US"@en ;
     dcterms:title "2024 Delek US Holdings Corporate Sustainability Report"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://s22.q4cdn.com/128149789/files/doc_financials/2025/q2/PSX-USQ_Transcript_2025-07-25.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2025-07-25" ;
+    dcterms:hasVersion "2025-07-25"@en ;
     dcterms:publisher "Phillips 66"@en ;
     dcterms:title "Q2 2025 Phillips 66 Earnings Call on July 25, 2025"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://sec.gov/Archives/edgar/data/1339048/000133904816000082/wnr12311510k.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "10-K filed 2016-02-29" ;
+    dcterms:hasVersion "10-K filed 2016-02-29"@en ;
     dcterms:publisher "Western Refining"@en ;
     dcterms:title "Western Refining filing"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://sec.gov/Archives/edgar/data/1507615/000150761519000011/andx201810-k.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "10-K filed 2019-02-28" ;
+    dcterms:hasVersion "10-K filed 2019-02-28"@en ;
     dcterms:publisher "Andeavor Logistics LP"@en ;
     dcterms:title "Andeavor Logistics LP Form 10-K"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://sec.gov/Archives/edgar/data/1534504/000153450426000039/a991pressreleaseq3-26.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2026-10-29" ;
+    dcterms:hasVersion "2026-10-29"@en ;
     dcterms:publisher "PBF Energy"@en ;
     dcterms:title "PBF Energy Inc. — 8-K (EX-99.1)"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://sec.gov/Archives/edgar/data/1552275/000155227526000090/ex991sunocoandsunococorper.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2026-11-03" ;
+    dcterms:hasVersion "2026-11-03"@en ;
     dcterms:publisher "Sunoco LP"@en ;
     dcterms:title "Sunoco LP — 8-K (EX-99.1)"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://sec.gov/Archives/edgar/data/1552797/000155279715000008/dkl-10kx123114q414.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "10-K filed 2015-02-26" ;
+    dcterms:hasVersion "10-K filed 2015-02-26"@en ;
     dcterms:publisher "Delek Logistics Partners"@en ;
     dcterms:title "Delek Logistics Partners Form 10-K"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://sec.gov/Archives/edgar/data/2178/000000217806000013/form10-k.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "10-K filed 2006-03-31" ;
+    dcterms:hasVersion "10-K filed 2006-03-31"@en ;
     dcterms:publisher "Adams Resources & Energy"@en ;
     dcterms:title "Adams Resources & Energy filing"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://sec.gov/Archives/edgar/data/313807/000031380726000018/a30092026bp6kq3.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "6-K, Q3 2026" ;
+    dcterms:hasVersion "6-K, Q3 2026"@en ;
     dcterms:publisher "BP p.l.c."@en ;
     dcterms:title "BP p.l.c. Form 6-K, third quarter 2026 results"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://store.astm.org/d1655-24.html> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "D1655-24, last updated 2024-11-05" ;
+    dcterms:hasVersion "D1655-24, last updated 2024-11-05"@en ;
     dcterms:publisher "ASTM International"@en ;
     dcterms:title "ASTM D1655-24 Standard Specification for Aviation Turbine Fuels (scope page)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
@@ -437,10 +437,10 @@ m:DSBP-M-000006 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
         [ dsbp:classificationReason "Explains margin through product mix (two companies define yield). Two companies report yield by product group."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
-    dsbp:hasComponent [ dsbp:componentLabel "refinery net input" ;
-            dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/denominator> ],
-        [ dsbp:componentMeasure m:DSBP-M-000005 ;
-            dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/numerator> ] ;
+    dsbp:hasComponent [ dsbp:componentMeasure m:DSBP-M-000005 ;
+            dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/numerator> ],
+        [ dsbp:componentLabel "refinery net input" ;
+            dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/denominator> ] ;
     dsbp:hasComponentMeasure m:DSBP-M-000005 ;
     dsbp:informsProcess process:DSBP-P-000155,
         process:DSBP-P-000733 ;
@@ -3590,583 +3590,583 @@ m:DSBP-M-000171 a skos:Concept,
     dsbp:unitOfMeasure "milligrams per liter" .
 
 <https://www.aiche.org/sites/default/files/docs/embedded-pdf/CCPS_ProcessSafety2011_2-24-web.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Revised January 2011" ;
+    dcterms:hasVersion "Revised January 2011"@en ;
     dcterms:publisher "Center for Chemical Process Safety (AIChE)"@en ;
     dcterms:title "Process Safety Leading and Lagging Metrics"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.aiche.org/sites/default/files/docs/pages/ccps_process_safety_metrics_-_v4.1.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Version 4.1, (c) 2022" ;
+    dcterms:hasVersion "Version 4.1, (c) 2022"@en ;
     dcterms:publisher "AIChE Center for Chemical Process Safety (CCPS)"@en ;
     dcterms:title "Process Safety Metrics: Guide for Selecting Leading and Lagging Indicators"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.apqc.org/How-Do-You-Benchmark-Process-Efficiency> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Created October 2026, per the page's citation" ;
+    dcterms:hasVersion "Created October 2026, per the page's citation"@en ;
     dcterms:publisher "APQC"@en ;
     dcterms:title "How Do You Benchmark Process Efficiency?"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.apqc.org/resource-library/resource-collection/pcf-version-80-process-definitions-and-key-measures-collection> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "last updated 2026-03-24" ;
+    dcterms:hasVersion "last updated 2026-03-24"@en ;
     dcterms:publisher "APQC"@en ;
     dcterms:title "PCF Version 8.0 Process Definitions and Key Measures Collection"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.businesswire.com/news/home/20251029017719/en/Phillips-66-Highlights-Strong-3Q-Results-Attractive-Growth-Opportunities> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2025-10-29" ;
+    dcterms:hasVersion "2025-10-29"@en ;
     dcterms:publisher "Phillips 66 (Business Wire)"@en ;
     dcterms:title "Phillips 66 Highlights Strong 3Q Results"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.cftc.gov/MarketReports/CommitmentsofTraders/DisaggregatedExplanatoryNotes/index.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "no date shown" ;
+    dcterms:hasVersion "no date shown"@en ;
     dcterms:publisher "U.S. Commodity Futures Trading Commission"@en ;
     dcterms:title "Disaggregated Explanatory Notes"@en ;
     dsbp:accessDate "2026-12-05"^^xsd:date .
 
 <https://www.cftc.gov/MarketReports/CommitmentsofTraders/ExplanatoryNotes/index.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "no date shown" ;
+    dcterms:hasVersion "no date shown"@en ;
     dcterms:publisher "U.S. Commodity Futures Trading Commission"@en ;
     dcterms:title "Explanatory Notes"@en ;
     dsbp:accessDate "2026-12-05"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-306/subject-group-ECFR989c00c4fe7c248/section-306.10> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026" ;
+    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026"@en ;
     dcterms:publisher "U.S. Federal Trade Commission (eCFR, 16 CFR part 306)"@en ;
     dcterms:title "16 CFR 306.10 Automotive fuel rating posting"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-17/chapter-II/part-244/section-244.101> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Earliest version in the eCFR section history: 2016-12-31, with no later version listed." ;
+    dcterms:hasVersion "Earliest version in the eCFR section history: 2016-12-31, with no later version listed."@en ;
     dcterms:publisher "U.S. SEC via eCFR"@en ;
     dcterms:title "17 CFR 244.101 Definitions (Regulation G)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-17/section-229.101> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "current text" ;
+    dcterms:hasVersion "current text"@en ;
     dcterms:publisher "U.S. SEC"@en ;
     dcterms:title "17 CFR 229.101 (Regulation S-K Item 101)"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-J/part-372/subpart-A/section-372.3> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "87 FR 63955, Oct. 21, 2022 (latest amendment); eCFR current, displayed up to date as of 11/30/2026" ;
+    dcterms:hasVersion "87 FR 63955, Oct. 21, 2022 (latest amendment); eCFR current, displayed up to date as of 11/30/2026"@en ;
     dcterms:publisher "EPA, eCFR"@en ;
     dcterms:title "40 CFR 372.3 -- Definitions."@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-C/section-1090.210> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026" ;
+    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026"@en ;
     dcterms:publisher "U.S. EPA (eCFR, 40 CFR part 1090)"@en ;
     dcterms:title "40 CFR 1090.210 Benzene standards"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-C/section-1090.215> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026" ;
+    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026"@en ;
     dcterms:publisher "U.S. EPA (eCFR, 40 CFR part 1090)"@en ;
     dcterms:title "40 CFR 1090.215 Gasoline RVP standards"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-D/section-1090.305> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026" ;
+    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026"@en ;
     dcterms:publisher "U.S. EPA (eCFR, 40 CFR part 1090)"@en ;
     dcterms:title "40 CFR 1090.305 ULSD standards"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/section-68.42> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "69 FR 18831, Apr. 9, 2004 (latest amendment); eCFR current, displayed up to date as of 11/30/2026" ;
+    dcterms:hasVersion "69 FR 18831, Apr. 9, 2004 (latest amendment); eCFR current, displayed up to date as of 11/30/2026"@en ;
     dcterms:publisher "EPA, eCFR"@en ;
     dcterms:title "40 CFR 68.42 -- Five-year accident history."@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/section-80.1427> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR current, displayed up to date as of 11/30/2026" ;
+    dcterms:hasVersion "eCFR current, displayed up to date as of 11/30/2026"@en ;
     dcterms:publisher "EPA, eCFR"@en ;
     dcterms:title "40 CFR 80.1427 -- How are RINs used to demonstrate compliance?"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/section-80.1429> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR current, displayed up to date as of 11/30/2026" ;
+    dcterms:hasVersion "eCFR current, displayed up to date as of 11/30/2026"@en ;
     dcterms:publisher "EPA, eCFR"@en ;
     dcterms:title "40 CFR 80.1429 -- Requirements for separating RINs from volumes of renewable fuel or RNG."@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-49/section-195.49> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "75 FR 72907, Nov. 26, 2010; eCFR current, displayed up to date as of 11/30/2026" ;
+    dcterms:hasVersion "75 FR 72907, Nov. 26, 2010; eCFR current, displayed up to date as of 11/30/2026"@en ;
     dcterms:publisher "PHMSA (U.S. DOT), eCFR"@en ;
     dcterms:title "49 CFR 195.49 -- Annual report."@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-F/section-195.446> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Section last amended 2017-05-31, per eCFR's section history" ;
+    dcterms:hasVersion "Section last amended 2017-05-31, per eCFR's section history"@en ;
     dcterms:publisher "PHMSA via eCFR"@en ;
     dcterms:title "49 CFR 195.446 Control room management"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/TblDefs/pet_cons_wpsup_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "live page, undated" ;
+    dcterms:hasVersion "live page, undated"@en ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
     dcterms:title "Table Definitions, Sources, and Explanatory Notes"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/TblDefs/pet_move_exp_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "live page, undated" ;
+    dcterms:hasVersion "live page, undated"@en ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
     dcterms:title "Table Definitions, Sources, and Explanatory Notes"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/TblDefs/pet_move_imp_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "live page, undated" ;
+    dcterms:hasVersion "live page, undated"@en ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
     dcterms:title "Table Definitions, Sources, and Explanatory Notes"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/TblDefs/pet_pnp_cap1_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "live page, undated" ;
+    dcterms:hasVersion "live page, undated"@en ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
     dcterms:title "Table Definitions, Sources, and Explanatory Notes"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/TblDefs/pet_pnp_capchg_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "live page, undated" ;
+    dcterms:hasVersion "live page, undated"@en ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
     dcterms:title "Table Definitions, Sources, and Explanatory Notes"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/TblDefs/pet_pnp_capwork_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "undated on page; storage data on Form EIA-810 as of Mar 31 and Sep 30" ;
+    dcterms:hasVersion "undated on page; storage data on Form EIA-810 as of Mar 31 and Sep 30"@en ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:title "Definitions, Sources and Explanatory Notes - Refinery Capacity (working storage)"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_dist_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "live page, undated" ;
+    dcterms:hasVersion "live page, undated"@en ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
     dcterms:title "Table Definitions, Sources, and Explanatory Notes"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_gnd_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "live page, undated" ;
+    dcterms:hasVersion "live page, undated"@en ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
     dcterms:title "EIA Glossary"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/TblDefs/pet_stoc_typ_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "live page, undated" ;
+    dcterms:hasVersion "live page, undated"@en ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
     dcterms:title "Table Definitions, Sources, and Explanatory Notes"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/TblDefs/pet_stoc_wstk_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "live page, undated" ;
+    dcterms:hasVersion "live page, undated"@en ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
     dcterms:title "Table Definitions, Sources, and Explanatory Notes"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/pet_move_ptb_a_EPC0_TNR_mbbl_a.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Release date 11/30/2026" ;
+    dcterms:hasVersion "Release date 11/30/2026"@en ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
     dcterms:title "Crude Oil Movements by Pipeline, Tanker, Barge and Rail between PAD Districts"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/finance/markets/crudeoil/financial_markets.php> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Version not recorded" ;
+    dcterms:hasVersion "Version not recorded"@en ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:title "What drives crude oil prices: Financial Markets"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.eia.gov/finance/markets/crudeoil/spot_prices.php> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Version not recorded" ;
+    dcterms:hasVersion "Version not recorded"@en ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:title "What drives crude oil prices: Spot Prices"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.eia.gov/outlooks/steo/pdf/steo_full.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "November 2026" ;
+    dcterms:hasVersion "November 2026"@en ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:title "Short-Term Energy Outlook, November 2026"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.eia.gov/petroleum/articles/refoutagesindex.php> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "March 27, 2007" ;
+    dcterms:hasVersion "March 27, 2007"@en ;
     dcterms:publisher "U.S. EIA"@en ;
     dcterms:title "Refinery Outages: Description and Potential Impact on Petroleum Product Prices"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/petroleum/gasdiesel/gas_proc-methods.php> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "live page, undated" ;
+    dcterms:hasVersion "live page, undated"@en ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
     dcterms:title "Methodology for EIA Weekly Retail Gasoline Price Estimates"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/petroleum/storagecapacity/> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "released 2024-05-31 (data for March 2024; series discontinued)" ;
+    dcterms:hasVersion "released 2024-05-31 (data for March 2024; series discontinued)"@en ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:title "Working and Net Available Shell Storage Capacity"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.eia.gov/todayinenergy/detail.php?id=7110> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2012-07-16" ;
+    dcterms:hasVersion "2012-07-16"@en ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:title "Crude oils have different quality characteristics (Today in Energy)"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.eia.gov/tools/glossary/index.php?id=Processing%20gain> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Version not recorded" ;
+    dcterms:hasVersion "Version not recorded"@en ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:title "EIA Glossary: Processing gain"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/tools/glossary/index.php?id=S> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "live page, undated" ;
+    dcterms:hasVersion "live page, undated"@en ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
     dcterms:title "EIA Glossary"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/tools/glossary/index.php?id=W> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "live page, undated" ;
+    dcterms:hasVersion "live page, undated"@en ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
     dcterms:title "EIA Glossary"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.energystar.gov/buildings/facility-owners-and-managers/industrial-plants/measure-track-and-benchmark/energy-star-energy-10> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "no date shown" ;
+    dcterms:hasVersion "no date shown"@en ;
     dcterms:publisher "U.S. EPA ENERGY STAR"@en ;
     dcterms:title "ENERGY STAR Focus on Energy Efficiency in Petroleum Refining"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.energystar.gov/industrial_plants/earn-recognition/plant-certification/how-to-apply> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Version not recorded" ;
+    dcterms:hasVersion "Version not recorded"@en ;
     dcterms:publisher "U.S. EPA ENERGY STAR"@en ;
     dcterms:title "How to Apply for Plant Certification"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.epa.gov/air-emissions-inventories/national-emissions-inventory-nei> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Last updated on March 26, 2026" ;
+    dcterms:hasVersion "Last updated on March 26, 2026"@en ;
     dcterms:publisher "EPA"@en ;
     dcterms:title "National Emissions Inventory (NEI) | US EPA"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.epa.gov/ghgreporting/subpart-y-petroleum-refineries> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Publisher page last modified 2026-07-16" ;
+    dcterms:hasVersion "Publisher page last modified 2026-07-16"@en ;
     dcterms:publisher "U.S. EPA Greenhouse Gas Reporting Program"@en ;
     dcterms:title "Subpart Y - Petroleum Refineries"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.epa.gov/trinationalanalysis/tri-data-considerations> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Published August 2025 (2023 TRI National Analysis); last updated July 30, 2026" ;
+    dcterms:hasVersion "Published August 2025 (2023 TRI National Analysis); last updated July 30, 2026"@en ;
     dcterms:publisher "EPA"@en ;
     dcterms:title "TRI Data Considerations | US EPA"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.hydrocarbonengineering.com/special-reports/05022015/Benchmarking-methodologies-193> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Feb 2015 print issue" ;
+    dcterms:hasVersion "Feb 2015 print issue"@en ;
     dcterms:publisher "Hydrocarbon Engineering"@en ;
     dcterms:title "Benchmarking methodologies"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.irs.gov/businesses/small-businesses-self-employed/excise-summary-terminal-activity-reporting-system-exstars> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "live page, undated" ;
+    dcterms:hasVersion "live page, undated"@en ;
     dcterms:publisher "Internal Revenue Service"@en ;
     dcterms:title "Excise Summary Terminal Activity Reporting System (ExSTARS)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.marathonpetroleum.com/content/documents/Responsibility/Sustainability_Report/2025_sections/Advance_Envr_Stewardship.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2025 report" ;
+    dcterms:hasVersion "2025 report"@en ;
     dcterms:publisher "Marathon Petroleum"@en ;
     dcterms:title "2025 Sustainability Report - Advance Environmental Stewardship"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.marketscreener.com/quote/stock/PHILLIPS-66-10447684/news/PHILLIPS-66-MANAGEMENT-S-DISCUSSION-AND-ANALYSIS-OF-FINANCIAL-CONDITION-AND-RESULTS-OF-OPERATIONS-33124423/> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2021-04-30" ;
+    dcterms:hasVersion "2021-04-30"@en ;
     dcterms:publisher "Phillips 66"@en ;
     dcterms:title "Phillips 66 Form 10-Q MD&A (Q1 2021), republished by MarketScreener"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.oregon.gov/deq/ghgp/cfp/pages/cfp-overview.aspx> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "undated page" ;
+    dcterms:hasVersion "undated page"@en ;
     dcterms:publisher "Oregon Department of Environmental Quality"@en ;
     dcterms:title "Clean Fuels Program Overview"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.phmsa.dot.gov/data-and-statistics/pipeline/annual-report-mileage-hazardous-liquid-or-carbon-dioxide-systems> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Last updated Tuesday, November 3, 2026" ;
+    dcterms:hasVersion "Last updated Tuesday, November 3, 2026"@en ;
     dcterms:publisher "PHMSA (U.S. DOT)"@en ;
     dcterms:title "Annual Report Mileage for Hazardous Liquid or Carbon Dioxide Systems | PHMSA"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/0001070423/000107042319000004/paa201810-k.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "FY2018 10-K" ;
+    dcterms:hasVersion "FY2018 10-K"@en ;
     dcterms:publisher "Plains All American Pipeline, L.P."@en ;
     dcterms:title "Plains All American Pipeline Form 10-K FY2018"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1035002/000119312524126374/d829729dex991.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Form 8-K filed 2024-05-01" ;
+    dcterms:hasVersion "Form 8-K filed 2024-05-01"@en ;
     dcterms:publisher "Valero Energy Corporation"@en ;
     dcterms:title "Valero Energy Form 8-K Exhibit 99.1, investor presentation May 2024"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/R10.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Form 10-K filed 2026-02-25" ;
+    dcterms:hasVersion "Form 10-K filed 2026-02-25"@en ;
     dcterms:publisher "Valero Energy Corporation"@en ;
     dcterms:title "Valero Energy Corp. Form 10-K FY2025 (filed 2026-02-25), Significant Accounting Policies"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/R45.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Form 10-K filed 2026-02-25" ;
+    dcterms:hasVersion "Form 10-K filed 2026-02-25"@en ;
     dcterms:publisher "Valero Energy Corporation"@en ;
     dcterms:title "Valero Energy Corp. Form 10-K FY2025 (filed 2026-02-25), Income Taxes (Tables)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1070423/000089924303000430/d10k.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "10-K for FY2002" ;
+    dcterms:hasVersion "10-K for FY2002"@en ;
     dcterms:publisher "Plains All American Pipeline"@en ;
     dcterms:title "Plains All American Pipeline filing"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1126975/000112697516000223/mmp12311510-k.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "10-K for FY2015" ;
+    dcterms:hasVersion "10-K for FY2015"@en ;
     dcterms:publisher "Magellan Midstream Partners"@en ;
     dcterms:title "Magellan Midstream Partners Form 10-K"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1161154/000119312513086930/d444720d10k.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "10-K for FY2012" ;
+    dcterms:hasVersion "10-K for FY2012"@en ;
     dcterms:publisher "Sunoco Logistics Partners"@en ;
     dcterms:title "Sunoco Logistics Partners Form 10-K"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1283140/000128314017000011/hep12-31x201610k.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "FY2016 10-K" ;
+    dcterms:hasVersion "FY2016 10-K"@en ;
     dcterms:publisher "Holly Energy Partners, L.P."@en ;
     dcterms:title "Holly Energy Partners Form 10-K FY2016"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1319229/000110465926032830/tmb-20251231x10k.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Form 10-K filed 2026-03-23" ;
+    dcterms:hasVersion "Form 10-K filed 2026-03-23"@en ;
     dcterms:publisher "TransMontaigne Partners LLC"@en ;
     dcterms:title "TransMontaigne Partners Form 10-K for fiscal year 2025"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1376139/000137613925000041/cvi-20250630.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "10-Q for Q2 2025" ;
+    dcterms:hasVersion "10-Q for Q2 2025"@en ;
     dcterms:publisher "CVR Energy"@en ;
     dcterms:title "CVR Energy filing"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1376139/000137613926000030/exhibit991-investorprese.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Form 8-K filed 2026-05-12" ;
+    dcterms:hasVersion "Form 8-K filed 2026-05-12"@en ;
     dcterms:publisher "CVR Energy, Inc."@en ;
     dcterms:title "CVR Energy Form 8-K Exhibit 99.1, investor presentation"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/R15.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Form 10-K filed 2026-02-26" ;
+    dcterms:hasVersion "Form 10-K filed 2026-02-26"@en ;
     dcterms:publisher "Marathon Petroleum Corporation"@en ;
     dcterms:title "Marathon Petroleum Corp. Form 10-K FY2025 (filed 2026-02-26), Summary of Principal Accounting Policies"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/R31.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "filed 2026-02-26" ;
+    dcterms:hasVersion "filed 2026-02-26"@en ;
     dcterms:publisher "Marathon Petroleum Corporation"@en ;
     dcterms:title "Marathon Petroleum Corp. Form 10-K FY2025 (filed 2026-02-26), Derivatives note"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000061/mpc-20260630.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "10-Q Q2 2026" ;
+    dcterms:hasVersion "10-Q Q2 2026"@en ;
     dcterms:publisher "Marathon Petroleum (10-Q via filings.tools)"@en ;
     dcterms:title "Marathon Petroleum 10-Q 2026-06-30"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/R13.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Form 10-K filed 2026-02-12" ;
+    dcterms:hasVersion "Form 10-K filed 2026-02-12"@en ;
     dcterms:publisher "PBF Energy Inc."@en ;
     dcterms:title "PBF Energy Inc. Form 10-K FY2025 (filed 2026-02-12), Summary of Significant Accounting Policies"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/R33.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "filed 2026-02-12" ;
+    dcterms:hasVersion "filed 2026-02-12"@en ;
     dcterms:publisher "PBF Energy Inc."@en ;
     dcterms:title "PBF Energy Inc. Form 10-K FY2025 (filed 2026-02-12), Derivatives note"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1534701/000119312526139125/d64580dars.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2025 Annual Report" ;
+    dcterms:hasVersion "2025 Annual Report"@en ;
     dcterms:publisher "Phillips 66"@en ;
     dcterms:title "Phillips 66 filing"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/R27.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "filed 2026-02-20" ;
+    dcterms:hasVersion "filed 2026-02-20"@en ;
     dcterms:publisher "Phillips 66"@en ;
     dcterms:title "Phillips 66 Form 10-K FY2025 (filed 2026-02-20), Derivatives note"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000032/psx-20260630.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "10-Q Q2 2026" ;
+    dcterms:hasVersion "10-Q Q2 2026"@en ;
     dcterms:publisher "Phillips 66 (10-Q via edgar.tools)"@en ;
     dcterms:title "10-Q · Phillips 66"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1538849/000119312526071870/R35.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Form 10-K filed 2026 (accession 0001193125-26-071870)" ;
+    dcterms:hasVersion "Form 10-K filed 2026 (accession 0001193125-26-071870)"@en ;
     dcterms:publisher "CrossAmerica Partners LP"@en ;
     dcterms:title "CrossAmerica Partners LP Form 10-K FY2025, accounting policies"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1538849/000156459020006520/capl-10k_20191231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "FY2019 10-K" ;
+    dcterms:hasVersion "FY2019 10-K"@en ;
     dcterms:publisher "CrossAmerica Partners LP"@en ;
     dcterms:title "CrossAmerica Partners Form 10-K FY2019"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1552000/000119312513124428/d453381d10k.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "10-K for FY2012" ;
+    dcterms:hasVersion "10-K for FY2012"@en ;
     dcterms:publisher "MPLX LP"@en ;
     dcterms:title "MPLX LP Form 10-K"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1552275/000155227525000019/R10.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Form 10-K for FY2024 (accession 0001552275-25-000019)" ;
+    dcterms:hasVersion "Form 10-K for FY2024 (accession 0001552275-25-000019)"@en ;
     dcterms:publisher "Sunoco LP"@en ;
     dcterms:title "Sunoco LP Form 10-K FY2024, Summary of Significant Accounting Policies"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1552797/000155279725000019/dkl-20241231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "FY2024 10-K" ;
+    dcterms:hasVersion "FY2024 10-K"@en ;
     dcterms:publisher "Delek Logistics Partners, LP"@en ;
     dcterms:title "Delek Logistics Partners Form 10-K FY2024"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1572910/000157291016000075/mlp-20151231_10xk.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "10-K for FY2015" ;
+    dcterms:hasVersion "10-K for FY2015"@en ;
     dcterms:publisher "Phillips 66 Partners"@en ;
     dcterms:title "Phillips 66 Partners Form 10-K"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1573516/000157351626000090/R11.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Form 10-K filed 2026-02-18" ;
+    dcterms:hasVersion "Form 10-K filed 2026-02-18"@en ;
     dcterms:publisher "Murphy USA Inc."@en ;
     dcterms:title "Murphy USA Inc. Form 10-K FY2025 (filed 2026-02-18), Significant Accounting Policies"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1610466/000156459016013599/shlx-10k_20151231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "10-K for FY2015" ;
+    dcterms:hasVersion "10-K for FY2015"@en ;
     dcterms:publisher "Shell Midstream Partners"@en ;
     dcterms:title "Shell Midstream Partners Form 10-K"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1694426/000114036126008842/ny20062838x1_def14a.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2026 proxy, FY2025 plan" ;
+    dcterms:hasVersion "2026 proxy, FY2025 plan"@en ;
     dcterms:publisher "Delek US Holdings, Inc."@en ;
     dcterms:title "Delek US Holdings 2026 Proxy Statement (DEF 14A)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "10-K for 2025" ;
+    dcterms:hasVersion "10-K for 2025"@en ;
     dcterms:publisher "Delek US Holdings"@en ;
     dcterms:title "Delek US Holdings 10-K 2025, Human Capital"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/R12.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Form 10-K filed 2026-02-27" ;
+    dcterms:hasVersion "Form 10-K filed 2026-02-27"@en ;
     dcterms:publisher "Delek US Holdings, Inc."@en ;
     dcterms:title "Delek US Holdings Form 10-K FY2025 (filed 2026-02-27), Accounting Policies"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/R22.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "filed 2026-02-27" ;
+    dcterms:hasVersion "filed 2026-02-27"@en ;
     dcterms:publisher "Delek US Holdings, Inc."@en ;
     dcterms:title "Delek US Holdings Form 10-K FY2025 (filed 2026-02-27), Derivatives note"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1915657/000191565724000040/dino-20231231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "FY2023 10-K" ;
+    dcterms:hasVersion "FY2023 10-K"@en ;
     dcterms:publisher "HF Sinclair Corporation"@en ;
     dcterms:title "HF Sinclair Form 10-K FY2023"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1915657/000191565725000075/dino-20250630.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Q2 2025 10-Q" ;
+    dcterms:hasVersion "Q2 2025 10-Q"@en ;
     dcterms:publisher "HF Sinclair Corporation"@en ;
     dcterms:title "HF Sinclair Form 10-Q Q2 2025 (Definitions)"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/R23.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "filed 2026-02-27" ;
+    dcterms:hasVersion "filed 2026-02-27"@en ;
     dcterms:publisher "HF Sinclair Corp."@en ;
     dcterms:title "HF Sinclair Corp. Form 10-K FY2025 (filed 2026-02-27), Derivatives note"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/50104/000005010418000054/andv201710-k.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "10-K for FY2017" ;
+    dcterms:hasVersion "10-K for FY2017"@en ;
     dcterms:publisher "Andeavor (Tesoro)"@en ;
     dcterms:title "Andeavor (Tesoro) filing"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/726958/000072695819000078/casy-2019430x10k.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "FY ended 2019-04-30" ;
+    dcterms:hasVersion "FY ended 2019-04-30"@en ;
     dcterms:publisher "Casey's General Stores, Inc."@en ;
     dcterms:title "Casey's General Stores Form 10-K FY2019"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/821483/000162828026011234/a20251231991earningsreleas.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2026-02-24" ;
+    dcterms:hasVersion "2026-02-24"@en ;
     dcterms:publisher "Par Pacific Holdings"@en ;
     dcterms:title "Q4 25 Earnings release 2026-02-24"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/88121/000008812125000017/R20.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Form 10-K for FY2024" ;
+    dcterms:hasVersion "Form 10-K for FY2024"@en ;
     dcterms:publisher "Seaboard Corporation"@en ;
     dcterms:title "Seaboard Corp. Form 10-K FY2024, Note 12 Income Taxes"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.solomoninsight.com/blog/turnaround-maintenance-insights> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Article dated September 5, 2024" ;
+    dcterms:hasVersion "Article dated September 5, 2024"@en ;
     dcterms:publisher "Solomon (HSB Solomon Associates)"@en ;
     dcterms:title "Turnaround Maintenance Insights"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.w3.org/TR/vocab-dqv/> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "W3C Working Group Note 2016" ;
+    dcterms:hasVersion "W3C Working Group Note 2016"@en ;
     dcterms:publisher "W3C"@en ;
     dcterms:title "Data on the Web Best Practices: Data Quality Vocabulary (DQV)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.w3.org/TR/vocab-ssn/> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "W3C Recommendation 2017" ;
+    dcterms:hasVersion "W3C Recommendation 2017"@en ;
     dcterms:publisher "W3C and OGC"@en ;
     dcterms:title "Semantic Sensor Network Ontology (SSN/SOSA)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://ferc.gov/sites/default/files/2020-06/Revisions%20to%20Page%20700%20of%20FERC%20Form%20No.%206.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "144 FERC 61,049, issued 2013-07-18" ;
+    dcterms:hasVersion "144 FERC 61,049, issued 2013-07-18"@en ;
     dcterms:publisher "Federal Energy Regulatory Commission"@en ;
     dcterms:title "Revisions to Page 700 of FERC Form No. 6 (Order No. 783)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://ghgptechassistance.zendesk.com/hc/en-us/articles/27680240285460-How-does-the-GHG-Protocol-define-and-categorize-emissions> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Article updated 2026-04-07" ;
+    dcterms:hasVersion "Article updated 2026-04-07"@en ;
     dcterms:publisher "GHG Protocol (WRI/WBCSD)"@en ;
     dcterms:title "Corporate Standard Frequently Asked Questions"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://investors.pbfenergy.com/news/news-details/2026/PBF-Energy-Reports-Fourth-Quarter-and-Full-Year-2025-Results-Declares-Dividend-of-0-275-per-Share/default.aspx> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "news release of 2026-02-12" ;
+    dcterms:hasVersion "news release of 2026-02-12"@en ;
     dcterms:publisher "PBF Energy Inc."@en ;
     dcterms:title "PBF Energy Reports Fourth Quarter and Full Year 2025 Results, Declares Dividend of $0.275 per Share"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://sasb.org/wp-content/uploads/2019/05/SASB-Conceptual-Framework.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "February 2017" ;
+    dcterms:hasVersion "February 2017"@en ;
     dcterms:publisher "Sustainability Accounting Standards Board (now IFRS Foundation)"@en ;
     dcterms:title "SASB Conceptual Framework"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://store.astm.org/d0975-23a.html> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "D975-23a, last updated 2024-05-23" ;
+    dcterms:hasVersion "D975-23a, last updated 2024-05-23"@en ;
     dcterms:publisher "ASTM International"@en ;
     dcterms:title "ASTM D975-23a Standard Specification for Diesel Fuel (scope page)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
@@ -4239,235 +4239,235 @@ m:DSBP-M-000014 a skos:Concept,
     dsbp:unitOfMeasure "percent" .
 
 <https://www.api.org/-/media/files/publications/2024-catalog/2024-petroleum-measurement.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2024 catalog; MPMS Ch. 12" ;
+    dcterms:hasVersion "2024 catalog; MPMS Ch. 12"@en ;
     dcterms:publisher "API"@en ;
     dcterms:title "API Publications Catalog 2024: Petroleum Measurement"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.bls.gov/iif/definitions/occupational-safety-and-health-definitions.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Last Modified Date: November 8, 2023" ;
+    dcterms:hasVersion "Last Modified Date: November 8, 2023"@en ;
     dcterms:publisher "U.S. Bureau of Labor Statistics"@en ;
     dcterms:title "Occupational Safety and Health Definitions"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.businesswire.com/news/home/20250725262078/en/Phillips-66-Reports-Second-Quarter-Results> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2025-07-25" ;
+    dcterms:hasVersion "2025-07-25"@en ;
     dcterms:publisher "Phillips 66 (Business Wire)"@en ;
     dcterms:title "Phillips 66 Reports Second-Quarter Results"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-17/chapter-II/part-229/subpart-229.300/section-229.305> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR current (title 17 up to date as of 11/30/2026)" ;
+    dcterms:hasVersion "eCFR current (title 17 up to date as of 11/30/2026)"@en ;
     dcterms:publisher "U.S. Securities and Exchange Commission, eCFR"@en ;
     dcterms:title "17 CFR 229.305 -- (Item 305) Quantitative and qualitative disclosures about market risk."@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-18/chapter-I/subchapter-P/part-352> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR current as of 2026-12-02" ;
+    dcterms:hasVersion "eCFR current as of 2026-12-02"@en ;
     dcterms:publisher "FERC (eCFR, 18 CFR part 352)"@en ;
     dcterms:title "18 CFR Part 352 Uniform Systems of Accounts Prescribed for Oil Pipeline Companies"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1407> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "91 FR 16489, Apr. 1, 2026 (latest amendment); eCFR current, displayed up to date as of 11/30/2026" ;
+    dcterms:hasVersion "91 FR 16489, Apr. 1, 2026 (latest amendment); eCFR current, displayed up to date as of 11/30/2026"@en ;
     dcterms:publisher "EPA, eCFR"@en ;
     dcterms:title "40 CFR 80.1407 -- How are the Renewable Volume Obligations calculated?"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-C/section-1090.205> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026" ;
+    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026"@en ;
     dcterms:publisher "U.S. EPA (eCFR, 40 CFR part 1090)"@en ;
     dcterms:title "40 CFR 1090.205 Sulfur standards"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-H/section-1090.700> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026" ;
+    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026"@en ;
     dcterms:publisher "U.S. EPA (eCFR, 40 CFR part 1090)"@en ;
     dcterms:title "40 CFR 1090.700 Compliance with average standards"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-H/section-1090.715> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026" ;
+    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026"@en ;
     dcterms:publisher "U.S. EPA (eCFR, 40 CFR part 1090)"@en ;
     dcterms:title "40 CFR 1090.715 Deficit carryforward"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-H/section-1090.720> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026" ;
+    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026"@en ;
     dcterms:publisher "U.S. EPA (eCFR, 40 CFR part 1090)"@en ;
     dcterms:title "40 CFR 1090.720 Credit use"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/section-110.3> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "61 FR 7421, Feb. 28, 1996; eCFR current" ;
+    dcterms:hasVersion "61 FR 7421, Feb. 28, 1996; eCFR current"@en ;
     dcterms:publisher "EPA, eCFR"@en ;
     dcterms:title "40 CFR 110.3 -- Discharge of oil in such quantities as “may be harmful” pursuant to section 311(b)(4) of the Act."@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/section-60.502> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR title 40 as read 2026-12-02 (\"up to date as of 11/30/2026\"); section amendment date to confirm from the versions API at build" ;
+    dcterms:hasVersion "eCFR title 40 as read 2026-12-02 (\"up to date as of 11/30/2026\"); section amendment date to confirm from the versions API at build"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
     dcterms:title "40 CFR 60.502, Standard for VOC emissions from bulk gasoline terminals (Subpart XX)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/TblDefs/pet_move_neti_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "live page, undated" ;
+    dcterms:hasVersion "live page, undated"@en ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
     dcterms:title "Table Definitions, Sources, and Explanatory Notes"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/TblDefs/pet_move_ptb_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "live page, undated" ;
+    dcterms:hasVersion "live page, undated"@en ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
     dcterms:title "Table Definitions, Sources, and Explanatory Notes"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/TblDefs/pet_pnp_crq_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "live page, undated" ;
+    dcterms:hasVersion "live page, undated"@en ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
     dcterms:title "Table Definitions, Sources, and Explanatory Notes"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_rac2_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "live page, undated" ;
+    dcterms:hasVersion "live page, undated"@en ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
     dcterms:title "Table Definitions, Sources, and Explanatory Notes"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/pet_pnp_capfuel_dcu_nus_a.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Release date 6/26/2026" ;
+    dcterms:hasVersion "Release date 6/26/2026"@en ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
     dcterms:title "U.S. Fuel Consumed at Refineries"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/pet_pnp_crq_dcu_nus_m.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Release date 11/30/2026" ;
+    dcterms:hasVersion "Release date 11/30/2026"@en ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
     dcterms:title "U.S. Refinery Crude Oil Input Qualities"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/todayinenergy/detail.php?id=11891> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2013-06-28" ;
+    dcterms:hasVersion "2013-06-28"@en ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:title "Price difference between Brent and WTI crude oil narrowing (Today in Energy)"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.eia.gov/todayinenergy/detail.php?id=1630> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2011-06-02" ;
+    dcterms:hasVersion "2011-06-02"@en ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:title "An introduction to crack spreads (Today in Energy)"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.eia.gov/todayinenergy/detail.php?id=63384> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2024-10-07" ;
+    dcterms:hasVersion "2024-10-07"@en ;
     dcterms:publisher "U.S. Energy Information Administration (Today in Energy)"@en ;
     dcterms:title "EIA now publishes additional U.S. biofuel and distillate forecasts"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/tools/glossary/index.php?id=petroleum> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "undated on page" ;
+    dcterms:hasVersion "undated on page"@en ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:title "EIA Glossary (petroleum)"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.eia.gov/tools/glossary/index.php?id=spot+price> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Version not recorded" ;
+    dcterms:hasVersion "Version not recorded"@en ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:title "Glossary: Spot price"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.epa.gov/fuels-registration-reporting-and-compliance-help/public-data-renewable-fuel-standard> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Last updated on October 9, 2026" ;
+    dcterms:hasVersion "Last updated on October 9, 2026"@en ;
     dcterms:publisher "EPA"@en ;
     dcterms:title "Public Data for the Renewable Fuel Standard | US EPA"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.epa.gov/fuels-registration-reporting-and-compliance-help/rin-trades-and-price-information> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Last updated on December 11, 2025" ;
+    dcterms:hasVersion "Last updated on December 11, 2025"@en ;
     dcterms:publisher "EPA"@en ;
     dcterms:title "RIN Trades and Price Information | US EPA"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.law.cornell.edu/cfr/text/17/229.305> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "current CFR" ;
+    dcterms:hasVersion "current CFR"@en ;
     dcterms:publisher "Cornell LII (reproducing 17 CFR 229.305, U.S. SEC)"@en ;
     dcterms:title "17 CFR § 229.305 - (Item 305) Quantitative and qualitative disclosures about market risk"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.marathonpetroleum.com/content/documents/Responsibility/Reports_Policies/2026/2025_SASB_Table_RefiningAndMarketing.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2025 data" ;
+    dcterms:hasVersion "2025 data"@en ;
     dcterms:publisher "Marathon Petroleum"@en ;
     dcterms:title "2025 SASB Table - Refining and Marketing"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.osha.gov/sites/default/files/CPL_2-0_131fig2-8.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "CPL 2-0.131" ;
+    dcterms:hasVersion "CPL 2-0.131"@en ;
     dcterms:publisher "U.S. Occupational Safety and Health Administration"@en ;
     dcterms:title "CPL 2-0.131 Figure 2-8 (rate calculation worksheet)"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/0001035002/000103500225000016/a3312025exh9901earningsrel.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Q1 2025" ;
+    dcterms:hasVersion "Q1 2025"@en ;
     dcterms:publisher "Valero Energy Corporation"@en ;
     dcterms:title "Valero first quarter 2025 earnings release (Ex. 99.01)"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/0001610466/000161046617000014/a201610k.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "FY2016 10-K" ;
+    dcterms:hasVersion "FY2016 10-K"@en ;
     dcterms:publisher "Shell Midstream Partners, L.P."@en ;
     dcterms:title "Shell Midstream Partners Form 10-K FY2016"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/0001694426/000169442625000013/dk-20241231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "10-K for FY2024" ;
+    dcterms:hasVersion "10-K for FY2024"@en ;
     dcterms:publisher "Delek US Holdings"@en ;
     dcterms:title "Delek US Holdings Form 10-K FY2024"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1376139/000137613924000006/cvi-20231231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "FY2023 10-K" ;
+    dcterms:hasVersion "FY2023 10-K"@en ;
     dcterms:publisher "CVR Energy, Inc."@en ;
     dcterms:title "CVR Energy Form 10-K FY2023 (glossary)"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1513965/000151396519000026/a10-k2018.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "FY2018 10-K" ;
+    dcterms:hasVersion "FY2018 10-K"@en ;
     dcterms:publisher "American Midstream Partners, LP"@en ;
     dcterms:title "American Midstream Partners Form 10-K FY2018"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000038/mplx-20260630.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2026-11-03" ;
+    dcterms:hasVersion "2026-11-03"@en ;
     dcterms:publisher "MPLX LP"@en ;
     dcterms:title "MPLX Q3 2026 earnings release (0001552000-26-000045)"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1573516/000157351625000010/musa-20241231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "FY2024 10-K (filed 2025)" ;
+    dcterms:hasVersion "FY2024 10-K (filed 2025)"@en ;
     dcterms:publisher "Murphy USA Inc."@en ;
     dcterms:title "Murphy USA Inc. Form 10-K FY2024"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/821483/000082148321000018/parr-20201231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "FY2020 10-K" ;
+    dcterms:hasVersion "FY2020 10-K"@en ;
     dcterms:publisher "Par Pacific Holdings, Inc."@en ;
     dcterms:title "Par Pacific Form 10-K FY2020 (glossary)"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://ec.europa.eu/eurostat/documents/3859598/13925930/KS-GQ-21-021-EN-N.pdf/143394de-e5a0-31ac-2c90-2aa9c15803f0> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2021 re-edition" ;
+    dcterms:hasVersion "2021 re-edition"@en ;
     dcterms:publisher "Eurostat"@en ;
     dcterms:title "European Statistical System handbook for quality and metadata reports"@en ;
     dsbp:accessDate "2026-12-04"^^xsd:date .
 
 <https://s29.q4cdn.com/769728925/files/doc_downloads/2025/10/2024_HF-Sinclair-Sustainability-Report.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2024 report (published 2025)" ;
+    dcterms:hasVersion "2024 report (published 2025)"@en ;
     dcterms:publisher "HF Sinclair"@en ;
     dcterms:title "2024 HF Sinclair Sustainability Report"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://store.astm.org/d4814-24.html> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "D4814-24, last updated 2024-07-09" ;
+    dcterms:hasVersion "D4814-24, last updated 2024-07-09"@en ;
     dcterms:publisher "ASTM International"@en ;
     dcterms:title "ASTM D4814-24 Standard Specification for Automotive Spark-Ignition Engine Fuel (scope page)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
@@ -5249,103 +5249,103 @@ m:DSBP-M-000152 a skos:Concept,
     dsbp:unitOfMeasure "million cubic feet" .
 
 <https://www.bls.gov/opub/hom/cfoi/calculation.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Last Modified Date: February 25, 2025" ;
+    dcterms:hasVersion "Last Modified Date: February 25, 2025"@en ;
     dcterms:publisher "U.S. Bureau of Labor Statistics"@en ;
     dcterms:title "Census of Fatal Occupational Injuries: Calculation"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.businesswire.com/news/home/20250225084029/en/Delek-US-Holdings-Reports-Fourth-Quarter-2024-Results/> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2025-02-25" ;
+    dcterms:hasVersion "2025-02-25"@en ;
     dcterms:publisher "Delek US Holdings (Business Wire)"@en ;
     dcterms:title "Delek US Holdings Reports Fourth Quarter 2024 Results"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-306/subject-group-ECFR63541141e6a1d80/section-306.0> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026" ;
+    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026"@en ;
     dcterms:publisher "U.S. Federal Trade Commission (eCFR, 16 CFR part 306)"@en ;
     dcterms:title "16 CFR 306.0 Definitions"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-30/chapter-II/subchapter-B/part-250/subpart-L/section-250.1202> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR up to date as of 11/30/2026" ;
+    dcterms:hasVersion "eCFR up to date as of 11/30/2026"@en ;
     dcterms:publisher "BSEE (eCFR)"@en ;
     dcterms:title "30 CFR 250.1202 Liquid hydrocarbon measurement"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/TblDefs/pet_pnp_capfuel_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "live page, undated" ;
+    dcterms:hasVersion "live page, undated"@en ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
     dcterms:title "Table Definitions, Sources, and Explanatory Notes"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_refmg_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "live page, undated; source Form EIA-782A" ;
+    dcterms:hasVersion "live page, undated; source Form EIA-782A"@en ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
     dcterms:title "Table Definitions: Refiner Motor Gasoline Prices by Grade and Sales Type"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.hfsinclair.com/investor-relations/press-releases/Press-Release-Details/2026/HF-Sinclair-Reports-2025-Fourth-Quarter-and-Unaudited-Full-Year-Results-and-Announces-Regular-Cash-Dividend/default.aspx> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "news release of 2026-02-18" ;
+    dcterms:hasVersion "news release of 2026-02-18"@en ;
     dcterms:publisher "HF Sinclair Corporation"@en ;
     dcterms:title "HF Sinclair Reports 2025 Fourth Quarter and Unaudited Full Year Results and Announces Regular Cash Dividend"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.iosco.org/library/pubdocs/pdf/IOSCOPD391.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2012-10-05" ;
+    dcterms:hasVersion "2012-10-05"@en ;
     dcterms:publisher "IOSCO"@en ;
     dcterms:title "Principles for Oil Price Reporting Agencies - Final Report"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.pbfenergy.com/wp-content/uploads/2026/08/2025-PBF-Energy-Sustainability-Data-Supplement.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2025 data supplement" ;
+    dcterms:hasVersion "2025 data supplement"@en ;
     dcterms:publisher "PBF Energy"@en ;
     dcterms:title "2025 PBF Energy Sustainability Data Supplement"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.phmsa.dot.gov/data-and-statistics/pipeline/pipeline-incident-20-year-trends> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Last updated Wednesday, August 27, 2025" ;
+    dcterms:hasVersion "Last updated Wednesday, August 27, 2025"@en ;
     dcterms:publisher "PHMSA (U.S. DOT)"@en ;
     dcterms:title "Pipeline Incident 20 Year Trends | PHMSA"@en ;
     dsbp:accessDate "2026-12-04"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/0001558785/000155878518000019/cvrr2017form10-kx12312017.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "10-K for FY2017" ;
+    dcterms:hasVersion "10-K for FY2017"@en ;
     dcterms:publisher "CVR Refining, LP"@en ;
     dcterms:title "CVR Refining, LP Form 10-K FY2017"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1534504/000153450422000007/pbf-20211231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "FY2021 10-K" ;
+    dcterms:hasVersion "FY2021 10-K"@en ;
     dcterms:publisher "PBF Energy Inc."@en ;
     dcterms:title "PBF Energy Form 10-K FY2021 (glossary)"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1573516/000157351626000090/musa-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Form 10-K filed 2026-02-18" ;
+    dcterms:hasVersion "Form 10-K filed 2026-02-18"@en ;
     dcterms:publisher "Murphy USA Inc."@en ;
     dcterms:title "Murphy USA Form 10-K for fiscal year 2025"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1694426/000169442624000028/dk-20231231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Form 10-K for FY2023 (accession 0001694426-24-000028)" ;
+    dcterms:hasVersion "Form 10-K for FY2023 (accession 0001694426-24-000028)"@en ;
     dcterms:publisher "Delek US Holdings, Inc."@en ;
     dcterms:title "Delek US Holdings Form 10-K for fiscal year 2023"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1823794/000119312526071464/arko-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Form 10-K filed 2026-02-25" ;
+    dcterms:hasVersion "Form 10-K filed 2026-02-25"@en ;
     dcterms:publisher "ARKO Corp."@en ;
     dcterms:title "ARKO Corp. Form 10-K for fiscal year 2025"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://s29.q4cdn.com/382181944/files/doc_news/HF-Sinclair-Reports-2025-Fourth-Quarter-and-Unaudited-Full-Year-Results-and-Announces-Regular-Cash-Dividend-2026.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2026-02-18" ;
+    dcterms:hasVersion "2026-02-18"@en ;
     dcterms:publisher "HF Sinclair Corporation"@en ;
     dcterms:title "HF Sinclair Reports 2025 Fourth Quarter and Unaudited Full Year Results"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://seekingalpha.com/pr/20412139> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2026-02-24" ;
+    dcterms:hasVersion "2026-02-24"@en ;
     dcterms:publisher "Par Pacific Holdings (press release via Seeking Alpha)"@en ;
     dcterms:title "Par Pacific Reports Fourth Quarter and 2025 Results"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
@@ -5376,31 +5376,31 @@ m:DSBP-M-000030 a skos:Concept,
     dsbp:unitOfMeasure "US dollars per barrel or per gallon" .
 
 <https://www.arkocorp.com/news-events/press-releases/detail/205/arko-corp-reports-fourth-quarter-and-full-year-2025-results> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2026-02-25" ;
+    dcterms:hasVersion "2026-02-25"@en ;
     dcterms:publisher "ARKO Corp."@en ;
     dcterms:title "ARKO Corp. Reports Fourth Quarter and Full Year 2025 Results"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/TblDefs/pet_pnp_inpt2_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "live page, undated" ;
+    dcterms:hasVersion "live page, undated"@en ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:title "Table Definitions, Sources, and Explanatory Notes (Refinery & Blender Net Input)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/tbldefs/pet_pnp_pct_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "no date shown" ;
+    dcterms:hasVersion "no date shown"@en ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:title "Table Definitions, Sources, and Explanatory Notes"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/726958/000072695826000046/casy-20260430.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Form 10-K filed 2026-06-22" ;
+    dcterms:hasVersion "Form 10-K filed 2026-06-22"@en ;
     dcterms:publisher "Casey's General Stores, Inc."@en ;
     dcterms:title "Casey's General Stores Form 10-K for fiscal year ended 2026-04-30"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://d3flraxduht3gu.cloudfront.net/latest_standards/oil-and-gas-refining-and-marketing-standard_en-gb.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Version 2023-12" ;
+    dcterms:hasVersion "Version 2023-12"@en ;
     dcterms:publisher "IFRS Foundation (SASB Standards, under the ISSB)"@en ;
     dcterms:title "Oil & Gas – Refining & Marketing, Sustainability Accounting Standard"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
@@ -5516,37 +5516,37 @@ m:DSBP-M-000071 a skos:Concept,
     dsbp:unitOfMeasure "miles" .
 
 <https://www.eia.gov/dnav/pet/tbldefs/pet_pnp_unc_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "no date shown" ;
+    dcterms:hasVersion "no date shown"@en ;
     dcterms:publisher "U.S. EIA"@en ;
     dcterms:title "Table Definitions, Sources, and Explanatory Notes (Refinery Utilization and Capacity)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/tools/glossary/index.php?id=Refinery> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "no date shown" ;
+    dcterms:hasVersion "no date shown"@en ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:title "Glossary - U.S. Energy Information Administration (EIA)"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.ferc.gov/sites/default/files/2020-06/Form-6-6Q.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Form page rev. 12-00 (PDF posted 2020-06)" ;
+    dcterms:hasVersion "Form page rev. 12-00 (PDF posted 2020-06)"@en ;
     dcterms:publisher "FERC"@en ;
     dcterms:title "FERC Form No. 6: Annual Report of Oil Pipeline Companies and Supplemental Form 6-Q"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/additive-semi-additive-non-additive-fact/> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "web page, no date shown" ;
+    dcterms:hasVersion "web page, no date shown"@en ;
     dcterms:publisher "Kimball Group"@en ;
     dcterms:title "Additive, Semi-Additive, and Non-Additive Facts"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://d3flraxduht3gu.cloudfront.net/latest_standards/oil-and-gas-midstream-standard_en-gb.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Version 2023-12" ;
+    dcterms:hasVersion "Version 2023-12"@en ;
     dcterms:publisher "IFRS Foundation (SASB Standards, under the ISSB)"@en ;
     dcterms:title "Oil & Gas – Midstream, Sustainability Accounting Standard"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/sasb-ed-2025-1-bc-proposed-amends.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "July 2025" ;
+    dcterms:hasVersion "July 2025"@en ;
     dcterms:publisher "IFRS Foundation (ISSB)"@en ;
     dcterms:title "Basis for Conclusions on Proposed Amendments to the SASB Standards"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
@@ -5598,25 +5598,25 @@ m:DSBP-M-000029 a skos:Concept,
     dsbp:unitOfMeasure "US dollars per barrel" .
 
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-J/section-1090.905> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026" ;
+    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026"@en ;
     dcterms:publisher "U.S. EPA (eCFR, 40 CFR part 1090)"@en ;
     dcterms:title "40 CFR 1090.905 Reports by gasoline manufacturers"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/TblDefs/pet_sum_sndw_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "undated on page" ;
+    dcterms:hasVersion "undated on page"@en ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:title "Table Definitions, Sources, and Explanatory Notes (Weekly Supply Estimates)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.phmsa.dot.gov/data-and-statistics/pipeline/national-pipeline-performance-measures> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Last updated Tuesday, September 8, 2026" ;
+    dcterms:hasVersion "Last updated Tuesday, September 8, 2026"@en ;
     dcterms:publisher "PHMSA (U.S. DOT)"@en ;
     dcterms:title "National Pipeline Performance Measures | PHMSA"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1035002/000103500225000060/a6302025exh9901earningsrel.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "news release of 2025-07-24" ;
+    dcterms:hasVersion "news release of 2025-07-24"@en ;
     dcterms:publisher "Valero Energy Corporation"@en ;
     dcterms:title "Valero Energy Reports Second Quarter 2025 Results (Exhibit 99.01)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
@@ -5671,19 +5671,19 @@ m:DSBP-M-000119 a skos:Concept,
     dsbp:unitOfMeasure "megalitres" .
 
 <https://www.api.org/-/media/files/oil-and-natural-gas/refining/process%20safety/api-guide-to-report-pses-2022.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Version 4.1, November 2022; references ANSI/API RP 754 Third Edition 2021" ;
+    dcterms:hasVersion "Version 4.1, November 2022; references ANSI/API RP 754 Third Edition 2021"@en ;
     dcterms:publisher "American Petroleum Institute"@en ;
     dcterms:title "API Guide to Reporting Process Safety Events"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.api.org/~/media/files/oil-and-natural-gas/refining/754%20webinars/webinarsession1notes.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "RP 754 1st ed. webinar notes, c.2010" ;
+    dcterms:hasVersion "RP 754 1st ed. webinar notes, c.2010"@en ;
     dcterms:publisher "American Petroleum Institute"@en ;
     dcterms:title "ANSI/API RP-754 Process Safety Performance Indicators for the Refining & Petrochemical Industries – Webinar Part 1"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ifrs.org/content/dam/ifrs/project/climate-related-disclosures/industry/extractives-and-minerals-processing/issb-exposure-draft-2022-2-b13-oil-and-gas-refining-and-marketing.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "ED/2022/S2, March 2022 (SASB text with markup)" ;
+    dcterms:hasVersion "ED/2022/S2, March 2022 (SASB text with markup)"@en ;
     dcterms:publisher "IFRS Foundation (ISSB)"@en ;
     dcterms:title "[Draft] IFRS S2 Appendix B Volume B13—Oil & Gas–Refining & Marketing"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
@@ -5715,13 +5715,13 @@ dsbp:ConstructionKind a skos:ConceptScheme ;
     skos:topConceptOf dsbp:Direction .
 
 <https://www.idemitsu.com/en/sustainability/comparative_table/sasb/index.html> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Version not recorded" ;
+    dcterms:hasVersion "Version not recorded"@en ;
     dcterms:publisher "Idemitsu Kosan"@en ;
     dcterms:title "SASB comparison table"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000003/mpcq42025earningsrelease.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2026-02-03" ;
+    dcterms:hasVersion "2026-02-03"@en ;
     dcterms:publisher "Marathon Petroleum Corporation"@en ;
     dcterms:title "Marathon Petroleum Corp. Reports Fourth-Quarter and Full-Year 2025 Results (8-K Ex. 99.1)"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
@@ -5797,7 +5797,7 @@ dsbp:MeasureRole a skos:ConceptScheme ;
     skos:topConceptOf dsbp:ComponentRole .
 
 <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-midstream.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "July 2025 proposed amendments (exposure draft supplement; not yet approved)" ;
+    dcterms:hasVersion "July 2025 proposed amendments (exposure draft supplement; not yet approved)"@en ;
     dcterms:publisher "IFRS Foundation (ISSB)"@en ;
     dcterms:title "Proposed amendments: Oil & Gas – Midstream SASB Standard"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
@@ -5846,7 +5846,7 @@ dsbp:MeasureNature a skos:ConceptScheme ;
     skos:topConceptOf dsbp:Direction .
 
 <https://govinfo.gov/content/pkg/FR-2020-02-25/pdf/2020-02296.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2020-02-25 (effective)" ;
+    dcterms:hasVersion "2020-02-25 (effective)"@en ;
     dcterms:publisher "U.S. SEC (Federal Register)"@en ;
     dcterms:title "Commission Guidance on MD&A (Release 33-10751; 34-88094; FR-87), 85 FR 10568"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
@@ -5890,7 +5890,7 @@ m:DSBP-M-000022 a skos:Concept,
     dsbp:classificationTest "Is it the basis for a specific decision, such as what crude to buy, where to ship or how many credits to buy?"@en .
 
 <https://ifrs.org/content/dam/ifrs/sasb/general/sasb-standards-application-guidance-2018-10.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Version 2018-10" ;
+    dcterms:hasVersion "Version 2018-10"@en ;
     dcterms:publisher "SASB (hosted by IFRS Foundation)"@en ;
     dcterms:title "SASB Standards Application Guidance"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .

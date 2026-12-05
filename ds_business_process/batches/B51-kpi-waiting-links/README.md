@@ -5,3 +5,5 @@ DSBP-DEC-0131 records 90 decisions. The original decision tables record 80 links
 On the current Core, B39 had already sent the crude oil acquired volume measure to its approved target. This batch applies the other 85 re-points and preserves the four declined links. The generated results record all 90 outcomes. The KPI waiting-list query expects no rows. A waiting note in the graph causes that test to fail.
 
 The working builder uses the current Core and writes the KPI graph, manifest, links ledger, and regression answers together. It checks live process identities and approved labels for both new and already applied re-points. It checks each retained link against the graph and confirms the awaited target is absent. The two legal proceedings decisions name an approved target whose label differs from the original proposal.
+
+The link builder uses B35's RDF graph directly. B35 gives each measure part, role, formula and population record a stable blank-node identifier. That keeps the same Turtle order through link migration. KPI edition labels carry the English language tag used by the source catalogue.

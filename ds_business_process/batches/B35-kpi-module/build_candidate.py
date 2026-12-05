@@ -899,7 +899,7 @@ def add_source(g: rdflib.Graph, url: str, s: dict) -> URIRef:
     g.add((u, RDF.type, DCTERMS.BibliographicResource))
     g.add((u, DCTERMS.title, Literal(s["title"], lang="en")))
     g.add((u, DCTERMS.publisher, Literal(s["publisher"], lang="en")))
-    g.add((u, DCTERMS.hasVersion, Literal(s["version"] or "Version not recorded")))
+    g.add((u, DCTERMS.hasVersion, Literal(s["version"] or "Version not recorded", lang="en")))
     g.add((u, DS.accessDate, Literal(s["access_date"], datatype=XSD.date)))
     return u
 
@@ -1648,6 +1648,12 @@ def changelog(c: dict) -> str:
 
 
 def build(core: rdflib.Graph | None = None) -> dict:
+    outputs, _ = build_with_graph(core)
+    return outputs
+
+
+def build_with_graph(core: rdflib.Graph | None = None) -> tuple[dict, rdflib.Graph]:
+    """Return the B35 artifacts and the source graph with its stable blank-node identifiers."""
     check_text_fixes()
     quotes = read_quotes()
     if core is None:
@@ -1686,7 +1692,7 @@ def build(core: rdflib.Graph | None = None) -> dict:
     for q in QUERIES:
         out[f"query:{q}"] = QUERY_TEXT[q] + "\n"
         out[f"answer:{q}"] = csv_text(HEADERS[q], answers[q])
-    return out
+    return out, module
 
 
 def write(outputs: dict, paths: dict) -> None:

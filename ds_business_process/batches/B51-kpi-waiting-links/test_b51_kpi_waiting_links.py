@@ -86,17 +86,22 @@ def historical_links():
 
 
 @pytest.fixture(scope="module")
-def outputs35(core35, historical_links):
+def candidate35(core35, historical_links):
     read = b35.read
     with pytest.MonkeyPatch.context() as patch:
         patch.setattr(b35, "read",
                       lambda name: rows_of(historical_links) if name == "measure-process-links.csv" else read(name))
-        return b35.build(core35)
+        return b35.build_with_graph(core35)
 
 
 @pytest.fixture(scope="module")
-def module35(outputs35):
-    return rdflib.Graph().parse(data=outputs35["module"], format="turtle")
+def outputs35(candidate35):
+    return candidate35[0]
+
+
+@pytest.fixture(scope="module")
+def module35(candidate35):
+    return candidate35[1]
 
 
 @pytest.fixture(scope="module")
@@ -326,8 +331,8 @@ def test_w7_applying_twice_changes_nothing_more(applied, landing):
 
 # W-8 ------------------------------------------------------------------------------------------------------------------
 
-def test_w8_build_updates_every_output(outputs35, landing):
-    out = b51.build(outputs35, landing)
+def test_w8_build_updates_every_output(outputs35, landing, module35):
+    out = b51.build(outputs35, landing, module35)
     assert {b51.key(r) for r in rows_of(out["pending"])} == {b51.key(r) for r in read("held.csv")}
     links = rows_of(out["links"])
     assert len(links) == len(rows_of(outputs35["links"]))
@@ -345,8 +350,8 @@ def test_w8_build_updates_every_output(outputs35, landing):
     assert b51.DECISION in out["changelog"] and "80 approved links" in out["changelog"]
 
 
-def test_w8_build_answers_come_from_the_links_table_not_the_module(outputs35, landing):
-    out = b51.build(outputs35, landing)
+def test_w8_build_answers_come_from_the_links_table_not_the_module(outputs35, landing, module35):
+    out = b51.build(outputs35, landing, module35)
     from_links = sorted((x["notation"], str(b35.p_iri(x["process"])))
                         for x in rows_of(out["links"]) if x["link"] == "isMeasureOf")
     assert [tuple(r.values()) for r in rows_of(out["answer:q33b-measure-of-process"])] == from_links
@@ -370,8 +375,8 @@ def test_w3_a_note_still_waiting_names_the_current_primary(module35, pending35, 
     assert t35.k5(new, lacking, remaining) == []
 
 
-def test_w3_changed_rows_give_the_reason_for_the_new_process(outputs35, landing):
-    out = b51.build(outputs35, landing)
+def test_w3_changed_rows_give_the_reason_for_the_new_process(outputs35, landing, module35):
+    out = b51.build(outputs35, landing, module35)
     before = {(x["notation"], x["link"], x["waits_for"]): x for x in rows_of(outputs35["links"]) if x["match"] == "gap"}
     after = rows_of(out["links"])
     for r in read("repoints.csv"):
@@ -418,7 +423,8 @@ def test_working_core_closes_every_approved_decision(tmp_path):
     from rdflib import Literal
 
     current_core = d.load(d.WORKING_CORE)
-    output = b51.build(b35.build(current_core), current_core)
+    precursor, module = b35.build_with_graph(current_core)
+    output = b51.build(precursor, current_core, module)
     report = rows_of(output["report"])
     assert len(report) == 90 and set(map(b51.key, report)) == set(b51.decisions())
     assert Counter(row["outcome"] for row in report) == {"re-pointed": 85, "already re-pointed": 1, "declined": 4}
@@ -541,3 +547,25 @@ def test_a_repointed_secondary_can_fold_and_replay_as_the_primary(module35, pend
     assert isomorphic(new, again)
     assert pending == pending2 and links == links2
     assert next(row for row in replay if b51.key(row) == b51.key(decision)) == row
+
+
+
+def test_b51_cli_keeps_b35_component_order_across_processes(tmp_path):
+    import os
+
+    paths = []
+    for seed in ("1", "997"):
+        dest = tmp_path / seed
+        subprocess.run(
+            [sys.executable, str(HERE / "build_candidate.py"), "--core", str(d.WORKING_CORE), "--out-dir", str(dest)],
+            check=True,
+            cwd=REPO,
+            env={**os.environ, "PYTHONHASHSEED": seed},
+        )
+        paths.append(dest)
+    for artifact in ("ontology/kpi/kpi.ttl", "ontology/kpi/manifest.json",
+                     "batches/B51-kpi-waiting-links/link-results.csv"):
+        assert (paths[0] / artifact).read_bytes() == (paths[1] / artifact).read_bytes()
+    text = (paths[0] / "ontology/kpi/kpi.ttl").read_text(encoding="utf-8")
+    ratio = text.split("m:DSBP-M-000006 a ", 1)[1].split("\nm:DSBP-M-000007 a ", 1)[0]
+    assert ratio.index("component-role/numerator") < ratio.index("component-role/denominator")

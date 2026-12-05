@@ -254,9 +254,8 @@ def rows_of(text: str) -> list[dict]:
     return list(csv.DictReader(io.StringIO(text)))
 
 
-def build(outputs: dict, core: rdflib.Graph) -> dict:
-    """B35's outputs with the waiting links applied against `core`."""
-    module = rdflib.Graph().parse(data=outputs["module"], format="turtle")
+def build(outputs: dict, core: rdflib.Graph, module: rdflib.Graph) -> dict:
+    """Apply waiting links to the B35 graph without reassigning its blank-node identifiers."""
     module_new, remaining, links, report = apply(module, rows_of(outputs["pending"]), rows_of(outputs["links"]), core)
     if problems := b35.module_text_problems(module_new):
         raise ValueError("the module's own text: " + "; ".join(problems[:20]))
@@ -296,7 +295,8 @@ if __name__ == "__main__":
     parser.add_argument("--out-dir", type=Path, required=True)
     args = parser.parse_args()
     core = b35.d.load(args.core)
-    outputs = build(b35.build(core), core)
+    predecessor, module = b35.build_with_graph(core)
+    outputs = build(predecessor, core, module)
     targets = {**b35.OUT, "report": HERE / "link-results.csv"}
     paths = {name: args.out_dir / path.relative_to(HERE.parents[1]) for name, path in targets.items()}
     b35.write(outputs, paths)

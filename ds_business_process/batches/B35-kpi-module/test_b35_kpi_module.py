@@ -998,7 +998,7 @@ def test_eia_table_definition_records_keep_their_publisher_notes(module):
         source = sources[key]
         assert source["access_date"] == "2026-12-02"
         assert source["version"] == version
-        assert set(module.objects(URIRef(source["url"]), DCTERMS.hasVersion)) == {Literal(version)}
+        assert set(module.objects(URIRef(source["url"]), DCTERMS.hasVersion)) == {Literal(version, lang="en")}
 
 
 def test_committed_source_versions_match_the_rdf_without_read_dates(module):
@@ -1008,7 +1008,7 @@ def test_committed_source_versions_match_the_rdf_without_read_dates(module):
     for row in read_csv(HERE / "sources.csv"):
         version = row["version"]
         assert not re.search(r"\b(?:accessed|retrieved|consulted|viewed)\b", version, re.I), row["key"]
-        assert set(module.objects(URIRef(row["url"]), DCTERMS.hasVersion)) == {Literal(version)}
+        assert set(module.objects(URIRef(row["url"]), DCTERMS.hasVersion)) == {Literal(version, lang="en")}
         if row["url"] in metadata:
             assert version == metadata[row["url"]]["version"]
 
@@ -1396,14 +1396,14 @@ def fresh(tmp_path_factory):
     return out
 
 
-# B51 replaces these files. B35 still regenerates the logistics candidate before the approved link decisions.
+# B51 replaces these files. These hashes record the current B35 build before the approved link decisions.
 B35_PRE_REPOINT_HASHES = {
     "answer:q33b-measure-of-process": "6c7b1c45ac6e2eb7cf124cc5242e5a0ed1f0efd99d17f9f14be9e928f9258c02",
     "answer:q33c-waiting-links": "bfb798353fd837aef060b7a8dfc63e87702aff30c284da261a240740a9dda28c",
     "changelog": "d72374f0a1993ba27a5aaf3be610e245898d0daf3406a7446c8decfddaf3ec2f",
     "links": "214cb1f1392c39005e522395846e749f2eb4a39a5fe7dd4433fae173cec1e5d6",
-    "manifest": "657a40bbe09fee28ddcb4d1847f67e05174fac2c127c43c3d5e5869a7b307982",
-    "module": "b2a58f157dd37e95e0b035aabca251f751b6b52ffcd726151c8e3eef52386810",
+    "manifest": "399abe2f3c42bf3777398d32507715cf049676b4c497679c42478ee4e7f0cba9",
+    "module": "203afe48e3260c18666941513c153748285a1584626c1560ed3641c041375ef0",
     "pending": "f6912a43aa87e35662be50e4f19080a244ede21de4ab2dab02d3dd042f2a036e",
 }
 
