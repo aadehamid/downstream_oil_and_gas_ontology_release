@@ -9,3 +9,5 @@ The final file map requires full coverage and an assembled release with a verifi
 A superseded row may identify a successor. The inventory verifies that successor like any other target. In final-map mode the builder checks that the migration ledgers and source-tree targets belong to the selected Git commit. A successor path is a trace of the replacement. Release approval follows the migration review.
 
 The audit reads skill targets from the assembled bundle. The source checkout's skill receipt pins the expected paths, file bytes and Git modes, and the bundle carries its own matching copy.
+
+The package inventory also checks the migrated release files against the source commit named by the index. It compares the ontology and shapes with the committed graphs and checks the packaged ontology's identity, dependency pins and JSON-LD. It rebuilds the collection catalog from the selected package records. A matching file hash alone does not establish that an artifact came from the declared source.

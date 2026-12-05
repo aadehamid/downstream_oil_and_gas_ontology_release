@@ -75,6 +75,86 @@ def regular_target(root, name):
     return path if path.resolve() == path and path.is_file() else None
 
 
+def verify_package_artifacts(root, index, index_builder):
+    """Compare indexed graphs to their source commit and rebuild the collection catalog."""
+    from rdflib import Graph, Literal, URIRef
+    from rdflib.compare import isomorphic
+    from rdflib.namespace import DCAT, DCTERMS, OWL, RDF
+
+    scripts = REPO / "skills/ontology/scripts"
+    sys.path.insert(0, str(scripts))
+    try:
+        import build_catalog
+        import build_package
+    finally:
+        sys.path.remove(str(scripts))
+
+    spec = importlib.util.spec_from_file_location(
+        "migration_core_stage", HERE.parent / "B70-core-release-shapes/stage_core.py")
+    core_stage = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(core_stage)
+    commit = index["commit"]
+
+    def source(relative):
+        return baseline_git(REPO, "show", f"{commit}:ds_business_process/ontology/{relative}")
+
+    def turtle(payload):
+        return Graph().parse(data=payload.decode("utf-8"), format="turtle")
+
+    if "releases/catalog.ttl" in index.get("bundleFiles", {}):
+        catalog = turtle(index_builder.read_package_file(root, "releases/catalog.ttl"))
+        catalogs = set(catalog.subjects(RDF.type, DCAT.Catalog))
+        if len(catalogs) != 1:
+            raise ValueError("The collection catalog must describe exactly one catalog.")
+        (identifier,) = catalogs
+        titles = set(catalog.objects(identifier, DCTERMS.title))
+        descriptions = set(catalog.objects(identifier, DCTERMS.description))
+        if len(titles) != 1 or len(descriptions) != 1:
+            raise ValueError("The collection catalog needs one title and description.")
+        expected, problems = build_catalog.build(
+            root / "releases", str(next(iter(titles))), str(next(iter(descriptions))))
+        if problems:
+            raise ValueError("Package catalog records: " + "; ".join(problems))
+        if not isomorphic(catalog, Graph().parse(data=expected, format="turtle")):
+            raise ValueError("The collection catalog does not match the selected package catalog records.")
+
+    for row in index["inputs"]:
+        module = row["module"]
+        relative = PurePosixPath(row["path"])
+        records = index["packageRecords"][module]
+        manifest = json.loads(index_builder.read_package_file(root, records["manifest"]["path"]))
+        expected_dependencies = set() if module == "core" else set(json.loads(
+            source(f"{module}/manifest.json"))["requires"])
+        if set(manifest["depends_on"]) != expected_dependencies:
+            raise ValueError(f"{module}: manifest dependencies differ from the source commit.")
+        actual = turtle(index_builder.read_package_file(root, relative))
+        expected = turtle(source(f"{module}/{module}.ttl"))
+        if module == "core":
+            expected = core_stage.prepare_core(expected)
+        header = URIRef(manifest["ontology_iri"])
+        expected_pins = {URIRef(f"{index_builder.MODULE_NAMESPACE}{name}/{version}")
+                         for name, version in manifest["depends_on"].items()}
+        if (set(actual.subjects(RDF.type, OWL.Ontology)) != {header}
+                or set(actual.objects(header, OWL.versionIRI)) != {URIRef(manifest["version_iri"])}
+                or set(actual.objects(header, OWL.versionInfo)) != {Literal(manifest["version"])}
+                or set(actual.objects(header, DCTERMS.requires)) != expected_pins
+                or len(actual) != manifest.get("triples")):
+            raise ValueError(f"{module}: packaged ontology identity, pins or triple count differ from its manifest.")
+        stripped = Graph() + actual
+        publication = (set(build_package.HEADER_SET) | {DCTERMS.rights}) - {DCTERMS.title, DCTERMS.description}
+        for predicate in publication:
+            stripped.remove((header, predicate, None))
+            expected.remove((header, predicate, None))
+        if not isomorphic(expected, stripped):
+            raise ValueError(f"{module}: packaged ontology graph differs from the source commit.")
+        actual_shapes = turtle(index_builder.read_package_file(root, records["shapes"]["path"]))
+        if not isomorphic(actual_shapes, turtle(source(f"{module}/{module}-shapes.ttl"))):
+            raise ValueError(f"{module}: packaged shapes graph differs from the source commit.")
+        jsonld = index_builder.read_package_file(root, relative.with_suffix(".jsonld"))
+        if jsonld != build_package.jsonld(build_package.stable_graph(actual)).encode("utf-8"):
+            raise ValueError(f"{module}: JSON-LD differs from the packaged ontology graph.")
+
+
 def indexed_targets(root, path, *, preview=False, expected_commit=None):
     spec = importlib.util.spec_from_file_location(
         "migration_package_index", HERE.parent / "B72-release-package-inputs/build_index.py")
@@ -83,6 +163,7 @@ def indexed_targets(root, path, *, preview=False, expected_commit=None):
     index = index_builder.verify_reviewed_index(root, path, allow_preview=preview)
     if expected_commit and index["commit"] != expected_commit:
         raise ValueError("The verified package index does not describe the source checkout commit.")
+    verify_package_artifacts(root, index, index_builder)
     files = {name: name for name in index.get("bundleFiles", {}) if name.startswith("releases/")}
     for module, records in index["packageRecords"].items():
         manifest_path = PurePosixPath(records["manifest"]["path"])
@@ -132,9 +213,19 @@ def verified_skill_targets(root, repo, tracked):
 def package_alias(row):
     """Resolve the older ledgers' module-local names to their packaged artifacts."""
     target = row["target_path"]
-    if target.startswith("releases/"):
-        return target
     source = PurePosixPath(row["path"]).parts
+    if target.startswith("releases/"):
+        if row["disposition"] != "migrate-generalized":
+            raise ValueError(f"Invalid package artifact disposition: {row['path']}")
+        if source == ("business_architecture", "ontology", "releases", "catalog.ttl"):
+            expected = "releases/catalog.ttl"
+        elif len(source) == 6 and source[:3] == ("business_architecture", "ontology", "releases"):
+            expected = f"releases/{source[3]}/{source[-1]}"
+        else:
+            expected = None
+        if target != expected:
+            raise ValueError(f"Package artifact target does not match its predecessor: {row['path']} -> {target}")
+        return target
     if len(source) != 6 or source[:3] != ("business_architecture", "ontology", "releases"):
         return None
     _, _, _, module, _, name = source

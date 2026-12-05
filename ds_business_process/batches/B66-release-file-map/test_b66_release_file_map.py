@@ -1,10 +1,16 @@
 """Check the frozen inventory and successor-file requirements."""
 
+import hashlib
 import importlib.util
+import json
 from pathlib import Path
 import subprocess
 
 import pytest
+from rdflib import Graph, Namespace, URIRef
+from rdflib.namespace import OWL, RDF
+
+DCAT = Namespace("http://www.w3.org/ns/dcat#")
 
 HERE = Path(__file__).resolve().parent
 SPEC = importlib.util.spec_from_file_location("file_migration", HERE / "build_files_map.py")
@@ -33,20 +39,21 @@ def test_known_tree_and_unique_working_dispositions():
     assert set(paths) <= before
 
 
-@pytest.mark.parametrize(("alias", "relative"), (
-    ("releases/core/shapes.ttl", "releases/core/1.0.0-rc.2/shapes.ttl"),
-    ("releases/catalog.ttl", "releases/catalog.ttl"),
+@pytest.mark.parametrize(("predecessor", "alias", "relative"), (
+    ("core/2.4.0/shapes.ttl", "releases/core/shapes.ttl", "releases/core/1.0.0-rc.2/shapes.ttl"),
+    ("catalog.ttl", "releases/catalog.ttl", "releases/catalog.ttl"),
 ))
-def test_package_alias_resolves_only_to_the_verified_target(tmp_path, alias, relative):
+def test_package_alias_resolves_only_to_the_verified_target(tmp_path, predecessor, alias, relative):
     file = tmp_path / relative
     file.parent.mkdir(parents=True)
     file.write_text("assembled artifact")
-    rows = [row("old.ttl", alias)]
+    old = f"business_architecture/ontology/releases/{predecessor}"
+    rows = [row(old, alias)]
     resolved, missing, findings = builder.audit(
-        rows, {"old.ttl"}, tmp_path, tmp_path, {alias: relative})
+        rows, {old}, tmp_path, tmp_path, {alias: relative})
     assert not missing and not findings
     assert resolved[0]["target_path"] == relative
-    assert builder.audit(rows, {"old.ttl"}, tmp_path, tmp_path)[2]
+    assert builder.audit(rows, {old}, tmp_path, tmp_path)[2]
 
 
 def test_reports_each_missing_duplicate_and_unexpected_path(tmp_path):
@@ -196,3 +203,97 @@ def test_related_migration_cannot_use_unverified_source_copies(tmp_path, target)
     assert builder.audit(rows, {"old-tool"}, tmp_path, tracked_targets={target})[2] == [
         f"Missing or unsafe target: old-tool -> {target}",
     ]
+
+
+
+def test_package_alias_rejects_a_different_modules_graph():
+    old = "business_architecture/ontology/releases/core/2.4.0/core.ttl"
+    with pytest.raises(ValueError, match="target does not match its predecessor"):
+        builder.package_alias(row(old, "releases/party/party.ttl"))
+    with pytest.raises(ValueError, match="disposition"):
+        builder.package_alias(row(old, "releases/core/core.ttl", "migrate-as-is", "as-is"))
+
+
+@pytest.fixture
+def indexed_core_package(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(builder.REPO / "skills/ontology/scripts"))
+    monkeypatch.syspath_prepend(str(HERE.parent / "B72-release-package-inputs"))
+    import build_catalog
+    import build_index
+    import build_package
+
+    sources = {
+        "core.ttl": b"""@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+<https://w3id.org/ds-bp/ontology/modules/core> a owl:Ontology ;
+    dcterms:title "Core"@en ;
+    dcterms:description "A fixture package."@en .
+<https://example.org/VerifiedClass> a owl:Class .
+""",
+        "core-shapes.ttl": b"# No instance constraints for this test package.\n",
+    }
+    for name, contents in sources.items():
+        (tmp_path / name).write_bytes(contents)
+    monkeypatch.setattr(builder, "baseline_git", lambda repo, command, path: sources[Path(path).name])
+    version = "1.0.0-rc.2"
+    source = "a" * 40
+    release = tmp_path.resolve() / "releases"
+    answers_path = tmp_path / "answers.yaml"
+    answers_path.write_text(json.dumps({
+        "module": "core", "version": version,
+        "ontology_iri": "https://w3id.org/ds-bp/ontology/modules/core",
+        "title": "Core", "description": "A fixture package.",
+        "sources": ["core.ttl"], "shapes": ["core-shapes.ttl"], "requires": {},
+        "rights": "Candidate fixture", "changes": ["Create the verification fixture."],
+        "known_gaps": "none",
+    }), encoding="utf-8")
+    answers = build_package.read_answers(answers_path)
+    assert build_package.write(answers, release) == []
+    catalog, findings = build_catalog.build(release, "Release catalog", "A fixture release.")
+    assert findings == []
+    (release / "catalog.ttl").write_text(catalog, encoding="utf-8")
+
+    def index():
+        path = tmp_path.resolve() / "preview-index.json"
+        content = build_index.release_index(tmp_path, {"core": version}, source)
+        path.write_bytes(build_index.document_bytes({**content, "preview": True}))
+        return path
+
+    return tmp_path.resolve(), release / "core" / version, index, build_package
+
+
+def test_indexed_targets_rejects_a_resealed_catalog_that_drops_a_dataset(indexed_core_package):
+    root, _, reseal, _ = indexed_core_package
+    files, marked = builder.indexed_targets(root, reseal(), preview=True)
+    assert marked and files["releases/catalog.ttl"] == "releases/catalog.ttl"
+
+    catalog = root / "releases/catalog.ttl"
+    graph = Graph().parse(catalog)
+    assert len(list(graph.triples((None, DCAT.dataset, None)))) == 1
+    graph.remove((None, DCAT.dataset, None))
+    graph.serialize(catalog, format="turtle")
+    with pytest.raises(ValueError, match="collection catalog does not match"):
+        builder.indexed_targets(root, reseal(), preview=True)
+
+
+def test_indexed_targets_rejects_a_resealed_graph_that_drops_a_source_fact(indexed_core_package):
+    root, folder, reseal, package_tools = indexed_core_package
+    files, _ = builder.indexed_targets(root, reseal(), preview=True)
+    assert "releases/core/core.ttl" in files
+
+    ontology = folder / "core.ttl"
+    graph = Graph().parse(ontology)
+    fact = (URIRef("https://example.org/VerifiedClass"), RDF.type, OWL.Class)
+    assert fact in graph
+    graph.remove(fact)
+    graph.serialize(ontology, format="turtle")
+    jsonld = folder / "core.jsonld"
+    jsonld.write_text(package_tools.jsonld(package_tools.stable_graph(graph)), encoding="utf-8")
+    manifest_path = folder / "manifest.json"
+    manifest = json.loads(manifest_path.read_bytes())
+    manifest["triples"] = len(graph)
+    for artifact in (ontology, jsonld):
+        manifest["files"][artifact.name] = hashlib.sha256(artifact.read_bytes()).hexdigest()
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    with pytest.raises(ValueError, match="ontology graph differs from the source commit"):
+        builder.indexed_targets(root, reseal(), preview=True)
