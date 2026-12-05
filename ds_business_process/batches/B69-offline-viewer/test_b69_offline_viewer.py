@@ -89,7 +89,7 @@ def test_reference_records_the_selected_ontology_header_and_exact_page(tmp_path)
 
 @pytest.mark.parametrize("builder, filenames", (
     (candidate, ("index.html",)),
-    (reference, ("index.html", "build.json")),
+    (reference, ("index.html", "build.json", "LICENSE.txt", "NOTICE.txt")),
 ))
 def test_viewer_check_mode_compares_every_output_without_writing(tmp_path, builder, filenames):
     path = tmp_path / "core.ttl"

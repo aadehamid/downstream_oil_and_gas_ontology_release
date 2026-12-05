@@ -252,6 +252,18 @@ try {
     assert.match(await measureContext.innerText(), /Each company designates its own KPIs/);
     assert.match(await measureContext.innerText(), /neither owns nor computes it/);
     assert.doesNotMatch(await measureContext.innerText(), /Anonymous constraint/);
+    await scopeSource.click();
+    await referencePage.locator(".explorer-selection").getByRole("heading", {
+      name: "Table Definitions, Sources, and Explanatory Notes", exact: true,
+    }).waitFor();
+    const sourceRoute = new URLSearchParams(new URL(referencePage.url()).hash.split("?")[1]);
+    const sourceTrail = JSON.parse(sourceRoute.get("trail"));
+    assert.equal(sourceTrail.steps.length, 2);
+    assert.equal(sourceTrail.steps[0].p, namespace + "measurePopulation");
+    assert.equal(sourceTrail.steps[1].s, sourceTrail.steps[0].o);
+    assert.equal(sourceTrail.steps[1].p, "http://purl.org/dc/terms/source");
+    assert.equal(sourceTrail.steps[1].o, sourceRoute.get("at"));
+    assert.doesNotMatch(await referencePage.locator("body").innerText(), /unavailable or unconnected statement/);
     await referencePage.goto(reference + "#measures?at=" + encodeURIComponent(namespace + "measure/DSBP-M-000094"));
     const incident = referencePage.locator(".measure-context .measure-evidence").filter({ hasText: "Significant Incident" });
     assert.match(await incident.innerText(), /hazardous liquid gravity lines/);

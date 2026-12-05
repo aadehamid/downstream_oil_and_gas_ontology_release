@@ -677,8 +677,9 @@ function explorerTrail() {
   return `<details class="reading-trail" open><summary>Your connection trail</summary><ol>${parts.join("")}</ol><p class="quiet">Arrows retain the direction of each recorded statement. Select an earlier item to return there.</p></details>`;
 }
 
-function explorerFollow(row) {
-  const {mode,id,trail}=explorerState, next=row.s===id?row.o:row.s;
+function explorerFollow(row, via=null) {
+  const {mode,id,trail}=explorerState;
+  const from=via ? via.o : id, next=row.s===from?row.o:row.s;
   // Returning to an earlier node closes a cycle instead of growing the URL forever.
   let at=trail.start;
   if (next===at) return {href:explorerHref(mode,next),returning:true};
@@ -686,8 +687,9 @@ function explorerFollow(row) {
     const r=trail.steps[i];at=r.s===at?r.o:r.s;
     if (next===at) return {href:explorerHref(mode,next,{start:trail.start,steps:trail.steps.slice(0,i+1)}),returning:true};
   }
-  if (trail.steps.length>=100) return {href:explorerHref(mode,next),restart:true};
-  return {href:explorerHref(mode,next,{start:trail.start,steps:[...trail.steps,row]})};
+  const steps=via ? [...trail.steps,via,row] : [...trail.steps,row];
+  if (steps.length>100) return {href:explorerHref(mode,next),restart:true};
+  return {href:explorerHref(mode,next,{start:trail.start,steps})};
 }
 
 function connectionGroup(row,id) {
@@ -757,19 +759,19 @@ function measureContext(n) {
   if (!isMeasure(n)) return "";
   const ns=data.termNamespace;
   const fields=[["Nature",ns+"measureNature"],["Roles",ns+"measureRole"],["Identifier","http://purl.org/dc/terms/identifier"],["Notation",SKOS+"notation"],["Construction",ns+"constructionKind"],["Unit",ns+"unitOfMeasure"],["Additivity",ns+"additivity"],["Direction of improvement",ns+"directionOfBetter"],["Grain",ns+"grain"],["Public formula",ns+"publicFormula"],["Source-defined scope",ns+"measurePopulation"]];
-  const value = (v, subject = n.id) => {
+  const value = (v, via = null) => {
     const scope = v.p === ns+"measurePopulation", formula = v.p === ns+"publicFormula";
     const record = (scope || formula) && !v.literal && nodes.get(v.v);
     if (record) {
       const labels = scope ? [["Includes",ns+"includes"],["Excludes",ns+"excludes"]] : [["Expression",ns+"expression"]];
       labels.push(["Source","http://purl.org/dc/terms/source"]);
       const rows = labels.filter(([,p]) => vals(record,p).length).map(([label,p]) =>
-        `<dt>${e(label)}</dt><dd>${vals(record,p).map(f => value(f, record.id)).join("; ")}</dd>`);
+        `<dt>${e(label)}</dt><dd>${vals(record,p).map(f => value(f, {s:n.id,p:v.p,o:record.id})).join("; ")}</dd>`);
       if (rows.length) return `<dl class="measure-evidence">${rows.join("")}</dl>`;
     }
     if (v.literal) return e(v.v);
     if (!nodes.has(v.v)) return `<span title="${e(v.v)}">${e(title(v.v))}</span>`;
-    const follow=explorerFollow({s:subject,p:v.p,o:v.v});
+    const follow=explorerFollow({s:via ? via.o : n.id,p:v.p,o:v.v},via);
     return `<a href="${e(follow.href)}" title="${e(v.v)}">${e(title(v.v))}${follow.restart?' (start a new trail)':''}</a>`;
   };
   return `<section class="section measure-context"><h3>About this measure</h3><dl>${fields.filter(([,p])=>vals(n,p).length).map(([label,p])=>`<dt>${e(label)}</dt><dd>${vals(n,p).map(v=>value(v)).join(p===ns+"measurePopulation"||p===ns+"publicFormula"?"":"; ")}</dd>`).join("")}</dl><p class="quiet">Nature describes what the measure measures. Roles describe its uses. A typical KPI reflects common use. Each company designates its own KPIs. A measure can inform a process that neither owns nor computes it.</p></section>`;
