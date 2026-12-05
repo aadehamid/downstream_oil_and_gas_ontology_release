@@ -29,14 +29,18 @@ ex:jobber-co-phone a party:ContactPoint ; party:contactType ct:telephone .
 ex:jobber-co-jobber a party:PartyRole ; party:roleType role:jobber ; party:validFrom "2020-01-01"^^xsd:date ;
     party:worksUnderAgreement ex:jobber-supply ; party:atSite ex:station-1 .
 ex:jobber-co-sold-to a party:PartyRole ; party:roleType role:sold-to ; party:validFrom "2020-01-01"^^xsd:date ;
-    party:exercisedWithin ex:jobber-co-account .
+    party:exercisedWithin ex:jobber-co-account ; party:participatesIn ex:jobber-order .
 ex:jobber-co-payer a party:PartyRole ; party:roleType role:payer ; party:validFrom "2020-01-01"^^xsd:date ;
-    party:exercisedWithin ex:jobber-co-account .
+    party:exercisedWithin ex:jobber-co-account ; party:participatesIn ex:jobber-order .
 ex:jobber-co-bill-to a party:PartyRole ; party:roleType role:bill-to ; party:validFrom "2020-01-01"^^xsd:date ;
-    party:exercisedWithin ex:jobber-co-account .
+    party:exercisedWithin ex:jobber-co-account ; party:participatesIn ex:jobber-order .
 ex:jobber-co-account a party:CustomerAccount ; party:validFrom "2020-01-01"^^xsd:date ;
     party:classifiedAs ex:jobber-co-class ; party:framedBy ex:jobber-supply ;
     party:suppliedFrom ex:terminal-1 .
+ex:jobber-order a party:PartyTransactionAssociation ; party:transactionKind tk:order ;
+    party:transactionReference "ORDER-1" ; party:forAccount ex:jobber-co-account .
+ex:unassigned-order a party:PartyTransactionAssociation ; party:transactionKind tk:order ;
+    party:transactionReference "ORDER-2" ; party:forAccount ex:jobber-co-account .
 ex:jobber-co-class a party:CustomerClass ; party:classValue cls:branded-jobber ; party:validFrom "2020-01-01"^^xsd:date .
 ex:jobber-supply a party:Agreement ; party:agreementType agt:fuel-supply ; party:coversBrand ex:brand-a ;
     party:authorizesBrandAtSite ex:station-1-brand ; party:validFrom "2020-01-01"^^xsd:date ; party:validTo "2029-12-31"^^xsd:date .

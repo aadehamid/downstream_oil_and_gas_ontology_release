@@ -1,0 +1,26 @@
+# Q26. For each order and named role type, which recorded role and party resolve uniquely?
+# Run in a graph scoped to the order reference's source. Select the role type the caller requests.
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX transaction: <https://w3id.org/ds-bp/ontology/transaction-kind/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?orderReference ?roleType ?role ?party WHERE {
+  {
+    SELECT ?orderReference ?roleType (SAMPLE(?candidate) AS ?role) WHERE {
+      ?association a dsbp:PartyTransactionAssociation ;
+                   dsbp:transactionKind transaction:order ;
+                   dsbp:transactionReference ?orderReference .
+      ?candidate a dsbp:PartyRole ;
+                 dsbp:participatesIn ?association ;
+                 dsbp:roleType ?roleType .
+      ?roleType skos:inScheme dsbp:party-role .
+    }
+    GROUP BY ?orderReference ?roleType
+    HAVING (COUNT(DISTINCT ?candidate) = 1)
+  }
+  ?party dsbp:plays ?role .
+  FILTER NOT EXISTS {
+    ?otherParty dsbp:plays ?role .
+    FILTER (?otherParty != ?party)
+  }
+}
+ORDER BY ?orderReference ?roleType ?role ?party

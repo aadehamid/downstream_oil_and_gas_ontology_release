@@ -15,3 +15,5 @@ The module links customer lifecycle stages to Core processes. Its code lists dis
 | [Party migration batch](../../batches/B32-party-module/README.md) | Trace the sources, predecessor term dispositions and checks. |
 
 Run [question 24a](../../regression/queries/q24a-one-party-many-roles.rq) with both the module and the synthetic examples. The [expected answer](../../regression/answers/q24a-one-party-many-roles.csv) identifies the trader's three role records. [Question 19](../../regression/queries/q19-party-vs-account.rq) checks the distinction between a party and its account.
+
+[Question 26](../../regression/queries/q26-one-role-per-order.rq) returns a role and party for each order reference and role type that resolve uniquely. Use a graph scoped to the source that issued the order references. Ask for a specific role, such as Buyer, Bill-To or Payer. If that role is missing or ambiguous, the query leaves that order and role type out of the result.

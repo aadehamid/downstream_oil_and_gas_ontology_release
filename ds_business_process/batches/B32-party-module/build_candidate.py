@@ -508,8 +508,8 @@ def file_rows() -> list[dict]:
         (f"{ba}/regression/queries/q24a-one-party-many-roles.rq", "migrate-generalized", "generalized",
          f"{q}/q24a-one-party-many-roles.rq", "uses the synthetic organizations of the module's examples", fixture),
         (f"{ba}/regression/queries/q26-one-role-per-order.rq", "migrate-generalized", "generalized",
-         f"{q}/q26-one-role-per-order.rq", "reads the consumer module's rule, which is not built yet",
-         f"{DECISION}; not built by batch B32: written with the consumer module"),
+         f"{q}/q26-one-role-per-order.rq", "requires one explicit Party role of the requested type on an order",
+         f"{DECISION}; verified on Party fixtures with missing and ambiguous roles"),
     ]
     for name, target, reason in (("party.ttl", f"{party}/party.ttl", "the baseline of the module"),
                                  ("shapes.ttl", f"{party}/party-shapes.ttl", "the shapes the module keeps"),

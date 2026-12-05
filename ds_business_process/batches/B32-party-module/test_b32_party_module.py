@@ -570,6 +570,31 @@ def test_migrated_party_examples_conform_and_answer_q24a(module, core, shapes):
     assert not list((module + examples).query(query))
 
 
+def test_order_queries_resolve_only_the_unique_recorded_party_role(module):
+    examples = rdflib.Graph().parse(DSBP_ROOT / "ontology" / "party" / "examples.ttl")
+    regression = DSBP_ROOT / "regression"
+    query_name = "q26-one-role-per-order"
+    graph = module + examples
+    assert d.competency_questions(graph, regression / "queries", regression / "answers", [query_name]) == []
+    query = (regression / "queries" / f"{query_name}.rq").read_text(encoding="utf-8")
+
+    # Two associations can refer to the same source order. A second buyer defeats resolution.
+    synthetic = rdflib.Namespace("https://example.org/dsbp/party/")
+    second = synthetic["second-order-association"]
+    graph.add((second, RDF.type, new("PartyTransactionAssociation")))
+    graph.add((second, new("transactionKind"), new("transaction-kind/order")))
+    graph.add((second, new("transactionReference"), Literal("ORDER-1")))
+    graph.add((synthetic["rack-co-sold-to"], new("participatesIn"), second))
+    assert {(str(row.orderReference), row.roleType) for row in graph.query(query)} == {
+        ("ORDER-1", new("party-role/bill-to")),
+        ("ORDER-1", new("party-role/payer")),
+    }
+
+    # A role node used by two parties also gives an ambiguous result.
+    graph.add((synthetic["rack-co"], new("plays"), synthetic["jobber-co-payer"]))
+    assert {row.roleType for row in graph.query(query)} == {new("party-role/bill-to")}
+
+
 def test_p9_the_shapes_reject_three_broken_copies(module, core, shapes):
     bad = records(module)
     bad.remove((EX.role, new("validFrom"), None))
