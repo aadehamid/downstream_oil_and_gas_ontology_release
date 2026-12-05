@@ -1,4 +1,4 @@
-# Q57. Which job or pipeline plan is designated to write each data object?
+# Q72. Which job or pipeline plan is designated to write each data object?
 PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 

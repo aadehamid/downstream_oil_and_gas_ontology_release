@@ -22,8 +22,8 @@ def test_replacement_and_designated_builder_questions():
     assert conforms, report
 
     queries = PROJECT / "regression/queries"
-    cycle_question = "q56b-replaces-itself"
-    questions = ["q56-replaces", "q57-built-by"]
+    cycle_question = "q71b-replacement-cycles"
+    questions = ["q71-replaces", "q72-built-by"]
     assert competency_questions(graph, queries, PROJECT / "regression/answers", questions) == []
 
     query = (queries / f"{cycle_question}.rq").read_text(encoding="utf-8")

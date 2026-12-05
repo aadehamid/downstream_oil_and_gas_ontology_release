@@ -1,0 +1,241 @@
+{
+  "core": {
+    "modules": [
+      "core"
+    ],
+    "queries": [
+      "q01a-children",
+      "q01b-path-to-root",
+      "q02a-no-parent",
+      "q02b-children-expected"
+    ]
+  },
+  "raci": {
+    "modules": [
+      "organization"
+    ],
+    "queries": [
+      "q03a-raci",
+      "q04a-no-accountable",
+      "q04b-raci-has-accountable",
+      "q05-roles"
+    ],
+    "fixtures": [
+      "regression/fixtures/raci.ttl"
+    ]
+  },
+  "raci-unresolved": {
+    "modules": [
+      "organization"
+    ],
+    "queries": [
+      "q03b-assignments-resolve"
+    ],
+    "fixtures": [
+      "regression/fixtures/raci.ttl",
+      "regression/fixtures/raci-unresolved.ttl"
+    ]
+  },
+  "system": {
+    "modules": [
+      "core",
+      "system"
+    ],
+    "queries": [
+      "q06a-systems-for-process",
+      "q06b-processes-for-system",
+      "q69-capability-examples"
+    ]
+  },
+  "data-product": {
+    "modules": [
+      "core",
+      "value-stream",
+      "data-product"
+    ],
+    "queries": [
+      "q07a-process-data-products",
+      "q07b-no-owning-process",
+      "q59a-declared-input-status-domain"
+    ],
+    "fixtures": [
+      "batches/B60-data-product/fixtures/data-products.ttl"
+    ]
+  },
+  "lane": {
+    "modules": [
+      "core",
+      "lane"
+    ],
+    "queries": [
+      "q09a-lane-processes",
+      "q09b-thin-lanes"
+    ]
+  },
+  "value-stream": {
+    "modules": [
+      "core",
+      "value-stream"
+    ],
+    "queries": [
+      "q10a-capability-processes",
+      "q10b-value-stream-processes"
+    ]
+  },
+  "kpi": {
+    "modules": [
+      "core",
+      "party",
+      "kpi"
+    ],
+    "queries": [
+      "q13c-measure-natures",
+      "q27b-typical-kpis",
+      "q28-measure-population",
+      "q32b-crack-is-not",
+      "q33b-measure-of-process",
+      "q33c-waiting-links",
+      "q34b-measure-components"
+    ]
+  },
+  "party": {
+    "modules": [
+      "core",
+      "party"
+    ],
+    "queries": [
+      "q19-party-vs-account",
+      "q20-roles-one-party",
+      "q21a-roles-are-dated",
+      "q21b-ship-to-is-a-site",
+      "q22-loading-authorized-party",
+      "q23-where-credit-sits",
+      "q24a-one-party-many-roles",
+      "q25-measure-binding",
+      "q26-one-role-per-order"
+    ],
+    "fixtures": [
+      "ontology/party/examples.ttl"
+    ]
+  },
+  "integration": {
+    "modules": [
+      "core",
+      "integration"
+    ],
+    "queries": [
+      "q44a-adopted-definition-source"
+    ],
+    "fixtures": [
+      "batches/B63-integration/fixtures/source-adjudication.ttl"
+    ]
+  },
+  "lineage": {
+    "modules": [
+      "technical-graph",
+      "kpi"
+    ],
+    "queries": [
+      "q45a-reported-measure-lineage",
+      "q46a-latest-recorded-refresh",
+      "q47a-observed-technical-impact"
+    ],
+    "fixtures": [
+      "batches/B62-technical-graph/fixtures/measure-lineage.ttl",
+      "batches/B62-technical-graph/fixtures/refresh-outcomes.ttl"
+    ]
+  },
+  "deployment": {
+    "modules": [
+      "core",
+      "organization",
+      "value-stream",
+      "data-product",
+      "technical-graph"
+    ],
+    "queries": [
+      "q48-built-as-designed",
+      "q48b-layer-differs",
+      "q49-who-answers"
+    ],
+    "fixtures": [
+      "batches/B62-technical-graph/fixtures/deployed-accountability.ttl",
+      "batches/B62-technical-graph/fixtures/deployed-layers.ttl"
+    ]
+  },
+  "logical-party": {
+    "modules": [],
+    "queries": [
+      "q51a-entities-about-party"
+    ],
+    "fixtures": [
+      "batches/B61-logical-model/fixtures/customer-keys.ttl"
+    ],
+    "named_modules": [
+      "party"
+    ]
+  },
+  "logical": {
+    "modules": [
+      "core",
+      "party",
+      "system",
+      "logical-model"
+    ],
+    "queries": [
+      "q52a-logical-source-systems",
+      "q53a-logical-customer-keys",
+      "q54a-logical-attribute-business-terms",
+      "q54b-no-business-term",
+      "q55a-logical-implementations",
+      "q55b-not-implemented"
+    ],
+    "fixtures": [
+      "batches/B61-logical-model/fixtures/customer-keys.ttl"
+    ]
+  },
+  "organization": {
+    "modules": [
+      "core",
+      "organization"
+    ],
+    "queries": [
+      "q60a-role-types"
+    ]
+  },
+  "asset-transition": {
+    "modules": [
+      "technical-graph"
+    ],
+    "queries": [
+      "q71-replaces",
+      "q72-built-by"
+    ],
+    "fixtures": [
+      "batches/B62-technical-graph/fixtures/asset-transition.ttl"
+    ]
+  },
+  "replacement-cycle": {
+    "modules": [
+      "technical-graph"
+    ],
+    "queries": [
+      "q71b-replacement-cycles"
+    ],
+    "fixtures": [
+      "batches/B62-technical-graph/fixtures/asset-transition.ttl",
+      "regression/fixtures/replacement-cycle.ttl"
+    ]
+  },
+  "fuel-sustainability": {
+    "modules": [
+      "logical-model"
+    ],
+    "queries": [
+      "q73-fuel-sustainability-evidence"
+    ],
+    "fixtures": [
+      "batches/B61-logical-model/fixtures/fuel-sustainability-evidence.ttl"
+    ]
+  }
+}

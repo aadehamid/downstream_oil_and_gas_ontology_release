@@ -1,0 +1,3 @@
+path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like
+business_architecture/ontology/regression/run.py,migrate-generalized,generalized,ds_business_process/batches/B72-release-package-inputs/replay_questions.py,Run the migrated queries against their declared package and fixture graphs and compare saved answers.,GOAL.md done lines 5 and 15,,,,
+business_architecture/ontology/regression/test_run.py,superseded,excluded,ds_business_process/batches/B72-release-package-inputs/test_competency_replay.py,Check query registration and graph isolation. The per-case tests and package replay check answers.,GOAL.md done lines 5 and 15,,,,

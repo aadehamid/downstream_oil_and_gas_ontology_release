@@ -106,3 +106,9 @@ Before a question is locked, every list of values a question names (fields, cate
 68. Which information objects does each process produce or consume, and which standard or company names each?
 69. Which off-the-shelf products are examples of system category S, and which public page supports each?
 70. Which risk categories does each Supply & Trading process manage, and which standard or company disclosures name each category? *(Evidence: four U.S. refiners' 2025 annual reports (DSBP-DEC-0058) name commodity price, margin (crack), basis (crude differentials), volume (product demand), logistics, counterparty credit, liquidity, operational, regulatory, compliance-credit price, interest rate and foreign currency risk, each at 3 or more of the four. Quality risk is named by one, so it is left to the company layer. Some of these risks are managed company-wide, so a category may have no Supply & Trading process. Locked 2026-11-29, DSBP-DEC-0058.)*
+
+## Additional deployment regressions
+
+- Q71. Which data objects replace earlier objects, and do any of the replacement links form a cycle?
+- Q72. Which job or pipeline plan is designated to write each object?
+- Q73. Which operator recorded a fuel transaction, and which consignment, quantities, declaration and certificate does that transaction reference?

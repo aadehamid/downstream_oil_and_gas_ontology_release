@@ -1,0 +1,28 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix ex: <https://example.org/raci-regression/> .
+@prefix process: <https://w3id.org/ds-bp/ontology/process/> .
+@prefix raci: <https://w3id.org/ds-bp/ontology/raci-level/> .
+@prefix role: <https://w3id.org/ds-bp/ontology/role-type/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# Two sample process records keep the assignment diagnostic independent of the
+# number of other Core concepts in the release.
+process:DSBP-P-000230 a skos:Concept ; dsbp:taxonomyLevel 2 .
+process:DSBP-P-000263 a skos:Concept ; dsbp:taxonomyLevel 3 .
+
+ex:accountable a dsbp:ResponsibilityAssignment ;
+    dsbp:forProcess process:DSBP-P-000230 ;
+    dsbp:raciLevel raci:accountable ;
+    dsbp:assignedRole role:credit-analyst ;
+    dcterms:source ex:fixture .
+ex:responsible a dsbp:ResponsibilityAssignment ;
+    dsbp:forProcess process:DSBP-P-000230 ;
+    dsbp:raciLevel raci:responsible ;
+    dsbp:assignedRole role:credit-analyst ;
+    dcterms:source ex:fixture .
+ex:consulted a dsbp:ResponsibilityAssignment ;
+    dsbp:forProcess process:DSBP-P-000263 ;
+    dsbp:raciLevel raci:consulted ;
+    dsbp:assignedRole role:credit-analyst ;
+    dcterms:source ex:fixture .

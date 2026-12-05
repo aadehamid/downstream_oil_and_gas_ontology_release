@@ -1,4 +1,4 @@
-# Q56. Which data objects replace other data objects, and which designs do the replacements implement?
+# Q71. Which data objects replace other data objects, and which designs do the replacements implement?
 PREFIX dcat: <http://www.w3.org/ns/dcat#>
 PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>

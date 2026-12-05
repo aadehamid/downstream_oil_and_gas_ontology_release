@@ -72,7 +72,7 @@ def test_fuel_sustainability_example_links_evidence_to_the_same_consignment():
     shapes = Graph().parse(ontology / "logical-model-shapes.ttl")
     conforms, _, report = validate(graph, shacl_graph=shapes, inference="none")
     assert conforms, report
-    question = "q70-fuel-sustainability-evidence"
+    question = "q73-fuel-sustainability-evidence"
     queries = PROJECT / "regression/queries"
     answers = PROJECT / "regression/answers"
     assert competency_questions(graph, queries, answers, [question]) == []
