@@ -2,7 +2,7 @@
 PREFIX dcat: <http://www.w3.org/ns/dcat#>
 PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
-PREFIX relation: <https://w3id.org/ds-bp/ontology/relation-role/>
+PREFIX profile: <https://example.org/deployment-profile/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 SELECT DISTINCT ?object ?name ?replaced ?replacedName ?design WHERE {
@@ -13,7 +13,7 @@ SELECT DISTINCT ?object ?name ?replaced ?replacedName ?design WHERE {
   OPTIONAL {
     ?object dcat:qualifiedRelation [
       a dcat:Relationship ;
-      dcat:hadRole relation:implements-design ;
+      dcat:hadRole profile:implements-design ;
       dcterms:relation ?design
     ] .
   }

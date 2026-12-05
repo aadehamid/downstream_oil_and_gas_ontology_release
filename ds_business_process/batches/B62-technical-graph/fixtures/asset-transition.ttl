@@ -4,7 +4,9 @@
 @prefix ex: <https://example.org/technical-asset-transition/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix role: <https://w3id.org/ds-bp/ontology/relation-role/> .
+@prefix profile: <https://example.org/deployment-profile/> .
+
+profile:implements-design a dcat:Role .
 
 ex:currentTable a dsbp:Table ;
     rdfs:label "Current table"@en ;
@@ -12,7 +14,7 @@ ex:currentTable a dsbp:Table ;
     dcterms:replaces ex:previousTable ;
     dcat:qualifiedRelation [
         a dcat:Relationship ;
-        dcat:hadRole role:implements-design ;
+        dcat:hadRole profile:implements-design ;
         dcterms:relation ex:currentDesign
     ] .
 ex:designatedPipeline a dsbp:Pipeline ;

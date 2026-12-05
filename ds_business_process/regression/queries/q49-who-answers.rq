@@ -10,14 +10,14 @@ PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX process: <https://w3id.org/ds-bp/ontology/process/>
 PREFIX raci: <https://w3id.org/ds-bp/ontology/raci-level/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX relation: <https://w3id.org/ds-bp/ontology/relation-role/>
+PREFIX profile: <https://example.org/deployment-profile/>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 
 SELECT DISTINCT ?object ?design ?product ?process ?role WHERE {
   ?object a/rdfs:subClassOf* dsbp:DataObject ;
     dcat:qualifiedRelation ?implementation .
   ?implementation a dcat:Relationship ;
-    dcat:hadRole relation:implements-design ;
+    dcat:hadRole profile:implements-design ;
     dcterms:relation ?design .
   ?design dcterms:isPartOf? ?product .
   ?product a dprod:DataProduct .

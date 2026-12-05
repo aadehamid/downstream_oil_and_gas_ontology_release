@@ -7,16 +7,16 @@
 @prefix process: <https://w3id.org/ds-bp/ontology/process/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix raci: <https://w3id.org/ds-bp/ontology/raci-level/> .
-@prefix relation: <https://w3id.org/ds-bp/ontology/relation-role/> .
+@prefix profile: <https://example.org/deployment-profile/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
-relation:implements-design a dcat:Role ;
+profile:implements-design a dcat:Role ;
     skos:prefLabel "implements design"@en .
 
 ex:balanceTable a dsbp:Table ;
     dcat:qualifiedRelation [
         a dcat:Relationship ;
-        dcat:hadRole relation:implements-design ;
+        dcat:hadRole profile:implements-design ;
         dcterms:relation ex:balanceDesign
     ] ;
     prov:wasDerivedFrom ex:balanceProduct .
@@ -27,7 +27,7 @@ process:DSBP-P-000217 dsbp:produces ex:balanceProduct .
 ex:adjustmentTable a dsbp:Table ;
     dcat:qualifiedRelation [
         a dcat:Relationship ;
-        dcat:hadRole relation:implements-design ;
+        dcat:hadRole profile:implements-design ;
         dcterms:relation ex:adjustmentProduct
     ] .
 ex:adjustmentProduct a dprod:DataProduct .

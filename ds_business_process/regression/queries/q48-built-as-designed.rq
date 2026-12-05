@@ -4,17 +4,25 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
 PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
 PREFIX profile: <https://example.org/deployment-profile/>
-PREFIX relation: <https://w3id.org/ds-bp/ontology/relation-role/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 
 SELECT DISTINCT ?object ?design ?builtLayer ?designedLayer WHERE {
   ?object a/rdfs:subClassOf* dsbp:DataObject ;
     dcat:qualifiedRelation [
       a dcat:Relationship ;
-      dcat:hadRole relation:implements-design ;
+      dcat:hadRole profile:implements-design ;
       dcterms:relation ?design
     ] .
-  OPTIONAL { ?object profile:actualLayer ?builtLayer }
-  OPTIONAL { ?design profile:declaredLayer ?designedLayer }
+  OPTIONAL {
+    ?object profile:actualLayer ?builtLayer .
+    ?builtLayer a skos:Concept ; skos:inScheme profile:layers .
+    FILTER(isIRI(?builtLayer))
+  }
+  OPTIONAL {
+    ?design profile:declaredLayer ?designedLayer .
+    ?designedLayer a skos:Concept ; skos:inScheme profile:layers .
+    FILTER(isIRI(?designedLayer))
+  }
 }
 ORDER BY ?object ?design ?builtLayer ?designedLayer

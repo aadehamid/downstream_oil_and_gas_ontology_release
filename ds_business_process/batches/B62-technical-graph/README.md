@@ -14,9 +14,11 @@ The deployment profile uses the DCAT qualified relationship pattern with the loc
 
 ## Deployed architecture layers
 
-[Question 48](../../regression/queries/q48-built-as-designed.rq) displays the layer recorded for a deployed object and the layer declared by its design. [Question 48b](../../regression/queries/q48b-layer-differs.rq) reports only pairs with two different layer IRIs. A blank cell in question 48 marks a value absent from the queried graph. An empty result from question 48b establishes only that the queried graph contains no differing recorded pairs. If an object or design has several layer values, question 48 returns every pair. Compare layer IRIs from the same deployment scheme. Use separate validation if the deployment requires an assignment to be present or unique.
+[Question 48](../../regression/queries/q48-built-as-designed.rq) displays the recorded layer pairs for each object with an explicit design link. It reads SKOS concept IRIs from the deployment's layer scheme. The result leaves a cell empty when that side has no recorded member of the scheme. An object with no design link is outside this query's scope.
 
-Load the [layer fixture](fixtures/deployed-layers.ttl) with the [design links](fixtures/deployed-accountability.ttl) and Technical Graph. The example uses two properties from its deployment profile and a local SKOS layer scheme. A deployment can substitute its own profile and layer scheme in the example queries. [W3C SKOS concept schemes](https://www.w3.org/TR/skos-reference/#schemes) · [SPARQL optional matching](https://www.w3.org/TR/sparql11-query/#optionals)
+[Question 48b](../../regression/queries/q48b-layer-differs.rq) compares the sets of layer IRIs when both sides have recorded members. It reports each layer found on only one side. The tests cover identical sets of several members, a difference on each side, invalid terms, and a missing side.
+
+Load the [layer fixture](fixtures/deployed-layers.ttl) with the [design links](fixtures/deployed-accountability.ttl) and Technical Graph. Substitute the deployment's profile namespace in the queries. The profile defines the design-link role, the two layer properties, and the layer scheme. [DCAT 3 qualified relation](https://www.w3.org/TR/vocab-dcat-3/#Property:qualified_relation) · [W3C SKOS concept schemes](https://www.w3.org/TR/skos-reference/#schemes) · [SPARQL optional matching](https://www.w3.org/TR/sparql11-query/#optionals)
 
 ## Replacement and designated builders
 

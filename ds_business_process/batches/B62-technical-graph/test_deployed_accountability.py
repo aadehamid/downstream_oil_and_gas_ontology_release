@@ -13,7 +13,7 @@ DCAT = Namespace("http://www.w3.org/ns/dcat#")
 DSBP = Namespace("https://w3id.org/ds-bp/ontology/")
 PROCESS = Namespace(f"{DSBP}process/")
 RACI = Namespace(f"{DSBP}raci-level/")
-RELATION = Namespace(f"{DSBP}relation-role/")
+PROFILE = Namespace("https://example.org/deployment-profile/")
 EX = Namespace("https://example.org/deployment-accountability/")
 
 
@@ -38,7 +38,7 @@ def test_who_answers_for_a_deployed_object():
     step_process = PROCESS["DSBP-P-000840"]
     implementation = graph.value(EX.balanceTable, DCAT.qualifiedRelation)
     missing = (
-        (implementation, DCAT.hadRole, RELATION["implements-design"]),
+        (implementation, DCAT.hadRole, PROFILE["implements-design"]),
         (EX.balanceDesign, DCTERMS.isPartOf, EX.balanceProduct),
         (balance_process, DSBP.produces, EX.balanceProduct),
         (EX.balanceAccountability, DSBP.raciLevel, RACI.accountable),
