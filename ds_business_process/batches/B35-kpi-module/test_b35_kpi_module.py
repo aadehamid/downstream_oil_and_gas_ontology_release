@@ -956,19 +956,39 @@ def test_k8_rejects_an_unowned_boundary(module, source_records, research, ids):
 
 
 def test_files_map_covers_the_predecessor_population_folder():
-    rows = b35.file_rows()
     predecessor = b35.REPO / "business_architecture/ontology/population"
-    expected = {path.relative_to(b35.REPO).as_posix() for path in predecessor.rglob("*")
-                if path.is_file() and not any(part.startswith(("__", ".")) for part in path.relative_to(predecessor).parts)}
-    population_rows = [row for row in rows if row["path"].startswith("business_architecture/ontology/population/")]
-    assert len(population_rows) == len(expected)
-    assert {row["path"] for row in population_rows} == expected
-    for row in population_rows:
-        if row["path"].endswith(("README.md", "README.html")):
+    names = {path.name for path in predecessor.iterdir() if path.is_file() and not path.name.startswith(".")}
+    assert names == {
+        "README.md", "README.html", "population.csv", "population.ttl", "build_population.py",
+        "test_population.py", "vocabulary.ttl",
+    }
+    base = "business_architecture/ontology"
+    paths = {f"{base}/population/{name}" for name in names}
+    paths.add(f"{base}/regression/queries/q28-population.rq")
+    rows = [row for row in b35.file_rows() if row["path"] in paths]
+    assert len(rows) == len(paths)
+    assert {row["path"] for row in rows} == paths
+    built = {
+        "build_population.py": "ds_business_process/batches/B35-kpi-module/build_candidate.py",
+        "test_population.py": "ds_business_process/batches/B35-kpi-module/test_b35_kpi_module.py",
+        "vocabulary.ttl": "ds_business_process/ontology/kpi/kpi.ttl",
+        "q28-population.rq": "ds_business_process/regression/queries/q28-measure-population.rq",
+    }
+    for row in rows:
+        name = Path(row["path"]).name
+        if name in {"README.md", "README.html"}:
+            assert row["disposition"] == "migrate-generalized"
+            assert row["target_path"] == f"ds_business_process/ontology/kpi/{name}"
             assert "not built by batch B35" in row["basis"] and "Step 10" in row["basis"]
-        elif row["target_path"]:
-            assert "built by batch B35" in row["basis"]
+        elif name in built:
+            assert row["disposition"] == "superseded" and row["kind"] == "excluded"
+            assert row["target_path"] == built[name]
+            assert row["basis"].endswith("(built by batch B35)")
             assert (b35.REPO / row["target_path"]).is_file()
+        else:
+            assert row["disposition"] == "exclude" and row["kind"] == "excluded"
+            assert not row["target_path"]
+            assert row["basis"].endswith("owner approved")
 
 
 def test_builder_rejects_a_verified_passage_the_measure_did_not_cite(monkeypatch):
