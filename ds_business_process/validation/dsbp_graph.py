@@ -307,7 +307,8 @@ STEP4_FACTS = "business_architecture/ontology/step4/canonical-facts.csv"
 # The documents whose citations, paths and counts are read: every text file of the build
 # except the validation folder, whose tests hold made-up IDs on purpose.
 DOC_SUFFIXES = (".md", ".csv", ".yaml")
-SKIP_DIRS = {f"{DSBP}/validation"}
+# B35 preserves its research inputs. Read the current decisions in the batch files outside inputs/.
+SKIP_DIRS = {f"{DSBP}/validation", f"{DSBP}/batches/B35-kpi-module/inputs"}
 # A cited path is checked only when it starts in a folder of this repository or of the build;
 # others (a path inside a cited standard's own files) lead outside on purpose.
 PATH_ROOTS = {"research", "registers", "foundations", "batches", "validation", "migration", "vision", "reviews",

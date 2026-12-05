@@ -96,7 +96,8 @@ ROOT = Path(__file__).resolve().parents[2]
 RELEASES = ROOT / "business_architecture" / "ontology" / "releases"
 BASELINE_CORE = RELEASES / "core" / "2.4.0" / "core.ttl"
 # The 1.2 release each migrated module starts from (generalization.md, rule 1); V1 guards each one's manifest.
-MODULE_BASELINES = {"lane": RELEASES / "lane" / "1.1.0" / "lane.ttl",
+MODULE_BASELINES = {"kpi": RELEASES / "kpi" / "1.3.0" / "kpi.ttl",
+                    "lane": RELEASES / "lane" / "1.1.0" / "lane.ttl",
                     "party": RELEASES / "party" / "2.1.0" / "party.ttl",
                     "system": RELEASES / "system" / "1.5.0" / "system.ttl",
                     "organization": RELEASES / "organization" / "2.2.0" / "organization.ttl",
@@ -303,18 +304,37 @@ def nothing_lost(baseline: rdflib.Graph, rows: list[dict], candidate: rdflib.Gra
     return fails
 
 
+KPI_POPULATION_TERMS = frozenset(
+    OLD_MODULES + "population/" + name for name in ("includes", "excludes", "populationEvidence")
+)
+
+
+def in_module_term_map(iri: str, ns: rdflib.Namespace) -> bool:
+    """The KPI baseline also declares three population properties under a separate namespace."""
+    return iri.startswith(str(ns)) or (str(ns) == OLD_MODULES + "kpi/" and iri in KPI_POPULATION_TERMS)
+
+
 def module_terms(g: rdflib.Graph, ns: rdflib.Namespace = CORE) -> set[URIRef]:
     """The module's own terms under the old module namespace: every subject there with an rdf:type, such as a
     property, a class, a code list's scheme or one of its values. The ontology header's version IRIs have no type and
     stay with the header. The ontology's own IRI (`.../modules/core`, typed as owl:Ontology and as the processes'
     skos:ConceptScheme) is not under the namespace, which ends in a slash, so it is not a module term either: it stays
     for the release batch."""
-    return {s for s in g.subjects(RDF.type, None) if isinstance(s, URIRef) and str(s).startswith(str(ns))}
+    return {s for s in g.subjects(RDF.type, None) if isinstance(s, URIRef) and in_module_term_map(str(s), ns)}
 
 
 def moved_iri(old: str) -> str:
     """Where a module term moves (DSBP-DEC-0091): the new namespace, with the same local path, as V3 and V7 read it."""
     return str(_same_predicate(URIRef(old)))
+
+
+def new_iri_allowed(old: str, new: str) -> bool:
+    """V2 accepts the normal move and the neutral KPI measure IDs approved in DSBP-DEC-0110."""
+    if new == moved_iri(old):
+        return True
+    return old.startswith(OLD_MODULES + "kpi/measure/") and bool(
+        re.fullmatch(re.escape(str(DSBP)) + r"measure/DSBP-M-[0-9]{6}", new)
+    )
 
 
 def source_records(g: rdflib.Graph) -> set[URIRef]:
@@ -338,21 +358,25 @@ def terms_moved(baseline: rdflib.Graph, term_rows: list[dict], candidate: rdflib
     fails = []
     terms = {str(t) for t in module_terms(baseline, ns)}
     seen: dict[str, int] = {}
+    targets: dict[str, int] = {}
     for r in term_rows:
         old = r["baseline_iri"]
         seen[old] = seen.get(old, 0) + 1
         if r["status"] not in STATUSES:
             fails.append(f"V2: term {old} has unknown status {r['status']!r}")
         if r["status"] in KEEPS_IRI:
-            if r.get("new_iri", "") != moved_iri(old):
+            target = r.get("new_iri", "")
+            if not new_iri_allowed(old, target):
                 fails.append(f"V2: term {old} is {r['status']} but its new IRI {r.get('new_iri', '')!r} is not "
-                             f"{moved_iri(old)} (DSBP-DEC-0091)")
-            elif candidate is not None:
-                want = set(baseline.objects(URIRef(old), RDF.type))
-                got = {_same_predicate(t) for t in candidate.objects(URIRef(r["new_iri"]), RDF.type)}
-                if {_same_predicate(t) for t in want} != got:
-                    fails.append(f"V2: term {local_id(old)} is {r['status']} but its new IRI does not carry its "
-                                 f"types in the candidate")
+                             f"{moved_iri(old)} (DSBP-DEC-0091) or an allowed KPI measure IRI (DSBP-DEC-0110)")
+            else:
+                targets[target] = targets.get(target, 0) + 1
+                if candidate is not None:
+                    want = {_same_predicate(t) for t in baseline.objects(URIRef(old), RDF.type)}
+                    got = {_same_predicate(t) for t in candidate.objects(URIRef(target), RDF.type)}
+                    if want != got:
+                        fails.append(f"V2: term {local_id(old)} is {r['status']} but its new IRI does not carry its "
+                                     "types in the candidate")
         if r["status"] == "excluded":
             if not r.get("note", "").strip():
                 fails.append(f"V2: term {old} is excluded with no reason in the note column")
@@ -364,6 +388,8 @@ def terms_moved(baseline: rdflib.Graph, term_rows: list[dict], candidate: rdflib
             fails.append(f"V2: term {old} has a row in the term map but its old IRI is still in the candidate")
     fails += [f"V2: term {t} has {seen.get(t, 0)} rows in the term map; it needs exactly one"
               for t in sorted(terms) if seen.get(t, 0) != 1]
+    fails += [f"V2: {target} is the destination of {n} module terms; each needs its own"
+              for target, n in sorted(targets.items()) if n > 1]
     fails += [f"V2: term map row {x} is not a module term of the baseline" for x in sorted(set(seen) - terms)]
     if candidate is not None:
         fails += [f"V2: {t} is a term in the old module namespace, which the term map moves"
@@ -536,7 +562,7 @@ def split_module_rows(term_rows: list[dict], ns: rdflib.Namespace) -> tuple[list
     terms, sources, placements, other = [], [], [], []
     for r in term_rows:
         old = r["baseline_iri"]
-        (terms if old.startswith(str(ns)) else sources if old.startswith(OLD_SOURCE)
+        (terms if in_module_term_map(old, ns) else sources if old.startswith(OLD_SOURCE)
          else placements if old.startswith(OLD_PROC) else other).append(r)
     return terms, sources, placements, other
 
@@ -629,9 +655,12 @@ def module_moved(baseline: rdflib.Graph, term_rows: list[dict], candidate: rdfli
     # (decision pack 8, Part 8, under DSBP-DEC-0104; batch B32's quick check, findings 1 and 2).
     used = {x for t in candidate for x in t if isinstance(x, URIRef)}
     for r in terms + sources:
-        if r["status"] != "excluded":
-            continue
         moved = _same_predicate(URIRef(r["baseline_iri"]))
+        if r["status"] != "excluded":
+            new = r.get("new_iri", "")
+            if new and str(moved) != new and new_iri_allowed(r["baseline_iri"], new) and moved in used:
+                fails.append(f"V2: {r['baseline_iri']} has a new neutral IRI {new}, but {moved} is still in the candidate")
+            continue
         if moved in used:
             fails.append(f"V2: {r['baseline_iri']} is excluded, but its new IRI {moved} is in the candidate")
         if not (r.get("note") or "").strip():
@@ -748,6 +777,9 @@ def map_approved_removals(term_rows: list[dict], ns: rdflib.Namespace) -> frozen
     out = {r["baseline_iri"] for r in term_rows if r["status"] == "excluded"}
     out |= {r["baseline_iri"] for r in term_rows if r["baseline_iri"].startswith(OLD_SOURCE) and r.get("new_iri")
             and r["new_iri"] != str(_same_predicate(URIRef(r["baseline_iri"])))}
+    out |= {r["baseline_iri"] for r in term_rows if r["status"] in KEEPS_IRI
+            and r.get("new_iri") and r["new_iri"] != moved_iri(r["baseline_iri"])
+            and new_iri_allowed(r["baseline_iri"], r["new_iri"])}
     return frozenset(out | {str(ns).rstrip("/")})
 
 
@@ -1260,6 +1292,8 @@ def main(argv: list[str] | None = None) -> int:
                     help="check a module after the core: the candidate is the module's file, --term-map its map")
     ap.add_argument("--core", type=Path, default=WORKING_CORE,
                     help="with --module: the working core the module requires (shapes and V9 read it too)")
+    ap.add_argument("--source-records", action="append", type=Path, default=[],
+                    help="with --module: a required module that supplies public source records (V6)")
     ap.add_argument("--queries", type=Path, help="the competency questions' queries (V9)")
     ap.add_argument("--answers", type=Path, help="the competency questions' expected answers (V9)")
     ap.add_argument("--ignore", nargs="*", default=[],
@@ -1285,6 +1319,9 @@ def main(argv: list[str] | None = None) -> int:
     if a.module:
         ns = module_namespace(a.module)
         core = load(a.core)
+        records = candidate + core
+        for path in a.source_records:
+            records += load(path)
         term_rows = read_map(a.term_map)
         placements = split_module_rows(term_rows, ns)[2]
         excluded = map_approved_removals(term_rows, ns)
@@ -1295,7 +1332,7 @@ def main(argv: list[str] | None = None) -> int:
                                                 excluded=excluded, refs=rows),
             "V4": lambda: structure(candidate, a.shapes, core),
             "V5": lambda: company_neutral(candidate),
-            "V6": lambda: evidence(baseline, candidate, term_rows, ns, candidate + core),
+            "V6": lambda: evidence(baseline, candidate, term_rows, ns, records),
             "V7": lambda: relationships_kept(baseline, candidate, placements, removals),
             "V8": lambda: logic(candidate),
             "V9": v9,

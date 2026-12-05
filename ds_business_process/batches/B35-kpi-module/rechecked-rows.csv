@@ -1,0 +1,13 @@
+id,url,title,publisher,version,access_date,verdict,tier,passage,read_method
+WC3,https://www.phmsa.dot.gov/data-and-statistics/pipeline/pipeline-incident-20-year-trends,Pipeline Incident 20 Year Trends | PHMSA,PHMSA (U.S. DOT),"Last updated Wednesday, August 27, 2025",2026-12-04,verified,tier1,"Accidents reported on hazardous liquid gravity lines (§195.13) and reporting-regulated-only hazardous liquid gathering lines (§195.15) and incidents reported on Type R gas gathering (§192.8(c)(3)) are excluded from Serious and Significant incident 20-year trends.
+
+[…]
+
+SIGNIFICANT INCIDENT 20 YEAR TREND - Significant incidents are those including any of the following conditions, but gas distribution incidents caused by a nearby fire or explosion that impacted the pipeline system are excluded:
+
+1. Fatality or injury requiring in-patient hospitalization
+2. $50,000 or more in total costs, measured in 1984 dollars
+3. Highly volatile liquid releases of 5 barrels or more or other liquid releases of 50 barrels or more
+4. Liquid releases resulting in an unintentional fire or explosion",tinyfish-markdown
+WH1,https://www.cftc.gov/MarketReports/CommitmentsofTraders/ExplanatoryNotes/index.htm,Explanatory Notes,U.S. Commodity Futures Trading Commission,no date shown,2026-12-05,corrected,tier1,"Open interest is the total of all futures and/or option contracts entered into and not yet offset by a transaction, by delivery, by exercise, etc. The aggregate of all long open interest is equal to the aggregate of all short open interest.",perplexity-context-markdown
+WH3,https://www.cftc.gov/MarketReports/CommitmentsofTraders/DisaggregatedExplanatoryNotes/index.htm,Disaggregated Explanatory Notes,U.S. Commodity Futures Trading Commission,no date shown,2026-12-05,corrected,tier1,The Disaggregated COT report increases transparency from the legacy COT reports by separating traders into the following four categories of traders: Producer/Merchant/Processor/User; Swap Dealers; Managed Money; and Other Reportables.,perplexity-context-markdown
