@@ -174,7 +174,13 @@ def audit(rows, expected, repo, release=None, release_targets=None, *, tracked_t
                 kinds = {"as-is"} if disposition == "migrate-as-is" else {"generalized", "rebuilt"}
                 if row["kind"] not in kinds:
                     findings.append(f"Wrong migration kind: {old} -> {row['kind']}")
-            alias = old if old in VIEWER_MIGRATIONS or old.startswith("skills/") else package_alias(row)
+            release_name = target.removeprefix("ds_business_process/")
+            if old in VIEWER_MIGRATIONS or old.startswith("skills/"):
+                alias = old
+            elif release_name in VIEWER_MIGRATIONS or target.startswith("skills/"):
+                alias = release_name
+            else:
+                alias = package_alias(row)
             root = release if alias else repo
             if alias:
                 target = (release_targets or {}).get(alias, "")
@@ -240,10 +246,12 @@ def main():
             if uncommitted:
                 raise ValueError(f"Migration ledgers absent from the source commit: {', '.join(uncommitted)}")
         rows = collect(shards)
-        aliases = (indexed_targets(release, args.package_index, preview=args.preview,
-                                   expected_commit=commit if not args.inventory else None) if release else {})
+        aliases = {}
         if release:
-            aliases.update(verified_viewer_targets(release, args.package_index.resolve(), preview=args.preview))
+            aliases, marked_preview = indexed_targets(
+                release, args.package_index, preview=args.preview,
+                expected_commit=commit if not args.inventory else None)
+            aliases.update(verified_viewer_targets(release, args.package_index.resolve(), preview=marked_preview))
             aliases.update(verified_skill_targets(release, repo, tracked))
         resolved, missing, findings = audit(
             rows, expected, repo, release, aliases, tracked_targets=tracked, predecessor_modes=predecessor_modes)

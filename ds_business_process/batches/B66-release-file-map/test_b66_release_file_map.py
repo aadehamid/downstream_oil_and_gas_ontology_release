@@ -181,3 +181,15 @@ def test_verifier_refuses_to_credit_partial_or_stale_viewers(tmp_path, monkeypat
                         lambda argv, **kwargs: subprocess.CompletedProcess(argv, 1, "", "stale"))
     with pytest.raises(ValueError, match="Assembled viewer failed verification"):
         builder.verified_viewer_targets(tmp_path, index, preview=True)
+
+
+@pytest.mark.parametrize("target", ("viewer/index.html", "ds_business_process/viewer/index.html",
+                                   "skills/ontology/SKILL.md"))
+def test_related_migration_cannot_use_unverified_source_copies(tmp_path, target):
+    saved = tmp_path / target
+    saved.parent.mkdir(parents=True)
+    saved.write_text("unverified source copy")
+    rows = [row("old-tool", target, "superseded", "excluded")]
+    assert builder.audit(rows, {"old-tool"}, tmp_path, tracked_targets={target})[2] == [
+        f"Missing or unsafe target: old-tool -> {target}",
+    ]
