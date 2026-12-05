@@ -712,6 +712,12 @@ def gap_name(label: str) -> str:
     return label.split(" (", 1)[0].strip()
 
 
+def proposed_parent(label: str) -> tuple[str, str]:
+    """Separate a proposed parent code from the process label."""
+    match = re.fullmatch(r"(.*?) \(proposed ([^)]+)\)", label)
+    return (match.group(1), match.group(2)) if match else (label, "")
+
+
 def gap_table(labels: list[str]) -> dict[str, dict]:
     """Each missing process once, by its name case folded: its name in title case, as the core's labels are, and the
     proposed ID, level and parent that any of the research's labels for it gives. The research labels some missing
@@ -738,19 +744,20 @@ def gap_table(labels: list[str]) -> dict[str, dict]:
         if name in trail:
             raise ValueError(f"proposed process hierarchy has a cycle: {' -> '.join((*trail, name))}")
         entry = table[name]
-        parent = entry["parent"].casefold()
+        parent = proposed_parent(entry["parent"])[0].casefold()
         if parent in levels:
             # The current core takes precedence over a proposed level in a research label.
             entry["level"] = f"L{levels[parent] + 1}"
-        elif not entry["level"] and parent in table:
+        elif parent in table:
             if parent_level := resolve_level(parent, (*trail, name)):
                 entry["level"] = f"L{int(parent_level[1:]) + 1}"
         return entry["level"]
 
     for name, entry in table.items():
         resolve_level(name)
-        if parent := table.get(entry["parent"].casefold()):
-            entry["parent"] = parent["name"]
+        label, code = proposed_parent(entry["parent"])
+        if parent := table.get(label.casefold()):
+            entry["parent"] = parent["name"] + (f" (proposed {code})" if code else "")
     return table
 
 
@@ -1541,9 +1548,7 @@ def with_parent_status(rows: list[dict], core: rdflib.Graph) -> list[dict]:
     missing = {r["gap_process"] for r in rows}
     out = []
     for r in rows:
-        parent, proposed = r["proposed_parent"], ""
-        if m := re.fullmatch(r"(.*?) \(proposed ([^)]+)\)", parent):
-            parent, proposed = m.group(1), m.group(2)
+        parent, proposed = proposed_parent(r["proposed_parent"])
         status = ("" if not parent else "core" if parent in core_labels else "target in this file"
                   if parent in missing else "proposed elsewhere" + (f" ({proposed})" if proposed else "")
                   + ", in neither the core nor this file")

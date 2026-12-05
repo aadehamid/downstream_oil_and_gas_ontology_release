@@ -956,20 +956,22 @@ def test_keep_inputs_rebuilds_sources_from_the_frozen_quotes(tmp_path, monkeypat
 
 
 def test_gap_level_follows_a_chain_of_parents_independent_of_labels(monkeypatch):
-    monkeypatch.setattr(b35, "core_levels", lambda: {"known root": 0})
+    monkeypatch.setattr(b35, "core_levels", lambda: {"known root (business)": 0})
     gaps = b35.gap_table([
-        "A child (under B parent)", "B parent (under C parent)", "C parent (under Known Root)",
+        "A child (under B parent)", "B parent (L1 under ID-C C parent)", "C parent (L3 under Known Root (Business))",
     ])
     assert {name: gap["level"] for name, gap in gaps.items()} == {
         "a child": "L3", "b parent": "L2", "c parent": "L1",
     }
     assert gaps["a child"]["parent"] == "B Parent"
+    assert gaps["b parent"]["parent"] == "C Parent (proposed ID-C)"
 
 
-def test_gap_level_rejects_a_cycle_without_an_explicit_level(monkeypatch):
+@pytest.mark.parametrize("target", ("A step (under B step)", "A step (L2 under B step)", "A step (L2 under A step)"))
+def test_gap_level_rejects_a_cycle_even_when_a_level_is_given(target, monkeypatch):
     monkeypatch.setattr(b35, "core_levels", dict)
     with pytest.raises(ValueError, match="proposed process hierarchy has a cycle"):
-        b35.gap_table(["A step (under B step)", "B step (under A step)"])
+        b35.gap_table([target, "B step (under A step)"])
 
 
 def test_refresh_separates_the_publisher_version_from_the_latest_read_date(monkeypatch):
