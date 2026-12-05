@@ -49,6 +49,22 @@ def test_logical_profile_competency_answers(data, question):
     ) == []
 
 
+@pytest.mark.parametrize(("question", "positive", "missing_column"), (
+    ("q54b-no-business-term", "q54a-logical-attribute-business-terms", "term"),
+    ("q55b-not-implemented", "q55a-logical-implementations", "implementation"),
+))
+def test_missing_logical_links_match_the_unbound_answers(data, question, positive, missing_column):
+    graph, _ = data
+    queries = PROJECT / "regression/queries"
+    assert competency_questions(graph, queries, PROJECT / "regression/answers", [question]) == []
+
+    all_rows = graph.query((queries / f"{positive}.rq").read_text(encoding="utf-8"))
+    missing_rows = graph.query((queries / f"{question}.rq").read_text(encoding="utf-8"))
+    projected = {tuple(row[str(column)] for column in missing_rows.vars)
+                 for row in all_rows if row[missing_column] is None}
+    assert set(map(tuple, missing_rows)) == projected
+
+
 def test_fuel_sustainability_example_links_evidence_to_the_same_consignment():
     ontology = PROJECT / "ontology/logical-model"
     graph = Graph().parse(ontology / "logical-model.ttl")
@@ -56,7 +72,7 @@ def test_fuel_sustainability_example_links_evidence_to_the_same_consignment():
     shapes = Graph().parse(ontology / "logical-model-shapes.ttl")
     conforms, _, report = validate(graph, shacl_graph=shapes, inference="none")
     assert conforms, report
-    question = "q55b-fuel-sustainability-evidence"
+    question = "q70-fuel-sustainability-evidence"
     queries = PROJECT / "regression/queries"
     answers = PROJECT / "regression/answers"
     assert competency_questions(graph, queries, answers, [question]) == []

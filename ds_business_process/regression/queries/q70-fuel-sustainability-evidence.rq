@@ -1,4 +1,4 @@
-# Q55b. Which operator recorded the consignment transaction, with what energy and sustainability evidence?
+# Q70. Which operator recorded the consignment transaction, with what energy and sustainability evidence?
 # Run on the synthetic Logical Model example, whose entities and attributes use its local namespace.
 PREFIX ex: <https://example.org/fuel-sustainability-fixture/>
 

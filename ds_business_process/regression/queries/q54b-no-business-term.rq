@@ -1,0 +1,19 @@
+# Q54b. Which declared attributes have no recorded controlled business term?
+# Run on a validated Logical Model export and its referenced terms.
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT DISTINCT ?model ?entity ?attribute WHERE {
+  ?entity a owl:Class ; dsbp:inModel ?model .
+  ?attribute a owl:DatatypeProperty ; rdfs:domain ?entity .
+  FILTER NOT EXISTS {
+    ?shape sh:targetClass ?entity ; sh:property ?field .
+    ?field sh:path ?attribute ; dcterms:subject ?term .
+    ?term a skos:Concept .
+  }
+}
+ORDER BY ?model ?entity ?attribute

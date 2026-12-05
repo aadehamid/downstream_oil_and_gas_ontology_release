@@ -1,0 +1,3 @@
+model,entity,attribute
+https://example.org/logical-model-fixture/catalogExport,https://example.org/logical-model-fixture/customerEntity,https://example.org/logical-model-fixture/externalIdentifier
+https://example.org/logical-model-fixture/catalogExport,https://example.org/logical-model-fixture/customerEntity,https://example.org/logical-model-fixture/partitionCode
