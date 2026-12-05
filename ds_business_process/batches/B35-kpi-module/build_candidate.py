@@ -72,7 +72,8 @@ EARLIER = "not re-checked by the KPI thread"  # quoted from the opened page by a
 def opened_earlier(q: dict) -> bool:
     """A row an earlier research sweep quoted from the page it opened, which the KPI research did not check again."""
     return q["verdict"].startswith(EARLIER) and ("opened" in q["read_method"] or "word for word" in q["read_method"])
-QUERIES = ("q13c-measure-natures", "q27b-typical-kpis", "q32b-crack-is-not", "q33b-measure-of-process",
+QUERIES = ("q13c-measure-natures", "q27b-typical-kpis", "q28-measure-population", "q32b-crack-is-not",
+           "q33b-measure-of-process",
            "q33c-waiting-links", "q34b-measure-components")
 
 OUT = {"module": DSBP_ROOT / "ontology" / MODULE / f"{MODULE}.ttl",
@@ -968,6 +969,18 @@ def build_module(quotes: dict[str, dict], core: rdflib.Graph) -> tuple[rdflib.Gr
     g.add((DS.Measures, SKOS.scopeNote, Literal(
         "Each measure has a stable SKOS notation in the form DSBP-M- followed by six digits. The notation stays "
         "the same when the measure's role changes.", lang="en")))
+    term("measurePopulation", "measure population",
+         "Connects a measure to a published statement about what it counts or leaves out.", "WB1", [OWL.ObjectProperty])
+    for side, label, definition in (
+        ("includes", "population includes",
+         "What the measure counts in the scope described by this record's source."),
+        ("excludes", "population excludes",
+         "What the measure leaves out in the scope described by this record's source."),
+    ):
+        predicate = term(side, label, definition, "WB1", [OWL.DatatypeProperty])
+        g.add((predicate, RDFS.range, RDF.langString))
+        g.add((predicate, SKOS.scopeNote, Literal(
+            "This note records a stated boundary. It does not determine which individual records qualify.", lang="en")))
     g.add((DS.informsProcess, SKOS.scopeNote, Literal(
         "In this module, the processes other than the one the measure is a measure of (isMeasureOf) that use the "
         "measure.", lang="en")))
@@ -1095,6 +1108,24 @@ def build_module(quotes: dict[str, dict], core: rdflib.Graph) -> tuple[rdflib.Gr
                 pending.append({"measure": keys[r["key"]], "measure_key": r["key"],
                                 "link": "isMeasureOf" if x["primary"] == "yes" else "informsProcess",
                                 "current_process": x["process_notation"], "gap_process": x["gap_process"]})
+    population_sources = set()
+    for population in read("populations.csv"):
+        key, quote = population["measure"], population["quote"]
+        if key not in {row["key"] for row in rows} or quotes[quote]["verdict"] not in QUOTED:
+            raise ValueError(f"{key}: a measure population needs a candidate measure and a verified passage")
+        measure = m_iri(keys[key])
+        source = src(quote)
+        if (measure, DCTERMS.source, source) not in g or (measure, source) in population_sources:
+            raise ValueError(f"{key}: a population source must be cited by the measure and used once")
+        if not any(population[side].strip() for side in ("includes", "excludes")):
+            raise ValueError(f"{key}: a population record needs at least one stated boundary")
+        population_sources.add((measure, source))
+        record = BNode(f"{keys[key]}-population-{quote.lower()}")
+        g.add((measure, DS.measurePopulation, record))
+        g.add((record, DCTERMS.source, source))
+        for side in ("includes", "excludes"):
+            if population[side].strip():
+                g.add((record, DS[side], Literal(population[side], lang="en")))
     # Not to be confused with: 1.2's pairs whose two ends both keep their meaning here.
     for s, o in base.subject_objects(OLD_NS.notToBeConfusedWith):
         a, b = str(s).rsplit("/", 1)[-1], str(o).rsplit("/", 1)[-1]
@@ -1225,6 +1256,30 @@ shp:shortcutMatches a sh:SPARQLConstraint ;
          FILTER NOT EXISTS {{ $this <{DS}hasComponentMeasure> ?m }} }} }}''' .
 shp:noComponentLoop a sh:SPARQLConstraint ; sh:message "Component links never loop back to the measure" ;
   sh:select '''SELECT $this WHERE {{ $this <{DS}hasComponentMeasure>+ $this }}''' .
+shp:PopulationRecord a sh:NodeShape ;
+  sh:targetObjectsOf dsbp:measurePopulation ;
+  sh:targetSubjectsOf dsbp:includes, dsbp:excludes ;
+  sh:nodeKind sh:BlankNodeOrIRI ;
+  sh:property [ sh:path [ sh:inversePath dsbp:measurePopulation ] ;
+                sh:minCount 1 ; sh:maxCount 1 ; sh:class dsbp:MeasureDefinition ] ,
+              [ sh:path <{DCTERMS.source}> ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ] ,
+              [ sh:path dsbp:includes ; sh:datatype <{RDF.langString}> ; sh:uniqueLang true ] ,
+              [ sh:path dsbp:excludes ; sh:datatype <{RDF.langString}> ; sh:uniqueLang true ] ;
+  sh:or ( [ sh:property [ sh:path dsbp:includes ; sh:minCount 1 ] ]
+          [ sh:property [ sh:path dsbp:excludes ; sh:minCount 1 ] ] ) ;
+  sh:sparql [
+    sh:message "A measure cites the population source and has only one population record per source" ;
+    sh:select '''SELECT $this WHERE {{
+      ?measure <{DS.measurePopulation}> $this .
+      $this <{DCTERMS.source}> ?source .
+      FILTER (NOT EXISTS {{ ?measure <{DCTERMS.source}> ?source }}
+        || EXISTS {{
+          ?measure <{DS.measurePopulation}> ?other .
+          ?other <{DCTERMS.source}> ?source .
+          FILTER (?other != $this)
+        }})
+    }}'''
+  ] .
 shp:oneLinkPerProcess a sh:SPARQLConstraint ;
   sh:message "A measure does not both measure and inform the same process" ;
   sh:select '''SELECT $this ?p WHERE {{ $this <{DS}isMeasureOf> ?p ; <{DS}informsProcess> ?p }}''' .
@@ -1241,8 +1296,11 @@ def term_rows(base: rdflib.Graph) -> list[dict]:
     legacy = {r["old_measure"]: r for r in read("legacy-map.csv")}
     for t in sorted(d.module_terms(base, OLD_NS), key=str):
         if str(t) in d.KPI_POPULATION_TERMS:
-            out.append({"baseline_iri": str(t), "new_iri": "", "status": "excluded",
-                        "note": f"The company layer defines the population counted by an implementation ({DECISION})."})
+            owned = str(t).rsplit("/", 1)[-1] in {"includes", "excludes"}
+            out.append({"baseline_iri": str(t), "new_iri": d.moved_iri(str(t)) if owned else "",
+                        "status": "modified" if owned else "excluded",
+                        "note": ("The public boundary moves to a published population record." if owned
+                                 else "The population record cites its published source with dcterms:source.")})
             continue
         local = str(t)[len(str(OLD_NS)):]
         if local.startswith("measure/"):
@@ -1267,9 +1325,10 @@ def term_rows(base: rdflib.Graph) -> list[dict]:
             out.append({"baseline_iri": str(t), "new_iri": "", "status": "excluded",
                         "note": f"{PERSONA_NOTE} ({DECISION})"})
         elif local in MODIFIED_TERMS:
+            note = ("The scheme uses neutral SKOS notations that stay stable when a role changes." if local == "Measures"
+                    else "The definition changes for the nature-and-role model.")
             out.append({"baseline_iri": str(t), "new_iri": d.moved_iri(str(t)), "status": "modified",
-                        "note": f"moved to the new namespace; definition rewritten for the nature-and-role model "
-                                f"({DECISION}; decision pack 2, TECH-Q-5 for the two classification terms)"})
+                        "note": f"{note} ({DECISION}; decision pack 2, TECH-Q-5 for the two classification terms)"})
         elif local in KEPT_TERMS:
             out.append({"baseline_iri": str(t), "new_iri": d.moved_iri(str(t)), "status": "retained",
                         "note": f"moved to the new namespace with its local path; label, definition and range kept "
@@ -1323,6 +1382,23 @@ def file_rows() -> list[dict]:
         (f"{ba}/kpi/test_measures.py", "superseded", "excluded", f"{batch}/test_b35_kpi_module.py",
          "the batch test checks the module", built),
         (f"{ba}/kpi/vocabulary.ttl", "superseded", "excluded", f"{kpi}/kpi.ttl", "its terms are in the module", built),
+        (f"{ba}/population/README.md", "migrate-generalized", "generalized", f"{batch}/README.md",
+         "The batch guide describes public measure boundaries and their evidence.", built),
+        (f"{ba}/population/build_population.py", "migrate-generalized", "rebuilt", f"{batch}/build_candidate.py",
+         "The KPI builder validates and emits source-scoped population records.", built),
+        (f"{ba}/population/population.csv", "exclude", "excluded", "",
+         "All eight rows describe company measures or their reviewed implementation boundaries. Keep them in the company layer.",
+         "Owner disposition pending for the candidate."),
+        (f"{ba}/population/population.ttl", "exclude", "excluded", "",
+         "The generated company population graph stays with those eight records.",
+         "Owner disposition pending for the candidate."),
+        (f"{ba}/population/test_population.py", "migrate-generalized", "rebuilt", f"{batch}/test_b35_kpi_module.py",
+         "The batch tests verify public boundaries, source pairing and the migration dispositions.", built),
+        (f"{ba}/population/vocabulary.ttl", "migrate-generalized", "generalized", f"{kpi}/kpi.ttl",
+         "The KPI module carries the published population terms. The term map records the old evidence string.", built),
+        (f"{ba}/regression/queries/q28-population.rq", "migrate-generalized", "rebuilt",
+         "ds_business_process/regression/queries/q28-measure-population.rq",
+         "The query retrieves the included and excluded populations from the same published source record.", built),
         (f"{ba}/releases/kpi/CHANGELOG.md", "superseded", "excluded", "", "1.2's cumulative change log of the module; "
          "release history", history),
     ]
@@ -1361,6 +1437,13 @@ QUERY_TEXT = {
         "each is better.\n" + PREFIX + "SELECT ?notation ?direction WHERE { ?m dsbp:measureRole "
         "<https://w3id.org/ds-bp/ontology/measure-role/typical-kpi> ; skos:notation ?notation ; dsbp:directionOfBetter "
         "?direction }",
+    "q28-measure-population": "# CQ 28: what each cited boundary states the measure includes or excludes.\n"
+        + PREFIX + f"PREFIX dcterms: <{DCTERMS}>\n" + """SELECT ?notation ?source ?includes ?excludes WHERE {
+  ?measure a dsbp:MeasureDefinition ; skos:notation ?notation ; dsbp:measurePopulation ?record .
+  ?record dcterms:source ?source .
+  OPTIONAL { ?record dsbp:includes ?includes }
+  OPTIONAL { ?record dsbp:excludes ?excludes }
+}""",
     "q32b-crack-is-not": "# CQ 32 and 36: what the crack spread is not to be confused with.\n" + PREFIX
         + "SELECT ?other WHERE { ?crack skos:prefLabel \"Crack spread\"@en ; dsbp:notToBeConfusedWith ?other }",
     "q33b-measure-of-process": "# CQ 33 and the owner's ruling of 2026-12-02: the process each measure is a measure "
@@ -1393,6 +1476,11 @@ def expected_answers(pending: list[dict]) -> dict[str, list[tuple]]:
         a, b = str(s).rsplit("/", 1)[-1], str(o).rsplit("/", 1)[-1]
         if legacy.get(a) == crack["key"] and b in legacy and legacy[b] in keys:
             others.add(str(m_iri(keys[legacy[b]])))
+    quotes = read_quotes()
+    out["q28-measure-population"] = sorted(
+        (keys[row["measure"]], quotes[row["quote"]]["url"], row["includes"], row["excludes"])
+        for row in read("populations.csv")
+    )
     out["q32b-crack-is-not"] = sorted((x,) for x in others)
     out["q33b-measure-of-process"] = sorted((keys[x["measure_key"]], str(p_iri(x["process_notation"])))
                                             for x in links() if x["primary"] == "yes" and x["measure_key"] in keys)
@@ -1436,6 +1524,7 @@ def with_parent_status(rows: list[dict], core: rdflib.Graph) -> list[dict]:
 
 
 HEADERS = {"q13c-measure-natures": ["nature", "measures"], "q27b-typical-kpis": ["notation", "direction"],
+           "q28-measure-population": ["notation", "source", "includes", "excludes"],
            "q32b-crack-is-not": ["other"], "q33b-measure-of-process": ["notation", "process"],
            "q33c-waiting-links": ["notation"], "q34b-measure-components": ["notation", "part", "role"]}
 
@@ -1470,7 +1559,7 @@ def manifest(module_text: bytes, shapes_text: bytes, triples: int, counts: dict)
         "baseline": {"module": MODULE, "version": "1.3.0",
                      "path": "business_architecture/ontology/releases/kpi/1.3.0/kpi.ttl"},
         "decisions": [DECISION],
-        "questions": {"13": ["q13c-measure-natures"], "27": ["q27b-typical-kpis"], "32": ["q32b-crack-is-not"],
+        "questions": {"13": ["q13c-measure-natures"], "27": ["q27b-typical-kpis"], "28": ["q28-measure-population"], "32": ["q32b-crack-is-not"],
                       "33": ["q33b-measure-of-process", "q33c-waiting-links"], "34": ["q34b-measure-components"]},
         "measures": counts,
         "release_gate": "the release fails while pending-repoint.csv in batch B35 holds a row, unless the owner "

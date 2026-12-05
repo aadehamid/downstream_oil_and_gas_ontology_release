@@ -1,0 +1,10 @@
+# CQ 28: what each cited boundary states the measure includes or excludes.
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+SELECT ?notation ?source ?includes ?excludes WHERE {
+  ?measure a dsbp:MeasureDefinition ; skos:notation ?notation ; dsbp:measurePopulation ?record .
+  ?record dcterms:source ?source .
+  OPTIONAL { ?record dsbp:includes ?includes }
+  OPTIONAL { ?record dsbp:excludes ?excludes }
+}

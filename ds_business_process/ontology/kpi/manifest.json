@@ -31,6 +31,9 @@
     "27": [
       "q27b-typical-kpis"
     ],
+    "28": [
+      "q28-measure-population"
+    ],
     "32": [
       "q32b-crack-is-not"
     ],
@@ -56,10 +59,10 @@
   },
   "release_gate": "the release fails while pending-repoint.csv in batch B35 holds a row, unless the owner declined the process it waits for (decision pack 4, K-1)",
   "quotations": "the passages each measure rests on are in batch B35's quotes.csv, which stays out of the package: they are each publisher's text, quoted for citation, not CC BY 4.0",
-  "triples": 6398,
+  "triples": 6425,
   "approved_by": null,
   "files": {
-    "kpi-shapes.ttl": "c7d60e09b0c6ccbec96da36bd6c04876da9029eca4d99d61703028ed66af449c",
-    "kpi.ttl": "f24f86720bf22162f761e89ce6d2623270b9162da857244334b79c97dc4753c6"
+    "kpi-shapes.ttl": "040a65bcc38303ab9c1d65a861a1ad38d20670f1276b6e53133b65d66dd0f887",
+    "kpi.ttl": "a46cb3711aacd24deed7d8c5f7308d410abb07a5741462973dc893f590f93f40"
   }
 }

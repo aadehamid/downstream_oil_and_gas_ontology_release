@@ -208,8 +208,21 @@ def k2(module: rdflib.Graph, research: list[dict], ids: dict[str, str]) -> list[
             fails.append(f"{k}: IRI {m} is not its neutral ID")
         if str(module.value(m, SKOS.prefLabel)) != names.get(k):
             fails.append(f"{k}: label {module.value(m, SKOS.prefLabel)!r} is not the research's")
-    if len(measures(module)) != len(want):
-        fails.append(f"the module has {len(measures(module))} measures, not {len(want)}")
+    measure_subjects = set(module.subjects(RDF.type, DS.MeasureDefinition))
+    if len(measure_subjects) != len(want):
+        fails.append(f"the module has {len(measure_subjects)} measure subjects, not {len(want)}")
+    policy = Literal(
+        "Each measure has a stable SKOS notation in the form DSBP-M- followed by six digits. The notation stays "
+        "the same when the measure's role changes.", lang="en"
+    )
+    if set(module.objects(DS.Measures, SKOS.scopeNote)) != {policy}:
+        fails.append("the measure scheme must document the current identifier policy in English")
+    for measure in measure_subjects:
+        notation = str(measure).rsplit("/", 1)[-1]
+        if set(module.objects(measure, SKOS.notation)) != {Literal(notation)}:
+            fails.append(f"{measure}: notation does not match its identifier")
+        if (measure, DCTERMS.identifier, None) in module:
+            fails.append(f"{measure}: legacy identifier is present")
     labels = {str(module.value(m, SKOS.prefLabel)).lower() for m in measures(module).values()}
     fails += [f"{x!r} is in the module" for x in sorted(labels) if re.search(
         r"derivatives?\b.*(gain|loss|fair value)|fair value|lifo|lower-of-cost|sensitive locations", x)]
@@ -221,12 +234,20 @@ def test_k2_every_ready_measure_is_in_the_module_at_a_neutral_id(module, researc
     notations = sorted(ids.values())
     assert notations == [f"DSBP-M-{i:06d}" for i in range(1, len(notations) + 1)]
     assert len(measures(module)) == 166
-    policy, = module.objects(DS.Measures, SKOS.scopeNote)
-    assert "DSBP-M-" in str(policy)
-    assert "KPI-" not in str(policy) and "OPM-" not in str(policy)
-    for notation, measure in measures(module).items():
-        assert list(module.objects(measure, SKOS.notation)) == [Literal(notation)]
-        assert not list(module.objects(measure, DCTERMS.identifier))
+
+
+def test_k2_fails_on_a_copy_with_the_old_identifier_policy(module, research, ids):
+    broken = copy(module)
+    broken.set((DS.Measures, SKOS.scopeNote, Literal("Each measure has a KPI- or OPM- identifier.", lang="en")))
+    assert any("identifier policy" in failure for failure in k2(broken, research, ids))
+    measure = by_key(module, ids)["crude-unit-utilization"]
+    broken = copy(module)
+    broken.add((measure, DCTERMS.identifier, Literal("KPI-0001")))
+    assert any("legacy identifier" in failure for failure in k2(broken, research, ids))
+    duplicate = URIRef("https://example.org/duplicate-measure")
+    broken.add((duplicate, RDF.type, DS.MeasureDefinition))
+    broken.add((duplicate, SKOS.notation, module.value(measure, SKOS.notation)))
+    assert any("measure subjects" in failure for failure in k2(broken, research, ids))
 
 
 def test_k2_fails_on_a_copy_missing_a_measure_or_with_a_kept_out_one(module, research, ids):
@@ -806,6 +827,65 @@ def module_args() -> list[str]:
             "--answers", str(DSBP_ROOT / "regression" / "answers")]
 
 
+
+def test_q28_keeps_the_boundaries_of_different_sources_separate(outputs):
+    measure = b35.m_iri("DSBP-M-999999")
+    first, second = BNode(), BNode()
+    source_a = URIRef("https://example.org/source-a")
+    source_b = URIRef("https://example.org/source-b")
+    graph = rdflib.Graph()
+    graph.add((measure, RDF.type, DS.MeasureDefinition))
+    graph.add((measure, SKOS.notation, Literal("DSBP-M-999999")))
+    for record, source in ((first, source_a), (second, source_b)):
+        graph.add((measure, DS.measurePopulation, record))
+        graph.add((record, DCTERMS.source, source))
+    graph.add((first, DS.includes, Literal("The first source states an inclusion.", lang="en")))
+    graph.add((second, DS.excludes, Literal("The second source states an exclusion.", lang="en")))
+    assert set(d.answer_rows(graph, outputs["query:q28-measure-population"])[1]) == {
+        ("DSBP-M-999999", str(source_a), "The first source states an inclusion.", ""),
+        ("DSBP-M-999999", str(source_b), "", "The second source states an exclusion."),
+    }
+
+
+@pytest.mark.parametrize("defect", (
+    "two sources", "no boundary", "two owners", "direct note", "uncited source", "repeated source", "no language",
+))
+def test_population_shape_rejects_bad_records(defect, module, core, shapes, ids):
+    broken = copy(module)
+    measure = by_key(broken, ids)["refiner-acquisition-cost"]
+    other = by_key(broken, ids)["crude-unit-utilization"]
+    record = broken.value(measure, DS.measurePopulation, any=False)
+    source = broken.value(record, DCTERMS.source, any=False)
+    unrelated = URIRef("https://example.org/unrelated")
+    if defect == "two sources":
+        broken.add((record, DCTERMS.source, unrelated))
+    elif defect == "no boundary":
+        broken.remove((record, DS.includes, None))
+        broken.remove((record, DS.excludes, None))
+    elif defect == "two owners":
+        broken.add((other, DS.measurePopulation, record))
+        broken.add((other, DCTERMS.source, source))
+    elif defect == "direct note":
+        broken.add((measure, DS.includes, Literal("A misplaced note.", lang="en")))
+    elif defect == "uncited source":
+        broken.set((record, DCTERMS.source, unrelated))
+    elif defect == "repeated source":
+        duplicate = BNode()
+        broken.add((measure, DS.measurePopulation, duplicate))
+        broken.add((duplicate, DCTERMS.source, source))
+        broken.add((duplicate, DS.includes, Literal("A repeated statement.", lang="en")))
+    elif defect == "no language":
+        broken.set((record, DS.includes, Literal("A note without a language.")))
+
+    import pyshacl
+    ok, report, _ = pyshacl.validate(broken + core, shacl_graph=shapes, inference="none")
+    assert not ok
+    assert any(b35.SHAPES_NS.PopulationRecord in set(report.objects(result, b35.SH.sourceShape))
+               or record in set(report.objects(result, b35.SH.focusNode))
+               or measure in set(report.objects(result, b35.SH.focusNode))
+               for result in report.objects(None, b35.SH.result))
+
+
 def test_the_module_passes_checks_v1_to_v9(capsys):
     skip = [] if java_works() and importlib.util.find_spec("owlready2") else ["--skip", "V8"]
     assert d.main(module_args() + skip) == 0
@@ -859,6 +939,17 @@ def test_v2_and_v3_reject_reintroduced_legacy_comparison_keys(legacy, module, ba
     assert any(str(moved) in f for f in d.only_approved_changed(
         baseline, broken, [], approved, module=True, excluded=excluded,
     ))
+
+
+def test_v2_rejects_a_verbatim_copy_of_the_normalized_legacy_measure(module, baseline, map_rows):
+    legacy = OLD_NS["measure/crack-spreads"]
+    normalized = URIRef(d.moved_iri(str(legacy)))
+    broken = copy(module)
+    for predicate, obj in baseline.predicate_objects(legacy):
+        obj = d._same_predicate(obj) if isinstance(obj, URIRef) else obj
+        broken.add((normalized, d._same_predicate(predicate), obj))
+    assert len(list(broken.predicate_objects(normalized))) > 1
+    assert any(str(normalized) in failure for failure in d.module_moved(baseline, map_rows, broken, [], OLD_NS))
 
 
 @pytest.mark.parametrize("claim", (

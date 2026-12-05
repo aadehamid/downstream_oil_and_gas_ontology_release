@@ -63,7 +63,11 @@ Each measure has exactly one `dsbp:isMeasureOf` link: the process whose work it 
 
 ## The map
 
-1.2's 16 terms, 41 measures, 8 kinds, 4 personas and 3 internal sources each have one row. Three measure population properties under the old population namespace also have rows. The map has 75 rows. Six 1.2 measures keep their meaning and move to their successor's neutral IRI (crude utilization, interregional volumes, margin per barrel, margin capture, refining operating expense per barrel and crack spreads). 1.2's crude prices measure counted something different from its successor (its benchmark instruments become grades and sources, and benchmark prices belong to market data), so it is excluded with its successor named. The other 35 measures counted something else than their successor, or were trackers and reports, so they are excluded with the reason and the successor named. Check V2 accepts a neutral measure IRI as a kept measure's new IRI (`dsbp_checks.new_iri_allowed`), and check V6, in module mode, can read a source's record from the core or the declared party source dependency. `migration/kpi-files.csv` holds the module's 35 rows of the files map.
+1.2's 16 terms, 41 measures, 8 kinds, 4 personas and 3 internal sources each have one row. Three measure population properties under the old population namespace also have rows. The map has 75 rows. Six 1.2 measures keep their meaning and move to their successor's neutral IRI (crude utilization, interregional volumes, margin per barrel, margin capture, refining operating expense per barrel and crack spreads). 1.2's crude prices measure counted something different from its successor (its benchmark instruments become grades and sources, and benchmark prices belong to market data), so it is excluded with its successor named. The other 35 measures counted something else than their successor, or were trackers and reports, so they are excluded with the reason and the successor named. Check V2 accepts a neutral measure IRI as a kept measure's new IRI (`dsbp_checks.new_iri_allowed`), and check V6, in module mode, can read a source's record from the core or the declared party source dependency. `migration/kpi-files.csv` holds the module's 42 rows of the files map.
+
+## Published population boundaries
+
+Question 28 reads each measure's published population record with its source. A record can state what the measure includes, what it excludes, or both. The draft covers the EIA refiner acquisition cost table and PHMSA's significant incident trend. The two statements on each record come from that record's cited publication. The eight company records remain in their own layer. The owner still needs to approve the profile, the initial coverage and the company record disposition (DSBP-DEC-0151).
 
 ## Deviations from the approved measure design
 
@@ -90,7 +94,7 @@ Three of the newest measures, employee count, employees covered by collective ba
 
 The six reviewed commits through `d344319` supplied the measure definitions, migration map and expected answers. The integration rebuilt those artifacts against the current core. The source register now reuses eleven records added by other batches. Keep their citations in `quotes.csv` and run the source check with the party module supplied through `--source-records`.
 
-The approved list contains the candidate's subjects. The migration map accounts for the places where terms used to be declared, including six measures that move to neutral IDs and three population properties that belong to the company layer. A later batch will apply the approved re-points.
+The approved list contains the candidate's subjects. The migration map accounts for the places where terms used to be declared, including six measures that move to neutral IDs and three legacy population properties accounted for in DSBP-DEC-0151. A later batch will apply the approved re-points.
 
 ## Tests
 

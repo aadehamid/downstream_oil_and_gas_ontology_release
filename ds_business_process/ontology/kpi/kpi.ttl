@@ -80,6 +80,14 @@ dsbp:directionOfBetter a owl:ObjectProperty ;
     rdfs:range skos:Concept ;
     skos:definition "The direction in which the measure's value is better. Every measure with the typical-KPI role states one."@en .
 
+dsbp:excludes a owl:DatatypeProperty ;
+    rdfs:label "population excludes"@en ;
+    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_rac2_tbldef2.asp> ;
+    rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/kpi> ;
+    rdfs:range rdf:langString ;
+    skos:definition "What the measure leaves out in the scope described by this record's source."@en ;
+    skos:scopeNote "This note records a stated boundary. It does not determine which individual records qualify."@en .
+
 dsbp:expression a owl:DatatypeProperty ;
     rdfs:label "expression"@en ;
     dcterms:source <https://ifrs.org/content/dam/ifrs/sasb/general/sasb-standards-application-guidance-2018-10.pdf> ;
@@ -117,6 +125,14 @@ dsbp:hasComponentMeasure a owl:ObjectProperty ;
     rdfs:range dsbp:MeasureDefinition ;
     skos:definition "A shortcut for a measure that a component record of this measure names; written from the records, and equal to them."@en .
 
+dsbp:includes a owl:DatatypeProperty ;
+    rdfs:label "population includes"@en ;
+    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_rac2_tbldef2.asp> ;
+    rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/kpi> ;
+    rdfs:range rdf:langString ;
+    skos:definition "What the measure counts in the scope described by this record's source."@en ;
+    skos:scopeNote "This note records a stated boundary. It does not determine which individual records qualify."@en .
+
 dsbp:informsProcess a owl:ObjectProperty ;
     rdfs:label "informs process"@en ;
     dcterms:bibliographicCitation "1.2's kpi module, release 1.3.0, kept unchanged"@en ;
@@ -141,6 +157,12 @@ dsbp:measureNature a owl:ObjectProperty ;
     rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/kpi> ;
     rdfs:range skos:Concept ;
     skos:definition "What kind of number the measure is: exactly one value from the measure-nature code list."@en .
+
+dsbp:measurePopulation a owl:ObjectProperty ;
+    rdfs:label "measure population"@en ;
+    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_rac2_tbldef2.asp> ;
+    rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/kpi> ;
+    skos:definition "Connects a measure to a published statement about what it counts or leaves out."@en .
 
 dsbp:measureRole a owl:ObjectProperty ;
     rdfs:label "measure role"@en ;
@@ -1448,6 +1470,9 @@ m:DSBP-M-000061 a skos:Concept,
     dsbp:informsProcess process:DSBP-P-000331 ;
     dsbp:isMeasureOf process:DSBP-P-000151 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/market> ;
+    dsbp:measurePopulation [ dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_rac2_tbldef2.asp> ;
+            dsbp:excludes "In those tables, the cost of crude oil purchased for the Strategic Petroleum Reserve."@en ;
+            dsbp:includes "In EIA's Refiner Acquisition Cost tables, the cost of crude oil, including transportation and other fees paid by the refiner."@en ] ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/benchmark>,
         <https://w3id.org/ds-bp/ontology/measure-role/input> ;
     dsbp:publicFormula [ dcterms:source <https://www.eia.gov/tools/glossary/index.php?id=R> ;
@@ -3805,12 +3830,6 @@ m:DSBP-M-000171 a skos:Concept,
     dcterms:title "EIA Glossary"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
-<https://www.eia.gov/dnav/pet/TblDefs/pet_pri_rac2_tbldef2.asp> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accessed live page, undated" ;
-    dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
-    dcterms:title "Table Definitions, Sources, and Explanatory Notes"@en ;
-    dsbp:accessDate "2026-12-02"^^xsd:date .
-
 <https://www.eia.gov/dnav/pet/TblDefs/pet_stoc_typ_tbldef2.asp> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accessed live page, undated" ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
@@ -4460,12 +4479,6 @@ m:DSBP-M-000014 a skos:Concept,
     dcterms:title "CPL 2-0.131 Figure 2-8 (rate calculation worksheet)"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
-<https://www.phmsa.dot.gov/data-and-statistics/pipeline/pipeline-incident-20-year-trends> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Last updated Wednesday, August 27, 2025" ;
-    dcterms:publisher "PHMSA (U.S. DOT)"@en ;
-    dcterms:title "Pipeline Incident 20 Year Trends | PHMSA"@en ;
-    dsbp:accessDate "2026-12-02"^^xsd:date .
-
 <https://www.sec.gov/Archives/edgar/data/0001035002/000103500225000016/a3312025exh9901earningsrel.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Q1 2025" ;
     dcterms:publisher "Valero Energy Corporation"@en ;
@@ -5094,6 +5107,9 @@ m:DSBP-M-000094 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/benchmark> ] ;
     dsbp:isMeasureOf process:DSBP-P-000690 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
+    dsbp:measurePopulation [ dcterms:source <https://www.phmsa.dot.gov/data-and-statistics/pipeline/pipeline-incident-20-year-trends> ;
+            dsbp:excludes "This trend excludes gas distribution incidents caused by a nearby fire or explosion that impacted the pipeline system."@en ;
+            dsbp:includes "The PHMSA 20-year trend includes incidents with any of these conditions: a fatality or injury requiring inpatient hospitalization, at least $50,000 in total costs in 1984 dollars, at least 5 barrels of highly volatile liquid or 50 barrels of other liquid released, or a liquid release that results in an unintentional fire or explosion."@en ] ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis>,
         <https://w3id.org/ds-bp/ontology/measure-role/benchmark> ;
     dsbp:unitOfMeasure "count" .
@@ -5369,6 +5385,12 @@ m:DSBP-M-000152 a skos:Concept,
     dcterms:title "2025 PBF Energy Sustainability Data Supplement"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
+<https://www.phmsa.dot.gov/data-and-statistics/pipeline/pipeline-incident-20-year-trends> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Last updated Wednesday, August 27, 2025" ;
+    dcterms:publisher "PHMSA (U.S. DOT)"@en ;
+    dcterms:title "Pipeline Incident 20 Year Trends | PHMSA"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
 <https://www.sec.gov/Archives/edgar/data/0001558785/000155878518000019/cvrr2017form10-kx12312017.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "10-K for FY2017" ;
     dcterms:publisher "CVR Refining, LP"@en ;
@@ -5577,6 +5599,12 @@ m:DSBP-M-000071 a skos:Concept,
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/input> ;
     dsbp:unitOfMeasure "miles" .
+
+<https://www.eia.gov/dnav/pet/TblDefs/pet_pri_rac2_tbldef2.asp> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accessed live page, undated" ;
+    dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
+    dcterms:title "Table Definitions, Sources, and Explanatory Notes"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/tbldefs/pet_pnp_unc_tbldef2.asp> a dcterms:BibliographicResource ;
     dcterms:hasVersion "no date shown" ;
@@ -5997,11 +6025,6 @@ m:DSBP-M-000022 a skos:Concept,
     skos:topConceptOf dsbp:MeasureRole ;
     dsbp:classificationTest "Does a standard present it as a performance indicator with one cross-company definition and a direction, or do 3 or more companies report it as a headline result or target? A market measure never takes this role."@en .
 
-<https://w3id.org/ds-bp/ontology/modules/kpi> a owl:Ontology ;
-    dcterms:description "Definitions of the measures downstream oil and gas companies, regulators and standards use, never their values. Each measure has one nature (what kind of number it is) and one or more roles (what it is used for); being a typical KPI is a role, not a kind. Each measure names what it is built from and the process whose work it counts. A company designates its own KPIs, targets and owners in its company layer. Built from public evidence; the kpi module of KPI Store 1.2, which this module's notes call \"1.2\", was a lead, and the migration map pairs each of its terms with its successor."@en ;
-    dcterms:rights "Pre-release working copy. On release this module is licensed under CC BY 4.0."@en ;
-    dcterms:title "Downstream Oil and Gas Business Process Ontology: KPI"@en .
-
 <https://w3id.org/ds-bp/ontology/construction-kind/aggregate> a skos:Concept ;
     dcterms:source <https://ifrs.org/content/dam/ifrs/sasb/general/sasb-standards-application-guidance-2018-10.pdf> ;
     skos:definition "A sum or average of one input over time or scope."@en ;
@@ -6009,6 +6032,11 @@ m:DSBP-M-000022 a skos:Concept,
     skos:notation "construction-kind/aggregate" ;
     skos:prefLabel "Aggregate"@en ;
     skos:topConceptOf dsbp:ConstructionKind .
+
+<https://w3id.org/ds-bp/ontology/modules/kpi> a owl:Ontology ;
+    dcterms:description "Definitions of the measures downstream oil and gas companies, regulators and standards use, never their values. Each measure has one nature (what kind of number it is) and one or more roles (what it is used for); being a typical KPI is a role, not a kind. Each measure names what it is built from and the process whose work it counts. A company designates its own KPIs, targets and owners in its company layer. Built from public evidence; the kpi module of KPI Store 1.2, which this module's notes call \"1.2\", was a lead, and the migration map pairs each of its terms with its successor."@en ;
+    dcterms:rights "Pre-release working copy. On release this module is licensed under CC BY 4.0."@en ;
+    dcterms:title "Downstream Oil and Gas Business Process Ontology: KPI"@en .
 
 <https://w3id.org/ds-bp/ontology/measure-nature/financial> a skos:Concept ;
     dcterms:source <https://www.ecfr.gov/current/title-17/chapter-II/part-244/section-244.101> ;

@@ -38,6 +38,9 @@ ID_ALIAS = {"EN-MPC-CBA": "EN-RF1-CBA"}  # as build_candidate.py: a research ID 
 HC6_LINK_ONLY = {"B33", "WE29", "WE30", "WE32", "WG33"}
 # A row the research left without a publisher, named as the core names the same host's records.
 PUBLISHER_BY_HOST = {"www.ecfr.gov": "Office of the Federal Register (eCFR)"}
+DOCUMENT_TITLES = {
+    "https://www.iosco.org/library/pubdocs/pdf/IOSCOPD391.pdf": "Principles for Oil Price Reporting Agencies - Final Report",
+}
 # One source at two addresses: each row uses the address the module cites.
 SAME_SOURCE = {
     "https://law.cornell.edu/cfr/text/17/229.305": "https://www.law.cornell.edu/cfr/text/17/229.305",
@@ -166,7 +169,8 @@ def main(research: Path, copy: bool = True) -> None:
         tier = min(TIER[q["tier"]] for q in rows)
         first = min((q["id"] for q in rows), key=id_order)
         sources.append({"key": "kpi-" + re.sub(r"[^a-z0-9]+", "-", first.lower()).strip("-"), "url": url,
-                        "title": best["title"], "publisher": publisher(best["publisher"]) or PUBLISHER_BY_HOST.get(
+                        "title": DOCUMENT_TITLES.get(url, best["title"]),
+                        "publisher": publisher(best["publisher"]) or PUBLISHER_BY_HOST.get(
                             url.split("/")[2], ""), "version": max(versions, key=len) if versions
                         else best["version"], "issued": "", "access_date": max(q["access_date"] for q in rows),
                         "tier": tier, "kind": KIND[tier]})

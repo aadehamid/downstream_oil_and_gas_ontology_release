@@ -72,6 +72,40 @@ shp:MeasureList a sh:NodeShape ;
     sh:sparql shp:membersAreMeasures ;
     sh:targetNode dsbp:Measures .
 
+shp:PopulationRecord a sh:NodeShape ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:or ( [ sh:property [ sh:minCount 1 ;
+                        sh:path dsbp:includes ] ] [ sh:property [ sh:minCount 1 ;
+                        sh:path dsbp:excludes ] ] ) ;
+    sh:property [ sh:class dsbp:MeasureDefinition ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path [ sh:inversePath dsbp:measurePopulation ] ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcterms:source ],
+        [ sh:datatype rdf:langString ;
+            sh:path dsbp:includes ;
+            sh:uniqueLang true ],
+        [ sh:datatype rdf:langString ;
+            sh:path dsbp:excludes ;
+            sh:uniqueLang true ] ;
+    sh:sparql [ sh:message "A measure cites the population source and has only one population record per source" ;
+            sh:select """SELECT $this WHERE {
+      ?measure <https://w3id.org/ds-bp/ontology/measurePopulation> $this .
+      $this <http://purl.org/dc/terms/source> ?source .
+      FILTER (NOT EXISTS { ?measure <http://purl.org/dc/terms/source> ?source }
+        || EXISTS {
+          ?measure <https://w3id.org/ds-bp/ontology/measurePopulation> ?other .
+          ?other <http://purl.org/dc/terms/source> ?source .
+          FILTER (?other != $this)
+        })
+    }""" ] ;
+    sh:targetObjectsOf dsbp:measurePopulation ;
+    sh:targetSubjectsOf dsbp:excludes,
+        dsbp:includes .
+
 shp:Classification a sh:NodeShape ;
     sh:property [ sh:maxCount 1 ;
             sh:minCount 1 ;
