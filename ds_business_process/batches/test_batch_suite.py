@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import subprocess
 import sys
+from itertools import takewhile
 from pathlib import Path
 
 import pytest
@@ -43,7 +44,10 @@ def test_the_manifest_freezes_earlier_batches_and_never_the_newest():
     m = s.read_manifest()
     frozen = s.frozen_batches(m.hashes)
     names = [b.name for b in s.chain()]
-    assert frozen and frozen == names[:len(frozen)] and names[-1] not in frozen
+    assert frozen and names[-1] not in frozen
+    recorded = {Path(path).parts[2] for path in m.hashes
+                if path.startswith("ds_business_process/batches/B")}
+    assert set(frozen) == recorded
     everything = {f"ds_business_process/batches/{n}/x": "0" for n in names}
     assert s.frozen_batches(everything) == names[:-1]
     assert "ds_business_process/validation/dsbp_checks.py" in m.hashes
@@ -56,13 +60,14 @@ def test_the_manifest_freezes_earlier_batches_and_never_the_newest():
 
 def test_a_changed_file_unfreezes_its_batch_and_every_later_one():
     manifest = fresh()
-    frozen = s.frozen_batches(manifest)
-    assert s.unchanged(manifest) == frozen
+    frozen = set(s.frozen_batches(manifest))
+    prefix = list(takewhile(frozen.__contains__, (b.name for b in s.chain())))
+    assert s.unchanged(manifest) == prefix
     b10 = next(p for p in manifest if p.startswith("ds_business_process/batches/B10-labels/"))
-    assert s.unchanged({**manifest, b10: "0" * 64}) == frozen[:frozen.index("B10-labels")]
+    assert s.unchanged({**manifest, b10: "0" * 64}) == prefix[:prefix.index("B10-labels")]
     assert s.unchanged({**manifest, "ds_business_process/validation/dsbp_checks.py": "0" * 64}) == []
     extra = {**manifest, "ds_business_process/batches/B6-sources/new.csv": "0" * 64}  # a file the folder lacks
-    assert s.unchanged(extra) == frozen[:frozen.index("B6-sources")]
+    assert s.unchanged(extra) == prefix[:prefix.index("B6-sources")]
 
 
 def test_the_batch_that_holds_release_files_is_the_newest():
@@ -91,8 +96,9 @@ def test_each_batch_on_the_core_chain_names_the_one_below_it():
 
 def test_a_change_to_a_batch_up_the_core_chain_marks_the_ones_built_on_it_as_changed():
     manifest = fresh()
-    frozen = s.frozen_batches(manifest)
-    assert s.unchanged(manifest) == frozen
+    frozen = set(s.frozen_batches(manifest))
+    prefix = list(takewhile(frozen.__contains__, (b.name for b in s.chain())))
+    assert s.unchanged(manifest) == prefix
     for upstream, downstream in (("B41-hr-it-additions", "B43-procurement-lubricants"),
                                  ("B37-core-c2-processes", "B41-hr-it-additions")):
         changed = next(p for p in manifest if p.startswith(f"ds_business_process/batches/{upstream}/"))
@@ -130,6 +136,21 @@ def test_the_chain_follows_the_build_scripts_not_the_batch_number(tmp_path, monk
     assert s.unchanged(hashes) == ["B2-base", "B6-mid", "B8-top", "B9-module"]
     mid = "ds_business_process/batches/B6-mid/note.csv"
     assert s.unchanged({**hashes, mid: "0" * 64}) == ["B2-base"]  # B8 builds on B6, so it counts as changed
+
+
+def test_an_inserted_unfrozen_batch_disables_skips_for_later_batches(tmp_path, monkeypatch):
+    _tree(tmp_path, monkeypatch, {
+        "B2-base": "X = 1\n",
+        "B3-new-module": "X = 2\n",
+        "B5-later": 'BELOW = "B2-base"\n',
+        "B6-end": 'BELOW = "B5-later"\n',
+    }, release="B6-end")
+    hashes = {p: s.sha256(p) for b in s.batches() if b.name in {"B2-base", "B5-later"}
+              for p in s.folder_files(b)}
+    early = "ds_business_process/batches/B2-base/test_base.py::test_build"
+    late = "ds_business_process/batches/B5-later/test_later.py::test_build"
+    assert s.frozen_batches(hashes) == ["B2-base", "B5-later"]
+    assert s.droppable(s.Manifest(hashes, drops={early: [], late: []})) == {early}
 
 
 def test_a_batch_built_on_the_one_that_holds_release_files_is_refused(tmp_path, monkeypatch):

@@ -382,9 +382,14 @@ def counts(built, restored):
         register = [r for r in csv.DictReader(fh) if r["listed_in"] not in LATER and r["key"] not in LATER_KEYS]
     new = [r for r in register if r["listed_in"] == LISTED_IN]
     psx = next(r for r in register if r["address"] == PSX)
-    value_stream = HERE.parents[1] / "ontology/value-stream/value-stream.ttl"
-    vs_citations = (len(set(d.load(value_stream).subjects(DCTERMS.source, URIRef(PSX))))
-                    if value_stream.is_file() else 0)
+    # The register covers the current ontology. B24's figure covers only the core.
+    modules = HERE.parents[1] / "ontology"
+    current_core = set(d.load(d.WORKING_CORE).subjects(DCTERMS.source, URIRef(PSX)))
+    companion_citations = {
+        subject for path in modules.glob("*/*.ttl")
+        if path.stem == path.parent.name and path.parent.name != "core"
+        for subject in d.load(path).subjects(DCTERMS.source, URIRef(PSX))
+    } - current_core
     g = built[0]
     procs = d.processes(g)
     restored_ids = {r["baseline_iri"] for r in restored}
@@ -401,7 +406,7 @@ def counts(built, restored):
         "cq39": sum(r["predicate"] in CQ39 for r in held),
         "rows": len(register), "cited": sum(int(r["cited_by"]) > 0 for r in register),
         "new_rows": len(new), "new_cited": sum(int(r["cited_by"]) > 0 for r in new),
-        "psx": int(psx["cited_by"]) - LATER_PSX - later_psx_citations() - len(LATER_PSX_B40) - vs_citations,
+        "psx": int(psx["cited_by"]) - LATER_PSX - later_psx_citations() - len(LATER_PSX_B40) - len(companion_citations),
         "psx_new": sum(PSX in b24.source_keys(r) for r in restored),
         "processes": len(procs), "uncited": sum((p, DCTERMS.source, None) not in g for p in procs),
         "nodes": len(set(g.subjects(RDF.type, d.DSBP.CanonicalFact))),

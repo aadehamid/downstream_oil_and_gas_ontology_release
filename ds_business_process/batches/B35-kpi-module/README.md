@@ -86,6 +86,12 @@ Three of the newest measures, employee count, employees covered by collective ba
 
 `refresh_inputs.py` copies the research's tables into `inputs/` and rewrites `quotes.csv` and `sources.csv` from them, adding the rows in `opened-rows.csv`; with `--keep-inputs` it rewrites the two files from the copy already in `inputs/`, which keeps this batch on the 02:12 copy. Its docstring gives the order of the commands. The research has since marked a further measure ready (octane giveaway); it is not in this batch, and reaches the module by a follow-up refresh. The consistency graph skips `inputs/`, since the research's tables name decisions the register does not hold. An ID once given never moves, so a refresh adds new measures at the end.
 
+## Integration with the working ontology
+
+The six reviewed commits through `d344319` supplied the measure definitions, migration map and expected answers. The integration rebuilt those artifacts against the current core. The source register now reuses eleven records added by other batches. Keep their citations in `quotes.csv` and run the source check with the party module supplied through `--source-records`.
+
+The approved list contains the candidate's subjects. The migration map accounts for the legacy terms that the candidate excludes. B51 applies the separate decisions about the waiting links.
+
 ## Tests
 
 `test_b35_kpi_module.py` was written before the module and committed first. Each rule has a test on the module and a test that a broken copy fails it. Run: `python3 -m pytest ds_business_process/batches/B35-kpi-module/test_b35_kpi_module.py`.

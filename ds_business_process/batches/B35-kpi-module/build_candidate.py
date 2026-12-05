@@ -1266,11 +1266,9 @@ def term_rows(base: rdflib.Graph) -> list[dict]:
     return out
 
 
-def approved(base: rdflib.Graph, module: rdflib.Graph) -> list[str]:
-    old = {str(s) for s in base.subjects() if isinstance(s, URIRef)}
-    old |= {d.moved_iri(s) for s in old}  # check V3 compares a 1.2 subject under its moved IRI
-    new = {str(s) for s in module.subjects() if isinstance(s, URIRef)}
-    return sorted(old | new)
+def approved(module: rdflib.Graph) -> list[str]:
+    """Approve candidate subjects. V3 reads excluded subjects from the term map."""
+    return sorted({str(s) for s in module.subjects() if isinstance(s, URIRef)})
 
 
 def file_rows() -> list[dict]:
@@ -1508,7 +1506,7 @@ def build() -> dict:
     out = {"module": module_text.decode("utf-8"), "shapes": shapes_text.decode("utf-8"),
            "manifest": manifest(module_text, shapes_text, len(module), c), "changelog": changelog(c),
            "map": dict_csv(MAP_COLUMNS, term_rows(base)),
-           "approved": "".join(f"{x}\n" for x in approved(base, module)),
+           "approved": "".join(f"{x}\n" for x in approved(module)),
            "files": dict_csv(FILE_COLUMNS + COUNT_COLUMNS, file_rows()),
            "ids": csv_text(["key", "notation", "iri"], [(r["key"], ids[r["key"]], str(m_iri(ids[r["key"]])))
                                                          for r in rows]),

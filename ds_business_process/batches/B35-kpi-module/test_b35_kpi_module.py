@@ -373,6 +373,7 @@ SCHEMES = {"MeasureNature": 7, "MeasureRole": 5, "Direction": 3, "ConstructionKi
 
 
 def k4(module: rdflib.Graph, core: rdflib.Graph) -> list[str]:
+    records = module + core
     fails = []
     for scheme, n in SCHEMES.items():
         values = set(module.subjects(SKOS.inScheme, DS[scheme]))
@@ -386,7 +387,7 @@ def k4(module: rdflib.Graph, core: rdflib.Graph) -> list[str]:
                 if not module.value(v, DS.classificationTest):
                     fails.append(f"{slug(v)} has no assignment test")
                 srcs = set(module.objects(v, DCTERMS.source))
-                if not srcs or any(d._public(module + core, s) for s in srcs):
+                if not srcs or any(d._public(records, s) for s in srcs):
                     fails.append(f"{slug(v)} has no complete public source")
     return fails
 
@@ -662,6 +663,12 @@ def k8(module: rdflib.Graph, source_records: rdflib.Graph, research: list[dict],
 @pytest.fixture(scope="module")
 def source_records(core):
     return core + d.load(DSBP_ROOT / "ontology" / "party" / "party.ttl")
+
+
+def test_k8_fails_without_the_declared_party_source_records(module, core, research, ids):
+    failures = k8(module, core, research, ids)
+    assert failures
+    assert all("is not a complete public record" in failure for failure in failures)
 
 
 def test_k8_every_cited_source_is_complete_and_rests_on_checked_evidence(module, source_records, research, ids):
