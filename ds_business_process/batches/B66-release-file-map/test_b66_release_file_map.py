@@ -33,14 +33,17 @@ def test_known_tree_and_unique_working_dispositions():
     assert set(paths) <= before
 
 
-def test_package_alias_resolves_only_to_the_verified_target(tmp_path):
-    relative = "releases/core/1.0.0-rc.2/shapes.ttl"
+@pytest.mark.parametrize(("alias", "relative"), (
+    ("releases/core/shapes.ttl", "releases/core/1.0.0-rc.2/shapes.ttl"),
+    ("releases/catalog.ttl", "releases/catalog.ttl"),
+))
+def test_package_alias_resolves_only_to_the_verified_target(tmp_path, alias, relative):
     file = tmp_path / relative
     file.parent.mkdir(parents=True)
-    file.write_text("shapes")
-    rows = [row("old.ttl", "releases/core/shapes.ttl")]
+    file.write_text("assembled artifact")
+    rows = [row("old.ttl", alias)]
     resolved, missing, findings = builder.audit(
-        rows, {"old.ttl"}, tmp_path, tmp_path, {"releases/core/shapes.ttl": relative})
+        rows, {"old.ttl"}, tmp_path, tmp_path, {alias: relative})
     assert not missing and not findings
     assert resolved[0]["target_path"] == relative
     assert builder.audit(rows, {"old.ttl"}, tmp_path, tmp_path)[2]

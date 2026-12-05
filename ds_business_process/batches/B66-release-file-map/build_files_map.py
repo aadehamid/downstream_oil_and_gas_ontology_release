@@ -83,7 +83,7 @@ def indexed_targets(root, path, *, preview=False, expected_commit=None):
     index = index_builder.verify_reviewed_index(root, path, allow_preview=preview)
     if expected_commit and index["commit"] != expected_commit:
         raise ValueError("The verified package index does not describe the source checkout commit.")
-    files = {}
+    files = {name: name for name in index.get("bundleFiles", {}) if name.startswith("releases/")}
     for module, records in index["packageRecords"].items():
         manifest_path = PurePosixPath(records["manifest"]["path"])
         manifest = json.loads(index_builder.read_package_file(root, manifest_path))

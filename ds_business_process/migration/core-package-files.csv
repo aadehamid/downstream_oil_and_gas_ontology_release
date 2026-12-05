@@ -1,0 +1,9 @@
+path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like
+business_architecture/ontology/releases/catalog.ttl,migrate-generalized,rebuilt,releases/catalog.ttl,Regenerate the collection catalog from the selected neutral packages.,GOAL.md done line 5,,,,
+business_architecture/ontology/releases/core/2.4.0/CHANGELOG.md,migrate-generalized,rebuilt,releases/core/CHANGELOG.md,Package the Core release notes with the selected version.,GOAL.md done line 5,,,,
+business_architecture/ontology/releases/core/2.4.0/canonical-facts.csv,superseded,excluded,ds_business_process/migration/core-fact-map.csv,Record the evidence disposition of each predecessor relationship fact and the neutral IRI of each retained fact.,DSBP-DEC-0093 and DSBP-DEC-0031,,,,
+business_architecture/ontology/releases/core/2.4.0/catalog.ttl,migrate-generalized,rebuilt,releases/core/catalog.ttl,Regenerate the Core catalog record from the selected package.,GOAL.md done line 5,,,,
+business_architecture/ontology/releases/core/2.4.0/core.jsonld,migrate-generalized,rebuilt,releases/core/core.jsonld,Serialize the neutral Core graph as JSON-LD.,GOAL.md done line 5,,,,
+business_architecture/ontology/releases/core/2.4.0/core.ttl,migrate-generalized,rebuilt,releases/core/core.ttl,Package the neutral Core graph in Turtle.,GOAL.md done line 5,,,,
+business_architecture/ontology/releases/core/2.4.0/manifest.json,migrate-generalized,rebuilt,releases/core/manifest.json,Build the selected Core manifest with current hashes and dependencies.,GOAL.md done line 5,,,,
+business_architecture/ontology/step4/canonical-facts.csv,superseded,excluded,ds_business_process/migration/core-fact-map.csv,Record each reviewed relationship fact's evidence disposition and replacement where adopted.,DSBP-DEC-0093 and DSBP-DEC-0031,,,,
