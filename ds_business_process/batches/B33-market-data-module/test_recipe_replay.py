@@ -11,7 +11,7 @@ import pytest
 from pyshacl import validate
 
 from rdflib import Graph, Literal, Namespace, URIRef
-from rdflib.namespace import DCTERMS, RDF, SH, SKOS, XSD
+from rdflib.namespace import DCTERMS, OWL, RDF, SH, SKOS, XSD
 
 from ds_business_process.validation.dsbp_checks import (
     competency_questions,
@@ -229,14 +229,28 @@ def test_market_term_dispositions_match_the_candidate_for_reviewed_rows(frozen_m
     assert module_moved(reviewed, rows, market_graph(), [], namespace) == []
 
 
-def test_region_migration_accounts_for_every_predecessor_row():
+@pytest.fixture(scope="module")
+def protected_regions():
     predecessor = subprocess.check_output(
         ["git", "--no-replace-objects", "show",
          "ddf6b68b614c8ae5cdaeb935fe435562bf2678d0:business_architecture/ontology/market-data/regions.csv"],
         cwd=PROJECT.parent, text=True,
     )
-    company = {row["slug"] for row in csv.DictReader(predecessor.splitlines()) if row["scheme"] == "refining"}
-    public = {row["slug"] for row in csv.DictReader(predecessor.splitlines()) if row["scheme"] == "market"}
+    return list(csv.DictReader(predecessor.splitlines()))
+
+
+def validate_no_company_portfolios(graph, company):
+    nodes = set(graph.all_nodes())
+    assert DS.RefiningRegions not in nodes, "Company portfolio scheme in the reference graph"
+    for item in company:
+        assert DS[f"region/{item['slug']}"] not in nodes, item["slug"]
+        assert not any(item["definition"].casefold() in str(node).casefold()
+                       for node in nodes if isinstance(node, Literal)), "Company portfolio definition in the reference graph"
+
+
+def test_region_migration_accounts_for_every_predecessor_row(protected_regions):
+    company = {row["slug"] for row in protected_regions if row["scheme"] == "refining"}
+    public = {row["slug"] for row in protected_regions if row["scheme"] == "market"}
     assert company == {"gulf-coast", "mid-continent", "west-coast"}
     assert public == {"usgc", "chicago", "group-3", "la", "pnw", "slc"}
     namespace = "https://w3id.org/mpc/ontology/modules/market-data/region/"
@@ -251,13 +265,22 @@ def test_region_migration_accounts_for_every_predecessor_row():
     for slug in company:
         assert rows[slug]["status"] == "excluded"
         assert not rows[slug]["new_iri"]
-        assert DS[f"region/{slug}"] not in graph.all_nodes()
     for slug in public:
         iri = DS[f"region/{slug}"]
         assert rows[slug]["status"] == "modified"
         assert rows[slug]["new_iri"] == str(iri)
         assert (iri, SKOS.inScheme, DS.MarketRegions) in graph
         assert list(graph.objects(iri, DCTERMS.source))
+
+    validate_no_company_portfolios(graph, [row for row in protected_regions if row["slug"] in company])
+
+
+def test_region_migration_rejects_a_copied_company_portfolio_under_a_new_id(protected_regions):
+    portfolios = [row for row in protected_regions if row["scheme"] == "refining"]
+    graph = market_graph()
+    graph.add((DS["region/copied"], SKOS.definition, Literal(portfolios[0]["definition"], lang="en")))
+    with pytest.raises(AssertionError, match="Company portfolio definition"):
+        validate_no_company_portfolios(graph, portfolios)
 
 
 def test_new_market_locations_keep_delivery_basis_and_market_type():
@@ -274,7 +297,20 @@ def test_new_market_locations_keep_delivery_basis_and_market_type():
         assert (location, RDF.type, SKOS.Concept) in graph
         assert (location, SKOS.inScheme, DS.MarketRegions) in graph
         assert not list(graph.subjects(DS.region, location))
-        assert not list(graph.objects(location, DS.priceBasis))
+        assert (location, RDF.type, DS.MarketPrice) not in graph
+        assert not list(graph.objects(location, OWL.sameAs))
+        assert not list(graph.objects(location, SKOS.exactMatch))
+
+
+def test_market_manifest_and_rack_source_describe_the_working_graph():
+    graph = market_graph()
+    assert json.loads(MODULE.with_name("manifest.json").read_text())["triples"] == len(graph)
+    rack = URIRef("https://le.utah.gov/xcode/Title59/Chapter13/C59-13-S102_2026050620260506.pdf")
+    assert (DS.MarketRegions, DCTERMS.source, rack) in graph
+    assert (DS["region/slc"], DCTERMS.source, rack) in graph
+    with (Path(__file__).with_name("sources.csv")).open(newline="") as stream:
+        [row] = [item for item in csv.DictReader(stream) if item["url"] == str(rack)]
+    assert row["tier"] == "1"
 
 
 def test_mont_belvieu_propane_definitions_keep_the_published_locations_distinct():

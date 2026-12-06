@@ -816,9 +816,10 @@ dsbp:MarketRegions a skos:ConceptScheme ;
     rdfs:label "pricing locations"@en ;
     dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp>,
         <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf>, <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx>,
-        <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> ;
+        <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf>,
+        <https://le.utah.gov/xcode/Title59/Chapter13/C59-13-S102_2026050620260506.pdf> ;
     skos:altLabel "market regions"@en ;
-    skos:definition "Locations specified for delivery by a price publisher, contract or statistical series."@en ;
+    skos:definition "Locations used to identify where a commodity price applies, as specified by a publisher, contract, law or statistical series."@en ;
     skos:hasTopConcept <https://w3id.org/ds-bp/ontology/region/chicago>,
         <https://w3id.org/ds-bp/ontology/region/cushing>,
         <https://w3id.org/ds-bp/ontology/region/group-3>,
