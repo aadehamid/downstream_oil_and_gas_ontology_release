@@ -10,7 +10,7 @@ import re
 import pytest
 
 import verify_release_history as history
-from build_files_map import BASELINE, PROJECT, REPO, baseline_git, regular_target, tree_paths
+from build_files_map import BASELINE, PROJECT, REPO, baseline_git, regular_target
 
 
 def test_archive_inventory_matches_the_protected_tree_and_the_migration_ledger():
@@ -31,10 +31,10 @@ def test_archive_inventory_matches_the_protected_tree_and_the_migration_ledger()
     assert {row["path"] for row in ledger if row["basis"].startswith("DSBP-DEC-0194")} == {
         f"{history.ORIGINAL_RELEASE}/{name}" for name in core_build
     }
-    wrappers = {f"{history.EDITORIAL_BUILD}/{name}" for name in history.EDITORIAL_WRAPPERS}
-    assert len(wrappers) == 10
-    assert {row["path"] for row in ledger if row["basis"] == "DSBP-DEC-0195"} == wrappers
-    tracked = tree_paths(REPO, "HEAD")
+    editorial = {f"{history.EDITORIAL_BUILD}/{name}" for name in history.EDITORIAL_SCRIPTS}
+    assert len(editorial) == 10
+    assert {row["path"] for row in ledger if row["basis"] == "DSBP-DEC-0195 (file exclusion awaits owner approval)"} == editorial
+    tracked = set(baseline_git(REPO, "ls-files", "-z").decode("utf-8").split("\0"))
     for row in ledger:
         assert row["disposition"] == "superseded"
         assert row["kind"] == "excluded"
@@ -44,7 +44,7 @@ def test_archive_inventory_matches_the_protected_tree_and_the_migration_ledger()
         if row["basis"].startswith("DSBP-DEC-0194"):
             name = row["path"].removeprefix(history.ORIGINAL_RELEASE + "/")
             assert row["target_path"] == core_build[name]
-        elif row["basis"] == "DSBP-DEC-0195":
+        elif row["basis"] == "DSBP-DEC-0195 (file exclusion awaits owner approval)":
             assert row["target_path"] == "ds_business_process/migration/core-process-map.csv"
         else:
             assert row["basis"] == "Owner release-history card HC-3"
@@ -55,11 +55,23 @@ def test_archive_inventory_matches_the_protected_tree_and_the_migration_ledger()
             assert manifest in paths and manifest.rpartition("/")[0] == row["predecessor_path"].rpartition("/")[0]
 
 
+def test_history_rejects_unaccounted_build_scripts(monkeypatch):
+    paths = history.tree_paths(REPO, BASELINE)
+    monkeypatch.setattr(history, "tree_paths", lambda *_: paths | {f"{history.EDITORIAL_BUILD}/extra.sh"})
+    with pytest.raises(ValueError, match="build script inventory differs"):
+        history.history_csv(REPO)
+
+
 def test_core_map_accounts_for_process_ids_in_each_protected_editorial_script():
     with (PROJECT / "migration/core-process-map.csv").open(newline="", encoding="utf-8") as stream:
-        mapped = {row["baseline_iri"].rsplit("/", 1)[-1] for row in csv.DictReader(stream)}
+        prefix = "https://w3id.org/mpc/ontology/process/"
+        mapped = {row["baseline_iri"].removeprefix(prefix) for row in csv.DictReader(stream)
+                  if row["baseline_iri"].startswith(prefix)
+                  and ((row["status"] == "excluded" and not row["new_iri"])
+                       or (row["status"] in {"retained", "relabeled", "modified", "deprecated"}
+                           and row["new_iri"].startswith("https://w3id.org/ds-bp/ontology/process/")))}
 
-    for name in history.EDITORIAL_WRAPPERS:
+    for name in history.EDITORIAL_SCRIPTS:
         path = f"{history.EDITORIAL_BUILD}/{name}"
         script = ast.parse(baseline_git(REPO, "cat-file", "blob", f"{BASELINE}:{path}"))
         mentioned = {
@@ -68,6 +80,9 @@ def test_core_map_accounts_for_process_ids_in_each_protected_editorial_script():
             if isinstance(node, ast.Constant) and isinstance(node.value, str)
             and re.fullmatch(r"(?:CM(?:-\d+){3,}|CM \d+(?:[.]\d+){2,}|L2-[a-z-]+)", node.value)
         }
+        if name == "step3d-ptc001-tree-pass.py":
+            mentioned |= {"L1-finance", "L1-refining", "L2-financial-planning-and-performance-management",
+                          "L2-refinery-performance-and-risk-coordination"}
         assert mentioned, path
         assert mentioned <= mapped, (path, sorted(mentioned - mapped))
 

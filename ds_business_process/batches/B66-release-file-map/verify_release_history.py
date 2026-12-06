@@ -33,12 +33,17 @@ CORE_BUILD_INPUTS = (
     "frozen/c351ef0ecb1e-downstream_process_map.json",
 )
 EDITORIAL_BUILD = "business_architecture/ontology/build/scripts"
-EDITORIAL_WRAPPERS = (
+EDITORIAL_SCRIPTS = (
     "step3d-naming-pass-apply.py",
     *(f"step3d-naming-pass-apply-batch{number}.py" for number in range(1, 7)),
     "step3d-naming-pass-apply-kpi6.py",
     "step3d-ptc001-tree-pass.py",
     "step3d-ptc001-workbook-update.py",
+)
+OTHER_BUILD_SCRIPTS = (
+    "r1-gate-check.py", "r1-json-update.py", "r1-workbook-update.py", "relation-correct.py",
+    "scope-note-append.py", "step3c-source-traceability.py", "step3c-workbook-validate.py",
+    "test_relation_correct.py", "test_scope_note_append.py", "test_step3c_workbook_validate.py",
 )
 INVENTORY = HERE / "release-history.csv"
 
@@ -91,13 +96,12 @@ def history_csv(repo):
     ]
     historical.extend(recorded_frozen)
     editorial_prefix = f"{EDITORIAL_BUILD}/"
-    recorded_editorial = {editorial_prefix + name for name in EDITORIAL_WRAPPERS}
-    editorial_paths = {
-        path for path in paths if re.fullmatch(re.escape(editorial_prefix) + r"step3d-[^/]+[.]py", path)
-    }
-    if editorial_paths != recorded_editorial:
-        raise ValueError("The Step 3d editorial script inventory differs from the protected tree.")
-    historical.extend(editorial_paths)
+    recorded_editorial = {editorial_prefix + name for name in EDITORIAL_SCRIPTS}
+    build_script_paths = {path for path in paths if path.startswith(editorial_prefix)}
+    other_scripts = {editorial_prefix + name for name in OTHER_BUILD_SCRIPTS}
+    if build_script_paths != recorded_editorial | other_scripts:
+        raise ValueError("The build script inventory differs from the protected tree.")
+    historical.extend(recorded_editorial)
     rows = [(path, sha256(read(path)).hexdigest(), "") for path in historical]
     for package in PACKAGES:
         rows.extend(archive_rows(package, paths, read))
