@@ -25,3 +25,18 @@ The predecessor Q31a had optional blend and RIN-cost fields for particular recip
 ## Predecessor pricing view bindings
 
 The predecessor pricing enumeration CSV records six sets of view bindings. Each row names a deployed view, its identifier and name columns, and the settings used to enumerate the available prices. DSBP-DEC-0190 leaves the file in the protected predecessor. The company's deployment can use those bindings. The reference module still needs public evidence for price categories, benchmark identities, secondary markers and recipes. [File migration ledger](../../migration/market-data-files.csv) · [Decision register](../../registers/decision-register.md)
+
+## Evidence and expected results for Question 67
+
+Question 67 still needs a packaged replay for commodity, product specification, price location or delivery basis, differential marker, assessment time, delivery period, price unit and currency, and the source and methodology version. The observations in the current package tests use the sparse shape. DSBP-DEC-0191 approves a separate completeness profile. It keeps the sparse records readable and permits the replay to resolve descriptors from a cited price definition when the methodology applies to the observation.
+
+| Source checked | Evidence | Expected result |
+| --- | --- | --- |
+| [EIA Spot Prices, Key Terms](https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp) | EIA identifies Cushing as the spot market for its WTI marker. | The EIA spot example can return Cushing as a market location. The reference leaves delivery instructions unknown when the source gives none. |
+| [NYMEX Chapter 200, 200102.B–C and 200104](https://www.cmegroup.com/rulebook/NYMEX/2/200.pdf) | One contract trades in units of 1,000 U.S. barrels. The reference quote is dollars and cents per barrel. Section 200104 describes Cushing delivery and defines F.O.B. for that rule. | The contract size, quote unit and delivery terms appear as distinct fields. An unrelated spot record cannot inherit the delivery terms. |
+| [ICE Brent Crude Futures, Delivery/Settlement Terms](https://www.ice.com/products/219/Brent-Crude-Futures/data-ICE) | ICE provides exchange-for-physical delivery with an option to settle against the ICE Brent Index. | The test preserves both alternatives. The settlement option supplies no physical location. |
+| [Argus WTI Midland, assessment description](https://www.argusmedia.com/en/methodology/key-commodity-prices/argus-wti-midland) | Argus describes prompt-month physical WTI at Midland and expresses its price as a differential to the relevant NYMEX light sweet crude futures settlement published as the Argus WTI Formula Basis. | The test identifies the published basis. A link to generic WTI leaves the marker unresolved. |
+
+Perplexity Context read each publisher page or rulebook on December 6, 2026 UTC. Use version and access dates in the [source register](../../registers/sources.csv). Apply each example to the definition and method its publisher describes.
+
+The packaged replay should include a sparse observation with no suitable specification, a spot observation with a known market location, a futures example with explicit contract terms, and a simple differential with a named marker. Include a synthetic observation with the right definition but a different methodology version. It must leave definition-derived descriptors unresolved unless the recorded method makes them applicable. Preserve the source unit text. The profile should reject unsupported substitutions for a currency, product specification or marker. The assessed time, delivery period and publication time stay distinct. Licensed numeric values remain in their source systems.
