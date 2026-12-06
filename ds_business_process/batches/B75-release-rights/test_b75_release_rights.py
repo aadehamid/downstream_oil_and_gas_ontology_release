@@ -122,6 +122,15 @@ def test_cli_checks_the_selected_phase(tmp_path, preview):
     assert wrong.returncode == 1 and message in wrong.stderr
 
 
+def test_rights_check_accepts_independently_indexed_authority_files(tmp_path):
+    pins = assemble(tmp_path)
+    authority = tmp_path / INDEX.AUTHORITY_FILES[0]
+    authority.parent.mkdir()
+    authority.write_bytes(b"{}\n")
+    reviewed = index(tmp_path, pins)
+    assert RIGHTS.verify_index(tmp_path.resolve(), reviewed, preview=True) == reviewed
+
+
 def test_complete_candidate_one_index_checks_rights_and_prepares_a_projection(tmp_path):
     bundle = tmp_path / "bundle"
     bundle.mkdir()

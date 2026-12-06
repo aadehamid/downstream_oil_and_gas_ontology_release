@@ -40,7 +40,7 @@ def verify_index(source, index, preview):
     for row in verified["inputs"]:
         if builder.selector.package_version(row["version"]) == preview:
             raise ValueError(f"{row['module']}: package version must match the selected release phase")
-    if set(verified.get("bundleFiles", {})) != set(builder.BUNDLE_FILES):
+    if {"releases/catalog.ttl", NOTICE_NAME} - verified.get("bundleFiles", {}).keys():
         raise ValueError("The reviewed index needs hashes for the combined catalog and APQC notice")
     return verified
 
