@@ -259,6 +259,10 @@ HC6_LINK_ONLY = {"B33", "WE29", "WE30", "WE32", "WG33"}
 # Two SASB measures whose definitions said other than the current text: "federal" is not in EM-MD-520a.1, and
 # EM-RM-520a.1 asks for monetary losses, price gouging included.
 DEFINITION_FIXES = {
+    "futures-open-interest": (
+        "Open interest by commodity market, reporting date and CFTC trader category. The futures-only report "
+        "counts open futures contracts. The combined report adds open options on a futures-equivalent basis."
+    ),
     "work-related-fatalities": "The number of workers who died from work-related injuries in a period.",
     "energy-intensity-index": "A refinery's actual energy use compared with a standard energy use for its "
                               "configuration. A proprietary benchmark: its method is not public.",
@@ -343,6 +347,8 @@ VERSION_WORKING_NOTE = re.compile(
 NUMBER = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten"}
 # Whole-phrase rewrites, applied before the general rules, where those would leave a sentence that misleads.
 TEXT_FIXES = [
+    ("CFTC defines and publishes it weekly (WH1 to WH4; snippets, because cftc.gov blocked the fetch). "
+     "Company rows are search snippets (marked); the build quotes the opened filing before release.", ""),
     ("; the scope note names each company's variant.", "; each company states its own."),
     ("; the scope note names each.", "."),
     ("A ratio of times (ISO 22400-2 lists availability as a KPI, B34).", "A ratio of times: available time over "
@@ -954,7 +960,8 @@ def build_module(quotes: dict[str, dict], core: rdflib.Graph) -> tuple[rdflib.Gr
             if c == DS["measure-nature/market"]:
                 g.add((c, DCTERMS.source, src("WH1")))
                 g.add((c, SKOS.editorialNote, Literal(
-                    "The CFTC defines open interest as the total of outstanding futures and option contracts.",
+                    "The IOSCO principles cover agency price assessments. The CFTC defines open interest using "
+                    "futures or option contracts that have not been closed by offset, delivery or exercise.",
                     lang="en")))
         return sc
 

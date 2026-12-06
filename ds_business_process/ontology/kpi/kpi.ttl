@@ -3364,7 +3364,7 @@ m:DSBP-M-000159 a skos:Concept,
         dsbp:MeasureDefinition ;
     dcterms:source <https://www.cftc.gov/MarketReports/CommitmentsofTraders/DisaggregatedExplanatoryNotes/index.htm>,
         <https://www.cftc.gov/MarketReports/CommitmentsofTraders/ExplanatoryNotes/index.htm> ;
-    skos:definition "The number of futures and options contracts open in a commodity market at a report date, by trader category (producer, merchant, processor or user, swap dealer, managed money, other). Market and category are dimensions."@en ;
+    skos:definition "Open interest by commodity market, reporting date and CFTC trader category. The futures-only report counts open futures contracts. The combined report adds open options on a futures-equivalent basis."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000159" ;
     skos:prefLabel "Futures open interest by trader category"@en ;
@@ -3376,7 +3376,7 @@ m:DSBP-M-000159 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/market> ],
         [ dsbp:classificationReason "Market positioning."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ],
-        [ dsbp:classificationReason "Trading and hedging views. CFTC defines and publishes it weekly."@en ;
+        [ dsbp:classificationReason "Trading and hedging views."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/decision-support> ] ;
     dsbp:informsProcess process:DSBP-P-000262 ;
     dsbp:isMeasureOf process:DSBP-P-000404 ;
@@ -5984,7 +5984,7 @@ m:DSBP-M-000022 a skos:Concept,
     dcterms:source <https://www.cftc.gov/MarketReports/CommitmentsofTraders/ExplanatoryNotes/index.htm>,
         <https://www.iosco.org/library/pubdocs/pdf/IOSCOPD391.pdf> ;
     skos:definition "A price, a price spread or another statistic formed by a market as a whole, such as open interest, not by one company's activity."@en ;
-    skos:editorialNote "The CFTC defines open interest as the total of outstanding futures and option contracts."@en ;
+    skos:editorialNote "The IOSCO principles cover agency price assessments. The CFTC defines open interest using futures or option contracts that have not been closed by offset, delivery or exercise."@en ;
     skos:inScheme dsbp:MeasureNature ;
     skos:notation "measure-nature/market" ;
     skos:prefLabel "Market"@en ;
