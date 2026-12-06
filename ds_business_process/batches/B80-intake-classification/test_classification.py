@@ -332,15 +332,16 @@ def test_workbook_refuses_duplicate_metadata_rows(tmp_path, prefix):
         workbook.read(path, cat, data["lists"])
 
 
-@pytest.mark.parametrize(("key", "message"), [
-    ("sign:unknown", "invalid metadata row key"), ("#1", "invalid answer row key"),
+@pytest.mark.parametrize(("key", "position", "message"), [
+    ("sign:unknown", None, "invalid metadata row key"), ("", 1, "invalid answer row key"),
 ])
-def test_workbook_refuses_malformed_metadata_or_answer_keys(tmp_path, key, message):
+def test_workbook_refuses_malformed_metadata_or_answer_keys(tmp_path, key, position, message):
     cat = CLASSIFICATION.apply(catalogue.load())
     data = fixture_data()
     built = workbook.build(cat, data["lists"])
     sheet = built[workbook.START]
-    sheet.cell(row=sheet.max_row + 1, column=workbook.KEY_COLUMN, value=key)
+    row_key = f"{key}#{position}" if position is not None else key
+    sheet.cell(row=sheet.max_row + 1, column=workbook.KEY_COLUMN, value=row_key)
     path = tmp_path / "malformed-keys.xlsx"
     workbook.save(built, path)
     with pytest.raises(AnswersError, match=message):
