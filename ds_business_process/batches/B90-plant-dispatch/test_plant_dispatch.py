@@ -1,6 +1,7 @@
 """Verify the working Core outputs and the dispatch process placement."""
 
 import csv
+import hashlib
 import importlib.util
 from pathlib import Path
 import subprocess
@@ -28,12 +29,21 @@ RELEASE_FILES = {
 }
 
 
-def test_dispatch_builder_reproduces_the_working_core(tmp_path):
+def test_dispatch_builder_reproduces_the_dispatch_snapshot(tmp_path):
     paths = {flag: tmp_path / file.name for flag, file in RELEASE_FILES.items()}
     arguments = [argument for flag, file in paths.items() for argument in (flag, str(file))]
     subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *arguments], check=True)
-    for flag, file in paths.items():
-        assert file.read_bytes() == RELEASE_FILES[flag].read_bytes(), file.name
+    # These are the B90 outputs recorded in ce7e9c7, before later Core edits.
+    expected = {
+        "core.ttl": "91db4bacf757285c77165a3ac493f9aeced3545566ac9aea5f1e8a001aca2cab",
+        "core-process-map.csv": "799a5aa2c0fb7109fe67925064c42637247e9dd0a886b58128b2f41db8259287",
+        "core-approved.txt": "c3ead587e2f1a90af0d823d4130626b168fe0f390365df06c2d20c1d8913b5ef",
+        "core-term-map.csv": "2348870649aea4c4208097ba757bc750d3729e5b7007d3daee6592a4a9aa2a91",
+        "core-source-map.csv": "9419f2b14258f38b1115eba52676b2c675487e73b4137f62b848d1506a598fe1",
+        "core-fact-map.csv": "525a413be1ee59c1e69c0c6bf5c23ae66ea9eaa6afed090686764ba4d781dbc3",
+        "core-removals.txt": "05f7df059e6bee94fd0c9e381dfb60f4ea917d075a216b60bb770c8aa70311f4",
+    }
+    assert {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in paths.values()} == expected
 
 
 def test_dispatch_placement_requires_the_logistics_parent_and_keeps_production_separate():
