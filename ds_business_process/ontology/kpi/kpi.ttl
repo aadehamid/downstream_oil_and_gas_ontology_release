@@ -3659,12 +3659,6 @@ m:DSBP-M-000171 a skos:Concept,
     dcterms:title "Disaggregated Explanatory Notes"@en ;
     dsbp:accessDate "2026-12-05"^^xsd:date .
 
-<https://www.cftc.gov/MarketReports/CommitmentsofTraders/ExplanatoryNotes/index.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "no date shown"@en ;
-    dcterms:publisher "U.S. Commodity Futures Trading Commission"@en ;
-    dcterms:title "Explanatory Notes"@en ;
-    dsbp:accessDate "2026-12-05"^^xsd:date .
-
 <https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-306/subject-group-ECFR989c00c4fe7c248/section-306.10> a dcterms:BibliographicResource ;
     dcterms:hasVersion "eCFR current, up to date as of 11/30/2026"@en ;
     dcterms:publisher "U.S. Federal Trade Commission (eCFR, 16 CFR part 306)"@en ;
@@ -4289,6 +4283,12 @@ m:DSBP-M-000014 a skos:Concept,
     dcterms:publisher "Phillips 66 (Business Wire)"@en ;
     dcterms:title "Phillips 66 Reports Second-Quarter Results"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
+
+<https://www.cftc.gov/MarketReports/CommitmentsofTraders/ExplanatoryNotes/index.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "no date shown"@en ;
+    dcterms:publisher "U.S. Commodity Futures Trading Commission"@en ;
+    dcterms:title "Explanatory Notes"@en ;
+    dsbp:accessDate "2026-12-05"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-17/chapter-II/part-229/subpart-229.300/section-229.305> a dcterms:BibliographicResource ;
     dcterms:hasVersion "eCFR current (title 17 up to date as of 11/30/2026)"@en ;
