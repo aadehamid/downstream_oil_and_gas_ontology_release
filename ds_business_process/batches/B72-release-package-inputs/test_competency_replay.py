@@ -648,12 +648,11 @@ def test_registry_rejects_invalid_fixture_declarations(entry, message, tmp_path,
 def test_a_control_can_violate_a_shape_that_the_release_case_passes():
     cases = json.loads((replay.REGRESSION / "cases.json").read_bytes())
     question = "q38a-measure-placement-is-contextual"
-    case = {"modules": ["core", "integration"], "default_graph_shapes": ["integration"], "queries": [question],
-            "empty_result_controls": cases["reference-placement"]["empty_result_controls"]}
-    path = replay.PROJECT / "ontology/integration"
-    data = {"integration": Graph().parse(path / "integration.ttl"),
-            "core": Graph().parse(path.parent / "core/core.ttl")}
-    shapes = {"integration": Graph().parse(path / "integration-shapes.ttl")}
+    case = {"modules": ["core", "integration", "market-data"], "default_graph_shapes": ["integration"],
+            "queries": [question], "empty_result_controls": cases["reference-placement"]["empty_result_controls"]}
+    ontology = replay.PROJECT / "ontology"
+    data = {module: Graph().parse(ontology / module / f"{module}.ttl") for module in case["modules"]}
+    shapes = {"integration": Graph().parse(ontology / "integration/integration-shapes.ttl")}
     assert replay.case_findings(case, data, replay.REGRESSION, shapes=shapes) == []
 
     data["integration"].parse(replay.PROJECT / case["empty_result_controls"][question])

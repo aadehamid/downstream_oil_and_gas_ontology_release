@@ -28,6 +28,8 @@ def test_who_answers_for_a_deployed_object():
         graph.parse(ontology / module / f"{module}.ttl")
         if module != "core":
             shapes.parse(ontology / module / f"{module}-shapes.ttl")
+    # Integration assigns review priority to the bibliography records supplied by Market Data.
+    graph.parse(ontology / "market-data/market-data.ttl")
     conforms, _, report = validate(graph, shacl_graph=shapes, inference="none")
     assert conforms, report
 
