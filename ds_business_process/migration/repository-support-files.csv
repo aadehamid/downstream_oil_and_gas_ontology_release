@@ -1,7 +1,5 @@
 path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like
 .gitattributes,migrate-as-is,as-is,.gitattributes,Keep the predecessor repository's text and binary file rules.,GOAL.md done line 5,,,,
-.gitignore,migrate-generalized,generalized,.gitignore,Preserve the predecessor file ignore rules and add the local project memory rules.,GOAL.md done line 5 and the documentation-rendering checks,,,,
-scripts/build_docs_html.py,migrate-generalized,generalized,scripts/build_docs_html.py,"Render Markdown and check generated HTML with the reference module guides, validation, replay and projection pages.",GOAL.md done line 5 and the documentation-rendering checks,,,,
 scripts/doc_snippets.py,migrate-as-is,as-is,scripts/doc_snippets.py,Keep the repository's documentation validation code and tests.,GOAL.md done line 5,,,,
 scripts/doc_snippets_parts/__init__.py,migrate-as-is,as-is,scripts/doc_snippets_parts/__init__.py,Keep the repository's documentation validation code and tests.,GOAL.md done line 5,,,,
 scripts/doc_snippets_parts/check.py,migrate-as-is,as-is,scripts/doc_snippets_parts/check.py,Keep the repository's documentation validation code and tests.,GOAL.md done line 5,,,,
@@ -16,4 +14,3 @@ scripts/doc_snippets_parts/run.py,migrate-as-is,as-is,scripts/doc_snippets_parts
 scripts/doc_snippets_parts/static.py,migrate-as-is,as-is,scripts/doc_snippets_parts/static.py,Keep the repository's documentation validation code and tests.,GOAL.md done line 5,,,,
 scripts/docs_template.html,migrate-as-is,as-is,scripts/docs_template.html,Keep the shared offline documentation template.,GOAL.md done line 5,,,,
 scripts/no-links/sitecustomize.py,migrate-as-is,as-is,scripts/no-links/sitecustomize.py,Keep the helper for rehearsals on filesystems without symbolic links.,GOAL.md done line 5,,,,
-scripts/test_docs_html.py,migrate-generalized,generalized,scripts/test_docs_html.py,"Check rendered guide freshness, link resolution, offline rendering and credential detection with neutral test text.",GOAL.md done line 5 and the documentation-rendering checks,,,,
