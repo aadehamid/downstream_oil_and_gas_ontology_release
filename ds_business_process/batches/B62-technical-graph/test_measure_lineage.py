@@ -4,8 +4,8 @@ import csv
 from pathlib import Path
 
 from pyshacl import validate
-from rdflib import BNode, Graph, Namespace
-from rdflib.namespace import DCTERMS, RDF
+from rdflib import BNode, Graph, Literal, Namespace
+from rdflib.namespace import DCTERMS, RDF, SH
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
@@ -45,6 +45,38 @@ def test_latest_refresh_distinguishes_failed_unknown_and_absent_check_outcomes()
     with (PROJECT / "regression/answers/q46a-latest-recorded-refresh.csv").open(newline="", encoding="utf-8") as stream:
         expected = {tuple(row.values()) for row in csv.DictReader(stream)}
     assert {tuple(str(value) if value is not None else "" for value in row) for row in graph.query(query)} == expected
+
+
+def test_latest_refresh_compares_writes_across_all_designated_builders():
+    from rdflib.namespace import XSD
+
+    graph = Graph().parse(HERE / "fixtures/refresh-outcomes.ttl")
+    dsbp = Namespace("https://w3id.org/ds-bp/ontology/")
+    graph.add((EX.asset, dsbp.builtBy, EX.unrelatedBuilder))
+    query = (PROJECT / "regression/queries/q46a-latest-recorded-refresh.rq").read_text(encoding="utf-8")
+
+    def asset_versions():
+        return {row.version for row in graph.query(query) if row.asset == EX.asset}
+
+    assert asset_versions() == {EX.unrelatedVersion}
+    graph.set((EX.unrelatedRun, PROV.endedAtTime, Literal("2026-09-17T14:00:00+02:00", datatype=XSD.dateTime)))
+    assert asset_versions() == {EX.recordedVersion, EX.unrelatedVersion}
+
+
+def test_recorded_write_time_must_be_a_date_time():
+    graph = Graph().parse(HERE / "fixtures/refresh-outcomes.ttl")
+    module = PROJECT / "ontology/technical-graph"
+    graph.parse(module / "technical-graph.ttl")
+    graph.set((EX.completedRun, PROV.endedAtTime, Literal("yesterday")))
+    shapes = Graph().parse(module / "technical-graph-shapes.ttl")
+    conforms, results, report = validate(graph, shacl_graph=shapes, inference="none")
+    assert not conforms, report
+    assert any(
+        (result, SH.focusNode, EX.completedRun) in results
+        and (result, SH.resultPath, PROV.endedAtTime) in results
+        and (result, SH.sourceConstraintComponent, SH.DatatypeConstraintComponent) in results
+        for result in results.subjects(RDF.type, SH.ValidationResult)
+    ), report
 
 
 def test_observed_impact_distinguishes_direct_derivation_from_reachability():

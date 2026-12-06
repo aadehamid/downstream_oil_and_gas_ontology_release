@@ -22,7 +22,10 @@ shp:AssetReplacement a sh:NodeShape ;
 
 shp:BuilderRun a sh:NodeShape ;
     sh:class prov:Activity ;
-    sh:property [ sh:class prov:Association ;
+    sh:property [ sh:datatype xsd:dateTime ;
+            sh:maxCount 1 ;
+            sh:path prov:endedAtTime ],
+        [ sh:class prov:Association ;
             sh:maxCount 1 ;
             sh:minCount 1 ;
             sh:node [ sh:property [ sh:class dsbp:Builder ;

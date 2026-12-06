@@ -27,7 +27,7 @@
   "approved_by": null,
   "files": {
     "technical-graph.ttl": "cac628ee391815c5a42aa7aa432b34c53bedcbdc6f23b2ec3bf5d7a40f0ae04a",
-    "technical-graph-shapes.ttl": "1036e0be7435bf10f975feeab8f3976a8cbc0ba1c11c4a123980c8fa9e378012"
+    "technical-graph-shapes.ttl": "8f4a21a8ee151cba88f3b32bce0885d9a28eed1353534f8b579999f1181ae577"
   },
   "recovered_from": {
     "assembly_commit": "125061eadd2ad3a9909d12f0d16dc8e153fdea38",
