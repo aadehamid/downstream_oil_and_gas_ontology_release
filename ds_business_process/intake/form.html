@@ -835,7 +835,17 @@ function fileProblem(data) {
   if (!isObject(data)) return "it is not a JSON object";
   if (data.format !== 1) return 'its "format" is not 1';
   if (!FORMS.includes(data.form)) return 'its "form" names none of the six forms';
-  return partsProblem(data);
+  return partsProblem(data) || answerCardinalityProblem(data, data.form);
+}
+function answerCardinalityProblem(data, form) {
+  for (const question of questionsOf(form)) {
+    const id = question.id;
+    if ((!isMany(question) && values(data.answers, id).length > 1)
+          || (question.detail && values(data.answers, id + ".detail").length > 1)) {
+      return `question ${id} has more than one answer in a single-value field`;
+    }
+  }
+  return "";
 }
 function saveDraft() {
   // A draft survives a reload when the browser allows storage. A private window may refuse it.
@@ -852,7 +862,8 @@ function loadDraft() {
   // Whole means: every form is there, each with every part that emptyForm() gives, and each part of the right type.
   const parts = Object.keys(emptyForm());
   const whole = isObject(held) && isObject(held.state)
-    && FORMS.every((f) => isObject(held.state[f]) && parts.every((part) => part in held.state[f]) && !partsProblem(held.state[f]));
+    && FORMS.every((f) => isObject(held.state[f]) && parts.every((part) => part in held.state[f]) && !partsProblem(held.state[f])
+      && !answerCardinalityProblem(held.state[f], f));
   if (!whole) {
     // The next change writes a new draft over it, so the unread one is kept aside under another key.
     try { localStorage.setItem(DRAFT_KEY + "-unread", text); } catch (e) { /* it is lost with the next change */ }
@@ -1497,9 +1508,8 @@ function asFile(form) {
   const answers = {};
   for (const q of questionsOf(form)) {
     if (!isAsked(q, held.answers) && !hasUnpairedAnswer(q, held.answers)) continue;
-    const v = held.answers[q.id];
     if (isMany(q)) { const list = positions(held.answers, q.id); if (list.some(Boolean)) answers[q.id] = keepsPositions(q) ? list : list.filter(Boolean); }
-    else if (values(held.answers, q.id).length) answers[q.id] = String(v).trim();
+    else if (values(held.answers, q.id).length) answers[q.id] = values(held.answers, q.id)[0];
     const detail = values(held.answers, q.id + ".detail")[0];
     if (detail) answers[q.id + ".detail"] = detail;
   }

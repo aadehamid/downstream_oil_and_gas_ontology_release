@@ -40,21 +40,19 @@ def sheet_title(section):
     return re.sub(r"[\[\]:*?/\\]", "", f'{section["id"]} {name}')[:31]
 
 
-def _rows_of(cat, question, minimum=0):
-    """The answer rows of a question: (key, number shown, text shown)."""
-    rows = []
+def _rows_of(question, count):
+    """Yield the answer rows of a question with their canonical keys."""
+    identifier = question["id"]
     if question["type"] in MANY_TYPES:
-        count = question.get("rows") or cat.by_id.get(question.get("per"), {}).get("rows") or DEFAULT_ROWS
-        for n in range(1, max(count, minimum) + 1):
-            text = question["text"] if n == 1 else f'Another answer to {question["id"]}'
-            if "per" in question:
-                text = question["text"] if n == 1 else f'{question["id"]} for answer {n} of {question["per"]}'
-            rows.append((f'{question["id"]}#{n}', f'{question["id"]} ({n})', text))
+        for n in range(1, count + 1):
+            text = question["text"] if n == 1 else f"Another answer to {identifier}"
+            if n > 1 and "per" in question:
+                text = f'{identifier} for answer {n} of {question["per"]}'
+            yield f"{identifier}#{n}", f"{identifier} ({n})", text
     else:
-        rows.append((question["id"], question["id"], question["text"]))
+        yield identifier, identifier, question["text"]
     if question.get("detail"):
-        rows.append((question["id"] + ".detail", f'{question["id"]} (more)', question["detail"]["label"]))
-    return rows
+        yield identifier + ".detail", f"{identifier} (more)", question["detail"]["label"]
 
 
 def build(cat, lists, examples=None, intake=None, others=None):
@@ -79,6 +77,8 @@ def build(cat, lists, examples=None, intake=None, others=None):
         ws.column_dimensions[get_column_letter(KEY_COLUMN)].hidden = True
 
     def put(ws, row, column, value, style=None, answer=False):
+        if row > MAX_EXCEL_ROWS:
+            raise AnswersError(f"{ws.title} exceeds Excel's worksheet row limit.")
         cell = ws.cell(row=row, column=column, value=value if value != "" else None)
         cell.alignment = wrap
         if style:
@@ -122,15 +122,27 @@ def build(cat, lists, examples=None, intake=None, others=None):
                 ws.row_dimensions[row].height = 15 * max(1, len(section[key]) // 150 + 1)
         row += 2
         header(ws, row, HEADERS)
-        validations = {}
+        validations, prepared = {}, []
         for question in cat.questions_of(section=section["id"]):
-            answer = rules.positions(held, question["id"])
-            capacity = len(answer)
-            parent = question.get("per", question["id"])
-            for peer in cat.questions:
-                if peer["id"] == parent or peer.get("per") == parent:
-                    capacity = max(capacity, len(rules.positions(held, peer["id"])))
-            for n, (key, number, text) in enumerate(_rows_of(cat, question, capacity)):
+            identifier = question["id"]
+            answer = rules.positions(held, identifier)
+            count = 1
+            if question["type"] in MANY_TYPES:
+                parent = question.get("per", identifier)
+                default = question.get("rows") or cat.by_id.get(parent, {}).get("rows") or DEFAULT_ROWS
+                count = max(default, *(len(rules.positions(held, peer["id"])) for peer in cat.questions
+                                       if peer["id"] == parent or peer.get("per") == parent))
+            else:
+                answer = rules.values(held, identifier)
+                if len(answer) > 1:
+                    raise AnswersError(f"{identifier} takes one answer and has {len(answer)}.")
+            if question.get("detail") and len(rules.values(held, identifier + ".detail")) > 1:
+                raise AnswersError(f"{identifier}.detail takes one answer.")
+            prepared.append((question, answer, count))
+        if row + sum(count + bool(q.get("detail")) for q, _, count in prepared) > MAX_EXCEL_ROWS:
+            raise AnswersError(f"{ws.title} cannot hold these answers within Excel's worksheet row limit.")
+        for question, answer, count in prepared:
+            for n, (key, number, text) in enumerate(_rows_of(question, count)):
                 row += 1
                 first = n == 0
                 put(ws, row, 1, number)
@@ -335,13 +347,27 @@ def read(path, cat, lists, form="kpi-intake"):
     if missing:
         raise AnswersError(f"{path} is not a KPI intake workbook: it has no sheet named {', '.join(missing)}")
     intake = Intake(form=form, catalogue_version=cat.version)
-    collected = {}
+    collected, seen = {}, set()
+    questions = {q["id"]: q for q in cat.questions_of(form)}
+    answer_keys = set(questions) | {qid + ".detail" for qid, q in questions.items() if q.get("detail")}
+    metadata_keys = (
+        {"comment", "example_of"}
+        | {"req:" + entry["id"] for entry in cat.request_fields}
+        | {"sign:" + entry["id"] for entry in cat.signers(form)}
+        | ({"consult:" + entry["id"] for entry in cat.sign_off["consulted"]} if form == "kpi-intake" else set())
+    )
     for name in wanted:
         ws = wb[name]
         for row in ws.iter_rows(min_col=1, max_col=KEY_COLUMN):
-            key = _text(row[KEY_COLUMN - 1].value)
-            if not key:
+            key = row[KEY_COLUMN - 1].value
+            if key is None or key == "":
                 continue
+            if not isinstance(key, str) or key != key.strip() or not key or key in seen:
+                problem = "repeats answer row key" if isinstance(key, str) and key in seen else "has an invalid answer row key"
+                raise AnswersError(f"{path} {problem}: {key}")
+            if key not in metadata_keys and (":" in key or key.partition("#")[0] in metadata_keys):
+                raise AnswersError(f"{path} has an invalid metadata row key: {key}")
+            seen.add(key)
             first, second = _text(row[ANSWER_COLUMN - 1].value), _text(row[SECOND_COLUMN - 1].value)
             if key.startswith("req:"):
                 intake.request[key[4:]] = first
@@ -357,27 +383,23 @@ def read(path, cat, lists, form="kpi-intake"):
                     intake.consulted[key[8:]] = {"date": first, "outcome": second}
             else:
                 base, separator, index = key.partition("#")
-                if separator and (not re.fullmatch(r"[1-9][0-9]{0,6}", index) or int(index) > MAX_EXCEL_ROWS):
+                if not base or (separator and (not re.fullmatch(r"[1-9][0-9]{0,6}", index) or int(index) > MAX_EXCEL_ROWS)):
                     raise AnswersError(f"{path} has an invalid answer row key: {key}")
                 slot = int(index) if separator else 0
-                found = collected.setdefault(base, {})
-                if slot in found:
-                    raise AnswersError(f"{path} repeats answer row key: {key}")
-                found[slot] = first
-    if not collected and form == "kpi-intake":
+                collected.setdefault(base, {})[slot] = first
+    if not (answer_keys & collected.keys()):
         raise AnswersError(f"{path} holds no answer rows: column G, which names each row, is missing or empty")
     for base, found in collected.items():
-        question = cat.by_id.get(base.removesuffix(".detail"))
-        if question is None or cat.form_of(question) != form:
+        if base not in answer_keys:
             if any(found.values()):
                 intake.unknown_keys.append(base)
             continue
+        question = questions[base.removesuffix(".detail")]
         many = question["type"] in MANY_TYPES and not base.endswith(".detail")
         if (many and 0 in found) or (not many and set(found) != {0}):
             raise AnswersError(f"{path} has the wrong answer row keys for {base}")
-        texts = [found.get(slot, "") for slot in range(1, max(found) + 1)] if many else [found[0]]
-        while texts and not texts[-1]:
-            texts.pop()
+        last_answer = max((slot for slot, value in found.items() if value), default=0)
+        texts = [found.get(slot, "") for slot in range(1, last_answer + 1)] if many else ([found[0]] if found[0] else [])
         if not texts:
             continue
         if base.endswith(".detail"):

@@ -6,7 +6,7 @@ import re
 from dataclasses import dataclass, field
 
 from ds_business_process.intake import request_validation, rules
-from ds_business_process.intake.catalogue import ADDED_MARK, CHOICE_TYPES, FORMS, HIDDEN_MARK, SETTINGS_LISTS
+from ds_business_process.intake.catalogue import ADDED_MARK, CHOICE_TYPES, FORMS, HIDDEN_MARK, MANY_TYPES, SETTINGS_LISTS
 
 CLOSE = 0.88        # two names at least this alike are shown to a person as a possible match
 TERM_CHANGES = ("T2", "T3", "T4", "T5", "T6", "T7")   # the questions of the term change that each ask for a change
@@ -74,7 +74,7 @@ def _sections(cat, lists, intake, report):
                 report.say("    " + line)
                 report.block(f"{line.split(' ', 1)[0]} is missing")
         for line in invalid:
-            report.say("  Not in the ontology: " + line)
+            report.say("  Invalid answer: " + line)
             report.block(line)
         for line in extra:
             report.say("  " + line)
@@ -89,19 +89,22 @@ def _sections(cat, lists, intake, report):
 
 
 def _invalid(cat, lists, answers, question):
-    """Each value of a choice question that its list does not hold, as a sentence."""
+    """Report invalid answer counts and choices."""
+    held = rules.values(answers, question["id"])
+    out = []
+    if question["type"] not in MANY_TYPES and len(held) > 1:
+        out.append(f'{question["id"]} takes one answer and has {len(held)}.')
+    detail = question["id"] + ".detail"
+    if question.get("detail") and len(rules.values(answers, detail)) > 1:
+        out.append(f"{detail} takes one answer.")
     if question["type"] not in CHOICE_TYPES:
-        return []
+        return out
     offered = {o["id"]: o for o in rules.options(cat, lists, question, hidden=True)}
     # Area mismatch has its own explanation in _derived. Check ancestry here.
     ancestry_answers = answers
     if question.get("effective_area_only"):
         ancestry_answers = {key: value for key, value in answers.items() if key != question["narrow_by"]}
     under = {o["id"] for o in rules.options(cat, lists, question, ancestry_answers, hidden=True)} if question.get("under") else None
-    out = []
-    held = rules.values(answers, question["id"])
-    if question["type"] == "choice" and len(held) > 1:
-        out.append(f'{question["id"]} takes one answer and has {len(held)}.')
     for value in held:
         if value not in offered:
             out.append(f'{question["id"]}: "{_short(value)}" is not in the list of {question["source"].split(":")[-1].replace("-", " ")}.')
@@ -468,6 +471,8 @@ def _resolve(cat, lists, intake):
     positional_parents = {question["per"] for question in cat.questions if "per" in question}
     for question in cat.questions_of(intake.form):
         if question["type"] not in CHOICE_TYPES or question.get("source") not in SETTINGS_LISTS or question["id"] not in answers:
+            continue
+        if question["type"] == "choice" and len(rules.values(answers, question["id"])) > 1:
             continue
         known = rules.resolver(cat, lists, question)
         labels = {item["id"]: item["label"] for item in lists[question["source"]]}

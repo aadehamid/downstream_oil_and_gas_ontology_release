@@ -315,3 +315,82 @@ def test_term_change_checks_the_ontology_name_with_a_disambiguated_label():
     base = catalogue.load()
     assert "m.preferred_name || m.label" in page.render(base, data, {})
     assert "m.preferred_name || m.label" not in page.render(base, fixture_data(), {})
+
+
+
+@pytest.mark.parametrize("prefix", ["req:", "comment", "example_of", "sign:", "consult:"])
+def test_workbook_refuses_duplicate_metadata_rows(tmp_path, prefix):
+    cat = CLASSIFICATION.apply(catalogue.load())
+    data = fixture_data()
+    built = workbook.build(cat, data["lists"])
+    sheet = built[workbook.SIGN_OFF if prefix in {"sign:", "consult:"} else workbook.START]
+    key = next(cell.value for cell in sheet["G"] if isinstance(cell.value, str) and cell.value.startswith(prefix))
+    sheet.cell(row=sheet.max_row + 1, column=workbook.KEY_COLUMN, value=key)
+    path = tmp_path / "duplicate-metadata.xlsx"
+    workbook.save(built, path)
+    with pytest.raises(AnswersError, match="repeats answer row key"):
+        workbook.read(path, cat, data["lists"])
+
+
+@pytest.mark.parametrize(("key", "message"), [
+    ("sign:unknown", "invalid metadata row key"), ("#1", "invalid answer row key"),
+])
+def test_workbook_refuses_malformed_metadata_or_answer_keys(tmp_path, key, message):
+    cat = CLASSIFICATION.apply(catalogue.load())
+    data = fixture_data()
+    built = workbook.build(cat, data["lists"])
+    sheet = built[workbook.START]
+    sheet.cell(row=sheet.max_row + 1, column=workbook.KEY_COLUMN, value=key)
+    path = tmp_path / "malformed-keys.xlsx"
+    workbook.save(built, path)
+    with pytest.raises(AnswersError, match=message):
+        workbook.read(path, cat, data["lists"])
+
+
+def test_workbook_reports_a_populated_detail_key_without_a_detail_question(tmp_path):
+    cat = CLASSIFICATION.apply(catalogue.load())
+    data = fixture_data()
+    built = workbook.build(cat, data["lists"])
+    sheet = built[workbook.sheet_title(cat.section("2"))]
+    row = sheet.max_row + 1
+    sheet.cell(row=row, column=workbook.KEY_COLUMN, value="2.1.detail")
+    sheet.cell(row=row, column=workbook.ANSWER_COLUMN, value="Unexpected detail")
+    path = tmp_path / "detail-without-question.xlsx"
+    workbook.save(built, path)
+    intake = workbook.read(path, cat, data["lists"])
+    assert intake.unknown_keys == ["2.1.detail"]
+    assert "2.1.detail" not in intake.answers
+
+
+@pytest.mark.parametrize("form", workbook.OTHER_FORMS)
+def test_workbook_refuses_a_small_form_without_answer_row_keys(tmp_path, form):
+    cat = CLASSIFICATION.apply(catalogue.load())
+    data = fixture_data()
+    built = workbook.build(cat, data["lists"])
+    sheet = built[workbook.FORMS[form]]
+    sheet.delete_cols(workbook.KEY_COLUMN)
+    path = tmp_path / "missing-keys.xlsx"
+    workbook.save(built, path)
+    with pytest.raises(AnswersError, match="holds no answer rows"):
+        workbook.read(path, cat, data["lists"], form=form)
+
+
+def test_checker_and_workbook_refuse_multiple_answers_for_one_data_product():
+    cat = CLASSIFICATION.apply(catalogue.load())
+    data = fixture_data()
+    products = ["urn:sample:a", "urn:sample:b"]
+    data["lists"]["data-products"] = [{"id": i, "label": i} for i in products]
+    intake = Intake(form="kpi-intake", answers={"6.6": products})
+    report = check.check(cat, data, intake)
+    assert "6.6 takes one answer and has 2." in report.blocking
+    with pytest.raises(AnswersError, match="6.6 takes one answer and has 2"):
+        workbook.build(cat, data["lists"], intake=intake)
+
+
+def test_workbook_preflights_the_worksheet_row_limit(monkeypatch):
+    cat = CLASSIFICATION.apply(catalogue.load())
+    data = fixture_data()
+    monkeypatch.setattr(workbook, "MAX_EXCEL_ROWS", 200)
+    intake = Intake(form="kpi-intake", answers={CLASSIFICATION.MEASURE_ROLES: [""] * 299 + [ANALYSIS]})
+    with pytest.raises(AnswersError, match="within Excel's worksheet row limit"):
+        workbook.build(cat, data["lists"], intake=intake)

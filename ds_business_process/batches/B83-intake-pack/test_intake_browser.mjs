@@ -62,6 +62,11 @@ try {
   await load(example);
   await page.waitForFunction((name) => document.querySelector('[data-question="2.1"] input')?.value === name,
     example.answers["2.1"]);
+  const malformed = structuredClone(example);
+  malformed.answers["2.1"] = ["First incorrect name", "Second incorrect name"];
+  await load(malformed);
+  await page.getByText(/question 2\.1 has more than one answer in a single-value field/).waitFor();
+  assert.equal(await page.locator('[data-question="2.1"] input').inputValue(), example.answers["2.1"]);
   const sameMeasure = page.locator('[data-notice="same-measure"]');
   assert.equal(await sameMeasure.count(), 0);
   await page.locator('[data-question="2.2"] textarea').fill("Changed definition for independent review.");
