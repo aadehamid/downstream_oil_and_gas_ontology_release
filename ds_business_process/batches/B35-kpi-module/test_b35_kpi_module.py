@@ -941,7 +941,7 @@ def test_refresh_keeps_the_rechecked_phmsa_passage_and_source_date(tmp_path, mon
     scratch_batch = tmp_path / "batch"
     copytree(HERE / "inputs", scratch_batch / "inputs")
     for name in ("opened-rows.csv", "population-method.csv", "volume-evidence.csv",
-                 "workforce-and-loading-evidence.csv", "publication-versions.csv"):
+                 "eia-856-evidence.csv", "workforce-and-loading-evidence.csv", "publication-versions.csv"):
         copyfile(HERE / name, scratch_batch / name)
     monkeypatch.setattr(refresh_inputs, "HERE", scratch_batch)
 
