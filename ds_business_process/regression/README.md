@@ -46,7 +46,7 @@ Q29 reports the time and dimensions stated on each active measure definition. A 
 
 ## Change impact
 
-Q39a follows the three direct flow predicates from DSBP-DEC-0097. Read each row from the referenced process in the first column to the process that depends on it in the third column. The preview has no qualifying output, trigger or information links. Core also records a credit-governance link under DSBP-DEC-0135. Governance is outside the three-predicate query. A synthetic control exercises each predicate and checks the scope of the result. [Relationship vocabulary decision](../batches/B24-relationships/VOCABULARY.md)
+Q39a checks output, trigger and information dependencies. Read each row from the referenced process in the first column to the process that depends on it in the third column. The preview has no qualifying links. The synthetic control exercises all nine canonical Core relationship predicates to check that only the three flow predicates return rows. [Core relationship vocabulary](../batches/B24-relationships/VOCABULARY.md)
 
 Q39b distinguishes three kinds of recorded links. Definition links show a measure's named components, the process it measures, and the market prices and series that represent it. A process or value-stream step can use a measure. A process or step can also declare consumption of a data product. The replay uses synthetic records for the value-stream measure link and data product consumption. The links identify records to review after a change. Operational failures and indirect effects require evidence from the deployment. [SPARQL graph patterns](https://www.w3.org/TR/sparql-query/#BasicGraphPatterns) · [EIA crack-spread definition](https://www.eia.gov/todayinenergy/includes/crackspread_explain.php)
 

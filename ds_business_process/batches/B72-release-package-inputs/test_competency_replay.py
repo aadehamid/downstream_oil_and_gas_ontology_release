@@ -18,11 +18,14 @@ def test_measure_grain_reports_missing_grain_and_preserves_published_text():
     dsbp = Namespace("https://w3id.org/ds-bp/ontology/")
     local = Namespace("https://example.org/dsbp/grain-control/")
     graph = Graph()
-    for subject in (local.defined, local.missing, local.whitespace, local.retired):
+    for subject in (local.defined, local.missing, local.whitespace, local.retired,
+                    local.translated, local.numeric):
         graph.add((subject, RDF.type, dsbp.MeasureDefinition))
     graph.add((local.defined, dsbp.grain, Literal("Monthly by refinery")))
     graph.add((local.whitespace, dsbp.grain, Literal(" \t\n")))
-    graph.add((local.retired, OWL.deprecated, Literal(True)))
+    graph.add((local.retired, OWL.deprecated, Literal("1", datatype=XSD.boolean, normalize=False)))
+    graph.add((local.translated, dsbp.grain, Literal("Daily", lang="en")))
+    graph.add((local.numeric, dsbp.grain, Literal(7)))
     graph.add((local.retired, dsbp.grain, Literal("Daily")))
     graph.add((local.report, dsbp.grain, Literal("Weekly")))
 
@@ -31,7 +34,38 @@ def test_measure_grain_reports_missing_grain_and_preserves_published_text():
         (local.defined, Literal("Monthly by refinery")),
         (local.missing, None),
         (local.whitespace, None),
+        (local.translated, None),
+        (local.numeric, None),
     }
+
+
+def test_downstream_dependencies_exercise_every_canonical_core_predicate():
+    dsbp = Namespace("https://w3id.org/ds-bp/ontology/")
+    process = Namespace("https://w3id.org/ds-bp/ontology/process/")
+    core = replay.PROJECT / "ontology/core"
+    shapes = Graph().parse(core / "core-shapes.ttl")
+    canonical_shape = URIRef("https://w3id.org/ds-bp/ontology/modules/core/shapes/CanonicalTriple")
+    canonical = set(shapes.objects(canonical_shape, SH.targetSubjectsOf))
+    graph = Graph().parse(replay.REGRESSION / "fixtures/core-process-dependencies.ttl")
+    dependent = process["DSBP-P-000217"]
+    changed = process["DSBP-P-000404"]
+    assert canonical and canonical <= set(graph.predicates(dependent, changed))
+    scheme = URIRef(replay.build_index.MODULE_NAMESPACE + "core")
+    for endpoint in (dependent, changed):
+        graph.add((endpoint, RDF.type, SKOS.Concept))
+        graph.add((endpoint, SKOS.inScheme, scheme))
+
+    query = (replay.REGRESSION / "queries/q39-downstream.rq").read_text()
+    matching = {(parent, relation, child) for parent, relation, child in graph.query(query)
+                if (parent, child) == (changed, dependent)}
+    assert matching == {(changed, relation, dependent)
+                        for relation in (dsbp.dependsOnOutputOf, dsbp.triggeredBy, dsbp.informedBy)}
+
+    retired = Literal("1", datatype=XSD.boolean, normalize=False)
+    for endpoint in (dependent, changed):
+        graph.add((endpoint, OWL.deprecated, retired))
+        assert not any(endpoint in (parent, child) for parent, _, child in graph.query(query))
+        graph.remove((endpoint, OWL.deprecated, retired))
 
 
 def test_process_flow_questions_distinguish_named_products_and_flow_text():

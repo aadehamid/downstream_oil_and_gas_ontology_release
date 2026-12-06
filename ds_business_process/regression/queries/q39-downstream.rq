@@ -12,8 +12,8 @@ SELECT DISTINCT ?changed ?relation ?dependent WHERE {
   ?dependent a skos:Concept ; skos:inScheme <https://w3id.org/ds-bp/ontology/modules/core> .
   ?changed a skos:Concept ; skos:inScheme <https://w3id.org/ds-bp/ontology/modules/core> .
   FILTER(isIRI(?dependent) && isIRI(?changed) && ?dependent != ?changed)
-  FILTER NOT EXISTS { ?dependent owl:deprecated true }
-  FILTER NOT EXISTS { ?changed owl:deprecated true }
+  FILTER NOT EXISTS { ?dependent owl:deprecated ?retired . FILTER(?retired = true) }
+  FILTER NOT EXISTS { ?changed owl:deprecated ?retired . FILTER(?retired = true) }
   FILTER NOT EXISTS { ?dependent dsbp:conceptKind kind:structural-anchor }
   FILTER NOT EXISTS { ?changed dsbp:conceptKind kind:structural-anchor }
 }
