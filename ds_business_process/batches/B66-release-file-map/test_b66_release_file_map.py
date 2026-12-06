@@ -93,6 +93,35 @@ def test_process_authority_export_requires_the_verified_release_copy(tmp_path):
     assert resolved[0]["target_path"] == artifact
 
 
+def test_predecessor_authority_export_cannot_map_to_an_unrelated_verified_export(tmp_path):
+    old = "business_architecture/business_process/downstream_process_map.json"
+    wrong = "ds_business_process/process-authority/office_lanes.json"
+    _, _, findings = builder.audit([row(old, wrong)], {old}, tmp_path, tmp_path, {})
+    assert f"Invalid assembled process authority disposition: {old} -> {wrong}" in findings
+    assert f"Target is reserved for a verified process authority export: {old} -> {wrong}" in findings
+
+
+def test_authority_audit_checks_generator_inputs_against_the_indexed_commit(tmp_path, monkeypatch):
+    monkeypatch.setattr(builder, "REPO", tmp_path)
+    committed = {}
+    for relative in builder.AUTHORITY_GENERATOR_INPUTS:
+        name = f"ds_business_process/{relative}"
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        committed[name] = relative.encode("utf-8")
+        path.write_bytes(committed[name])
+
+    def read_commit(repo, commit, path):
+        assert repo == tmp_path and commit == "a" * 40
+        return committed[path]
+
+    monkeypatch.setattr(builder, "committed_blob", read_commit)
+    builder.verify_authority_generator_source("a" * 40)
+    (tmp_path / "ds_business_process/process-authority/office_lanes.json").write_text("changed")
+    with pytest.raises(ValueError, match="generator input differs from the indexed commit"):
+        builder.verify_authority_generator_source("a" * 40)
+
+
 def test_reports_each_missing_duplicate_and_unexpected_path(tmp_path):
     target = tmp_path / "valid.txt"
     target.write_text("target")

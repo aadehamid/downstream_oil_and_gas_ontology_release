@@ -21,6 +21,25 @@ APPROVED_EXCLUSIONS = "ds_business_process/migration/owner-approved-exclusions.c
 SKILL_RECEIPT = "ds_business_process/migration/skills-source.json"
 FILE_MAP = "ds_business_process/migration/files.csv"
 CORE_STAGE = "ds_business_process/batches/B70-core-release-shapes/stage_core.py"
+AUTHORITY_MIGRATIONS = {
+    f"business_architecture/business_process/{name}": f"process-authority/{name}"
+    for name in (
+        "downstream_process_map.json", "office_lanes.json",
+        "value_stream_commercial_lifecycle.json", "value_stream_order_to_cash.json",
+    )
+}
+AUTHORITY_MIGRATIONS["business_architecture/schema/value_stream.schema.json"] = (
+    "process-authority/schema/value_stream.schema.json"
+)
+AUTHORITY_GENERATOR_INPUTS = (
+    "batches/B72-release-package-inputs/build_index.py",
+    "batches/B72-release-package-inputs/process_authority_files.py",
+    "process-authority/authority_graph.py",
+    "process-authority/build_process_map.py",
+    "process-authority/build_value_streams.py",
+    "process-authority/office_lanes.json",
+    "process-authority/schema/value_stream.schema.json",
+)
 REGULAR_MODES = {b"100644", b"100755"}
 COLUMNS = (
     "path", "disposition", "kind", "target_path", "reason", "basis",
@@ -232,6 +251,14 @@ def package_index_builder():
     return index_builder
 
 
+def verify_authority_generator_source(commit):
+    for relative in AUTHORITY_GENERATOR_INPUTS:
+        path = f"ds_business_process/{relative}"
+        working = regular_target(REPO, path)
+        if working is None or working.read_bytes() != committed_blob(REPO, commit, path):
+            raise ValueError(f"Process authority generator input differs from the indexed commit: {relative}")
+
+
 def indexed_targets(root, path, *, preview=False, expected_commit=None):
     index_builder = package_index_builder()
     index_bytes = index_builder.read_operator_file(path)
@@ -243,6 +270,7 @@ def indexed_targets(root, path, *, preview=False, expected_commit=None):
     if authority_paths:
         if authority_paths != set(index_builder.AUTHORITY_FILES):
             raise ValueError("The package index lists an incomplete process authority export.")
+        verify_authority_generator_source(index["commit"])
         scripts = str(HERE.parent / "B72-release-package-inputs")
         sys.path.insert(0, scripts)
         try:
@@ -377,6 +405,13 @@ def audit(rows, expected, repo, release=None, release_targets=None, *, source_tr
                 "migrate-generalized", "rebuilt", f"ds_business_process/{old}"):
             findings.append(f"Invalid assembled viewer disposition: {old}")
         release_name = target.removeprefix("ds_business_process/")
+        authority = AUTHORITY_MIGRATIONS.get(old)
+        if authority and (
+            target != f"ds_business_process/{authority}" or disposition not in {"migrate-as-is", "migrate-generalized"}
+        ):
+            findings.append(f"Invalid assembled process authority disposition: {old} -> {target}")
+        if release_name in AUTHORITY_MIGRATIONS.values() and release_name != authority:
+            findings.append(f"Target is reserved for a verified process authority export: {old} -> {target}")
         projection = PROJECTION_MIGRATIONS.get(old)
         if release_name.startswith("projection/offline/") and projection != release_name:
             findings.append(f"Target is reserved for verified offline projection outputs: {old} -> {target}")
@@ -410,8 +445,8 @@ def audit(rows, expected, repo, release=None, release_targets=None, *, source_tr
                     alias = old
                 elif release_name in VIEWER_MIGRATIONS or target.startswith("skills/"):
                     alias = release_name
-                elif release and target.startswith("ds_business_process/process-authority/"):
-                    alias = release_name
+                elif release and authority:
+                    alias = authority
             root = release if alias else repo
             if alias:
                 target = (release_targets or {}).get(alias, "")
