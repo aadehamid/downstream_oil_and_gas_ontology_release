@@ -260,6 +260,7 @@
   },
   "market-recipes": {
     "modules": ["market-data"],
+    "default_graph_shapes": ["market-data"],
     "queries": ["q31a-series-of-one-measure", "q31b-same-ratio-different-series", "q34a-quantified-market-concepts"]
   }
 }

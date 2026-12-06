@@ -85,3 +85,20 @@ def test_zero_result_query_checks_the_exact_control_and_the_clean_case(tmp_path)
     path.unlink()
     with pytest.raises(ValueError, match=f"missing control answers: {question}"):
         replay.validate_query_coverage({"kpi": case}, tmp_path)
+
+
+def test_market_recipe_replay_refuses_a_graph_with_a_missing_benchmark():
+    cases = json.loads((replay.REGRESSION / "cases.json").read_bytes())
+    recipe = cases["market-recipes"]
+    module = replay.PROJECT / "ontology/market-data"
+    data = Graph().parse(module / "market-data.ttl")
+    shapes = Graph().parse(module / "market-data-shapes.ttl")
+    assert replay.case_findings(recipe, {"market-data": data}, replay.REGRESSION,
+                                shapes={"market-data": shapes}) == []
+
+    benchmark = URIRef("https://w3id.org/ds-bp/ontology/benchmark")
+    leg = next(data.subjects(benchmark, None))
+    data.remove((leg, benchmark, None))
+    with pytest.raises(ValueError, match="market-data: competency graph violates the packaged shapes"):
+        replay.case_findings(recipe, {"market-data": data}, replay.REGRESSION,
+                             shapes={"market-data": shapes})

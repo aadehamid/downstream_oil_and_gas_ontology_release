@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 import sys
 
+from pyshacl import validate
 from rdflib import Dataset, Graph, URIRef
 from rdflib.namespace import RDFS, SKOS
 
@@ -24,6 +25,8 @@ def validate_query_coverage(cases, regression):
     answers = {path.stem for path in (regression / "answers").glob("*.csv")}
     controls = set()
     for name, case in cases.items():
+        if set(case.get("default_graph_shapes", ())) - set(case.get("modules", ())):
+            raise ValueError(f"{name}: shapes need their module in the default graph.")
         for query, fixture in case.get("empty_result_controls", {}).items():
             if query not in case["queries"] or not isinstance(fixture, str) or not fixture:
                 raise ValueError(f"{name}: invalid empty-result control for {query}.")
@@ -43,7 +46,7 @@ def validate_query_coverage(cases, regression):
         raise ValueError("\n".join(problems) or "The regression needs at least one query.")
 
 
-def scoped_graph(case, modules, *, extra_fixtures=()):
+def scoped_graph(case, modules, *, extra_fixtures=(), shapes=None):
     named = case.get("named_modules", [])
     graph = Dataset() if named else Graph()
     data = graph.default_graph if named else graph
@@ -57,10 +60,16 @@ def scoped_graph(case, modules, *, extra_fixtures=()):
         if not fixture.resolve().is_relative_to(PROJECT) or not fixture.is_file():
             raise ValueError(f"Expected a project fixture: {path}")
         data.parse(fixture, format="turtle")
+    for module in case.get("default_graph_shapes", ()):
+        if shapes is None or module not in shapes:
+            raise ValueError(f"Missing packaged shapes for {module}.")
+        conforms, _, report = validate(data, shacl_graph=shapes[module], inference="none")
+        if not conforms:
+            raise ValueError(f"{module}: competency graph violates the packaged shapes.\n{report}")
     return graph
 
 
-def case_findings(case, modules, regression):
+def case_findings(case, modules, regression, *, shapes=None):
     queries = regression / "queries"
     answers = regression / "answers"
     control_answers = regression / "control-answers"
@@ -72,13 +81,13 @@ def case_findings(case, modules, regression):
         if not head or rows or not violations:
             findings.append(f"{question}: expected a header-only release answer and a nonempty control answer.")
             continue
-        graph = scoped_graph(case, modules, extra_fixtures=(fixture,))
+        graph = scoped_graph(case, modules, extra_fixtures=(fixture,), shapes=shapes)
         problems = competency_questions(graph, queries, control_answers, [question])
         if problems:
             findings.extend(f"Control for {question}: {problem}" for problem in problems)
         else:
             controlled.add(question)
-    return findings + competency_questions(scoped_graph(case, modules), queries, answers, case["queries"],
+    return findings + competency_questions(scoped_graph(case, modules, shapes=shapes), queries, answers, case["queries"],
                                            control_checked=frozenset(controlled))
 
 
@@ -129,17 +138,26 @@ def run(release, index_path, *, preview=False, question=None, limit=20):
     }
     cases = json.loads((REGRESSION / "cases.json").read_bytes())
     validate_query_coverage(cases, REGRESSION)
+    shape_modules = {
+        module for case in cases.values() if question is None or question in case["queries"]
+        for module in case.get("default_graph_shapes", ())
+    }
+    shapes = {
+        module: Graph().parse(release / selection["packageRecords"][module]["shapes"]["path"], format="turtle")
+        for module in shape_modules
+    }
     if question is not None:
         for case in cases.values():
             if question in case["queries"]:
-                show_question(scoped_graph(case, modules), REGRESSION / "queries" / f"{question}.rq", limit)
+                show_question(scoped_graph(case, modules, shapes=shapes),
+                              REGRESSION / "queries" / f"{question}.rq", limit)
                 return
         raise ValueError(f"Unknown question {question!r}. Use --list to see registered questions.")
     failures = []
     count = 0
     for name, case in cases.items():
         questions = case["queries"]
-        problems = case_findings(case, modules, REGRESSION)
+        problems = case_findings(case, modules, REGRESSION, shapes=shapes)
         count += len(questions)
         failures.extend(problems)
         if problems:

@@ -11,6 +11,6 @@ WHERE {
   ?legA dsbp:recipeLegPosition ?position ; dsbp:benchmark ?benchmarkA ; dsbp:barrels ?barrelsA .
   ?legB dsbp:recipeLegPosition ?positionB ; dsbp:benchmark ?benchmarkB ; dsbp:barrels ?barrelsB .
   FILTER(?position = ?positionB && ?position >= 1 && ?position <= 3)
-  FILTER(!sameTerm(?benchmarkA, ?benchmarkB) || ?barrelsA != ?barrelsB)
+  FILTER(!sameTerm(?benchmarkA, ?benchmarkB))
 }
 ORDER BY ?measure ?ratio ?seriesA ?seriesB ?position
