@@ -330,7 +330,7 @@ def test_deployment_choices_validate_against_indexed_shapes_and_keep_local_evide
     choices = {name: [] for name in
                ("systems", "system-sources", "table-sources", "sources", "data-products", "platform-tables")}
     deployment.write_text(valid, encoding="utf-8")
-    digest = BUILD.deployment_options(deployment, tmp_path, index, graphs, choices)
+    digest = BUILD.deployment_options(str(deployment), tmp_path, index, graphs, choices)
     assert digest == hashlib.sha256(deployment.read_bytes()).hexdigest()
     assert choices["systems"] == [{"id": "https://example.org/local/ledger", "label": "Ledger", "names": ["Ledger"]}]
     assert choices["system-sources"] == [{"id": "https://example.org/local/registry", "label": "System registry"}]
@@ -343,3 +343,13 @@ def test_deployment_choices_validate_against_indexed_shapes_and_keep_local_evide
     deployment.write_text(valid + '\n ds:BusinessDomain skos:prefLabel "Counterfeit"@en .', encoding="utf-8")
     with pytest.raises(ValueError, match="must not redefine a reference identifier"):
         BUILD.deployment_options(deployment, tmp_path, index, graphs, choices)
+
+@pytest.mark.parametrize(("module", "kind"), [
+    ("technical-graph", "https://w3id.org/ds-bp/ontology/Table"),
+    ("data-product", "https://www.omg.org/spec/DPROD/DataProduct"),
+])
+def test_unlabelled_deployment_asset_is_refused_before_listing(tmp_path, module, kind):
+    deployment = tmp_path / "deployment.ttl"
+    deployment.write_text(f"<https://example.org/local/asset> a <{kind}> .", encoding="utf-8")
+    with pytest.raises(ValueError, match=f"{module} choice needs a label or title"):
+        BUILD.deployment_options(deployment, tmp_path, {}, {module: Graph()}, {})

@@ -23,7 +23,7 @@ ANCHOR = DS["concept-kind/structural-anchor"]
 MARKET = DS["measure-nature/market"]
 TYPICAL_KPI = DS["measure-role/typical-kpi"]
 
-if not __package__:
+if __package__ != "ds_business_process.intake":
     sys.path.insert(0, str(HERE.parents[1]))
 
 
@@ -382,8 +382,14 @@ class LexicalTurtleSink(RDFSink):
 
 def deployment_options(path, source, verified, graphs, lists):
     """Validate operator records against the indexed schemas and add their intake choices."""
-    from pyshacl import validate
+    try:
+        from pyshacl import validate
+    except ModuleNotFoundError as error:
+        if error.name != "pyshacl":
+            raise
+        raise ValueError("Install pyshacl to validate the deployment intake records.") from error
 
+    path = Path(path)
     data = package_index().read_operator_file(path)
     overlay = parse_graph(data, path.resolve(), path.name)
     shared_subjects = {subject for graph in graphs.values() for subject in graph.subjects()}
@@ -407,6 +413,10 @@ def deployment_options(path, source, verified, graphs, lists):
             raise ValueError(f"The selected packages do not define the deployment {name} records")
         if any(not isinstance(term, URIRef) or str(term).startswith("file:") for term in records):
             raise ValueError(f"Deployment {name} choices need stable IRI identifiers")
+        if name in {"technical-graph", "data-product"}:
+            for term in sorted(records):
+                if not any((term, predicate, None) in overlay for predicate in (SKOS.prefLabel, DCTERMS.title, RDFS.label)):
+                    raise ValueError(f"Deployment {name} choice needs a label or title: {term}")
         selected[name] = records
     if not selected:
         raise ValueError("The deployment file has no system, table, view or data product for intake")
@@ -483,6 +493,9 @@ def build(source: Path, reviewed_index: Path, *, preview: bool = False, deployme
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument("--index", type=Path, required=True)

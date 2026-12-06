@@ -22,7 +22,7 @@ def _cell(text):
     return str(text).replace("|", "\\|").replace("\n", " ")
 
 
-def architect_text(cat, lists, *, introduction, classification_note, gaps_note, rebuild_command):
+def architect_text(cat, lists, *, introduction, classification_note, gaps_note):
     """Map intake questions and configurable choices to the records they feed."""
     out = ["# For the Architect: what each question feeds", "", *introduction]
     out += ["## Business area and domain", ""]
@@ -56,19 +56,19 @@ def architect_text(cat, lists, *, introduction, classification_note, gaps_note, 
     for gap in cat.gaps:
         out.append(f'| {_cell(gap["fact"])} | {gap["question"] or "Not asked"} | {_cell(gap["note"])} |')
     out.append("")
-    out += lists_text(cat, lists, rebuild_command=rebuild_command)
+    out += lists_text(cat, lists)
     return "\n".join(out)
 
 
 QUESTION_OF_LIST = {"sources": "3.5", "roles": "6.1 and P5", "data-products": "6.6 and D6", "systems": "7.4 and R8"}
 
 
-def lists_text(cat, lists, *, rebuild_command):
+def lists_text(cat, lists):
     """The Architect's section on the four lists that settings.toml can change: what each offers, hides and adds
     today. It is rebuilt with the pack, so an entry the ontology gains and the settings hide shows here."""
     out = ["## The lists your settings change", "",
            "Four of the forms' lists come from the ontology. `settings.toml` says, under `[pick_list.<name>]`, what your organization hides from each and adds to each. The ontology is not changed. This table is rebuilt with the pack and shows each list as it stands.", "",
-           f"The Architect, or whoever maintains the form, edits `settings.toml`. The business users never do. Edit it when a role title or a definition changes, when the domain list changes, or when an entry of a list is to be hidden or added. Then run `{rebuild_command}`.", "",
+           "The intake maintainer edits `settings.toml` when the domain list, role labels or available choices change. Use the build instructions for the same package selection and deployment records. [Rebuild the intake pack](README.md#build-the-offline-forms) · [Build for a deployment](README.md#build-a-pack-for-a-deployment)", "",
            "| List | Questions | Offered | Hidden | Added |", "|---|---|---|---|---|"]
     detail = []
     for name, module in catalogue.SETTINGS_LISTS.items():
@@ -105,7 +105,7 @@ def lists_text(cat, lists, *, rebuild_command):
     out += [""] + detail + [""]
     out += ["Keep the lists in step with the ontology:", "",
             "- A hidden entry stays known. A form that already holds it still checks, with a note.",
-            "- A list with `keep_only` offers nothing new by itself. When a release of `data-product` adds a data product, the rebuild adds its name to the hidden entries above. Add the name to `keep_only` to offer it.",
+            "- A list with `keep_only` offers nothing new by itself. When the selected sources gain an entry outside `keep_only`, the rebuild lists it as hidden. Add its name to `keep_only` to offer it.",
             "- A list with `hide` offers every new entry of the ontology as soon as the pack is rebuilt.",
             "- A list uses `keep_only`, or `hide` and `hide_tiers`, never both.",
             "- When you have added an entry to the ontology under the same label, rebuild. Leave the entry under `add` for now: the forms offer the ontology's entry only, and an answer that a form in progress saved under the added entry is read as the ontology's. The list above then names the entry. Remove it from `add` once no form in progress uses it. After that, such an answer no longer checks.",

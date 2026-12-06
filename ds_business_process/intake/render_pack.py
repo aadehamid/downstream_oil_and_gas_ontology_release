@@ -6,7 +6,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
-if not __package__:
+if __package__ != "ds_business_process.intake":
     sys.path.insert(0, str(HERE.parents[1]))
 
 from ds_business_process.intake import (
@@ -41,6 +41,7 @@ def load_selection(source, index, *, preview=False, deployment=None):
 def render(source, index, output, *, preview=False, verify=False, deployment=None):
     source = Path(source).resolve()
     output = Path(output).absolute()
+    deployment = Path(deployment) if deployment is not None else None
     verifier = build_picklists.package_index()
     protected = [Path(index).resolve()] + ([deployment] if deployment is not None else [])
     protected_tree = source if deployment is not None else source / "releases"
@@ -78,11 +79,6 @@ def render(source, index, output, *, preview=False, verify=False, deployment=Non
             "for evidence of each role you select."
         ),
         gaps_note="The form keeps answers about local deployment in the signed record.",
-        rebuild_command=(
-            "uv run --no-project --with rdflib==7.6.0 --with openpyxl==3.1.5 "
-            'python ds_business_process/intake/render_pack.py --source "$bundle" '
-            '--index "$bundle/package-index.json" --out "$bundle/intake-new"'
-        ),
     ).encode("utf-8")
     workbooks = {XLSX: workbook.build(cat, built["lists"], column)}
     for name, intake in filled.items():
@@ -113,6 +109,9 @@ def render(source, index, output, *, preview=False, verify=False, deployment=Non
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--source", required=True, type=Path)
     parser.add_argument("--index", required=True, type=Path)
@@ -130,7 +129,4 @@ def main():
 
 
 if __name__ == "__main__":
-    for stream in (sys.stdout, sys.stderr):
-        if hasattr(stream, "reconfigure"):
-            stream.reconfigure(encoding="utf-8")
     main()

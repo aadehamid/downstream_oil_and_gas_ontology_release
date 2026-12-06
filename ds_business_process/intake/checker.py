@@ -370,7 +370,7 @@ NEW_MODELLING = "new-modelling"
 
 def _new_module(lists, intake, report):
     """The checks of a new module against the lists, without the release: the name gives a short key that no module
-    has, that starts with a letter and that is no prefix the ontology keeps for itself; each text fits a KGCL line; a
+    has, that starts with a letter and that is no prefix the ontology keeps for itself; text has no unsupported control characters; a
     vocabulary's terms, other names and broader terms reconcile; and each item of a reference table has a short key of
     its own and one nonempty value for each property."""
     answers = intake.answers

@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 
 HERE = Path(__file__).resolve().parent
-if not __package__:
+if __package__ != "ds_business_process.intake":
     sys.path.insert(0, str(HERE.parents[1]))
 
 from ds_business_process.intake import answers, build_picklists, catalogue, checker, picklist_settings, render_pack
@@ -29,6 +29,9 @@ def run(file, source, index, pack, *, form=None, preview=False, deployment=None)
 
 
 def main(argv=None):
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("file", type=Path, help="A JSON answer file or a filled Excel workbook.")
     parser.add_argument("--source", required=True, type=Path)
@@ -49,7 +52,4 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    for stream in (sys.stdout, sys.stderr):
-        if hasattr(stream, "reconfigure"):
-            stream.reconfigure(encoding="utf-8")
     sys.exit(main())

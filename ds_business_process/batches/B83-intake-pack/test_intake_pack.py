@@ -7,15 +7,15 @@ import sys
 
 import pytest
 
-from ds_business_process.intake import answers, catalogue, classification, guide, render_pack
+from ds_business_process.intake import answers, catalogue, classification, guide, render_pack, request_validation
 from openpyxl import load_workbook
 
 
-@pytest.mark.parametrize("name", ["render_pack", "check_answers"])
+@pytest.mark.parametrize("name", ["render_pack", "check_answers", "build_picklists"])
 def test_intake_entry_point_imports_by_path_from_elsewhere(tmp_path, name):
     script = (
         "import importlib.util, sys; "
-        "spec = importlib.util.spec_from_file_location('standalone_intake', sys.argv[1]); "
+        "spec = importlib.util.spec_from_file_location('outside.standalone_intake', sys.argv[1]); "
         "module = importlib.util.module_from_spec(spec); "
         "spec.loader.exec_module(module); "
         "assert callable(module.main)"
@@ -26,6 +26,25 @@ def test_intake_entry_point_imports_by_path_from_elsewhere(tmp_path, name):
         capture_output=True, text=True, check=False,
     )
     assert run.returncode == 0, run.stderr
+
+
+def test_intake_picklist_errors_use_utf8_in_a_legacy_console(tmp_path):
+    missing = tmp_path / "Données-資料.json"
+    source = tmp_path / "source"
+    source.mkdir()
+    run = subprocess.run(
+        [sys.executable, str(render_pack.HERE / "build_picklists.py"), "--source", str(source),
+         "--index", str(missing), "--out", str(tmp_path / "lists.json")],
+        env=dict(os.environ, PYTHONIOENCODING="cp1252"), capture_output=True, check=False,
+    )
+    assert run.returncode == 1
+    assert str(missing) in run.stderr.decode("utf-8")
+    assert b"Traceback" not in run.stderr
+
+
+def test_request_text_accepts_punctuation_and_paragraphs():
+    assert request_validation.text_problem("Yield’s basis is mass \\ mass.\nRecheck the source.") is None
+    assert request_validation.text_problem("Bad\x00value") == "remove the control character"
 
 
 def test_offline_form_and_workbook_share_the_release_choices(tmp_path, monkeypatch):
@@ -58,6 +77,10 @@ def test_offline_form_and_workbook_share_the_release_choices(tmp_path, monkeypat
     assert "before authoring the change" in html
     respondent = (output / guide.EXPLAINER).read_text()
     architect = (output / guide.ARCHITECT).read_text()
+    for obsolete in ("KGCL", "facts.csv", "an AI drafts", "`mkt:", "`vs:", "`dp:", "`orgx:", "`tg:"):
+        assert obsolete not in architect
+    assert "(README.md#build-the-offline-forms)" in architect
+    assert "(README.md#build-a-pack-for-a-deployment)" in architect
     assert cat.explainer["block"][2]["p"] in respondent and cat.explainer["block"][2]["p"] in html
     assert "reporting cadence" in architect.lower() and "dsbp:grain" in architect
     assert "python -m kpi_store.intake build" not in architect

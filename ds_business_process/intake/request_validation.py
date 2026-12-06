@@ -12,22 +12,13 @@ FULL_NAME = re.compile(r"[\w$-]{1,255}(?:\.[\w$-]{1,255}){2}")
 MODULE_KEY = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*")
 NAME_LIMIT = 40
 RESERVED_PREFIXES = {"dsbp", "term", "item", "sh", "shp"} | set(STANDARD_PREFIXES)
-TYPOGRAPHIC = "’"
-
 
 def text_problem(text):
-    """Why a text cannot go into a KGCL line, or None when it can."""
-    if not text:
-        return "the text is empty"
-    if text != text.strip():
-        return "the text starts or ends with a space"
-    if TYPOGRAPHIC in text:
-        return (f"the text holds the typographic apostrophe {TYPOGRAPHIC}, which a KGCL line uses to write a straight "
-                "apostrophe; write it as a straight apostrophe (')")
-    if "\\" in text:
-        return "the text holds a backslash, which the official KGCL tools would write twice"
-    if any(unicodedata.category(c) in ("Cc", "Zl", "Zp") for c in text):
-        return "the text holds a line break or another control character, and a KGCL line is one line"
+    """Check nonblank text values for whitespace and control characters."""
+    if not text or text != text.strip():
+        return "use text without leading or trailing space"
+    if any(unicodedata.category(char) == "Cc" and char not in "\t\n\r" for char in text):
+        return "remove the control character"
     return None
 
 

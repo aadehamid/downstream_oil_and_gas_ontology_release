@@ -105,7 +105,7 @@ The financial example shows how Finance uses a result that measures Refining.
 Section 1 checks the area that uses the measure. Section 4 records the work the
 measure evaluates. [EIA financial terms](https://www.eia.gov/finance/performanceprofiles/terms.php) · [CVR Energy results](https://www.sec.gov/Archives/edgar/data/0001376139/000137613923000044/exhibit991-cviq22023earnin.htm)
 
-A replica request on the Reference item form uses the `catalog.schema.table` naming convention and requires the source table from the deployment pack and its source system. Those choices are absent from the company-neutral preview. If the choices are unavailable, send the table and source details to the deployment maintainer. [Databricks Unity Catalog object hierarchy](https://docs.databricks.com/aws/en/data-governance/unity-catalog/securable-objects)
+For a replica request, enter the new table's `catalog.schema.table` name and select its source system and the document that records the table. Those choices are absent from the company-neutral preview. If the choices are unavailable, send the table and source details to the deployment maintainer. [Databricks Unity Catalog object hierarchy](https://docs.databricks.com/aws/en/data-governance/unity-catalog/securable-objects)
 
 ## Change the form
 

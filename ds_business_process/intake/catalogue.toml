@@ -65,7 +65,7 @@ id = "data-product"
 label = "A data product of the data-product catalog"
 
 # The patterns of the new-module form (KPI-DEC-0002, Q10 form 6 and Q11). The form makes the first two. The third is new
-# modelling: an AI drafts it under the five gates of Q19 (Q17(a)), or a specialist designs it.
+# A specialist reviews requests for new modelling.
 [[choices.module-patterns]]
 id = "vocabulary"
 label = "A vocabulary: terms with a definition, other names and a place in a hierarchy"
@@ -350,7 +350,7 @@ minutes = "10"
 id = "N"
 form = "new-module"
 name = "New module"
-technical_name = "a new module: a vocabulary, a reference table, or new modelling that an AI drafts"
+technical_name = "a vocabulary, a reference table, or a new model for specialist review"
 audience = "business"
 about = "Use this form when an existing module cannot hold the proposed vocabulary or reference table. Record the requested pattern and evidence for specialist review."
 who = "The Data Owner answers and signs. The Ontology Owner approves the new module, because a module's first release is a major. The Architect checks the form and signs last. The Business analyst fills the form."
@@ -1015,7 +1015,7 @@ source = "value-stream-steps"
 rows = 4
 required = "optional"
 why = "The value stream shows where in the flow of work the number matters."
-feeds = "One `vs:MeasureLink` for each step, with `vs:measure`."
+feeds = "One `dsbp:MeasureLink` for each step, with `dsbp:measure`."
 fact = ["F24"]
 
   [[question.option]]
@@ -1038,7 +1038,7 @@ per = "6.3"
 required = "required"
 ask_when = [{ question = "6.3", answered = true }]
 why = "A step that tracks a result answers for it. A step that only reads it does not."
-feeds = "`vs:relationship`: informs, benchmarks or measures performance."
+feeds = "`dsbp:relationship`: informs, benchmarks or measures performance."
 fact = ["F24"]
 
 [[question]]
@@ -1095,7 +1095,7 @@ required = "required"
 ask_when = [{ question = "4.3", is = "yes" }]
 ask_when_text = "Asked only when the kind is market indicator"
 why = "Each series has its own recipe, and the form for one KPI does not collect recipes."
-feeds = "`mkt:seriesOf`, `mkt:priceOf`, `mkt:enumerates` in `market-data`. Not filled from this form."
+feeds = "`dsbp:seriesOf` and `dsbp:priceOf` in `market-data`. Not filled from this form."
 fact = ["F28"]
 
   [[question.route]]
@@ -1531,7 +1531,7 @@ type = "list"
 rows = 12
 required = "optional"
 why = "It records who to ask when the KPI moves."
-feeds = "`orgx:ResponsibilityAssignment` with `forProcess`, `assignedRole`, `raciLevel`."
+feeds = "`dsbp:ResponsibilityAssignment` with `forProcess`, `assignedRole`, `raciLevel`."
 fact = []
 
 [[question]]
@@ -1575,7 +1575,7 @@ type = "choice"
 source = "measures"
 required = "required"
 why = "A term change changes one measure the ontology already holds. A new KPI uses the KPI form."
-feeds = "The measure the KGCL lines are about: `measure:<its short key>`."
+feeds = "The measure IRI that the request proposes to change."
 fact = []
 
 [[question]]
@@ -1673,7 +1673,7 @@ type = "text"
 required = "required"
 help = "For a table, enter the qualified name used in your deployment."
 why = "The name is how people find the item. Each item has its own name."
-feeds = "The new item and its name: `skos:prefLabel` (the KGCL line `create node`). The item's short key is made from it."
+feeds = "The proposed system or table name. The deployment maintainer assigns its identifier."
 fact = []
 
 [[question]]
@@ -1717,7 +1717,7 @@ type = "long_text"
 required = "required"
 ask_when = [{ question = "R2", is = "system" }]
 why = "The definition tells people what the system is for, so they do not mistake it for another."
-feeds = "`skos:definition` (the KGCL line `add definition`)."
+feeds = "The proposed `skos:definition`."
 fact = []
 
 [[question]]
@@ -1785,7 +1785,7 @@ required = "required"
 ask_when = [{ question = "R2", is = "table" }]
 help = "A system that is not in the list goes in first, with a reference-item form of its own."
 why = "A replica is a copy of one system's table, and the lineage of every table built from it reaches that system."
-feeds = "`dp:copiesSystem`. The table is a replica: `dp:layer` is `layer:replica`."
+feeds = "The source system recorded for the replica in the deployment."
 fact = []
 
 [[question]]
@@ -1855,7 +1855,7 @@ rows = 12
 required = "required"
 ask_when = [{ question = "N3", is = "vocabulary" }]
 why = "Each term is one meaning that people use, with one name."
-feeds = "`skos:prefLabel` of each term (the KGCL line `create node`). The term's short key is made from its name."
+feeds = "The proposed `skos:prefLabel` for each term."
 fact = []
 
 [[question]]
@@ -1868,7 +1868,7 @@ per = "N4"
 required = "required"
 ask_when = [{ question = "N3", is = "vocabulary" }]
 why = "The definition tells people what the term means, so that they do not mistake it for another."
-feeds = "`skos:definition` (the KGCL line `add definition`)."
+feeds = "The proposed `skos:definition`."
 fact = []
 
 [[question]]
@@ -1881,7 +1881,7 @@ per = "N4"
 required = "optional"
 ask_when = [{ question = "N3", is = "vocabulary" }]
 why = "A person who searches with their own word then finds the term."
-feeds = "`skos:altLabel`, one for each name (the KGCL line `create exact synonym`)."
+feeds = "One proposed `skos:altLabel` for each other name."
 fact = []
 
 [[question]]
@@ -1895,7 +1895,7 @@ required = "optional"
 ask_when = [{ question = "N3", is = "vocabulary" }]
 help = "Write the broader term's name as N4 names it. A term is under at most one term, and no term is under itself."
 why = "The hierarchy lets a question about a broader term find the narrower ones too."
-feeds = "`skos:broader` (the KGCL line `create edge ... skos:broader ...`), and `skos:topConceptOf` for a term at the top."
+feeds = "A proposed `skos:broader` relation, or `skos:topConceptOf` for a top concept."
 fact = []
 
 [[question]]
@@ -1909,7 +1909,7 @@ required = "required"
 ask_when = [{ question = "N3", is = "reference-table" }]
 help = "The list holds the classes whose items the ontology holds already. A class that is not in the list needs a specialist."
 why = "Every item is of a class the ontology defines, and that class's rules apply to it."
-feeds = "`rdf:type` of each item (the KGCL line `create edge ... rdf:type ...`)."
+feeds = "The proposed `rdf:type` for each item."
 fact = []
 
 [[question]]
@@ -1924,7 +1924,7 @@ required = "optional"
 ask_when = [{ question = "N3", is = "reference-table" }]
 help = "Each item gets one value of each property. Check the proposed properties against the class and its validation rules."
 why = "A reference table has a fixed set of columns, and each is a property the ontology holds."
-feeds = "One value of each property for each item: a KGCL line for a definition, an other name and a link to an item, and a row of facts.csv for a text or a value."
+feeds = "One proposed value for each selected property on each item. The maintainer checks each value against the selected shapes."
 fact = []
 
 [[question]]
@@ -1937,7 +1937,7 @@ rows = 12
 required = "required"
 ask_when = [{ question = "N3", is = "reference-table" }]
 why = "Each item is one row of the table, with one name."
-feeds = "The name of each item (the KGCL line `create node`). The item's short key is made from its name."
+feeds = "The proposed name of each reference table item."
 fact = []
 
 [[question]]
@@ -1963,7 +1963,7 @@ type = "list"
 rows = 4
 required = "required"
 why = "Every fact the ontology holds cites a written source."
-feeds = "A vocabulary: `dcterms:bibliographicCitation` of its concept scheme and of each term, in words. A reference table: the module's README and the `source` fact beside its approval record, because the shapes of some classes, such as `mkt:Benchmark`, allow no citation on an item."
+feeds = "A vocabulary: `dcterms:bibliographicCitation` of its concept scheme and of each term, in words. A reference table: the module's README and the `source` fact beside its approval record, because the shapes may require a different place for source evidence."
 fact = []
 
 [[question]]
@@ -2227,7 +2227,7 @@ note = "Derived from the request number."
 [[fact]]
 id = "F24"
 name = "Value stream step that uses it"
-property = "A `vs:MeasureLink` on a step, with `vs:measure`, `vs:relationship` and a `dcterms:bibliographicCitation`"
+property = "A `dsbp:MeasureLink` on a step, with `dsbp:measure`, `dsbp:relationship` and a `dcterms:bibliographicCitation`"
 module = "value-stream"
 status = "optional"
 supplied_by = ["6.3", "6.4", "6.5"]
@@ -2261,7 +2261,7 @@ supplied_by = ["6.6"]
 [[fact]]
 id = "F28"
 name = "Market series behind it"
-property = "`mkt:seriesOf`, `mkt:priceOf`, `mkt:enumerates`. Market indicators only"
+property = "`dsbp:seriesOf` and `dsbp:priceOf`. Market indicators only"
 module = "market-data"
 status = "outside this form"
 supplied_by = ["6.7"]
@@ -2270,7 +2270,7 @@ note = "Not supplied. Question 6.7 only detects the need."
 [[fact]]
 id = "F29"
 name = "The metric view that computes it, as built"
-property = "`tg:implements`"
+property = "`dsbp:implements`"
 module = "technical-graph"
 status = "outside this form"
 supplied_by = []
