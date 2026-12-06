@@ -460,7 +460,8 @@ def test_reference_decision_links_keep_their_file_targets(nav):
     assert item.inline(SRC, f"[source]({legacy})") == f'<a href="{expected}">source</a>'
 
 
-def test_standalone_root_guides_point_to_the_generated_reference_guide(tmp_path, monkeypatch):
+@pytest.mark.parametrize("legacy_decisions", [False, True])
+def test_standalone_root_guides_point_to_the_generated_reference_guide(tmp_path, monkeypatch, legacy_decisions):
     monkeypatch.setattr(b, "ROOT", str(tmp_path))
     guide_source = "ds_business_process/ontology/MODULES.md"
     guide = tmp_path / guide_source
@@ -468,7 +469,17 @@ def test_standalone_root_guides_point_to_the_generated_reference_guide(tmp_path,
     guide.write_text("# Module guide\n", encoding="utf-8")
     for filename in ("HANDOUT.md", "HOW-TO-UPDATE.md"):
         (tmp_path / filename).write_text("# Release guide\n", encoding="utf-8")
+    if legacy_decisions:
+        decisions = tmp_path / b.DECISIONS_DIR
+        decisions.mkdir(parents=True)
+        (decisions / "README.md").write_text("# Historical decisions\n", encoding="utf-8")
+        (decisions / "DEC-1234-example.md").write_text(
+            "# Historical decision\n\n| Field | Value |\n| --- | --- |\n"
+            "| Status | Accepted |\n| Date | 2026-11-01 |\n",
+            encoding="utf-8",
+        )
     built = b.build_all()
+    assert (b.DECISIONS_PAGE in built) == legacy_decisions
     for out in ("HANDOUT.html", "HOW-TO-UPDATE.html"):
         assert out in built
         assert f'<a href="{guide_source[:-3]}.html">Ontology guide</a>' in built[out]
