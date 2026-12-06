@@ -108,7 +108,6 @@ https://w3id.org/ds-bp/ontology/process/DSBP-P-000227,https://w3id.org/ds-bp/ont
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000227,https://w3id.org/ds-bp/ontology/isMeasureOf,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000017,definition
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000227,https://w3id.org/ds-bp/ontology/isMeasureOf,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000056,definition
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000227,https://w3id.org/ds-bp/ontology/isMeasureOf,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000059,definition
-https://w3id.org/ds-bp/ontology/process/DSBP-P-000255,https://w3id.org/ds-bp/ontology/isMeasureOf,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000158,definition
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000282,https://w3id.org/ds-bp/ontology/isMeasureOf,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000036,definition
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000288,https://w3id.org/ds-bp/ontology/isMeasureOf,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000031,definition
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000292,https://w3id.org/ds-bp/ontology/isMeasureOf,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000035,definition
@@ -387,7 +386,6 @@ https://w3id.org/ds-bp/ontology/measure/DSBP-M-000154,https://w3id.org/ds-bp/ont
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000155,https://w3id.org/ds-bp/ontology/informsProcess,https://w3id.org/ds-bp/ontology/process/DSBP-P-000693,use
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000156,https://w3id.org/ds-bp/ontology/informsProcess,https://w3id.org/ds-bp/ontology/process/DSBP-P-000351,use
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000156,https://w3id.org/ds-bp/ontology/informsProcess,https://w3id.org/ds-bp/ontology/process/DSBP-P-000357,use
-https://w3id.org/ds-bp/ontology/measure/DSBP-M-000158,https://w3id.org/ds-bp/ontology/informsProcess,https://w3id.org/ds-bp/ontology/process/DSBP-P-000296,use
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000159,https://w3id.org/ds-bp/ontology/informsProcess,https://w3id.org/ds-bp/ontology/process/DSBP-P-000262,use
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000160,https://w3id.org/ds-bp/ontology/informsProcess,https://w3id.org/ds-bp/ontology/process/DSBP-P-000348,use
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000162,https://w3id.org/ds-bp/ontology/informsProcess,https://w3id.org/ds-bp/ontology/process/DSBP-P-000706,use

@@ -55,6 +55,7 @@ POPULATION_DECISION = "DSBP-DEC-0151"
 VOLUME_DECISION = "DSBP-DEC-0199"
 VOLUME_BOUNDARY_DECISION = "DSBP-DEC-0203"
 PURCHASE_SCOPE_DECISION = "DSBP-DEC-0206"
+PURCHASE_EVIDENCE_DECISION = "DSBP-DEC-0207"
 WORKFORCE_LOADING_DECISION = "DSBP-DEC-0200"
 MODULE = "kpi"
 OLD_NS = d.module_namespace(MODULE)
@@ -137,7 +138,6 @@ ADDED_EVIDENCE = {
     "refining-margin-per-barrel": ["B35-R1b", "B35-R1c", "B35-R2a", "B35-R2b", "B35-R4a", "B35-R4b"],
     "crude-unit-utilization": ["B35-U2a", "B35-U2b"],
     "underground-storage-tanks": ["WA36"],
-    "third-party-purchase-volume": ["B35-V4", "B35-V8a", "B35-V8b", "B35-V8c", "B35-V8d", "B35-V8e", "B35-V8f", "B35-V9", "B35-V10"],
     "employee-count": ["B35-H1"],
     "employees-covered-by-collective-bargaining": ["B35-H2", "B35-H3", "B35-H4"],
     "rack-vapor-emission-rate": ["B35-H5", "B35-H6", "B35-H7", "B35-H8", "B35-H9"],
@@ -149,9 +149,9 @@ ADDED_EVIDENCE = {
 ROLE_DROPS = {
     "crude-unit-utilization": {"typical KPI"},
     "work-related-fatalities": {"analysis"},
-    "third-party-purchase-volume": {"input"},
 }
 CONTRACT_PARAMETERS = {"minimum-volume-commitment"}
+EVIDENCE_HELD = {"third-party-purchase-volume"}
 # The construction kind and parts where the research's own definitions say otherwise: a price as revenue over volume is
 # one ratio; a sum of different measures is derived, not an aggregate of one input; a volume-weighted average
 # multiplies its parts; the complexity index weights each unit's capacity and divides by crude capacity.
@@ -176,25 +176,9 @@ COMPONENT_FIXES = {
                     "subtrahend: crude-oil-spot-price (crude oil, 3)",
 }
 # Scope notes the module adds: 1.2's not-to-be-confused-with pairs say in a scope note how the two differ.
-PURCHASE_VOLUME = "third-party-purchase-volume"
-PURCHASE_LABEL = "Crude oil and refined product purchase volume from unrelated sellers"
-PURCHASE_LINK_REASONS = {
-    "DSBP-P-000255": "Physical trade capture identifies purchase deals. The measure also needs evidence of actual recognized volumes and unrelated seller status.",
-    "DSBP-P-000296": "Actualization validates quantities for trade-linked movements. Use those records to support the recognized purchase volume when the recognition basis calls for them.",
-}
-
 SCOPE_NOTES = {"work-related-fatalities": "BLS counts fatal work injuries. The ISSB's July 2025 proposal for the SASB "
                                           "standard would ask for the count for employees and contract workers, "
                                           "illness included.",
-               "third-party-purchase-volume": (
-                   "Record the reporting buyer and its scope, commodity, period, recognition basis and source unit. "
-                   "State the normalized total in barrels. "
-                   "Include only physical purchases from sellers with a documented unrelated relationship to the buyer. "
-                   "Exclude related sellers, unconsolidated affiliates, sellers of unknown relationship, internal transfers, "
-                   "and nonphysical settlements. "
-                   "Keep receipt events and daily rates separate from the period purchase total. "
-                   "Use a published aggregate only when it separately establishes the qualifying purchase volume."
-               ),
                "employees-covered-by-collective-bargaining": (
                    "Record the employee population and reporting date. Distinguish an exact count from an "
                    "approximate count. A share needs a separate denominator with the same scope and date."
@@ -299,9 +283,6 @@ SRC1_EXCLUDED = {"WJ7", "WJ8", "WJ9", "WJ10", "WJ11", "WJ12", "WG24", "WG25", "W
 HC6_LINK_ONLY = {"B33", "WE29", "WE30", "WE32", "WG33"}
 # Two SASB measures whose definitions said other than the current text: "federal" is not in EM-MD-520a.1, and
 # EM-RM-520a.1 asks for monetary losses, price gouging included.
-VOLUME_ADDIVITY = {
-    "third-party-purchase-volume": "additive across time and purchase dimensions for disjoint purchases on the same recognition and unit basis",
-}
 LOADING_MASS_FORMULA = "E = K * sum(V_esi * C_ei) / (L * 1000000)"
 DEFINITION_FIXES = {
     "employees-covered-by-collective-bargaining": (
@@ -311,10 +292,6 @@ DEFINITION_FIXES = {
     "rack-vapor-emission-rate": (
         "The mass of total organic compounds emitted to air per liter of gasoline loaded at a bulk terminal's "
         "affected loading-rack facility during a specified performance test."
-    ),
-    "third-party-purchase-volume": (
-        "The physical quantity of crude oil or refined petroleum products purchased by a reporting buyer "
-        "from unrelated sellers in a stated recognition period."
     ),
     "work-related-fatalities": "The number of workers who died from work-related injuries in a period.",
     "energy-intensity-index": "A refinery's actual energy use compared with a standard energy use for its "
@@ -433,8 +410,6 @@ REASON_FIXES = {
     ("employees-covered-by-collective-bargaining", "analysis"): "Shows the number of employees covered under the stated reporting scope.",
     ("rack-vapor-emission-rate", "observation"): "A measured mass per volume of gasoline loaded during a performance test.",
     ("rack-vapor-emission-rate", "analysis"): "Supports comparison of the measured result with the applicable mass emission limit.",
-    ("third-party-purchase-volume", "operational"): "A physical quantity of purchased crude oil or refined products.",
-    ("third-party-purchase-volume", "analysis"): "Shows purchases from unrelated suppliers by commodity.",
     ("work-related-fatalities", "operational"): (
         "A count of people: the fatal work injuries that are the numerator of the fatality rate (BLS)."),
     ("refinery-net-production", "analysis"): "Product volume by refinery, the supply that distribution moves.",
@@ -735,7 +710,7 @@ def evidence_ids(text: str) -> list[str]:
 def ready_measures() -> list[dict]:
     rows = []
     for r in read("measures.csv"):
-        if r["status"] != "ready" or r["key"] in SASB_HELD or r["key"] in CONTRACT_PARAMETERS:
+        if r["status"] != "ready" or r["key"] in SASB_HELD or r["key"] in CONTRACT_PARAMETERS | EVIDENCE_HELD:
             continue
         r = dict(r)
         if r["key"] in ADDED_EVIDENCE:
@@ -749,9 +724,6 @@ def ready_measures() -> list[dict]:
                                    if x.strip() and x.strip() not in ROLE_DROPS[r["key"]])
         if r["key"] in DEFINITION_FIXES:
             r["definition"] = DEFINITION_FIXES[r["key"]]
-        if r["key"] in VOLUME_ADDIVITY:
-            r["unit"] = "barrels"
-            r["additivity"] = VOLUME_ADDIVITY[r["key"]]
         if r["key"] == "rack-vapor-emission-rate":
             r["formula"] = LOADING_MASS_FORMULA
         rows.append(r)
@@ -868,8 +840,6 @@ def links(core: rdflib.Graph | None = None) -> list[dict]:
         if (key, proc) in K2_DROP:
             continue
         r = dict(r, link_reason=neutral(r["link_reason"]))
-        if key == PURCHASE_VOLUME and proc in PURCHASE_LINK_REASONS:
-            r["link_reason"] = PURCHASE_LINK_REASONS[proc]
         if (key, proc) in K2:
             new, match, gap, why = K2[(key, proc)]
             r.update(process_notation=new, match_type=match, gap_process=gap, link_reason=f"{why} (decision pack 4, K-2)")
@@ -1118,16 +1088,7 @@ def build_module(quotes: dict[str, dict], core: rdflib.Graph) -> tuple[rdflib.Gr
         s = m_iri(keys[r["key"]])
         g.add((s, RDF.type, DS.MeasureDefinition))
         g.add((s, RDF.type, SKOS.Concept))
-        label = PURCHASE_LABEL if r["key"] == PURCHASE_VOLUME else r["name"]
-        g.add((s, SKOS.prefLabel, Literal(label, lang="en")))
-        if r["key"] == PURCHASE_VOLUME:
-            g.add((s, SKOS.historyNote, Literal(
-                f'Previously titled "{r["name"]}". {PURCHASE_SCOPE_DECISION} defines the eligible seller relationship.',
-                lang="en")))
-            g.add((s, SKOS.editorialNote, Literal(
-                "The cited sources illustrate purchase reporting and seller distinctions. "
-                f"{PURCHASE_SCOPE_DECISION} sets the unrelated-seller and period-total rules for this measure.",
-                lang="en")))
+        g.add((s, SKOS.prefLabel, Literal(r["name"], lang="en")))
         definition, _, scope = r["definition"].partition(" Scope: ")
         g.add((s, SKOS.definition, Literal(neutral(definition), lang="en")))
         if neutral(scope):
@@ -1703,7 +1664,7 @@ def manifest(module_text: bytes, shapes_text: bytes, triples: int, counts: dict)
         "baseline": {"module": MODULE, "version": "1.3.0",
                      "path": "business_architecture/ontology/releases/kpi/1.3.0/kpi.ttl"},
         "decisions": [DECISION, POPULATION_DECISION, VOLUME_DECISION, WORKFORCE_LOADING_DECISION,
-                      VOLUME_BOUNDARY_DECISION, PURCHASE_SCOPE_DECISION],
+                      VOLUME_BOUNDARY_DECISION, PURCHASE_SCOPE_DECISION, PURCHASE_EVIDENCE_DECISION],
         "questions": {"13": ["q13c-measure-natures"], "27": ["q27b-typical-kpis"], "28": ["q28-measure-population"], "32": ["q32b-crack-is-not"],
                       "33": ["q33b-measure-of-process", "q33c-waiting-links"], "34": ["q34b-measure-components"]},
         "measures": counts,
@@ -1742,8 +1703,8 @@ def changelog(c: dict) -> str:
         "- 1.2's measure kinds, planning personas, KPI-candidate flag and company measure codes leave the module.\n"
         f"- The population profile records published inclusions and exclusions ({POPULATION_DECISION}).\n"
         f"- The catalogue reserves the draft contract commitment ID ({VOLUME_BOUNDARY_DECISION}). "
-        f"The purchase-volume measure requires evidence of unrelated sellers and drops the inherited margin input role "
-        f"({PURCHASE_SCOPE_DECISION}).\n")
+        f"The broad unrelated-seller purchase volume keeps its draft ID and stays outside the active catalogue "
+        f"pending exact-scope evidence ({PURCHASE_EVIDENCE_DECISION}).\n")
 
 
 def build(core: rdflib.Graph | None = None) -> dict:

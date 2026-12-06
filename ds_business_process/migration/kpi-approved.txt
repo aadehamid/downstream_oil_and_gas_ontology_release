@@ -33,7 +33,6 @@ https://s29.q4cdn.com/769728925/files/doc_downloads/2025/10/2024_HF-Sinclair-Sus
 https://sasb.org/wp-content/uploads/2019/05/SASB-Conceptual-Framework.pdf
 https://sec.gov/Archives/edgar/data/1534504/000153450426000039/a991pressreleaseq3-26.htm
 https://sec.gov/Archives/edgar/data/1552275/000155227526000090/ex991sunocoandsunococorper.htm
-https://sec.gov/Archives/edgar/data/2178/000000217806000013/form10-k.htm
 https://sec.gov/Archives/edgar/data/313807/000031380726000018/a30092026bp6kq3.htm
 https://seekingalpha.com/pr/20412139
 https://store.astm.org/d0975-23a.html
@@ -251,7 +250,6 @@ https://w3id.org/ds-bp/ontology/measure/DSBP-M-000153
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000154
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000155
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000156
-https://w3id.org/ds-bp/ontology/measure/DSBP-M-000158
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000159
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000160
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000161
@@ -286,7 +284,6 @@ https://www.businesswire.com/news/home/20250725262078/en/Phillips-66-Reports-Sec
 https://www.businesswire.com/news/home/20251029017719/en/Phillips-66-Highlights-Strong-3Q-Results-Attractive-Growth-Opportunities
 https://www.cftc.gov/MarketReports/CommitmentsofTraders/DisaggregatedExplanatoryNotes/index.htm
 https://www.cftc.gov/MarketReports/CommitmentsofTraders/ExplanatoryNotes/index.htm
-https://www.citgo.com/docs/esg-reports/2023-CITGO-ESG-Report.pdf
 https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-306/subject-group-ECFR63541141e6a1d80/section-306.0
 https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-306/subject-group-ECFR989c00c4fe7c248/section-306.10
 https://www.ecfr.gov/current/title-17/chapter-II/part-229/subpart-229.300/section-229.305
@@ -332,7 +329,6 @@ https://www.eia.gov/dnav/pet/pet_pnp_capfuel_dcu_nus_a.htm
 https://www.eia.gov/dnav/pet/pet_pnp_crq_dcu_nus_m.htm
 https://www.eia.gov/dnav/pet/tbldefs/pet_pnp_pct_tbldef2.asp
 https://www.eia.gov/dnav/pet/tbldefs/pet_pnp_unc_tbldef2.asp
-https://www.eia.gov/finance/form/eia28_instructions_2010.pdf
 https://www.eia.gov/finance/markets/crudeoil/financial_markets.php
 https://www.eia.gov/finance/markets/crudeoil/spot_prices.php
 https://www.eia.gov/outlooks/steo/pdf/steo_full.pdf
@@ -407,7 +403,6 @@ https://www.sec.gov/Archives/edgar/data/1538849/000119312526071870/R35.htm
 https://www.sec.gov/Archives/edgar/data/1538849/000156459020006520/capl-10k_20191231.htm
 https://www.sec.gov/Archives/edgar/data/1552000/000155200026000038/mplx-20260630.htm
 https://www.sec.gov/Archives/edgar/data/1552275/000155227525000019/R10.htm
-https://www.sec.gov/Archives/edgar/data/1552797/000155279722000012/dkl-20211231.htm
 https://www.sec.gov/Archives/edgar/data/1552797/000155279725000019/dkl-20241231.htm
 https://www.sec.gov/Archives/edgar/data/1573516/000157351625000010/musa-20241231.htm
 https://www.sec.gov/Archives/edgar/data/1573516/000157351626000090/R11.htm

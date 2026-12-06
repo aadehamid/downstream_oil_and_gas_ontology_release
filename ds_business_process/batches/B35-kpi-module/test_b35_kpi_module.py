@@ -33,7 +33,6 @@ fails it.
 from __future__ import annotations
 
 import csv
-import io
 import hashlib
 import importlib.util
 import json
@@ -66,7 +65,7 @@ SASB = {"https://d3flraxduht3gu.cloudfront.net/latest_standards/oil-and-gas-refi
         "https://d3flraxduht3gu.cloudfront.net/latest_standards/oil-and-gas-midstream-standard_en-gb.pdf"}
 KEPT_OUT = {"spill-volume-sensitive-locations", "commodity-derivative-gain-loss", "commodity-derivative-fair-value",
             "lifo-reserve", "inventory-lcm-adjustment", "time-between-failures", "time-to-repair", "failure-event-count",
-            "corrective-maintenance-time", "preventive-maintenance-time", "minimum-volume-commitment"}
+            "corrective-maintenance-time", "preventive-maintenance-time", "minimum-volume-commitment", "third-party-purchase-volume"}
 ISO_HOSTS = ("iso.org", "standards.iteh.ai", "webstore.ansi.org")
 CHECKED = {"verified", "corrected"}
 
@@ -204,7 +203,6 @@ def k2(module: rdflib.Graph, research: list[dict], ids: dict[str, str]) -> list[
     fails += [f"{k} is in the module but is not a ready measure the module keeps" for k in sorted(set(got) - want)]
     fails += [f"{k} is not in the module" for k in sorted(want - set(got))]
     names = {r["key"]: r["name"] for r in research}
-    names["third-party-purchase-volume"] = "Crude oil and refined product purchase volume from unrelated sellers"
     for k, m in got.items():
         if str(m) != f"{DS}measure/{ids[k]}":
             fails.append(f"{k}: IRI {m} is not its neutral ID")
@@ -235,7 +233,7 @@ def test_k2_every_ready_measure_is_in_the_module_at_a_neutral_id(module, researc
     assert k2(module, research, ids) == []
     notations = sorted(ids.values())
     assert notations == [f"DSBP-M-{i:06d}" for i in range(1, len(notations) + 1)]
-    assert len(measures(module)) == 165
+    assert len(measures(module)) == 164
 
 
 def test_k2_fails_on_a_copy_with_the_old_identifier_policy(module, research, ids):
@@ -718,8 +716,7 @@ def test_k8_every_cited_source_is_complete_and_rests_on_checked_evidence(module,
     assert k8(module, source_records, research, ids) == []
 
 
-def test_purchase_volume_requires_eligible_sellers_and_physical_purchases(module, ids, outputs):
-    measure = by_key(module, ids)["third-party-purchase-volume"]
+def test_purchase_volume_retains_evidence_and_reserves_its_id(module, ids, outputs):
     source = "https://www.eia.gov/finance/form/eia28_instructions_2010.pdf"
     evidence = read_csv(HERE / "volume-evidence.csv")
     quotes = b35.read_quotes()
@@ -730,31 +727,10 @@ def test_purchase_volume_requires_eligible_sellers_and_physical_purchases(module
     for phrase in ("columns A and E", "columns C and G", "thousands of barrels", "not settled in physical quantities",
                    "for use in the refining operations", "There should be no NGL sold by Refining/Marketing."):
         assert any(phrase in passage for passage in eia), phrase
-    assert {str(value) for value in module.objects(measure, DCTERMS.source)} == {
-        source,
-        "https://sec.gov/Archives/edgar/data/2178/000000217806000013/form10-k.htm",
-        "https://www.citgo.com/docs/esg-reports/2023-CITGO-ESG-Report.pdf",
-        "https://www.sec.gov/Archives/edgar/data/1552797/000155279722000012/dkl-20211231.htm",
-    }
-    assert set(module.objects(measure, DS.unitOfMeasure)) == {Literal("barrels")}
-    assert set(module.objects(measure, SKOS.prefLabel)) == {
-        Literal("Crude oil and refined product purchase volume from unrelated sellers", lang="en"),
-    }
-    assert "Third-party crude and product purchase volume" in str(module.value(measure, SKOS.historyNote))
-    assert "DSBP-DEC-0206" in str(module.value(measure, SKOS.editorialNote))
-    assert "volume-context.csv" in json.loads(outputs["manifest"])["quotations"]
-    link_rows = {row["process"]: row for row in csv.DictReader(io.StringIO(outputs["links"]))
-                 if row["notation"] == "DSBP-M-000158"}
-    assert set(link_rows) == {"DSBP-P-000255", "DSBP-P-000296"}
-    assert "actual recognized volumes and unrelated seller status" in link_rows["DSBP-P-000255"]["reason"]
-    assert "recognition basis" in link_rows["DSBP-P-000296"]["reason"]
-    assert set(module.objects(measure, DS.additivity)) == {DS["additivity/additive"]}
-    notes = " ".join(str(note) for note in module.objects(measure, SKOS.scopeNote))
-    for phrase in ("unrelated relationship", "sellers of unknown relationship", "internal transfers",
-                   "receipt events and daily rates separate", "disjoint purchases",
-                   "source unit", "normalized total in barrels"):
-        assert phrase in notes
-    assert set(module.objects(measure, DS.measureRole)) == {DS["measure-role/analysis"]}
+    assert ids["third-party-purchase-volume"] == "DSBP-M-000158"
+    assert b35.m_iri("DSBP-M-000158") not in set(module.all_nodes())
+    for key in ("ids", "links", "answer:q33b-measure-of-process"):
+        assert "DSBP-M-000158" not in outputs[key]
 
 
 def test_contract_commitment_id_is_reserved_outside_the_measure_catalogue(module, ids, outputs):
@@ -1479,7 +1455,7 @@ def test_the_readme_states_the_figures(counts, core):
                if r["primary"] == "yes" and r["measure_key"] in active]
     assert figures(r"N exact primary links, N intentional roll-ups, and N primary links awaiting", text) == [
         primary.count("exact"), primary.count("parent-rollup"), primary.count("gap")]
-    assert figures(r"lists the N sources this module describes", text) == [len(read_csv(HERE / "sources.csv"))]
+    assert figures(r"lists the N source records reviewed for this batch", text) == [len(read_csv(HERE / "sources.csv"))]
     for k in ("K-1", "K-2", "W7-F", "SASB", "Deviations", "Owed"):
         assert k in text
 
@@ -1528,13 +1504,13 @@ def fresh(tmp_path_factory):
 # B51 replaces these files. These hashes pin the output of the current B35 builder before B51 applies links.
 B35_PRE_REPOINT_HASHES = {
     "shapes": "f0e4516311ec8d79c1f959a406716af8f52a915034c214ead434e458412d5a1e",
-    "approved": "396089b1d90de3b047a3bb11e15c76ae8746367bc6437eecf67ee93534948400",
-    "answer:q33b-measure-of-process": "bcab6f0df5b6d8862fe78a7c9ac96b3c4ddec860d9f16dbff1d09fd47ec64e2f",
+    "approved": "a3af0b746c5700e05ab7c14d3f048ed3155a6e778db113dc14763890da7ae267",
+    "answer:q33b-measure-of-process": "4dd1d12706aa39d64f3562aa777d8cebd4e95a24a3d293431a4c5571826f806b",
     "answer:q33c-waiting-links": "bfb798353fd837aef060b7a8dfc63e87702aff30c284da261a240740a9dda28c",
-    "changelog": "7d738206ffd005822835aada49f39dc3acc9dc1a98ec42c3cdc370f54c02a2a0",
-    "links": "c74c3c5e1caeae50cb7e9de6aec58aa88d4c5d05728036a9fb813194d381abff",
-    "manifest": "19a40c117992bf8e2a1a76df4e6d6d13cde5d8aba6d7164e7c829739c343ef07",
-    "module": "8d8ed9481d3dc3e88c2c8141a11ee237f5cd67d5f1c0f89b82d19b366ead7d57",
+    "changelog": "5e37d0b70bc71349a6c476c3d036e8d98af14f9ba6e9ca0f5dc490b09c84625e",
+    "links": "389a8610e6793431487bce8e0c05df7ef39b7ec81147288515d6d3a57f7bb5e4",
+    "manifest": "143d20be8b522282258bbfb32176c8de95c68326e76a4cb395b162dfa0f3bba4",
+    "module": "55c0b262a717586f581b13bd4341527a282443371ce1e9ae7da08cefd52f53e1",
     "pending": "f6912a43aa87e35662be50e4f19080a244ede21de4ab2dab02d3dd042f2a036e",
 }
 
