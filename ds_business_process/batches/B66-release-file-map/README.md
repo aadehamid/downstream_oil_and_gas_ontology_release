@@ -26,6 +26,8 @@ The Core package includes two [reports from its neutral graph](../B72-release-pa
 
 The [release history inventory](release-history.csv) records the paths and SHA-256 digests for the Core changelogs, selected cumulative module changelogs, the predecessor archive guide and four historical packages. Other module ledgers account for the rest of the archive. Under owner card HC-3, the historical files stay in the protected Git tree at commit `ddf6b68b614c8ae5cdaeb935fe435562bf2678d0`. The new release selects current packages through its index. The live store rehearsal remains separate.
 
+The same inventory records the six version-specific Core builders, their two tests, four frozen process maps, the reader, the expected text for 2.2.0, and the frozen directory placeholder. DSBP-DEC-0194 keeps those files at the protected predecessor for historical audit. The hash check confirms their identity. A historical rebuild may also need earlier packages and tools. Use the pinned 1.0 checkout and its [assembly procedure](../B72-release-package-inputs/README.md) to build the current graph.
+
 Run the verifier from a Git checkout with the pinned predecessor commit. It reads the exact tree and compares the archived files with their manifests. Some archived packages depended on versions outside the protected tree. For example, Market Data 1.0.0 names KPI 1.0.1, which the tree does not contain.
 
 ```sh usage=ds_business_process/batches/B66-release-file-map/verify_release_history.py

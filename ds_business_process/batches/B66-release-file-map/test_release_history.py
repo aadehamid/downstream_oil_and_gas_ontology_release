@@ -20,9 +20,25 @@ def test_archive_inventory_matches_the_protected_tree_and_the_migration_ledger()
     paths = {row["predecessor_path"] for row in inventory}
     assert len(inventory) == len(ledger) == len(paths)
     assert paths == {row["path"] for row in ledger}
-    assert all((row["disposition"], row["kind"], row["target_path"], row["basis"]) ==
-               ("superseded", "excluded", "", "Owner release-history card HC-3") and row["reason"]
-               for row in ledger)
+    core_build = {
+        **dict.fromkeys(history.CORE_BUILDERS, "ds_business_process/batches/B72-release-package-inputs/assemble_preview.py"),
+        **dict.fromkeys(history.CORE_BUILD_TESTS, "ds_business_process/batches/B66-release-file-map/verify_release_history.py"),
+        **dict.fromkeys(history.CORE_BUILD_INPUTS, ""),
+    }
+    assert len(core_build) == 15
+    assert {row["path"] for row in ledger if row["basis"] == "DSBP-DEC-0194"} == {
+        f"{history.ORIGINAL_RELEASE}/{name}" for name in core_build
+    }
+    for row in ledger:
+        assert row["disposition"] == "superseded"
+        assert row["kind"] == "excluded"
+        assert row["reason"]
+        if row["basis"] == "DSBP-DEC-0194":
+            name = row["path"].removeprefix(history.ORIGINAL_RELEASE + "/")
+            assert row["target_path"] == core_build[name]
+        else:
+            assert row["basis"] == "Owner release-history card HC-3"
+            assert not row["target_path"]
     for row in inventory:
         manifest = row["verified_by_manifest"]
         if manifest:

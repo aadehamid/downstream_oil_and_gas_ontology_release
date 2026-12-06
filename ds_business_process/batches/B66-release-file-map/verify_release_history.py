@@ -19,6 +19,20 @@ CHANGELOGS = (
     *(f"core/CHANGELOG-2.{minor}.0.md" for minor in range(5)),
     *(f"{module}/CHANGELOG.md" for module in ("integration", "logical-model", "market-data", "technical-graph")),
 )
+CORE_BUILDERS = (
+    "build_core.py", "build_core_next.py", "build_core_2_1.py", "build_core_2_2.py",
+    "build_core_2_3.py", "build_core_2_4.py",
+)
+CORE_BUILD_TESTS = ("test_build_core_2_4.py", "test_frozen_sources.py")
+CORE_BUILD_INPUTS = (
+    "core-2-2-0-expected-text.json",
+    "frozen_sources.py",
+    "frozen/.gitkeep",
+    "frozen/4906666a0650-downstream_process_map.json",
+    "frozen/82593547cc16-downstream_process_map.json",
+    "frozen/b75fd991e243-downstream_process_map.json",
+    "frozen/c351ef0ecb1e-downstream_process_map.json",
+)
 INVENTORY = HERE / "release-history.csv"
 
 
@@ -61,7 +75,10 @@ def history_csv(repo):
 
     notes = [f"{RELEASES}/{suffix}" for suffix in (*CHANGELOGS, "previous/README.md")]
     notes.extend(f"{ORIGINAL_RELEASE}/CHANGELOG.{ext}" for ext in ("md", "html"))
-    rows = [(path, sha256(read(path)).hexdigest(), "") for path in notes]
+    historical = notes + [
+        f"{ORIGINAL_RELEASE}/{name}" for name in (*CORE_BUILDERS, *CORE_BUILD_TESTS, *CORE_BUILD_INPUTS)
+    ]
+    rows = [(path, sha256(read(path)).hexdigest(), "") for path in historical]
     for package in PACKAGES:
         rows.extend(archive_rows(package, paths, read))
     out = StringIO()
