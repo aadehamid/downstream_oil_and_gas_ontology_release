@@ -588,14 +588,20 @@ def test_the_citations_name_no_working_file(module):
         assert "1.2's" in o, (s, o)
 
 
-def test_the_module_adds_no_taxonomy_failure():
+def test_the_module_adds_no_taxonomy_failure(tmp_path):
     script = REPO / "skills" / "ontology" / "scripts" / "check_taxonomy.py"
 
     def fails(paths):
         out = subprocess.run([sys.executable, str(script), f"--code-property={DCTERMS.identifier}", *map(str, paths)],
                              capture_output=True, text=True)
         return sorted(line for line in out.stdout.splitlines() if line.startswith("FAIL "))
-    dependencies = [d.WORKING_CORE, DSBP_ROOT / "ontology/kpi/kpi.ttl"]
+    supplier = Graph().parse(DSBP_ROOT / "ontology/kpi/kpi.ttl")
+    declaration = (dsbp("MeasureDefinition"), RDF.type, OWL.Class)
+    assert declaration in supplier
+    # Use the actual range declaration without the KPI package's anonymous instance records.
+    path = tmp_path / "measure-type.ttl"
+    Graph().add(declaration).serialize(path, format="turtle")
+    dependencies = [d.WORKING_CORE, path]
     added = set(fails([*dependencies, VS_DIR / "value-stream.ttl"])) - set(fails(dependencies))
     # The working profile uses SHACL for the two polymorphic links (DSBP-DEC-0167).
     product_links = {
