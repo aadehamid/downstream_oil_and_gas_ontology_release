@@ -161,6 +161,13 @@ def all_pages():
         m = os.path.basename(os.path.dirname(src))
         out.append(single(src, f"The {m} folder of the ontology build: what it holds, "
                           "how it is built and checked, and its releases.", scope="Module"))
+    for source, lead in {
+        "README.md": "Use, build and validate the downstream ontology preview.",
+        "best-practices/README.md": "Find the working guides for modeling and validating the ontology.",
+    }.items():
+        spec = single(f"ds_business_process/{source}", lead, scope="DS_Business_Process ontology")
+        spec.update(guide=REFERENCE_GUIDE, legacy_decision_nav=False)
+        out.append(spec)
     module_guide = single("ds_business_process/ontology/MODULES.md",
                           "Select the package set and follow the connections between its modules.",
                           scope="DS_Business_Process ontology")

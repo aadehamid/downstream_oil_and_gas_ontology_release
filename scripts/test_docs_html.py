@@ -8,6 +8,7 @@ import html
 import html.parser as html_parser
 import os
 import re
+from pathlib import Path
 import subprocess
 import sys
 
@@ -486,7 +487,16 @@ def test_standalone_root_guides_point_to_the_generated_reference_guide(tmp_path,
         assert ">Decisions</a>" not in built[out]
 
 
-def test_reference_operator_guides_are_linked_without_predecessor_navigation():
+@pytest.mark.parametrize("standalone", [False, True])
+def test_reference_operator_guides_are_linked_without_predecessor_navigation(tmp_path, monkeypatch, standalone):
+    if standalone:
+        for rel in ("README.md", "HANDOUT.md", "HOW-TO-UPDATE.md", "ontology/MODULES.md",
+                    "best-practices/README.md", "best-practices/controlled-vocabulary.md"):
+            source = Path(b.ROOT) / "ds_business_process" / rel
+            destination = tmp_path / "ds_business_process" / rel
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes(source.read_bytes())
+        monkeypatch.setattr(b, "ROOT", str(tmp_path))
     built = b.build_all()
     handout = built["ds_business_process/HANDOUT.html"]
     update = built["ds_business_process/HOW-TO-UPDATE.html"]
@@ -496,3 +506,9 @@ def test_reference_operator_guides_are_linked_without_predecessor_navigation():
         assert '<a href="ontology/MODULES.html">Ontology guide</a>' in page
         assert "business_architecture/" not in page
         assert ">Decisions</a>" not in page
+    for output, html in built.items():
+        if output.startswith("ds_business_process/"):
+            guide = re.search(r'<a href="([^"]+)">Ontology guide</a>', html)
+            assert guide, output
+            target = (Path(b.ROOT) / output).parent / guide[1]
+            assert target.resolve().relative_to(b.ROOT).as_posix() in built

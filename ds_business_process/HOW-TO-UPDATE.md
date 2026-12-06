@@ -1,18 +1,19 @@
 # Change the downstream ontology
 
-Use a clean checkout at the approved source commit. Keep that copy and its package index available so you can compare the change with the version people use. Keep local source extracts, filled forms, credentials and store settings outside the checkout. [Operator handout](HANDOUT.md)
+Use a clean checkout and a checked file preview. Keep the starting commit and preview index available for comparison. Keep local source extracts, filled forms, credentials and store settings outside the checkout. [Operator handout](HANDOUT.md)
 
 ## Route the request
 
 | Change | Start with |
 | --- | --- |
-| Add a KPI or change a measure | Use the KPI intake or term-change form. Identify the measure, the process it evaluates, the calculation and population where applicable, and the source. List a process that uses the result separately. |
-| Add a process, step or responsibility | Use the process map request. Give the proposed parent, scope and evidence. For a responsibility, identify the process and role. |
-| Add a system or a table | Use the reference-item form. A deployment records its own product, workspace and table identifiers. Propose a reference capability or logical concept only when the request needs shared meaning. |
-| Activate a domain for a deployment | Use the domain activation form. Record the deployment's choices. |
-| Add a vocabulary or reference table | Use the new-module form. Check whether an existing module owns the meaning before proposing a new one. |
+| Add a KPI | Use KPI intake. Identify the process the measure evaluates, the calculation and population where applicable, and its source. List processes that use the result separately. |
+| Change a measure | Use Term change for its name, definition, aliases or processes it informs. Send changes to the measured process, formula or population to the KPI maintainer for review. |
+| Add a business area, process, step or role | Select that kind on Process map request. For a responsibility assignment, give the process, role and RACI level. Keep company assignments with the deployment. |
+| Request a deployed system or table | Use Reference item when the deployed pack provides the required system and table choices. A derived table or view goes to a specialist. With the 1.0 reference preview, send a replica request and its source-system and source-table details to the deployment maintainer. |
+| Activate a domain for a deployment | Use Domain activation. The deployment maintainer applies accepted choices to the deployment's settings and rebuilds its pack. |
+| Add a vocabulary, reference table or new modeling | Use New module. Select vocabulary, reference table, or new modeling for a class, property or rule. Check whether an existing module owns the shared meaning first. |
 
-The intake checker validates the request and its signatures. Save the checked answers with the proposal. The maintainer reviews the evidence and applies accepted changes in the owning module. For example answers in both browser and workbook formats, use the examples in the assembled intake pack. [Forms, answer checker and examples](intake/README.md)
+The intake checker validates the request and its signatures. Save the checked answers with the proposal. Review requests for a shared system capability or logical concept with the reference maintainer. Deployment details go to the deployment maintainer. The assembled pack includes KPI examples in JSON and Excel. Its process, domain and new-module examples use JSON. [Forms, answer checker and examples](intake/README.md)
 
 ## Classify the change before editing
 
@@ -22,22 +23,22 @@ The intake checker validates the request and its signatures. Save the checked an
 | Minor | Add a concept, alias, reference or constraint the existing content already meets. |
 | Major | Change what an existing term means or deprecate it. A module's first release also requires the ontology owner's approval. |
 
-Compare the proposed meaning with the answers and integrations that depend on the current term. Keep existing identifiers stable. If a term is deprecated, keep its statements, mark it deprecated, identify its successor and record the reason. Use the release rules to identify who approves the change and which comparisons to run. [Ontology release rules](../skills/ontology/references/release.md)
+Compare the proposed meaning with the answers and integrations that depend on the current term. Keep existing identifiers stable. If a term is deprecated, keep its statements, mark it deprecated, identify its successor and record the reason. Identify the decision and approval required for the change. The 1.0 build applies the version and deprecation policy in DSBP-DEC-0036. [Decision register](registers/decision-register.md)
 
 ## Change the owning graph
 
-1. Find which module owns the term and inspect the module dependencies. Before changing what an identifier names, inspect its links in the project consistency graph. [Module guide](ontology/MODULES.md) · [Consistency graph](validation/README.md)
+1. Find which module owns the term and inspect the module dependencies. Check references to the term in the owning graph, its dependent modules and saved competency cases. Use the consistency graph for decisions, competency questions and files affected by the edit. [Module guide](ontology/MODULES.md) · [Consistency graph](validation/README.md)
 2. Record the proposed meaning, its public evidence and the decision that authorizes the change. For a new class or property, write a definition that names the broader kind and the difference that sets it apart. For a controlled list, record how terms are collected, reviewed and mapped. [Decision register](registers/decision-register.md) · [Controlled vocabulary guide](best-practices/controlled-vocabulary.md)
 3. Write the expected competency answer or shape result before editing. Include a case that would fail if the change were wrong. Update the graph and its shapes, references and migration trace where affected. [Competency regression guide](regression/README.md) · [Shape checks](validation/SHACL.md)
-4. Run the package dependency report for the changed module. Compare the affected module graphs and their released dependencies with the approved selection. Review any changes in answers that the request did not predict. [Package dependency report](batches/B72-release-package-inputs/README.md#check-the-impact-of-a-module-change)
-5. Assemble from the changed commit. Run the module checks and the saved questions against the assembled packages. Run the repository checks required for the pull request. Keep the results with the reviewed commit. [Assembly and replay](batches/B72-release-package-inputs/README.md) · [Release checks](validation/README.md)
+4. Run the package dependency report to list the affected working modules. Compare their graphs and answers with the starting preview. Review any changes in answers that the request did not predict. [Package dependency report](batches/B72-release-package-inputs/README.md#check-the-impact-of-a-module-change)
+5. Regenerate batch outputs where a batch builds the edited graph. Update the working manifest for each changed non-Core module, including the ontology and shape hashes. Commit the changes before assembling the next preview. Run the module checks, rights check and saved questions against the selected packages, and run the repository checks for the pull request. [Assembly and replay](batches/B72-release-package-inputs/README.md) · [Rights check](batches/B75-release-rights/README.md) · [Release checks](validation/README.md)
 
 ## Keep deployment changes with the deployment
 
 When a deployed table, column or view changes, resolve the impact in that deployment's logical or technical mapping. Propose a reference ontology change only if the shared meaning or reference contract also changes. Keep the original extract and the mapping evidence with the deployment so the correction can be reproduced. [Logical Model](ontology/logical-model/README.md) · [Technical Graph](ontology/technical-graph/README.md)
 
-To prepare a new environment, keep its settings and data in that environment's operator directory. Use verified packages from the approved source commit. The working preview includes file-only projection and a local Fuseki rehearsal. Target-environment loads require the approved operating instructions. [Projection and Fuseki procedures](projection/README.md)
+To prepare a new environment, keep its settings and data in that environment's operator directory. Use the verified preview packages for a rehearsal. The working preview includes file-only projection and a local Fuseki rehearsal. Target-environment loads require the approved operating instructions. [Projection and Fuseki procedures](projection/README.md)
 
-## Refresh after approval
+## Refresh the preview
 
-Build the viewers and intake pack against the approved package index. Verify them before distribution and keep the earlier index with forms already in progress. The final release and first Databricks load require the release owner's approval. [Viewer build and verification](batches/B69-offline-viewer/README.md) · [Intake build and verification](intake/README.md)
+Build and verify the viewers and intake pack against the new preview index. Keep the earlier index with forms already in progress. The issued release build and target-environment runbook are pending. The release owner runs the first Databricks load after release approval. [Viewer build and verification](batches/B69-offline-viewer/README.md) · [Intake build and verification](intake/README.md)

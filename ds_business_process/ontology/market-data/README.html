@@ -138,7 +138,7 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
   <span class="name">Market Data</span>
   <span class="scope">DS_Business_Process module</span>
   <nav aria-label="Documents">
-    <a href="../../README.md">Ontology guide</a>
+    <a href="../../README.html">Ontology guide</a>
     <a href="#top">Top</a>
   </nav>
 </header>
@@ -181,7 +181,7 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
 <h2 id="source-files-and-checks">Source files and checks<a class="hl" href="#source-files-and-checks" aria-label="Link to this section">#</a></h2>
 <div class="tblwrap"><table><thead><tr><th>File</th><th>Purpose</th></tr></thead><tbody><tr><td><a href="market-data.ttl">Market Data graph</a></td><td>Defines benchmarks, price bases, prices, recipes and assessment metadata.</td></tr><tr><td><a href="market-data-shapes.ttl">Market Data shapes</a></td><td>Checks spot and physical cash assessment locations, location hierarchy, recipe legs and ratios, and observations. The issued-version shape also runs when the graph uses its class or a property that triggers it.</td></tr><tr><td><a href="manifest.json">Manifest</a></td><td>Records working dependencies and file hashes.</td></tr><tr><td><a href="../../batches/B33-market-data-module/sources.csv">Market Data evidence rows</a> · <a href="../../registers/sources.csv">Combined source register</a></td><td>The batch lists recovered Market Data sources and new evidence for issued versions. The combined register includes records owned by Core, KPI and Party that Market Data cites.</td></tr><tr><td><a href="../../batches/B33-market-data-module">Regression fixtures and tests</a></td><td>Exercise valid and invalid observations, correction links and publication cutoffs.</td></tr></tbody></table></div>
 <p>Use the <a href="../../batches/B72-release-package-inputs/README.md">file-only preview rehearsal</a> from a clean candidate checkout. The package regression replays Q74 with the synthetic fixture. For validation, supply the Market Data vocabulary and the graphs that define the referenced terms alongside the records. The shapes use their class and subclass statements to target prices and verify observation references.</p>
-      <p class="end">Generated from <code>README.md</code> by <code>scripts/build_docs_html.py</code>. Start with the <a href="../../README.md">ontology guide</a>.</p>
+      <p class="end">Generated from <code>README.md</code> by <code>scripts/build_docs_html.py</code>. Start with the <a href="../../README.html">ontology guide</a>.</p>
     </article>
   </div>
 </div>

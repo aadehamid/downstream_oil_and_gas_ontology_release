@@ -138,7 +138,7 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
   <span class="name">Party module</span>
   <span class="scope">DS_Business_Process module</span>
   <nav aria-label="Documents">
-    <a href="../../README.md">Ontology guide</a>
+    <a href="../../README.html">Ontology guide</a>
     <a href="#top">Top</a>
   </nav>
 </header>
@@ -167,7 +167,7 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
 <p>Run <a href="../../regression/queries/q24a-one-party-many-roles.rq">question 24a</a> with both the module and the synthetic examples. The <a href="../../regression/answers/q24a-one-party-many-roles.csv">expected answer</a> identifies the trader's three role records. <a href="../../regression/queries/q19-party-vs-account.rq">Question 19</a> checks the distinction between a party and its account.</p>
 <p><a href="../../regression/queries/q26-one-role-per-order.rq">Question 26</a> returns a role and party for each order reference and role type that resolve uniquely. Use a graph scoped to the source that issued the order references. Ask for a specific role, such as Buyer, Invoicee or Payer. If that role is missing or ambiguous, the query leaves that order and role type out of the result.</p>
 <p>The package replay checks each Party fixture before merging it with the reference graph. Fixture records use their declared local namespace and can refer to published terms. The Party shapes check assigned code values against the published lists, including assignments whose subject has no declared type. Customer class assignments use the assignable classes. <a href="https://www.w3.org/TR/shacl/#InConstraintComponent">SHACL list membership</a> · <a href="https://www.w3.org/TR/skos-reference/">SKOS Reference</a></p>
-      <p class="end">Generated from <code>README.md</code> by <code>scripts/build_docs_html.py</code>. Start with the <a href="../../README.md">ontology guide</a>.</p>
+      <p class="end">Generated from <code>README.md</code> by <code>scripts/build_docs_html.py</code>. Start with the <a href="../../README.html">ontology guide</a>.</p>
     </article>
   </div>
 </div>

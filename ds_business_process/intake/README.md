@@ -41,8 +41,7 @@ For a marked file preview, pass `--preview` and select its index. Add `--verify`
 
 ## Check a filled form
 
-Use the same checkout, package index and intake pack that supplied the form.
-The checker rebuilds the choices from the selected packages and compares them
+Run the checker from the checkout that supplied the form. Pass the assembled bundle as `--source`, with its package index and intake pack. The checker rebuilds the choices from the selected packages and compares them
 with the pack. It then checks the answers, routing and signatures.
 
 ```sh usage=ds_business_process/intake/check_answers.py
@@ -78,6 +77,4 @@ The financial example shows how Finance uses a result that measures Refining.
 Section 1 checks the area that uses the measure. Section 4 records the work the
 measure evaluates. [EIA financial terms](https://www.eia.gov/finance/performanceprofiles/terms.php) · [CVR Energy results](https://www.sec.gov/Archives/edgar/data/0001376139/000137613923000044/exhibit991-cviq22023earnin.htm)
 
-A table request on the Reference item form uses the `catalog.schema.table` naming convention.
-Enter the name from your deployment. The checker verifies the form and leaves
-catalog permissions and naming policy to the deployment. [Databricks Unity Catalog object hierarchy](https://docs.databricks.com/aws/en/data-governance/unity-catalog/securable-objects)
+A replica request on the Reference item form uses the `catalog.schema.table` naming convention and requires the source-system and source-table choices from a deployment pack. Those choices are absent from the company-neutral preview. If the choices are unavailable, send the table and source details to the deployment maintainer. [Databricks Unity Catalog object hierarchy](https://docs.databricks.com/aws/en/data-governance/unity-catalog/securable-objects)

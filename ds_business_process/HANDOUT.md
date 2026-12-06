@@ -1,6 +1,6 @@
 # Use and maintain the downstream ontology
 
-Start with the source commit or assembled bundle that your team gave you. Keep filled forms, store settings, credentials and rehearsal output outside both directories.
+Start with the source commit or assembled file preview that your team gave you. Keep filled forms, store settings, credentials and rehearsal output outside both directories.
 
 ## Choose where to start
 
@@ -23,11 +23,11 @@ This step is done when the assembly and replay pass and each viewer and form pac
 
 ## Request an ontology change
 
-Open the form that matches your request. Use the terms and identifiers offered by the form. If a term is missing, use the form's missing-item option and explain what you need. Include the source for the proposed meaning and an example the reviewer can check. Keep any deployment records or internal evidence with the request in the deployment's own workspace. [Offline form guide](intake/how-to-use-the-form.html)
+Open the form that matches your request. Use the terms and identifiers offered by the form. If the form offers a missing-item option, use it and explain what you need. If a required choice is missing and the form offers no such option, record the requirement with the maintainer. Include the source for the proposed meaning and an example the reviewer can check. Keep any deployment records or internal evidence with the request in the deployment's own workspace. [Offline form guide](intake/how-to-use-the-form.html)
 
-Run the answer checker with the checkout, package index and intake pack that supplied the form. A result of 0 means the form is complete and signed. A result of 1 means the request needs work. A result of 2 means the checker could not read or verify its inputs. Save the report with the form and send both to your ontology maintainer. [Answer check and worked examples](intake/README.md#check-a-filled-form)
+Run the answer checker from the source checkout. Pass the assembled bundle as `--source` and supply the package index, intake pack and answer file. Pass `--preview` for a preview index. Use `--form` to specify an Excel workbook form other than KPI intake. A result of 0 means the form is complete and signed. A result of 1 means the request needs work. A result of 2 means the checker could not read or verify its inputs. Save the report with the form and send both to your ontology maintainer. [Answer check and worked examples](intake/README.md#check-a-filled-form)
 
-For an accepted change, use the module guide to find the owning graph. Record the expected result and the question that checks it before editing. Record the evidence and the decision that authorizes the change. Rebuild from the changed commit, run the affected checks and package questions, and submit the change for review. [Module guide](ontology/MODULES.md) · [Modeling guides](best-practices/README.md) · [Release checks](validation/README.md) · [Update guide](HOW-TO-UPDATE.md)
+For an accepted change, use the module guide to find the owning graph. Record the expected result and the question that checks it before editing. Record the evidence and the decision that authorizes the change. Update the working manifest of a changed non-Core module, then assemble from the changed commit. Run the affected checks, rights check and saved package questions, and submit the change for review. [Module guide](ontology/MODULES.md) · [Modeling guides](best-practices/README.md) · [Release checks](validation/README.md) · [Update guide](HOW-TO-UPDATE.md)
 
 This step is done when the request and its check report are saved. For an accepted change, the maintainer also records the review and validation results against the changed commit.
 
@@ -41,4 +41,4 @@ This step is done when the rehearsal records the load, comparison, question and 
 
 ## Refresh the files people use
 
-After release approval, rebuild the viewers and intake pack from the same approved package index. Verify those outputs before distributing them. Keep the release index with the bundle so a reader can identify the source and package versions. Keep any existing filled forms with the pack and index that supplied them. [Viewer checks](batches/B69-offline-viewer/README.md) · [Form pack verification](intake/README.md#build-the-offline-forms)
+Build and verify the viewers and intake pack from the same preview index. Keep the preview index with the bundle so a reader can identify the source and package versions. Keep any existing filled forms with the pack and index that supplied them. [Viewer checks](batches/B69-offline-viewer/README.md) · [Form pack verification](intake/README.md#build-the-offline-forms)
