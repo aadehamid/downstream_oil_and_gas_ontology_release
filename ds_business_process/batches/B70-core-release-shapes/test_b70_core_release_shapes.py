@@ -81,8 +81,13 @@ def test_historical_annotations_still_require_language_tags(profile, annotation)
     broken = graph + Graph()
     focus = next(broken.subjects(annotation))
     broken.add((focus, annotation, Literal("Untagged history")))
-    assert any(subject == focus and path == annotation and constraint == SH.DatatypeConstraintComponent
-               for subject, _, path, constraint, _ in violations(broken, shapes))
+    shape = property_shape(shapes, SHP.HistoricalNotes, annotation)
+    assert (focus, shape, annotation, SH.DatatypeConstraintComponent, SH.Violation) in violations(broken, shapes)
+
+
+def property_shape(shapes, owner, path):
+    shape, = (rule for rule in shapes.objects(owner, SH.property) if (rule, SH.path, path) in shapes)
+    return shape
 
 
 def violations(data, shapes):
@@ -160,10 +165,10 @@ def test_workbook_evidence_does_not_substitute_for_public_evidence(profile, miss
     broken.remove((PUBLIC_FACT, missing, None))
     broken.add((PUBLIC_FACT, DSBP.evidenceRow, Literal("REL-00001")))
     results = violations(broken, shapes)
-    assert any(focus == PUBLIC_FACT and path == missing and component == SH.MinCountConstraintComponent
-               and severity == SH.Violation for focus, _, path, component, severity in results)
-    assert any(focus == PUBLIC_FACT and path == DSBP.evidenceRow and component == SH.MaxCountConstraintComponent
-               and severity == SH.Violation for focus, _, path, component, severity in results)
+    required = property_shape(shapes, SHP.CanonicalFact, missing)
+    private = property_shape(shapes, SHP.CanonicalFact, DSBP.evidenceRow)
+    assert (PUBLIC_FACT, required, missing, SH.MinCountConstraintComponent, SH.Violation) in results
+    assert (PUBLIC_FACT, private, DSBP.evidenceRow, SH.MaxCountConstraintComponent, SH.Violation) in results
 
 
 def test_fact_endpoints_are_processes_and_citations_resolve(profile):
@@ -177,8 +182,8 @@ def test_fact_endpoints_are_processes_and_citations_resolve(profile):
     assert (PUBLIC_FACT, SHP["CanonicalFact-factObject"], DSBP.factObject, SH.NodeConstraintComponent,
             SH.Violation) in actual
     assert (missing_record, SHP.CitedSource, None, SH.ClassConstraintComponent, SH.Violation) in actual
-    assert any(focus == PUBLIC_FACT and path == DSBP.evidenceSource and component == SH.NodeConstraintComponent
-               and severity == SH.Violation for focus, _, path, component, severity in actual)
+    source = property_shape(shapes, SHP.CanonicalFact, DSBP.evidenceSource)
+    assert (PUBLIC_FACT, source, DSBP.evidenceSource, SH.NodeConstraintComponent, SH.Violation) in actual
 
 
 def test_depth_notation_and_legacy_identifiers(profile):
@@ -195,7 +200,11 @@ def test_depth_notation_and_legacy_identifiers(profile):
     okay, report, text = validate(broken, shacl_graph=shapes)
     assert not okay, text
     findings = {(report.value(result, SH.value), str(report.value(result, SH.resultMessage)))
-                for result in report.subjects(SH.sourceShape, SHP.CoreHeader)}
+                for result in report.subjects(SH.sourceShape, SHP.CoreHeader)
+                if (result, SH.focusNode, SCHEME) in report
+                and (result, SH.sourceConstraintComponent, SH.SPARQLConstraintComponent) in report
+                and (result, SH.resultSeverity, SH.Violation) in report
+                and report.value(result, SH.resultPath) is None}
     for node in (RISK_CLOSE, roots[0], nonroot):
         assert (node, "Level zero has no parent. Each other level follows its parent's level.") in findings
     assert (OTHER_PROCESS, "The neutral notation is the final segment of the process IRI.") in findings
@@ -274,8 +283,7 @@ def test_controlled_values_target_objects_and_use_the_right_scheme(profile, prop
     predicate, scheme = DSBP[property_name], DSBP[scheme_name]
     assert (scheme, RDF.type, SKOS.ConceptScheme) in data
     target, = shapes.subjects(SH.targetObjectsOf, predicate)
-    membership, = (rule for rule in shapes.objects(target, SH.property)
-                   if (rule, SH.path, SKOS.inScheme) in shapes)
+    membership = property_shape(shapes, target, SKOS.inScheme)
     assert set(shapes.objects(membership, SH.hasValue)) == {scheme}
 
     owner = Namespace("https://example.org/controlled-values/").record
@@ -295,6 +303,8 @@ def test_controlled_values_target_objects_and_use_the_right_scheme(profile, prop
     ok, report, message = validate(isolated, focus_nodes=[str(other)], **options)
     assert not ok, message
     assert any((result, SH.focusNode, other) in report
+               and (result, SH.sourceShape, membership) in report
                and (result, SH.resultPath, SKOS.inScheme) in report
                and (result, SH.sourceConstraintComponent, SH.HasValueConstraintComponent) in report
+               and (result, SH.resultSeverity, SH.Violation) in report
                for result in report.subjects(RDF.type, SH.ValidationResult))

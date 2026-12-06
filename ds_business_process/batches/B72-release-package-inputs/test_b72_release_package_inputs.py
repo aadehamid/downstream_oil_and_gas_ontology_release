@@ -379,14 +379,20 @@ def test_combined_reference_shapes_detect_legacy_cross_module_defects():
     assert not conforms, message
     results = list(report.subjects(RDF.type, SH.ValidationResult))
     assert len(results) == 3
+    product = Namespace(str(dsbp) + "modules/data-product/shapes/")
+    produces, = (rule for rule in shapes.objects(product.ProcessDataProductLinks, SH.property)
+                 if (rule, SH.path, dsbp.produces) in shapes)
+    customer = Namespace(str(dsbp) + "modules/party/shapes/").NoCustomerSubclass
     assert {
-        tuple(report.value(result, field) for field in (SH.focusNode, SH.resultPath, SH.value,
-                                                        SH.sourceConstraintComponent))
+        tuple(report.value(result, field) for field in (SH.focusNode, SH.sourceShape, SH.resultPath,
+                                                        SH.value, SH.sourceConstraintComponent, SH.resultSeverity))
         for result in results
     } == {
-        (fixture.reviewProcess, dsbp.produces, invalid_product, SH.ClassConstraintComponent),
-        (fixture.CustomerUnderPerson, None, fixture.CustomerUnderPerson, SH.SPARQLConstraintComponent),
-        (fixture.CustomerUnderOrganization, None, fixture.CustomerUnderOrganization, SH.SPARQLConstraintComponent),
+        (fixture.reviewProcess, produces, dsbp.produces, invalid_product, SH.ClassConstraintComponent, SH.Violation),
+        (fixture.CustomerUnderPerson, customer, None, fixture.CustomerUnderPerson, SH.SPARQLConstraintComponent,
+         SH.Violation),
+        (fixture.CustomerUnderOrganization, customer, None, fixture.CustomerUnderOrganization,
+         SH.SPARQLConstraintComponent, SH.Violation),
     }
 
 
