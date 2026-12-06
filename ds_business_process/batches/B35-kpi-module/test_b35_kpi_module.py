@@ -1521,7 +1521,7 @@ def test_the_manifest_names_the_core_and_hashes_its_files(outputs):
     assert m["decisions"] == [b35.DECISION, b35.POPULATION_DECISION, b35.VOLUME_DECISION,
                               b35.WORKFORCE_LOADING_DECISION, b35.VOLUME_BOUNDARY_DECISION,
                               b35.PURCHASE_SCOPE_DECISION, b35.PURCHASE_EVIDENCE_DECISION,
-                              b35.FOREIGN_CRUDE_DECISION]
+                              b35.FOREIGN_CRUDE_DECISION, b35.FUEL_ETHANOL_DECISION]
     assert "proposed_decisions" not in m
     assert b35.POPULATION_DECISION not in m["release_gate"]
     assert m["requires"]["party"]["path"] == "ds_business_process/ontology/party/party.ttl"
@@ -1616,13 +1616,13 @@ def fresh(tmp_path_factory):
 # B51 replaces these files. These hashes pin the output of the current B35 builder before B51 applies links.
 B35_PRE_REPOINT_HASHES = {
     "shapes": "f0e4516311ec8d79c1f959a406716af8f52a915034c214ead434e458412d5a1e",
-    "approved": "0e412167d85a0400595750db6f6eabdf3552f007e687d780315c22986e45aba4",
-    "answer:q33b-measure-of-process": "706958e1e280ebdc05e2afeb43797f01cb1ddfdda61aed7292832307b58f97f8",
+    "approved": "aa7d22ad89ffeaf6e5bd02eb28dea95a737816a7dd0cd2ed96fde23228590140",
+    "answer:q33b-measure-of-process": "a7f3a0b053c391cdddc6e3f71a542ea9c6ab91acf5f8850039237cbce183b4c5",
     "answer:q33c-waiting-links": "bfb798353fd837aef060b7a8dfc63e87702aff30c284da261a240740a9dda28c",
-    "changelog": "05391e19502c78be004945026c6143615d8aa40637d4154b105a0ae287a81811",
-    "links": "5d6eb596e9530c3f476b6e4c4b8f6a742f6d92d1427f79ca3e8dc2f0a50c8c55",
-    "manifest": "e13a7c458cfbc581617ad5b0018c774c49f2c636fcfee974e8dbd24675a98ff5",
-    "module": "03ffabbc585396b48da4454687f450751522503c75e5f81164e1f075679eda38",
+    "changelog": "c3de064a4f3ab4307770aa75bcffb2eeb4f8980e46e28af25004efd2f2e32250",
+    "links": "0b9088d79b92610e0e99a2cd47e276345c4064096caf284aec913683d06e4b72",
+    "manifest": "02bce6e9892b1a3d23ea36a83b3be05e158d46de2d268bbf1654437b1d0aa42f",
+    "module": "be2d6cc6e1713702b9e034ccec0d63a84d4cd58bcf06cc5981f064e864d4c099",
     "pending": "f6912a43aa87e35662be50e4f19080a244ede21de4ab2dab02d3dd042f2a036e",
 }
 
