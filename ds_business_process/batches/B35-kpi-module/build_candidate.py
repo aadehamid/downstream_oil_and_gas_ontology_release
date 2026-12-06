@@ -1054,6 +1054,11 @@ def build_module(quotes: dict[str, dict], core: rdflib.Graph) -> tuple[rdflib.Gr
         g.add((s, SKOS.definition, Literal(neutral(definition), lang="en")))
         if neutral(scope):
             g.add((s, SKOS.scopeNote, Literal(neutral(scope), lang="en")))
+        if r["key"] == "fenceline-benzene-delta-c":
+            # The calculation grain comes from 40 CFR 63.658(f)(1)–(2), cited on this measure.
+            g.add((s, DS.grain, Literal(
+                "By refinery, over the 26 most recent 14-day sampling periods. Update after each subsequent "
+                "period's results.")))
         g.add((s, SKOS.notation, Literal(keys[r["key"]])))
         g.add((s, SKOS.inScheme, DS.Measures))
         g.add((s, SKOS.topConceptOf, DS.Measures))
