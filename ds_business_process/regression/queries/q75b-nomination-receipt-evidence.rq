@@ -9,28 +9,74 @@ WHERE {
     ?nomination ex:acceptance ?acceptance .
     ?acceptance a ex:NominationAcceptance ;
       ex:acceptsNomination ?nomination ; ex:acceptedBy ?acceptedBy .
+    FILTER NOT EXISTS {
+      ?nomination ex:acceptance ?otherAcceptance .
+      FILTER(!sameTerm(?acceptance, ?otherAcceptance))
+    }
+    FILTER NOT EXISTS {
+      ?acceptance ?acceptanceField ?acceptanceValue, ?otherAcceptanceValue .
+      FILTER(?acceptanceField IN (ex:acceptsNomination, ex:acceptedBy)
+        && !sameTerm(?acceptanceValue, ?otherAcceptanceValue))
+    }
   }
   OPTIONAL {
-    ?receipt a ex:Receipt ;
-      ex:fulfillsNomination ?nomination ; ex:receivedMovement ?movement ;
-      ex:atPoint ?point ; ex:receivingCustodian ?custodian .
+    ?receipt a ex:Receipt ; ex:fulfillsNomination ?nomination .
+    FILTER NOT EXISTS {
+      ?receipt ex:fulfillsNomination ?otherNomination .
+      FILTER(!sameTerm(?nomination, ?otherNomination))
+    }
     OPTIONAL {
-      ?receipt ex:currentMeasurement ?measurement .
-      ?measurement a ex:Measurement ;
-        ex:forMovement ?movement ; ex:quantity ?quantity ;
-        ex:unit ?unit ; ex:evidence ?measurementEvidence .
+      ?receipt ex:atPoint ?point .
       FILTER NOT EXISTS {
-        ?receipt ex:currentMeasurement ?other .
-        FILTER(!sameTerm(?measurement, ?other))
+        ?receipt ex:atPoint ?otherPoint .
+        FILTER(!sameTerm(?point, ?otherPoint))
       }
-      FILTER NOT EXISTS { ?measurement ex:revisesMeasurement+ ?measurement . }
+    }
+    OPTIONAL {
+      ?receipt ex:receivingCustodian ?custodian .
       FILTER NOT EXISTS {
-        ?later a ex:Measurement ; ex:forMovement ?movement ;
-          ex:revisesMeasurement ?measurement ; ex:evidence ?laterEvidence .
+        ?receipt ex:receivingCustodian ?otherCustodian .
+        FILTER(!sameTerm(?custodian, ?otherCustodian))
+      }
+    }
+    OPTIONAL {
+      ?receipt ex:receivedMovement ?movement .
+      FILTER NOT EXISTS {
+        ?receipt ex:receivedMovement ?otherMovement .
+        FILTER(!sameTerm(?movement, ?otherMovement))
       }
       OPTIONAL {
-        ?measurement ex:revisesMeasurement ?priorMeasurement .
-        ?priorMeasurement a ex:Measurement ; ex:forMovement ?movement .
+        ?receipt ex:currentMeasurement ?measurement .
+        ?measurement a ex:Measurement ;
+          ex:forMovement ?movement ; ex:quantity ?quantity ;
+          ex:unit ?unit ; ex:evidence ?measurementEvidence .
+        FILTER NOT EXISTS {
+          ?receipt ex:currentMeasurement ?otherMeasurement .
+          FILTER(!sameTerm(?measurement, ?otherMeasurement))
+        }
+        FILTER NOT EXISTS {
+          ?measurement ?measurementField ?measurementValue, ?otherMeasurementValue .
+          FILTER(?measurementField IN (ex:quantity, ex:unit)
+            && !sameTerm(?measurementValue, ?otherMeasurementValue))
+        }
+        FILTER NOT EXISTS {
+          ?measurement ex:revisesMeasurement* ?chainMember .
+          ?chainMember ex:forMovement ?conflictingMovement .
+          FILTER(!sameTerm(?movement, ?conflictingMovement))
+        }
+        FILTER NOT EXISTS {
+          ?measurement ex:revisesMeasurement+ ?earlier .
+          FILTER NOT EXISTS { ?earlier a ex:Measurement ; ex:forMovement ?movement . }
+        }
+        FILTER NOT EXISTS {
+          ?measurement ex:revisesMeasurement* ?cycleMember .
+          ?cycleMember ex:revisesMeasurement+ ?cycleMember .
+        }
+        FILTER NOT EXISTS {
+          ?later a ex:Measurement ; ex:forMovement ?movement ;
+            ex:revisesMeasurement+ ?measurement ; ex:evidence ?laterEvidence .
+        }
+        OPTIONAL { ?measurement ex:revisesMeasurement ?priorMeasurement . }
       }
     }
     OPTIONAL {

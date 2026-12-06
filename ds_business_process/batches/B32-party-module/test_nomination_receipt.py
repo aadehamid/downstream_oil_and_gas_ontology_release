@@ -4,11 +4,12 @@ import json
 from pathlib import Path
 
 import pytest
+from pyoxigraph import RdfFormat, Store
 from pyshacl import validate
 from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import RDF, SH, SKOS, XSD
 
-from ds_business_process.validation.dsbp_checks import company_neutral, competency_questions
+from ds_business_process.validation.dsbp_checks import answer_rows, company_neutral, competency_questions
 
 PROJECT = Path(__file__).resolve().parents[2]
 EX = Namespace("https://example.org/dsbp/nomination-receipt/")
@@ -20,6 +21,17 @@ RECEIPT = "q75b-nomination-receipt-evidence"
 
 def answers(graph, name):
     return list(graph.query((PROJECT / "regression" / "queries" / f"{name}.rq").read_text()))
+
+
+def receipt_rows_in_both_engines(graph):
+    query = (PROJECT / "regression" / "queries" / f"{RECEIPT}.rq").read_text()
+    names, expected = answer_rows(graph, query)
+    store = Store()
+    store.load(graph.serialize(format="nt"), format=RdfFormat.N_TRIPLES)
+    actual = [tuple(row[name].value if row[name] is not None else "" for name in names)
+              for row in store.query(query)]
+    assert sorted(actual) == sorted(expected)
+    return [dict(zip(names, row, strict=True)) for row in actual if row[0] == str(EX.delegatedNomination)]
 
 
 def fixture_defects(fixture, vocabulary):
@@ -235,3 +247,99 @@ def test_invalid_current_measurement_hides_quantity_only(statement):
     assert all(row.acceptedBy == EX.carrier and row.custodian == EX.operator for row in rows)
     assert all(row.measurement is None and row.quantity is None and row.priorMeasurement is None for row in rows)
     assert {row.signer for row in rows} == {EX.operator, EX.master, EX.inspector}
+
+
+@pytest.mark.parametrize("changes", [
+    [(EX.meterReading, EX.revisesMeasurement, EX.meterReading)],
+    [(EX.meterReading, EX.forMovement, EX.otherMovement)],
+    [(EX.adjustment, EX.forMovement, EX.otherMovement)],
+    [(EX.adjustment, EX.quantity, Literal(1239))],
+    [(EX.adjustment, EX.unit, EX.gallon)],
+    [(EX.meterReading, EX.revisesMeasurement, EX.untypedPredecessor)],
+    [(EX.receipt, EX.receivedMovement, EX.otherMovement)],
+])
+def test_receipt_with_invalid_measurement_keeps_supported_roles_in_both_engines(changes):
+    graph = Graph().parse(FIXTURE)
+    for triple in changes:
+        graph.add(triple)
+    rows = receipt_rows_in_both_engines(graph)
+    assert len(rows) == 3
+    assert all(row["acceptedBy"] == str(EX.carrier) and row["custodian"] == str(EX.operator) for row in rows)
+    assert {row["signer"] for row in rows} == {str(EX.operator), str(EX.master), str(EX.inspector)}
+    assert all(row["measurement"] == row["quantity"] == row["priorMeasurement"] == "" for row in rows)
+
+
+def test_only_evidenced_supersession_for_the_same_movement_suppresses_quantity():
+    graph = Graph().parse(FIXTURE)
+    for triple in (
+        (EX.intermediate, RDF.type, EX.Measurement),
+        (EX.intermediate, EX.forMovement, EX.movement),
+        (EX.intermediate, EX.revisesMeasurement, EX.adjustment),
+        (EX.later, RDF.type, EX.Measurement),
+        (EX.later, EX.forMovement, EX.movement),
+        (EX.later, EX.revisesMeasurement, EX.intermediate),
+    ):
+        graph.add(triple)
+
+    rows = receipt_rows_in_both_engines(graph)
+    assert {row["quantity"] for row in rows} == {"1238"}
+    graph.add((EX.later, EX.evidence, EX.laterDocument))
+    rows = receipt_rows_in_both_engines(graph)
+    assert {row["quantity"] for row in rows} == {""}
+    assert {row["custodian"] for row in rows} == {str(EX.operator)}
+
+    graph.set((EX.later, EX.forMovement, EX.otherMovement))
+    rows = receipt_rows_in_both_engines(graph)
+    assert {row["quantity"] for row in rows} == {"1238"}
+
+
+@pytest.mark.parametrize(("subject", "predicate", "value", "column"), [
+    (EX.carrierAcceptance, EX.acceptedBy, EX.operator, "acceptedBy"),
+    (EX.carrierAcceptance, EX.acceptsNomination, EX.ownAccountNomination, "acceptedBy"),
+    (EX.receipt, EX.atPoint, EX.otherPoint, "point"),
+    (EX.receipt, EX.receivingCustodian, EX.otherCustodian, "custodian"),
+])
+@pytest.mark.parametrize("conflict", [False, True])
+def test_other_receipt_evidence_survives_a_missing_or_conflicting_field(subject, predicate, value, column, conflict):
+    graph = Graph().parse(FIXTURE)
+    if conflict:
+        graph.add((subject, predicate, value))
+    else:
+        graph.remove((subject, predicate, None))
+    rows = receipt_rows_in_both_engines(graph)
+    assert len(rows) == 3
+    assert all(row[column] == "" and row["quantity"] == "1238" for row in rows)
+    assert {row["signer"] for row in rows} == {str(EX.operator), str(EX.master), str(EX.inspector)}
+
+
+def test_ambiguous_nomination_link_never_assigns_the_receipt():
+    graph = Graph().parse(FIXTURE)
+    graph.add((EX.receipt, EX.fulfillsNomination, EX.ownAccountNomination))
+    row, = receipt_rows_in_both_engines(graph)
+    assert row["acceptedBy"] == str(EX.carrier)
+    assert row["receipt"] == row["custodian"] == row["quantity"] == row["signer"] == ""
+    assert all(record.receipt is None for record in answers(graph, RECEIPT))
+
+
+def test_multiple_acceptance_records_leave_acceptance_unresolved():
+    graph = Graph().parse(FIXTURE)
+    other = EX.otherAcceptance
+    graph.add((EX.delegatedNomination, EX.acceptance, other))
+    graph.add((other, RDF.type, EX.NominationAcceptance))
+    graph.add((other, EX.acceptsNomination, EX.delegatedNomination))
+    graph.add((other, EX.acceptedBy, EX.operator))
+    rows = receipt_rows_in_both_engines(graph)
+    assert len(rows) == 3
+    assert {row["acceptedBy"] for row in rows} == {""}
+    assert {row["quantity"] for row in rows} == {"1238"}
+
+
+@pytest.mark.parametrize("field", [EX.receivedMovement, EX.currentMeasurement])
+def test_quantity_requires_explicit_movement_and_current_pointer(field):
+    graph = Graph().parse(FIXTURE)
+    graph.remove((EX.receipt, field, None))
+    rows = receipt_rows_in_both_engines(graph)
+    assert len(rows) == 3
+    assert {row["custodian"] for row in rows} == {str(EX.operator)}
+    assert {row["quantity"] for row in rows} == {""}
+    assert {row["signer"] for row in rows} == {str(EX.operator), str(EX.master), str(EX.inspector)}
