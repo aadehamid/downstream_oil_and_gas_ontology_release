@@ -53,6 +53,9 @@ def committed_files(commit, names):
     repo = preflight.PROJECT.parent
     paths = tuple(names)
     try:
+        resolved = preflight.skills.git(repo, "rev-parse", "--verify", f"{commit}^{{commit}}").strip()
+        if resolved != commit.encode("ascii"):
+            raise ValueError("The projection source must identify a commit object directly.")
         metadata = {name: preflight.skills.tracked(repo, commit, name).get(name) for name in paths}
         if not all(metadata.get(name) for name in paths):
             raise ValueError("A committed projection input is missing from the package source tree.")

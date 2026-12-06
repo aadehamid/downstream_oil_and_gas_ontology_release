@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 import subprocess
 import sys
-from tempfile import TemporaryDirectory
+from tempfile import TemporaryDirectory, gettempdir
 
 from rdflib import Graph, URIRef
 from rdflib.exceptions import ParserError
@@ -153,7 +153,7 @@ def verify_robot_pin(release, receipt, skill):
 
 
 
-def normalized_manifest_settings(release, profile_bytes, skill_bytes):
+def normalized_manifest_settings(release, profile_bytes, skill_bytes, *, run=None):
     """Use the staged projection checker's Config rules for the manifest comparison."""
     command = """
 import json
@@ -166,14 +166,22 @@ print(json.dumps({"rule4": config.rule4, "rule4_reason": config.rule4_reason,
                   "release_exceptions": config.exceptions, "versions": config.versions}))
 """
     records = {row["path"]: row["sha256"] for row in json.loads(skill_bytes)["files"]}
-    with TemporaryDirectory(prefix="projection-profile-check-") as folder:
+    scratch_parent = Path(gettempdir()).resolve()
+    protected = [release, preflight.PROJECT.parent]
+    if run is not None:
+        protected.append(run)
+    for tree in protected:
+        build_index.protect_output_paths([scratch_parent], (), tree)
+    with TemporaryDirectory(prefix="projection-profile-check-", dir=scratch_parent) as folder:
         root = Path(folder)
         for name in sorted(preflight.CHECKER_TOOLS):
             if name not in records:
                 raise ValueError(f"The skill recipe does not include the projection tool: {name}")
             indexed.checked_copy(release, name, records[name], root / name)
-        result = subprocess.run([sys.executable, "-I", "-B", "-c", command, str(root / preflight.CHECKER)],
-                                input=profile_bytes, capture_output=True)
+        result = subprocess.run(
+            [sys.executable, "-I", "-B", "-X", "utf8", "-c", command, str(root / preflight.CHECKER)],
+            cwd=root, input=profile_bytes, capture_output=True,
+        )
         if result.returncode:
             raise ValueError("The staged projection checker could not normalize the committed profile.")
     return json.loads(result.stdout)
@@ -195,7 +203,7 @@ def verify_working_evidence(run, release, index_bytes, receipt, skill, expected_
     profile_bytes = checked(profile_path, proof["profileSha256"])
     if profile_bytes != expected_profile:
         raise ValueError("The run used an effective profile other than the committed projection profile.")
-    profile = normalized_manifest_settings(release, profile_bytes, skill)
+    profile = normalized_manifest_settings(release, profile_bytes, skill, run=run)
     prefix = preflight.derived.genid_prefix(proof["authority"])
     derived = {}
     graph_names = {}
@@ -284,6 +292,8 @@ def retain(run, release, index_path, *, preview=False):
     receipt_bytes = build_index.read_package_file(run, RECEIPT)
     receipt = read_receipt(receipt_bytes)
     outputs, profile = verify_receipt(receipt, index_bytes, skill)
+    if receipt["operatorTools"] != indexed.operator_tools():
+        raise ValueError("The retention checkout differs from the indexed projection operator tools.")
     if (build_index.read_package_file(run, "package-index.json") != index_bytes
             or build_index.read_package_file(run, "skills-source.json") != skill):
         raise ValueError("The offline run kept different index or skill receipt bytes.")

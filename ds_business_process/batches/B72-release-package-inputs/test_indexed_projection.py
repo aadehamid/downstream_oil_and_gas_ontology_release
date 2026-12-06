@@ -176,3 +176,28 @@ def test_projection_provenance_is_read_from_the_indexed_git_tree(tmp_path, monke
     assert json.loads(profile) == {"packages": {"core": "1.0.0"}}
     assert tools == {"tool.py": digest(files[tool])}
     assert recipe == b"committed recipe"
+
+
+def test_projection_provenance_requires_the_commit_object(tmp_path, monkeypatch):
+    def git(*args):
+        return indexed.preflight.skills.git(tmp_path, *args).decode().strip()
+
+    git("init", "-q")
+    git("config", "user.name", "Projection tests")
+    git("config", "user.email", "projection-tests@example.invalid")
+    profile = tmp_path / "profile.json"
+    profile.write_bytes(b"{}")
+    git("add", profile.name)
+    git("commit", "-qm", "Record projection input")
+    commit = git("rev-parse", "HEAD")
+    tree = git("rev-parse", "HEAD^{tree}")
+    git("tag", "-am", "Projection tag", "proof")
+    tag = git("rev-parse", "proof")
+    hex_ref = "b" * 40
+    git("update-ref", f"refs/heads/{hex_ref}", commit)
+    monkeypatch.setattr(indexed.preflight, "PROJECT", tmp_path / "ds_business_process")
+
+    assert indexed.committed_files(commit, [profile.name]) == {profile.name: b"{}"}
+    for ref in (tree, tag, hex_ref):
+        with pytest.raises(ValueError, match="(commit object|Cannot read the committed projection inputs)"):
+            indexed.committed_files(ref, [profile.name])

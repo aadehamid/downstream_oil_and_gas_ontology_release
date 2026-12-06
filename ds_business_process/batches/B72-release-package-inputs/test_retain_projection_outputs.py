@@ -209,7 +209,8 @@ def test_transfer_checks_the_recorded_plan_and_rdf_in_a_moved_run(tmp_path, monk
     monkeypatch.setattr(retention, "verify_selection", lambda *args, **kwargs: SKILL_RECEIPT)
     monkeypatch.setattr(retention.indexed, "committed_projection",
                         lambda index: (expected_profile, tool_hashes(), SKILL_RECEIPT))
-    monkeypatch.setattr(retention, "normalized_manifest_settings", lambda *args: manifest_settings)
+    monkeypatch.setattr(retention.indexed, "operator_tools", lambda: receipt["operatorTools"])
+    monkeypatch.setattr(retention, "normalized_manifest_settings", lambda *args, **kwargs: manifest_settings)
     saved = release / retention.DESTINATION
     for child in saved.iterdir():
         child.unlink()
@@ -272,6 +273,10 @@ def test_transfer_checks_the_recorded_plan_and_rdf_in_a_moved_run(tmp_path, monk
     receipt["outputs"]["projection/inferred.nt"] = write("projection/inferred.nt", inferred)
     receipt["outputs"]["projection/reasoned.ttl"] = write("projection/reasoned.ttl", data + inferred)
     write(retention.RECEIPT, receipt)
+    monkeypatch.setattr(retention.indexed, "operator_tools", lambda: {})
+    with pytest.raises(ValueError, match="retention checkout differs"):
+        retention.retain(run, release, index_path, preview=True)
+    monkeypatch.setattr(retention.indexed, "operator_tools", lambda: receipt["operatorTools"])
     assert retention.retain(run, release, index_path, preview=True) == saved
     assert (saved / retention.INFERRED).read_bytes() == inferred
 
@@ -292,10 +297,20 @@ def test_manifest_normalization_uses_staged_projection_config_rules(tmp_path):
         destination.write_bytes(content)
         rows.append({"path": name, "sha256": sha256(content).hexdigest()})
     receipt = json.dumps({"files": rows}).encode()
-    profile = {"rule4": "4a", "rule4_reason": "Test profile",
+    profile = {"rule4": "4a", "rule4_reason": "Café",
                "prefixes": {"ex": "https://example.org/"}, "own_namespaces": ["https://example.org/"]}
-    settings = retention.normalized_manifest_settings(tmp_path, json.dumps(profile).encode(), receipt)
+    settings = retention.normalized_manifest_settings(tmp_path, json.dumps(profile, ensure_ascii=False).encode(), receipt)
     assert settings["versions"] == {} and settings["release_exceptions"] == {}
+    assert settings["rule4_reason"] == "Café"
     profile["release_exceptions"] = {"Unknown type <https://example.org/Term>": "Add source type"}
-    settings = retention.normalized_manifest_settings(tmp_path, json.dumps(profile).encode(), receipt)
+    settings = retention.normalized_manifest_settings(tmp_path, json.dumps(profile, ensure_ascii=False).encode(), receipt)
     assert settings["release_exceptions"] == {"Unknown type ex:Term": "Add source type"}
+
+
+def test_manifest_normalization_refuses_a_scratch_parent_within_the_evidence(tmp_path, monkeypatch):
+    run = tmp_path / "run"
+    run.mkdir()
+    monkeypatch.setattr(retention, "gettempdir", lambda: str(run))
+    with pytest.raises(ValueError, match="protected input"):
+        retention.normalized_manifest_settings(tmp_path / "release", b"{}", b'{"files":[]}', run=run)
+    assert list(run.iterdir()) == []
