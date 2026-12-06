@@ -23,7 +23,7 @@ ANCHOR = DS["concept-kind/structural-anchor"]
 MARKET = DS["measure-nature/market"]
 TYPICAL_KPI = DS["measure-role/typical-kpi"]
 
-if __name__ == "__main__" and not __package__:
+if not __package__:
     sys.path.insert(0, str(HERE.parents[1]))
 
 
@@ -229,18 +229,22 @@ def module_lists(organization: Graph, kpi: Graph, system: Graph, stream: Graph) 
         definition = text(stream, URIRef(item["id"]), SKOS.definition)
         item["preferred_name"] = item["label"].removesuffix(DEPRECATED_MARK)
         item["label"] = display_label(item, f": {definition}")
-    systems = items(choices(system, set(system.subjects(RDF.type, DS.System))))
-    for item in systems:
-        term = URIRef(item["id"])
-        item["names"] = sorted({text(system, term, SKOS.prefLabel)}
-                               | {str(value) for value in system.objects(term, SKOS.altLabel)})
     return {name: unique_items(rows) for name, rows in {
         "roles": roles,
         "value-stream-steps": steps,
         "measure-relationships": relationships,
-        "systems": systems,
+        "systems": system_choices(system),
         "system-kinds": items(choices(system, set(system.subjects(SKOS.inScheme, DS.SystemKind)))),
     }.items()}
+
+
+def system_choices(graph):
+    systems = items(choices(graph, set(graph.subjects(RDF.type, DS.System))))
+    for item in systems:
+        term = URIRef(item["id"])
+        item["names"] = sorted({text(graph, term, SKOS.prefLabel)}
+                               | {str(value) for value in graph.objects(term, SKOS.altLabel)})
+    return systems
 
 
 def source_lists(graphs: dict[str, Graph]) -> dict:
@@ -283,15 +287,15 @@ def source_lists(graphs: dict[str, Graph]) -> dict:
     }
 
 
-def reference_table_lists(source: Path, graphs: dict[str, Graph]) -> dict:
+def reference_table_lists(graphs: dict[str, Graph]) -> dict:
     """Offer the types and fields that the reference-table workflow accepts."""
-    from kpi_store.change import new_module
+    from ds_business_process.intake import reference_choices
 
-    held = new_module.Release(source, graphs=graphs, namespace=str(DS))
-    classes = new_module.offered_classes(held)
+    held = reference_choices.ReferenceSchema(graphs, namespace=str(DS))
+    classes = reference_choices.offered_classes(held)
     return {
         "classes": unique_items(classes, limit=200),
-        "properties": unique_items(new_module.offered_properties(held, classes), limit=200),
+        "properties": unique_items(reference_choices.offered_properties(held, classes), limit=200),
     }
 
 
@@ -353,13 +357,17 @@ def read_graph(source: Path, record: dict) -> Graph:
     data = package_index().read_package_file(source, record["path"])
     if hashlib.sha256(data).hexdigest() != record["sha256"]:
         raise ValueError(f"The selected graph changed after verification: {record['path']}")
+    return parse_graph(data, path, record["path"])
+
+
+def parse_graph(data, path, label):
     # Preserve typed literals as written so integer validation can see invalid lexical forms.
     graph = Graph()
     parser = SinkParser(LexicalTurtleSink(graph), baseURI=path.as_uri(), turtle=True)
     try:
         parser.loadBuf(data.decode("utf-8-sig"))
     except (BadSyntax, ParserError) as error:
-        raise ValueError(f"Invalid Turtle in {record['path']}: {error}") from error
+        raise ValueError(f"Invalid Turtle in {label}: {error}") from error
     for prefix, namespace in parser._bindings.items():
         graph.bind(prefix, namespace)
     return graph
@@ -372,7 +380,74 @@ class LexicalTurtleSink(RDFSink):
         return Literal(value, datatype=datatype, lang=language, normalize=False)
 
 
-def build(source: Path, reviewed_index: Path, *, preview: bool = False) -> dict:
+def deployment_options(path, source, verified, graphs, lists):
+    """Validate operator records against the indexed schemas and add their intake choices."""
+    from pyshacl import validate
+
+    data = package_index().read_operator_file(path)
+    overlay = parse_graph(data, path.resolve(), path.name)
+    shared_subjects = {subject for graph in graphs.values() for subject in graph.subjects()}
+    schema_properties = {RDFS.subClassOf, RDFS.subPropertyOf, OWL.equivalentClass, OWL.equivalentProperty, OWL.imports}
+    if any(predicate in schema_properties for predicate in overlay.predicates()):
+        raise ValueError("Use deployment instance records without schema or import statements.")
+    for subject in set(overlay.subjects()):
+        if subject in shared_subjects or str(subject).startswith(str(DS)):
+            raise ValueError(f"Deployment intake must not redefine a reference identifier: {subject}")
+    schema_modules = {
+        "system": (DS.System,),
+        "technical-graph": (DS.Table, DS.View, DS.MetricView),
+        "data-product": (DPROD.DataProduct,),
+    }
+    selected = {}
+    for name, types in schema_modules.items():
+        records = {subject for kind in types for subject in overlay.subjects(RDF.type, kind)}
+        if not records:
+            continue
+        if name not in graphs:
+            raise ValueError(f"The selected packages do not define the deployment {name} records")
+        if any(not isinstance(term, URIRef) or str(term).startswith("file:") for term in records):
+            raise ValueError(f"Deployment {name} choices need stable IRI identifiers")
+        selected[name] = records
+    if not selected:
+        raise ValueError("The deployment file has no system, table, view or data product for intake")
+
+    reference = Graph()
+    for graph in graphs.values():
+        reference += graph
+    combined = reference + overlay
+    for name in selected:
+        shapes = read_graph(source, verified["packageRecords"][name]["shapes"])
+        valid, _, report = validate(combined, shacl_graph=shapes, inference="none")
+        if not valid:
+            raise ValueError(f"Deployment intake fails {name} SHACL:\n{report}")
+
+    def sources_for(records, predicates):
+        return {document for term in records for predicate in predicates
+                for document in iris(overlay, term, predicate)}
+
+    documents = {
+        "system-sources": sources_for(selected.get("system", ()), (DS.namedBy, DCTERMS.source)),
+        "table-sources": sources_for(selected.get("technical-graph", ()), (DCTERMS.source,)),
+    }
+    for name, iris_ in documents.items():
+        existing = {row["id"]: row for row in lists[name]}
+        for document in sorted(iris_):
+            if str(document).startswith("file:"):
+                raise ValueError("Use a stable IRI for each deployment source document.")
+            if (document, RDF.type, DCTERMS.BibliographicResource) not in combined:
+                raise ValueError(f"No bibliographic record for deployment source {document}")
+            if str(document) not in existing:
+                existing[str(document)] = {"id": str(document), "label": text(combined, document, DCTERMS.title)}
+        lists[name] = unique_items(list(existing.values()), limit=200)
+
+    lists["systems"] = unique_items(lists["systems"] + system_choices(overlay), limit=200)
+    assets = deployment_lists({"data-product": overlay, "technical-graph": overlay}, [])
+    for name in ("data-products", "platform-tables"):
+        lists[name] = unique_items(lists[name] + assets[name], limit=200)
+    return hashlib.sha256(data).hexdigest()
+
+
+def build(source: Path, reviewed_index: Path, *, preview: bool = False, deployment: Path | None = None) -> dict:
     builder = package_index()
     index_bytes = builder.read_operator_file(reviewed_index)
     verified = builder.verify_index_bytes(source, index_bytes, allow_preview=preview)
@@ -387,14 +462,16 @@ def build(source: Path, reviewed_index: Path, *, preview: bool = False) -> dict:
     lists.update(module_lists(graphs["organization"], graphs["kpi"], graphs["system"], graphs["value-stream"]))
     lists.update(source_lists(graphs))
     lists.update(deployment_lists(graphs, lists["sources"]))
-    lists.update(reference_table_lists(source, graphs))
+    lists.update(reference_table_lists(graphs))
     lists["modules"] = [{"id": name, "label": name} for name in sorted(inputs)]
     lists["areas-and-modules"] = [
         {"id": row["id"], "label": f'Business area: {row["label"]}'}
         for row in lists["business-areas"]
     ] + [{"id": f"module:{name}", "label": f"Module: {name}"} for name in sorted(inputs)]
+    local_hash = deployment_options(deployment, source, verified, graphs, lists) if deployment is not None else None
     return {
         **({"preview": True} if preview else {}),
+        **({"deploymentSha256": local_hash} if local_hash is not None else {}),
         "release": verified["release"],
         "commit": verified["commit"],
         "packageIndexSha256": hashlib.sha256(index_bytes).hexdigest(),
@@ -411,12 +488,14 @@ def main():
     parser.add_argument("--index", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--preview", action="store_true", help="use a marked, file-only preview index")
+    parser.add_argument("--deployment", type=Path, help="Turtle file of deployment intake choices.")
     parser.add_argument("--verify", action="store_true")
     args = parser.parse_args()
     try:
         index = package_index()
-        index.protect_output_paths([args.out], [args.index], args.source)
-        document = build(args.source, args.index, preview=args.preview)
+        protected = [args.index] + ([args.deployment] if args.deployment else [])
+        index.protect_output_paths([args.out], protected, args.source)
+        document = build(args.source, args.index, preview=args.preview, deployment=args.deployment)
         index.write_outputs([(args.out, document)], args.verify, ensure_ascii=False)
     except (OSError, ValueError) as exc:
         parser.exit(1, f"{exc}\n")

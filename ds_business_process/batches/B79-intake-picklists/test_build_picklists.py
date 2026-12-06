@@ -281,7 +281,7 @@ def test_retired_process_domain_does_not_flow_to_live_choices_or_rollups(graphs)
 
 
 
-def test_reference_table_choices_use_the_selected_neutral_schema(tmp_path):
+def test_reference_table_choices_use_the_selected_neutral_schema():
     graph = Graph()
     graph.bind("dsbp", DS)
     for cls in (DS.RecordedClass, DS.UnusedClass):
@@ -295,7 +295,7 @@ def test_reference_table_choices_use_the_selected_neutral_schema(tmp_path):
         graph.add((field, RDFS.domain, domain))
         graph.add((field, RDFS.range, XSD.integer))
 
-    lists = BUILD.reference_table_lists(tmp_path, {"lane": graph})
+    lists = BUILD.reference_table_lists({"lane": graph})
     assert lists["classes"] == [
         {"id": str(DS.RecordedClass), "label": "Recorded class (dsbp:RecordedClass)", "module": "lane"},
     ]
@@ -304,3 +304,42 @@ def test_reference_table_choices_use_the_selected_neutral_schema(tmp_path):
         {"id": str(DS.quantity), "label": "quantity (dsbp:quantity)", "kind": "typed",
          "datatype": str(XSD.integer), "range": "", "domain": str(DS.RecordedClass)},
     ]
+
+
+def test_deployment_choices_validate_against_indexed_shapes_and_keep_local_evidence_separate(tmp_path):
+    project = SCRIPT.parents[1]
+    package = tmp_path / "system-shapes.ttl"
+    package.write_bytes((project / "ontology/system/system-shapes.ttl").read_bytes())
+    index = {"packageRecords": {"system": {"shapes": {
+        "path": package.name, "sha256": hashlib.sha256(package.read_bytes()).hexdigest(),
+    }}}}
+    deployment = tmp_path / "deployment.ttl"
+    valid = """
+        @prefix ds: <https://w3id.org/ds-bp/ontology/> .
+        @prefix ex: <https://example.org/local/> .
+        @prefix dct: <http://purl.org/dc/terms/> .
+        @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+        ex:ledger a ds:System ;
+            skos:prefLabel "Ledger"@en ;
+            ds:systemKind <https://w3id.org/ds-bp/ontology/system-kind/application> ;
+            dct:source ex:registry .
+        ex:registry a dct:BibliographicResource ; dct:title "System registry"@en .
+    """
+    graphs = {"system": Graph()}
+    choices = {name: [] for name in
+               ("systems", "system-sources", "table-sources", "sources", "data-products", "platform-tables")}
+    deployment.write_text(valid, encoding="utf-8")
+    digest = BUILD.deployment_options(deployment, tmp_path, index, graphs, choices)
+    assert digest == hashlib.sha256(deployment.read_bytes()).hexdigest()
+    assert choices["systems"] == [{"id": "https://example.org/local/ledger", "label": "Ledger", "names": ["Ledger"]}]
+    assert choices["system-sources"] == [{"id": "https://example.org/local/registry", "label": "System registry"}]
+    assert choices["sources"] == [] and not graphs["system"]
+
+    deployment.write_text(valid.replace('/system-kind/application>', '/system-kind/invalid>'), encoding="utf-8")
+    with pytest.raises(ValueError, match="fails system SHACL"):
+        BUILD.deployment_options(deployment, tmp_path, index, graphs, choices)
+
+    deployment.write_text(valid + '\n ds:BusinessDomain skos:prefLabel "Counterfeit"@en .', encoding="utf-8")
+    with pytest.raises(ValueError, match="must not redefine a reference identifier"):
+        BUILD.deployment_options(deployment, tmp_path, index, graphs, choices)

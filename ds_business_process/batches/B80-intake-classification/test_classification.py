@@ -1,12 +1,9 @@
 """Exercise the release classification in the shared form and workbook."""
 
-from pathlib import Path
-
 from ds_business_process.intake import classification as CLASSIFICATION
-from kpi_store.intake import catalogue, check, page, rules, workbook
-from kpi_store.intake.answers import Intake
+from ds_business_process.intake import catalogue, checker as check, page, rules, workbook
+from ds_business_process.intake.answers import Intake
 
-LEGACY = Path(__file__).resolve().parents[3] / "kpi-intake"
 BASE = "https://w3id.org/ds-bp/ontology/"
 ANALYSIS = BASE + "measure-role/analysis"
 BENCHMARK = BASE + "measure-role/benchmark"
@@ -22,7 +19,7 @@ def fixture_data():
 
 
 def test_catalogue_classifies_by_nature_role_and_process():
-    baseline = catalogue.load(LEGACY)
+    baseline = catalogue.load()
     cat = CLASSIFICATION.apply(baseline)
     assert baseline.kind_rules
     assert cat.kind_rules == []
@@ -42,7 +39,7 @@ def test_catalogue_classifies_by_nature_role_and_process():
 
 
 def test_html_and_workbook_share_the_classification_and_preserve_two_roles(tmp_path):
-    cat = CLASSIFICATION.apply(catalogue.load(LEGACY))
+    cat = CLASSIFICATION.apply(catalogue.load())
     data = fixture_data()
     html = page.render(cat, data, {})
     assert "What is the measure used for?" in html
@@ -65,7 +62,7 @@ def test_html_and_workbook_share_the_classification_and_preserve_two_roles(tmp_p
 
 
 def test_check_rejects_multiple_natures_and_unknown_roles():
-    cat = CLASSIFICATION.apply(catalogue.load(LEGACY))
+    cat = CLASSIFICATION.apply(catalogue.load())
     data = fixture_data()
     intake = Intake(form="kpi-intake", catalogue_version=cat.version, answers={
         "4.1": "yes",
@@ -79,7 +76,7 @@ def test_check_rejects_multiple_natures_and_unknown_roles():
 
 
 def test_process_selector_and_area_check_distinguish_a_subtree_from_a_selected_step():
-    cat = CLASSIFICATION.apply(catalogue.load(LEGACY))
+    cat = CLASSIFICATION.apply(catalogue.load())
     lists = fixture_data()["lists"]
     root, step = lists["processes"][0], BASE + "process/step"
     root.update(area="commercial", areas=["commercial", "operations"], business_domain="commercial",
@@ -122,7 +119,7 @@ def test_process_selector_and_area_check_distinguish_a_subtree_from_a_selected_s
 
 
 def test_measured_process_choices_include_work_outside_the_area_that_uses_the_measure():
-    cat = CLASSIFICATION.apply(catalogue.load(LEGACY))
+    cat = CLASSIFICATION.apply(catalogue.load())
     data = fixture_data()
     lists = data["lists"]
     assigned = BASE + "process/assigned"
@@ -150,7 +147,7 @@ def test_reference_item_matches_system_aliases_independent_of_namespace():
 
 
 def test_empty_choice_columns_create_no_inverted_dropdown_ranges():
-    cat = CLASSIFICATION.apply(catalogue.load(LEGACY))
+    cat = CLASSIFICATION.apply(catalogue.load())
     book = workbook.build(cat, fixture_data()["lists"])
     prefix = "=" + workbook.LISTS + "!"
     for sheet in book.worksheets:
@@ -162,7 +159,7 @@ def test_empty_choice_columns_create_no_inverted_dropdown_ranges():
 
 
 def test_display_suffix_cannot_hide_an_existing_measure_name():
-    cat = CLASSIFICATION.apply(catalogue.load(LEGACY))
+    cat = CLASSIFICATION.apply(catalogue.load())
     lists = fixture_data()["lists"]
     lists["measures"] = [{
         "id": BASE + "measure/count", "label": "Existing measure [2] (deprecated)",
@@ -177,7 +174,7 @@ def test_display_suffix_cannot_hide_an_existing_measure_name():
 
 
 def test_rejects_market_kpi_missing_reasons_and_duplicate_process_links():
-    cat = CLASSIFICATION.apply(catalogue.load(LEGACY))
+    cat = CLASSIFICATION.apply(catalogue.load())
     data = fixture_data()
     data["lists"]["measure-roles"].append({"id": CLASSIFICATION.TYPICAL_KPI, "label": "Typical KPI"})
     choice = data["lists"]["processes"][0]
@@ -209,7 +206,7 @@ def test_rejects_market_kpi_missing_reasons_and_duplicate_process_links():
 
 
 def test_non_measure_request_routes_without_an_ontology_proposal():
-    cat = CLASSIFICATION.apply(catalogue.load(LEGACY))
+    cat = CLASSIFICATION.apply(catalogue.load())
     report = check.check(cat, fixture_data(), Intake(form="kpi-intake", answers={"4.1": "no"}))
     assert "Ask the Architect to review this request" in report.text()
     assert "python -m kpi_store.propose" not in report.text()
@@ -229,6 +226,6 @@ def test_term_change_checks_the_ontology_name_with_a_disambiguated_label():
         report = check.Report()
         check._term_change(data["lists"], intake, report)
         assert expected in report.text()
-    base = catalogue.load(LEGACY)
+    base = catalogue.load()
     assert "m.preferred_name || m.label" in page.render(base, data, {})
     assert "m.preferred_name || m.label" not in page.render(base, fixture_data(), {})

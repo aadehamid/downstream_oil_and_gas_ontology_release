@@ -4,8 +4,7 @@ import json
 
 import pytest
 
-from ds_business_process.intake import classification, render_pack
-from kpi_store.intake import answers, build, catalogue
+from ds_business_process.intake import answers, catalogue, classification, guide, render_pack
 from openpyxl import load_workbook
 
 
@@ -32,10 +31,13 @@ def test_offline_form_and_workbook_share_the_release_choices(tmp_path, monkeypat
     assert '"catalogue_version":"dsbp-1.0"' in html
     assert classification.MARKET in html
     assert "w3id.org/mpc/ontology" not in html
+    assert 'name="generator" content="ds_business_process/intake/render_pack.py"' in html
     assert "with HOW-TO-UPDATE.md" not in html
+    assert "Use this form to request a vocabulary, a reference table or a new model." in html
+    assert "Daily price file, documented in the deployment's file-feed register." in html
     assert "before authoring the change" in html
-    respondent = (output / build.EXPLAINER).read_text()
-    architect = (output / build.ARCHITECT).read_text()
+    respondent = (output / guide.EXPLAINER).read_text()
+    architect = (output / guide.ARCHITECT).read_text()
     assert cat.explainer["block"][2]["p"] in respondent and cat.explainer["block"][2]["p"] in html
     assert "reporting cadence" in architect.lower() and "dsbp:grain" in architect
     assert "python -m kpi_store.intake build" not in architect
@@ -44,14 +46,16 @@ def test_offline_form_and_workbook_share_the_release_choices(tmp_path, monkeypat
     try:
         assert len(book.sheetnames) >= len(catalogue.FORMS) + 2
         assert book["Start"]["A7"].value == "The Architect runs the check in ds_business_process/intake/README.md."
-        assert "Market" in {cell.value for sheet in book.worksheets for row in sheet.iter_rows() for cell in row}
+        values = {cell.value for sheet in book.worksheets for row in sheet.iter_rows() for cell in row}
+        assert "Market" in values
+        assert "Daily price file, documented in the deployment's file-feed register." in values
     finally:
         book.close()
     record = answers.from_dict({"format": 1, "form": "kpi-intake", "catalogue_version": cat.version,
                                "answers": {"4.1": "yes", classification.MEASURE_NATURE: classification.MARKET}})
     assert record.answers[classification.MEASURE_NATURE] == classification.MARKET
     render_pack.render(source, index, output, verify=True)
-    for name in (render_pack.HTML, build.ARCHITECT, build.EXPLAINER, *render_pack.EXAMPLES):
+    for name in (render_pack.HTML, guide.ARCHITECT, guide.EXPLAINER, *render_pack.EXAMPLES):
         artifact = output / name
         original = artifact.read_bytes()
         artifact.write_text("stale", encoding="utf-8")
@@ -63,7 +67,7 @@ def test_offline_form_and_workbook_share_the_release_choices(tmp_path, monkeypat
 @pytest.mark.parametrize("format", ["json", "xlsx"])
 def test_check_command_checks_the_same_workflow_in_both_formats(tmp_path, monkeypatch, capsys, format):
     from ds_business_process.intake import check_answers
-    from kpi_store.intake import picklists, workbook
+    from ds_business_process.intake import picklist_settings, workbook
 
     cat = classification.apply(catalogue.load(render_pack.HERE))
     example = render_pack.HERE / "examples" / "sample-blend-planning.process-map-request.json"
@@ -99,7 +103,7 @@ def test_check_command_checks_the_same_workflow_in_both_formats(tmp_path, monkey
     assert check_answers.main(args) == 1
     assert "Architect has not signed" in capsys.readouterr().out
 
-    (pack / picklists.FILE).write_text("{}", encoding="utf-8")
+    (pack / picklist_settings.FILE).write_text("{}", encoding="utf-8")
     with pytest.raises(SystemExit) as stale:
         check_answers.main(args)
     assert stale.value.code == 2
@@ -107,15 +111,15 @@ def test_check_command_checks_the_same_workflow_in_both_formats(tmp_path, monkey
 
 
 def test_retired_answers_and_malformed_deployment_names_receive_findings():
-    from kpi_store.intake import check
+    from ds_business_process.intake import checker
 
     cat = classification.apply(catalogue.load(render_pack.HERE))
     data = {"lists": {name: [] for name in cat.ontology_lists}}
     request = answers.Intake(form="reference-item", answers={"R2": "table", "R1": "operations.fuels.blend"})
-    report = check.check(cat, data, request)
+    report = checker.check(cat, data, request)
     assert not any("R1" in line for line in report.blocking)
     request.answers.update({"R1": "blend", "4.5": "yes"})
-    report = check.check(cat, data, request)
+    report = checker.check(cat, data, request)
     assert any("R1" in line and "catalog.schema.table" in line for line in report.blocking)
     assert any("4.5 is not an answer field" in line for line in report.blocking)
 
@@ -198,6 +202,37 @@ def test_measure_examples_use_selected_package_records_and_keep_roles_in_order()
     margin = result["rm-margin-per-barrel"]
     assert margin.answers[classification.MEASURED_PROCESS] == measures[1]["process"]
     assert margin.answers["1.2"] == measures[1]["informs"][0]
+    selection["lists"]["roles"] = [{"id": crack.answers["6.1"][0], "hidden": True}]
+    selection["lists"]["measure-roles"] = [{"id": measures[0]["roles"][0], "hidden": True}]
+    visible_crack = measure_examples.build(spec, cat, selection)["crack-spreads-pricing"]
+    assert "6.1" not in visible_crack.answers
+    assert visible_crack.answers[classification.MEASURE_ROLES] == measures[0]["roles"][1:]
+    assert visible_crack.answers[classification.ROLE_REASONS][0].startswith("Planners compare")
+    measure_key = b'file = "crack-spreads-pricing"'
+    with pytest.raises(ValueError, match="needs file, measure, answers and role_reasons"):
+        measure_examples.build(spec.replace(measure_key, b''), cat, selection)
+    with pytest.raises(ValueError, match="unknown KPI field 99.9"):
+        measure_examples.build(spec.replace(b'[example.answers]', b'[example.answers]\n"99.9" = "typo"', 1), cat, selection)
+    with pytest.raises(ValueError, match="needs reasons for these measure roles: benchmark"):
+        measure_examples.build(spec.replace(b'benchmark = ', b'misspelled = ', 1), cat, selection)
     measures[1]["informs"] = []
     with pytest.raises(ValueError, match="does not inform the configured example process"):
         measure_examples.build(spec, cat, selection)
+
+
+def test_new_module_checker_rejects_circular_broader_terms():
+    from ds_business_process.intake import checker
+
+    cat = classification.apply(catalogue.load(render_pack.HERE))
+    data = {"lists": {name: [] for name in cat.ontology_lists}}
+    example = render_pack.HERE / "examples/sample-equipment-terms.new-module.json"
+    request = answers.read_json(example)
+    assert checker.check(cat, data, request).complete
+
+    request.answers["N7"][0] = "Pump"
+    report = checker.check(cat, data, request)
+    assert not report.complete
+    assert report.blocking == [
+        'N7: the chain of broader terms of "Rotating equipment" comes back to "Rotating equipment". '
+        'Give the chain a term at the top'
+    ]

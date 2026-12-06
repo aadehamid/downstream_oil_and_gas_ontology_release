@@ -2,7 +2,7 @@
 
 from copy import deepcopy
 
-from kpi_store.intake import catalogue, rules
+from ds_business_process.intake import catalogue, rules
 
 VERSION = "dsbp-1.0"
 MEASURE_NATURE = "4.10"

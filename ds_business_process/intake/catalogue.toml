@@ -542,7 +542,7 @@ source = "settings:domains"
 rows = 4
 required = "optional"
 why = "A KPI often reads data that another domain owns, and that domain's people must know."
-example = "The filled examples name no other domain. An answer would be \"Refinery Production\"."
+example = "For a measure that combines finance and production data, an answer would be \"Refinery Production\"."
 feeds = "No property yet. The answer stays in the form's file."
 fact = []
 
@@ -600,7 +600,7 @@ asked_of = ["data-owner"]
 type = "long_text"
 required = "required"
 why = "The objective tells every reader why the business watches this number."
-feeds = "Recorded on the form; the ontology has no place for it yet (see KNOWN-OPEN-ITEMS.md). For a measure whose kind is KPI, question 4.6 names the document that records the objective."
+feeds = "Recorded on the form; the ontology has no place for it yet. Keep the document that describes the objective with the source evidence."
 fact = []
 
 # ---- Section 3 -------------------------------------------------------------------------------------------------
@@ -626,7 +626,7 @@ type = "text"
 required = "required"
 ask_when = [{ question = "4.1", is_not = "no" }]
 why = "A number with no unit cannot be compared with another."
-example = "An answer would be \"US dollars per barrel\". The ontology holds no unit of its own, so the filled examples mark their answer as an illustration."
+example = "US dollars per barrel."
 feeds = "Added to `kpi:basis`. The ontology has no unit list and no unit property. The answer also stays in the form's file."
 fact = ["F14"]
 
@@ -701,7 +701,7 @@ type = "choice"
 source = "settings:visibility"
 required = "required"
 why = "Only a restricted KPI needs those reviews, so we ask everyone this one question."
-example = "The ontology holds no such mark, so the filled examples mark their answer as an illustration."
+example = "Limited to the users authorized to see the source report."
 feeds = "No property. The answer stays in the form's file."
 fact = []
 
@@ -734,8 +734,8 @@ source = "settings:status"
 default = "draft"
 required = "required"
 why = "Readers must know whether they can rely on the KPI yet."
-example = "The ontology holds no status of this kind, so the filled examples mark their answer as an illustration."
-feeds = "Recorded on the form; the ontology has no place for it yet (see KNOWN-OPEN-ITEMS.md)."
+example = "Draft, while the Data Owner reviews the measure."
+feeds = "Recorded on the form; the ontology has no place for it yet."
 fact = []
 
 [[question]]
@@ -747,7 +747,7 @@ asked_of = ["data-steward"]
 type = "long_text"
 required = "optional"
 why = "These checks tell readers whether the data is fit to use."
-feeds = "Recorded on the form; the ontology has no place for it yet (see KNOWN-OPEN-ITEMS.md)."
+feeds = "Recorded on the form; the ontology has no place for it yet."
 fact = []
 
 [[question]]
@@ -759,7 +759,7 @@ asked_of = ["data-steward"]
 type = "long_text"
 required = "optional"
 why = "A KPI that nobody reviews is still reported after it has stopped meaning anything."
-feeds = "Recorded on the form; the ontology has no place for it yet (see KNOWN-OPEN-ITEMS.md)."
+feeds = "Recorded on the form; the ontology has no place for it yet."
 fact = []
 
 [[question]]
@@ -772,8 +772,8 @@ type = "list"
 rows = 4
 required = "optional"
 why = "A threshold tells the reader when the number needs attention."
-example = "The Crack Spreads Pricing example leaves this empty: a market indicator has no threshold of its own."
-feeds = "Recorded on the form; the ontology has no place for it yet (see KNOWN-OPEN-ITEMS.md). The closed shape forbids a value on a measure, so a threshold stays in the form's file."
+example = "Leave this blank when the deployment has no threshold."
+feeds = "Recorded on the form; the ontology has no place for it yet. The closed shape forbids a value on a measure, so a threshold stays in the form's file."
 fact = []
 
 [[question]]
@@ -786,7 +786,7 @@ type = "text"
 required = "required"
 ask_when = [{ question = "3.12", answered = true }]
 why = "A threshold changes over time, and a reader must know which one was in force."
-feeds = "Recorded on the form; the ontology has no place for it yet (see KNOWN-OPEN-ITEMS.md)."
+feeds = "Recorded on the form; the ontology has no place for it yet."
 fact = []
 
 # ---- Section 4 -------------------------------------------------------------------------------------------------
@@ -907,7 +907,7 @@ asked_of = ["data-owner"]
 type = "text"
 required = "optional"
 why = "People look for a KPI among others on the same topic."
-example = "The ontology holds no topic, so the filled examples mark their answer as an illustration."
+example = "Refining economics."
 feeds = "No property. The measure list is flat. The answer stays in the form's file."
 fact = []
 
@@ -1112,7 +1112,7 @@ asked_of = ["data-owner"]
 type = "text"
 required = "required"
 why = "One named owner answers for the KPI: what it means, and what is done when it moves."
-feeds = "Recorded on the form; the ontology has no place for it yet (see KNOWN-OPEN-ITEMS.md). The ontology records roles and never a person's name."
+feeds = "Recorded on the form; the ontology has no place for it yet. The ontology records roles and never a person's name."
 fact = []
 
 [[question]]
@@ -1124,7 +1124,7 @@ asked_of = ["data-owner"]
 type = "text"
 required = "required"
 why = "The steward keeps the KPI's facts current and is the first to ask about its data."
-feeds = "Recorded on the form; the ontology has no place for it yet (see KNOWN-OPEN-ITEMS.md). The ontology records roles and never a person's name."
+feeds = "Recorded on the form; the ontology has no place for it yet. The ontology records roles and never a person's name."
 fact = []
 
 # ---- Section 7 -------------------------------------------------------------------------------------------------
@@ -1169,7 +1169,7 @@ source = "settings:platform-layers"
 required = "required"
 ask_when = [{ question = "7.1", is = "@not-in-list" }]
 why = "The full name identifies the view in the deployment."
-example = "Not asked for the filled examples. Their view is in the list, in the metric view layer."
+example = "For a view that is missing from the list, enter example_analytics.pricing.spread_view and select its layer."
 feeds = "The name and local layer for the deployment record."
 fact = ["F26"]
 
@@ -1189,7 +1189,7 @@ rows = 4
 required = "required"
 ask_when = [{ question = "7.1", is = "@not-in-list" }]
 why = "The lineage shows what is affected when a table changes."
-example = "Not asked for the filled examples. An answer would be the gold table example_analytics.pricing.price_observation."
+example = "A deployed input such as example_analytics.pricing.price_observation."
 feeds = "Record the input views or tables in the deployment lineage."
 fact = ["F26"]
 
@@ -1213,7 +1213,7 @@ rows = 4
 required = "required"
 ask_when = [{ question = "7.1", is = "@not-in-list" }]
 why = "It names the systems of record behind the number."
-example = "Not asked for the filled examples. An answer would be a price reporting system and an assessment archive."
+example = "A price reporting system and an assessment archive."
 feeds = "Record the source systems for the view in the deployment."
 fact = ["F26"]
 
@@ -1237,7 +1237,7 @@ required = "required"
 ask_when = [{ question = "7.1", is = "@not-in-list" }, { question = "7.2", is_not = "replica" }]
 ask_when_text = "Required if 7.1 is \"not in the list\" and the layer is not replica"
 why = "A derived product adds business logic, and readers must know that."
-example = "Not asked for the filled examples. An answer would be \"Derived. It defines measures (averages, minimum, maximum, range) over published price observations.\""
+example = "\"Derived. It defines measures (averages, minimum, maximum, range) over published price observations.\""
 feeds = "The deployment classification and its reason stay in the intake record."
 fact = ["F26"]
 
@@ -1256,7 +1256,7 @@ source = "choices:environment"
 required = "required"
 ask_when = [{ question = "7.1", is = "@not-in-list" }]
 why = "The environment helps readers identify the deployed instance."
-example = "Not asked for the filled examples. An answer would be \"Sandbox\"."
+example = "\"Sandbox\"."
 feeds = "Record the deployment environment."
 fact = ["F26"]
 
@@ -1292,7 +1292,7 @@ type = "text"
 required = "required"
 ask_when = [{ question = "7.1", is = "@not-in-list" }]
 why = "The table facts need a source, like the definition."
-example = "Not asked for the filled examples. An answer names the document and its date."
+example = "Pricing data access policy, 2026-10-01."
 feeds = "Keep the evidence and its date with the deployment record."
 fact = ["F26"]
 
@@ -1305,8 +1305,8 @@ asked_of = ["digital-it"]
 type = "text"
 required = "optional"
 why = "It tells a builder how to read the KPI without opening the view by hand."
-example = "The ontology holds no access path, so the filled examples leave this empty."
-feeds = "Recorded on the form; the ontology has no place for it yet (see KNOWN-OPEN-ITEMS.md)."
+example = "Daily price file, documented in the deployment's file-feed register."
+feeds = "Recorded on the form; the ontology has no place for it yet."
 fact = []
 
 # ---- Domain activation -----------------------------------------------------------------------------------------
@@ -1755,7 +1755,7 @@ type = "choice"
 source = "system-sources"
 required = "required"
 ask_when = [{ question = "R2", is = "system" }]
-help = "The list holds the documents the system module already cites. A document that is not in the list needs a specialist first."
+help = "The list holds documents cited by the systems available to this pack. Ask the deployment maintainer about a missing source."
 why = "Every system of the ontology is named by a document that a reader can check."
 feeds = "`sys:namedBy`, and `dcterms:source`."
 fact = []
@@ -1797,7 +1797,7 @@ type = "choice"
 source = "table-sources"
 required = "required"
 ask_when = [{ question = "R2", is = "table" }]
-help = "The list holds the documents that record the module's tables. A document that is not in the list needs a specialist first."
+help = "The list holds documents that record tables available to this pack. Ask the deployment maintainer about a missing source."
 why = "Every table of the ontology is recorded by a document that a reader can check."
 feeds = "`dcterms:source`."
 fact = []
