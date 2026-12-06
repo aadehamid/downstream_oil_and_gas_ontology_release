@@ -15,26 +15,35 @@ import build_index
 PROJECT = Path(__file__).resolve().parents[2]
 REGRESSION = PROJECT / "regression"
 sys.path.insert(0, str(PROJECT / "validation"))
-from dsbp_checks import competency_questions  # noqa: E402
+from dsbp_checks import competency_questions, read_answer  # noqa: E402
 
 
 def validate_query_coverage(cases, regression):
     counts = Counter(query for case in cases.values() for query in case["queries"])
     queries = {path.stem for path in (regression / "queries").glob("*.rq")}
     answers = {path.stem for path in (regression / "answers").glob("*.csv")}
+    controls = set()
+    for name, case in cases.items():
+        for query, fixture in case.get("empty_result_controls", {}).items():
+            if query not in case["queries"] or not isinstance(fixture, str) or not fixture:
+                raise ValueError(f"{name}: invalid empty-result control for {query}.")
+            controls.add(query)
+    control_answers = {path.stem for path in (regression / "control-answers").glob("*.csv")}
     differences = {
         "unassigned queries": queries - counts.keys(),
         "unknown queries": counts.keys() - queries,
         "duplicate assignments": {name for name, count in counts.items() if count > 1},
         "missing answers": queries - answers,
         "answers without queries": answers - queries,
+        "missing control answers": controls - control_answers,
+        "answers without controls": control_answers - controls,
     }
     problems = [f"{kind}: {', '.join(sorted(names))}" for kind, names in differences.items() if names]
     if not counts or problems:
         raise ValueError("\n".join(problems) or "The regression needs at least one query.")
 
 
-def scoped_graph(case, modules):
+def scoped_graph(case, modules, *, extra_fixtures=()):
     named = case.get("named_modules", [])
     graph = Dataset() if named else Graph()
     data = graph.default_graph if named else graph
@@ -43,12 +52,34 @@ def scoped_graph(case, modules):
     for module in named:
         context = graph.graph(URIRef(build_index.MODULE_NAMESPACE + module))
         context += modules[module]
-    for path in case.get("fixtures", []):
+    for path in (*case.get("fixtures", ()), *extra_fixtures):
         fixture = PROJECT / path
         if not fixture.resolve().is_relative_to(PROJECT) or not fixture.is_file():
             raise ValueError(f"Expected a project fixture: {path}")
         data.parse(fixture, format="turtle")
     return graph
+
+
+def case_findings(case, modules, regression):
+    queries = regression / "queries"
+    answers = regression / "answers"
+    control_answers = regression / "control-answers"
+    findings = []
+    controlled = set()
+    for question, fixture in case.get("empty_result_controls", {}).items():
+        head, rows = read_answer(answers / f"{question}.csv")
+        _, violations = read_answer(control_answers / f"{question}.csv")
+        if not head or rows or not violations:
+            findings.append(f"{question}: expected a header-only release answer and a nonempty control answer.")
+            continue
+        graph = scoped_graph(case, modules, extra_fixtures=(fixture,))
+        problems = competency_questions(graph, queries, control_answers, [question])
+        if problems:
+            findings.extend(f"Control for {question}: {problem}" for problem in problems)
+        else:
+            controlled.add(question)
+    return findings + competency_questions(scoped_graph(case, modules), queries, answers, case["queries"],
+                                           control_checked=frozenset(controlled))
 
 
 def query_description(path):
@@ -108,9 +139,7 @@ def run(release, index_path, *, preview=False, question=None, limit=20):
     count = 0
     for name, case in cases.items():
         questions = case["queries"]
-        problems = competency_questions(
-            scoped_graph(case, modules), REGRESSION / "queries", REGRESSION / "answers", questions
-        )
+        problems = case_findings(case, modules, REGRESSION)
         count += len(questions)
         failures.extend(problems)
         if problems:

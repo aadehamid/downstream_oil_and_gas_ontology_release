@@ -53,3 +53,35 @@ def test_question_displays_named_graph_labels_unbound_values_and_full_count(tmp_
     assert capsys.readouterr().out.splitlines() == [
         "Which parties have labels?", "2 row(s)", "  party | missing", "  First party | -",
     ]
+
+
+def test_zero_result_query_checks_the_exact_control_and_the_clean_case(tmp_path):
+    question = "q14b-processes-are-not-measures"
+    actual_case = json.loads((replay.REGRESSION / "cases.json").read_bytes())["kpi"]
+    case = {"modules": ["core", "kpi"], "queries": [question],
+            "empty_result_controls": actual_case["empty_result_controls"]}
+    modules = {"core": Graph(), "kpi": Graph()}
+
+    for folder, suffix in (("queries", ".rq"), ("answers", ".csv"), ("control-answers", ".csv")):
+        (tmp_path / folder).mkdir()
+        relative = f"{folder}/{question}{suffix}"
+        (tmp_path / relative).write_bytes((replay.REGRESSION / relative).read_bytes())
+    assert replay.case_findings(case, modules, tmp_path) == []
+
+    focus = URIRef("https://example.org/dsbp/regression/unexpected-published-overlap")
+    modules["core"].add((focus, SKOS.inScheme, URIRef(replay.build_index.MODULE_NAMESPACE + "core")))
+    modules["kpi"].add((focus, RDF.type, URIRef("https://w3id.org/ds-bp/ontology/MeasureDefinition")))
+    assert any("not expected" in problem for problem in replay.case_findings(case, modules, tmp_path))
+    modules["core"].remove((focus, None, None))
+
+    path = tmp_path / "queries" / f"{question}.rq"
+    path.write_text("SELECT ?process WHERE { VALUES ?process {} }")
+    assert any(problem.startswith(f"Control for {question}:")
+               for problem in replay.case_findings(case, modules, tmp_path))
+
+    path = tmp_path / "control-answers" / f"{question}.csv"
+    path.write_text("process\n")
+    assert any("nonempty control answer" in problem for problem in replay.case_findings(case, modules, tmp_path))
+    path.unlink()
+    with pytest.raises(ValueError, match=f"missing control answers: {question}"):
+        replay.validate_query_coverage({"kpi": case}, tmp_path)

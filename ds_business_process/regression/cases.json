@@ -90,13 +90,17 @@
     ],
     "queries": [
       "q13c-measure-natures",
+      "q14b-processes-are-not-measures",
       "q27b-typical-kpis",
       "q28-measure-population",
       "q32b-crack-is-not",
       "q33b-measure-of-process",
       "q33c-waiting-links",
       "q34b-measure-components"
-    ]
+    ],
+    "empty_result_controls": {
+      "q14b-processes-are-not-measures": "regression/fixtures/process-measure-overlap.ttl"
+    }
   },
   "party": {
     "modules": [

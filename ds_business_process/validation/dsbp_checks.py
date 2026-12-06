@@ -1272,12 +1272,13 @@ def answer_rows(graph: rdflib.Graph, query: str) -> tuple[list[str], list[tuple]
     return names, [tuple(_cell(r[v]) for v in result.vars) for r in result]
 
 
-def competency_questions(graph: rdflib.Graph, queries: Path, answers: Path, only: list[str] | None = None) -> list[str]:
+def competency_questions(graph: rdflib.Graph, queries: Path, answers: Path, only: list[str] | None = None,
+                         *, control_checked: frozenset[str] = frozenset()) -> list[str]:
     """Each `*.rq` under ``queries`` has an answer file of the same name under ``answers`` (`.csv`: a header of the
     query's variables, then one row per expected result, values as IRIs or literal text), and the query run on the
-    graph returns exactly those rows, in any order. Missing files and invalid queries fail. Only the KPI waiting list
-    may expect zero rows, and only when the graph has no waiting notes. ``only`` names the queries a module's manifest
-    lists for its questions: only those run, each must exist, and the folder's other files belong to other modules."""
+    graph returns exactly those rows, in any order. Missing files and invalid queries fail. An empty answer
+    requires a passing counterexample in ``control_checked``. The KPI waiting list has its own check for waiting
+    notes. With ``only``, run the listed queries and require that they all exist."""
     fails = []
     qs = {p.stem: p for p in sorted(queries.glob("*.rq"))}
     ans = {p.stem: p for p in sorted(answers.glob("*.csv"))}
@@ -1293,7 +1294,8 @@ def competency_questions(graph: rdflib.Graph, queries: Path, answers: Path, only
             fails.append(f"V9: query {name}.rq has no answer file")
             continue
         head, want = read_answer(ans[name])
-        if not want and (name != "q33c-waiting-links" or head != ["notation"]):
+        waiting_list = name == "q33c-waiting-links" and head == ["notation"]
+        if not want and not (head and (name in control_checked or waiting_list)):
             fails.append(f"V9: answer {name}.csv records no rows, which would prove nothing")
             continue
         try:
