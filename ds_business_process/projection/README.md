@@ -34,7 +34,7 @@ Use the complete package selection that was reviewed for the rehearsal. The pin 
 
 For a file-only plan, prepare `plan-template.json` in the operator directory. Put the effective projection profile from the preflight beside the template. The version pins in that profile must match the pin file. Supply the Java runtime and the ROBOT jar pinned by the bundled skill if the plan needs to include the reasoning step. [ROBOT prerequisite](../../skills/ontology-to-lpg/references/running.md)
 
-```json
+```json skip reason="illustration: save this example as the operator template"
 {
   "projection_config": "projection-config.json",
   "robot_jar": "robot.jar",
