@@ -7,6 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import build_index
+import projection_preflight as preflight
 from run_indexed_projection import OUTPUTS, STEPS
 
 RECEIPT = "indexed-projection.json"
@@ -39,14 +40,39 @@ def verify_receipt(receipt, index_bytes, skill_bytes):
     return outputs
 
 
-def verified_retained(release, index_bytes):
+def verify_selection(release, index_bytes, *, preview):
+    index = build_index.verify_index_bytes(release, index_bytes, allow_preview=preview)
+    if set(index["modules"]) != build_index.MODULES:
+        raise ValueError("Projection retention needs the complete reference package selection.")
+    if preview != index.get("preview", False):
+        raise ValueError("Use --preview only with a marked preview index.")
+    path = preflight.PROJECT / "migration/skills-source.json"
+    expected = build_index.read_regular(path)
+    preflight.skills.verify(release, path, allow_preview=preview)
+    staged = build_index.read_package_file(release, "migration/skills-source.json")
+    if expected != staged or build_index.read_regular(path) != expected:
+        raise ValueError("The checked skill receipt changed during projection verification.")
+    return expected
+
+
+def require_exact_directory(root, expected):
+    if root.is_symlink() or not root.is_dir() or {path.name for path in root.iterdir()} != expected:
+        raise ValueError(f"Unexpected files or layout in the offline projection directory: {root}")
+
+
+def verified_retained(release, index_bytes, *, preview=False):
     """Verify the two retained files against the selected release and staged skills."""
-    if not (release / DESTINATION).exists() and not (release / DESTINATION).is_symlink():
+    release = build_index.operator_directory(release)
+    directory = release / DESTINATION
+    if directory.parent.is_symlink():
+        raise ValueError("The projection directory must be inside the assembled bundle.")
+    if not directory.exists() and not directory.is_symlink():
         return {}
+    require_exact_directory(directory, {RECEIPT, INFERRED})
     receipt_path = f"{DESTINATION}/{RECEIPT}"
     inferred_path = f"{DESTINATION}/{INFERRED}"
     receipt = json.loads(build_index.read_package_file(release, receipt_path))
-    skill = build_index.read_package_file(release, "migration/skills-source.json")
+    skill = verify_selection(release, index_bytes, preview=preview)
     outputs = verify_receipt(receipt, index_bytes, skill)
     inferred = build_index.read_package_file(release, inferred_path)
     if sha256(inferred).hexdigest() != outputs[f"projection/{INFERRED}"]:
@@ -58,9 +84,9 @@ def retain(run, release, index_path, *, preview=False):
     release = build_index.operator_directory(release)
     run = build_index.operator_directory(run)
     index_bytes = build_index.read_operator_file(index_path)
-    build_index.verify_index_bytes(release, index_bytes, allow_preview=preview)
+    skill = verify_selection(release, index_bytes, preview=preview)
+    require_exact_directory(run / "projection", set(OUTPUTS))
     receipt_bytes = build_index.read_package_file(run, RECEIPT)
-    skill = build_index.read_package_file(release, "migration/skills-source.json")
     receipt = json.loads(receipt_bytes)
     outputs = verify_receipt(receipt, index_bytes, skill)
     if (build_index.read_package_file(run, "package-index.json") != index_bytes
@@ -73,7 +99,9 @@ def retain(run, release, index_path, *, preview=False):
     if sha256(inferred).hexdigest() != outputs[f"projection/{INFERRED}"]:
         raise ValueError("The offline inferred RDF changed while preparing the retained copy.")
     destination = release / DESTINATION
-    if destination.resolve() != destination or destination.exists() or destination.is_symlink():
+    for protected in (preflight.PROJECT.parent, run):
+        build_index.protect_output_paths([destination], (), protected)
+    if (destination.parent.is_symlink() or destination.exists() or destination.is_symlink()):
         raise ValueError("Use a bundle with a new projection/offline directory.")
     destination.parent.mkdir(exist_ok=True)
     with TemporaryDirectory(dir=destination.parent) as scratch:
@@ -87,8 +115,9 @@ def retain(run, release, index_path, *, preview=False):
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    for name in ("run", "release-tree", "index"):
-        parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--run", type=Path, required=True)
+    parser.add_argument("--release-tree", type=Path, required=True)
+    parser.add_argument("--index", type=Path, required=True)
     parser.add_argument("--preview", action="store_true")
     args = parser.parse_args()
     try:

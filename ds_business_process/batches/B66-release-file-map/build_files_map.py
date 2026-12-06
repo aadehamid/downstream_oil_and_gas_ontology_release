@@ -236,16 +236,14 @@ def verified_intake_targets(root, index, *, preview):
     return {f"kpi-intake/{name}": f"intake/{name}" for name in INTAKE_MIGRATIONS}
 
 
-def verified_projection_targets(release, index):
+def verified_projection_targets(release, index, *, preview):
     scripts = str(HERE.parent / "B72-release-package-inputs")
     sys.path.insert(0, scripts)
     try:
-        from retain_projection_outputs import verified_retained
+        from retain_projection_outputs import build_index, verified_retained
     finally:
         sys.path.remove(scripts)
-    if index.resolve() != index or not index.is_file():
-        raise ValueError("Projection verification needs the regular selected package index.")
-    return verified_retained(release, index.read_bytes())
+    return verified_retained(release, build_index.read_operator_file(index), preview=preview)
 
 
 def package_alias(row):
@@ -397,7 +395,7 @@ def main():
             skill_modes = verified_skill_targets(release, repo, tracked, preview=marked_preview)
             aliases.update({path: path for path in skill_modes})
             if any(path in PROJECTION_MIGRATIONS for path in (row["path"] for row in rows)):
-                aliases.update(verified_projection_targets(release, args.package_index.resolve()))
+                aliases.update(verified_projection_targets(release, args.package_index, preview=marked_preview))
         resolved, missing, findings = audit(
             rows, expected, repo, release, aliases, tracked_targets=tracked, predecessor_modes=predecessor_modes,
             skill_modes=skill_modes)
