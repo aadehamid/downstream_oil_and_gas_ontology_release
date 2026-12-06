@@ -125,6 +125,8 @@ def test_transfer_checks_the_recorded_plan_and_rdf_in_a_moved_run(tmp_path, monk
     graph_iri = retention.build_index.MODULE_NAMESPACE + "core/1.0.0-rc.1"
     data = (f"<{retention.build_index.MODULE_NAMESPACE}core> a <http://www.w3.org/2002/07/owl#Ontology> ; "
             f"<http://www.w3.org/2002/07/owl#versionIRI> <{graph_iri}> .\n").encode()
+    asserted = f"<urn:asserted> <{RDF.type}> <urn:category> .\n".encode()
+    data += asserted
     (release / content_path).parent.mkdir(parents=True)
     (release / content_path).write_bytes(data)
     index["inputs"] = [{"module": "core", "version": "1.0.0-rc.1", "path": content_path,
@@ -173,7 +175,7 @@ def test_transfer_checks_the_recorded_plan_and_rdf_in_a_moved_run(tmp_path, monk
                "shapes": [{"path": str(recorded / shape_path), "sha256": sha256(shape).hexdigest()}]}
     project = {"inputs": {"../derived/core.ttl": derived_hash}, "shapes": {"../" + shape_path: sha256(shape).hexdigest()},
                **manifest_settings, "shapes_fingerprint": sha256(shape).hexdigest(),
-               "loadable_triples": 2, "inferred_triples": 1}
+               "loadable_triples": 3, "inferred_triples": 1}
     inferred = f"<urn:s> <{RDF.type}> <urn:o> .\n".encode()
     loadable = b"".join(line + b"\n" for line in sorted(
         Graph().parse(data=data, format="turtle").serialize(format="nt", encoding="utf-8").splitlines()))
@@ -233,6 +235,33 @@ def test_transfer_checks_the_recorded_plan_and_rdf_in_a_moved_run(tmp_path, monk
 
     del config["neo4j_env"]
     receipt["runConfigSha256"] = write("offline-run.json", config)
+
+    receipt["outputs"]["projection/reasoned.ttl"] = write("projection/reasoned.ttl", b"@prefix broken")
+    write(retention.RECEIPT, receipt)
+    with pytest.raises(ValueError, match="Invalid recorded projection Turtle: projection/reasoned.ttl"):
+        retention.retain(run, release, index_path, preview=True)
+
+    project["inferred_triples"] = 0
+    project["input_fingerprint"] = sha256(loadable).hexdigest()
+    receipt["outputs"]["projection/projection-manifest.json"] = write("projection/projection-manifest.json", project)
+    receipt["outputs"]["projection/inferred.nt"] = write("projection/inferred.nt", b"")
+    for reasoned in (b"", data.removesuffix(asserted)):
+        receipt["outputs"]["projection/reasoned.ttl"] = write("projection/reasoned.ttl", reasoned)
+        write(retention.RECEIPT, receipt)
+        with pytest.raises(ValueError, match="reasoned graph is empty or omits asserted"):
+            retention.retain(run, release, index_path, preview=True)
+
+    project["inferred_triples"] = 1
+    project["input_fingerprint"] = sha256(loadable + inferred).hexdigest()
+    receipt["outputs"]["projection/projection-manifest.json"] = write("projection/projection-manifest.json", project)
+    receipt["outputs"]["projection/inferred.nt"] = write("projection/inferred.nt", inferred)
+    receipt["outputs"]["projection/reasoned.ttl"] = write("projection/reasoned.ttl", data + inferred)
     write(retention.RECEIPT, receipt)
     assert retention.retain(run, release, index_path, preview=True) == saved
     assert (saved / retention.INFERRED).read_bytes() == inferred
+
+
+def test_canonical_inference_file_can_be_empty():
+    assert len(retention.verified_ntriples(b"")) == 0
+    with pytest.raises(ValueError, match="sorted canonical triples"):
+        retention.verified_ntriples(b"\n")

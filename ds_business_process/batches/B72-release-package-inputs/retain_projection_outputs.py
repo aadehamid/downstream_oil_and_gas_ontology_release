@@ -11,6 +11,7 @@ from tempfile import TemporaryDirectory
 from rdflib import Graph, URIRef
 from rdflib.exceptions import ParserError
 from rdflib.namespace import OWL, RDF, RDFS
+from rdflib.plugins.parsers.notation3 import BadSyntax
 
 import build_index
 import projection_preflight as preflight
@@ -96,7 +97,7 @@ def verified_ntriples(content):
         data = Graph().parse(data=content, format="nt")
     except (ParserError, UnicodeError) as error:
         raise ValueError("Invalid offline N-Triples.") from error
-    canonical = data.serialize(format="nt", encoding="utf-8").splitlines()
+    canonical = [line for line in data.serialize(format="nt", encoding="utf-8").splitlines() if line.strip()]
     if content != b"".join(line + b"\n" for line in sorted(canonical)):
         raise ValueError("Offline N-Triples must be sorted canonical triples without duplicates.")
     return data
@@ -227,14 +228,20 @@ def verify_working_evidence(run, release, index_bytes, receipt, skill):
 
     def recorded_graph(name):
         path = f"projection/{name}"
-        return preflight.derived.rdf11_strings(Graph().parse(
-            data=checked(path, receipt["outputs"][path]), format="turtle"))
+        content = checked(path, receipt["outputs"][path])
+        try:
+            graph = Graph().parse(data=content, format="turtle")
+        except (ParserError, BadSyntax, UnicodeError) as error:
+            raise ValueError(f"Invalid recorded projection Turtle: {path}") from error
+        return preflight.derived.rdf11_strings(graph)
 
     asserted = set(preflight.derived.rdf11_strings(asserted_graph))
     merged = set(recorded_graph("merged.ttl"))
     if asserted != merged or set(preflight.derived.rdf11_strings(verified_ntriples(loadable))) != merged:
         raise ValueError("The merged or loadable RDF differs from the verified derived graphs.")
     reasoned = set(recorded_graph("reasoned.ttl"))
+    if not reasoned or any(kept_inference(triple) for triple in merged - reasoned):
+        raise ValueError("The reasoned graph is empty or omits asserted named type or subclass facts.")
     expected_inferred = {triple for triple in reasoned - merged if kept_inference(triple)}
     if set(verified_ntriples(inferred)) != expected_inferred:
         raise ValueError("The inferred RDF differs from the kept inferences of the recorded reasoned graph.")
