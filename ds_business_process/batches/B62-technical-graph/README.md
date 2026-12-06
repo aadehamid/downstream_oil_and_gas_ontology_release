@@ -6,6 +6,10 @@ Question 45 follows recorded derivations from a reported output to its input ver
 
 OpenLineage's version 1-2-0 quality assertion schema distinguishes a failed check from a test that could not be evaluated or did not run. Question 46 uses the latest completed run that wrote an asset and belongs to its recorded builder. The fixture returns a failed warning, an explicitly unknown result and an asset with no recorded check. Question 47 distinguishes downstream reachability from a recorded direct derivation. The term map accounts for the 43 predecessor terms. The remaining file migration dispositions and the release package remain open. [OpenLineage quality assertion schema](https://openlineage.io/spec/facets/1-2-0/DataQualityAssertionsDatasetFacet.json)
 
+## Validate technical asset links
+
+The measure lineage fixture includes a metric view, a source database and a check definition. A metric view names at least one measure definition that it computes. A source database that declares a source system links to an identified System. A check definition that declares its scope links to identified data objects. These constraints enforce the local concept definitions. SHACL supplies the validation rules for the links. Observations recorded separately can describe the outcome of a check, including an unknown outcome. [Technical Graph shapes](../../ontology/technical-graph/technical-graph-shapes.ttl) · [W3C SHACL](https://www.w3.org/TR/shacl/) · [OpenLineage quality assertions](https://openlineage.io/docs/spec/facets/dataset-facets/data_quality_assertions/)
+
 ## Deployed object accountability
 
 [Question 49](../../regression/queries/q49-who-answers.rq) traces a deployed data object to a role accountable for the Core process that produces its data product. The [synthetic deployment fixture](fixtures/deployed-accountability.ttl) supplies the design links, production links and RACI assignments. Load it with Core, Organization, Value Stream, Data Product and Technical Graph to reproduce the [expected answers](../../regression/answers/q49-who-answers.csv). For a real deployment, use the assignments and design links recorded by that deployment.

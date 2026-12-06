@@ -32,7 +32,8 @@ ex:calculation a prov:Activity ;
     prov:used ex:directInput, ex:qualifiedInput, ex:otherInput .
 
 ex:job a dsbp:Job .
-ex:metricsAsset a dsbp:Table .
+ex:metricsAsset a dsbp:MetricView ;
+    dsbp:implements measure:DSBP-M-000001 .
 ex:otherAsset a dsbp:Table .
 ex:sourceAsset a dsbp:Table .
 ex:otherSource a dsbp:Table .
@@ -44,3 +45,11 @@ ex:downstreamAsset a dsbp:Table .
 ex:downstreamOutput a prov:Entity ;
     dsbp:versionOf ex:downstreamAsset ;
     prov:wasDerivedFrom ex:publishedOutput .
+
+ex:sourceDatabase a dsbp:SourceDatabase ;
+    dsbp:standsFor ex:sourceSystem .
+
+ex:sourceSystem a dsbp:System .
+
+ex:inputCheck a dsbp:QualityCheck ;
+    dsbp:checks ex:sourceAsset .

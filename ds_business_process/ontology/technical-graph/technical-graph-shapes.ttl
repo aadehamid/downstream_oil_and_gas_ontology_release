@@ -96,3 +96,36 @@ shp:DataVersion a sh:NodeShape ;
             sh:path dsbp:versionOf ] ;
     sh:targetSubjectsOf dsbp:versionOf .
 
+
+shp:MetricView a sh:NodeShape ;
+    sh:class dsbp:MetricView ;
+    sh:property shp:MetricView-implements ;
+    sh:targetClass dsbp:MetricView ;
+    sh:targetSubjectsOf dsbp:implements .
+
+shp:MetricView-implements a sh:PropertyShape ;
+    sh:class dsbp:MeasureDefinition ;
+    sh:message "A metric view names at least one measure definition it computes." ;
+    sh:minCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:path dsbp:implements .
+
+shp:SourceSystemLink a sh:NodeShape ;
+    sh:class dsbp:SourceDatabase ;
+    sh:property shp:SourceSystemLink-system ;
+    sh:targetSubjectsOf dsbp:standsFor .
+
+shp:SourceSystemLink-system a sh:PropertyShape ;
+    sh:class dsbp:System ;
+    sh:nodeKind sh:IRI ;
+    sh:path dsbp:standsFor .
+
+shp:CheckScope a sh:NodeShape ;
+    sh:class dsbp:QualityCheck ;
+    sh:property shp:CheckScope-object ;
+    sh:targetSubjectsOf dsbp:checks .
+
+shp:CheckScope-object a sh:PropertyShape ;
+    sh:class dsbp:DataObject ;
+    sh:nodeKind sh:IRI ;
+    sh:path dsbp:checks .

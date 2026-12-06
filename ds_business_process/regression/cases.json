@@ -246,6 +246,7 @@
       "q46a-latest-recorded-refresh",
       "q47a-observed-technical-impact"
     ],
+    "default_graph_shapes": ["technical-graph"],
     "fixtures": [
       "batches/B62-technical-graph/fixtures/measure-lineage.ttl",
       "batches/B62-technical-graph/fixtures/refresh-outcomes.ttl"
