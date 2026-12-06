@@ -6,6 +6,7 @@ from importlib.metadata import version
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -15,6 +16,8 @@ import projection_preflight as preflight
 
 
 DRIVER = "skills/ontology-to-lpg/scripts/run_projection.py"
+REFERENCE_PROFILE = Path("projection/reference-profile.json")
+SKILL_SOURCE = Path("migration/skills-source.json")
 STEPS = ("project", "graph-type")
 OUTPUTS = ("merged.ttl", "reasoned.ttl", "loadable.nt", "inferred.nt", "projection-manifest.json",
            "run-manifest.json", "shapes-in-graph.ttl", "graph-type.cypher")
@@ -32,7 +35,8 @@ def checked_copy(root, name, expected, destination):
 def operator_tool_paths():
     root = Path(__file__).resolve().parents[3]
     paths = [Path(__file__), Path(preflight.__file__), Path(preflight.derived.__file__),
-             Path(build_index.__file__), Path(build_index.selector.__file__), Path(preflight.skills.__file__)]
+             Path(build_index.__file__), Path(build_index.selector.__file__), Path(preflight.skills.__file__),
+             Path(__file__).with_name("retain_projection_outputs.py")]
     return {path.resolve().relative_to(root).as_posix(): path for path in paths}
 
 
@@ -40,6 +44,32 @@ def operator_tools():
     """Identify source-checkout code separately from the indexed package commit."""
     return {name: sha256(build_index.read_regular(path)).hexdigest() for name, path in operator_tool_paths().items()}
 
+
+
+def committed_files(commit, names):
+    """Read regular projection inputs from the package index's Git tree."""
+    if not isinstance(commit, str) or re.fullmatch(r"[0-9a-f]{40}", commit) is None:
+        raise ValueError("The projection source commit must be a full Git SHA.")
+    repo = preflight.PROJECT.parent
+    paths = tuple(names)
+    try:
+        metadata = {name: preflight.skills.tracked(repo, commit, name).get(name) for name in paths}
+        if not all(metadata.get(name) for name in paths):
+            raise ValueError("A committed projection input is missing from the package source tree.")
+        return {name: preflight.skills.git(repo, "cat-file", "blob", metadata[name][1]) for name in paths}
+    except subprocess.CalledProcessError as error:
+        raise ValueError(f"Cannot read the committed projection inputs for {commit}.") from error
+
+
+def committed_projection(index):
+    """Return the effective profile, the operator hashes, and the skill recipe for this selection."""
+    tools = operator_tool_paths()
+    profile_path = (Path(preflight.PROJECT.name) / REFERENCE_PROFILE).as_posix()
+    recipe_path = (Path(preflight.PROJECT.name) / SKILL_SOURCE).as_posix()
+    blobs = committed_files(index["commit"], (*tools, profile_path, recipe_path))
+    versions = {row["module"]: row["version"] for row in index["inputs"]}
+    effective = preflight.effective_profile(blobs[profile_path], versions)
+    return effective, {name: sha256(blobs[name]).hexdigest() for name in tools}, blobs[recipe_path]
 
 def runtime():
     java = subprocess.run(["java", "-version"], capture_output=True, text=True, check=True).stderr.splitlines()
@@ -100,9 +130,15 @@ def run(bundle, index_path, profile, authority, robot, out, *, preview=False, ca
     bundle = build_index.operator_directory(bundle)
     index_bytes = build_index.read_operator_file(index_path)
     index = build_index.verify_index_bytes(bundle, index_bytes, allow_preview=preview)
-    tool_hashes = operator_tools()
-    receipt = preflight.PROJECT / "migration/skills-source.json"
-    receipt_bytes = build_index.read_regular(receipt)
+    expected_profile, tool_hashes, receipt_bytes = committed_projection(index)
+    if operator_tools() != tool_hashes:
+        raise ValueError("The projection tools differ from the selected source commit.")
+    versions = {row["module"]: row["version"] for row in index["inputs"]}
+    if preflight.effective_profile(build_index.read_operator_file(profile), versions) != expected_profile:
+        raise ValueError("Use the projection reference profile committed with the package index.")
+    receipt = preflight.PROJECT / SKILL_SOURCE
+    if build_index.read_regular(receipt) != receipt_bytes:
+        raise ValueError("The skill recipe differs from the selected source commit.")
     receipt_hash = sha256(receipt_bytes).hexdigest()
     out = Path(out).absolute()
     build_index.protect_output_paths([out], (), bundle)
@@ -121,6 +157,8 @@ def run(bundle, index_path, profile, authority, robot, out, *, preview=False, ca
     index_hash = sha256(index_bytes).hexdigest()
     phase = "preview" if preview else "candidate" if candidate else "issued"
     verify_derived_selection(proof, index, index_hash, receipt_hash, phase)
+    if proof["profileSha256"] != sha256(expected_profile).hexdigest():
+        raise ValueError("The derived profile differs from the committed projection profile.")
 
     # The driver reads derived files. The source package identity and its original RDF, shape
     # and catalog hashes are kept in an independent copy of the exact verified index.
@@ -194,6 +232,7 @@ def run(bundle, index_path, profile, authority, robot, out, *, preview=False, ca
         "phase": proof["phase"], "sourceCommit": index["commit"], "sourceIndexSha256": index_hash,
         "skillReceiptSha256": receipt_hash, "derivedInputsSha256": input_hashes[proof_path],
         "runConfigSha256": input_hashes[config], "robotSha256": robot_hash,
+        "profileSha256": proof["profileSha256"],
         "runtime": versions, "operatorTools": tool_hashes, "steps": list(STEPS),
         "packageRecords": {path.relative_to(out).as_posix(): expected
                            for path, expected in input_hashes.items()

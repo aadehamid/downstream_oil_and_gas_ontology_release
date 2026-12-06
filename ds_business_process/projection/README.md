@@ -63,7 +63,7 @@ Expect `project` and `graph-type` to be marked to run. The plan skips every othe
 
 ## Build the projection from the verified package selection
 
-From the source checkout, set `index` to the index for the selected bundle, `authority` to the HTTPS authority for generated identifiers, `robot` to the pinned ROBOT jar and `output` to a new directory outside the checkout and package. Pass `--preview` for an explicitly marked preview. Use `--candidate` for an unmarked prerelease selection. Omit both flags for issued packages.
+From the checkout for the commit named in the package index, set `index` to the index for the selected bundle, `authority` to the HTTPS authority for generated identifiers, `robot` to the pinned ROBOT jar and `output` to a new directory outside the checkout and package. Pass `--preview` for an explicitly marked preview. Use `--candidate` for an unmarked prerelease selection. Omit both flags for issued packages.
 
 ```sh usage=ds_business_process/batches/B72-release-package-inputs/run_indexed_projection.py
 uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 python -B \
@@ -74,7 +74,7 @@ uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigrap
 
 The command copies the verified index to `package-index.json`. It keeps the original manifests, catalogs and shapes under `source-records/` and writes the reversible RDF copy under `derived/`. The two projection steps use that copy with the original shapes.
 
-Read `indexed-projection.json` for the source commit, the input and output hashes, and the tools used. The projection manifest records the ROBOT and ELK versions specified in the reference profile. The completion receipt binds the exact jar and the receipt for the staged driver. The command writes it after both steps pass and their manifests agree with the selected inputs. A failed run can leave diagnostic files without this record. Use a new directory for each retry. The clean-store load, comparison and reset rehearsal remains outstanding.
+Read `indexed-projection.json` for the source commit, the input and output hashes, and the tools used. The projection manifest records the ROBOT and ELK versions specified in the reference profile. The completion receipt binds the effective profile, the committed operator scripts, the exact jar, and the receipt for the staged driver. The command writes it after both steps pass and their manifests agree with the selected inputs. Retention checks the profile and script hashes against the indexed Git tree. A failed run can leave diagnostic files without this record. Use a new directory for each retry. The clean-store load, comparison and reset rehearsal remains outstanding.
 
 The driver writes an advisory statement and an omission list in `projection/graph-type.cypher`. It generates that file without sending the statement to Neo4j. Applying graph types requires Neo4j Enterprise Edition with Cypher 25. Neo4j introduced graph types in 2026.02 and made them generally available in 2026.06. A graph type constrains only its listed elements. Check the omissions before you rely on a constraint in the graph. [Neo4j Graph Type reference](https://neo4j.com/docs/cypher-manual/25/schema/graph-types/)
 

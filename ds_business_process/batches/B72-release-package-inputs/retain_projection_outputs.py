@@ -6,6 +6,8 @@ from hashlib import sha256
 import json
 import re
 from pathlib import Path
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
 
 from rdflib import Graph, URIRef
@@ -20,8 +22,8 @@ import run_indexed_projection as indexed
 RECEIPT = "indexed-projection.json"
 INFERRED = "inferred.nt"
 DESTINATION = "projection/offline"
-REFERENCE_PROFILE = Path("projection/reference-profile.json")
-HASH_FIELDS = {"sourceIndexSha256", "skillReceiptSha256", "derivedInputsSha256", "runConfigSha256", "robotSha256"}
+REFERENCE_PROFILE = indexed.REFERENCE_PROFILE
+HASH_FIELDS = {"sourceIndexSha256", "skillReceiptSha256", "derivedInputsSha256", "runConfigSha256", "robotSha256", "profileSha256"}
 RECEIPT_FIELDS = HASH_FIELDS | {"phase", "sourceCommit", "steps", "runtime", "operatorTools", "packageRecords", "outputs"}
 RUNTIME_FIELDS = {"python", "java", "rdflib", "pyshacl", "pyoxigraph"}
 
@@ -68,7 +70,11 @@ def verify_receipt(receipt, index_bytes, skill_bytes):
     if (not isinstance(outputs, dict) or set(outputs) != {f"projection/{name}" for name in indexed.OUTPUTS}
             or not all(map(digest, outputs.values()))):
         raise ValueError("Projection receipt does not record the complete offline output set.")
-    return outputs
+    profile, tools, recipe = indexed.committed_projection(index)
+    if (receipt["profileSha256"] != sha256(profile).hexdigest() or receipt["operatorTools"] != tools
+            or skill_bytes != recipe):
+        raise ValueError("Projection profile, operator tools or skill recipe differ from the selected source commit.")
+    return outputs, profile
 
 
 def verify_selection(release, index_bytes, *, preview):
@@ -123,7 +129,7 @@ def verified_retained(release, index_bytes, *, preview=False):
     inferred_path = f"{DESTINATION}/{INFERRED}"
     receipt = read_receipt(build_index.read_package_file(release, receipt_path))
     skill = verify_selection(release, index_bytes, preview=preview)
-    outputs = verify_receipt(receipt, index_bytes, skill)
+    outputs, _ = verify_receipt(receipt, index_bytes, skill)
     verify_robot_pin(release, receipt, skill)
     inferred = build_index.read_package_file(release, inferred_path)
     if sha256(inferred).hexdigest() != outputs[f"projection/{INFERRED}"]:
@@ -146,7 +152,33 @@ def verify_robot_pin(release, receipt, skill):
         raise ValueError("The recorded ROBOT checksum differs from the staged driver pin.")
 
 
-def verify_working_evidence(run, release, index_bytes, receipt, skill):
+
+def normalized_manifest_settings(release, profile_bytes, skill_bytes):
+    """Use the staged projection checker's Config rules for the manifest comparison."""
+    command = """
+import json
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(sys.argv[1]).parent))
+from check_projection_rules import Config
+config = Config(json.load(sys.stdin))
+print(json.dumps({"rule4": config.rule4, "rule4_reason": config.rule4_reason,
+                  "release_exceptions": config.exceptions, "versions": config.versions}))
+"""
+    records = {row["path"]: row["sha256"] for row in json.loads(skill_bytes)["files"]}
+    with TemporaryDirectory(prefix="projection-profile-check-") as folder:
+        root = Path(folder)
+        for name in sorted(preflight.CHECKER_TOOLS):
+            if name not in records:
+                raise ValueError(f"The skill recipe does not include the projection tool: {name}")
+            indexed.checked_copy(release, name, records[name], root / name)
+        result = subprocess.run([sys.executable, "-I", "-B", "-c", command, str(root / preflight.CHECKER)],
+                                input=profile_bytes, capture_output=True)
+        if result.returncode:
+            raise ValueError("The staged projection checker could not normalize the committed profile.")
+    return json.loads(result.stdout)
+
+def verify_working_evidence(run, release, index_bytes, receipt, skill, expected_profile):
     """Verify the full evidence chain before copying the two release artifacts."""
     def checked(name, expected):
         content = build_index.read_package_file(run, name)
@@ -154,8 +186,6 @@ def verify_working_evidence(run, release, index_bytes, receipt, skill):
             raise ValueError(f"Offline run file differs from the recorded bytes: {name}")
         return content
 
-    if receipt["operatorTools"] != indexed.operator_tools():
-        raise ValueError("The offline run used different source-checkout projection tools.")
     verify_robot_pin(release, receipt, skill)
     index = json.loads(index_bytes)
     proof = json.loads(checked("derived/derived-inputs.json", receipt["derivedInputsSha256"]))
@@ -163,11 +193,9 @@ def verify_working_evidence(run, release, index_bytes, receipt, skill):
         proof, index, receipt["sourceIndexSha256"], receipt["skillReceiptSha256"], receipt["phase"])
     profile_path = "derived/" + proof["profile"]
     profile_bytes = checked(profile_path, proof["profileSha256"])
-    versions = {row["module"]: row["version"] for row in index["inputs"]}
-    reference = build_index.read_regular(preflight.PROJECT / REFERENCE_PROFILE)
-    if profile_bytes != preflight.effective_profile(reference, versions):
-        raise ValueError("The run used an effective profile other than the reference projection profile.")
-    profile = json.loads(profile_bytes)
+    if profile_bytes != expected_profile:
+        raise ValueError("The run used an effective profile other than the committed projection profile.")
+    profile = normalized_manifest_settings(release, profile_bytes, skill)
     prefix = preflight.derived.genid_prefix(proof["authority"])
     derived = {}
     graph_names = {}
@@ -255,14 +283,14 @@ def retain(run, release, index_path, *, preview=False):
     require_exact_directory(run / "projection", set(indexed.OUTPUTS))
     receipt_bytes = build_index.read_package_file(run, RECEIPT)
     receipt = read_receipt(receipt_bytes)
-    outputs = verify_receipt(receipt, index_bytes, skill)
+    outputs, profile = verify_receipt(receipt, index_bytes, skill)
     if (build_index.read_package_file(run, "package-index.json") != index_bytes
             or build_index.read_package_file(run, "skills-source.json") != skill):
         raise ValueError("The offline run kept different index or skill receipt bytes.")
     for name, digest in (receipt["packageRecords"] | outputs).items():
         if sha256(build_index.read_package_file(run, name)).hexdigest() != digest:
             raise ValueError(f"Offline run file differs from the recorded bytes: {name}")
-    inferred = verify_working_evidence(run, release, index_bytes, receipt, skill)
+    inferred = verify_working_evidence(run, release, index_bytes, receipt, skill, profile)
     destination = release / DESTINATION
     for protected in (preflight.PROJECT.parent, run):
         build_index.protect_output_paths([destination], (), protected)

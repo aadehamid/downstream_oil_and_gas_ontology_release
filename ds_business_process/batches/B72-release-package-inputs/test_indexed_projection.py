@@ -4,6 +4,7 @@ from hashlib import sha256
 import json
 import os
 from pathlib import Path
+import subprocess
 
 import pytest
 
@@ -55,20 +56,25 @@ def test_completion_binds_projected_files_to_verified_package(tmp_path, monkeypa
     monkeypatch.setattr(indexed.build_index, "verify_index_bytes", lambda *a, **kw: index)
     monkeypatch.setattr(indexed.build_index, "verify_index", lambda *a, **kw: index)
     monkeypatch.setattr(indexed.preflight.skills, "verify", lambda *a, **kw: {})
-    monkeypatch.setattr(indexed, "operator_tools", lambda: {"preflight.py": "fixture hash"})
+    tools = {"preflight.py": "fixture hash"}
+    profile_path = tmp_path / "profile"
+    profile_path.write_bytes(b"{}")
+    effective = indexed.preflight.effective_profile(b"{}", {"core": "1.0.0-rc.1"})
+    monkeypatch.setattr(indexed, "operator_tools", lambda: tools)
+    monkeypatch.setattr(indexed, "committed_projection", lambda _: (effective, tools, receipt.read_bytes()))
     monkeypatch.setattr(indexed, "runtime", lambda: {"python": "fixture"})
     calls = []
 
     def preflight(*args, derived_out, **kwargs):
         derived_out.mkdir()
         (derived_out / "core.ttl").write_bytes(b"# derived")
-        (derived_out / "projection-config.json").write_bytes(b"{}")
+        (derived_out / "projection-config.json").write_bytes(effective)
         row = {"path": "core.ttl", "sha256": digest(b"# derived"), "module": "core", "source": source_name,
                "sourceSha256": digest(b"# source"), "graph": graph}
         proof = {"sourceIndexSha256": ("0" * 64 if change == "preflight-index"
                                       else digest(index_path.read_bytes())),
                  "skillReceiptSha256": ("0" * 64 if change == "preflight-receipt" else digest(receipt.read_bytes())),
-                 "profile": "projection-config.json", "profileSha256": digest(b"{}"),
+                 "profile": "projection-config.json", "profileSha256": digest(effective),
                  "files": [] if change == "preflight-subset" else [row],
                  "phase": "issued" if change == "preflight-phase" else "preview",
                  "sourceCommit": index["commit"], "preview": True,
@@ -116,7 +122,7 @@ def test_completion_binds_projected_files_to_verified_package(tmp_path, monkeypa
     robot = tmp_path / "robot.jar"
     robot.write_bytes(b"fixture")
     out = tmp_path / "out"
-    args = (bundle, index_path, tmp_path / "profile", "https://example.org", robot, out)
+    args = (bundle, index_path, profile_path, "https://example.org", robot, out)
     completion = out / "indexed-projection.json"
     if change is not None:
         with pytest.raises(ValueError, match=message):
@@ -131,6 +137,7 @@ def test_completion_binds_projected_files_to_verified_package(tmp_path, monkeypa
     assert record["sourceIndexSha256"] == digest(index_path.read_bytes())
     assert record["outputs"]["projection/loadable.nt"] == digest(b"loadable.nt")
     assert record["robotSha256"] == digest(b"fixture")
+    assert record["profileSha256"] == digest(effective)
     assert record["packageRecords"]["source-records/releases/core/1.0.0-rc.1/shapes.ttl"] == digest(shape.read_bytes())
     with pytest.raises(FileExistsError):
         indexed.run(*args, preview=True)
@@ -142,3 +149,30 @@ def test_indexed_copy_rejects_changed_package_bytes(tmp_path):
     with pytest.raises(ValueError, match="Indexed bytes changed: catalog.ttl"):
         indexed.checked_copy(tmp_path, "catalog.ttl", digest(b"original"), output)
     assert not output.exists()
+
+
+def test_projection_provenance_is_read_from_the_indexed_git_tree(tmp_path, monkeypatch):
+    project = tmp_path / "ds_business_process"
+    tool = tmp_path / "tool.py"
+    files = {
+        tool: b"# committed tool",
+        project / indexed.REFERENCE_PROFILE: b"{}",
+        project / indexed.SKILL_SOURCE: b"committed recipe",
+    }
+    for path, content in files.items():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(content)
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+    subprocess.run(["git", "add", "."], cwd=tmp_path, check=True)
+    subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=test@example.org",
+                    "commit", "-qm", "Projected inputs"], cwd=tmp_path, check=True)
+    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=tmp_path, text=True).strip()
+    monkeypatch.setattr(indexed.preflight, "PROJECT", project)
+    monkeypatch.setattr(indexed, "operator_tool_paths", lambda: {"tool.py": tool})
+    for path in files:
+        path.write_bytes(b"dirty working file")
+    index = {"commit": commit, "inputs": [{"module": "core", "version": "1.0.0"}]}
+    profile, tools, recipe = indexed.committed_projection(index)
+    assert json.loads(profile) == {"packages": {"core": "1.0.0"}}
+    assert tools == {"tool.py": digest(files[tool])}
+    assert recipe == b"committed recipe"

@@ -16,9 +16,18 @@ SKILL_RECEIPT = retention.build_index.document_bytes({
 })
 
 
+PROFILE_BYTES = b"{}"
+
+
+def tool_hashes():
+    return dict.fromkeys(retention.indexed.operator_tool_paths(), "b" * 64)
+
+
 @pytest.fixture
 def receipt_only(monkeypatch):
     monkeypatch.setattr(retention, "verify_selection", lambda *args, **kwargs: SKILL_RECEIPT)
+    monkeypatch.setattr(retention.indexed, "committed_projection",
+                        lambda index: (PROFILE_BYTES, tool_hashes(), SKILL_RECEIPT))
 
 
 def make_receipt(root):
@@ -41,7 +50,7 @@ def make_receipt(root):
         "phase": "preview", "sourceCommit": "a" * 40,
         "derivedInputsSha256": "b" * 64, "runConfigSha256": "b" * 64, "robotSha256": "b" * 64,
         "runtime": {"java": ["java version"], **{key: "test" for key in retention.RUNTIME_FIELDS - {"java"}}},
-        "operatorTools": dict.fromkeys(retention.indexed.operator_tool_paths(), "b" * 64),
+        "operatorTools": tool_hashes(), "profileSha256": sha256(PROFILE_BYTES).hexdigest(),
         "sourceIndexSha256": sha256(index).hexdigest(),
         "skillReceiptSha256": sha256(skill).hexdigest(),
         "packageRecords": {"source-records/releases/core/shapes.ttl": "b" * 64},
@@ -74,6 +83,8 @@ def test_retained_files_are_checked_and_a_missing_folder_is_unresolved(tmp_path,
     ("robotSha256", "c" * 64, "differs from the staged driver pin"),
     ("runtime", {}, "incomplete tool or input provenance"),
     ("operatorTools", {"unrecognized.py": "a" * 64}, "incomplete tool or input provenance"),
+    ("operatorTools", dict.fromkeys(tool_hashes(), "a" * 64), "differ from the selected source commit"),
+    ("profileSha256", "c" * 64, "differ from the selected source commit"),
     ("storeReport", {}, "complete, canonical"),
 ])
 def test_retained_projection_rejects_changed_proof(tmp_path, receipt_only, key, value, message):
@@ -157,6 +168,8 @@ def test_transfer_checks_the_recorded_plan_and_rdf_in_a_moved_run(tmp_path, monk
     monkeypatch.setattr(retention.preflight, "PROJECT", tmp_path / "checkout/ds_business_process")
     profile = {**manifest_settings, "packages": {"core": "1.0.0-rc.1"}}
     profile_hash = write("derived/projection-config.json", profile)
+    expected_profile = retention.build_index.document_bytes(profile)
+    receipt["profileSha256"] = profile_hash
     derived_hash = write("derived/core.ttl", data)
     write(shape_path, shape)
     proof = {"sourceIndexSha256": receipt["sourceIndexSha256"], "skillReceiptSha256": receipt["skillReceiptSha256"],
@@ -194,7 +207,9 @@ def test_transfer_checks_the_recorded_plan_and_rdf_in_a_moved_run(tmp_path, monk
     index_path = release / "preview-index.json"
     index_path.write_bytes(index_bytes)
     monkeypatch.setattr(retention, "verify_selection", lambda *args, **kwargs: SKILL_RECEIPT)
-    monkeypatch.setattr(retention.indexed, "operator_tools", lambda: receipt["operatorTools"])
+    monkeypatch.setattr(retention.indexed, "committed_projection",
+                        lambda index: (expected_profile, tool_hashes(), SKILL_RECEIPT))
+    monkeypatch.setattr(retention, "normalized_manifest_settings", lambda *args: manifest_settings)
     saved = release / retention.DESTINATION
     for child in saved.iterdir():
         child.unlink()
@@ -203,7 +218,7 @@ def test_transfer_checks_the_recorded_plan_and_rdf_in_a_moved_run(tmp_path, monk
     proof["profileSha256"] = write("derived/projection-config.json", {**profile, "rule4": "4b"})
     receipt["derivedInputsSha256"] = write("derived/derived-inputs.json", proof)
     write(retention.RECEIPT, receipt)
-    with pytest.raises(ValueError, match="other than the reference projection profile"):
+    with pytest.raises(ValueError, match="other than the committed projection profile"):
         retention.retain(run, release, index_path, preview=True)
 
     proof["profileSha256"] = write("derived/projection-config.json", profile)
@@ -265,3 +280,22 @@ def test_canonical_inference_file_can_be_empty():
     assert len(retention.verified_ntriples(b"")) == 0
     with pytest.raises(ValueError, match="sorted canonical triples"):
         retention.verified_ntriples(b"\n")
+
+
+def test_manifest_normalization_uses_staged_projection_config_rules(tmp_path):
+    root = retention.Path(retention.preflight.__file__).resolve().parents[3]
+    rows = []
+    for name in retention.preflight.CHECKER_TOOLS:
+        content = (root / name).read_bytes()
+        destination = tmp_path / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(content)
+        rows.append({"path": name, "sha256": sha256(content).hexdigest()})
+    receipt = json.dumps({"files": rows}).encode()
+    profile = {"rule4": "4a", "rule4_reason": "Test profile",
+               "prefixes": {"ex": "https://example.org/"}, "own_namespaces": ["https://example.org/"]}
+    settings = retention.normalized_manifest_settings(tmp_path, json.dumps(profile).encode(), receipt)
+    assert settings["versions"] == {} and settings["release_exceptions"] == {}
+    profile["release_exceptions"] = {"Unknown type <https://example.org/Term>": "Add source type"}
+    settings = retention.normalized_manifest_settings(tmp_path, json.dumps(profile).encode(), receipt)
+    assert settings["release_exceptions"] == {"Unknown type ex:Term": "Add source type"}
