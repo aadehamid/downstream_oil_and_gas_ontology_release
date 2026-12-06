@@ -78,3 +78,20 @@ def test_declared_placement_counts_distinguish_zero_use_from_production():
     counts = {row.relation: (row.kind, int(row.links)) for row in data.query(query)}
     assert counts[DS.produces] == (DS["placement-kind/owning-process"], 1)
     assert counts[DS.consumes] == (DS["placement-kind/context"], 1)
+
+
+def test_typical_kpi_placements_preserve_relation_and_role():
+    question = "q37a-typical-kpi-placement"
+    regression = PROJECT / "regression"
+    query = (regression / "queries" / f"{question}.rq").read_text(encoding="utf-8")
+    graph = Graph().parse(PROJECT / "ontology/kpi/kpi.ttl")
+    with (regression / "answers" / f"{question}.csv").open(newline="", encoding="utf-8") as stream:
+        expected = [tuple(row.values()) for row in csv.DictReader(stream)]
+    assert sorted(tuple(map(str, row)) for row in graph.query(query)) == sorted(expected)
+
+    measure = DS["measure/DSBP-M-000008"]
+    assert {row.relation for row in graph.query(query) if row.measure == measure} == {
+        DS.isMeasureOf, DS.informsProcess,
+    }
+    graph.remove((measure, DS.measureRole, DS["measure-role/typical-kpi"]))
+    assert all(row.measure != measure for row in graph.query(query))

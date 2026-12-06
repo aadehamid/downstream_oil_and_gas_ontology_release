@@ -1,0 +1,11 @@
+# Q37a. Which process does each typical KPI measure, and which processes does it inform?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX role: <https://w3id.org/ds-bp/ontology/measure-role/>
+
+SELECT DISTINCT ?measure ?relation ?process WHERE {
+  VALUES ?relation { dsbp:isMeasureOf dsbp:informsProcess }
+  ?measure a dsbp:MeasureDefinition ;
+    dsbp:measureRole role:typical-kpi ;
+    ?relation ?process .
+}
+ORDER BY ?measure ?relation ?process

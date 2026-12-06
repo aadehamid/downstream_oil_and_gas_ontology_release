@@ -8,6 +8,8 @@ Question 44 checks that only a recorded choice can establish authority. Its fixt
 
 ## Placement checks
 
+Q37a lists the published process links for measures with the typical KPI role. It distinguishes the process the measure evaluates from the processes it informs.
+
 Q38a reports measure placements that claim ownership or certification. The release check expects zero such links. Its synthetic control covers direct and reverse links and links through an intermediate node.
 
 Q38b counts the distinct RDF triples that use each declared placement predicate across the packaged reference graphs. It reports zero for an unused predicate. The `produces` predicate identifies ownership of a data product in this profile. Its zero count applies to the reference graphs. Deployment records can supply production links. [SPARQL 1.1 Query Language](https://www.w3.org/TR/sparql11-query/)
