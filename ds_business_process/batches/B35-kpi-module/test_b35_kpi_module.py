@@ -478,14 +478,10 @@ def test_k5_each_measure_is_a_measure_of_one_core_process(module, core, pending)
     assert len({p["gap_process"] for p in pending}) == 26
     names = {p["gap_process"].casefold(): p["gap_process"] for p in pending}
     assert len(names) == len({p["gap_process"] for p in pending}), "one missing process under two names"
-    core_targets = {str(lab).casefold(): entity
-                    for entity, _ in core.subject_objects(DS.taxonomyLevel)
-                    for lab in core.objects(entity, SKOS.prefLabel)}
-    # A missing process sits one level below its parent, in the core or among the missing processes; a process the
-    # research proposes no home for (decision pack 4, K-2) has no level and says so.
+    core_targets = b35.core_process_labels(core)
+    # Research places each proposed target one level below its parent, when the parent's level is known.
     levels = {p["gap_process"].casefold(): int(p["proposed_level"][1:]) for p in pending if p["proposed_level"]}
-    levels.update({str(lab).casefold(): int(str(lv)) for s, lv in core.subject_objects(DS.taxonomyLevel)
-                   for lab in core.objects(s, SKOS.prefLabel)})
+    levels.update({key: level for key, (_, level, _) in core_targets.items()})
     for p in pending:
         if p["gap_process"] in b35.NO_PROPOSAL:
             assert not p["proposed_level"] and p["proposal"].startswith("none: decision pack 4, K-2"), p
@@ -493,22 +489,16 @@ def test_k5_each_measure_is_a_measure_of_one_core_process(module, core, pending)
         assert p["proposed_level"] in {"L0", "L1", "L2", "L3", "L4", "L5"} and not p["proposal"], p
         parent = p["proposed_parent"].casefold()
         if target := core_targets.get(p["gap_process"].casefold()):
-            assert core.value(target, SKOS.prefLabel, any=False) == Literal(p["gap_process"], lang="en"), p
-            assert int(p["proposed_level"][1:]) == levels[p["gap_process"].casefold()], p
-            direct_parent = core.value(target, SKOS.broader, any=False)
-            if direct_parent:
-                assert core.value(direct_parent, SKOS.prefLabel, any=False) == Literal(p["proposed_parent"], lang="en"), p
-            else:
-                assert not p["proposed_parent"] and p["proposed_level"] == "L0", p
-                scheme = core.value(target, SKOS.inScheme, any=False)
-                assert (target, SKOS.topConceptOf, scheme) in core and (scheme, SKOS.hasTopConcept, target) in core, p
+            label, level, direct_parent = target
+            assert (p["gap_process"], int(p["proposed_level"][1:]), p["proposed_parent"]) == (
+                label, level, direct_parent,
+            ), p
         else:
             assert parent and p["proposed_level"] != "L0", p
         if parent in levels:
             assert int(p["proposed_level"][1:]) == levels[parent] + 1, p
     assert len({p["gap_process"] for p in pending if p["gap_process"] not in b35.NO_PROPOSAL}) == 25
     # Each parent says where it is; the re-pointing script needs it.
-    gaps = {p["gap_process"].casefold() for p in pending}
     for p in pending:
         if p["gap_process"] in b35.NO_PROPOSAL:
             assert not p["parent_status"], p
@@ -516,8 +506,10 @@ def test_k5_each_measure_is_a_measure_of_one_core_process(module, core, pending)
             assert p["proposed_level"] == "L0" and not p["parent_status"], p
         elif p["proposed_parent"].casefold() in core_targets:
             assert p["parent_status"] == "core", p
-        elif p["proposed_parent"].casefold() in gaps:
+            assert p["proposed_parent"] == core_targets[p["proposed_parent"].casefold()][0], p
+        elif p["proposed_parent"].casefold() in names:
             assert p["parent_status"] == "target in this file", p
+            assert p["proposed_parent"] == names[p["proposed_parent"].casefold()], p
         else:
             assert p["parent_status"].startswith("proposed elsewhere") and "(" not in p["proposed_parent"], p
 
@@ -1047,9 +1039,10 @@ def test_existing_core_target_uses_its_canonical_label_and_parent():
     assert root["proposed_level"] == "L0" and root["proposed_parent"] == ""
 
 
-def test_a_non_core_waiting_target_cannot_claim_to_be_a_top_concept():
-    table = b35.gap_table(["New Root (L0)"], labeled_core({"Enterprise": 0}))
-    with pytest.raises(ValueError, match="no proposed level or parent"):
+@pytest.mark.parametrize("proposal", ["New Root (L0)", "New Root (L0 under Unknown Parent)"])
+def test_a_non_core_waiting_target_cannot_claim_to_be_a_top_concept(proposal):
+    table = b35.gap_table([proposal], labeled_core({"Enterprise": 0}))
+    with pytest.raises(ValueError, match="only a parentless Core top concept"):
         b35.pending_row({"gap_process": "New Root", "measure_key": "fixture"}, table)
 
 
@@ -1069,6 +1062,13 @@ def test_core_index_uses_english_labels_and_rejects_a_broken_root():
     core.remove((root, SKOS.topConceptOf, None))
     with pytest.raises(ValueError, match="expected a parentless Core top concept"):
         b35.core_process_labels(core)
+
+
+def test_core_index_rejects_multiple_levels_for_one_process():
+    graph = labeled_core({"Enterprise": 0, "Refining": 1})
+    graph.add((URIRef("https://example.org/core/1"), DS.taxonomyLevel, Literal(2)))
+    with pytest.raises(ValueError, match="expected one Core taxonomy level"):
+        b35.core_process_labels(graph)
 
 
 def test_refresh_separates_the_publisher_version_from_the_latest_read_date(monkeypatch):
@@ -1114,6 +1114,15 @@ def test_refresh_separates_the_publisher_version_from_the_latest_read_date(monke
     ("current text, accessed 2026-12-02", ""),
     ("61 FR 7421, Feb. 28, 1996; eCFR current", "61 FR 7421, Feb. 28, 1996"),
     ("61 FR 14032, Mar. 29, 1996; eCFR displayed up to date as of 11/30/2026", "61 FR 14032, Mar. 29, 1996"),
+    ("eCFR text as of 2026-11-30, 72 FR 41223", "72 FR 41223"),
+    ("61 FR 7421, eCFR current, Feb. 28, 1996", "61 FR 7421, Feb. 28, 1996"),
+    ("72 FR 41223; eCFR title 40 up to date as of 11/30/2026", "72 FR 41223"),
+    ("72 FR 41223 (eCFR title 40 up to date as of 11/30/2026)", "72 FR 41223"),
+    ("text as of 2026-11-01", ""),
+    ("eCFR title 40 text as of 2026-11-30", ""),
+    ("eCFR title 40, as of 2026-11-30", ""),
+    ("eCFR text (as of 2026-11-30)", ""),
+    ("accessed live page , undated.", "live page, undated"),
     ("Report edition (snippet)", ""),
     ("Read on 2026-12-05", ""),
     ("press release (undated in snippet)", ""),
@@ -1147,6 +1156,19 @@ def test_reused_ecfr_citation_rejects_display_date(module):
     assert b35.reused_regulation_version_problems(module, party) == [
         f"{source}: eCFR access or working note in a dependency publication version"
     ]
+
+
+@pytest.mark.parametrize("version", [None, "", "text as of 2026-11-01", "eCFR title 40, as of 2026-11-30"])
+def test_reused_ecfr_dependency_guards_versions_on_the_bare_host(version):
+    source = URIRef("https://ecfr.gov/current/title-40/section-63.11132")
+    module = rdflib.Graph()
+    module.add((URIRef("https://example.org/measure"), DCTERMS.source, source))
+    dependency = rdflib.Graph()
+    dependency.add((source, RDF.type, DCTERMS.BibliographicResource))
+    if version is not None:
+        dependency.add((source, DCTERMS.hasVersion, Literal(version)))
+    findings = b35.reused_regulation_version_problems(module, dependency)
+    assert len(findings) == 1 and findings[0].startswith(f"{source}: ")
 
 
 def test_eia_table_definition_records_keep_their_publisher_notes(module):
@@ -1185,9 +1207,16 @@ def test_futures_open_interest_cites_the_opened_cftc_pages(module, ids):
     assert all(b35.checked_passage(quotes[key]) for key in ("WH1", "WH3"))
     nature = DS["measure-nature/market"]
     assert (nature, DCTERMS.source, URIRef(quotes["WH1"]["url"])) in module
-    assert "not yet offset by a transaction, by delivery, by exercise" in quotes["WH1"]["passage"]
-    assert "not been offset by a transaction, delivery, or exercise" in str(module.value(measure, SKOS.definition))
-    assert "not been offset by a transaction, delivery, or exercise" in str(module.value(nature, SKOS.editorialNote))
+    assert "contracts entered into and not yet offset by a transaction, by delivery, by exercise, etc." in (
+        quotes["WH1"]["passage"]
+    )
+    assert "separating traders into the following four categories of traders" in quotes["WH3"]["passage"]
+    criterion = "futures and option contracts entered into and not yet offset"
+    examples = "Transactions, delivery and exercise are examples"
+    definition = str(module.value(measure, SKOS.definition, any=False))
+    nature_note = str(module.value(nature, SKOS.editorialNote, any=False))
+    assert all(criterion in text and examples in text for text in (definition, nature_note))
+    assert definition.endswith("The CFTC disaggregated report separates traders into four categories.")
     assert all("search-result" not in str(note) for note in module.objects(nature, SKOS.editorialNote))
 
 

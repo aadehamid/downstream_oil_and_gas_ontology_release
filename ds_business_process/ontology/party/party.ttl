@@ -1128,14 +1128,14 @@ dsbp:CustomerClass a owl:Class ;
     skos:topConceptOf dsbp:customer-class .
 
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-63/subpart-BBBBBB/section-63.11100> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR section amendment 2024-07-08"@en ;
+    dcterms:hasVersion "Section text including amendments through 89 FR 39383"@en ;
     dcterms:issued "2024-05-08"^^xsd:date ;
     dcterms:publisher "Environmental Protection Agency (eCFR, Office of the Federal Register)"@en ;
     dcterms:title "40 CFR 63.11100, What definitions apply to this subpart? (subpart BBBBBB, gasoline distribution)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-63/subpart-CCCCCC/section-63.11132> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR section amendment 2016-12-22"@en ;
+    dcterms:hasVersion "Section text including amendments through 76 FR 4183"@en ;
     dcterms:issued "2011-01-24"^^xsd:date ;
     dcterms:publisher "Environmental Protection Agency (eCFR, Office of the Federal Register)"@en ;
     dcterms:title "40 CFR 63.11132, What definitions apply to this subpart? (subpart CCCCCC, gasoline dispensing facilities)"@en ;
@@ -1306,7 +1306,7 @@ dsbp:agreement-type a skos:ConceptScheme ;
         <https://w3id.org/ds-bp/ontology/agreement-type/throughput-storage> .
 
 <https://www.ecfr.gov/current/title-26/chapter-I/subchapter-D/part-48/subpart-H/subject-group-ECFRfec64af5287e9f1/section-48.4081-1> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR section amendment 2014-10-29"@en ;
+    dcterms:hasVersion "Section text including amendments through T.D. 9346, 72 FR 41223"@en ;
     dcterms:issued "2007-07-27"^^xsd:date ;
     dcterms:publisher "Internal Revenue Service, U.S. Department of the Treasury (eCFR, Office of the Federal Register)"@en ;
     dcterms:title "26 CFR 48.4081-1, Taxable fuel; definitions"@en ;

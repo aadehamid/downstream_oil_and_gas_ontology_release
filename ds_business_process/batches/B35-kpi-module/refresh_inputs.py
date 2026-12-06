@@ -211,16 +211,19 @@ def publication_version(note: str) -> str:
     # An eCFR display stamp is not the publisher's version. Remove the
     # parenthetical or semicolon-delimited note, preserving adjacent metadata.
     note = re.sub(
-        rf"\s*\(\s*{builder.ECFR_FETCH_NOTE}(?:[^()]|\([^()]*\))*\)",
+        rf"\s*\(\s*(?:{builder.ECFR_FETCH_NOTE})(?:[^()]|\([^()]*\))*\)",
         "", note, flags=re.IGNORECASE,
     )
+    display_date = r"(?:\d{4}-\d{2}-\d{2}|\d{1,2}/\d{1,2}/\d{4})"
     note = re.sub(
-        rf"(?:^|[,;]\s*){builder.ECFR_FETCH_NOTE}[^;]*(?=;|$)",
+        rf"(?:^|[,;]\s*)(?:{builder.ECFR_FETCH_NOTE})"
+        rf"(?:(?:\s*,\s*|\s+)(?:(?:as\s+)?displayed(?:\s+(?:up to date\s+)?as of)?|(?:up to date\s+)?as of))?(?:\s+{display_date}\)?)?"
+        r"\s*(?=[,;]|$)",
         "", note, flags=re.IGNORECASE,
     ).strip(" ,;")
     note = re.sub(r"(?:[,;]\s*|\s+|^)\(?(?:as read )?on (?:the )?access date\)?\.?$",
                   "", note, flags=re.IGNORECASE).rstrip(" ,;")
-    if note.casefold() == "accessed live page, undated":
+    if re.fullmatch(r"accessed live page\s*,\s*undated\.?", note, flags=re.IGNORECASE):
         return "live page, undated"
     if (note.lower() in {"web page", "current web page", "blog", "glossary"}
             or builder.VERSION_WORKING_NOTE.search(note)):

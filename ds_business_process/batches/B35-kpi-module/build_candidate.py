@@ -257,10 +257,13 @@ SASB_HELD = {"spill-volume-sensitive-locations": (
 SRC1_EXCLUDED = {"WJ7", "WJ8", "WJ9", "WJ10", "WJ11", "WJ12", "WG24", "WG25", "WG26", "WG30", "B34", "B35"}
 HC6_LINK_ONLY = {"B33", "WE29", "WE30", "WE32", "WG33"}
 # Use the verified wording for the selected reference definitions.
+CFTC_OPEN_INTEREST = (
+    "total of futures and option contracts entered into and not yet offset. "
+    "Transactions, delivery and exercise are examples of ways to offset a contract."
+)
 DEFINITION_FIXES = {
     "futures-open-interest": (
-        "The total of futures or option contracts that have not been offset by a transaction, delivery, or exercise. "
-        "The CFTC disaggregated report breaks down positions by trader category."
+        f"The {CFTC_OPEN_INTEREST} The CFTC disaggregated report separates traders into four categories."
     ),
     "work-related-fatalities": "The number of workers who died from work-related injuries in a period.",
     "energy-intensity-index": "A refinery's actual energy use compared with a standard energy use for its "
@@ -340,9 +343,11 @@ WORKING = re.compile(r"not quoted here|before the build|before release|held if n
                      r" names|SASB text read from|settled by the owner|metric code is in|was dropped|\bverified\b|is shipped"
                      r"|[Dd]eprecated after|1\.2(?:'s)? (?:\w+ )?planners|Further properties", re.I)
 ECFR_FETCH_NOTE = (
-    r"\beCFR(?:\s*,\s*|\s*\(\s*|\s+)"
-    r"(?:current|(?:as )?displayed|(?:(?:title \d+|text|up to date) )?as of)\b"
+    r"\beCFR(?:\s+title\s+\d+)?(?:(?:\s*,\s*|\s+)text)?(?:\s*,\s*|\s*\(\s*|\s+)"
+    r"(?:current|(?:as\s+)?displayed|(?:up to date\s+)?as of)\b"
+    r"|\btext\s+as\s+of\b"
 )
+ECFR_URL = re.compile(r"^https?://(?:www\.)?ecfr\.gov/", re.I)
 
 VERSION_WORKING_NOTE = re.compile(
     r"\b(?:accessed|retrieved|consulted|viewed|as read|search date|snippets?|at build|to confirm)\b"
@@ -793,7 +798,11 @@ def gap_table(labels: list[str], core: rdflib.Graph) -> dict[str, dict]:
 
 def core_process_labels(core: rdflib.Graph) -> dict[str, tuple[str, int, str]]:
     """Index canonical English labels and validate direct Core placement."""
-    levels = {process: int(level) for process, level in core.subject_objects(DS.taxonomyLevel)}
+    levels = {}
+    for process, level in core.subject_objects(DS.taxonomyLevel):
+        if process in levels:
+            raise ValueError(f"{process}: expected one Core taxonomy level")
+        levels[process] = int(level)
     labels = {}
     for process in levels:
         options = [label for label in core.objects(process, SKOS.prefLabel)
@@ -930,12 +939,18 @@ def described(core: rdflib.Graph, party: rdflib.Graph | None = None) -> set[str]
 
 def reused_regulation_version_problems(module: rdflib.Graph, *dependencies: rdflib.Graph) -> list[str]:
     """Check cited eCFR versions in the dependency graphs without copying their records."""
-    citations = {s for s in module.objects(None, DCTERMS.source) if str(s).startswith("https://www.ecfr.gov/")}
-    return sorted(
-        f"{source}: eCFR access or working note in a dependency publication version"
-        for graph in dependencies for source in citations
-        if any(VERSION_WORKING_NOTE.search(str(value)) for value in graph.objects(source, DCTERMS.hasVersion))
-    )
+    citations = {source for source in module.objects(None, DCTERMS.source) if ECFR_URL.match(str(source))}
+    problems = []
+    for graph in dependencies:
+        for source in citations:
+            if (source, RDF.type, DCTERMS.BibliographicResource) not in graph:
+                continue
+            versions = [str(value) for value in graph.objects(source, DCTERMS.hasVersion)]
+            if len(versions) != 1 or not versions[0].strip():
+                problems.append(f"{source}: expected one eCFR dependency publication version")
+            elif VERSION_WORKING_NOTE.search(versions[0]):
+                problems.append(f"{source}: eCFR access or working note in a dependency publication version")
+    return sorted(problems)
 
 
 def add_source(g: rdflib.Graph, url: str, s: dict) -> URIRef:
@@ -1007,8 +1022,8 @@ def build_module(quotes: dict[str, dict], core: rdflib.Graph) -> tuple[rdflib.Gr
             if c == DS["measure-nature/market"]:
                 g.add((c, DCTERMS.source, src("WH1")))
                 g.add((c, SKOS.editorialNote, Literal(
-                    "The IOSCO principles cover agency price assessments. The CFTC defines open interest using "
-                    "futures or option contracts that have not been offset by a transaction, delivery, or exercise.",
+                    "The IOSCO principles cover agency price assessments. The CFTC defines open interest as the "
+                    f"{CFTC_OPEN_INTEREST}",
                     lang="en")))
         return sc
 
@@ -1603,7 +1618,9 @@ def pending_row(p: dict, table: dict[str, dict]) -> dict:
     if p["gap_process"] in NO_PROPOSAL:
         return {**p, "proposed_id": "", "proposed_level": "", "proposed_parent": "",
                 "proposal": "none: decision pack 4, K-2, proposes no process"}
-    if not e["level"] or (not e["parent"] and not (e["level"] == "L0" and e["in_core"])):
+    if e["level"] == "L0" and (not e["in_core"] or e["parent"]):
+        raise ValueError(f"{p['measure_key']}: only a parentless Core top concept may have level L0")
+    if not e["level"] or (not e["parent"] and e["level"] != "L0"):
         raise ValueError(f"{p['measure_key']}: the target {p['gap_process']!r} has no proposed level or parent")
     return {**p, "proposed_id": e["id"], "proposed_level": e["level"], "proposed_parent": e["parent"], "proposal": ""}
 
