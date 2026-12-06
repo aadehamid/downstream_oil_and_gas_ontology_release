@@ -198,3 +198,41 @@ def test_predecessor_local_instructions_belong_to_the_moved_company_scope(predec
                 assert isinstance(value, str) and value.strip(), f"{pointer}/{field}"
             counts[field, type(value)] += 1
     assert counts == {("jobAidNeeded", bool): 38, ("jobAidNeeded", str): 2, ("regionalNuance", str): 20}
+
+
+def test_archived_classification_flags_trace_to_current_core_scope(predecessor_processes):
+    fields = {"financeFunction", "renewablesSpecific"}
+    expected = {
+        f"{pointer}/{field}": (record[field], disposition)
+        for pointer, record, disposition in predecessor_processes for field in fields & record.keys()
+    }
+    with (PROJECT / "migration/process-authority-classifications.csv").open(newline="", encoding="utf-8") as stream:
+        rows = list(csv.DictReader(stream))
+    ledger = {row["pointer"]: row for row in rows}
+    assert len(ledger) == len(rows) == 18
+    assert ledger.keys() == expected.keys()
+
+    graph = Graph().parse(PROJECT / "ontology/core/core.ttl")
+    processes = Namespace("https://w3id.org/ds-bp/ontology/process/")
+    for pointer, (value, disposition) in expected.items():
+        row = ledger[pointer]
+        assert value is True and row["baseline_process"] == disposition["baseline_iri"], pointer
+        term = URIRef(row["reference_process"])
+        assert (term, RDF.type, SKOS.Concept) in graph, pointer
+        if pointer.endswith("/financeFunction"):
+            assert row["disposition"] == "hierarchy"
+            assert str(term) == disposition["new_iri"]
+            assert URIRef(row["core_evidence"]) == processes["DSBP-P-000632"]
+            assert (term, SKOS.broader, processes["DSBP-P-000632"]) in graph
+        else:
+            if row["disposition"] == "merged-scope":
+                assert disposition["status"] == "excluded" and not disposition["new_iri"]
+                assert term == processes["DSBP-P-000307"]
+                assert "DSBP-DEC-0114" in disposition["note"] and "DSBP-P-000307" in disposition["note"]
+            else:
+                assert row["disposition"] in {"scope", "broader-scope"}
+                assert str(term) == disposition["new_iri"]
+            assert row["core_evidence"].strip(), pointer
+            evidence = [str(text).casefold() for predicate in (SKOS.definition, SKOS.scopeNote)
+                        for text in graph.objects(term, predicate)]
+            assert any(row["core_evidence"].casefold() in text for text in evidence), pointer

@@ -32,3 +32,9 @@ DSBP-DEC-0106 retains the generic assignment pattern in the reference Organizati
 The predecessor map carries 20 regional operating notes and 40 job-aid flags. They belong to the company planning steps moved under DSBP-DEC-0069. The regional notes describe local system handoffs, meetings, team assignments, inventory constraints and forms. The job-aid fields are requests for company procedures, including two entries recorded as text. The frozen process map preserves the wording. The replay verifies each field's parent process against the planning decision's map.
 
 Carry broader practices, such as inventory constraints, into the reference process where the evidence supports them. The local flag alone neither describes the procedure nor establishes that other operators perform it.
+
+### Finance and renewable scope flags
+
+The [classification ledger](../../migration/process-authority-classifications.csv) traces the four finance flags and 14 renewable scope flags. Core places the four finance processes under Operational Accounting in Finance. The ledger records that parent as the evidence for each finance flag. The placement follows DSBP-DEC-0079 and DSBP-DEC-0115.
+
+The predecessor renewable flags cover renewable fuels, environmental instruments, power and emissions. The ledger identifies the current process and points to the relevant wording in its definition or scope note. A broader scope includes other work, such as transmission service or cogeneration. The former power settlement node shares the physical-commodity settlement process under DSBP-DEC-0114. DSBP-DEC-0129 establishes a separate Renewable Fuels area and puts renewable feedstock traceability there. The published reference expresses these contexts through the current hierarchy and scope.
