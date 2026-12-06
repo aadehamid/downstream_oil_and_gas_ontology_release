@@ -201,6 +201,77 @@ def main(research: Path, copy: bool = True) -> None:
     print(f"{len(ready)} ready measures, {len(ids)} IDs, {len(quotes)} evidence rows, {written} source records")
 
 
+# A display note may have parentheses. A publisher's citation can contain both
+# punctuation and dates, so remove recognized notes without scanning past their field.
+DISPLAY_PREFIX = re.compile(
+    r"^(?:(?:eCFR|title\s+\d+|text)\b[\s,]*)*"
+    r"(?:current|(?:as\s+)?displayed|(?:up to date\s+)?as of)\b",
+    re.IGNORECASE,
+)
+DISPLAY_LABEL = re.compile(r"eCFR(?:\s+title\s+\d+)?(?:\s+text)?", re.IGNORECASE)
+DISPLAY_FOLLOWUP = re.compile(r"text|title\s+\d+", re.IGNORECASE)
+MONTH_DAY = re.compile(r"\b[a-z]{3,9}\.?\s+\d{1,2}$", re.IGNORECASE)
+INNER_PARENTHESIS = re.compile(r"\(\s*([^()]*)\)")
+DISPLAY_DATE = (
+    r"(?:\d{4}-\d{2}-\d{2}|\d{1,2}/\d{1,2}/\d{4}|"
+    r"[a-z]{3,9}\.?(?:\s+\d{1,2},?)?\s+\d{4}|\d{1,2}\s+[a-z]{3,9}\.?\s+\d{4})"
+)
+DISPLAY_TAIL = re.compile(
+    rf"(?:(?:(?:as\s+)?displayed|text|up to date)\s*)*(?:as of\s+)?(?:{DISPLAY_DATE})?",
+    re.IGNORECASE,
+)
+
+
+def is_display_field(value: str) -> bool:
+    value = value.strip().rstrip(".").rstrip()
+    if DISPLAY_LABEL.fullmatch(value):
+        return True
+    prefix = DISPLAY_PREFIX.match(value)
+    return bool(prefix and DISPLAY_TAIL.fullmatch(value[prefix.end():].strip()))
+
+
+
+def without_display_notes(note: str) -> str:
+    """Remove display fields while retaining adjacent publication fields in order."""
+    while True:
+        cleaned = INNER_PARENTHESIS.sub(
+            lambda part: "" if is_display_field(part[1].strip()) else part[0],
+            note,
+        )
+        if cleaned == note:
+            break
+        note = cleaned
+
+    fields = []
+    depth = 0
+    start = 0
+    separator = ""
+    for index, character in enumerate(note):
+        if character == "(":
+            depth += 1
+        elif character == ")":
+            depth = max(0, depth - 1)
+        elif character in ",;" and depth == 0:
+            field = note[start:index]
+            if character == "," and MONTH_DAY.search(field.strip()) and re.match(r"\s*\d{4}\b", note[index + 1:]):
+                continue
+            fields.append((separator, field))
+            separator, start = character, index + 1
+    fields.append((separator, note[start:]))
+
+    kept = []
+    after_display = False
+    for separator, field in fields:
+        value = field.strip()
+        display = is_display_field(value) or (after_display and DISPLAY_FOLLOWUP.fullmatch(value))
+        after_display = bool(display)
+        if not display:
+            kept.append((separator, field.rstrip()))
+    if not kept:
+        return ""
+    return (kept[0][1] + "".join(delimiter + field for delimiter, field in kept[1:])).strip(" ,;")
+
+
 def publication_version(note: str) -> str:
     """Keep the publisher's version note apart from the evidence row's read date."""
     note = re.sub(
@@ -208,20 +279,8 @@ def publication_version(note: str) -> str:
         r"\s+\d{4}-\d{2}-\d{2}\)?\.?$",
         "", note.strip(), flags=re.IGNORECASE,
     ).rstrip(" ,;")
-    # Remove only a recognized display stamp and its date, keeping adjacent publisher citations.
-    display_date = r"(?:\d{4}-\d{2}-\d{2}|\d{1,2}/\d{1,2}/\d{4}|[a-z]{3,9}\.?\s+\d{1,2},\s+\d{4})"
-    display_prefix = r"(?:(?:as\s+)?displayed(?:\s+(?:up to date\s+)?as of)?|(?:up to date\s+)?as of)"
-    display_parenthesis = rf"\(\s*(?:title\s+\d+\s+)?{display_prefix}\s+{display_date}\s*\)"
-    note = re.sub(
-        rf"(?:^|[,;]\s*)(?:{builder.ECFR_FETCH_NOTE})"
-        rf"(?:(?:\s*,\s*|\s+){display_prefix})?(?:\s+{display_date}\)?)?"
-        rf"(?:\s*{display_parenthesis})?\s*(?=[,;]|$)",
-        "", note, flags=re.IGNORECASE,
-    ).strip(" ,;")
-    note = re.sub(
-        rf"\s*\(\s*(?:{builder.ECFR_FETCH_NOTE})(?:[^()]|\([^()]*\))*\)",
-        "", note, flags=re.IGNORECASE,
-    )
+    if re.search(builder.ECFR_FETCH_NOTE, note, re.IGNORECASE):
+        note = without_display_notes(note)
     note = re.sub(r"(?:[,;]\s*|\s+|^)\(?(?:as read )?on (?:the )?access date\)?\.?$",
                   "", note, flags=re.IGNORECASE).rstrip(" ,;")
     if re.fullmatch(r"accessed live page\s*,\s*undated\.?", note, flags=re.IGNORECASE):

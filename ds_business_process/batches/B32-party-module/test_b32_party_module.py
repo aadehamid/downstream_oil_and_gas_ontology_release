@@ -879,8 +879,8 @@ def test_the_decision_row_holds_the_figures(counts):
               or cells[3].endswith("A quick check of the follow-up commit follows.")
               or re.search(r"A quick check of the follow-up commit follows\. Rebased on B30 .* c558c95 is [0-9a-f]{7}\.$",
                            cells[3])
-              or cells[3].endswith("After 09132fc, only the record of this review changed.")))
-    if cells[3].endswith("After 09132fc, only the record of this review changed."):
+              or cells[3].endswith("The immediate follow-up recorded this review.")))
+    if cells[3].endswith("The immediate follow-up recorded this review."):
         assert re.search(r"c558c95 is [0-9a-f]{7}\. Stack quick check of bcb0828", cells[3])
         assert ("I agree with DSBP-DEC-0105 and DSBP-DEC-0107 at bcb0828: the rebased commits carry the reviewed changes, V2 "
              "now fails an excluded term that comes back, the system approved list lost only excluded terms, and the "
