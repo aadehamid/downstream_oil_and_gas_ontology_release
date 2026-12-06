@@ -1312,7 +1312,19 @@ def answer_rows(graph: rdflib.Graph, query: str) -> tuple[list[str], list[tuple]
 
 def question_graph(graph: rdflib.Graph, query: Path) -> rdflib.Graph:
     """Build the temporary CONSTRUCT result when the question supplies a preparation query."""
-    preparation = query.parent.parent / "preparations" / query.name
+    folder = query.parent.parent / "preparations"
+    preparation = folder / query.name
+    for line in query.read_text(encoding="utf-8").splitlines():
+        if line.startswith("# Prepare: "):
+            name = line.removeprefix("# Prepare: ").strip()
+            if not re.fullmatch(r"[a-z0-9][a-z0-9-]*\.rq", name):
+                raise ValueError(f"{query.name}: invalid preparation filename.")
+            preparation = folder / name
+            if not preparation.is_file():
+                raise ValueError(f"{query.name}: missing preparation {name}.")
+            break
+        if line.strip() and not line.startswith("#"):
+            break
     if not preparation.is_file():
         return graph
     result = graph.query(preparation.read_text(encoding="utf-8"))

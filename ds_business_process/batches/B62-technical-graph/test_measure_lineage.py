@@ -51,6 +51,37 @@ def test_reported_measure_lineage_requires_a_derivation_for_each_input():
     assert any(row.report == EX.untracedReport and row.input == EX.otherInput for row in graph.query(query))
 
 
+def test_reported_measure_checks_use_each_contributing_version():
+    from ds_business_process.validation.dsbp_checks import answer_rows, question_graph, read_answer
+
+    root = PROJECT / "regression"
+    query = root / "queries/q46b-checks-on-reported-versions.rq"
+    graph = Graph().parse(HERE / "fixtures/measure-lineage.ttl")
+    for module in ("technical-graph", "kpi"):
+        graph.parse(PROJECT / f"ontology/{module}/{module}.ttl")
+    columns, expected = read_answer(root / "answers/q46b-checks-on-reported-versions.csv")
+
+    def answers():
+        projected, rows = answer_rows(question_graph(graph, query), query.read_text(encoding="utf-8"))
+        assert projected == columns
+        return set(rows)
+
+    assert answers() == set(expected)
+    current_query = root / "queries/q46a-latest-recorded-refresh.rq"
+    current = list(graph.query(current_query.read_text(encoding="utf-8")))
+    assert {(row.asset, row.version, row.observation) for row in current} == {
+        (EX.sourceAsset, EX.newerInput, EX.checkOnNewerInput),
+    }
+
+    derivation = graph.value(EX.publishedOutput, PROV.qualifiedDerivation, any=False)
+    graph.set((derivation, PROV.hadActivity, EX.differentRun))
+    assert answers() == {row for row in expected if row[4] != str(EX.qualifiedInput)}
+    graph.add((EX.directInput, PROV.wasDerivedFrom, EX.newerInput))
+    assert {row[4] for row in answers()} == {str(node) for node in (
+        EX.directInput, EX.newerInput, EX.publishedOutput, EX.otherOutput,
+    )}
+
+
 def test_latest_refresh_distinguishes_failed_unknown_and_absent_check_outcomes():
     ontology = PROJECT / "ontology"
     graph = Graph().parse(HERE / "fixtures/refresh-outcomes.ttl")
@@ -59,7 +90,7 @@ def test_latest_refresh_distinguishes_failed_unknown_and_absent_check_outcomes()
     assert validate(graph, shacl_graph=shapes, inference="none")[0]
     query = (PROJECT / "regression/queries/q46a-latest-recorded-refresh.rq").read_text(encoding="utf-8")
     with (PROJECT / "regression/answers/q46a-latest-recorded-refresh.csv").open(newline="", encoding="utf-8") as stream:
-        expected = {tuple(row.values()) for row in csv.DictReader(stream)}
+        expected = {tuple(row.values()) for row in csv.DictReader(stream) if row["asset"] != str(EX.sourceAsset)}
     assert {tuple(str(value) if value is not None else "" for value in row) for row in graph.query(query)} == expected
 
 

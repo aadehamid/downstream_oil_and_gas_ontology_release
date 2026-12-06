@@ -1,31 +1,55 @@
-# Build a temporary graph of the direct edges the impact question can traverse.
+# Build a temporary graph of eligible version derivations, report links and observations.
 PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
 PREFIX prov: <http://www.w3.org/ns/prov#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 CONSTRUCT {
-  ?output prov:wasDerivedFrom ?input ; dsbp:versionOf ?outputAsset .
-  ?input dsbp:versionOf ?inputAsset .
+  ?output prov:wasDerivedFrom ?input .
+  ?version dsbp:versionOf ?asset .
+  ?report dsbp:reportsMeasure ?measure ; dsbp:reportedVersion ?reported .
+  ?observation a dsbp:CheckObservation ;
+      dsbp:forVersion ?checked ; dsbp:evaluates ?check ; dsbp:inRun ?checkRun ;
+      dsbp:checkResult ?result ; dsbp:severity ?severity ; dsbp:observedAt ?observedAt .
 }
 WHERE {
-  ?output a/rdfs:subClassOf* prov:Entity ; dsbp:versionOf ?outputAsset .
-  ?input a/rdfs:subClassOf* prov:Entity ; dsbp:versionOf ?inputAsset .
-  ?outputAsset a/rdfs:subClassOf* dsbp:DataObject .
-  ?inputAsset a/rdfs:subClassOf* dsbp:DataObject .
-  FILTER(isIRI(?output) && isIRI(?input) && isIRI(?outputAsset) && isIRI(?inputAsset)
-      && !sameTerm(?output, ?input))
   {
-    ?output (prov:wasDerivedFrom|prov:wasRevisionOf|prov:wasQuotedFrom|prov:hadPrimarySource) ?input .
+    ?output a/rdfs:subClassOf* prov:Entity ; dsbp:versionOf ?outputAsset .
+    ?input a/rdfs:subClassOf* prov:Entity ; dsbp:versionOf ?inputAsset .
+    ?outputAsset a/rdfs:subClassOf* dsbp:DataObject .
+    ?inputAsset a/rdfs:subClassOf* dsbp:DataObject .
+    FILTER(isIRI(?output) && isIRI(?input) && isIRI(?outputAsset) && isIRI(?inputAsset)
+        && !sameTerm(?output, ?input))
+    {
+      ?output (prov:wasDerivedFrom|prov:wasRevisionOf|prov:wasQuotedFrom|prov:hadPrimarySource) ?input .
+    }
+    UNION {
+      ?output (prov:qualifiedDerivation|prov:qualifiedRevision|prov:qualifiedQuotation|prov:qualifiedPrimarySource) ?derivation .
+      ?derivation prov:entity ?input .
+      FILTER EXISTS {
+        VALUES ?kind { prov:Derivation prov:Revision prov:Quotation prov:PrimarySource }
+        ?derivation a/rdfs:subClassOf* ?kind .
+      }
+      FILTER NOT EXISTS {
+        ?derivation prov:hadActivity ?activity .
+        FILTER NOT EXISTS { ?output prov:wasGeneratedBy ?activity }
+      }
+    }
   }
   UNION {
-    ?output (prov:qualifiedDerivation|prov:qualifiedRevision|prov:qualifiedQuotation|prov:qualifiedPrimarySource) ?derivation .
-    ?derivation prov:entity ?input .
-    FILTER EXISTS {
-      VALUES ?kind { prov:Derivation prov:Revision prov:Quotation prov:PrimarySource }
-      ?derivation a/rdfs:subClassOf* ?kind .
-    }
-    FILTER NOT EXISTS {
-      ?derivation prov:hadActivity ?activity .
-      FILTER NOT EXISTS { ?output prov:wasGeneratedBy ?activity }
-    }
+    ?version a/rdfs:subClassOf* prov:Entity ; dsbp:versionOf ?asset .
+    ?asset a/rdfs:subClassOf* dsbp:DataObject .
+    FILTER(isIRI(?version) && isIRI(?asset))
+  }
+  UNION {
+    ?report a/rdfs:subClassOf* dsbp:ReportedMeasure ;
+        dsbp:reportsMeasure ?measure ; dsbp:reportedVersion ?reported .
+    ?measure a/rdfs:subClassOf* dsbp:MeasureDefinition .
+    FILTER(isIRI(?report) && isIRI(?measure) && isIRI(?reported))
+  }
+  UNION {
+    ?observation a/rdfs:subClassOf* dsbp:CheckObservation ;
+        dsbp:forVersion ?checked ; dsbp:evaluates ?check ; dsbp:inRun ?checkRun .
+    OPTIONAL { ?observation dsbp:checkResult ?result }
+    OPTIONAL { ?observation dsbp:severity ?severity }
+    OPTIONAL { ?observation dsbp:observedAt ?observedAt }
   }
 }

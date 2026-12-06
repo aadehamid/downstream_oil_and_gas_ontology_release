@@ -41,7 +41,8 @@
       "q45a-reported-measure-lineage"
     ],
     "46": [
-      "q46a-latest-recorded-refresh"
+      "q46a-latest-recorded-refresh",
+      "q46b-checks-on-reported-versions"
     ],
     "47": [
       "q47a-observed-technical-impact",

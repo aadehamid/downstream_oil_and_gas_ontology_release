@@ -1,0 +1,16 @@
+# Q46. Which quality checks were recorded for the exact versions behind each reported measure?
+# Prepare: q47a-observed-technical-impact.rq
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT DISTINCT ?report ?measure ?reportedVersion ?asset ?version ?observation ?check ?checkRun ?result ?severity ?observedAt WHERE {
+  ?report dsbp:reportsMeasure ?measure ; dsbp:reportedVersion ?reportedVersion .
+  ?reportedVersion prov:wasDerivedFrom* ?version .
+  ?version dsbp:versionOf ?asset .
+  OPTIONAL {
+    ?observation a dsbp:CheckObservation ;
+        dsbp:forVersion ?version ; dsbp:evaluates ?check ; dsbp:inRun ?checkRun .
+    OPTIONAL { ?observation dsbp:checkResult ?result }
+    OPTIONAL { ?observation dsbp:severity ?severity }
+    OPTIONAL { ?observation dsbp:observedAt ?observedAt }
+  }
+}

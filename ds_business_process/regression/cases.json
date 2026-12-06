@@ -250,6 +250,7 @@
     "queries": [
       "q45a-reported-measure-lineage",
       "q46a-latest-recorded-refresh",
+      "q46b-checks-on-reported-versions",
       "q47a-observed-technical-impact"
     ],
     "default_graph_shapes": ["system", "technical-graph"],

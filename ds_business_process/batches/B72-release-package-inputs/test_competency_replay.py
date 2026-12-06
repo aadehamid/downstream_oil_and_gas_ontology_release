@@ -529,6 +529,14 @@ def test_question_inspection_uses_the_prepared_graph(tmp_path, capsys):
     )[0]
 
 
+    query.write_text("# Prepare: not-present.rq\nSELECT * WHERE { ?s ?p ?o }", encoding="utf-8")
+    with pytest.raises(ValueError, match="missing preparation not-present.rq"):
+        replay.show_question(graph, query, limit=10)
+    query.write_text("# Prepare: ../inspect.rq\nSELECT * WHERE { ?s ?p ?o }", encoding="utf-8")
+    with pytest.raises(ValueError, match="invalid preparation filename"):
+        replay.show_question(graph, query, limit=10)
+
+
 def test_zero_result_query_checks_the_exact_control_and_the_clean_case(tmp_path):
     question = "q14b-processes-are-not-measures"
     actual_case = json.loads((replay.REGRESSION / "cases.json").read_bytes())["kpi"]
