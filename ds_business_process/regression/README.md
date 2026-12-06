@@ -12,9 +12,9 @@ For a violation query that should return zero rows, save its column names in the
 2. Run the full replay from that checkout. Use its [package verification command](../batches/B72-release-package-inputs/README.md#run-the-package-questions).
 3. To inspect individual results, list the registered queries. Then run one by name.
 
-```sh skip reason="The inspection command needs the assembled preview path from the preceding step."
+```sh usage=ds_business_process/batches/B72-release-package-inputs/replay_questions.py
 uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyyaml==6.0.3 python ds_business_process/batches/B72-release-package-inputs/replay_questions.py --list
 uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyyaml==6.0.3 python ds_business_process/batches/B72-release-package-inputs/replay_questions.py --release-tree "$preview" --index "$preview/preview-index.json" --preview --question q01a-children --limit 5
 ```
 
-Inspection prints the total row count and displays up to the requested limit. It displays a term's label when the case graphs agree on one, or the IRI when the label is missing or ambiguous. Use the full replay to compare results with the saved answers. For a reviewed release, use its index and omit `--preview`.
+Inspection prints the total row count and displays up to the requested limit. It displays a term's label when the case graphs agree on one, or the IRI when the label is missing or ambiguous. Use the full replay to compare results with the saved answers. For a reviewed release, use its index and omit `--preview`. Run the replay from a clean Git checkout of the exact source commit named in that index.
