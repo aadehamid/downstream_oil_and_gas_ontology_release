@@ -3,9 +3,10 @@
 import csv
 from pathlib import Path
 
+from pyoxigraph import RdfFormat, Store
 from pyshacl import validate
 from rdflib import Graph, Literal, Namespace
-from rdflib.namespace import DCTERMS
+from rdflib.namespace import DCTERMS, SH
 
 
 HERE = Path(__file__).resolve().parent
@@ -42,3 +43,38 @@ def test_authority_comes_from_a_valid_recorded_decision():
             altered.add(added)
         assert not validate(altered, shacl_graph=shapes, inference="none")[0]
         assert answers(altered) == set()
+
+
+def test_measure_placement_counterexamples_match_shape_focus_nodes():
+    ontology = PROJECT / "ontology/integration"
+    data = Graph().parse(ontology / "integration.ttl")
+    regression = PROJECT / "regression"
+    question = "q38a-measure-placement-is-contextual"
+    query = (regression / "queries" / f"{question}.rq").read_text(encoding="utf-8")
+    data.parse(regression / "fixtures/measure-placement-conflicts.ttl")
+    with (regression / "control-answers" / f"{question}.csv").open(newline="", encoding="utf-8") as stream:
+        expected = [tuple(row) for row in list(csv.reader(stream))[1:]]
+    assert sorted(tuple(map(str, row)) for row in data.query(query)) == sorted(expected)
+    store = Store()
+    store.load(data.serialize(format="nt"), format=RdfFormat.N_TRIPLES)
+    assert sorted(tuple(term.value for term in row) for row in store.query(query)) == sorted(expected)
+
+    shapes = Graph().parse(ontology / "integration-shapes.ttl")
+    conforms, report, _ = validate(data, shacl_graph=shapes, inference="none")
+    assert not conforms
+    shape = DS["modules/integration/shapes/MeasurePlacement"]
+    found = {str(report.value(result, SH.focusNode)) for result in report.subjects(SH.sourceShape, shape)}
+    assert found == {row[0] for row in expected}
+
+
+def test_declared_placement_counts_distinguish_zero_use_from_production():
+    query = (PROJECT / "regression/queries/q38b-placement-kinds.rq").read_text(encoding="utf-8")
+    data = Graph().parse(PROJECT / "ontology/integration/integration.ttl")
+    counts = {row.relation: (row.kind, int(row.links)) for row in data.query(query)}
+    assert counts[DS.produces] == (DS["placement-kind/owning-process"], 0)
+    assert counts[DS.consumes] == (DS["placement-kind/context"], 0)
+    data.add((EX.producer, DS.produces, EX.dataProduct))
+    data.add((EX.consumer, DS.consumes, EX.dataProduct))
+    counts = {row.relation: (row.kind, int(row.links)) for row in data.query(query)}
+    assert counts[DS.produces] == (DS["placement-kind/owning-process"], 1)
+    assert counts[DS.consumes] == (DS["placement-kind/context"], 1)

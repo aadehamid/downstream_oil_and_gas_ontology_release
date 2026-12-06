@@ -1,0 +1,18 @@
+# Synthetic counterexamples for the Integration placement rules.
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix kind: <https://w3id.org/ds-bp/ontology/placement-kind/> .
+@prefix ex: <https://example.org/dsbp/placement-regression/> .
+
+ex:direct a dsbp:MeasureDefinition ; dsbp:produces ex:directTarget .
+
+ex:reverse a dsbp:MeasureDefinition .
+ex:certifiedPlacement dsbp:placementKind kind:certification .
+ex:reverseTarget ex:certifiedPlacement ex:reverse .
+
+ex:reified a dsbp:MeasureDefinition .
+ex:owningPlacement dsbp:placementKind kind:owning-process .
+ex:reifiedTarget ex:owningPlacement ex:measureLink .
+ex:measureLink dsbp:measure ex:reified .
+
+ex:contextMeasure a dsbp:MeasureDefinition ; dsbp:informsProcess ex:contextProcess .
+ex:producingStep dsbp:produces ex:product .

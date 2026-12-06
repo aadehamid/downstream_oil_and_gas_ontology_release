@@ -5,3 +5,9 @@ The working ontology and shapes came from the verified 12-module preview. The ma
 A contextual placement records where a measure or other term applies. The module records an adopted definition source, an official wording publication and derivation of a copy as distinct claims. PROV-O describes derivation. DCAT 3 describes catalog resources and relationships. SKOS supplies concept schemes and mapping relationships. The project's evidence categories, review order and authority rules are local policy. [PROV-O](https://www.w3.org/TR/prov-o/) · [DCAT 3](https://www.w3.org/TR/vocab-dcat-3/) · [SKOS Reference](https://www.w3.org/TR/skos-reference/)
 
 Question 44 checks that only a recorded choice can establish authority. Its fixture gives one unchosen source a higher review priority than the adopted source. The other Integration competency queries, term and source dispositions, profile dependencies and package still need to be reconciled with the working release. This recovery carries no new decision about ownership or derived copies.
+
+## Placement checks
+
+Q38a reports measure placements that claim ownership or certification. The release check expects zero such links. Its synthetic control covers direct and reverse links and links through an intermediate node.
+
+Q38b counts the distinct RDF triples that use each declared placement predicate across the packaged reference graphs. It reports zero for an unused predicate. The `produces` predicate identifies ownership of a data product in this profile. Its zero count applies to the reference graphs. Deployment records can supply production links. [SPARQL 1.1 Query Language](https://www.w3.org/TR/sparql11-query/)

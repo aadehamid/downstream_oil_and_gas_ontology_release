@@ -136,6 +136,16 @@
       "batches/B63-integration/fixtures/source-adjudication.ttl"
     ]
   },
+  "reference-placement": {
+    "modules": [
+      "core", "data-product", "integration", "kpi", "lane", "logical-model", "market-data",
+      "organization", "party", "system", "technical-graph", "transport-mode", "value-stream"
+    ],
+    "queries": ["q38a-measure-placement-is-contextual", "q38b-placement-kinds"],
+    "empty_result_controls": {
+      "q38a-measure-placement-is-contextual": "regression/fixtures/measure-placement-conflicts.ttl"
+    }
+  },
   "lineage": {
     "modules": [
       "technical-graph",
