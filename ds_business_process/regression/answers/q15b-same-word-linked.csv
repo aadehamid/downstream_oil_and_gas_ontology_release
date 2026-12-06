@@ -1,0 +1,15 @@
+word,source,relation,target
+analyze customer profitability,https://w3id.org/ds-bp/ontology/value-stream-process/otc-analyze-customer-profitability,https://w3id.org/ds-bp/ontology/realizes,https://w3id.org/ds-bp/ontology/process/DSBP-P-000609
+analyze portfolio credit risk,https://w3id.org/ds-bp/ontology/value-stream-process/otc-analyze-portfolio-credit-risk,https://w3id.org/ds-bp/ontology/realizes,https://w3id.org/ds-bp/ontology/process/DSBP-P-000622
+apply receipts,https://w3id.org/ds-bp/ontology/value-stream-process/otc-apply-receipts,https://w3id.org/ds-bp/ontology/realizes,https://w3id.org/ds-bp/ontology/process/DSBP-P-000642
+change / cancel order,https://w3id.org/ds-bp/ontology/value-stream-process/otc-change-cancel-order,https://w3id.org/ds-bp/ontology/realizes,https://w3id.org/ds-bp/ontology/process/DSBP-P-000614
+create and distribute bill,https://w3id.org/ds-bp/ontology/value-stream-process/otc-create-distribute-bill,https://w3id.org/ds-bp/ontology/realizes,https://w3id.org/ds-bp/ontology/process/DSBP-P-000634
+maintain commercial policies,https://w3id.org/ds-bp/ontology/value-stream-process/otc-maintain-commercial-policies,https://w3id.org/ds-bp/ontology/realizes,https://w3id.org/ds-bp/ontology/process/DSBP-P-000602
+maintain credit policies,https://w3id.org/ds-bp/ontology/value-stream-process/otc-maintain-credit-policies,https://w3id.org/ds-bp/ontology/realizes,https://w3id.org/ds-bp/ontology/process/DSBP-P-000619
+maintain workflows,https://w3id.org/ds-bp/ontology/value-stream-process/otc-maintain-workflows,https://w3id.org/ds-bp/ontology/realizes,https://w3id.org/ds-bp/ontology/process/DSBP-P-000601
+manage fulfillment,https://w3id.org/ds-bp/ontology/value-stream-process/otc-manage-fulfillment,https://w3id.org/ds-bp/ontology/realizes,https://w3id.org/ds-bp/ontology/process/DSBP-P-000615
+manage returns,https://w3id.org/ds-bp/ontology/value-stream-process/otc-manage-returns,https://w3id.org/ds-bp/ontology/realizes,https://w3id.org/ds-bp/ontology/process/DSBP-P-000617
+monitor credit against limit,https://w3id.org/ds-bp/ontology/value-stream-process/otc-monitor-credit-against-limit,https://w3id.org/ds-bp/ontology/realizes,https://w3id.org/ds-bp/ontology/process/DSBP-P-000621
+perform accounting for self-billing,https://w3id.org/ds-bp/ontology/value-stream-process/otc-accounting-self-billing,https://w3id.org/ds-bp/ontology/realizes,https://w3id.org/ds-bp/ontology/process/DSBP-P-000635
+perform revenue accounting,https://w3id.org/ds-bp/ontology/value-stream-process/otc-perform-revenue-accounting,https://w3id.org/ds-bp/ontology/realizes,https://w3id.org/ds-bp/ontology/process/DSBP-P-000645
+receive remittance advice,https://w3id.org/ds-bp/ontology/value-stream-process/otc-receive-remittance-advice,https://w3id.org/ds-bp/ontology/realizes,https://w3id.org/ds-bp/ontology/process/DSBP-P-000641

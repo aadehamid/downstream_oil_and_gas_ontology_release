@@ -1,0 +1,4 @@
+path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like
+business_architecture/ontology/regression/queries/q15a-same-word.rq,migrate-generalized,generalized,ds_business_process/regression/queries/q15a-same-word.rq,List separate resource IRIs that share an English name or alias.,GOAL.md done lines 5 and 15,,,,
+business_architecture/ontology/regression/queries/q15b-same-word-linked.rq,migrate-generalized,generalized,ds_business_process/regression/queries/q15b-same-word-linked.rq,Report asserted realization and other selected links between resources that share an English label.,GOAL.md done lines 5 and 15,,,,
+business_architecture/ontology/regression/queries/q38c-same-name-processes.rq,migrate-generalized,generalized,ds_business_process/regression/queries/q38c-same-name-processes.rq,Count active processes and their parents for shared preferred and former names.,GOAL.md done lines 5 and 15,,,,

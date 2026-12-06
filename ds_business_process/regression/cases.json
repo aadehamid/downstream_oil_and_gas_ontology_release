@@ -10,6 +10,7 @@
       "q02b-children-expected",
       "q08b-planned-flows",
       "q18-identity-version",
+      "q38c-same-name-processes",
       "q40b-core-definition-gaps"
     ],
     "empty_result_controls": {
@@ -181,6 +182,13 @@
     "default_graph_shapes": ["integration"],
     "local_fixture_namespace": "https://example.org/wording-fixture/",
     "fixtures": ["regression/fixtures/wording-publication.ttl"]
+  },
+  "shared-labels": {
+    "modules": [
+      "core", "data-product", "integration", "kpi", "lane", "logical-model", "market-data",
+      "organization", "party", "system", "technical-graph", "transport-mode", "value-stream"
+    ],
+    "queries": ["q15a-same-word", "q15b-same-word-linked"]
   },
   "reference-citations": {
     "modules": [

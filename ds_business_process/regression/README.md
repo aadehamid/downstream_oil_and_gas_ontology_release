@@ -24,6 +24,12 @@ uv run --no-project --with rdflib==7.6.0 --with openpyxl==3.1.5 python ds_busine
 
 Use `--write` to rebuild the replay file from that workbook.
 
+## Shared names
+
+Q15a lists the resource identifiers that share an English preferred label or alias. Q15b reports recorded realization, replacement and mapping links between resources with a shared label. Read the predicate to see what the link asserts. A shared label alone supplies no identity assertion. [SKOS lexical labels](https://www.w3.org/TR/skos-reference/#labels) · [SKOS mapping properties](https://www.w3.org/TR/skos-reference/#mapping)
+
+Q38c counts active Core processes and their direct parents for current or former names that more than one process has used. Former names remain available for this audit through `priorPreferredLabel`.
+
 ## Process inputs and outputs
 
 Q08a lists each missing direction for active Core processes. A named data product counts when the process links to it directly or an active value-stream step that realizes the process links to it. The replay uses synthetic data products. A row shows a missing link in the selected graph.

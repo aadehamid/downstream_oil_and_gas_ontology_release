@@ -66,6 +66,30 @@ def test_process_flow_questions_distinguish_named_products_and_flow_text():
     assert set(graph.query(planned_query)) == {(ex.process,)}
 
 
+def test_shared_names_keep_lexical_matches_separate_from_asserted_links():
+    graph = Graph().parse(data="""
+        @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+        @prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+        @prefix ex: <https://example.org/shared-name/> .
+        ex:one skos:prefLabel "DEPOT"@en, "Depot"@en-US ;
+            skos:relatedMatch ex:two ; skos:related ex:unlinked ; skos:exactMatch ex:translation .
+        ex:two skos:altLabel "depot"@en-GB .
+        ex:unlinked skos:prefLabel "Depot"@en .
+        ex:translation skos:prefLabel "depot"@fr .
+        ex:historical dsbp:priorPreferredLabel "Depot"@en .
+        """, format="turtle")
+    ex = Namespace("https://example.org/shared-name/")
+    queries = replay.REGRESSION / "queries"
+    word = Literal("depot")
+
+    assert set(graph.query((queries / "q15a-same-word.rq").read_text())) == {
+        (word, ex.one), (word, ex.two), (word, ex.unlinked)
+    }
+    assert set(graph.query((queries / "q15b-same-word-linked.rq").read_text())) == {
+        (word, ex.one, SKOS.relatedMatch, ex.two)
+    }
+
+
 def test_core_identity_question_requires_one_coherent_module_version():
     module = URIRef(replay.build_index.MODULE_NAMESPACE + "core")
     identity = URIRef("https://example.org/process/one")

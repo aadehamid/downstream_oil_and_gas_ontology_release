@@ -1,0 +1,19 @@
+# Q15b. Which resources sharing an English label have an asserted link?
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT DISTINCT ?word ?source ?relation ?target WHERE {
+  ?source (dsbp:realizes|dcterms:isReplacedBy|
+           skos:exactMatch|skos:closeMatch|skos:broadMatch|skos:narrowMatch|skos:relatedMatch) ?target .
+  ?source ?relation ?target .
+  FILTER(?relation IN (dsbp:realizes, dcterms:isReplacedBy,
+         skos:exactMatch, skos:closeMatch, skos:broadMatch, skos:narrowMatch, skos:relatedMatch))
+  FILTER(isIRI(?source) && isIRI(?target) && ?source != ?target)
+  ?source (skos:prefLabel|skos:altLabel) ?sourceLabel .
+  ?target (skos:prefLabel|skos:altLabel) ?targetLabel .
+  FILTER(LANGMATCHES(LANG(?sourceLabel), "en") && LANGMATCHES(LANG(?targetLabel), "en"))
+  BIND(LCASE(STR(?sourceLabel)) AS ?word)
+  FILTER(LCASE(STR(?targetLabel)) = ?word)
+}
+ORDER BY ?word ?source ?relation ?target

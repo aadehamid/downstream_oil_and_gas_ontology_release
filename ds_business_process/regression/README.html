@@ -156,6 +156,7 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
         <p>Contents</p>
         <ul>
 <li class="l2"><a href="#apqc-comparison">APQC comparison</a></li>
+<li class="l2"><a href="#shared-names">Shared names</a></li>
 <li class="l2"><a href="#process-inputs-and-outputs">Process inputs and outputs</a></li>
 <li class="l2"><a href="#measure-grain">Measure grain</a></li>
 <li class="l2"><a href="#change-impact">Change impact</a></li>
@@ -175,6 +176,9 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
 <p>Verify the edition graph from the pinned workbook. Set <code>core_turtle</code> to the Core Turtle file from the selected package. The check compares its APQC records with the edition. The edition graph carries the APQC and IBM copyright, license and attribution.</p>
 <pre><code class="lang-sh">uv run --no-project --with rdflib==7.6.0 --with openpyxl==3.1.5 python ds_business_process/batches/B82-apqc-coverage/build_apqc_elements.py --verify --core "$core_turtle"</code></pre>
 <p>Use <code>--write</code> to rebuild the replay file from that workbook.</p>
+<h2 id="shared-names">Shared names<a class="hl" href="#shared-names" aria-label="Link to this section">#</a></h2>
+<p>Q15a lists the resource identifiers that share an English preferred label or alias. Q15b reports recorded realization, replacement and mapping links between resources with a shared label. Read the predicate to see what the link asserts. A shared label alone supplies no identity assertion. <a href="https://www.w3.org/TR/skos-reference/#labels">SKOS lexical labels</a> · <a href="https://www.w3.org/TR/skos-reference/#mapping">SKOS mapping properties</a></p>
+<p>Q38c counts active Core processes and their direct parents for current or former names that more than one process has used. Former names remain available for this audit through <code>priorPreferredLabel</code>.</p>
 <h2 id="process-inputs-and-outputs">Process inputs and outputs<a class="hl" href="#process-inputs-and-outputs" aria-label="Link to this section">#</a></h2>
 <p>Q08a lists each missing direction for active Core processes. A named data product counts when the process links to it directly or an active value-stream step that realizes the process links to it. The replay uses synthetic data products. A row shows a missing link in the selected graph.</p>
 <p>Q08b lists processes with text in both their input and output flow fields. That text describes what the process handles. A data product can have its own identity and lifecycle. <a href="../ontology/data-product/README.html">Data Product module</a></p>
