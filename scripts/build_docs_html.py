@@ -48,6 +48,7 @@ MARK = f'<meta name="generator" content="{GENERATOR}">'
 # holds decision records under DECISIONS_DIR; without it, nothing links to it (the decision of 2026-10-31).
 
 GUIDE = "business_architecture/ontology/epm-ontology-guide.html"
+REFERENCE_GUIDE = "ds_business_process/ontology/MODULES.md"
 ONT = "business_architecture/ontology"
 DECISIONS_DIR = "business_architecture/domain/decisions"
 DECISIONS_PAGE = f"{DECISIONS_DIR}/decisions.html"
@@ -304,7 +305,7 @@ def slug(text):
 
 
 def record_id(path):
-    m = DEC_FILE.search(path)
+    m = DEC_FILE.fullmatch(os.path.basename(path))
     return f"DEC-{m.group(1)}" if m else None
 
 
@@ -342,13 +343,6 @@ class Page:
             return ""
         return relpath(target, self.out_dir)
 
-    def record_link(self, src, url):
-        """Whether a relative Markdown link names a decision record's file."""
-        if re.match(r"^[a-z]+:", url) or url.startswith("#"):
-            return False
-        path = url.partition("#")[0]
-        return bool(record_id(os.path.normpath(os.path.join(os.path.dirname(src), path))))
-
     def link(self, src, url):
         """Where a Markdown link points on the generated pages."""
         if re.match(r"^[a-z]+:", url):
@@ -358,9 +352,9 @@ class Page:
             return f"#{pre}--{url[1:]}" if pre else url
         path, _, frag = url.partition("#")
         target = os.path.normpath(os.path.join(os.path.dirname(src), path))
-        rid = record_id(target)
-        if rid:
-            return f"{self.to(DECISIONS_PAGE)}#{rid}--{frag}" if frag else f"{self.to(DECISIONS_PAGE)}#{rid}"
+        if self.decisions_page and os.path.dirname(target) == os.path.normpath(os.path.join(ROOT, DECISIONS_DIR)):
+            if rid := record_id(target):
+                return f"{self.to(DECISIONS_PAGE)}#{rid}--{frag}" if frag else f"{self.to(DECISIONS_PAGE)}#{rid}"
         if target in self.generated:
             page = self.to(self.generated[target])
             return page + (f"#{frag}" if frag else ("" if page else "#top"))
@@ -386,8 +380,6 @@ class Page:
 
         def a(m):
             url = re.sub(r"\x00(\d+)\x00", lambda c: re.sub(r"<[^>]+>", "", codes[int(c.group(1))]), m.group(2))
-            if not self.decisions_page and self.record_link(src, html.unescape(url)):
-                return hold(m.group(1))  # a link to a record, with no decisions page to take it: the text alone
             return hold(f'<a href="{html.escape(self.link(src, html.unescape(url)))}">{m.group(1)}</a>')
         s = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", a, s)
         s = re.sub(r'(?<![="\w/>])(https?://[^\s<)\x00]*[^\s<).,;:\x00])',
@@ -640,10 +632,22 @@ def generated_map(specs):
 def pages():
     """Every page to build: all_pages() and the update guide, minus those with a source that is not in the tree."""
     specs = all_pages()
-    if os.path.exists(os.path.join(ROOT, "HOW-TO-UPDATE.md")):
-        specs = specs + [single("HOW-TO-UPDATE.md", "How to change what you received: a definition, a concept, a process or a module.", "This release")]
-    if os.path.exists(os.path.join(ROOT, "HANDOUT.md")):
-        specs = specs + [single("HANDOUT.md", "The handout: from the release zip to loaded stores, and every kind of change, step by step.", "This release")]
+    historical = os.path.isfile(os.path.join(ROOT, GUIDE))
+    for source, (lead, historical_lead) in {
+        "HOW-TO-UPDATE.md": (
+            "How to change a definition, concept, process or module.",
+            "How to change what you received: a definition, a concept, a process or a module.",
+        ),
+        "HANDOUT.md": (
+            "How to use and operate the release.",
+            "The handout: from the release zip to loaded stores, and every kind of change, step by step.",
+        ),
+    }.items():
+        if os.path.isfile(os.path.join(ROOT, source)):
+            spec = single(source, historical_lead if historical else lead, "This release")
+            if not historical:
+                spec.update(guide=REFERENCE_GUIDE, legacy_decision_nav=False)
+            specs.append(spec)
     return [s for s in specs if all(os.path.exists(os.path.join(ROOT, rel)) for rel in s["sources"] + ([s["intro"]] if "intro" in s else []))]
 
 

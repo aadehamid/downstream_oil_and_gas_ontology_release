@@ -265,7 +265,8 @@ def test_a_page_shows_its_source_h1_word_for_word(spec):
     with open(os.path.join(b.ROOT, src), encoding="utf-8") as f:
         h1 = next(line[2:].strip() for line in f if line.startswith("# "))
     shown = re.search(r"<h1>(.*?)</h1>", PAGES[spec["out"]], re.S).group(1)
-    assert html.unescape(re.sub(r"<[^>]+>", "", shown)) == h1.replace("`", "")
+    text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", h1)
+    assert visible_text(shown) == text.replace("`", "")
 
 
 def _shown_lines(path):
@@ -340,6 +341,7 @@ def test_every_link_on_every_page_resolves():
     """A relative link names a file that exists, and an anchor on a linked HTML page exists there."""
     ids = {os.path.normpath(os.path.join(b.ROOT, out)): set(re.findall(r'id="([^"]+)"', page))
            for out, page in PAGES.items()}
+    generated_sources = b.generated_map(b.pages())
     problems = []
     for out, page in PAGES.items():
         here = os.path.normpath(os.path.join(b.ROOT, out))
@@ -349,6 +351,8 @@ def test_every_link_on_every_page_resolves():
                 continue
             path, _, frag = href.partition("#")
             target = os.path.normpath(os.path.join(os.path.dirname(here), path)) if path else here
+            if target in generated_sources:
+                problems.append(f"{out}: {href}: links to the Markdown source of a generated page")
             if not os.path.exists(target):
                 problems.append(f"{out}: {href}: no such file")
                 continue
@@ -428,11 +432,44 @@ def test_reference_navigation_uses_generated_module_guide():
     out = PAGES["ds_business_process/ontology/integration/authority.html"]
     assert '<a href="../MODULES.html">Ontology guide</a>' in out
     assert '<a href="../MODULES.html">ontology guide</a>' in out
-    assert ">Decisions</a>" not in out
-    assert page().inline(SRC, "Decision DEC-1234.") == "Decision DEC-1234."
+    reference = page("ds_business_process/ontology/integration/authority.html")
+    assert ">Decisions</a>" not in reference.render()
+    assert reference.inline(SRC, "Decision DEC-1234.") == "Decision DEC-1234."
+    reference.spec = {**reference.spec, "legacy_decision_nav": True}
+    historical = b.Page(reference.spec, b.generated_map(b.pages()), decisions_page=True)
+    assert ">Decisions</a>" in historical.render()
 
 
 def test_a_heading_link_resolves_from_the_markdown_source():
     rendered = page()
     rendered.spec = {**rendered.spec, "title": "[Measure guide](kpi/README.md)"}
     assert '<h1><a href="kpi/README.html">Measure guide</a></h1>' in rendered.render()
+
+
+@pytest.mark.parametrize("nav", [False, True])
+def test_reference_decision_links_keep_their_file_targets(nav):
+    specs = b.pages()
+    spec = next(item for item in specs if item["out"] == "ds_business_process/ontology/MODULES.html")
+    item = b.Page({**spec, "legacy_decision_nav": nav}, b.generated_map(specs), decisions_page=True)
+    for filename in ("DSBP-DEC-1234-source.md", "DEC-1234-source.md"):
+        link = f"../registers/{filename}#scope"
+        assert item.inline(SRC, f"[source]({link})") == f'<a href="{link}">source</a>'
+    assert b.record_id("DSBP-DEC-1234-source.md") is None
+    legacy = "../../" + b.DECISIONS_DIR + "/DEC-1234-source.md#scope"
+    expected = "../../" + b.DECISIONS_PAGE + "#DEC-1234--scope" if nav else legacy
+    assert item.inline(SRC, f"[source]({legacy})") == f'<a href="{expected}">source</a>'
+
+
+def test_standalone_root_guides_point_to_the_generated_reference_guide(tmp_path, monkeypatch):
+    monkeypatch.setattr(b, "ROOT", str(tmp_path))
+    guide_source = "ds_business_process/ontology/MODULES.md"
+    guide = tmp_path / guide_source
+    guide.parent.mkdir(parents=True)
+    guide.write_text("# Module guide\n", encoding="utf-8")
+    for filename in ("HANDOUT.md", "HOW-TO-UPDATE.md"):
+        (tmp_path / filename).write_text("# Release guide\n", encoding="utf-8")
+    built = b.build_all()
+    for out in ("HANDOUT.html", "HOW-TO-UPDATE.html"):
+        assert out in built
+        assert f'<a href="{guide_source[:-3]}.html">Ontology guide</a>' in built[out]
+        assert ">Decisions</a>" not in built[out]
