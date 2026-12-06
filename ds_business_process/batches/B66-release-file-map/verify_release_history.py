@@ -45,6 +45,7 @@ OTHER_BUILD_SCRIPTS = (
     "scope-note-append.py", "step3c-source-traceability.py", "step3c-workbook-validate.py",
     "test_relation_correct.py", "test_scope_note_append.py", "test_step3c_workbook_validate.py",
 )
+PROPOSALS = "business_architecture/business_process/proposals/"
 INVENTORY = HERE / "release-history.csv"
 
 
@@ -102,6 +103,7 @@ def history_csv(repo):
     if build_script_paths != recorded_editorial | other_scripts:
         raise ValueError("The build script inventory differs from the protected tree.")
     historical.extend(recorded_editorial)
+    historical.extend(path for path in paths if path.startswith(PROPOSALS))
     rows = [(path, sha256(read(path)).hexdigest(), "") for path in historical]
     for package in PACKAGES:
         rows.extend(archive_rows(package, paths, read))

@@ -23,8 +23,13 @@ def test_archive_inventory_matches_the_protected_tree_and_the_migration_ledger()
     with (PROJECT / "migration/release-history-files.csv").open(newline="", encoding="utf-8") as stream:
         ledger = list(csv.DictReader(stream))
     paths = {row["predecessor_path"] for row in inventory}
-    assert len(inventory) == len(ledger) == len(paths)
-    assert paths == {row["path"] for row in ledger}
+    proposal_ledger = PROJECT / "migration/process-proposal-files.csv"
+    with proposal_ledger.open(newline="", encoding="utf-8") as stream:
+        proposals = {row["path"] for row in csv.DictReader(stream)}
+    history_paths = {row["path"] for row in ledger}
+    assert not history_paths & proposals
+    assert len(inventory) == len(paths) == len(ledger) + len(proposals)
+    assert paths == history_paths | proposals
     core_build = {
         **dict.fromkeys(history.CORE_BUILDERS, "ds_business_process/batches/B72-release-package-inputs/assemble_preview.py"),
         **dict.fromkeys(history.CORE_BUILD_TESTS, "ds_business_process/batches/B66-release-file-map/verify_release_history.py"),
@@ -92,7 +97,7 @@ def test_core_map_accounts_for_process_ids_in_each_protected_editorial_script():
 
 def test_proposal_packets_trace_to_current_core_dispositions():
     paths = history.tree_paths(REPO, BASELINE)
-    directory = "business_architecture/business_process/proposals/"
+    directory = history.PROPOSALS
     with (PROJECT / "migration/process-proposal-files.csv").open(newline="", encoding="utf-8") as stream:
         ledger = list(csv.DictReader(stream))
     assert len(ledger) == 12

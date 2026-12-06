@@ -24,7 +24,7 @@ The Core package includes two [reports from its neutral graph](../B72-release-pa
 
 ## Predecessor release history
 
-The [release history inventory](release-history.csv) records the paths and SHA-256 digests for the Core changelogs, selected cumulative module changelogs, the predecessor archive guide and four historical packages. Other module ledgers account for the rest of the archive. Under owner card HC-3, the historical files stay in the protected Git tree at commit `ddf6b68b614c8ae5cdaeb935fe435562bf2678d0`. The new release selects current packages through its index. The live store rehearsal remains separate.
+The [release history inventory](release-history.csv) records the paths and SHA-256 digests for the Core changelogs, selected cumulative module changelogs, the predecessor archive guide and four historical packages. The inventory also records the original Markdown and HTML bytes of each historical process proposal. Their migration ledger traces the reference successors. Other module ledgers account for the rest of the archive. Under owner card HC-3, the historical files stay in the protected Git tree at commit `ddf6b68b614c8ae5cdaeb935fe435562bf2678d0`. The new release selects current packages through its index. The live store rehearsal remains separate.
 
 The same inventory records the six version-specific Core builders, the Core 2.4.0 test, four frozen process maps, their reader, the expected-output fixture for 2.2.0, and the frozen folder placeholder. DSBP-DEC-0194 preserves these files at the protected predecessor. The audit confirms their exact bytes. The [file-only preview procedure](../B72-release-package-inputs/README.md) packages the committed reference graph. The current Core graph comes from the applied candidate batches.
 
