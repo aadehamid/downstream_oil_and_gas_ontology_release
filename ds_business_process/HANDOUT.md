@@ -13,17 +13,17 @@ Start with the source commit or assembled file preview that your team gave you. 
 
 ## Assemble and check the preview
 
-Use a clean Git checkout of the source commit, uv and Python 3.11 or later. Choose an output directory outside the checkout and set `preview` to that directory. Run the assembly and competency replay from the checkout root. [Assembly and replay commands](batches/B72-release-package-inputs/README.md)
+Use a clean Git checkout of the source commit, uv and Python 3.11 or later. Choose an output directory outside the checkout and set `preview` to that directory. Run the assembly, competency replay and rights check from the checkout root. Use the preview index and pass the rights checker the preview option. [Assembly and replay commands](batches/B72-release-package-inputs/README.md) · [Rights check](batches/B75-release-rights/README.md)
 
 The assembly checks the module packages and their combined shapes and records the selected source commit in `preview-index.json`. The replay compares answers from those packages with the saved answers. If either step fails, keep the error and source commit together. Fix the cause and assemble again from a clean commit.
 
 Build both viewers and the intake pack with the same marked index and the preview option. Build the skills and projection only if the rehearsal or inspection you are running needs them. [Viewer builds](batches/B69-offline-viewer/README.md) · [Intake build](intake/README.md) · [Skill staging](batches/B71-skill-bundle/README.md) · [Projection prerequisites](projection/README.md)
 
-This step is done when the assembly and replay pass and each viewer and form pack you built verifies against the same index.
+This step is done when the assembly, replay and rights check pass and each viewer and form pack you built verifies against the same index.
 
 ## Request an ontology change
 
-Open the form that matches your request. Use the terms and identifiers offered by the form. If the form offers a missing-item option, use it and explain what you need. If a required choice is missing and the form offers no such option, record the requirement with the maintainer. Include the source for the proposed meaning and an example the reviewer can check. Keep any deployment records or internal evidence with the request in the deployment's own workspace. [Offline form guide](intake/how-to-use-the-form.html)
+Open the form that matches your request. Use the terms and identifiers offered by the form. For deployment choices, build the pack with that deployment’s Turtle file and supply the same file when checking its answers. If the form offers a missing-item option, use it and explain what you need. If a required choice is missing and the form offers no such option, record the requirement with the maintainer. Include the source for the proposed meaning and an example the reviewer can check. Keep any deployment records or internal evidence with the request in the deployment's own workspace. [Offline form guide](intake/how-to-use-the-form.html) · [Build a deployment pack](intake/README.md#build-a-pack-for-a-deployment)
 
 Run the answer checker from the source checkout. Pass the assembled bundle as `--source` and supply the package index, intake pack and answer file. Pass `--preview` for a preview index. Use `--form` to specify an Excel workbook form other than KPI intake. A result of 0 means the form is complete and signed. A result of 1 means the request needs work. A result of 2 means the checker could not read or verify its inputs. Save the report with the form and send both to your ontology maintainer. [Answer check and worked examples](intake/README.md#check-a-filled-form)
 
