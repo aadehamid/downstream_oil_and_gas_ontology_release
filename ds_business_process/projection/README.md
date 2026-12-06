@@ -76,3 +76,16 @@ The command copies the verified index to `package-index.json`. It keeps the orig
 Read `indexed-projection.json` for the source commit, the input and output hashes, and the tools used. The command writes it after both steps pass and their manifests agree with the selected inputs. A failed run can leave diagnostic files without this record. Use a new directory for each retry. The clean-store load, comparison and reset rehearsal remains outstanding.
 
 The driver writes an advisory statement and an omission list in `projection/graph-type.cypher`. It generates that file without sending the statement to Neo4j. Applying graph types requires Neo4j Enterprise Edition with Cypher 25. Neo4j introduced graph types in 2026.02 and made them generally available in 2026.06. A graph type constrains only its listed elements. Check the omissions before you rely on a constraint in the graph. [Neo4j Graph Type reference](https://neo4j.com/docs/cypher-manual/25/schema/graph-types/)
+
+## Replace predecessor projection inputs
+
+Use the package index to see which graphs the projection reads. Each selected module names its content, shapes, catalog and manifest, with hashes. The preflight checks the reference profile against that selection and creates the effective configuration. The indexed runner saves both the selected inputs and the generated run configuration with its output.
+
+| Predecessor role | 1.0 location |
+| --- | --- |
+| Print the module, shapes and package paths | [Package index builder](../batches/B72-release-package-inputs/build_index.py) and the verified index it writes. |
+| Configure Rule 4a for the reference ontology | [Reference profile](reference-profile.json) and the effective configuration the preflight derives from it. |
+| Generate the run file for projection and inference | [Indexed projection driver](../batches/B72-release-package-inputs/run_indexed_projection.py) and its saved `offline-run.json`. |
+| Verify that the runner reads the pinned inputs | [Indexed projection tests](../batches/B72-release-package-inputs/test_indexed_projection.py) and the package and receipt checks the driver runs. |
+
+Use the file-only steps above to rehearse the RDF transformation, inference and advisory property graph statement. Store connection settings, saved store comparisons and the live load and reset sequence require the store runbook. The file-only command writes its results outside both the source checkout and the input bundle.
