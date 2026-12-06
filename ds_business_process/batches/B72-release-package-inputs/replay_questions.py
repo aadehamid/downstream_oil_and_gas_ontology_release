@@ -18,7 +18,7 @@ import build_index
 PROJECT = Path(__file__).resolve().parents[2]
 REGRESSION = PROJECT / "regression"
 sys.path.insert(0, str(PROJECT / "validation"))
-from dsbp_checks import competency_questions, fixture_defects, read_answer  # noqa: E402
+from dsbp_checks import competency_questions, fixture_defects, read_answer, valid_fixture_namespace  # noqa: E402
 
 
 def project_fixture(value):
@@ -30,6 +30,15 @@ def project_fixture(value):
     return fixture
 
 
+def fixture_namespace(case):
+    if "local_fixture_namespace" not in case:
+        return None
+    namespace = case["local_fixture_namespace"]
+    if not valid_fixture_namespace(namespace) or not case.get("fixtures"):
+        raise ValueError("A local fixture needs a dedicated example namespace and fixture file.")
+    return namespace
+
+
 def validate_query_coverage(cases, regression):
     counts = Counter(query for case in cases.values() for query in case["queries"])
     queries = {path.stem for path in (regression / "queries").glob("*.rq")}
@@ -38,11 +47,7 @@ def validate_query_coverage(cases, regression):
     for name, case in cases.items():
         if set(case.get("default_graph_shapes", ())) - set(case.get("modules", ())):
             raise ValueError(f"{name}: shapes need their module in the default graph.")
-        namespace = case.get("local_fixture_namespace")
-        if namespace is not None and (
-                not isinstance(namespace, str) or not namespace.startswith("https://example.org/")
-                or namespace == "https://example.org/" or not namespace.endswith("/") or not case.get("fixtures")):
-            raise ValueError(f"{name}: a local fixture needs a dedicated example namespace and fixture file.")
+        fixture_namespace(case)
         if "fixtures" in case and not isinstance(case["fixtures"], list):
             raise ValueError(f"{name}: fixtures must be a list of project paths.")
         for fixture in case.get("fixtures", ()):
@@ -87,10 +92,10 @@ def scoped_graph(case, modules, *, extra_fixtures=()):
         context = graph.graph(URIRef(build_index.MODULE_NAMESPACE + module))
         context += modules[module]
     fixtures = Graph()
-    namespace = case.get("local_fixture_namespace")
+    namespace = fixture_namespace(case)
     for path in (*case.get("fixtures", ()), *extra_fixtures):
         source = read_turtle(project_fixture(path))
-        if namespace:
+        if namespace is not None:
             if problems := fixture_defects(source, data, namespace):
                 raise ValueError(f"{path}: " + "\n".join(problems))
         fixtures += source

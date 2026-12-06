@@ -1265,8 +1265,17 @@ def read_answer(path: Path) -> tuple[list[str], list[tuple]]:
     return (rows[0], [tuple(r) for r in rows[1:]]) if rows else ([], [])
 
 
+def valid_fixture_namespace(namespace: object) -> bool:
+    prefix = "https://example.org/"
+    return (isinstance(namespace, str) and namespace.startswith(prefix)
+            and len(namespace) > len(prefix) and namespace.endswith("/")
+            and not any(character.isspace() for character in namespace))
+
+
 def fixture_defects(fixture: rdflib.Graph, reference: rdflib.Graph, local_namespace: str) -> list[str]:
     """Check a separately authored deployment fixture before loading it with the reference."""
+    if not valid_fixture_namespace(local_namespace):
+        raise ValueError("A local fixture needs a dedicated example namespace.")
     declared = set(reference.subjects())
     schemes = set(reference.subjects(RDF.type, SKOS.ConceptScheme))
     concepts = {concept for scheme in schemes for concept in (
@@ -1281,8 +1290,10 @@ def fixture_defects(fixture: rdflib.Graph, reference: rdflib.Graph, local_namesp
         if not isinstance(subject, URIRef) or not str(subject).startswith(local_namespace) or subject in declared:
             defects.add(f"Fixture statement outside its local namespace: {subject}")
         for term in (subject, predicate, value):
-            if isinstance(term, URIRef) and MINTED.match(str(term)) and term not in declared:
-                defects.add(f"Unpublished reference term: {term}")
+            iri = term.datatype if isinstance(term, Literal) else term
+            if isinstance(iri, URIRef) and MINTED.match(str(iri)):
+                if not str(iri).startswith(str(DSBP)) or iri not in declared:
+                    defects.add(f"Unpublished reference term: {iri}")
         if (predicate in (SKOS.inScheme, SKOS.topConceptOf) and value in schemes
                 or predicate in hierarchy and value in concepts):
             defects.add(f"Fixture changes a governed concept scheme: {predicate} {value}")
@@ -1393,6 +1404,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--queries", type=Path, help="the competency questions' queries (V9)")
     ap.add_argument("--answers", type=Path, help="the competency questions' expected answers (V9)")
     ap.add_argument("--query-fixture", type=Path, help="example RDF for the profile checks V4, V5, V8 and V9")
+    ap.add_argument("--fixture-namespace", help="dedicated example namespace for a Party fixture")
     ap.add_argument("--ignore", nargs="*", default=[],
                     help="predicates V3 leaves out, as full IRIs or skos:/dcterms:/rdfs:/owl: names, such as "
                          "skos:notation, which the ID batch moves to the migration map (DSBP-DEC-0031)")
@@ -1401,6 +1413,8 @@ def main(argv: list[str] | None = None) -> int:
     if a.module and not a.term_map:
         ap.error("--module needs --term-map, the module's map")
     fixture_modules = {"data-product", "party"}
+    if a.fixture_namespace is not None and (a.module != "party" or not valid_fixture_namespace(a.fixture_namespace)):
+        ap.error("--fixture-namespace needs --module party and a dedicated example namespace.")
     if a.module in fixture_modules and not a.query_fixture:
         ap.error(f"--module {a.module} needs --query-fixture")
     if a.query_fixture and a.module not in fixture_modules:
@@ -1442,12 +1456,19 @@ def main(argv: list[str] | None = None) -> int:
         term_rows = read_map(a.term_map)
         placements = split_module_rows(term_rows, ns)[2]
         excluded = map_approved_removals(term_rows, ns)
+        def v4() -> list[str]:
+            if a.module == "party":
+                namespace = a.fixture_namespace or "https://example.org/dsbp/party/"
+                if findings := fixture_defects(fixture, records, namespace):
+                    return [f"V4: {finding}" for finding in findings]
+            return structure(validation_graph, a.shapes, core, companion_shapes=companion_shapes)
+
         checks = {
             "V1": lambda: baseline_untouched(),
             "V2": lambda: module_moved(baseline, term_rows, candidate, rows, ns),
             "V3": lambda: only_approved_changed(baseline, candidate, placements, approved, ignore, module=True,
                                                 excluded=excluded, refs=rows),
-            "V4": lambda: structure(validation_graph, a.shapes, core, companion_shapes=companion_shapes),
+            "V4": v4,
             "V5": lambda: company_neutral(validation_graph),
             "V6": lambda: (profile_evidence(candidate, records, a.module) if a.module == "data-product" else
                            evidence(baseline, candidate, term_rows, ns, records)),

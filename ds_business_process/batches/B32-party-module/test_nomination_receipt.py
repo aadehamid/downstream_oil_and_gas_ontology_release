@@ -68,7 +68,10 @@ def test_existing_party_shapes_accept_governed_participation():
     ((BNode(), SKOS.broader, DSBP["party-role/carrier"]), "outside its local namespace"),
     ((BNode(), RDFS.subClassOf, DSBP.PartyRole), "declares schema"),
     ((EX.agentRole, OWL.equivalentClass, DSBP.PartyRole), "declares schema"),
+    ((EX.agentRole, RDF.type, OWL.Class), "declares schema"),
+    ((EX.agentRole, RDF.type, RDF.Property), "declares schema"),
     ((EX.agentRole, EX.policy, URIRef("http://w3id.org/ds-bp/ontology/PartyRole")), "Unpublished reference term"),
+    ((EX.agentRole, EX.policy, Literal("1", datatype=DSBP.unknownType)), "Unpublished reference term"),
     ((EX.agentRole, URIRef("https://W3ID.ORG/ds-bp/ontology/roleType"), DSBP["party-role/carrier"]),
      "Unpublished reference term"),
     *[((EX.agentRole, predicate, DSBP["party-role/carrier"]), "governed concept scheme")
@@ -81,6 +84,22 @@ def test_the_fixture_can_neither_extend_the_reference_nor_append_to_its_schemes(
     graph = Graph().parse(FIXTURE)
     graph.add(statement)
     assert any(message in defect for defect in fixture_defects(graph, party_vocabulary(), str(EX)))
+
+
+def test_fixture_checks_reference_subjects_even_in_its_own_namespace():
+    statement = (EX.publishedRole, RDF.type, DSBP.PartyRole)
+    assert any("outside its local namespace" in defect
+               for defect in fixture_defects(Graph().add(statement), Graph().add(statement), str(EX)))
+
+
+def test_fixture_cannot_use_a_predecessor_term_declared_in_working_core():
+    old_header = URIRef("https://w3id.org/mpc/ontology/modules/core")
+    core = Graph().parse(PROJECT / "ontology/core/core.ttl")
+    assert (old_header, None, None) in core
+    for value in (old_header, Literal("1", datatype=old_header)):
+        fixture = Graph().add((EX.agentRole, EX.policy, value))
+        assert any("Unpublished reference term" in defect
+                   for defect in fixture_defects(fixture, core, str(EX)))
 
 
 def test_saved_answers_cover_the_observed_evidence():

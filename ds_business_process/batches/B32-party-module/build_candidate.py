@@ -407,14 +407,26 @@ def build_shapes(rows: list[dict], module: rdflib.Graph) -> rdflib.Graph:
         scheme = g.value(property_shape, SH.hasValue, any=False)
         if scheme is None or (scheme, RDF.type, SKOS.ConceptScheme) not in module:
             continue
-        members = sorted(term for term in set(module.subjects(SKOS.inScheme, scheme))
-                         if (term, RDF.type, SKOS.Concept) in module)
-        if not members:
-            raise ValueError(f"Governed Party code list has no concepts: {scheme}")
+        members = {term for term in module.subjects(SKOS.inScheme, scheme)
+                   if (term, RDF.type, SKOS.Concept) in module}
         for shape in g.subjects(SH.property, property_shape):
+            allowed = sorted(term for term in members if shape != SHAPES_NS.InCustomerClass
+                             or (term, SKOS.broader, None) in module)
+            if not allowed:
+                raise ValueError(f"Governed Party code list has no allowed concepts: {scheme}")
             head = BNode()
-            Collection(g, head, members)
+            Collection(g, head, allowed)
             g.add((shape, SH["in"], head))
+
+            # Apply value constraints whenever a property names the value, even if
+            # the record's author omitted the property's domain type.
+            users = set(g.subjects(SH.node, shape))
+            for type_iri in g.objects(shape, SH.targetClass):
+                users.update(g.subjects(SH["class"], type_iri))
+            for user in users:
+                path = g.value(user, SH.path, any=False)
+                if isinstance(path, URIRef):
+                    g.add((shape, SH.targetObjectsOf, path))
     return g
 
 

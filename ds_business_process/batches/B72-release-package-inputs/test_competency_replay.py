@@ -255,3 +255,36 @@ def test_issuance_replay_uses_the_registered_deployment_fixture():
     assert replay.case_findings(case, modules, replay.REGRESSION) == []
     without_fixture = {**case, "fixtures": []}
     assert replay.case_findings(without_fixture, modules, replay.REGRESSION)
+
+
+@pytest.mark.parametrize("namespace", ["", None, 1, "https://example.org/", "https://example.org/a",
+                                      "https://w3id.org/ds-bp/ontology/"])
+def test_party_fixture_namespace_is_validated_at_registration_and_load(namespace):
+    case = {"modules": [], "queries": ["one"], "fixtures": ["a.ttl"], "local_fixture_namespace": namespace}
+    with pytest.raises(ValueError, match="dedicated example namespace"):
+        replay.validate_query_coverage({"party": case}, replay.REGRESSION)
+    with pytest.raises(ValueError, match="dedicated example namespace"):
+        replay.scoped_graph(case, {})
+
+
+@pytest.mark.parametrize("case_name", ["party", "nomination-receipt"])
+def test_party_replay_runs_shacl_after_the_fixture_boundary_check(case_name, tmp_path, monkeypatch):
+    cases = json.loads((replay.REGRESSION / "cases.json").read_bytes())
+    case = cases[case_name]
+    ontology = replay.PROJECT / "ontology"
+    modules = {name: Graph().parse(ontology / name / f"{name}.ttl") for name in case["modules"]}
+    shapes = {"party": Graph().parse(ontology / "party/party-shapes.ttl")}
+
+    fixture = Graph().parse(replay.PROJECT / case["fixtures"][0])
+    namespace = case["local_fixture_namespace"]
+    predicate = URIRef("https://w3id.org/ds-bp/ontology/roleType")
+    fixture.add((URIRef(namespace + "untypedRecord"), predicate, URIRef(namespace + "invalidRole")))
+    reference = Graph()
+    for module in modules.values():
+        reference += module
+    assert replay.fixture_defects(fixture, reference, namespace) == []
+    fixture.serialize(tmp_path / "fixture.ttl", format="turtle")
+    monkeypatch.setattr(replay, "PROJECT", tmp_path)
+    altered = {**case, "fixtures": ["fixture.ttl"]}
+    with pytest.raises(ValueError, match="party: competency graph violates the packaged shapes"):
+        replay.case_findings(altered, modules, replay.REGRESSION, shapes=shapes)

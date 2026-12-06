@@ -648,12 +648,32 @@ def test_governed_code_lists_use_the_exact_published_members(module, shapes):
             head = shapes.value(owner, SH["in"], any=False)
             assert head is not None, owner
             actual = list(shapes.items(head))
-            assert len(actual) == len(members) and set(actual) == members, owner
+            expected = members
+            if scheme == new("customer-class"):
+                expected = members - {new("customer-class/sales-for-resale"), new("customer-class/sales-to-end-users")}
+            assert len(actual) == len(expected) and set(actual) == expected, owner
         checked.add(scheme)
     assert checked == {new(term) for term in (
         "address-usage", "agreement-type", "contact-type", "customer-class", "identifier-type", "lifecycle-stage",
         "operating-model", "party-role", "party-type", "product", "relationship-type", "site-type", "transaction-kind",
     )}
+
+
+@pytest.mark.parametrize(("predicate", "value", "shape"), [
+    (new("roleType"), EX.fakeRole, b32.SHAPES_NS.InPartyRole),
+    (new("scopedToProduct"), EX.fakeProduct, b32.SHAPES_NS.Product),
+    (new("classValue"), new("customer-class/sales-to-end-users"), b32.SHAPES_NS.InCustomerClass),
+])
+def test_untyped_subjects_still_validate_assigned_code_values(module, core, shapes, predicate, value, shape):
+    import pyshacl
+
+    graph = module + core
+    graph.add((EX.untyped, predicate, value))
+    conforms, report, text = pyshacl.validate(graph, shacl_graph=shapes, inference="none")
+    assert not conforms
+    assert any((result, SH.sourceShape, shape) in report
+               and (result, SH.sourceConstraintComponent, SH.InConstraintComponent) in report
+               for result in report.subjects(SH.focusNode, value)), text
 
 
 def test_p9_every_shape_uses_a_core_shacl_target(shapes):
@@ -774,6 +794,18 @@ def test_p11_the_module_passes_checks_v1_to_v9(capsys):
     out = capsys.readouterr().out
     for cid in ("V1", "V2", "V3", "V4", "V5", "V6", "V7", "V9"):
         assert f"{cid}: pass" in out
+
+
+def test_party_module_cli_rejects_a_fixture_that_changes_the_reference(tmp_path, capsys):
+    examples = rdflib.Graph().parse(PARTY_DIR / "examples.ttl")
+    examples.add((URIRef("https://example.org/dsbp/party/extraRole"), SKOS.broader, new("party-role/carrier")))
+    invalid = tmp_path / "invalid.ttl"
+    examples.serialize(invalid, format="turtle")
+    args = module_args()
+    args[args.index("--query-fixture") + 1] = str(invalid)
+    assert d.main(args + ["--skip", "V1", "V2", "V3", "V6", "V7", "V8"]) == 1
+    output = capsys.readouterr().out
+    assert "V4: FAIL" in output and "Fixture changes a governed concept scheme" in output
 
 
 def taxonomy_failures(paths: list[Path]) -> list[str]:
