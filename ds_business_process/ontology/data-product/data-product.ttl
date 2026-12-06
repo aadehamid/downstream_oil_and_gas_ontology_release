@@ -17,3 +17,10 @@
     dcterms:publisher "Object Management Group"@en ;
     dcterms:hasVersion "1.0 beta 2, ontology dated 2026-06-01"@en ;
     dsbp:accessDate "2026-12-04"^^xsd:date .
+
+<https://www.omg.org/spec/DPROD/2026-06-01/> a dcterms:BibliographicResource ;
+    dcterms:title "The Data Product (DPROD) Ontology"@en ;
+    dcterms:identifier <https://www.omg.org/spec/DPROD/20260601/dprod-ontology.ttl> ;
+    dcterms:publisher "Object Management Group"@en ;
+    dcterms:hasVersion "1.0 beta 2, ontology dated 2026-06-01"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .

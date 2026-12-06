@@ -157,11 +157,13 @@ def all_pages():
         src = f"{ONT}/{m}/README.md"
         out.append(single(src, f"The {m} folder of the ontology build: what it holds, "
                           "how it is built and checked, and its releases.", scope="Module"))
-    regression = single("ds_business_process/regression/README.md",
-                        "Run the saved competency questions against an assembled package.",
-                        scope="DS_Business_Process validation")
-    regression.update(guide="ds_business_process/README.md", legacy_decision_nav=False)
-    out.append(regression)
+    for source, lead in {
+        "regression/README.md": "Run the saved competency questions against an assembled package.",
+        "validation/SHACL.md": "Check the release and its combined package shapes.",
+    }.items():
+        spec = single(f"ds_business_process/{source}", lead, scope="DS_Business_Process validation")
+        spec.update(guide="ds_business_process/README.md", legacy_decision_nav=False)
+        out.append(spec)
     downstream_module_leads = {
         "data-product": "How the reference profile describes declared inputs and process links.",
         "kpi": "How to read measure definitions, calculations and population boundaries.",

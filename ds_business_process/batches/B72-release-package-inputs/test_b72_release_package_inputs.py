@@ -257,3 +257,39 @@ def test_case_sensitive_files_can_have_distinct_paths(tmp_path):
     if lower.samefile(upper):
         pytest.skip("This volume uses case-insensitive file names.")
     assert not INDEX.same_path(lower, upper)
+
+
+def test_combined_shapes_apply_core_targets_to_data_product(full_selection, tmp_path):
+    tree, reviewed = full_selection
+    pins = {row["module"]: row["version"] for row in reviewed["inputs"]}
+    core = tree / reviewed["packageRecords"]["core"]["shapes"]["path"]
+    product = tree / next(row["path"] for row in reviewed["inputs"] if row["module"] == "data-product")
+    index = tmp_path / "index.json"
+
+    def replace(file, content):
+        file.write_text(content, encoding="utf-8")
+        manifest = file.with_name("manifest.json")
+        document = json.loads(manifest.read_bytes())
+        document["files"][file.name] = sha256(file.read_bytes()).hexdigest()
+        manifest.write_text(json.dumps(document), encoding="utf-8")
+
+    replace(core, """
+        @prefix sh: <http://www.w3.org/ns/shacl#> .
+        @prefix dct: <http://purl.org/dc/terms/> .
+        <urn:test:source> a sh:NodeShape ;
+            sh:targetObjectsOf dct:references ;
+            sh:class dct:BibliographicResource .
+    """)
+    header = '<urn:test:data-product> <http://purl.org/dc/terms/references> <urn:test:version> .\n'
+    record = '<urn:test:version> a <http://purl.org/dc/terms/BibliographicResource> .\n'
+    cmd = [sys.executable, str(SCRIPT.with_name("check_combined_shapes.py")),
+           "--release-tree", str(tree), "--index", str(index), "--preview"]
+    replace(product, header + record)
+    index.write_bytes(INDEX.document_bytes({**INDEX.release_index(tree, pins, COMMIT), "preview": True}))
+    passing = subprocess.run(cmd, capture_output=True, text=True)
+    assert passing.returncode == 0, passing.stderr
+    replace(product, header)
+    index.write_bytes(INDEX.document_bytes({**INDEX.release_index(tree, pins, COMMIT), "preview": True}))
+    failing = subprocess.run(cmd, capture_output=True, text=True)
+    assert failing.returncode == 1
+    assert "Violation on urn:test:version" in failing.stderr

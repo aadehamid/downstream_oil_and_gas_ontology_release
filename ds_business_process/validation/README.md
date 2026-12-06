@@ -1,5 +1,7 @@
 # Release checks
 
+Use the [package shapes guide](SHACL.md) to verify SHACL on the selected release packages.
+
 `dsbp_checks.py` holds the checks that every DS_Business_Process change must pass (decision DSBP-DEC-0011). Each check returns a list of failures; none means it passed.
 
 | ID | What it proves | How the tests show it can fail |

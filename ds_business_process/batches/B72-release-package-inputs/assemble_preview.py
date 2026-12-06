@@ -16,6 +16,7 @@ from rdflib.namespace import DCTERMS
 import yaml
 
 import build_index
+import check_combined_shapes
 from core_reports import write_reports
 
 HERE = Path(__file__).resolve().parent
@@ -143,7 +144,7 @@ def assemble(out, version):
         index = build_index.release_index(stage, pins, commit)
         index_path = stage / "preview-index.json"
         index_path.write_bytes(build_index.document_bytes({**index, "preview": True}))
-        build_index.verify_reviewed_index(stage, index_path, allow_preview=True)
+        check_combined_shapes.check(stage, index_path, allow_preview=True)
         stage.rename(out)
 
 

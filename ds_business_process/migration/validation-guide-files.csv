@@ -1,0 +1,3 @@
+path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like
+business_architecture/ontology/validation/README.md,migrate-generalized,generalized,ds_business_process/validation/SHACL.md,Document package and combined SHACL checks and point operators to the controls and competency fixtures.,GOAL.md done lines 5 and 15,,,,
+business_architecture/ontology/validation/README.html,migrate-generalized,rebuilt,ds_business_process/validation/SHACL.html,Render the generalized validation guide.,GOAL.md done lines 5 and 15,,,,

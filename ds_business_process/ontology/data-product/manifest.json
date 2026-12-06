@@ -44,10 +44,10 @@
     "version_iri": "https://www.omg.org/spec/DPROD/2026-06-01/",
     "status": "1.0 beta 2"
   },
-  "triples": 12,
+  "triples": 18,
   "approved_by": null,
   "files": {
     "data-product-shapes.ttl": "da7ae6e8563b02cad7ab65988f733ce17f0deaf2a7bd94de3dd41ecc6b5ecfba",
-    "data-product.ttl": "2d348760a71ec1d01d9c99e1dbb1744e9d7b0ade5ad92c8e6e75c91b3fe2dc96"
+    "data-product.ttl": "32c3e8a6898dfae1968dd81243e82c092f18f83b0d26ab76c60b5b0027832afe"
   }
 }
