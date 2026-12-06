@@ -102,7 +102,7 @@ def test_workbook_preserves_slots_when_a_row_is_deleted_or_past_the_default(tmp_
     built = workbook.build(cat, lists, intake=intake)
     sheet = built[workbook.sheet_title(cat.section("4"))]
     keys = {cell.value: cell.row for cell in sheet["G"]}
-    sheet.delete_rows(keys[f"{roles}#2"])
+    sheet.delete_rows(keys[f"{roles}#{2}"])
     path = tmp_path / "sparse-roles.xlsx"
     workbook.save(built, path)
     returned = workbook.read(path, cat, lists).answers
@@ -117,7 +117,7 @@ def test_workbook_rejects_duplicate_or_malformed_position_keys(tmp_path, suffix)
     built = workbook.build(cat, lists)
     sheet = built[workbook.sheet_title(cat.section("4"))]
     roles = CLASSIFICATION.MEASURE_ROLES
-    second = next(cell for cell in sheet["G"] if cell.value == f"{roles}#2")
+    second = next(cell for cell in sheet["G"] if cell.value == f"{roles}#{2}")
     second.value = f"{roles}#{suffix}"
     path = tmp_path / "bad-keys.xlsx"
     workbook.save(built, path)
