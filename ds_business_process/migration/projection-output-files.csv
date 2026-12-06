@@ -1,0 +1,3 @@
+path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like
+business_architecture/ontology/projection/inferred.nt,migrate-generalized,rebuilt,projection/offline/inferred.nt,Generate the kept inferences from the indexed neutral RDF and check their bytes against the completed offline run.,GOAL.md done lines 5 and 11,,,,
+business_architecture/ontology/projection/projection-manifest.json,migrate-generalized,rebuilt,projection/offline/indexed-projection.json,Record the indexed inputs and output hashes from the completed file-only projection.,GOAL.md done lines 5 and 11,,,,

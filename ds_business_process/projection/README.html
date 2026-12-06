@@ -159,6 +159,7 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
 <li class="l2"><a href="#inspect-the-package-based-run-plan">Inspect the package-based run plan</a></li>
 <li class="l2"><a href="#build-the-projection-from-the-verified-package-selection">Build the projection from the verified package selection</a></li>
 <li class="l2"><a href="#replace-predecessor-projection-inputs">Replace predecessor projection inputs</a></li>
+<li class="l2"><a href="#retain-the-indexed-inference-outputs-with-the-release">Retain the indexed inference outputs with the release</a></li>
         </ul>
       </details>
     </nav>
@@ -205,6 +206,10 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
 <p>Use the package index to see which graphs the projection reads. Each selected module names its content, shapes, catalog and manifest, with hashes. The preflight checks the reference profile against that selection and creates the effective configuration. The indexed runner saves both the selected inputs and the generated run configuration with its output.</p>
 <div class="tblwrap"><table><thead><tr><th>Predecessor role</th><th>1.0 location</th></tr></thead><tbody><tr><td>Print the module, shapes and package paths</td><td><a href="../batches/B72-release-package-inputs/build_index.py">Package index builder</a> and the verified index it writes.</td></tr><tr><td>Configure Rule 4a for the reference ontology</td><td><a href="reference-profile.json">Reference profile</a> and the effective configuration the preflight derives from it.</td></tr><tr><td>Generate the run file for projection and inference</td><td><a href="../batches/B72-release-package-inputs/run_indexed_projection.py">Indexed projection driver</a> and its saved <code>offline-run.json</code>.</td></tr><tr><td>Verify that the runner reads the pinned inputs</td><td><a href="../batches/B72-release-package-inputs/test_indexed_projection.py">Indexed projection tests</a> and the package and receipt checks the driver runs.</td></tr></tbody></table></div>
 <p>Use the file-only steps above to rehearse the RDF transformation, inference and advisory property graph statement. Store connection settings, saved store comparisons and the live load and reset sequence require the store runbook. The file-only command writes its results outside both the source checkout and the input bundle.</p>
+<h2 id="retain-the-indexed-inference-outputs-with-the-release">Retain the indexed inference outputs with the release<a class="hl" href="#retain-the-indexed-inference-outputs-with-the-release" aria-label="Link to this section">#</a></h2>
+<p>After the offline driver completes, set <code>output</code> to its result directory. Run the retention command against the same assembled package and index. Pass <code>--preview</code> only when using a preview index.</p>
+<pre><code class="lang-sh">uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 python3 -B     ds_business_process/batches/B72-release-package-inputs/retain_projection_outputs.py     --run "$output" --release-tree "$bundle" --index "$index" --preview</code></pre>
+<p>The command checks the original package records and all recorded offline output hashes. It copies the completion receipt and the kept inferred triples into a new <code>projection/offline/</code> folder. Keep the working run directory as rehearsal evidence. The file migration audit checks that the retained receipt and RDF match the selected package, staged skills and recorded inference bytes.</p>
       <p class="end">Generated from <code>README.md</code> by <code>scripts/build_docs_html.py</code>. Start with the <a href="../README.md">ontology guide</a>.</p>
     </article>
   </div>

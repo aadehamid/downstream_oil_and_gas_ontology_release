@@ -28,6 +28,10 @@ VIEWER_OUTPUTS = {
 }
 VIEWER_MIGRATIONS = {"viewer/index.html", "horoi_viewer/index.html", "horoi_viewer/build.json"}
 INTAKE_MIGRATIONS = {"kpi-intake-form.html", "kpi-intake-form.xlsx", "pick-lists.json"}
+PROJECTION_MIGRATIONS = {
+    "business_architecture/ontology/projection/inferred.nt": "projection/offline/inferred.nt",
+    "business_architecture/ontology/projection/projection-manifest.json": "projection/offline/indexed-projection.json",
+}
 
 
 def baseline_git(repo, *args):
@@ -232,6 +236,18 @@ def verified_intake_targets(root, index, *, preview):
     return {f"kpi-intake/{name}": f"intake/{name}" for name in INTAKE_MIGRATIONS}
 
 
+def verified_projection_targets(release, index):
+    scripts = str(HERE.parent / "B72-release-package-inputs")
+    sys.path.insert(0, scripts)
+    try:
+        from retain_projection_outputs import verified_retained
+    finally:
+        sys.path.remove(scripts)
+    if index.resolve() != index or not index.is_file():
+        raise ValueError("Projection verification needs the regular selected package index.")
+    return verified_retained(release, index.read_bytes())
+
+
 def package_alias(row):
     """Resolve a predecessor package artifact to the corresponding assembled artifact."""
     target = row["target_path"]
@@ -274,6 +290,9 @@ def audit(rows, expected, repo, release=None, release_targets=None, *, tracked_t
         if old in VIEWER_MIGRATIONS and (disposition, row["kind"], target) != (
                 "migrate-generalized", "rebuilt", f"ds_business_process/{old}"):
             findings.append(f"Invalid assembled viewer disposition: {old}")
+        projection = PROJECTION_MIGRATIONS.get(old)
+        if projection and (disposition, row["kind"], target) != ("migrate-generalized", "rebuilt", projection):
+            findings.append(f"Invalid retained projection disposition: {old}")
         intake_file = old.removeprefix("kpi-intake/")
         assembled_intake = old.startswith("kpi-intake/") and intake_file in INTAKE_MIGRATIONS
         if assembled_intake and (disposition, row["kind"], target) != (
@@ -294,7 +313,9 @@ def audit(rows, expected, repo, release=None, release_targets=None, *, tracked_t
             release_name = target.removeprefix("ds_business_process/")
             alias = package_alias(row)
             if alias is None:
-                if old in VIEWER_MIGRATIONS or old.startswith("skills/") or assembled_intake:
+                if projection:
+                    alias = projection
+                elif old in VIEWER_MIGRATIONS or old.startswith("skills/") or assembled_intake:
                     alias = old
                 elif release_name in VIEWER_MIGRATIONS or target.startswith("skills/"):
                     alias = release_name
@@ -375,10 +396,12 @@ def main():
             aliases.update(verified_intake_targets(release, args.package_index.resolve(), preview=marked_preview))
             skill_modes = verified_skill_targets(release, repo, tracked, preview=marked_preview)
             aliases.update({path: path for path in skill_modes})
+            if any(path in PROJECTION_MIGRATIONS for path in (row["path"] for row in rows)):
+                aliases.update(verified_projection_targets(release, args.package_index.resolve()))
         resolved, missing, findings = audit(
             rows, expected, repo, release, aliases, tracked_targets=tracked, predecessor_modes=predecessor_modes,
             skill_modes=skill_modes)
-    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+    except (KeyError, OSError, TypeError, ValueError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"{error}\n")
     print(f"{len(expected) - len(missing)} of {len(expected)} predecessor paths recorded.")
     for path in missing:

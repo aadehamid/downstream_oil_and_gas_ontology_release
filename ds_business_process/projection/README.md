@@ -89,3 +89,13 @@ Use the package index to see which graphs the projection reads. Each selected mo
 | Verify that the runner reads the pinned inputs | [Indexed projection tests](../batches/B72-release-package-inputs/test_indexed_projection.py) and the package and receipt checks the driver runs. |
 
 Use the file-only steps above to rehearse the RDF transformation, inference and advisory property graph statement. Store connection settings, saved store comparisons and the live load and reset sequence require the store runbook. The file-only command writes its results outside both the source checkout and the input bundle.
+
+## Retain the indexed inference outputs with the release
+
+After the offline driver completes, set `output` to its result directory. Run the retention command against the same assembled package and index. Pass `--preview` only when using a preview index.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/retain_projection_outputs.py
+uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 python3 -B     ds_business_process/batches/B72-release-package-inputs/retain_projection_outputs.py     --run "$output" --release-tree "$bundle" --index "$index" --preview
+```
+
+The command checks the original package records and all recorded offline output hashes. It copies the completion receipt and the kept inferred triples into a new `projection/offline/` folder. Keep the working run directory as rehearsal evidence. The file migration audit checks that the retained receipt and RDF match the selected package, staged skills and recorded inference bytes.
