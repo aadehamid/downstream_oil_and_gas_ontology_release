@@ -1,0 +1,6 @@
+baseline_iri,new_iri,status,basis
+https://w3id.org/mpc/ontology/source/gleif-lei,,archived,DSBP-DEC-0010
+https://w3id.org/mpc/ontology/source/mpc-s01,https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm,public citation,DSBP-DEC-0054
+https://w3id.org/mpc/ontology/source/mplx-s01,https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm,public citation,DSBP-DEC-0054
+urn:epm:comment:6115309253,,archived,DSBP-DEC-0093
+urn:epm:comment:6116668059,,archived,DSBP-DEC-0093

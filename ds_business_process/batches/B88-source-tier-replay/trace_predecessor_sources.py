@@ -24,6 +24,7 @@ OLD_TIERS = {
     "4": OLD["tier/industry"],
     "5": OLD["tier/framework"],
 }
+IDENTITIES = BATCH / "source-identity-dispositions.csv"
 ANSWER = PROJECT / "regression/answers/q44b-evidence-priority.csv"
 FIELDS = (
     "predecessor_source", "predecessor_tier", "mapping_file", "mapping_status",
@@ -75,6 +76,8 @@ def input_maps():
             reader = csv.DictReader(stream)
             if {"baseline_iri", "new_iri", "status"}.issubset(reader.fieldnames or ()):
                 yield path.name, list(reader)
+    with IDENTITIES.open(encoding="utf-8", newline="") as stream:
+        yield IDENTITIES.name, list(csv.DictReader(stream))
 
 
 def predecessor_rows():
