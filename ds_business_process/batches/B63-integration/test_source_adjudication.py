@@ -30,18 +30,26 @@ def test_explicit_source_decision_class_is_evidenced_and_validated(monkeypatch):
     from dsbp_checks import evidence
 
     integration = Graph().parse(ontology / "integration/integration.ttl")
-    definition = DS.DefinitionSourceDecision
-    term = Graph()
-    for triple in integration.triples((definition, None, None)):
-        term.add(triple)
-    records = integration + Graph().parse(ontology / "core/core.ttl")
-    assert not evidence(Graph(), term, [], records=records)
+    manifest = json.loads((ontology / "integration/manifest.json").read_text(encoding="utf-8"))
+    records = integration + Graph()
+    for dependency in manifest["requires"].values():
+        records.parse(PROJECT.parent / dependency["path"])
+    assert not evidence(Graph(), integration, [], records=records)
 
     shape = Graph().parse(ontology / "integration/integration-shapes.ttl")
-    data = Graph().add((EX.emptyDecision, RDF.type, definition))
-    conforms, report, _ = validate(data, shacl_graph=shape, inference="none")
-    assert not conforms
-    assert EX.emptyDecision in report.objects(None, SH.focusNode)
+    data = records + Graph().parse(HERE / "fixtures/source-adjudication.ttl")
+    data.remove((EX.specifiedTerm, DS.sourceDecision, EX.choice))
+    data.add((EX.choice, RDF.type, DS.DefinitionSourceDecision))
+    conforms, _, diagnosis = validate(data, shacl_graph=shape, inference="none")
+    assert conforms, diagnosis
+
+    for required in (DS.adoptedSource, DCTERMS.description):
+        incomplete = data + Graph()
+        incomplete.remove((EX.choice, required, None))
+        conforms, report, _ = validate(incomplete, shacl_graph=shape, inference="none")
+        assert not conforms
+        assert any((result, SH.resultPath, required) in report
+                   for result in report.subjects(SH.focusNode, EX.choice))
 
 
 def test_authority_comes_from_a_valid_recorded_decision():
