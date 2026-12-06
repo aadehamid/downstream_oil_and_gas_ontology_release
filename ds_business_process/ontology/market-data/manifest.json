@@ -36,5 +36,17 @@
     "ontology_sha256": "63770c4f3ae6b1a49c4002f57110b7ce2538e5f312b167fa29bc831e4336f879",
     "manifest_sha256": "0065d432f51979578d8f065001174c38994fdbdde8a0e9e685f4a558b61643a3",
     "package_version": "1.0.0-rc.1"
+  },
+  "questions": {
+    "31": [
+      "q31a-series-of-one-measure",
+      "q31b-same-ratio-different-series"
+    ],
+    "34": [
+      "q34a-quantified-market-concepts"
+    ],
+    "74": [
+      "q74-issued-assessment-at-cutoff"
+    ]
   }
 }

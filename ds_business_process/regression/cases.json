@@ -253,5 +253,9 @@
     "modules": ["party"],
     "queries": ["q75a-nomination-authority", "q75b-nomination-receipt-evidence"],
     "fixtures": ["batches/B32-party-module/fixtures/nomination-and-receipt.ttl"]
+  },
+  "market-recipes": {
+    "modules": ["market-data"],
+    "queries": ["q31a-series-of-one-measure", "q31b-same-ratio-different-series", "q34a-quantified-market-concepts"]
   }
 }

@@ -1,0 +1,16 @@
+# Q31b. Which positions differ across validated three-leg recipes for one measure and ratio?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+
+SELECT DISTINCT ?measure ?ratio ?seriesA ?seriesB ?position
+  ?benchmarkA ?barrelsA ?benchmarkB ?barrelsB
+WHERE {
+  ?seriesA a dsbp:BenchmarkSeries ; dsbp:seriesOf ?measure ; dsbp:recipeRatio ?ratio ; dsbp:leg ?legA .
+  ?seriesB a dsbp:BenchmarkSeries ; dsbp:seriesOf ?measure ; dsbp:recipeRatio ?ratio ; dsbp:leg ?legB .
+  FILTER(STR(?seriesA) < STR(?seriesB))
+
+  ?legA dsbp:recipeLegPosition ?position ; dsbp:benchmark ?benchmarkA ; dsbp:barrels ?barrelsA .
+  ?legB dsbp:recipeLegPosition ?positionB ; dsbp:benchmark ?benchmarkB ; dsbp:barrels ?barrelsB .
+  FILTER(?position = ?positionB && ?position >= 1 && ?position <= 3)
+  FILTER(!sameTerm(?benchmarkA, ?benchmarkB) || ?barrelsA != ?barrelsB)
+}
+ORDER BY ?measure ?ratio ?seriesA ?seriesB ?position
