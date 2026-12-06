@@ -101,6 +101,7 @@ def test_process_flow_questions_distinguish_named_products_and_flow_text():
 
 def test_shared_names_keep_lexical_matches_separate_from_asserted_links():
     graph = Graph().parse(data="""
+        @prefix dcterms: <http://purl.org/dc/terms/> .
         @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
         @prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
         @prefix ex: <https://example.org/shared-name/> .
@@ -110,17 +111,45 @@ def test_shared_names_keep_lexical_matches_separate_from_asserted_links():
         ex:unlinked skos:prefLabel "Depot"@en .
         ex:translation skos:prefLabel "depot"@fr .
         ex:historical dsbp:priorPreferredLabel "Depot"@en .
+        ex:blank skos:prefLabel ""@en ; skos:exactMatch ex:blankOther .
+        ex:blankOther skos:prefLabel ""@en .
+        ex:spaces skos:prefLabel "  "@en ; skos:closeMatch ex:spacesOther .
+        ex:spacesOther skos:prefLabel "  "@en .
+        ex:new skos:prefLabel "Flow"@en ; dcterms:replaces ex:old .
+        ex:old skos:prefLabel "Flow"@en ; dcterms:isReplacedBy ex:new .
         """, format="turtle")
     ex = Namespace("https://example.org/shared-name/")
     queries = replay.REGRESSION / "queries"
     word = Literal("depot")
 
     assert set(graph.query((queries / "q15a-same-word.rq").read_text())) == {
-        (word, ex.one), (word, ex.two), (word, ex.unlinked)
+        (word, ex.one), (word, ex.two), (word, ex.unlinked),
+        (Literal("flow"), ex.new), (Literal("flow"), ex.old)
     }
     assert set(graph.query((queries / "q15b-same-word-linked.rq").read_text())) == {
-        (word, ex.one, SKOS.relatedMatch, ex.two)
+        (word, ex.one, SKOS.relatedMatch, ex.two),
+        (Literal("flow"), ex.new, DCTERMS.replaces, ex.old),
+        (Literal("flow"), ex.old, DCTERMS.isReplacedBy, ex.new)
     }
+
+
+def test_shared_process_names_count_only_active_core_parents():
+    core = URIRef(replay.build_index.MODULE_NAMESPACE + "core")
+    ex = Namespace("https://example.org/names/")
+    dsbp = Namespace("https://w3id.org/ds-bp/ontology/")
+    graph = Graph()
+    for concept in (ex.a, ex.b, ex.valid, ex.retired, ex.blank, ex.blankOther):
+        graph.add((concept, RDF.type, SKOS.Concept))
+        graph.add((concept, SKOS.inScheme, core))
+    graph.add((ex.a, SKOS.prefLabel, Literal("Loading", lang="en")))
+    graph.add((ex.b, dsbp.priorPreferredLabel, Literal("Loading", lang="en")))
+    graph.add((ex.blank, SKOS.prefLabel, Literal("  ", lang="en")))
+    graph.add((ex.blankOther, SKOS.prefLabel, Literal("  ", lang="en")))
+    for parent in (ex.a, ex.outsideCore, ex.retired, ex.valid):
+        graph.add((ex.a, SKOS.broader, parent))
+    graph.add((ex.retired, OWL.deprecated, Literal(True)))
+    query = (replay.REGRESSION / "queries/q38c-same-name-processes.rq").read_text()
+    assert set(graph.query(query)) == {(Literal("loading"), Literal(2), Literal(1))}
 
 
 def test_core_identity_question_requires_one_coherent_module_version():

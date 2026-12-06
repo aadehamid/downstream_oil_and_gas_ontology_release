@@ -7,10 +7,15 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 SELECT ?name (COUNT(DISTINCT ?process) AS ?processes) (COUNT(DISTINCT ?parent) AS ?parents) WHERE {
   ?process a skos:Concept ; skos:inScheme <https://w3id.org/ds-bp/ontology/modules/core> ;
            (skos:prefLabel|dsbp:priorPreferredLabel) ?label .
-  FILTER(isIRI(?process) && LANGMATCHES(LANG(?label), "en"))
-  FILTER NOT EXISTS { ?process owl:deprecated true }
+  FILTER(isIRI(?process) && LANGMATCHES(LANG(?label), "en") && REGEX(STR(?label), "\\S"))
+  FILTER NOT EXISTS { ?process owl:deprecated ?inactive . FILTER(?inactive = true) }
   FILTER NOT EXISTS { ?process dsbp:conceptKind kind:structural-anchor }
-  OPTIONAL { ?process skos:broader ?parent . FILTER(isIRI(?parent)) }
+  OPTIONAL {
+    ?process skos:broader ?parent .
+    ?parent a skos:Concept ; skos:inScheme <https://w3id.org/ds-bp/ontology/modules/core> .
+    FILTER(isIRI(?parent) && ?parent != ?process)
+    FILTER NOT EXISTS { ?parent owl:deprecated ?inactiveParent . FILTER(?inactiveParent = true) }
+  }
   BIND(LCASE(STR(?label)) AS ?name)
 } GROUP BY ?name HAVING(COUNT(DISTINCT ?process) > 1)
 ORDER BY ?name

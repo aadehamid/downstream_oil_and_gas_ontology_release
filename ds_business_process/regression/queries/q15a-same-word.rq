@@ -5,12 +5,12 @@ SELECT DISTINCT ?word ?thing WHERE {
   {
     SELECT ?word WHERE {
       ?candidate (skos:prefLabel|skos:altLabel) ?candidateLabel .
-      FILTER(isIRI(?candidate) && LANGMATCHES(LANG(?candidateLabel), "en"))
+      FILTER(isIRI(?candidate) && LANGMATCHES(LANG(?candidateLabel), "en") && REGEX(STR(?candidateLabel), "\\S"))
       BIND(LCASE(STR(?candidateLabel)) AS ?word)
     } GROUP BY ?word HAVING(COUNT(DISTINCT ?candidate) > 1)
   }
   ?thing (skos:prefLabel|skos:altLabel) ?label .
-  FILTER(isIRI(?thing) && LANGMATCHES(LANG(?label), "en"))
+  FILTER(isIRI(?thing) && LANGMATCHES(LANG(?label), "en") && REGEX(STR(?label), "\\S"))
   FILTER(LCASE(STR(?label)) = ?word)
 }
 ORDER BY ?word ?thing
