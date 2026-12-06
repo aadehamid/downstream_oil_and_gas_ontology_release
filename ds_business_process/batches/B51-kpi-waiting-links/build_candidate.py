@@ -296,35 +296,57 @@ def verify_grain_evidence(path: Path):
 
 EIA_WORKBOOK = URIRef("https://www.eia.gov/survey/form/eia_819/form.xlsx")
 EIA_INSTRUCTIONS = URIRef("https://www.eia.gov/survey/form/eia_819/instructions.pdf")
+EIA_PRODUCT_CELLS = {
+    "B35-EIA819p": ("A21 and C21", "Conventional fuel ethanol | 195"),
+    "B35-EIA819q": ("A22 and C22", "Advanced fuel ethanol | 221"),
+    "B35-EIA819r": ("A23 and C23", "Cellulosic fuel ethanol | 197"),
+}
 EIA_GRAINS = {
     "eia-819-fuel-ethanol-production-volume": (
-        "Reporting plant × fuel ethanol product line × report month", "B35-EIA819n",
-        "Production from renewable feedstocks (also report feedstocks in part 9)",
+        "Reporting plant × fuel ethanol product line × report month",
+        {
+            **EIA_PRODUCT_CELLS,
+            "B35-EIA819n": ("F15", "Production from renewable feedstocks (also report feedstocks in part 9)"),
+        },
     ),
     "eia-819-operable-fuel-ethanol-production-capacity": (
-        "Reporting plant × first day of report month", "B35-EIA819l",
-        "Operable fuel alcohol production capacity on the first day of the report month (gallons per year)",
+        "Reporting plant × first day of report month",
+        {
+            "B35-EIA819l": (
+                "A11", "Operable fuel alcohol production capacity on the first day of the report month (gallons per year)",
+            ),
+        },
     ),
     "eia-819-fuel-ethanol-plant-shipments": (
-        "Reporting plant × fuel ethanol product line × report month", "B35-EIA819o", "Shipments",
+        "Reporting plant × fuel ethanol product line × report month",
+        {
+            **EIA_PRODUCT_CELLS,
+            "B35-EIA819s": ("A27 and C27", "Denatured fuel ethanol | 190"),
+            "B35-EIA819o": ("I15", "Shipments"),
+        },
     ),
 }
+EIA_QUERIES = {"77": "q77-fuel-ethanol-measures", "79": "q79-fuel-ethanol-shipments"}
 
 
 def add_eia_grains(graph, adopted, ids, quotes):
     for row in adopted:
-        if row["key"] not in EIA_GRAINS:
+        key = row["key"]
+        if key not in EIA_GRAINS:
             continue
-        measure = b35.m_iri(ids[row["key"]])
+        measure = b35.m_iri(ids[key])
         if (measure, RDF.type, DS.MeasureDefinition) not in graph:
-            continue
-        grain, evidence_id, passage = EIA_GRAINS[row["key"]]
-        evidence = quotes.get(evidence_id)
-        if (not evidence or evidence_id not in b35.evidence_ids(row["evidence"])
-                or not b35.checked_passage(evidence) or evidence["passage"] != passage
-                or evidence["url"] != str(EIA_WORKBOOK) or not evidence["version"].strip()
-                or any((measure, DCTERMS.source, source) not in graph for source in (EIA_INSTRUCTIONS, EIA_WORKBOOK))):
-            raise ValueError(f"{row['key']}: the reporting grain requires its verified EIA-819 workbook cell.")
+            raise ValueError(f"{key}: the selected KPI graph is missing the EIA-819 measure.")
+        if any((measure, DCTERMS.source, source) not in graph for source in (EIA_INSTRUCTIONS, EIA_WORKBOOK)):
+            raise ValueError(f"{key}: the reporting grain requires the EIA-819 instructions and workbook citations.")
+        grain, cells = EIA_GRAINS[key]
+        cited = b35.evidence_ids(row["evidence"])
+        for evidence_id, (coordinate, passage) in cells.items():
+            evidence = quotes.get(evidence_id)
+            if (not evidence or evidence_id not in cited or not b35.checked_passage(evidence)
+                    or evidence["passage"] != passage or evidence["url"] != str(EIA_WORKBOOK)
+                    or not evidence["version"].strip() or evidence["read_method"] != f"opened XLSX, Parts3-4 {coordinate}"):
+                raise ValueError(f"{key}: the reporting grain requires verified EIA-819 workbook cell {coordinate}.")
         graph.set((measure, DS.grain, Literal(grain)))
 
 
@@ -360,23 +382,29 @@ def build(outputs: dict, core: rdflib.Graph, module: rdflib.Graph) -> dict:
     out = dict(outputs)
     out["module"] = module_text.decode("utf-8")
     out["shapes"] = outputs["shapes"] + GRAIN_SHAPE
-    manifest = json.loads(b35.manifest(module_text, out["shapes"].encode("utf-8"), len(module_new), c))
+    manifest = json.loads(b35.manifest(module_text, out["shapes"].encode("utf-8"), len(module_new), c, ready))
     manifest["decisions"] += [DECISION, "DSBP-DEC-0176", RECORD_DECISION, GRAIN_DECISION]
     manifest["quotations"] += " B51's grain-quotes.csv stays outside the package."
     manifest["questions"]["29"] = ["q29-grain"]
-    if any(row["key"] in EIA_GRAINS for row in ready):
-        manifest["questions"]["77"] = ["q77-fuel-ethanol-measures"]
-        manifest["questions"]["79"] = ["q79-fuel-ethanol-shipments"]
+    eia_decisions = b35.eia_decisions(ready)
+    if b35.FUEL_ETHANOL_DECISION in eia_decisions:
+        manifest["questions"]["77"] = [EIA_QUERIES["77"]]
+    if b35.FUEL_ETHANOL_SHIPMENT_DECISION in eia_decisions:
+        manifest["questions"]["79"] = [EIA_QUERIES["79"]]
     manifest["questions"] = dict(sorted(manifest["questions"].items()))
     out["manifest"] = json.dumps(manifest, indent=2) + "\n"
-    out["changelog"] = (b35.changelog(c) + changelog_entry(report) + f"\n## KPI record ranges ({RECORD_DECISION})\n\n"
+    out["changelog"] = (b35.changelog(c, ready) + changelog_entry(report) + f"\n## KPI record ranges ({RECORD_DECISION})\n\n"
                         "Declare the range class of each classification, component, public formula and population link. "
                         "Structural validation still accepts linked records without asserted types.\n"
                         f"\n## Measure grain ({GRAIN_DECISION})\n\n"
                         "Record the refinery fenceline benzene calculation grain. "
-                        "The shapes allow one nonblank string when a measure states a grain.\n"
-                        f"\n## EIA-819 reporting grain ({b35.FUEL_ETHANOL_DECISION}, {b35.FUEL_ETHANOL_SHIPMENT_DECISION})\n\n"
-                        "Record the EIA-819 plant snapshot and product-line monthly reporting grains.\n")
+                        "The shapes allow one nonblank string when a measure states a grain.\n")
+    grain_decisions = [decision for decision in eia_decisions if decision != b35.DISPATCH_BOUNDARY_DECISION]
+    if grain_decisions:
+        out["changelog"] += (
+            f"\n## EIA-819 reporting grain ({', '.join(grain_decisions)})\n\n"
+            "Record the EIA-819 plant snapshot and product-line monthly reporting grains.\n")
+
     out["approved"] = "".join(f"{term}\n" for term in b35.approved(module_new))
     out["pending"] = b35.dict_csv(PENDING_COLUMNS, remaining)
     out["links"] = b35.csv_text(LINK_COLUMNS, sorted(tuple(x[k] for k in LINK_COLUMNS) for x in links))
@@ -387,6 +415,14 @@ def build(outputs: dict, core: rdflib.Graph, module: rdflib.Graph) -> dict:
         b35.HEADERS["q33c-waiting-links"], sorted({(r["measure"],) for r in remaining}))
     header, rows = answer_rows(module_new, GRAIN_QUERY.read_text(encoding="utf-8"))
     out["answer:q29-grain"] = b35.csv_text(header, rows)
+    if eia_decisions:
+        graph = core + module_new
+        for number, name in EIA_QUERIES.items():
+            if number not in manifest["questions"]:
+                continue
+            query = GRAIN_QUERY.with_name(f"{name}.rq").read_text(encoding="utf-8")
+            header, rows = answer_rows(graph, query)
+            out[f"answer:{name}"] = b35.csv_text(header, rows)
     out["report"] = b35.dict_csv(["measure", "link", "gap_process", "outcome", "process"], report)
     return out
 
@@ -411,5 +447,9 @@ if __name__ == "__main__":
     predecessor, module = b35.build_with_graph(core)
     outputs = build(predecessor, core, module)
     targets = {**b35.OUT, "report": HERE / "link-results.csv", "answer:q29-grain": GRAIN_ANSWER}
+    for name in EIA_QUERIES.values():
+        key = f"answer:{name}"
+        if key in outputs:
+            targets[key] = GRAIN_ANSWER.with_name(f"{name}.csv")
     paths = {name: args.out_dir / path.relative_to(HERE.parents[1]) for name, path in targets.items()}
     b35.write(outputs, paths)

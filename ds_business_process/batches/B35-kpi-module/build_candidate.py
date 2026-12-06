@@ -1698,7 +1698,21 @@ def dict_csv(columns: list[str], rows: list[dict]) -> str:
     return buf.getvalue()
 
 
-def manifest(module_text: bytes, shapes_text: bytes, triples: int, counts: dict) -> str:
+EIA_PRODUCTION_KEYS = {"eia-819-fuel-ethanol-production-volume", "eia-819-operable-fuel-ethanol-production-capacity"}
+EIA_SHIPMENT_KEY = "eia-819-fuel-ethanol-plant-shipments"
+
+
+def eia_decisions(rows):
+    keys = {row["key"] for row in rows}
+    decisions = []
+    if EIA_PRODUCTION_KEYS & keys:
+        decisions.append(FUEL_ETHANOL_DECISION)
+    if EIA_SHIPMENT_KEY in keys:
+        decisions.extend((FUEL_ETHANOL_SHIPMENT_DECISION, DISPATCH_BOUNDARY_DECISION))
+    return decisions
+
+
+def manifest(module_text: bytes, shapes_text: bytes, triples: int, counts: dict, rows: list[dict]) -> str:
     data = {
         "module": MODULE, "version": "1.0.0", "release_candidate": True, "released": False,
         "ontology_iri": str(ONTOLOGY),
@@ -1713,7 +1727,7 @@ def manifest(module_text: bytes, shapes_text: bytes, triples: int, counts: dict)
                      "path": "business_architecture/ontology/releases/kpi/1.3.0/kpi.ttl"},
         "decisions": [DECISION, POPULATION_DECISION, VOLUME_DECISION, WORKFORCE_LOADING_DECISION,
                       VOLUME_BOUNDARY_DECISION, PURCHASE_SCOPE_DECISION, PURCHASE_EVIDENCE_DECISION, FOREIGN_CRUDE_DECISION,
-                      FUEL_ETHANOL_DECISION, FUEL_ETHANOL_SHIPMENT_DECISION, DISPATCH_BOUNDARY_DECISION],
+                      *eia_decisions(rows)],
         "questions": {"13": ["q13c-measure-natures"], "27": ["q27b-typical-kpis"], "28": ["q28-measure-population"], "32": ["q32b-crack-is-not"],
                       "33": ["q33b-measure-of-process", "q33c-waiting-links"], "34": ["q34b-measure-components"]},
         "measures": counts,
@@ -1737,8 +1751,8 @@ def counts(rows: list[dict], pending: list[dict]) -> dict:
     return dict(sorted(c.items()))
 
 
-def changelog(c: dict) -> str:
-    return (
+def changelog(c: dict, rows: list[dict]) -> str:
+    notes = (
         "# Change log: kpi module\n\n"
         "Predecessor: the kpi module of KPI Store 1.2, release 1.3.0 "
         "(`business_architecture/ontology/releases/kpi/1.3.0/`); `ds_business_process/migration/kpi-term-map.csv` "
@@ -1754,10 +1768,15 @@ def changelog(c: dict) -> str:
         f"- The catalogue reserves the draft contract commitment ID ({VOLUME_BOUNDARY_DECISION}). "
         f"The broad unrelated-seller purchase volume keeps its draft ID and stays outside the active catalogue "
         f"pending exact-scope evidence ({PURCHASE_EVIDENCE_DECISION}).\n"
-        f"- The catalogue adds reported direct nonaffiliated foreign crude acquisitions for U.S. import ({FOREIGN_CRUDE_DECISION}).\n"
-        f"- The catalogue adds reported fuel ethanol production volume and operable production capacity ({FUEL_ETHANOL_DECISION}).\n"
-        f"- The catalogue adds reported fuel ethanol plant shipment volume ({FUEL_ETHANOL_SHIPMENT_DECISION}).\n"
-        f"- The shipments measure counts gross plant departures within the EIA reporting population ({DISPATCH_BOUNDARY_DECISION}).\n")
+        f"- The catalogue adds reported direct nonaffiliated foreign crude acquisitions for U.S. import ({FOREIGN_CRUDE_DECISION}).\n")
+    decisions = eia_decisions(rows)
+    if FUEL_ETHANOL_DECISION in decisions:
+        notes += f"- The catalogue adds reported fuel ethanol production volume and operable production capacity ({FUEL_ETHANOL_DECISION}).\n"
+    if FUEL_ETHANOL_SHIPMENT_DECISION in decisions:
+        notes += (
+            f"- The catalogue adds reported fuel ethanol plant shipment volume ({FUEL_ETHANOL_SHIPMENT_DECISION}).\n"
+            f"- The shipments measure counts gross plant departures within the EIA reporting population ({DISPATCH_BOUNDARY_DECISION}).\n")
+    return notes
 
 
 def build(core: rdflib.Graph | None = None) -> dict:
@@ -1781,7 +1800,7 @@ def build_with_graph(core: rdflib.Graph | None = None) -> tuple[dict, rdflib.Gra
     ids = measure_ids()
     gaps = gap_table(gap_labels(), core)
     out = {"module": module_text.decode("utf-8"), "shapes": shapes_text.decode("utf-8"),
-           "manifest": manifest(module_text, shapes_text, len(module), c), "changelog": changelog(c),
+           "manifest": manifest(module_text, shapes_text, len(module), c, rows), "changelog": changelog(c, rows),
            "map": dict_csv(MAP_COLUMNS, term_rows(base)),
            "approved": "".join(f"{x}\n" for x in approved(module)),
            "files": dict_csv(FILE_COLUMNS + COUNT_COLUMNS, file_rows()),

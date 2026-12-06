@@ -15,8 +15,11 @@ SELECT ?notation ?process ?unit ?grain ?additivity ?includes ?excludes WHERE {
            dsbp:unitOfMeasure ?unit ;
            dsbp:grain ?grain ;
            dsbp:measurePopulation ?population .
+  ?process a skos:Concept ; dsbp:taxonomyLevel ?level .
+  FILTER NOT EXISTS { ?process owl:deprecated true }
   VALUES ?notation { "DSBP-M-000175" }
-  ?population dsbp:includes ?includes ;
+  ?population dcterms:source <https://www.eia.gov/survey/form/eia_819/instructions.pdf> ;
+              dsbp:includes ?includes ;
               dsbp:excludes ?excludes .
 }
 ORDER BY ?notation

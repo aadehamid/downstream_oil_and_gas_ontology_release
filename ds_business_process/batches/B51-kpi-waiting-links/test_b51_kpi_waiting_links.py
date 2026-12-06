@@ -36,7 +36,7 @@ import pytest
 import rdflib
 from rdflib import URIRef
 from rdflib.compare import isomorphic
-from rdflib.namespace import RDFS, DCTERMS, RDF, SH, SKOS
+from rdflib.namespace import RDFS, DCTERMS, OWL, RDF, SH, SKOS
 
 HERE = Path(__file__).resolve().parent
 DSBP_ROOT = HERE.parents[1]
@@ -491,18 +491,24 @@ def test_grain_evidence_refuses_unverified_or_mismatched_passages(tmp_path, fiel
         b51.verify_grain_evidence(path)
 
 
-def test_eia_grain_requires_its_verified_workbook_cell():
+@pytest.mark.parametrize(("evidence_id", "field", "value", "cell"), [
+    ("B35-EIA819l", "passage", "Unrelated workbook cell.", "A11"),
+    ("B35-EIA819o", "read_method", "opened XLSX, Parts3-4 E15", "I15"),
+    ("B35-EIA819s", "passage", "Denatured fuel ethanol | 221", "A27 and C27"),
+])
+def test_eia_grain_requires_its_verified_workbook_cell(evidence_id, field, value, cell):
     graph = rdflib.Graph().parse(DSBP_ROOT / "ontology/kpi/kpi.ttl")
     adopted = b35.adopted_measures()
     ids = b35.measure_ids()
     quotes = b35.read_quotes()
-    quotes["B35-EIA819l"] = dict(quotes["B35-EIA819l"], passage="Unrelated workbook cell.")
-    with pytest.raises(ValueError, match="production-capacity: the reporting grain requires"):
+    quotes[evidence_id] = dict(quotes[evidence_id], **{field: value})
+    with pytest.raises(ValueError, match=f"requires verified EIA-819 workbook cell {cell}"):
         b51.add_eia_grains(graph, adopted, ids, quotes)
 
 
 def test_eia_queries_replay_and_preserve_product_code_scope():
     graph = rdflib.Graph().parse(DSBP_ROOT / "ontology/kpi/kpi.ttl")
+    graph.parse(DSBP_ROOT / "ontology/core/core.ttl")
     regression = DSBP_ROOT / "regression"
     for stem in ("q77-fuel-ethanol-measures", "q79-fuel-ethanol-shipments"):
         query = (regression / "queries" / f"{stem}.rq").read_text(encoding="utf-8")
@@ -516,7 +522,12 @@ def test_eia_queries_replay_and_preserve_product_code_scope():
     assert "Exclude receipts, denatured fuel ethanol code 190" in scope
     shipment = b35.m_iri("DSBP-M-000175")
     shipment_scope = " ".join(map(str, graph.objects(shipment, SKOS.scopeNote)))
+    for code in ("195", "221", "197", "190"):
+        assert f"code {code}" in shipment_scope
     assert "Code 190 includes the denaturant" in shipment_scope
+    capacity = b35.m_iri("DSBP-M-000174")
+    assert any("attributable solely to fuel ethanol" in str(note)
+               for note in graph.objects(capacity, SKOS.scopeNote))
     assert "does not measure unique network throughput" in shipment_scope
     assert "50 U.S. States, District of Columbia and U.S. Territories" in shipment_scope
     assert "another departure of that product" in shipment_scope
@@ -524,6 +535,17 @@ def test_eia_queries_replay_and_preserve_product_code_scope():
     query = (regression / "queries/q79-fuel-ethanol-shipments.rq").read_text(encoding="utf-8")
     _, wrong = d.answer_rows(graph, query)
     assert wrong and wrong[0][1] == str(b35.p_iri("DSBP-P-000865"))
+    graph.set((shipment, DS.isMeasureOf, b35.p_iri("DSBP-P-000890")))
+    population = graph.value(shipment, DS.measurePopulation, any=False)
+    source = (population, DCTERMS.source, b51.EIA_INSTRUCTIONS)
+    graph.remove(source)
+    assert not d.answer_rows(graph, query)[1]
+    graph.add(source)
+    graph.set((b35.p_iri("DSBP-P-000890"), OWL.deprecated, rdflib.Literal(True)))
+    assert not d.answer_rows(graph, query)[1]
+    graph.set((b35.p_iri("DSBP-P-000865"), OWL.deprecated, rdflib.Literal(True)))
+    production_query = (regression / "queries/q77-fuel-ethanol-measures.rq").read_text(encoding="utf-8")
+    assert not d.answer_rows(graph, production_query)[1]
 
 
 def test_working_core_closes_every_approved_decision(tmp_path):
@@ -540,6 +562,8 @@ def test_working_core_closes_every_approved_decision(tmp_path):
         assert target.read_bytes() == output[key].encode("utf-8"), key
     assert (HERE / "link-results.csv").read_bytes() == output["report"].encode("utf-8")
     assert b51.GRAIN_ANSWER.read_bytes() == output["answer:q29-grain"].encode("utf-8")
+    for name in b51.EIA_QUERIES.values():
+        assert b51.GRAIN_ANSWER.with_name(f"{name}.csv").read_text(encoding="utf-8") == output[f"answer:{name}"]
     assert "grain-quotes.csv stays outside the package" in json.loads(output["manifest"])["quotations"]
     graph = rdflib.Graph().parse(data=output["module"], format="turtle")
     assert set(graph.objects(DS.classificationValue, RDFS.range)) == {SKOS.Concept}
@@ -638,6 +662,10 @@ def test_historical_process_answers_match_the_historical_measure_links(core35, h
 
     monkeypatch.setattr(b35, "read", alternative_research)
     outputs35 = b35.build(core35)
+    manifest = json.loads(outputs35["manifest"])
+    assert b35.FUEL_ETHANOL_DECISION not in manifest["decisions"]
+    assert b35.FUEL_ETHANOL_SHIPMENT_DECISION not in manifest["decisions"]
+    assert "fuel ethanol" not in outputs35["changelog"]
     module35 = rdflib.Graph().parse(data=outputs35["module"], format="turtle")
     actual = {(str(module35.value(m, SKOS.notation)), str(p))
               for m, p in module35.subject_objects(DS.isMeasureOf)}

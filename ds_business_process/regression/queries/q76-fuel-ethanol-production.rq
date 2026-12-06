@@ -2,12 +2,17 @@
 PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
 PREFIX p: <https://w3id.org/ds-bp/ontology/process/>
 PREFIX m: <https://w3id.org/ds-bp/ontology/measure/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 
 SELECT ?production ?parent ?area ?blendingMeasure ?blendingProcess
 WHERE {
-    ?production skos:broader ?parent .
-    ?parent skos:broader ?area .
+    ?production a skos:Concept ; skos:broader ?parent .
+    ?parent a skos:Concept ; skos:broader ?area .
+    ?area a skos:Concept .
+    FILTER NOT EXISTS { ?production owl:deprecated true }
+    FILTER NOT EXISTS { ?parent owl:deprecated true }
+    FILTER NOT EXISTS { ?area owl:deprecated true }
     FILTER (?production = p:DSBP-P-000865)
     BIND (m:DSBP-M-000143 AS ?blendingMeasure)
     ?blendingMeasure dsbp:isMeasureOf ?blendingProcess .
