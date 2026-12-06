@@ -170,6 +170,7 @@
     ],
     "queries": [
       "q44a-adopted-definition-source",
+      "q44b-evidence-priority",
       "q44c-multiple-cited-sources"
     ],
     "default_graph_shapes": ["integration"],
