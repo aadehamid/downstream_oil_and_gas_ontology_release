@@ -422,6 +422,57 @@ def test_the_archived_classification_questions_have_traceable_decisions(predeces
         assert f"| DSBP-DEC-{decision} |" in decisions
 
 
+DIRECT_MOVE_DECISIONS = {
+    "DSBP-P-000128": "DSBP-DEC-0022",
+    "DSBP-P-000144": "DSBP-DEC-0026",
+    "DSBP-P-000146": "DSBP-DEC-0027",
+    "DSBP-P-000339": "DSBP-DEC-0077",
+    "DSBP-P-000365": "DSBP-DEC-0129",
+    "DSBP-P-000378": "DSBP-DEC-0077",
+    "DSBP-P-000382": "DSBP-DEC-0077",
+    "DSBP-P-000395": "DSBP-DEC-0077",
+    "DSBP-P-000397": "DSBP-DEC-0117",
+    "DSBP-P-000427": "DSBP-DEC-0021",
+    "DSBP-P-000632": "DSBP-DEC-0077",
+}
+
+
+def assert_direct_parent_moves(predecessor_processes, core):
+    by_pointer = {pointer: mapped for pointer, _, mapped in predecessor_processes}
+    moves = set()
+    for pointer, _, mapped in predecessor_processes:
+        if "/children/" not in pointer or mapped["status"] not in {"retained", "relabeled", "modified"}:
+            continue
+        old_parent = by_pointer[pointer.rsplit("/children/", 1)[0]]
+        parent = core.value(URIRef(mapped["new_iri"]), SKOS.broader, any=False)
+        if parent and str(parent) == old_parent["new_iri"]:
+            continue
+        child = mapped["new_iri"].rsplit("/", 1)[-1]
+        old_id = (old_parent["new_iri"] or old_parent["baseline_iri"]).rsplit("/", 1)[-1]
+        assert parent is not None and child in DIRECT_MOVE_DECISIONS, (pointer, child)
+        new_id = str(parent).rsplit("/", 1)[-1]
+        decision = DIRECT_MOVE_DECISIONS[child]
+        assert f"moved from {old_id} to {new_id} ({decision})" in mapped["note"], child
+        moves.add(child)
+    assert moves == DIRECT_MOVE_DECISIONS.keys()
+
+
+def test_surviving_processes_with_changed_direct_parents_name_their_move_decisions(predecessor_processes):
+    core = Graph().parse(PROJECT / "ontology/core/core.ttl")
+    assert_direct_parent_moves(predecessor_processes, core)
+
+
+def test_direct_parent_trace_rejects_the_wrong_decision(predecessor_processes):
+    copied = [
+        (pointer, old, dict(mapped, note=mapped["note"].replace("DSBP-DEC-0077", "DSBP-DEC-0045")))
+        if mapped["new_iri"].endswith("/DSBP-P-000378") else (pointer, old, mapped)
+        for pointer, old, mapped in predecessor_processes
+    ]
+    core = Graph().parse(PROJECT / "ontology/core/core.ttl")
+    with pytest.raises(AssertionError, match="DSBP-P-000378"):
+        assert_direct_parent_moves(copied, core)
+
+
 def test_field_inventory_tracks_descriptions_lane_codes_and_retirement(predecessor_processes, moved_planning_rows):
     """Check the schema inventory and the three fields outside the cohort-specific tests."""
     expected_fields = {
