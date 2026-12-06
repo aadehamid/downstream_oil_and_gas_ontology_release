@@ -2083,6 +2083,7 @@ https://www.ascm.org/globalassets/ascm_website_assets/docs/ecm/ecm-cscp.pdf
 https://www.ascm.org/globalassets/ascm_website_assets/docs/scor/scor_crosswalk.pdf
 https://www.bimco.org/contractual-affairs/bimco-contracts/contracts/laytime-definitions-for-charter-parties-2013/
 https://www.bls.gov/iif/overview/compute-nonfatal-incidence-rates.htm
+https://www.bp.com/api/files/6cqieuqhq4no/master/33M2iHp8A6d07McKzKqLNP/12b5d4eccb4e02093d1ad9efc0d6a746/bp-annual-report-and-form-20f-2025.pdf
 https://www.bp.com/en-ZA/about-us/what-we-do/fuels-convenience-and-ev-charging/franchising
 https://www.caseysfleetcard.com/content/dam/legal/terms-conditions/2023-tc/caseys/mc/NAPCASEMC202302NS.pdf
 https://www.ccro.org/credit-industry-standards
@@ -2275,6 +2276,7 @@ https://www.sec.gov/Archives/edgar/data/823277/000082327725000038/chscp-20250831
 https://www.sec.gov/Archives/edgar/data/890447/000158069522000039/ex10-12.htm
 https://www.sec.gov/Archives/edgar/data/92344/000119312505052213/dex10iib1.htm
 https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/cvx-20251231.htm
+https://www.shell.com/content/dam/shell/assets/en/business-functions/my-work-space/documents/supplier-quality-manual-versionnine.pdf
 https://www.spr.doe.gov/reports/docs/crudeoilassaymanual.pdf
 https://www.suncor.com/-/media/project/suncor/files/investor-centre/annual-report-2025/2025-aif-en.pdf
 https://www.synchrony.com/phillips66
@@ -2283,6 +2285,7 @@ https://www.tsa.gov/sites/default/files/signed_security_directive_pipeline-2021-
 https://www.uspto.gov/trademarks/basics
 https://www.valero.com/about/valero-suppliers
 https://www.valero.com/node/35
+https://www.valero.com/sites/default/files/valero-documents/2024-09/2024%20ESG%20Report%200823%20FINAL%20pages.pdf
 https://www.valero.com/sites/default/files/valero-documents/2026-01/Valero%20Partners%20Lucas%20LLC%20FERC%20No.%204.1.0%20Rules%20%26%20Regulations.pdf
 https://www.valero.com/sites/default/files/valero-documents/2026-08/2026%20GPR%20FINAL%20Digital.pdf
 https://www.valero.com/sites/default/files/valero-documents/General%20Terms%20and%20Conditions_0.pdf

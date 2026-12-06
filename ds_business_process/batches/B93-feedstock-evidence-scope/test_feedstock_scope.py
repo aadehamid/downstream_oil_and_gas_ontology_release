@@ -13,7 +13,7 @@ DS = Namespace("https://w3id.org/ds-bp/ontology/")
 CORE = PROJECT / "ontology/core/core.ttl"
 MIGRATION = PROJECT / "migration"
 
-RELEASE_FILES = {
+SNAPSHOT_FILES = {
     "--out": CORE,
     "--map-out": MIGRATION / "core-process-map.csv",
     "--approved-out": MIGRATION / "core-approved.txt",
@@ -24,12 +24,17 @@ RELEASE_FILES = {
 }
 
 
-def test_feedstock_scope_reproduces_the_current_core(tmp_path):
-    paths = {flag: tmp_path / file.name for flag, file in RELEASE_FILES.items()}
+def test_feedstock_scope_reproduces_its_recorded_snapshot(tmp_path):
+    paths = {flag: tmp_path / file.name for flag, file in SNAPSHOT_FILES.items()}
     arguments = [value for flag, path in paths.items() for value in (flag, str(path))]
     subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *arguments], check=True)
     for flag, path in paths.items():
-        assert path.read_bytes() == RELEASE_FILES[flag].read_bytes(), path.name
+        relative = SNAPSHOT_FILES[flag].relative_to(PROJECT.parent).as_posix()
+        expected = subprocess.check_output(
+            ["git", "--no-replace-objects", "show", f"45a2a8d41f2174089df6cb53af5dcca16e18092d:{relative}"],
+            cwd=PROJECT.parent,
+        )
+        assert path.read_bytes() == expected, path.name
 
 
 def test_feedstock_scope_carries_the_survey_boundary_and_seller_identity():

@@ -11679,15 +11679,19 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000823> a skos:Concept ;
     dcterms:source <https://careers.hfsinclair.com/job/El-Dorado-Strategic-Sourcing-Specialist-KS-67042/1439850200/>,
         <https://supplierdiversity.phillips66.com/>,
-        <https://www.mpcsupplierrelations.com/> ;
+        <https://www.bp.com/api/files/6cqieuqhq4no/master/33M2iHp8A6d07McKzKqLNP/12b5d4eccb4e02093d1ad9efc0d6a746/bp-annual-report-and-form-20f-2025.pdf>,
+        <https://www.mpcsupplierrelations.com/>,
+        <https://www.shell.com/content/dam/shell/assets/en/business-functions/my-work-space/documents/supplier-quality-manual-versionnine.pdf>,
+        <https://www.valero.com/sites/default/files/valero-documents/2024-09/2024%20ESG%20Report%200823%20FINAL%20pages.pdf> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000686> ;
-    skos:changeNote "Added by batch B43 under DSBP-DEC-0118."@en ;
-    skos:definition "Qualify suppliers and contractors against the business's requirements, such as safety."@en ;
-    skos:editorialNote "Batch B43 found reviewing supplier performance, holding suppliers to their contracts, checking financial standing and developing a diverse supplier base each named by fewer than three of the companies read; each joins the definition when three companies name it (DSBP-DEC-0118)."@en ;
+    skos:changeNote "Added by batch B43 under DSBP-DEC-0118."@en,
+        "B94 adds performance monitoring under DSBP-DEC-0220."@en ;
+    skos:definition "Qualify suppliers and contractors against the business's requirements and monitor their performance against the requirements that apply while they supply goods or perform services."@en ;
+    skos:editorialNote "DSBP-DEC-0220 adds continuing supplier and contractor performance monitoring. The earlier evidence restriction in DSBP-DEC-0118 still applies to claims about contract enforcement, financial standing and supplier diversity."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000823" ;
     skos:prefLabel "Manage Suppliers and Contractors"@en ;
-    skos:scopeNote "Includes setting the criteria suppliers and contractors must meet. Controlling contractors' safety while they work on a site belongs to that site's safety processes, such as Manage Safety (Materials, Staff, Contractor) at terminals, and to Environment, Health & Safety, where Manage Contractor Process Safety also evaluates a contractor's safety performance and programs when selecting it for work on or next to a covered process."@en ;
+    skos:scopeNote "Includes setting qualification criteria and reviewing supplier or contractor performance during supply against applicable requirements, such as safety, quality and delivery. Choose the criteria and review frequency for the goods or services supplied and the associated risks. Site safety processes control work on site. Manage Contractor Process Safety evaluates contractor safety for work on or next to a covered process. Receipt, invoice processing and payment follow their own transaction controls."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000840> a skos:Concept ;
@@ -13724,6 +13728,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "How To Compute a Firm's Incidence Rate for Safety Management"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
+<https://www.bp.com/api/files/6cqieuqhq4no/master/33M2iHp8A6d07McKzKqLNP/12b5d4eccb4e02093d1ad9efc0d6a746/bp-annual-report-and-form-20f-2025.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "FY2025 Annual Report and Form 20-F"@en ;
+    dcterms:publisher "bp p.l.c."@en ;
+    dcterms:title "bp Annual Report and Form 20-F 2025"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
 <https://www.bp.com/en-ZA/about-us/what-we-do/fuels-convenience-and-ev-charging/franchising> a dcterms:BibliographicResource ;
     dcterms:hasVersion "online guidance as read"@en ;
     dcterms:publisher "bp"@en ;
@@ -14251,6 +14261,13 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Chevron Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
     dsbp:accessDate "2026-11-24"^^xsd:date .
 
+<https://www.shell.com/content/dam/shell/assets/en/business-functions/my-work-space/documents/supplier-quality-manual-versionnine.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "April 2025 edition"@en ;
+    dcterms:issued "2025-04"^^xsd:gYearMonth ;
+    dcterms:publisher "Shell Lubricant Solutions"@en ;
+    dcterms:title "Shell Lubricant Solutions Supplier Quality Manual"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
 <https://www.suncor.com/-/media/project/suncor/files/investor-centre/annual-report-2025/2025-aif-en.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "FY2025 Annual Information Form"@en ;
     dcterms:issued "2026-02-25"^^xsd:date ;
@@ -14276,6 +14293,13 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:publisher "Valero Energy Corporation"@en ;
     dcterms:title "Branded Valero Distributors"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
+
+<https://www.valero.com/sites/default/files/valero-documents/2024-09/2024%20ESG%20Report%200823%20FINAL%20pages.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "August 2024 edition"@en ;
+    dcterms:issued "2024-08"^^xsd:gYearMonth ;
+    dcterms:publisher "Valero Energy Corporation"@en ;
+    dcterms:title "Valero Environmental, Social and Governance Report"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://www.valero.com/sites/default/files/valero-documents/2026-08/2026%20GPR%20FINAL%20Digital.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "August 2026 (2025 data)"@en ;

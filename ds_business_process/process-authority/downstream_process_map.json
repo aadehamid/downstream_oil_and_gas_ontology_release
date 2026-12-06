@@ -4376,7 +4376,7 @@
             "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000823",
             "level": 2,
             "name": "Manage Suppliers and Contractors",
-            "description": "Qualify suppliers and contractors against the business's requirements, such as safety."
+            "description": "Qualify suppliers and contractors against the business's requirements and monitor their performance against the requirements that apply while they supply goods or perform services."
           }
         ]
       },
