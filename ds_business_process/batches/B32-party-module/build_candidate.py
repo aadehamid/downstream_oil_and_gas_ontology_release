@@ -38,7 +38,8 @@ import sys
 from pathlib import Path
 
 import rdflib
-from rdflib import Literal, URIRef
+from rdflib import BNode, Literal, URIRef
+from rdflib.collection import Collection
 from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS, XSD
 
 HERE = Path(__file__).resolve().parent
@@ -344,7 +345,7 @@ def add_new_term(g: rdflib.Graph, t: dict, srcs: dict) -> None:
 
 # The shapes -----------------------------------------------------------------------------------------------------------
 
-def build_shapes(rows: list[dict]) -> rdflib.Graph:
+def build_shapes(rows: list[dict], module: rdflib.Graph) -> rdflib.Graph:
     """1.2's shapes, less every shape and property shape that names an excluded item, each at its new IRI, reading the
     moved terms and the processes' new IRIs. The SPARQL strings read the new namespace."""
     old_shapes = d.load(BASELINE_SHAPES)
@@ -402,6 +403,18 @@ def build_shapes(rows: list[dict]) -> rdflib.Graph:
     for s in kept:
         copy(s)
     plain_targets(g)  # 1.2's prefix declaration served only the SPARQL targets, so it is not copied
+    for property_shape in g.subjects(SH.path, SKOS.inScheme):
+        scheme = g.value(property_shape, SH.hasValue, any=False)
+        if scheme is None or (scheme, RDF.type, SKOS.ConceptScheme) not in module:
+            continue
+        members = sorted(term for term in set(module.subjects(SKOS.inScheme, scheme))
+                         if (term, RDF.type, SKOS.Concept) in module)
+        if not members:
+            raise ValueError(f"Governed Party code list has no concepts: {scheme}")
+        for shape in g.subjects(SH.property, property_shape):
+            head = BNode()
+            Collection(g, head, members)
+            g.add((shape, SH["in"], head))
     return g
 
 
@@ -614,7 +627,7 @@ def build() -> dict:
     baseline, core = load_baseline(), d.load(d.WORKING_CORE)
     rows = term_rows(baseline)
     module = build_module(baseline, rows, core)
-    shapes = build_shapes(rows)
+    shapes = build_shapes(rows, module)
     module_text = module.serialize(format="turtle").encode("utf-8")
     shapes_text = shapes.serialize(format="turtle").encode("utf-8")
     out = {"module": module_text.decode("utf-8"), "shapes": shapes_text.decode("utf-8"),

@@ -573,10 +573,7 @@ def test_migrated_party_examples_conform_and_answer_q24a(module, core, shapes):
         for role in roles:
             assert set(examples.subjects(new("plays"), role)) == {party}
     assert p1(examples, [(PARTY_DIR / "examples.ttl").read_text(encoding="utf-8")]) == []
-    used = {term for triple in examples for term in triple
-            if isinstance(term, URIRef) and str(term).startswith(str(d.DSBP))}
-    declared = set((module + core).subjects())
-    assert used <= declared
+    assert d.fixture_defects(examples, module + core, "https://example.org/dsbp/party/") == []
     assert shacl(module + core + examples, shapes) == (True, [])
 
     regression = DSBP_ROOT / "regression"
@@ -635,6 +632,28 @@ def test_p9_the_shapes_reject_three_broken_copies(module, core, shapes):
     bad.add((EX.cls, new("validFrom"), Literal("2026-01-01", datatype=rdflib.XSD.date)))
     ok, messages = shacl(module + core + bad, shapes)
     assert not ok and any("sales-type groupings" in m for m in messages)
+
+
+def test_governed_code_lists_use_the_exact_published_members(module, shapes):
+    checked = set()
+    for property_shape in shapes.subjects(SH.path, SKOS.inScheme):
+        scheme = shapes.value(property_shape, SH.hasValue, any=False)
+        if scheme is None:
+            continue
+        members = {term for term in module.subjects(SKOS.inScheme, scheme)
+                   if (term, RDF.type, SKOS.Concept) in module}
+        owners = set(shapes.subjects(SH.property, property_shape))
+        assert members and owners, scheme
+        for owner in owners:
+            head = shapes.value(owner, SH["in"], any=False)
+            assert head is not None, owner
+            actual = list(shapes.items(head))
+            assert len(actual) == len(members) and set(actual) == members, owner
+        checked.add(scheme)
+    assert checked == {new(term) for term in (
+        "address-usage", "agreement-type", "contact-type", "customer-class", "identifier-type", "lifecycle-stage",
+        "operating-model", "party-role", "party-type", "product", "relationship-type", "site-type", "transaction-kind",
+    )}
 
 
 def test_p9_every_shape_uses_a_core_shacl_target(shapes):

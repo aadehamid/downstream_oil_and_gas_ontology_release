@@ -6,10 +6,10 @@ from pathlib import Path
 import pytest
 from pyoxigraph import RdfFormat, Store
 from pyshacl import validate
-from rdflib import Graph, Literal, Namespace, URIRef
-from rdflib.namespace import RDF, SH, SKOS, XSD
+from rdflib import BNode, Graph, Literal, Namespace, URIRef
+from rdflib.namespace import OWL, RDF, RDFS, SH, SKOS, XSD
 
-from ds_business_process.validation.dsbp_checks import answer_rows, company_neutral, competency_questions
+from ds_business_process.validation.dsbp_checks import answer_rows, company_neutral, competency_questions, fixture_defects
 
 PROJECT = Path(__file__).resolve().parents[2]
 EX = Namespace("https://example.org/dsbp/nomination-receipt/")
@@ -34,21 +34,6 @@ def delegated_rows_in_both_engines(graph, question):
     return [dict(zip(names, row, strict=True)) for row in actual if row[0] == str(EX.delegatedNomination)]
 
 
-def fixture_defects(fixture, vocabulary):
-    declared = set(vocabulary.subjects())
-    governed_schemes = set(vocabulary.subjects(RDF.type, SKOS.ConceptScheme))
-    defects = []
-    for subject, predicate, object_ in fixture:
-        for term in (subject, predicate, object_):
-            if isinstance(term, URIRef) and str(term).startswith("https://w3id.org/ds-bp/") and term not in declared:
-                defects.append(f"Unpublished reference term: {term}")
-        if isinstance(subject, URIRef) and not str(subject).startswith(str(EX)):
-            defects.append(f"Fixture statement outside its local namespace: {subject}")
-        if predicate in (SKOS.inScheme, SKOS.topConceptOf) and object_ in governed_schemes:
-            defects.append(f"Fixture changes a governed concept scheme: {object_}")
-    return defects
-
-
 def party_vocabulary():
     return Graph().parse(PROJECT / "ontology" / "party" / "party.ttl")
 
@@ -56,7 +41,7 @@ def party_vocabulary():
 def test_existing_party_shapes_accept_governed_participation():
     fixture = Graph().parse(FIXTURE)
     vocabulary = party_vocabulary()
-    assert fixture_defects(fixture, vocabulary) == []
+    assert fixture_defects(fixture, vocabulary, str(EX)) == []
     assert company_neutral(fixture) == []
     graph = fixture + vocabulary
     shapes = Graph().parse(PROJECT / "ontology" / "party" / "party-shapes.ttl")
@@ -64,23 +49,38 @@ def test_existing_party_shapes_accept_governed_participation():
     assert conforms, report
 
     graph.set((EX.shipperRole, DSBP.roleType, EX.agentRole))
+    graph.add((EX.agentRole, RDF.type, SKOS.Concept))
+    graph.add((EX.agentRole, SKOS.inScheme, DSBP["party-role"]))
     conforms, report, report_text = validate(graph, shacl_graph=shapes, inference="none")
     assert not conforms
     assert any(report.value(result, SH.focusNode) == EX.shipperRole and
                report.value(result, SH.resultPath) == DSBP.roleType and
                report.value(result, SH.value) == EX.agentRole
                for result in report.subjects(RDF.type, SH.ValidationResult)), report_text
+    assert any((result, SH.sourceConstraintComponent, SH.InConstraintComponent) in report
+               for result in report.subjects(SH.value, EX.agentRole)), report_text
 
 
 @pytest.mark.parametrize(("statement", "message"), [
     ((EX.agentRole, SKOS.inScheme, DSBP["party-role"]), "governed concept scheme"),
+    ((EX.agentRole, SKOS.topConceptOf, DSBP["party-role"]), "governed concept scheme"),
+    ((EX.localScheme, SKOS.hasTopConcept, DSBP["party-role/carrier"]), "governed concept scheme"),
+    ((BNode(), SKOS.broader, DSBP["party-role/carrier"]), "outside its local namespace"),
+    ((BNode(), RDFS.subClassOf, DSBP.PartyRole), "declares schema"),
+    ((EX.agentRole, OWL.equivalentClass, DSBP.PartyRole), "declares schema"),
+    ((EX.agentRole, EX.policy, URIRef("http://w3id.org/ds-bp/ontology/PartyRole")), "Unpublished reference term"),
+    ((EX.agentRole, URIRef("https://W3ID.ORG/ds-bp/ontology/roleType"), DSBP["party-role/carrier"]),
+     "Unpublished reference term"),
+    *[((EX.agentRole, predicate, DSBP["party-role/carrier"]), "governed concept scheme")
+      for predicate in (SKOS.broader, SKOS.narrower, SKOS.broaderTransitive, SKOS.narrowerTransitive,
+                        SKOS.broadMatch, SKOS.narrowMatch)],
     ((DSBP.PartyRole, SKOS.prefLabel, Literal("Company label")), "outside its local namespace"),
     ((EX.agentRole, EX.policy, URIRef("https://w3id.org/ds-bp/private/unknown")), "Unpublished reference term"),
 ])
 def test_the_fixture_can_neither_extend_the_reference_nor_append_to_its_schemes(statement, message):
     graph = Graph().parse(FIXTURE)
     graph.add(statement)
-    assert any(message in defect for defect in fixture_defects(graph, party_vocabulary()))
+    assert any(message in defect for defect in fixture_defects(graph, party_vocabulary(), str(EX)))
 
 
 def test_saved_answers_cover_the_observed_evidence():

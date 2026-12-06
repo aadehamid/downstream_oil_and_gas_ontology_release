@@ -1,6 +1,6 @@
 # Competency regression
 
-Competency questions state what the ontology must answer. The [question register](../foundations/competency-questions.md) records their scope and status. The [case register](cases.json) assigns each executable query to exactly one set of package graphs and, where needed, synthetic fixtures. It identifies which graphs must be loaded by name. A case can also require the replay to check its default graph against selected packaged shapes before it runs any queries.
+Competency questions state what the ontology must answer. The [question register](../foundations/competency-questions.md) records their scope and status. The [case register](cases.json) assigns each executable query to exactly one set of package graphs and, where needed, synthetic fixtures. It identifies which graphs must be loaded by name. A case can require the replay to check its default graph against selected packaged shapes before it runs any queries. When a case declares a local fixture namespace, the replay checks the fixture against the reference vocabulary before loading it.
 
 Each SPARQL file in [queries](queries/) has a CSV in [answers](answers/) with the same base name. The CSV gives the expected column names and rows. The release replay compares column names and matches rows regardless of order, including duplicate counts. Keep a new or changed query, its expected answer and its case entry in the same change. Record questions that still need data or a decision in the question register.
 

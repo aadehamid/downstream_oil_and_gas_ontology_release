@@ -102,3 +102,23 @@ def test_market_recipe_replay_refuses_a_graph_with_a_missing_benchmark():
     with pytest.raises(ValueError, match="market-data: competency graph violates the packaged shapes"):
         replay.case_findings(recipe, {"market-data": data}, replay.REGRESSION,
                              shapes={"market-data": shapes})
+
+
+@pytest.mark.parametrize("case_name", ["party", "nomination-receipt"])
+def test_party_replay_rejects_a_fixture_that_adds_to_a_governed_hierarchy(case_name, tmp_path, monkeypatch):
+    cases = json.loads((replay.REGRESSION / "cases.json").read_bytes())
+    case = cases[case_name]
+    ontology = replay.PROJECT / "ontology"
+    modules = {name: Graph().parse(ontology / name / f"{name}.ttl") for name in case["modules"]}
+    shapes = {"party": Graph().parse(ontology / "party/party-shapes.ttl")}
+    assert replay.case_findings(case, modules, replay.REGRESSION, shapes=shapes) == []
+
+    fixture = Graph().parse(replay.PROJECT / case["fixtures"][0])
+    local_kind = URIRef(case["local_fixture_namespace"] + "unapproved-role")
+    governed = URIRef("https://w3id.org/ds-bp/ontology/party-role/carrier")
+    fixture.add((local_kind, SKOS.broadMatch, governed))
+    fixture.serialize(tmp_path / "fixture.ttl", format="turtle")
+    monkeypatch.setattr(replay, "PROJECT", tmp_path)
+    altered = {**case, "fixtures": ["fixture.ttl"]}
+    with pytest.raises(ValueError, match="fixture.ttl: Fixture changes a governed concept scheme"):
+        replay.case_findings(altered, modules, replay.REGRESSION, shapes=shapes)

@@ -1265,6 +1265,33 @@ def read_answer(path: Path) -> tuple[list[str], list[tuple]]:
     return (rows[0], [tuple(r) for r in rows[1:]]) if rows else ([], [])
 
 
+def fixture_defects(fixture: rdflib.Graph, reference: rdflib.Graph, local_namespace: str) -> list[str]:
+    """Check a separately authored deployment fixture before loading it with the reference."""
+    declared = set(reference.subjects())
+    schemes = set(reference.subjects(RDF.type, SKOS.ConceptScheme))
+    concepts = {concept for scheme in schemes for concept in (
+        *reference.subjects(SKOS.inScheme, scheme), *reference.subjects(SKOS.topConceptOf, scheme),
+        *reference.objects(scheme, SKOS.hasTopConcept))}
+    hierarchy = {SKOS.broader, SKOS.narrower, SKOS.broaderTransitive, SKOS.narrowerTransitive,
+                 SKOS.broadMatch, SKOS.narrowMatch, SKOS.hasTopConcept}
+    schema_properties = {RDFS.subClassOf, RDFS.subPropertyOf, RDFS.domain, RDFS.range}
+    schema_types = {RDF.Property, RDFS.Class, RDFS.Datatype}
+    defects = set()
+    for subject, predicate, value in fixture:
+        if not isinstance(subject, URIRef) or not str(subject).startswith(local_namespace) or subject in declared:
+            defects.add(f"Fixture statement outside its local namespace: {subject}")
+        for term in (subject, predicate, value):
+            if isinstance(term, URIRef) and MINTED.match(str(term)) and term not in declared:
+                defects.add(f"Unpublished reference term: {term}")
+        if (predicate in (SKOS.inScheme, SKOS.topConceptOf) and value in schemes
+                or predicate in hierarchy and value in concepts):
+            defects.add(f"Fixture changes a governed concept scheme: {predicate} {value}")
+        if (predicate in schema_properties or str(predicate).startswith(str(OWL))
+                or predicate == RDF.type and (value in schema_types or str(value).startswith(str(OWL)))):
+            defects.add(f"Fixture declares schema: {subject} {predicate} {value}")
+    return sorted(defects)
+
+
 def answer_rows(graph: rdflib.Graph, query: str) -> tuple[list[str], list[tuple]]:
     """The query's variables and its rows, each value as an answer file writes it."""
     result = graph.query(query)

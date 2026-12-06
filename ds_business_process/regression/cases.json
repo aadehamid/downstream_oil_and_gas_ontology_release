@@ -107,6 +107,8 @@
       "core",
       "party"
     ],
+    "local_fixture_namespace": "https://example.org/dsbp/party/",
+    "default_graph_shapes": ["party"],
     "queries": [
       "q19-party-vs-account",
       "q20-roles-one-party",
@@ -255,6 +257,8 @@
   },
   "nomination-receipt": {
     "modules": ["party"],
+    "local_fixture_namespace": "https://example.org/dsbp/nomination-receipt/",
+    "default_graph_shapes": ["party"],
     "queries": ["q75a-nomination-authority", "q75b-nomination-receipt-evidence"],
     "fixtures": ["batches/B32-party-module/fixtures/nomination-and-receipt.ttl"]
   },

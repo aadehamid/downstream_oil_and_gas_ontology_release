@@ -16,7 +16,7 @@ import build_index
 PROJECT = Path(__file__).resolve().parents[2]
 REGRESSION = PROJECT / "regression"
 sys.path.insert(0, str(PROJECT / "validation"))
-from dsbp_checks import competency_questions, read_answer  # noqa: E402
+from dsbp_checks import competency_questions, fixture_defects, read_answer  # noqa: E402
 
 
 def validate_query_coverage(cases, regression):
@@ -27,6 +27,11 @@ def validate_query_coverage(cases, regression):
     for name, case in cases.items():
         if set(case.get("default_graph_shapes", ())) - set(case.get("modules", ())):
             raise ValueError(f"{name}: shapes need their module in the default graph.")
+        namespace = case.get("local_fixture_namespace")
+        if namespace is not None and (
+                not isinstance(namespace, str) or not namespace.startswith("https://example.org/")
+                or namespace == "https://example.org/" or not namespace.endswith("/") or not case.get("fixtures")):
+            raise ValueError(f"{name}: a local fixture needs a dedicated example namespace and fixture file.")
         for query, fixture in case.get("empty_result_controls", {}).items():
             if query not in case["queries"] or not isinstance(fixture, str) or not fixture:
                 raise ValueError(f"{name}: invalid empty-result control for {query}.")
@@ -55,11 +60,18 @@ def scoped_graph(case, modules, *, extra_fixtures=(), shapes=None):
     for module in named:
         context = graph.graph(URIRef(build_index.MODULE_NAMESPACE + module))
         context += modules[module]
+    fixtures = Graph()
+    namespace = case.get("local_fixture_namespace")
     for path in (*case.get("fixtures", ()), *extra_fixtures):
         fixture = PROJECT / path
         if not fixture.resolve().is_relative_to(PROJECT) or not fixture.is_file():
             raise ValueError(f"Expected a project fixture: {path}")
-        data.parse(fixture, format="turtle")
+        source = Graph().parse(fixture, format="turtle")
+        if namespace:
+            if problems := fixture_defects(source, data, namespace):
+                raise ValueError(f"{path}: " + "\n".join(problems))
+        fixtures += source
+    data += fixtures
     for module in case.get("default_graph_shapes", ()):
         if shapes is None or module not in shapes:
             raise ValueError(f"Missing packaged shapes for {module}.")
