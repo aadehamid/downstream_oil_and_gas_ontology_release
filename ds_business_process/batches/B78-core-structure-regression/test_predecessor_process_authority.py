@@ -375,3 +375,48 @@ def test_archived_variants_resolve_to_their_current_process_context(predecessor_
             if status == "contract-context":
                 assert str(term).endswith("/DSBP-P-000350"), pointer
     assert counts == {"scope": 40, "merged-scope": 6, "contract-context": 1}
+
+
+def test_archived_sioc_records_trace_to_the_moved_planning_scope(predecessor_processes, moved_planning_rows):
+    fields = ("suppliers", "inputs", "outputs", "customers")
+    observed = set()
+    counts = Counter()
+    for pointer, record, disposition in predecessor_processes:
+        if "sioc" not in record:
+            continue
+        process = disposition["baseline_iri"]
+        assert disposition == moved_planning_rows[process], pointer
+        assert disposition["status"] == "excluded" and not disposition["new_iri"], pointer
+        flows = record["sioc"]
+        assert set(flows) == set(fields), pointer
+        for field in fields:
+            values = flows[field]
+            assert isinstance(values, list), f"{pointer}/sioc/{field}"
+            assert all(isinstance(value, str) and value.strip() for value in values), f"{pointer}/sioc/{field}"
+            counts[field] += len(values)
+        observed.add(process)
+    assert observed == moved_planning_rows.keys()
+    assert counts == {"suppliers": 264, "inputs": 362, "outputs": 219, "customers": 367}
+
+
+def test_the_archived_classification_questions_have_traceable_decisions(predecessor_processes):
+    (pointer, record, disposition), = [entry for entry in predecessor_processes if "openDecisions" in entry[1]]
+    assert pointer == "/0/children/0"
+    assert record["openDecisions"] == [
+        "Decision required around process groups such as Renewables, Supply and Trading & Marketing.",
+        "Decision required around process variants such as Crude, Feedstock and Products.",
+    ]
+    root = DS["process/DSBP-P-000676"]
+    commercial = DS["process/DSBP-P-000001"]
+    assert disposition["new_iri"] == str(commercial)
+    graph = Graph().parse(PROJECT / "ontology/core/core.ttl")
+    assert (commercial, SKOS.broader, root) in graph
+    assert (commercial, SKOS.prefLabel, Literal("Commercial & Marketing", lang="en")) in graph
+    assert (DS["process/DSBP-P-000229"], SKOS.broader, commercial) in graph
+    assert any(
+        (term, SKOS.broader, root) in graph
+        for term in graph.subjects(SKOS.prefLabel, Literal("Renewable Fuels", lang="en"))
+    )
+    decisions = (PROJECT / "registers/decision-register.md").read_text(encoding="utf-8")
+    for decision in ("0020", "0028", "0114", "0117", "0129"):
+        assert f"| DSBP-DEC-{decision} |" in decisions

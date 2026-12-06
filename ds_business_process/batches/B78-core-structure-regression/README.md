@@ -46,3 +46,13 @@ The predecessor renewable flags cover renewable fuels, environmental instruments
 The [variant ledger](../../migration/process-authority-variants.csv) traces the 47 lists from the predecessor map. It names the relevant material, commodity or agreement scope in each current Core process. Six records resolve to merged processes under DSBP-DEC-0114 and DSBP-DEC-0117. Inventory policy distinguishes crude and feedstocks, intermediates and blendstocks, and finished products. The settlement scope distinguishes bilateral power outside ISO markets from the separate ISO and power pool process.
 
 The two legacy marine labels for Demurrage Management remain transport and contract context for the delay-claim process. The governing terms determine the clock, evidence and charges. Published tanker and barge materials describe particular forms and services, so the company labels alone do not establish distinct reference processes. [BIMCO tanker charter form](https://www.bimco.org/contractual-affairs/bimco-contracts/contracts/asbatankvoy-2025/) · [Ingram towing terms](https://ingrambarge.com/wp-content/uploads/sites/2/2026/03/standardtowingterms.pdf)
+
+### Suppliers, inputs, outputs and customers
+
+The archived SIOC records sit on the 153 company planning steps moved under DSBP-DEC-0069. The replay traces each record through its process ID and the planning decision's map, and counts 264 supplier, 362 input, 219 output and 367 customer entries. The records describe handoffs in that implementation. They include model-specific files and steps, meeting actions, planning data and organizational assignments. The frozen JSON preserves the full field contents.
+
+DSBP-DEC-0007 calls for evidence before promoting a planned input or output into a reference information object. Assess the meaning of the item and its relationship to a reference process together. The shipment nomination, operator schedule and conditional allocation in B87 illustrate that evidence path. The original SIOC lists remain a source of leads for the broader review. [B87 flow decisions and evidence](../B87-nomination-information-flow/README.md)
+
+### Earlier classification questions
+
+The predecessor's `openDecisions` list under Commercial & Marketing asks where to place Renewables, Supply & Trading and Marketing, and whether material differences warrant process variants. The migration trace points to DSBP-DEC-0020 and DSBP-DEC-0028 for the Commercial and Trading names, DSBP-DEC-0129 for the Renewable Fuels area, and DSBP-DEC-0114 and DSBP-DEC-0117 for the applied commodity and material rules. The [variant ledger](../../migration/process-authority-variants.csv) traces the resulting scopes. [Decision register](../../registers/decision-register.md)
