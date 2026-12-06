@@ -20,3 +20,10 @@ ex:offlineCopy a dcat:Resource ;
 
 ex:otherPublication a dcat:Resource ;
     dcat:landingPage ex:unrelated-page .
+
+ex:termWithNoCopy a skos:Concept ;
+    dsbp:officialWordingPublication ex:otherPublication .
+
+ex:accessibleCopy a dcat:Resource ;
+    prov:wasDerivedFrom ex:publication ;
+    dcat:landingPage ex:html-copy-page .

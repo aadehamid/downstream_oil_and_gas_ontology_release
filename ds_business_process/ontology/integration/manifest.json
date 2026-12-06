@@ -35,7 +35,7 @@
   "approved_by": null,
   "files": {
     "integration.ttl": "d8e15db7dd3a2ca11e14ade6904ace1de7af9ac733f20c41a1e5bfb55105f548",
-    "integration-shapes.ttl": "a2a7d87e2a2f72ecbd0936791436cf80536849401ad5a1c1d6e855a2d082a389"
+    "integration-shapes.ttl": "41e2ecad634e1473b10cb11ee702e160fcd8ac56ad1f8df0a7d03daac5ddaf2e"
   },
   "recovered_from": {
     "assembly_commit": "125061eadd2ad3a9909d12f0d16dc8e153fdea38",

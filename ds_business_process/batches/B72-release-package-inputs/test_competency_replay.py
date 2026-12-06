@@ -3,8 +3,8 @@
 import json
 
 import pytest
-from rdflib import Graph, Literal, Namespace, URIRef
-from rdflib.namespace import DCTERMS, OWL, RDF, SKOS, SH
+from rdflib import BNode, Graph, Literal, Namespace, URIRef
+from rdflib.namespace import DCTERMS, OWL, PROV, RDF, SKOS, SH
 
 import replay_questions as replay
 
@@ -126,14 +126,39 @@ def test_wording_publication_does_not_share_its_landing_page_with_a_copy():
     ontology = replay.PROJECT / "ontology"
     modules = {module: Graph().parse(ontology / module / f"{module}.ttl") for module in case["modules"]}
     shapes = {"integration": Graph().parse(ontology / "integration/integration-shapes.ttl")}
+    assert not replay.case_findings(case, modules, replay.REGRESSION, shapes=shapes)
     graph = replay.checked_graph(case, modules, shapes)
     example = Namespace("https://example.org/wording-fixture/")
     landing_page = URIRef("http://www.w3.org/ns/dcat#landingPage")
-    graph.set((example.htmlCopy, landing_page, example["official-page"]))
+    wording = URIRef("https://w3id.org/ds-bp/ontology/officialWordingPublication")
+    blank = BNode()
+    for removed, added, focus in (
+        ((example.htmlCopy, landing_page, example["html-copy-page"]),
+         (example.htmlCopy, landing_page, example["official-page"]), example["term"]),
+        (None, (example.htmlCopy, PROV.wasDerivedFrom, example.offlineCopy), example["term"]),
+        ((example["term"], wording, example.publication),
+         (blank, wording, example.publication), blank),
+    ):
+        changed = graph + Graph()
+        if removed:
+            changed.remove(removed)
+        changed.add(added)
+        conforms, report, _ = replay.validate(changed, shacl_graph=shapes["integration"], inference="none")
+        assert not conforms
+        assert focus in report.objects(None, SH.focusNode)
 
-    conforms, report, _ = replay.validate(graph, shacl_graph=shapes["integration"], inference="none")
-    assert not conforms
-    assert example["term"] in report.objects(None, SH.focusNode)
+
+def test_core_definition_gap_replay_needs_the_packaged_scheme():
+    from assemble_preview import core_stage, MODULE_DIR
+
+    working = Graph().parse(MODULE_DIR / "core/core.ttl")
+    cases = json.loads((replay.REGRESSION / "cases.json").read_bytes())
+    question = "q40b-core-definition-gaps"
+    case = {"modules": ["core"], "queries": [question],
+            "empty_result_controls": {question: cases["core"]["empty_result_controls"][question]}}
+    assert replay.case_findings(case, {"core": working}, replay.REGRESSION)
+    staged = core_stage.prepare_core(working)
+    assert not replay.case_findings(case, {"core": staged}, replay.REGRESSION)
 
 
 def test_registry_refuses_duplicate_queries_and_missing_answers(tmp_path):
