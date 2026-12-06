@@ -53,6 +53,7 @@ import dsbp_checks as d  # noqa: E402
 DECISION = "DSBP-DEC-0110"
 POPULATION_DECISION = "DSBP-DEC-0151"
 VOLUME_DECISION = "DSBP-DEC-0199"
+WORKFORCE_LOADING_DECISION = "DSBP-DEC-0200"
 MODULE = "kpi"
 OLD_NS = d.module_namespace(MODULE)
 BASELINE = d.MODULE_BASELINES[MODULE]
@@ -136,6 +137,9 @@ ADDED_EVIDENCE = {
     "underground-storage-tanks": ["WA36"],
     "minimum-volume-commitment": ["B35-V1", "B35-V2", "B35-V3"],
     "third-party-purchase-volume": ["B35-V4", "B35-V5", "B35-V6", "B35-V7"],
+    "employee-count": ["B35-H1"],
+    "employees-covered-by-collective-bargaining": ["B35-H2", "B35-H3", "B35-H4"],
+    "rack-vapor-emission-rate": ["B35-H5", "B35-H6", "B35-H7", "B35-H8", "B35-H9"],
 }
 # A role whose evidence falls below the rule leaves the measure (decision pack 2): crude unit utilization's typical-KPI
 # role has two companies' headline reports quoted (one opened page failed, one company reports no rate).
@@ -180,6 +184,17 @@ SCOPE_NOTES = {"work-related-fatalities": "BLS counts fatal work injuries. The I
                    "Exclude own production, internal transfers, unfulfilled commitments and movements without an "
                    "underlying purchase. State whether the reporting method includes exchange transactions. Keep "
                    "trade recognition, physical receipt and daily rates distinct."
+               ),
+               "employees-covered-by-collective-bargaining": (
+                   "Record the employee population and reporting date. Distinguish an exact count from an "
+                   "approximate count. A share needs a separate denominator with the same scope and date."
+               ),
+               "rack-vapor-emission-rate": (
+                   "Record the applicable test and affected facility. Under 40 CFR Part 60 Subpart XX, "
+                   "section 60.503(c) allows propane or butane calibration and section 60.502 sets the applicable "
+                   "comparators. Under Subpart XXa, section 60.503a(c) uses propane for the specified mass limits. "
+                   "Use the applicable test duration and include the racks served by the processing system under "
+                   "test. The concentration option in section 60.502a uses parts per million by volume."
                ),
                "crack-spread": "Not a company's refining margin: a crack spread is computed from benchmark market "
                                "prices for a standard yield, while a refining margin is one company's own result from "
@@ -257,7 +272,7 @@ FORMULA_SOURCE = {
     "water-consumed": "WA23", "water-recycled-rate": "WA27", "octane-rating": "WE23",
     "meter-factor": "WI31", "gdf-monthly-throughput": "WJ4",
     "gross-product-worth": "WJ14", "crude-days-forward-cover": "WJ15", "transport-work-by-mode": "B35-S8",
-    "rack-vapor-emission-rate": "E-60.502(a)(b)",
+    "rack-vapor-emission-rate": "B35-H5",
 }
 # Formulas no quoted row states in full (review round 2): the regulation's equation is owed a quote, so the module
 # writes no formula for them yet.
@@ -278,7 +293,16 @@ VOLUME_ADDIVITY = {
     "minimum-volume-commitment": "non-additive across agreement scopes without a contractual basis for combining them",
     "third-party-purchase-volume": "additive across disjoint purchases with the same unit and recognition basis",
 }
+LOADING_MASS_FORMULA = "E = K * sum(V_esi * C_ei) / (L * 1000000)"
 DEFINITION_FIXES = {
+    "employees-covered-by-collective-bargaining": (
+        "The number of people in a stated employee population who are covered by a collective bargaining "
+        "agreement or a similar arrangement included in the reporting basis at the reporting date."
+    ),
+    "rack-vapor-emission-rate": (
+        "The mass of total organic compounds emitted to air per liter of gasoline loaded at a bulk terminal's "
+        "affected loading-rack facility during a specified performance test."
+    ),
     "minimum-volume-commitment": (
         "The minimum volume a service agreement requires a party to tender, ship or move through a facility "
         "over a specified commitment period."
@@ -399,6 +423,11 @@ REASON_FIXES = {
         "Explains lost throughput and utilization; EIA separates scheduled downtime and planned turnarounds from "
         "unplanned outages."),
     ("demurrage", "analysis"): "Logistics cost and revenue; FERC sets an account for it.",
+    ("employee-count", "analysis"): "Describes workforce size when material to understanding the business under Regulation S-K.",
+    ("employees-covered-by-collective-bargaining", "operational"): "Counts covered employees in a stated workforce population.",
+    ("employees-covered-by-collective-bargaining", "analysis"): "Shows the number of employees covered under the stated reporting scope.",
+    ("rack-vapor-emission-rate", "observation"): "A measured mass per volume of gasoline loaded during a performance test.",
+    ("rack-vapor-emission-rate", "analysis"): "Supports comparison of the measured result with the applicable mass emission limit.",
     ("minimum-volume-commitment", "operational"): "A contractual threshold for the physical volume of a service.",
     ("minimum-volume-commitment", "analysis"): "Compares measured throughput with the contract threshold.",
     ("minimum-volume-commitment", "decision-support"): "Supports shipping plans and review of shortfalls under the contract.",
@@ -722,6 +751,8 @@ def ready_measures() -> list[dict]:
         if r["key"] in VOLUME_ADDIVITY:
             r["unit"] = "barrels"
             r["additivity"] = VOLUME_ADDIVITY[r["key"]]
+        if r["key"] == "rack-vapor-emission-rate":
+            r["formula"] = LOADING_MASS_FORMULA
         rows.append(r)
     return rows
 
@@ -1659,13 +1690,14 @@ def manifest(module_text: bytes, shapes_text: bytes, triples: int, counts: dict)
                                "purpose": "public source records"}},
         "baseline": {"module": MODULE, "version": "1.3.0",
                      "path": "business_architecture/ontology/releases/kpi/1.3.0/kpi.ttl"},
-        "decisions": [DECISION, POPULATION_DECISION, VOLUME_DECISION],
+        "decisions": [DECISION, POPULATION_DECISION, VOLUME_DECISION, WORKFORCE_LOADING_DECISION],
         "questions": {"13": ["q13c-measure-natures"], "27": ["q27b-typical-kpis"], "28": ["q28-measure-population"], "32": ["q32b-crack-is-not"],
                       "33": ["q33b-measure-of-process", "q33c-waiting-links"], "34": ["q34b-measure-components"]},
         "measures": counts,
         "release_gate": "the release fails while pending-repoint.csv in batch B35 holds a row, unless the owner "
                         "declined the process it waits for (decision pack 4, K-1).",
-        "quotations": "B35's quotes.csv, opened-rows.csv, population-method.csv, rechecked-rows.csv and volume-evidence.csv stay outside "
+        "quotations": "B35's quotes.csv, opened-rows.csv, population-method.csv, rechecked-rows.csv, volume-evidence.csv and "
+                      "workforce-and-loading-evidence.csv stay outside "
                       "the package. Publisher terms govern the quoted passages.",
         "triples": triples, "approved_by": None,
         "files": {f"{MODULE}-shapes.ttl": hashlib.sha256(shapes_text).hexdigest(),

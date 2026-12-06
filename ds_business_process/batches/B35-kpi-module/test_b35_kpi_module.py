@@ -734,6 +734,31 @@ def test_purchase_and_commitment_volumes_use_opened_primary_evidence(module, ids
     assert not any("search-result excerpts only" in str(note) for note in module.objects(measure, SKOS.editorialNote))
 
 
+@pytest.mark.parametrize(("key", "evidence"), (
+    ("employee-count", ("B35-H1",)),
+    ("employees-covered-by-collective-bargaining", ("B35-H2", "B35-H3", "B35-H4")),
+    ("rack-vapor-emission-rate", ("B35-H5", "B35-H6", "B35-H7", "B35-H8", "B35-H9")),
+))
+def test_workforce_and_loading_results_cite_only_the_opened_passages(module, ids, key, evidence):
+    measure = by_key(module, ids)[key]
+    rows = {row["id"]: row for row in read_csv(HERE / "workforce-and-loading-evidence.csv")}
+    quotes = b35.read_quotes()
+    assert all(quotes[i] == rows[i] and b35.checked_passage(rows[i]) for i in evidence)
+    assert set(module.objects(measure, DCTERMS.source)) == {URIRef(rows[i]["url"]) for i in evidence}
+    assert not any("not checked it again" in str(value) for value in module.objects(measure, SKOS.editorialNote))
+
+
+def test_loading_formula_cites_the_method_and_keeps_test_profiles_distinct(module, ids):
+    measure = by_key(module, ids)["rack-vapor-emission-rate"]
+    [formula] = module.objects(measure, DS.publicFormula)
+    assert module.value(formula, DS.expression) == Literal("E = K * sum(V_esi * C_ei) / (L * 1000000)")
+    assert module.value(formula, DCTERMS.source) == URIRef(b35.read_quotes()["B35-H5"]["url"])
+    [scope] = [str(value) for value in module.objects(measure, SKOS.scopeNote) if "60.503(c)" in str(value)]
+    assert "allows propane or butane" in scope and "60.503a(c) uses propane" in scope
+    assert "concentration option" in scope
+    assert "affected loading-rack facility" in str(module.value(measure, SKOS.definition))
+
+
 def test_k8_fails_on_a_copy_citing_a_failed_row_or_an_incomplete_record(module, source_records, research, ids):
     quotes = read_csv(HERE / "quotes.csv")
     failed = next(q for q in quotes if q["verdict"] == "failed")
@@ -882,7 +907,8 @@ def test_refresh_keeps_the_rechecked_phmsa_passage_and_source_date(tmp_path, mon
 
     scratch_batch = tmp_path / "batch"
     copytree(HERE / "inputs", scratch_batch / "inputs")
-    for name in ("opened-rows.csv", "population-method.csv", "volume-evidence.csv", "publication-versions.csv"):
+    for name in ("opened-rows.csv", "population-method.csv", "volume-evidence.csv",
+                 "workforce-and-loading-evidence.csv", "publication-versions.csv"):
         copyfile(HERE / name, scratch_batch / name)
     monkeypatch.setattr(refresh_inputs, "HERE", scratch_batch)
 
@@ -1370,9 +1396,11 @@ def test_the_manifest_names_the_core_and_hashes_its_files(outputs):
     }
     assert "Publisher terms govern the quoted passages." in m["quotations"]
     assert "stay outside the package" in m["quotations"]
-    for name in ("quotes.csv", "opened-rows.csv", "population-method.csv", "rechecked-rows.csv", "volume-evidence.csv"):
+    for name in ("quotes.csv", "opened-rows.csv", "population-method.csv", "rechecked-rows.csv",
+                 "volume-evidence.csv", "workforce-and-loading-evidence.csv"):
         assert name in m["quotations"]
-    assert m["decisions"] == [b35.DECISION, b35.POPULATION_DECISION, b35.VOLUME_DECISION]
+    assert m["decisions"] == [b35.DECISION, b35.POPULATION_DECISION, b35.VOLUME_DECISION,
+                              b35.WORKFORCE_LOADING_DECISION]
     assert "proposed_decisions" not in m
     assert b35.POPULATION_DECISION not in m["release_gate"]
     assert m["requires"]["party"]["path"] == "ds_business_process/ontology/party/party.ttl"
@@ -1459,13 +1487,13 @@ def fresh(tmp_path_factory):
 # B51 replaces these files. These hashes pin the output of the current B35 builder before B51 applies links.
 B35_PRE_REPOINT_HASHES = {
     "shapes": "f0e4516311ec8d79c1f959a406716af8f52a915034c214ead434e458412d5a1e",
-    "approved": "5df32aab97e0ec23a4dc30c3f1977843e44c67fa83ebb34521cda42e2775b304",
+    "approved": "f8900136d822de703fb3a9f2f7dbdad0f6628a89fc4687fc65c3fcb43b904f7b",
     "answer:q33b-measure-of-process": "6c7b1c45ac6e2eb7cf124cc5242e5a0ed1f0efd99d17f9f14be9e928f9258c02",
     "answer:q33c-waiting-links": "bfb798353fd837aef060b7a8dfc63e87702aff30c284da261a240740a9dda28c",
     "changelog": "d72374f0a1993ba27a5aaf3be610e245898d0daf3406a7446c8decfddaf3ec2f",
     "links": "214cb1f1392c39005e522395846e749f2eb4a39a5fe7dd4433fae173cec1e5d6",
-    "manifest": "249c4b7cf1512b847be85ff563102900ed2d262553d1ba7ef759be76a7deea5c",
-    "module": "85bf5063301320675974cb73fe0c0e1b1d702cc4de41ead5db39252ae4a6356a",
+    "manifest": "cfb50cc367f55ced566a405a84a85a878b56896fe3cf70d6e62f16903e50dd96",
+    "module": "742a721c9666e725481b7fd2c00a598684abf5bda1d9f99753adadb2144112aa",
     "pending": "f6912a43aa87e35662be50e4f19080a244ede21de4ab2dab02d3dd042f2a036e",
 }
 

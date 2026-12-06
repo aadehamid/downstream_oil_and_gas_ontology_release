@@ -292,7 +292,6 @@ https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-306/subject-gr
 https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-306/subject-group-ECFR989c00c4fe7c248/section-306.10
 https://www.ecfr.gov/current/title-17/chapter-II/part-229/subpart-229.300/section-229.305
 https://www.ecfr.gov/current/title-17/chapter-II/part-244/section-244.101
-https://www.ecfr.gov/current/title-17/section-229.101
 https://www.ecfr.gov/current/title-18/chapter-I/subchapter-P/part-352
 https://www.ecfr.gov/current/title-30/chapter-II/subchapter-B/part-250/subpart-L/section-250.1202
 https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1407
@@ -306,7 +305,6 @@ https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-H
 https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-H/section-1090.720
 https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-J/section-1090.905
 https://www.ecfr.gov/current/title-40/section-110.3
-https://www.ecfr.gov/current/title-40/section-60.502
 https://www.ecfr.gov/current/title-40/section-68.42
 https://www.ecfr.gov/current/title-40/section-80.1427
 https://www.ecfr.gov/current/title-40/section-80.1429
@@ -359,6 +357,12 @@ https://www.epa.gov/fuels-registration-reporting-and-compliance-help/rin-trades-
 https://www.epa.gov/ghgreporting/subpart-y-petroleum-refineries
 https://www.epa.gov/trinationalanalysis/tri-data-considerations
 https://www.ferc.gov/sites/default/files/2020-06/Form-6-6Q.pdf
+https://www.govinfo.gov/content/pkg/CFR-2025-title17-vol3/xml/CFR-2025-title17-vol3-sec229-101.xml
+https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol8/pdf/CFR-2025-title40-vol8-part60-subpartXX.pdf
+https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol8/xml/CFR-2025-title40-vol8-sec60-500a.xml
+https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol8/xml/CFR-2025-title40-vol8-sec60-502a.xml
+https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol8/xml/CFR-2025-title40-vol8-sec60-503.xml
+https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol8/xml/CFR-2025-title40-vol8-sec60-503a.xml
 https://www.hfsinclair.com/investor-relations/press-releases/Press-Release-Details/2026/HF-Sinclair-Reports-2025-Fourth-Quarter-and-Unaudited-Full-Year-Results-and-Announces-Regular-Cash-Dividend/default.aspx
 https://www.hydrocarbonengineering.com/special-reports/05022015/Benchmarking-methodologies-193
 https://www.idemitsu.com/en/sustainability/comparative_table/sasb/index.html
@@ -413,7 +417,6 @@ https://www.sec.gov/Archives/edgar/data/1573516/000157351626000090/R11.htm
 https://www.sec.gov/Archives/edgar/data/1573516/000157351626000090/musa-20251231.htm
 https://www.sec.gov/Archives/edgar/data/1583103/000158310313000013/exh107-formofmastertermina.htm
 https://www.sec.gov/Archives/edgar/data/1694426/000114036126008842/ny20062838x1_def14a.htm
-https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/
 https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/R12.htm
 https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/R22.htm
 https://www.sec.gov/Archives/edgar/data/1694426/000169442624000028/dk-20231231.htm

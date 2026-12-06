@@ -3503,9 +3503,8 @@ m:DSBP-M-000166 a skos:Concept,
 
 m:DSBP-M-000168 a skos:Concept,
         dsbp:MeasureDefinition ;
-    dcterms:source <https://www.ecfr.gov/current/title-17/section-229.101> ;
+    dcterms:source <https://www.govinfo.gov/content/pkg/CFR-2025-title17-vol3/xml/CFR-2025-title17-vol3-sec229-101.xml> ;
     skos:definition "The number of persons a company employs at a point in time."@en ;
-    skos:editorialNote "Its evidence was quoted from the opened page in an earlier research pass, and the KPI research has not checked it again."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000168" ;
     skos:prefLabel "Number of employees"@en ;
@@ -3515,7 +3514,7 @@ m:DSBP-M-000168 a skos:Concept,
     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/base> ;
     dsbp:hasClassification [ dsbp:classificationReason "A count of people (17 CFR 229.101(c)(2)(ii))."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
-        [ dsbp:classificationReason "Regulation S-K requires it in every 10-K."@en ;
+        [ dsbp:classificationReason "Describes workforce size when material to understanding the business under Regulation S-K."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ],
         [ dsbp:classificationReason "Denominator of the collective bargaining share and other per-employee rates."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
@@ -3528,21 +3527,20 @@ m:DSBP-M-000168 a skos:Concept,
 m:DSBP-M-000169 a skos:Concept,
         dsbp:MeasureDefinition ;
     dcterms:source <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
-    skos:definition "The number of a company's employees covered by collective bargaining or similar agreements at a point in time."@en ;
-    skos:editorialNote "Its evidence was quoted from the opened page in an earlier research pass, and the KPI research has not checked it again."@en ;
+    skos:definition "The number of people in a stated employee population who are covered by a collective bargaining agreement or a similar arrangement included in the reporting basis at the reporting date."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000169" ;
     skos:prefLabel "Employees covered by collective bargaining agreements"@en ;
-    skos:scopeNote "Additivity: additive across units, not across time."@en ;
+    skos:scopeNote "Additivity: additive across units, not across time."@en,
+        "Record the employee population and reporting date. Distinguish an exact count from an approximate count. A share needs a separate denominator with the same scope and date."@en ;
     skos:topConceptOf dsbp:Measures ;
     dsbp:additivity <https://w3id.org/ds-bp/ontology/additivity/semi-additive> ;
     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/base> ;
-    dsbp:hasClassification [ dsbp:classificationReason "A count of people (company filings)."@en ;
+    dsbp:hasClassification [ dsbp:classificationReason "Counts covered employees in a stated workforce population."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
-        [ dsbp:classificationReason "Labor relations; three companies report the count, one company the share."@en ;
+        [ dsbp:classificationReason "Shows the number of employees covered under the stated reporting scope."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ],
         [ dsbp:classificationReason "Numerator of the collective bargaining share."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
@@ -3584,25 +3582,29 @@ m:DSBP-M-000170 a skos:Concept,
 
 m:DSBP-M-000171 a skos:Concept,
         dsbp:MeasureDefinition ;
-    dcterms:source <https://www.ecfr.gov/current/title-40/section-60.502> ;
-    skos:definition "The mass of total organic compounds that a loading rack's vapor collection system releases to the air for each liter of gasoline loaded into tank trucks, as measured in its performance test."@en ;
-    skos:editorialNote "Its evidence was quoted from the opened page in an earlier research pass, and the KPI research has not checked it again."@en ;
+    dcterms:source <https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol8/pdf/CFR-2025-title40-vol8-part60-subpartXX.pdf>,
+        <https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol8/xml/CFR-2025-title40-vol8-sec60-500a.xml>,
+        <https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol8/xml/CFR-2025-title40-vol8-sec60-502a.xml>,
+        <https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol8/xml/CFR-2025-title40-vol8-sec60-503.xml>,
+        <https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol8/xml/CFR-2025-title40-vol8-sec60-503a.xml> ;
+    skos:definition "The mass of total organic compounds emitted to air per liter of gasoline loaded at a bulk terminal's affected loading-rack facility during a specified performance test."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000171" ;
     skos:prefLabel "Loading rack vapor emission rate"@en ;
+    skos:scopeNote "Record the applicable test and affected facility. Under 40 CFR Part 60 Subpart XX, section 60.503(c) allows propane or butane calibration and section 60.502 sets the applicable comparators. Under Subpart XXa, section 60.503a(c) uses propane for the specified mass limits. Use the applicable test duration and include the racks served by the processing system under test. The concentration option in section 60.502a uses parts per million by volume."@en ;
     skos:topConceptOf dsbp:Measures ;
     dsbp:additivity <https://w3id.org/ds-bp/ontology/additivity/non-additive> ;
     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/ratio> ;
-    dsbp:hasClassification [ dsbp:classificationReason "A mass of organic compounds per volume loaded, found by a performance test; it does not add up across racks (40 CFR 60.502)."@en ;
+    dsbp:hasClassification [ dsbp:classificationReason "A measured mass per volume of gasoline loaded during a performance test."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/observation> ],
-        [ dsbp:classificationReason "Shows whether the vapor collection and processing system meets its limit of 35 mg of total organic compounds per liter of gasoline loaded."@en ;
+        [ dsbp:classificationReason "Supports comparison of the measured result with the applicable mass emission limit."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
     dsbp:informsProcess process:DSBP-P-000730 ;
     dsbp:isMeasureOf process:DSBP-P-000801 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/observation> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
-    dsbp:publicFormula [ dcterms:source <https://www.ecfr.gov/current/title-40/section-60.502> ;
-            dsbp:expression "mass of total organic compounds emitted / volume of gasoline loaded" ] ;
+    dsbp:publicFormula [ dcterms:source <https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol8/pdf/CFR-2025-title40-vol8-part60-subpartXX.pdf> ;
+            dsbp:expression "E = K * sum(V_esi * C_ei) / (L * 1000000)" ] ;
     dsbp:unitOfMeasure "milligrams per liter" .
 
 <https://www.aiche.org/sites/default/files/docs/embedded-pdf/CCPS_ProcessSafety2011_2-24-web.pdf> a dcterms:BibliographicResource ;
@@ -3652,12 +3654,6 @@ m:DSBP-M-000171 a skos:Concept,
     dcterms:publisher "U.S. SEC via eCFR"@en ;
     dcterms:title "17 CFR 244.101 Definitions (Regulation G)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
-
-<https://www.ecfr.gov/current/title-17/section-229.101> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "current text"@en ;
-    dcterms:publisher "U.S. SEC"@en ;
-    dcterms:title "17 CFR 229.101 (Regulation S-K Item 101)"@en ;
-    dsbp:accessDate "2026-11-29"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-J/part-372/subpart-A/section-372.3> a dcterms:BibliographicResource ;
     dcterms:hasVersion "87 FR 63955, Oct. 21, 2022 (latest amendment); eCFR current, displayed up to date as of 11/30/2026"@en ;
@@ -3869,6 +3865,36 @@ m:DSBP-M-000171 a skos:Concept,
     dcterms:title "TRI Data Considerations | US EPA"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
+<https://www.govinfo.gov/content/pkg/CFR-2025-title17-vol3/xml/CFR-2025-title17-vol3-sec229-101.xml> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2025 annual edition, revised 2025-04-01"@en ;
+    dcterms:publisher "U.S. Securities and Exchange Commission"@en ;
+    dcterms:title "17 CFR 229.101, Item 101 Description of business"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol8/xml/CFR-2025-title40-vol8-sec60-500a.xml> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2025 annual edition, revised 2025-07-01"@en ;
+    dcterms:publisher "U.S. Environmental Protection Agency"@en ;
+    dcterms:title "40 CFR 60.500a, Applicability and designation of affected facility"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol8/xml/CFR-2025-title40-vol8-sec60-502a.xml> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2025 annual edition, revised 2025-07-01"@en ;
+    dcterms:publisher "U.S. Environmental Protection Agency"@en ;
+    dcterms:title "40 CFR 60.502a, Standard for volatile organic compound emissions from bulk gasoline terminals"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol8/xml/CFR-2025-title40-vol8-sec60-503.xml> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2025 annual edition, revised 2025-07-01"@en ;
+    dcterms:publisher "U.S. Environmental Protection Agency"@en ;
+    dcterms:title "40 CFR 60.503, Test methods and procedures"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol8/xml/CFR-2025-title40-vol8-sec60-503a.xml> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2025 annual edition, revised 2025-07-01"@en ;
+    dcterms:publisher "U.S. Environmental Protection Agency"@en ;
+    dcterms:title "40 CFR 60.503a, Test methods and procedures"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
 <https://www.hydrocarbonengineering.com/special-reports/05022015/Benchmarking-methodologies-193> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Feb 2015 print issue"@en ;
     dcterms:publisher "Hydrocarbon Engineering"@en ;
@@ -4054,12 +4080,6 @@ m:DSBP-M-000171 a skos:Concept,
     dcterms:publisher "Delek US Holdings, Inc."@en ;
     dcterms:title "Delek US Holdings 2026 Proxy Statement (DEF 14A)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
-
-<https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "10-K for 2025"@en ;
-    dcterms:publisher "Delek US Holdings"@en ;
-    dcterms:title "Delek US Holdings 10-K 2025, Human Capital"@en ;
-    dsbp:accessDate "2026-11-29"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/R12.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Form 10-K filed 2026-02-27"@en ;
@@ -4296,12 +4316,6 @@ m:DSBP-M-000014 a skos:Concept,
     dcterms:title "40 CFR 110.3 -- Discharge of oil in such quantities as “may be harmful” pursuant to section 311(b)(4) of the Act."@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
-<https://www.ecfr.gov/current/title-40/section-60.502> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Section version dated 2016-12-23 in the eCFR version history"@en ;
-    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
-    dcterms:title "40 CFR 60.502, Standard for VOC emissions from bulk gasoline terminals (Subpart XX)"@en ;
-    dsbp:accessDate "2026-12-02"^^xsd:date .
-
 <https://www.eia.gov/dnav/pet/TblDefs/pet_move_neti_tbldef2.asp> a dcterms:BibliographicResource ;
     dcterms:hasVersion "live page, undated"@en ;
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
@@ -4379,6 +4393,12 @@ m:DSBP-M-000014 a skos:Concept,
     dcterms:publisher "EPA"@en ;
     dcterms:title "RIN Trades and Price Information | US EPA"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol8/pdf/CFR-2025-title40-vol8-part60-subpartXX.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2025 annual edition, revised 2025-07-01"@en ;
+    dcterms:publisher "U.S. Environmental Protection Agency"@en ;
+    dcterms:title "40 CFR Part 60 Subpart XX, Standards of Performance for Bulk Gasoline Terminals"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://www.law.cornell.edu/cfr/text/17/229.305> a dcterms:BibliographicResource ;
     dcterms:hasVersion "current CFR"@en ;
