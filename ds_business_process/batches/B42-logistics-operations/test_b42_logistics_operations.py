@@ -16,7 +16,7 @@ before the release files were rebuilt (validation first, DSBP-DEC-0011).
 * Check V5 stays at 3; checks V2 to V4 and V6 to V8 pass; the taxonomy gate holds with B28's `taxonomy-known.csv`.
 * The README, the decision row and BUILD-STATUS state the changes and figures, each computed from the data, and the
   README holds the fidelity table.
-* The historical Core output is reproducible. B87 owns the comparison with the current files.
+* All seven historical Core files are reproducible. B87 compares the current files.
 """
 from __future__ import annotations
 
@@ -547,9 +547,21 @@ def test_the_skill_gap_is_logged():
     assert len(rows) == 1 and rows[0]["status"] == "open"
 
 
-def test_the_historical_core_snapshot_is_reproduced(built):
-    text = built[0].serialize(format="turtle").encode("utf-8")
-    assert hashlib.sha256(text).hexdigest() == "6982be4baed83e7c150bafd6c34d704ebd29547e2d2778de03be69b67191a653"
+def test_the_historical_core_snapshot_is_reproduced(tmp_path):
+    # Compare the CLI's output with the seven blobs at 49a2cad41f29bacc145d36837d1c401cd89164cc.
+    expected = {
+        "--out": ("core.ttl", "6982be4baed83e7c150bafd6c34d704ebd29547e2d2778de03be69b67191a653"),
+        "--map-out": ("core-process-map.csv", "799a5aa2c0fb7109fe67925064c42637247e9dd0a886b58128b2f41db8259287"),
+        "--approved-out": ("core-approved.txt", "d541bb16cd038f00936ff1ea5aff59ba6a49029d62d302af9b01078f0f129b7a"),
+        "--term-map-out": ("core-term-map.csv", "2348870649aea4c4208097ba757bc750d3729e5b7007d3daee6592a4a9aa2a91"),
+        "--source-map-out": ("core-source-map.csv", "9419f2b14258f38b1115eba52676b2c675487e73b4137f62b848d1506a598fe1"),
+        "--fact-map-out": ("core-fact-map.csv", "525a413be1ee59c1e69c0c6bf5c23ae66ea9eaa6afed090686764ba4d781dbc3"),
+        "--removals-out": ("core-removals.txt", "05f7df059e6bee94fd0c9e381dfb60f4ea917d075a216b60bb770c8aa70311f4"),
+    }
+    args = [argument for flag, (name, _) in expected.items() for argument in (flag, str(tmp_path / name))]
+    subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *args], check=True)
+    for name, digest in expected.values():
+        assert hashlib.sha256((tmp_path / name).read_bytes()).hexdigest() == digest, name
 
 
 def test_b39s_test_keeps_its_snapshot_after_the_comparison_moves():

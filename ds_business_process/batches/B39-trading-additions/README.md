@@ -2,7 +2,7 @@
 
 This batch is the trading part, C4, of the balance sweep the owner approved: it merges 21 processes into 10 survivors, adds 2 processes, relabels 2 processes and links 8 pairs of related processes. In the current B56-based replay, the core goes from 609 processes to 590.
 
-The original review and DSBP-DEC-0114 cover B39 on B28. The current replay applies that change after B56. The B39 builder now writes the seven working Core files. B56 still reproduces its own snapshot by hash.
+The original review and DSBP-DEC-0114 cover B39 on B28. The current replay applies that change after B56. The B39 and B56 builders each reproduce their own seven-file Core snapshot.
 
 Core holds the CCRO paper's bibliographic record, which Lane continues to cite. The record keeps the date Lane first read it. The trading quote ledger records when the trading passages were checked.
 
@@ -98,7 +98,7 @@ The CCRO source has the recorded access date of 2026-12-01 in B29 and this batch
 
 - In the B56-based replay, V5 stays at 3. B64 supplies public citation evidence for the three predecessor domain definitions. The release still needs the final neutral Core header.
 - No process's definition, scope note, key inputs, output or purpose cites a removed process any more, by code or by label.
-- The release files are what `build_candidate.py` writes, byte for byte.
+- `build_candidate.py` reproduces the seven files from the B39 snapshot byte for byte.
 
 ## Left for integration
 

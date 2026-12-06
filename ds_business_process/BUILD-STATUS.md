@@ -43,6 +43,8 @@ B60 prepares the data product reference profile and its migration map. DSBP-DEC-
 
 B42 applied on top (DSBP-DEC-0117, decided): 7 logistics operations processes added in the working candidate. The Core now has 595 processes.
 
+B87 builds the current Core and its six migration files. It clarifies the records exchanged between a pipeline shipper and carrier under DSBP-DEC-0209. The batch preserves the process count. [B87 nomination flows](batches/B87-nomination-information-flow/README.md)
+
 ## Next
 
 1. The competency questions are settled: 66 are locked (DSBP-DEC-0044, 0056 to 0060), and 41, 42, 43 and 50, about AI agents, were moved to the company layer (DSBP-DEC-0061). Questions 21, 23 and 25 ask about the same party roles as 20; the party module answers them with it, and settles the wording of 25, which still says sold-to (the buyer, DSBP-DEC-0059). Q-P2 is answered: no active consumers (DSBP-DEC-0047). The vision is approved (`VISION.md`, DSBP-DEC-0043).

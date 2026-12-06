@@ -66,8 +66,7 @@ fails only where B28's `taxonomy-known.csv` says.
 ## How it is built
 
 `build_candidate.py` applies the batch's CSV files to the previous core batch's build, named once in `PREVIOUS`, so
-the integrator re-chains it in merge order by changing that line. Its test takes the byte comparison of the release
-files over from B39's (DSBP-DEC-0050). A merge is refused when the process merged away has children or is the object
+the integrator re-chains it in merge order by changing that line. The test compares the seven historical output files by hash. A merge is refused when the process merged away has children or is the object
 of any statement, an edit whose passage is not there or whose label is wrong is refused, and a new process beyond the
 reserved range is refused.
 
@@ -174,4 +173,4 @@ merged process's map row points to its survivor.
 
 Under DSBP-DEC-0162, Transport Mode cites the 49 CFR 195.2 record supplied by Organization and the 26 CFR 48.4081-1 record supplied by Party. The working manifest declares both dependencies. The package builder pins their selected versions. The B46 source lists and passages retain the evidence trail.
 
-B87 builds on this batch and verifies the working Core and its migration files. The B42 tests retain a byte digest of the Core generated immediately before B87. [Nomination batch](../B87-nomination-information-flow/README.md)
+B87 builds on this batch and verifies the working Core and its migration files. The B42 tests pin the seven files from the last Core commit before B87. [Nomination batch](../B87-nomination-information-flow/README.md)

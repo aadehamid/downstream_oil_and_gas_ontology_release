@@ -14,8 +14,7 @@ first, DSBP-DEC-0011).
   reserved range, a source the core does not hold, and a text edit whose old text is not in its field once.
 * Checks V2 to V4 and V6 to V8 pass (V8 where Java runs), V5 stays at 3; expected-changes.csv matches the lists; the README, the decision
   row and BUILD-STATUS state the figures, each computed from the data.
-* The release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050). This batch's test takes that
-  comparison over from B56's.
+* The builder reproduces the seven files from the B39 snapshot byte for byte (DSBP-DEC-0050).
 """
 from __future__ import annotations
 
@@ -666,7 +665,7 @@ def test_transport_followup_refuses_an_unrecognized_marine_note(transport_follow
         transport_followup.build()
 
 
-# The applied batch: the release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050) -----------
+# Historical build outputs (DSBP-DEC-0050) ------------------------------------------------------------------------
 
 RELEASE = HERE.parents[1]
 CORE_FILES = {"--out": RELEASE / "ontology" / "core" / "core.ttl",
@@ -687,7 +686,7 @@ def fresh_build(tmp_path_factory):
     return paths
 
 
-# B42 compares the working files. These hashes pin the corrected B39 build before B42.
+# These hashes pin the corrected B39 build before B42.
 def test_the_historical_core_snapshot_is_reproduced(fresh_build):
     expected = {
         "core-approved.txt": "44d2104d1c956c68eec7d31f551f6fc68a2136bf4f6846c4982d010337db2d14",

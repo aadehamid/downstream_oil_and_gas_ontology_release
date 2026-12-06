@@ -15,7 +15,7 @@ rebuilt (validation first, DSBP-DEC-0011).
   (DSBP-DEC-0045) holds with B22's known failures.
 * The README, the decision row, BUILD-STATUS and the dated notes in B22's and B24's records state the facts and the
   figures, each figure computed from the data: the held facts from B22's dispositions less both batches' restored.csv,
-  the register's figures from registers/sources.csv, and the core's from the built core.
+  the register's figures from source-register-snapshot.csv, and the core's from the built core.
 * The release files were what build_candidate.py writes, byte for byte (DSBP-DEC-0050), until batch B26's test took
   that comparison over (DSBP-DEC-0097). This batch's test had taken it over from B24's.
 """
@@ -316,9 +316,6 @@ def test_the_built_core_passes_v8(built):
 NUM = r"(?<![\d,])(\d[\d,]*)(?![\d,])"
 DISPOSITIONS = HERE.parent / "B22-fact-dispositions" / "dispositions.csv"
 LISTED_IN = "batches/B25-relationships-2/sources.csv"
-# the register as this batch left it: the rows a later batch's list added are left out (batch B26, DSBP-DEC-0097,
-# adds 2, which cite no row of this batch's or an earlier list)
-LATER = ("batches/B26-relationship-vocabulary/sources.csv",)
 SHARED_CLAUSE = "plus the outstanding balance (including Transactions authorized but not yet posted)"
 
 def figures(pattern: str, text: str) -> list[int]:

@@ -2,6 +2,9 @@
 
 import csv
 import importlib.util
+import re
+import shutil
+from collections import Counter
 import subprocess
 import sys
 from pathlib import Path
@@ -129,6 +132,12 @@ def test_current_core_preserves_migration_and_evidence_invariants(core, precedin
     assert checks.facts_dispositioned(baseline, fact_map, core, rows) == []
     assert checks.only_approved_changed(baseline, core, rows, approvals, ignore) == []
     assert checks.structure(core) == []
+    # These are the known predecessor identity findings in the working graph.
+    # Final release validation must run without exceptions.
+    assert set(checks.company_neutral(core)) == {
+        f"V5: the IRI https://w3id.org/mpc/ontology/modules/core{version} contains 'MPC'"
+        for version in ("", "/2.3.0", "/2.4.0")
+    }
     assert checks.evidence(baseline, core, rows) == []
     assert checks.relationships_kept(baseline, core, rows, set(removals)) == []
 
@@ -137,3 +146,30 @@ def test_current_core_preserves_migration_and_evidence_invariants(core, precedin
     assert added_sources <= approvals
     failures = checks.only_approved_changed(baseline, core, rows, approvals - added_sources, ignore)
     assert {item.split(" ", 2)[1] for item in failures} == added_sources
+
+
+def test_working_core_has_no_new_taxonomy_failures():
+    checker = PROJECT.parent / "skills/ontology/scripts/check_taxonomy.py"
+    allowlist = HERE.parent / "B28-code-list-notations/taxonomy-known.csv"
+    result = subprocess.run(
+        [sys.executable, str(checker), f"--code-property={DCTERMS.identifier}", str(RELEASE_FILES["--out"])],
+        capture_output=True, text=True, check=False,
+    )
+    assert result.returncode == 1, result.stdout + result.stderr
+    with allowlist.open(encoding="utf-8", newline="") as stream:
+        known = {row["pattern"]: int(row["count"]) for row in csv.DictReader(stream)}
+    findings = Counter()
+    for line in result.stdout.splitlines():
+        if line.startswith("FAIL "):
+            failure = line.removeprefix("FAIL ")
+            matches = [pattern for pattern in known if re.fullmatch(pattern, failure)]
+            assert len(matches) == 1, failure
+            findings[matches[0]] += 1
+    assert findings == known
+
+
+def test_working_core_is_logically_consistent(core, preceding):
+    pytest.importorskip("owlready2")
+    if not shutil.which("java"):
+        pytest.skip("HermiT needs Java")
+    assert preceding.d.logic(core) == []

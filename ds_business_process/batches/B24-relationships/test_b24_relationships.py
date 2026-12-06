@@ -15,7 +15,7 @@ rebuilt (validation first, DSBP-DEC-0011).
   (DSBP-DEC-0045) holds with B22's known failures.
 * The README, PLAN.md, VOCABULARY.md, the decision row, BUILD-STATUS and the dated notes in B22's README state the
   facts and the figures, each figure computed from the data: the held facts from B22's dispositions less restored.csv,
-  the register's figures from registers/sources.csv, the core's from the built core, and PLAN.md's tables from the
+  the register's figures from source-register-snapshot.csv, the core's from the built core, and PLAN.md's tables from the
   dispositions and the core's hierarchy.
 * The release files were what build_candidate.py writes, byte for byte (DSBP-DEC-0050), until batch B25's test took
   that comparison over (DSBP-DEC-0096). This batch's test had taken it over from B23's, which keeps comparing its own
@@ -306,8 +306,6 @@ def test_the_built_core_passes_v8(built):
 NUM = r"(?<![\d,])(\d[\d,]*)(?![\d,])"
 DISPOSITIONS = HERE.parent / "B22-fact-dispositions" / "dispositions.csv"
 LISTED_IN = "batches/B24-relationships/sources.csv"
-# the register as this batch left it: the rows a later batch's list added are left out (batch B25, DSBP-DEC-0096,
-# adds 4, which cite no row of this batch's or an earlier list; batch B26, DSBP-DEC-0097, adds 2 more, which do not either)
 CQ39 = ("dependsOnOutputOf", "informedBy")  # with triggeredBy, which has no held fact
 
 

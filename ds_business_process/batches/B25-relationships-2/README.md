@@ -66,7 +66,7 @@ V5 stays at 4: the new sources' addresses and titles name companies, as a cited 
 - The node's shape: type, ends, predicate, sources, change note, and no `dsbp:evidenceRow`.
 - The core is B24's plus exactly the 1 direct triple, the 1 node and the 4 source records. The maps and the removals list are B24's except the 1 fact-map row and the 1 removal, and the approved list is B24's plus the 1 node and the 4 sources. The fact kept held is still excluded in the fact map and still listed in the removals.
 - V5 stays at 4; checks V2 (with the term, source and fact maps) to V4 and V6 to V8 pass, V2 fails with B24's fact map, and the taxonomy gate holds.
-- The README, the decision row, BUILD-STATUS and the dated notes in B22's and B24's records state the facts and the figures, each figure computed from the data: the held facts from `dispositions.csv` less both batches' `restored.csv`, the register's rows and citations from `registers/sources.csv`, and the triples and processes from the built core.
+- The README, the decision row, BUILD-STATUS and the dated notes in B22's and B24's records state the facts and the figures, each figure computed from the data: the held facts from `dispositions.csv` less both batches' `restored.csv`, the register's rows and citations from `source-register-snapshot.csv`, and the triples and processes from the built core.
 - The release files are what `build_candidate.py` writes, byte for byte.
 
 The historical citation counts read the four source-register fields in [source-register-snapshot.csv](source-register-snapshot.csv), captured from commit `f5f909e0d8331ad798d3f70a1382b2f254c7bd1e`.
