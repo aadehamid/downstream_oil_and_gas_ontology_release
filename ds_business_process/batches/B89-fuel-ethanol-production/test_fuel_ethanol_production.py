@@ -9,7 +9,7 @@ import sys
 
 import pytest
 from rdflib import Graph, Literal, Namespace, URIRef
-from rdflib.namespace import DCTERMS, RDF, SKOS
+from rdflib.namespace import DCTERMS, OWL, RDF, SKOS, XSD
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
@@ -82,6 +82,12 @@ def test_the_question_detects_a_blending_measure_attached_to_production(core):
     assert list(data.query(query)) == [expected]
     data.set((blending, DS.isMeasureOf, ETHANOL))
     assert list(data.query(query)) != [expected]
+    data.set((blending, DS.isMeasureOf, expected[-1]))
+    for resource in (ETHANOL, PARENT, AREA, blending, expected[-1]):
+        retired = (resource, OWL.deprecated, Literal("1", datatype=XSD.boolean, normalize=False))
+        data.add(retired)
+        assert not list(data.query(query)), resource
+        data.remove(retired)
 
 
 def test_reusing_the_ethanol_id_is_refused(core):

@@ -7,8 +7,8 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 
 SELECT ?notation ?unit ?grain ?additivity WHERE {
   process:DSBP-P-000865 a skos:Concept ; dsbp:taxonomyLevel ?level .
-  FILTER NOT EXISTS { process:DSBP-P-000865 owl:deprecated true }
-  FILTER NOT EXISTS { ?measure owl:deprecated true }
+  FILTER NOT EXISTS { process:DSBP-P-000865 owl:deprecated ?retired . FILTER (?retired = true) }
+  FILTER NOT EXISTS { ?measure owl:deprecated ?retired . FILTER (?retired = true) }
   ?measure a dsbp:MeasureDefinition ;
            dcterms:source <https://www.eia.gov/survey/form/eia_819/form.xlsx> ;
            dsbp:isMeasureOf process:DSBP-P-000865 ;

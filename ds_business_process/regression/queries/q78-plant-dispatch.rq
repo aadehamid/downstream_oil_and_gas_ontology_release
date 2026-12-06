@@ -6,9 +6,10 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 
 SELECT ?process ?label ?parent ?level WHERE {
   VALUES ?process { process:DSBP-P-000890 process:DSBP-P-000865 }
-  FILTER NOT EXISTS { ?process owl:deprecated true }
+  FILTER NOT EXISTS { ?process owl:deprecated ?retired . FILTER (?retired = true) }
   ?process a skos:Concept ;
            skos:prefLabel ?label ;
            skos:broader ?parent ;
            dsbp:taxonomyLevel ?level .
+  FILTER NOT EXISTS { ?parent owl:deprecated ?retired . FILTER (?retired = true) }
 }

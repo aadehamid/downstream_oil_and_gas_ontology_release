@@ -36,7 +36,7 @@ import pytest
 import rdflib
 from rdflib import URIRef
 from rdflib.compare import isomorphic
-from rdflib.namespace import RDFS, DCTERMS, OWL, RDF, SH, SKOS
+from rdflib.namespace import RDFS, DCTERMS, OWL, RDF, SH, SKOS, XSD
 
 HERE = Path(__file__).resolve().parent
 DSBP_ROOT = HERE.parents[1]
@@ -541,7 +541,8 @@ def test_eia_queries_replay_and_preserve_product_code_scope():
     graph.remove(source)
     assert not d.answer_rows(graph, query)[1]
     graph.add(source)
-    graph.set((b35.p_iri("DSBP-P-000890"), OWL.deprecated, rdflib.Literal(True)))
+    retired = rdflib.Literal("1", datatype=XSD.boolean, normalize=False)
+    graph.set((b35.p_iri("DSBP-P-000890"), OWL.deprecated, retired))
     assert not d.answer_rows(graph, query)[1]
     graph.set((b35.p_iri("DSBP-P-000865"), OWL.deprecated, rdflib.Literal(True)))
     production_query = (regression / "queries/q77-fuel-ethanol-measures.rq").read_text(encoding="utf-8")

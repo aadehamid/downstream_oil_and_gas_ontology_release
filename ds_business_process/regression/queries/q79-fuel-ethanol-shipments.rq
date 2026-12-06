@@ -5,7 +5,7 @@ PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 
 SELECT ?notation ?process ?unit ?grain ?additivity ?includes ?excludes WHERE {
-  FILTER NOT EXISTS { ?measure owl:deprecated true }
+  FILTER NOT EXISTS { ?measure owl:deprecated ?retired . FILTER (?retired = true) }
   ?measure a dsbp:MeasureDefinition ;
            dcterms:source <https://www.eia.gov/survey/form/eia_819/form.xlsx> ;
            dsbp:isMeasureOf ?process ;
@@ -16,7 +16,7 @@ SELECT ?notation ?process ?unit ?grain ?additivity ?includes ?excludes WHERE {
            dsbp:grain ?grain ;
            dsbp:measurePopulation ?population .
   ?process a skos:Concept ; dsbp:taxonomyLevel ?level .
-  FILTER NOT EXISTS { ?process owl:deprecated true }
+  FILTER NOT EXISTS { ?process owl:deprecated ?retired . FILTER (?retired = true) }
   VALUES ?notation { "DSBP-M-000175" }
   ?population dcterms:source <https://www.eia.gov/survey/form/eia_819/instructions.pdf> ;
               dsbp:includes ?includes ;
