@@ -581,6 +581,9 @@ def test_projection_publishes_only_verified_files_and_keeps_the_effective_profil
     ("PartyRole", ("roleType",), ("plays",)),
     ("PartyRelationship", ("fromRole", "toRole"), ()),
     ("SiteBrandAssignment", ("assignsBrand", "appliesTo"), ()),
+    ("CustomerClass", ("classValue",), ("classifiedAs",)),
+    ("ReportedMeasure", ("reportsMeasure", "reportedVersion"), ()),
+    ("CheckObservation", ("evaluates", "forVersion", "inRun"), ()),
 ])
 def test_projection_checks_qualified_relation_ends(monkeypatch, class_name, direct, inverse):
     from assemble_preview import MODULE_DIR, REPO
@@ -590,7 +593,7 @@ def test_projection_checks_qualified_relation_ends(monkeypatch, class_name, dire
 
     cfg = rules.Config(json.loads((MODULE_DIR.parent / "projection/reference-profile.json").read_bytes()))
     shapes = Graph()
-    for module in ("core", "organization", "value-stream", "market-data", "party"):
+    for module in ("core", "organization", "value-stream", "market-data", "party", "technical-graph"):
         shapes.parse(MODULE_DIR / module / f"{module}-shapes.ttl")
 
     term = Namespace("https://w3id.org/ds-bp/ontology/")
@@ -630,7 +633,8 @@ def test_reference_projection_has_applied_cardinalities_for_used_properties():
     command += [str(MODULE_DIR / name / f"{name}.ttl") for name in modules]
     checked = subprocess.run(command, capture_output=True, text=True)
     assert checked.returncode in (0, 1), checked.stdout + checked.stderr
-    assert not any(line.startswith("FAIL rule-2:") for line in checked.stdout.splitlines()), checked.stdout
+    assert not any(line.startswith(("FAIL rule-2:", "FAIL rule-4a:"))
+                   for line in checked.stdout.splitlines()), checked.stdout
 
 
 def test_projection_reversal_preserves_literal_spellings(tmp_path):

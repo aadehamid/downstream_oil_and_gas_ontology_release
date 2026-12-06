@@ -71,6 +71,7 @@ dsbp:seriesOf dsbp:placementKind kind:context .
 
 dsbp:DefinitionSourceDecision a owl:Class ;
     rdfs:label "definition source decision record"@en ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
     rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/integration> ;
     skos:definition "A record of the choice of one cited source for a term's definition and the reason for choosing it."@en .
 

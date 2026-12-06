@@ -81,6 +81,30 @@
         "dsbp:assignsBrand",
         "dsbp:appliesTo"
       ]
+    },
+    {
+      "class": "dsbp:CustomerClass",
+      "ends": [
+        "dsbp:classValue"
+      ],
+      "inverse_ends": [
+        "dsbp:classifiedAs"
+      ]
+    },
+    {
+      "class": "dsbp:ReportedMeasure",
+      "ends": [
+        "dsbp:reportsMeasure",
+        "dsbp:reportedVersion"
+      ]
+    },
+    {
+      "class": "dsbp:CheckObservation",
+      "ends": [
+        "dsbp:evaluates",
+        "dsbp:forVersion",
+        "dsbp:inRun"
+      ]
     }
   ],
   "release_exceptions": {}

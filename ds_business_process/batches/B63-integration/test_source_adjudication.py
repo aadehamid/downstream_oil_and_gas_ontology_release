@@ -24,6 +24,26 @@ def test_source_decision_has_a_single_concrete_range():
     assert (DS.DefinitionSourceDecision, RDF.type, OWL.Class) in graph
 
 
+def test_explicit_source_decision_class_is_evidenced_and_validated(monkeypatch):
+    ontology = PROJECT / "ontology"
+    monkeypatch.syspath_prepend(str(PROJECT / "validation"))
+    from dsbp_checks import evidence
+
+    integration = Graph().parse(ontology / "integration/integration.ttl")
+    definition = DS.DefinitionSourceDecision
+    term = Graph()
+    for triple in integration.triples((definition, None, None)):
+        term.add(triple)
+    records = integration + Graph().parse(ontology / "core/core.ttl")
+    assert not evidence(Graph(), term, [], records=records)
+
+    shape = Graph().parse(ontology / "integration/integration-shapes.ttl")
+    data = Graph().add((EX.emptyDecision, RDF.type, definition))
+    conforms, report, _ = validate(data, shacl_graph=shape, inference="none")
+    assert not conforms
+    assert EX.emptyDecision in report.objects(None, SH.focusNode)
+
+
 def test_authority_comes_from_a_valid_recorded_decision():
     ontology = PROJECT / "ontology"
     graph = Graph().parse(HERE / "fixtures/source-adjudication.ttl")

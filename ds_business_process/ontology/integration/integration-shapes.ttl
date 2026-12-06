@@ -175,6 +175,7 @@ shp:Adjudication a sh:NodeShape ;
             sh:minCount 1 ;
             sh:nodeKind sh:IRI ;
             sh:path dsbp:adoptedSource ] ;
+    sh:targetClass dsbp:DefinitionSourceDecision ;
     sh:targetSubjectsOf dsbp:adoptedSource .
 
 shp:PlacementStage a sh:NodeShape ;

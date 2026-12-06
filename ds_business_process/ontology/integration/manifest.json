@@ -31,11 +31,11 @@
       "version": "the working value-stream module"
     }
   },
-  "triples": 130,
+  "triples": 131,
   "approved_by": null,
   "files": {
-    "integration.ttl": "d8e15db7dd3a2ca11e14ade6904ace1de7af9ac733f20c41a1e5bfb55105f548",
-    "integration-shapes.ttl": "41e2ecad634e1473b10cb11ee702e160fcd8ac56ad1f8df0a7d03daac5ddaf2e"
+    "integration.ttl": "72e92af3f4ac3dd33ae0672b886ff6781785f1ce5f1e70bc5a9a654ed2786b6e",
+    "integration-shapes.ttl": "0bab25c2d5244fadf52f8d0349a3b8203571e41e67b52f16c81314c9a0bd71da"
   },
   "recovered_from": {
     "assembly_commit": "125061eadd2ad3a9909d12f0d16dc8e153fdea38",
