@@ -3,6 +3,7 @@
 @prefix kind: <https://w3id.org/ds-bp/ontology/concept-kind/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix shp: <https://w3id.org/ds-bp/ontology/modules/core/shapes/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
@@ -68,8 +69,20 @@ shp:ConceptKind a sh:NodeShape ;
             sh:path skos:inScheme ] ;
     sh:targetObjectsOf core:conceptKind .
 
+shp:CoreCreator a sh:NodeShape ;
+    sh:property [ sh:path rdf:type ;
+            sh:hasValue dcterms:Agent ],
+        [ sh:path rdfs:label ;
+            sh:qualifiedValueShape [ sh:languageIn ( "en" ) ;
+                    sh:pattern "\\S" ] ;
+            sh:qualifiedMinCount 1 ] .
+
 shp:CoreHeader a sh:NodeShape ;
     sh:class owl:Ontology ;
+    sh:property [ sh:path dcterms:creator ;
+            sh:hasValue <https://w3id.org/ds-bp/ontology/agents/core-ontology-decision-owner> ;
+            sh:maxCount 1 ;
+            sh:node shp:CoreCreator ] ;
     sh:sparql [ sh:message "The neutral notation is the final segment of the process IRI." ;
             sh:select """
             PREFIX skos: <http://www.w3.org/2004/02/skos/core#>

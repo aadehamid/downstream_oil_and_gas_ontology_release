@@ -110,6 +110,33 @@ def violations(data, shapes, *, sparql=None):
     }
 
 
+@pytest.mark.parametrize(("defect", "component"), [
+    ("missing", SH.HasValueConstraintComponent),
+    ("literal", SH.HasValueConstraintComponent),
+    ("additional", SH.MaxCountConstraintComponent),
+    ("untyped", SH.NodeConstraintComponent),
+    ("foreign-label", SH.NodeConstraintComponent),
+    ("blank-label", SH.NodeConstraintComponent),
+])
+def test_core_creator_requires_the_accountable_office(profile, defect, component):
+    graph, shapes = profile
+    broken = graph + Graph()
+    owner = core_stage.DECISION_OWNER
+    if defect == "missing":
+        broken.remove((SCHEME, DCTERMS.creator, owner))
+    elif defect == "literal":
+        broken.set((SCHEME, DCTERMS.creator, Literal("The decision owner", lang="en")))
+    elif defect == "additional":
+        broken.add((SCHEME, DCTERMS.creator, DSBP["agents/other"]))
+    elif defect == "untyped":
+        broken.remove((owner, RDF.type, DCTERMS.Agent))
+    else:
+        label = Literal("Autre bureau", lang="fr") if defect == "foreign-label" else Literal("   ", lang="en")
+        broken.set((owner, RDFS.label, label))
+    shape = property_shape(shapes, SHP.CoreHeader, DCTERMS.creator)
+    assert (SCHEME, shape, DCTERMS.creator, component, SH.Violation) in violations(broken, shapes)
+
+
 def test_staging_core_processes_and_public_facts_conform(profile):
     graph, shapes = profile
     assert len(set(graph.subjects(SKOS.inScheme, SCHEME))) > 500
