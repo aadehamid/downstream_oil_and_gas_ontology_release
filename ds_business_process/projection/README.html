@@ -190,7 +190,7 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
     --source "$bundle" --pins "$pins" --commit "$commit" \
     --out "$work/package-index.json" --store-template "$work/plan-template.json" \
     --store-run "$work/run.json"</code></pre>
-<p>Use the copy of the bundled runner to inspect the two file-producing steps.</p>
+<p>Use the copy of the driver from the staged skill receipt to inspect the two file-producing steps. The driver defaults to external store mode when the template gives no store mode.</p>
 <pre><code class="lang-sh">uv run --no-project --with rdflib==7.6.0 python -B "$bundle/skills/ontology-to-lpg/scripts/run_projection.py" \
     --config "$work/run.json" --only project,graph-type --plan</code></pre>
 <p>Expect <code>project</code> and <code>graph-type</code> to be marked to run. The plan skips every other step and leaves the output directory absent. Use the indexed projection command below to check whether the data can project.</p>

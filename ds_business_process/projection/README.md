@@ -52,7 +52,7 @@ python3 -B ds_business_process/batches/B72-release-package-inputs/build_index.py
     --store-run "$work/run.json"
 ```
 
-Use the copy of the bundled runner to inspect the two file-producing steps.
+Use the copy of the driver from the staged skill receipt to inspect the two file-producing steps. The driver defaults to external store mode when the template gives no store mode.
 
 ```sh usage=skills/ontology-to-lpg/scripts/run_projection.py
 uv run --no-project --with rdflib==7.6.0 python -B "$bundle/skills/ontology-to-lpg/scripts/run_projection.py" \

@@ -76,7 +76,8 @@ def test_completion_binds_projected_files_to_verified_package(tmp_path, monkeypa
     def driver(argv, **kwargs):
         assert argv[-2:] == ["--only", "project,graph-type"]
         assert Path(argv[2]).read_bytes() == source_tool.read_bytes()
-        assert Path(argv[2]).stat().st_mode & 0o100
+        if os.name != "nt":
+            assert Path(argv[2]).stat().st_mode & 0o100
         assert "PYTHONPATH" not in kwargs["env"]
         config_file = Path(argv[4])
         config = json.loads(config_file.read_text(encoding="utf-8"))
@@ -99,8 +100,8 @@ def test_completion_binds_projected_files_to_verified_package(tmp_path, monkeypa
             "shapes": [{"path": str(copied), "sha256": digest(copied.read_bytes())}],
         }), encoding="utf-8")
         (projection / "projection-manifest.json").write_text(json.dumps({
-            "inputs": {os.path.relpath(derived, projection): digest(derived.read_bytes())},
-            "shapes": {os.path.relpath(copied, projection): digest(copied.read_bytes())},
+            "inputs": {Path(os.path.relpath(derived, projection)).as_posix(): digest(derived.read_bytes())},
+            "shapes": {Path(os.path.relpath(copied, projection)).as_posix(): digest(copied.read_bytes())},
         }), encoding="utf-8")
         if change == "runner-config":
             config_file.write_text("{}", encoding="utf-8")
