@@ -34,7 +34,7 @@ Inspect the plan for the complete package selection. The pin file gives one modu
 
 For a file-only plan, prepare `plan-template.json` in the operator directory. Put the effective projection profile from the preflight beside the template. Compare the profile pins with the pin file before you run the command. The index builder fills the run configuration from the pin file. It does not compare the profile. The runner resolves the template paths against the directory of the generated run configuration. Set `robot_jar` to include `project` in the plan. The plan checks the presence of the setting. The actual run checks the jar hash and needs Java. [ROBOT prerequisite](../../skills/ontology-to-lpg/references/running.md)
 
-```json skip reason="illustration: save this example as the operator template"
+```json parse
 {
   "projection_config": "projection-config.json",
   "robot_jar": "robot.jar",

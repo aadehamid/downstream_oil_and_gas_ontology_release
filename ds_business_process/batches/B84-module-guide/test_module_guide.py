@@ -13,7 +13,7 @@ ONTOLOGY = PROJECT / "ontology"
 GUIDE = ONTOLOGY / "MODULES.md"
 DEPENDENCY_ROW = re.compile(r"^\| `([a-z-]+)` \| [^|]+ \| (.+?) \|$", re.MULTILINE)
 MODULE_BLOCK = re.compile(
-    r"^<!-- module: ([a-z-]+) -->\n```turtle\n(.*?)^```$", re.MULTILINE | re.DOTALL
+    r"^<!-- module: ([a-z-]+) -->\n```turtle parse\n(.*?)^```$", re.MULTILINE | re.DOTALL
 )
 
 
@@ -22,7 +22,7 @@ def check_guide(guide, files, dependencies):
     examples = MODULE_BLOCK.findall(guide)
     assert len(rows) == len(dict(rows)) == len(dependencies)
     assert len(examples) == len(dict(examples)) == len(files)
-    assert guide.count("```turtle\n") == len(examples)
+    assert guide.count("```turtle parse\n") == len(examples)
     parsed = {module: set(re.findall(r"`([a-z-]+)`", required)) for module, required in rows}
     assert parsed == dependencies
     assert set(dict(examples)) == files.keys()

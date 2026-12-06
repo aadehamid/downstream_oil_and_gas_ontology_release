@@ -33,7 +33,7 @@ Each block quotes triples from the named module. A block can show a reference re
 Commercial & Marketing is part of Downstream Operations in the process hierarchy.
 
 <!-- module: core -->
-```turtle
+```turtle parse
 @prefix proc: <https://w3id.org/ds-bp/ontology/process/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
@@ -51,7 +51,7 @@ proc:DSBP-P-000427 skos:prefLabel "Terminal Loading"@en .
 Gross input to atmospheric crude distillation units is a measure of the Perform Production Accounting process. The ICE Brent Crude futures benchmark links to the separate Futures settlement price measure definition. Benchmark identifiers and measure definitions let a project join its own data without including price observations or targets in the reference. [KPI](kpi/README.md) · [Market Data](market-data/README.md)
 
 <!-- module: kpi -->
-```turtle
+```turtle parse
 @prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
 @prefix measure: <https://w3id.org/ds-bp/ontology/measure/> .
 @prefix proc: <https://w3id.org/ds-bp/ontology/process/> .
@@ -64,7 +64,7 @@ measure:DSBP-M-000031 skos:prefLabel "Futures settlement price"@en .
 ```
 
 <!-- module: market-data -->
-```turtle
+```turtle parse
 @prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
 @prefix measure: <https://w3id.org/ds-bp/ontology/measure/> .
 
@@ -80,7 +80,7 @@ measure:DSBP-M-000031 skos:prefLabel "Futures settlement price"@en .
 The Party module links the Onboarding stage to Core processes. Organization defines `forProcess` for responsibility assignments. To answer who is accountable at a particular company, add its assignments with the role and the RACI level. [Party](party/README.md) · [Organization](organization/README.md)
 
 <!-- module: party -->
-```turtle
+```turtle parse
 @prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
 @prefix proc: <https://w3id.org/ds-bp/ontology/process/> .
 
@@ -89,7 +89,7 @@ The Party module links the Onboarding stage to Core processes. Organization defi
 ```
 
 <!-- module: organization -->
-```turtle
+```turtle parse
 @prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
@@ -103,7 +103,7 @@ dsbp:raciLevel rdfs:domain dsbp:ResponsibilityAssignment .
 Trading Management has a Front Office placement. Terminal Loading has a Terminal Transfer classification. The System module records sanctions screening as a capability used in one of the Onboarding processes above. These links answer different questions about the work. [Lane](lane/README.md) · [Transport Mode](../batches/B46-transport-lanes/README.md) · [System](system/README.md)
 
 <!-- module: lane -->
-```turtle
+```turtle parse
 @prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
 @prefix proc: <https://w3id.org/ds-bp/ontology/process/> .
 
@@ -111,7 +111,7 @@ proc:DSBP-P-000230 dsbp:officeLane <https://w3id.org/ds-bp/ontology/lane/front-o
 ```
 
 <!-- module: transport-mode -->
-```turtle
+```turtle parse
 @prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
 @prefix proc: <https://w3id.org/ds-bp/ontology/process/> .
 
@@ -120,7 +120,7 @@ proc:DSBP-P-000427
 ```
 
 <!-- module: system -->
-```turtle
+```turtle parse
 @prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
 @prefix proc: <https://w3id.org/ds-bp/ontology/process/> .
 
@@ -133,7 +133,7 @@ proc:DSBP-P-000427
 Deal Negotiation and Capture is a step in the Commercial Hydrocarbon Lifecycle. It realizes the Trade Capture process in Core. Integration identifies `consumes` as contextual placement. Use declared production to identify an owning process under the product placement rule. [Value Stream](value-stream/README.md) · [Integration](../batches/B63-integration/README.md)
 
 <!-- module: value-stream -->
-```turtle
+```turtle parse
 @prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
 @prefix proc: <https://w3id.org/ds-bp/ontology/process/> .
 
@@ -150,7 +150,7 @@ Deal Negotiation and Capture is a step in the Commercial Hydrocarbon Lifecycle. 
 ```
 
 <!-- module: integration -->
-```turtle
+```turtle parse
 @prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
 
 dsbp:consumes dsbp:placementKind <https://w3id.org/ds-bp/ontology/placement-kind/context> .
@@ -162,7 +162,7 @@ dsbp:produces dsbp:placementKind <https://w3id.org/ds-bp/ontology/placement-kind
 Data Product cites the DPROD vocabulary for design declarations. Logical Model defines `logicalKey` to link an entity description to a declared key. Technical Graph links a reported measure record to the exact measure definition. Apply those three profiles to the design and deployment records supplied by your project. [Data Product](data-product/README.md) · [Logical Model](logical-model/README.md) · [Technical Graph](technical-graph/README.md)
 
 <!-- module: data-product -->
-```turtle
+```turtle parse
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
 <https://w3id.org/ds-bp/ontology/modules/data-product>
@@ -170,7 +170,7 @@ Data Product cites the DPROD vocabulary for design declarations. Logical Model d
 ```
 
 <!-- module: logical-model -->
-```turtle
+```turtle parse
 @prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 
@@ -178,7 +178,7 @@ dsbp:logicalKey a owl:AnnotationProperty .
 ```
 
 <!-- module: technical-graph -->
-```turtle
+```turtle parse
 @prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
