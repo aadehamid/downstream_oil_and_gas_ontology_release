@@ -510,8 +510,12 @@ def test_field_inventory_tracks_descriptions_lane_codes_and_retirement(predecess
             definition = core.value(URIRef(active_id), SKOS.definition, any=False)
             assert active[active_id]["description"] == str(definition) and definition, pointer
             label = "retained_description" if old["description"] == str(definition) else "reference_definition"
+            if archived_id.endswith("/CM-1-3"):
+                assert active_id == str(DS["process/DSBP-P-000399"]), pointer
+                assert label == "reference_definition" and mapped["status"] == "modified", pointer
+                assert "DSBP-DEC-0219" in mapped["note"], pointer
             counts[label] += 1
     assert counts == {
         "retired_flag": 1, "office_lane": 7, "company_description": 153, "excluded_group_description": 1,
-        "retained_description": 11, "reference_definition": 42,
+        "retained_description": 10, "reference_definition": 43,
     }
