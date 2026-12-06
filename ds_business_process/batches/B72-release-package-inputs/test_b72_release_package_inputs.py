@@ -356,10 +356,12 @@ def test_combined_reference_shapes_detect_legacy_cross_module_defects():
         data.add((fixture[f"CustomerUnder{parent.split('/')[-1]}"], RDFS.subClassOf, parent))
     conforms, report, message = validate(data, shacl_graph=shapes, advanced=True)
     assert not conforms, message
+    results = list(report.subjects(RDF.type, SH.ValidationResult))
+    assert len(results) == 3
     assert {
         tuple(report.value(result, field) for field in (SH.focusNode, SH.resultPath, SH.value,
                                                         SH.sourceConstraintComponent))
-        for result in report.subjects(RDF.type, SH.ValidationResult)
+        for result in results
     } == {
         (fixture.reviewProcess, dsbp.produces, invalid_product, SH.ClassConstraintComponent),
         (fixture.CustomerUnderPerson, None, fixture.CustomerUnderPerson, SH.SPARQLConstraintComponent),

@@ -16,7 +16,7 @@ The combined check uses the reference package graphs with no added entailment re
 
 Add `--package-closures` to check each package's shapes against that package and its declared dependencies. The index must list the complete release. A package can pass in the combined check while failing on its own if it uses a term from a package it does not declare.
 
-Use the pinned 1.2 checkout at `ddf6b68` to verify its shipped package history. Run `python -m pytest -q -rs business_architecture/ontology/validation/test_release_package_shapes.py` there with pytest, RDFLib and pySHACL installed. The predecessor check requires the newest and previous versions named in its inventory. It reports a skip for an archive package if that archive's dependency versions are unavailable. [Predecessor package test](https://github.com/aadehamid/downstream_oil_and_gas_ontology_release/blob/ddf6b68b614c8ae5cdaeb935fe435562bf2678d0/business_architecture/ontology/validation/test_release_package_shapes.py)
+Use the pinned 1.2 checkout at `ddf6b68` to verify its shipped package history. Run `python -m pytest -q -rs business_architecture/ontology/validation/test_release_package_shapes.py` there with pytest, RDFLib and pySHACL installed. Repeat the command with `EPM_PINNED_ONLY=1` to run the predecessor inventory tests. They check that the archived tree holds the newest and previous versions its inventory requires. It reports a skip for an archive package if that archive's dependency versions are unavailable. [Predecessor package test](https://github.com/aadehamid/downstream_oil_and_gas_ontology_release/blob/ddf6b68b614c8ae5cdaeb935fe435562bf2678d0/business_architecture/ontology/validation/test_release_package_shapes.py)
 
 ## Controlled values
 
