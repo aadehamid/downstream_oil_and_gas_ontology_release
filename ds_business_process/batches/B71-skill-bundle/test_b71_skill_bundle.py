@@ -6,7 +6,6 @@ import importlib.util
 import json
 import os
 from pathlib import Path
-import subprocess
 
 import pytest
 
@@ -19,7 +18,7 @@ spec.loader.exec_module(bundle)
 def test_stage_copies_pinned_blobs_and_maps_every_predecessor_skill_file(tmp_path):
     shared = tmp_path / "shared"
     shared.mkdir()
-    subprocess.run(["git", "init", "-q", str(shared)], check=True)
+    bundle.git(shared, "init", "-q")
     bundle.git(shared, "config", "core.autocrlf", "false")
     baseline = bundle.tracked(bundle.REPO, bundle.BASELINE, "skills")
     changed = "skills/ontology/SKILL.md"
@@ -148,3 +147,15 @@ def test_checked_in_skill_dispositions_match_the_source_receipt():
         entry = files[row["path"]]
         assert entry["mode"] in {"100644", "100755"}
         assert entry["source_commit"] in row["basis"]
+
+
+def test_verify_refuses_a_symbolic_link_as_the_source_receipt(tmp_path):
+    receipt = tmp_path / "original.json"
+    receipt.write_text("{}")
+    alias = tmp_path / "linked.json"
+    try:
+        alias.symlink_to(receipt)
+    except (NotImplementedError, OSError):
+        pytest.skip("creating a symlink requires filesystem support")
+    with pytest.raises(ValueError, match="source skill receipt must be a regular file"):
+        bundle.verify(tmp_path, alias)

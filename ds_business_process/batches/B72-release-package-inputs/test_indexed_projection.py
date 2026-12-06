@@ -4,7 +4,6 @@ from hashlib import sha256
 import json
 import os
 from pathlib import Path
-import subprocess
 
 import pytest
 
@@ -162,11 +161,11 @@ def test_projection_provenance_is_read_from_the_indexed_git_tree(tmp_path, monke
     for path, content in files.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(content)
-    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
-    subprocess.run(["git", "add", "."], cwd=tmp_path, check=True)
-    subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=test@example.org",
-                    "commit", "-qm", "Projected inputs"], cwd=tmp_path, check=True)
-    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=tmp_path, text=True).strip()
+    git = indexed.preflight.skills.git
+    git(tmp_path, "init", "-q")
+    git(tmp_path, "add", ".")
+    git(tmp_path, "-c", "user.name=Test", "-c", "user.email=test@example.org", "commit", "-qm", "Projected inputs")
+    commit = git(tmp_path, "rev-parse", "HEAD").decode().strip()
     monkeypatch.setattr(indexed.preflight, "PROJECT", project)
     monkeypatch.setattr(indexed, "operator_tool_paths", lambda: {"tool.py": tool})
     for path in files:

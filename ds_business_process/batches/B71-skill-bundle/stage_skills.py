@@ -183,6 +183,8 @@ def stage(source: Path, revision: str, out: Path, *, reviewed_source: bool = Fal
 
 def verify(root: Path, committed_receipt: Path, *, allow_preview: bool = False) -> dict[str, str]:
     """Check the assembled skill tree against the receipt in the source checkout."""
+    if not stat.S_ISREG(file_mode(committed_receipt)):
+        raise ValueError("The source skill receipt must be a regular file.")
     return verify_receipt(root, committed_receipt.read_bytes(), allow_preview=allow_preview)
 
 
