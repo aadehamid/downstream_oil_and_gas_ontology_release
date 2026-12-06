@@ -12,6 +12,10 @@ import pytest
 import rehearse_fuseki as rehearsal
 
 
+class BadStoreInput(Exception):
+    pass
+
+
 class Server:
     pid = 123
 
@@ -45,7 +49,7 @@ def run_inputs(tmp_path, monkeypatch):
                      work=tmp_path / "work", preview=True)
     server = Server()
     monkeypatch.setattr(rehearsal, "JAR_SHA256", sha256(jar.read_bytes()).hexdigest())
-    monkeypatch.setattr(rehearsal, "release_dataset", lambda *a, **kw: (object(), "fixture-commit", object()))
+    monkeypatch.setattr(rehearsal, "release_dataset", lambda *a, **kw: (object(), "fixture-commit", SimpleNamespace(BadInput=BadStoreInput)))
     monkeypatch.setattr(rehearsal, "local_store", lambda *a, **kw: SimpleNamespace(query_url="test"))
     monkeypatch.setattr(rehearsal.subprocess, "Popen", lambda *a, **kw: server)
     monkeypatch.setattr(rehearsal, "wait_until_ready", lambda *a: None)
@@ -126,3 +130,16 @@ def test_shutdown_error_preserves_the_original_rehearsal_failure(run_inputs, mon
     with pytest.raises(ValueError, match="original startup failure"):
         rehearsal.rehearse(args)
     assert "shutdown failure" in capsys.readouterr().err
+
+
+def test_invalid_live_rdf_is_reported_after_cleanup(run_inputs, monkeypatch):
+    args, server = run_inputs
+
+    def unsupported(*_):
+        raise BadStoreInput("unsupported term from Fuseki")
+
+    monkeypatch.setattr(rehearsal, "operate", unsupported)
+    with pytest.raises(ValueError, match="unsupported term from Fuseki") as caught:
+        rehearsal.rehearse(args)
+    assert isinstance(caught.value.__cause__, BadStoreInput)
+    assert server.returncode == -9

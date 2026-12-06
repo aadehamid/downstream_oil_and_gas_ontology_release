@@ -120,6 +120,8 @@ def rehearse(args):
             if not passed or report.get("changed") is not True or found_any is not False:
                 raise ValueError("Reset did not prove that it emptied the loaded dataset. Read reset.json.")
             print(json.dumps({"action": "reset", "actual_quads": 0, "passed": True}), flush=True)
+        except rdfstore.BadInput as error:
+            raise ValueError(str(error)) from error
         finally:
             failing = sys.exc_info()[0] is not None
             try:
