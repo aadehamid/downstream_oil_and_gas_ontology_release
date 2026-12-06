@@ -27,7 +27,10 @@ VIEWER_OUTPUTS = {
     )),
 }
 VIEWER_MIGRATIONS = {"viewer/index.html", "horoi_viewer/index.html", "horoi_viewer/build.json"}
-INTAKE_MIGRATIONS = {"kpi-intake-form.html", "kpi-intake-form.xlsx", "pick-lists.json"}
+INTAKE_MIGRATIONS = {
+    "kpi-intake-form.html", "kpi-intake-form.xlsx", "pick-lists.json",
+    "for-the-architect.md", "what-we-will-ask-you.md",
+}
 PROJECTION_MIGRATIONS = {
     "business_architecture/ontology/projection/inferred.nt": "projection/offline/inferred.nt",
     "business_architecture/ontology/projection/projection-manifest.json": "projection/offline/indexed-projection.json",

@@ -5,7 +5,7 @@ import json
 import pytest
 
 from ds_business_process.intake import classification, render_pack
-from kpi_store.intake import answers, catalogue
+from kpi_store.intake import answers, build, catalogue
 from openpyxl import load_workbook
 
 
@@ -32,6 +32,12 @@ def test_offline_form_and_workbook_share_the_release_choices(tmp_path, monkeypat
     assert "w3id.org/mpc/ontology" not in html
     assert "with HOW-TO-UPDATE.md" not in html
     assert "before authoring the change" in html
+    respondent = (output / build.EXPLAINER).read_text()
+    architect = (output / build.ARCHITECT).read_text()
+    assert cat.explainer["block"][2]["p"] in respondent and cat.explainer["block"][2]["p"] in html
+    assert "reporting cadence" in architect.lower() and "dsbp:grain" in architect
+    assert "python -m kpi_store.intake build" not in architect
+    assert "The first answer in this table" not in architect
     book = load_workbook(output / render_pack.XLSX)
     try:
         assert len(book.sheetnames) >= len(catalogue.FORMS) + 2
@@ -43,9 +49,13 @@ def test_offline_form_and_workbook_share_the_release_choices(tmp_path, monkeypat
                                "answers": {"4.1": "yes", classification.MEASURE_NATURE: classification.MARKET}})
     assert record.answers[classification.MEASURE_NATURE] == classification.MARKET
     render_pack.render(source, index, output, verify=True)
-    (output / render_pack.HTML).write_text("stale", encoding="utf-8")
-    with pytest.raises(ValueError, match="intake pack is stale"):
-        render_pack.render(source, index, output, verify=True)
+    for name in (render_pack.HTML, build.ARCHITECT, build.EXPLAINER):
+        artifact = output / name
+        original = artifact.read_bytes()
+        artifact.write_text("stale", encoding="utf-8")
+        with pytest.raises(ValueError, match=f"intake pack is stale: {name}"):
+            render_pack.render(source, index, output, verify=True)
+        artifact.write_bytes(original)
 
 
 @pytest.mark.parametrize("format", ["json", "xlsx"])

@@ -70,7 +70,8 @@ def _cell(text):
     return str(text).replace("|", "\\|").replace("\n", " ")
 
 
-def architect_text(cat, lists=None):
+def architect_text(cat, lists=None, *, introduction=None, classification_note=None,
+                   gaps_note=None, rebuild_command=None):
     """The Architect's page: the two fixed words, each section's technical name, what each question feeds, the
     facts a new KPI needs with the questions that supply them, the facts that have no place yet and, with the
     built lists, what the organization's settings hide from and add to them."""
@@ -78,7 +79,10 @@ def architect_text(cat, lists=None):
            "This page maps the KPI intake form to the ontology. The business never sees it. It is built from `catalogue.toml`, so change the text there and run the build command of [the guide](README.md).", "",
            "The check of a filled form changes nothing in the ontology. A complete KPI form becomes a proposal with the propose command, and the apply command adds it to the `kpi` module: [`HOW-TO-UPDATE.md`](../HOW-TO-UPDATE.md), \"Add a KPI with the KPI intake form\", has the steps. One proposal holds every module the form changes: `kpi` with the population, `value-stream` and `data-product`. The market series of 6.7 and the answer to 7.7 stay in the form's file, and the proposal's summary says so.", "",
            "A complete domain activation and a complete process map request go through the same two commands. A domain activation sets the domain to active in `settings.toml`, since the ontology holds no list of domains: \"Activate a domain with the domain activation form\" in `HOW-TO-UPDATE.md` has the steps. A process map request adds new roles and their RACI entries to `organization`, and new business areas, processes and steps to `core`, which the apply command releases at its next minor: \"Add roles and RACI entries with the process map request\" and \"Add a process, a step or a business area with the process map request\" have the steps.", "",
-           "## Business area and domain", ""]
+           ]
+    if introduction is not None:
+        out = [out[0], "", *introduction]
+    out += ["## Business area and domain", ""]
     for note in cat.architect_notes:
         out += [note, ""]
     out += ["## The sections and their technical names", "", "| Section | Plain name | Technical name |", "|---|---|---|"]
@@ -97,30 +101,33 @@ def architect_text(cat, lists=None):
         if f.get("derived"):
             supplied = "Derived" + (f' from {", ".join(f["supplied_by"])}' if f["supplied_by"] else "")
         out.append(f'| {f["id"]} {_cell(f["name"])} | {_cell(f["property"])} | {_cell(f["module"])} | {_cell(f["status"])} | {supplied} | {_cell(f.get("note", ""))} |')
-    out += ["", "## The kind of measure", "", "Section 4 asks its tests in order. The first answer in this table that matches decides the kind.", "",
-            "| Question | Answer | Kind | Test |", "|---|---|---|---|"]
-    for rule in cat.kind_rules:
-        out.append(f'| {rule["question"]} | {rule["answer"]} | {rule["kind"]} | {rule["test"]} |')
+    out += ["", "## The kind of measure", "",
+            classification_note or "Section 4 asks its tests in order. The first answer in this table that matches decides the kind."]
+    if cat.kind_rules:
+        out += ["", "| Question | Answer | Kind | Test |", "|---|---|---|---|"]
+        for rule in cat.kind_rules:
+            out.append(f'| {rule["question"]} | {rule["answer"]} | {rule["kind"]} | {rule["test"]} |')
     out += ["", "## Facts with no place in the ontology yet", "",
-            "The form asks for some of these and keeps the answers in its own file. `KNOWN-OPEN-ITEMS.md` at the top of the release lists them too.", "",
+            gaps_note or "The form asks for some of these and keeps the answers in its own file. `KNOWN-OPEN-ITEMS.md` at the top of the release lists them too.", "",
             "| Fact | Question | Note |", "|---|---|---|"]
     for gap in cat.gaps:
         out.append(f'| {_cell(gap["fact"])} | {gap["question"] or "Not asked"} | {_cell(gap["note"])} |')
     out.append("")
     if lists is not None:
-        out += lists_text(cat, lists)
+        out += lists_text(cat, lists, rebuild_command=rebuild_command)
     return "\n".join(out)
 
 
 QUESTION_OF_LIST = {"sources": "3.5", "roles": "6.1 and P5", "data-products": "6.6 and D6", "systems": "7.4"}
 
 
-def lists_text(cat, lists):
+def lists_text(cat, lists, *, rebuild_command=None):
     """The Architect's section on the four lists that settings.toml can change: what each offers, hides and adds
     today. It is rebuilt with the pack, so an entry the ontology gains and the settings hide shows here."""
+    rebuild_command = rebuild_command or "python -m kpi_store.intake build"
     out = ["## The lists your settings change", "",
            "Four of the forms' lists come from the ontology. `settings.toml` says, under `[pick_list.<name>]`, what your organization hides from each and adds to each. The ontology is not changed. This table is rebuilt with the pack and shows each list as it stands.", "",
-           "The Architect, or whoever maintains the form, edits `settings.toml`. The business users never do. Edit it when a role title or a definition changes, when the domain list changes, or when an entry of a list is to be hidden or added. Then run `python -m kpi_store.intake build`.", "",
+           f"The Architect, or whoever maintains the form, edits `settings.toml`. The business users never do. Edit it when a role title or a definition changes, when the domain list changes, or when an entry of a list is to be hidden or added. Then run `{rebuild_command}`.", "",
            "| List | Questions | Offered | Hidden | Added |", "|---|---|---|---|---|"]
     detail = []
     for name, module in catalogue.SETTINGS_LISTS.items():

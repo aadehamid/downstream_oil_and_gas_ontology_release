@@ -10,12 +10,12 @@ if __name__ == "__main__" and not __package__:
     sys.path.insert(0, str(HERE.parents[1]))
 
 from ds_business_process.intake import build_picklists, classification
-from kpi_store.intake import catalogue, page, picklists, workbook
+from kpi_store.intake import build as guide, catalogue, page, picklists, workbook
 
 INPUTS = ("catalogue.toml", "settings.toml", "answers.schema.json", "how-to-use-the-form.html")
 HTML = "kpi-intake-form.html"
 XLSX = "kpi-intake-form.xlsx"
-FILES = {*INPUTS, HTML, XLSX, picklists.FILE}
+FILES = {*INPUTS, HTML, XLSX, picklists.FILE, guide.EXPLAINER, guide.ARCHITECT}
 
 
 def load_selection(source, index, *, preview=False):
@@ -40,6 +40,31 @@ def render(source, index, output, *, preview=False, verify=False):
     outputs = {name: (HERE / name).read_bytes() for name in INPUTS}
     outputs[picklists.FILE] = picklists.dumps(built).encode("utf-8")
     outputs[HTML] = page.render(cat, built, {}).encode("utf-8")
+    outputs[guide.EXPLAINER] = guide.explainer_text(cat).encode("utf-8")
+    outputs[guide.ARCHITECT] = guide.architect_text(
+        cat, built["lists"],
+        introduction=[
+            "This guide shows how answers from the six intake forms map to the ontology and to deployment records.",
+            "The renderer uses the same catalogue and package choices as the browser form and workbook.",
+            "",
+            "Run the intake checker before drafting a change. Keep the signed answers and the checker report "
+            "with the request. If the record needs a process, role or other reference item first, settle that "
+            "request before proposing the dependent change.",
+            "",
+            "[How to use the form](how-to-use-the-form.html) covers the respondent's steps.",
+            "",
+        ],
+        classification_note=(
+            "Section 4 records the nature of the measure and each role it serves. Its questions ask "
+            "for evidence of each role you select."
+        ),
+        gaps_note="The form keeps answers about local deployment in the signed record.",
+        rebuild_command=(
+            "uv run --no-project --with rdflib==7.6.0 --with openpyxl==3.1.5 "
+            'python ds_business_process/intake/render_pack.py --source "$bundle" '
+            '--index "$bundle/package-index.json" --out "$bundle/intake-new"'
+        ),
+    ).encode("utf-8")
     book = workbook.build(cat, built["lists"], {})
     if verify:
         if {path.name for path in output.iterdir()} != FILES:

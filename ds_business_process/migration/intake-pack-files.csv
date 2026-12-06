@@ -9,3 +9,5 @@ kpi-intake/pick-lists.json,migrate-generalized,rebuilt,ds_business_process/intak
 kpi-intake/examples/sample-blend-planning.process-map-request.json,migrate-generalized,generalized,ds_business_process/intake/examples/sample-blend-planning.process-map-request.json,Keep the practice request and link it to a parent process in 1.0.,GOAL.md done line 5,,,,
 kpi_store/intake/answers.py,migrate-as-is,as-is,kpi_store/intake/answers.py,Read saved forms and workbooks with the same answer schema.,GOAL.md done line 5,,,,
 kpi_store/intake/check.py,migrate-generalized,generalized,kpi_store/intake/check.py,Keep the shared completeness checks and call them from ds_business_process/intake/check_answers.py.,GOAL.md done line 5,,,,
+kpi-intake/for-the-architect.md,migrate-generalized,rebuilt,ds_business_process/intake/for-the-architect.md,Generate the architect's question and evidence map from the current catalogue and verified choices.,GOAL.md done line 5,,,,
+kpi-intake/what-we-will-ask-you.md,migrate-generalized,rebuilt,ds_business_process/intake/what-we-will-ask-you.md,Generate the respondent's interview guide from the catalogue used in the offline form.,GOAL.md done line 5,,,,

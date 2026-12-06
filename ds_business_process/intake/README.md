@@ -24,7 +24,7 @@ For a local file preview, pass `--preview` with a marked package index. The outp
 
 The [catalogue](catalogue.toml) supplies the question text and routing for all six forms. The [settings](settings.toml) give editable examples for workflow roles, domains, deployment layers and product classifications. The verified package selection supplies ontology choices. It offers a system, data product or table only when the packages hold an instance. Use the form's missing-item options and routes for deployment records outside that selection. [DCAT 3](https://www.w3.org/TR/vocab-dcat-3/) · [DPROD](https://www.omg.org/spec/DPROD)
 
-Use a new output directory. To include the built pack with the release, use an `intake` folder beside its `releases` folder. The workbook and browser form use the same questions and choices. The pack includes the answer schema and the offline guide.
+Use a new output directory. To include the built pack with the release, use an `intake` folder beside its `releases` folder. The workbook and browser form use the same questions and choices. The pack includes the answer schema, the offline guide, the interview guide and the architect’s map of questions to the ontology.
 
 ```sh usage=ds_business_process/intake/render_pack.py
 uv run --no-project --with rdflib==7.6.0 --with openpyxl==3.1.5 python ds_business_process/intake/render_pack.py \
