@@ -1,4 +1,4 @@
-# Q39a. Which active Core processes record a direct dependency on one another?
+# Q39a. Which active Core processes record an output, trigger or information dependency?
 PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
 PREFIX kind: <https://w3id.org/ds-bp/ontology/concept-kind/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
@@ -7,7 +7,6 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 SELECT DISTINCT ?changed ?relation ?dependent WHERE {
   VALUES ?relation {
     dsbp:dependsOnOutputOf dsbp:triggeredBy dsbp:informedBy
-    dsbp:requires dsbp:assuredBy dsbp:constrainedBy dsbp:enabledBy
   }
   ?dependent ?relation ?changed .
   ?dependent a skos:Concept ; skos:inScheme <https://w3id.org/ds-bp/ontology/modules/core> .
