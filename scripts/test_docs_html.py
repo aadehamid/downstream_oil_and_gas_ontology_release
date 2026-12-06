@@ -36,7 +36,7 @@ def test_the_check_command_fails_on_a_stale_or_missing_page(monkeypatch, capsys)
     monkeypatch.setattr(b, "build_all", lambda: {out: PAGES[out] + "<!-- changed -->"})
     assert b.main(["--check"]) == 1
     assert f"FAIL {out} differs" in capsys.readouterr().out
-    monkeypatch.setattr(b, "build_all", lambda: {"business_architecture/no-such-page.html": "x"})
+    monkeypatch.setattr(b, "build_all", lambda: {"docs/no-such-page.html": "x"})
     assert b.main(["--check"]) == 1
 
 
@@ -285,10 +285,10 @@ def _text(cell):
 
 
 def test_a_fenced_example_cannot_stand_in_for_a_record():
-    lines = ["# the decision of an earlier date: The real title", "", "```", "# the decision of an earlier date: An example",
+    lines = ["# DEC-1234: The real title", "", "```", "# DEC-9999: An example",
              "| Status | Proposed |", "| Date | 1900-01-01 |", "```", "", "| Field | Value |", "|---|---|",
              "| Status | Decided |", "| Date | 2026-10-26 |"]
-    assert b.record_meta("x.md", lines) == ("the decision of an earlier date: The real title", "Decided", "2026-10-26")
+    assert b.record_meta("x.md", lines) == ("DEC-1234: The real title", "Decided", "2026-10-26")
     with pytest.raises(ValueError, match="2 Status rows"):
         b.record_meta("x.md", lines + ["| Status | Proposed |"])
 
@@ -313,9 +313,9 @@ def test_every_marked_page_in_the_repository_is_one_the_builder_makes():
 
 
 def test_the_check_command_fails_on_an_orphan_page(monkeypatch, capsys):
-    monkeypatch.setattr(b, "marked_pages", lambda root=b.ROOT: sorted(PAGES) + ["business_architecture/old.html"])
+    monkeypatch.setattr(b, "marked_pages", lambda root=b.ROOT: sorted(PAGES) + ["docs/old.html"])
     assert b.main(["--check"]) == 1
-    assert "FAIL business_architecture/old.html carries the generator's mark" in capsys.readouterr().out
+    assert "FAIL docs/old.html carries the generator's mark" in capsys.readouterr().out
 
 
 def test_every_page_carries_the_mark_and_the_template_takes_it_from_the_builder():
@@ -390,7 +390,7 @@ def test_no_records_means_no_decisions_page(monkeypatch):
 
 def test_a_missing_source_makes_no_page():
     # single() gives a source that is not here no title, and pages() drops it.
-    assert b.single("business_architecture/ontology/no-such-document.md", "lead")["title"] is None
+    assert b.single("docs/no-such-document.md", "lead")["title"] is None
     assert all(os.path.exists(os.path.join(b.ROOT, src)) for spec in b.pages() for src in spec["sources"])
 
 

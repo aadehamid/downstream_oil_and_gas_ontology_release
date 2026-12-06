@@ -58,7 +58,7 @@ DEC_ID = re.compile(r"(?<![\w/#-])DEC-(\d{4})(?![\w-])")
 # them with its 1.0.0 on 2026-11-02 (the decision of 2026-11-02). The logical-model module's README is listed
 # with the module's own sources (the decision of 2026-11-02). core is built
 # from the process map and release/; its changelog is its own document.
-MODULE_READMES = ["kpi", "lane", "market-data", "organization", "party", "ref-mpc", "system", "value-stream",
+MODULE_READMES = ["kpi", "lane", "market-data", "organization", "party", "system", "value-stream",
                   "data-product", "consumer", "authority", "placement", "population", "provenance", "validation",
                   "regression", "apqc", "technical-graph", "logical-model"]
 
@@ -152,8 +152,12 @@ def all_pages():
         single("business_architecture/domain/business-glossary.md",
                "The business terms the ontology and its documents use, each defined once."),
     ]
-    for m in MODULE_READMES:
-        src = f"{ONT}/{m}/README.md"
+    # A dual-tree checkout can also rebuild historical reference-module pages.
+    historical_reference = sorted(glob.glob(os.path.join(ROOT, ONT, "ref-*", "README.md")))
+    module_sources = [f"{ONT}/{module}/README.md" for module in MODULE_READMES]
+    module_sources.extend(relpath(path, ROOT) for path in historical_reference)
+    for src in module_sources:
+        m = os.path.basename(os.path.dirname(src))
         out.append(single(src, f"The {m} folder of the ontology build: what it holds, "
                           "how it is built and checked, and its releases.", scope="Module"))
     module_guide = single("ds_business_process/ontology/MODULES.md",
