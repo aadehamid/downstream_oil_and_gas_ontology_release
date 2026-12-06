@@ -21,7 +21,7 @@ from pathlib import Path
 
 import pytest
 import rdflib
-from rdflib.namespace import DCTERMS
+from rdflib.namespace import DCTERMS, OWL, RDF, SKOS
 
 HERE = Path(__file__).resolve().parent
 
@@ -45,6 +45,30 @@ def test_files_are_what_the_script_writes(rows):
     csv_text, md_text = reg.render(rows)
     assert reg.OUT_CSV.read_text(encoding="utf-8") == csv_text, "sources.csv is stale: run build_source_register.py"
     assert reg.OUT_MD.read_text(encoding="utf-8") == md_text, "sources.md is stale: run build_source_register.py"
+
+
+def test_core_source_trace_has_every_process_edge_and_preserves_evidence_status(rows):
+    graph = rdflib.Graph().parse(reg.CORE)
+    scheme, = graph.subjects(RDF.type, OWL.Ontology)
+    expected = {
+        (str(graph.value(process, SKOS.notation, any=False)), relation, str(target))
+        for process in graph.subjects(SKOS.inScheme, scheme)
+        for predicate, relation in ((DCTERMS.source, "source"), (DCTERMS.references, "comparison"))
+        for target in graph.objects(process, predicate)
+    }
+    trace = reg.render_core_trace(graph, rows)
+    assert reg.OUT_TRACE.read_text(encoding="utf-8") == trace
+    records = list(csv.DictReader(trace.splitlines()))
+    assert {(r["process_id"], r["relation"], r["target"]) for r in records} == expected
+    assert len(records) == len(expected)
+    by_key = {row["key"]: row for row in rows}
+    for record in records:
+        if record["relation"] == "source":
+            source = by_key[record["source_key"]]
+            assert record["target"] in {source["address"], *source["also_cited_as"].split()}
+            assert (record["source_status"], record["source_flag"]) == (source["status"], source["flag"])
+    assert any(r["relation"] == "source" and r["source_status"] == "crosswalk only" for r in records)
+    assert any(r["relation"] == "comparison" and not r["source_key"] for r in records)
 
 
 def test_every_cited_source_has_a_row_with_the_right_count(core, rows):

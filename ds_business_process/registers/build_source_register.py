@@ -14,7 +14,8 @@ It reads the lists that hold the sources, and the working core for what cites th
   `dcterms:source`, and the source author's answers 1.2 cites, which no list holds.
 
 It writes `sources.csv` (one row per source, or per module for the standards-by-module table) and `sources.md` (the
-counts and the flagged sources). The lists stay the place a source is added; this register is only written from them,
+counts and the flagged sources), plus the Core process trace to citations and comparisons.
+The lists stay the place a source is added; this register is only written from them,
 and its test fails when it is stale or when the core cites a source that no list holds.
 
 It leaves out APQC's process elements, which the core links by `dcterms:references` as a crosswalk
@@ -30,7 +31,7 @@ from collections import Counter
 from pathlib import Path
 
 import rdflib
-from rdflib.namespace import DCTERMS
+from rdflib.namespace import DCTERMS, OWL, RDF, SKOS
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -50,6 +51,7 @@ FEEDSTOCK_CORRECTED_KEYS = {
 CORE = ROOT / "ontology" / "core" / "core.ttl"
 OUT_CSV = HERE / "sources.csv"
 OUT_MD = HERE / "sources.md"
+OUT_TRACE = HERE / "core-source-trace.csv"
 
 COLUMNS = ["key", "address", "also_cited_as", "title", "publisher", "version", "issued", "access_date", "tier",
            "kind", "listed_in", "status", "flag", "cited_by", "note"]
@@ -257,6 +259,10 @@ def render(rows: list[dict]) -> tuple[str, str]:
           "and `sources.csv` from the lists below and the working release, the core and the modules after it; edit "
           "those lists, never this page. Its test fails when the register is stale, or when the working release "
           "cites a source that no list holds.", "",
+          "Use [Core source trace](core-source-trace.csv) to find the Core process IDs that cite or compare a "
+          "source. The relation column separates source statements from comparisons. A source statement carries "
+          "the register's status and any flag. An APQC element comparison can lack a source key because the "
+          "survey register inventories those elements.", "",
           f"{len(rows)} rows. The working release cites {len(cited)} of them. A row's count of citations is the "
           "number of terms and records that link to it through `dcterms:source`. The ontology records comparisons, "
           "such as the ASCM shipping references, through `dcterms:references`. The standards-by-module rows follow "
@@ -275,10 +281,43 @@ def render(rows: list[dict]) -> tuple[str, str]:
     return buf.getvalue(), "\n".join(md)
 
 
+def render_core_trace(core: rdflib.Graph, rows: list[dict]) -> str:
+    """Trace each Core process citation or comparison to its declared source address."""
+    scheme, = core.subjects(RDF.type, OWL.Ontology)
+    processes = set(core.subjects(SKOS.inScheme, scheme))
+    by_address = {
+        address: row
+        for row in rows
+        for address in (row["address"], *row["also_cited_as"].split())
+        if address
+    }
+    citations = []
+    for predicate, relation in ((DCTERMS.source, "source"), (DCTERMS.references, "comparison")):
+        for process, target in core.subject_objects(predicate):
+            if process not in processes:
+                continue
+            ident = core.value(process, SKOS.notation, any=False)
+            if ident is None:
+                raise ValueError(f"An attributed Core process needs a notation: {process}")
+            record = by_address.get(str(target), {})
+            if relation == "source" and not record:
+                raise ValueError(f"A Core source is missing from the source register: {target}")
+            citations.append((str(ident), relation, str(target), record.get("key", ""),
+                              record.get("status", ""), record.get("flag", "")))
+    output = io.StringIO(newline="")
+    writer = csv.writer(output, lineterminator="\n")
+    writer.writerow(("process_id", "relation", "target", "source_key", "source_status", "source_flag"))
+    writer.writerows(sorted(citations))
+    return output.getvalue()
+
+
 def main() -> int:
-    csv_text, md_text = render(build_rows(working_release()))
+    rows = build_rows(working_release())
+    csv_text, md_text = render(rows)
+    core_trace = render_core_trace(rdflib.Graph().parse(CORE), rows)
     OUT_CSV.write_text(csv_text, encoding="utf-8", newline="")
     OUT_MD.write_text(md_text, encoding="utf-8", newline="")
+    OUT_TRACE.write_text(core_trace, encoding="utf-8", newline="")
     return 0
 
 
