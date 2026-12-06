@@ -505,6 +505,10 @@ def check(cat, data, intake):
         report.say("Note: " + line)
     report.say()
     _sections(cat, lists, intake, report)
+    for question in questions:
+        if "per" in question:
+            for index in rules.unpaired_positions(intake.answers, question):
+                report.block(f'{question["id"]}: answer {index} has no matching choice in {question["per"]}.')
     if intake.form == "kpi-intake" and cat.kind_rules:
         rule = rules.kind(cat, intake.answers)
         if rule:

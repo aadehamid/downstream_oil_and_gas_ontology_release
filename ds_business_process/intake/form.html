@@ -716,6 +716,12 @@ function positions(answers, key) {
   if (v === undefined || v === null) return [];
   return (Array.isArray(v) ? v : [v]).map((x) => String(x).trim());
 }
+function pairedChoice(value) { return Boolean(value) && !value.startsWith("@"); }
+function hasUnpairedAnswer(q, answers) {
+  if (!q.per) return false;
+  const parents = positions(answers, q.per);
+  return positions(answers, q.id).some((value, index) => value && !pairedChoice(parents[index]));
+}
 function realValues(answers, key) { return values(answers, key).filter((v) => !v.startsWith("@")); }
 function isAsked(q, answers, seen) {
   seen = seen || new Set();
@@ -926,6 +932,8 @@ function toggle(q, id, on) {
   const at = held.indexOf(id);
   const followers = DATA.questions.filter((d) => d.per === q.id);
   if (on && at < 0) {
+    const end = Math.max(held.length, ...followers.map((d) => positions(answers, d.id).length));
+    while (held.length < end) held.push("");
     held.push(id);
     for (const d of followers) { const mine = positions(answers, d.id); while (mine.length < held.length) mine.push(""); answers[d.id] = mine; }
   } else if (!on && at >= 0) {
@@ -975,12 +983,32 @@ function drawPer(q, box) {
   const base = BY_ID[q.per];
   const labels = Object.fromEntries(optionsOf(base, answers, false).map((o) => [o.id, o.label]));
   const steps = positions(answers, base.id);
+  const saved = positions(answers, q.id);
   let rows = 0;
-  steps.forEach((step, i) => {
-    if (!step || step.startsWith("@")) return;
+  for (let i = 0; i < Math.max(steps.length, saved.length); i++) {
+    const step = steps[i];
+    if (!pairedChoice(step) && !saved[i]) continue;
     rows += 1;
     const row = document.createElement("div");
     row.className = "per-row";
+    if (!pairedChoice(step)) {
+      const answer = document.createElement("p");
+      const label = optionsOf(q, answers, false).find((option) => option.id === saved[i])?.label;
+      answer.textContent = `Unpaired answer: ${label || saved[i]}`;
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "secondary";
+      remove.textContent = "Remove unpaired answer";
+      remove.addEventListener("click", () => {
+        const held = positions(answers, q.id);
+        held[i] = "";
+        setAnswer(q, held.some(Boolean) ? held : []);
+        redraw(q);
+      });
+      row.append(answer, remove);
+      box.append(row);
+      continue;
+    }
     const label = document.createElement("label");
     label.textContent = labels[step] || step;
     const set = (text) => { const mine = positions(answers, q.id); while (mine.length < steps.length) mine.push(""); mine[i] = text; answers[q.id] = mine; changed(); };
@@ -1004,7 +1032,7 @@ function drawPer(q, box) {
     label.htmlFor = control.id;
     row.append(label, control);
     box.append(row);
-  });
+  }
   if (!rows) { const hint = document.createElement("p"); hint.className = "hint"; hint.textContent = `Answer ${base.id} first.`; box.append(hint); }
 }
 function picker(q) {
@@ -1277,12 +1305,18 @@ function refresh() {
     for (const q of DATA.questions.filter((x) => x.section === section.id)) {
       const card = node.querySelector(`[data-question="${q.id}"]`);
       const on = isAsked(q, answers);
-      card.hidden = !on;
-      if (!on) { skipped += 1; continue; }
+      const unpaired = hasUnpairedAnswer(q, answers);
+      card.hidden = !on && !unpaired;
+      if (!on) {
+        if (unpaired) { required += 1; missing += 1; }
+        else skipped += 1;
+        continue;
+      }
       // The count follows the check: a required question that is not complete is left, and so is an answered
       // question, required or not, whose answer makes its extra text required while that text is missing.
       const owesDetail = detailRequired(q, answers) && values(answers, q.id).length > 0;
-      if (q.required === "required") { required += 1; if (!isComplete(q, answers)) missing += 1; }
+      if (q.required === "required") { required += 1; if (unpaired || !isComplete(q, answers)) missing += 1; }
+      else if (unpaired) { required += 1; missing += 1; }
       else if (owesDetail) { required += 1; if (!values(answers, q.id + ".detail").length) missing += 1; }
       else if (!values(answers, q.id).length) optional += 1;
       const detail = card.querySelector(".q-detail");
@@ -1430,7 +1464,7 @@ function asFile(form) {
   const held = state[form];
   const answers = {};
   for (const q of questionsOf(form)) {
-    if (!isAsked(q, held.answers)) continue;              // an answer to a question that no longer applies is not saved
+    if (!isAsked(q, held.answers) && !hasUnpairedAnswer(q, held.answers)) continue;
     const v = held.answers[q.id];
     if (isMany(q)) { const list = positions(held.answers, q.id); if (list.some(Boolean)) answers[q.id] = keepsPositions(q) ? list : list.filter(Boolean); }
     else if (values(held.answers, q.id).length) answers[q.id] = String(v).trim();

@@ -1,0 +1,61 @@
+// Exercise the numbered answer slots in a built, offline intake form.
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+import { readFile } from "node:fs/promises";
+import { pathToFileURL } from "node:url";
+
+const [form, executablePath] = process.argv.slice(2);
+assert.ok(form && executablePath, "Supply the built HTML form and the path to local Chrome.");
+const { chromium } = createRequire(import.meta.url)("playwright-core");
+const browser = await chromium.launch({ executablePath, headless: true });
+try {
+  const page = await browser.newPage({ acceptDownloads: true });
+  const network = [], errors = [];
+  await page.route(/^https?:/, (route) => {
+    network.push(route.request().url());
+    return route.abort();
+  });
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto(pathToFileURL(form).href);
+  const base = "https://w3id.org/ds-bp/ontology/measure-role/";
+  const analysis = base + "analysis", benchmark = base + "benchmark";
+  const answers = {
+    format: 1,
+    form: "kpi-intake",
+    catalogue_version: "dsbp-1.0",
+    answers: {
+      "4.1": "yes",
+      "4.11": [analysis, "", benchmark],
+      "4.13": ["Uses actual performance.", "Unpaired text from Excel.", "Compares performance."],
+    },
+  };
+  await page.locator("#load-file").setInputFiles({
+    name: "paired-positions.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(answers)),
+  });
+  const reasons = page.locator('[data-question="4.13"]');
+  const roles = page.locator('[data-question="4.11"]');
+  const orphan = reasons.getByText("Unpaired answer: Unpaired text from Excel.");
+  await orphan.waitFor();
+  await roles.locator(`input[value="${analysis}"]`).uncheck();
+  assert.deepEqual(await reasons.locator("input").evaluateAll((inputs) => inputs.map((input) => input.value)),
+    ["Compares performance."]);
+  await roles.locator(`input[value="${benchmark}"]`).uncheck();
+  assert.ok(await orphan.isVisible());
+  await roles.locator(`input[value="${analysis}"]`).check();
+  assert.equal(await reasons.locator("input").inputValue(), "");
+  await reasons.getByRole("button", { name: "Remove unpaired answer" }).click();
+  assert.equal(await orphan.count(), 0);
+  await reasons.locator("input").fill("Uses verified results.");
+  const download = page.waitForEvent("download");
+  await page.locator("#save").click();
+  const saved = JSON.parse(await readFile(await (await download).path(), "utf8"));
+  const matched = saved.answers["4.11"].indexOf(analysis);
+  assert.ok(matched >= 0);
+  assert.equal(saved.answers["4.13"][matched], "Uses verified results.");
+  assert.ok(!saved.answers["4.13"].includes("Unpaired text from Excel."));
+  assert.deepEqual(network, []);
+  assert.deepEqual(errors, []);
+  console.log("Paired intake answers passed in offline Chrome.");
+} finally {
+  await browser.close();
+}

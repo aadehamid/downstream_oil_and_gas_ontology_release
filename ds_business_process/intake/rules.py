@@ -135,6 +135,13 @@ def per_missing(answers, question):
             if v and not v.startswith("@") and not (i < len(mine) and mine[i])]
 
 
+def unpaired_positions(answers, question):
+    """Find the 1-based positions that contain a dependent answer without its choice."""
+    parents = positions(answers, question["per"])
+    return [i + 1 for i, value in enumerate(positions(answers, question["id"]))
+            if value and (i >= len(parents) or not parents[i] or parents[i].startswith("@"))]
+
+
 def detail_required(question, answers):
     """True when the question's extra text field must be filled."""
     detail = question.get("detail")

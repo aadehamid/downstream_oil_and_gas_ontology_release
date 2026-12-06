@@ -119,6 +119,17 @@ def test_workbook_rejects_duplicate_or_malformed_position_keys(tmp_path, suffix)
         workbook.read(path, cat, lists)
 
 
+def test_checker_requires_a_choice_for_each_retained_paired_answer():
+    cat = CLASSIFICATION.apply(catalogue.load())
+    data = fixture_data()
+    answers = {"4.1": "yes", "4.11": ["", ANALYSIS], "4.13": ["Reason without a role.", "Uses actual performance."]}
+    intake = Intake(form="kpi-intake", catalogue_version=cat.version, answers=answers)
+    result = check.check(cat, data, intake)
+    assert "4.13: answer 1 has no matching choice in 4.11." in result.blocking
+    intake.answers["4.13"][0] = ""
+    assert not any("has no matching choice" in reason for reason in check.check(cat, data, intake).blocking)
+
+
 def test_measured_process_compares_with_the_selected_step_and_other_uses():
     step = BASE + "process/test-step"
     response = {"4.1": "yes", "1.2": PROCESS, "1.3": step, CLASSIFICATION.MEASURED_PROCESS: PROCESS}
