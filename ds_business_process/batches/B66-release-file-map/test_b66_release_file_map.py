@@ -656,12 +656,31 @@ def test_release_index_audit_does_not_fall_back_to_a_source_tree_file(tmp_path):
     assert findings == ["Missing or unsafe target: release.json -> package-index.json"]
 
 
+@pytest.mark.parametrize(("target", "kind", "disposition"), (
+    ("release.json", "rebuilt", "migrate-generalized"),
+    ("preview-index.json", "rebuilt", "migrate-generalized"),
+    ("ds_business_process/package-index.json", "rebuilt", "migrate-generalized"),
+    ("package-index.json", "generalized", "migrate-generalized"),
+    ("", "excluded", "exclude"),
+))
+def test_release_record_requires_the_canonical_rebuilt_disposition(tmp_path, target, kind, disposition):
+    index = tmp_path / "package-index.json"
+    index.write_bytes(b"{}")
+    old = "release.json"
+    record = row(old, target, disposition=disposition, kind=kind)
+    _, _, findings = builder.audit([record], {old}, tmp_path, tmp_path, {index.name: index.name})
+    assert findings == [f"Invalid assembled release index disposition: {old} -> {target}"]
+
+
 def test_release_index_audit_refuses_a_symlink_to_the_verified_index(indexed_core_package):
     root, _, reseal, _ = indexed_core_package
     bundled = reseal()
     supplied = root / "operator-index.json"
     bundled.rename(supplied)
-    bundled.symlink_to(supplied.name)
+    try:
+        bundled.symlink_to(supplied.name)
+    except (NotImplementedError, OSError):
+        pytest.skip("Symbolic links are unavailable on this host.")
     files, _, _ = builder.indexed_targets(root, supplied, preview=True)
     assert "package-index.json" not in files
 
