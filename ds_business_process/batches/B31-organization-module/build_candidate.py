@@ -334,9 +334,7 @@ def build_module(baseline: rdflib.Graph, core: rdflib.Graph) -> rdflib.Graph:
 
 
 def build_shapes() -> rdflib.Graph:
-    """1.2's three shapes at their new IRIs, reading the moved terms, with three changes: the assignment shape no
-    longer asks for sourceRoleText (ORG-S-1); a role type needs exactly one definition, since each now has one from a
-    public source; and a unit type has its own shape, with the same rules."""
+    """Move the 1.2 shapes and apply the reference role, unit type and assignment constraints."""
     old = d.load(BASELINE_SHAPES)
     g = rdflib.Graph()
     g.bind("dsbp", d.DSBP)
@@ -354,6 +352,21 @@ def build_shapes() -> rdflib.Graph:
         if s in dropped or o in dropped:
             continue
         g.add((move(s), move(p), move(o)))
+    assignment_level = next(prop for prop in g.objects(SHAPES_NS.Assignment, SH.property)
+                            if (prop, SH.path, d.DSBP.raciLevel) in g)
+    allowed_levels = g.value(assignment_level, SH["in"], any=False)
+    g.remove((assignment_level, SH["in"], allowed_levels))
+    level = SHAPES_NS.RaciLevel
+    membership = BNode()
+    g.add((assignment_level, SH.node, level))
+    g.add((level, RDF.type, SH.NodeShape))
+    g.add((level, SH.targetObjectsOf, d.DSBP.raciLevel))
+    g.add((level, SH["in"], allowed_levels))
+    g.add((level, SH.property, membership))
+    g.add((membership, SH.path, SKOS.inScheme))
+    g.add((membership, SH.hasValue, d.DSBP.RaciLevel))
+    g.add((membership, SH.message, Literal("A RACI level comes from the RACI level list.")))
+
     definition = next(b for b in g.objects(SHAPES_NS.Role, SH.property) if (b, SH.path, SKOS.definition) in g)
     g.set((definition, SH.minCount, Literal(1)))
     g.add((definition, SH.message, Literal("A role type has exactly one definition.")))

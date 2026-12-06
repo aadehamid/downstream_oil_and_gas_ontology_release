@@ -212,3 +212,54 @@ def test_core_cardinalities_and_code_lists_are_covered(tmp_path, profile):
         result = subprocess.run([sys.executable, str(scripts / name), "--shapes", str(SHAPES),
                                  "--data", str(staged), *suffix], capture_output=True, text=True)
         assert result.returncode == 0, result.stdout + result.stderr
+
+
+# The continuing Step 9 checks, plus the Core business domain check. The
+# predecessor sequenceScope and ScopeUnits terms were retired in DSBP-DEC-0097.
+@pytest.mark.parametrize(("property_name", "scheme_name"), [
+    ("apqcMappingDecision", "ApqcMappingDecision"),
+    ("businessDomain", "BusinessDomain"),
+    ("cadence", "Cadence"),
+    ("conceptKind", "ConceptKind"),
+    ("evidenceBasis", "EvidenceBases"),
+    ("governanceStatus", "GovernanceStatus"),
+    ("holdStatus", "HoldStatus"),
+    ("lifecycleStatus", "LifecycleStatus"),
+    ("operatingMode", "OperatingMode"),
+    ("planningLevel", "PlanningLevel"),
+    ("raciLevel", "RaciLevel"),
+])
+def test_controlled_values_target_objects_and_use_the_right_scheme(profile, property_name, scheme_name):
+    core, shapes = profile
+    data = core
+    if property_name == "raciLevel":
+        directory = PROJECT / "ontology/organization"
+        data = Graph().parse(directory / "organization.ttl")
+        shapes = Graph().parse(directory / "organization-shapes.ttl")
+    predicate, scheme = DSBP[property_name], DSBP[scheme_name]
+    assert (scheme, RDF.type, SKOS.ConceptScheme) in data
+    target, = shapes.subjects(SH.targetObjectsOf, predicate)
+    membership, = (rule for rule in shapes.objects(target, SH.property)
+                   if (rule, SH.path, SKOS.inScheme) in shapes)
+    assert set(shapes.objects(membership, SH.hasValue)) == {scheme}
+
+    owner = Namespace("https://example.org/controlled-values/").record
+    isolated = Graph()
+    member = next(data.subjects(SKOS.inScheme, scheme))
+    isolated += (triple for triple in data if triple[0] == member)
+    isolated.add((owner, predicate, member))
+    options = {"shacl_graph": shapes, "use_shapes": [str(target)], "inference": "none"}
+    ok, _, message = validate(isolated, **options)
+    assert ok, message
+
+    other = DSBP["cadence/weekly"] if scheme != DSBP.Cadence else DSBP["planning-level/strategic"]
+    other_scheme = DSBP.Cadence if scheme != DSBP.Cadence else DSBP.PlanningLevel
+    assert (other, SKOS.inScheme, other_scheme) in core
+    isolated.set((owner, predicate, other))
+    isolated.add((other, SKOS.inScheme, other_scheme))
+    ok, report, message = validate(isolated, **options)
+    assert not ok, message
+    assert any((result, SH.focusNode, other) in report
+               and (result, SH.resultPath, SKOS.inScheme) in report
+               and (result, SH.sourceConstraintComponent, SH.HasValueConstraintComponent) in report
+               for result in report.subjects(RDF.type, SH.ValidationResult))

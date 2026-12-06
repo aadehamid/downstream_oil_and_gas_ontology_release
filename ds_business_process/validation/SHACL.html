@@ -155,7 +155,7 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
         <summary>Contents</summary>
         <p>Contents</p>
         <ul>
-
+<li class="l2"><a href="#controlled-values">Controlled values</a></li>
         </ul>
       </details>
     </nav>
@@ -164,8 +164,11 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
 <p>Run the combined check from the checkout that built the package. Set <code>preview</code> to the absolute path of the assembled preview.</p>
 <pre><code class="lang-bash">uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyyaml==6.0.3 python ds_business_process/batches/B72-release-package-inputs/check_combined_shapes.py --release-tree "$preview" --index "$preview/preview-index.json" --preview</code></pre>
 <p>Use the reviewed index and omit <code>--preview</code> when checking a reviewed release. A passing check reports the module count and source commit. A failure reports the focus node and constraint message.</p>
-<p>The combined check uses the reference package graphs with no added entailment regime. Run the <a href="../regression/README.html">competency replay</a> for cases that add fixtures or use named graphs. Core's <a href="../ontology/core/core-shapes.ttl">package shapes</a> check controlled values and the links between recorded facts, their triples and their evidence. Other modules ship their own constraints.</p>
-<p>Use the <a href="README.md">release checks</a> for V1 to V9 and the consistency graph.</p>
+<p>The combined check uses the reference package graphs with no added entailment regime. Run the <a href="../regression/README.html">competency replay</a> for cases that add fixtures or use named graphs.</p>
+<h2 id="controlled-values">Controlled values<a class="hl" href="#controlled-values" aria-label="Link to this section">#</a></h2>
+<p>Core and Organization check each controlled-value assignment, including assignments whose subjects have no type. A value must belong to the scheme its property names. RACI values must also come from the four levels shipped with the Organization module. See the <a href="../ontology/core/core-shapes.ttl">Core shapes</a>, the <a href="../ontology/organization/organization-shapes.ttl">Organization shapes</a> and <a href="https://www.w3.org/TR/shacl/#targetObjectsOf">W3C SHACL</a>.</p>
+<p>The Core term map records the retirement of the scoped-sequence property and its list under DSBP-DEC-0097. The continuing checks include the Core business domain and evidence basis. <a href="../migration/core-term-map.csv">Core term map</a></p>
+<p>Core's package shapes also check the links between recorded facts, their triples and their evidence. Use the <a href="README.md">release checks</a> for V1 to V9 and the consistency graph.</p>
       <p class="end">Generated from <code>SHACL.md</code> by <code>scripts/build_docs_html.py</code>. Start with the <a href="../README.md">ontology guide</a>.</p>
     </article>
   </div>

@@ -290,6 +290,22 @@ def test_o5_the_shapes_reject_an_assignment_with_two_levels(module, core, shapes
     assert not ok and (a, "An assignment has exactly one RACI level.") in results
 
 
+
+def test_raci_rejects_an_unlisted_value_even_if_it_claims_membership(module, shapes):
+    graph = copy(module)
+    subject = URIRef("https://example.org/untyped-record")
+    value = URIRef("https://example.org/unlisted-raci-level")
+    graph.add((subject, d.DSBP.raciLevel, value))
+    graph.add((value, SKOS.inScheme, d.DSBP.RaciLevel))
+    from pyshacl import validate
+
+    conforms, report, _ = validate(graph, shacl_graph=shapes, inference="none")
+    assert not conforms
+    result, = report.subjects(RDF.type, SH.ValidationResult)
+    assert (result, SH.focusNode, value) in report
+    assert (result, SH.sourceConstraintComponent, SH.InConstraintComponent) in report
+
+
 def test_o5_the_shapes_no_longer_ask_for_the_source_role_text(shapes):
     assert not list(shapes.subjects(SH.path, d.DSBP.sourceRoleText))
     assert not [t for t in shapes if "sourceRoleText" in " ".join(map(str, t))]

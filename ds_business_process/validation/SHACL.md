@@ -10,6 +10,12 @@ uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyyaml==6
 
 Use the reviewed index and omit `--preview` when checking a reviewed release. A passing check reports the module count and source commit. A failure reports the focus node and constraint message.
 
-The combined check uses the reference package graphs with no added entailment regime. Run the [competency replay](../regression/README.md) for cases that add fixtures or use named graphs. Core's [package shapes](../ontology/core/core-shapes.ttl) check controlled values and the links between recorded facts, their triples and their evidence. Other modules ship their own constraints.
+The combined check uses the reference package graphs with no added entailment regime. Run the [competency replay](../regression/README.md) for cases that add fixtures or use named graphs.
 
-Use the [release checks](README.md) for V1 to V9 and the consistency graph.
+## Controlled values
+
+Core and Organization check each controlled-value assignment, including assignments whose subjects have no type. A value must belong to the scheme its property names. RACI values must also come from the four levels shipped with the Organization module. See the [Core shapes](../ontology/core/core-shapes.ttl), the [Organization shapes](../ontology/organization/organization-shapes.ttl) and [W3C SHACL](https://www.w3.org/TR/shacl/#targetObjectsOf).
+
+The Core term map records the retirement of the scoped-sequence property and its list under DSBP-DEC-0097. The continuing checks include the Core business domain and evidence basis. [Core term map](../migration/core-term-map.csv)
+
+Core's package shapes also check the links between recorded facts, their triples and their evidence. Use the [release checks](README.md) for V1 to V9 and the consistency graph.
