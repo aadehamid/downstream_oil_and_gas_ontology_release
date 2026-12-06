@@ -9,13 +9,19 @@ import pytest
 from pyoxigraph import RdfFormat, Store
 from pyshacl import validate
 from rdflib import Graph, Literal, Namespace
-from rdflib.namespace import DCTERMS, RDF, SH
+from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SH
 
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
 DS = Namespace("https://w3id.org/ds-bp/ontology/")
 EX = Namespace("https://example.org/integration-fixture/")
+
+
+def test_source_decision_has_a_single_concrete_range():
+    graph = Graph().parse(PROJECT / "ontology/integration/integration.ttl")
+    assert set(graph.objects(DS.sourceDecision, RDFS.range)) == {DS.DefinitionSourceDecision}
+    assert (DS.DefinitionSourceDecision, RDF.type, OWL.Class) in graph
 
 
 def test_authority_comes_from_a_valid_recorded_decision():

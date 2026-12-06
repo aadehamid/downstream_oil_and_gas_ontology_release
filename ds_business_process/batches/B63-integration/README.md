@@ -6,7 +6,7 @@ A contextual placement records where a measure or other term applies. The module
 
 Question 40 reads the designated wording page and its derived copies. The replay validates the publication records against the Integration shapes. A separate Core query checks that every active concept has a nonblank English definition.
 
-Question 44 lists the sources cited by selected reference packages. It includes direct citations and citations through a measure's public formula or population record. It also checks that only a recorded choice can establish authority. Its fixture gives one unchosen source a higher review priority than the adopted source. The placement checks use the working profiles as described below. The remaining term and source dispositions, profile dependencies and package still need to be reconciled with the working release.
+Question 44 lists the sources cited by selected reference packages. It includes direct citations and citations through a measure's public formula or population record. It also checks that only a recorded choice can establish authority. Its fixture gives one unchosen source a higher review priority than the adopted source. Integration calls the choice a `DefinitionSourceDecision` and uses it as the range of `sourceDecision` (DSBP-DEC-0178). The existing shapes check the linked decision's source and reason. The placement checks use the working profiles as described below. The remaining term and source dispositions, profile dependencies and package still need to be reconciled with the working release.
 
 ## Placement checks
 

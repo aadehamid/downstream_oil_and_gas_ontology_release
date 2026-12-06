@@ -69,9 +69,15 @@ dsbp:region dsbp:placementKind kind:context .
 
 dsbp:seriesOf dsbp:placementKind kind:context .
 
+dsbp:DefinitionSourceDecision a owl:Class ;
+    rdfs:label "definition source decision record"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/integration> ;
+    skos:definition "A record of the choice of one cited source for a term's definition and the reason for choosing it."@en .
+
 dsbp:sourceDecision a owl:ObjectProperty ;
     rdfs:label "definition source decision"@en ;
     dcterms:source <https://www.w3.org/TR/prov-o/> ;
+    rdfs:range dsbp:DefinitionSourceDecision ;
     skos:definition "A relationship linking a term to the recorded choice of its authoritative cited source."@en .
 
 dsbp:usesCapability dsbp:placementKind kind:context .
