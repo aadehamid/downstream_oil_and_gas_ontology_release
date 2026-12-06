@@ -10,7 +10,43 @@ Use Logical Model to describe a model's entities, attributes and keys independen
 4. To map an attribute to a business term, use `dcterms:subject` on its property shape and use `sh:path` to identify the attribute. Attach that property shape with `sh:property` and target the entity with `sh:targetClass`.
 5. Add `dsbp:implementedBy` when the model records an implementation as a data product or platform table. An absent link means the model records no implementation.
 
-The [synthetic customer model](../../batches/B61-logical-model/fixtures/customer-keys.ttl) shows these links and a compound key. Validate the model with the Logical Model shapes and the graphs that define its referenced targets. The key checks validate the recorded declarations and attribute order. Enforce uniqueness separately on the deployed data. Migration and verification of the exporter adapter remain open. The store load still needs a rehearsal.
+The [synthetic customer model](../../batches/B61-logical-model/fixtures/customer-keys.ttl) shows these links and a compound key. Validate the model with the Logical Model shapes and the graphs that define its referenced targets. The key checks validate the recorded declarations and attribute order. Enforce uniqueness separately on the deployed data. The store load still needs a rehearsal.
+
+## Build from an ER Studio export
+
+Use [the adapter](build_logical_model.py) with the selected package index. The
+adapter checks each asserted link against its owning module, then validates the
+export and annotations with the selected Logical Model shapes. A doubtful row
+adds the model membership and reports the doubt. The adapter skips its proposed
+links.
+
+From the repository root, set `bundle` to the assembled package directory and
+`out` to a new destination inside an existing directory. Run the sample with
+the [export and link table](../../batches/B61-logical-model/fixtures/er-studio).
+
+```sh usage=ds_business_process/ontology/logical-model/build_logical_model.py
+fixture=ds_business_process/batches/B61-logical-model/fixtures/er-studio
+uv run --no-project --with rdflib==7.6.0 --with pyshacl python ds_business_process/ontology/logical-model/build_logical_model.py \
+  --source "$bundle" --index "$bundle/package-index.json" \
+  --export "$fixture/example-export.ttl" --links "$fixture/example-links.csv" \
+  --model example-logical-model --title "An example logical model" \
+  --model-base https://example.org/logical-model/ --out "$out" --write
+```
+
+Use your deployment's model base IRI for real models. For a marked preview, give
+its index and pass `--preview`. Use `--verify` in place of `--write` to compare
+the files with a fresh build. Repeat the export, links, model and title
+arguments together to check several models for shared identities in one build.
+
+For a compound key, pass `--key-order` with the columns `model`, `key_shape`,
+`position` and `attribute`. List the attribute IRIs in declared order, starting
+at 1. The adapter checks that this is the same set declared by the export. To
+resolve local system or table bindings, pass their Turtle declarations with
+`--deployment-graph`. Keep those declarations in the deployment namespace.
+
+The output contains a byte copy of the export and a separate annotation graph.
+The adapter reads the export's key declarations and leaves execution of the
+vendor's uniqueness queries to the deployment.
 
 ## Replay the questions
 
