@@ -604,17 +604,21 @@ Out of scope: Trade negotiation and execution (Supply And Trading) | plan-period
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000105> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20851> ;
-    dcterms:source <https://www.energy.gov/sites/default/files/2023-08/Pipeline%20Backgrounder_FINAL_508.pdf> ;
+    dcterms:source <https://www.colpipe.com/wp-content/uploads/2026/07/Section-2-Informational-Topics-Jul-2026.pdf>,
+        <https://www.energy.gov/sites/default/files/2023-08/Pipeline%20Backgrounder_FINAL_508.pdf>,
+        <https://www.rrc.texas.gov/media/05rbswaj/200230.pdf>,
+        <https://www.rrc.texas.gov/media/gpkf2zsy/150.pdf> ;
     skos:altLabel "Nominations Management"@en ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000104> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en ;
+    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+        "Nomination information flows clarified under DSBP-DEC-0209."@en ;
     skos:definition "Prepare, submit, and manage volume nominations to pipelines, vessels, rail, and terminal operators — matching the short-term schedule to each carrier's cycles, batch specifications, and deadlines, and managing confirmations, revisions, and allocations through the cycle."@en ;
     skos:editorialNote "1.2's intake review of 2026-09-19. Nomination practice per the DOE backgrounder: shippers nominate to common carriers roughly monthly, movements schedule in multi-day cycles, batches are segregated or fungible per tariff specification; revision and allocation management is intra-cycle. Evidence is contextual — nomination frequency, tariffs, and cycle structures vary by carrier and are not asserted as this organization's model. 'Execute' is read as executing the nomination process, not the physical movement. APQC 20851 is an unrelated IT candidate."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000105" ;
     skos:prefLabel "Plan & Execute Nominations"@en ;
-    skos:scopeNote """Covers the shipper-side nomination process: translating planned movements into nominations per carrier tariff and cycle rules, including segregated versus fungible batch specifications and cycle deadlines; submitting, confirming, and revising nominations; managing carrier allocation and prorationing effects; and keeping the schedule aligned with confirmed nominations. Excludes the carrier's own pipeline scheduling and batching operation; excludes movement quantity decisions, owned by Product Scheduling (DSBP-P-000100); excludes physical transport, owned by Midstream and carriers.
-In scope: Prepare nominations per carrier cycles and specifications | submit, confirm, and revise nominations | manage carrier allocations and prorationing effects | align the schedule with confirmed nominations
+    skos:scopeNote """Covers the shipper-side nomination process: translating planned movements into nominations per carrier tariff and cycle rules, including segregated versus fungible batch specifications and cycle deadlines; submitting, confirming, and revising nominations; managing carrier allocation and prorationing effects; and keeping planned movements aligned with the carrier's schedule. A shipment nomination requests transport for a stated movement. The shipper records any separate carrier confirmation of allocated capacity and uses the carrier-issued schedule for expected movement timing. Excludes the carrier's own pipeline scheduling and batching operation; excludes movement quantity decisions, owned by Product Scheduling (DSBP-P-000100); excludes physical transport, owned by Midstream and carriers.
+In scope: Prepare nominations per carrier cycles and specifications | submit, confirm, and revise nominations | manage carrier allocations and prorationing effects | align planned movements with the carrier-issued schedule and applicable capacity confirmations
 Out of scope: Carrier pipeline scheduling and batching operation (carriers, Midstream) | movement quantity decisions (DSBP-P-000100) | physical transport (Midstream, carriers)"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
     dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/commercial> ;
@@ -622,10 +626,11 @@ Out of scope: Carrier pipeline scheduling and batching operation (carriers, Mids
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
     dsbp:keyInputFlow "batch specifications"@en,
         "carrier tariffs, cycles, and deadlines"@en,
-        "confirmed capacity"@en,
+        "carrier confirmation of allocated capacity, where applicable"@en,
+        "carrier-issued movement schedule"@en,
         "planned movements"@en ;
     dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/periodic> ;
-    dsbp:primaryOutputFlow "confirmed nominations aligned to the schedule"@en ;
+    dsbp:primaryOutputFlow "Submitted shipment nominations and their status aligned with the carrier-issued schedule and any applicable capacity confirmation."@en ;
     dsbp:primaryPurpose "Secure and maintain the carrier capacity the schedule needs, cycle by cycle."@en ;
     dsbp:responsibleDomain "Commercial & Marketing"@en ;
     dsbp:taxonomyLevel 5 .
@@ -17077,8 +17082,12 @@ Out of scope: Price, terms, and rebate determination (their owners) | tax positi
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000690> a skos:Concept ;
     dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
-    dcterms:source <https://www.ecfr.gov/current/title-49/section-195.401>,
+    dcterms:source <https://www.colpipe.com/wp-content/uploads/2026/07/Section-2-Informational-Topics-Jul-2026.pdf>,
+        <https://www.ecfr.gov/current/title-49/section-195.401>,
         <https://www.ecfr.gov/current/title-49/section-195.402>,
+        <https://www.energy.gov/sites/default/files/2023-08/Pipeline%20Backgrounder_FINAL_508.pdf>,
+        <https://www.rrc.texas.gov/media/05rbswaj/200230.pdf>,
+        <https://www.rrc.texas.gov/media/gpkf2zsy/150.pdf>,
         <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1506307/000150630726000011/kmi-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm>,
@@ -17086,13 +17095,16 @@ Out of scope: Price, terms, and rebate determination (their owners) | tax positi
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000682> ;
     skos:changeNote "Definition and scope note revised by batch B37 under DSBP-DEC-0112."@en,
         "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "Nomination information flows clarified under DSBP-DEC-0209."@en,
         "Revised by batch B39 under DSBP-DEC-0114."@en,
         "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;
     skos:definition "Provide pipeline transportation of crude oil and refined products under transportation agreements and tariffs, and operate and maintain the pipeline systems that carry them."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000690" ;
     skos:prefLabel "Pipeline Transportation Services"@en ;
-    skos:scopeNote "Covers the carrier's side: agreements and tariffs, shipment scheduling, billing, and the operation, maintenance and integrity of the pipelines. The shipper's side is DSBP-P-000393 Manage Product Transport Agreements, DSBP-P-000105 Plan & Execute Nominations, DSBP-P-000297 Perform Physical Movement Actualization and DSBP-P-000310 Settle Transportation and Storage Charges."@en ;
+    skos:scopeNote "Covers the carrier's side: agreements and tariffs, shipment scheduling, billing, and the operation, maintenance and integrity of the pipelines. The carrier uses shipper nominations to plan and sequence shipments. The carrier-issued movement schedule reports expected receipt or delivery timing and may include volumes. Where the governing rules provide for capacity allocation or confirmation, the carrier communicates that decision separately from the movement schedule. The shipper's side is DSBP-P-000393 Manage Product Transport Agreements, DSBP-P-000105 Plan & Execute Nominations, DSBP-P-000297 Perform Physical Movement Actualization and DSBP-P-000310 Settle Transportation and Storage Charges."@en ;
+    dsbp:keyInputFlow "shipper shipment nominations"@en ;
+    dsbp:primaryOutputFlow "Carrier-issued movement schedule and, where applicable, a separate capacity allocation or confirmation."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000694> a skos:Concept ;
@@ -18755,3 +18767,20 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     skos:hasTopConcept <https://w3id.org/ds-bp/ontology/process/DSBP-P-000676>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> .
 
+<https://www.colpipe.com/wp-content/uploads/2026/07/Section-2-Informational-Topics-Jul-2026.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "July 2026"@en ;
+    dcterms:publisher "Colonial Pipeline Company"@en ;
+    dcterms:title "Colonial Pipeline Section Two Informational Topics"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.rrc.texas.gov/media/05rbswaj/200230.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "TX No. 200.23.0 effective 2026-10-01"@en ;
+    dcterms:publisher "Plains Marketing, L.P."@en ;
+    dcterms:title "Plains Marketing Local Tariff TX No. 200.23.0"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.rrc.texas.gov/media/gpkf2zsy/150.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "No. 1.5.0 effective 2026-11-01"@en ;
+    dcterms:publisher "Enbridge Ingleside Oil Pipeline, LLC"@en ;
+    dcterms:title "Enbridge Ingleside Local Tariff No. 1.5.0"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .

@@ -1,0 +1,7 @@
+key,url,locator,passage,supports
+NOM-01,https://www.energy.gov/sites/default/files/2023-08/Pipeline%20Backgrounder_FINAL_508.pdf,page 3,Pipeline operators schedule shipments on their systems based on the nominations that shippers make.,The shipper submits the request and the carrier schedules shipments.
+NOM-02,https://www.colpipe.com/wp-content/uploads/2026/07/Section-2-Informational-Topics-Jul-2026.pdf,"section 2.3.3.1, page 2-9",a request for space to ship petroleum products from an origin location to a destination location,A nomination requests transport space.
+NOM-03,https://www.colpipe.com/wp-content/uploads/2026/07/Section-2-Informational-Topics-Jul-2026.pdf,section 2.3.5,"the date, time, and volume of deliveries",A carrier schedule gives delivery timing and volume.
+NOM-04,https://www.rrc.texas.gov/media/05rbswaj/200230.pdf,"page 3, definitions",Designation by a Shipper to the Pipeline Operator of an approximate quantity of Crude Petroleum for transportation,The shipper communicates an approximate requested quantity.
+NOM-05,https://www.rrc.texas.gov/media/05rbswaj/200230.pdf,Rule 41,will schedule the approximate time when Crude Petroleum offered for shipment will be received by Pipeline Operator,The carrier schedule may state estimated timing.
+NOM-06,https://www.rrc.texas.gov/media/gpkf2zsy/150.pdf,"Proration Policy section B, page 28",the scheduler will notify each Shipper of its confirmed allocated capacity,"When the governing tariff calls for it, the carrier issues a distinct capacity confirmation."
