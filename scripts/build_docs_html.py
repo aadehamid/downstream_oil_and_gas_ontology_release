@@ -162,6 +162,11 @@ def all_pages():
                           scope="DS_Business_Process ontology")
     module_guide.update(guide="ds_business_process/README.md", legacy_decision_nav=False)
     out.append(module_guide)
+    vocabulary_guide = single("ds_business_process/best-practices/controlled-vocabulary.md",
+                              "Collect terms, approve meanings and map local keys using source evidence.",
+                              scope="DS_Business_Process modeling")
+    vocabulary_guide.update(guide="ds_business_process/best-practices/README.md", legacy_decision_nav=False)
+    out.append(vocabulary_guide)
     for source, lead in {
         "regression/README.md": "Run the saved competency questions against an assembled package.",
         "validation/SHACL.md": "Check the release and its combined package shapes.",

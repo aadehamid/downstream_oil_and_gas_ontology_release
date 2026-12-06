@@ -10,6 +10,7 @@ Status: 66 of the 70 competency questions are locked and the other 4 moved to th
 - `registers/sources.md` and `registers/sources.csv`: the sources the build lists and cites, in one place, with the sources to confirm or replace flagged. `registers/build_source_register.py` writes both from the batches' source lists, the survey register and the working core; its test fails when they are stale.
 - `registers/baseline-manifests.csv`: the KPI Store 1.2 release manifests that check V1 keeps unchanged.
 - `validation/`: the release checks and their tests.
+- [Build and vocabulary guides](best-practices/README.md) explain how shared meanings become verified packages.
 - [Module guide](ontology/MODULES.md) lists the packages and shows how their graphs connect.
 - [Projection preflight](projection/README.md) checks whether the selected packages meet the Neo4j projection design rules.
 - `batches/`: one folder per batch, with its tests and any scripts it needs. `batches/batch_suite.py` lists the tests for `scripts/check.sh`, so a new batch adds its test in its own folder. `scripts/check-dsbp.sh` is the check before you push a change to this folder only. It leaves out a frozen batch's test only when `batches/frozen.sha256` lists it and every file the test read, the decision register and BUILD-STATUS among them, is unchanged; the newest batch's test still rebuilds the whole chain from B3 (DSBP-DEC-0103).

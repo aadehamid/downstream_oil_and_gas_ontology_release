@@ -1,0 +1,12 @@
+digraph Vocabulary {
+  graph [rankdir=TB, bgcolor="#ffffff", pad=0.25, nodesep=0.40, ranksep=0.45,
+         label="Controlled vocabulary workflow", labelloc=t, fontname="Helvetica", fontsize=24, fontcolor="#173444"];
+  node [shape=box, style="rounded,filled", fillcolor="#e8f1f5", color="#356274",
+        fontcolor="#173444", fontname="Helvetica", fontsize=16, margin="0.20,0.15", width=3.3];
+  edge [color="#356274", penwidth=1.4, arrowsize=0.8];
+  collect [label="Collect terms and evidence\nSource field, key and context"];
+  approve [label="Approve each meaning\nStable ID, label and scope"];
+  map [label="Map and test local keys\nRecord unresolved cases"];
+  release [label="Release and maintain\nVersion terms and mappings"];
+  collect -> approve -> map -> release;
+}
