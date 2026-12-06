@@ -337,6 +337,10 @@ WORKING = re.compile(r"not quoted here|before the build|before release|held if n
                      r"|[Nn]eeds (?:one|the current)|could not be opened|snippets?\b|gap-fill|sweep|\bISO \d|scope note"
                      r" names|SASB text read from|settled by the owner|metric code is in|was dropped|\bverified\b|is shipped"
                      r"|[Dd]eprecated after|1\.2(?:'s)? (?:\w+ )?planners|Further properties", re.I)
+VERSION_WORKING_NOTE = re.compile(
+    r"\b(?:accessed|retrieved|consulted|viewed|as read|search date|in (?:a )?snippet|at build|to confirm)\b"
+    r"|\bread (?:on )?\d{4}-\d{2}-\d{2}\b", re.I,
+)
 NUMBER = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten"}
 # Whole-phrase rewrites, applied before the general rules, where those would leave a sentence that misleads.
 TEXT_FIXES = [
@@ -722,8 +726,7 @@ def gap_table(labels: list[str], core: rdflib.Graph | None = None) -> dict[str, 
     """Each missing process once, by its name case folded: its name in title case, as the core's labels are, and the
     proposed ID, level and parent that any of the research's labels for it gives. The research labels some missing
     processes in two ways (\"Operate refinery process units (L2 under Refining)\", \"Operate Refinery Process Units
-    (proposed C2-UNITS, L2 under Refining)\"); one name keeps the re-pointing to one process. A level the labels do not
-    give is one below the parent's, when the parent is itself a missing process."""
+    (proposed C2-UNITS, L2 under Refining)\"); one name keeps the re-pointing to one process. A resolved parent sets the child one level below it. Core levels take precedence over proposed levels."""
     table: dict[str, dict] = {}
     for label in sorted({x for x in labels if x}):
         name = gap_name(label)
@@ -960,11 +963,10 @@ def build_module(quotes: dict[str, dict], core: rdflib.Graph) -> tuple[rdflib.Gr
             if tested:
                 g.add((c, DS.classificationTest, Literal(v[3], lang="en")))
             if c == DS["measure-nature/market"]:
+                g.add((c, DCTERMS.source, src("WH1")))
                 g.add((c, SKOS.editorialNote, Literal(
-                    "Its anchor, IOSCO's principles for oil price reporting agencies, covers prices. The words \"or "
-                    "another statistic formed by a market as a whole, such as open interest\" rest on the CFTC's "
-                    "Commitments of Traders explanatory notes, read as search-result excerpts only; a quote from the "
-                    "opened page is owed.", lang="en")))
+                    "The CFTC defines open interest as the total of outstanding futures and option contracts.",
+                    lang="en")))
         return sc
 
     scheme_path = {"MeasureNature": "measure-nature", "MeasureRole": "measure-role", "Direction": "direction",
@@ -1190,11 +1192,14 @@ def build_module(quotes: dict[str, dict], core: rdflib.Graph) -> tuple[rdflib.Gr
 
 
 def module_text_problems(g: rdflib.Graph) -> list[str]:
-    """Each literal of the module outside its source records that names a company, cites an evidence ID or a decision
-    label, or holds a working note."""
+    """Check working text separately from bibliographic metadata."""
     records = set(g.subjects(RDF.type, DCTERMS.BibliographicResource))
-    return [f"{s} {p}: {x}" for s, p, o in g if isinstance(o, Literal) and s not in records
-            and p != DCTERMS.bibliographicCitation for x in text_problems(str(o))]
+    errors = [f"{s} {p}: {x}" for s, p, o in g if isinstance(o, Literal) and s not in records
+              and p != DCTERMS.bibliographicCitation for x in text_problems(str(o))]
+    errors.extend(f"{source} {DCTERMS.hasVersion}: access or working note in the publication version"
+                  for source in records for version in g.objects(source, DCTERMS.hasVersion)
+                  if VERSION_WORKING_NOTE.search(str(version)))
+    return errors
 
 
 def load_baseline() -> rdflib.Graph:
@@ -1567,15 +1572,22 @@ def pending_row(p: dict, table: dict[str, dict]) -> dict:
 def with_parent_status(rows: list[dict], core: rdflib.Graph) -> list[dict]:
     """Where each target's parent is: in the core, among the targets in this file, or proposed
     elsewhere in the research and in neither yet; a "(proposed ID)" in the parent's name moves to the status."""
-    core_labels = {str(o) for s, _ in core.subject_objects(DS.taxonomyLevel) for o in core.objects(s, SKOS.prefLabel)}
-    missing = {r["gap_process"] for r in rows}
+    core_labels = {str(label).casefold(): str(label) for entity, _ in core.subject_objects(DS.taxonomyLevel)
+                   for label in core.objects(entity, SKOS.prefLabel)}
+    missing = {row["gap_process"].casefold(): row["gap_process"] for row in rows}
     out = []
-    for r in rows:
-        parent, proposed = proposed_parent(r["proposed_parent"])
-        status = ("" if not parent else "core" if parent in core_labels else "target in this file"
-                  if parent in missing else "proposed elsewhere" + (f" ({proposed})" if proposed else "")
-                  + ", in neither the core nor this file")
-        out.append({**r, "proposed_parent": parent, "parent_status": status})
+    for row in rows:
+        parent, proposed = proposed_parent(row["proposed_parent"])
+        folded = parent.casefold()
+        if folded in core_labels:
+            parent, status = core_labels[folded], "core"
+        elif folded in missing:
+            parent, status = missing[folded], "target in this file"
+        elif parent:
+            status = "proposed elsewhere" + (f" ({proposed})" if proposed else "") + ", in neither the core nor this file"
+        else:
+            status = ""
+        out.append({**row, "proposed_parent": parent, "parent_status": status})
     return out
 
 

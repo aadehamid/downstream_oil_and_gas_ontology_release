@@ -383,6 +383,7 @@ https://w3id.org/ds-bp/ontology/logicalKeyKind,http://purl.org/dc/terms/source,h
 https://w3id.org/ds-bp/ontology/measure-nature/data-quality,http://purl.org/dc/terms/source,https://www.w3.org/TR/vocab-dqv/,Data on the Web Best Practices: Data Quality Vocabulary (DQV)
 https://w3id.org/ds-bp/ontology/measure-nature/financial,http://purl.org/dc/terms/source,https://www.ecfr.gov/current/title-17/chapter-II/part-244/section-244.101,17 CFR 244.101 Definitions (Regulation G)
 https://w3id.org/ds-bp/ontology/measure-nature/forecast,http://purl.org/dc/terms/source,https://eia.gov/outlooks/aeo/pdf/AEO_Narrative.pdf,Annual Energy Outlook 2026 Narrative
+https://w3id.org/ds-bp/ontology/measure-nature/market,http://purl.org/dc/terms/source,https://www.cftc.gov/MarketReports/CommitmentsofTraders/ExplanatoryNotes/index.htm,Explanatory Notes
 https://w3id.org/ds-bp/ontology/measure-nature/market,http://purl.org/dc/terms/source,https://www.iosco.org/library/pubdocs/pdf/IOSCOPD391.pdf,Principles for Oil Price Reporting Agencies - Final Report
 https://w3id.org/ds-bp/ontology/measure-nature/observation,http://purl.org/dc/terms/source,https://www.w3.org/TR/vocab-ssn/,Semantic Sensor Network Ontology (SSN/SOSA)
 https://w3id.org/ds-bp/ontology/measure-nature/operational,http://purl.org/dc/terms/source,https://govinfo.gov/content/pkg/FR-2020-02-25/pdf/2020-02296.pdf,"Commission Guidance on MD&A (Release 33-10751; 34-88094; FR-87), 85 FR 10568"
