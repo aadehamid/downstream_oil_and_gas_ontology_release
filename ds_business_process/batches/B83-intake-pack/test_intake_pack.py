@@ -23,7 +23,9 @@ def test_offline_form_and_workbook_share_the_release_choices(tmp_path, monkeypat
     monkeypatch.setattr(render_pack.build_picklists, "build", lambda *args, **kwargs: built)
     output = source / "intake"
     render_pack.render(source, index, output)
-    assert {p.name for p in output.iterdir()} == render_pack.FILES
+    assert {p.relative_to(output).as_posix() for p in output.rglob("*") if p.is_file()} == render_pack.FILES
+    for name in render_pack.EXAMPLES:
+        assert answers.read_json(output / name).catalogue_version == cat.version
     saved = json.loads((output / "pick-lists.json").read_bytes())
     assert saved["lists"]["measure-natures"] == built["lists"]["measure-natures"]
     html = (output / render_pack.HTML).read_text()
@@ -49,7 +51,7 @@ def test_offline_form_and_workbook_share_the_release_choices(tmp_path, monkeypat
                                "answers": {"4.1": "yes", classification.MEASURE_NATURE: classification.MARKET}})
     assert record.answers[classification.MEASURE_NATURE] == classification.MARKET
     render_pack.render(source, index, output, verify=True)
-    for name in (render_pack.HTML, build.ARCHITECT, build.EXPLAINER):
+    for name in (render_pack.HTML, build.ARCHITECT, build.EXPLAINER, *render_pack.EXAMPLES):
         artifact = output / name
         original = artifact.read_bytes()
         artifact.write_text("stale", encoding="utf-8")

@@ -12,10 +12,17 @@ if __name__ == "__main__" and not __package__:
 from ds_business_process.intake import build_picklists, classification
 from kpi_store.intake import build as guide, catalogue, page, picklists, workbook
 
-INPUTS = ("catalogue.toml", "settings.toml", "answers.schema.json", "how-to-use-the-form.html")
+INPUTS = ("README.md", "catalogue.toml", "settings.toml", "answers.schema.json", "how-to-use-the-form.html")
 HTML = "kpi-intake-form.html"
 XLSX = "kpi-intake-form.xlsx"
-FILES = {*INPUTS, HTML, XLSX, picklists.FILE, guide.EXPLAINER, guide.ARCHITECT}
+EXAMPLES = (
+    "examples/customer.domain-activation.json",
+    "examples/sample-blend-planning.process-map-request.json",
+    "examples/sample-equipment-terms.new-module.json",
+    "examples/sample-pricing-coordinator.process-map-request.json",
+    "examples/sample-products.new-module.json",
+)
+FILES = {*INPUTS, *EXAMPLES, HTML, XLSX, picklists.FILE, guide.EXPLAINER, guide.ARCHITECT}
 
 
 def load_selection(source, index, *, preview=False):
@@ -37,7 +44,7 @@ def render(source, index, output, *, preview=False, verify=False):
         raise ValueError("Use a new output directory to build, or a regular pack directory with --verify.")
     cat, built = load_selection(source, index, preview=preview)
 
-    outputs = {name: (HERE / name).read_bytes() for name in INPUTS}
+    outputs = {name: verifier.read_regular(HERE / name) for name in (*INPUTS, *EXAMPLES)}
     outputs[picklists.FILE] = picklists.dumps(built).encode("utf-8")
     outputs[HTML] = page.render(cat, built, {}).encode("utf-8")
     outputs[guide.EXPLAINER] = guide.explainer_text(cat).encode("utf-8")
@@ -67,7 +74,8 @@ def render(source, index, output, *, preview=False, verify=False):
     ).encode("utf-8")
     book = workbook.build(cat, built["lists"], {})
     if verify:
-        if {path.name for path in output.iterdir()} != FILES:
+        paths = {path.relative_to(output).as_posix() for path in output.rglob("*")}
+        if paths != FILES | {"examples"}:
             raise ValueError("The intake pack inventory differs from the expected files.")
         for name, expected in outputs.items():
             if verifier.read_regular(output / name) != expected:
@@ -78,7 +86,7 @@ def render(source, index, output, *, preview=False, verify=False):
     else:
         with TemporaryDirectory(prefix="intake-pack-", dir=output.parent) as folder:
             stage = Path(folder) / "intake"
-            stage.mkdir()
+            (stage / "examples").mkdir(parents=True)
             for name, content in outputs.items():
                 (stage / name).write_bytes(content)
             workbook.save(book, stage / XLSX)

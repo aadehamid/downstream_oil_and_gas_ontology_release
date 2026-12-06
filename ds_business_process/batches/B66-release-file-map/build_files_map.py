@@ -29,7 +29,12 @@ VIEWER_OUTPUTS = {
 VIEWER_MIGRATIONS = {"viewer/index.html", "horoi_viewer/index.html", "horoi_viewer/build.json"}
 INTAKE_MIGRATIONS = {
     "kpi-intake-form.html", "kpi-intake-form.xlsx", "pick-lists.json",
-    "for-the-architect.md", "what-we-will-ask-you.md",
+    "README.md", "for-the-architect.md", "what-we-will-ask-you.md",
+    "examples/customer.domain-activation.json",
+    "examples/sample-blend-planning.process-map-request.json",
+    "examples/sample-equipment-terms.new-module.json",
+    "examples/sample-pricing-coordinator.process-map-request.json",
+    "examples/sample-products.new-module.json",
 }
 PROJECTION_MIGRATIONS = {
     "business_architecture/ontology/projection/inferred.nt": "projection/offline/inferred.nt",

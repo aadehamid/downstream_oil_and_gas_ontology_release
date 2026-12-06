@@ -1,4 +1,10 @@
-# Intake pick lists
+# Measure and ontology intake
+
+Use the browser form or Excel workbook to record a measure or request a change to
+the ontology. See the [offline guide](how-to-use-the-form.html) for the steps.
+Build and check the pack from the repository that produced the release.
+
+## Build the pick lists
 
 Build the intake choices from the reviewed 1.0 package index. Use the same
 assembled package tree that the index was built from.
@@ -51,9 +57,16 @@ the checker could not read or verify its inputs. Save the printed report with
 the answer file. A report records the intake disposition and applies no
 ontology change.
 
-Try the [sample blend planning request](examples/sample-blend-planning.process-map-request.json)
-with the same command. Its parent process comes from the release. Its source
-description and signatures are fictional.
+## Practice with a filled form
+
+Run the same check on any of these JSON files. The requests, source descriptions
+and signatures are fictional. Choices that refer to the ontology use 1.0 terms.
+
+- [Customer domain activation](examples/customer.domain-activation.json)
+- [Blend planning process request](examples/sample-blend-planning.process-map-request.json)
+- [Pricing coordinator role request](examples/sample-pricing-coordinator.process-map-request.json)
+- [Equipment vocabulary module](examples/sample-equipment-terms.new-module.json)
+- [Product reference table module](examples/sample-products.new-module.json)
 
 A table request on the Reference item form uses the `catalog.schema.table` naming convention.
 Enter the name from your deployment. The checker verifies the form and leaves
