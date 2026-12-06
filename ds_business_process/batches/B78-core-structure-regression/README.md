@@ -17,9 +17,11 @@ The predecessor JSON file also carries field data that needs its own migration t
 
 ### System assignments in the predecessor process map
 
-The [system field ledger](../../migration/process-authority-system-fields.csv) traces each of the 165 system lists and 20 Salesforce product lists to its JSON pointer in the protected predecessor. Each row also identifies the predecessor process and, when one exists, its current Core process. The original values are kept in the protected file. The row's value count covers the entire list.
+The [system field ledger](../../migration/process-authority-system-fields.csv) traces 165 `systems` lists and 20 `salesforce` lists in `business_architecture/business_process/downstream_process_map.json` at protected commit `ddf6b68b614c8ae5cdaeb935fe435562bf2678d0`. The first field includes systems, working documents and manual or unresolved entries. The second field holds candidate implementation options from more than one vendor. The ledger names the JSON pointer, archived process and current Core process when available. The original values stay in the protected file.
 
-DSBP-DEC-0105 carries industry capabilities into the System module when public evidence links the capability to the work. Legacy system assignments and commercial product suggestions stay in the predecessor as implementation context or research leads. One link has a reference successor. Sanctions screening supports the KYC process, and the System module cites the vendor's public page for its labelled example. The ledger traces that capability and the test checks its process link. [System migration decision](../B30-system-module/README.md)
+DSBP-DEC-0105 governs the System module's treatment of `systems`. A public source supports the definition of each reference capability. A public source tying the work to the capability supports adding a process link. DSBP-DEC-0034 supplies the general rule for the `salesforce` entries. The reference uses off-the-shelf products as labelled examples of generic capabilities.
+
+The KYC row traces an archived product assignment and a related reference capability. The independently justified reference link connects sanctions screening to KYC. The capability cites OFAC's published guidance. The System graph uses the vendor page as the labelled product example. [System migration decision](../B30-system-module/README.md)
 
 ### Responsibility assignments
 

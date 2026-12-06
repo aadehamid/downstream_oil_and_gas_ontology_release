@@ -9,13 +9,13 @@ import subprocess
 import sys
 
 import pytest
-from rdflib import Graph, Namespace, URIRef
-from rdflib.namespace import RDF, SKOS
+from rdflib import Graph, Literal, Namespace, URIRef
+from rdflib.namespace import DCTERMS, RDF, RDFS, SKOS
 
 BATCH = Path(__file__).resolve().parent
 sys.path.insert(0, str(BATCH.parent / "B66-release-file-map"))
 try:
-    from build_files_map import BASELINE, PROJECT, REPO, committed_blob
+    from build_files_map import BASELINE, PROJECT, REPO, committed_blob, verify_commit
 finally:
     sys.path.pop(0)
 
@@ -27,6 +27,7 @@ STREAMS = ("value_stream_commercial_lifecycle.json", "value_stream_order_to_cash
 
 
 def predecessor(path):
+    verify_commit(REPO, BASELINE)
     return committed_blob(REPO, BASELINE, str(path.as_posix()))
 
 
@@ -50,7 +51,7 @@ def test_predecessor_integrity_suite_replays_at_the_frozen_commit(tmp_path, brok
         destination.write_bytes(predecessor(path))
     if broken:
         target = tmp_path / OLD_AUTHORITY / TREE
-        doc = json.loads(target.read_bytes())
+        doc = json.loads(target.read_text(encoding="utf-8"))
         doc[0]["children"][0]["id"] = doc[0]["children"][1]["id"]
         target.write_text(json.dumps(doc), encoding="utf-8")
     result = subprocess.run([sys.executable, "-B", str(tmp_path / OLD_TEST)],
@@ -68,7 +69,7 @@ def test_predecessor_integrity_suite_replays_at_the_frozen_commit(tmp_path, brok
 def predecessor_processes():
     frozen_core = Path("business_architecture/ontology/releases/core/2.4.0/core.ttl")
     graph = Graph().parse(BytesIO(predecessor(frozen_core)), format="turtle")
-    old_map = json.loads(predecessor(OLD_AUTHORITY / TREE))
+    old_map = json.loads(predecessor(OLD_AUTHORITY / TREE).decode("utf-8"))
     with (PROJECT / "migration/core-process-map.csv").open(newline="", encoding="utf-8") as stream:
         rows = list(csv.DictReader(stream))
     dispositions = {row["baseline_iri"]: row for row in rows}
@@ -95,7 +96,7 @@ def predecessor_processes():
 
 def test_every_predecessor_map_node_and_gap_target_has_one_core_disposition(predecessor_processes):
     active = {
-        row["iri"] for _, row in located_nodes(json.loads((PROJECT / "process-authority" / TREE).read_bytes()))
+        row["iri"] for _, row in located_nodes(json.loads((PROJECT / "process-authority" / TREE).read_text(encoding="utf-8")))
     }
     for _, _, row in predecessor_processes:
         if row["status"] == "excluded":
@@ -110,7 +111,7 @@ def test_every_predecessor_map_node_and_gap_target_has_one_core_disposition(pred
     assert len(by_id) == 697
 
     for filename in STREAMS:
-        stream = json.loads(predecessor(OLD_AUTHORITY / filename))
+        stream = json.loads(predecessor(OLD_AUTHORITY / filename).decode("utf-8"))
         for entry in stream["gapAnalysis"]:
             for old_id in entry["closestProcessIds"]:
                 assert by_id[old_id]["status"] in {
@@ -118,40 +119,142 @@ def test_every_predecessor_map_node_and_gap_target_has_one_core_disposition(pred
                 }
 
 
-def test_each_predecessor_system_field_has_one_disposition(predecessor_processes):
-    fields = {"systems", "salesforce"}
-    expected = {
+@pytest.fixture(scope="module")
+def expected_system_fields(predecessor_processes):
+    return {
         f"{pointer}/{field}": (record[field], disposition)
-        for pointer, record, disposition in predecessor_processes for field in fields & record.keys()
+        for pointer, record, disposition in predecessor_processes
+        for field in ("systems", "salesforce") if field in record
     }
-    with (PROJECT / "migration/process-authority-system-fields.csv").open(newline="", encoding="utf-8") as stream:
-        ledger = list(csv.DictReader(stream))
-    indexed = {row["pointer"]: row for row in ledger}
-    assert len(indexed) == len(ledger) == 185
-    assert indexed.keys() == expected.keys()
 
-    dsbp = Namespace("https://w3id.org/ds-bp/ontology/")
-    graph = Graph().parse(PROJECT / "ontology/system/system.ttl")
-    supported = []
-    for pointer, (values, disposition) in expected.items():
-        row = indexed[pointer]
-        assert row["baseline_process"] == disposition["baseline_iri"]
-        assert row["reference_process"] == disposition["new_iri"]
-        assert row["value_count"] == str(len(values))
-        assert row["basis"] == "DSBP-DEC-0105"
-        if row["status"] == "reference-capability":
-            supported.append(row["capability"])
-            assert pointer.endswith("/systems")
-            assert values == ["Bridger Insight"]
-            capability = URIRef(row["capability"])
-            assert (capability, RDF.type, dsbp.SystemCapability) in graph
-            assert (capability, dsbp.capabilityUsedIn, URIRef(row["reference_process"])) in graph
-            example = URIRef("https://lexisnexisrisk.com/en-us/business-services/products/bridger-insight-xg")
-            assert (capability, SKOS.example, example) in graph
+
+SYSTEM_FIELD_COLUMNS = (
+    "predecessor_commit", "predecessor_file", "pointer", "baseline_process",
+    "reference_process", "value_count", "status", "capability", "basis",
+)
+SYSTEM_FIELDS_PATH = PROJECT / "migration/process-authority-system-fields.csv"
+SYSTEM_PATH = PROJECT / "ontology/system/system.ttl"
+DS = Namespace("https://w3id.org/ds-bp/ontology/")
+SCREENING = DS["system-capability/sanctions-screening"]
+KYC = DS["process/DSBP-P-000624"]
+OFAC = URIRef("https://ofac.treasury.gov/faqs/topic/1631")
+VENDOR_EXAMPLE = URIRef("https://lexisnexisrisk.com/en-us/business-services/products/bridger-insight-xg")
+
+
+def check_system_field_trace(expected, path, system, active):
+    with path.open(newline="", encoding="utf-8") as stream:
+        reader = csv.DictReader(stream)
+        assert tuple(reader.fieldnames or ()) == SYSTEM_FIELD_COLUMNS, "system field columns"
+        rows = list(reader)
+    assert all(None not in row and None not in row.values() for row in rows), "system field row width"
+    assert [row["pointer"] for row in rows] == list(expected), "system field pointer order and coverage"
+    counts = Counter()
+    related = []
+    current_processes = set()
+    for row in rows:
+        pointer = row["pointer"]
+        values, disposition = expected[pointer]
+        field = pointer.rsplit("/", 1)[-1]
+        counts[field] += 1
+        assert row["predecessor_commit"] == BASELINE, "system field commit"
+        assert row["predecessor_file"] == (OLD_AUTHORITY / TREE).as_posix(), "system field source path"
+        assert row["baseline_process"] == disposition["baseline_iri"], "system field predecessor process"
+        assert row["reference_process"] == disposition["new_iri"], "system field reference process"
+        assert isinstance(values, list) and values and all(isinstance(v, str) and v.strip() for v in values)
+        assert row["value_count"] == str(len(values)), "system field value count"
+        assert row["basis"] == ("DSBP-DEC-0034" if field == "salesforce" else "DSBP-DEC-0105"), "system field basis"
+        if row["reference_process"]:
+            current_processes.add(URIRef(row["reference_process"]))
+        if row["status"] == "predecessor-with-related-capability":
+            assert field == "systems" and values == ["Bridger Insight"] and row["reference_process"] == str(KYC)
+            assert str(KYC) in active, "active KYC process"
+            assert row["capability"] == str(SCREENING), "related capability"
+            related.append((SCREENING, KYC))
         else:
-            assert row["status"] == "predecessor-only"
-            assert not row["capability"]
-    assert supported == [str(dsbp["system-capability/sanctions-screening"])]
+            assert row["status"] == "predecessor-only" and not row["capability"], "recorded system disposition"
+    assert counts == {"systems": 165, "salesforce": 20}
+    assert related == [(SCREENING, KYC)]
+    assert {(cap, target) for cap, target in system.subject_objects(DS.capabilityUsedIn)
+            if target in current_processes} == set(related), "current capability links in the traced processes"
+    assert (SCREENING, RDF.type, DS.SystemCapability) in system
+    assert (SCREENING, DCTERMS.source, OFAC) in system, "public capability source"
+    assert (SCREENING, DCTERMS.source, VENDOR_EXAMPLE) not in system, "vendor example provenance"
+    assert (SCREENING, SKOS.example, VENDOR_EXAMPLE) in system
+    assert (VENDOR_EXAMPLE, RDFS.label, Literal("LexisNexis Bridger Insight XG", lang="en")) in system
+
+
+@pytest.fixture(scope="module")
+def system_field_graphs():
+    system = Graph().parse(SYSTEM_PATH)
+    core = json.loads((PROJECT / "process-authority" / TREE).read_text(encoding="utf-8"))
+    return system, {row["iri"] for _, row in located_nodes(core)}
+
+
+def test_each_predecessor_system_field_has_one_disposition(expected_system_fields, system_field_graphs):
+    check_system_field_trace(expected_system_fields, SYSTEM_FIELDS_PATH, *system_field_graphs)
+
+
+@pytest.mark.parametrize(("column", "value", "message"), [
+    ("pointer", "/0/systems", "pointer order"),
+    ("reference_process", str(KYC), "reference process"),
+    ("value_count", "0", "value count"),
+    ("basis", "DSBP-DEC-0000", "basis"),
+    ("capability", str(DS.unknown), "related capability"),
+])
+def test_reject_an_altered_system_field(expected_system_fields, system_field_graphs, tmp_path, column, value, message):
+    with SYSTEM_FIELDS_PATH.open(newline="", encoding="utf-8") as stream:
+        rows = list(csv.DictReader(stream))
+    index = next(i for i, row in enumerate(rows) if row["capability"]) if column == "capability" else 0
+    assert rows[index][column] != value
+    rows[index][column] = value
+    broken = tmp_path / "system-fields.csv"
+    with broken.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=SYSTEM_FIELD_COLUMNS)
+        writer.writeheader()
+        writer.writerows(rows)
+    with pytest.raises(AssertionError, match=message):
+        check_system_field_trace(expected_system_fields, broken, *system_field_graphs)
+
+
+def test_reject_missing_system_evidence(expected_system_fields, system_field_graphs):
+    graph, active = system_field_graphs
+    broken = Graph() + graph
+    broken.remove((SCREENING, DCTERMS.source, OFAC))
+    with pytest.raises(AssertionError, match="public capability source"):
+        check_system_field_trace(expected_system_fields, SYSTEM_FIELDS_PATH, broken, active)
+
+
+def test_reject_untraced_system_capability_link(expected_system_fields, system_field_graphs):
+    graph, active = system_field_graphs
+    broken = Graph() + graph
+    process = DS["process/DSBP-P-000401"]
+    broken.add((SCREENING, DS.capabilityUsedIn, process))
+    with pytest.raises(AssertionError, match="current capability links"):
+        check_system_field_trace(expected_system_fields, SYSTEM_FIELDS_PATH, broken, active)
+
+
+@pytest.mark.parametrize("defect", ["header", "wide row", "reordered rows"])
+def test_reject_invalid_system_field_csv(expected_system_fields, system_field_graphs, tmp_path, defect):
+    lines = SYSTEM_FIELDS_PATH.read_text(encoding="utf-8").splitlines()
+    if defect == "header":
+        lines[0] = lines[0].replace("pointer", "unknown_column")
+        message = "system field columns"
+    elif defect == "wide row":
+        lines[1] += ",extra"
+        message = "system field row width"
+    else:
+        lines[1], lines[2] = lines[2], lines[1]
+        message = "pointer order"
+    broken = tmp_path / "system-fields.csv"
+    broken.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    with pytest.raises(AssertionError, match=message):
+        check_system_field_trace(expected_system_fields, broken, *system_field_graphs)
+
+
+def test_a_symbolic_baseline_cannot_supply_predecessor_bytes(monkeypatch):
+    monkeypatch.setattr(sys.modules[__name__], "BASELINE", "HEAD")
+    with pytest.raises(ValueError, match="Selection must name a Git commit directly"):
+        predecessor(OLD_AUTHORITY / TREE)
 
 
 @pytest.fixture(scope="module")
