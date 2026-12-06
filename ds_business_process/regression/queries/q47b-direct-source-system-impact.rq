@@ -12,12 +12,17 @@ SELECT DISTINCT ?system ?database ?databaseVersion ?affectedAsset ?affectedVersi
   {
     ?affectedVersion (prov:wasDerivedFrom|prov:wasRevisionOf|prov:wasQuotedFrom|prov:hadPrimarySource) ?databaseVersion .
   } UNION {
-    ?affectedVersion (prov:qualifiedDerivation|prov:qualifiedRevision|prov:qualifiedQuotation|prov:qualifiedPrimarySource) ?derivation .
-    ?derivation prov:entity ?databaseVersion .
-    FILTER EXISTS {
-      VALUES ?kind { prov:Derivation prov:Revision prov:Quotation prov:PrimarySource }
-      ?derivation a/rdfs:subClassOf* ?kind .
+    VALUES (?qualifiedProperty ?kind) {
+      (prov:qualifiedDerivation prov:Derivation)
+      (prov:qualifiedDerivation prov:Revision)
+      (prov:qualifiedDerivation prov:Quotation)
+      (prov:qualifiedDerivation prov:PrimarySource)
+      (prov:qualifiedRevision prov:Revision)
+      (prov:qualifiedQuotation prov:Quotation)
+      (prov:qualifiedPrimarySource prov:PrimarySource)
     }
+    ?affectedVersion ?qualifiedProperty ?derivation .
+    ?derivation prov:entity ?databaseVersion ; a/rdfs:subClassOf* ?kind .
     FILTER NOT EXISTS {
       ?derivation prov:hadActivity ?activity .
       FILTER NOT EXISTS { ?affectedVersion prov:wasGeneratedBy ?activity }

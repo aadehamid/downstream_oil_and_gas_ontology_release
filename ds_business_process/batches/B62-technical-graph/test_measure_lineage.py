@@ -39,6 +39,9 @@ def test_reported_measure_lineage_requires_a_derivation_for_each_input():
     assert answers() == expected
     graph.remove((EX.publishedOutput, PROV.qualifiedDerivation, association))
     graph.add((EX.publishedOutput, PROV.qualifiedRevision, association))
+    graph.set((association, RDF.type, PROV.Quotation))
+    assert EX.qualifiedInput not in {row.input for row in graph.query(query)}
+    graph.set((association, RDF.type, EX.RecordedRevision))
     assert answers() == expected
 
     unnamed = BNode()
@@ -210,6 +213,14 @@ def test_observed_impact_distinguishes_direct_derivation_from_reachability():
     graph.set((derivation, PROV.hadActivity, EX.differentRun))
     without_qualified = {row for row in expected if row[1] != str(EX.qualifiedInput)}
     assert answers() == without_qualified
+    graph.remove((derivation, PROV.hadActivity, None))
+    graph.remove((EX.publishedOutput, PROV.qualifiedDerivation, derivation))
+    graph.add((EX.publishedOutput, PROV.qualifiedRevision, derivation))
+    graph.set((derivation, RDF.type, PROV.Quotation))
+    assert answers() == without_qualified
+    graph.set((derivation, RDF.type, PROV.Revision))
+    assert answers() == expected
+    graph.set((derivation, PROV.hadActivity, EX.differentRun))
 
     # A separate valid path still connects the qualified input to the downstream version.
     graph.add((EX.otherOutput, PROV.wasDerivedFrom, EX.qualifiedInput))
@@ -257,6 +268,9 @@ def test_direct_source_system_impact_requires_recorded_version_derivation():
     assert answers() == sorted(expected)
     graph.remove((ex.quantityVersion, PROV.qualifiedDerivation, derivation))
     graph.add((ex.quantityVersion, PROV.qualifiedRevision, derivation))
+    graph.set((derivation, RDF.type, PROV.Quotation))
+    assert len(answers()) == 1
+    graph.set((derivation, RDF.type, ex.RecordedRevision))
     assert answers() == sorted(expected)
     graph.add((ex.quantityVersion, PROV.wasDerivedFrom, ex.meteringSnapshot))
     assert answers() == sorted(expected)

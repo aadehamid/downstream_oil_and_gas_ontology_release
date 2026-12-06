@@ -501,7 +501,7 @@ def test_question_displays_named_graph_labels_unbound_values_and_full_count(tmp_
     ]
 
 
-def test_question_inspection_uses_the_prepared_graph(tmp_path, capsys):
+def test_question_inspection_uses_the_prepared_graph(tmp_path, capsys, monkeypatch):
     for name in ("queries", "preparations", "answers"):
         (tmp_path / name).mkdir()
     query = tmp_path / "queries/inspect.rq"
@@ -520,6 +520,9 @@ def test_question_inspection_uses_the_prepared_graph(tmp_path, capsys):
     assert capsys.readouterr().out.splitlines()[-3:] == ["1 row(s)", "  asset", "  urn:reported"]
     case = {"modules": ["sample"], "queries": ["inspect"]}
     assert replay.case_findings(case, {"sample": graph}, tmp_path) == []
+    monkeypatch.chdir(query.parent)
+    replay.show_question(graph, query.relative_to(query.parent), limit=10)
+    assert capsys.readouterr().out.splitlines()[-3:] == ["1 row(s)", "  asset", "  urn:reported"]
 
     preparation.write_text("SELECT * WHERE { ?s ?p ?o }", encoding="utf-8")
     with pytest.raises(ValueError, match="question preparation must return a CONSTRUCT graph"):

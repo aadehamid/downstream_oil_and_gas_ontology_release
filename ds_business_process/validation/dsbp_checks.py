@@ -1312,7 +1312,7 @@ def answer_rows(graph: rdflib.Graph, query: str) -> tuple[list[str], list[tuple]
 
 def question_graph(graph: rdflib.Graph, query: Path) -> rdflib.Graph:
     """Build the temporary CONSTRUCT result when the question supplies a preparation query."""
-    folder = query.parent.parent / "preparations"
+    folder = query.resolve().parent.parent / "preparations"
     preparation = folder / query.name
     for line in query.read_text(encoding="utf-8").splitlines():
         if line.startswith("# Prepare: "):

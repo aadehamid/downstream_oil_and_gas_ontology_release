@@ -13,12 +13,17 @@ SELECT DISTINCT ?report ?measure ?output ?run ?input ?asset WHERE {
   OPTIONAL {
     { ?output (prov:wasDerivedFrom|prov:wasRevisionOf|prov:wasQuotedFrom|prov:hadPrimarySource) ?input . }
     UNION {
-      ?output (prov:qualifiedDerivation|prov:qualifiedRevision|prov:qualifiedQuotation|prov:qualifiedPrimarySource) ?derivation .
-      ?derivation prov:entity ?input .
-      FILTER EXISTS {
-        VALUES ?kind { prov:Derivation prov:Revision prov:Quotation prov:PrimarySource }
-        ?derivation a/rdfs:subClassOf* ?kind .
+      VALUES (?qualifiedProperty ?kind) {
+        (prov:qualifiedDerivation prov:Derivation)
+        (prov:qualifiedDerivation prov:Revision)
+        (prov:qualifiedDerivation prov:Quotation)
+        (prov:qualifiedDerivation prov:PrimarySource)
+        (prov:qualifiedRevision prov:Revision)
+        (prov:qualifiedQuotation prov:Quotation)
+        (prov:qualifiedPrimarySource prov:PrimarySource)
       }
+      ?output ?qualifiedProperty ?derivation .
+      ?derivation prov:entity ?input ; a/rdfs:subClassOf* ?kind .
       FILTER NOT EXISTS {
         ?derivation prov:hadActivity ?activity .
         FILTER NOT EXISTS { ?output prov:wasGeneratedBy ?activity }
