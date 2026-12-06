@@ -1415,12 +1415,15 @@ def test_the_written_file_is_what_the_script_writes(fresh, key):
     if key in B35_PRE_REPOINT_HASHES:
         historical = data
         if key == "manifest":
-            manifest = json.loads(data)
             shape_file = fresh / b35.OUT["shapes"].relative_to(DSBP_ROOT)
-            assert manifest["files"]["kpi-shapes.ttl"] == hashlib.sha256(shape_file.read_bytes()).hexdigest()
+            shape_digest = hashlib.sha256(shape_file.read_bytes()).hexdigest()
             # Isolate the later projection shape digest from the frozen pre-repoint manifest.
-            manifest["files"]["kpi-shapes.ttl"] = "bc85fd8d04756bc82c6c5547ad51d5cae81ecd25c731190d95b2324ae1281cb2"
-            historical = (json.dumps(manifest, indent=2) + "\n").encode("utf-8")
+            current_pin = f'"kpi-shapes.ttl": "{shape_digest}"'.encode("ascii")
+            historical_pin = (
+                b'"kpi-shapes.ttl": "bc85fd8d04756bc82c6c5547ad51d5cae81ecd25c731190d95b2324ae1281cb2"'
+            )
+            assert data.count(current_pin) == 1
+            historical = data.replace(current_pin, historical_pin, 1)
         assert hashlib.sha256(historical).hexdigest() == B35_PRE_REPOINT_HASHES[key]
     else:
         assert path.read_bytes() == data
