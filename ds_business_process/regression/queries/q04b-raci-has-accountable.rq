@@ -1,4 +1,4 @@
-# Q4. A process that has RACI has an accountable role (must be none)
+# Which processes with responsibility assignments lack an accountable role?
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>

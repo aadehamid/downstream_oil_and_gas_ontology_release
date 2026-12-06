@@ -539,6 +539,10 @@ def migrated_query(name: str) -> str:
     if re.search(r"(?<![?\w])mod:", body) or "w3id.org/mpc" in body:
         raise ValueError(f"{name}: a term of 1.2 is left after the move")
     comment, _, rest = body.partition("\n")
+    if name == "q03b-assignments-resolve":
+        comment = "# Which responsibility assignments fail to resolve to an eligible process and a named role?"
+    elif name == "q04b-raci-has-accountable":
+        comment = "# Which processes with responsibility assignments lack an accountable role?"
     return "\n".join([comment, *kept, *new, rest]) + "\n"
 
 

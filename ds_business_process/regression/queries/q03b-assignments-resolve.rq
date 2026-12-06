@@ -1,4 +1,4 @@
-# Q3. Every assignment points at a process of the core scheme that is not a structural anchor, and at a named role (must be none)
+# Which responsibility assignments fail to resolve to an eligible process and a named role?
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>

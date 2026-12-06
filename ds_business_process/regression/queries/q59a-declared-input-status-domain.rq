@@ -1,3 +1,5 @@
+# Which declared inputs, lifecycle statuses and data domains does each data product record?
+
 PREFIX dprod: <https://www.omg.org/spec/DPROD/>
 SELECT ?product ?input ?inputKind ?status ?domain WHERE {
   ?product a dprod:DataProduct .

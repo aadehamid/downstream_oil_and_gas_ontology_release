@@ -122,3 +122,43 @@ def test_party_replay_rejects_a_fixture_that_adds_to_a_governed_hierarchy(case_n
     altered = {**case, "fixtures": ["fixture.ttl"]}
     with pytest.raises(ValueError, match="fixture.ttl: Fixture changes a governed concept scheme"):
         replay.case_findings(altered, modules, replay.REGRESSION, shapes=shapes)
+
+
+def test_every_registered_query_has_an_accurate_display_heading():
+    cases = json.loads((replay.REGRESSION / "cases.json").read_bytes())
+    headings = {
+        name: replay.query_description((replay.REGRESSION / "queries" / f"{name}.rq").read_text())
+        for case in cases.values() for name in case["queries"]
+    }
+    assert all(headings.values()), [name for name, heading in headings.items() if not heading]
+    assert "does each match?" in headings["q60a-role-types"]
+    assert "explicit topConceptOf" in headings["q02a-no-parent"]
+    assert all("must be none" not in headings[name]
+               for name in ("q03b-assignments-resolve", "q04b-raci-has-accountable"))
+
+
+@pytest.mark.parametrize("arguments, diagnostic", [
+    (["--question", "", "--limit", "5"], "--question needs a nonempty query name"),
+    (["--question", "q01a-children", "--limit", "-1"], "--limit needs --question and a non-negative integer"),
+])
+def test_inspection_argument_errors_precede_package_access(arguments, diagnostic, monkeypatch, capsys):
+    monkeypatch.setattr(replay.sys, "argv", ["replay_questions.py", *arguments])
+    with pytest.raises(SystemExit) as failure:
+        replay.main()
+    assert failure.value.code == 2
+    assert diagnostic in capsys.readouterr().err
+
+
+def test_operator_errors_name_invalid_input(tmp_path):
+    query = tmp_path / "invalid.rq"
+    query.write_text("SELECT ?s WHERE {")
+    with pytest.raises(ValueError, match=r"invalid\.rq: ParseException"):
+        replay.show_question(Graph(), query, 1)
+    with pytest.raises(ValueError, match="row limit must be non-negative"):
+        replay.show_question(Graph(), query, -1)
+    with pytest.raises(ValueError, match="row limit must be non-negative"):
+        replay.run(None, None, question="q01a-children", limit=-1)
+    graph = tmp_path / "invalid.ttl"
+    graph.write_text("@prefix broken .")
+    with pytest.raises(ValueError, match=r"invalid\.ttl: invalid Turtle"):
+        replay.read_turtle(graph)
