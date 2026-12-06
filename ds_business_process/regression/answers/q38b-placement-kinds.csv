@@ -7,6 +7,6 @@ https://w3id.org/ds-bp/ontology/officeLane,https://w3id.org/ds-bp/ontology/place
 https://w3id.org/ds-bp/ontology/priceOf,https://w3id.org/ds-bp/ontology/placement-kind/context,11
 https://w3id.org/ds-bp/ontology/produces,https://w3id.org/ds-bp/ontology/placement-kind/owning-process,0
 https://w3id.org/ds-bp/ontology/realizes,https://w3id.org/ds-bp/ontology/placement-kind/context,73
-https://w3id.org/ds-bp/ontology/region,https://w3id.org/ds-bp/ontology/placement-kind/context,9
+https://w3id.org/ds-bp/ontology/region,https://w3id.org/ds-bp/ontology/placement-kind/context,12
 https://w3id.org/ds-bp/ontology/seriesOf,https://w3id.org/ds-bp/ontology/placement-kind/context,2
 https://w3id.org/ds-bp/ontology/usesCapability,https://w3id.org/ds-bp/ontology/placement-kind/context,58

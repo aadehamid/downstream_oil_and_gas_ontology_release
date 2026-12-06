@@ -1,9 +1,10 @@
 """Replay published recipe identity and concept retrieval against the current graph."""
 
 import csv
+from hashlib import sha256
 import json
 from pathlib import Path
-import subprocess
+import re
 
 import pytest
 from pyshacl import validate
@@ -105,41 +106,72 @@ def test_incomplete_recipe_reports_the_missing_position_or_leg_value(property_ir
                for result in report.subjects(SH.focusNode, focus))
 
 
-@pytest.fixture
+@pytest.fixture(scope="module")
 def frozen_market():
-    baseline = "ddf6b68b614c8ae5cdaeb935fe435562bf2678d0"
-    git = ["git", "--no-replace-objects"]
-    result = subprocess.run(
-        [*git, "cat-file", "-e", f"{baseline}^{{tree}}"],
-        cwd=PROJECT.parent,
-        capture_output=True,
-        check=False,
-    )
-    if result.returncode:
-        pytest.skip("The frozen predecessor tree is unavailable in this checkout.")
+    predecessor = PROJECT.parent / "business_architecture/ontology"
+    graph = predecessor / "releases/market-data/1.1.0/market-data.ttl"
+    with graph.with_name("manifest.json").open(encoding="utf-8") as manifest:
+        assert sha256(graph.read_bytes()).hexdigest() == json.load(manifest)["files"][graph.name]
+    roster = (predecessor / "market-data/sources.csv").read_bytes()
+    assert sha256(roster).hexdigest() == "610178986f7e925e3089e2a89073c886ec11b875912c71efab712d2959ef0b41"
+    return Graph().parse(graph), list(csv.DictReader(roster.decode().splitlines()))
 
-    source_dir = "business_architecture/ontology/market-data"
-    release = "business_architecture/ontology/releases/market-data/1.1.0"
-    roster = subprocess.check_output(
-        [*git, "show", f"{baseline}:{source_dir}/sources.csv"], cwd=PROJECT.parent,
-    ).decode()
-    old_graph = Graph().parse(data=subprocess.check_output(
-        [*git, "show", f"{baseline}:{release}/market-data.ttl"], cwd=PROJECT.parent,
-    ), format="turtle")
-    return old_graph, list(csv.DictReader(roster.splitlines()))
+
+def assert_source_identity(rows, roster):
+    expected = {}
+    for source in roster:
+        public = re.search(r"https://www\.cmegroup\.com/[^,\s]+", source["title"])
+        expected["https://w3id.org/mpc/ontology/source/" + source["slug"]] = (
+            (public.group(), "retained") if public else ("", "excluded")
+        )
+    assert len(rows) == len(expected)
+    assert {row["baseline_iri"]: (row["new_iri"], row["status"]) for row in rows} == expected
 
 
 def test_market_source_map_covers_the_frozen_source_roster(frozen_market):
     old_graph, roster = frozen_market
     rows = read_map(PROJECT / "migration/market-data-source-map.csv")
-    assert {row["baseline_iri"].rsplit("/", 1)[1] for row in rows} == {
-        row["slug"] for row in roster
-    }
-    assert sources_moved(old_graph, rows, market_graph()) == []
-
-    with Path(__file__).with_name("sources.csv").open(encoding="utf-8", newline="") as source_file:
-        registered_urls = {row["url"] for row in csv.DictReader(source_file)}
+    assert_source_identity(rows, roster)
+    graph = market_graph()
+    assert sources_moved(old_graph, rows, graph) == []
+    with (PROJECT / "registers/sources.csv").open(encoding="utf-8", newline="") as source_file:
+        registered_urls = {row["address"] for row in csv.DictReader(source_file)}
     assert {row["new_iri"] for row in rows if row["new_iri"]} <= registered_urls
+
+
+@pytest.mark.parametrize("corruption", ("swap", "unrelated", "exclude public", "retain private"))
+def test_market_source_crosswalk_rejects_an_incorrect_replacement(frozen_market, corruption):
+    _, roster = frozen_market
+    rows = read_map(PROJECT / "migration/market-data-source-map.csv")
+    public = [row for row in rows if row["status"] == "retained"]
+    if corruption == "swap":
+        public[0]["new_iri"], public[1]["new_iri"] = public[1]["new_iri"], public[0]["new_iri"]
+    elif corruption == "unrelated":
+        public[0]["new_iri"] = "https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp"
+    elif corruption == "exclude public":
+        public[0].update(status="excluded", new_iri="")
+    else:
+        private = next(row for row in rows if row["status"] == "excluded")
+        private.update(status="retained", new_iri="https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp")
+    with pytest.raises(AssertionError):
+        assert_source_identity(rows, roster)
+
+
+def test_owned_market_bibliography_matches_the_source_register():
+    graph = market_graph()
+    with (PROJECT / "registers/sources.csv").open(encoding="utf-8", newline="") as source_file:
+        register = {row["address"]: row for row in csv.DictReader(source_file)}
+    used = set(graph.objects(None, DCTERMS.source))
+    assert used
+    assert {str(source) for source in used} <= register.keys()
+    fields = {"title": DCTERMS.title, "publisher": DCTERMS.publisher, "version": DCTERMS.hasVersion,
+              "issued": DCTERMS.issued, "access_date": DS.accessDate}
+    for subject in graph.subjects(RDF.type, DCTERMS.BibliographicResource):
+        assert subject in used
+        row = register[str(subject)]
+        for field, predicate in fields.items():
+            expected = {row[field]} if row[field] else set()
+            assert {str(value) for value in graph.objects(subject, predicate)} == expected, (subject, field)
 
 
 def test_market_term_dispositions_match_the_candidate_for_reviewed_rows(frozen_market):
