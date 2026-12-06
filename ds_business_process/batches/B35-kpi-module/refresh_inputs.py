@@ -158,18 +158,15 @@ def main(research: Path, copy: bool = True) -> None:
         print(f"{written} source records from {len(quotes)} saved evidence rows")
         return
 
-    for name in COPIED:
-        shutil.copyfile(research / name, HERE / "inputs" / name)
-    measures = read(HERE / "inputs" / "measures.csv")
-    ready = [r for r in measures if r["status"] == "ready"]
-
-    ids = read(HERE / "inputs" / "measure-ids.csv")
-    have = {r["key"] for r in ids}
-    adopted = [r for r in read(HERE / "adopted-measures.csv") if r["status"] == "ready"]
-    for r in [*ready, *adopted]:
-        if r["key"] not in have:
-            ids.append({"key": r["key"], "notation": f"DSBP-M-{len(ids) + 1:06d}"})
-    write(HERE / "inputs" / "measure-ids.csv", ["key", "notation"], ids)
+    ready = builder.ready_input_rows(
+        read(research / "measures.csv"), builder.adopted_measures(HERE / "adopted-measures.csv")
+    )
+    id_path = HERE / "inputs" / "measure-ids.csv"
+    ids = builder.measure_ids(id_path)
+    for row in ready:
+        key = row["key"]
+        if key not in ids:
+            ids[key] = f"DSBP-M-{len(ids) + 1:06d}"
 
     evidence = {ID_ALIAS.get(r["id"], r["id"]): r for r in read(research / "evidence.csv")}
     want = {i for r in ready for i in evidence_ids(r["evidence"])} | {i for i in evidence if i.startswith("WG")}
@@ -199,6 +196,9 @@ def main(research: Path, copy: bool = True) -> None:
         if q["verdict"] == "failed":
             q["passage"] = ""  # a row that failed its check is never cited, so its text is not kept
     quotes = apply_rechecks(quotes, read(HERE / "rechecked-rows.csv"))
+    for name in COPIED:
+        shutil.copyfile(research / name, HERE / "inputs" / name)
+    write(id_path, ["key", "notation"], [{"key": key, "notation": code} for key, code in ids.items()])
     write(HERE / "quotes.csv", QUOTE_COLUMNS, quotes)
 
     written = write_sources(quotes)

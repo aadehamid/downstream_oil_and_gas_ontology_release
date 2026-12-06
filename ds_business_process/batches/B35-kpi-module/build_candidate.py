@@ -708,15 +708,33 @@ def evidence_ids(text: str) -> list[str]:
     return [ID_ALIAS.get(x.strip(), x.strip()) for x in re.split(r"[;,]", text) if x.strip()]
 
 
-def adopted_measures() -> list[dict]:
-    with (HERE / "adopted-measures.csv").open(newline="", encoding="utf-8") as stream:
-        return list(csv.DictReader(stream))
+def adopted_measures(path: Path | None = None) -> list[dict]:
+    with (path or HERE / "adopted-measures.csv").open(newline="", encoding="utf-8") as stream:
+        rows = list(csv.DictReader(stream))
+    for line, row in enumerate(rows, start=2):
+        if None in row or None in row.values() or not row.get("key", "").strip():
+            raise ValueError(f"Malformed adopted-measures.csv row on line {line}")
+    return rows
+
+
+def ready_input_rows(researched, adopted):
+    ready = []
+    seen = set()
+    for row in [*researched, *adopted]:
+        if row["status"] != "ready":
+            continue
+        key = row["key"]
+        if not key.strip() or key in seen:
+            raise ValueError(f"Blank or duplicate ready measure key: {key!r}")
+        seen.add(key)
+        ready.append(row)
+    return ready
 
 
 def ready_measures() -> list[dict]:
     rows = []
-    for r in [*read("measures.csv"), *adopted_measures()]:
-        if r["status"] != "ready" or r["key"] in SASB_HELD or r["key"] in CONTRACT_PARAMETERS | EVIDENCE_HELD:
+    for r in ready_input_rows(read("measures.csv"), adopted_measures()):
+        if r["key"] in SASB_HELD or r["key"] in CONTRACT_PARAMETERS | EVIDENCE_HELD:
             continue
         r = dict(r)
         if r["key"] in ADDED_EVIDENCE:
@@ -736,8 +754,12 @@ def ready_measures() -> list[dict]:
     return rows
 
 
-def measure_ids() -> dict[str, str]:
-    ids = {r["key"]: r["notation"] for r in read("measure-ids.csv")}
+def measure_ids(path: Path | None = None) -> dict[str, str]:
+    with (path or INPUTS / "measure-ids.csv").open(newline="", encoding="utf-8") as stream:
+        rows = list(csv.DictReader(stream))
+    ids = {r["key"]: r["notation"] for r in rows}
+    if len(ids) != len(rows):
+        raise ValueError("measure-ids.csv gives a measure more than one row")
     if len(set(ids.values())) != len(ids):
         raise ValueError("measure-ids.csv gives one notation to two measures")
     return ids
@@ -839,7 +861,8 @@ def links(core: rdflib.Graph | None = None) -> list[dict]:
     for row in adopted_measures():
         if row["status"] != "ready":
             continue
-        if (not row["process"] or not row["process_reason"] or row["gap_process"] or row["other_processes"]
+        if (not row["process"].strip() or not neutral(row["process_reason"]).strip()
+                or row["gap_process"] or row["other_processes"]
                 or row["process_match"] not in {"exact", "parent-rollup"}):
             raise ValueError(f"{row['key']}: adopted measure requires one resolved primary process")
         research.append({"measure_key": row["key"], "process_notation": row["process"], "primary": "yes",
@@ -1087,6 +1110,12 @@ def build_module(quotes: dict[str, dict], core: rdflib.Graph) -> tuple[rdflib.Gr
     # Measures.
     ids = measure_ids()
     rows = ready_measures()
+    adopted_keys = {row["key"] for row in adopted_measures()}
+    for row in rows:
+        if row["key"] in adopted_keys:
+            missing_evidence = set(evidence_ids(row["evidence"])) - quotes.keys()
+            if missing_evidence:
+                raise ValueError(f"{row['key']}: missing adopted measure evidence {sorted(missing_evidence)}")
     keys = {r["key"]: ids[r["key"]] for r in rows if r["key"] in ids}
     missing = [r["key"] for r in rows if r["key"] not in ids]
     if missing:

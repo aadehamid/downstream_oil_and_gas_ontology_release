@@ -925,6 +925,50 @@ def module_args() -> list[str]:
 
 
 
+@pytest.mark.parametrize("change", [
+    {"process": " "},
+    {"process_reason": " "},
+    {"process_reason": "(DSBP-DEC-0208)"},
+])
+def test_adopted_measure_links_reject_blank_values(core, monkeypatch, change):
+    row, = b35.adopted_measures()
+    monkeypatch.setattr(b35, "adopted_measures", lambda: [dict(row, **change)])
+    with pytest.raises(ValueError, match="adopted measure requires one resolved primary process"):
+        b35.links(core)
+
+
+@pytest.mark.parametrize("mutate", [
+    lambda text: text.strip() + ",unexpected\n",
+    lambda text: text.replace("eia-856-direct-nonaffiliated-crude-acquisition-volume,", " ,", 1),
+])
+def test_adopted_measure_import_rejects_malformed_rows(tmp_path, mutate):
+    path = tmp_path / "adopted-measures.csv"
+    path.write_text(mutate((HERE / path.name).read_text(encoding="utf-8")), encoding="utf-8")
+    with pytest.raises(ValueError, match="Malformed adopted-measures.csv row"):
+        b35.adopted_measures(path)
+
+
+def test_measure_id_ledger_rejects_duplicate_keys(tmp_path):
+    path = tmp_path / "measure-ids.csv"
+    path.write_text("key,notation\nmeasure,DSBP-M-000001\nmeasure,DSBP-M-000002\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="more than one row"):
+        b35.measure_ids(path)
+
+
+def test_ready_measure_import_rejects_a_reused_research_key(monkeypatch):
+    row = next(row for row in b35.read("measures.csv") if row["status"] == "ready")
+    monkeypatch.setattr(b35, "adopted_measures", lambda: [row])
+    with pytest.raises(ValueError, match="duplicate ready measure key"):
+        b35.ready_measures()
+
+
+def test_adopted_measure_build_requires_every_evidence_id(core):
+    quotes = b35.read_quotes()
+    del quotes["B35-EIA856h"]
+    with pytest.raises(ValueError, match="missing adopted measure evidence .*B35-EIA856h"):
+        b35.build_module(quotes, core)
+
+
 def test_q28_keeps_the_boundaries_of_different_sources_separate(outputs):
     measure = b35.m_iri("DSBP-M-999999")
     first, second = BNode(), BNode()
@@ -979,8 +1023,23 @@ def test_refresh_keeps_the_rechecked_phmsa_passage_and_source_date(tmp_path, mon
         writer.writerow({**old, "id": "WA92", "verify_verdict": "snippet", "read_method": "search-snippet",
                          "passage": "An unopened result.", "access_date": "2026-12-05"})
 
+    adopted_path = scratch_batch / "adopted-measures.csv"
+    adopted, = read_csv(adopted_path)
+    adopted["evidence"] += "; W-ADOPTED"
+    refresh_inputs.write(adopted_path, list(adopted), [adopted])
+    with (research / "evidence.csv").open("a", encoding="utf-8", newline="") as stream:
+        csv.DictWriter(stream, fieldnames=fields).writerow({
+            **old, "id": "W-ADOPTED", "final_url": "https://example.org/adopted-evidence",
+        })
     refresh_inputs.main(research)
     assert read_csv(ids_path)[-1]["notation"] == "DSBP-M-000172"
+    assert any(row["id"] == "W-ADOPTED" for row in read_csv(scratch_batch / "quotes.csv"))
+
+    ids_bytes = ids_path.read_bytes()
+    refresh_inputs.write(adopted_path, list(adopted), [adopted, adopted])
+    with pytest.raises(ValueError, match="duplicate ready measure key"):
+        refresh_inputs.main(research)
+    assert ids_path.read_bytes() == ids_bytes
 
     quote, = [row for row in read_csv(scratch_batch / "quotes.csv") if row["id"] == "WC3"]
     assert quote == rechecked
