@@ -2,6 +2,8 @@
 
 The reference ontology uses RDF as its master format. The Neo4j projection uses qualified-relation nodes under Rule 4a (DSBP-DEC-0036). Run the projection design checks before preparing a store load.
 
+The [reference profile](reference-profile.json) lists the required ends for each qualified record it checks. For series legs, party roles, party relationships and site brand assignments, it uses the exact-one endpoints already defined by the Market Data and Party shapes (DSBP-DEC-0177).
+
 Use an assembled bundle with its [staged skill files and receipt](../batches/B71-skill-bundle/README.md). Run this command from the source checkout. Set `preview` to the assembled preview folder.
 
 ```sh usage=ds_business_process/batches/B72-release-package-inputs/projection_preflight.py

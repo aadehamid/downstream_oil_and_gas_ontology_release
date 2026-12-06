@@ -496,6 +496,48 @@ def test_projection_publishes_only_verified_files_and_keeps_the_effective_profil
     assert {path.name for path in output.iterdir()} == {"core.ttl", "projection-config.json", "derived-inputs.json"}
     assert sha256((output / manifest["profile"]).read_bytes()).hexdigest() == manifest["profileSha256"]
 
+@pytest.mark.parametrize("class_name,direct,inverse", [
+    ("Leg", ("benchmark",), ("leg",)),
+    ("PartyRole", ("roleType",), ("plays",)),
+    ("PartyRelationship", ("fromRole", "toRole"), ()),
+    ("SiteBrandAssignment", ("assignsBrand", "appliesTo"), ()),
+])
+def test_projection_checks_qualified_relation_ends(monkeypatch, class_name, direct, inverse):
+    from assemble_preview import MODULE_DIR, REPO
+
+    monkeypatch.syspath_prepend(str(REPO / "skills/ontology-to-lpg/scripts"))
+    import check_projection_rules as rules
+
+    cfg = rules.Config(json.loads((MODULE_DIR.parent / "projection/reference-profile.json").read_bytes()))
+    shapes = Graph()
+    for module in ("core", "organization", "value-stream", "market-data", "party"):
+        shapes.parse(MODULE_DIR / module / f"{module}-shapes.ttl")
+
+    term = Namespace("https://w3id.org/ds-bp/ontology/")
+    fixture = Namespace("https://example.org/qualified-relation/")
+    endpoints = [(fixture.record, term[name], fixture["end-" + name]) for name in direct]
+    endpoints.extend((fixture["end-" + name], term[name], fixture.record) for name in inverse)
+    data = Graph()
+    data.add((fixture.record, RDF.type, term[class_name]))
+    for edge in endpoints:
+        data.add(edge)
+    if class_name == "SiteBrandAssignment":
+        for agreement in (fixture.firstAgreement, fixture.secondAgreement):
+            data.add((agreement, term.authorizesBrandAtSite, fixture.record))
+    assert not rules.check_rule_4a(data, shapes, cfg)
+    for subject, predicate, obj in endpoints:
+        data.remove((subject, predicate, obj))
+        findings = rules.check_rule_4a(data, shapes, cfg)
+        assert len(findings) == 1 and "0 " in findings[0][1] and cfg.short(predicate) in findings[0][1]
+        data.add((subject, predicate, obj))
+        extra = ((subject, predicate, fixture.additional) if subject == fixture.record
+                 else (fixture.additional, predicate, obj))
+        data.add(extra)
+        findings = rules.check_rule_4a(data, shapes, cfg)
+        assert len(findings) == 1 and "2 " in findings[0][1] and cfg.short(predicate) in findings[0][1]
+        data.remove(extra)
+
+
 def test_reference_projection_has_applied_cardinalities_for_used_properties():
     from assemble_preview import MODULE_DIR, REPO
 

@@ -49,6 +49,38 @@
       "inverse_ends": [
         "dsbp:measureLink"
       ]
+    },
+    {
+      "class": "dsbp:Leg",
+      "ends": [
+        "dsbp:benchmark"
+      ],
+      "inverse_ends": [
+        "dsbp:leg"
+      ]
+    },
+    {
+      "class": "dsbp:PartyRole",
+      "ends": [
+        "dsbp:roleType"
+      ],
+      "inverse_ends": [
+        "dsbp:plays"
+      ]
+    },
+    {
+      "class": "dsbp:PartyRelationship",
+      "ends": [
+        "dsbp:fromRole",
+        "dsbp:toRole"
+      ]
+    },
+    {
+      "class": "dsbp:SiteBrandAssignment",
+      "ends": [
+        "dsbp:assignsBrand",
+        "dsbp:appliesTo"
+      ]
     }
   ],
   "release_exceptions": {}
