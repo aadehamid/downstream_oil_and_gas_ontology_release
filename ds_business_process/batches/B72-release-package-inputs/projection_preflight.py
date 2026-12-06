@@ -40,9 +40,10 @@ def check(bundle, index_path, profile_path, *, preview=False):
         config = Path(folder) / "projection-config.json"
         config.write_bytes(build_index.document_bytes(profile))
         phase = ["--candidate"] if build_index.candidate_phase(profile["packages"].values()) else []
-        status = subprocess.run([sys.executable, str(bundle / CHECKER), "--config", str(config),
+        status = subprocess.run([sys.executable, "-B", str(bundle / CHECKER), "--config", str(config),
                                  "--releases", str(bundle / "releases"), *phase, *args]).returncode
     build_index.verify_index(bundle, index, allow_preview=preview)
+    skills.verify(bundle, receipt, allow_preview=index.get("preview", False))
     return status
 
 

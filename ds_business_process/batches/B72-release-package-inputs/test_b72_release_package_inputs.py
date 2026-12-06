@@ -396,9 +396,9 @@ def test_projection_preflight_uses_only_verified_inputs(full_selection, tmp_path
     with pytest.raises(ValueError, match="Use --preview"):
         preflight.check(tree, index, profile)
     assert preflight.check(tree, index, profile, preview=True) == 1
-    assert verified == [(tree, preflight.PROJECT / "migration/skills-source.json", True)]
+    assert verified == [(tree, preflight.PROJECT / "migration/skills-source.json", True)] * 2
     command, = calls
-    assert command[1] == str(tree / preflight.CHECKER)
+    assert command[1:3] == ["-B", str(tree / preflight.CHECKER)]
     assert "--candidate" in command
     assert [Path(path) for path in command[-len(INDEX.MODULES):]] == [
         tree / row["path"] for row in reviewed["inputs"]
