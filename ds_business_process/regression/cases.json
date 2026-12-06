@@ -152,6 +152,7 @@
       "organization", "party", "system", "technical-graph", "transport-mode", "value-stream"
     ],
     "queries": ["q38a-measure-placement-is-contextual", "q38b-placement-kinds"],
+    "default_graph_shapes": ["integration"],
     "empty_result_controls": {
       "q38a-measure-placement-is-contextual": "regression/fixtures/measure-placement-conflicts.ttl"
     }

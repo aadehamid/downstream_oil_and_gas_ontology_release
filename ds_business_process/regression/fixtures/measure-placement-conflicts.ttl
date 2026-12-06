@@ -1,4 +1,5 @@
 # Synthetic counterexamples for the Integration placement rules.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
 @prefix kind: <https://w3id.org/ds-bp/ontology/placement-kind/> .
 @prefix ex: <https://example.org/dsbp/placement-regression/> .
@@ -9,7 +10,9 @@ ex:reverse a dsbp:MeasureDefinition .
 ex:certifiedPlacement dsbp:placementKind kind:certification .
 ex:reverseTarget ex:certifiedPlacement ex:reverse .
 
-ex:reified a dsbp:MeasureDefinition .
+ex:PublishedMeasure rdfs:subClassOf ex:GovernedMeasure .
+ex:GovernedMeasure rdfs:subClassOf dsbp:MeasureDefinition .
+ex:reified a ex:PublishedMeasure .
 ex:owningPlacement dsbp:placementKind kind:owning-process .
 ex:reifiedTarget ex:owningPlacement ex:measureLink .
 ex:measureLink dsbp:measure ex:reified .

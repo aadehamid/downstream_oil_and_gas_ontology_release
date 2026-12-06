@@ -1,8 +1,10 @@
-"""Exercise the recovered authority rule against the selected working modules."""
+"""Check source authority and placement against the selected working modules."""
 
 import csv
 import json
 from pathlib import Path
+
+import pytest
 
 from pyoxigraph import RdfFormat, Store
 from pyshacl import validate
@@ -46,13 +48,16 @@ def test_authority_comes_from_a_valid_recorded_decision():
         assert answers(altered) == set()
 
 
-def test_measure_placement_counterexamples_match_shape_focus_nodes():
+@pytest.mark.parametrize("produce_kind_declared", [True, False])
+def test_measure_placement_counterexamples_match_shape_focus_nodes(produce_kind_declared):
     ontology = PROJECT / "ontology/integration"
     data = Graph().parse(ontology / "integration.ttl")
     regression = PROJECT / "regression"
     question = "q38a-measure-placement-is-contextual"
     query = (regression / "queries" / f"{question}.rq").read_text(encoding="utf-8")
     data.parse(regression / "fixtures/measure-placement-conflicts.ttl")
+    if not produce_kind_declared:
+        data.remove((DS.produces, DS.placementKind, None))
     with (regression / "control-answers" / f"{question}.csv").open(newline="", encoding="utf-8") as stream:
         expected = [tuple(row) for row in list(csv.reader(stream))[1:]]
     assert sorted(tuple(map(str, row)) for row in data.query(query)) == sorted(expected)
@@ -75,10 +80,16 @@ def test_declared_placement_counts_distinguish_zero_use_from_production():
     assert counts[DS.produces] == (DS["placement-kind/owning-process"], 0)
     assert counts[DS.consumes] == (DS["placement-kind/context"], 0)
     data.add((EX.producer, DS.produces, EX.dataProduct))
+    data.add((EX.producer, DS.produces, EX.otherDataProduct))
     data.add((EX.consumer, DS.consumes, EX.dataProduct))
     counts = {row.relation: (row.kind, int(row.links)) for row in data.query(query)}
-    assert counts[DS.produces] == (DS["placement-kind/owning-process"], 1)
+    assert counts[DS.produces] == (DS["placement-kind/owning-process"], 2)
     assert counts[DS.consumes] == (DS["placement-kind/context"], 1)
+    store = Store()
+    store.load(data.serialize(format="nt"), format=RdfFormat.N_TRIPLES)
+    assert {row["relation"].value: (row["kind"].value, int(row["links"].value)) for row in store.query(query)} == {
+        str(relation): (str(kind), count) for relation, (kind, count) in counts.items()
+    }
 
 
 def test_typical_kpi_placements_preserve_relation_and_role():
