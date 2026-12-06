@@ -50,12 +50,20 @@ def test_core_staging_changes_only_header_and_taxonomy_metadata():
         (edition, DCTERMS.issued, Literal("2025-05-30")),
     }
     added_metadata = {
-        (SCHEME, DCTERMS.creator, Literal("The decision owner", lang="en")),
+        (SCHEME, DCTERMS.creator, core_stage.DECISION_OWNER),
+        (core_stage.DECISION_OWNER, RDF.type, DCTERMS.Agent),
+        (core_stage.DECISION_OWNER, RDFS.label, Literal("Core ontology decision owner", lang="en")),
         (edition, DCTERMS.issued, Literal("2025-05-30", datatype=XSD.date)),
     }
     assert mapped - set(staged) == removed_metadata
     assert set(staged) - mapped == added_metadata
     assert set(core_stage.prepare_core(staged)) == set(staged)
+    previously_staged = staged + Graph()
+    for triple in added_metadata:
+        if triple[0] == core_stage.DECISION_OWNER or triple[1] == DCTERMS.creator:
+            previously_staged.remove(triple)
+    previously_staged.add((SCHEME, DCTERMS.creator, Literal("The decision owner", lang="en")))
+    assert set(core_stage.prepare_core(previously_staged)) == set(staged)
     assert (header, RDF.type, OWL.Ontology) in working
     assert (SCHEME, RDF.type, OWL.Ontology) in staged
     working.add((SCHEME, RDF.type, OWL.Ontology))
