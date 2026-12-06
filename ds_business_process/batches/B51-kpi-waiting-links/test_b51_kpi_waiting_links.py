@@ -445,6 +445,36 @@ def test_grain_accepts_only_one_nonblank_string_on_a_measure_definition(values, 
     assert set(report.objects(None, SH.sourceConstraintComponent)) == ({expected} if expected else set())
 
 
+def test_grain_alone_targets_an_untyped_subject():
+    from pyshacl import validate
+
+    shapes = rdflib.Graph().parse(DSBP_ROOT / "ontology/kpi/kpi-shapes.ttl")
+    subject = URIRef("https://example.org/grain-only")
+    data = rdflib.Graph()
+    data.add((subject, DS.grain, rdflib.Literal("Daily")))
+    measure_shape = URIRef("https://w3id.org/ds-bp/ontology/modules/kpi/shapes/Measure")
+    _, report, _ = validate(data, shacl_graph=shapes, inference="none", focus_nodes=[subject])
+    assert any((result, SH.focusNode, subject) in report and (result, SH.sourceShape, measure_shape) in report
+               for result in report.subjects(SH.sourceConstraintComponent, SH.ClassConstraintComponent))
+
+
+@pytest.mark.parametrize("field, value", [
+    ("url", "https://example.org/different-regulation"),
+    ("verdict", "unverified"),
+    ("access_date", "unknown"),
+    ("version", ""),
+    ("id", "B51-G2"),
+])
+def test_grain_evidence_refuses_unverified_or_mismatched_passages(tmp_path, field, value):
+    source = HERE / "grain-quotes.csv"
+    rows = rows_of(source.read_text(encoding="utf-8"))
+    rows[0][field] = value
+    path = tmp_path / source.name
+    path.write_text(b35.dict_csv(list(rows[0]), rows), encoding="utf-8")
+    with pytest.raises(ValueError, match="Benzene grain needs|expected a dated, verified passage"):
+        b51.verify_grain_evidence(path)
+
+
 def test_working_core_closes_every_approved_decision(tmp_path):
     from collections import Counter
     from rdflib import Literal
@@ -459,6 +489,7 @@ def test_working_core_closes_every_approved_decision(tmp_path):
         assert target.read_bytes() == output[key].encode("utf-8"), key
     assert (HERE / "link-results.csv").read_bytes() == output["report"].encode("utf-8")
     assert b51.GRAIN_ANSWER.read_bytes() == output["answer:q29-grain"].encode("utf-8")
+    assert "grain-quotes.csv stays outside the package" in json.loads(output["manifest"])["quotations"]
     graph = rdflib.Graph().parse(data=output["module"], format="turtle")
     assert set(graph.objects(DS.classificationValue, RDFS.range)) == {SKOS.Concept}
     values = set(graph.objects(None, DS.classificationValue))

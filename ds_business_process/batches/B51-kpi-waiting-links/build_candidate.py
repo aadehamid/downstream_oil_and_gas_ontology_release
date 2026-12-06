@@ -283,6 +283,17 @@ def rows_of(text: str) -> list[dict]:
     return list(csv.DictReader(io.StringIO(text)))
 
 
+def verify_grain_evidence(path: Path):
+    rows = rows_of(path.read_text(encoding="utf-8"))
+    paragraphs = {"B51-G1": "(1)", "B51-G2": "(2)"}
+    if len(rows) != len(paragraphs) or {row["id"] for row in rows} != paragraphs.keys():
+        raise ValueError("Benzene grain needs exactly the evidence rows for 40 CFR 63.658(f)(1) and (2).")
+    for row in rows:
+        if (row["url"] != str(BENZENE_SOURCE) or not b35.checked_passage(row)
+                or not row["version"].strip() or not row["passage"].startswith(paragraphs[row["id"]])):
+            raise ValueError(f"{row['id']}: expected a dated, verified passage from the measure's regulation.")
+
+
 def build(outputs: dict, core: rdflib.Graph, module: rdflib.Graph) -> dict:
     """Apply waiting links to the B35 graph without reassigning its blank-node identifiers."""
     module_new, remaining, links, report = apply(module, rows_of(outputs["pending"]), rows_of(outputs["links"]), core)
@@ -302,6 +313,7 @@ def build(outputs: dict, core: rdflib.Graph, module: rdflib.Graph) -> dict:
     if (benzene, RDF.type, DS.MeasureDefinition) not in module_new or (
             benzene, DCTERMS.source, BENZENE_SOURCE) not in module_new:
         raise ValueError("The benzene calculation grain requires the measure and its cited regulation.")
+    verify_grain_evidence(HERE / "grain-quotes.csv")
     module_new.set((benzene, DS.grain, Literal(BENZENE_GRAIN)))
     if problems := b35.module_text_problems(module_new):
         raise ValueError("the module's own text: " + "; ".join(problems[:20]))
@@ -312,6 +324,7 @@ def build(outputs: dict, core: rdflib.Graph, module: rdflib.Graph) -> dict:
     out["shapes"] = outputs["shapes"] + GRAIN_SHAPE
     manifest = json.loads(b35.manifest(module_text, out["shapes"].encode("utf-8"), len(module_new), c))
     manifest["decisions"] += [DECISION, "DSBP-DEC-0176", RECORD_DECISION, GRAIN_DECISION]
+    manifest["quotations"] += " B51's grain-quotes.csv stays outside the package."
     manifest["questions"]["29"] = ["q29-grain"]
     manifest["questions"] = dict(sorted(manifest["questions"].items()))
     out["manifest"] = json.dumps(manifest, indent=2) + "\n"
