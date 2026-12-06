@@ -11,6 +11,8 @@ from pyshacl import validate
 from rdflib import Graph, Namespace
 from rdflib.namespace import RDF, RDFS, SH
 
+from compare_bundles import compare
+
 
 SCRIPT = Path(__file__).with_name("build_index.py")
 SPEC = importlib.util.spec_from_file_location("b72_index", SCRIPT)
@@ -46,6 +48,61 @@ def full_selection(tmp_path):
         dependencies = {} if module == "core" else {"core": version}
         write_package(tree, module, version, dependencies=dependencies)
     return tree, INDEX.release_index(tree, pins, COMMIT)
+
+
+def comparison_bundle(root, version, commit, *, preview=False, extra_core=b""):
+    pins = dict.fromkeys(INDEX.MODULES, version)
+    for module in pins:
+        dependencies = {} if module == "core" else {"core": version}
+        folder = write_package(root, module, version, dependencies=dependencies)
+        if module == "core" and extra_core:
+            data = folder / "core.ttl"
+            data.write_bytes(data.read_bytes() + extra_core)
+            manifest = folder / "manifest.json"
+            metadata = json.loads(manifest.read_bytes())
+            metadata["files"][data.name] = sha256(data.read_bytes()).hexdigest()
+            manifest.write_text(json.dumps(metadata), encoding="utf-8")
+    index = INDEX.release_index(root, pins, commit)
+    if preview:
+        index["preview"] = True
+    name = "preview-index.json" if preview else "package-index.json"
+    (root / name).write_bytes(INDEX.document_bytes(index))
+
+
+def test_preview_comparison_names_exact_changes_and_refuses_tampered_bundle(tmp_path):
+    before, after = tmp_path / "previous", tmp_path / "proposed"
+    comparison_bundle(before, CANDIDATE, COMMIT, preview=True)
+    comparison_bundle(after, CANDIDATE, "b" * 40, preview=True, extra_core=b"# corrected Core\n")
+    result = compare(before, after, preview=True)
+    assert result["previousCommit"] == COMMIT
+    assert result["proposedCommit"] == "b" * 40
+    assert result["previousIndexSha256"] == sha256((before / "preview-index.json").read_bytes()).hexdigest()
+    assert result["proposedIndexSha256"] == sha256((after / "preview-index.json").read_bytes()).hexdigest()
+    assert result["changedBundleFiles"] == []
+    assert result["changedModules"] == {
+        "core": {"previousVersion": CANDIDATE, "proposedVersion": CANDIDATE, "changedFiles": ["core.ttl"]},
+    }
+
+    graph = after / "releases/core" / CANDIDATE / "core.ttl"
+    graph.write_bytes(graph.read_bytes() + b"# unreviewed bytes\n")
+    with pytest.raises(ValueError, match="Manifest hash does not match"):
+        compare(before, after, preview=True)
+
+
+def test_issued_comparison_refuses_reissued_package_bytes(tmp_path):
+    before, after = tmp_path / "previous", tmp_path / "proposed"
+    comparison_bundle(before, "1.0.0", COMMIT)
+    assert compare(before, before)["changedModules"] == {}
+    comparison_bundle(after, "1.0.0", "b" * 40, extra_core=b"# changed issued Core\n")
+    with pytest.raises(ValueError, match="issued package 1.0.0 changed"):
+        compare(before, after)
+
+
+def test_issued_comparison_refuses_unmarked_candidate_versions(tmp_path):
+    bundle = tmp_path / "unmarked"
+    comparison_bundle(bundle, CANDIDATE, COMMIT)
+    with pytest.raises(ValueError, match="requires issued package versions"):
+        compare(bundle, bundle)
 
 
 def test_index_binds_all_graphs_and_exact_manifest_bytes(full_selection):

@@ -160,6 +160,7 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
 <li class="l2"><a href="#change-the-owning-graph">Change the owning graph</a></li>
 <li class="l2"><a href="#keep-deployment-changes-with-the-deployment">Keep deployment changes with the deployment</a></li>
 <li class="l2"><a href="#refresh-the-preview">Refresh the preview</a></li>
+<li class="l2"><a href="#check-a-replacement-bundle">Check a replacement bundle</a></li>
         </ul>
       </details>
     </nav>
@@ -178,6 +179,20 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
 <p>To prepare a new environment, keep its settings and data in that environment's operator directory. Use the verified preview packages for a rehearsal. Build the form pack from the same verified reference index and the deployment records. Use the same deployment Turtle file to check filled requests. The working preview has instructions for file-only projection and local Neo4j and Fuseki rehearsals. Target-environment loads require the approved operating instructions. <a href="intake/README.md#build-a-pack-for-a-deployment">Build a deployment pack</a> · <a href="projection/README.html">Projection and Fuseki procedures</a></p>
 <h2 id="refresh-the-preview">Refresh the preview<a class="hl" href="#refresh-the-preview" aria-label="Link to this section">#</a></h2>
 <p>Build and verify the viewers and intake pack against the new preview index. Keep the earlier index with forms already in progress. The issued release build and target-environment runbook are pending. The release owner runs the first Databricks load after release approval. <a href="batches/B69-offline-viewer/README.md">Viewer build and verification</a> · <a href="intake/README.md">Intake build and verification</a></p>
+<h2 id="check-a-replacement-bundle">Check a replacement bundle<a class="hl" href="#check-a-replacement-bundle" aria-label="Link to this section">#</a></h2>
+<p>Keep the previous bundle and its package index available while you check the replacement. Open the replacement in a separate directory. Keep local settings, filled forms and deployment graphs in the operator directory. Finish open requests with their original forms and index, or enter them on the replacement pack and check them again. When a deployment has its own ontology edits, record those edits and review them against the replacement reference graph before carrying them forward.</p>
+<p>Use Python 3.11 or later and uv. From a clean checkout for the proposed bundle's source commit, set <code>previous</code> and <code>proposed</code> to the two assembled bundle directories. Use the package index that arrived with each bundle. Compare the reported index hashes with the reviewed values supplied with those bundles.</p>
+<pre><code class="lang-sh">uv run --no-project --with rdflib==7.6.0 python ds_business_process/batches/B72-release-package-inputs/compare_bundles.py \
+  --previous "$previous" --proposed "$proposed"</code></pre>
+<p>The report lists the source commits and changed packages and files. A package can have a new manifest with the same content and shape files if only its dependencies or metadata changed. Review that change with the package maintainer. If an issued version has different package bytes, stop and obtain a bundle with a new version for that package. <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning 2.0.0, rule 3</a> · <a href="https://www.w3.org/TR/vocab-dcat-3/#Property:distribution_checksum">DCAT 3, checksum</a></p>
+<p>Set <code>index</code> to <code>$proposed/package-index.json</code>. Run the rights, combined SHACL and question checks with that index. For a rehearsal with two complete marked previews, use <code>$proposed/preview-index.json</code> and add <code>--preview</code> to the comparison and all three checks.</p>
+<pre><code class="lang-sh">uv run --no-project --with rdflib==7.6.0 python ds_business_process/batches/B75-release-rights/check_rights.py \
+  --source "$proposed" --index "$index"</code></pre>
+<pre><code class="lang-sh">uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyyaml==6.0.3 python ds_business_process/batches/B72-release-package-inputs/check_combined_shapes.py \
+  --release-tree "$proposed" --index "$index"</code></pre>
+<pre><code class="lang-sh">uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyyaml==6.0.3 python ds_business_process/batches/B72-release-package-inputs/replay_questions.py \
+  --release-tree "$proposed" --index "$index"</code></pre>
+<p>After the checks pass, verify the viewer and intake files for the proposed index before providing them to readers. If a check fails, keep using the previous verified bundle for readers and keep the failed report with the proposed index. Store replacement and recovery require their own target-environment instructions. This procedure compares bundles built with the 1.0 package index. Moving local changes from the 1.2 tool layout needs a separate migration. <a href="batches/B69-offline-viewer/README.md">Viewer verification</a> · <a href="intake/README.md#build-the-offline-forms">Intake verification</a></p>
       <p class="end">Generated from <code>HOW-TO-UPDATE.md</code> by <code>scripts/build_docs_html.py</code>. Start with the <a href="ontology/MODULES.html">ontology guide</a>.</p>
     </article>
   </div>

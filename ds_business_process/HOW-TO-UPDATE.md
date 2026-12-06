@@ -42,3 +42,35 @@ To prepare a new environment, keep its settings and data in that environment's o
 ## Refresh the preview
 
 Build and verify the viewers and intake pack against the new preview index. Keep the earlier index with forms already in progress. The issued release build and target-environment runbook are pending. The release owner runs the first Databricks load after release approval. [Viewer build and verification](batches/B69-offline-viewer/README.md) · [Intake build and verification](intake/README.md)
+
+## Check a replacement bundle
+
+Keep the previous bundle and its package index available while you check the replacement. Open the replacement in a separate directory. Keep local settings, filled forms and deployment graphs in the operator directory. Finish open requests with their original forms and index, or enter them on the replacement pack and check them again. When a deployment has its own ontology edits, record those edits and review them against the replacement reference graph before carrying them forward.
+
+Use Python 3.11 or later and uv. From a clean checkout for the proposed bundle's source commit, set `previous` and `proposed` to the two assembled bundle directories. Use the package index that arrived with each bundle. Compare the reported index hashes with the reviewed values supplied with those bundles.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/compare_bundles.py
+uv run --no-project --with rdflib==7.6.0 python ds_business_process/batches/B72-release-package-inputs/compare_bundles.py \
+  --previous "$previous" --proposed "$proposed"
+```
+
+The report lists the source commits and changed packages and files. A package can have a new manifest with the same content and shape files if only its dependencies or metadata changed. Review that change with the package maintainer. If an issued version has different package bytes, stop and obtain a bundle with a new version for that package. [Semantic Versioning 2.0.0, rule 3](https://semver.org/spec/v2.0.0.html) · [DCAT 3, checksum](https://www.w3.org/TR/vocab-dcat-3/#Property:distribution_checksum)
+
+Set `index` to `$proposed/package-index.json`. Run the rights, combined SHACL and question checks with that index. For a rehearsal with two complete marked previews, use `$proposed/preview-index.json` and add `--preview` to the comparison and all three checks.
+
+```sh usage=ds_business_process/batches/B75-release-rights/check_rights.py
+uv run --no-project --with rdflib==7.6.0 python ds_business_process/batches/B75-release-rights/check_rights.py \
+  --source "$proposed" --index "$index"
+```
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/check_combined_shapes.py
+uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyyaml==6.0.3 python ds_business_process/batches/B72-release-package-inputs/check_combined_shapes.py \
+  --release-tree "$proposed" --index "$index"
+```
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/replay_questions.py
+uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyyaml==6.0.3 python ds_business_process/batches/B72-release-package-inputs/replay_questions.py \
+  --release-tree "$proposed" --index "$index"
+```
+
+After the checks pass, verify the viewer and intake files for the proposed index before providing them to readers. If a check fails, keep using the previous verified bundle for readers and keep the failed report with the proposed index. Store replacement and recovery require their own target-environment instructions. This procedure compares bundles built with the 1.0 package index. Moving local changes from the 1.2 tool layout needs a separate migration. [Viewer verification](batches/B69-offline-viewer/README.md) · [Intake verification](intake/README.md#build-the-offline-forms)

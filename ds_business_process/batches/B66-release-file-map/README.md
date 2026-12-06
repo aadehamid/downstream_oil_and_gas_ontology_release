@@ -24,7 +24,7 @@ Compare the root handout and update guide at the frozen predecessor with the wor
 | Request an everyday change or propose a vocabulary | [Update routing](../../HOW-TO-UPDATE.md#route-the-request) and [intake examples](../../intake/README.md#practice-with-a-filled-form) | Trace the optional AI-assisted intake and modeling workflows and the predecessor examples for reclassification and deprecation. |
 | Add a module or logical model | [Change an owning graph](../../HOW-TO-UPDATE.md#change-the-owning-graph), [module guide](../../ontology/MODULES.md) and [Logical Model adapter](../../ontology/logical-model/README.md) | Rehearse onboarding a new module into an issued bundle with its dependency pins and consumer checks. |
 | Load, replace and reset store content | [Local preview rehearsals](../../HANDOUT.md#rehearse-a-store-load) | Complete the target-environment instructions and verify recovery and upgrade behavior. Keep the first Databricks load with the release owner. |
-| Upgrade from 1.2 and check which release the stores hold | [Indexed inputs and retained projection](../../projection/README.md#replace-predecessor-projection-inputs) | Verify the release transition, the tool upgrade sequence and the store status check in a clean rehearsal. |
+| Upgrade from 1.2 and check which release the stores hold | [Compare two 1.0 bundles](../../HOW-TO-UPDATE.md#check-a-replacement-bundle) and [indexed inputs](../../projection/README.md#replace-predecessor-projection-inputs) | Verify the transition from the 1.2 tool layout and check store status in a clean rehearsal. |
 
 ## Predecessor competency questions
 

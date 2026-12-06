@@ -9,6 +9,7 @@ Start with the source commit or assembled file preview that your team gave you. 
 | Look up a process, measure or relationship | Open `viewer/index.html` or `horoi_viewer/index.html` in the assembled bundle. Check the source commit and package versions shown on the page. |
 | Request a change | Open the browser form or workbook in `intake/` in the assembled bundle. Start with the offline form guide in that folder. |
 | Build a preview from source | Follow [Assemble and check the preview](#assemble-and-check-the-preview). |
+| Compare an updated bundle with the one you use | Follow [Check a replacement bundle](HOW-TO-UPDATE.md#check-a-replacement-bundle). |
 | Try loading a copy into a dedicated test store | Read [Rehearse a store load](#rehearse-a-store-load). |
 
 ## Assemble and check the preview
@@ -37,7 +38,7 @@ The Fuseki rehearsal starts its own in-memory test dataset on a loopback port. I
 
 For an already running local Fuseki dataset, use a dedicated dataset and check that its URL names the intended environment before any write. A reset drops the matching named graphs. Get authorization for that dataset and stop other writers before reset. [Dedicated dataset instructions](projection/README.md#check-a-dedicated-local-dataset)
 
-For Neo4j, use the verified file-only output and two fresh test servers. The rehearsal records the comparison, the Core question results and the empty databases after reset. Target-environment instructions and the release upgrade procedure are still in preparation. [Neo4j rehearsal and expected outputs](projection/README.md#rehearse-the-projection-in-disposable-neo4j-databases)
+For Neo4j, use the verified file-only output and two fresh test servers. The rehearsal records the comparison, the Core question results and the empty databases after reset. Target-environment store instructions and the tool migration from 1.2 are still in preparation. [Neo4j rehearsal and expected outputs](projection/README.md#rehearse-the-projection-in-disposable-neo4j-databases)
 
 The release owner runs the first Databricks load after release approval.
 
