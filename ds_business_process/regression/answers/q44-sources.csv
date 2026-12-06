@@ -26,6 +26,7 @@ https://w3id.org/ds-bp/ontology/CrudeDifferential,http://purl.org/dc/terms/sourc
 https://w3id.org/ds-bp/ontology/CrudeDifferential,http://purl.org/dc/terms/source,https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm,"Delek US Holdings, Inc., Form 10-K for the fiscal year ended December 31, 2025"
 https://w3id.org/ds-bp/ontology/CustomerAccount,http://purl.org/dc/terms/source,https://raw.githubusercontent.com/edmcouncil/fibo/master/FBC/ProductsAndServices/ClientsAndAccounts.rdf,"FIBO, Clients and Accounts ontology (FBC/ProductsAndServices/ClientsAndAccounts)"
 https://w3id.org/ds-bp/ontology/DataObject,http://purl.org/dc/terms/source,https://www.w3.org/TR/prov-o/,PROV-O: The PROV Ontology
+https://w3id.org/ds-bp/ontology/DefinitionSourceDecision,http://purl.org/dc/terms/source,https://www.w3.org/TR/prov-o/,PROV-O: The PROV Ontology
 https://w3id.org/ds-bp/ontology/Direction,http://purl.org/dc/terms/source,https://govinfo.gov/content/pkg/FR-2020-02-25/pdf/2020-02296.pdf,"Commission Guidance on MD&A (Release 33-10751; 34-88094; FR-87), 85 FR 10568"
 https://w3id.org/ds-bp/ontology/EvidenceBases,http://purl.org/dc/terms/source,https://www.w3.org/TR/prov-o/,PROV-O: The PROV Ontology
 https://w3id.org/ds-bp/ontology/EvidencePriorityTiers,http://purl.org/dc/terms/source,https://www.w3.org/TR/skos-reference/,SKOS Simple Knowledge Organization System Reference
