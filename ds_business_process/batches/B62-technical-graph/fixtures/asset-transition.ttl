@@ -10,7 +10,7 @@ profile:implements-design a dcat:Role .
 
 ex:currentTable a dsbp:Table ;
     rdfs:label "Current table"@en ;
-    dsbp:builtBy ex:designatedPipeline ;
+    dsbp:builtBy ex:designatedJob, ex:designatedPipeline ;
     dcterms:replaces ex:previousTable ;
     dcat:qualifiedRelation [
         a dcat:Relationship ;

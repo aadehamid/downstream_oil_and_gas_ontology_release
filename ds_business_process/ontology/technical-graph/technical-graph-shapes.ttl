@@ -9,7 +9,6 @@
 shp:AssetBuilder a sh:NodeShape ;
     sh:class dsbp:DataObject ;
     sh:property [ sh:class dsbp:Builder ;
-            sh:maxCount 1 ;
             sh:nodeKind sh:IRI ;
             sh:path dsbp:builtBy ] ;
     sh:targetSubjectsOf dsbp:builtBy .

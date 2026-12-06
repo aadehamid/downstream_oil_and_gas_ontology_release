@@ -7,7 +7,7 @@ Use the [process-run profile](../../profiles/process-run/README.md) when a deplo
 ## Record what ran and what it produced
 
 1. Identify the technical object and each observed version. Link a reported measure to its exact definition and the output version from which it was reported.
-2. Record the activity that generated an output and link the activity to its builder plan. Use `dsbp:builtBy` for the designated builder. An observed run and a designated plan answer different questions.
+2. Record the activity that generated an output and link the activity to its builder plan. Use `dsbp:builtBy` for each designated builder. An observed run and a designated plan answer different questions.
 3. Record derivations from output versions to the input versions that contributed to them. A run can use several inputs without every input contributing to every output.
 4. Give each evaluated quality assertion an observation. The latest refresh query uses the latest completed run that wrote the asset and belongs to its recorded builder. It distinguishes observed failures, unknown evaluations and missing checks.
 5. If a deployment records a replacement, use `dcterms:replaces` and check the replacement links for cycles.

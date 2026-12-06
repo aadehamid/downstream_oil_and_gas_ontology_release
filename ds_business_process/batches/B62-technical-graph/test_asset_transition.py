@@ -4,13 +4,14 @@ from pathlib import Path
 
 from pyshacl import validate
 from rdflib import Graph, Namespace
-from rdflib.namespace import DCTERMS
+from rdflib.namespace import DCTERMS, RDF, SH
 
 from ds_business_process.validation.dsbp_checks import competency_questions
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
 EX = Namespace("https://example.org/technical-asset-transition/")
+DS = Namespace("https://w3id.org/ds-bp/ontology/")
 
 
 def test_replacement_and_designated_builder_questions():
@@ -25,6 +26,18 @@ def test_replacement_and_designated_builder_questions():
     cycle_question = "q71b-replacement-cycles"
     questions = ["q71-replaces", "q72-built-by"]
     assert competency_questions(graph, queries, PROJECT / "regression/answers", questions) == []
+
+    invalid_builder = graph + Graph()
+    invalid_builder.add((EX.currentTable, DS.builtBy, EX.archivedTable))
+    conforms, report_graph, report = validate(invalid_builder, shacl_graph=shapes, inference="none")
+    assert not conforms, report
+    assert any(
+        (result, SH.focusNode, EX.currentTable) in report_graph
+        and (result, SH.resultPath, DS.builtBy) in report_graph
+        and (result, SH.value, EX.archivedTable) in report_graph
+        and (result, SH.sourceConstraintComponent, SH.ClassConstraintComponent) in report_graph
+        for result in report_graph.subjects(RDF.type, SH.ValidationResult)
+    ), report
 
     query = (queries / f"{cycle_question}.rq").read_text(encoding="utf-8")
     assert not list(graph.query(query))
