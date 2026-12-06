@@ -395,3 +395,43 @@ def test_workbook_preflights_the_worksheet_row_limit(monkeypatch):
     intake = Intake(form="kpi-intake", answers={CLASSIFICATION.MEASURE_ROLES: [""] * 299 + [ANALYSIS]})
     with pytest.raises(AnswersError, match="within Excel's worksheet row limit"):
         workbook.build(cat, data["lists"], intake=intake)
+
+
+def test_checker_preserves_a_single_choice_after_a_blank_slot():
+    cat = CLASSIFICATION.apply(catalogue.load())
+    data = fixture_data()
+    intake = Intake(form="kpi-intake", answers={"6.6": ["", "urn:sample:unavailable"]})
+    report = check.check(cat, data, intake)
+    assert any(line.startswith('6.6: "urn:sample:unavailable"') for line in report.blocking)
+
+
+@pytest.mark.parametrize("given", ["old.view.name", ["one.view.name", "two.view.name"]])
+def test_checker_flags_detail_on_a_skipped_question(given):
+    cat = CLASSIFICATION.apply(catalogue.load())
+    intake = Intake(form="kpi-intake", answers={"7.2.detail": given})
+    report = check.check(cat, fixture_data(), intake)
+    assert any(line.startswith("7.2.detail has an answer") for line in report.blocking)
+
+
+def test_large_picklist_fails_before_openpyxl_receives_invalid_coordinates(monkeypatch):
+    cat = CLASSIFICATION.apply(catalogue.load())
+    choices = rules.options
+    monkeypatch.setattr(workbook, "MAX_EXCEL_ROWS", 200)
+    monkeypatch.setattr(rules, "options", lambda cat, lists, question, *args, **kwargs:
+                        [{"id": str(n), "label": str(n)} for n in range(200)]
+                        if question["id"] == "6.6" else choices(cat, lists, question, *args, **kwargs))
+    with pytest.raises(AnswersError, match="6.6 has too many options"):
+        workbook.build(cat, fixture_data()["lists"])
+
+
+def test_small_form_reserves_the_signature_rows(monkeypatch):
+    cat = CLASSIFICATION.apply(catalogue.load())
+    data = fixture_data()
+    form = "new-module"
+    question = next(q for q in cat.questions_of(form) if q["type"] == "list")
+    intake = Intake(form=form, answers={question["id"]: ["detail"] * 220})
+    built = workbook.build(cat, data["lists"], others={form: intake})
+    max_row = built[workbook.FORMS[form]].max_row
+    monkeypatch.setattr(workbook, "MAX_EXCEL_ROWS", max_row - 1)
+    with pytest.raises(AnswersError, match="cannot hold these answers within Excel's worksheet row limit"):
+        workbook.build(cat, data["lists"], others={form: intake})

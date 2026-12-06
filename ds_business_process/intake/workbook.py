@@ -99,6 +99,8 @@ def build(cat, lists, examples=None, intake=None, others=None):
     choice_questions = [q for q in cat.questions if q["type"] in CHOICE_TYPES]
     for column, question in enumerate(choice_questions, 1):
         labels = [o["label"] for o in rules.options(cat, lists, question)]
+        if len(labels) + 1 > MAX_EXCEL_ROWS:
+            raise AnswersError(f'{question["id"]} has too many options for the Excel worksheet row limit.')
         lists_ws.cell(row=1, column=column, value=question["id"])
         for row, label in enumerate(labels, 2):
             lists_ws.cell(row=row, column=column, value=label)
@@ -110,7 +112,7 @@ def build(cat, lists, examples=None, intake=None, others=None):
         offered = {o["id"]: o["label"] for o in rules.options(cat, lists, question, hidden=True)}
         return offered.get(value) or offered.get(rules.resolver(cat, lists, question).get(value, ("",))[0], value)
 
-    def section_rows(ws, row, section, held):
+    def section_rows(ws, row, section, held, *, reserved_rows=0):
         """The rows of one section, from `row` on. Returns the next free row."""
         put(ws, row, 1, f'{section["id"]}. {section["name"]}' if section["form"] == "kpi-intake" else section["name"], Font(bold=True, size=14))
         for label, key in (("What this section is for", "about"), ("Who takes part", "who"), ("Done when", "done_when"), ("Warning for IT", "warning")):
@@ -139,7 +141,7 @@ def build(cat, lists, examples=None, intake=None, others=None):
             if question.get("detail") and len(rules.values(held, identifier + ".detail")) > 1:
                 raise AnswersError(f"{identifier}.detail takes one answer.")
             prepared.append((question, answer, count))
-        if row + sum(count + bool(q.get("detail")) for q, _, count in prepared) > MAX_EXCEL_ROWS:
+        if row + sum(count + bool(q.get("detail")) for q, _, count in prepared) + reserved_rows > MAX_EXCEL_ROWS:
             raise AnswersError(f"{ws.title} cannot hold these answers within Excel's worksheet row limit.")
         for question, answer, count in prepared:
             for n, (key, number, text) in enumerate(_rows_of(question, count)):
@@ -251,9 +253,11 @@ def build(cat, lists, examples=None, intake=None, others=None):
         ws = wb.create_sheet(FORMS[form])
         setup(ws)
         row = 1
+        sign_rows_required = 2 + len(cat.signers(form))
         for section in cat.sections:
             if section["form"] == form:
-                row = section_rows(ws, row, section, filled.answers if filled else {}) + 1
+                row = section_rows(ws, row, section, filled.answers if filled else {},
+                                   reserved_rows=sign_rows_required) + 1
         sign_rows(ws, row, form, filled)
 
     ws = wb.create_sheet(ROLES)

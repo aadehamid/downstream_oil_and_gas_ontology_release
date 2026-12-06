@@ -68,7 +68,7 @@ def structure_problems(data):
     if not isinstance(data, dict):
         return ["the file must hold one JSON object"]
     out = []
-    if data.get("format") != FORMAT:
+    if isinstance(data.get("format"), bool) or data.get("format") != FORMAT:
         out.append(f"`format` must be {FORMAT}")
     if data.get("form") not in FORMS:
         out.append("`form` must be " + " or ".join(f'"{f}"' for f in FORMS))

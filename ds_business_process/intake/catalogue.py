@@ -105,8 +105,10 @@ class Catalogue:
         if form in signer.get("always_on", []):
             return True
         if signer["when"] == "answer":
-            held = answers.get(signer["answer_of"])
-            return any(a in (held if isinstance(held, list) else [held]) for a in signer["answers"])
+            from ds_business_process.intake.rules import values
+
+            held = values(answers, signer["answer_of"])
+            return any(answer in held for answer in signer["answers"])
         return signer["when"] == "always" or conflict or form != "kpi-intake"
 
     def asked_of(self, question):

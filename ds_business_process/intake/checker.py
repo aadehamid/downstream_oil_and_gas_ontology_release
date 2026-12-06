@@ -61,9 +61,15 @@ def _sections(cat, lists, intake, report):
                 missing.append(f'{q["id"]} also needs: {q["detail"]["label"]}')
             invalid += _invalid(cat, lists, answers, q)
             notes += _hidden(cat, lists, answers, q)
+        rightly_skipped = []
         for q in skipped:
-            if rules.values(answers, q["id"]):
-                extra.append(f'{q["id"]} has an answer, but its rule says it is not asked ({cat.requirement(q)}). Remove the answer or correct the earlier one.')
+            key = q["id"]
+            fields = [key, key + ".detail"] if q.get("detail") else [key]
+            supplied = [field for field in fields if rules.values(answers, field)]
+            for field in supplied:
+                extra.append(f'{field} has an answer, but its rule says it is not asked ({cat.requirement(q)}). Remove the answer or correct the earlier one.')
+            if not supplied:
+                rightly_skipped.append(f'{key} ({cat.requirement(q)})')
         done = sum(1 for q in asked if rules.values(answers, q["id"]))
         title = f'{section["id"]}. {section["name"]}' if intake.form == "kpi-intake" else section["name"]
         report.say(title)
@@ -81,8 +87,8 @@ def _sections(cat, lists, intake, report):
             report.block(line)
         for line in notes:
             report.say("  Note: " + line)
-        if skipped:
-            report.say("  Rightly skipped: " + "; ".join(f'{q["id"]} ({cat.requirement(q)})' for q in skipped if not rules.values(answers, q["id"])))
+        if rightly_skipped:
+            report.say("  Rightly skipped: " + "; ".join(rightly_skipped))
         if not (missing or invalid or extra):
             report.say("  Nothing is missing.")
         report.say()
@@ -472,12 +478,14 @@ def _resolve(cat, lists, intake):
     for question in cat.questions_of(intake.form):
         if question["type"] not in CHOICE_TYPES or question.get("source") not in SETTINGS_LISTS or question["id"] not in answers:
             continue
-        if question["type"] == "choice" and len(rules.values(answers, question["id"])) > 1:
+        key = question["id"]
+        held = rules.values(answers, key) if question["type"] == "choice" else rules.positions(answers, key)
+        if question["type"] == "choice" and len(held) > 1:
             continue
         known = rules.resolver(cat, lists, question)
         labels = {item["id"]: item["label"] for item in lists[question["source"]]}
         read = []
-        for value in rules.positions(answers, question["id"]):
+        for value in held:
             if value in known and not value.startswith("@"):
                 value, gained = known[value]
                 if gained:

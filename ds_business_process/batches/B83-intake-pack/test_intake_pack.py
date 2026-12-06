@@ -288,3 +288,15 @@ def test_new_module_checker_rejects_circular_broader_terms():
     request.answers["N1"] = "dsbp"
     report = checker.check(cat, data, request)
     assert any("prefix the ontology keeps for itself" in line for line in report.blocking)
+
+
+@pytest.mark.parametrize("given", [" no ", ["", " not-sure "]])
+def test_term_change_signoff_uses_the_normalized_answer(given):
+    cat = classification.apply(catalogue.load(render_pack.HERE))
+    signer = next(s for s in cat.signers("term-change") if s["id"] == "ontology-owner")
+    assert cat.is_needed(signer, "term-change", {"T8": given})
+
+
+def test_boolean_format_is_rejected_as_in_the_browser():
+    errors = answers.structure_problems({"format": True, "form": "kpi-intake", "answers": {}})
+    assert errors == ["`format` must be 1"]
