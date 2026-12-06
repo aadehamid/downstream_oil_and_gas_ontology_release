@@ -6,6 +6,7 @@ import csv
 import importlib.util
 from io import StringIO
 import json
+import os
 import stat
 from pathlib import Path, PurePosixPath
 import subprocess
@@ -50,7 +51,23 @@ PROJECTION_MIGRATIONS = {
 
 
 def baseline_git(repo, *args):
-    return subprocess.check_output(["git", "--no-replace-objects", *args], cwd=repo)
+    env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+    return subprocess.check_output(["git", "--no-replace-objects", *args], cwd=repo, env=env)
+
+
+def verify_commit(repo, commit):
+    resolved = baseline_git(repo, "rev-parse", "--verify", "--end-of-options", f"{commit}^{{commit}}")
+    if resolved.strip() != commit.encode("ascii"):
+        raise ValueError(f"Selection must name a Git commit directly: {commit}")
+
+
+def committed_blob(repo, commit, path):
+    entry = baseline_git(repo, "--literal-pathspecs", "ls-tree", "-z", commit, "--", path)
+    metadata, separator, name = entry.rstrip(b"\0").partition(b"\t")
+    mode, kind, blob = metadata.split() if separator else (None, None, None)
+    if name.decode("utf-8") != path or kind != b"blob" or mode not in {b"100644", b"100755"}:
+        raise ValueError(f"Expected a committed regular file: {path}")
+    return baseline_git(repo, "cat-file", "blob", blob.decode("ascii"))
 
 
 def tree_paths(repo, ref):
@@ -59,6 +76,7 @@ def tree_paths(repo, ref):
 
 
 def baseline_modes(repo):
+    verify_commit(repo, BASELINE)
     raw = baseline_git(repo, "ls-tree", "-rz", BASELINE)
     modes = {}
     for entry in raw.split(b"\0"):
@@ -72,17 +90,17 @@ def baseline_paths(repo):
     return set(baseline_modes(repo))
 
 
-def collect(shards):
+def collect(shards, read=None):
     rows = []
     for shard in shards:
-        with shard.open(newline="", encoding="utf-8") as stream:
-            reader = csv.DictReader(stream)
-            if reader.fieldnames != list(COLUMNS):
-                raise ValueError(f"Unexpected file map columns: {shard}")
-            for row in reader:
-                if None in row or any(value is None for value in row.values()):
-                    raise ValueError(f"Incomplete file map row: {shard}:{reader.line_num}")
-                rows.append(row)
+        data = shard.read_bytes() if read is None else read(shard)
+        reader = csv.DictReader(StringIO(data.decode("utf-8"), newline=""))
+        if reader.fieldnames != list(COLUMNS):
+            raise ValueError(f"Unexpected file map columns: {shard}")
+        for row in reader:
+            if None in row or any(value is None for value in row.values()):
+                raise ValueError(f"Incomplete file map row: {shard}:{reader.line_num}")
+            rows.append(row)
     return sorted(rows, key=lambda row: row["path"])
 
 
@@ -115,9 +133,10 @@ def verify_package_artifacts(root, index, index_builder):
     core_stage = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(core_stage)
     commit = index["commit"]
+    verify_commit(REPO, commit)
 
     def source(relative):
-        return baseline_git(REPO, "show", f"{commit}:ds_business_process/ontology/{relative}")
+        return committed_blob(REPO, commit, f"ds_business_process/ontology/{relative}")
 
     def turtle(payload):
         return Graph().parse(data=payload.decode("utf-8"), format="turtle")
@@ -334,7 +353,7 @@ def audit(rows, expected, repo, release=None, release_targets=None, *, tracked_t
             if alias is None:
                 if projection:
                     alias = projection
-                elif old in VIEWER_MIGRATIONS or old.startswith("skills/") or assembled_intake:
+                elif old in VIEWER_MIGRATIONS or assembled_intake or (old.startswith("skills/") and target == old):
                     alias = old
                 elif release_name in VIEWER_MIGRATIONS or target.startswith("skills/"):
                     alias = release_name
@@ -381,21 +400,21 @@ def verify_owner_exclusions(rows, repo, commit, tracked):
         return
     if APPROVED_EXCLUSIONS not in tracked:
         raise ValueError("The selected source commit needs the owner's approved exclusion list.")
-    approved = baseline_git(repo, "cat-file", "blob", f"{commit}:{APPROVED_EXCLUSIONS}")
+    approved = committed_blob(repo, commit, APPROVED_EXCLUSIONS)
     if approved != map_text(exclusions).encode("utf-8"):
         raise ValueError("The owner's approved exclusion list differs from the current ledger rows.")
 
 
 def write_map(path, rows):
-    with tempfile.NamedTemporaryFile(mode="w", newline="", encoding="utf-8", dir=path.parent,
-                                     delete=False) as stream:
-        temporary = Path(stream.name)
-        try:
+    stream = tempfile.NamedTemporaryFile(mode="w", newline="", encoding="utf-8", dir=path.parent,
+                                         delete=False)
+    temporary = Path(stream.name)
+    try:
+        with stream:
             stream.write(map_text(rows))
-            stream.flush()
-            temporary.replace(path)
-        finally:
-            temporary.unlink(missing_ok=True)
+        temporary.replace(path)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 def main():
@@ -414,17 +433,23 @@ def main():
     if args.exclusions_out and not args.inventory:
         parser.error("--exclusions-out requires --inventory.")
     repo = REPO.resolve()
-    approval_path = (repo / APPROVED_EXCLUSIONS).resolve()
-    if approval_path in {path.resolve() for path in (args.exclusions_out, args.out) if path is not None}:
-        parser.error("The file map builder does not write the owner's approved exclusion list.")
     release = args.release_tree.resolve() if args.release_tree else None
+    shards = sorted((PROJECT / "migration").glob("*-files.csv"))
+    protected = [repo / APPROVED_EXCLUSIONS, *shards]
+    if args.package_index is not None:
+        protected.append(args.package_index)
+    outputs = [args.exclusions_out] if args.inventory else [args.out]
+    if any(str(output.resolve()).casefold() == str(path.resolve()).casefold()
+           for output in outputs if output is not None for path in protected):
+        parser.error("Write file maps and review exports separately from their input files.")
     try:
-        shards = sorted((PROJECT / "migration").glob("*-files.csv"))
         predecessor_modes = baseline_modes(repo)
         expected = set(predecessor_modes)
         commit = baseline_git(repo, "rev-parse", "HEAD").decode().strip()
         tracked = None
-        if not args.inventory:
+        if args.inventory:
+            rows = collect(shards)
+        else:
             if baseline_git(repo, "status", "--porcelain", "--untracked-files=no"):
                 raise ValueError("The final file map requires a clean tracked source checkout.")
             tracked = tree_paths(repo, commit)
@@ -432,7 +457,10 @@ def main():
                                  if path.relative_to(REPO).as_posix() not in tracked)
             if uncommitted:
                 raise ValueError(f"Migration ledgers absent from the source commit: {', '.join(uncommitted)}")
-        rows = collect(shards)
+            ledger_dir = (PROJECT / "migration").relative_to(REPO).as_posix()
+            committed = sorted(path for path in tracked if PurePosixPath(path).parent.as_posix() == ledger_dir
+                               and path.endswith("-files.csv"))
+            rows = collect(committed, lambda path: committed_blob(repo, commit, path))
         aliases = {}
         skill_modes = {}
         if release:
@@ -459,9 +487,9 @@ def main():
         return 1
     try:
         if args.exclusions_out:
-            write_map(args.exclusions_out, excluded_rows(rows))
+            write_map(args.exclusions_out, excluded_rows(resolved))
         if not args.inventory:
-            verify_owner_exclusions(rows, repo, commit, tracked)
+            verify_owner_exclusions(resolved, repo, commit, tracked)
             write_map(args.out, resolved)
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"{error}\n")

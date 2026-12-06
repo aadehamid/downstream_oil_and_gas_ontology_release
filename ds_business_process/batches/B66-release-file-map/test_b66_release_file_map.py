@@ -189,7 +189,7 @@ def test_final_audit_checks_committed_targets_for_migrations_and_supersessions(t
 
 @pytest.mark.parametrize("state", ("inventory", "unapproved", "stale", "approved"))
 def test_file_map_requires_the_exact_approved_exclusions_only_at_final_cut(
-        tmp_path, monkeypatch, state):
+        tmp_path, monkeypatch, capsys, state):
     project = tmp_path / "ds_business_process"
     migration = project / "migration"
     migration.mkdir(parents=True)
@@ -207,21 +207,28 @@ def test_file_map_requires_the_exact_approved_exclusions_only_at_final_cut(
     tracked = {target, shard.relative_to(tmp_path).as_posix()}
     if state in {"stale", "approved"}:
         tracked.add(builder.APPROVED_EXCLUSIONS)
-    expected = builder.map_text(builder.excluded_rows(rows)).encode()
+    expected = (
+        b"path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like\n"
+        b"archived,exclude,excluded,,Tested predecessor disposition.,Release criterion.,,,,\n"
+        b"superseded,superseded,excluded,current.txt,Tested predecessor disposition.,Release criterion.,,,,\n"
+    )
     committed = expected.replace(b"Tested predecessor disposition.", b"Different rationale.", 1) \
         if state == "stale" else expected
-    git_calls = []
-
     def git(repo, *args):
-        git_calls.append(args)
         if args == ("rev-parse", "HEAD"):
             return b"source-commit"
         if args == ("status", "--porcelain", "--untracked-files=no"):
             return b""
-        if args == ("cat-file", "blob", f"source-commit:{builder.APPROVED_EXCLUSIONS}"):
-            return committed
         pytest.fail(f"Unexpected Git call: {args}")
 
+    reads = []
+
+    def committed_blob(repo, ref, path):
+        assert repo == tmp_path and ref == "source-commit"
+        reads.append(path)
+        return committed if path == builder.APPROVED_EXCLUSIONS else shard.read_bytes()
+
+    monkeypatch.setattr(builder, "committed_blob", committed_blob)
     monkeypatch.setattr(builder, "REPO", tmp_path)
     monkeypatch.setattr(builder, "PROJECT", project)
     monkeypatch.setattr(builder, "baseline_git", git)
@@ -242,16 +249,101 @@ def test_file_map_requires_the_exact_approved_exclusions_only_at_final_cut(
         with pytest.raises(SystemExit) as exc:
             builder.main()
         assert exc.value.code == 1
+        message = ("needs the owner's approved exclusion list" if state == "unapproved"
+                   else "differs from the current ledger rows")
+        assert message in capsys.readouterr().err
         assert not final.exists()
     else:
         assert builder.main() == 0
         if state == "inventory":
             assert review.read_bytes() == expected
             assert not final.exists()
-            assert not any(call[0] == "cat-file" for call in git_calls)
+            assert not reads
         else:
             assert final.is_file()
-            assert ("cat-file", "blob", f"source-commit:{builder.APPROVED_EXCLUSIONS}") in git_calls
+            assert reads == [shard.relative_to(tmp_path).as_posix(), builder.APPROVED_EXCLUSIONS]
+
+
+def test_committed_migration_ledger_ignores_working_bytes_and_repository_environment(tmp_path, monkeypatch):
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    shard = tmp_path / "test-files.csv"
+    saved = [row("predecessor", "successor")]
+    builder.write_map(shard, saved)
+    builder.baseline_git(tmp_path, "add", "test-files.csv")
+    builder.baseline_git(tmp_path, "-c", "user.name=Test", "-c", "user.email=test@example.org",
+                         "commit", "-qm", "fixture")
+    commit = builder.baseline_git(tmp_path, "rev-parse", "HEAD").decode().strip()
+    builder.baseline_git(tmp_path, "update-index", "--assume-unchanged", "test-files.csv")
+    builder.write_map(shard, [row("unreviewed", "replacement")])
+    monkeypatch.setenv("GIT_DIR", str(tmp_path / "wrong-repository"))
+    assert not builder.baseline_git(tmp_path, "status", "--porcelain")
+    builder.verify_commit(tmp_path, commit)
+    assert builder.collect(["test-files.csv"], lambda path: builder.committed_blob(
+        tmp_path, commit, path)) == saved
+    tree = builder.baseline_git(tmp_path, "rev-parse", "HEAD^{tree}").decode().strip()
+    with pytest.raises((subprocess.CalledProcessError, ValueError)):
+        builder.verify_commit(tmp_path, tree)
+
+
+def test_superseded_skill_records_the_verified_successor_path(tmp_path):
+    assembled = tmp_path / "assembled"
+    target = "skills/ontology/scripts/current.py"
+    successor = assembled / target
+    successor.parent.mkdir(parents=True)
+    successor.write_text("checked file")
+    old = "skills/ontology/scripts/previous.py"
+    proposed = row(old, target, "superseded", "excluded")
+    resolved, missing, findings = builder.audit(
+        [proposed], {old}, tmp_path, assembled, {target: target})
+    assert not missing and not findings
+    assert resolved[0]["target_path"] == target
+
+
+def test_review_export_cannot_overwrite_owner_record_with_a_case_variant(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(builder, "REPO", tmp_path)
+    monkeypatch.setattr(builder, "PROJECT", tmp_path / "ds_business_process")
+    destination = tmp_path / builder.APPROVED_EXCLUSIONS
+    destination.parent.mkdir(parents=True)
+    destination.write_text("owner record")
+    monkeypatch.setattr(sys, "argv", ["build_files_map.py", "--inventory", "--exclusions-out",
+                                     str(destination.with_name(destination.name.upper()))])
+    with pytest.raises(SystemExit) as error:
+        builder.main()
+    assert error.value.code == 2
+    assert "separately from their input files" in capsys.readouterr().err
+    assert destination.read_text() == "owner record"
+
+
+@pytest.mark.parametrize("replace_fails", (False, True))
+def test_atomic_file_map_write_closes_its_file_before_replacement(tmp_path, monkeypatch, replace_fails):
+    destination = tmp_path / "files.csv"
+    destination.write_bytes(b"previous output")
+    opened = []
+    create = builder.tempfile.NamedTemporaryFile
+    replace = Path.replace
+
+    def capture(*args, **kwargs):
+        stream = create(*args, **kwargs)
+        opened.append(stream)
+        return stream
+
+    def require_closed(path, target):
+        assert opened[0].closed
+        if replace_fails:
+            raise PermissionError("simulated replacement failure")
+        return replace(path, target)
+
+    monkeypatch.setattr(builder.tempfile, "NamedTemporaryFile", capture)
+    monkeypatch.setattr(Path, "replace", require_closed)
+    proposed = [row("predecessor", "successor")]
+    if replace_fails:
+        with pytest.raises(PermissionError, match="simulated replacement failure"):
+            builder.write_map(destination, proposed)
+        assert destination.read_bytes() == b"previous output"
+    else:
+        builder.write_map(destination, proposed)
+        assert b"predecessor,migrate-generalized,generalized,successor" in destination.read_bytes()
+    assert list(tmp_path.iterdir()) == [destination]
 
 
 def test_viewer_migration_requires_a_verified_release_output(tmp_path):
@@ -361,7 +453,8 @@ def indexed_core_package(tmp_path, monkeypatch):
     }
     for name, contents in sources.items():
         (tmp_path / name).write_bytes(contents)
-    monkeypatch.setattr(builder, "baseline_git", lambda repo, command, path: sources[Path(path).name])
+    monkeypatch.setattr(builder, "verify_commit", lambda repo, commit: None)
+    monkeypatch.setattr(builder, "committed_blob", lambda repo, commit, path: sources[Path(path).name])
     version = "1.0.0-rc.2"
     source = "a" * 40
     release = tmp_path.resolve() / "releases"
