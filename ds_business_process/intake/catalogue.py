@@ -29,7 +29,7 @@ CHOICE_TYPES = ("choice", "multi_choice")
 MANY_TYPES = ("multi_choice", "list")          # the answer is a list of values
 ONTOLOGY_LISTS = (
     "business-areas", "processes", "measures", "roles", "value-stream-steps", "measure-relationships",
-    "data-products", "platform-tables", "layers", "data-product-kinds", "systems", "sources", "modules",
+    "data-products", "platform-tables", "systems", "sources", "modules",
     "areas-and-modules", "system-kinds", "system-sources", "table-sources", "classes", "properties",
 )
 # The lists of the ontology that settings.toml may change, each with the module that holds its entries. An entry the

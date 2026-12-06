@@ -11,7 +11,7 @@ REFERENCE_TABLE = "reference-table"
 FULL_NAME = re.compile(r"[\w$-]{1,255}(?:\.[\w$-]{1,255}){2}")
 MODULE_KEY = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*")
 NAME_LIMIT = 40
-RESERVED_PREFIXES = {"term", "item", "sh", "shp"} | set(STANDARD_PREFIXES)
+RESERVED_PREFIXES = {"dsbp", "term", "item", "sh", "shp"} | set(STANDARD_PREFIXES)
 TYPOGRAPHIC = "’"
 
 

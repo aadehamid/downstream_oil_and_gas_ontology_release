@@ -1,11 +1,31 @@
 """Check the offline forms against the release's intake inputs."""
 
 import json
+import os
+import subprocess
+import sys
 
 import pytest
 
 from ds_business_process.intake import answers, catalogue, classification, guide, render_pack
 from openpyxl import load_workbook
+
+
+@pytest.mark.parametrize("name", ["render_pack", "check_answers"])
+def test_intake_entry_point_imports_by_path_from_elsewhere(tmp_path, name):
+    script = (
+        "import importlib.util, sys; "
+        "spec = importlib.util.spec_from_file_location('standalone_intake', sys.argv[1]); "
+        "module = importlib.util.module_from_spec(spec); "
+        "spec.loader.exec_module(module); "
+        "assert callable(module.main)"
+    )
+    run = subprocess.run(
+        [sys.executable, "-I", "-c", script, str(render_pack.HERE / f"{name}.py")],
+        cwd=tmp_path, env={k: v for k, v in os.environ.items() if k != "PYTHONPATH"},
+        capture_output=True, text=True, check=False,
+    )
+    assert run.returncode == 0, run.stderr
 
 
 def test_offline_form_and_workbook_share_the_release_choices(tmp_path, monkeypatch):
@@ -236,3 +256,12 @@ def test_new_module_checker_rejects_circular_broader_terms():
         'N7: the chain of broader terms of "Rotating equipment" comes back to "Rotating equipment". '
         'Give the chain a term at the top'
     ]
+    del request.answers["N1"]
+    report = checker.check(cat, data, request)
+    assert "N1" in report.text()
+    assert "must start with a letter" not in report.text()
+    assert any(line.startswith("N7:") for line in report.blocking)
+
+    request.answers["N1"] = "dsbp"
+    report = checker.check(cat, data, request)
+    assert any("prefix the ontology keeps for itself" in line for line in report.blocking)

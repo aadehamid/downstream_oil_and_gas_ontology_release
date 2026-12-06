@@ -61,6 +61,35 @@ def test_html_and_workbook_share_the_classification_and_preserve_two_roles(tmp_p
         assert returned[key] == value
 
 
+def test_sparse_role_reasons_use_workbook_row_positions(tmp_path):
+    cat = CLASSIFICATION.apply(catalogue.load())
+    lists = fixture_data()["lists"]
+    intake = Intake(form="kpi-intake", catalogue_version=cat.version, answers={
+        "4.1": "yes",
+        CLASSIFICATION.MEASURE_ROLES: [ANALYSIS, "", BENCHMARK],
+        CLASSIFICATION.ROLE_REASONS: ["Analysis uses observed results.", "Text in a cleared row.", "Short"],
+    })
+    path = tmp_path / "sparse-roles.xlsx"
+    workbook.save(workbook.build(cat, lists, intake=intake), path)
+    returned = workbook.read(path, cat, lists).answers
+    assert returned[CLASSIFICATION.MEASURE_ROLES] == intake.answers[CLASSIFICATION.MEASURE_ROLES]
+    for response in (intake.answers, returned):
+        assert CLASSIFICATION.answer_errors(response, lists["processes"]) == [
+            "Give a reason of at least 10 characters for role 3."
+        ]
+        response[CLASSIFICATION.ROLE_REASONS][2] = "The benchmark compares facilities."
+        assert not CLASSIFICATION.answer_errors(response, lists["processes"])
+
+
+def test_measured_process_compares_with_the_selected_step_and_other_uses():
+    step = BASE + "process/test-step"
+    response = {"4.1": "yes", "1.2": PROCESS, "1.3": step, CLASSIFICATION.MEASURED_PROCESS: PROCESS}
+    assert not CLASSIFICATION.answer_errors(response, [])
+    message = "The measured process cannot also be an explicit process the measure informs."
+    assert CLASSIFICATION.answer_errors(dict(response, **{"6.2": [PROCESS]}), []) == [message]
+    assert CLASSIFICATION.answer_errors(dict(response, **{"1.3": ""}), []) == [message]
+
+
 def test_check_rejects_multiple_natures_and_unknown_roles():
     cat = CLASSIFICATION.apply(catalogue.load())
     data = fixture_data()

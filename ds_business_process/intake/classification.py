@@ -191,11 +191,12 @@ def answer_errors(answers, _processes):
             len(reason) >= 10 for reason in rules.positions(answers, NATURE_REASON)):
         errors.append("Give a nature reason of at least 10 characters.")
     reasons = rules.positions(answers, ROLE_REASONS)
-    for index, _ in enumerate(roles):
-        if index >= len(reasons) or len(reasons[index]) < 10:
+    for index, role in enumerate(rules.positions(answers, MEASURE_ROLES)):
+        if role and not role.startswith("@") and (index >= len(reasons) or len(reasons[index]) < 10):
             errors.append(f"Give a reason of at least 10 characters for role {index + 1}.")
     measured = set(rules.real_values(answers, MEASURED_PROCESS))
-    context = {process for key in ("1.2", "1.3", "6.2") for process in rules.real_values(answers, key)}
+    step_or_process = rules.real_values(answers, "1.3") or rules.real_values(answers, "1.2")
+    context = set(step_or_process + rules.real_values(answers, "6.2"))
     if measured & context:
         errors.append("The measured process cannot also be an explicit process the measure informs.")
     return errors

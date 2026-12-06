@@ -397,7 +397,7 @@ def _new_module(lists, intake, report):
         lines.append(f'N1: the ontology has a module with the short key "{module}" already. Give the module a name of its own')
     elif len(module) > request_validation.NAME_LIMIT:
         lines.append(f'N1: the short key "{module}" is longer than {request_validation.NAME_LIMIT} characters. Give the module a shorter name')
-    elif not request_validation.MODULE_KEY.fullmatch(module):
+    elif module and not request_validation.MODULE_KEY.fullmatch(module):
         lines.append(f'N1: the short key "{module}" must start with a letter. Give the module a name that starts with a letter')
     elif module.replace("-", "") in request_validation.RESERVED_PREFIXES:
         lines.append(f'N1: "{module}" is a prefix the ontology keeps for itself. Give the module another name')

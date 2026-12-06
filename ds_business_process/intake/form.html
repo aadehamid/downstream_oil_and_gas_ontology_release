@@ -895,7 +895,7 @@ function readAliases(form) {
       return id;
     };
     const held = answers[q.id];
-    answers[q.id] = Array.isArray(held) ? held.map(swap).filter((v, i, all) => q.per || all.indexOf(v) === i) : swap(held);
+    answers[q.id] = Array.isArray(held) ? held.map(swap).filter((v, i, all) => keepsPositions(q) || all.indexOf(v) === i) : swap(held);
   }
   return found;
 }
@@ -904,6 +904,7 @@ function aliasLine(found) {
 }
 
 // ---- Changing an answer ----------------------------------------------------------------------------------------
+function keepsPositions(q) { return Boolean(q.per) || DATA.questions.some((child) => child.per === q.id); }
 function dependents(id) { return DATA.questions.filter((q) => q.narrow_by === id || q.under === id || q.per === id); }
 function setAnswer(q, value) {
   const answers = current().answers;
@@ -950,7 +951,10 @@ function drawInput(q, box) {
     area.name = q.id;
     area.setAttribute("aria-label", q.text);
     area.value = positions(answers, q.id).join("\n");
-    area.addEventListener("input", () => setAnswer(q, area.value.split("\n").map((s) => s.trim()).filter(Boolean)));
+    area.addEventListener("input", () => {
+      const rows = area.value.split("\n").map((s) => s.trim());
+      setAnswer(q, keepsPositions(q) ? rows : rows.filter(Boolean));
+    });
     const hint = document.createElement("p");
     hint.className = "hint";
     hint.textContent = "Write one answer on each line.";
@@ -1428,7 +1432,7 @@ function asFile(form) {
   for (const q of questionsOf(form)) {
     if (!isAsked(q, held.answers)) continue;              // an answer to a question that no longer applies is not saved
     const v = held.answers[q.id];
-    if (isMany(q)) { const list = positions(held.answers, q.id); if (list.some(Boolean)) answers[q.id] = q.per ? list : list.filter(Boolean); }
+    if (isMany(q)) { const list = positions(held.answers, q.id); if (list.some(Boolean)) answers[q.id] = keepsPositions(q) ? list : list.filter(Boolean); }
     else if (values(held.answers, q.id).length) answers[q.id] = String(v).trim();
     const detail = values(held.answers, q.id + ".detail")[0];
     if (detail) answers[q.id + ".detail"] = detail;
