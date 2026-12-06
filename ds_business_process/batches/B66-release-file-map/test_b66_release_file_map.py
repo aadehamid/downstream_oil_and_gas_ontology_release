@@ -629,11 +629,68 @@ def test_release_json_migrates_to_the_bundled_verified_index(indexed_core_packag
     ]
 
 
-def test_release_json_cannot_migrate_to_a_source_tree_file(tmp_path):
+def test_release_json_resolves_verified_unmarked_index(indexed_core_package, monkeypatch):
+    root, _, reseal, _ = indexed_core_package
+    index = json.loads(reseal().read_bytes())
+    index.pop("preview")
+    builder_module = builder.package_index_builder()
+    # The fixture has one module. Verify the unmarked route with its complete fixture selection.
+    monkeypatch.setattr(builder_module, "MODULES", {"core"})
+    monkeypatch.setattr(builder, "package_index_builder", lambda: builder_module)
+    candidate = root / "package-index.json"
+    candidate.write_bytes(builder_module.document_bytes(index))
+    files, preview, _ = builder.indexed_targets(root, candidate, expected_commit=index["commit"])
+    resolved, missing, findings = builder.audit(
+        [row("release.json", "package-index.json", kind="rebuilt")], {"release.json"}, root, root, files,
+    )
+    assert not preview and not missing and not findings
+    assert resolved[0]["target_path"] == "package-index.json"
+
+
+def test_release_index_audit_does_not_fall_back_to_a_source_tree_file(tmp_path):
+    (tmp_path / "package-index.json").write_text("{}", encoding="utf-8")
     old = "release.json"
-    (tmp_path / old).write_text("{}", encoding="utf-8")
-    _, _, findings = builder.audit([row(old, old, kind="rebuilt")], {old}, tmp_path)
-    assert "Invalid assembled release index disposition: release.json -> release.json" in findings
+    _, _, findings = builder.audit(
+        [row(old, "package-index.json", kind="rebuilt")], {old}, tmp_path, tmp_path, {},
+    )
+    assert findings == ["Missing or unsafe target: release.json -> package-index.json"]
+
+
+def test_release_index_audit_refuses_a_symlink_to_the_verified_index(indexed_core_package):
+    root, _, reseal, _ = indexed_core_package
+    bundled = reseal()
+    supplied = root / "operator-index.json"
+    bundled.rename(supplied)
+    bundled.symlink_to(supplied.name)
+    files, _, _ = builder.indexed_targets(root, supplied, preview=True)
+    assert "package-index.json" not in files
+
+
+@pytest.mark.parametrize("target", (
+    "package-index.json", "preview-index.json",
+    "ds_business_process/package-index.json", "ds_business_process/preview-index.json",
+))
+def test_release_index_names_are_reserved_for_the_predecessor_release_record(tmp_path, target):
+    old = "other.json"
+    _, _, findings = builder.audit([row(old, target, kind="rebuilt")], {old}, tmp_path)
+    assert f"Target is reserved for the predecessor release record: {old} -> {target}" in findings
+
+
+def test_prefixed_package_target_cannot_fall_back_to_a_source_tree_file(tmp_path):
+    old = "some-file"
+    target = "ds_business_process/releases/core/core.ttl"
+    with pytest.raises(ValueError, match="Package artifact target does not match"):
+        builder.audit([row(old, target)], {old}, tmp_path)
+
+
+def test_prefixed_skill_target_needs_a_verified_skill_copy(tmp_path):
+    old = "some-file"
+    target = "ds_business_process/skills/ontology/SKILL.md"
+    decoy = tmp_path / target
+    decoy.parent.mkdir(parents=True)
+    decoy.write_text("source tree copy", encoding="utf-8")
+    _, _, findings = builder.audit([row(old, target)], {old}, tmp_path, tmp_path, {})
+    assert findings == [f"Missing or unsafe target: {old} -> {target}"]
 
 
 def test_indexed_targets_rejects_a_different_committed_staging_transform(indexed_core_package, monkeypatch):

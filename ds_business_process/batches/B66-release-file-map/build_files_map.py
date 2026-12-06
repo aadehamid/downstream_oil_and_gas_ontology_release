@@ -21,6 +21,7 @@ APPROVED_EXCLUSIONS = "ds_business_process/migration/owner-approved-exclusions.c
 SKILL_RECEIPT = "ds_business_process/migration/skills-source.json"
 FILE_MAP = "ds_business_process/migration/files.csv"
 RELEASE_INDEX = "package-index.json"
+PREVIEW_INDEX = "preview-index.json"
 CORE_STAGE = "ds_business_process/batches/B70-core-release-shapes/stage_core.py"
 AUTHORITY_MIGRATIONS = {
     f"business_architecture/business_process/{name}": f"process-authority/{name}"
@@ -290,7 +291,7 @@ def indexed_targets(root, path, *, preview=False, expected_commit=None):
             files[f"releases/{module}/{name}"] = manifest_path.with_name(name).as_posix()
     files.update({path: path for path in authority_paths})
     marked_preview = index.get("preview", False)
-    bundled_index = "preview-index.json" if marked_preview else RELEASE_INDEX
+    bundled_index = PREVIEW_INDEX if marked_preview else RELEASE_INDEX
     index_copy = regular_target(root, bundled_index)
     if index_copy is not None and index_copy.read_bytes() == index_bytes:
         files[RELEASE_INDEX] = bundled_index
@@ -383,10 +384,10 @@ def package_alias(row):
                 aliases.add(working + f"{module}-shapes.ttl")
         expected = f"releases/{module}/{name}"
     if expected is None:
-        if not target.startswith("releases/"):
+        if not target.removeprefix("ds_business_process/").startswith("releases/"):
             return None
         parts = PurePosixPath(target).parts
-        if (row["disposition"] == "superseded" and safe_relative(target) is not None
+        if (row["disposition"] == "superseded" and target.startswith("releases/") and safe_relative(target) is not None
                 and (target == "releases/catalog.ttl" or len(parts) == 3)):
             return target
     if row["disposition"] not in {"migrate-generalized", "superseded"}:
@@ -421,7 +422,7 @@ def audit(rows, expected, repo, release=None, release_targets=None, *, source_tr
         if old == "release.json" and (disposition, row["kind"], target) != (
                 "migrate-generalized", "rebuilt", RELEASE_INDEX):
             findings.append(f"Invalid assembled release index disposition: {old} -> {target}")
-        if target == RELEASE_INDEX and old != "release.json":
+        if release_name in {RELEASE_INDEX, PREVIEW_INDEX} and old != "release.json":
             findings.append(f"Target is reserved for the predecessor release record: {old} -> {target}")
         projection = PROJECTION_MIGRATIONS.get(old)
         if release_name.startswith("projection/offline/") and projection != release_name:
@@ -456,7 +457,7 @@ def audit(rows, expected, repo, release=None, release_targets=None, *, source_tr
                     alias = projection
                 elif old in VIEWER_MIGRATIONS or assembled_intake or (old.startswith("skills/") and target == old):
                     alias = old
-                elif release_name in VIEWER_MIGRATIONS or target.startswith("skills/"):
+                elif release_name in VIEWER_MIGRATIONS or release_name.startswith("skills/"):
                     alias = release_name
                 elif release and authority:
                     alias = authority
