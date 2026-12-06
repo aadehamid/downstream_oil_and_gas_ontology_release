@@ -1,6 +1,6 @@
 """Check exact source-tier history and keep citation distinct from source disposition."""
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 import csv
 
 import pytest
@@ -15,6 +15,7 @@ from trace_predecessor_sources import (
 
 def test_frozen_assignments_trace_to_module_dispositions_and_current_citations():
     rows = predecessor_rows()
+    assert Counter(row["tier"] for row in rows) == {"1": 16, "2": 3, "3": 1, "4": 72, "5": 14}
     answer = saved_answer()
     report = list(trace(rows, input_maps(), answer))
     recorded_priorities = defaultdict(set)
