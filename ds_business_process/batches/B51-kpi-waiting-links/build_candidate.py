@@ -28,11 +28,14 @@ b35 = importlib.util.module_from_spec(_spec)
 sys.modules.setdefault("b35_build_candidate", b35)
 _spec.loader.exec_module(b35)
 
+from dsbp_checks import answer_rows
+
 DS = b35.DS
 RECORD_DECISION = "DSBP-DEC-0184"
 GRAIN_DECISION = "DSBP-DEC-0188"
 BENZENE_GRAIN = "Per refinery and 14-day sampling period, as a rolling average of the latest 26 period-level facility impact values."
 BENZENE_SOURCE = URIRef("https://www.ecfr.gov/current/title-40/section-63.658")
+GRAIN_QUERY = HERE.parents[1] / "regression/queries/q29-grain.rq"
 GRAIN_ANSWER = HERE.parents[1] / "regression/answers/q29-grain.csv"
 GRAIN_SHAPE = r"""
 shp:Measure sh:property shp:Grain ;
@@ -325,10 +328,8 @@ def build(outputs: dict, core: rdflib.Graph, module: rdflib.Graph) -> dict:
         sorted((x["notation"], str(b35.p_iri(x["process"]))) for x in links if x["link"] == "isMeasureOf"))
     out["answer:q33c-waiting-links"] = b35.csv_text(
         b35.HEADERS["q33c-waiting-links"], sorted({(r["measure"],) for r in remaining}))
-    measures = sorted(set(module_new.subjects(RDF.type, DS.MeasureDefinition)))
-    out["answer:q29-grain"] = b35.csv_text(
-        ["measure", "grain"], [(str(measure), str(module_new.value(measure, DS.grain, default="")))
-                              for measure in measures])
+    header, rows = answer_rows(module_new, GRAIN_QUERY.read_text(encoding="utf-8"))
+    out["answer:q29-grain"] = b35.csv_text(header, rows)
     out["report"] = b35.dict_csv(["measure", "link", "gap_process", "outcome", "process"], report)
     return out
 
