@@ -6982,7 +6982,7 @@ Out of scope: Enterprise KPI approval, publication, and governance (KPI Store wo
 In scope: Read governed findings and signals for unmet and emerging needs | frame and prioritize needs as innovation opportunities with evidence | feed prioritized needs to planning and ideation
 Out of scope: The analyses (DSBP-P-000400) | demand forecasting (DSBP-P-000004) | concept selection for funded development (delegated authorities)"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-source> ;
-    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/marketing> ;
+    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/cross-functional> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
     dsbp:keyInputFlow "Governed findings (DSBP-P-000401, DSBP-P-000411, DSBP-P-000416)"@en,
         "prior opportunity results"@en,
@@ -6990,8 +6990,8 @@ Out of scope: The analyses (DSBP-P-000400) | demand forecasting (DSBP-P-000004) 
     dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/periodic> ;
     dsbp:primaryOutputFlow "Prioritized market needs as innovation opportunities for exploration"@en ;
     dsbp:primaryPurpose "The needs worth innovating for, found in the evidence."@en ;
-    dsbp:responsibleDomain "Commercial & Marketing"@en ;
-    dsbp:taxonomyLevel 5 .
+    dsbp:responsibleDomain "Cross-functional"@en ;
+    dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000495> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11424> ;
@@ -7007,7 +7007,7 @@ Out of scope: The analyses (DSBP-P-000400) | demand forecasting (DSBP-P-000004) 
 In scope: Maintain the standing innovation scan across technology, regulatory, competitive, and market signals | record signals by source class with reliability rating and provenance | feed signals to needs identification and planning as hypotheses, not established facts
 Out of scope: The analyses (DSBP-P-000400) | improper competitive intelligence (prohibited) | regulatory interpretation (Legal, Regulatory) | publishing signals as governed findings (validation processes)"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
-    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/marketing> ;
+    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/cross-functional> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
     dsbp:keyInputFlow "Technology and industry signals"@en,
         "governed findings (context)"@en,
@@ -7016,8 +7016,8 @@ Out of scope: The analyses (DSBP-P-000400) | improper competitive intelligence (
     dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/continuous> ;
     dsbp:primaryOutputFlow "Sourced, reliability-rated innovation signals, hypotheses, and watch items"@en ;
     dsbp:primaryPurpose "Early signals reaching innovation before they become obvious — labeled as signals, not facts."@en ;
-    dsbp:responsibleDomain "Commercial & Marketing"@en ;
-    dsbp:taxonomyLevel 5 .
+    dsbp:responsibleDomain "Cross-functional"@en ;
+    dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000496> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20624> ;
@@ -7034,7 +7034,7 @@ Out of scope: The analyses (DSBP-P-000400) | improper competitive intelligence (
 In scope: Translate vision and needs into approval-ready R&D implementation plans | state resource estimates, capability and collaboration needs, dependencies, risks, and sequencing | submit plans to the applicable delegated authorities
 Out of scope: Investment, staffing, procurement, and partnership commitments (delegated authorities) | portfolio management (DSBP-P-000512) | development execution (DSBP-P-000501) | collaboration execution (DSBP-P-000517)"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-source> ;
-    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/marketing> ;
+    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/cross-functional> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
     dsbp:keyInputFlow "Innovation vision (DSBP-P-000493)"@en,
         "capability and partner assessments"@en,
@@ -7042,8 +7042,8 @@ Out of scope: Investment, staffing, procurement, and partnership commitments (de
     dsbp:planningLevel <https://w3id.org/ds-bp/ontology/planning-level/tactical> ;
     dsbp:primaryOutputFlow "Approval-ready R&D implementation plans"@en ;
     dsbp:primaryPurpose "R&D effort mobilized against the vision, with the right approvals."@en ;
-    dsbp:responsibleDomain "Commercial & Marketing"@en ;
-    dsbp:taxonomyLevel 5 .
+    dsbp:responsibleDomain "Cross-functional"@en ;
+    dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000498> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16824> ;
@@ -7060,7 +7060,7 @@ Out of scope: Investment, staffing, procurement, and partnership commitments (de
 In scope: Generate and capture ideas against needs and signals | accept external ideas only through approved intake channels and confidentiality/IP controls | enrich and screen ideas against the vision | promote screened ideas as candidate concepts
 Out of scope: Concept research (DSBP-P-000499) | development selection (stage gates) | IP framework and unsolicited-idea procedures (DSBP-P-000505, Legal)"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
-    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/marketing> ;
+    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/cross-functional> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
     dsbp:keyInputFlow "Prioritized needs (DSBP-P-000494)"@en,
         "collaboration inputs through approved channels (DSBP-P-000517)"@en,
@@ -7068,8 +7068,8 @@ Out of scope: Concept research (DSBP-P-000499) | development selection (stage ga
     dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/periodic> ;
     dsbp:primaryOutputFlow "Screened candidate concepts"@en ;
     dsbp:primaryPurpose "A pipeline of ideas worth researching, captured cleanly."@en ;
-    dsbp:responsibleDomain "Commercial & Marketing"@en ;
-    dsbp:taxonomyLevel 5 .
+    dsbp:responsibleDomain "Cross-functional"@en ;
+    dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000499> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10108> ;
@@ -7088,7 +7088,7 @@ Out of scope: Concept research (DSBP-P-000499) | development selection (stage ga
 In scope: Design and run concept tests within privacy controls and research-plan standards | investigate technical and delivery feasibility | assess market and commercial feasibility from governed evidence | flag potential regulatory-gate factors with stated confidence
 Out of scope: The analyses (DSBP-P-000400) | research governance (DSBP-P-000500) | regulatory classification (Regulatory, Legal) | development (DSBP-P-000501)"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-source> ;
-    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/marketing> ;
+    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/cross-functional> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
     dsbp:keyInputFlow "Candidate concepts (DSBP-P-000498)"@en,
         "governed findings and research capacity"@en,
@@ -7096,8 +7096,8 @@ Out of scope: The analyses (DSBP-P-000400) | research governance (DSBP-P-000500)
     dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/event-driven> ;
     dsbp:primaryOutputFlow "Concept feasibility evidence with confidence"@en ;
     dsbp:primaryPurpose "Concept verdicts earned with evidence, not enthusiasm."@en ;
-    dsbp:responsibleDomain "Commercial & Marketing"@en ;
-    dsbp:taxonomyLevel 5 .
+    dsbp:responsibleDomain "Cross-functional"@en ;
+    dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000500> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11743> ;
@@ -7114,7 +7114,7 @@ Out of scope: The analyses (DSBP-P-000400) | research governance (DSBP-P-000500)
 In scope: Commission and prioritize concept studies | set study standards with evidence lineage | ensure privacy and competitive-information compliance | track completion and spend
 Out of scope: Research execution (DSBP-P-000499) | the analyses (DSBP-P-000400) | R&D portfolio (DSBP-P-000512) | procurement/contracting/data licensing (Procurement, Legal, Privacy) | privacy/ethics frameworks (governance owners)"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
-    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/marketing> ;
+    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/cross-functional> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
     dsbp:keyInputFlow "Concept pipeline (DSBP-P-000498)"@en,
         "research plan and budget"@en,
@@ -7122,8 +7122,8 @@ Out of scope: Research execution (DSBP-P-000499) | the analyses (DSBP-P-000400) 
     dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/periodic> ;
     dsbp:primaryOutputFlow "The governed concept-research program and record"@en ;
     dsbp:primaryPurpose "Research that is governed and comparable across every concept."@en ;
-    dsbp:responsibleDomain "Commercial & Marketing"@en ;
-    dsbp:taxonomyLevel 5 .
+    dsbp:responsibleDomain "Cross-functional"@en ;
+    dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000502> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19696> ;
@@ -7140,7 +7140,7 @@ Out of scope: Research execution (DSBP-P-000499) | the analyses (DSBP-P-000400) 
 In scope: Coordinate evidence-based stage-gate reviews with the required functions | record gate outcomes under delegated authority | set development standards and specification control | track the development program
 Out of scope: Development execution (DSBP-P-000503) | investment/regulatory/launch/commercial approval (accountable authorities) | regulatory/quality clearance (their owners) | portfolio prioritization (DSBP-P-000512)"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-source> ;
-    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/marketing> ;
+    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/cross-functional> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
     dsbp:keyInputFlow "Approved concepts (DSBP-P-000497)"@en,
         "function readiness inputs"@en,
@@ -7148,8 +7148,8 @@ Out of scope: Development execution (DSBP-P-000503) | investment/regulatory/laun
     dsbp:planningLevel <https://w3id.org/ds-bp/ontology/planning-level/tactical> ;
     dsbp:primaryOutputFlow "Recorded stage-gate outcomes and program status under delegated authority"@en ;
     dsbp:primaryPurpose "Every development effort gated on evidence, with the right people at the gate."@en ;
-    dsbp:responsibleDomain "Commercial & Marketing"@en ;
-    dsbp:taxonomyLevel 5 .
+    dsbp:responsibleDomain "Cross-functional"@en ;
+    dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000503> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11428> ;
@@ -7168,7 +7168,7 @@ Out of scope: Development execution (DSBP-P-000503) | investment/regulatory/laun
 In scope: Develop specifications, formulations, and service designs | plan and execute testing and evidence generation coordinated with the accountable functions | assemble pre-launch readiness evidence | document under specification control
 Out of scope: Gate coordination (DSBP-P-000502) | registration submission/regulatory clearance (Regulatory, Legal, Product Stewardship) | quality operations (batch 18) | launch (DSBP-P-000522, DSBP-P-000549) | offer assembly (DSBP-P-000456)"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-source> ;
-    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/marketing> ;
+    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/cross-functional> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
     dsbp:keyInputFlow "Gate-entered concepts (DSBP-P-000502)"@en,
         "development standards"@en,
@@ -7176,8 +7176,8 @@ Out of scope: Gate coordination (DSBP-P-000502) | registration submission/regula
     dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/event-driven> ;
     dsbp:primaryOutputFlow "Developed products and services with validation evidence under specification control"@en ;
     dsbp:primaryPurpose "Each product developed to spec, tested, and ready for its gates."@en ;
-    dsbp:responsibleDomain "Commercial & Marketing"@en ;
-    dsbp:taxonomyLevel 5 .
+    dsbp:responsibleDomain "Cross-functional"@en ;
+    dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000504> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10061> ;
@@ -7194,7 +7194,7 @@ Out of scope: Gate coordination (DSBP-P-000502) | registration submission/regula
 In scope: Capture and classify product and service changes | assess the full impact domains including customer, pricing, tax, data, inventory, and transition | obtain required approvals | coordinate effective-dated implementation and transition
 Out of scope: Portfolio/retirement decisions (DSBP-P-000512) | regulatory action execution (Regulatory, Legal) | quality operations (batch 18) | master data maintenance (DSBP-P-000596)"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-source> ;
-    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/marketing> ;
+    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/cross-functional> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
     dsbp:keyInputFlow "Change proposals"@en,
         "approval requirements"@en,
@@ -7202,8 +7202,8 @@ Out of scope: Portfolio/retirement decisions (DSBP-P-000512) | regulatory action
     dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/event-driven> ;
     dsbp:primaryOutputFlow "Controlled, approved, effective-dated product and service changes with transition plans"@en ;
     dsbp:primaryPurpose "No change sneaks past the gates the product already earned."@en ;
-    dsbp:responsibleDomain "Commercial & Marketing"@en ;
-    dsbp:taxonomyLevel 5 .
+    dsbp:responsibleDomain "Cross-functional"@en ;
+    dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000506> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19696> ;
@@ -7230,7 +7230,7 @@ Out of scope: IP legal policy (Legal) | registration/protection/exploitation exe
     dsbp:primaryOutputFlow "The maintained intellectual-asset framework and procedures"@en ;
     dsbp:primaryPurpose "Every valuable idea recognized and handled correctly from the day it exists."@en ;
     dsbp:responsibleDomain "Cross-functional"@en ;
-    dsbp:taxonomyLevel 5 .
+    dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000507> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11049> ;
@@ -7259,7 +7259,7 @@ Out of scope: Filing/prosecution/maintenance execution (Legal) | legal viability
     dsbp:primaryOutputFlow "Registration recommendations and Legal-executed filings status"@en ;
     dsbp:primaryPurpose "The right assets recommended for registration, through Legal, in the right markets."@en ;
     dsbp:responsibleDomain "Cross-functional"@en ;
-    dsbp:taxonomyLevel 5 .
+    dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000508> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19696> ;
@@ -7287,7 +7287,7 @@ Out of scope: Transfer prices, tax value, royalty rates, license fees (accountab
     dsbp:primaryOutputFlow "Commercial value assessments with assumptions and confidence"@en ;
     dsbp:primaryPurpose "Knowing what the assets are commercially worth before deciding what to do with them."@en ;
     dsbp:responsibleDomain "Cross-functional"@en ;
-    dsbp:taxonomyLevel 5 .
+    dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000509> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11049> ;
@@ -7316,7 +7316,7 @@ Out of scope: Enforcement execution/litigation (Legal) | security incident respo
     dsbp:primaryOutputFlow "Operational protection and coordinated enforcement responses"@en ;
     dsbp:primaryPurpose "Assets that stay protectable because they were handled as if they mattered."@en ;
     dsbp:responsibleDomain "Cross-functional"@en ;
-    dsbp:taxonomyLevel 5 .
+    dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000510> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19696> ;
@@ -7344,7 +7344,7 @@ Out of scope: Agreement drafting/legal terms/execution (Legal, authorized signat
     dsbp:primaryOutputFlow "Negotiated, Legal-executed licensing and exploitation arrangements"@en ;
     dsbp:primaryPurpose "Assets earning their keep, on terms Legal wrote."@en ;
     dsbp:responsibleDomain "Cross-functional"@en ;
-    dsbp:taxonomyLevel 5 .
+    dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000511> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19224> ;
@@ -7372,7 +7372,7 @@ Out of scope: Renewal/abandonment filings (Legal) | product/service/R&D portfoli
     dsbp:primaryOutputFlow "The stewarded intellectual-asset portfolio with maintain/renew/prune recommendations"@en ;
     dsbp:primaryPurpose "A portfolio kept deliberately — nothing renewed by inertia, nothing lost by neglect."@en ;
     dsbp:responsibleDomain "Cross-functional"@en ;
-    dsbp:taxonomyLevel 5 .
+    dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000513> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16793> ;
@@ -7390,7 +7390,7 @@ Out of scope: Renewal/abandonment filings (Legal) | product/service/R&D portfoli
 In scope: Read portfolio, development, sensing, and collaboration evidence for technology gaps and opportunities | express needs as business capability/research needs with evidence
 Out of scope: Solution architecture, product selection, infrastructure standards, implementation (technology owners) | R&D planning (DSBP-P-000496) | valuation (DSBP-P-000514)"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
-    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/marketing> ;
+    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/cross-functional> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
     dsbp:keyInputFlow "Portfolio assessments (DSBP-P-000515)"@en,
         "collaboration inputs (DSBP-P-000517)"@en,
@@ -7398,8 +7398,8 @@ Out of scope: Solution architecture, product selection, infrastructure standards
     dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/periodic> ;
     dsbp:primaryOutputFlow "Evidenced technology needs and opportunities as business capability/research needs"@en ;
     dsbp:primaryPurpose "The portfolio's technology gaps named before they become surprises."@en ;
-    dsbp:responsibleDomain "Commercial & Marketing"@en ;
-    dsbp:taxonomyLevel 5 .
+    dsbp:responsibleDomain "Cross-functional"@en ;
+    dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000514> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20664> ;
@@ -7417,7 +7417,7 @@ Out of scope: Solution architecture, product selection, infrastructure standards
 In scope: Value projects and portfolio elements on commercial value, fit, risk, resource demand, and option value | state evidence, assumptions, dependencies, uncertainty, and downside risk | keep methods consistent and comparable
 Out of scope: Accounting valuation/impairment/capitalization (Finance) | investment decisions (delegated authorities) | composition assessment (DSBP-P-000515)"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
-    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/marketing> ;
+    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/cross-functional> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
     dsbp:keyInputFlow "Technology needs (DSBP-P-000513)"@en,
         "project and market evidence"@en,
@@ -7425,8 +7425,8 @@ Out of scope: Accounting valuation/impairment/capitalization (Finance) | investm
     dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/periodic> ;
     dsbp:primaryOutputFlow "Comparable commercial valuations with uncertainty, option value, and downside risk"@en ;
     dsbp:primaryPurpose "Every project's worth stated the same way, so priorities compare honestly."@en ;
-    dsbp:responsibleDomain "Commercial & Marketing"@en ;
-    dsbp:taxonomyLevel 5 .
+    dsbp:responsibleDomain "Cross-functional"@en ;
+    dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000515> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20819> ;
@@ -7443,7 +7443,7 @@ Out of scope: Accounting valuation/impairment/capitalization (Finance) | investm
 In scope: Analyze portfolio composition and balance against strategy | assess technical, regulatory, supply, customer, channel, brand, and capability readiness alongside lifecycle performance | identify decision candidates with confidence
 Out of scope: Recommendations (DSBP-P-000516) | decisions (delegated authorities) | measurement execution (DSBP-P-000545, operating processes)"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
-    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/marketing> ;
+    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/cross-functional> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
     dsbp:keyInputFlow "Valuations (DSBP-P-000514)"@en,
         "market and performance evidence"@en,
@@ -7451,8 +7451,8 @@ Out of scope: Recommendations (DSBP-P-000516) | decisions (delegated authorities
     dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/periodic> ;
     dsbp:primaryOutputFlow "Evidenced portfolio assessments with decision candidates"@en ;
     dsbp:primaryPurpose "An honest picture of what the portfolio is, before deciding what it should be."@en ;
-    dsbp:responsibleDomain "Commercial & Marketing"@en ;
-    dsbp:taxonomyLevel 5 .
+    dsbp:responsibleDomain "Cross-functional"@en ;
+    dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000516> a skos:Concept ;
     dcterms:provenance "1.2's intake review of 2026-09-20. Manage step of the portfolio cycle — conceptually 'Develop Portfolio Recommendations and Track Decisions' per review; the locked name 'Manage R&D Portfolios' is too narrow for its product/service/R&D scope, so the review's preferred label is queued prominently for the naming pass. Governance-safe wording (recommend/record/track, batch 22 pattern); execution routes through the batch 25 change-control discipline. APQC 'Manage routings' is a FALSE match (manufacturing routings — second occurrence). 1.2's naming pass, authority-risk category (2026-09-21, the subject matter expert's approval): renamed 'Manage R&D Portfolios' -> 'Develop Portfolio Recommendations and Track Decisions' — the 'Manage' step of the portfolio cycle develops recommendations and tracks decisions across product/service/R&D scope (governance-safe recommend/record/track wording)."@en ;
@@ -7473,7 +7473,7 @@ Out of scope: Recommendations (DSBP-P-000516) | decisions (delegated authorities
 In scope: Consolidate assessments into portfolio recommendations across product, service, and R&D portfolios | submit through delegated authority and record decisions | track execution through the accountable processes
 Out of scope: Investment/portfolio approval (delegated authorities) | change execution (DSBP-P-000504, operating processes) | development governance (DSBP-P-000502) | IP portfolios (DSBP-P-000511)"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
-    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/marketing> ;
+    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/cross-functional> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
     dsbp:keyInputFlow "Portfolio assessments (DSBP-P-000515)"@en,
         "delegated-authority requirements"@en,
@@ -7481,8 +7481,8 @@ Out of scope: Investment/portfolio approval (delegated authorities) | change exe
     dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/periodic> ;
     dsbp:primaryOutputFlow "Portfolio recommendations, recorded decisions, and execution tracking"@en ;
     dsbp:primaryPurpose "Portfolio decisions made by the right authority, executed by the right process, tracked to done."@en ;
-    dsbp:responsibleDomain "Commercial & Marketing"@en ;
-    dsbp:taxonomyLevel 5 .
+    dsbp:responsibleDomain "Cross-functional"@en ;
+    dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000518> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16819> ;
@@ -7498,7 +7498,7 @@ Out of scope: Investment/portfolio approval (delegated authorities) | change exe
 In scope: Engage operations on developability, feasibility, and cost | coordinate scale-up and trials under the owning function's approvals | feed manufacturing insight into concepts and development
 Out of scope: Operational direction (Refining/Midstream locks) | trial approvals (owning operating functions) | production scheduling (operations) | quality operations (batch 18) | development decisions (DSBP-P-000501)"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
-    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/marketing> ;
+    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/cross-functional> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
     dsbp:keyInputFlow "Candidate products and concepts"@en,
         "operational constraints and cost data"@en,
@@ -7506,8 +7506,8 @@ Out of scope: Operational direction (Refining/Midstream locks) | trial approvals
     dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/continuous> ;
     dsbp:primaryOutputFlow "Manufacturing feasibility insight and coordinated, operations-approved trials"@en ;
     dsbp:primaryPurpose "Products designed with the plant, not thrown over its wall."@en ;
-    dsbp:responsibleDomain "Commercial & Marketing"@en ;
-    dsbp:taxonomyLevel 5 .
+    dsbp:responsibleDomain "Cross-functional"@en ;
+    dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000519> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20044> ;
@@ -7524,7 +7524,7 @@ Out of scope: Operational direction (Refining/Midstream locks) | trial approvals
 In scope: Engage customers and technical service on performance needs and field experience | coordinate consented field trials only after the required readiness controls are satisfied | feed validated field evidence into concepts and development
 Out of scope: Technical-service delivery (DSBP-P-000659) | account management (DSBP-P-000549) | agreement drafting (Legal) | trial-readiness control ownership (accountable functions) | the analyses (DSBP-P-000416)"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-source> ;
-    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/marketing> ;
+    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/cross-functional> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
     dsbp:keyInputFlow "Customer and technical-service relationships"@en,
         "consented field data"@en,
@@ -7532,8 +7532,8 @@ Out of scope: Technical-service delivery (DSBP-P-000659) | account management (D
     dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/continuous> ;
     dsbp:primaryOutputFlow "Validated field evidence for concepts and development"@en ;
     dsbp:primaryPurpose "Products proven where they are actually used, safely and by consent."@en ;
-    dsbp:responsibleDomain "Commercial & Marketing"@en ;
-    dsbp:taxonomyLevel 5 .
+    dsbp:responsibleDomain "Cross-functional"@en ;
+    dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000520> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10092> ;
@@ -7551,7 +7551,7 @@ Out of scope: Technical-service delivery (DSBP-P-000659) | account management (D
 In scope: Engage partners against technology needs and plans | shape scope, contributions, and IP positions as business input | operate joint work under executed agreements | integrate results only with defined provenance, rights, and restrictions
 Out of scope: Contracting/agreement execution (Procurement, Legal) | IP legal terms (Legal) | research/development governance (DSBP-P-000500, DSBP-P-000502)"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
-    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/marketing> ;
+    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/cross-functional> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
     dsbp:keyInputFlow "Technology needs (DSBP-P-000513)"@en,
         "executed agreements (Legal, Procurement)"@en,
@@ -7559,8 +7559,8 @@ Out of scope: Contracting/agreement execution (Procurement, Legal) | IP legal te
     dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/continuous> ;
     dsbp:primaryOutputFlow "Governed partner collaborations and integrated results with provenance and rights"@en ;
     dsbp:primaryPurpose "Outside brains on inside problems, on paper Legal wrote."@en ;
-    dsbp:responsibleDomain "Commercial & Marketing"@en ;
-    dsbp:taxonomyLevel 5 .
+    dsbp:responsibleDomain "Cross-functional"@en ;
+    dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000521> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19553> ;
@@ -7577,7 +7577,7 @@ Out of scope: Contracting/agreement execution (Procurement, Legal) | IP legal te
 In scope: Carry market-facing requirements into concepts and development | return innovation results, constraints, timing, and readiness evidence to offers, communications, and planning | keep innovation and marketing calendars coherent
 Out of scope: Counterpart decisions and approvals (their owners) | offer definition (DSBP-P-000456) | launch (DSBP-P-000522, DSBP-P-000549) | development decisions (DSBP-P-000501)"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
-    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/marketing> ;
+    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/cross-functional> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
     dsbp:keyInputFlow "Strategy and design requirements (DSBP-P-000432, DSBP-P-000455)"@en,
         "development status (DSBP-P-000501)"@en,
@@ -7585,8 +7585,8 @@ Out of scope: Counterpart decisions and approvals (their owners) | offer definit
     dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/continuous> ;
     dsbp:primaryOutputFlow "Coherent innovation-to-marketing requirements, timing, and readiness flow"@en ;
     dsbp:primaryPurpose "Innovation and marketing moving on one calendar, not surprising each other."@en ;
-    dsbp:responsibleDomain "Commercial & Marketing"@en ;
-    dsbp:taxonomyLevel 5 .
+    dsbp:responsibleDomain "Cross-functional"@en ;
+    dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000524> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12900> ;
@@ -15798,7 +15798,7 @@ Out of scope: Experience delivery (DSBP-P-000549, DSBP-P-000659) | experience me
 In scope: Run the recurring innovation-visioning cycle | maintain continuous market and technology sensing | identify market needs on the innovation lens from governed evidence | develop approval-ready R&D implementation plans
 Out of scope: The analyses (DSBP-P-000400) | corporate strategy and strategy ownership (DSBP-P-000432, corporate) | concept/feasibility (DSBP-P-000497) | development (DSBP-P-000501) | R&D portfolio selection (DSBP-P-000512) | R&D investment approval (delegated authorities)"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
-    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/marketing> ;
+    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/cross-functional> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
     dsbp:keyInputFlow "Governed insight (DSBP-P-000426)"@en,
         "approved strategy direction (DSBP-P-000432)"@en,
@@ -15807,8 +15807,8 @@ Out of scope: The analyses (DSBP-P-000400) | corporate strategy and strategy own
     dsbp:planningLevel <https://w3id.org/ds-bp/ontology/planning-level/strategic> ;
     dsbp:primaryOutputFlow "The innovation vision and approval-ready R&D implementation plans"@en ;
     dsbp:primaryPurpose "Innovation pointed at evidenced needs, not at whatever seems interesting."@en ;
-    dsbp:responsibleDomain "Commercial & Marketing"@en ;
-    dsbp:taxonomyLevel 4 .
+    dsbp:responsibleDomain "Cross-functional"@en ;
+    dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000497> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16824> ;
@@ -15826,7 +15826,7 @@ Out of scope: The analyses (DSBP-P-000400) | corporate strategy and strategy own
 In scope: Run the concept-and-feasibility lifecycle per candidate | ideate from evidenced needs | research and assess feasibility across market, technical, commercial, and regulatory dimensions with early gate screening | deliver feasibility evidence and concept recommendations to the gates
 Out of scope: Development (DSBP-P-000501) | the analyses (DSBP-P-000400) | regulatory classification/registration (Regulatory, Legal, Product Stewardship) | stage-gate/investment approval (DSBP-P-000502, delegated authorities)"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
-    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/marketing> ;
+    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/cross-functional> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
     dsbp:keyInputFlow "Prioritized needs (DSBP-P-000494)"@en,
         "feasibility and regulatory screening inputs"@en,
@@ -15834,8 +15834,8 @@ Out of scope: Development (DSBP-P-000501) | the analyses (DSBP-P-000400) | regul
     dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/event-driven> ;
     dsbp:primaryOutputFlow "Feasibility evidence and concept recommendations for the gates"@en ;
     dsbp:primaryPurpose "Concepts killed cheaply on evidence before development pays for them."@en ;
-    dsbp:responsibleDomain "Commercial & Marketing"@en ;
-    dsbp:taxonomyLevel 4 .
+    dsbp:responsibleDomain "Cross-functional"@en ;
+    dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000501> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19990> ;
@@ -15850,11 +15850,11 @@ Out of scope: Development (DSBP-P-000501) | the analyses (DSBP-P-000400) | regul
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000501" ;
     skos:prefLabel "Product & Service Development"@en ;
-    skos:scopeNote """Covers the development cluster: coordinating the development program and its stage gates (DSBP-P-000502), conducting per-product and per-service development (DSBP-P-000503), and managing product and service change (DSBP-P-000504), as a stage-gate cycle (gates → development → evidence and readiness → gate outcome to iterate, hold, stop, or advance → controlled change) rather than a pure line. Development completion is not authorization to sell, manufacture, distribute, market, or launch. Commercial availability requires completion of all applicable regulatory, quality, product-master, supply, tax, pricing, legal, channel, offer, launch, and delegated approval controls. Product development may include fuels, additives, lubricants, blend components, packaged products, and related physical offerings. Service development may include commercial programs, convenience/retail services, digital services, loyalty propositions, and channel/customer services. Regulatory and quality gates vary by the nature of the offering. Where a proposed product is subject to US EPA fuel or fuel-additive registration requirements under 40 CFR Part 79, the applicable manufacturer, importer, or other regulated party must satisfy the relevant registration and testing requirements before the product is introduced into US commerce. Regulatory, Legal, Quality, Product Stewardship, and designated business owners determine applicability, regulated-party responsibility, submission requirements, and readiness. Applicable regulatory, quality, product-stewardship, tax, legal, environmental, and operational gate requirements are determined by the accountable functions for the specific product/service, market, and route to market. The capability is located in the Marketing product/service innovation branch because it governs market-facing offerings. Development execution may be performed by cross-functional product, R&D, quality, engineering, operations, digital, or partner teams according to the operating model. Innovation processes consume governed findings from Marketing Analysis and may commission purpose-run research through approved research controls. They do not recreate Market, Consumer, Customer/Marketer, Competitor, or Company Analysis; maintain a competing evidence base; publish the enterprise demand forecast; or alter the governed forecast without the appropriate owner's process. Downstream separation: offers assemble developed products (DSBP-P-000456); launch runs through Planning and Execution (DSBP-P-000522, DSBP-P-000549); portfolio and lifecycle decisions at DSBP-P-000512 and licensing/IP at DSBP-P-000505 (batch 26); product master data at DSBP-P-000596; fuel quality operations with the quality management processes (batch 18 architecture). Excludes offer definition (DSBP-P-000456); launch planning/execution (DSBP-P-000522, DSBP-P-000549); portfolio/lifecycle decisions (DSBP-P-000512); licensing/IP (DSBP-P-000505); regulatory registration execution (Regulatory, Legal, Product Stewardship); quality operations (quality processes, batch 18); product master data (DSBP-P-000596). Product & Service Development (DSBP-P-000501) develops products and services from the approved concepts produced by Concept & Feasibility Study (DSBP-P-000497). Product & Service Development (DSBP-P-000501) provides development outcomes that inform Lifecycle Management (DSBP-P-000512).
+    skos:scopeNote """Covers the development cluster: coordinating the development program and its stage gates (DSBP-P-000502), conducting per-product and per-service development (DSBP-P-000503), and managing product and service change (DSBP-P-000504), as a stage-gate cycle (gates → development → evidence and readiness → gate outcome to iterate, hold, stop, or advance → controlled change) rather than a pure line. Development completion is not authorization to sell, manufacture, distribute, market, or launch. Commercial availability requires completion of all applicable regulatory, quality, product-master, supply, tax, pricing, legal, channel, offer, launch, and delegated approval controls. Product development may include fuels, additives, lubricants, blend components, packaged products, and related physical offerings. Service development may include commercial programs, convenience/retail services, digital services, loyalty propositions, and channel/customer services. Regulatory and quality gates vary by the nature of the offering. Where a proposed product is subject to US EPA fuel or fuel-additive registration requirements under 40 CFR Part 79, the applicable manufacturer, importer, or other regulated party must satisfy the relevant registration and testing requirements before the product is introduced into US commerce. Regulatory, Legal, Quality, Product Stewardship, and designated business owners determine applicability, regulated-party responsibility, submission requirements, and readiness. Applicable regulatory, quality, product-stewardship, tax, legal, environmental, and operational gate requirements are determined by the accountable functions for the specific product/service, market, and route to market. This process sits in New Product & Service Development (DSBP-P-000492) under Downstream Operations. Development execution may be performed by cross-functional product, R&D, quality, engineering, operations, digital, or partner teams according to the operating model. Innovation processes consume governed findings from Marketing Analysis and may commission purpose-run research through approved research controls. They do not recreate Market, Consumer, Customer/Marketer, Competitor, or Company Analysis; maintain a competing evidence base; publish the enterprise demand forecast; or alter the governed forecast without the appropriate owner's process. Downstream separation: offers assemble developed products (DSBP-P-000456); launch runs through Planning and Execution (DSBP-P-000522, DSBP-P-000549); portfolio and lifecycle decisions at DSBP-P-000512 and licensing/IP at DSBP-P-000505 (batch 26); product master data at DSBP-P-000596; fuel quality operations with the quality management processes (batch 18 architecture). Excludes offer definition (DSBP-P-000456); launch planning/execution (DSBP-P-000522, DSBP-P-000549); portfolio/lifecycle decisions (DSBP-P-000512); licensing/IP (DSBP-P-000505); regulatory registration execution (Regulatory, Legal, Product Stewardship); quality operations (quality processes, batch 18); product master data (DSBP-P-000596). Product & Service Development (DSBP-P-000501) develops products and services from the approved concepts produced by Concept & Feasibility Study (DSBP-P-000497). Product & Service Development (DSBP-P-000501) provides development outcomes that inform Lifecycle Management (DSBP-P-000512).
 In scope: Coordinate the development program and stage gates | conduct per-product and per-service development within the applicable gates | manage controlled product and service change | hand developed products to offers, launch, and master data through their controls
 Out of scope: Offer definition (DSBP-P-000456) | launch (DSBP-P-000522, DSBP-P-000549) | portfolio/lifecycle (DSBP-P-000512) | licensing/IP (DSBP-P-000505) | regulatory registration execution (Regulatory, Legal, Product Stewardship) | quality operations (batch 18 processes) | product master data (DSBP-P-000596) | authorization to sell or launch (downstream controls)"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-source> ;
-    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/marketing> ;
+    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/cross-functional> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
     dsbp:keyInputFlow "Approved concepts with feasibility evidence (DSBP-P-000497)"@en,
         "R&D implementation plans (DSBP-P-000496)"@en,
@@ -15862,8 +15862,8 @@ Out of scope: Offer definition (DSBP-P-000456) | launch (DSBP-P-000522, DSBP-P-0
     dsbp:planningLevel <https://w3id.org/ds-bp/ontology/planning-level/tactical> ;
     dsbp:primaryOutputFlow "Developed, gate-reviewed products and services with controlled specifications"@en ;
     dsbp:primaryPurpose "Products and services that arrive developed, compliant, and controlled — not improvised."@en ;
-    dsbp:responsibleDomain "Commercial & Marketing"@en ;
-    dsbp:taxonomyLevel 4 .
+    dsbp:responsibleDomain "Cross-functional"@en ;
+    dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000545> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16500> ;
@@ -16788,7 +16788,7 @@ Out of scope: Capital expenditure authorization, site acquisition/divestment, an
 In scope: Run the portfolio-and-lifecycle cycle | identify technology needs and opportunities | value and assess the product, service, and R&D portfolios | develop stage/stop/accelerate/extend/reposition/retire recommendations and track delegated decisions
 Out of scope: Investment/portfolio approval (delegated authorities) | change implementation (DSBP-P-000504, accountable processes) | development execution (DSBP-P-000501) | financial valuation policy (Finance) | IP portfolios (DSBP-P-000511) | enterprise KPI definition (KPI workstream)"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
-    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/marketing> ;
+    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/cross-functional> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
     dsbp:keyInputFlow "Development and market evidence (DSBP-P-000501, DSBP-P-000400)"@en,
         "portfolio performance data"@en,
@@ -16796,8 +16796,8 @@ Out of scope: Investment/portfolio approval (delegated authorities) | change imp
     dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/periodic> ;
     dsbp:primaryOutputFlow "Evidence-based portfolio and lifecycle recommendations for the delegated authorities"@en ;
     dsbp:primaryPurpose "A portfolio that is composed on purpose, pruned on evidence."@en ;
-    dsbp:responsibleDomain "Commercial & Marketing"@en ;
-    dsbp:taxonomyLevel 4 .
+    dsbp:responsibleDomain "Cross-functional"@en ;
+    dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000517> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16824> ;
@@ -16814,7 +16814,7 @@ Out of scope: Investment/portfolio approval (delegated authorities) | change imp
 In scope: Coordinate the four collaboration channels with consistent intake, IP, and confidentiality controls | integrate collaboration input into the innovation processes | prioritize and resolve conflicts across channels
 Out of scope: Agreement drafting/execution (Legal, Procurement) | development execution (DSBP-P-000501) | operational direction of counterpart functions (their owners, locked rules) | IP framework ownership (DSBP-P-000506, Legal)"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
-    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/marketing> ;
+    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/cross-functional> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
     dsbp:keyInputFlow "IP and confidentiality framework (DSBP-P-000506)"@en,
         "Innovation priorities (DSBP-P-000493)"@en,
@@ -16822,8 +16822,8 @@ Out of scope: Agreement drafting/execution (Legal, Procurement) | development ex
     dsbp:planningLevel <https://w3id.org/ds-bp/ontology/planning-level/tactical> ;
     dsbp:primaryOutputFlow "Governed, integrated collaboration across the four channels"@en ;
     dsbp:primaryPurpose "Collaboration that speeds innovation up without giving its assets away."@en ;
-    dsbp:responsibleDomain "Commercial & Marketing"@en ;
-    dsbp:taxonomyLevel 4 .
+    dsbp:responsibleDomain "Cross-functional"@en ;
+    dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000523> a skos:Concept ;
     dcterms:provenance "1.2's intake review of 2026-09-20. Concept-type: process — one sales-planning cycle with a feedback loop; tactical. Review label decision: strategy direction is owned upstream (batch 22), so the preferred label 'Sales Planning' is queued prominently to prevent scope creep from the locked 'Sales Strategy & Planning' name. Canonical forecast-versus-targets rule verbatim in scope note. Glossary distinctions (review): demand forecast = governed prediction produced through Produce Demand Forecast; sales target = management commitment or plan expectation allocated to a segment, channel, account group, or period; quota = individual/team performance commitment in performance-management or incentive context; sales plan = planned actions, account priorities, resources, and commercial activity to pursue targets; actual = governed realized volume, margin, revenue, cost, or activity evidence from accountable systems/processes. Lifecycle: forecast-input agreement (enduring) enables targets and account planning → margin-gap analysis → next cycle. APQC 'Develop sales strategy' STRONG, no validator — genuine anchor, direction owned at CM-1-3-2. 1.2's naming pass, authority-risk category (2026-09-21, the subject matter expert's approval): renamed 'Sales Strategy & Planning' -> 'Sales Planning' — strategy direction is owned upstream (CM-1-3-2); the concept is sales planning, not sales strategy."@en ;
@@ -17520,12 +17520,12 @@ Out of scope: Forecast production ownership (DSBP-P-000004, DSBP-P-000128, DSBP-
     dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000492> a skos:Concept ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000399> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000676> ;
     skos:definition "New product & service development process details step-by-step procedure to do feasibility study for a new product and conceptualize it, defines vision based on market need and developed implementation plan, and manages R&D collaboration, licensing & IP, and lifecycle management."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000492" ;
     skos:prefLabel "New Product & Service Development"@en ;
-    dsbp:taxonomyLevel 3 .
+    dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000505> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19696> ;
@@ -17554,7 +17554,7 @@ Out of scope: IP legal work and legal determinations (Legal, locked rule) | acco
     dsbp:primaryOutputFlow "Governed intellectual-asset decisions, coordination, and portfolio stewardship"@en ;
     dsbp:primaryPurpose "The company's ideas, marks, and know-how managed as assets, with Legal executing the law."@en ;
     dsbp:responsibleDomain "Cross-functional"@en ;
-    dsbp:taxonomyLevel 4 .
+    dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000604> a skos:Concept ;
     dcterms:provenance "1.2's intake review of 2026-09-20. Capability per the heterogeneous-concurrent-control test; review Contract Management (batch 09) distinction adopted verbatim; 'Pricing' in the locked name is a misnomer — pricing authority is deliberately elsewhere. Preferred label 'Manage Commercial Terms, Quoting, and Customer Commercial Services' recorded as alt label and queued. 1.2's naming pass — scope-ambiguity Batch 2 (D, 2026-09-21): renamed from 'Manage Pricing & Contracting (Manage Quote & Sale)' to 'Manage Commercial Terms, Quoting, and Customer Commercial Services'. Prior label retained as altLabel."@en ;
@@ -17971,24 +17971,6 @@ Out of scope: Accounting policy, elections, and interpretations (Finance) | tax 
     dsbp:responsibleDomain "Cross-functional"@en ;
     dsbp:taxonomyLevel 3 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000676> a skos:Concept ;
-    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19948> ;
-    dcterms:source <https://www.w3.org/TR/skos-reference/> ;
-    skos:changeNote "Revised by batch B13 under DSBP-DEC-0084."@en,
-        "Revised by batch B14 under DSBP-DEC-0085."@en,
-        "core 2.2.0 (2026-10-22): APQC mapping decision corrected from Review link to Rejected. Element 19948, Analyze internal operations (APQC 1.1.3.2), was the top-scoring candidate; the scheme root is not an analysis of internal operations, and its definition review linked no element (the decision of 2026-10-19, the decision of 2026-10-22)."@en ;
-    skos:definition "The operating businesses and value-chain domains in scope for the enterprise's downstream oil and gas model: Commercial & Marketing, Refining, and the Midstream transportation, terminaling, storage, and bulk-logistics activities that support downstream supply, distribution, and delivery of hydrocarbon feedstocks and refined products."@en ;
-    skos:editorialNote "1.2's intake review of 2026-09-21. Scheme root approved per the structural-anchor review decision (definition + scope note; no horizon, domain, or relationships; no decision authority). concept_type_check 'not-process' approved under the SCHEME_ROOT_APPROVED gate amendment (option A, the decision owner); primary_purpose and reference_sources populated because 1.2's approval gate, as it stood after an earlier change of 1.2, requires them on newly approved rows. Midstream scope wording per review: in-scope Midstream activities support the downstream model; no categorical industry claim."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000676" ;
-    skos:prefLabel "Downstream Operations"@en ;
-    skos:scopeNote "Scheme root, not a process or capability: groups the operating business domains in scope for the downstream enterprise model: Commercial & Marketing, Refining, and Midstream activities where they support downstream supply, terminaling, storage, transportation, distribution, and delivery. It carries no activities, processes, authority, ownership, controls, assets, or decision rights of its own. Functions that enable, govern, or provide enterprise services to these operating domains are grouped under the sibling root Enabling Functions. This root does not assert that all industry Midstream activity is downstream; it defines the Midstream scope included in this enterprise taxonomy."@en ;
-    skos:topConceptOf <https://w3id.org/mpc/ontology/modules/core> ;
-    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/rejected> ;
-    dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/structural-anchor> ;
-    dsbp:primaryPurpose "Anchor the operating side of the enterprise downstream taxonomy — a navigation root grouping Commercial & Marketing, Refining, and in-scope Midstream activities."@en ;
-    dsbp:taxonomyLevel 0 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000682> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19948> ;
     dcterms:source <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm>,
@@ -18141,6 +18123,19 @@ Out of scope: Trading decisions and pre-trade checks (DSBP-P-000251) | commercia
     dsbp:responsibleDomain "Commercial & Marketing"@en ;
     dsbp:taxonomyLevel 4 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000399> a skos:Concept ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1552275/000155227526000021/sun-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1823794/000119312526162863/arko-2025-annual_report.pdf>,
+        <https://www.suncor.com/-/media/project/suncor/files/investor-centre/annual-report-2025/2025-aif-en.pdf> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000001> ;
+    skos:changeNote "B92 revises Marketing's scope and records public evidence under DSBP-DEC-0219."@en ;
+    skos:definition "The commercial processes that develop offers, manage sales channels and customer relationships, and bring downstream products and services to their customers."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000399" ;
+    skos:prefLabel "Marketing"@en ;
+    skos:scopeNote "Includes market analysis, marketing strategy, offer and channel design, marketing and sales planning, customer order management, and customer support. Routes to market can include company-operated retail, dealer and branded supply relationships, branded and unbranded wholesale, and direct sales to commercial and industrial customers. A station may remain in the branded supply network after a dealer takes over its operation. Retail promotions may run in an app and at company-operated stores. New Product & Service Development (DSBP-P-000492) sits under Downstream Operations. Commodity trading belongs to Supply & Trading. Physical terminal operations belong to Midstream & Logistics."@en ;
+    dsbp:taxonomyLevel 2 .
+
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000549> a skos:Concept ;
     dcterms:source <https://marathonarcorewards.com/faq>,
         <https://marathonfuel.com/fleet-cards>,
@@ -18192,6 +18187,24 @@ Out of scope: Enterprise risk appetite, reserves, impairment, and bad-debt accou
     dsbp:primaryPurpose "Commercial growth extended only within known, approved, monitored credit risk."@en ;
     dsbp:responsibleDomain "Cross-functional"@en ;
     dsbp:taxonomyLevel 4 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000676> a skos:Concept ;
+    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19948> ;
+    dcterms:source <https://www.w3.org/TR/skos-reference/> ;
+    skos:changeNote "Revised by batch B13 under DSBP-DEC-0084."@en,
+        "Revised by batch B14 under DSBP-DEC-0085."@en,
+        "core 2.2.0 (2026-10-22): APQC mapping decision corrected from Review link to Rejected. Element 19948, Analyze internal operations (APQC 1.1.3.2), was the top-scoring candidate; the scheme root is not an analysis of internal operations, and its definition review linked no element (the decision of 2026-10-19, the decision of 2026-10-22)."@en ;
+    skos:definition "The operating businesses and value-chain domains in scope for the enterprise's downstream oil and gas model: Commercial & Marketing, Refining, and the Midstream transportation, terminaling, storage, and bulk-logistics activities that support downstream supply, distribution, and delivery of hydrocarbon feedstocks and refined products."@en ;
+    skos:editorialNote "1.2's intake review of 2026-09-21. Scheme root approved per the structural-anchor review decision (definition + scope note; no horizon, domain, or relationships; no decision authority). concept_type_check 'not-process' approved under the SCHEME_ROOT_APPROVED gate amendment (option A, the decision owner); primary_purpose and reference_sources populated because 1.2's approval gate, as it stood after an earlier change of 1.2, requires them on newly approved rows. Midstream scope wording per review: in-scope Midstream activities support the downstream model; no categorical industry claim."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000676" ;
+    skos:prefLabel "Downstream Operations"@en ;
+    skos:scopeNote "Scheme root, not a process or capability: groups the operating business domains in scope for the downstream enterprise model: Commercial & Marketing, Refining, and Midstream activities where they support downstream supply, terminaling, storage, transportation, distribution, and delivery. It carries no activities, processes, authority, ownership, controls, assets, or decision rights of its own. Functions that enable, govern, or provide enterprise services to these operating domains are grouped under the sibling root Enabling Functions. This root does not assert that all industry Midstream activity is downstream; it defines the Midstream scope included in this enterprise taxonomy."@en ;
+    skos:topConceptOf <https://w3id.org/mpc/ontology/modules/core> ;
+    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/rejected> ;
+    dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/structural-anchor> ;
+    dsbp:primaryPurpose "Anchor the operating side of the enterprise downstream taxonomy — a navigation root grouping Commercial & Marketing, Refining, and in-scope Midstream activities."@en ;
+    dsbp:taxonomyLevel 0 .
 
 <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20682> a dcterms:BibliographicResource ;
     dcterms:identifier "20682" ;
@@ -18262,19 +18275,6 @@ Out of scope: Legal services and legal-risk management (Legal & Corporate Commun
     dsbp:primaryPurpose "Trading occurs with authorized counterparties under current, governed terms."@en ;
     dsbp:responsibleDomain "Commercial & Marketing"@en ;
     dsbp:taxonomyLevel 4 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000399> a skos:Concept ;
-    dcterms:source <https://www.sec.gov/Archives/edgar/data/1552275/000155227526000021/sun-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1823794/000119312526162863/arko-2025-annual_report.pdf>,
-        <https://www.suncor.com/-/media/project/suncor/files/investor-centre/annual-report-2025/2025-aif-en.pdf> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000001> ;
-    skos:changeNote "B92 revises Marketing's scope and records public evidence under DSBP-DEC-0219."@en ;
-    skos:definition "The commercial processes that develop offers, manage sales channels and customer relationships, and bring downstream products and services to their customers."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000399" ;
-    skos:prefLabel "Marketing"@en ;
-    skos:scopeNote "Includes market analysis, marketing strategy, offer and channel design, product and service development within this branch, marketing and sales planning, customer order management, and customer support. Routes to market can include company-operated retail, dealer and branded supply relationships, branded and unbranded wholesale, and direct sales to commercial and industrial customers. A station may remain in the branded supply network after a dealer takes over its operation. Promotions and loyalty can span several channels. Commodity trading belongs to Supply & Trading. Physical terminal operations belong to Midstream & Logistics."@en ;
-    dsbp:taxonomyLevel 2 .
 
 <https://www.eia.gov/outlooks/documentation/workshops/pdf/VDiVita%20LFMM%20White%20Paper.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "white paper"@en ;
@@ -18577,13 +18577,6 @@ Out of scope: Enterprise accounting policy, valuation policy, material technical
     dcterms:title "Advertising and Marketing"@en ;
     rdfs:comment "The FTC's business-guidance hub, which links to its sub-topics, not one work. The page was read on 2026-11-28; the work itself was not."@en .
 
-<https://w3id.org/ds-bp/ontology/business-domain/cross-functional> a skos:Concept ;
-    skos:definition "Shared by two or more domains; the process's note names them."@en ;
-    skos:inScheme dsbp:BusinessDomain ;
-    skos:notation "business-domain/cross-functional" ;
-    skos:prefLabel "Cross-functional"@en ;
-    skos:topConceptOf dsbp:BusinessDomain .
-
 <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001552000-26-000009"@en ;
     dcterms:publisher "MPLX LP"@en ;
@@ -18817,6 +18810,13 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     dcterms:publisher "Marathon Petroleum Corporation"@en ;
     dcterms:title "Marathon Petroleum Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
     dsbp:accessDate "2026-11-24"^^xsd:date .
+
+<https://w3id.org/ds-bp/ontology/business-domain/cross-functional> a skos:Concept ;
+    skos:definition "Shared by two or more domains; the process's note names them."@en ;
+    skos:inScheme dsbp:BusinessDomain ;
+    skos:notation "business-domain/cross-functional" ;
+    skos:prefLabel "Cross-functional"@en ;
+    skos:topConceptOf dsbp:BusinessDomain .
 
 <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001628280-26-011499"@en ;

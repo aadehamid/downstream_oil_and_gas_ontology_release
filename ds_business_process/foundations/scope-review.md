@@ -6,6 +6,7 @@ Reviewed 2026-11-24 against the purpose in `requirements.yaml`. Approved by the 
 
 | Candidate area | Call (in / out) | Hook or reason | Boundary note (out only) | Revival trigger (out only) |
 |---|---|---|---|---|
+| New Product & Service Development | in | DSBP-DEC-0221 places the existing development scope directly under Downstream Operations. Final coverage approval remains open. | | |
 | Refining | in | CQ1, CQ2; a thin area to complete (DSBP-DEC-0008) | | |
 | Commercial & Marketing, with Planning, Scheduling & Optimization; Supply & Trading; Marketing, including Retail | in | CQ1 to CQ4; DSBP-DEC-0016, 0020, 0024, 0028 | | |
 | Midstream & Logistics | in | DSBP-DEC-0025; Terminal Loading moved here (0021) | | |
