@@ -24,6 +24,7 @@ PLUGIN_DIGESTS = {
 ANSWER = "ds_business_process/regression/answers/q01a-children.csv"
 CORE_SCHEME = "https://w3id.org/ds-bp/ontology/modules/core"
 STEPS = "load,review,tags,copy"
+SERVER_VERSION = "2025.06.2"
 LOGIN_KEYS = {"NEO4J_URI", "NEO4J_USERNAME", "NEO4J_PASSWORD", "NEO4J_DATABASE"}
 SOURCE_PROCEDURES = {"n10s.rdf.import.inline", "n10s.rdf.export.cypher", "apoc.periodic.iterate"}
 
@@ -75,15 +76,19 @@ def snapshot_skill(bundle, scratch, skill, *, preview):
 
 
 def snapshot_inputs(run, work, config, records):
+    snapshots = {}
+
     def stage(path):
         name = Path(path).relative_to(run).as_posix()
         destination = work / "indexed-inputs" / name
         indexed.checked_copy(run, name, records[name], destination)
+        snapshots[destination.relative_to(work).as_posix()] = records[name]
         return str(destination)
 
     config["projection_config"] = stage(config["projection_config"])
     for key in ("files", "shapes"):
         config[key] = [stage(path) for path in config[key]]
+    return snapshots
 
 
 def stage_plugins(source, destination):
@@ -166,6 +171,15 @@ def check_empty_store(driver, role):
         raise ValueError("The source Neo4j database requires the n10s import and export procedures and APOC batch processing.")
     if role == "target" and procedures:
         raise ValueError("The target Neo4j database must run without n10s and APOC.")
+    components = driver.execute_query(
+        "CALL dbms.components() YIELD versions, edition RETURN versions, edition", database_="neo4j",
+    ).records
+    if len(components) != 1 or components[0]["edition"] != "community" or components[0]["versions"] != [SERVER_VERSION]:
+        raise ValueError(f"The {role} server must run Neo4j Community {SERVER_VERSION}.")
+    if role == "source":
+        version = driver.execute_query("RETURN apoc.version() AS version", database_="neo4j").records
+        if len(version) != 1 or version[0]["version"] != SERVER_VERSION:
+            raise ValueError(f"The source server must run APOC Core {SERVER_VERSION}.")
     return info[0]["id"]
 
 
@@ -218,6 +232,37 @@ def verify_plan(command, *, cwd, env):
     print(plan.stdout, end="")
 
 
+def run_driver(command, *, cwd, env):
+    result = subprocess.run(command, cwd=cwd, env=env, check=True, capture_output=True, text=True)
+    print(result.stdout, end="")
+    return result.stdout
+
+
+def verified_reports(projected, stdout, *, scratch, env):
+    report_name = "projection-report.json"
+    manifest = projected / "projection-manifest.json"
+    report_path = projected / report_name
+    report_bytes = indexer.read_package_file(projected, report_name)
+    report = json.loads(report_bytes)
+    subprocess.run([sys.executable, "-B", str((scratch / indexed.DRIVER).with_name("build.py")),
+                    "check-report", "--manifest", str(manifest), "--report", str(report_path)],
+                   cwd=scratch, env=env, check=True)
+    expected_plugins = {name: digest for digest, name in PLUGIN_DIGESTS.items()}
+    if report["plugin_jars_sha256"] != expected_plugins:
+        raise ValueError("The load report must record the verified plugin hashes.")
+    hashes = re.findall(r"^the target hash equals the source hash: ([a-f0-9]{64})$", stdout, re.MULTILINE)
+    if hashes != [report["determinism_hash_sorted"]]:
+        raise ValueError("The copy did not confirm the same graph hash on both stores.")
+    reports = {report_name: sha256(report_bytes).hexdigest()}
+    for name in ("model-review.json", "model-review-target.json"):
+        content = indexer.read_package_file(projected, name)
+        review = json.loads(content)
+        if type(review.get("errors")) is not int or review["errors"] != 0 or review.get("offenders_capped") is not False:
+            raise ValueError(f"The model review did not complete without errors: {name}")
+        reports[name] = sha256(content).hexdigest()
+    return {"graphHash": hashes[0], "reports": reports}
+
+
 def execute(args):
     bundle = indexer.operator_directory(args.bundle)
     run = indexer.operator_directory(args.run)
@@ -254,7 +299,9 @@ def execute(args):
     for name in indexed.OUTPUTS:
         path = f"projection/{name}"
         (projected / name).write_bytes(checked_file(run, path, outputs[path]))
-    snapshot_inputs(run, work, config, records)
+    snapshots = snapshot_inputs(run, work, config, records)
+    snapshots.update(outputs)
+    snapshots.update({f"plugins/{name}": digest for digest, name in PLUGIN_DIGESTS.items()})
     config.pop("replace_target", None)
     config.update(out=str(projected), plugins_dir=str(work / "plugins"))
     plan = work / "neo4j-run.json"
@@ -281,14 +328,20 @@ def execute(args):
             login = scratch / f"{role}.env"
             write_login(login, address, auth)
             config["neo4j_env" if role == "source" else "target_env"] = str(login)
-        plan.write_bytes(indexer.document_bytes(config))
+        plan_bytes = indexer.document_bytes(config)
+        plan.write_bytes(plan_bytes)
+        snapshots[plan.name] = sha256(plan_bytes).hexdigest()
         verify_plan(command, cwd=scratch, env=env)
-        if not args.plan:
-            subprocess.run(command, cwd=scratch, env=env, check=True)
+        stdout = "" if args.plan else run_driver(command, cwd=scratch, env=env)
+        for name, expected_digest in snapshots.items():
+            checked_file(work, name, expected_digest)
         indexed.preflight.skills.verify(scratch, skill_receipt, allow_preview=args.preview)
         if indexer.read_regular(skill_receipt) != skill:
             raise ValueError("The snapshotted skill receipt changed during rehearsal.")
         if not args.plan:
+            evidence.update(verified_reports(projected, stdout, scratch=scratch, env=env))
+            evidence["neo4jVersion"] = SERVER_VERSION
+            evidence["sourceApocVersion"] = SERVER_VERSION
             for role, driver in drivers.items():
                 evidence[role] = {"q01a_rows": verify_taxonomy(driver, expected, config["separator"])}
             for role, driver in drivers.items():
@@ -312,8 +365,20 @@ def main():
     parser.add_argument("--target-env", type=Path)
     parser.add_argument("--preview", action="store_true")
     parser.add_argument("--plan", action="store_true", help="Check the file inputs and print the plan without opening a store.")
+    args = parser.parse_args()
+    driver_errors = ()
+    if not args.plan:
+        try:
+            from neo4j.exceptions import DriverError, Neo4jError
+        except ImportError:
+            parser.exit(1, "The live rehearsal requires the pinned Neo4j Python driver.\n")
+        driver_errors = (DriverError, Neo4jError)
     try:
-        execute(parser.parse_args())
+        execute(args)
+    except driver_errors as error:
+        parser.exit(1, f"Neo4j rejected or interrupted the rehearsal ({type(error).__name__}).\n")
+    except (KeyError, TypeError):
+        parser.exit(1, "A rehearsal input or driver report is missing an expected field or value.\n")
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         parser.exit(1, f"{error}\n")
 

@@ -120,7 +120,7 @@ uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigrap
     --source-env "$source_env" --target-env "$target_env"
 ```
 
-The command checks that the endpoints lead to two distinct databases with no data, constraints or user indexes. It loads and checks the source graph, verifies its module tags and copies it to the target. The driver compares the source and copy. Both databases must return the saved answer for the Core parent-child question. The command then deletes the rehearsal data and removes the URI uniqueness constraint it created. It verifies that each database has no data, constraints or user indexes. Keep `rehearsal.json` and the projection reports for release review. Dispose of both test servers after the run.
+The command checks that the endpoints lead to two distinct databases with no data, constraints or user indexes. It loads and checks the source graph, verifies its module tags and copies it to the target. The driver compares the source and target graph hashes. The rehearsal records the matching hash, the server versions and the hashes of the load and model review reports. Both databases must return the saved answer for the Core parent-child question. The command then deletes the rehearsal data and removes the URI uniqueness constraint it created. It verifies that each database has no data, constraints or user indexes. Keep `rehearsal.json` and the projection reports for release review. Dispose of both test servers after the run.
 
 The second local database rehearses the copy step for an enterprise environment. The target environment and Databricks have their own operating procedures.
 

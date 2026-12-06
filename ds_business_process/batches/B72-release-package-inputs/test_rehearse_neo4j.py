@@ -95,7 +95,7 @@ def rehearsal_args(tmp_path, monkeypatch):
     monkeypatch.setattr(rehearsal.indexed, "committed_files",
                         lambda *args: {rehearsal.ANSWER: b"parent,child\nDSBP-P-000001,DSBP-P-000002\n"})
     monkeypatch.setattr(rehearsal, "checked_file", lambda *args: b"manifest")
-    monkeypatch.setattr(rehearsal, "snapshot_inputs", lambda *args: None)
+    monkeypatch.setattr(rehearsal, "snapshot_inputs", lambda *args: {})
     monkeypatch.setattr(rehearsal.indexed.preflight.skills, "verify", lambda *args, **kwargs: None)
 
     def snapshot(bundle, scratch, content, *, preview):
@@ -104,6 +104,7 @@ def rehearsal_args(tmp_path, monkeypatch):
         return receipt
 
     monkeypatch.setattr(rehearsal, "snapshot_skill", snapshot)
+    monkeypatch.setattr(rehearsal, "verified_reports", lambda *args, **kwargs: {"graphHash": "a" * 64})
     return args
 
 
@@ -156,7 +157,7 @@ def test_rehearsal_refuses_login_path_that_passes_through_bundle(rehearsal_args)
     assert not args.work.exists()
 
 
-@pytest.mark.parametrize("target_state", ["populated", "plugin", "different", "matches", "alias", "schema", "extra-schema"])
+@pytest.mark.parametrize("target_state", ["populated", "plugin", "different", "matches", "alias", "schema", "extra-schema", "old-server"])
 def test_live_rehearsal_checks_both_stores_before_load_and_reset(rehearsal_args, monkeypatch, target_state):
     args = rehearsal_args
     args.plan = False
@@ -181,6 +182,11 @@ def test_live_rehearsal_checks_both_stores_before_load_and_reset(rehearsal_args,
             assert params["database_"] == "neo4j"
             if query.startswith("CALL db.info"):
                 records = [{"id": "source-id" if self.source or target_state == "alias" else "target-id", "name": "neo4j"}]
+            elif query.startswith("CALL dbms.components"):
+                version = "4.4" if not self.source and target_state == "old-server" else rehearsal.SERVER_VERSION
+                records = [{"versions": [version], "edition": "community"}]
+            elif query.startswith("RETURN apoc.version"):
+                records = [{"version": rehearsal.SERVER_VERSION}]
             elif query.startswith("SHOW CONSTRAINTS"):
                 records = self.constraints
             elif query.startswith("SHOW INDEXES"):
@@ -222,6 +228,7 @@ def test_live_rehearsal_checks_both_stores_before_load_and_reset(rehearsal_args,
                 label = "Data" if target_state == "extra-schema" and not store.source else "Resource"
                 store.constraints = [{"name": "n10s_unique_uri", "type": "UNIQUENESS",
                                       "labelsOrTypes": [label], "properties": ["uri"]}]
+        return SimpleNamespace(stdout="")
 
     monkeypatch.setitem(sys.modules, "neo4j", SimpleNamespace(GraphDatabase=SimpleNamespace(driver=connect)))
     monkeypatch.setattr(rehearsal.subprocess, "run", run)
@@ -234,7 +241,8 @@ def test_live_rehearsal_checks_both_stores_before_load_and_reset(rehearsal_args,
         }
     else:
         failure = {"populated": "not empty at start", "plugin": "must run without", "different": "q01a differs",
-                   "alias": "same Neo4j database", "schema": "not empty at start", "extra-schema": "unexpected schema"}
+                   "alias": "same Neo4j database", "schema": "not empty at start", "extra-schema": "unexpected schema",
+                   "old-server": "must run Neo4j Community"}
         with pytest.raises(ValueError, match=failure[target_state]):
             rehearsal.execute(args)
         assert not any(store.reset for store in stores.values())
@@ -264,3 +272,53 @@ def test_zero_exit_does_not_accept_a_plan_that_skips_a_step(tmp_path, monkeypatc
         stdout="load: runs\nreview: runs\ntags: runs\ncopy: skipped, missing inputs\n"))
     with pytest.raises(ValueError, match="does not schedule the expected"):
         rehearsal.verify_plan(["driver"], cwd=tmp_path, env={})
+
+
+
+def test_snapshot_inputs_detects_changes_to_indexed_bytes(tmp_path):
+    run, work = tmp_path / "run", tmp_path / "work"
+    original = run / "derived" / "profile.json"
+    original.parent.mkdir(parents=True)
+    original.write_bytes(b"checked profile")
+    config = {"projection_config": str(original), "files": [], "shapes": []}
+    expected = sha256(original.read_bytes()).hexdigest()
+    snapshots = rehearsal.snapshot_inputs(run, work, config, {"derived/profile.json": expected})
+    name = "indexed-inputs/derived/profile.json"
+    assert snapshots == {name: expected}
+    assert Path(config["projection_config"]) == work / name
+    (work / name).write_bytes(b"changed")
+    with pytest.raises(ValueError, match="offline projection changed"):
+        rehearsal.checked_file(work, name, snapshots[name])
+
+
+@pytest.mark.parametrize("outcome", ["matched", "missing", "different", "review-error"])
+def test_verify_live_reports_binds_copy_to_the_validated_load(tmp_path, monkeypatch, outcome):
+    def write(name, data):
+        (tmp_path / name).write_text(json.dumps(data), encoding="utf-8")
+
+    calls = []
+
+    def checker(command, **kwargs):
+        calls.append(command)
+        assert "check-report" in command and kwargs["check"]
+
+    monkeypatch.setattr(rehearsal.subprocess, "run", checker)
+    digest = "a" * 64
+    write("projection-manifest.json", {})
+    write("projection-report.json", {
+        "plugin_jars_sha256": {name: key for key, name in rehearsal.PLUGIN_DIGESTS.items()},
+        "determinism_hash_sorted": digest,
+    })
+    write("model-review.json", {"errors": 0, "offenders_capped": False})
+    if outcome != "missing":
+        write("model-review-target.json", {"errors": int(outcome == "review-error"), "offenders_capped": False})
+    graph_hash = ("b" * 64) if outcome == "different" else digest
+    stdout = f"the target hash equals the source hash: {graph_hash}\n"
+    if outcome == "matched":
+        receipt = rehearsal.verified_reports(tmp_path, stdout, scratch=tmp_path, env={})
+        assert receipt["graphHash"] == digest
+        assert len(receipt["reports"]) == 3
+    else:
+        with pytest.raises(ValueError, match="Expected a regular file|same graph hash|model review"):
+            rehearsal.verified_reports(tmp_path, stdout, scratch=tmp_path, env={})
+    assert len(calls) == 1
