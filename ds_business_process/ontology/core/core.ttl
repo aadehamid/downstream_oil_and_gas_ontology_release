@@ -17117,6 +17117,7 @@ Out of scope: Price, terms, and rebate determination (their owners) | tax positi
         <https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000682> ;
     skos:changeNote "Definition and scope note revised by batch B37 under DSBP-DEC-0112."@en,
+        "Nomination information flows clarified under DSBP-DEC-0209."@en,
         "Revised by batch B11 under DSBP-DEC-0082."@en,
         "Revised by batch B39 under DSBP-DEC-0114."@en,
         "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;

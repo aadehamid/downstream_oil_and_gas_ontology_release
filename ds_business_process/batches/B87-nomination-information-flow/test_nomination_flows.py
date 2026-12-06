@@ -1,23 +1,25 @@
 """Check that the reference distinguishes requests, schedules and conditional capacity decisions."""
 
 import csv
+import importlib.util
 import subprocess
 import sys
 from pathlib import Path
 
 import pytest
-from rdflib import Graph, Literal, Namespace, URIRef, XSD
+from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import DCTERMS, RDF, SKOS
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
-from historical_inputs import CORE, PRE_NOMINATION_CORE, committed_file  # noqa: E402
-
+SPEC = importlib.util.spec_from_file_location("b87_build_candidate", HERE / "build_candidate.py")
+BUILDER = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(BUILDER)
 PROJECT = HERE.parents[1]
 DS = Namespace("https://w3id.org/ds-bp/ontology/")
 SHIPPER = DS["process/DSBP-P-000105"]
 CARRIER = DS["process/DSBP-P-000692"]
 CARRIER_GROUP = DS["process/DSBP-P-000690"]
+XSD_DATE = URIRef("http://www.w3.org/2001/XMLSchema#date")
 DOE = URIRef("https://www.energy.gov/sites/default/files/2023-08/Pipeline%20Backgrounder_FINAL_508.pdf")
 
 
@@ -38,6 +40,10 @@ def test_nomination_record_passes_from_shipper_to_carrier(core):
             Literal("carrier confirmation of allocated capacity, where applicable", lang="en")) in core
     assert (CARRIER, SKOS.broader, CARRIER_GROUP) in core
     assert core.value(CARRIER_GROUP, DS.primaryOutputFlow) is None
+    assert "Schedule Pipeline Shipments (DSBP-P-000692)" in str(core.value(CARRIER_GROUP, SKOS.scopeNote, any=False))
+    for process in (SHIPPER, CARRIER, CARRIER_GROUP):
+        assert (process, SKOS.changeNote,
+                Literal("Nomination information flows clarified under DSBP-DEC-0209.", lang="en")) in core
     assert "applicable nomination and scheduling period" in str(core.value(CARRIER, SKOS.definition, any=False))
     assert "separately from the movement schedule" in str(core.value(CARRIER, SKOS.scopeNote, any=False))
 
@@ -55,35 +61,79 @@ def test_source_records_match_the_cited_primary_documents(core):
         for column, predicate in (("title", DCTERMS.title), ("publisher", DCTERMS.publisher),
                                   ("version", DCTERMS.hasVersion)):
             assert str(core.value(source, predicate, any=False)) == row[column]
-        date = Literal(row["access_date"], datatype=URIRef("http://www.w3.org/2001/XMLSchema#date"))
+        date = Literal(row["access_date"], datatype=XSD_DATE)
         assert (source, DS.accessDate, date) in core
-        expected_issue = {Literal(row["issued"], datatype=XSD.date)} if row["issued"] else set()
+        expected_issue = {Literal(row["issued"], datatype=XSD_DATE)} if row["issued"] else set()
         assert set(core.objects(source, DCTERMS.issued)) == expected_issue
 
 
-@pytest.mark.parametrize("changed", [False, True])
-def test_working_core_replays_from_the_pre_nomination_graph(tmp_path, changed):
-    previous = tmp_path / "previous.ttl"
-    output = tmp_path / "output.ttl"
-    if changed:
-        previous.write_bytes((PROJECT / "ontology/core/core.ttl").read_bytes())
-    else:
-        previous.write_bytes(committed_file(PRE_NOMINATION_CORE, CORE))
-    result = subprocess.run(
-        [sys.executable, str(HERE / "build_candidate.py"), "--previous", str(previous), "--out", str(output)],
-        capture_output=True, text=True,
+RELEASE_FILES = {
+    "--out": PROJECT / "ontology/core/core.ttl",
+    "--map-out": PROJECT / "migration/core-process-map.csv",
+    "--approved-out": PROJECT / "migration/core-approved.txt",
+    "--term-map-out": PROJECT / "migration/core-term-map.csv",
+    "--source-map-out": PROJECT / "migration/core-source-map.csv",
+    "--fact-map-out": PROJECT / "migration/core-fact-map.csv",
+    "--removals-out": PROJECT / "migration/core-removals.txt",
+}
+
+
+@pytest.fixture(scope="module")
+def preceding():
+    return BUILDER._previous_batch()
+
+
+@pytest.fixture(scope="module")
+def fresh_build(tmp_path_factory):
+    directory = tmp_path_factory.mktemp("nomination-core")
+    paths = {flag: directory / path.name for flag, path in RELEASE_FILES.items()}
+    subprocess.run(
+        [sys.executable, str(HERE / "build_candidate.py"),
+         *[argument for flag, path in paths.items() for argument in (flag, str(path))]],
+        check=True,
     )
-    if changed:
-        assert result.returncode != 0
-        assert "does not match the expected nomination change" in result.stderr
-        assert not output.exists()
-    else:
-        assert result.returncode == 0, result.stderr
-        assert output.read_bytes() == (PROJECT / "ontology/core/core.ttl").read_bytes()
+    return paths
 
 
-def test_nomination_edits_preserve_the_unrelated_fuel_program_source(core):
-    graph = Graph().parse(data=committed_file(PRE_NOMINATION_CORE, CORE), format="turtle")
+@pytest.mark.parametrize("flag", RELEASE_FILES)
+def test_working_core_files_reproduce_through_the_batch_chain(flag, fresh_build):
+    assert fresh_build[flag].read_bytes() == RELEASE_FILES[flag].read_bytes()
+
+
+def test_reapplying_changes_to_the_working_core_fails(core):
+    with pytest.raises(ValueError, match="does not match the expected nomination change"):
+        BUILDER.apply(core)
+
+
+def test_nomination_edits_preserve_the_unrelated_fuel_program_source(core, preceding):
+    graph = preceding.build()[0]
     source = URIRef("https://ww2.arb.ca.gov/sites/default/files/2026-07/2026.7.14%20LCFS%20FAQ.pdf")
     assert (source, DCTERMS.hasVersion, Literal("July 2026", lang="en")) in graph
     assert set(core.predicate_objects(source)) == set(graph.predicate_objects(source))
+
+
+def test_current_core_preserves_migration_and_evidence_invariants(core, preceding):
+    checks = preceding.d
+    baseline = checks.load(checks.BASELINE_CORE)
+    rows = checks.read_map(RELEASE_FILES["--map-out"])
+    approvals = checks.read_approved(RELEASE_FILES["--approved-out"])
+    term_map = checks.read_map(RELEASE_FILES["--term-map-out"])
+    source_map = checks.read_map(RELEASE_FILES["--source-map-out"])
+    fact_map = checks.read_map(RELEASE_FILES["--fact-map-out"])
+    removals = checks.read_removals(RELEASE_FILES["--removals-out"])
+    ignore = frozenset({SKOS.notation})
+
+    assert checks.nothing_lost(baseline, rows, core) == []
+    assert checks.terms_moved(baseline, term_map, core) == []
+    assert checks.sources_moved(baseline, source_map, core) == []
+    assert checks.facts_dispositioned(baseline, fact_map, core, rows) == []
+    assert checks.only_approved_changed(baseline, core, rows, approvals, ignore) == []
+    assert checks.structure(core) == []
+    assert checks.evidence(baseline, core, rows) == []
+    assert checks.relationships_kept(baseline, core, rows, set(removals)) == []
+
+    with (HERE / "sources.csv").open(newline="", encoding="utf-8") as stream:
+        added_sources = {row["url"] for row in csv.DictReader(stream)}
+    assert added_sources <= approvals
+    failures = checks.only_approved_changed(baseline, core, rows, approvals - added_sources, ignore)
+    assert {item.split(" ", 2)[1] for item in failures} == added_sources

@@ -21,10 +21,7 @@ its map row turns excluded, with a note naming the process it was merged into. `
 moved process's downstream-specific content and the words that carry it in the process that stays; the batch test
 checks every row (the owner's fidelity rule of 2026-12-02 02:21 UTC).
 
-The chain is declarative: the batch's changes are its CSV files, and PREVIOUS names the batch whose build() this one
-extends, so building on another batch is a one-line change. It writes the working core, the migration map, the
-approved list, the term map, the source map, the fact map and the removals list, and its test fails when a written
-file differs by one byte from a fresh run (DSBP-DEC-0050).
+The batch extends the preceding Core builder with its CSV changes. B87 builds on this result and owns the comparison with the current Core and its accompanying files.
 """
 from __future__ import annotations
 
@@ -344,26 +341,37 @@ def build(folder: Path = HERE) -> tuple:
     return g, rows, approved | mine, term_rows, source_rows, fact_rows, removals, table
 
 
-if __name__ == "__main__":
-    import argparse
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--out", type=Path, required=True, help="where to write the working core (Turtle)")
-    ap.add_argument("--map-out", type=Path, required=True, help="where to write the migration map (CSV)")
-    ap.add_argument("--approved-out", type=Path, required=True, help="where to write the approved list for check V3")
-    ap.add_argument("--term-map-out", type=Path, required=True, help="where to write the module terms' map (CSV)")
-    ap.add_argument("--source-map-out", type=Path, required=True, help="where to write the source records' map (CSV)")
-    ap.add_argument("--fact-map-out", type=Path, required=True, help="where to write the facts' map (CSV)")
-    ap.add_argument("--removals-out", type=Path, required=True, help="where to write the removals for check V7")
-    a = ap.parse_args()
-    g, rows, approved, term_rows, source_rows, fact_rows, removals, _ = build()
-    g.serialize(a.out, format="turtle")
-    for path, data in ((a.map_out, rows), (a.term_map_out, term_rows), (a.source_map_out, source_rows),
-                       (a.fact_map_out, fact_rows)):
-        with path.open("w", newline="", encoding="utf-8") as fh:
-            w = csv.DictWriter(fh, fieldnames=MAP_COLUMNS, lineterminator="\n")
-            w.writeheader()
-            w.writerows(data)
-    a.approved_out.write_text("".join(f"{x}\n" for x in sorted(approved)), encoding="utf-8", newline="\n")
-    a.removals_out.write_text(
+def output_arguments(parser):
+    parser.add_argument("--out", type=Path, required=True, help="where to write Core Turtle")
+    parser.add_argument("--map-out", type=Path, required=True, help="where to write the process migration map")
+    parser.add_argument("--approved-out", type=Path, required=True, help="where to write the V3 approved list")
+    parser.add_argument("--term-map-out", type=Path, required=True, help="where to write the module term map")
+    parser.add_argument("--source-map-out", type=Path, required=True, help="where to write the source record map")
+    parser.add_argument("--fact-map-out", type=Path, required=True, help="where to write the relationship fact map")
+    parser.add_argument("--removals-out", type=Path, required=True, help="where to write the V7 removals list")
+
+
+def write_outputs(result, paths, *, canonical_end=False):
+    graph, rows, approved, term_rows, source_rows, fact_rows, removals, _ = result
+    turtle = graph.serialize(format="turtle")
+    if canonical_end:
+        turtle = turtle.rstrip() + "\n"
+    paths.out.write_text(turtle, encoding="utf-8", newline="\n")
+    for path, data in ((paths.map_out, rows), (paths.term_map_out, term_rows),
+                       (paths.source_map_out, source_rows), (paths.fact_map_out, fact_rows)):
+        with path.open("w", newline="", encoding="utf-8") as stream:
+            writer = csv.DictWriter(stream, fieldnames=MAP_COLUMNS, lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(data)
+    paths.approved_out.write_text("".join(f"{item}\n" for item in sorted(approved)), encoding="utf-8", newline="\n")
+    paths.removals_out.write_text(
         f"# Direct triples absent from the candidate, including the held card relationship ({PREV.PREVIOUS.DECISION}).\n"
         + "".join(f"{item}\n" for item in removals), encoding="utf-8", newline="\n")
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    output_arguments(parser)
+    write_outputs(build(), parser.parse_args())

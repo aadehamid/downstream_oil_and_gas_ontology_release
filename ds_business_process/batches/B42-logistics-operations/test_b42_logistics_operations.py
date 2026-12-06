@@ -16,12 +16,12 @@ before the release files were rebuilt (validation first, DSBP-DEC-0011).
 * Check V5 stays at 3; checks V2 to V4 and V6 to V8 pass; the taxonomy gate holds with B28's `taxonomy-known.csv`.
 * The README, the decision row and BUILD-STATUS state the changes and figures, each computed from the data, and the
   README holds the fidelity table.
-* The release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050). This batch's test takes that
-  comparison over from B28's.
+* The historical Core output is reproducible. B87 owns the comparison with the current files.
 """
 from __future__ import annotations
 
 import csv
+import hashlib
 import importlib.util
 import re
 import shutil
@@ -35,9 +35,6 @@ from rdflib import Literal, URIRef
 from rdflib.namespace import DCTERMS, RDF, SKOS
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
-from historical_inputs import CORE, PRE_NOMINATION_CORE, committed_file  # noqa: E402
-
 sys.path.insert(0, str(HERE.parents[1] / "validation"))
 import dsbp_checks as d  # noqa: E402
 
@@ -550,65 +547,9 @@ def test_the_skill_gap_is_logged():
     assert len(rows) == 1 and rows[0]["status"] == "open"
 
 
-# The applied batch: the release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050), taken over
-# from B39's test -----------------------------------------------------------------------------------------------------
-
-RELEASE = HERE.parents[1]
-RELEASE_FILES = {"--out": RELEASE / "ontology" / "core" / "core.ttl",
-                 "--map-out": RELEASE / "migration" / "core-process-map.csv",
-                 "--approved-out": RELEASE / "migration" / "core-approved.txt",
-                 "--term-map-out": RELEASE / "migration" / "core-term-map.csv",
-                 "--source-map-out": RELEASE / "migration" / "core-source-map.csv",
-                 "--fact-map-out": RELEASE / "migration" / "core-fact-map.csv",
-                 "--removals-out": RELEASE / "migration" / "core-removals.txt"}
-
-
-@pytest.fixture(scope="module")
-def fresh_build(tmp_path_factory):
-    out = tmp_path_factory.mktemp("fresh")
-    paths = {flag: out / path.name for flag, path in RELEASE_FILES.items()}
-    subprocess.run([sys.executable, str(HERE / "build_candidate.py"),
-                    *[x for flag, path in paths.items() for x in (flag, str(path))]], check=True, cwd=HERE)
-    return paths
-
-
-@pytest.mark.parametrize("flag", sorted(RELEASE_FILES))
-def test_the_release_file_is_what_the_script_writes(fresh_build, flag):
-    expected = (
-        committed_file(PRE_NOMINATION_CORE, CORE)
-        if flag == "--out" else RELEASE_FILES[flag].read_bytes()
-    )
-    assert expected == fresh_build[flag].read_bytes()
-
-
-@pytest.mark.parametrize("flag", ["--map-out", "--term-map-out", "--source-map-out", "--fact-map-out"])
-def test_the_release_maps_have_their_columns_and_unix_line_ends(flag):
-    data = RELEASE_FILES[flag].read_bytes()
-    assert data.splitlines()[0] == b"baseline_iri,new_iri,status,note"
-    assert b"\r" not in data
-
-
-def test_the_release_approved_list_is_the_batch_list(built):
-    assert d.read_approved(RELEASE_FILES["--approved-out"]) == built[2]
-
-
-def test_the_release_removals_are_the_batch_list(built):
-    assert d.read_removals(RELEASE_FILES["--removals-out"]) == set(built[6])
-
-
-def test_the_release_maps_pass_v2(baseline):
-    core = d.load(RELEASE_FILES["--out"])
-    rows = d.read_map(RELEASE_FILES["--map-out"])
-    assert d.nothing_lost(baseline, rows, core) == []
-    assert d.terms_moved(baseline, d.read_map(RELEASE_FILES["--term-map-out"]), core) == []
-    assert d.sources_moved(baseline, d.read_map(RELEASE_FILES["--source-map-out"]), core) == []
-    assert d.facts_dispositioned(baseline, d.read_map(RELEASE_FILES["--fact-map-out"]), core, rows) == []
-
-
-def test_the_core_is_still_written_with_the_dsbp_prefix():
-    text = RELEASE_FILES["--out"].read_text(encoding="utf-8")
-    assert f"@prefix dsbp: <{d.DSBP}> ." in text.splitlines()
-    assert not re.search(r"^@prefix ns\d+:", text, re.MULTILINE)
+def test_the_historical_core_snapshot_is_reproduced(built):
+    text = built[0].serialize(format="turtle").encode("utf-8")
+    assert hashlib.sha256(text).hexdigest() == "6982be4baed83e7c150bafd6c34d704ebd29547e2d2778de03be69b67191a653"
 
 
 def test_b39s_test_keeps_its_snapshot_after_the_comparison_moves():

@@ -173,3 +173,5 @@ merged process's map row points to its survivor.
 * Skill gap SG-37 (renumbered on a clash): a scope note's "Includes" list should name the process's children.
 
 Under DSBP-DEC-0162, Transport Mode cites the 49 CFR 195.2 record supplied by Organization and the 26 CFR 48.4081-1 record supplied by Party. The working manifest declares both dependencies. The package builder pins their selected versions. The B46 source lists and passages retain the evidence trail.
+
+B87 builds on this batch and verifies the working Core and its migration files. The B42 tests retain a byte digest of the Core generated immediately before B87. [Nomination batch](../B87-nomination-information-flow/README.md)

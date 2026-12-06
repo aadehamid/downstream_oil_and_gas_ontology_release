@@ -14,7 +14,9 @@ Out of scope: Carrier pipeline scheduling and batching operation (carriers, Mids
         "carrier-issued movement schedule"@en ;
     dsbp:primaryOutputFlow "Submitted shipment nominations and their status aligned with the carrier-issued schedule and any applicable capacity confirmation."@en .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000690> skos:scopeNote "Covers the carrier's side: agreements and tariffs, shipment scheduling, billing, and the operation, maintenance and integrity of the pipelines. The shipper's side is DSBP-P-000393 Manage Product Transport Agreements, DSBP-P-000105 Plan & Execute Nominations, DSBP-P-000297 Perform Physical Movement Actualization and DSBP-P-000310 Settle Transportation and Storage Charges. For nomination-based shipment scheduling, see Schedule Pipeline Shipments (DSBP-P-000692)."@en .
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000690>
+    skos:changeNote "Nomination information flows clarified under DSBP-DEC-0209."@en ;
+    skos:scopeNote "Covers the carrier's side: agreements and tariffs, shipment scheduling, billing, and the operation, maintenance and integrity of the pipelines. The shipper's side is DSBP-P-000393 Manage Product Transport Agreements, DSBP-P-000105 Plan & Execute Nominations, DSBP-P-000297 Perform Physical Movement Actualization and DSBP-P-000310 Settle Transportation and Storage Charges. For nomination-based shipment scheduling, see Schedule Pipeline Shipments (DSBP-P-000692)."@en .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000692> dcterms:source <https://www.colpipe.com/wp-content/uploads/2026/10/Section-2-Informational-Topics-Effect.-C61-2026.pdf>,
         <https://www.energy.gov/sites/default/files/2023-08/Pipeline%20Backgrounder_FINAL_508.pdf>,
