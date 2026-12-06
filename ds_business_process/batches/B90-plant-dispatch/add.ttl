@@ -1,0 +1,38 @@
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix process: <https://w3id.org/ds-bp/ontology/process/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+process:DSBP-P-000890 a skos:Concept ;
+    dcterms:source <https://www.eia.gov/survey/form/eia_810/instructions.pdf>,
+        <https://afdc.energy.gov/fuels/ethanol-production>,
+        <https://scor.ascm.org/processes/fulfill/F2.10>,
+        <https://scor.ascm.org/processes/fulfill/F3.9>,
+        <https://www.ascm.org/globalassets/ascm_website_assets/docs/scor/scor_crosswalk.pdf> ;
+    skos:broader process:DSBP-P-000682 ;
+    skos:changeNote "Added by batch B90 under DSBP-DEC-0213."@en ;
+    skos:definition "Release finished downstream products from a production site for physical shipment to a customer or another operating site, including a plant or storage facility operated by the same company."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000890" ;
+    skos:prefLabel "Dispatch Products from Operating Sites"@en ;
+    skos:scopeNote "Covers the physical release from a refinery or other production plant by any transport mode. For a loaded vehicle or vessel, use departure from the production site. For a direct transfer, use the verified transfer across the outbound shipping interface. A loading authorization, an order, a prepared shipping document or a movement posted for settlement does not establish departure on its own. Excludes transfers within the same operating boundary, production, scheduled load administration, physical loading, onward carriage, receipt, terminal operations, commercial fulfillment and statutory reporting."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://scor.ascm.org/processes/fulfill/F2.10> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "SCOR Digital Standard, F2.10"@en ;
+    dcterms:publisher "Association for Supply Chain Management"@en ;
+    dcterms:title "F2.10 Ship Product"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://scor.ascm.org/processes/fulfill/F3.9> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "SCOR Digital Standard, F3.9"@en ;
+    dcterms:publisher "Association for Supply Chain Management"@en ;
+    dcterms:title "F3.9 Ship Product"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.ascm.org/globalassets/ascm_website_assets/docs/scor/scor_crosswalk.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "SCOR DS to SCOR 12.0 crosswalk"@en ;
+    dcterms:publisher "Association for Supply Chain Management"@en ;
+    dcterms:title "SCOR DS / SCOR 12 Comparison Document"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .

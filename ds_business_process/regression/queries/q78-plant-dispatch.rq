@@ -1,0 +1,12 @@
+# Which processes release finished products from the production site and make fuel ethanol?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX process: <https://w3id.org/ds-bp/ontology/process/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?process ?label ?parent ?level WHERE {
+  VALUES ?process { process:DSBP-P-000890 process:DSBP-P-000865 }
+  ?process a skos:Concept ;
+           skos:prefLabel ?label ;
+           skos:broader ?parent ;
+           dsbp:taxonomyLevel ?level .
+}

@@ -14,7 +14,7 @@
   the moved process's note.
 * Checks V2 to V4 and V6 to V8 pass, V5 stays at 3, and the taxonomy gate holds with B28's list.
 * The README, the decision row, BUILD-STATUS and the superseded DSBP-DEC-0023 state what the batch did.
-* The tests check the working migration maps. B89 compares the current release files by byte.
+* The tests check the working migration maps. B90 compares the current release files by byte.
 """
 from __future__ import annotations
 

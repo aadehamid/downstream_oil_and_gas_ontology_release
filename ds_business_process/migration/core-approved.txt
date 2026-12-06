@@ -1257,6 +1257,7 @@ DSBP-P-000862
 DSBP-P-000863
 DSBP-P-000864
 DSBP-P-000865
+DSBP-P-000890
 L0-downstream-operations
 L0-enabling-functions
 L1-ehs-gov-reporting
@@ -1318,6 +1319,8 @@ https://marathonfuel.com/fleet-cards
 https://maverik.com/xfleet-business-account-agreement/
 https://ofac.treasury.gov/
 https://pilotcompany.com/file/titan-fuel-card-terms-and-conditions
+https://scor.ascm.org/processes/fulfill/F2.10
+https://scor.ascm.org/processes/fulfill/F3.9
 https://snf.no/media/2uvkatl3/r29_08.pdf
 https://storage.fasb.org/ASU%202014-09_Section%20A.pdf
 https://store.astm.org/d0975-25.html
@@ -2073,6 +2076,7 @@ https://www.api.org/~/media/files/oil-and-natural-gas/refining/process%20safety/
 https://www.api.org/~/media/files/oil-and-natural-gas/refining/process%20safety/rp-754-fact-sheet.pdf
 https://www.api.org/~/media/files/publications/whats%20new/580_e3%20pa.pdf
 https://www.ascm.org/globalassets/ascm_website_assets/docs/ecm/ecm-cscp.pdf
+https://www.ascm.org/globalassets/ascm_website_assets/docs/scor/scor_crosswalk.pdf
 https://www.bimco.org/contractual-affairs/bimco-contracts/contracts/laytime-definitions-for-charter-parties-2013/
 https://www.bls.gov/iif/overview/compute-nonfatal-incidence-rates.htm
 https://www.bp.com/en-ZA/about-us/what-we-do/fuels-convenience-and-ev-charging/franchising

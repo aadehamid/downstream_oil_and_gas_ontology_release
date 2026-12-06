@@ -45,7 +45,9 @@ B42 applied on top (DSBP-DEC-0117, decided): 7 logistics operations processes ad
 
 B87 clarifies the records exchanged between a pipeline shipper and carrier under DSBP-DEC-0209. The batch preserves the process count. [B87 nomination flows](batches/B87-nomination-information-flow/README.md)
 
-B89 builds the current Core and its six migration files. It adds Produce Fuel Ethanol under Produce Renewable Fuels. Core now has 596 processes. [B89 fuel ethanol production](batches/B89-fuel-ethanol-production/README.md)
+B89 adds Produce Fuel Ethanol under Produce Renewable Fuels. [B89 fuel ethanol production](batches/B89-fuel-ethanol-production/README.md)
+
+B90 builds the current Core and its six migration files. It adds Dispatch Products from Operating Sites under Midstream & Logistics. Core now has 597 processes. [B90 plant dispatch](batches/B90-plant-dispatch/README.md)
 
 ## Next
 

@@ -11803,6 +11803,21 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
     dsbp:primaryOutputFlow "Fuel ethanol for use as a fuel or fuel blendstock."@en ;
     dsbp:taxonomyLevel 3 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000890> a skos:Concept ;
+    dcterms:source <https://afdc.energy.gov/fuels/ethanol-production>,
+        <https://scor.ascm.org/processes/fulfill/F2.10>,
+        <https://scor.ascm.org/processes/fulfill/F3.9>,
+        <https://www.ascm.org/globalassets/ascm_website_assets/docs/scor/scor_crosswalk.pdf>,
+        <https://www.eia.gov/survey/form/eia_810/instructions.pdf> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000682> ;
+    skos:changeNote "Added by batch B90 under DSBP-DEC-0213."@en ;
+    skos:definition "Release finished downstream products from a production site for physical shipment to a customer or another operating site, including a plant or storage facility operated by the same company."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000890" ;
+    skos:prefLabel "Dispatch Products from Operating Sites"@en ;
+    skos:scopeNote "Covers the physical release from a refinery or other production plant by any transport mode. For a loaded vehicle or vessel, use departure from the production site. For a direct transfer, use the verified transfer across the outbound shipping interface. A loading authorization, an order, a prepared shipping document or a movement posted for settlement does not establish departure on its own. Excludes transfers within the same operating boundary, production, scheduled load administration, physical loading, onward carriage, receipt, terminal operations, commercial fulfillment and statutory reporting."@en ;
+    dsbp:taxonomyLevel 2 .
+
 dsbp:requires a owl:ObjectProperty ;
     rdfs:label "requires"@en ;
     dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, requires definition (2026-09-25)"@en ;
@@ -11934,6 +11949,18 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:rights "US sanctions-screening and compliance-program context, including SDN/consolidated-list screening and risk-based compliance expectations. Applicability, screening frequency, match handling, true/false-match adjudication, blocking/rejecting, reporting, and program design are determined by Compliance/Legal under applicable law and enterprise policy. The source does not determine commercial credit process ownership or legal conclusions."@en ;
     dcterms:title "Office of Foreign Assets Control"@en ;
     rdfs:comment "The agency's home page, which links its programs and lists. The page was read on 2026-11-28; the work itself was not."@en .
+
+<https://scor.ascm.org/processes/fulfill/F2.10> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "SCOR Digital Standard, F2.10"@en ;
+    dcterms:publisher "Association for Supply Chain Management"@en ;
+    dcterms:title "F2.10 Ship Product"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://scor.ascm.org/processes/fulfill/F3.9> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "SCOR Digital Standard, F3.9"@en ;
+    dcterms:publisher "Association for Supply Chain Management"@en ;
+    dcterms:title "F3.9 Ship Product"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://storage.fasb.org/ASU%202014-09_Section%20A.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "ASU 2014-09"@en ;
@@ -13658,6 +13685,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "API Recommended Practice 580, Risk-based Inspection, Third Edition (product sheet)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
+<https://www.ascm.org/globalassets/ascm_website_assets/docs/scor/scor_crosswalk.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "SCOR DS to SCOR 12.0 crosswalk"@en ;
+    dcterms:publisher "Association for Supply Chain Management"@en ;
+    dcterms:title "SCOR DS / SCOR 12 Comparison Document"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
 <https://www.bls.gov/iif/overview/compute-nonfatal-incidence-rates.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
     dcterms:publisher "U.S. Bureau of Labor Statistics"@en ;
@@ -14999,12 +15032,6 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "Refining crude oil: inputs and outputs (Oil and petroleum products explained)"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
-<https://www.eia.gov/survey/form/eia_810/instructions.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "OMB No. 1905-0165, expires 2029-07-31"@en ;
-    dcterms:publisher "U.S. Energy Information Administration"@en ;
-    dcterms:title "Form EIA-810, Monthly Refinery Report, Instructions"@en ;
-    dsbp:accessDate "2026-12-02"^^xsd:date .
-
 <https://www.eia.gov/tools/glossary/?id=renewable> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
@@ -15252,12 +15279,6 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:publisher "World Fuel Services, Inc., for itself and its subsidiaries and affiliates"@en ;
     dcterms:title "Refined Products General Terms and Conditions (North America)"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
-
-<https://afdc.energy.gov/fuels/ethanol-production> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Web page accessed 2026-12-06, no edition stated"@en ;
-    dcterms:publisher "U.S. Department of Energy, Alternative Fuels Data Center"@en ;
-    dcterms:title "Ethanol Production and Distribution"@en ;
-    dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://dir.ca.gov/title8/5189_1.html> a dcterms:BibliographicResource ;
     dcterms:hasVersion "section 5189.1 as filed 2017-07-27, operative 2017-10-01 (its History note); the page shows no later version date"@en ;
@@ -16064,6 +16085,12 @@ Out of scope: Staffing, technology, capital, and service-level decisions (Their 
     dcterms:title "Refining crude oil: the refining process (Oil and petroleum products explained)"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
+<https://www.eia.gov/survey/form/eia_810/instructions.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "OMB No. 1905-0165, expires 2029-07-31"@en ;
+    dcterms:publisher "U.S. Energy Information Administration"@en ;
+    dcterms:title "Form EIA-810, Monthly Refinery Report, Instructions"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
 <https://www.epa.gov/emissions-trading> a dcterms:BibliographicResource ;
     dcterms:hasVersion "last updated 2026-09-21"@en ;
     dcterms:publisher "U.S. Environmental Protection Agency"@en ;
@@ -16142,6 +16169,12 @@ Out of scope: Staffing, technology, capital, and service-level decisions (Their 
     dcterms:rights "Ontology representation guidance, not downstream process content"@en ;
     dcterms:title "SKOS Simple Knowledge Organization System Reference"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
+
+<https://afdc.energy.gov/fuels/ethanol-production> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Web page accessed 2026-12-06, no edition stated"@en ;
+    dcterms:publisher "U.S. Department of Energy, Alternative Fuels Data Center"@en ;
+    dcterms:title "Ethanol Production and Distribution"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://asc.fasb.org/> a dcterms:BibliographicResource ;
     dcterms:publisher "Financial Accounting Standards Board"@en ;
@@ -17602,25 +17635,6 @@ Out of scope: The customer-request experience (DSBP-P-000625) | employment polic
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-candidate> ;
     dsbp:taxonomyLevel 1 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000682> a skos:Concept ;
-    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19948> ;
-    dcterms:source <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1506307/000150630726000011/kmi-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000676> ;
-    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0025; DSBP-DEC-0046)."@en ;
-    skos:definition "Transport, terminal, store and handle crude oil, intermediates and refined products between supply points, refineries, terminals and distribution locations, so that product is where it is needed, in the quantity and quality agreed."@en ;
-    skos:editorialNote "DSBP-DEC-0046 places crude gathering and NGL fractionation here; a later batch adds them once their evidence row is cited."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000682" ;
-    skos:prefLabel "Midstream & Logistics"@en ;
-    skos:scopeNote "Includes pipeline, marine, rail and truck transportation; terminal and tank-farm operations, with the controls on who may lift product at a terminal; storage; and blending outside refinery process units. The asset owner, the asset operator, the service provider and the service customer are separate roles, and one party may hold several. What is bought, sold and delivered belongs to Supply & Trading, and planning volumes and timing belongs to Planning, Scheduling & Optimization."@en ;
-    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-candidate> ;
-    dsbp:priorPreferredLabel "Midstream"@en ;
-    dsbp:taxonomyLevel 1 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000688> a skos:Concept ;
     dcterms:provenance "R1 Refining reclassification (2026-09-22): new Candidate architecture node — structural placement approved; initially unpopulated; coordination-only. Review trigger: R2 evidence package / refinery maintenance and turnaround operating model."@en ;
     dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119>,
@@ -17878,6 +17892,25 @@ Out of scope: Accounting policy, elections, and interpretations (Finance) | tax 
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/structural-anchor> ;
     dsbp:primaryPurpose "Anchor the operating side of the enterprise downstream taxonomy — a navigation root grouping Commercial & Marketing, Refining, and in-scope Midstream activities."@en ;
     dsbp:taxonomyLevel 0 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000682> a skos:Concept ;
+    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19948> ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1506307/000150630726000011/kmi-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000676> ;
+    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0025; DSBP-DEC-0046)."@en ;
+    skos:definition "Transport, terminal, store and handle crude oil, intermediates and refined products between supply points, refineries, terminals and distribution locations, so that product is where it is needed, in the quantity and quality agreed."@en ;
+    skos:editorialNote "DSBP-DEC-0046 places crude gathering and NGL fractionation here; a later batch adds them once their evidence row is cited."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000682" ;
+    skos:prefLabel "Midstream & Logistics"@en ;
+    skos:scopeNote "Includes pipeline, marine, rail and truck transportation; terminal and tank-farm operations, with the controls on who may lift product at a terminal; storage; and blending outside refinery process units. The asset owner, the asset operator, the service provider and the service customer are separate roles, and one party may hold several. What is bought, sold and delivered belongs to Supply & Trading, and planning volumes and timing belongs to Planning, Scheduling & Optimization."@en ;
+    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-candidate> ;
+    dsbp:priorPreferredLabel "Midstream"@en ;
+    dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000772> a skos:Concept ;
     dcterms:source <https://www.irs.gov/businesses/small-businesses-self-employed/understanding-employment-taxes>,

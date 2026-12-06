@@ -1,6 +1,7 @@
 """Verify the approved production scope and its working Core artifacts."""
 
 import csv
+import hashlib
 import importlib.util
 from pathlib import Path
 import subprocess
@@ -17,7 +18,7 @@ PROCESS = Namespace(str(DS) + "process/")
 ETHANOL = PROCESS["DSBP-P-000865"]
 PARENT = PROCESS["DSBP-P-000863"]
 AREA = PROCESS["DSBP-P-000860"]
-RELEASE_FILES = {
+CORE_FILES = {
     "--out": PROJECT / "ontology/core/core.ttl",
     "--map-out": PROJECT / "migration/core-process-map.csv",
     "--approved-out": PROJECT / "migration/core-approved.txt",
@@ -30,15 +31,23 @@ RELEASE_FILES = {
 
 @pytest.fixture(scope="module")
 def core():
-    return Graph().parse(RELEASE_FILES["--out"])
+    return Graph().parse(CORE_FILES["--out"])
 
 
-def test_cli_reproduces_the_working_core_and_migration_files(tmp_path):
-    paths = {flag: tmp_path / path.name for flag, path in RELEASE_FILES.items()}
+def test_cli_reproduces_the_fuel_ethanol_snapshot(tmp_path):
+    paths = {flag: tmp_path / path.name for flag, path in CORE_FILES.items()}
     arguments = [part for flag, path in paths.items() for part in (flag, str(path))]
     subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *arguments], check=True)
-    for flag, path in paths.items():
-        assert path.read_bytes() == RELEASE_FILES[flag].read_bytes(), path.name
+    expected = {
+        "core.ttl": "f7f514b1c87fb549d5677895f112eab34ec406fbe38f31025b941611ee24b38b",
+        "core-process-map.csv": "799a5aa2c0fb7109fe67925064c42637247e9dd0a886b58128b2f41db8259287",
+        "core-approved.txt": "273780d7cf6ae04b4b7dabeaa88c9aaad520d4b8d6f2f23478a8d78b9729fe36",
+        "core-term-map.csv": "2348870649aea4c4208097ba757bc750d3729e5b7007d3daee6592a4a9aa2a91",
+        "core-source-map.csv": "9419f2b14258f38b1115eba52676b2c675487e73b4137f62b848d1506a598fe1",
+        "core-fact-map.csv": "525a413be1ee59c1e69c0c6bf5c23ae66ea9eaa6afed090686764ba4d781dbc3",
+        "core-removals.txt": "05f7df059e6bee94fd0c9e381dfb60f4ea917d075a216b60bb770c8aa70311f4",
+    }
+    assert {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in paths.values()} == expected
 
 
 def test_the_new_process_and_parents_follow_the_decision(core):
