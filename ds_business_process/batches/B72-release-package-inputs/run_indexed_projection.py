@@ -42,7 +42,7 @@ def operator_tool_paths():
 
 def operator_tools():
     """Identify source-checkout code separately from the indexed package commit."""
-    return {name: sha256(build_index.read_regular(path)).hexdigest() for name, path in operator_tool_paths().items()}
+    return {name: sha256(build_index.read_operator_file(path)).hexdigest() for name, path in operator_tool_paths().items()}
 
 
 

@@ -307,10 +307,21 @@ def test_manifest_normalization_uses_staged_projection_config_rules(tmp_path):
     assert settings["release_exceptions"] == {"Unknown type ex:Term": "Add source type"}
 
 
-def test_manifest_normalization_refuses_a_scratch_parent_within_the_evidence(tmp_path, monkeypatch):
+@pytest.mark.parametrize("use_symlink", (False, True))
+def test_manifest_normalization_refuses_scratch_before_probing_the_evidence(tmp_path, monkeypatch, use_symlink):
     run = tmp_path / "run"
     run.mkdir()
-    monkeypatch.setattr(retention, "gettempdir", lambda: str(run))
+    target = run
+    if use_symlink:
+        outside = tmp_path / "outside"
+        outside.mkdir()
+        target = run / "scratch-alias"
+        target.symlink_to(outside, target_is_directory=True)
+    before = run.stat().st_mtime_ns
+    monkeypatch.setenv("TMPDIR", str(target))
     with pytest.raises(ValueError, match="protected input"):
         retention.normalized_manifest_settings(tmp_path / "release", b"{}", b'{"files":[]}', run=run)
-    assert list(run.iterdir()) == []
+    assert run.stat().st_mtime_ns == before
+    assert list(run.iterdir()) == ([target] if use_symlink else [])
+    if use_symlink:
+        assert list(outside.iterdir()) == []

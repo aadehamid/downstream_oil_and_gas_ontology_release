@@ -4,11 +4,12 @@ from argparse import ArgumentParser
 import ast
 from hashlib import sha256
 import json
+import os
 import re
 from pathlib import Path
 import subprocess
 import sys
-from tempfile import TemporaryDirectory, gettempdir
+from tempfile import TemporaryDirectory
 
 from rdflib import Graph, URIRef
 from rdflib.exceptions import ParserError
@@ -166,12 +167,15 @@ print(json.dumps({"rule4": config.rule4, "rule4_reason": config.rule4_reason,
                   "release_exceptions": config.exceptions, "versions": config.versions}))
 """
     records = {row["path"]: row["sha256"] for row in json.loads(skill_bytes)["files"]}
-    scratch_parent = Path(gettempdir()).resolve()
+    default_temp = Path.home() / "AppData/Local/Temp" if os.name == "nt" else Path("/tmp")
+    temp_path = Path(os.getenv("TMPDIR") or os.getenv("TEMP") or os.getenv("TMP") or default_temp)
     protected = [release, preflight.PROJECT.parent]
     if run is not None:
         protected.append(run)
     for tree in protected:
-        build_index.protect_output_paths([scratch_parent], (), tree)
+        if build_index.selector.path_uses_root(temp_path, tree):
+            raise ValueError(f"The temporary workspace must be outside the protected input: {tree}")
+    scratch_parent = build_index.operator_directory(temp_path)
     with TemporaryDirectory(prefix="projection-profile-check-", dir=scratch_parent) as folder:
         root = Path(folder)
         for name in sorted(preflight.CHECKER_TOOLS):

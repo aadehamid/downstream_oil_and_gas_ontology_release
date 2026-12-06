@@ -201,3 +201,24 @@ def test_projection_provenance_requires_the_commit_object(tmp_path, monkeypatch)
     for ref in (tree, tag, hex_ref):
         with pytest.raises(ValueError, match="(commit object|Cannot read the committed projection inputs)"):
             indexed.committed_files(ref, [profile.name])
+
+
+
+def test_operator_tool_hashes_accept_an_alias_above_the_checkout(tmp_path, monkeypatch):
+    source = Path(indexed.__file__).resolve()
+    root = source.parents[3]
+    alias = tmp_path / "checkout-alias"
+    alias.symlink_to(root, target_is_directory=True)
+    expected = indexed.operator_tools()
+    monkeypatch.setattr(indexed, "__file__", str(alias / source.relative_to(root)))
+    assert indexed.operator_tools() == expected
+
+
+def test_operator_tool_hashes_reject_a_symlinked_file(tmp_path, monkeypatch):
+    original = tmp_path / "original.py"
+    original.write_text("# Fixture", encoding="utf-8")
+    alias = tmp_path / "aliased.py"
+    alias.symlink_to(original)
+    monkeypatch.setattr(indexed, "operator_tool_paths", lambda: {"tool.py": alias})
+    with pytest.raises(ValueError, match="Expected a regular file"):
+        indexed.operator_tools()
