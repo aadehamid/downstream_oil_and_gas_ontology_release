@@ -38,7 +38,7 @@ https://w3id.org/mpc/ontology/modules/technical-graph/producedBy,,excluded,Assoc
 https://w3id.org/mpc/ontology/modules/technical-graph/readsFrom,,excluded,Use evidenced version-specific derivation for impact. A run's recorded inputs alone do not establish every output's lineage.,http://www.w3.org/ns/prov#wasDerivedFrom
 https://w3id.org/mpc/ontology/modules/technical-graph/replaces,,excluded,Reuse Dublin Core replacement. Replacement records supersession without asserting derivation.,http://purl.org/dc/terms/replaces
 https://w3id.org/mpc/ontology/modules/technical-graph/result,,excluded,Record the outcome on a particular check observation.,https://w3id.org/ds-bp/ontology/checkResult
-https://w3id.org/mpc/ontology/modules/technical-graph/routesTo,,excluded,Routing between assistants belongs to the consuming deployment.,
+https://w3id.org/mpc/ontology/modules/technical-graph/routesTo,,excluded,Routing between assistants belongs to the company layer.,
 https://w3id.org/mpc/ontology/modules/technical-graph/rows,,excluded,A measured row count is operational state in a consuming deployment.,
 https://w3id.org/mpc/ontology/modules/technical-graph/standsFor,https://w3id.org/ds-bp/ontology/standsFor,modified,Links a source database to the system whose source records it contains.,
 https://w3id.org/mpc/ontology/modules/technical-graph/tables,,excluded,A measured table count is operational state in a consuming deployment.,
