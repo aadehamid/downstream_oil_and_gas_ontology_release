@@ -452,26 +452,41 @@ def write_map(path, rows):
         temporary.unlink(missing_ok=True)
 
 
-def protect_map_output(output, repo, release, index, tracked, rows, *, review):
+def git_metadata_dirs(repo):
+    paths = baseline_git(repo, "rev-parse", "--path-format=absolute", "--git-dir", "--git-common-dir")
+    return tuple(Path(path).resolve() for path in paths.decode("utf-8").splitlines())
+
+
+def protect_map_output(output, repo, release, index, tracked, rows, *, review, git_dirs=()):
     if output is None:
         return
+    repo = repo.resolve()
     resolved = output.resolve()
     protected = [repo / APPROVED_EXCLUSIONS, repo / SKILL_RECEIPT]
     if index is not None:
         protected.append(index)
     if output.is_symlink() or any(str(resolved).casefold() == str(path.resolve()).casefold() for path in protected):
         raise ValueError("Write file maps and review exports separately from their input files.")
+    for root in (repo / ".git", *git_dirs):
+        prefix = str(root.resolve()).casefold()
+        if any(str(path).casefold() == prefix for path in (resolved, *resolved.parents)):
+            raise ValueError("The output would replace Git metadata.")
+    protected_trees = [*git_dirs]
     if release is not None:
-        package_index_builder().protect_output_paths([output], [], release)
+        protected_trees.append(release)
+    if protected_trees:
+        verifier = package_index_builder()
+        for root in protected_trees:
+            verifier.protect_output_paths([output], [], root)
     name = str(resolved).casefold()
     migration = str((PROJECT / "migration").resolve()).casefold()
     if str(resolved.parent).casefold() == migration and resolved.name.casefold().endswith("-files.csv"):
         raise ValueError("The output path is reserved for a migration ledger.")
     if any(name == str((repo / row["target_path"]).resolve()).casefold() for row in rows if row["target_path"]):
         raise ValueError("The output would replace a migration successor.")
-    if not review and resolved == repo / FILE_MAP:
+    if not review and resolved == (repo / FILE_MAP).resolve():
         return
-    if name in {str(repo / path).casefold() for path in tracked}:
+    if name in {str((repo / path).resolve()).casefold() for path in tracked}:
         raise ValueError("The output would replace a tracked source file.")
 
 
@@ -515,7 +530,8 @@ def main():
                                and path.endswith("-files.csv"))
             rows = collect(committed, lambda path: committed_blob(repo, commit, path))
         output = args.exclusions_out if args.inventory else args.out
-        protect_map_output(output, repo, release, args.package_index, tracked, rows, review=args.inventory)
+        protect_map_output(output, repo, release, args.package_index, tracked, rows, review=args.inventory,
+                           git_dirs=git_metadata_dirs(repo) if output is not None else ())
         aliases = {}
         skill_modes = {}
         if release:

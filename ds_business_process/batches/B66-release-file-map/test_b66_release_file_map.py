@@ -222,6 +222,8 @@ def test_file_map_requires_the_exact_approved_exclusions_only_at_final_cut(
             return b"source-commit"
         if args == ("status", "--porcelain", "--untracked-files=no"):
             return b""
+        if args == ("rev-parse", "--path-format=absolute", "--git-dir", "--git-common-dir"):
+            return f"{tmp_path / '.git'}\n{tmp_path / '.git'}\n".encode()
         if args == ("rev-parse", "--verify", "--end-of-options", "source-commit^{commit}"):
             return b"source-commit"
         pytest.fail(f"Unexpected Git call: {args}")
@@ -270,7 +272,7 @@ def test_file_map_requires_the_exact_approved_exclusions_only_at_final_cut(
 
 
 def test_committed_migration_ledger_ignores_working_bytes_and_repository_environment(tmp_path, monkeypatch):
-    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    builder.baseline_git(tmp_path, "init", "-q")
     shard = tmp_path / "test-files.csv"
     saved = [row("predecessor", "successor")]
     builder.write_map(shard, saved)
@@ -291,7 +293,7 @@ def test_committed_migration_ledger_ignores_working_bytes_and_repository_environ
 
 
 def test_final_targets_use_committed_bytes_and_git_modes(tmp_path, monkeypatch):
-    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    builder.baseline_git(tmp_path, "init", "-q")
     old = tmp_path / "old.txt"
     old.write_bytes(b"frozen\n")
     builder.baseline_git(tmp_path, "add", "old.txt")
@@ -323,7 +325,7 @@ def test_final_targets_use_committed_bytes_and_git_modes(tmp_path, monkeypatch):
 def test_final_skill_bundle_uses_the_committed_receipt(tmp_path):
     repo = tmp_path / "source"
     repo.mkdir()
-    subprocess.run(["git", "init", "-q", str(repo)], check=True)
+    builder.baseline_git(repo, "init", "-q")
     path = "skills/demo/SKILL.md"
     bundle = tmp_path / "bundle"
     skill = bundle / path
@@ -622,3 +624,42 @@ def test_indexed_targets_rejects_resealed_core_without_either_report(indexed_cor
 
     with pytest.raises(ValueError, match="must list both current graph-derived reports"):
         builder.indexed_targets(root, reseal(), preview=True)
+
+
+@pytest.mark.parametrize("review", [True, False])
+def test_file_map_output_preserves_linked_worktree_metadata(tmp_path, monkeypatch, review):
+    repo = tmp_path / "source"
+    repo.mkdir()
+    monkeypatch.setenv("GIT_DIR", str(tmp_path / "unrelated-git-dir"))
+    builder.baseline_git(repo, "init", "-q")
+    (repo / "input.txt").write_text("tracked input")
+    builder.baseline_git(repo, "add", "input.txt")
+    builder.baseline_git(repo, "-c", "user.name=Test", "-c", "user.email=test@example.org",
+                         "commit", "-qm", "fixture")
+    worktree = tmp_path / "worktree"
+    builder.baseline_git(repo, "worktree", "add", "-q", "--detach", str(worktree), "HEAD")
+    private, common = builder.git_metadata_dirs(worktree)
+    assert private != common
+    assert common == (repo / ".git").resolve()
+    assert not (tmp_path / "unrelated-git-dir").exists()
+    for output in (worktree / ".git", private / "HEAD", common / "config", common.with_name(".GIT") / "index"):
+        with pytest.raises(ValueError, match="Git metadata|protected input"):
+            builder.protect_map_output(output, worktree, None, None, set(), [],
+                                       review=review, git_dirs=(private, common))
+
+
+def test_final_map_protects_tracked_sources_through_checkout_aliases(tmp_path, monkeypatch):
+    repo = tmp_path / "source"
+    repo.mkdir()
+    (repo / "input.txt").write_text("tracked")
+    alias = tmp_path / "alias"
+    try:
+        alias.symlink_to(repo, target_is_directory=True)
+    except (NotImplementedError, OSError):
+        pytest.skip("creating a directory symlink requires filesystem support")
+    index = tmp_path / "index.json"
+    index.write_text("index")
+    for output, message in ((repo / "input.txt", "tracked source"),
+                            (index, "separately from their input files")):
+        with pytest.raises(ValueError, match=message):
+            builder.protect_map_output(output, alias, None, index, {"input.txt"}, [], review=False)
