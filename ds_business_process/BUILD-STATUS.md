@@ -47,7 +47,7 @@ B87 clarifies the records exchanged between a pipeline shipper and carrier under
 
 B89 adds Produce Fuel Ethanol under Produce Renewable Fuels. [B89 fuel ethanol production](batches/B89-fuel-ethanol-production/README.md)
 
-B90 builds the current Core and its six migration files. It adds Dispatch Products from Operating Sites under Midstream & Logistics. Core now has 597 processes. [B90 plant dispatch](batches/B90-plant-dispatch/README.md)
+B90 builds the current Core and its six migration files. It adds Dispatch Products from Production Sites under Midstream & Logistics. Core now has 597 processes. [B90 plant dispatch](batches/B90-plant-dispatch/README.md)
 
 ## Next
 

@@ -92,15 +92,7 @@ shp:CoreHeader a sh:NodeShape ;
                 FILTER (STR(?notation) != STRAFTER(STR(?value), "/process/"))
             }
         """ ],
-        [ sh:message "Every Core process subject is a declared SKOS concept." ;
-            sh:select """
-            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
-            SELECT DISTINCT $this ?value WHERE {
-                ?value ?p ?o .
-                FILTER (ISIRI(?value) && STRSTARTS(STR(?value), "https://w3id.org/ds-bp/ontology/process/"))
-                FILTER NOT EXISTS { ?value a skos:Concept }
-            }
-        """ ],
+        shp:CoreHeader-allProcessesDeclared,
         [ sh:message "Core triples use no predecessor ontology IRI." ;
             sh:select """
             SELECT DISTINCT $this WHERE {
@@ -125,6 +117,17 @@ shp:CoreHeader a sh:NodeShape ;
             }
         """ ] ;
     sh:targetNode <https://w3id.org/ds-bp/ontology/modules/core> .
+
+shp:CoreHeader-allProcessesDeclared a sh:SPARQLConstraint ;
+    sh:message "Every Core process subject is a declared SKOS concept." ;
+    sh:select """
+        PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+        SELECT DISTINCT $this ?value WHERE {
+            ?value ?p ?o .
+            FILTER (ISIRI(?value) && STRSTARTS(STR(?value), "https://w3id.org/ds-bp/ontology/process/"))
+            FILTER NOT EXISTS { ?value a skos:Concept }
+        }
+    """ .
 
 shp:EvidenceBasis a sh:NodeShape ;
     sh:property [ sh:hasValue core:EvidenceBases ;

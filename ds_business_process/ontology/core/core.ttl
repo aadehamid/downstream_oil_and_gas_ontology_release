@@ -653,7 +653,8 @@ Out of scope: Carrier pipeline scheduling and batching operation (carriers, Mids
     skos:prefLabel "Administer Scheduled Shipment Loading"@en ;
     skos:scopeNote """Covers shipper-side load administration: releasing and authorizing scheduled loads, confirming loaded volumes and documentation (measurement tickets, bills of lading, quality certificates) per despatch practice (EI HM 32), recording the load against movement and stock records, and flagging load exceptions. The physical loading operation is owned by the terminal operator (Midstream or third party) per the locked Midstream rule. Excludes nomination management (DSBP-P-000105) and in-transit tracking (DSBP-P-000107).
 In scope: Authorize and release scheduled loads | confirm loaded quantities and quality documentation | record loads into movement and inventory records | flag load exceptions
-Out of scope: Physical loading operation (terminal operator: Midstream or third party) | nomination management (DSBP-P-000105) | in-transit tracking (DSBP-P-000107) Load authorization and confirmation establish the loading record. Dispatch Products from Production Sites covers actual departure across the production-site boundary."""@en ;
+Out of scope: Physical loading operation (terminal operator: Midstream or third party) | nomination management (DSBP-P-000105) | in-transit tracking (DSBP-P-000107)
+Load authorization and confirmation establish the loading record. Dispatch Products from Production Sites covers actual departure across the production-site boundary."""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-candidate> ;
     dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/commercial> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;

@@ -3574,7 +3574,7 @@ m:DSBP-M-000173 a skos:Concept,
     skos:notation "DSBP-M-000173" ;
     skos:prefLabel "Reported fuel ethanol production volume"@en ;
     skos:scopeNote "Additivity: additive across disjoint plants, products and periods over time using the same reporting basis."@en,
-        "Use Part 4 production from renewable feedstocks for conventional code 195, advanced code 221 or cellulosic code 197 fuel ethanol. Exclude receipts, denatured fuel ethanol code 190 and denaturant or product blending, including natural gasoline and other petroleum motor fuels."@en ;
+        "Cover fuel alcohol-producing plants in the 50 U.S. States, District of Columbia and U.S. Territories. Use Part 4 production from renewable feedstocks for conventional code 195, advanced code 221 or cellulosic code 197 fuel ethanol. Exclude receipts, denatured fuel ethanol code 190 and denaturant or product blending, including natural gasoline and other petroleum motor fuels."@en ;
     skos:topConceptOf dsbp:Measures ;
     dsbp:additivity <https://w3id.org/ds-bp/ontology/additivity/additive> ;
     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/base> ;
@@ -3587,7 +3587,7 @@ m:DSBP-M-000173 a skos:Concept,
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measurePopulation [ dcterms:source <https://www.eia.gov/survey/form/eia_819/instructions.pdf> ;
             dsbp:excludes "Natural gasoline and petroleum motor fuels blended with fuel alcohol."@en ;
-            dsbp:includes "Fuel ethanol made from renewable feedstocks at the reporting plant during the report month."@en ] ;
+            dsbp:includes "Fuel ethanol made from renewable feedstocks in the report month at fuel alcohol-producing plants in the 50 U.S. States, District of Columbia and U.S. territories."@en ] ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:unitOfMeasure "gallons" .
 
@@ -3600,7 +3600,7 @@ m:DSBP-M-000174 a skos:Concept,
     skos:notation "DSBP-M-000174" ;
     skos:prefLabel "Reported operable fuel ethanol production capacity"@en ;
     skos:scopeNote "Additivity: semi-additive across disjoint plants on the same observation date and reporting basis, never across observation dates or shared capacity."@en,
-        "Use the single Part 3 value where the plant total is attributable solely to fuel ethanol. Exclude totals that also cover other fuel alcohols. Include operating capacity, idle capacity outside active repair that can start within 30 days and capacity under active repair reasonably expected to start within 90 days. Exclude other inoperable capacity."@en ;
+        "Cover fuel alcohol-producing plants in the 50 U.S. States, District of Columbia and U.S. Territories. Use the single Part 3 value where the plant total is attributable solely to fuel ethanol. Exclude totals that also cover other fuel alcohols. Include operating capacity, idle capacity outside active repair that can start within 30 days and capacity under active repair reasonably expected to start within 90 days. Exclude other inoperable capacity."@en ;
     skos:topConceptOf dsbp:Measures ;
     dsbp:additivity <https://w3id.org/ds-bp/ontology/additivity/semi-additive> ;
     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/base> ;
@@ -3613,7 +3613,7 @@ m:DSBP-M-000174 a skos:Concept,
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measurePopulation [ dcterms:source <https://www.eia.gov/survey/form/eia_819/instructions.pdf> ;
             dsbp:excludes "Capacity outside the form's operability criteria."@en ;
-            dsbp:includes "Operating capacity and qualifying idle or repair capacity at the reporting plant on the first day of the report month."@en ] ;
+            dsbp:includes "Operating capacity and qualifying idle or repair capacity on the first day of the report month at fuel alcohol-producing plants in the 50 U.S. States, District of Columbia and U.S. territories."@en ] ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:unitOfMeasure "gallons per year" .
 
@@ -3626,7 +3626,7 @@ m:DSBP-M-000175 a skos:Concept,
     skos:notation "DSBP-M-000175" ;
     skos:prefLabel "Reported fuel ethanol plant shipment volume"@en ;
     skos:scopeNote "Additivity: additive across disjoint reporting plants, product lines and periods over time as gross departures on the same reporting basis. It does not measure unique network throughput."@en,
-        "Use Part 4 shipments of fuel alcohol-producing plants in the 50 U.S. States, District of Columbia and U.S. Territories. Select conventional fuel ethanol code 195, advanced code 221, cellulosic code 197 or denatured code 190. Code 190 includes the denaturant in the shipped volume. Count all transport modes and shipments to other plants and storage facilities owned or operated by the same company. Exclude receipts, plant use, losses, stock and other product lines such as gasoline blended with ethanol. Count departures from the reporting plant. A subsequent dispatch from another reporting plant counts there as another departure of that product."@en ;
+        "Use Part 4 shipments of fuel alcohol-producing plants in the 50 U.S. States, District of Columbia and U.S. Territories. Select conventional fuel ethanol code 195, advanced code 221, cellulosic code 197 or denatured code 190. Code 190 includes the denaturant in the shipped volume. Count all transport modes and shipments to other plants and storage facilities owned or operated by the same company. Exclude receipts, plant use, losses, stock and other product lines such as flex fuel code 149. Count departures from the reporting plant. A subsequent dispatch from another reporting plant counts there as another departure of that product."@en ;
     skos:topConceptOf dsbp:Measures ;
     dsbp:additivity <https://w3id.org/ds-bp/ontology/additivity/additive> ;
     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/base> ;
@@ -3638,8 +3638,8 @@ m:DSBP-M-000175 a skos:Concept,
     dsbp:isMeasureOf process:DSBP-P-000890 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measurePopulation [ dcterms:source <https://www.eia.gov/survey/form/eia_819/instructions.pdf> ;
-            dsbp:excludes "Receipts, onsite use or loss, stock and shipments reported as other products, including gasoline blended with ethanol."@en ;
-            dsbp:includes "Departures of reported fuel ethanol products from a fuel alcohol-producing plant in the EIA-819 reporting population, by any mode, including transfers to other plants and storage facilities owned or operated by the same company."@en ] ;
+            dsbp:excludes "Receipts, onsite use or loss, stock and shipments on other product lines such as flex fuel code 149."@en ;
+            dsbp:includes "Gross departures of reported fuel ethanol products from fuel alcohol-producing plants in the 50 U.S. States, District of Columbia and U.S. territories, by any mode, including transfers to other plants and storage facilities owned or operated by the same company. Denatured fuel ethanol code 190 includes the denaturant. An onward shipment from another reporting plant counts as another departure."@en ] ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:unitOfMeasure "gallons" .
 

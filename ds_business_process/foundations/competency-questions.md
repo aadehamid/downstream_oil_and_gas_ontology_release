@@ -120,5 +120,5 @@ Before a question is locked, every list of values a question names (fields, cate
 
 - Q76. Which production process makes fuel ethanol, where does it sit, and which process does the renewable fuel blending measure evaluate? (DSBP-DEC-0211)
 - Q77. Which measures quantify fuel ethanol production, and at what units, reporting grains and additivity? (DSBP-DEC-0212)
-- Q78. Where does physical plant dispatch sit in the Core, and which separate process produces fuel ethanol? (DSBP-DEC-0213)
-- Q79. Which measure counts fuel ethanol shipped from the plant, which process does it measure, and what does its reporting population include? (DSBP-DEC-0214)
+- Q78. Where does physical plant dispatch sit in the Core, and which separate process produces fuel ethanol? (DSBP-DEC-0213 amended by DSBP-DEC-0216)
+- Q79. Which measure counts fuel ethanol shipped from the plant, which process does it measure, and what are its unit, reporting grain, population and additivity? (DSBP-DEC-0214 amended by DSBP-DEC-0216)

@@ -240,8 +240,9 @@ def render(rows: list[dict]) -> tuple[str, str]:
           "those lists, never this page. Its test fails when the register is stale, or when the working release "
           "cites a source that no list holds.", "",
           f"{len(rows)} rows. The working release cites {len(cited)} of them. A row's count of citations is the "
-          "number of things in the working release that cite it: processes and other concepts, and properties. The "
-          "standards-by-module rows name a module's standards together, as the survey register lists them. APQC's "
+          "number of terms and records that link to it through `dcterms:source`. The ontology records comparisons, "
+          "such as the ASCM shipping references, through `dcterms:references`. The standards-by-module rows follow "
+          "the survey register. APQC's "
           "process elements, which the core links as a crosswalk by `dcterms:references`, are counted in the survey "
           "register, not here.", "",
           "| Listed in | Rows |", "|---|---|"]

@@ -7,13 +7,12 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 
 SELECT ?production ?parent ?area ?blendingMeasure ?blendingProcess
 WHERE {
-    ?production a skos:Concept ; skos:broader ?parent .
-    ?parent a skos:Concept ; skos:broader ?area .
-    ?area a skos:Concept .
-    FILTER NOT EXISTS { ?production owl:deprecated true }
+    p:DSBP-P-000865 a skos:Concept ; skos:broader ?parent .
+    ?parent skos:broader ?area .
+    m:DSBP-M-000143 dsbp:isMeasureOf ?blendingProcess .
+    FILTER NOT EXISTS { p:DSBP-P-000865 owl:deprecated true }
     FILTER NOT EXISTS { ?parent owl:deprecated true }
     FILTER NOT EXISTS { ?area owl:deprecated true }
-    FILTER (?production = p:DSBP-P-000865)
+    BIND (p:DSBP-P-000865 AS ?production)
     BIND (m:DSBP-M-000143 AS ?blendingMeasure)
-    ?blendingMeasure dsbp:isMeasureOf ?blendingProcess .
 }

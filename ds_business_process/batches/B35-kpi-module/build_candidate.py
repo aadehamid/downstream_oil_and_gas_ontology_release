@@ -1244,17 +1244,20 @@ def build_module(quotes: dict[str, dict], core: rdflib.Graph) -> tuple[rdflib.Gr
     population_sources = set()
     quoted_by_measure = {row["key"]: {q["id"] for q in cited(row, quotes)} for row in rows}
     for population in read("populations.csv"):
-        key, quote = population["measure"], population["quote"]
-        if quote not in quoted_by_measure.get(key, set()) or quotes[quote]["verdict"] not in QUOTED:
-            raise ValueError(f"{key}: a measure population needs a candidate measure and a verified passage")
+        key, passages = population["measure"], evidence_ids(population["quote"])
+        if (not passages or not set(passages) <= quoted_by_measure.get(key, set())
+                or any(quotes[quote]["verdict"] not in QUOTED for quote in passages)):
+            raise ValueError(f"{key}: a measure population needs a candidate measure and verified passages")
         measure = m_iri(keys[key])
-        source = src(quote)
+        source = src(passages[0])
+        if any(src(quote) != source for quote in passages):
+            raise ValueError(f"{key}: the population passages must come from the same source")
         if (measure, DCTERMS.source, source) not in g or (measure, source) in population_sources:
             raise ValueError(f"{key}: a population source must be cited by the measure and used once")
         if not any(population[side].strip() for side in ("includes", "excludes")):
             raise ValueError(f"{key}: a population record needs at least one stated boundary")
         population_sources.add((measure, source))
-        record = BNode(f"{keys[key]}-population-{quote.lower()}")
+        record = BNode(f"{keys[key]}-population-{passages[0].lower()}")
         g.add((measure, DS.measurePopulation, record))
         g.add((record, DCTERMS.source, source))
         for side in ("includes", "excludes"):
@@ -1626,7 +1629,7 @@ def expected_answers(pending: list[dict], core: rdflib.Graph) -> dict[str, list[
             others.add(str(m_iri(keys[legacy[b]])))
     quotes = read_quotes()
     out["q28-measure-population"] = sorted(
-        (keys[row["measure"]], quotes[row["quote"]]["url"], row["includes"].strip(), row["excludes"].strip())
+        (keys[row["measure"]], quotes[evidence_ids(row["quote"])[0]]["url"], row["includes"].strip(), row["excludes"].strip())
         for row in read("populations.csv")
     )
     out["q32b-crack-is-not"] = sorted((x,) for x in others)

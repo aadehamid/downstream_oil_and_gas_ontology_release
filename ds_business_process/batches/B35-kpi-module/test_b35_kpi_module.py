@@ -1415,7 +1415,23 @@ def test_builder_rejects_a_verified_passage_the_measure_did_not_cite(monkeypatch
         return original(name)
 
     monkeypatch.setattr(b35, "read", read)
-    with pytest.raises(ValueError, match="needs a candidate measure and a verified passage"):
+    with pytest.raises(ValueError, match="needs a candidate measure and verified passages"):
+        b35.build()
+
+
+def test_population_passages_belong_to_the_same_publication(monkeypatch):
+    original = b35.read
+
+    def read(name):
+        rows = original(name)
+        if name == "populations.csv":
+            for row in rows:
+                if row["measure"] == "eia-819-fuel-ethanol-plant-shipments":
+                    row["quote"] += "; B35-EIA819o"
+        return rows
+
+    monkeypatch.setattr(b35, "read", read)
+    with pytest.raises(ValueError, match="passages must come from the same source"):
         b35.build()
 
 
@@ -1621,8 +1637,8 @@ B35_PRE_REPOINT_HASHES = {
     "answer:q33c-waiting-links": "bfb798353fd837aef060b7a8dfc63e87702aff30c284da261a240740a9dda28c",
     "changelog": "556fab5aadbaf4f83cf21564027b9e2d55d9635ae6220d838596f1028aed69ff",
     "links": "80cedeae4c16dc3f5f9abd9608859c10dccb9e459d51b7b1563f5cadf0af91f3",
-    "manifest": "5fafc9d352424c4e1537b677254407cfa77724a491c5c1e3f28525337fe87b11",
-    "module": "cdb3ff295626078a273e999706ec3e93a7911332925880a414a7e31902982292",
+    "manifest": "4edd157a077e5fd1cbd4f05036f1a0003f73624bab67af2647edcd95a69857ad",
+    "module": "d5d54fdcf707b3845e9fed948b0279ecbbfae86d39c243078e1dc634155e7058",
     "pending": "f6912a43aa87e35662be50e4f19080a244ede21de4ab2dab02d3dd042f2a036e",
 }
 

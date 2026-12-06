@@ -98,7 +98,7 @@ def property_shape(shapes, owner, path):
     return shape
 
 
-def violations(data, shapes, *, sparql=None):
+def violations(data, shapes, *, sparql=None, value=None):
     okay, report, text = validate(data, shacl_graph=shapes)
     assert not okay, text
     return {
@@ -106,7 +106,8 @@ def violations(data, shapes, *, sparql=None):
             SH.focusNode, SH.sourceShape, SH.resultPath, SH.sourceConstraintComponent, SH.resultSeverity,
         ))
         for result in report.subjects(RDF.type, SH.ValidationResult)
-        if sparql is None or (result, SH.sourceConstraint, sparql) in report
+        if (sparql is None or (result, SH.sourceConstraint, sparql) in report)
+        and (value is None or (result, SH.value, value) in report)
     }
 
 
@@ -164,13 +165,10 @@ def test_core_identity_cannot_pass_by_omission_or_legacy_scheme(profile, defect)
         broken.add((RISK_CLOSE, SKOS.inScheme, LEGACY.core))
     else:
         broken.set((SCHEME, OWL.versionIRI, LEGACY["core/2.4.0"]))
-    constraint = None
     if defect == "untyped":
-        message = Literal("Every Core process subject is a declared SKOS concept.")
-        constraint, = (
-            node for node in shapes.objects(SHP.CoreHeader, SH.sparql) if (node, SH.message, message) in shapes
-        )
-    results = violations(broken, shapes, sparql=constraint)
+        results = violations(broken, shapes, sparql=SHP["CoreHeader-allProcessesDeclared"], value=RISK_CLOSE)
+    else:
+        results = violations(broken, shapes)
     if defect in {"empty", "legacy"}:
         assert (SCHEME, SHP.CoreHeader, None, SH.ClassConstraintComponent, SH.Violation) in results
     elif defect == "missing":
@@ -276,14 +274,16 @@ def test_canonical_fact_requires_one_direct_triple_and_the_reverse(profile):
 
     broken = graph + Graph()
     broken.remove((PUBLIC_FACT, None, None))
-    actual = violations(broken, shapes, sparql=SHP["CanonicalTriple-hasOneFact"])
+    actual = violations(broken, shapes, sparql=SHP["CanonicalTriple-hasOneFact"], value=triple[2])
     assert (triple[0], SHP.CanonicalTriple, None, SH.SPARQLConstraintComponent, SH.Violation) in actual
 
-    broken = graph + Graph()
-    for predicate, obj in graph.predicate_objects(PUBLIC_FACT):
-        broken.add((DSBP["fact/duplicate-for-test"], predicate, obj))
-    assert (triple[0], SHP.CanonicalTriple, None, SH.SPARQLConstraintComponent,
-            SH.Violation) in violations(broken, shapes, sparql=SHP["CanonicalTriple-noSecondFact"])
+    for typed in (True, False):
+        broken = graph + Graph()
+        for predicate, obj in graph.predicate_objects(PUBLIC_FACT):
+            if typed or predicate != RDF.type:
+                broken.add((DSBP["fact/duplicate-for-test"], predicate, obj))
+        assert (triple[0], SHP.CanonicalTriple, None, SH.SPARQLConstraintComponent,
+                SH.Violation) in violations(broken, shapes, sparql=SHP["CanonicalTriple-noSecondFact"], value=triple[2])
 
 
 def test_core_cardinalities_and_code_lists_are_covered(tmp_path, profile):

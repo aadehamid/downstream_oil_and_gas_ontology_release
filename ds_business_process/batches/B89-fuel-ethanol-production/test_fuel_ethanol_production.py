@@ -90,7 +90,10 @@ def test_reusing_the_ethanol_id_is_refused(core):
     spec.loader.exec_module(builder)
     previous = builder.previous_batch()
     graph = previous.build()[0]
-    graph.add((ETHANOL, RDF.type, SKOS.Concept))
+    existing = (ETHANOL, SKOS.editorialNote, Literal("Identifier already used."))
+    graph.add(existing)
+    additions = Graph().parse(HERE / "add.ttl", format="turtle")
+    assert not (additions & graph)
     with pytest.raises(ValueError, match="expected fuel ethanol change"):
         previous.apply_changes(graph, HERE, "fuel ethanol")
-    assert (ETHANOL, RDF.type, SKOS.Concept) in graph
+    assert existing in graph
