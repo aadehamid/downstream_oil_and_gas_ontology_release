@@ -1290,10 +1290,34 @@ function meaningOf(signer, form) {
   return own || signer.meaning;
 }
 function left(count) { return count ? `${count} required ${count === 1 ? "answer" : "answers"} left` : "Required answers complete"; }
+function measureChecks(answers) {
+  const issues = new Map();
+  if (realValues(answers, "4.1").join() !== "yes") return issues;
+  const ns = "https://w3id.org/ds-bp/ontology/";
+  const validReason = (reason) => Array.from(reason || "").length >= 10;
+  if (realValues(answers, "4.10").includes(ns + "measure-nature/market")
+      && realValues(answers, "4.11").includes(ns + "measure-role/typical-kpi")) {
+    issues.set("4.11", ["A market measure cannot have the typical KPI role."]);
+  }
+  if (realValues(answers, "4.10").length && !positions(answers, "4.8").some(validReason)) {
+    issues.set("4.8", ["Give a nature reason of at least 10 characters."]);
+  }
+  const reasons = positions(answers, "4.13");
+  const missing = positions(answers, "4.11").flatMap((role, i) =>
+    pairedChoice(role) && !validReason(reasons[i]) ? [`Give a reason of at least 10 characters for role ${i + 1}.`] : []);
+  if (missing.length) issues.set("4.13", missing);
+  const contextField = values(answers, "1.3").length ? "1.3" : "1.2";
+  const context = realValues(answers, contextField).concat(realValues(answers, "6.2"));
+  if (realValues(answers, "4.12").some((process) => context.includes(process))) {
+    issues.set("4.12", ["The measured process cannot also be an explicit process the measure informs."]);
+  }
+  return issues;
+}
 function refresh() {
   if (!FORMS.includes(view)) return;
   const held = current();
   const answers = held.answers;
+  const validation = view === FORMS[0] ? measureChecks(answers) : new Map();
   let formLeft = 0;
   let elsewhere = "";            // the module that already holds the KPI's name as a term, when one does
   let mayConflict = false;       // true when that term and the KPI both have a definition, so the two may differ
@@ -1306,6 +1330,7 @@ function refresh() {
       const card = node.querySelector(`[data-question="${q.id}"]`);
       const on = isAsked(q, answers);
       const unpaired = hasUnpairedAnswer(q, answers);
+      const problems = validation.get(q.id) || [];
       card.hidden = !on && !unpaired;
       if (!on) {
         if (unpaired) { required += 1; missing += 1; }
@@ -1315,8 +1340,8 @@ function refresh() {
       // The count follows the check: a required question that is not complete is left, and so is an answered
       // question, required or not, whose answer makes its extra text required while that text is missing.
       const owesDetail = detailRequired(q, answers) && values(answers, q.id).length > 0;
-      if (q.required === "required") { required += 1; if (unpaired || !isComplete(q, answers)) missing += 1; }
-      else if (unpaired) { required += 1; missing += 1; }
+      if (q.required === "required") { required += 1; if (unpaired || problems.length || !isComplete(q, answers)) missing += 1; }
+      else if (unpaired || problems.length) { required += 1; missing += 1; }
       else if (owesDetail) { required += 1; if (!values(answers, q.id + ".detail").length) missing += 1; }
       else if (!values(answers, q.id).length) optional += 1;
       const detail = card.querySelector(".q-detail");
@@ -1329,8 +1354,14 @@ function refresh() {
       let same = null;
       if (q.id === "2.1") {
         const name = norm(values(answers, "2.1")[0] || "");
-        same = name && DATA.lists.measures.find((m) => [/* MEASURE_NAME */m.label].concat(m.other_names || []).some((n) => norm(n) === name));
-        if (same && same.notation === held.example_of) same = null;
+        const definition = norm(values(answers, "2.2")[0] || "");
+        same = name && DATA.lists.measures.find((m) => {
+          const label = /* MEASURE_NAME */m.label;
+          const sourceDefinition = norm(m.definition || "");
+          if (m.notation === held.example_of && name === norm(label) && definition && definition === sourceDefinition) return false;
+          return [label].concat(m.other_names || []).some((n) => norm(n) === name)
+            || Boolean(definition && definition === sourceDefinition);
+        });
         const term = TERM.get(name);
         elsewhere = term ? term.module : "";
         // The check finds a conflict only when both definitions are there and differ: the term's, and the answer to 2.2.
@@ -1343,18 +1374,19 @@ function refresh() {
       if (same) routed.push("Stopped: the ontology holds this measure");
       // The notices are drawn again only when they change, so a part a reader opened in one stays open.
       const there = q.id === "2.1" ? elsewhere : "";
-      const drawn = JSON.stringify([hits.map((hit) => [hit.route.outcome, hit.route.notice]), same ? same.label : "", there, added.map((o) => o.id)]);
+      const drawn = JSON.stringify([hits.map((hit) => [hit.route.outcome, hit.route.notice]), same ? same.label : "", there, added.map((o) => o.id), problems]);
       if (box.dataset.drawn !== drawn) {
         box.dataset.drawn = drawn;
         box.replaceChildren();
         for (const hit of hits) routeNotice(box, hit);
+        for (const problem of problems) notice(box, "measure-check", "Review this answer", problem, true);
         for (const o of added) {
           const name = withoutMark(o.label, DATA.added_mark);
           notice(box, "to-add", "You can continue with this entry",
             `"${name}" is available in this form but is not yet in the ontology. Continue filling in the KPI. The Architect must add this entry before adding the KPI.`, false,
             { analyst: `The Architect adds "${name}" to the ${module} module__INTAKE_ENTRY_GUIDANCE__. The check lists it under "To add to the ontology first".` });
         }
-        if (same) notice(box, "same-measure", "The ontology already holds this measure", `"${same.label}" has this name. Stop the form. The request becomes a change to that measure.`, true);
+        if (same) notice(box, "same-measure", "The ontology already holds this measure", `"${same.label}" matches this name or definition. Use a term change request for that measure.`, true);
         if (there) notice(box, "same-name", `This name exists in the ${there} module`,
           "The check will ask you to consult Enterprise Data Governance and to record the outcome in the sign-off block. If the two definitions differ, the Domain Owner decides between them and signs.",
           false, { open: "Go to the sign-off block", go: goToSignoff });

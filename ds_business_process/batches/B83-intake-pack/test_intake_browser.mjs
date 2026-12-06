@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { readFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const [form, executablePath] = process.argv.slice(2);
@@ -53,9 +54,36 @@ try {
   assert.ok(matched >= 0);
   assert.equal(saved.answers["4.13"][matched], "Uses verified results.");
   assert.ok(!saved.answers["4.13"].includes("Unpaired text from Excel."));
+  const examplePath = join(dirname(form), "examples", "crack-spreads-pricing.json");
+  const example = JSON.parse(await readFile(examplePath, "utf8"));
+  const load = (data) => page.locator("#load-file").setInputFiles({
+    name: "browser-check.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(data)),
+  });
+  await load(example);
+  await page.waitForFunction((name) => document.querySelector('[data-question="2.1"] input')?.value === name,
+    example.answers["2.1"]);
+  const sameMeasure = page.locator('[data-notice="same-measure"]');
+  assert.equal(await sameMeasure.count(), 0);
+  await page.locator('[data-question="2.2"] textarea').fill("Changed definition for independent review.");
+  await sameMeasure.waitFor();
+  const altered = structuredClone(example);
+  altered.answers["4.11"] = [base + "typical-kpi"];
+  altered.answers["4.13"] = ["Short"];
+  altered.answers["4.8"] = "Short";
+  altered.answers["1.2"] = altered.answers["4.12"];
+  altered.answers["1.3"] = "";
+  await load(altered);
+  await page.getByText("A market measure cannot have the typical KPI role.", { exact: true }).waitFor();
+  await page.getByText("Give a nature reason of at least 10 characters.", { exact: true }).waitFor();
+  await page.getByText("Give a reason of at least 10 characters for role 1.", { exact: true }).waitFor();
+  const overlap = page.getByText("The measured process cannot also be an explicit process the measure informs.", { exact: true });
+  await overlap.waitFor();
+  altered.answers["1.3"] = "@not-in-list";
+  await load(altered);
+  await overlap.waitFor({ state: "hidden" });
   assert.deepEqual(network, []);
   assert.deepEqual(errors, []);
-  console.log("Paired intake answers passed in offline Chrome.");
+  console.log("Paired answers and measure checks passed in offline Chrome.");
 } finally {
   await browser.close();
 }

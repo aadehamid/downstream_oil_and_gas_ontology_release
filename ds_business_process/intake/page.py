@@ -38,8 +38,7 @@ def data(cat, built, examples):
     used = sorted({q["source"] for q in cat.questions if q.get("source") and ":" not in q["source"]})
     lists = {}
     for name in used:
-        # The definition of a measure is for the check. The page compares names only.
-        lists[name] = [{k: v for k, v in item.items() if k != "definition"} for item in built["lists"][name]]
+        lists[name] = built["lists"][name]
     # The names of the terms that the other modules hold, by module, and whether each term has a definition. The
     # page looks the KPI's name up in them, as the check does: a term with a definition may conflict with the KPI's
     # own, and then the Domain Owner signs. The definitions themselves stay out of the page.
