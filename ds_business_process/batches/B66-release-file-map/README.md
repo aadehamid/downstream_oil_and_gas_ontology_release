@@ -14,6 +14,18 @@ The audit reads skill targets from the assembled bundle. The final map reads the
 
 The package inventory also checks the migrated release files against the source commit named by the index. It compares the ontology and shapes with the committed graphs and checks the packaged ontology's identity, dependency pins and JSON-LD. It replays Core staging from committed code. The staging code in the audit checkout must match the code in the indexed source commit. If it differs, run the audit from a checkout of the indexed commit. It rebuilds the collection catalog from the selected package records. A matching file hash alone does not establish that an artifact came from the declared source.
 
+## Operator guide migration
+
+Compare the root handout and update guide at the frozen predecessor with the workflows below. The working guides cover the preview and local rehearsal. Record their predecessor Markdown and HTML dispositions after the remaining workflows have a verified successor or an approved disposition.
+
+| Predecessor task | Working instructions | Remaining work |
+| --- | --- | --- |
+| Set up, check a build and refresh the files readers use | [Operator handout](../../HANDOUT.md#assemble-and-check-the-preview) and [viewer and intake refresh](../../HANDOUT.md#refresh-the-files-people-use) | Rehearse the issued bundle setup from its stated prerequisites. |
+| Request an everyday change or propose a vocabulary | [Update routing](../../HOW-TO-UPDATE.md#route-the-request) and [intake examples](../../intake/README.md#practice-with-a-filled-form) | Trace the optional AI-assisted intake and modeling workflows and the predecessor examples for reclassification and deprecation. |
+| Add a module or logical model | [Change an owning graph](../../HOW-TO-UPDATE.md#change-the-owning-graph), [module guide](../../ontology/MODULES.md) and [Logical Model adapter](../../ontology/logical-model/README.md) | Rehearse onboarding a new module into an issued bundle with its dependency pins and consumer checks. |
+| Load, replace and reset store content | [Local preview rehearsals](../../HANDOUT.md#rehearse-a-store-load) | Complete the target-environment instructions and verify recovery and upgrade behavior. Keep the first Databricks load with the release owner. |
+| Upgrade from 1.2 and check which release the stores hold | [Indexed inputs and retained projection](../../projection/README.md#replace-predecessor-projection-inputs) | Verify the release transition, the tool upgrade sequence and the store status check in a clean rehearsal. |
+
 ## Predecessor Core facts
 
 The [history check](verify_core_fact_history.py) verifies the predecessor's published fact table and counts against their release manifest. It joins every fact row to one approved disposition. The optional CSV keeps the predecessor's mentions, row IDs, raw verbs and notes for the internal migration audit. Keep that CSV outside the release tree.
