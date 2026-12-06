@@ -493,7 +493,7 @@ def counts(module, map_rows, baseline, process_rows, outputs):
             "as_is": sum(r["disposition"] == "migrate-as-is" for r in files),
             "built": sum(b.endswith("(built by batch B29)") for b in basis),
             "later": sum("written with the module's first release" in b for b in basis),
-            "history": basis.count("pending owner (HC-3)"),
+            "history": basis.count("Owner release-history card HC-3 (2026-12-02)"),
             "named": sum(r["named_by_paper"] == "yes" for r in read_definition_terms()),
             "unnamed": sum(r["named_by_paper"] == "no" for r in read_definition_terms()),
             "elsewhere": sum(r["named_by_paper"] == "another office" for r in read_definition_terms()),
@@ -507,7 +507,7 @@ DRAFT_COLUMNS = ["path", "disposition", "kind", "target_path", "reason", "basis"
 
 def test_the_files_map_holds_every_lane_file_of_the_baseline(outputs):
     """Review round 1, B3: the module's rows in the draft's columns and disposition values, none pending; each row
-    built by this batch names a target that exists, and the release history waits for the owner's card HC-3."""
+    built by this batch names a target that exists, and the protected predecessor retains the release history under owner card HC-3."""
     assert outputs["files"].splitlines()[0].split(",") == DRAFT_COLUMNS
     assert b29.OUT["files"].name == "lane-files.csv" and not (DSBP_ROOT / "migration" / "files.csv").exists()
     rows = list(csv.DictReader(outputs["files"].splitlines()))
@@ -518,7 +518,7 @@ def test_the_files_map_holds_every_lane_file_of_the_baseline(outputs):
         if r["basis"].endswith("(built by batch B29)"):
             assert (REPO / r["target_path"]).is_file(), r["target_path"]
         history = "/previous/" in r["path"] or r["path"].endswith("releases/lane/CHANGELOG.md")
-        assert (r["basis"] == "pending owner (HC-3)") == history, r["path"]
+        assert (r["basis"] == "Owner release-history card HC-3 (2026-12-02)") == history, r["path"]
         assert bool(r["target_path"]) != history and (r["kind"] == "excluded") == (r["disposition"] == "superseded")
     # Review round 2, N2: the process authority's list of the lanes migrates as it is, as the draft has it.
     lanes_json = next(r for r in rows if r["path"].endswith("business_process/office_lanes.json"))
@@ -579,7 +579,7 @@ def test_the_decision_row_holds_the_choice_and_figures(counts):
     assert figures(r"`migration/lane-term-map.csv` has N rows", cells[2]) == [c["rows"]]
     assert figures(r"`migration/lane-files.csv` holds the module's N rows: N migrate-generalized, N superseded and "
                    r"N migrate-as-is", cells[2]) == [c["files"], c["generalized"], c["superseded"], c["as_is"]]
-    assert figures(r"N of them wait for the owner's card HC-3", cells[2]) == [c["history"]]
+    assert figures(r"N of them stay in the protected predecessor under owner card HC-3", cells[2]) == [c["history"]]
     assert "below the evidence rule" in cells[2] and "Same shape, new home" in cells[2]
     assert "three offices" in cells[2] and "DSBP-P-000295" in cells[2] and "provisional" in cells[2]
     assert not re.search(r"\d held", text)

@@ -252,7 +252,7 @@ def test_cli_binds_the_pick_lists_to_the_reviewed_package_index(tmp_path, graphs
     )
     assert incorrect_mode.returncode != 0 and "marked preview index" in incorrect_mode.stderr
 
-    (packages / "releases" / "data-product" / version).rename(tmp_path / "unselected")
+    (packages / "releases" / "data-product").rename(tmp_path / "unselected")
     pins = dict.fromkeys(index.MODULES - {"data-product"}, version)
     preview = {**index.release_index(packages, pins, "a" * 40), "preview": True}
     index.write_outputs([(reviewed, preview)], verify=False)
