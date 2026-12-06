@@ -1,0 +1,75 @@
+"""Build the offline 1.0 intake forms using a verified package index."""
+
+from argparse import ArgumentParser
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
+
+HERE = Path(__file__).resolve().parent
+if __name__ == "__main__" and not __package__:
+    sys.path.insert(0, str(HERE.parents[1]))
+
+from ds_business_process.intake import build_picklists, classification
+from kpi_store.intake import catalogue, page, picklists, workbook
+
+INPUTS = ("catalogue.toml", "settings.toml", "answers.schema.json", "how-to-use-the-form.html")
+HTML = "kpi-intake-form.html"
+XLSX = "kpi-intake-form.xlsx"
+FILES = {*INPUTS, HTML, XLSX, picklists.FILE}
+
+
+def render(source, index, output, *, preview=False, verify=False):
+    source = Path(source).resolve()
+    output = Path(output).absolute()
+    verifier = build_picklists.package_index()
+    verifier.protect_output_paths([output], [Path(index).resolve()], source / "releases")
+    verifier.protect_output_paths([output], [], HERE.parents[1])
+    if output.is_symlink() or verify != output.is_dir() or (not verify and output.exists()):
+        raise ValueError("Use a new output directory to build, or a regular pack directory with --verify.")
+    cat = classification.apply(catalogue.load(HERE))
+    built = build_picklists.build(source, index, preview=preview)
+    picklists.apply_settings(built, cat.pick_lists)
+
+    outputs = {name: (HERE / name).read_bytes() for name in INPUTS}
+    outputs[picklists.FILE] = picklists.dumps(built).encode("utf-8")
+    outputs[HTML] = page.render(cat, built, {}).encode("utf-8")
+    book = workbook.build(cat, built["lists"], {})
+    if verify:
+        if {path.name for path in output.iterdir()} != FILES:
+            raise ValueError("The intake pack inventory differs from the expected files.")
+        for name, expected in outputs.items():
+            if verifier.read_regular(output / name) != expected:
+                raise ValueError(f"The intake pack is stale: {name}")
+        verifier.read_regular(output / XLSX)
+        if not workbook.same_content(output / XLSX, book):
+            raise ValueError(f"The intake workbook differs from a fresh build: {XLSX}")
+    else:
+        with TemporaryDirectory(prefix="intake-pack-", dir=output.parent) as folder:
+            stage = Path(folder) / "intake"
+            stage.mkdir()
+            for name, content in outputs.items():
+                (stage / name).write_bytes(content)
+            workbook.save(book, stage / XLSX)
+            if output.exists() or output.is_symlink():
+                raise ValueError("The intake pack destination already exists.")
+            stage.rename(output)
+    return built
+
+
+def main():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--source", required=True, type=Path)
+    parser.add_argument("--index", required=True, type=Path)
+    parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--preview", action="store_true")
+    parser.add_argument("--verify", action="store_true")
+    args = parser.parse_args()
+    try:
+        result = render(args.source, args.index, args.out, preview=args.preview, verify=args.verify)
+    except (ValueError, OSError, catalogue.CatalogueError) as error:
+        parser.exit(1, f"{error}\n")
+    print(f"Intake pack checked against {result['commit']}.")
+
+
+if __name__ == "__main__":
+    main()

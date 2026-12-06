@@ -17,6 +17,7 @@ from rdflib.plugins.parsers.notation3 import RDFSink, SinkParser
 HERE = Path(__file__).resolve().parent
 INDEX = HERE.parent / "batches" / "B72-release-package-inputs" / "build_index.py"
 DS = Namespace("https://w3id.org/ds-bp/ontology/")
+DPROD = Namespace("https://www.omg.org/spec/DPROD/")
 ANCHOR = DS["concept-kind/structural-anchor"]
 MARKET = DS["measure-nature/market"]
 TYPICAL_KPI = DS["measure-role/typical-kpi"]
@@ -293,6 +294,30 @@ def reference_table_lists(source: Path, graphs: dict[str, Graph]) -> dict:
     }
 
 
+def deployment_lists(graphs: dict[str, Graph], evidence: list[dict]) -> dict:
+    """Offer published instances when a selected package holds them."""
+    product = graphs.get("data-product", Graph())
+    technical = graphs.get("technical-graph", Graph())
+
+    def labels(graph, kinds):
+        result = []
+        for term in sorted({subject for kind in kinds for subject in graph.subjects(RDF.type, kind)
+                            if isinstance(subject, URIRef)}):
+            predicate = next((prop for prop in (SKOS.prefLabel, DCTERMS.title, RDFS.label)
+                              if (term, prop, None) in graph), None)
+            if predicate is not None:
+                result.append({"id": str(term), "label": text(graph, term, predicate)})
+        return unique_items(result, limit=200)
+
+    held_tables = {iri for kind in (DS.Table, DS.View, DS.MetricView) for iri in technical.subjects(RDF.type, kind)}
+    table_sources = {str(source) for table in held_tables for source in technical.objects(table, DCTERMS.source)}
+    return {
+        "data-products": labels(product, (DPROD.DataProduct,)),
+        "platform-tables": labels(technical, (DS.Table, DS.View, DS.MetricView)),
+        "table-sources": [row.copy() for row in evidence if row["id"] in table_sources],
+    }
+
+
 def term_index(graphs: dict[str, Graph], measure_ids: set[str]) -> list[dict]:
     terms = []
     excluded = {term for graph in graphs.values() for kind in (DCTERMS.BibliographicResource, OWL.Ontology)
@@ -345,7 +370,7 @@ class LexicalTurtleSink(RDFSink):
 
 def build(source: Path, reviewed_index: Path, *, preview: bool = False) -> dict:
     builder = package_index()
-    index_bytes = builder.read_regular(reviewed_index)
+    index_bytes = builder.read_operator_file(reviewed_index)
     verified = builder.verify_index_bytes(source, index_bytes, allow_preview=preview)
     if preview and not verified.get("preview"):
         raise ValueError("--preview needs a marked preview index")
@@ -357,6 +382,7 @@ def build(source: Path, reviewed_index: Path, *, preview: bool = False) -> dict:
     lists = pick_lists(graphs["core"], graphs["kpi"])
     lists.update(module_lists(graphs["organization"], graphs["kpi"], graphs["system"], graphs["value-stream"]))
     lists.update(source_lists(graphs))
+    lists.update(deployment_lists(graphs, lists["sources"]))
     lists.update(reference_table_lists(source, graphs))
     lists["modules"] = [{"id": name, "label": name} for name in sorted(inputs)]
     lists["areas-and-modules"] = [

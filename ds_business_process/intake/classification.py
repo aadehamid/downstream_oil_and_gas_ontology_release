@@ -36,7 +36,7 @@ def apply(base):
         name="Measure classification",
         technical_name="measure nature, roles and measured process",
         about="Choose what kind of number it is, how people use it and which process it evaluates.",
-        who="The Data Owner confirms the nature and roles. The Global Process Owner confirms the measured process.",
+        who="The Data Owner confirms the nature and roles. The process owner confirms the measured process.",
         done_when="We have one nature, at least one role, one measured process and a reason for the classification.",
         typical="5",
     )

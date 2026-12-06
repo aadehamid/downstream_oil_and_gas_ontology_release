@@ -1,0 +1,8 @@
+path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like
+kpi-intake/answers.schema.json,migrate-as-is,as-is,ds_business_process/intake/answers.schema.json,Retain the answer format for the browser and workbook workflow.,GOAL.md done line 5,,,,
+kpi-intake/catalogue.toml,migrate-generalized,generalized,ds_business_process/intake/catalogue.toml,Retain the six form workflows and update their examples and deployment choices.,GOAL.md done line 5 and DSBP-DEC-0056,,,,
+kpi-intake/settings.toml,migrate-generalized,generalized,ds_business_process/intake/settings.toml,Supply editable example settings for the form without inherited company overrides.,GOAL.md done line 5 and DSBP-DEC-0056,,,,
+kpi-intake/how-to-use-the-form.html,migrate-generalized,generalized,ds_business_process/intake/how-to-use-the-form.html,Guide the respondent through the offline form and the deployment context fields.,GOAL.md done line 5,,,,
+kpi-intake/kpi-intake-form.html,migrate-generalized,rebuilt,ds_business_process/intake/kpi-intake-form.html,Render the offline browser forms from the selected packages and neutral catalogue.,GOAL.md done line 5,,,,
+kpi-intake/kpi-intake-form.xlsx,migrate-generalized,rebuilt,ds_business_process/intake/kpi-intake-form.xlsx,Render the Excel forms from the same catalogue and choices as the browser.,GOAL.md done line 5,,,,
+kpi-intake/pick-lists.json,migrate-generalized,rebuilt,ds_business_process/intake/pick-lists.json,Generate the pick lists from the verified package index and keep its source digest.,GOAL.md done line 5,,,,

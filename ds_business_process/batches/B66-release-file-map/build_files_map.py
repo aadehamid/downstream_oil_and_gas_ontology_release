@@ -27,6 +27,7 @@ VIEWER_OUTPUTS = {
     )),
 }
 VIEWER_MIGRATIONS = {"viewer/index.html", "horoi_viewer/index.html", "horoi_viewer/build.json"}
+INTAKE_MIGRATIONS = {"kpi-intake-form.html", "kpi-intake-form.xlsx", "pick-lists.json"}
 
 
 def baseline_git(repo, *args):
@@ -215,6 +216,22 @@ def verified_skill_targets(root, repo, tracked, *, preview=False):
     return skills.verify(root, committed, allow_preview=preview)
 
 
+def verified_intake_targets(root, index, *, preview):
+    output = root / "intake"
+    if not output.exists() and not output.is_symlink():
+        return {}
+    script = PROJECT / "intake/render_pack.py"
+    options = ["--preview"] if preview else []
+    result = subprocess.run(
+        [sys.executable, "-B", str(script), "--source", str(root), "--index", str(index),
+         "--out", str(output), "--verify", *options],
+        capture_output=True, text=True,
+    )
+    if result.returncode:
+        raise ValueError(f"Assembled intake pack failed verification:\n{result.stderr.strip()}")
+    return {f"kpi-intake/{name}": f"intake/{name}" for name in INTAKE_MIGRATIONS}
+
+
 def package_alias(row):
     """Resolve a predecessor package artifact to the corresponding assembled artifact."""
     target = row["target_path"]
@@ -257,6 +274,11 @@ def audit(rows, expected, repo, release=None, release_targets=None, *, tracked_t
         if old in VIEWER_MIGRATIONS and (disposition, row["kind"], target) != (
                 "migrate-generalized", "rebuilt", f"ds_business_process/{old}"):
             findings.append(f"Invalid assembled viewer disposition: {old}")
+        intake_file = old.removeprefix("kpi-intake/")
+        assembled_intake = old.startswith("kpi-intake/") and intake_file in INTAKE_MIGRATIONS
+        if assembled_intake and (disposition, row["kind"], target) != (
+                "migrate-generalized", "rebuilt", f"ds_business_process/intake/{intake_file}"):
+            findings.append(f"Invalid assembled intake disposition: {old}")
         if old.startswith("skills/") and disposition in ("migrate-as-is", "migrate-generalized") and target != old:
             findings.append(f"Invalid assembled skill target: {old} -> {target}")
         if disposition == "exclude":
@@ -272,7 +294,7 @@ def audit(rows, expected, repo, release=None, release_targets=None, *, tracked_t
             release_name = target.removeprefix("ds_business_process/")
             alias = package_alias(row)
             if alias is None:
-                if old in VIEWER_MIGRATIONS or old.startswith("skills/"):
+                if old in VIEWER_MIGRATIONS or old.startswith("skills/") or assembled_intake:
                     alias = old
                 elif release_name in VIEWER_MIGRATIONS or target.startswith("skills/"):
                     alias = release_name
@@ -350,6 +372,7 @@ def main():
                 release, args.package_index, preview=args.preview,
                 expected_commit=commit if not args.inventory else None)
             aliases.update(verified_viewer_targets(release, args.package_index.resolve(), preview=marked_preview))
+            aliases.update(verified_intake_targets(release, args.package_index.resolve(), preview=marked_preview))
             skill_modes = verified_skill_targets(release, repo, tracked, preview=marked_preview)
             aliases.update({path: path for path in skill_modes})
         resolved, missing, findings = audit(
