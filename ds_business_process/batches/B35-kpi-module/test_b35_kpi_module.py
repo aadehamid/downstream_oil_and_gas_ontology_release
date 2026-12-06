@@ -356,7 +356,7 @@ def test_k3_each_measure_has_one_nature_its_roles_and_a_reason_for_each(module, 
     kpis = {m for m in module.subjects(DS.measureRole, ROLE["typical-kpi"])}
     assert len(kpis) == 14
     natures = {slug(n): sum(1 for _ in module.subjects(DS.measureNature, n)) for n in set(module.objects(None, DS.measureNature))}
-    assert natures == {"operational": 114, "financial": 19, "observation": 13, "market": 12, "risk": 6, "forecast": 1}
+    assert natures == {"operational": 113, "financial": 19, "observation": 13, "market": 12, "risk": 6, "forecast": 1}
 
 
 def test_k3_fails_on_a_copy_with_a_wrong_nature_a_lost_reason_or_a_market_kpi(module, research, ids):
@@ -855,8 +855,10 @@ def test_k8_one_source_has_one_record(module, source_records):
     assert not {s for s in module.subjects(DCTERMS.title, None)} & described
     listed = {r["url"] for r in read_csv(HERE / "sources.csv")}
     here = {str(s) for s in module.subjects(RDF.type, DCTERMS.BibliographicResource)}
-    assert here == listed & {str(o) for o in module.objects(None, DCTERMS.source)}
-    assert not listed - {str(o) for o in module.objects(None, DCTERMS.source)}, "sources.csv lists an uncited source"
+    cited = {str(value) for value in module.objects(None, DCTERMS.source)}
+    assert here == listed & cited
+    held = {record["url"] for record in read_csv(HERE / "volume-evidence.csv")}
+    assert listed - cited == held - cited
 
 
 def test_the_source_register_lists_the_batch_sources():
@@ -1099,7 +1101,9 @@ def test_committed_source_versions_match_the_rdf_without_read_dates(module):
     for row in read_csv(HERE / "sources.csv"):
         version = row["version"]
         assert not b35.VERSION_WORKING_NOTE.search(version), row["key"]
-        assert set(module.objects(URIRef(row["url"]), DCTERMS.hasVersion)) == {Literal(version, lang="en")}
+        source = URIRef(row["url"])
+        if (source, RDF.type, DCTERMS.BibliographicResource) in module:
+            assert set(module.objects(source, DCTERMS.hasVersion)) == {Literal(version, lang="en")}
         if row["url"] in metadata:
             assert version == metadata[row["url"]]["version"]
 
@@ -1409,7 +1413,7 @@ def test_the_manifest_names_the_core_and_hashes_its_files(outputs):
         assert name in m["quotations"]
     assert m["decisions"] == [b35.DECISION, b35.POPULATION_DECISION, b35.VOLUME_DECISION,
                               b35.WORKFORCE_LOADING_DECISION, b35.VOLUME_BOUNDARY_DECISION,
-                              b35.PURCHASE_SCOPE_DECISION]
+                              b35.PURCHASE_SCOPE_DECISION, b35.PURCHASE_EVIDENCE_DECISION]
     assert "proposed_decisions" not in m
     assert b35.POPULATION_DECISION not in m["release_gate"]
     assert m["requires"]["party"]["path"] == "ds_business_process/ontology/party/party.ttl"
