@@ -7,7 +7,8 @@ import json
 from pathlib import Path
 import sys
 
-from rdflib import Graph, URIRef
+from rdflib import Graph, Literal, Namespace, URIRef
+from rdflib.namespace import SH
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
@@ -15,6 +16,7 @@ sys.path.insert(0, str(PROJECT / "validation"))
 import dsbp_checks as d  # noqa: E402
 TRANSPORT = HERE.parent / "B39-trading-additions/build_transport_followup.py"
 RULE = URIRef("https://www.ecfr.gov/current/title-33/section-154.100")
+SHAPES = Namespace("https://w3id.org/ds-bp/ontology/modules/transport-mode/shapes/")
 
 
 SHARED = {
@@ -42,10 +44,19 @@ def build(core, *, organization=None, party=None):
             "purpose": "public source records",
         }
     module = graph.serialize(format="turtle")
+    shapes_name = "transport-mode-shapes.ttl"
+    shape_graph = Graph().parse(data=outputs[shapes_name], format="turtle")
+    placement = SHAPES["PlacedProcess-transportMode"]
+    shape_graph.add((SHAPES.PlacedProcess, SH.property, placement))
+    shape_graph.add((placement, SH.path, d.DSBP.transportMode))
+    shape_graph.add((placement, SH.minCount, Literal(0)))
+    shapes = shape_graph.serialize(format="turtle")
     manifest["decisions"].extend(("DSBP-DEC-0117", "DSBP-DEC-0162"))
     manifest["triples"] = len(graph)
     manifest["files"]["transport-mode.ttl"] = hashlib.sha256(module.encode("utf-8")).hexdigest()
-    return {**outputs, "transport-mode.ttl": module, "manifest.json": json.dumps(manifest, indent=2) + "\n"}
+    manifest["files"][shapes_name] = hashlib.sha256(shapes.encode("utf-8")).hexdigest()
+    return {**outputs, "transport-mode.ttl": module, shapes_name: shapes,
+            "manifest.json": json.dumps(manifest, indent=2) + "\n"}
 
 
 if __name__ == "__main__":

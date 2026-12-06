@@ -22,7 +22,6 @@ before the release files were rebuilt (validation first, DSBP-DEC-0011).
 from __future__ import annotations
 
 import csv
-from hashlib import sha256
 import importlib.util
 import re
 import shutil
@@ -629,21 +628,6 @@ def test_transport_uses_the_canonical_marine_source(built):
         assert not d._public(owner_graph, source)
         assert (None, DCTERMS.source, source) in mode
         assert not list(mode.predicate_objects(source))
-    # Apply the candidate profile's optional placement constraint to the historical B42 output.
-    shapes_name = "transport-mode-shapes.ttl"
-    historical_shapes = artifacts[shapes_name]
-    replaced_line = "        shp:PlacedProcess-prefLabel ;"
-    assert historical_shapes.count(replaced_line) == 1
-    artifacts[shapes_name] = historical_shapes.replace(
-        replaced_line, "        shp:PlacedProcess-prefLabel,\n        shp:PlacedProcess-transportMode ;"
-    ) + "shp:PlacedProcess-transportMode sh:minCount 0 ;\n    sh:path dsbp:transportMode .\n\n"
-    historical_digest = sha256(historical_shapes.encode("utf-8")).hexdigest()
-    current_digest = sha256(artifacts[shapes_name].encode("utf-8")).hexdigest()
-    old_pin = f'"{shapes_name}": "{historical_digest}"'
-    new_pin = f'"{shapes_name}": "{current_digest}"'
-    assert artifacts["manifest.json"].count(old_pin) == 1
-    artifacts["manifest.json"] = artifacts["manifest.json"].replace(old_pin, new_pin)
-
     for name, text in artifacts.items():
         assert (DSBP_ROOT / "ontology/transport-mode" / name).read_bytes() == text.encode("utf-8")
 
