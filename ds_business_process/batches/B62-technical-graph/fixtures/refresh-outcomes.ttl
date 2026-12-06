@@ -32,7 +32,8 @@ ex:unrelatedVersion a prov:Entity ; dsbp:versionOf ex:asset ; prov:wasGeneratedB
 ex:uncheckedVersion a prov:Entity ; dsbp:versionOf ex:uncheckedAsset ; prov:wasGeneratedBy ex:completedRun .
 
 ex:warningObservation a dsbp:CheckObservation ; dsbp:forVersion ex:recordedVersion ; dsbp:inRun ex:completedRun ;
-    dsbp:evaluates ex:populationCheck ; dsbp:checkResult result:fail ; dsbp:severity severity:warning .
+    dsbp:evaluates ex:populationCheck ; dsbp:checkResult result:fail ; dsbp:severity severity:warning ;
+    dsbp:observedAt "2026-09-17T11:55:00Z"^^xsd:dateTime .
 ex:unknownObservation a dsbp:CheckObservation ; dsbp:forVersion ex:recordedVersion ; dsbp:inRun ex:completedRun ;
     dsbp:evaluates ex:rangeCheck ; dsbp:checkResult result:unknown .
 ex:populationCheck a dsbp:QualityCheck .
