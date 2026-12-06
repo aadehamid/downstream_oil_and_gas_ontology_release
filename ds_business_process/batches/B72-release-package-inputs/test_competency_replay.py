@@ -35,6 +35,29 @@ def test_core_identity_question_requires_one_coherent_module_version():
     assert list(graph.query(query)) == [(identity, notation, module)]
     graph.add((module, OWL.versionIRI, released))
     assert not list(graph.query(query))
+    graph.set((module, OWL.versionIRI, candidate))
+    graph.add((module, OWL.versionInfo, Literal("1.0.0")))
+    assert not list(graph.query(query))
+    graph.set((module, OWL.versionInfo, Literal("1.0.0-rc.2")))
+    graph.set((module, OWL.versionIRI, Literal(str(candidate))))
+    assert not list(graph.query(query))
+    graph.set((module, OWL.versionIRI, candidate))
+    graph.remove((module, RDF.type, OWL.Ontology))
+    assert not list(graph.query(query))
+
+    graph.add((module, RDF.type, OWL.Ontology))
+    for value in (URIRef("urn:version"), Literal(1), Literal("1.0.0", lang="en"),
+                  Literal("draft"), Literal("01.0.0"), Literal("1.0.0/extra"),
+                  Literal("1.0.0-rc.02"), Literal("1.0.0-correction"),
+                  Literal("1.0.0-correction.0")):
+        graph.set((module, OWL.versionInfo, value))
+        graph.set((module, OWL.versionIRI, URIRef(f"{module}/{value}")))
+        assert not list(graph.query(query)), value
+
+    for version in ("1.0.0-correction.1", "1.0.0-alpha.0.beta", "1.0.0-rc.2"):
+        graph.set((module, OWL.versionInfo, Literal(version)))
+        graph.set((module, OWL.versionIRI, URIRef(f"{module}/{version}")))
+        assert list(graph.query(query)) == [(identity, notation, module)]
 
 
 def test_apqc_queries_share_the_core_process_and_publication_boundary():
