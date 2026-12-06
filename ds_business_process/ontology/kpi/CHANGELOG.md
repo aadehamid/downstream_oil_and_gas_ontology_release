@@ -23,4 +23,8 @@ Declare the range class of each classification, component, public formula and po
 
 ## Measure grain (DSBP-DEC-0188)
 
-Record the reporting grain for the fenceline benzene and EIA-819 measures. The shapes allow one nonblank string when a measure states a grain.
+Record the refinery fenceline benzene calculation grain. The shapes allow one nonblank string when a measure states a grain.
+
+## EIA-819 reporting grain (DSBP-DEC-0212, DSBP-DEC-0214)
+
+Record the EIA-819 plant snapshot and product-line monthly reporting grains.

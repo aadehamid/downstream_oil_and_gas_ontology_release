@@ -59,6 +59,12 @@
     ],
     "34": [
       "q34b-measure-components"
+    ],
+    "77": [
+      "q77-fuel-ethanol-measures"
+    ],
+    "79": [
+      "q79-fuel-ethanol-shipments"
     ]
   },
   "measures": {
@@ -75,10 +81,10 @@
   },
   "release_gate": "the release fails while pending-repoint.csv in batch B35 holds a row, unless the owner declined the process it waits for (decision pack 4, K-1).",
   "quotations": "B35's quotes.csv, opened-rows.csv, population-method.csv, rechecked-rows.csv, volume-evidence.csv, volume-context.csv, eia-856-evidence.csv, eia-819-evidence.csv and workforce-and-loading-evidence.csv stay outside the package. Publisher terms govern the quoted passages. B51's grain-quotes.csv stays outside the package.",
-  "triples": 6375,
+  "triples": 6383,
   "approved_by": null,
   "files": {
     "kpi-shapes.ttl": "cf8391066e1b4696ac46832d1492513cb58605ea74da0b64f05779eee625ae50",
-    "kpi.ttl": "ba51b2b3344efd084f68e3dc7e647a46c106c7c946695e21b70e0bc2e9dccef7"
+    "kpi.ttl": "2402b249c560703f0c0f94c28df3e7d6d91387447f6748ad620e587b984365f7"
   }
 }

@@ -83,7 +83,7 @@ def checked_passage(row: dict) -> bool:
     return (row["verdict"] in QUOTED and d._is_date(row["access_date"]) and bool(row["passage"].strip())
             and (method in {"tinyfish-markdown", "chrome-fetch", "firecrawl-directQuote", "firecrawl-markdown",
                             "curl-pdftotext", "perplexity-context-markdown"}
-                 or method.startswith(("TinyFish fetch_content, ", "opened PDF, "))))
+                 or method.startswith(("TinyFish fetch_content, ", "opened PDF, ", "opened XLSX, "))))
 
 
 def opened_earlier(q: dict) -> bool:
@@ -380,6 +380,8 @@ VERSION_WORKING_NOTE = re.compile(
 NUMBER = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten"}
 # Whole-phrase rewrites, applied before the general rules, where those would leave a sentence that misleads.
 TEXT_FIXES = [
+    ("The product ratio (3-2-1, 2-1-1, and so on), the location and the price basis are named variants.",
+     "The product ratio, such as 3-2-1 or 2-1-1, the location and the price basis are named variants."),
     ("; the scope note names each company's variant.", "; each company states its own."),
     ("; the scope note names each.", "."),
     ("A ratio of times (ISO 22400-2 lists availability as a KPI, B34).", "A ratio of times: available time over "

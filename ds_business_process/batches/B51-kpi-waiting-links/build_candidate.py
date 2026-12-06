@@ -294,6 +294,40 @@ def verify_grain_evidence(path: Path):
             raise ValueError(f"{row['id']}: expected a dated, verified passage from the measure's regulation.")
 
 
+EIA_WORKBOOK = URIRef("https://www.eia.gov/survey/form/eia_819/form.xlsx")
+EIA_INSTRUCTIONS = URIRef("https://www.eia.gov/survey/form/eia_819/instructions.pdf")
+EIA_GRAINS = {
+    "eia-819-fuel-ethanol-production-volume": (
+        "Reporting plant × fuel ethanol product line × report month", "B35-EIA819n",
+        "Production from renewable feedstocks (also report feedstocks in part 9)",
+    ),
+    "eia-819-operable-fuel-ethanol-production-capacity": (
+        "Reporting plant × first day of report month", "B35-EIA819l",
+        "Operable fuel alcohol production capacity on the first day of the report month (gallons per year)",
+    ),
+    "eia-819-fuel-ethanol-plant-shipments": (
+        "Reporting plant × fuel ethanol product line × report month", "B35-EIA819o", "Shipments",
+    ),
+}
+
+
+def add_eia_grains(graph, adopted, ids, quotes):
+    for row in adopted:
+        if row["key"] not in EIA_GRAINS:
+            continue
+        measure = b35.m_iri(ids[row["key"]])
+        if (measure, RDF.type, DS.MeasureDefinition) not in graph:
+            continue
+        grain, evidence_id, passage = EIA_GRAINS[row["key"]]
+        evidence = quotes.get(evidence_id)
+        if (not evidence or evidence_id not in b35.evidence_ids(row["evidence"])
+                or not b35.checked_passage(evidence) or evidence["passage"] != passage
+                or evidence["url"] != str(EIA_WORKBOOK) or not evidence["version"].strip()
+                or any((measure, DCTERMS.source, source) not in graph for source in (EIA_INSTRUCTIONS, EIA_WORKBOOK))):
+            raise ValueError(f"{row['key']}: the reporting grain requires its verified EIA-819 workbook cell.")
+        graph.set((measure, DS.grain, Literal(grain)))
+
+
 def build(outputs: dict, core: rdflib.Graph, module: rdflib.Graph) -> dict:
     """Apply waiting links to the B35 graph without reassigning its blank-node identifiers."""
     module_new, remaining, links, report = apply(module, rows_of(outputs["pending"]), rows_of(outputs["links"]), core)
@@ -315,20 +349,14 @@ def build(outputs: dict, core: rdflib.Graph, module: rdflib.Graph) -> dict:
         raise ValueError("The benzene calculation grain requires the measure and its cited regulation.")
     verify_grain_evidence(HERE / "grain-quotes.csv")
     module_new.set((benzene, DS.grain, Literal(BENZENE_GRAIN)))
-    eia_grains = {
-        "DSBP-M-000173": "Reporting plant × fuel ethanol product line × report month",
-        "DSBP-M-000174": "Reporting plant × first day of report month",
-        "DSBP-M-000175": "Reporting plant × fuel ethanol product line × report month",
-    }
-    for notation, grain in eia_grains.items():
-        measure = b35.m_iri(notation)
-        if (measure, DCTERMS.source, URIRef("https://www.eia.gov/survey/form/eia_819/instructions.pdf")) not in module_new:
-            raise ValueError(f"{notation} requires its cited EIA-819 instructions.")
-        module_new.set((measure, DS.grain, Literal(grain)))
+    ids = b35.measure_ids()
+    add_eia_grains(module_new, b35.adopted_measures(), ids, b35.read_quotes())
     if problems := b35.module_text_problems(module_new):
         raise ValueError("the module's own text: " + "; ".join(problems[:20]))
     module_text = (module_new.serialize(format="turtle").rstrip() + "\n").encode("utf-8")
-    c = b35.counts(b35.ready_measures(), remaining)
+    ready = [row for row in b35.ready_measures()
+             if (b35.m_iri(ids[row["key"]]), RDF.type, DS.MeasureDefinition) in module_new]
+    c = b35.counts(ready, remaining)
     out = dict(outputs)
     out["module"] = module_text.decode("utf-8")
     out["shapes"] = outputs["shapes"] + GRAIN_SHAPE
@@ -336,14 +364,19 @@ def build(outputs: dict, core: rdflib.Graph, module: rdflib.Graph) -> dict:
     manifest["decisions"] += [DECISION, "DSBP-DEC-0176", RECORD_DECISION, GRAIN_DECISION]
     manifest["quotations"] += " B51's grain-quotes.csv stays outside the package."
     manifest["questions"]["29"] = ["q29-grain"]
+    if any(row["key"] in EIA_GRAINS for row in ready):
+        manifest["questions"]["77"] = ["q77-fuel-ethanol-measures"]
+        manifest["questions"]["79"] = ["q79-fuel-ethanol-shipments"]
     manifest["questions"] = dict(sorted(manifest["questions"].items()))
     out["manifest"] = json.dumps(manifest, indent=2) + "\n"
     out["changelog"] = (b35.changelog(c) + changelog_entry(report) + f"\n## KPI record ranges ({RECORD_DECISION})\n\n"
                         "Declare the range class of each classification, component, public formula and population link. "
                         "Structural validation still accepts linked records without asserted types.\n"
                         f"\n## Measure grain ({GRAIN_DECISION})\n\n"
-                        "Record the reporting grain for the fenceline benzene and EIA-819 measures. "
-                        "The shapes allow one nonblank string when a measure states a grain.\n")
+                        "Record the refinery fenceline benzene calculation grain. "
+                        "The shapes allow one nonblank string when a measure states a grain.\n"
+                        f"\n## EIA-819 reporting grain ({b35.FUEL_ETHANOL_DECISION}, {b35.FUEL_ETHANOL_SHIPMENT_DECISION})\n\n"
+                        "Record the EIA-819 plant snapshot and product-line monthly reporting grains.\n")
     out["approved"] = "".join(f"{term}\n" for term in b35.approved(module_new))
     out["pending"] = b35.dict_csv(PENDING_COLUMNS, remaining)
     out["links"] = b35.csv_text(LINK_COLUMNS, sorted(tuple(x[k] for k in LINK_COLUMNS) for x in links))

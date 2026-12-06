@@ -85,10 +85,26 @@ def historical_links():
     return historical_file("e5ecd7863e987edfbcbf689b81252d8f7355327b", source).decode("utf-8")
 
 
+def restrict_eia_819_to_current_core(patch):
+    original_adoptions = b35.adopted_measures
+    original_read = b35.read
+
+    def historical_inputs(name):
+        rows = original_read(name)
+        if name == "populations.csv":
+            return [row for row in rows if row["measure"] not in b51.EIA_GRAINS]
+        return rows
+
+    patch.setattr(b35, "adopted_measures",
+                  lambda: [row for row in original_adoptions() if row["key"] not in b51.EIA_GRAINS])
+    patch.setattr(b35, "read", historical_inputs)
+
+
 @pytest.fixture(scope="module")
 def candidate35(core35, historical_links):
-    read = b35.read
     with pytest.MonkeyPatch.context() as patch:
+        restrict_eia_819_to_current_core(patch)
+        read = b35.read
         patch.setattr(b35, "read",
                       lambda name: rows_of(historical_links) if name == "measure-process-links.csv" else read(name))
         return b35.build_with_graph(core35)
@@ -125,13 +141,6 @@ def core35():
         if (source, RDF.type, DCTERMS.BibliographicResource) not in before_targets:
             for triple in landing_core.triples((source, None, None)):
                 before_targets.add(triple)
-    # Keep the later measured processes available without adding any B51 re-point targets.
-    current = d.load(d.WORKING_CORE)
-    for notation in ("DSBP-P-000865", "DSBP-P-000890"):
-        process = b35.p_iri(notation)
-        assert (process, SKOS.notation, None) in current
-        for triple in current.triples((process, None, None)):
-            before_targets.add(triple)
     return before_targets
 
 
@@ -482,6 +491,33 @@ def test_grain_evidence_refuses_unverified_or_mismatched_passages(tmp_path, fiel
         b51.verify_grain_evidence(path)
 
 
+def test_eia_grain_requires_its_verified_workbook_cell():
+    graph = rdflib.Graph().parse(DSBP_ROOT / "ontology/kpi/kpi.ttl")
+    adopted = b35.adopted_measures()
+    ids = b35.measure_ids()
+    quotes = b35.read_quotes()
+    quotes["B35-EIA819l"] = dict(quotes["B35-EIA819l"], passage="Unrelated workbook cell.")
+    with pytest.raises(ValueError, match="production-capacity: the reporting grain requires"):
+        b51.add_eia_grains(graph, adopted, ids, quotes)
+
+
+def test_eia_queries_replay_and_preserve_product_code_scope():
+    graph = rdflib.Graph().parse(DSBP_ROOT / "ontology/kpi/kpi.ttl")
+    regression = DSBP_ROOT / "regression"
+    for stem in ("q77-fuel-ethanol-measures", "q79-fuel-ethanol-shipments"):
+        query = (regression / "queries" / f"{stem}.rq").read_text(encoding="utf-8")
+        expected = (regression / "answers" / f"{stem}.csv").read_text(encoding="utf-8")
+        header, actual = d.answer_rows(graph, query)
+        assert rows_of(b35.csv_text(header, actual)) == rows_of(expected)
+    production = b35.m_iri("DSBP-M-000173")
+    scope = " ".join(map(str, graph.objects(production, SKOS.scopeNote)))
+    for code in ("195", "221", "197", "190"):
+        assert f"code {code}" in scope
+    assert "Exclude receipts, denatured fuel ethanol code 190" in scope
+    shipment = b35.m_iri("DSBP-M-000175")
+    assert "code 190" in " ".join(map(str, graph.objects(shipment, SKOS.scopeNote)))
+
+
 def test_working_core_closes_every_approved_decision(tmp_path):
     from collections import Counter
     from rdflib import Literal
@@ -580,6 +616,7 @@ def test_already_applied_decisions_require_correct_label_match_and_no_stand_in(a
 
 
 def test_historical_process_answers_match_the_historical_measure_links(core35, historical_links, monkeypatch):
+    restrict_eia_819_to_current_core(monkeypatch)
     read = b35.read
 
     def alternative_research(name):
