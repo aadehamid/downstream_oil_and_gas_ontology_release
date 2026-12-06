@@ -36,6 +36,10 @@ Q08a lists active processes missing either planned SIPOC field. It keeps the pre
 
 Q08c lists missing declarations of named data products. It reads the population from the packaged Core graph and includes eligible capabilities. A named data product counts when Core links to it directly or a placed, active value-stream step realizes Core and links to the product. The replay uses synthetic data products. A row shows a missing link in the selected graph. [Data Product module](../ontology/data-product/README.md)
 
+## Measure catalogue references
+
+Q35 uses a synthetic catalogue record. It points to a measure through `dcterms:references`. Before adding the reference, resolve the exact IRI to an active measure definition in the selected KPI package. The replay checks that package in a named graph. A deployment separately records which view supplies values and, when available, the output version and its lineage. [DCMI References](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/references/) · [DCAT 3 Catalog Record](https://www.w3.org/TR/vocab-dcat-3/#Class:Catalog_Record)
+
 ## Measure grain
 
 Q29 reports the time and dimensions stated on each active measure definition. A blank cell flags a definition with no recorded grain. Check the definition and cited methodology before adding a grain. For example, EIA publishes both monthly and annual refiner acquisition cost tables. The reporting period of one table belongs to that publication. The fenceline benzene measure states the facility-level rolling calculation in DSBP-DEC-0188. Its calculation updates when the next sampling result arrives. The reporting period belongs to the report. [EIA monthly table](https://www.eia.gov/dnav/pet/pet_pri_rac2_a_epc0_pdt_dpbbl_m.htm) · [EIA annual table](https://www.eia.gov/dnav/pet/pet_pri_rac2_a_epc0_pdt_dpbbl_a.htm) · [40 CFR 63.658(f)](https://www.ecfr.gov/current/title-40/section-63.658)

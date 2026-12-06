@@ -152,6 +152,26 @@ def test_shared_process_names_count_only_active_core_parents():
     assert set(graph.query(query)) == {(Literal("loading"), Literal(2), Literal(1))}
 
 
+def test_measure_catalogue_uses_the_named_package_for_eligible_definitions():
+    dsbp = Namespace("https://w3id.org/ds-bp/ontology/")
+    local = Namespace("https://example.org/dsbp/catalogue-control/")
+    dcat = Namespace("http://www.w3.org/ns/dcat#")
+    data = Dataset()
+    package = data.graph(dsbp["modules/kpi"])
+    default = data.default_graph
+    for target in (local.active, local.retired, local.spoofed):
+        owner = default if target == local.spoofed else package
+        owner.add((target, RDF.type, dsbp.MeasureDefinition))
+        owner.add((target, SKOS.inScheme, dsbp.Measures))
+        default.add((local.entry, DCTERMS.references, target))
+    package.add((local.retired, OWL.deprecated, Literal(True)))
+    default.add((local.entry, RDF.type, dcat.CatalogRecord))
+    default.add((local.nonRecord, DCTERMS.references, local.active))
+    default.add((local.entry, DCTERMS.references, Literal("The name of the measure")))
+    query = (replay.REGRESSION / "queries/q35-catalog-binding.rq").read_text()
+    assert set(data.query(query)) == {(local.entry, DCTERMS.references, local.active)}
+
+
 def test_core_identity_question_requires_one_coherent_module_version():
     module = URIRef(replay.build_index.MODULE_NAMESPACE + "core")
     identity = URIRef("https://example.org/process/one")

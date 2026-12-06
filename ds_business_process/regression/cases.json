@@ -129,6 +129,13 @@
       "q14b-processes-are-not-measures": "regression/fixtures/process-measure-overlap.ttl"
     }
   },
+  "measure-catalogue": {
+    "modules": ["kpi"],
+    "named_modules": ["kpi"],
+    "queries": ["q35-catalog-binding"],
+    "local_fixture_namespace": "https://example.org/dsbp/measure-catalogue/",
+    "fixtures": ["regression/fixtures/measure-catalogue-reference.ttl"]
+  },
   "measure-grain": {
     "modules": ["core", "party", "kpi"],
     "default_graph_shapes": ["kpi"],
