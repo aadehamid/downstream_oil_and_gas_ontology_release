@@ -218,20 +218,22 @@ shp:IssuedAssessmentVersion a sh:NodeShape ;
         sh:path dcterms:issued ;
         sh:maxCount 1 ;
         sh:datatype xsd:string ;
-        sh:or (
-            [ sh:pattern "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" ]
-            [ sh:pattern "^[0-9]{4}-[0-9]{2}-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]([.][0-9]{1,6})?(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))$" ]
-        ) ;
         sh:sparql [
-            sh:message "The issue date or timestamp must use a valid calendar date." ;
+            sh:message "An issue date or timestamp must use the supported calendar and text format." ;
             sh:select """
                 PREFIX dcterms: <http://purl.org/dc/terms/>
                 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
                 SELECT $this ?value WHERE {
                     $this dcterms:issued ?value .
-                    BIND(REPLACE(STR(?value), "^([0-9]{4}-[0-9]{2}-[0-9]{2})$", "$1T00:00:00Z") AS ?time)
-                    BIND(xsd:dateTime(?time) AS ?parsed)
-                    FILTER (!BOUND(?parsed) || STRSTARTS(?time, "0000-"))
+                    FILTER (DATATYPE(?value) = xsd:string)
+                    BIND(STR(?value) AS ?text)
+                    BIND(!REGEX(?text, "^(000[01]|9999)-") && !REGEX(?text, "[^0-9T:.Z+-]") &&
+                         REGEX(?text, "^[0-9]{4}-[0-9]{2}-[0-9]{2}(T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]([.][0-9]{1,6})?(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?$") AS ?supportedText)
+                    BIND(IF(?supportedText,
+                             xsd:dateTime(IF(REGEX(?text, "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"),
+                                             CONCAT(?text, "T00:00:00Z"), ?text)),
+                             ?unbound) AS ?parsed)
+                    FILTER (!BOUND(?parsed))
                 }
             """
         ]
@@ -267,14 +269,31 @@ shp:IssuedAssessmentVersion a sh:NodeShape ;
                     $this dsbp:correctsIssuedVersion+ ?earlier ;
                         dcterms:issued ?correctionTime .
                     ?earlier dcterms:issued ?originalTime .
-                    BIND(REGEX(STR(?correctionTime), "^[0-9]{4}-[0-9]{2}-[0-9]{2}$") AS ?correctionDay)
-                    BIND(IF(?correctionDay, xsd:dateTime(CONCAT(STR(?correctionTime), "T00:00:00-14:00")),
-                            ?unbound) AS ?correctionMidnight)
-                    BIND(IF(REGEX(STR(?originalTime), "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"),
-                            xsd:dateTime(CONCAT(STR(?originalTime), "T00:00:00+14:00")),
-                            xsd:dateTime(STR(?originalTime))) AS ?originalStart)
-                    FILTER (IF(?correctionDay, ?correctionMidnight <= (?originalStart - "P1D"^^xsd:dayTimeDuration),
-                             xsd:dateTime(STR(?correctionTime)) < ?originalStart))
+                    BIND("^[0-9]{4}-[0-9]{2}-[0-9]{2}(T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]([.][0-9]{1,6})?(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?$" AS ?profile)
+                    BIND(DATATYPE(?correctionTime) = xsd:string &&
+                         !REGEX(STR(?correctionTime), "^(000[01]|9999)-") &&
+                         !REGEX(STR(?correctionTime), "[^0-9T:.Z+-]") &&
+                         REGEX(STR(?correctionTime), ?profile) AS ?supportedCorrection)
+                    BIND(DATATYPE(?originalTime) = xsd:string &&
+                         !REGEX(STR(?originalTime), "^(000[01]|9999)-") &&
+                         !REGEX(STR(?originalTime), "[^0-9T:.Z+-]") &&
+                         REGEX(STR(?originalTime), ?profile) AS ?supportedOriginal)
+                    BIND("^[0-9]{4}-[0-9]{2}-[0-9]{2}$" AS ?day)
+                    BIND(REGEX(STR(?correctionTime), ?day) AS ?correctionDay)
+                    BIND(IF(?supportedCorrection,
+                             xsd:dateTime(IF(?correctionDay,
+                                             CONCAT(STR(?correctionTime), "T00:00:00-14:00"),
+                                             STR(?correctionTime))),
+                             ?unbound) AS ?correctionPoint)
+                    BIND(IF(?supportedOriginal,
+                             xsd:dateTime(IF(REGEX(STR(?originalTime), ?day),
+                                             CONCAT(STR(?originalTime), "T00:00:00+14:00"),
+                                             STR(?originalTime))),
+                             ?unbound) AS ?originalStart)
+                    FILTER (IF(BOUND(?correctionPoint) && BOUND(?originalStart),
+                               IF(?correctionDay, ?correctionPoint <= (?originalStart - "P1D"^^xsd:dayTimeDuration),
+                                  ?correctionPoint < ?originalStart),
+                               false))
                 }
             }
         """

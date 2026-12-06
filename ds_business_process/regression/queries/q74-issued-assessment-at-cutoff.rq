@@ -28,8 +28,11 @@ SELECT DISTINCT ?cutoff ?result ?version ?priceRecord WHERE {
                 FILTER (!sameTerm(?candidateTime, ?secondValue))
             }
         }
-        BIND(DATATYPE(?candidateTime) = xsd:string && !STRSTARTS(?candidateTime, "0000-") && REGEX(STR(?candidateTime), "^[0-9]{4}-[0-9]{2}-[0-9]{2}$") AS ?candidateDay)
-        BIND(IF(DATATYPE(?candidateTime) = xsd:string && !STRSTARTS(?candidateTime, "0000-") && REGEX(STR(?candidateTime), "^[0-9]{4}-[0-9]{2}-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]([.][0-9]{1,6})?(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))$"),
+        BIND(DATATYPE(?candidateTime) = xsd:string &&
+             !REGEX(STR(?candidateTime), "^(000[01]|9999)-") &&
+             !REGEX(STR(?candidateTime), "[^0-9T:.Z+-]") AS ?candidateTextAllowed)
+        BIND(?candidateTextAllowed && REGEX(STR(?candidateTime), "^[0-9]{4}-[0-9]{2}-[0-9]{2}$") AS ?candidateDay)
+        BIND(IF(?candidateTextAllowed && REGEX(STR(?candidateTime), "^[0-9]{4}-[0-9]{2}-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]([.][0-9]{1,6})?(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))$"),
                  xsd:dateTime(STR(?candidateTime)), ?unbound) AS ?candidateInstant)
         BIND(IF(?candidateDay, xsd:dateTime(CONCAT(STR(?candidateTime), "T00:00:00+14:00")),
                  ?candidateInstant) AS ?candidateStart)
@@ -49,8 +52,11 @@ SELECT DISTINCT ?cutoff ?result ?version ?priceRecord WHERE {
                     FILTER (!sameTerm(?otherTime, ?secondValue))
                 }
             }
-            BIND(DATATYPE(?otherTime) = xsd:string && !STRSTARTS(?otherTime, "0000-") && REGEX(STR(?otherTime), "^[0-9]{4}-[0-9]{2}-[0-9]{2}$") AS ?otherDay)
-            BIND(IF(DATATYPE(?otherTime) = xsd:string && !STRSTARTS(?otherTime, "0000-") && REGEX(STR(?otherTime), "^[0-9]{4}-[0-9]{2}-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]([.][0-9]{1,6})?(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))$"),
+            BIND(DATATYPE(?otherTime) = xsd:string &&
+                 !REGEX(STR(?otherTime), "^(000[01]|9999)-") &&
+                 !REGEX(STR(?otherTime), "[^0-9T:.Z+-]") AS ?otherTextAllowed)
+            BIND(?otherTextAllowed && REGEX(STR(?otherTime), "^[0-9]{4}-[0-9]{2}-[0-9]{2}$") AS ?otherDay)
+            BIND(IF(?otherTextAllowed && REGEX(STR(?otherTime), "^[0-9]{4}-[0-9]{2}-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]([.][0-9]{1,6})?(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))$"),
                      xsd:dateTime(STR(?otherTime)), ?unbound) AS ?otherInstant)
             BIND(IF(?otherDay, xsd:dateTime(CONCAT(STR(?otherTime), "T00:00:00+14:00")),
                      ?otherInstant) AS ?otherStart)
@@ -78,8 +84,11 @@ SELECT DISTINCT ?cutoff ?result ?version ?priceRecord WHERE {
                 FILTER (!sameTerm(?possibleTime, ?secondValue))
             }
         }
-        BIND(DATATYPE(?possibleTime) = xsd:string && !STRSTARTS(?possibleTime, "0000-") && REGEX(STR(?possibleTime), "^[0-9]{4}-[0-9]{2}-[0-9]{2}$") AS ?possibleDay)
-        BIND(IF(DATATYPE(?possibleTime) = xsd:string && !STRSTARTS(?possibleTime, "0000-") && REGEX(STR(?possibleTime), "^[0-9]{4}-[0-9]{2}-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]([.][0-9]{1,6})?(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))$"),
+        BIND(DATATYPE(?possibleTime) = xsd:string &&
+             !REGEX(STR(?possibleTime), "^(000[01]|9999)-") &&
+             !REGEX(STR(?possibleTime), "[^0-9T:.Z+-]") AS ?possibleTextAllowed)
+        BIND(?possibleTextAllowed && REGEX(STR(?possibleTime), "^[0-9]{4}-[0-9]{2}-[0-9]{2}$") AS ?possibleDay)
+        BIND(IF(?possibleTextAllowed && REGEX(STR(?possibleTime), "^[0-9]{4}-[0-9]{2}-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]([.][0-9]{1,6})?(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))$"),
                  xsd:dateTime(STR(?possibleTime)), ?unbound) AS ?possibleInstant)
         BIND(IF(?possibleDay, xsd:dateTime(CONCAT(STR(?possibleTime), "T00:00:00+14:00")),
                  ?possibleInstant) AS ?possibleStart)

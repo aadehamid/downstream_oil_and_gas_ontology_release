@@ -6,7 +6,7 @@ import pytest
 from pyoxigraph import RdfFormat, Store
 from pyshacl import validate
 from rdflib import Graph, Literal, Namespace, URIRef
-from rdflib.namespace import DCTERMS, RDF, XSD
+from rdflib.namespace import DCTERMS, RDF, SH, XSD
 
 PROJECT = Path(__file__).resolve().parents[2]
 DS = Namespace("https://w3id.org/ds-bp/ontology/")
@@ -198,6 +198,12 @@ def test_at_cutoff_orders_issued_versions_and_retains_uncertainty():
 
 @pytest.mark.parametrize(("text", "expected"), [
     ('"2026-09-17Z"', "indeterminate"),
+    (r'"2026-09-15T16:00:00Z\n"', "indeterminate"),
+    (r'"2026-09-15\n"', "indeterminate"),
+    ('"0001-01-01"', "indeterminate"),
+    ('"0001-01-01T00:00:00+14:00"', "indeterminate"),
+    ('"9999-12-31T23:59:59-14:00"', "indeterminate"),
+    ('"2026-09-17Z"^^xsd:date', "indeterminate"),
     ('"2026-09-15T16:00:00.0000001Z"', "indeterminate"),
     ('"2026-09-15T24:00:00Z"', "indeterminate"),
     ('"2026-09-15T16:00:00-15:00"', "indeterminate"),
@@ -219,11 +225,59 @@ def test_cutoff_checks_source_text_before_a_date_cast(text, expected):
     assert fixture.count(original) == 1
     turtle = fixture.replace(original, f"dcterms:issued {text}")
     data = Graph().parse(data=turtle, format="turtle")
-    result, version, _ = cutoff_answers(data, query, turtle)["16:00"]
-    assert result == expected
-    assert version == (EX.original if expected == "issued" else None)
+    answers = cutoff_answers(data, query, turtle)
     market = PROJECT / "ontology/market-data"
     data.parse(market / "market-data.ttl")
     shapes = Graph().parse(market / "market-data-shapes.ttl")
-    conforms, _, report = validate(data, shacl_graph=shapes, inference="none")
-    assert conforms == (expected == "issued"), report
+    conforms, report, report_text = validate(data, shacl_graph=shapes, inference="none")
+    if expected == "issued":
+        assert answers["16:00"] == ("issued", EX.original, EX.originalPriceRecord)
+        assert answers["16:30"] == ("issued", EX.correction, EX.correctedPriceRecord)
+        assert conforms, report_text
+    else:
+        assert set(answers.values()) == {("indeterminate", None, None)}
+        assert not conforms
+        value = data.value(EX.correction, ISSUANCE)
+        expected_component = (SH.SPARQLConstraintComponent if isinstance(value, Literal)
+                              and value.datatype in (None, XSD.string) and not value.language else
+                              SH.DatatypeConstraintComponent)
+        results = set(report.subjects(RDF.type, SH.ValidationResult))
+        assert len(results) == 1, report_text
+        result = results.pop()
+        assert report.value(result, SH.focusNode) == EX.correction
+        assert report.value(result, SH.resultPath) == ISSUANCE
+        assert report.value(result, SH.value) == value
+        assert report.value(result, SH.sourceConstraintComponent) == expected_component
+
+
+def test_correction_comparison_in_both_sparql_engines():
+    market = PROJECT / "ontology/market-data"
+    shapes = Graph().parse(market / "market-data-shapes.ttl")
+    shape = URIRef(f"{DS}modules/market-data/shapes/IssuedAssessmentVersion")
+    constraint, = shapes.objects(shape, SH.sparql)
+    # Supply the focus node that SHACL prebinds when invoking its SPARQL constraint.
+    sparql = str(shapes.value(constraint, SH.select)).replace(
+        "WHERE {", f"WHERE {{ VALUES $this {{ <{EX.correction}> }}", 1
+    )
+    fixture = FIXTURE.read_text()
+    original_text = '"2026-09-15T10:10:00-04:00"'
+    correction_text = '"2026-09-15T16:00:00Z"'
+    assert fixture.count(original_text) == fixture.count(correction_text) == 1
+    for original, correction, is_reversed in (
+        ('"2026-09-16T00:00:00Z"', '"2026-09-15T16:00:00Z"', True),
+        (r'"2026-09-16T00:00:00Z\n"', '"2026-09-15T16:00:00Z"', False),
+        ('"2026-09-16T00:00:00.0000001Z"', '"2026-09-15T16:00:00Z"', False),
+        ('"2026-09-16T00:00:00Z"^^xsd:dateTime', '"2026-09-15T16:00:00Z"', False),
+        ('"2026-09-16T00:00:00Z"', r'"2026-09-15T16:00:00Z\n"', False),
+        ('"0001-01-01T00:00:00+14:00"', '"0001-01-01"', False),
+        ('"0002-01-01T00:00:00+14:00"', '"0002-01-01"', False),
+        ('"0002-01-04T00:00:00+14:00"', '"0002-01-01"', True),
+        ('"9998-12-31T23:59:59-14:00"', '"9998-12-29"', True),
+    ):
+        turtle = fixture.replace(original_text, original).replace(correction_text, correction)
+        data = Graph().parse(data=turtle, format="turtle")
+        store = Store()
+        store.load(turtle, RdfFormat.TURTLE)
+        expected = {str(EX.correction)} if is_reversed else set()
+        assert {str(row.this) for row in data.query(sparql)} == expected, (original, correction)
+        assert {row["this"].value for row in store.query(sparql)} == expected, (original, correction)
