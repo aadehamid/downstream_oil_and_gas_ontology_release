@@ -38,7 +38,7 @@ Q08c lists missing declarations of named data products. It reads the population 
 
 ## Measure catalogue references
 
-Q35 uses a synthetic catalogue record. It points to a measure through `dcterms:references`. Before adding the reference, resolve the exact IRI to an active measure definition in the selected KPI package. The replay checks for the KPI ontology header, the measure type and scheme, and the stable measure identifier in the named package. It selects active catalogue records with their own primary topic. A deployment separately records which view supplies values and, when available, the output version and its lineage. [DCMI References](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/references/) · [DCAT 3 Catalog Record](https://www.w3.org/TR/vocab-dcat-3/#Class:Catalog_Record)
+Q35 uses a synthetic catalogue record. It points to a measure through `dcterms:references`. Before adding the reference, resolve the exact IRI to an active measure definition in the selected KPI package. The replay checks for the KPI ontology header, the measure type and scheme, and the stable measure identifier in the named package. It selects active catalogue records with exactly one named primary topic that differs from the record and the measure. A deployment separately records which view supplies values and, when available, the output version and its lineage. [DCMI References](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/references/) · [DCAT 3 Catalog Record](https://www.w3.org/TR/vocab-dcat-3/#Class:Catalog_Record)
 
 ## Measure grain
 

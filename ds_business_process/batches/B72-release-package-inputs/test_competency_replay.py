@@ -218,6 +218,22 @@ def test_registered_measure_catalogue_replay_keeps_the_kpi_package_named():
     assert replay.case_findings(case, {"kpi": kpi}, replay.REGRESSION) == []
 
 
+def test_named_measure_fixture_refuses_an_unpublished_reference(monkeypatch):
+    case = json.loads((replay.REGRESSION / "cases.json").read_bytes())["measure-catalogue"]
+    kpi = Graph().parse(replay.PROJECT / "ontology/kpi/kpi.ttl")
+    read_turtle = replay.read_turtle
+
+    def altered_fixture(path):
+        fixture = read_turtle(path)
+        entry = URIRef(case["local_fixture_namespace"] + "benzene-record")
+        fixture.set((entry, DCTERMS.references, URIRef("https://w3id.org/ds-bp/ontology/measure/DSBP-M-999999")))
+        return fixture
+
+    monkeypatch.setattr(replay, "read_turtle", altered_fixture)
+    with pytest.raises(ValueError, match="Unpublished reference term"):
+        replay.scoped_graph(case, {"kpi": kpi})
+
+
 def test_measure_catalogue_uses_the_named_package_for_eligible_definitions():
     dsbp = Namespace("https://w3id.org/ds-bp/ontology/")
     measures = Namespace(str(dsbp) + "measure/")
@@ -229,12 +245,14 @@ def test_measure_catalogue_uses_the_named_package_for_eligible_definitions():
     package = data.graph(package_name)
     default = data.default_graph
     package.add((package_name, RDF.type, OWL.Ontology))
+    package.add((dsbp.Measures, RDF.type, SKOS.ConceptScheme))
     active, retired, spoofed, wrong_type, wrong_scheme, other = (
         measures[f"DSBP-M-{number:06}"] for number in range(1, 7)
     )
     for owner, targets in ((package, (active, retired, wrong_type, wrong_scheme, local.badId, BNode())),
                            (default, (spoofed,)), (data.graph(local.other), (other,))):
         for target in targets:
+            owner.add((target, RDF.type, SKOS.Concept))
             if target != wrong_type:
                 owner.add((target, RDF.type, dsbp.MeasureDefinition))
             if target != wrong_scheme:
@@ -244,22 +262,29 @@ def test_measure_catalogue_uses_the_named_package_for_eligible_definitions():
     package.add((retired, OWL.deprecated, lexical_true))
     package.add((active, OWL.deprecated, Literal(False)))
     default.add((local.entry, RDF.type, dcat.CatalogRecord))
+    default.add((local.entry, OWL.deprecated, Literal(False)))
     default.add((local.entry, foaf.primaryTopic, local.topic))
     for graph, entry, topic in ((default, local.deprecated, local.topic), (default, local.noTopic, None),
-                                (default, local.topicIsMeasure, active), (default, BNode(), local.topic),
+                                (default, local.topicIsMeasure, active), (default, local.selfTopic, local.selfTopic),
+                                (default, local.literalTopic, Literal("dataset")), (default, local.blankTopic, BNode()),
+                                (default, local.manyTopics, local.topic), (default, BNode(), local.topic),
                                 (package, local.wrongGraph, local.topic)):
         graph.add((entry, RDF.type, dcat.CatalogRecord))
         graph.add((entry, DCTERMS.references, active))
         if topic is not None:
             graph.add((entry, foaf.primaryTopic, topic))
+    default.add((local.manyTopics, foaf.primaryTopic, local.secondTopic))
     default.add((local.deprecated, OWL.deprecated, lexical_true))
     default.add((local.dataset, RDF.type, dcat.Dataset))
     default.add((local.dataset, foaf.primaryTopic, local.topic))
     default.add((local.dataset, DCTERMS.references, active))
     query = (replay.REGRESSION / "queries/q35-catalog-binding.rq").read_text()
     assert set(data.query(query)) == {(local.entry, DCTERMS.references, active)}
-    package.remove((package_name, RDF.type, OWL.Ontology))
-    assert not list(data.query(query))
+    for required in ((package_name, RDF.type, OWL.Ontology),
+                     (dsbp.Measures, RDF.type, SKOS.ConceptScheme), (active, RDF.type, SKOS.Concept)):
+        package.remove(required)
+        assert not list(data.query(query))
+        package.add(required)
 
 
 def test_core_identity_question_requires_one_coherent_module_version():
