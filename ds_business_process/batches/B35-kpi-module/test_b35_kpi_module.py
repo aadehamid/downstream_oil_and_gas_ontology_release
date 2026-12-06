@@ -716,20 +716,30 @@ def test_k8_every_cited_source_is_complete_and_rests_on_checked_evidence(module,
     assert k8(module, source_records, research, ids) == []
 
 
-def test_purchase_volume_uses_public_reportable_scope_and_a_period_unit(module, ids):
+def test_purchase_volume_requires_eligible_sellers_and_physical_purchases(module, ids):
     measure = by_key(module, ids)["third-party-purchase-volume"]
-    source = URIRef("https://www.eia.gov/finance/form/eia28_instructions_2010.pdf")
-    receipts = [row for row in read_csv(HERE / "volume-evidence.csv") if row["url"] == str(source)]
+    source = "https://www.eia.gov/finance/form/eia28_instructions_2010.pdf"
+    evidence = read_csv(HERE / "volume-evidence.csv")
     quotes = b35.read_quotes()
-    assert len(receipts) == 4
-    assert all(quotes[row["id"]] == row and b35.checked_passage(row) and row["tier"] == "tier1"
-               for row in receipts)
-    assert {str(value) for value in module.objects(measure, DCTERMS.source)} == {str(source)}
+    context = read_csv(HERE / "volume-context.csv")
+    assert not {r["id"] for r in context} & quotes.keys()
+    assert all(quotes[row["id"]] == row and b35.checked_passage(row) for row in evidence)
+    eia = [row["passage"] for row in evidence if row["url"] == source and row["tier"] == "tier1"]
+    for phrase in ("columns A and E", "columns C and G", "thousands of barrels", "not settled in physical quantities"):
+        assert any(phrase in passage for passage in eia), phrase
+    assert {str(value) for value in module.objects(measure, DCTERMS.source)} == {
+        source,
+        "https://sec.gov/Archives/edgar/data/2178/000000217806000013/form10-k.htm",
+        "https://www.citgo.com/docs/esg-reports/2023-CITGO-ESG-Report.pdf",
+        "https://www.sec.gov/Archives/edgar/data/1552797/000155279722000012/dkl-20211231.htm",
+    }
     assert set(module.objects(measure, DS.unitOfMeasure)) == {Literal("barrels")}
     assert set(module.objects(measure, DS.additivity)) == {DS["additivity/additive"]}
-    assert any("disjoint purchases" in str(note) for note in module.objects(measure, SKOS.scopeNote))
-    assert any("unconsolidated affiliates" in str(note) for note in module.objects(measure, SKOS.scopeNote))
-    assert DS["measure-role/input"] not in module.objects(measure, DS.measureRole)
+    notes = " ".join(str(note) for note in module.objects(measure, SKOS.scopeNote))
+    for phrase in ("unrelated relationship", "sellers of unknown relationship", "internal transfers",
+                   "receipt events and daily rates separate", "disjoint purchases"):
+        assert phrase in notes
+    assert set(module.objects(measure, DS.measureRole)) == {DS["measure-role/analysis"]}
 
 
 def test_contract_commitment_id_is_reserved_outside_the_measure_catalogue(module, ids, outputs):
@@ -1407,7 +1417,8 @@ def test_the_manifest_names_the_core_and_hashes_its_files(outputs):
                  "volume-evidence.csv", "workforce-and-loading-evidence.csv"):
         assert name in m["quotations"]
     assert m["decisions"] == [b35.DECISION, b35.POPULATION_DECISION, b35.VOLUME_DECISION,
-                              b35.WORKFORCE_LOADING_DECISION, b35.VOLUME_BOUNDARY_DECISION]
+                              b35.WORKFORCE_LOADING_DECISION, b35.VOLUME_BOUNDARY_DECISION,
+                              b35.PURCHASE_SCOPE_DECISION]
     assert "proposed_decisions" not in m
     assert b35.POPULATION_DECISION not in m["release_gate"]
     assert m["requires"]["party"]["path"] == "ds_business_process/ontology/party/party.ttl"
@@ -1438,7 +1449,7 @@ def counts(outputs, pending, map_rows):
     return {**m, "rows": len(map_rows), "missing": len({p["gap_process"] for p in pending})}
 
 
-def test_the_readme_states_the_figures(counts):
+def test_the_readme_states_the_figures(counts, core):
     text, c = flat(HERE / "README.md"), counts
     assert figures(r"builds N measures", text) == [c["ready"]]
     assert figures(r"N play the typical-KPI role", text) == [c["typical_kpi"]]
@@ -1448,6 +1459,12 @@ def test_the_readme_states_the_figures(counts):
     assert figures(r"N links of N measures wait for a process", text) == [c["waiting_links"], c["measures_waiting"]]
     assert figures(r"N missing processes", text) == [c["missing"]]
     assert figures(r"The map has N rows", text) == [c["rows"]]
+    active = {r["key"] for r in b35.ready_measures()}
+    primary = [r["match_type"] for r in b35.links(core)
+               if r["primary"] == "yes" and r["measure_key"] in active]
+    assert figures(r"N exact primary links, N intentional roll-ups, and N primary links awaiting", text) == [
+        primary.count("exact"), primary.count("parent-rollup"), primary.count("gap")]
+    assert figures(r"lists the N sources this module describes", text) == [len(read_csv(HERE / "sources.csv"))]
     for k in ("K-1", "K-2", "W7-F", "SASB", "Deviations", "Owed"):
         assert k in text
 
@@ -1459,6 +1476,7 @@ def test_the_decision_row_holds_the_figures(counts):
         cells[2].endswith(" Decided (delegated under DSBP-DEC-0040).")
     assert figures(r"builds N measures", cells[2]) == [166]
     assert "Amend DSBP-DEC-0199 and DSBP-DEC-0110" in row(b35.VOLUME_BOUNDARY_DECISION)
+    assert "Drop the inherited marketing-margin input role" in row(b35.PURCHASE_SCOPE_DECISION)
     assert figures(r"N play the typical-KPI role", cells[2]) == [c["typical_kpi"]]
     # The decision records B35 at approval. The current figures are checked against the working README.
     assert figures(r"N links of N measures (?:wait|await)", cells[2]) == [90, 82]
@@ -1495,13 +1513,13 @@ def fresh(tmp_path_factory):
 # B51 replaces these files. These hashes pin the output of the current B35 builder before B51 applies links.
 B35_PRE_REPOINT_HASHES = {
     "shapes": "f0e4516311ec8d79c1f959a406716af8f52a915034c214ead434e458412d5a1e",
-    "approved": "3b8eaf8fcac4c5bdb20e373d895a894701b72acbf450000a3899ca93ce411d86",
+    "approved": "396089b1d90de3b047a3bb11e15c76ae8746367bc6437eecf67ee93534948400",
     "answer:q33b-measure-of-process": "bcab6f0df5b6d8862fe78a7c9ac96b3c4ddec860d9f16dbff1d09fd47ec64e2f",
     "answer:q33c-waiting-links": "bfb798353fd837aef060b7a8dfc63e87702aff30c284da261a240740a9dda28c",
-    "changelog": "64ce5f35098b8f560a5fabf0ae4276fff3cfba6762889bcc3ace0fdd3b88f319",
+    "changelog": "7d738206ffd005822835aada49f39dc3acc9dc1a98ec42c3cdc370f54c02a2a0",
     "links": "5814682ed8aa8f68f0ae634ffd6650892b50394bfdebcdcbefffb0d95e8c8ae7",
-    "manifest": "65851e6b69377ec648c47b361f69cd0405b3691d9adec12fb08be5ac75265089",
-    "module": "5b91ab0f06ebfdb1e943c695808bde4782f3affb93a80fe205e67ad130b027b2",
+    "manifest": "14995c2010994813f682c55b4038dba5617a8ba32cb31a1173833fc838f65d7f",
+    "module": "c484eab24e8997bb0276c92feed4b0c6a8bdb5d3b92473dff9f911e644cac845",
     "pending": "f6912a43aa87e35662be50e4f19080a244ede21de4ab2dab02d3dd042f2a036e",
 }
 

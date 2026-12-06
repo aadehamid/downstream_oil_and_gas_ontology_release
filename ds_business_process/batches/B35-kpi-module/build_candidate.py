@@ -54,6 +54,7 @@ DECISION = "DSBP-DEC-0110"
 POPULATION_DECISION = "DSBP-DEC-0151"
 VOLUME_DECISION = "DSBP-DEC-0199"
 VOLUME_BOUNDARY_DECISION = "DSBP-DEC-0203"
+PURCHASE_SCOPE_DECISION = "DSBP-DEC-0206"
 WORKFORCE_LOADING_DECISION = "DSBP-DEC-0200"
 MODULE = "kpi"
 OLD_NS = d.module_namespace(MODULE)
@@ -136,7 +137,7 @@ ADDED_EVIDENCE = {
     "refining-margin-per-barrel": ["B35-R1b", "B35-R1c", "B35-R2a", "B35-R2b", "B35-R4a", "B35-R4b"],
     "crude-unit-utilization": ["B35-U2a", "B35-U2b"],
     "underground-storage-tanks": ["WA36"],
-    "third-party-purchase-volume": ["B35-V8a", "B35-V8b", "B35-V8c", "B35-V8d"],
+    "third-party-purchase-volume": ["B35-V4", "B35-V8a", "B35-V8b", "B35-V8c", "B35-V8d", "B35-V8e", "B35-V8f", "B35-V9", "B35-V10"],
     "employee-count": ["B35-H1"],
     "employees-covered-by-collective-bargaining": ["B35-H2", "B35-H3", "B35-H4"],
     "rack-vapor-emission-rate": ["B35-H5", "B35-H6", "B35-H7", "B35-H8", "B35-H9"],
@@ -179,11 +180,12 @@ SCOPE_NOTES = {"work-related-fatalities": "BLS counts fatal work injuries. The I
                                           "standard would ask for the count for employees and contract workers, "
                                           "illness included.",
                "third-party-purchase-volume": (
-                   "Count purchases by buyer, commodity and reporting period on a stated recognition basis. "
-                   "Exclude own production, internal transfers, unfulfilled commitments and movements without an "
-                   "underlying purchase. Count only third-party purchases when a report combines them with "
-                   "unconsolidated affiliates. State whether the reporting method includes exchange transactions. Keep "
-                   "trade recognition, physical receipt and daily rates distinct."
+                   "Record the reporting buyer and its scope, commodity, period, recognition basis and unit. "
+                   "Include only physical purchases from sellers with a documented unrelated relationship to the buyer. "
+                   "Exclude related sellers, unconsolidated affiliates, sellers of unknown relationship, internal transfers, "
+                   "and nonphysical settlements. Count an exchange leg only when the source identifies it as a qualifying purchase. "
+                   "Keep receipt events and daily rates separate from the period purchase total. "
+                   "Use a published aggregate only when it separately establishes the qualifying purchase volume."
                ),
                "employees-covered-by-collective-bargaining": (
                    "Record the employee population and reporting date. Distinguish an exact count from an "
@@ -303,8 +305,8 @@ DEFINITION_FIXES = {
         "affected loading-rack facility during a specified performance test."
     ),
     "third-party-purchase-volume": (
-        "The total volume of crude oil or refined petroleum products that a buyer purchased from external parties "
-        "in a reporting period."
+        "The physical quantity of crude oil or refined petroleum products purchased by a reporting buyer "
+        "from unrelated sellers in a stated recognition period."
     ),
     "work-related-fatalities": "The number of workers who died from work-related injuries in a period.",
     "energy-intensity-index": "A refinery's actual energy use compared with a standard energy use for its "
@@ -368,7 +370,7 @@ COMPANIES = [
     "Global Partners", "TransMontaigne", "Plains All American", "Plains", "Magellan", "Imperial Oil", "Imperial",
     "Alimentation Couche-Tard", "Couche-Tard", "Circle K", "Seaboard", "Petro Stopping Centers", "Overseas Shipholding",
     "International Seaways", "TORM", "Adams Resources", "Western Refining", "American Midstream", "Chevron",
-    "ExxonMobil", "Citgo", "Motiva", "NuStar", "Calumet"]
+    "ExxonMobil", "CITGO", "Citgo", "Motiva", "NuStar", "Calumet"]
 BENCHMARK_FIRMS = ["Solomon Associates", "HSB Solomon", "Solomon"]
 _NAME = (r"(?:" + "|".join(re.escape(n) for n in sorted(COMPANIES, key=len, reverse=True)) + r")(?: LP| Inc\.)?(?:'s)?"
          ).replace("|Shell|", "|Shell(?! (?:storage|capacity))|")  # a tank's shell capacity is not the company
@@ -424,7 +426,7 @@ REASON_FIXES = {
     ("rack-vapor-emission-rate", "observation"): "A measured mass per volume of gasoline loaded during a performance test.",
     ("rack-vapor-emission-rate", "analysis"): "Supports comparison of the measured result with the applicable mass emission limit.",
     ("third-party-purchase-volume", "operational"): "A physical quantity of purchased crude oil or refined products.",
-    ("third-party-purchase-volume", "analysis"): "Shows supply obtained from external sellers by commodity.",
+    ("third-party-purchase-volume", "analysis"): "Shows purchases from unrelated suppliers by commodity.",
     ("work-related-fatalities", "operational"): (
         "A count of people: the fatal work injuries that are the numerator of the fatality rate (BLS)."),
     ("refinery-net-production", "analysis"): "Product volume by refinery, the supply that distribution moves.",
@@ -1682,7 +1684,7 @@ def manifest(module_text: bytes, shapes_text: bytes, triples: int, counts: dict)
         "baseline": {"module": MODULE, "version": "1.3.0",
                      "path": "business_architecture/ontology/releases/kpi/1.3.0/kpi.ttl"},
         "decisions": [DECISION, POPULATION_DECISION, VOLUME_DECISION, WORKFORCE_LOADING_DECISION,
-                      VOLUME_BOUNDARY_DECISION],
+                      VOLUME_BOUNDARY_DECISION, PURCHASE_SCOPE_DECISION],
         "questions": {"13": ["q13c-measure-natures"], "27": ["q27b-typical-kpis"], "28": ["q28-measure-population"], "32": ["q32b-crack-is-not"],
                       "33": ["q33b-measure-of-process", "q33c-waiting-links"], "34": ["q34b-measure-components"]},
         "measures": counts,
@@ -1720,8 +1722,9 @@ def changelog(c: dict) -> str:
         "(decision pack 4, K-1).\n"
         "- 1.2's measure kinds, planning personas, KPI-candidate flag and company measure codes leave the module.\n"
         f"- The population profile records published inclusions and exclusions ({POPULATION_DECISION}).\n"
-        f"- The catalogue reserves the draft commitment ID for traceability and grounds the purchase-volume measure "
-        f"in EIA reporting semantics ({VOLUME_BOUNDARY_DECISION}).\n")
+        f"- The catalogue reserves the draft contract commitment ID ({VOLUME_BOUNDARY_DECISION}). "
+        f"The purchase-volume measure requires evidence of unrelated sellers and drops the inherited margin input role "
+        f"({PURCHASE_SCOPE_DECISION}).\n")
 
 
 def build(core: rdflib.Graph | None = None) -> dict:

@@ -8,7 +8,7 @@ Predecessor: the kpi module of KPI Store 1.2, release 1.3.0 (`business_architect
 - Each measure is a measure of one process of the core; 0 measures have 0 links that await re-pointing (decision pack 4, K-1).
 - 1.2's measure kinds, planning personas, KPI-candidate flag and company measure codes leave the module.
 - The population profile records published inclusions and exclusions (DSBP-DEC-0151).
-- The catalogue reserves the draft commitment ID for traceability and grounds the purchase-volume measure in EIA reporting semantics (DSBP-DEC-0203).
+- The catalogue reserves the draft contract commitment ID (DSBP-DEC-0203). The purchase-volume measure requires evidence of unrelated sellers and drops the inherited margin input role (DSBP-DEC-0206).
 
 ## Waiting links (DSBP-DEC-0131)
 
