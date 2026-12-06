@@ -239,7 +239,8 @@ shp:Process a sh:NodeShape ;
     sh:property [ sh:minCount 1 ;
             sh:path dsbp:taxonomyLevel ] .
 
-shp:Measure sh:property shp:Grain ;
+shp:Measure sh:class dsbp:MeasureDefinition ;
+    sh:property shp:Grain ;
     sh:targetSubjectsOf dsbp:grain .
 
 shp:Grain sh:path dsbp:grain ;

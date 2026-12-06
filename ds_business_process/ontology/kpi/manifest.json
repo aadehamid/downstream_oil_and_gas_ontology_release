@@ -70,7 +70,7 @@
   "triples": 6362,
   "approved_by": null,
   "files": {
-    "kpi-shapes.ttl": "dbe7a6a72e52462f884f31cf80e23a34d8cf992f66360f61d24ff7aab333a4c6",
+    "kpi-shapes.ttl": "cf8391066e1b4696ac46832d1492513cb58605ea74da0b64f05779eee625ae50",
     "kpi.ttl": "e874f660d1f2c52611137a550da81ba673f2da8d0f072b2231986f3618c2bd2d"
   }
 }

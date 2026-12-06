@@ -38,7 +38,8 @@ BENZENE_SOURCE = URIRef("https://www.ecfr.gov/current/title-40/section-63.658")
 GRAIN_QUERY = HERE.parents[1] / "regression/queries/q29-grain.rq"
 GRAIN_ANSWER = HERE.parents[1] / "regression/answers/q29-grain.csv"
 GRAIN_SHAPE = r"""
-shp:Measure sh:property shp:Grain ;
+shp:Measure sh:class dsbp:MeasureDefinition ;
+    sh:property shp:Grain ;
     sh:targetSubjectsOf dsbp:grain .
 
 shp:Grain sh:path dsbp:grain ;

@@ -10,6 +10,6 @@ The link builder uses B35's RDF graph directly. B35 gives each measure part, rol
 
 ## Measure grain
 
-DSBP-DEC-0188 records the calculation grain for the refinery fenceline benzene measure. The rule says the operator “shall determine the facility impact on the benzene concentration (Δc) for each 14-day sampling period”. It also says the operator “shall calculate the annual average Δc based on the average of the 26 most recent 14-day sampling periods.” Update the rolling result when the next period's results arrive. A report can use its own reporting calendar. [40 CFR 63.658(f)(1)–(2)](https://www.ecfr.gov/current/title-40/section-63.658)
+DSBP-DEC-0188 records the calculation grain for the refinery fenceline benzene measure. Section 63.658(f)(1) defines a facility-level result for each 14-day sampling period. Paragraph (f)(2) defines the annual average across the 26 most recent periods and says when to update it. These calculation rules are separate from the reporting schedule. [Verified passages](grain-quotes.csv) · [40 CFR 63.658(f)](https://www.ecfr.gov/current/title-40/section-63.658)
 
 The builder verifies that the measure cites the regulation. It writes the grain, its optional single-string constraint and the saved Q29 answer with the updated package hashes. A measure with no verified grain remains blank in Q29.

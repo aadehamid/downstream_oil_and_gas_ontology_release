@@ -418,25 +418,30 @@ def test_w5_no_count_stands_before_the_word_held_in_this_batchs_files():
     assert found == []
 
 
-@pytest.mark.parametrize("values, expected", [
-    ([], None),
-    (["Rolling by facility"], None),
-    (["   "], SH.PatternConstraintComponent),
-    (["One", "Two"], SH.MaxCountConstraintComponent),
-    ([1], SH.DatatypeConstraintComponent),
+@pytest.mark.parametrize("values, typed, expected", [
+    ([], True, None),
+    (["Rolling by facility"], True, None),
+    ([""], True, SH.PatternConstraintComponent),
+    (["   "], True, SH.PatternConstraintComponent),
+    (["One", "Two"], True, SH.MaxCountConstraintComponent),
+    ([1], True, SH.DatatypeConstraintComponent),
+    ([rdflib.Literal("Daily", lang="en")], True, SH.DatatypeConstraintComponent),
+    (["Rolling by facility"], False, SH.ClassConstraintComponent),
 ])
-def test_grain_accepts_only_one_nonblank_string(values, expected):
+def test_grain_accepts_only_one_nonblank_string_on_a_measure_definition(values, typed, expected):
     from pyshacl import validate
-    from rdflib import Literal
 
     shapes = rdflib.Graph().parse(DSBP_ROOT / "ontology/kpi/kpi-shapes.ttl")
     measure = b35.m_iri("DSBP-M-000110")
-    focus = URIRef("https://w3id.org/ds-bp/ontology/modules/kpi/shapes/Grain")
-    shapes.add((focus, SH.targetNode, measure))
-    data = rdflib.Graph()
+    data = rdflib.Graph().parse(DSBP_ROOT / "ontology/kpi/kpi.ttl")
+    data += d.load(d.WORKING_CORE)
+    data.remove((measure, DS.grain, None))
+    if not typed:
+        data.remove((measure, rdflib.RDF.type, DS.MeasureDefinition))
     for value in values:
-        data.add((measure, DS.grain, Literal(value)))
-    _, report, _ = validate(data, shacl_graph=shapes, use_shapes=[focus])
+        data.add((measure, DS.grain, rdflib.Literal(value)))
+    conforms, report, _ = validate(data, shacl_graph=shapes, inference="none", focus_nodes=[measure])
+    assert conforms is (expected is None)
     assert set(report.objects(None, SH.sourceConstraintComponent)) == ({expected} if expected else set())
 
 
