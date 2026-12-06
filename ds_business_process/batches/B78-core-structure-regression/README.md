@@ -20,3 +20,9 @@ The predecessor JSON file also carries field data that needs its own migration t
 The [system field ledger](../../migration/process-authority-system-fields.csv) traces each of the 165 system lists and 20 Salesforce product lists to its JSON pointer in the protected predecessor. Each row also identifies the predecessor process and, when one exists, its current Core process. The original values are kept in the protected file. The row's value count covers the entire list.
 
 DSBP-DEC-0105 carries industry capabilities into the System module when public evidence links the capability to the work. Legacy system assignments and commercial product suggestions stay in the predecessor as implementation context or research leads. One link has a reference successor. Sanctions screening supports the KYC process, and the System module cites the vendor's public page for its labelled example. The ledger traces that capability and the test checks its process link. [System migration decision](../B30-system-module/README.md)
+
+### Responsibility assignments
+
+The 153 predecessor nodes with RACI lists are the 153 planning steps moved to the company layer under DSBP-DEC-0069. The replay joins each archived JSON node to [the planning decision's map row](../B8-planning-cycle/map-rows.csv) through its frozen process identity. It checks all four assignment lists on each node and counts 913 list entries across the archived JSON. This counts entries in the process map. The Organization module's predecessor RDF has a separate assignment inventory.
+
+DSBP-DEC-0106 retains the generic assignment pattern in the reference Organization module. The archived lists remain available as company context. Add a reference assignment when public evidence establishes a generic role's responsibility for a reference process. [Organization migration decision](../B31-organization-module/README.md)

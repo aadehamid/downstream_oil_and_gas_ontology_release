@@ -1,6 +1,6 @@
 """Replay the predecessor integrity tests and resolve its process nodes into the migration map."""
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 import csv
 from io import BytesIO
 import json
@@ -152,3 +152,24 @@ def test_each_predecessor_system_field_has_one_disposition(predecessor_processes
             assert row["status"] == "predecessor-only"
             assert not row["capability"]
     assert supported == [str(dsbp["system-capability/sanctions-screening"])]
+
+
+def test_predecessor_raci_assignments_belong_to_the_moved_company_scope(predecessor_processes):
+    with (BATCH.parent / "B8-planning-cycle/map-rows.csv").open(newline="", encoding="utf-8") as stream:
+        moved_rows = {row["baseline_iri"]: row for row in csv.DictReader(stream)}
+    observed = set()
+    counts = Counter()
+    for pointer, record, disposition in predecessor_processes:
+        if "raci" not in record:
+            continue
+        iri = disposition["baseline_iri"]
+        assert disposition == moved_rows[iri], pointer
+        assert disposition["status"] == "excluded" and not disposition["new_iri"], pointer
+        roles = record["raci"]
+        assert set(roles) == {"responsible", "accountable", "consulted", "informed"}, pointer
+        for level, assignments in roles.items():
+            assert isinstance(assignments, list), pointer
+            counts[level] += len(assignments)
+        observed.add(iri)
+    assert observed == moved_rows.keys() and len(observed) == 153
+    assert counts == {"responsible": 157, "accountable": 156, "consulted": 377, "informed": 223}
