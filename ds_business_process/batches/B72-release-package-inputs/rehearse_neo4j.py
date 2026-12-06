@@ -105,25 +105,31 @@ def stage_plugins(source, destination):
 def store_login(content, role):
     values = {}
     for number, line in enumerate(io.StringIO(content.decode("utf-8"), newline=None), start=1):
+        line = line.removesuffix("\n")
         if not line.strip() or line.lstrip().startswith("#"):
             continue
         key, sep, value = line.partition("=")
         key = key.strip()
         if not sep or key not in LOGIN_KEYS or key in values:
             raise ValueError(f"Invalid {role} login entry on line {number}.")
-        values[key] = value.strip().strip('"').strip("'")
-    if any(not values.get(key) for key in LOGIN_KEYS - {"NEO4J_DATABASE"}):
-        raise ValueError(f"The {role} login requires a URI, username and password.")
+        if not value or value != value.strip() or value[0] in "'\"" or value[-1] in "'\"" or any(ord(char) < 32 for char in value):
+            raise ValueError(f"Use a nonempty unquoted {role} login value without edge whitespace on line {number}.")
+        values[key] = value
+    if LOGIN_KEYS - values.keys():
+        raise ValueError(f"The {role} login requires NEO4J_URI, NEO4J_USERNAME, NEO4J_PASSWORD and NEO4J_DATABASE.")
     address = values["NEO4J_URI"]
     port = re.fullmatch(r"bolt://127\.0\.0\.1:([1-9][0-9]{0,4})", address)
     if not port or int(port[1]) > 65535:
         raise ValueError(f"The {role} login requires a loopback Bolt URI with an explicit port.")
-    if values.get("NEO4J_DATABASE", "neo4j") != "neo4j":
+    if values["NEO4J_DATABASE"] != "neo4j":
         raise ValueError(f"The {role} login must select the disposable neo4j database.")
     return address, (values["NEO4J_USERNAME"], values["NEO4J_PASSWORD"])
 
 
-def write_login(path, content):
+def write_login(path, address, auth):
+    user, password = auth
+    content = (f"NEO4J_URI={address}\nNEO4J_USERNAME={user}\n"
+               f"NEO4J_PASSWORD={password}\nNEO4J_DATABASE=neo4j\n").encode("utf-8")
     mode = os.O_CREAT | os.O_EXCL | os.O_WRONLY
     with os.fdopen(os.open(path, mode, 0o600), "wb") as file:
         file.write(content)
@@ -133,8 +139,24 @@ def count_nodes(driver):
     return driver.execute_query("MATCH (n) RETURN count(n) AS nodes", database_="neo4j").records[0]["nodes"]
 
 
+def schema(driver):
+    constraints = driver.execute_query(
+        "SHOW CONSTRAINTS YIELD name, type, labelsOrTypes, properties RETURN name, type, labelsOrTypes, properties",
+        database_="neo4j",
+    ).records
+    indexes = driver.execute_query(
+        "SHOW INDEXES YIELD name, type, owningConstraint WHERE type <> 'LOOKUP' "
+        "AND owningConstraint IS NULL RETURN name", database_="neo4j",
+    ).records
+    return constraints, indexes
+
+
 def check_empty_store(driver, role):
-    if count_nodes(driver):
+    info = driver.execute_query("CALL db.info() YIELD id, name RETURN id, name", database_="neo4j").records
+    if len(info) != 1 or info[0]["name"] != "neo4j" or not info[0]["id"]:
+        raise ValueError(f"The {role} server must identify its disposable neo4j database.")
+    constraints, indexes = schema(driver)
+    if count_nodes(driver) or constraints or indexes:
         raise ValueError(f"The {role} Neo4j database was not empty at start.")
     procedures = {record["name"] for record in driver.execute_query(
         "SHOW PROCEDURES YIELD name WHERE name STARTS WITH 'n10s.' OR name STARTS WITH 'apoc.' RETURN name",
@@ -144,6 +166,22 @@ def check_empty_store(driver, role):
         raise ValueError("The source Neo4j database requires the n10s import and export procedures and APOC batch processing.")
     if role == "target" and procedures:
         raise ValueError("The target Neo4j database must run without n10s and APOC.")
+    return info[0]["id"]
+
+
+def verify_reset_scope(driver, role):
+    constraints, indexes = schema(driver)
+    if indexes or any((row["name"], row["type"], row["labelsOrTypes"], row["properties"])
+                      != ("n10s_unique_uri", "UNIQUENESS", ["Resource"], ["uri"]) for row in constraints):
+        raise ValueError(f"The {role} Neo4j database has unexpected schema. Inspect the disposable database.")
+
+
+def reset_store(driver, role):
+    driver.execute_query("MATCH (n) DETACH DELETE n", database_="neo4j")
+    driver.execute_query("DROP CONSTRAINT n10s_unique_uri IF EXISTS", database_="neo4j")
+    constraints, indexes = schema(driver)
+    if count_nodes(driver) or constraints or indexes:
+        raise ValueError(f"The {role} Neo4j database still has data or user schema after reset.")
 
 
 def verify_taxonomy(driver, expected, separator):
@@ -166,23 +204,23 @@ def execute(args):
     run = indexer.operator_directory(args.run)
     plugins = indexer.operator_directory(args.plugins)
     checkout = indexed.preflight.PROJECT.parent
-    login_inputs = {}
+    protected_trees = (bundle, run, plugins, checkout)
+    if args.plan and (args.source_env is not None or args.target_env is not None):
+        raise ValueError("Omit --source-env and --target-env for --plan.")
+    logins = {}
     for number, role in enumerate(("source", "target"), start=1):
         if args.plan:
-            login_inputs[role] = (f"NEO4J_URI=bolt://127.0.0.1:{number}\n"
-                                  "NEO4J_USERNAME=neo4j\nNEO4J_PASSWORD=plan-only\n").encode("utf-8")
+            logins[role] = (f"bolt://127.0.0.1:{number}", ("neo4j", "plan-only"))
             continue
         path = getattr(args, f"{role}_env")
         if path is None:
             raise ValueError("A live rehearsal requires --source-env and --target-env.")
-        parent = indexer.operator_directory(path.parent)
-        if parent.is_relative_to(bundle) or parent.is_relative_to(checkout):
-            raise ValueError(f"Keep the {role} login outside the release and checkout.")
-        login_inputs[role] = indexer.read_operator_file(path)
-    logins = {role: store_login(content, role) for role, content in login_inputs.items()}
+        if any(indexer.selector.path_uses_root(path, root) for root in protected_trees):
+            raise ValueError(f"Keep the {role} login outside the release, checkout and other inputs.")
+        logins[role] = store_login(indexer.read_operator_file(path), role)
     if logins["source"][0] == logins["target"][0]:
         raise ValueError("Use different loopback ports for the source and target.")
-    for protected in (bundle, run, plugins, checkout):
+    for protected in protected_trees:
         indexer.protect_output_paths([args.work], [args.index], protected)
     work = indexer.operator_directory(args.work.parent) / args.work.name
     commit, config, outputs, skill, records = verified_inputs(bundle, args.index, run, preview=args.preview)
@@ -209,18 +247,20 @@ def execute(args):
         scratch = Path(resources.enter_context(TemporaryDirectory(prefix="driver-", dir=work)))
         skill_receipt = snapshot_skill(bundle, scratch, skill, preview=args.preview)
         command = [sys.executable, "-B", str(scratch / indexed.DRIVER), "--config", str(plan), "--only", STEPS]
-        drivers = {}
+        drivers, database_ids = {}, set()
         for role, (address, auth) in logins.items():
             if not args.plan:
                 from neo4j import GraphDatabase
 
                 driver = resources.enter_context(GraphDatabase.driver(address, auth=auth,
                                                                        connection_timeout=2, max_transaction_retry_time=0))
-                check_empty_store(driver, role)
+                database_id = check_empty_store(driver, role)
+                if database_id in database_ids:
+                    raise ValueError("The loopback ports lead to the same Neo4j database.")
+                database_ids.add(database_id)
                 drivers[role] = driver
-            login = work / f"{role}.env"
-            write_login(login, login_inputs[role])
-            resources.callback(login.unlink, missing_ok=True)
+            login = scratch / f"{role}.env"
+            write_login(login, address, auth)
             config["neo4j_env" if role == "source" else "target_env"] = str(login)
         plan.write_bytes(indexer.document_bytes(config))
         subprocess.run(command + ["--plan"], cwd=scratch, env=env, check=True)
@@ -233,10 +273,12 @@ def execute(args):
             for role, driver in drivers.items():
                 evidence[role] = {"q01a_rows": verify_taxonomy(driver, expected, config["separator"])}
             for role, driver in drivers.items():
-                driver.execute_query("MATCH (n) DETACH DELETE n", database_="neo4j")
-                if count_nodes(driver):
-                    raise ValueError(f"The {role} Neo4j database still has nodes after reset.")
+                verify_reset_scope(driver, role)
+            for role, driver in drivers.items():
+                reset_store(driver, role)
                 evidence[role]["after_reset_nodes"] = 0
+                evidence[role]["after_reset_constraints"] = 0
+                evidence[role]["after_reset_user_indexes"] = 0
     (work / "rehearsal.json").write_bytes(indexer.document_bytes(evidence))
 
 

@@ -74,7 +74,7 @@ uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigrap
 
 The command copies the verified index to `package-index.json`. It keeps the original manifests, catalogs and shapes under `source-records/` and writes the reversible RDF copy under `derived/`. The two projection steps use that copy with the original shapes.
 
-Read `indexed-projection.json` for the source commit, the input and output hashes, and the tools used. The projection manifest records the ROBOT and ELK versions specified in the reference profile. The completion receipt binds the effective profile, the committed operator scripts, the exact jar, and the receipt for the staged driver. The command writes it after both steps pass and their manifests agree with the selected inputs. Retention checks the profile and script hashes against the indexed Git tree. A failed run can leave diagnostic files without this record. Use a new directory for each retry. The clean-store load, comparison and reset rehearsal remains outstanding.
+Read `indexed-projection.json` for the source commit, the input and output hashes, and the tools used. The projection manifest records the ROBOT and ELK versions specified in the reference profile. The completion receipt binds the effective profile, the committed operator scripts, the exact jar, and the receipt for the staged driver. The command writes it after both steps pass and their manifests agree with the selected inputs. Retention checks the profile and script hashes against the indexed Git tree. A failed run can leave diagnostic files without this record. Use a new directory for each retry. The live procedures below check loading, comparison and reset against the selected package.
 
 The driver writes an advisory statement and an omission list in `projection/graph-type.cypher`. It generates that file without sending the statement to Neo4j. Applying graph types requires Neo4j Enterprise Edition with Cypher 25. Neo4j introduced graph types in 2026.02 and made them generally available in 2026.06. A graph type constrains only its listed elements. Check the omissions before you rely on a constraint in the graph. [Neo4j Graph Type reference](https://neo4j.com/docs/cypher-manual/25/schema/graph-types/)
 
@@ -108,9 +108,9 @@ Use the same source checkout as the offline run. The retention command checks th
 Use the source checkout, bundle, index and output directory from the verified file-only run. Keep that output in its original directory. Install Python 3.11 or later and uv.
 
 1. Prepare two fresh, disposable Neo4j Community 2025.06.2 servers outside the checkout and package. Bind each to `127.0.0.1` on a different Bolt port. Reserve both servers for this rehearsal.
-2. Install the pinned n10s and APOC Core jars on the source server. Leave both plugins off the target server. [Plugin downloads and checksums](../../skills/ontology-to-lpg/references/running.md)
-3. Create two private login files outside the checkout and package. Give each file the server's `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD`, and `NEO4J_DATABASE=neo4j` as separate key-value lines. Set `source_env` and `target_env` to their paths.
-4. Set `bundle`, `index` and `output` to the inputs from the file-only run. Set `plugins` to the directory of pinned jars and `neo4j_work` to a new directory outside the checkout and inputs.
+2. Install the pinned n10s and APOC Core jars on the source server. Apply the source server settings in the plugin instructions before starting it. Leave both plugins off the target server. [Plugin downloads, checksums and server settings](../../skills/ontology-to-lpg/references/running.md)
+3. Create two private login files outside the checkout and package. Give each file the server's `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD`, and `NEO4J_DATABASE=neo4j` as separate key-value lines. Use unquoted values without leading or trailing spaces. Set `source_env` and `target_env` to their paths.
+4. Set `bundle`, `index` and `output` to the inputs from the file-only run. Set `plugins` to the source server's plugin directory and `neo4j_work` to a new directory outside the checkout and inputs.
 5. Run the command. Add `--preview` for a marked preview. For a file-only check, omit both login options and add `--plan`.
 
 ```sh usage=ds_business_process/batches/B72-release-package-inputs/rehearse_neo4j.py
@@ -120,7 +120,7 @@ uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigrap
     --source-env "$source_env" --target-env "$target_env"
 ```
 
-The command checks that both databases are empty. It loads and checks the source graph, verifies its module tags and copies it to the target. The driver compares the source and copy. Both databases must return the saved answer for the Core parent-child question. The command then deletes the rehearsal data and verifies that each database is empty. Keep `rehearsal.json` and the projection reports for release review. Dispose of both test servers after the run.
+The command checks that the endpoints lead to two distinct databases with no data, constraints or user indexes. It loads and checks the source graph, verifies its module tags and copies it to the target. The driver compares the source and copy. Both databases must return the saved answer for the Core parent-child question. The command then deletes the rehearsal data and removes the URI uniqueness constraint it created. It verifies that each database has no data, constraints or user indexes. Keep `rehearsal.json` and the projection reports for release review. Dispose of both test servers after the run.
 
 The second local database rehearses the copy step for an enterprise environment. The target environment and Databricks have their own operating procedures.
 

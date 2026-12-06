@@ -27,7 +27,7 @@ def test_stages_only_pinned_plugins(tmp_path, monkeypatch):
 
 
 def sample_login(address):
-    return f"NEO4J_URI={address}\nNEO4J_USERNAME=neo4j\nNEO4J_PASSWORD=sample\n".encode()
+    return f"NEO4J_URI={address}\nNEO4J_USERNAME=neo4j\nNEO4J_PASSWORD=sample\nNEO4J_DATABASE=neo4j\n".encode()
 
 
 @pytest.mark.parametrize("address", [
@@ -44,7 +44,20 @@ def test_refuses_duplicate_login_keys_and_non_rehearsal_database():
     with pytest.raises(ValueError, match="Invalid target login entry"):
         rehearsal.store_login(content + b"NEO4J_URI=bolt://127.0.0.1:7688\n", "target")
     with pytest.raises(ValueError, match="disposable neo4j database"):
-        rehearsal.store_login(content + b"NEO4J_DATABASE=other\n", "target")
+        rehearsal.store_login(content.replace(b"NEO4J_DATABASE=neo4j", b"NEO4J_DATABASE=other"), "target")
+
+
+@pytest.mark.parametrize("value", [b" secret", b"secret ", b'"secret', b"secret'"])
+def test_refuses_ambiguous_credentials(value):
+    login = sample_login("bolt://127.0.0.1:7687").replace(b"PASSWORD=sample", b"PASSWORD=" + value)
+    with pytest.raises(ValueError, match="nonempty unquoted"):
+        rehearsal.store_login(login, "source")
+
+
+def test_refuses_login_without_explicit_database():
+    login = sample_login("bolt://127.0.0.1:7687").replace(b"NEO4J_DATABASE=neo4j\n", b"")
+    with pytest.raises(ValueError, match="and NEO4J_DATABASE"):
+        rehearsal.store_login(login, "source")
 
 
 def test_taxonomy_checks_the_indexed_answer(monkeypatch):
@@ -95,11 +108,12 @@ def rehearsal_args(tmp_path, monkeypatch):
 def test_plan_checks_files_without_opening_stores(rehearsal_args, monkeypatch):
     args = rehearsal_args
     work = args.work
+    args.source_env = args.target_env = None
     monkeypatch.setitem(sys.modules, "neo4j", None)
 
     def checked_plan(command, *, cwd, env, check):
         assert command[-3:] == ["--only", rehearsal.STEPS, "--plan"] and check
-        assert (work / "source.env").is_file() and (work / "target.env").is_file()
+        assert (cwd / "source.env").is_file() and (cwd / "target.env").is_file()
         driver = Path(command[2])
         assert driver.name == "run_projection.py" and driver.is_relative_to(cwd)
         assert cwd.parent == work
@@ -122,7 +136,24 @@ def test_live_rehearsal_refuses_the_same_port(rehearsal_args):
     assert not args.work.exists()
 
 
-@pytest.mark.parametrize("target_state", ["populated", "plugin", "different", "matches"])
+def test_plan_refuses_login_arguments(rehearsal_args):
+    with pytest.raises(ValueError, match="Omit --source-env"):
+        rehearsal.execute(rehearsal_args)
+    assert not rehearsal_args.work.exists()
+
+
+def test_rehearsal_refuses_login_path_that_passes_through_bundle(rehearsal_args):
+    args = rehearsal_args
+    args.plan = False
+    link = args.bundle / "login-directory"
+    link.symlink_to(args.source_env.parent, target_is_directory=True)
+    args.source_env = link / args.source_env.name
+    with pytest.raises(ValueError, match="outside the release"):
+        rehearsal.execute(args)
+    assert not args.work.exists()
+
+
+@pytest.mark.parametrize("target_state", ["populated", "plugin", "different", "matches", "alias", "schema", "extra-schema"])
 def test_live_rehearsal_checks_both_stores_before_load_and_reset(rehearsal_args, monkeypatch, target_state):
     args = rehearsal_args
     args.plan = False
@@ -134,6 +165,8 @@ def test_live_rehearsal_checks_both_stores_before_load_and_reset(rehearsal_args,
             self.source = source
             self.nodes = int(not source and target_state == "populated")
             self.reset = False
+            self.constraints = [] if source or target_state != "schema" else [
+                {"name": "already_exists", "type": "UNIQUENESS", "labelsOrTypes": ["Data"], "properties": ["id"]}]
 
         def __enter__(self):
             return self
@@ -143,7 +176,16 @@ def test_live_rehearsal_checks_both_stores_before_load_and_reset(rehearsal_args,
 
         def execute_query(self, query, **params):
             assert params["database_"] == "neo4j"
-            if query.startswith("SHOW PROCEDURES"):
+            if query.startswith("CALL db.info"):
+                records = [{"id": "source-id" if self.source or target_state == "alias" else "target-id", "name": "neo4j"}]
+            elif query.startswith("SHOW CONSTRAINTS"):
+                records = self.constraints
+            elif query.startswith("SHOW INDEXES"):
+                records = []
+            elif query.startswith("DROP CONSTRAINT"):
+                self.constraints = []
+                records = []
+            elif query.startswith("SHOW PROCEDURES"):
                 procedures = rehearsal.SOURCE_PROCEDURES if self.source or target_state == "plugin" else []
                 records = [{"name": name} for name in procedures]
             elif query.startswith("MATCH (child"):
@@ -172,6 +214,9 @@ def test_live_rehearsal_checks_both_stores_before_load_and_reset(rehearsal_args,
         if command[-1] != "--plan":
             for store in stores.values():
                 store.nodes = 2
+                label = "Data" if target_state == "extra-schema" and not store.source else "Resource"
+                store.constraints = [{"name": "n10s_unique_uri", "type": "UNIQUENESS",
+                                      "labelsOrTypes": [label], "properties": ["uri"]}]
 
     monkeypatch.setitem(sys.modules, "neo4j", SimpleNamespace(GraphDatabase=SimpleNamespace(driver=connect)))
     monkeypatch.setattr(rehearsal.subprocess, "run", run)
@@ -179,13 +224,30 @@ def test_live_rehearsal_checks_both_stores_before_load_and_reset(rehearsal_args,
         rehearsal.execute(args)
         assert all(store.reset for store in stores.values())
         receipt = json.loads((args.work / "rehearsal.json").read_bytes())
-        assert receipt["source"] == receipt["target"] == {"q01a_rows": 1, "after_reset_nodes": 0}
+        assert receipt["source"] == receipt["target"] == {
+            "q01a_rows": 1, "after_reset_nodes": 0, "after_reset_constraints": 0, "after_reset_user_indexes": 0,
+        }
     else:
-        failure = {"populated": "not empty at start", "plugin": "must run without", "different": "q01a differs"}
+        failure = {"populated": "not empty at start", "plugin": "must run without", "different": "q01a differs",
+                   "alias": "same Neo4j database", "schema": "not empty at start", "extra-schema": "unexpected schema"}
         with pytest.raises(ValueError, match=failure[target_state]):
             rehearsal.execute(args)
         assert not any(store.reset for store in stores.values())
         assert not (args.work / "rehearsal.json").exists()
-    assert commands == (["--plan", rehearsal.STEPS] if target_state in {"different", "matches"} else [])
-    assert not list(args.work.glob("*.env"))
+    assert commands == (["--plan", rehearsal.STEPS] if target_state in {"different", "matches", "extra-schema"} else [])
+    assert not list(args.work.rglob("*.env"))
     assert args.source_env.is_file() and args.target_env.is_file()
+
+
+def test_plan_removes_credentials_after_a_partial_write(rehearsal_args, monkeypatch):
+    args = rehearsal_args
+    args.source_env = args.target_env = None
+
+    def interrupted_write(path, *_):
+        path.write_bytes(b"partial test credential")
+        raise OSError("write interrupted")
+
+    monkeypatch.setattr(rehearsal, "write_login", interrupted_write)
+    with pytest.raises(OSError, match="write interrupted"):
+        rehearsal.execute(args)
+    assert not list(args.work.rglob("*.env"))
