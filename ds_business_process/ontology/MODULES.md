@@ -130,7 +130,7 @@ proc:DSBP-P-000427
 
 ### Value Stream and Integration
 
-Deal Negotiation and Capture is a step in the Commercial Hydrocarbon Lifecycle. It realizes the Trade Capture process in Core. Integration identifies `consumes` as contextual placement. Use declared production to identify an owning process under the product placement rule. [Value Stream](value-stream/README.md) · [Integration](../batches/B63-integration/README.md)
+Deal Negotiation and Capture is a step in the Commercial Hydrocarbon Lifecycle. It realizes the Trade Capture process in Core. Integration identifies `consumes` as contextual placement. Use declared production to identify an owning process under the product placement rule. [Value Stream](value-stream/README.md) · [Placement guide](integration/placement.md) · [Source authority guide](integration/authority.md)
 
 <!-- module: value-stream -->
 ```turtle parse

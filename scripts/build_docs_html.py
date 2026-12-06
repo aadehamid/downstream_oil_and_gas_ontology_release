@@ -167,6 +167,14 @@ def all_pages():
                               scope="DS_Business_Process modeling")
     vocabulary_guide.update(guide="ds_business_process/best-practices/README.md", legacy_decision_nav=False)
     out.append(vocabulary_guide)
+    for document, lead in {
+        "authority": "Review evidence and locate an adopted definition source or official wording.",
+        "placement": "Read context and ownership in the process placement links.",
+    }.items():
+        spec = single(f"ds_business_process/ontology/integration/{document}.md", lead,
+                      scope="DS_Business_Process Integration")
+        spec.update(guide="ds_business_process/ontology/MODULES.md", legacy_decision_nav=False)
+        out.append(spec)
     for source, lead in {
         "regression/README.md": "Run the saved competency questions against an assembled package.",
         "validation/SHACL.md": "Check the release and its combined package shapes.",

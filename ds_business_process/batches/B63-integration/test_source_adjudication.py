@@ -138,6 +138,27 @@ def test_measure_placement_counterexamples_match_shape_focus_nodes(produce_kind_
     assert found == {row[0] for row in expected}
 
 
+def test_placement_kinds_apply_to_declared_provider_properties():
+    ontology = PROJECT / "ontology"
+    data = Graph().parse(ontology / "integration/integration.ttl")
+    shapes = Graph().parse(ontology / "integration/integration-shapes.ttl")
+    providers = {
+        "kpi": {"informsProcess", "isMeasureOf"},
+        "market-data": {"priceOf", "region", "seriesOf"},
+        "lane": {"officeLane"},
+        "value-stream": {"consumes", "measureLink", "produces", "realizes", "usesCapability"},
+    }
+    expected = {DS[name]: DS["placement-kind/owning-process" if name == "produces" else "placement-kind/context"]
+                for names in providers.values() for name in names}
+    assert set(data.subject_objects(DS.placementKind)) == set(expected.items())
+    placement_shape = DS["modules/integration/shapes/PlacementClaims"]
+    assert set(shapes.objects(placement_shape, SH.targetNode)) == expected.keys()
+    for module, names in providers.items():
+        graph = Graph().parse(ontology / module / f"{module}.ttl")
+        for name in names:
+            assert (DS[name], RDF.type, OWL.ObjectProperty) in graph
+
+
 def test_declared_placement_counts_distinguish_zero_use_from_production():
     query = (PROJECT / "regression/queries/q38b-placement-kinds.rq").read_text(encoding="utf-8")
     data = Graph().parse(PROJECT / "ontology/integration/integration.ttl")
