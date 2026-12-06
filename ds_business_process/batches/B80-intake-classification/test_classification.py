@@ -2,7 +2,9 @@
 
 from ds_business_process.intake import classification as CLASSIFICATION
 from ds_business_process.intake import catalogue, checker as check, page, rules, workbook
-from ds_business_process.intake.answers import Intake
+from ds_business_process.intake.answers import AnswersError, Intake
+
+import pytest
 
 BASE = "https://w3id.org/ds-bp/ontology/"
 ANALYSIS = BASE + "measure-role/analysis"
@@ -79,6 +81,42 @@ def test_sparse_role_reasons_use_workbook_row_positions(tmp_path):
         ]
         response[CLASSIFICATION.ROLE_REASONS][2] = "The benchmark compares facilities."
         assert not CLASSIFICATION.answer_errors(response, lists["processes"])
+
+
+def test_workbook_preserves_slots_when_a_row_is_deleted_or_past_the_default(tmp_path):
+    cat = CLASSIFICATION.apply(catalogue.load())
+    lists = fixture_data()["lists"]
+    roles, reasons = CLASSIFICATION.MEASURE_ROLES, CLASSIFICATION.ROLE_REASONS
+    supplied = {
+        "4.1": "yes",
+        roles: [ANALYSIS, "", "", "", "", BENCHMARK],
+        reasons: ["Uses observed performance.", "", "", "", "", "Compares performance across sites."],
+    }
+    intake = Intake(form="kpi-intake", catalogue_version=cat.version, answers=supplied)
+    built = workbook.build(cat, lists, intake=intake)
+    sheet = built[workbook.sheet_title(cat.section("4"))]
+    keys = {cell.value: cell.row for cell in sheet["G"]}
+    sheet.delete_rows(keys[f"{roles}#2"])
+    path = tmp_path / "sparse-roles.xlsx"
+    workbook.save(built, path)
+    returned = workbook.read(path, cat, lists).answers
+    assert returned[roles] == supplied[roles]
+    assert returned[reasons] == supplied[reasons]
+
+
+@pytest.mark.parametrize("suffix", ["1", "01", "abc"])
+def test_workbook_rejects_duplicate_or_malformed_position_keys(tmp_path, suffix):
+    cat = CLASSIFICATION.apply(catalogue.load())
+    lists = fixture_data()["lists"]
+    built = workbook.build(cat, lists)
+    sheet = built[workbook.sheet_title(cat.section("4"))]
+    roles = CLASSIFICATION.MEASURE_ROLES
+    second = next(cell for cell in sheet["G"] if cell.value == f"{roles}#2")
+    second.value = f"{roles}#{suffix}"
+    path = tmp_path / "bad-keys.xlsx"
+    workbook.save(built, path)
+    with pytest.raises(AnswersError, match="repeats answer row key|invalid answer row key"):
+        workbook.read(path, cat, lists)
 
 
 def test_measured_process_compares_with_the_selected_step_and_other_uses():

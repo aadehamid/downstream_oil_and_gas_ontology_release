@@ -465,6 +465,7 @@ def _resolve(cat, lists, intake):
     rule of rules.py, and a sentence for each answer stored under an addition the ontology has since gained. The
     file itself is not changed."""
     answers, notes = dict(intake.answers), []
+    positional_parents = {question["per"] for question in cat.questions if "per" in question}
     for question in cat.questions_of(intake.form):
         if question["type"] not in CHOICE_TYPES or question.get("source") not in SETTINGS_LISTS or question["id"] not in answers:
             continue
@@ -476,7 +477,7 @@ def _resolve(cat, lists, intake):
                 value, gained = known[value]
                 if gained:
                     notes.append(f'{question["id"]}: "{labels[value]}" is now in the ontology; the answer was read as that entry.')
-            if value not in read or "per" in question:
+            if value not in read or "per" in question or question["id"] in positional_parents:
                 read.append(value)
         answers[question["id"]] = rules.as_answer(question, read)
     return dataclasses.replace(intake, answers=answers), notes

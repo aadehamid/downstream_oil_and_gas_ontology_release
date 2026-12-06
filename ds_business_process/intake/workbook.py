@@ -30,6 +30,7 @@ OTHER_FORMS = [f for f in FORMS if f != "kpi-intake"]    # each has one sheet, n
 HEADERS = ("No.", "Question", "Asked of", "Answer", "Why we ask", "Example answer")
 ANSWER_COLUMN, SECOND_COLUMN, KEY_COLUMN = 4, 5, 7     # D holds the answer, E a second value, G the row's key
 WIDTHS = {"A": 11, "B": 52, "C": 22, "D": 48, "E": 40, "F": 48}
+MAX_EXCEL_ROWS = 1_048_576
 FIXED_DATE = datetime.datetime(2026, 11, 11)           # the file's own "created" date, so it does not change per build
 
 
@@ -39,12 +40,12 @@ def sheet_title(section):
     return re.sub(r"[\[\]:*?/\\]", "", f'{section["id"]} {name}')[:31]
 
 
-def _rows_of(cat, question):
+def _rows_of(cat, question, minimum=0):
     """The answer rows of a question: (key, number shown, text shown)."""
     rows = []
     if question["type"] in MANY_TYPES:
         count = question.get("rows") or cat.by_id.get(question.get("per"), {}).get("rows") or DEFAULT_ROWS
-        for n in range(1, count + 1):
+        for n in range(1, max(count, minimum) + 1):
             text = question["text"] if n == 1 else f'Another answer to {question["id"]}'
             if "per" in question:
                 text = question["text"] if n == 1 else f'{question["id"]} for answer {n} of {question["per"]}'
@@ -124,7 +125,12 @@ def build(cat, lists, examples=None, intake=None, others=None):
         validations = {}
         for question in cat.questions_of(section=section["id"]):
             answer = rules.positions(held, question["id"])
-            for n, (key, number, text) in enumerate(_rows_of(cat, question)):
+            capacity = len(answer)
+            parent = question.get("per", question["id"])
+            for peer in cat.questions:
+                if peer["id"] == parent or peer.get("per") == parent:
+                    capacity = max(capacity, len(rules.positions(held, peer["id"])))
+            for n, (key, number, text) in enumerate(_rows_of(cat, question, capacity)):
                 row += 1
                 first = n == 0
                 put(ws, row, 1, number)
@@ -350,19 +356,28 @@ def read(path, cat, lists, form="kpi-intake"):
                 if first or second:
                     intake.consulted[key[8:]] = {"date": first, "outcome": second}
             else:
-                base, _, index = key.partition("#")
-                collected.setdefault(base, []).append((int(index) if index.isdigit() else 0, first))
+                base, separator, index = key.partition("#")
+                if separator and (not re.fullmatch(r"[1-9][0-9]{0,6}", index) or int(index) > MAX_EXCEL_ROWS):
+                    raise AnswersError(f"{path} has an invalid answer row key: {key}")
+                slot = int(index) if separator else 0
+                found = collected.setdefault(base, {})
+                if slot in found:
+                    raise AnswersError(f"{path} repeats answer row key: {key}")
+                found[slot] = first
     if not collected and form == "kpi-intake":
         raise AnswersError(f"{path} holds no answer rows: column G, which names each row, is missing or empty")
     for base, found in collected.items():
         question = cat.by_id.get(base.removesuffix(".detail"))
-        texts = [text for _, text in sorted(found)]
-        while texts and not texts[-1]:
-            texts.pop()
         if question is None or cat.form_of(question) != form:
-            if texts:
+            if any(found.values()):
                 intake.unknown_keys.append(base)
             continue
+        many = question["type"] in MANY_TYPES and not base.endswith(".detail")
+        if (many and 0 in found) or (not many and set(found) != {0}):
+            raise AnswersError(f"{path} has the wrong answer row keys for {base}")
+        texts = [found.get(slot, "") for slot in range(1, max(found) + 1)] if many else [found[0]]
+        while texts and not texts[-1]:
+            texts.pop()
         if not texts:
             continue
         if base.endswith(".detail"):
