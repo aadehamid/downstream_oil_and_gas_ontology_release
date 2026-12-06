@@ -215,3 +215,21 @@ def test_a_broader_pricing_location_stays_inside_the_location_scheme(child, pare
     conforms, _, report = validate(graph, shacl_graph=Graph().parse(SHAPES), inference="none")
     assert not conforms
     assert "Only a pricing location can name a broader pricing location" in report
+
+
+@pytest.mark.parametrize(("price", "region"), [
+    ("benchmark/chicago-cbob", "chicago"),
+    ("benchmark/chicago-ulsd", "chicago"),
+    ("price/chi-cbob-wolvy-cash", "chicago-wolverine"),
+    ("price/chi-ulsd-wolvy-cash", "chicago-wolverine"),
+    ("price/group-3-ulsd-cash", "group-3"),
+    ("price/group-3-suboctane-cash", "group-3"),
+    ("benchmark/usgc-cbob", "usgc"),
+    ("benchmark/usgc-colonial-cbob", "usgc-colonial-pasadena"),
+])
+def test_cash_assessments_keep_their_published_location(price, region):
+    graph = market_graph()
+    definition = DS[price]
+    assert set(graph.objects(definition, DS.priceBasis)) == {DS["price-basis/physical-assessment"]}
+    assert set(graph.objects(definition, DS.region)) == {DS[f"region/{region}"]}
+    assert (definition, RDF.type, DS.SimplePriceDifferential) not in graph
