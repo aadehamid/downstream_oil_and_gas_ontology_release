@@ -14,3 +14,4 @@ scripts/doc_snippets_parts/run.py,migrate-as-is,as-is,scripts/doc_snippets_parts
 scripts/doc_snippets_parts/static.py,migrate-as-is,as-is,scripts/doc_snippets_parts/static.py,Keep the repository's documentation validation code and tests.,GOAL.md done line 5,,,,
 scripts/docs_template.html,migrate-as-is,as-is,scripts/docs_template.html,Keep the shared offline documentation template.,GOAL.md done line 5,,,,
 scripts/no-links/sitecustomize.py,migrate-as-is,as-is,scripts/no-links/sitecustomize.py,Keep the helper for rehearsals on filesystems without symbolic links.,GOAL.md done line 5,,,,
+README.md,migrate-generalized,generalized,ds_business_process/README.md,Carry the predecessor release entry point into the reference build by linking the packaged readers and the checked source commands.,GOAL.md done line 5,,,,
