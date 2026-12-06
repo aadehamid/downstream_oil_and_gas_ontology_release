@@ -283,15 +283,15 @@ def source_lists(graphs: dict[str, Graph]) -> dict:
     }
 
 
-def reference_table_lists(source: Path, graphs: dict[str, Graph]) -> dict:
+def reference_table_lists(graphs: dict[str, Graph]) -> dict:
     """Offer the types and fields that the reference-table workflow accepts."""
-    from kpi_store.change import new_module
+    from ds_business_process.intake import reference_choices
 
-    held = new_module.Release(source, graphs=graphs, namespace=str(DS))
-    classes = new_module.offered_classes(held)
+    held = reference_choices.ReferenceSchema(graphs, namespace=str(DS))
+    classes = reference_choices.offered_classes(held)
     return {
         "classes": unique_items(classes, limit=200),
-        "properties": unique_items(new_module.offered_properties(held, classes), limit=200),
+        "properties": unique_items(reference_choices.offered_properties(held, classes), limit=200),
     }
 
 
@@ -387,7 +387,7 @@ def build(source: Path, reviewed_index: Path, *, preview: bool = False) -> dict:
     lists.update(module_lists(graphs["organization"], graphs["kpi"], graphs["system"], graphs["value-stream"]))
     lists.update(source_lists(graphs))
     lists.update(deployment_lists(graphs, lists["sources"]))
-    lists.update(reference_table_lists(source, graphs))
+    lists.update(reference_table_lists(graphs))
     lists["modules"] = [{"id": name, "label": name} for name in sorted(inputs)]
     lists["areas-and-modules"] = [
         {"id": row["id"], "label": f'Business area: {row["label"]}'}

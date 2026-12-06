@@ -2,7 +2,9 @@
 
 Use the browser form or Excel workbook to record a measure or request a change to
 the ontology. See the [offline guide](how-to-use-the-form.html) for the steps.
-Build and check the pack from the repository that produced the release.
+Build the pack from the 1.0 source and the selected release packages. The
+answer checker still needs the full repository while its 1.2 validation code
+is being migrated.
 
 ## Build the pick lists
 

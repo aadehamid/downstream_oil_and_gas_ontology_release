@@ -281,7 +281,7 @@ def test_retired_process_domain_does_not_flow_to_live_choices_or_rollups(graphs)
 
 
 
-def test_reference_table_choices_use_the_selected_neutral_schema(tmp_path):
+def test_reference_table_choices_use_the_selected_neutral_schema():
     graph = Graph()
     graph.bind("dsbp", DS)
     for cls in (DS.RecordedClass, DS.UnusedClass):
@@ -295,7 +295,7 @@ def test_reference_table_choices_use_the_selected_neutral_schema(tmp_path):
         graph.add((field, RDFS.domain, domain))
         graph.add((field, RDFS.range, XSD.integer))
 
-    lists = BUILD.reference_table_lists(tmp_path, {"lane": graph})
+    lists = BUILD.reference_table_lists({"lane": graph})
     assert lists["classes"] == [
         {"id": str(DS.RecordedClass), "label": "Recorded class (dsbp:RecordedClass)", "module": "lane"},
     ]

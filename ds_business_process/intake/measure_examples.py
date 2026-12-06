@@ -4,7 +4,7 @@ import re
 import tomllib
 
 from ds_business_process.intake import classification
-from kpi_store.intake.answers import Intake
+from ds_business_process.intake.answers import Intake
 
 SPEC = "examples/examples.toml"
 DATE = "2026-11-11"

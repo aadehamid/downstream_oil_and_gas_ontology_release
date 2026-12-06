@@ -9,8 +9,10 @@ HERE = Path(__file__).resolve().parent
 if __name__ == "__main__" and not __package__:
     sys.path.insert(0, str(HERE.parents[1]))
 
-from ds_business_process.intake import build_picklists, classification, measure_examples
-from kpi_store.intake import answers, build as guide, catalogue, examples, page, picklists, workbook
+from ds_business_process.intake import (
+    answers, build_picklists, catalogue, classification, example_column, guide,
+    measure_examples, page, picklist_settings, workbook,
+)
 
 INPUTS = ("README.md", "catalogue.toml", "settings.toml", "answers.schema.json", "how-to-use-the-form.html")
 HTML = "kpi-intake-form.html"
@@ -23,7 +25,7 @@ EXAMPLES = (
     "examples/sample-products.new-module.json",
 )
 FILES = {
-    *INPUTS, *EXAMPLES, measure_examples.SPEC, HTML, XLSX, picklists.FILE, guide.EXPLAINER, guide.ARCHITECT,
+    *INPUTS, *EXAMPLES, measure_examples.SPEC, HTML, XLSX, picklist_settings.FILE, guide.EXPLAINER, guide.ARCHITECT,
 }
 
 
@@ -31,7 +33,7 @@ def load_selection(source, index, *, preview=False):
     """Load the questions and build their choices from the selected packages."""
     cat = classification.apply(catalogue.load(HERE))
     built = build_picklists.build(source, index, preview=preview)
-    picklists.apply_settings(built, cat.pick_lists)
+    picklist_settings.apply_settings(built, cat.pick_lists)
     return cat, built
 
 
@@ -51,12 +53,12 @@ def render(source, index, output, *, preview=False, verify=False):
     filled = measure_examples.build(outputs[measure_examples.SPEC], cat, built)
     illustrated_keys = {key for intake in filled.values() for key in intake.answers}
     column = {
-        key: value for key, value in examples.example_column(cat, built["lists"], filled.values()).items()
+        key: value for key, value in example_column.example_column(cat, built["lists"], filled.values()).items()
         if key in illustrated_keys
     }
     for name, intake in filled.items():
         outputs[f"examples/{name}.json"] = answers.dumps(intake).encode("utf-8")
-    outputs[picklists.FILE] = picklists.dumps(built).encode("utf-8")
+    outputs[picklist_settings.FILE] = picklist_settings.dumps(built).encode("utf-8")
     outputs[HTML] = page.render(cat, built, column).encode("utf-8")
     outputs[guide.EXPLAINER] = guide.explainer_text(cat).encode("utf-8")
     outputs[guide.ARCHITECT] = guide.architect_text(

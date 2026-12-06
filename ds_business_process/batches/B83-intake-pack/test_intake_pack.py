@@ -4,8 +4,7 @@ import json
 
 import pytest
 
-from ds_business_process.intake import classification, render_pack
-from kpi_store.intake import answers, build, catalogue
+from ds_business_process.intake import answers, catalogue, classification, guide, render_pack
 from openpyxl import load_workbook
 
 
@@ -32,10 +31,11 @@ def test_offline_form_and_workbook_share_the_release_choices(tmp_path, monkeypat
     assert '"catalogue_version":"dsbp-1.0"' in html
     assert classification.MARKET in html
     assert "w3id.org/mpc/ontology" not in html
+    assert 'name="generator" content="ds_business_process/intake/render_pack.py"' in html
     assert "with HOW-TO-UPDATE.md" not in html
     assert "before authoring the change" in html
-    respondent = (output / build.EXPLAINER).read_text()
-    architect = (output / build.ARCHITECT).read_text()
+    respondent = (output / guide.EXPLAINER).read_text()
+    architect = (output / guide.ARCHITECT).read_text()
     assert cat.explainer["block"][2]["p"] in respondent and cat.explainer["block"][2]["p"] in html
     assert "reporting cadence" in architect.lower() and "dsbp:grain" in architect
     assert "python -m kpi_store.intake build" not in architect
@@ -51,7 +51,7 @@ def test_offline_form_and_workbook_share_the_release_choices(tmp_path, monkeypat
                                "answers": {"4.1": "yes", classification.MEASURE_NATURE: classification.MARKET}})
     assert record.answers[classification.MEASURE_NATURE] == classification.MARKET
     render_pack.render(source, index, output, verify=True)
-    for name in (render_pack.HTML, build.ARCHITECT, build.EXPLAINER, *render_pack.EXAMPLES):
+    for name in (render_pack.HTML, guide.ARCHITECT, guide.EXPLAINER, *render_pack.EXAMPLES):
         artifact = output / name
         original = artifact.read_bytes()
         artifact.write_text("stale", encoding="utf-8")
