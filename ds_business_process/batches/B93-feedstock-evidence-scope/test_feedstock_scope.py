@@ -1,4 +1,4 @@
-"""Verify the current Core snapshot and the feedstock survey boundary."""
+"""Verify the recorded B93 snapshot and the feedstock survey boundary in working Core."""
 
 import csv
 import hashlib

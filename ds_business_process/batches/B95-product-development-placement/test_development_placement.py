@@ -2,6 +2,7 @@
 
 from collections import Counter
 import csv
+import hashlib
 import importlib.util
 from pathlib import Path
 import runpy
@@ -36,7 +37,9 @@ def predecessor(builder):
     return builder.previous_batch().build()
 
 
-def test_working_core_and_migration_reproduce(tmp_path):
+@pytest.fixture(scope="module")
+def b95_snapshot(tmp_path_factory):
+    tmp_path = tmp_path_factory.mktemp("b95")
     files = {
         "--out": CORE, "--map-out": MIGRATION / "core-process-map.csv",
         "--approved-out": MIGRATION / "core-approved.txt", "--term-map-out": MIGRATION / "core-term-map.csv",
@@ -46,13 +49,26 @@ def test_working_core_and_migration_reproduce(tmp_path):
     paths = {flag: tmp_path / file.name for flag, file in files.items()}
     args = [arg for flag, file in paths.items() for arg in (flag, str(file))]
     subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *args], check=True)
-    for flag, path in paths.items():
-        assert path.read_bytes() == files[flag].read_bytes(), path.name
+    return paths
 
 
-def test_move_and_scope_are_the_only_graph_changes(predecessor):
+def test_b95_core_and_migration_reproduce_the_recorded_snapshot(b95_snapshot):
+    # B95 outputs recorded at 8851314, before the supplier scope correction.
+    expected = {
+        "core.ttl": "96f176dfbc5113aef9c313da508d18a0163b6ab9990e7e6f171b422f7811166d",
+        "core-process-map.csv": "da025cbc6b749e90234fc5cb6a6336e21b85810eaa264feb8058244bcb4f9e07",
+        "core-approved.txt": "ceb0c5606fb1041849c9fc3945e67bb9d7a7ea1fc4ab6e896e928fc3ca8522b2",
+        "core-term-map.csv": "2348870649aea4c4208097ba757bc750d3729e5b7007d3daee6592a4a9aa2a91",
+        "core-source-map.csv": "9419f2b14258f38b1115eba52676b2c675487e73b4137f62b848d1506a598fe1",
+        "core-fact-map.csv": "525a413be1ee59c1e69c0c6bf5c23ae66ea9eaa6afed090686764ba4d781dbc3",
+        "core-removals.txt": "05f7df059e6bee94fd0c9e381dfb60f4ea917d075a216b60bb770c8aa70311f4",
+    }
+    assert {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in b95_snapshot.values()} == expected
+
+
+def test_move_and_scope_are_the_only_graph_changes(predecessor, b95_snapshot):
     before = predecessor[0]
-    after = Graph().parse(CORE)
+    after = Graph().parse(b95_snapshot["--out"])
     assert set(after - before) == set(Graph().parse(HERE / "add.ttl"))
     assert set(before - after) == set(Graph().parse(HERE / "remove.ttl"))
     moved = {PROCESS[f"DSBP-P-{number:06}"] for number in range(492, 522)}
