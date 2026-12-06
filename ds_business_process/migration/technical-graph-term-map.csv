@@ -16,7 +16,7 @@ https://w3id.org/mpc/ontology/modules/technical-graph/Table,https://w3id.org/ds-
 https://w3id.org/mpc/ontology/modules/technical-graph/TechnicalObject,https://w3id.org/ds-bp/ontology/TechnicalObject,modified,Generalizes the kinds of recorded assets and builders used by a deployment.,
 https://w3id.org/mpc/ontology/modules/technical-graph/View,https://w3id.org/ds-bp/ontology/View,modified,Defines a data object specified by a query without naming a platform implementation.,
 https://w3id.org/mpc/ontology/modules/technical-graph/binds,,excluded,Binding assistant or report deployments to data stays in the company layer.,
-https://w3id.org/mpc/ontology/modules/technical-graph/builtBy,https://w3id.org/ds-bp/ontology/builtBy,modified,Records the builder plan that writes the object. An execution record establishes what a particular run wrote.,
+https://w3id.org/mpc/ontology/modules/technical-graph/builtBy,https://w3id.org/ds-bp/ontology/builtBy,modified,Records a builder plan designated to write the object. An execution record establishes what a particular run wrote.,
 https://w3id.org/mpc/ontology/modules/technical-graph/check-result/differs,https://w3id.org/ds-bp/ontology/check-result/differs,modified,Records an observed difference between compared results. Keep the comparison result distinct from a failed execution.,
 https://w3id.org/mpc/ontology/modules/technical-graph/check-result/fail,https://w3id.org/ds-bp/ontology/check-result/fail,modified,Reports an issue. Severity separately records whether that issue blocks the run.,
 https://w3id.org/mpc/ontology/modules/technical-graph/check-result/pass,https://w3id.org/ds-bp/ontology/check-result/pass,modified,Reports that the check found no issue without implying a pass for an absent result.,

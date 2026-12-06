@@ -8,17 +8,25 @@
 
 shp:AssetBuilder a sh:NodeShape ;
     sh:class dsbp:DataObject ;
-    sh:property [ sh:class dsbp:Builder ;
-            sh:nodeKind sh:IRI ;
-            sh:path dsbp:builtBy ] ;
+    sh:property shp:AssetBuilder-builder ;
     sh:targetSubjectsOf dsbp:builtBy .
+
+shp:AssetBuilder-builder a sh:PropertyShape ;
+    sh:class dsbp:Builder ;
+    sh:minCount 0 ;
+    sh:nodeKind sh:IRI ;
+    sh:path dsbp:builtBy .
 
 shp:AssetReplacement a sh:NodeShape ;
     sh:class dsbp:DataObject ;
-    sh:property [ sh:class dsbp:DataObject ;
-            sh:nodeKind sh:IRI ;
-            sh:path dcterms:replaces ] ;
+    sh:property shp:AssetReplacement-object ;
     sh:targetSubjectsOf dcterms:replaces .
+
+shp:AssetReplacement-object a sh:PropertyShape ;
+    sh:class dsbp:DataObject ;
+    sh:minCount 0 ;
+    sh:nodeKind sh:IRI ;
+    sh:path dcterms:replaces .
 
 shp:BuilderRun a sh:NodeShape ;
     sh:class prov:Activity ;
@@ -119,6 +127,7 @@ shp:SourceSystemLink a sh:NodeShape ;
 
 shp:SourceSystemLink-system a sh:PropertyShape ;
     sh:class dsbp:System ;
+    sh:minCount 0 ;
     sh:nodeKind sh:IRI ;
     sh:path dsbp:standsFor .
 
@@ -129,5 +138,6 @@ shp:CheckScope a sh:NodeShape ;
 
 shp:CheckScope-object a sh:PropertyShape ;
     sh:class dsbp:DataObject ;
+    sh:minCount 0 ;
     sh:nodeKind sh:IRI ;
     sh:path dsbp:checks .

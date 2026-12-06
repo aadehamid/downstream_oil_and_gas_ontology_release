@@ -1,6 +1,6 @@
 # Technical Graph recovery
 
-The recovered working graph and its shapes come from the verified preview. The manifest identifies the assembly and package bytes. The graph defines asset versions, builder runs and quality observations. The test fixture has synthetic runs and outputs. Operational records belong in the consuming project.
+The manifest records the verified preview used for recovery and the hashes of the current graph and shapes. The graph defines asset versions, builder runs and quality observations. The test fixture has synthetic runs and outputs. Operational records belong in the consuming project.
 
 Question 45 follows recorded derivations from a reported output to its input versions. The fixture also has a shared run that uses inputs without recording a derivation for one output. That output has no recorded input in the answer. The query can use a qualified derivation when the recorded activity matches the output's run. [PROV-O](https://www.w3.org/TR/prov-o/) · [PROV Constraints](https://www.w3.org/TR/prov-constraints/)
 

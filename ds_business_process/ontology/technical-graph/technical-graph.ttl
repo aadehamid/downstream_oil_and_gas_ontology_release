@@ -33,7 +33,7 @@ dsbp:builtBy a owl:ObjectProperty ;
     dcterms:source <https://openlineage.io/spec/2-0-2/OpenLineage.json> ;
     rdfs:domain dsbp:DataObject ;
     rdfs:range dsbp:Builder ;
-    skos:definition "A relationship from a data object to the designated builder whose runs produce or update it."@en .
+    skos:definition "A relationship from a data object to a designated builder whose runs produce or update it."@en .
 
 dsbp:checkResult a owl:ObjectProperty ;
     rdfs:label "check result"@en ;

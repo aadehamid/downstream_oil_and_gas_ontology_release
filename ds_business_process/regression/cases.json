@@ -328,6 +328,7 @@
       "q71-replaces",
       "q72-built-by"
     ],
+    "default_graph_shapes": ["technical-graph"],
     "fixtures": [
       "batches/B62-technical-graph/fixtures/asset-transition.ttl"
     ]
@@ -339,6 +340,7 @@
     "queries": [
       "q71b-replacement-cycles"
     ],
+    "default_graph_shapes": ["technical-graph"],
     "fixtures": [
       "batches/B62-technical-graph/fixtures/asset-transition.ttl",
       "regression/fixtures/replacement-cycle.ttl"

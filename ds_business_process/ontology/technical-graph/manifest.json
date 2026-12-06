@@ -26,8 +26,8 @@
   "triples": 259,
   "approved_by": null,
   "files": {
-    "technical-graph.ttl": "cac628ee391815c5a42aa7aa432b34c53bedcbdc6f23b2ec3bf5d7a40f0ae04a",
-    "technical-graph-shapes.ttl": "8f4a21a8ee151cba88f3b32bce0885d9a28eed1353534f8b579999f1181ae577"
+    "technical-graph.ttl": "c44bcec3b9499c8910fc547a7b169084acc1d5b026afc0c8c2eeff70ee4079fb",
+    "technical-graph-shapes.ttl": "9b415f0cbf9046e952b3bf7ffff521253daf6e5e554e986f04a391b59e694404"
   },
   "recovered_from": {
     "assembly_commit": "125061eadd2ad3a9909d12f0d16dc8e153fdea38",
