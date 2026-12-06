@@ -4,7 +4,7 @@ import json
 
 import pytest
 from rdflib import Graph, Literal, Namespace, URIRef
-from rdflib.namespace import OWL, RDF, SKOS
+from rdflib.namespace import OWL, RDF, SKOS, SH
 
 import replay_questions as replay
 
@@ -79,6 +79,22 @@ def test_apqc_queries_share_the_core_process_and_publication_boundary():
         actual = list(graph.query(query))
         assert len(actual) == len(rows)
         assert set(actual) == rows
+
+
+def test_wording_publication_does_not_share_its_landing_page_with_a_copy():
+    cases = json.loads((replay.REGRESSION / "cases.json").read_bytes())
+    case = cases["wording-publication"]
+    ontology = replay.PROJECT / "ontology"
+    modules = {module: Graph().parse(ontology / module / f"{module}.ttl") for module in case["modules"]}
+    shapes = {"integration": Graph().parse(ontology / "integration/integration-shapes.ttl")}
+    graph = replay.checked_graph(case, modules, shapes)
+    example = Namespace("https://example.org/wording-fixture/")
+    landing_page = URIRef("http://www.w3.org/ns/dcat#landingPage")
+    graph.set((example.htmlCopy, landing_page, example["official-page"]))
+
+    conforms, report, _ = replay.validate(graph, shacl_graph=shapes["integration"], inference="none")
+    assert not conforms
+    assert example["term"] in report.objects(None, SH.focusNode)
 
 
 def test_registry_refuses_duplicate_queries_and_missing_answers(tmp_path):

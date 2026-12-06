@@ -1,0 +1,13 @@
+# Which active Core concepts lack a nonblank English definition?
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX mod: <https://w3id.org/ds-bp/ontology/modules/>
+
+SELECT DISTINCT ?concept WHERE {
+  ?concept skos:inScheme mod:core .
+  FILTER NOT EXISTS { ?concept owl:deprecated true }
+  FILTER NOT EXISTS {
+    ?concept skos:definition ?definition .
+    FILTER(LANGMATCHES(LANG(?definition), "en") && REGEX(STR(?definition), "\\S"))
+  }
+}

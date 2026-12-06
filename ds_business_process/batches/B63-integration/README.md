@@ -4,7 +4,9 @@ The working ontology and shapes came from the verified 12-module preview. The ma
 
 A contextual placement records where a measure or other term applies. The module records an adopted definition source, an official wording publication and derivation of a copy as distinct claims. PROV-O describes derivation. DCAT 3 describes catalog resources and relationships. SKOS supplies concept schemes and mapping relationships. The project's evidence categories, review order and authority rules are local policy. [PROV-O](https://www.w3.org/TR/prov-o/) · [DCAT 3](https://www.w3.org/TR/vocab-dcat-3/) · [SKOS Reference](https://www.w3.org/TR/skos-reference/)
 
-Question 44 checks that only a recorded choice can establish authority. Its fixture gives one unchosen source a higher review priority than the adopted source. The placement checks use the working profiles as described below. The remaining term and source dispositions, profile dependencies and package still need to be reconciled with the working release.
+Question 40 reads the designated wording page and its derived copies. The replay validates the publication records against the Integration shapes. A separate Core query checks that every active concept has a nonblank English definition.
+
+Question 44 lists the sources cited by selected reference packages. It includes direct citations and citations through a measure's public formula or population record. It also checks that only a recorded choice can establish authority. Its fixture gives one unchosen source a higher review priority than the adopted source. The placement checks use the working profiles as described below. The remaining term and source dispositions, profile dependencies and package still need to be reconciled with the working release.
 
 ## Placement checks
 

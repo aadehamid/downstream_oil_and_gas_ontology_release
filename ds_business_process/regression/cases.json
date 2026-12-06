@@ -11,8 +11,12 @@
       "q11-apqc-references",
       "q11b-apqc-no-counterpart",
       "q12-apqc-divergence",
-      "q18-identity-version"
-    ]
+      "q18-identity-version",
+      "q40b-core-definition-gaps"
+    ],
+    "empty_result_controls": {
+      "q40b-core-definition-gaps": "regression/fixtures/core-definition-gap.ttl"
+    }
   },
   "raci": {
     "modules": [
@@ -141,6 +145,20 @@
     "fixtures": [
       "batches/B63-integration/fixtures/source-adjudication.ttl"
     ]
+  },
+  "wording-publication": {
+    "modules": ["core", "integration"],
+    "queries": ["q40-official-wording"],
+    "default_graph_shapes": ["integration"],
+    "local_fixture_namespace": "https://example.org/wording-fixture/",
+    "fixtures": ["regression/fixtures/wording-publication.ttl"]
+  },
+  "reference-citations": {
+    "modules": [
+      "core", "data-product", "integration", "kpi", "lane", "logical-model", "market-data",
+      "organization", "party", "system", "technical-graph", "transport-mode", "value-stream"
+    ],
+    "queries": ["q44-sources"]
   },
   "concept-placement": {
     "modules": ["core", "data-product", "integration", "kpi", "market-data", "value-stream"],

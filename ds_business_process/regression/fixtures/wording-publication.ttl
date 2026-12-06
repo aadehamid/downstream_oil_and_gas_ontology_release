@@ -1,0 +1,22 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix ex: <https://example.org/wording-fixture/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+ex:term a skos:Concept ;
+    dsbp:officialWordingPublication ex:publication .
+
+ex:publication a dcat:Resource ;
+    dcat:landingPage ex:official-page .
+
+ex:htmlCopy a dcat:Resource ;
+    prov:wasDerivedFrom ex:publication ;
+    dcat:landingPage ex:html-copy-page .
+
+ex:offlineCopy a dcat:Resource ;
+    prov:wasDerivedFrom ex:htmlCopy ;
+    dcat:landingPage ex:offline-copy-page .
+
+ex:otherPublication a dcat:Resource ;
+    dcat:landingPage ex:unrelated-page .

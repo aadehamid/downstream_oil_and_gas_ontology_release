@@ -1,0 +1,18 @@
+# Which sources do the selected ontology modules cite, and how do they cite them?
+# A citation alone does not establish which source was adopted for a definition.
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+
+SELECT DISTINCT ?term ?via ?source ?title WHERE {
+  {
+    ?term dcterms:source ?source .
+    BIND(dcterms:source AS ?via)
+  } UNION {
+    VALUES ?via { dsbp:publicFormula dsbp:measurePopulation }
+    ?term ?via ?record .
+    ?record dcterms:source ?source .
+    FILTER(isBlank(?record))
+  }
+  ?source dcterms:title ?title .
+  FILTER(isIRI(?term) && isIRI(?source))
+}
