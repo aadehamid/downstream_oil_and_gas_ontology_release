@@ -333,19 +333,22 @@ PATH = re.compile(r"`([A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)+\.(?:md|csv|py|sh|ttl|
 CITE = re.compile(r"DSBP-DEC-(\d+)((?:(?:,| and|, and| to) \d{4}(?![\d-]))*)(?![\d-])")
 # Links one decision's row states to another, and the way each reads. A link is stated on the row
 # that holds the phrase; the other row must name it back.
-_ID = r"(DSBP-DEC-\d{4})(?![\d-])"
+_ID = r"DSBP-DEC-\d{4}(?![\d-])"
+_TARGETS = rf"({_ID}(?:(?:, and |, | and | to )(?:DSBP-DEC-)?\d{{4}}(?![\d-]))*)"
 _DATE = r"\d{4}-\d{2}-\d{2}"
 DECISION_LINKS = [(kind, re.compile(pattern, re.I)) for kind, pattern in [
-    ("AMENDS", rf"\bamends {_ID}"),
-    ("AMENDED_BY", rf"\bamended on {_DATE} by {_ID}"),
-    ("REFINES", rf"\brefines {_ID}"),
-    ("REFINED_BY", rf"\brefined on {_DATE} by {_ID}"),
-    ("CONFIRMS", rf"\bconfirms {_ID}"),
-    ("CONFIRMED_BY", rf"\bconfirmed on {_DATE} by {_ID}"),
-    ("SUPERSEDES", rf"\bsupersedes {_ID}"),
-    ("SUPERSEDED_BY", rf"\bsuperseded on {_DATE} by {_ID}"),
-    ("WIDENED_BY", rf"\bwidened {_DATE} [^().|]*\({_ID}\)"),
-    ("WIDENS", rf"\bwidens {_ID}"),
+    ("AMENDS", rf"\bamends? {_TARGETS}"),
+    ("AMENDED_BY", rf"\bamended on {_DATE} by {_TARGETS}"),
+    ("EXTENDS", rf"\bextends? {_TARGETS}"),
+    ("EXTENDED_BY", rf"\bextended on {_DATE} by {_TARGETS}"),
+    ("REFINES", rf"\brefines? {_TARGETS}"),
+    ("REFINED_BY", rf"\brefined on {_DATE} by {_TARGETS}"),
+    ("CONFIRMS", rf"\bconfirms? {_TARGETS}"),
+    ("CONFIRMED_BY", rf"\bconfirmed on {_DATE} by {_TARGETS}"),
+    ("SUPERSEDES", rf"\bsupersedes? {_TARGETS}"),
+    ("SUPERSEDED_BY", rf"\bsuperseded on {_DATE} by {_TARGETS}"),
+    ("WIDENED_BY", rf"\bwidened {_DATE} [^().|]*\({_TARGETS}\)"),
+    ("WIDENS", rf"\bwidens? {_TARGETS}"),
 ]]
 # Promised counts in prose, read where any document states them.
 # A historical count (a decision row that recorded the count of its day) is written in a form these
@@ -452,12 +455,14 @@ def read_register(graph):
             rows[ident] = (row["_line"], " | ".join(row.get(h, "") for h in header))
     for ident, (line, text) in sorted(rows.items()):
         for kind, pattern in DECISION_LINKS:
-            for target in pattern.findall(text):
-                target = target.upper()
-                graph.link(ident, kind, target, f"{REGISTER}:{line}")
-                if target in rows and not names(rows[target][1], ident):
-                    graph.problem(f"{REGISTER}:{line}: {ident} {kind.lower().replace('_', ' ')} {target}, "
-                                  f"but {target}'s row does not name {ident}")
+            for targets in pattern.findall(text):
+                normalized = re.sub(r"(?<= )dsbp-dec-", "", targets.lower())
+                normalized = normalized.replace("dsbp-dec-", "DSBP-DEC-", 1)
+                for _, target in cited(normalized):
+                    graph.link(ident, kind, target, f"{REGISTER}:{line}")
+                    if target in rows and not names(rows[target][1], ident):
+                        graph.problem(f"{REGISTER}:{line}: {ident} {kind.lower().replace('_', ' ')} {target}, "
+                                      f"but {target}'s row does not name {ident}")
     return rows
 
 

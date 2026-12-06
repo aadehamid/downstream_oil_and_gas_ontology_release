@@ -238,6 +238,26 @@ class Project(Fixture):
         self.assertEqual([i for _, i in dsbp_graph.cited("DSBP-DEC-0012 and 0016 to 0018, 0020")],
                          ["DSBP-DEC-0012", "DSBP-DEC-0016", "DSBP-DEC-0017", "DSBP-DEC-0018", "DSBP-DEC-0020"])
 
+    def test_decision_amendment_checks_each_target_in_an_instruction(self):
+        for clause in ("Amend DSBP-DEC-0002, DSBP-DEC-0001, and 0003.",
+                       "Amend DSBP-DEC-0002 and 0003.",
+                       "Amend DSBP-DEC-0002 to DSBP-DEC-0003."):
+            with self.subTest(clause=clause):
+                write(self.root, dsbp_graph.REGISTER, REGISTER.replace("Fourth.", clause))
+                findings = self.findings()
+                self.assertTrue(any("DSBP-DEC-0004 amends DSBP-DEC-0003" in item for item in findings))
+                self.assertFalse(any("DSBP-DEC-0004 amends DSBP-DEC-0002" in item for item in findings))
+                if "0001" in clause:
+                    self.assertTrue(any("DSBP-DEC-0004 amends DSBP-DEC-0001" in item for item in findings))
+
+    def test_decision_extension_requires_the_other_row_to_name_it(self):
+        text = REGISTER.replace("Fourth.", "Extend DSBP-DEC-0003.")
+        write(self.root, dsbp_graph.REGISTER, text)
+        self.assertTrue(any("DSBP-DEC-0004 extends DSBP-DEC-0003" in item for item in self.findings()))
+        write(self.root, dsbp_graph.REGISTER,
+              text.replace("replacing 0001.", "replacing 0001. Extended on 2026-11-25 by DSBP-DEC-0004."))
+        self.assertEqual(self.findings(), [])
+
     def test_each_kind_of_finding_is_reported(self):
         # (finding, file to change, old text, new text): one case per check, so removing a check fails its case.
         cases = [
