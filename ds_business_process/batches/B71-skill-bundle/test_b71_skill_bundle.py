@@ -32,16 +32,56 @@ def test_stage_copies_pinned_blobs_and_maps_every_predecessor_skill_file(tmp_pat
             contents = bundle.git(bundle.REPO, "cat-file", "blob", blob)
             output.write_bytes(contents + b"\nChanged in the approved example.\n" if path == changed else contents)
             output.chmod(int(mode, 8) & 0o777)
-    bundle.git(shared, "add", "skills")
+    copier = shared / bundle.PORTABLE_COPIER
+    copier.parent.mkdir()
+    copier.write_text(
+        """from argparse import ArgumentParser
+from pathlib import Path
+import subprocess
+
+parser = ArgumentParser()
+parser.add_argument("--source")
+parser.add_argument("--commit")
+parser.add_argument("--out", type=Path)
+parser.add_argument("--skill", action="append")
+parser.add_argument("--check", action="store_true")
+args = parser.parse_args()
+for skill in args.skill:
+    root = "skills/writing/" if skill == "clear-writing" else "skills/data/"
+    origin = root + skill
+    entries = subprocess.check_output(
+        ["git", "-C", args.source, "ls-tree", "-rz", args.commit, "--", origin]
+    ).split(b"\\0")
+    for entry in filter(None, entries):
+        details, path = entry.decode().split("\\t")
+        if path.endswith("/maintainer-only.txt"):
+            continue
+        mode, _, blob = details.split()
+        data = subprocess.check_output(["git", "-C", args.source, "cat-file", "blob", blob])
+        output = args.out / skill / path.removeprefix(origin + "/")
+        if args.check:
+            assert output.read_bytes() == data
+        else:
+            output.parent.mkdir(parents=True, exist_ok=True)
+            output.write_bytes(data)
+            output.chmod(int(mode, 8) & 0o777)
+""",
+        encoding="utf-8",
+    )
+    (shared / "skills/data/rdf-store/maintainer-only.txt").write_text("fixture marker")
+    bundle.git(shared, "add", "skills", str(copier.relative_to(shared)))
     bundle.git(shared, "-c", "user.name=fixture", "-c", "user.email=fixture@example.org",
                "commit", "-qm", "Fixture skill source")
     head = bundle.git(shared, "rev-parse", "HEAD").decode().strip()
+    # The selected commit must supply the tool, even if its working copy has changed.
+    copier.write_text('raise SystemExit("uncommitted change")')
     out = tmp_path / "bundle"
     assert bundle.stage(shared, head, out) == len(baseline)
     manifest = json.loads((out / "migration/skills-source.json").read_text(encoding="utf-8"))
     with (out / "migration/skills-files.csv").open(encoding="utf-8", newline="") as stream:
         rows = {row["path"]: row for row in csv.DictReader(stream)}
     assert rows.keys() == baseline.keys()
+    assert not (out / "skills/rdf-store/maintainer-only.txt").exists()
     assert rows[changed]["disposition"] == "migrate-generalized"
     assert {path for path, row in rows.items() if row["disposition"] != "migrate-as-is"} == {changed}
     for entry in manifest:

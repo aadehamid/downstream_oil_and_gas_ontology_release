@@ -4,13 +4,16 @@ from argparse import ArgumentParser
 import csv
 import hashlib
 import json
+import os
 from pathlib import Path, PurePosixPath
 import re
 import stat
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 
 REPO = Path(__file__).resolve().parents[3]
+PORTABLE_COPIER = "scripts/stage_ontology_skills.py"
 BASELINE = "ddf6b68b614c8ae5cdaeb935fe435562bf2678d0"
 SKILL_ROOTS = {
     "skills/writing/clear-writing": "skills/clear-writing",
@@ -33,7 +36,8 @@ COLUMNS = (
 
 
 def git(repository: Path, *argv: str) -> bytes:
-    return subprocess.check_output(["git", "--no-replace-objects", "-C", str(repository), *argv])
+    env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+    return subprocess.check_output(["git", "--no-replace-objects", "-C", str(repository), *argv], env=env)
 
 
 def tracked(repository: Path, revision: str, path: str) -> dict[str, tuple[str, str]]:
@@ -54,33 +58,61 @@ def stage(source: Path, revision: str, out: Path) -> int:
         raise ValueError("Pass the full shared skill source commit SHA.")
     if out.exists() or out.is_symlink():
         raise ValueError(f"The staging output already exists: {out}")
-    files = {}
-    for origin, target in SKILL_ROOTS.items():
-        entries = tracked(source, revision, origin)
-        if f"{origin}/SKILL.md" not in entries:
-            raise ValueError(f"The shared source has no skill entry point under {origin}.")
-        for path, (mode, blob) in entries.items():
-            destination = target + path.removeprefix(origin)
-            files[destination] = (source, revision, path, mode, blob)
-
-    baseline = tracked(REPO, BASELINE, "skills")
-    for path in sorted(LOCAL_COPIES):
-        mode, blob = baseline[path]
-        files[path] = (REPO, BASELINE, path, mode, blob)
-    missing = baseline.keys() - files.keys()
-    if missing:
-        raise ValueError("Give these predecessor skill files an explicit disposition: " + ", ".join(sorted(missing)))
+    if git(source, "cat-file", "-t", revision).strip() != b"commit":
+        raise ValueError("The shared skill source SHA must identify a commit.")
+    try:
+        copier_bytes = git(source, "show", f"{revision}:{PORTABLE_COPIER}")
+    except subprocess.CalledProcessError as error:
+        raise ValueError("The pinned skill source must provide the portable copy tool.") from error
 
     out.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=out.parent) as tmp:
-        package = Path(tmp) / "bundle"
-        receipts = []
-        for destination, (repository, commit, path, mode, blob) in sorted(files.items()):
-            output = package / destination
+        scratch = Path(tmp)
+        package = scratch / "bundle"
+        copier = scratch / "stage_ontology_skills.py"
+        copier.write_bytes(copier_bytes)
+        command = [
+            sys.executable, "-I", str(copier), "--source", str(source.resolve()),
+            "--commit", revision, "--out", str(package / "skills"),
+        ]
+        for target in SKILL_ROOTS.values():
+            command.extend(("--skill", target.removeprefix("skills/")))
+        subprocess.run(command, check=True)
+        subprocess.run([*command, "--check"], check=True)
+
+        files = {}
+        for origin, target in SKILL_ROOTS.items():
+            entries = tracked(source, revision, origin)
+            for output in (package / target).rglob("*"):
+                if not output.is_file():
+                    continue
+                destination = output.relative_to(package).as_posix()
+                path = origin + destination.removeprefix(target)
+                if path not in entries:
+                    raise ValueError(f"The portable copy returned an untracked file: {destination}")
+                mode, blob = entries[path]
+                files[destination] = (revision, path, mode, blob)
+
+        baseline = tracked(REPO, BASELINE, "skills")
+        for path in sorted(LOCAL_COPIES):
+            mode, blob = baseline[path]
+            output = package / path
             output.parent.mkdir(parents=True, exist_ok=True)
-            contents = git(repository, "cat-file", "blob", blob)
-            output.write_bytes(contents)
+            if output.exists():
+                raise ValueError(f"The portable copy conflicts with a predecessor helper: {path}")
+            output.write_bytes(git(REPO, "cat-file", "blob", blob))
             output.chmod(int(mode, 8) & 0o777)
+            files[path] = (BASELINE, path, mode, blob)
+        missing = baseline.keys() - files.keys()
+        if missing:
+            raise ValueError("Give these predecessor skill files an explicit disposition: " + ", ".join(sorted(missing)))
+
+        receipts = []
+        for destination, (commit, path, mode, blob) in sorted(files.items()):
+            contents = (package / destination).read_bytes()
+            repository = REPO if destination in LOCAL_COPIES else source
+            if contents != git(repository, "cat-file", "blob", blob):
+                raise ValueError(f"The portable copy differs from the source Git blob: {destination}")
             receipts.append({"path": destination, "origin_path": path, "source_commit": commit,
                              "mode": mode, "sha256": hashlib.sha256(contents).hexdigest()})
 
@@ -103,6 +135,7 @@ def stage(source: Path, revision: str, out: Path) -> int:
 
         record = package / "migration" / "skills-source.json"
         record.write_text(json.dumps(receipts, indent=2) + "\n", encoding="utf-8")
+        verify(package, record)
         package.rename(out)
     return len(baseline)
 
@@ -128,7 +161,7 @@ def verify(root: Path, committed_receipt: Path) -> set[str]:
         if hashlib.sha256(file.read_bytes()).hexdigest() != record["sha256"]:
             raise ValueError(f"Assembled skill file differs from its receipt: {path}")
         mode = "100755" if file.stat().st_mode & stat.S_IXUSR else "100644"
-        if mode != record["mode"]:
+        if os.name != "nt" and mode != record["mode"]:
             raise ValueError(f"Assembled skill file has the wrong Git mode: {path}")
         paths.add(path)
     actual = {p.relative_to(root).as_posix() for p in (root / "skills").rglob("*")
