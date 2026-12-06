@@ -1,0 +1,4 @@
+key,url,title,publisher,version,issued,access_date,tier,kind,note
+ascm-ship-b2b,https://scor.ascm.org/processes/fulfill/F2.10,F2.10 Ship Product,Association for Supply Chain Management,"SCOR Digital Standard, F2.10",,2026-12-06,3,industry body,Defines shipping product to the customer.
+ascm-ship-internal,https://scor.ascm.org/processes/fulfill/F3.9,F3.9 Ship Product,Association for Supply Chain Management,"SCOR Digital Standard, F3.9",,2026-12-06,3,industry body,Defines shipping product to the business unit.
+ascm-scor-crosswalk,https://www.ascm.org/globalassets/ascm_website_assets/docs/scor/scor_crosswalk.pdf,SCOR DS / SCOR 12 Comparison Document,Association for Supply Chain Management,SCOR DS to SCOR 12.0 crosswalk,,2026-12-06,3,industry body,"Separates load and shipping documents, shipping, and delivery acceptance in B2B and intracompany flows."

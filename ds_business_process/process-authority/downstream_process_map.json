@@ -3546,6 +3546,13 @@
                 "description": "Manage the capacity, readiness, safety, compliance, maintenance, and performance of company-operated and contracted road-delivery fleet resources so Secondary Distribution Management can assign safe, qualified, and available vehicles and carriers to approved delivery schedules."
               }
             ]
+          },
+          {
+            "id": "DSBP-P-000890",
+            "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000890",
+            "level": 2,
+            "name": "Dispatch Products from Operating Sites",
+            "description": "Release finished downstream products from a production site for physical shipment to a customer or another operating site, including a plant or storage facility operated by the same company."
           }
         ]
       },
@@ -3826,7 +3833,7 @@
         "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000860",
         "level": 1,
         "name": "Renewable Fuels",
-        "description": "Make renewable fuels, such as renewable diesel, renewable jet fuel, renewable naphtha and biodiesel, from vegetable oils, animal fats and recycled greases, at dedicated plants or at petroleum refineries converted to renewable diesel production, and establish the program eligibility and carbon intensity on which the fuels' credits rest.",
+        "description": "Produce fuels from renewable feedstocks and establish the eligibility and carbon intensity required by the fuel programs that apply. This area includes production of fuel ethanol and production of renewable diesel, renewable jet fuel, renewable naphtha and biodiesel.",
         "children": [
           {
             "id": "DSBP-P-000861",
@@ -3847,7 +3854,16 @@
             "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000863",
             "level": 2,
             "name": "Produce Renewable Fuels",
-            "description": "Convert renewable feedstocks into fuels such as renewable diesel, renewable jet fuel, renewable naphtha and biodiesel at dedicated plants or at petroleum refineries converted for renewable fuel production. Examples include hydrotreating oils and fats and transesterification for biodiesel."
+            "description": "Convert renewable feedstocks into fuels at facilities that run renewable fuel production processes. Examples include fermentation to produce fuel ethanol, hydrotreating oils and fats to produce renewable diesel, and transesterification to produce biodiesel.",
+            "children": [
+              {
+                "id": "DSBP-P-000865",
+                "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000865",
+                "level": 3,
+                "name": "Produce Fuel Ethanol",
+                "description": "Convert renewable feedstocks into ethanol intended for use as a fuel or fuel blendstock."
+              }
+            ]
           },
           {
             "id": "DSBP-P-000864",
