@@ -8,6 +8,8 @@ import json
 import re
 
 import pytest
+from rdflib import Graph, URIRef
+from rdflib.namespace import RDF, SKOS
 
 import verify_release_history as history
 from build_files_map import BASELINE, PROJECT, REPO, baseline_git, regular_target
@@ -85,6 +87,48 @@ def test_core_map_accounts_for_process_ids_in_each_protected_editorial_script():
                           "L2-refinery-performance-and-risk-coordination"}
         assert mentioned, path
         assert mentioned <= mapped, (path, sorted(mentioned - mapped))
+
+
+def test_proposal_packets_trace_to_current_core_dispositions():
+    paths = history.tree_paths(REPO, BASELINE)
+    directory = "business_architecture/business_process/proposals/"
+    pending_stems = {"MPC-P10-customer-lifecycle", "MPC-P11-customer-process-systems"}
+    pending_paths = {f"{directory}{stem}.{ext}" for stem in pending_stems for ext in ("md", "html")}
+    with (PROJECT / "migration/process-proposal-files.csv").open(newline="", encoding="utf-8") as stream:
+        ledger = list(csv.DictReader(stream))
+    assert len(ledger) == 8
+    assert {row["path"] for row in ledger} == {path for path in paths if path.startswith(directory)} - pending_paths
+    for row in ledger:
+        assert (row["disposition"], row["kind"], row["basis"]) == (
+            "superseded", "excluded", "DSBP-DEC-0201 (file exclusion awaits owner approval)")
+        assert row["target_path"] == "ds_business_process/migration/process-proposal-trace.md"
+        assert regular_target(REPO, row["target_path"])
+
+    renames = baseline_git(REPO, "cat-file", "blob",
+        f"{BASELINE}:{directory}MPC-P12-shared-process-names.md").decode("utf-8")
+    renamed_ids = {item.replace(" ", "-").replace(".", "-")
+                   for item in re.findall(r"^\| (CM \d+(?:[.]\d+)+) \|", renames, re.MULTILINE)}
+    assert len(renamed_ids) == 25
+    prefix = "https://w3id.org/mpc/ontology/process/"
+    with (PROJECT / "migration/core-process-map.csv").open(newline="", encoding="utf-8") as stream:
+        mapped = {row["baseline_iri"]: row for row in csv.DictReader(stream)}
+    core = Graph().parse(PROJECT / "ontology/core/core.ttl")
+    for slug in renamed_ids:
+        row = mapped[prefix + slug]
+        if slug in {"CM-1-1-2-6-1", "CM-1-1-2-7-1"}:
+            assert row["status"] == "excluded" and not row["new_iri"]
+        else:
+            assert (URIRef(row["new_iri"]), RDF.type, SKOS.Concept) in core
+    for slug, expected in {
+        "L1-refining": "DSBP-P-000684",
+        "L2-refinery-asset-reliability-and-turnaround-coordination": "DSBP-P-000688",
+        "CM-1-1-3-7-13": "DSBP-P-000114",
+        "CM-1-2-5-1": "DSBP-P-000360",
+        "CM-1-2-5-1-5": "DSBP-P-000365",
+    }.items():
+        target = URIRef("https://w3id.org/ds-bp/ontology/process/" + expected)
+        assert mapped[prefix + slug]["new_iri"] == str(target)
+        assert (target, RDF.type, SKOS.Concept) in core
 
 
 @pytest.mark.parametrize("change, message", [
