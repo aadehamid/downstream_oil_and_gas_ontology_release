@@ -369,48 +369,132 @@ def test_combined_reference_shapes_detect_legacy_cross_module_defects():
     }
 
 
-def test_projection_preflight_uses_only_verified_inputs(full_selection, tmp_path, monkeypatch):
+
+@pytest.fixture
+def projection_tools(monkeypatch, tmp_path):
     import projection_preflight as preflight
 
+    project = tmp_path / "source" / "ds_business_process"
+    receipt = project / "migration" / "skills-source.json"
+    receipt.parent.mkdir(parents=True)
+    monkeypatch.setattr(preflight, "PROJECT", project)
+    return preflight, receipt
+
+
+def install_projection_tools(tree, receipt, paths, *, preview):
+    files = []
+    for name in sorted(paths):
+        path = tree / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b"# fixture tool\n")
+        files.append({"path": name, "sha256": sha256(path.read_bytes()).hexdigest(), "mode": "100644"})
+    content = INDEX.document_bytes({"preview": preview, "files": files})
+    receipt.write_bytes(content)
+    assembled = tree / "migration" / "skills-source.json"
+    assembled.parent.mkdir(exist_ok=True)
+    assembled.write_bytes(content)
+
+
+def test_projection_preflight_uses_only_verified_inputs(full_selection, tmp_path, monkeypatch, projection_tools):
+    preflight, receipt = projection_tools
     tree, reviewed = full_selection
     reviewed["preview"] = True
     index = tmp_path / "index.json"
     index.write_bytes(INDEX.document_bytes(reviewed))
     profile = tmp_path / "profile.json"
     profile.write_text('{"rule4": "4a"}', encoding="utf-8")
-    verified = []
+    install_projection_tools(tree, receipt, preflight.CHECKER_TOOLS, preview=True)
     calls = []
 
-    def verify(bundle, receipt, *, allow_preview):
-        verified.append((bundle, receipt, allow_preview))
-        return {preflight.CHECKER: "100644"}
-
-    def run(command):
-        config = Path(command[command.index("--config") + 1])
+    def run(root, script, args):
+        config = Path(args[args.index("--config") + 1])
         assert json.loads(config.read_bytes())["packages"] == dict.fromkeys(INDEX.MODULES, CANDIDATE)
-        calls.append(command)
-        return subprocess.CompletedProcess(command, 1)
+        assert script == root / preflight.CHECKER
+        assert root != tree
+        assert "--candidate" in args
+        assert [Path(path) for path in args[-len(INDEX.MODULES):]] == [
+            root / row["path"] for row in reviewed["inputs"]
+        ]
+        assert [Path(args[i + 1]) for i, value in enumerate(args) if value == "--shapes"] == [
+            root / reviewed["packageRecords"][module]["shapes"]["path"] for module in reviewed["modules"]
+        ]
+        assert (root / preflight.CHECKER).read_bytes() == (tree / preflight.CHECKER).read_bytes()
+        calls.append(args)
+        return 1
 
-    monkeypatch.setattr(preflight.skills, "verify", verify)
-    monkeypatch.setattr(preflight.subprocess, "run", run)
+    monkeypatch.setattr(preflight, "run_check", run)
     with pytest.raises(ValueError, match="Use --preview"):
         preflight.check(tree, index, profile)
     assert preflight.check(tree, index, profile, preview=True) == 1
-    assert verified == [(tree, preflight.PROJECT / "migration/skills-source.json", True)] * 2
-    command, = calls
-    assert command[1:3] == ["-B", str(tree / preflight.CHECKER)]
-    assert "--candidate" in command
-    assert [Path(path) for path in command[-len(INDEX.MODULES):]] == [
-        tree / row["path"] for row in reviewed["inputs"]
-    ]
-    assert [Path(command[i + 1]) for i, value in enumerate(command) if value == "--shapes"] == [
-        tree / reviewed["packageRecords"][module]["shapes"]["path"] for module in reviewed["modules"]
-    ]
     (tree / reviewed["inputs"][0]["path"]).write_text("# edited\n", encoding="utf-8")
     with pytest.raises(ValueError, match="Manifest hash does not match"):
         preflight.check(tree, index, profile, preview=True)
     assert len(calls) == 1
 
+
+def test_projection_preflight_requires_candidate_and_reviewed_tools(full_selection, tmp_path, projection_tools):
+    preflight, receipt = projection_tools
+    tree, document = full_selection
+    index = tmp_path / "candidate-index.json"
+    index.write_bytes(INDEX.document_bytes(document))
+    profile = tmp_path / "profile.json"
+    profile.write_text("{}", encoding="utf-8")
+    install_projection_tools(tree, receipt, preflight.CHECKER_TOOLS, preview=True)
+
+    with pytest.raises(ValueError, match="Use --candidate"):
+        preflight.check(tree, index, profile)
+    with pytest.raises(ValueError, match="marked preview"):
+        preflight.check(tree, index, profile, preview=True)
+    with pytest.raises(ValueError, match="preview skill receipt"):
+        preflight.check(tree, index, profile, candidate=True)
+    install_projection_tools(tree, receipt, preflight.CHECKER_TOOLS, preview=False)
+    with pytest.raises(ValueError, match="outside|protected"):
+        with pytest.MonkeyPatch.context() as env:
+            env.setenv("TMPDIR", str(tree))
+            preflight.check(tree, index, profile, candidate=True)
+    for name in preflight.CHECKER_TOOLS - {preflight.CHECKER}:
+        (tree / name).unlink()
+    install_projection_tools(tree, receipt, {preflight.CHECKER}, preview=False)
+    with pytest.raises(ValueError, match="omits tools"):
+        preflight.check(tree, index, profile, candidate=True)
+
+
+def test_projection_runner_distinguishes_findings_from_execution_failure(tmp_path):
+    import projection_preflight as preflight
+
+    checker = tmp_path / "checker.py"
+    checker.write_text("import sys\ndef main(args):\n    assert sys.flags.isolated\n    return 1\n",
+                       encoding="utf-8")
+    assert preflight.run_check(tmp_path, checker, []) == 1
+    checker.write_text("def main(args):\n    raise RuntimeError('fixture checker failure')\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="did not complete its check"):
+        preflight.run_check(tmp_path, checker, [])
+
+
+def test_projection_publishes_only_verified_files_and_keeps_the_effective_profile(tmp_path):
+    import projection_preflight as preflight
+
+    stage = tmp_path / "stage"
+    stage.mkdir()
+    (stage / "core.ttl").write_bytes(b"# derived fixture\n")
+    records = [{"path": "core.ttl", "sha256": sha256((stage / "core.ttl").read_bytes()).hexdigest()}]
+    profile = b'{"packages":{"core":"1.0.0-rc.1"}}\n'
+    manifest = {"profile": "projection-config.json", "profileSha256": sha256(profile).hexdigest()}
+    output = tmp_path / "derived"
+    unexpected = stage / "unknown.ttl"
+    unexpected.write_bytes(b"")
+    with pytest.raises(ValueError, match="inventory changed"):
+        preflight.publish(stage, output, records, profile, manifest)
+    assert not output.exists()
+    unexpected.unlink()
+    output.mkdir()
+    with pytest.raises(FileExistsError):
+        preflight.publish(stage, output, records, profile, manifest)
+    assert not list(output.iterdir())
+    output.rmdir()
+    preflight.publish(stage, output, records, profile, manifest)
+    assert {path.name for path in output.iterdir()} == {"core.ttl", "projection-config.json", "derived-inputs.json"}
+    assert sha256((output / manifest["profile"]).read_bytes()).hexdigest() == manifest["profileSha256"]
 
 def test_reference_projection_has_applied_cardinalities_for_used_properties():
     from assemble_preview import MODULE_DIR, REPO
