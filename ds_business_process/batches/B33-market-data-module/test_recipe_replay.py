@@ -435,6 +435,9 @@ def test_opis_enterprise_butane_assessments_are_separate_prices(product):
     assert set(graph.objects(price, DCTERMS.source)) == {source}
     assert (source, RDF.type, DCTERMS.BibliographicResource) in graph
     assert product.replace("-", " ") in str(graph.value(price, SKOS.definition, any=False))
+    scope = str(graph.value(price, SKOS.scopeNote, any=False))
+    assert "distinct from an aggregate assessment" in scope
+    assert "delivery timing published for each observation" in scope
     for predicate in (DS.priceOf, DS.seriesOf, DS.benchmarkKind, SKOS.exactMatch):
         assert not list(graph.objects(price, predicate))
     migrations = read_map(PROJECT / "migration/market-data-term-map.csv")
@@ -448,7 +451,7 @@ def test_predecessor_table_review_names_frozen_rows_and_current_public_targets()
     original = set()
     for table, expected in sizes.items():
         content = subprocess.check_output(
-            ["git", "show", f"{baseline}:{prefix}{table}.csv"],
+            ["git", "--no-replace-objects", "show", f"{baseline}:{prefix}{table}.csv"],
             cwd=PROJECT.parent, text=True, encoding="utf-8",
         )
         keys = {(table, row["slug"]) for row in csv.DictReader(content.splitlines())}
@@ -467,19 +470,29 @@ def test_predecessor_table_review_names_frozen_rows_and_current_public_targets()
     graph = Graph().parse(MODULE)
     migrated = {row["baseline_iri"]: row for row in read_map(PROJECT / "migration/market-data-term-map.csv")}
     old = "https://w3id.org/mpc/ontology/modules/market-data/"
-    categories = {"benchmarks": "benchmark", "series": "series"}
+    categories = {
+        "benchmarks": ("benchmark", DS.Benchmark),
+        "series": ("series", DS.BenchmarkSeries),
+        "market-prices": ("price", DS.MarketPrice),
+    }
+    with (PROJECT / "registers/sources.csv").open(newline="", encoding="utf-8") as stream:
+        registered_urls = {row["address"] for row in csv.DictReader(stream)}
     for row in reviewed:
         assert row["scope"].strip()
-        assert row["evidence_url"].startswith("https://")
+        assert row["evidence_url"] in registered_urls
+        category, expected_type = categories[row["table"]]
+        slug = row["slug"].removeprefix("price-") if category == "price" else row["slug"]
+        original_iri = f"{old}{category}/{slug}"
         links = tuple(map(URIRef, filter(None, row["reference_iris"].split(";"))))
         if row["coverage"] == "unresolved":
             assert not links
+            assert original_iri not in migrated
             continue
         assert links and len(set(links)) == len(links)
         for link in links:
-            assert (link, RDF.type, SKOS.Concept) in graph
+            assert (link, RDF.type, expected_type) in graph
+            assert (link, SKOS.inScheme, DS.Series) in graph
             assert any(str(source).startswith("https://") for source in graph.objects(link, DCTERMS.source))
         if row["coverage"] == "public-identity":
-            original_iri = old + categories[row["table"]] + "/" + row["slug"]
             assert [migrated[original_iri]["new_iri"]] == list(map(str, links))
             assert (links[0], DCTERMS.source, URIRef(row["evidence_url"])) in graph

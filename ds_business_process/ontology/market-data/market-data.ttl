@@ -337,6 +337,7 @@ dsbp:seriesOf a owl:ObjectProperty ;
     skos:inScheme dsbp:Series ;
     skos:notation "price-opis-mont-belvieu-enterprise-normal-butane"^^xsd:string ;
     skos:prefLabel "Mont Belvieu Enterprise (Non-TET) normal butane assessment"@en ;
+    skos:scopeNote "Identifies the Enterprise location assessment. Keep it distinct from an aggregate assessment. Record the delivery timing published for each observation."@en ;
     skos:topConceptOf dsbp:Series ;
     dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
     dsbp:region <https://w3id.org/ds-bp/ontology/region/mont-belvieu-enterprise-non-tet> .
@@ -348,6 +349,7 @@ dsbp:seriesOf a owl:ObjectProperty ;
     skos:inScheme dsbp:Series ;
     skos:notation "price-opis-mont-belvieu-enterprise-isobutane"^^xsd:string ;
     skos:prefLabel "Mont Belvieu Enterprise (Non-TET) isobutane assessment"@en ;
+    skos:scopeNote "Identifies the Enterprise location assessment. Keep it distinct from an aggregate assessment. Record the delivery timing published for each observation."@en ;
     skos:topConceptOf dsbp:Series ;
     dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
     dsbp:region <https://w3id.org/ds-bp/ontology/region/mont-belvieu-enterprise-non-tet> .
