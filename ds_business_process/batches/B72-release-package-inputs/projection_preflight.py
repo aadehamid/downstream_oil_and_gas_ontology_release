@@ -101,6 +101,15 @@ def publish(stage, output, records, profile_bytes, manifest):
         cleanup.pop_all()
 
 
+def effective_profile(profile_bytes, versions):
+    """Add the selected version pins to an authored profile."""
+    profile = json.loads(profile_bytes)
+    if not isinstance(profile, dict) or "packages" in profile:
+        raise ValueError("Use a projection profile whose package pins come from the index.")
+    profile["packages"] = versions
+    return build_index.document_bytes(profile)
+
+
 def check(bundle, index_path, profile_path, *, preview=False, candidate=False, authority=None, derived_out=None):
     bundle = build_index.operator_directory(bundle)
     index_bytes = build_index.read_operator_file(index_path)
@@ -137,11 +146,7 @@ def check(bundle, index_path, profile_path, *, preview=False, candidate=False, a
     receipt_bytes = build_index.read_regular(receipt)
     required = CHECKER_TOOLS if derived_out is None else CHECKER_TOOLS | {derived.SKOLEMIZER, SHACL_CHECKER}
     operator_profile = build_index.read_operator_file(profile_path)
-    profile = json.loads(operator_profile)
-    if not isinstance(profile, dict) or "packages" in profile:
-        raise ValueError("Use a projection profile whose package pins come from the index.")
-    profile["packages"] = versions
-    profile_bytes = build_index.document_bytes(profile)
+    profile_bytes = effective_profile(operator_profile, versions)
     with TemporaryDirectory(prefix="projection-preflight-", dir=canonical_parent) as folder:
         scratch = Path(folder)
         receipt_snapshot = scratch / "skills-source.json"

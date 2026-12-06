@@ -15,6 +15,7 @@ import run_indexed_projection as indexed
 RECEIPT = "indexed-projection.json"
 INFERRED = "inferred.nt"
 DESTINATION = "projection/offline"
+REFERENCE_PROFILE = Path("projection/reference-profile.json")
 HASH_FIELDS = {"sourceIndexSha256", "skillReceiptSha256", "derivedInputsSha256", "runConfigSha256", "robotSha256"}
 RECEIPT_FIELDS = HASH_FIELDS | {"phase", "sourceCommit", "steps", "runtime", "operatorTools", "packageRecords", "outputs"}
 RUNTIME_FIELDS = {"python", "java", "rdflib", "pyshacl", "pyoxigraph"}
@@ -131,25 +132,37 @@ def verify_working_evidence(run, release, index_bytes, receipt):
     indexed.verify_derived_selection(
         proof, index, receipt["sourceIndexSha256"], receipt["skillReceiptSha256"], receipt["phase"])
     profile_path = "derived/" + proof["profile"]
-    profile = json.loads(checked(profile_path, proof["profileSha256"]))
+    profile_bytes = checked(profile_path, proof["profileSha256"])
+    versions = {row["module"]: row["version"] for row in index["inputs"]}
+    reference = build_index.read_regular(preflight.PROJECT / REFERENCE_PROFILE)
+    if profile_bytes != preflight.effective_profile(reference, versions):
+        raise ValueError("The run used an effective profile other than the reference projection profile.")
+    profile = json.loads(profile_bytes)
     prefix = preflight.derived.genid_prefix(proof["authority"])
     derived = {}
     graph_names = {}
+    used_identifiers = set()
     for row, record in zip(index["inputs"], proof["files"], strict=True):
         path = run / "derived" / record["path"]
         content = checked(path.relative_to(run).as_posix(), record["sha256"])
         source, graph_iri = preflight.derived.verified_graph(release, row)
         restored = preflight.derived.read_graph(content, graph_iri)
-        if len(preflight.derived.reverse(source, restored, prefix)) != record["minted"]:
+        minted = preflight.derived.reverse(source, restored, prefix)
+        if type(record["minted"]) is not int or len(minted) != record["minted"]:
             raise ValueError(f"The derived RDF minted a different number of identifiers: {row['module']}")
+        if used_identifiers & minted:
+            raise ValueError("Two derived packages minted the same identifier.")
+        used_identifiers.update(minted)
         derived[path] = record["sha256"]
         graph_names[path] = graph_iri
 
     shapes = {}
+    shapes_fingerprint = sha256()
     for module in index["modules"]:
         record = index["packageRecords"][module]["shapes"]
         path = run / "source-records" / record["path"]
         shapes[path] = record["sha256"]
+        shapes_fingerprint.update(checked(path.relative_to(run).as_posix(), record["sha256"]))
 
     config_bytes = checked("offline-run.json", receipt["runConfigSha256"])
     config = json.loads(config_bytes)
@@ -169,9 +182,11 @@ def verify_working_evidence(run, release, index_bytes, receipt):
     inferred = checked(f"projection/{INFERRED}", receipt["outputs"][f"projection/{INFERRED}"])
     loadable = checked("projection/loadable.nt", receipt["outputs"]["projection/loadable.nt"])
     if (project["input_fingerprint"] != sha256(loadable + inferred).hexdigest()
-            or project["inferred_triples"] != inferred.count(b"\n")
-            or project["loadable_triples"] != loadable.count(b"\n")
-            or project["versions"] != profile["versions"]):
+            or type(project["inferred_triples"]) is not int or project["inferred_triples"] != inferred.count(b"\n")
+            or type(project["loadable_triples"]) is not int or project["loadable_triples"] != loadable.count(b"\n")
+            or project["shapes_fingerprint"] != shapes_fingerprint.hexdigest()
+            or any(project[field] != profile[field] for field in
+                   ("rule4", "rule4_reason", "release_exceptions", "versions"))):
         raise ValueError("The inferred and loadable RDF do not match the projection manifest.")
     return inferred
 

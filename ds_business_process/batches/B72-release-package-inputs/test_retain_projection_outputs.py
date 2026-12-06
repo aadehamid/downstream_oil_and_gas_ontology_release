@@ -138,12 +138,18 @@ def test_transfer_checks_the_recorded_plan_and_rdf_in_a_moved_run(tmp_path, monk
         return sha256(content).hexdigest()
 
     recorded = tmp_path / "original"
-    profile = {"versions": {"robot": "1.9.10", "reasoner": "ELK (through ROBOT)"}}
+    manifest_settings = {"versions": {"robot": "1.9.10", "reasoner": "ELK (through ROBOT)"},
+                         "rule4": "4a", "rule4_reason": "Test profile", "release_exceptions": {}}
+    authored = tmp_path / "checkout/ds_business_process" / retention.REFERENCE_PROFILE
+    authored.parent.mkdir(parents=True)
+    authored.write_bytes(retention.build_index.document_bytes(manifest_settings))
+    monkeypatch.setattr(retention.preflight, "PROJECT", tmp_path / "checkout/ds_business_process")
+    profile = {**manifest_settings, "packages": {"core": "1.0.0-rc.1"}}
     profile_hash = write("derived/projection-config.json", profile)
     derived_hash = write("derived/core.ttl", data)
     write(shape_path, shape)
     proof = {"sourceIndexSha256": receipt["sourceIndexSha256"], "skillReceiptSha256": receipt["skillReceiptSha256"],
-             "phase": "preview", "sourceCommit": index["commit"], "designExitStatus": 0,
+             "phase": "preview", "preview": True, "sourceCommit": index["commit"], "designExitStatus": 0,
              "authority": "https://example.org", "profile": "projection-config.json", "profileSha256": profile_hash,
              "files": [{"module": "core", "source": content_path, "sourceSha256": sha256(data).hexdigest(),
                         "graph": graph_iri, "path": "core.ttl", "sha256": derived_hash, "minted": 0}]}
@@ -157,7 +163,8 @@ def test_transfer_checks_the_recorded_plan_and_rdf_in_a_moved_run(tmp_path, monk
                          "graph": graph_iri, "graph_from": "owl:versionIRI"}],
                "shapes": [{"path": str(recorded / shape_path), "sha256": sha256(shape).hexdigest()}]}
     project = {"inputs": {"../derived/core.ttl": derived_hash}, "shapes": {"../" + shape_path: sha256(shape).hexdigest()},
-               "versions": profile["versions"], "loadable_triples": 0, "inferred_triples": 1}
+               **manifest_settings, "shapes_fingerprint": sha256(shape).hexdigest(),
+               "loadable_triples": 0, "inferred_triples": 1}
     inferred = b"<urn:s> <urn:p> <urn:o> .\n"
     project["input_fingerprint"] = sha256(inferred).hexdigest()
     for name in retention.indexed.OUTPUTS:
@@ -176,6 +183,15 @@ def test_transfer_checks_the_recorded_plan_and_rdf_in_a_moved_run(tmp_path, monk
     for child in saved.iterdir():
         child.unlink()
     saved.rmdir()
+
+    proof["profileSha256"] = write("derived/projection-config.json", {**profile, "rule4": "4b"})
+    receipt["derivedInputsSha256"] = write("derived/derived-inputs.json", proof)
+    write(retention.RECEIPT, receipt)
+    with pytest.raises(ValueError, match="other than the reference projection profile"):
+        retention.retain(run, release, index_path, preview=True)
+
+    proof["profileSha256"] = write("derived/projection-config.json", profile)
+    receipt["derivedInputsSha256"] = write("derived/derived-inputs.json", proof)
 
     changed = b"<urn:x> <urn:p> <urn:o> .\n"
     receipt["outputs"]["projection/inferred.nt"] = write("projection/inferred.nt", changed)

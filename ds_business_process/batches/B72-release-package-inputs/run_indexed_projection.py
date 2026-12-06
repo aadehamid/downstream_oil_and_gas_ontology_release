@@ -75,8 +75,10 @@ def verify_derived_selection(proof, index, index_hash, receipt_hash, phase):
                            Path(row["path"]).name) for row in index["inputs"]]
     proof_selection = [tuple(row[key] for key in ("module", "source", "sourceSha256", "graph", "path"))
                        for row in proof["files"]]
-    if (proof["phase"] != phase or proof["sourceCommit"] != index["commit"]
-            or proof["designExitStatus"] != 0 or proof["profile"] != "projection-config.json"
+    if (proof["phase"] != phase or proof.get("preview") is not (phase == "preview")
+            or proof["sourceCommit"] != index["commit"]
+            or type(proof["designExitStatus"]) is not int or proof["designExitStatus"] != 0
+            or proof["profile"] != "projection-config.json"
             or proof_selection != expected_selection):
         raise ValueError("The derived projection proof differs from the indexed package selection.")
 

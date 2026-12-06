@@ -20,6 +20,8 @@ def digest(data):
     ("preflight-receipt", "different source index or skill receipt"),
     ("preflight-phase", "differs from the indexed package selection"),
     ("preflight-subset", "differs from the indexed package selection"),
+    ("preflight-missing-preview", "differs from the indexed package selection"),
+    ("preflight-boolean-status", "differs from the indexed package selection"),
     ("preflight-status", "did not pass the projection design checks"),
     ("runner-config", "indexed projection inputs changed"),
     ("runner-manifest", "driver's manifests name a different input selection"),
@@ -69,7 +71,10 @@ def test_completion_binds_projected_files_to_verified_package(tmp_path, monkeypa
                  "profile": "projection-config.json", "profileSha256": digest(b"{}"),
                  "files": [] if change == "preflight-subset" else [row],
                  "phase": "issued" if change == "preflight-phase" else "preview",
-                 "sourceCommit": index["commit"], "designExitStatus": 0}
+                 "sourceCommit": index["commit"], "preview": True,
+                 "designExitStatus": False if change == "preflight-boolean-status" else 0}
+        if change == "preflight-missing-preview":
+            del proof["preview"]
         (derived_out / "derived-inputs.json").write_text(json.dumps(proof), encoding="utf-8")
         return 1 if change == "preflight-status" else 0
 
