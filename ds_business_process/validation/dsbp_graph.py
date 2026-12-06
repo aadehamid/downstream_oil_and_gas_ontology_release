@@ -316,7 +316,7 @@ PATH_ROOTS = {"research", "registers", "foundations", "batches", "validation", "
 # Working research the documents cite but the public repository leaves out on purpose: it discusses the
 # internal structure of the 1.2 baseline, so it stays in the project's working files (ds_business_process/README.md).
 # A citation of one of these is recorded as an outside file, not reported. Any other missing path is still a finding.
-# The evidence table is not listed: done line 6 of GOAL.md promises it, so it stays a pending path.
+# The peer hierarchy evidence table belongs in the repository.
 OUTSIDE_FILES = {
     "research/peer-hierarchy-findings.md",
     "research/local-review/registry-search-2026-11-24.md",

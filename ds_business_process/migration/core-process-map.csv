@@ -374,7 +374,7 @@ https://w3id.org/mpc/ontology/process/CM-1-2-5-3-2,https://w3id.org/ds-bp/ontolo
 https://w3id.org/mpc/ontology/process/CM-1-2-5-3-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000373,retained,notation CM 1.2.5.3.3
 https://w3id.org/mpc/ontology/process/CM-1-2-5-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000374,retained,notation CM 1.2.5.4
 https://w3id.org/mpc/ontology/process/CM-1-2-5-4-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000375,retained,notation CM 1.2.5.4.1
-https://w3id.org/mpc/ontology/process/CM-1-2-5-4-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000376,retained,notation CM 1.2.5.4.2
+https://w3id.org/mpc/ontology/process/CM-1-2-5-4-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000376,modified,notation CM 1.2.5.4.2; scoped the stock reporting evidence (DSBP-DEC-0218)
 https://w3id.org/mpc/ontology/process/CM-1-2-6,https://w3id.org/ds-bp/ontology/process/DSBP-P-000377,retained,notation CM 1.2.6
 https://w3id.org/mpc/ontology/process/CM-1-2-6-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000378,retained,notation CM 1.2.6.1; moved from DSBP-P-000377 to DSBP-P-000400 (DSBP-DEC-0077)
 https://w3id.org/mpc/ontology/process/CM-1-2-6-1-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000379,retained,notation CM 1.2.6.1.1

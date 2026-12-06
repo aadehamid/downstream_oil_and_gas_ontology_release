@@ -4534,7 +4534,7 @@ Out of scope: Hedge strategy, authorization, and execution (DSBP-P-000262, DSBP-
         <https://www.eia.gov/survey/form/eia_810/instructions.pdf> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000374> ;
     skos:changeNote "B91 corrects source scope under the evidence policy in DSBP-DEC-0002."@en,
-        "B91 narrows public evidence to physical purchasing and stock reporting under DSBP-DEC-0218."@en,
+        "B93 states the monthly U.S. refinery survey boundary under DSBP-DEC-0218."@en,
         "Revised by batch B14 under DSBP-DEC-0085."@en,
         "Revised by batch B39 under DSBP-DEC-0114."@en ;
     skos:definition "Monitor and control actual and projected crude and feedstock inventory positions — identifying operating-limit, availability, quality, location, and balance exceptions against refinery requirements and the supply plan, coordinating timely response, and providing reliable current-position information to planning, trading, and logistics."@en ;
@@ -4544,7 +4544,8 @@ Out of scope: Hedge strategy, authorization, and execution (DSBP-P-000262, DSBP-
     skos:prefLabel "Manage Feedstock Inventory"@en ;
     skos:scopeNote """Covers feedstock position stewardship, the feedstock counterpart of Monitor and Control Inventory Positions (DSBP-P-000113) under the batch 04 reciprocal constraint: recurring review of physical and book feedstock positions, movements, in-transit volumes, and commitments; minimum, maximum, safety-stock, and operating-limit exceptions against refinery run requirements; short-term availability and quality-segregation risks; escalation and coordination of corrective actions through the accountable owners; and maintenance of the position view that demand development (DSBP-P-000368), arrival planning (DSBP-P-000373), and inventory risk (DSBP-P-000375) consume. Excludes inventory policy design (DSBP-P-000110); measurement methodology (DSBP-P-000117); book-to-physical reconciliation (DSBP-P-000118); finished-product and intermediates positions (DSBP-P-000113, batch 04 reciprocal); tank operations (Refining); feedstock sourcing, purchase, exchange, and replenishment decision rights, which belong to the applicable supply-planning, Refinery Planning and Optimization, and authorized trading processes.
 In scope: Monitor physical, book, and in-transit feedstock positions against requirements | identify and escalate operating-limit, availability, and quality exceptions | coordinate corrective action through accountable owners | maintain the current-position view for planning, trading, and logistics
-Out of scope: Inventory policy (DSBP-P-000110) | measurement methodology (DSBP-P-000117) | reconciliation (DSBP-P-000118) | finished-product/intermediates positions (DSBP-P-000113) | tank operations (Refining) | sourcing, purchase, exchange, and replenishment decisions (supply-planning, Refinery Planning and Optimization, and authorized trading processes)"""@en ;
+Out of scope: Inventory policy (DSBP-P-000110) | measurement methodology (DSBP-P-000117) | reconciliation (DSBP-P-000118) | finished-product/intermediates positions (DSBP-P-000113) | tank operations (Refining) | sourcing, purchase, exchange, and replenishment decisions (supply-planning, Refinery Planning and Optimization, and authorized trading processes)
+Evidence boundary: EIA-810 Part 5 covers actual measured stocks for the monthly U.S. refinery survey. It includes stocks in refinery custody regardless of ownership and excludes crude oil in transit by water from Alaska and crude oil or product in transit by pipeline. Apply these transit rules to the survey population. Daily stewardship, projected positions, reconciliation and purchase authority use their respective operating records and procedures."""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-source> ;
     dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/commercial> ;
     dsbp:cadence <https://w3id.org/ds-bp/ontology/cadence/daily> ;
@@ -14156,8 +14157,8 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dsbp:accessDate "2026-11-30"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1035002/000103500223000027/vlo-20221231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Fiscal year ended 2022-12-31"@en ;
-    dcterms:issued "2023-02"^^xsd:gYearMonth ;
+    dcterms:hasVersion "Form 10-K for the fiscal year ended 2022-12-31"@en ;
+    dcterms:issued "2023-02-23"^^xsd:date ;
     dcterms:publisher "Valero Energy Corporation"@en ;
     dcterms:title "Valero Energy Corporation Form 10-K"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
@@ -14210,8 +14211,8 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/821483/000082148322000017/parr-20211231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Fiscal year ended 2021-12-31"@en ;
-    dcterms:issued "2022-02"^^xsd:gYearMonth ;
+    dcterms:hasVersion "Form 10-K for the fiscal year ended 2021-12-31"@en ;
+    dcterms:issued "2022-02-25"^^xsd:date ;
     dcterms:publisher "Par Pacific Holdings, Inc."@en ;
     dcterms:title "Par Pacific Holdings, Inc. Form 10-K"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
@@ -14231,10 +14232,10 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/890447/000158069522000039/ex10-12.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Commencement date 2022-04-01"@en ;
-    dcterms:issued "2022-03"^^xsd:gYearMonth ;
-    dcterms:publisher "Vertex Refining Alabama LLC and Equilon Enterprises LLC"@en ;
-    dcterms:title "Crude Oil Supply Agreement"@en ;
+    dcterms:hasVersion "Exhibit 10.12 to Form 8-K/A, SEC accession 0001580695-22-000039"@en ;
+    dcterms:issued "2022-04-26"^^xsd:date ;
+    dcterms:publisher "Shell Trading (US) Company and Vertex Refining Alabama LLC"@en ;
+    dcterms:title "Crude Oil & Hydrocarbon Feedstock Supply Agreement"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/92344/000119312505052213/dex10iib1.htm> a dcterms:BibliographicResource ;
@@ -15590,7 +15591,7 @@ Out of scope: Carrier contracting (DSBP-P-000249) | transportation deal capture 
     skos:altLabel "Feedstock Supply Position Management"@en ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000359> ;
     skos:changeNote "B91 corrects source scope under the evidence policy in DSBP-DEC-0002."@en,
-        "B91 narrows public evidence to physical purchasing and stock reporting under DSBP-DEC-0218."@en,
+        "B93 records filing details for the physical procurement evidence under DSBP-DEC-0218."@en,
         "Revised by batch B14 under DSBP-DEC-0085."@en,
         "Revised by batch B39 under DSBP-DEC-0114."@en ;
     skos:definition "The capability to keep the feedstock supply position sound — buying the crude oil and feedstocks under term supply agreements and other purchases, monitoring and controlling feedstock inventory positions against operating requirements, and assessing and managing the price, supply, and working-capital risk those positions carry — so the refinery is supplied without avoidable risk or trapped capital."@en ;
