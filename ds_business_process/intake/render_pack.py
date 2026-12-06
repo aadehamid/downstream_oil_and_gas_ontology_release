@@ -54,11 +54,7 @@ def render(source, index, output, *, preview=False, verify=False, deployment=Non
     outputs = {name: verifier.read_regular(HERE / name) for name in (*INPUTS, *EXAMPLES)}
     outputs[measure_examples.SPEC] = verifier.read_regular(HERE / measure_examples.SPEC)
     filled = measure_examples.build(outputs[measure_examples.SPEC], cat, built)
-    illustrated_keys = {key for intake in filled.values() for key in intake.answers}
-    column = {
-        key: value for key, value in example_column.example_column(cat, built["lists"], filled.values()).items()
-        if key in illustrated_keys
-    }
+    column = example_column.example_column(cat, built["lists"], filled.values())
     for name, intake in filled.items():
         outputs[f"examples/{name}.json"] = answers.dumps(intake).encode("utf-8")
     outputs[picklist_settings.FILE] = picklist_settings.dumps(built).encode("utf-8")

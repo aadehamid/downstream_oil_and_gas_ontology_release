@@ -5,13 +5,13 @@ through this module, so a mistake in the file is reported here, once, with the q
 
 A pick list has one of three sources, and a question names it in `source`:
 
-    "<name>"            a list read from the release packages (ONTOLOGY_LISTS, built by picklists.py)
+    "<name>"            a list read from the release packages (ONTOLOGY_LISTS, built by build_picklists.py)
     "choices:<name>"    a short fixed list in the catalogue, the same in every organization
     "settings:<name>"   a list the organization sets for itself in settings.toml; an item may say active = false
 
 The organization can also change what four of the ontology's lists offer, under [pick_list.<name>] in
 settings.toml: hide entries, keep only some, or add an entry the ontology does not hold yet. This module reads
-and validates those settings. picklists.apply_settings marks the lists with them when the pack is built.
+and validates those settings. picklist_settings.apply_settings marks the lists with them when the pack is built.
 
 Standard library only (tomllib).
 """
@@ -321,7 +321,7 @@ def _problems(cat):
 
 def _pick_list_problems(pick_lists):
     """Every way the [pick_list.<name>] tables of settings.toml are wrong in themselves, as sentences. Whether a
-    hidden or kept entry exists in its list is checked when the lists are built (picklists.apply_settings)."""
+    hidden or kept entry exists in its list is checked when the lists are built (picklist_settings.apply_settings)."""
     out = []
     if not isinstance(pick_lists, dict):
         return ["settings.toml: `pick_list` must hold one table for each list, such as [pick_list.roles]"]

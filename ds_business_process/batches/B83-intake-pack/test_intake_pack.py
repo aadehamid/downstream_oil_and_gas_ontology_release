@@ -33,6 +33,8 @@ def test_offline_form_and_workbook_share_the_release_choices(tmp_path, monkeypat
     assert "w3id.org/mpc/ontology" not in html
     assert 'name="generator" content="ds_business_process/intake/render_pack.py"' in html
     assert "with HOW-TO-UPDATE.md" not in html
+    assert "Use this form to request a vocabulary, a reference table or a new model." in html
+    assert "Daily price file, documented in the deployment's file-feed register." in html
     assert "before authoring the change" in html
     respondent = (output / guide.EXPLAINER).read_text()
     architect = (output / guide.ARCHITECT).read_text()
@@ -44,7 +46,9 @@ def test_offline_form_and_workbook_share_the_release_choices(tmp_path, monkeypat
     try:
         assert len(book.sheetnames) >= len(catalogue.FORMS) + 2
         assert book["Start"]["A7"].value == "The Architect runs the check in ds_business_process/intake/README.md."
-        assert "Market" in {cell.value for sheet in book.worksheets for row in sheet.iter_rows() for cell in row}
+        values = {cell.value for sheet in book.worksheets for row in sheet.iter_rows() for cell in row}
+        assert "Market" in values
+        assert "Daily price file, documented in the deployment's file-feed register." in values
     finally:
         book.close()
     record = answers.from_dict({"format": 1, "form": "kpi-intake", "catalogue_version": cat.version,
@@ -198,6 +202,19 @@ def test_measure_examples_use_selected_package_records_and_keep_roles_in_order()
     margin = result["rm-margin-per-barrel"]
     assert margin.answers[classification.MEASURED_PROCESS] == measures[1]["process"]
     assert margin.answers["1.2"] == measures[1]["informs"][0]
+    selection["lists"]["roles"] = [{"id": crack.answers["6.1"][0], "hidden": True}]
+    selection["lists"]["measure-roles"] = [{"id": measures[0]["roles"][0], "hidden": True}]
+    visible_crack = measure_examples.build(spec, cat, selection)["crack-spreads-pricing"]
+    assert "6.1" not in visible_crack.answers
+    assert visible_crack.answers[classification.MEASURE_ROLES] == measures[0]["roles"][1:]
+    assert visible_crack.answers[classification.ROLE_REASONS][0].startswith("Planners compare")
+    measure_key = b'file = "crack-spreads-pricing"'
+    with pytest.raises(ValueError, match="needs file, measure, answers and role_reasons"):
+        measure_examples.build(spec.replace(measure_key, b''), cat, selection)
+    with pytest.raises(ValueError, match="unknown KPI field 99.9"):
+        measure_examples.build(spec.replace(b'[example.answers]', b'[example.answers]\n"99.9" = "typo"', 1), cat, selection)
+    with pytest.raises(ValueError, match="needs reasons for these measure roles: benchmark"):
+        measure_examples.build(spec.replace(b'benchmark = ', b'misspelled = ', 1), cat, selection)
     measures[1]["informs"] = []
     with pytest.raises(ValueError, match="does not inform the configured example process"):
         measure_examples.build(spec, cat, selection)

@@ -17,7 +17,7 @@ One rule reads them all, and resolver() below is that rule:
 
 Every such value is read as the entry's one id of today. The check (check._resolve), the workbook reader
 (workbook.read) and the HTML form (resolverOf in form.html, for a loaded file and a restored draft) all read a
-stored value through this rule. picklists.apply_settings writes what the rule needs on each entry: "aliases" (the
+stored value through this rule. picklist_settings.apply_settings writes what the rule needs on each entry: "aliases" (the
 added ids) and "was" (the earlier labels). A value that was stored under an added id or under a label with the
 "new" mark, for an entry the ontology has since gained, is also flagged, so the reader can say what it did.
 """

@@ -1099,8 +1099,10 @@ function drawForm(form) {
   intro.querySelector(".intro-text").textContent = form === FORMS[0]
     ? "One form is for one KPI. Sections 1 to 6 are for the business. Section 7 is for Digital IT, after the business has signed. Save the answers to a file when you stop, and load the file to go on."
     : form === "term-change" ? "Use this form to change a measure the ontology already holds. Save it to its own file."
-    : form === "reference-item" ? "Use this form to add a new system or a new table to the ontology. Save it to its own file."
-    : "Fill in this form only when the KPI form sends you here. Save it to its own file.";
+    : form === "reference-item" ? "Use this form to request a system or table for your deployment. Save it to its own file."
+    : form === "new-module" ? "Use this form to request a vocabulary, a reference table or a new model. Save it to its own file."
+    : form === "domain-activation" ? "Use this form to request a domain for your deployment. Save it to its own file."
+    : "Use this form to request a change to the process map. Save it to its own file.";
   const requestBox = intro.querySelector('[data-part="request"]');
   // The request details stay open while they are empty. Once filled, they close to one line.
   const requestLine = intro.querySelector('[data-part="request-summary"]');

@@ -106,3 +106,15 @@ Section 1 checks the area that uses the measure. Section 4 records the work the
 measure evaluates. [EIA financial terms](https://www.eia.gov/finance/performanceprofiles/terms.php) · [CVR Energy results](https://www.sec.gov/Archives/edgar/data/0001376139/000137613923000044/exhibit991-cviq22023earnin.htm)
 
 A replica request on the Reference item form uses the `catalog.schema.table` naming convention and requires the source-system and source-table choices from a deployment pack. Those choices are absent from the company-neutral preview. If the choices are unavailable, send the table and source details to the deployment maintainer. [Databricks Unity Catalog object hierarchy](https://docs.databricks.com/aws/en/data-governance/unity-catalog/securable-objects)
+
+## Change the form
+
+Edit `catalogue.toml` to change the shared questions and routing. Give each
+question a unique identifier and choose the answer type that fits its choices.
+Use `help` for instructions that belong beside the answer. Edit
+`settings.toml` for the organization's choices and display labels.
+
+To hide a role, add its exact displayed name to `hide` under
+`[pick_list.roles]`. The next pack leaves it out of the choices and measure
+examples. A saved answer that uses it still resolves, and the checker reports
+that the role is hidden. Rebuild and verify the pack before distributing it.

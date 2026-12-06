@@ -25,7 +25,7 @@ GUIDE = "how-to-use-the-form.html"      # the hand-written guide, in the pack fo
 
 
 def data(cat, built, examples):
-    """What the page embeds. `built` is the pick lists as picklists.build gives them; `examples` is the example
+    """What the page embeds. `built` is the selected pick lists; `examples` is the example
     answer of each question."""
     questions = []
     for q in cat.questions:
