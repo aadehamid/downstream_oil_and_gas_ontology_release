@@ -26,6 +26,7 @@
     "DSBP-DEC-0151",
     "DSBP-DEC-0199",
     "DSBP-DEC-0200",
+    "DSBP-DEC-0203",
     "DSBP-DEC-0131",
     "DSBP-DEC-0176",
     "DSBP-DEC-0184",
@@ -61,18 +62,18 @@
     "nature_forecast": 1,
     "nature_market": 12,
     "nature_observation": 13,
-    "nature_operational": 115,
+    "nature_operational": 114,
     "nature_risk": 6,
-    "ready": 166,
+    "ready": 165,
     "typical_kpi": 14,
     "waiting_links": 0
   },
   "release_gate": "the release fails while pending-repoint.csv in batch B35 holds a row, unless the owner declined the process it waits for (decision pack 4, K-1).",
   "quotations": "B35's quotes.csv, opened-rows.csv, population-method.csv, rechecked-rows.csv, volume-evidence.csv and workforce-and-loading-evidence.csv stay outside the package. Publisher terms govern the quoted passages. B51's grain-quotes.csv stays outside the package.",
-  "triples": 6344,
+  "triples": 6277,
   "approved_by": null,
   "files": {
     "kpi-shapes.ttl": "cf8391066e1b4696ac46832d1492513cb58605ea74da0b64f05779eee625ae50",
-    "kpi.ttl": "8997286e7dd31b88309f670f2e48822dd4f98f681aa48d44d1701356e7b9d5e5"
+    "kpi.ttl": "c59b75c356ed6a6eb65bcfbfe600bbd30e4c2c80e3c4ec1a7a2f0968d903d3da"
   }
 }

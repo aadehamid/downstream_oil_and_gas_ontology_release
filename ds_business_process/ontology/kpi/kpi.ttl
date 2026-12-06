@@ -320,12 +320,6 @@ dsbp:unitOfMeasure a owl:DatatypeProperty ;
     dcterms:title "Q2 2025 Phillips 66 Earnings Call on July 25, 2025"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
-<https://sec.gov/Archives/edgar/data/1339048/000133904816000082/wnr12311510k.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Form 10-K for fiscal year 2015"@en ;
-    dcterms:publisher "Western Refining, Inc."@en ;
-    dcterms:title "Western Refining Form 10-K"@en ;
-    dsbp:accessDate "2026-12-06"^^xsd:date .
-
 <https://sec.gov/Archives/edgar/data/1534504/000153450426000039/a991pressreleaseq3-26.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "2026-10-29"@en ;
     dcterms:publisher "PBF Energy"@en ;
@@ -337,12 +331,6 @@ dsbp:unitOfMeasure a owl:DatatypeProperty ;
     dcterms:publisher "Sunoco LP"@en ;
     dcterms:title "Sunoco LP — 8-K (EX-99.1)"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
-
-<https://sec.gov/Archives/edgar/data/2178/000000217806000013/form10-k.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Form 10-K for fiscal year 2005"@en ;
-    dcterms:publisher "Adams Resources & Energy, Inc."@en ;
-    dcterms:title "Adams Resources & Energy Form 10-K"@en ;
-    dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://sec.gov/Archives/edgar/data/313807/000031380726000018/a30092026bp6kq3.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "6-K, Q3 2026"@en ;
@@ -3265,59 +3253,26 @@ m:DSBP-M-000156 a skos:Concept,
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:unitOfMeasure "US dollars" .
 
-m:DSBP-M-000157 a skos:Concept,
-        dsbp:MeasureDefinition ;
-    dcterms:source <https://www.sec.gov/Archives/edgar/data/1534504/000153450414000065/exhibit-amendedandrestated.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1552000/000119312512385147/d368024dex1010.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1583103/000158310313000013/exh107-formofmastertermina.htm> ;
-    skos:definition "The minimum volume a service agreement requires a party to tender, ship or move through a facility over a specified commitment period."@en ;
-    skos:inScheme dsbp:Measures ;
-    skos:notation "DSBP-M-000157" ;
-    skos:prefLabel "Minimum volume commitment"@en ;
-    skos:scopeNote "Additivity: non-additive across agreement scopes without a contractual basis for combining them."@en,
-        "Record the agreement, service scope, commodity and commitment period. A contract may state its threshold as an average volume per day. Preserve that rate and use a period volume only when the agreement supplies a basis for conversion. Keep actual throughput, capacity, committed revenue and shortfall charges separate."@en ;
-    skos:topConceptOf dsbp:Measures ;
-    dsbp:additivity <https://w3id.org/ds-bp/ontology/additivity/non-additive> ;
-    dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/base> ;
-    dsbp:hasClassification [ dsbp:classificationReason "A contractual threshold for the physical volume of a service."@en ;
-            dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
-        [ dsbp:classificationReason "Compares measured throughput with the contract threshold."@en ;
-            dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ],
-        [ dsbp:classificationReason "Supports shipping plans and review of shortfalls under the contract."@en ;
-            dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/decision-support> ] ;
-    dsbp:informsProcess process:DSBP-P-000695 ;
-    dsbp:isMeasureOf process:DSBP-P-000691 ;
-    dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
-    dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis>,
-        <https://w3id.org/ds-bp/ontology/measure-role/decision-support> ;
-    dsbp:unitOfMeasure "barrels" .
-
 m:DSBP-M-000158 a skos:Concept,
         dsbp:MeasureDefinition ;
-    dcterms:source <https://sec.gov/Archives/edgar/data/1339048/000133904816000082/wnr12311510k.htm>,
-        <https://sec.gov/Archives/edgar/data/2178/000000217806000013/form10-k.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1035002/000103500225000005/vlo-20241231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1070423/000089924303000430/d10k.htm> ;
+    dcterms:source <https://www.eia.gov/finance/form/eia28_instructions_2010.pdf> ;
     skos:definition "The total volume of crude oil or refined petroleum products that a buyer purchased from external parties in a reporting period."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000158" ;
     skos:prefLabel "Third-party crude and product purchase volume"@en ;
-    skos:scopeNote "Additivity: additive across disjoint purchases with the same unit and recognition basis."@en,
-        "Count purchases by buyer, commodity and reporting period on a stated recognition basis. Exclude own production, internal transfers, unfulfilled commitments and movements without an underlying purchase. State whether the reporting method includes exchange transactions. Keep trade recognition, physical receipt and daily rates distinct."@en ;
+    skos:scopeNote "Additivity: additive across time and purchase dimensions for disjoint purchases on the same recognition and unit basis."@en,
+        "Count purchases by buyer, commodity and reporting period on a stated recognition basis. Exclude own production, internal transfers, unfulfilled commitments and movements without an underlying purchase. Count only third-party purchases when a report combines them with unconsolidated affiliates. State whether the reporting method includes exchange transactions. Keep trade recognition, physical receipt and daily rates distinct."@en ;
     skos:topConceptOf dsbp:Measures ;
-    dsbp:additivity <https://w3id.org/ds-bp/ontology/additivity/semi-additive> ;
+    dsbp:additivity <https://w3id.org/ds-bp/ontology/additivity/additive> ;
     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/aggregate> ;
     dsbp:hasClassification [ dsbp:classificationReason "A physical quantity of purchased crude oil or refined products."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
         [ dsbp:classificationReason "Shows supply obtained from external sellers by commodity."@en ;
-            dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ],
-        [ dsbp:classificationReason "Provides a volume input for internal marketing margin analysis."@en ;
-            dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
+            dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
     dsbp:informsProcess process:DSBP-P-000296 ;
     dsbp:isMeasureOf process:DSBP-P-000255 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
-    dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis>,
-        <https://w3id.org/ds-bp/ontology/measure-role/input> ;
+    dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:unitOfMeasure "barrels" .
 
 m:DSBP-M-000159 a skos:Concept,
@@ -3775,6 +3730,12 @@ m:DSBP-M-000171 a skos:Concept,
     dcterms:title "Crude Oil Movements by Pipeline, Tanker, Barge and Rail between PAD Districts"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
+<https://www.eia.gov/finance/form/eia28_instructions_2010.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2010 instructions"@en ;
+    dcterms:publisher "U.S. Energy Information Administration"@en ;
+    dcterms:title "Form EIA-28 Financial Reporting System, Schedule 5212 instructions"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
 <https://www.eia.gov/finance/markets/crudeoil/financial_markets.php> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Version not recorded"@en ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
@@ -3937,12 +3898,6 @@ m:DSBP-M-000171 a skos:Concept,
     dcterms:title "Plains All American Pipeline Form 10-K FY2018"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
-<https://www.sec.gov/Archives/edgar/data/1035002/000103500225000005/vlo-20241231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Form 10-K for fiscal year 2024"@en ;
-    dcterms:publisher "Valero Energy Corporation"@en ;
-    dcterms:title "Valero Energy Corporation Form 10-K"@en ;
-    dsbp:accessDate "2026-12-06"^^xsd:date .
-
 <https://www.sec.gov/Archives/edgar/data/1035002/000119312524126374/d829729dex991.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Form 8-K filed 2024-05-01"@en ;
     dcterms:publisher "Valero Energy Corporation"@en ;
@@ -3960,12 +3915,6 @@ m:DSBP-M-000171 a skos:Concept,
     dcterms:publisher "Valero Energy Corporation"@en ;
     dcterms:title "Valero Energy Corp. Form 10-K FY2025 (filed 2026-02-25), Income Taxes (Tables)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
-
-<https://www.sec.gov/Archives/edgar/data/1070423/000089924303000430/d10k.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Form 10-K for fiscal year 2002"@en ;
-    dcterms:publisher "Plains All American Pipeline, L.P."@en ;
-    dcterms:title "Plains All American Pipeline Form 10-K"@en ;
-    dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1283140/000128314017000011/hep12-31x201610k.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "FY2016 10-K"@en ;
@@ -4003,12 +3952,6 @@ m:DSBP-M-000171 a skos:Concept,
     dcterms:title "Marathon Petroleum 10-Q 2026-06-30"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
-<https://www.sec.gov/Archives/edgar/data/1534504/000153450414000065/exhibit-amendedandrestated.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Form 10-Q exhibit 10.10, 2014-08-07"@en ;
-    dcterms:publisher "PBF Energy Inc."@en ;
-    dcterms:title "Amended and Restated Toledo Truck Unloading & Terminaling Agreement"@en ;
-    dsbp:accessDate "2026-12-06"^^xsd:date .
-
 <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/R13.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Form 10-K filed 2026-02-12"@en ;
     dcterms:publisher "PBF Energy Inc."@en ;
@@ -4045,12 +3988,6 @@ m:DSBP-M-000171 a skos:Concept,
     dcterms:title "CrossAmerica Partners Form 10-K FY2019"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
-<https://www.sec.gov/Archives/edgar/data/1552000/000119312512385147/d368024dex1010.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "S-1/A exhibit 10.10, 2012-09-07"@en ;
-    dcterms:publisher "MPLX LP"@en ;
-    dcterms:title "Form of Transportation Services Agreement (Crude Oil Pipeline Systems)"@en ;
-    dsbp:accessDate "2026-12-06"^^xsd:date .
-
 <https://www.sec.gov/Archives/edgar/data/1552275/000155227525000019/R10.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Form 10-K for FY2024 (accession 0001552275-25-000019)"@en ;
     dcterms:publisher "Sunoco LP"@en ;
@@ -4068,12 +4005,6 @@ m:DSBP-M-000171 a skos:Concept,
     dcterms:publisher "Murphy USA Inc."@en ;
     dcterms:title "Murphy USA Inc. Form 10-K FY2025 (filed 2026-02-18), Significant Accounting Policies"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
-
-<https://www.sec.gov/Archives/edgar/data/1583103/000158310313000013/exh107-formofmastertermina.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "S-1/A exhibit 10.7, 2013-10-28"@en ;
-    dcterms:publisher "Valero Energy Partners LP"@en ;
-    dcterms:title "Form of Master Terminal Services Agreement"@en ;
-    dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1694426/000114036126008842/ny20062838x1_def14a.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "2026 proxy, FY2025 plan"@en ;
@@ -5857,6 +5788,14 @@ dsbp:MeasureNature a skos:ConceptScheme ;
     skos:prefLabel "Lower is better"@en ;
     skos:topConceptOf dsbp:Direction .
 
+<https://w3id.org/ds-bp/ontology/additivity/semi-additive> a skos:Concept ;
+    dcterms:source <https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/additive-semi-additive-non-additive-fact/> ;
+    skos:definition "Can be summed across some dimensions but not all, typically not across time, as a balance or an inventory."@en ;
+    skos:inScheme dsbp:Additivity ;
+    skos:notation "additivity/semi-additive" ;
+    skos:prefLabel "Semi-additive"@en ;
+    skos:topConceptOf dsbp:Additivity .
+
 m:DSBP-M-000022 a skos:Concept,
         dsbp:MeasureDefinition ;
     dcterms:source <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-refining-and-marketing.pdf>,
@@ -5883,14 +5822,6 @@ m:DSBP-M-000022 a skos:Concept,
     dcterms:publisher "U.S. SEC (Federal Register)"@en ;
     dcterms:title "Commission Guidance on MD&A (Release 33-10751; 34-88094; FR-87), 85 FR 10568"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
-
-<https://w3id.org/ds-bp/ontology/additivity/semi-additive> a skos:Concept ;
-    dcterms:source <https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/additive-semi-additive-non-additive-fact/> ;
-    skos:definition "Can be summed across some dimensions but not all, typically not across time, as a balance or an inventory."@en ;
-    skos:inScheme dsbp:Additivity ;
-    skos:notation "additivity/semi-additive" ;
-    skos:prefLabel "Semi-additive"@en ;
-    skos:topConceptOf dsbp:Additivity .
 
 <https://w3id.org/ds-bp/ontology/measure-role/decision-support> a skos:Concept ;
     dcterms:source <https://govinfo.gov/content/pkg/FR-2020-02-25/pdf/2020-02296.pdf> ;
@@ -6213,7 +6144,6 @@ dsbp:Measures a skos:ConceptScheme ;
         m:DSBP-M-000154,
         m:DSBP-M-000155,
         m:DSBP-M-000156,
-        m:DSBP-M-000157,
         m:DSBP-M-000158,
         m:DSBP-M-000159,
         m:DSBP-M-000160,

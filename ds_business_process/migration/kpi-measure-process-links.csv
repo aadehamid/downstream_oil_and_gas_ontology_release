@@ -299,8 +299,6 @@ DSBP-M-000155,pipeline-operating-revenues,isMeasureOf,DSBP-P-000690,parent-rollu
 DSBP-M-000156,demurrage,informsProcess,DSBP-P-000351,exact,Potential demurrage is identified from carrier delays before claims are made.,
 DSBP-M-000156,demurrage,informsProcess,DSBP-P-000357,exact,"Outbound claims are invoiced once agreed, which books demurrage earned.",
 DSBP-M-000156,demurrage,isMeasureOf,DSBP-P-000350,parent-rollup,"Demurrage management covers both claims earned and claims incurred, which this measure totals.",
-DSBP-M-000157,minimum-volume-commitment,informsProcess,DSBP-P-000695,exact,Terminal service agreements set minimum throughput commitments.,
-DSBP-M-000157,minimum-volume-commitment,isMeasureOf,DSBP-P-000691,exact,Pipeline service agreements set each shipper's minimum volume commitment.,
 DSBP-M-000158,third-party-purchase-volume,informsProcess,DSBP-P-000296,exact,Actualization confirms the barrels actually received on those purchases.,
 DSBP-M-000158,third-party-purchase-volume,isMeasureOf,DSBP-P-000255,exact,Physical trade capture records each purchase from a third party.,
 DSBP-M-000159,futures-open-interest,informsProcess,DSBP-P-000262,exact,Trading strategy uses positioning in the market when setting hedges and views.,

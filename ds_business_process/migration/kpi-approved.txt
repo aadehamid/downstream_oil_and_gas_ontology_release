@@ -31,10 +31,8 @@ https://s22.q4cdn.com/128149789/files/doc_financials/2025/q2/PSX-USQ_Transcript_
 https://s29.q4cdn.com/382181944/files/doc_news/HF-Sinclair-Reports-2025-Fourth-Quarter-and-Unaudited-Full-Year-Results-and-Announces-Regular-Cash-Dividend-2026.pdf
 https://s29.q4cdn.com/769728925/files/doc_downloads/2025/10/2024_HF-Sinclair-Sustainability-Report.pdf
 https://sasb.org/wp-content/uploads/2019/05/SASB-Conceptual-Framework.pdf
-https://sec.gov/Archives/edgar/data/1339048/000133904816000082/wnr12311510k.htm
 https://sec.gov/Archives/edgar/data/1534504/000153450426000039/a991pressreleaseq3-26.htm
 https://sec.gov/Archives/edgar/data/1552275/000155227526000090/ex991sunocoandsunococorper.htm
-https://sec.gov/Archives/edgar/data/2178/000000217806000013/form10-k.htm
 https://sec.gov/Archives/edgar/data/313807/000031380726000018/a30092026bp6kq3.htm
 https://seekingalpha.com/pr/20412139
 https://store.astm.org/d0975-23a.html
@@ -252,7 +250,6 @@ https://w3id.org/ds-bp/ontology/measure/DSBP-M-000153
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000154
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000155
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000156
-https://w3id.org/ds-bp/ontology/measure/DSBP-M-000157
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000158
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000159
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000160
@@ -333,6 +330,7 @@ https://www.eia.gov/dnav/pet/pet_pnp_capfuel_dcu_nus_a.htm
 https://www.eia.gov/dnav/pet/pet_pnp_crq_dcu_nus_m.htm
 https://www.eia.gov/dnav/pet/tbldefs/pet_pnp_pct_tbldef2.asp
 https://www.eia.gov/dnav/pet/tbldefs/pet_pnp_unc_tbldef2.asp
+https://www.eia.gov/finance/form/eia28_instructions_2010.pdf
 https://www.eia.gov/finance/markets/crudeoil/financial_markets.php
 https://www.eia.gov/finance/markets/crudeoil/spot_prices.php
 https://www.eia.gov/outlooks/steo/pdf/steo_full.pdf
@@ -385,12 +383,10 @@ https://www.sec.gov/Archives/edgar/data/0001070423/000107042319000004/paa201810-
 https://www.sec.gov/Archives/edgar/data/0001558785/000155878518000019/cvrr2017form10-kx12312017.htm
 https://www.sec.gov/Archives/edgar/data/0001610466/000161046617000014/a201610k.htm
 https://www.sec.gov/Archives/edgar/data/0001694426/000169442625000013/dk-20241231.htm
-https://www.sec.gov/Archives/edgar/data/1035002/000103500225000005/vlo-20241231.htm
 https://www.sec.gov/Archives/edgar/data/1035002/000103500225000060/a6302025exh9901earningsrel.htm
 https://www.sec.gov/Archives/edgar/data/1035002/000119312524126374/d829729dex991.htm
 https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/R10.htm
 https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/R45.htm
-https://www.sec.gov/Archives/edgar/data/1070423/000089924303000430/d10k.htm
 https://www.sec.gov/Archives/edgar/data/1283140/000128314017000011/hep12-31x201610k.htm
 https://www.sec.gov/Archives/edgar/data/1319229/000110465926032830/tmb-20251231x10k.htm
 https://www.sec.gov/Archives/edgar/data/1376139/000137613924000006/cvi-20231231.htm
@@ -400,7 +396,6 @@ https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/R15.htm
 https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/R31.htm
 https://www.sec.gov/Archives/edgar/data/1510295/000151029526000061/mpc-20260630.htm
 https://www.sec.gov/Archives/edgar/data/1513965/000151396519000026/a10-k2018.htm
-https://www.sec.gov/Archives/edgar/data/1534504/000153450414000065/exhibit-amendedandrestated.htm
 https://www.sec.gov/Archives/edgar/data/1534504/000153450422000007/pbf-20211231.htm
 https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/R13.htm
 https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/R33.htm
@@ -408,14 +403,12 @@ https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/R27.htm
 https://www.sec.gov/Archives/edgar/data/1534701/000153470126000032/psx-20260630.htm
 https://www.sec.gov/Archives/edgar/data/1538849/000119312526071870/R35.htm
 https://www.sec.gov/Archives/edgar/data/1538849/000156459020006520/capl-10k_20191231.htm
-https://www.sec.gov/Archives/edgar/data/1552000/000119312512385147/d368024dex1010.htm
 https://www.sec.gov/Archives/edgar/data/1552000/000155200026000038/mplx-20260630.htm
 https://www.sec.gov/Archives/edgar/data/1552275/000155227525000019/R10.htm
 https://www.sec.gov/Archives/edgar/data/1552797/000155279725000019/dkl-20241231.htm
 https://www.sec.gov/Archives/edgar/data/1573516/000157351625000010/musa-20241231.htm
 https://www.sec.gov/Archives/edgar/data/1573516/000157351626000090/R11.htm
 https://www.sec.gov/Archives/edgar/data/1573516/000157351626000090/musa-20251231.htm
-https://www.sec.gov/Archives/edgar/data/1583103/000158310313000013/exh107-formofmastertermina.htm
 https://www.sec.gov/Archives/edgar/data/1694426/000114036126008842/ny20062838x1_def14a.htm
 https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/R12.htm
 https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/R22.htm

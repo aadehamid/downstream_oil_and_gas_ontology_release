@@ -65,7 +65,7 @@ SASB = {"https://d3flraxduht3gu.cloudfront.net/latest_standards/oil-and-gas-refi
         "https://d3flraxduht3gu.cloudfront.net/latest_standards/oil-and-gas-midstream-standard_en-gb.pdf"}
 KEPT_OUT = {"spill-volume-sensitive-locations", "commodity-derivative-gain-loss", "commodity-derivative-fair-value",
             "lifo-reserve", "inventory-lcm-adjustment", "time-between-failures", "time-to-repair", "failure-event-count",
-            "corrective-maintenance-time", "preventive-maintenance-time"}
+            "corrective-maintenance-time", "preventive-maintenance-time", "minimum-volume-commitment"}
 ISO_HOSTS = ("iso.org", "standards.iteh.ai", "webstore.ansi.org")
 CHECKED = {"verified", "corrected"}
 
@@ -233,7 +233,7 @@ def test_k2_every_ready_measure_is_in_the_module_at_a_neutral_id(module, researc
     assert k2(module, research, ids) == []
     notations = sorted(ids.values())
     assert notations == [f"DSBP-M-{i:06d}" for i in range(1, len(notations) + 1)]
-    assert len(measures(module)) == 166
+    assert len(measures(module)) == 165
 
 
 def test_k2_fails_on_a_copy_with_the_old_identifier_policy(module, research, ids):
@@ -356,7 +356,7 @@ def test_k3_each_measure_has_one_nature_its_roles_and_a_reason_for_each(module, 
     kpis = {m for m in module.subjects(DS.measureRole, ROLE["typical-kpi"])}
     assert len(kpis) == 14
     natures = {slug(n): sum(1 for _ in module.subjects(DS.measureNature, n)) for n in set(module.objects(None, DS.measureNature))}
-    assert natures == {"operational": 115, "financial": 19, "observation": 13, "market": 12, "risk": 6, "forecast": 1}
+    assert natures == {"operational": 114, "financial": 19, "observation": 13, "market": 12, "risk": 6, "forecast": 1}
 
 
 def test_k3_fails_on_a_copy_with_a_wrong_nature_a_lost_reason_or_a_market_kpi(module, research, ids):
@@ -716,22 +716,29 @@ def test_k8_every_cited_source_is_complete_and_rests_on_checked_evidence(module,
     assert k8(module, source_records, research, ids) == []
 
 
-@pytest.mark.parametrize(("key", "evidence", "category", "scope"), (
-    ("minimum-volume-commitment", ("B35-V1", "B35-V2", "B35-V3"), "non-additive", "actual throughput"),
-    ("third-party-purchase-volume", ("B35-V4", "B35-V5", "B35-V6", "B35-V7"), "semi-additive",
-     "physical receipt and daily rates distinct"),
-))
-def test_purchase_and_commitment_volumes_use_opened_primary_evidence(module, ids, key, evidence, category, scope):
-    measure = by_key(module, ids)[key]
-    receipts = {row["id"]: row for row in read_csv(HERE / "volume-evidence.csv")}
+def test_purchase_volume_uses_public_reportable_scope_and_a_period_unit(module, ids):
+    measure = by_key(module, ids)["third-party-purchase-volume"]
+    source = URIRef("https://www.eia.gov/finance/form/eia28_instructions_2010.pdf")
+    receipts = [row for row in read_csv(HERE / "volume-evidence.csv") if row["url"] == str(source)]
     quotes = b35.read_quotes()
-    reviewed = [receipts[identifier] for identifier in evidence]
-    assert all(quotes[row["id"]] == row and b35.checked_passage(row) for row in reviewed)
-    assert set(module.objects(measure, DCTERMS.source)) == {URIRef(row["url"]) for row in reviewed}
+    assert len(receipts) == 4
+    assert all(quotes[row["id"]] == row and b35.checked_passage(row) and row["tier"] == "tier1"
+               for row in receipts)
+    assert {str(value) for value in module.objects(measure, DCTERMS.source)} == {str(source)}
     assert set(module.objects(measure, DS.unitOfMeasure)) == {Literal("barrels")}
-    assert set(module.objects(measure, DS.additivity)) == {DS[f"additivity/{category}"]}
-    assert any(scope in str(note) for note in module.objects(measure, SKOS.scopeNote))
-    assert not any("search-result excerpts only" in str(note) for note in module.objects(measure, SKOS.editorialNote))
+    assert set(module.objects(measure, DS.additivity)) == {DS["additivity/additive"]}
+    assert any("disjoint purchases" in str(note) for note in module.objects(measure, SKOS.scopeNote))
+    assert any("unconsolidated affiliates" in str(note) for note in module.objects(measure, SKOS.scopeNote))
+    assert DS["measure-role/input"] not in module.objects(measure, DS.measureRole)
+
+
+def test_contract_commitment_id_is_reserved_outside_the_measure_catalogue(module, ids, outputs):
+    notation = ids["minimum-volume-commitment"]
+    assert notation == "DSBP-M-000157"
+    assert b35.m_iri(notation) not in set(module.all_nodes())
+    assert notation not in outputs["ids"]
+    assert notation not in outputs["links"]
+    assert notation not in outputs["answer:q33b-measure-of-process"]
 
 
 @pytest.mark.parametrize(("key", "evidence"), (
@@ -1400,7 +1407,7 @@ def test_the_manifest_names_the_core_and_hashes_its_files(outputs):
                  "volume-evidence.csv", "workforce-and-loading-evidence.csv"):
         assert name in m["quotations"]
     assert m["decisions"] == [b35.DECISION, b35.POPULATION_DECISION, b35.VOLUME_DECISION,
-                              b35.WORKFORCE_LOADING_DECISION]
+                              b35.WORKFORCE_LOADING_DECISION, b35.VOLUME_BOUNDARY_DECISION]
     assert "proposed_decisions" not in m
     assert b35.POPULATION_DECISION not in m["release_gate"]
     assert m["requires"]["party"]["path"] == "ds_business_process/ontology/party/party.ttl"
@@ -1450,7 +1457,8 @@ def test_the_decision_row_holds_the_figures(counts):
     cells = text.split(" | ")
     assert cells[2].endswith(" Proposed (delegated under DSBP-DEC-0040), pending the independent review.") or \
         cells[2].endswith(" Decided (delegated under DSBP-DEC-0040).")
-    assert figures(r"builds N measures", cells[2]) == [c["ready"]]
+    assert figures(r"builds N measures", cells[2]) == [166]
+    assert "Amend DSBP-DEC-0199 and DSBP-DEC-0110" in row(b35.VOLUME_BOUNDARY_DECISION)
     assert figures(r"N play the typical-KPI role", cells[2]) == [c["typical_kpi"]]
     # The decision records B35 at approval. The current figures are checked against the working README.
     assert figures(r"N links of N measures (?:wait|await)", cells[2]) == [90, 82]
@@ -1487,13 +1495,13 @@ def fresh(tmp_path_factory):
 # B51 replaces these files. These hashes pin the output of the current B35 builder before B51 applies links.
 B35_PRE_REPOINT_HASHES = {
     "shapes": "f0e4516311ec8d79c1f959a406716af8f52a915034c214ead434e458412d5a1e",
-    "approved": "f8900136d822de703fb3a9f2f7dbdad0f6628a89fc4687fc65c3fcb43b904f7b",
-    "answer:q33b-measure-of-process": "6c7b1c45ac6e2eb7cf124cc5242e5a0ed1f0efd99d17f9f14be9e928f9258c02",
+    "approved": "3b8eaf8fcac4c5bdb20e373d895a894701b72acbf450000a3899ca93ce411d86",
+    "answer:q33b-measure-of-process": "bcab6f0df5b6d8862fe78a7c9ac96b3c4ddec860d9f16dbff1d09fd47ec64e2f",
     "answer:q33c-waiting-links": "bfb798353fd837aef060b7a8dfc63e87702aff30c284da261a240740a9dda28c",
-    "changelog": "d72374f0a1993ba27a5aaf3be610e245898d0daf3406a7446c8decfddaf3ec2f",
-    "links": "214cb1f1392c39005e522395846e749f2eb4a39a5fe7dd4433fae173cec1e5d6",
-    "manifest": "cfb50cc367f55ced566a405a84a85a878b56896fe3cf70d6e62f16903e50dd96",
-    "module": "742a721c9666e725481b7fd2c00a598684abf5bda1d9f99753adadb2144112aa",
+    "changelog": "64ce5f35098b8f560a5fabf0ae4276fff3cfba6762889bcc3ace0fdd3b88f319",
+    "links": "5814682ed8aa8f68f0ae634ffd6650892b50394bfdebcdcbefffb0d95e8c8ae7",
+    "manifest": "65851e6b69377ec648c47b361f69cd0405b3691d9adec12fb08be5ac75265089",
+    "module": "5b91ab0f06ebfdb1e943c695808bde4782f3affb93a80fe205e67ad130b027b2",
     "pending": "f6912a43aa87e35662be50e4f19080a244ede21de4ab2dab02d3dd042f2a036e",
 }
 

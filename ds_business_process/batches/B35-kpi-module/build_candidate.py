@@ -53,6 +53,7 @@ import dsbp_checks as d  # noqa: E402
 DECISION = "DSBP-DEC-0110"
 POPULATION_DECISION = "DSBP-DEC-0151"
 VOLUME_DECISION = "DSBP-DEC-0199"
+VOLUME_BOUNDARY_DECISION = "DSBP-DEC-0203"
 WORKFORCE_LOADING_DECISION = "DSBP-DEC-0200"
 MODULE = "kpi"
 OLD_NS = d.module_namespace(MODULE)
@@ -135,8 +136,7 @@ ADDED_EVIDENCE = {
     "refining-margin-per-barrel": ["B35-R1b", "B35-R1c", "B35-R2a", "B35-R2b", "B35-R4a", "B35-R4b"],
     "crude-unit-utilization": ["B35-U2a", "B35-U2b"],
     "underground-storage-tanks": ["WA36"],
-    "minimum-volume-commitment": ["B35-V1", "B35-V2", "B35-V3"],
-    "third-party-purchase-volume": ["B35-V4", "B35-V5", "B35-V6", "B35-V7"],
+    "third-party-purchase-volume": ["B35-V8a", "B35-V8b", "B35-V8c", "B35-V8d"],
     "employee-count": ["B35-H1"],
     "employees-covered-by-collective-bargaining": ["B35-H2", "B35-H3", "B35-H4"],
     "rack-vapor-emission-rate": ["B35-H5", "B35-H6", "B35-H7", "B35-H8", "B35-H9"],
@@ -145,7 +145,12 @@ ADDED_EVIDENCE = {
 # role has two companies' headline reports quoted (one opened page failed, one company reports no rate).
 # The fatality count's analysis role rested on the proposal's text alone, and proposal text alone never makes a role
 # (decision pack 3, W1, rule 3).
-ROLE_DROPS = {"crude-unit-utilization": {"typical KPI"}, "work-related-fatalities": {"analysis"}}
+ROLE_DROPS = {
+    "crude-unit-utilization": {"typical KPI"},
+    "work-related-fatalities": {"analysis"},
+    "third-party-purchase-volume": {"input"},
+}
+CONTRACT_PARAMETERS = {"minimum-volume-commitment"}
 # The construction kind and parts where the research's own definitions say otherwise: a price as revenue over volume is
 # one ratio; a sum of different measures is derived, not an aggregate of one input; a volume-weighted average
 # multiplies its parts; the complexity index weights each unit's capacity and divides by crude capacity.
@@ -173,16 +178,11 @@ COMPONENT_FIXES = {
 SCOPE_NOTES = {"work-related-fatalities": "BLS counts fatal work injuries. The ISSB's July 2025 proposal for the SASB "
                                           "standard would ask for the count for employees and contract workers, "
                                           "illness included.",
-               "minimum-volume-commitment": (
-                   "Record the agreement, service scope, commodity and commitment period. A contract may state its "
-                   "threshold as an average volume per day. Preserve that rate and use a period volume only when "
-                   "the agreement supplies a basis for conversion. Keep actual throughput, capacity, committed "
-                   "revenue and shortfall charges separate."
-               ),
                "third-party-purchase-volume": (
                    "Count purchases by buyer, commodity and reporting period on a stated recognition basis. "
                    "Exclude own production, internal transfers, unfulfilled commitments and movements without an "
-                   "underlying purchase. State whether the reporting method includes exchange transactions. Keep "
+                   "underlying purchase. Count only third-party purchases when a report combines them with "
+                   "unconsolidated affiliates. State whether the reporting method includes exchange transactions. Keep "
                    "trade recognition, physical receipt and daily rates distinct."
                ),
                "employees-covered-by-collective-bargaining": (
@@ -290,8 +290,7 @@ HC6_LINK_ONLY = {"B33", "WE29", "WE30", "WE32", "WG33"}
 # Two SASB measures whose definitions said other than the current text: "federal" is not in EM-MD-520a.1, and
 # EM-RM-520a.1 asks for monetary losses, price gouging included.
 VOLUME_ADDIVITY = {
-    "minimum-volume-commitment": "non-additive across agreement scopes without a contractual basis for combining them",
-    "third-party-purchase-volume": "additive across disjoint purchases with the same unit and recognition basis",
+    "third-party-purchase-volume": "additive across time and purchase dimensions for disjoint purchases on the same recognition and unit basis",
 }
 LOADING_MASS_FORMULA = "E = K * sum(V_esi * C_ei) / (L * 1000000)"
 DEFINITION_FIXES = {
@@ -302,10 +301,6 @@ DEFINITION_FIXES = {
     "rack-vapor-emission-rate": (
         "The mass of total organic compounds emitted to air per liter of gasoline loaded at a bulk terminal's "
         "affected loading-rack facility during a specified performance test."
-    ),
-    "minimum-volume-commitment": (
-        "The minimum volume a service agreement requires a party to tender, ship or move through a facility "
-        "over a specified commitment period."
     ),
     "third-party-purchase-volume": (
         "The total volume of crude oil or refined petroleum products that a buyer purchased from external parties "
@@ -428,12 +423,8 @@ REASON_FIXES = {
     ("employees-covered-by-collective-bargaining", "analysis"): "Shows the number of employees covered under the stated reporting scope.",
     ("rack-vapor-emission-rate", "observation"): "A measured mass per volume of gasoline loaded during a performance test.",
     ("rack-vapor-emission-rate", "analysis"): "Supports comparison of the measured result with the applicable mass emission limit.",
-    ("minimum-volume-commitment", "operational"): "A contractual threshold for the physical volume of a service.",
-    ("minimum-volume-commitment", "analysis"): "Compares measured throughput with the contract threshold.",
-    ("minimum-volume-commitment", "decision-support"): "Supports shipping plans and review of shortfalls under the contract.",
     ("third-party-purchase-volume", "operational"): "A physical quantity of purchased crude oil or refined products.",
     ("third-party-purchase-volume", "analysis"): "Shows supply obtained from external sellers by commodity.",
-    ("third-party-purchase-volume", "input"): "Provides a volume input for internal marketing margin analysis.",
     ("work-related-fatalities", "operational"): (
         "A count of people: the fatal work injuries that are the numerator of the fatality rate (BLS)."),
     ("refinery-net-production", "analysis"): "Product volume by refinery, the supply that distribution moves.",
@@ -734,7 +725,7 @@ def evidence_ids(text: str) -> list[str]:
 def ready_measures() -> list[dict]:
     rows = []
     for r in read("measures.csv"):
-        if r["status"] != "ready" or r["key"] in SASB_HELD:
+        if r["status"] != "ready" or r["key"] in SASB_HELD or r["key"] in CONTRACT_PARAMETERS:
             continue
         r = dict(r)
         if r["key"] in ADDED_EVIDENCE:
@@ -1610,7 +1601,7 @@ def expected_answers(pending: list[dict], core: rdflib.Graph) -> dict[str, list[
     )
     out["q32b-crack-is-not"] = sorted((x,) for x in others)
     out["q33b-measure-of-process"] = sorted((keys[x["measure_key"]], str(p_iri(x["process_notation"])))
-                                            for x in links(core) if x["primary"] == "yes" and x["measure_key"] in keys)
+                                            for x in links(core) if x["primary"] == "yes" and x["measure_key"] in {r["key"] for r in rows})
     out["q33c-waiting-links"] = sorted({(p["measure"],) for p in pending})
     comp = set()
     for r in rows:
@@ -1690,7 +1681,8 @@ def manifest(module_text: bytes, shapes_text: bytes, triples: int, counts: dict)
                                "purpose": "public source records"}},
         "baseline": {"module": MODULE, "version": "1.3.0",
                      "path": "business_architecture/ontology/releases/kpi/1.3.0/kpi.ttl"},
-        "decisions": [DECISION, POPULATION_DECISION, VOLUME_DECISION, WORKFORCE_LOADING_DECISION],
+        "decisions": [DECISION, POPULATION_DECISION, VOLUME_DECISION, WORKFORCE_LOADING_DECISION,
+                      VOLUME_BOUNDARY_DECISION],
         "questions": {"13": ["q13c-measure-natures"], "27": ["q27b-typical-kpis"], "28": ["q28-measure-population"], "32": ["q32b-crack-is-not"],
                       "33": ["q33b-measure-of-process", "q33c-waiting-links"], "34": ["q34b-measure-components"]},
         "measures": counts,
@@ -1727,7 +1719,9 @@ def changelog(c: dict) -> str:
         f"{c['measures_waiting']} measures have {c['waiting_links']} links that await re-pointing "
         "(decision pack 4, K-1).\n"
         "- 1.2's measure kinds, planning personas, KPI-candidate flag and company measure codes leave the module.\n"
-        f"- The population profile records published inclusions and exclusions ({POPULATION_DECISION}).\n")
+        f"- The population profile records published inclusions and exclusions ({POPULATION_DECISION}).\n"
+        f"- The catalogue reserves the draft commitment ID for traceability and grounds the purchase-volume measure "
+        f"in EIA reporting semantics ({VOLUME_BOUNDARY_DECISION}).\n")
 
 
 def build(core: rdflib.Graph | None = None) -> dict:
