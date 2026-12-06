@@ -98,6 +98,7 @@ dsbp:observationOf a owl:ObjectProperty ;
         <https://www.spglobal.com/platts/plattscontent/_assets/_files/en/our-methodology/methodology-specifications/europe-africa-refined-products-methodology.pdf>,
         <https://www.spglobal.com/platts/plattscontent/_assets/_files/en/our-methodology/methodology-specifications/oil-timing-increment-guidelines.pdf> ;
     rdfs:domain dsbp:MarketObservation ;
+    rdfs:range dsbp:MarketPriceDefinition ;
     skos:definition "The market price or price spread the record is an observation of. Through it the record has that price's location and price basis; the commodity and, for a differential, the marker are stated only in the price's definition until properties for them are built."@en .
 
 dsbp:priceBasis a owl:ObjectProperty ;
@@ -443,7 +444,15 @@ dsbp:seriesOf a owl:ObjectProperty ;
     dcterms:title "Brent Crude Futures"@en ;
     dsbp:accessDate "2026-12-04"^^xsd:date .
 
+dsbp:MarketPriceDefinition a owl:Class ;
+    rdfs:label "market price definition"@en ;
+    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp>,
+        <https://www.cmegroup.com/articles/2024/trading-crack-spreads.html> ;
+    rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/market-data> ;
+    skos:definition "A market reference object that defines a price or price spread separately from its dated observations and values."@en .
+
 dsbp:PriceSpread a owl:Class ;
+    rdfs:subClassOf dsbp:MarketPriceDefinition ;
     rdfs:label "price spread"@en ;
     dcterms:source <https://www.cmegroup.com/articles/2024/trading-crack-spreads.html>,
         <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
@@ -714,6 +723,7 @@ dsbp:Leg a owl:Class ;
     skos:definition "One part of a series' recipe: a benchmark and the number of barrels of it."@en .
 
 dsbp:MarketPrice a owl:Class ;
+    rdfs:subClassOf dsbp:MarketPriceDefinition ;
     rdfs:label "market price"@en ;
     dcterms:source <https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm>,
         <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp>,
@@ -816,14 +826,28 @@ dsbp:versionOfAssessment a owl:ObjectProperty ;
     dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx> ;
     skos:definition "A relation from an issued assessment version to the market observation it reports."@en .
 
+dsbp:IssuedPriceKind a owl:Class ;
+    rdfs:label "issued price variant"@en ;
+    dcterms:source <https://www.spglobal.com/energy/en/pricing-benchmarks/our-methodology/subscriber-notes/071026-platts-corrects-july-9-fob-med-gasoline-assessment> ;
+    rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/market-data> ;
+    skos:definition "A publisher's price variant that identifies which price an assessment issue reports, such as the high or low."@en .
+
 dsbp:issuedPriceKind a owl:ObjectProperty ;
+    rdfs:range dsbp:IssuedPriceKind ;
     rdfs:label "issued price kind"@en ;
     rdfs:domain dsbp:IssuedAssessmentVersion ;
     dcterms:source <https://www.spglobal.com/energy/en/pricing-benchmarks/our-methodology/subscriber-notes/071026-platts-corrects-july-9-fob-med-gasoline-assessment> ;
     skos:definition "A relation from an issued assessment version to the price variant it reports, such as a high or low."@en ;
     skos:scopeNote "Use a consistent identifier for each price kind across the issues of an assessment. The provider can supply the identifiers."@en .
 
+dsbp:ExternalPriceRecord a owl:Class ;
+    rdfs:label "external price value record"@en ;
+    dcterms:source <https://www.spglobal.com/energy/en/pricing-benchmarks/our-methodology/subscriber-notes/111026-platts-corrects-brazilian-gasoline-assessments-for-nov-9> ;
+    rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/market-data> ;
+    skos:definition "A record maintained outside the reference graph that carries the value of an issued market assessment."@en .
+
 dsbp:externalPriceRecord a owl:ObjectProperty ;
+    rdfs:range dsbp:ExternalPriceRecord ;
     rdfs:label "external price record"@en ;
     rdfs:domain dsbp:IssuedAssessmentVersion ;
     dcterms:source <https://www.spglobal.com/energy/en/pricing-benchmarks/our-methodology/subscriber-notes/111026-platts-corrects-brazilian-gasoline-assessments-for-nov-9> ;

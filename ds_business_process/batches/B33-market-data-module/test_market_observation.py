@@ -1,5 +1,6 @@
 """Exercise the recovered observation shape against the working market graph."""
 
+import json
 from pathlib import Path
 
 import pytest
@@ -301,3 +302,65 @@ def test_pricing_regions_use_the_existing_scheme():
     assert values
     assert all((value, RDF.type, SKOS.Concept) in market
                and (value, SKOS.inScheme, DS.MarketRegions) in market for value in values)
+
+
+def test_market_projection_ranges_preserve_the_existing_observation_and_issued_records(monkeypatch):
+    from owlrl import DeductiveClosure, RDFS_Semantics
+    from rdflib.namespace import OWL
+
+    repository = PROJECT.parent
+    monkeypatch.syspath_prepend(str(repository / "skills/ontology-to-lpg/scripts"))
+    monkeypatch.syspath_prepend(str(PROJECT / "validation"))
+    import check_projection_rules as rules
+    import dsbp_checks as checks
+
+    ontology = PROJECT / "ontology"
+    market = Graph().parse(ontology / "market-data/market-data.ttl")
+    legacy = Graph().parse(FIXTURE)
+    shapes = Graph().parse(ontology / "market-data/market-data-shapes.ttl")
+    expected = {
+        DS.observationOf: DS.MarketPriceDefinition,
+        DS.issuedPriceKind: DS.IssuedPriceKind,
+        DS.externalPriceRecord: DS.ExternalPriceRecord,
+    }
+    config = rules.Config(json.loads((PROJECT / "projection/reference-profile.json").read_bytes()))
+    schema = Graph()
+    definitions = Graph()
+    for predicate, target in expected.items():
+        assert set(market.objects(predicate, RDFS.range)) == {target}
+        assert (target, RDF.type, OWL.Class) in market
+        schema.add((predicate, RDFS.range, target))
+        for triple in market.triples((target, None, None)):
+            definitions.add(triple)
+    assert not rules.check_rule_1(market, config, sorted(expected))
+    records = market + Graph().parse(ontology / "core/core.ttl").parse(ontology / "party/party.ttl")
+    assert not checks.evidence(Graph(), definitions, [], records=records)
+
+    modeled = market + legacy
+    conforms, _, report = validate(modeled, shacl_graph=shapes, inference="none")
+    assert conforms, report
+    for predicate, instance, old_class in (
+        (DS.observationOf, EX.spread, DS.PriceSpread),
+        (DS.issuedPriceKind, EX.close, None),
+        (DS.externalPriceRecord, EX.originalPriceRecord, None),
+    ):
+        if old_class:
+            assert (old_class, RDFS.subClassOf, DS.MarketPriceDefinition) in market
+            schema.add((old_class, RDFS.subClassOf, DS.MarketPriceDefinition))
+            schema.add((instance, RDF.type, old_class))
+        else:
+            assert not set(legacy.objects(instance, RDF.type))
+            issue = EX.original
+            assert (issue, predicate, instance) in legacy
+            schema.add((issue, predicate, instance))
+    assert (DS.MarketPrice, RDFS.subClassOf, DS.MarketPriceDefinition) in market
+    DeductiveClosure(RDFS_Semantics).expand(schema)
+    assert (EX.spread, RDF.type, DS.MarketPriceDefinition) in schema
+    assert (EX.close, RDF.type, DS.IssuedPriceKind) in schema
+    assert (EX.originalPriceRecord, RDF.type, DS.ExternalPriceRecord) in schema
+
+    modeled.add((EX.spread, RDF.type, DS.PriceSpread))
+    modeled.set((EX.assessment, DS.observationOf, EX.spread))
+    assert validate(modeled, shacl_graph=shapes, inference="none")[0]
+    modeled.set((EX.spread, RDF.type, DS.MarketPriceDefinition))
+    assert not validate(modeled, shacl_graph=shapes, inference="none")[0]

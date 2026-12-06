@@ -2,6 +2,10 @@
 
 Use Market Data to identify a published benchmark, distinguish price bases, and describe the recipes behind published crack spreads. The module also defines the metadata for an assessment and its publisher-issued versions. Licensed price values stay in the source systems.
 
+## Observation and issue types in projection
+
+A market observation points to a market price or price spread. Both fall under the market price definition class. The shape still requires one of the two specific types. An issued assessment points to a provider's price variant and can point to an external value record. Each link has its own range. The shapes check the identifiers without requiring the provider to declare RDF types (DSBP-DEC-0185). [RDFS range](https://www.w3.org/TR/rdf-schema/#ch_range)
+
 ## Benchmarks and recipes
 
 Market price definitions describe the commodity and applicable location or contract in text. The graph can record a price basis, and every Benchmark needs one. A spot market price needs one pricing location. A daily futures settlement price carries no pricing location. Structured commodity, specification, differential marker and futures delivery terms remain open. The price basis can distinguish spot, daily futures settlement, rack, bulk and dealer tank wagon prices. The `priceOf` and `seriesOf` relations point to measure definitions from the KPI module. Link a price to a measure only when the measure covers its price basis, commodity and aggregation scope. [Market Data graph](market-data.ttl) · [Market Data shapes](market-data-shapes.ttl)
