@@ -1,0 +1,15 @@
+# Projection preflight
+
+The reference ontology uses RDF as its master format. The Neo4j projection uses qualified-relation nodes under Rule 4a (DSBP-DEC-0036). Run the projection design checks before preparing a store load.
+
+Use an assembled bundle with its [staged skill files and receipt](../batches/B71-skill-bundle/README.md). Run this command from the source checkout. Set `preview` to the assembled preview folder.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/projection_preflight.py
+uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 python ds_business_process/batches/B72-release-package-inputs/projection_preflight.py --release-tree "$preview" --index "$preview/preview-index.json" --profile ds_business_process/projection/reference-profile.json --preview
+```
+
+For a reviewed selection use its package index and omit `--preview`. The check verifies the package files and skill receipt before it runs the bundled checker. The version pins come from the index. The command examines files and never opens a store connection.
+
+Exit status 0 means the selected packages pass the projection design rules. Status 1 reports design findings and status 2 reports invalid inputs. A passing preflight is required before the projection rehearsal. Inference, Neo4j projection and store comparison are later rehearsal steps.
+
+The [Neo4j JSON Schema](neo4j-spec-schema-1.1.0.json) is the publisher's version 1.1.0, retained byte for byte for offline verification of the future graph specification export. [Neo4j Ontology Graph Specification](https://neo4j.com/docs/ontology-graph-spec/)

@@ -367,3 +367,46 @@ def test_combined_reference_shapes_detect_legacy_cross_module_defects():
         (fixture.CustomerUnderPerson, None, fixture.CustomerUnderPerson, SH.SPARQLConstraintComponent),
         (fixture.CustomerUnderOrganization, None, fixture.CustomerUnderOrganization, SH.SPARQLConstraintComponent),
     }
+
+
+def test_projection_preflight_uses_only_verified_inputs(full_selection, tmp_path, monkeypatch):
+    import projection_preflight as preflight
+
+    tree, reviewed = full_selection
+    reviewed["preview"] = True
+    index = tmp_path / "index.json"
+    index.write_bytes(INDEX.document_bytes(reviewed))
+    profile = tmp_path / "profile.json"
+    profile.write_text('{"rule4": "4a"}', encoding="utf-8")
+    verified = []
+    calls = []
+
+    def verify(bundle, receipt, *, allow_preview):
+        verified.append((bundle, receipt, allow_preview))
+        return {preflight.CHECKER: "100644"}
+
+    def run(command):
+        config = Path(command[command.index("--config") + 1])
+        assert json.loads(config.read_bytes())["packages"] == dict.fromkeys(INDEX.MODULES, CANDIDATE)
+        calls.append(command)
+        return subprocess.CompletedProcess(command, 1)
+
+    monkeypatch.setattr(preflight.skills, "verify", verify)
+    monkeypatch.setattr(preflight.subprocess, "run", run)
+    with pytest.raises(ValueError, match="Use --preview"):
+        preflight.check(tree, index, profile)
+    assert preflight.check(tree, index, profile, preview=True) == 1
+    assert verified == [(tree, preflight.PROJECT / "migration/skills-source.json", True)]
+    command, = calls
+    assert command[1] == str(tree / preflight.CHECKER)
+    assert "--candidate" in command
+    assert [Path(path) for path in command[-len(INDEX.MODULES):]] == [
+        tree / row["path"] for row in reviewed["inputs"]
+    ]
+    assert [Path(command[i + 1]) for i, value in enumerate(command) if value == "--shapes"] == [
+        tree / reviewed["packageRecords"][module]["shapes"]["path"] for module in reviewed["modules"]
+    ]
+    (tree / reviewed["inputs"][0]["path"]).write_text("# edited\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="Manifest hash does not match"):
+        preflight.check(tree, index, profile, preview=True)
+    assert len(calls) == 1

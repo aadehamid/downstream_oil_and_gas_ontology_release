@@ -1,0 +1,2 @@
+path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like
+business_architecture/ontology/projection/neo4j-spec-schema-1.1.0.json,migrate-as-is,as-is,ds_business_process/projection/neo4j-spec-schema-1.1.0.json,Keep the publisher's unchanged JSON Schema for offline validation of the Neo4j specification export.,GOAL.md done line 5,,,,

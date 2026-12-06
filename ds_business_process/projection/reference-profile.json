@@ -1,0 +1,55 @@
+{
+  "rule4": "4a",
+  "rule4_reason": "The selected validator reads RDF 1.1.",
+  "own_namespaces": [
+    "https://w3id.org/ds-bp/ontology/"
+  ],
+  "prefixes": {
+    "dsbp": "https://w3id.org/ds-bp/ontology/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "org": "http://www.w3.org/ns/org#",
+    "dprod": "https://www.omg.org/spec/DPROD/",
+    "sh": "http://www.w3.org/ns/shacl#"
+  },
+  "qualified_relations": [
+    {
+      "class": "dsbp:CanonicalFact",
+      "ends": [
+        "dsbp:factSubject",
+        "dsbp:factPredicate",
+        "dsbp:factObject"
+      ]
+    },
+    {
+      "class": "dsbp:ResponsibilityAssignment",
+      "ends": [
+        "dsbp:forProcess",
+        "dsbp:assignedRole"
+      ]
+    },
+    {
+      "class": "dsbp:ControlRelationship",
+      "ends": [
+        "dsbp:controllingEntity",
+        "dsbp:controlledEntity"
+      ]
+    },
+    {
+      "class": "dsbp:MeasureLink",
+      "ends": [
+        "dsbp:measure"
+      ],
+      "inverse_ends": [
+        "dsbp:measureLink"
+      ]
+    }
+  ],
+  "release_exceptions": {}
+}
