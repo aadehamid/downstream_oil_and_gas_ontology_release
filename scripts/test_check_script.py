@@ -206,9 +206,21 @@ def _done_job():
 
 def test_the_validation_jobs_can_read_the_protected_predecessor():
     jobs, _ = _done_job()
-    for name in ("check", "check-suite", "check-plain-account"):
-        checkout = next(step for step in jobs[name]["steps"] if step.get("uses", "").startswith("actions/checkout@"))
-        assert checkout.get("with", {}).get("fetch-depth") == 0, name
+    def runs_baseline_checks(command):
+        return any(
+            ("scripts/check.sh" in line and "--suite-shard" not in line)
+            or "scripts/check-dsbp.sh" in line
+            or ("-m kpi_store.runner" in line and "--skip check" not in line)
+            for line in command.splitlines()
+        )
+
+    for name, job in jobs.items():
+        steps = job.get("steps", [])
+        if not any(runs_baseline_checks(step.get("run", "")) for step in steps):
+            continue
+        checkouts = [step for step in steps if step.get("uses", "").startswith("actions/checkout@")]
+        assert checkouts, name
+        assert all(step.get("with", {}).get("fetch-depth") == 0 for step in checkouts), name
 
 
 def test_the_done_job_needs_every_other_job_and_runs_unless_the_run_was_cancelled_with_no_failure():

@@ -164,8 +164,6 @@ jobs:
         shell: bash
     steps:
       - uses: actions/checkout@v5
-        with:
-          fetch-depth: 0
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -385,6 +383,8 @@ jobs:
       CI_FOLDER: /Workspace/Shared/kpi_store_ci_${{ github.run_id }}_${{ github.run_attempt }}_${{ matrix.part }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
