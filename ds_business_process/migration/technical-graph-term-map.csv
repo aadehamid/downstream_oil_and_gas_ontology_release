@@ -24,7 +24,7 @@ https://w3id.org/mpc/ontology/modules/technical-graph/checkedAt,,excluded,Record
 https://w3id.org/mpc/ontology/modules/technical-graph/checks,https://w3id.org/ds-bp/ontology/checks,modified,Links the check definition to objects in scope. The observation identifies the particular version evaluated.,
 https://w3id.org/mpc/ontology/modules/technical-graph/copies,,excluded,The deployment may record derivation between versions when it has evidence of copying. A shared run alone cannot establish it.,http://www.w3.org/ns/prov#wasDerivedFrom
 https://w3id.org/mpc/ontology/modules/technical-graph/definedIn,,excluded,Source file paths and code locations belong to the consuming implementation.,
-https://w3id.org/mpc/ontology/modules/technical-graph/designedAs,,excluded,Evidence of actual implementation belongs to the deployment and must name a specific design resource.,
+https://w3id.org/mpc/ontology/modules/technical-graph/designedAs,,excluded,The deployment identifies the exact design with a qualified relation and its local role.,http://www.w3.org/ns/dcat#qualifiedRelation
 https://w3id.org/mpc/ontology/modules/technical-graph/detail,,excluded,Run-specific test messages belong to the deployment's evidence.,
 https://w3id.org/mpc/ontology/modules/technical-graph/hidden,,excluded,Test visibility and access controls belong to the consuming project.,
 https://w3id.org/mpc/ontology/modules/technical-graph/hostedOn,,excluded,Deployment topology determines where a database runs.,

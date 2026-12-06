@@ -1,4 +1,5 @@
 # Q49. Which role is accountable for the process that produces the product implemented by a deployed data object?
+# Adapt the profile identifiers to the deployment before using its records.
 # Load Core, Organization, Value Stream, Data Product, Technical Graph and the deployment assertions.
 PREFIX dcat: <http://www.w3.org/ns/dcat#>
 PREFIX dcterms: <http://purl.org/dc/terms/>

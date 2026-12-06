@@ -1,4 +1,5 @@
 # A SHACL property shape can document the business meaning of a declared attribute.
+# Load the model declarations, property shapes and referenced controlled terms in the default graph.
 PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
