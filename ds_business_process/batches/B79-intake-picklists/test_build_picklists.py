@@ -353,3 +353,23 @@ def test_unlabelled_deployment_asset_is_refused_before_listing(tmp_path, module,
     deployment.write_text(f"<https://example.org/local/asset> a <{kind}> .", encoding="utf-8")
     with pytest.raises(ValueError, match=f"{module} choice needs a label or title"):
         BUILD.deployment_options(deployment, tmp_path, {}, {module: Graph()}, {})
+
+
+@pytest.mark.parametrize("statement", [
+    "<https://example.org/local/Class> a <http://www.w3.org/2002/07/owl#Class> .",
+    "<https://example.org/local/Shape> a <http://www.w3.org/ns/shacl#NodeShape> .",
+    "<https://example.org/local/link> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/local/Term> .",
+    "<http://www.w3.org/2004/02/skos/core#Concept> <http://www.w3.org/2000/01/rdf-schema#label> \"Replacement\" .",
+])
+def test_deployment_overlay_cannot_add_schema_or_redefine_standard_terms(tmp_path, statement):
+    deployment = tmp_path / "deployment.ttl"
+    deployment.write_text(statement, encoding="utf-8")
+    with pytest.raises(ValueError, match="without schema|must not redefine"):
+        BUILD.deployment_options(deployment, tmp_path, {}, {}, {})
+
+
+def test_build_refuses_deployment_input_inside_reference_tree(tmp_path):
+    deployment = tmp_path / "deployment.ttl"
+    deployment.write_text("", encoding="utf-8")
+    with pytest.raises(ValueError, match="outside the reference bundle"):
+        BUILD.build(tmp_path, tmp_path / "index.json", deployment=deployment)

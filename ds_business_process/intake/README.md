@@ -43,7 +43,7 @@ For a marked file preview, pass `--preview` and select its index. Add `--verify`
 
 ## Build a pack for a deployment
 
-Keep a Turtle file of the deployment's available records in its own workspace.
+Keep the deployment Turtle file outside the reference bundle and source checkout. Include instance records and their source documents in that file.
 Use stable IRIs for the systems, tables, views and data products. Include the
 bibliographic records for documents cited by those systems and tables, unless
 the selected reference packages already hold them. Give each cited document a

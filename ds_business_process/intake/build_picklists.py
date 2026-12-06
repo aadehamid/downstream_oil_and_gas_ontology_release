@@ -12,7 +12,7 @@ import sys
 
 from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.exceptions import ParserError
-from rdflib.namespace import DCTERMS, ORG, OWL, RDF, RDFS, SKOS, XSD
+from rdflib.namespace import DCAT, DCTERMS, ORG, OWL, RDF, RDFS, SH, SKOS, XSD
 from rdflib.plugins.parsers.notation3 import BadSyntax, RDFSink, SinkParser
 
 HERE = Path(__file__).resolve().parent
@@ -393,11 +393,17 @@ def deployment_options(path, source, verified, graphs, lists):
     data = package_index().read_operator_file(path)
     overlay = parse_graph(data, path.resolve(), path.name)
     shared_subjects = {subject for graph in graphs.values() for subject in graph.subjects()}
-    schema_properties = {RDFS.subClassOf, RDFS.subPropertyOf, OWL.equivalentClass, OWL.equivalentProperty, OWL.imports}
-    if any(predicate in schema_properties for predicate in overlay.predicates()):
+    schema_namespaces = (str(OWL), str(SH))
+    schema_properties = {RDFS.subClassOf, RDFS.subPropertyOf, RDFS.domain, RDFS.range}
+    schema_classes = {RDFS.Class, RDFS.Datatype, RDF.Property}
+    if (any(predicate in schema_properties or (predicate != OWL.deprecated and str(predicate).startswith(schema_namespaces))
+            for predicate in overlay.predicates())
+            or any(kind in schema_classes or str(kind).startswith(schema_namespaces)
+                   for kind in overlay.objects(None, RDF.type))):
         raise ValueError("Use deployment instance records without schema or import statements.")
+    reserved = tuple(map(str, (DS, DPROD, DCAT, DCTERMS, ORG, OWL, RDF, RDFS, SH, SKOS, XSD)))
     for subject in set(overlay.subjects()):
-        if subject in shared_subjects or str(subject).startswith(str(DS)):
+        if subject in shared_subjects or (isinstance(subject, URIRef) and str(subject).startswith(reserved)):
             raise ValueError(f"Deployment intake must not redefine a reference identifier: {subject}")
     schema_modules = {
         "system": (DS.System,),
@@ -447,10 +453,13 @@ def deployment_options(path, source, verified, graphs, lists):
             if (document, RDF.type, DCTERMS.BibliographicResource) not in combined:
                 raise ValueError(f"No bibliographic record for deployment source {document}")
             if str(document) not in existing:
-                existing[str(document)] = {"id": str(document), "label": text(combined, document, DCTERMS.title)}
+                label = text(combined, document, DCTERMS.title)
+                if (document, OWL.deprecated, Literal(True)) in combined:
+                    label += DEPRECATED_MARK
+                existing[str(document)] = {"id": str(document), "label": label}
         lists[name] = unique_items(list(existing.values()), limit=200)
 
-    lists["systems"] = unique_items(lists["systems"] + system_choices(overlay), limit=200)
+    lists["systems"] = unique_items(system_choices(graphs["system"]) + system_choices(overlay), limit=200)
     assets = deployment_lists({"data-product": overlay, "technical-graph": overlay}, [])
     for name in ("data-products", "platform-tables"):
         lists[name] = unique_items(lists[name] + assets[name], limit=200)
@@ -459,6 +468,9 @@ def deployment_options(path, source, verified, graphs, lists):
 
 def build(source: Path, reviewed_index: Path, *, preview: bool = False, deployment: Path | None = None) -> dict:
     builder = package_index()
+    if deployment is not None:
+        if any(builder.selector.path_uses_root(deployment, root) for root in (source, HERE.parents[1])):
+            raise ValueError("Keep the deployment records outside the reference bundle and source checkout.")
     index_bytes = builder.read_operator_file(reviewed_index)
     verified = builder.verify_index_bytes(source, index_bytes, allow_preview=preview)
     if preview and not verified.get("preview"):
@@ -508,6 +520,7 @@ def main():
         index = package_index()
         protected = [args.index] + ([args.deployment] if args.deployment else [])
         index.protect_output_paths([args.out], protected, args.source)
+        index.protect_output_paths([args.out], protected, HERE.parents[1])
         document = build(args.source, args.index, preview=args.preview, deployment=args.deployment)
         index.write_outputs([(args.out, document)], args.verify, ensure_ascii=False)
     except (OSError, ValueError) as exc:
