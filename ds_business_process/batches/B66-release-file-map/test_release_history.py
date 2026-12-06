@@ -189,6 +189,10 @@ def test_proposal_packets_trace_to_current_core_dispositions():
 
 
 def test_customer_proposal_retains_the_exact_neutral_realizations():
+    path = history.PROPOSALS + "MPC-P10-customer-lifecycle.md"
+    proposal = baseline_git(REPO, "cat-file", "blob", f"{BASELINE}:{path}").decode()
+    assert all(item in proposal for item in ("MPC-P10.1", "MPC-P10.2", "MPC-P10.3",
+                                              "CM 1.3.7.1.7", "CM 1.3.7.4.2", "CM 1.3.7.1.1"))
     ds = "https://w3id.org/ds-bp/ontology/"
     party = Graph().parse(PROJECT / "ontology/party/party.ttl")
     stage = URIRef(ds + "lifecycle-stage/onboarding")
@@ -197,14 +201,20 @@ def test_customer_proposal_retains_the_exact_neutral_realizations():
     stream = Graph().parse(PROJECT / "ontology/value-stream/value-stream.ttl")
     credit = URIRef(ds + "value-stream-process/otc-review-credit-limit-risk-code")
     assert set(stream.objects(credit, URIRef(ds + "realizes"))) == {URIRef(ds + "process/DSBP-P-000620")}
+    authority = json.loads((PROJECT / "process-authority/value_stream_order_to_cash.json").read_text())
+    [review] = [process for stage in authority["stages"] for process in stage["processes"]
+                if process["iri"] == str(credit)]
+    assert review["linkedProcessIds"] == ["DSBP-P-000620"]
     product = "https://w3id.org/mpc/ontology/modules/data-product/product/customer-master"
     with (PROJECT / "migration/data-product-term-map.csv").open(newline="", encoding="utf-8") as stream:
         [row] = [row for row in csv.DictReader(stream) if row["baseline_iri"] == product]
     assert row["status"] == "excluded" and not row["new_iri"]
     with (PROJECT / "batches/B60-data-product/relationship-dispositions.csv").open(newline="", encoding="utf-8") as stream:
-        assert any(product in row.values()
-                   and "https://w3id.org/mpc/ontology/process/CM-1-3-7-1-1" in row.values()
-                   and "company layer" in row.values() for row in csv.DictReader(stream))
+        [binding] = [row for row in csv.DictReader(stream)
+                     if row["subject"] == product
+                     and row["predicate"] == "https://w3id.org/mpc/ontology/modules/data-product/producedBy"
+                     and row["object"] == "https://w3id.org/mpc/ontology/process/CM-1-3-7-1-1"]
+    assert binding["disposition"] == "company layer"
 
 
 def test_customer_system_proposal_accounts_for_accepted_installation_links():
@@ -228,12 +238,38 @@ def test_customer_system_proposal_accounts_for_accepted_installation_links():
     prefix = "https://w3id.org/mpc/ontology/modules/system/"
     with (PROJECT / "migration/system-term-map.csv").open(newline="", encoding="utf-8") as stream:
         dispositions = {row["baseline_iri"]: row for row in csv.DictReader(stream)}
+    predecessor_party = Graph().parse(data=baseline_git(
+        REPO, "cat-file", "blob", f"{BASELINE}:business_architecture/ontology/releases/party/2.1.0/party.ttl"),
+        format="turtle")
+    with (PROJECT / "migration/party-term-map.csv").open(newline="", encoding="utf-8") as stream:
+        party_dispositions = {row["baseline_iri"]: row for row in csv.DictReader(stream)}
+    with (PROJECT / "migration/core-process-map.csv").open(newline="", encoding="utf-8") as stream:
+        process_dispositions = {row["baseline_iri"]: row for row in csv.DictReader(stream)}
+    current = Graph().parse(PROJECT / "ontology/system/system.ttl")
+    core = Graph().parse(PROJECT / "ontology/core/core.ttl")
+    supports = URIRef(prefix + "supports")
+    assert dispositions[str(supports)]["status"] == "excluded"
+    current_nodes = set(current.all_nodes())
+    assert supports not in current_nodes
     for system, process in links:
         system_id = URIRef(prefix + "system/" + system)
         process_id = URIRef("https://w3id.org/mpc/ontology/process/" + process)
-        assert (system_id, URIRef(prefix + "supports"), process_id) in predecessor
+        assert (system_id, supports, process_id) in predecessor
         assert dispositions[str(system_id)]["status"] == "excluded"
         assert not dispositions[str(system_id)]["new_iri"]
+        assert system_id not in current_nodes
+        slug = "sap-s4hana" if system == "sap" else system
+        party_id = URIRef("https://w3id.org/mpc/ontology/modules/party/system/" + slug)
+        assert set(predecessor_party.subjects(SKOS.exactMatch, system_id)) == {party_id}
+        assert party_dispositions[str(party_id)]["status"] == "excluded"
+        assert not party_dispositions[str(party_id)]["new_iri"]
+        term = process_dispositions[str(process_id)]
+        assert term["status"] == "retained"
+        assert (URIRef(term["new_iri"]), RDF.type, SKOS.Concept) in core
+    ds = Namespace("https://w3id.org/ds-bp/ontology/")
+    cap = ds["system-capability/sanctions-screening"]
+    assert (cap, ds.capabilityUsedIn, ds["process/DSBP-P-000624"]) in current
+    assert (cap, SKOS.example, URIRef("https://lexisnexisrisk.com/en-us/business-services/products/bridger-insight-xg")) in current
 
 
 @pytest.mark.parametrize("change, message", [
