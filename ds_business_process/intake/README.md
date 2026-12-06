@@ -65,6 +65,18 @@ packages stay unchanged. Use the same deployment file when verifying the pack
 or checking answers. If the deployment file changes, rebuild the pack before
 checking answers against the new choices.
 
+## Set up a shared intake folder
+
+Verify the built pack first. Set `pack` to that directory and `place` to an existing directory on the team's shared drive.
+
+```sh usage=ds_business_process/intake/folders.py
+python3 ds_business_process/intake/folders.py "$place" --pack "$pack"
+```
+
+The command creates `KPI-intake`. Open the browser form or workbook from `the-form`. Move requests through `1-in-progress`, `2-ready-for-check` and `3-checked`. Save the check report with the request.
+
+When the pack changes, use the command again to copy the new forms and guide. It also refreshes `READ-ME.txt`. Keep the original pack and its index for requests already in progress.
+
 ## Check a filled form
 
 Run the checker from the 1.0 source that supplied the form. Pass the assembled bundle as `--source`, with its package index and intake pack. The checker rebuilds the choices from the selected packages and compares them

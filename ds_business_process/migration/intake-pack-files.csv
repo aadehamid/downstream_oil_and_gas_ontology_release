@@ -29,3 +29,4 @@ kpi_store/intake/page.py,migrate-generalized,generalized,ds_business_process/int
 kpi_store/intake/picklists.py,migrate-generalized,generalized,ds_business_process/intake/build_picklists.py,Generate the available choices and apply settings to them using the selected packages.,GOAL.md done line 5,,,,
 kpi_store/intake/rules.py,migrate-generalized,generalized,ds_business_process/intake/rules.py,"Keep the applicability, routing and answer rules shared by the forms and checker.",GOAL.md done line 5,,,,
 kpi_store/intake/workbook.py,migrate-generalized,generalized,ds_business_process/intake/workbook.py,"Read, verify and write workbooks with the same fields and choices as the browser form.",GOAL.md done line 5,,,,
+kpi_store/intake/folders.py,migrate-generalized,generalized,ds_business_process/intake/folders.py,Prepare and refresh an offline shared queue from a chosen intake pack while preserving requests and check reports.,GOAL.md done line 5,,,,
