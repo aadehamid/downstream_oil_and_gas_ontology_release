@@ -4476,7 +4476,8 @@ Out of scope: Refinery operations scheduling (Refining, DSBP-P-000218) | receipt
     dcterms:source <https://greenvoyage2050.imo.org/wp-content/uploads/2023/04/Business-process-appendix-220718.pdf>,
         <https://src.com.sg/wp-content/uploads/2021/08/SRCBerthRegulations.pdf> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000370> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+    skos:changeNote "B91 corrects source scope under the evidence policy in DSBP-DEC-0002."@en,
+        "Revised by batch B14 under DSBP-DEC-0085."@en,
         "Revised by batch B39 under DSBP-DEC-0114."@en ;
     skos:definition "Plan individual feedstock arrivals — coordinating laycans, arrival timing, and berth and discharge sequencing with the terminal and refinery, recommending or coordinating proposed tank destinations with refinery/terminal operations subject to their operational authority, and adjusting the arrival plan as vessels, pipelines, and refinery conditions develop — so each arrival is prepared for timely, safe, and quality-compatible receipt, subject to operational conditions and the governing agreements."@en ;
     skos:editorialNote "1.2's intake review of 2026-09-20. Prepares-not-guarantees (the decision owner, batch 18): weather, congestion, force majeure, and operational constraints sit outside this process; it prepares each arrival for timely, safe, quality-compatible receipt subject to conditions and the governing agreements, and operators keep operational authority (batch 06 boundary). APQC: no meaningful candidate."@en ;
@@ -4532,7 +4533,8 @@ Out of scope: Hedge strategy, authorization, and execution (DSBP-P-000262, DSBP-
     dcterms:source <https://egon.cheme.cmu.edu/Papers/paper_FOCAPO_extended_submittedVersion.pdf>,
         <https://www.api.org/-/media/files/publications/2025-catalog/03_measurement_2025.pdf> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000374> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+    skos:changeNote "B91 corrects source scope under the evidence policy in DSBP-DEC-0002."@en,
+        "Revised by batch B14 under DSBP-DEC-0085."@en,
         "Revised by batch B39 under DSBP-DEC-0114."@en ;
     skos:definition "Monitor and control actual and projected crude and feedstock inventory positions — identifying operating-limit, availability, quality, location, and balance exceptions against refinery requirements and the supply plan, coordinating timely response, and providing reliable current-position information to planning, trading, and logistics."@en ;
     skos:editorialNote "1.2's intake review of 2026-09-20. Receiving row of the batch 04 reciprocal: CM-1-1-3-7-12 holds finished products and intermediates so this row holds feedstock — the mirrored wording is deliberate. Identifies-and-escalates: feedstock sourcing, purchase, exchange, and replenishment decision rights belong to the applicable supply-planning, Refinery Planning, and authorized trading processes (the decision owner, batch 18) — replenishment stays aligned to the binding Refinery Plan, never independent of it. APQC: no meaningful candidate."@en ;
@@ -11928,6 +11930,12 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:title "NIST CSWP 29, The NIST Cybersecurity Framework (CSF) 2.0"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
 
+<https://greenvoyage2050.imo.org/wp-content/uploads/2023/04/Business-process-appendix-220718.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher file Business-process-appendix-220718"@en ;
+    dcterms:publisher "IMO GreenVoyage2050"@en ;
+    dcterms:title "Business process appendix"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
 <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-refining-and-marketing.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "July 2025 proposed amendments (exposure draft supplement; not yet approved)"@en ;
     dcterms:issued "2025-07"^^xsd:gYearMonth ;
@@ -11970,6 +11978,13 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:hasVersion "Web page, no edition stated"@en ;
     dcterms:publisher "Association for Supply Chain Management"@en ;
     dcterms:title "F3.9 Ship Product"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://src.com.sg/wp-content/uploads/2021/08/SRCBerthRegulations.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "January 2021 edition"@en ;
+    dcterms:issued "2021-01"^^xsd:gYearMonth ;
+    dcterms:publisher "Singapore Refining Company Private Limited"@en ;
+    dcterms:title "Berth Regulations"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://storage.fasb.org/ASU%202014-09_Section%20A.pdf> a dcterms:BibliographicResource ;
@@ -14278,6 +14293,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Sunoco Pipeline L.P., Local and Proportional Pipeline Tariff, F.E.R.C. No. 195.19.0"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
+<https://egon.cheme.cmu.edu/Papers/paper_FOCAPO_extended_submittedVersion.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Extended conference submission"@en ;
+    dcterms:publisher "Carnegie Mellon University, Department of Chemical Engineering"@en ;
+    dcterms:title "Petroleum Allocation at Petrobras: Mathematical Model and a Solution Algorithm"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
 <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/adopted> a skos:Concept ;
     skos:definition "The APQC element's text was adopted for the concept."@en ;
     skos:inScheme dsbp:ApqcMappingDecision ;
@@ -15537,7 +15558,8 @@ Out of scope: Carrier contracting (DSBP-P-000249) | transportation deal capture 
         <https://www.sciencedirect.com/science/article/pii/S2214716021000129> ;
     skos:altLabel "Feedstock Supply Position Management"@en ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000359> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+    skos:changeNote "B91 corrects source scope under the evidence policy in DSBP-DEC-0002."@en,
+        "Revised by batch B14 under DSBP-DEC-0085."@en,
         "Revised by batch B39 under DSBP-DEC-0114."@en ;
     skos:definition "The capability to keep the feedstock supply position sound — buying the crude oil and feedstocks under term supply agreements and other purchases, monitoring and controlling feedstock inventory positions against operating requirements, and assessing and managing the price, supply, and working-capital risk those positions carry — so the refinery is supplied without avoidable risk or trapped capital."@en ;
     skos:editorialNote "1.2's intake review of 2026-09-20. Concept-type: capability per the batch 11/12/15 test — two concurrent control functions, mirroring the batch 04 Inventory capability precedent. Receiving end of two bindings: the batch 04 reciprocal (finished products/intermediates there, feedstock here) and the batch 11 inventory-risk exclusion. APQC: no meaningful candidate."@en ;
@@ -18848,25 +18870,6 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     skos:notation "REVIEW LINK" ;
     skos:prefLabel "Review link"@en ;
     skos:topConceptOf dsbp:ApqcMappingDecision .
-
-<https://egon.cheme.cmu.edu/Papers/paper_FOCAPO_extended_submittedVersion.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Extended conference submission"@en ;
-    dcterms:publisher "Carnegie Mellon University, Department of Chemical Engineering"@en ;
-    dcterms:title "Petroleum Allocation at Petrobras: Mathematical Model and a Solution Algorithm"@en ;
-    dsbp:accessDate "2026-12-06"^^xsd:date .
-
-<https://greenvoyage2050.imo.org/wp-content/uploads/2023/04/Business-process-appendix-220718.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Publisher file Business-process-appendix-220718"@en ;
-    dcterms:publisher "IMO GreenVoyage2050"@en ;
-    dcterms:title "Business process appendix"@en ;
-    dsbp:accessDate "2026-12-06"^^xsd:date .
-
-<https://src.com.sg/wp-content/uploads/2021/08/SRCBerthRegulations.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "January 2021 edition"@en ;
-    dcterms:issued "2021-01"^^xsd:gYearMonth ;
-    dcterms:publisher "Singapore Refining Company Private Limited"@en ;
-    dcterms:title "Berth Regulations"@en ;
-    dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001> a dcterms:BibliographicResource ;
     dcterms:bibliographicCitation "APQC PCF"@en ;

@@ -2,6 +2,8 @@
 
 import csv
 from pathlib import Path
+import subprocess
+import sys
 
 from rdflib import Graph, Namespace, URIRef
 from rdflib.namespace import DCTERMS, RDF
@@ -9,6 +11,24 @@ from rdflib.namespace import DCTERMS, RDF
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
 DS = Namespace("https://w3id.org/ds-bp/ontology/")
+
+RELEASE_FILES = {
+    "--out": PROJECT / "ontology/core/core.ttl",
+    "--map-out": PROJECT / "migration/core-process-map.csv",
+    "--approved-out": PROJECT / "migration/core-approved.txt",
+    "--term-map-out": PROJECT / "migration/core-term-map.csv",
+    "--source-map-out": PROJECT / "migration/core-source-map.csv",
+    "--fact-map-out": PROJECT / "migration/core-fact-map.csv",
+    "--removals-out": PROJECT / "migration/core-removals.txt",
+}
+
+
+def test_the_release_file_is_what_the_script_writes(tmp_path):
+    paths = {flag: tmp_path / file.name for flag, file in RELEASE_FILES.items()}
+    arguments = [value for flag, path in paths.items() for value in (flag, str(path))]
+    subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *arguments], check=True)
+    for flag, path in paths.items():
+        assert path.read_bytes() == RELEASE_FILES[flag].read_bytes(), path.name
 
 
 def test_primary_evidence_supports_feedstock_planning_without_product_terminal_guidance():

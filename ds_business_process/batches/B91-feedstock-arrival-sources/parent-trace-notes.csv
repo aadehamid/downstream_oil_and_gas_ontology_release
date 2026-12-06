@@ -1,0 +1,5 @@
+baseline_iri,new_iri,before,after
+https://w3id.org/mpc/ontology/process/CM-1-1-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000128,notation CM 1.1.4,notation CM 1.1.4; moved from DSBP-P-000684 to DSBP-P-000002 (DSBP-DEC-0022)
+https://w3id.org/mpc/ontology/process/CM-1-1-4-6-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000144,notation CM 1.1.4.6.1,notation CM 1.1.4.6.1; moved from CM-1-1-4-6 to DSBP-P-000710 (DSBP-DEC-0026)
+https://w3id.org/mpc/ontology/process/CM-1-1-4-6-3,https://w3id.org/ds-bp/ontology/process/DSBP-P-000146,notation CM 1.1.4.6.3,notation CM 1.1.4.6.3; moved from L2-refinery-performance-and-risk-coordination to DSBP-P-000711 (DSBP-DEC-0027)
+https://w3id.org/mpc/ontology/process/CM-1-3-10,https://w3id.org/ds-bp/ontology/process/DSBP-P-000427,notation CM 1.3.10,notation CM 1.3.10; moved from DSBP-P-000399 to DSBP-P-000694 (DSBP-DEC-0021)

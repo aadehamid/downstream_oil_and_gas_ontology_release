@@ -1,0 +1,13 @@
+# Verify feedstock sources and process-move traces
+
+The publisher's overview of HM 32 explicitly excludes the storage and handling of crude oil. This batch removes the citation from three crude and feedstock entries. [Energy Institute HM 32, third edition, Overview](https://www.energyinst.org/technical/publications/topics/hydrocarbon-management/hm-32.-guide-to-hydrocarbon-management-at-petroleum-product-marketing-and-distribution-terminals)
+
+In Plan Feedstock Arrival, the IMO and Singapore Refining Company documents support berth and cargo coordination before arrival. The operator's January 2023 edition still describes the crude jetty and requests estimated arrival time, vessel dimensions, manifold information and cargo quantities. [Singapore Refining Company, Berth Regulations, January 2023, MSP-5.04.03 and MSP-5.05.04](https://src.com.sg/wp-content/uploads/2023/01/SRCBerthRegulations2023.pdf)
+
+In Crude/Feed Supply Management and Manage Feedstock Inventory, the Petrobras paper supports the inventory-planning context and a modeled shortage signal. It leaves contract forms and import approval authority open. [Source scope and passages](../../research/module-coverage-review.md#inventory-measurement-and-aviation-fuel-quality)
+
+The removed statements record the earlier citation and editorial wording. The added change notes name the evidence policy in DSBP-DEC-0002. Core keeps the process names, definitions and hierarchy from B90.
+
+The parent-trace table records four approved moves that were missing their migration notes. Each row identifies the old and current process by IRI and requires the prior note before applying its replacement. The existing direct-parent tests compare all 11 changes with the frozen process map and current Core. [Parent trace tests](../B78-core-structure-regression/README.md)
+
+B91 runs after B90. Its test builds Core and six migration files in a temporary directory and compares every byte with the working files. B90 still replays the dispatch snapshot.

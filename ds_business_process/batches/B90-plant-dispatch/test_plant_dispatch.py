@@ -18,7 +18,7 @@ CORE = PROJECT / "ontology/core/core.ttl"
 MIGRATION = PROJECT / "migration"
 PROCESS = Namespace("https://w3id.org/ds-bp/ontology/process/")
 
-RELEASE_FILES = {
+SNAPSHOT_FILES = {
     "--out": CORE,
     "--map-out": MIGRATION / "core-process-map.csv",
     "--approved-out": MIGRATION / "core-approved.txt",
@@ -30,7 +30,7 @@ RELEASE_FILES = {
 
 
 def test_dispatch_builder_reproduces_the_dispatch_snapshot(tmp_path):
-    paths = {flag: tmp_path / file.name for flag, file in RELEASE_FILES.items()}
+    paths = {flag: tmp_path / file.name for flag, file in SNAPSHOT_FILES.items()}
     arguments = [argument for flag, file in paths.items() for argument in (flag, str(file))]
     subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *arguments], check=True)
     # These are the B90 outputs recorded in ce7e9c7, before later Core edits.
