@@ -4,6 +4,8 @@ from hashlib import sha256
 import json
 
 import pytest
+from rdflib import Graph
+from rdflib.namespace import RDF
 
 import retain_projection_outputs as retention
 
@@ -27,7 +29,7 @@ def make_receipt(root):
     driver.write_text(f'ROBOT_SHA256 = "{"b" * 64}"\n')
     path = root / retention.DESTINATION
     path.mkdir(parents=True)
-    inferred = b"<urn:s> <urn:p> <urn:o> .\n"
+    inferred = f"<urn:s> <{RDF.type}> <urn:o> .\n".encode()
     (path / retention.INFERRED).write_bytes(inferred)
     receipt = {
         "phase": "preview", "sourceCommit": "a" * 40,
@@ -164,11 +166,16 @@ def test_transfer_checks_the_recorded_plan_and_rdf_in_a_moved_run(tmp_path, monk
                "shapes": [{"path": str(recorded / shape_path), "sha256": sha256(shape).hexdigest()}]}
     project = {"inputs": {"../derived/core.ttl": derived_hash}, "shapes": {"../" + shape_path: sha256(shape).hexdigest()},
                **manifest_settings, "shapes_fingerprint": sha256(shape).hexdigest(),
-               "loadable_triples": 0, "inferred_triples": 1}
-    inferred = b"<urn:s> <urn:p> <urn:o> .\n"
-    project["input_fingerprint"] = sha256(inferred).hexdigest()
+               "loadable_triples": 2, "inferred_triples": 1}
+    inferred = f"<urn:s> <{RDF.type}> <urn:o> .\n".encode()
+    loadable = b"".join(line + b"\n" for line in sorted(
+        Graph().parse(data=data, format="turtle").serialize(format="nt", encoding="utf-8").splitlines()))
+    project["input_fingerprint"] = sha256(loadable + inferred).hexdigest()
     for name in retention.indexed.OUTPUTS:
         receipt["outputs"][f"projection/{name}"] = write(f"projection/{name}", b"")
+    receipt["outputs"]["projection/merged.ttl"] = write("projection/merged.ttl", data)
+    receipt["outputs"]["projection/reasoned.ttl"] = write("projection/reasoned.ttl", data + inferred)
+    receipt["outputs"]["projection/loadable.nt"] = write("projection/loadable.nt", loadable)
     receipt["outputs"]["projection/run-manifest.json"] = write("projection/run-manifest.json", written)
     receipt["outputs"]["projection/projection-manifest.json"] = write("projection/projection-manifest.json", project)
     receipt["outputs"]["projection/inferred.nt"] = write("projection/inferred.nt", inferred)
@@ -193,13 +200,22 @@ def test_transfer_checks_the_recorded_plan_and_rdf_in_a_moved_run(tmp_path, monk
     proof["profileSha256"] = write("derived/projection-config.json", profile)
     receipt["derivedInputsSha256"] = write("derived/derived-inputs.json", proof)
 
-    changed = b"<urn:x> <urn:p> <urn:o> .\n"
+    changed = f"<urn:x> <{RDF.type}> <urn:o> .\n".encode()
     receipt["outputs"]["projection/inferred.nt"] = write("projection/inferred.nt", changed)
     write(retention.RECEIPT, receipt)
     with pytest.raises(ValueError, match="do not match the projection manifest"):
         retention.retain(run, release, index_path, preview=True)
     assert not saved.exists()
 
+    project["input_fingerprint"] = sha256(loadable + changed).hexdigest()
+    receipt["outputs"]["projection/projection-manifest.json"] = write("projection/projection-manifest.json", project)
+    write(retention.RECEIPT, receipt)
+    with pytest.raises(ValueError, match="differs from the kept inferences of the recorded reasoned graph"):
+        retention.retain(run, release, index_path, preview=True)
+    assert not saved.exists()
+
+    project["input_fingerprint"] = sha256(loadable + inferred).hexdigest()
+    receipt["outputs"]["projection/projection-manifest.json"] = write("projection/projection-manifest.json", project)
     receipt["outputs"]["projection/inferred.nt"] = write("projection/inferred.nt", inferred)
     config["neo4j_env"] = "fixtures.env"
     receipt["runConfigSha256"] = write("offline-run.json", config)

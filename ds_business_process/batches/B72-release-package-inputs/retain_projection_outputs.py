@@ -8,6 +8,10 @@ import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from rdflib import Graph, URIRef
+from rdflib.exceptions import ParserError
+from rdflib.namespace import OWL, RDF, RDFS
+
 import build_index
 import projection_preflight as preflight
 import run_indexed_projection as indexed
@@ -85,6 +89,25 @@ def require_exact_directory(root, expected):
         raise ValueError(f"Unexpected files or layout in the offline projection directory: {root}")
 
 
+def verified_ntriples(content):
+    """Read sorted, unique N-Triples in the spelling used by the offline runner."""
+    try:
+        data = Graph().parse(data=content, format="nt")
+    except (ParserError, UnicodeError) as error:
+        raise ValueError("Invalid offline N-Triples.") from error
+    canonical = data.serialize(format="nt", encoding="utf-8").splitlines()
+    if content != b"".join(line + b"\n" for line in sorted(canonical)):
+        raise ValueError("Offline N-Triples must be sorted canonical triples without duplicates.")
+    return data
+
+
+def kept_inference(triple):
+    subject, predicate, obj = triple
+    return (predicate in (RDF.type, RDFS.subClassOf)
+            and isinstance(subject, URIRef) and isinstance(obj, URIRef)
+            and not str(obj).startswith((str(OWL), str(RDFS))))
+
+
 def verified_retained(release, index_bytes, *, preview=False):
     """Verify the two retained files against the selected release and staged skills."""
     release = build_index.operator_directory(release)
@@ -103,6 +126,8 @@ def verified_retained(release, index_bytes, *, preview=False):
     inferred = build_index.read_package_file(release, inferred_path)
     if sha256(inferred).hexdigest() != outputs[f"projection/{INFERRED}"]:
         raise ValueError("Retained inferred RDF differs from the recorded offline output.")
+    if any(not kept_inference(triple) for triple in verified_ntriples(inferred)):
+        raise ValueError("The retained RDF contains a triple outside the kept-inference policy.")
     return {path: path for path in (receipt_path, inferred_path)}
 
 
@@ -142,6 +167,7 @@ def verify_working_evidence(run, release, index_bytes, receipt):
     derived = {}
     graph_names = {}
     used_identifiers = set()
+    asserted_graph = Graph()
     for row, record in zip(index["inputs"], proof["files"], strict=True):
         path = run / "derived" / record["path"]
         content = checked(path.relative_to(run).as_posix(), record["sha256"])
@@ -153,6 +179,8 @@ def verify_working_evidence(run, release, index_bytes, receipt):
         if used_identifiers & minted:
             raise ValueError("Two derived packages minted the same identifier.")
         used_identifiers.update(minted)
+        # The output driver reads Turtle with RDFLib's normal literal handling.
+        asserted_graph.parse(data=content, publicID=graph_iri, format="turtle")
         derived[path] = record["sha256"]
         graph_names[path] = graph_iri
 
@@ -188,6 +216,20 @@ def verify_working_evidence(run, release, index_bytes, receipt):
             or any(project[field] != profile[field] for field in
                    ("rule4", "rule4_reason", "release_exceptions", "versions"))):
         raise ValueError("The inferred and loadable RDF do not match the projection manifest.")
+
+    def recorded_graph(name):
+        path = f"projection/{name}"
+        return preflight.derived.rdf11_strings(Graph().parse(
+            data=checked(path, receipt["outputs"][path]), format="turtle"))
+
+    asserted = set(preflight.derived.rdf11_strings(asserted_graph))
+    merged = set(recorded_graph("merged.ttl"))
+    if asserted != merged or set(preflight.derived.rdf11_strings(verified_ntriples(loadable))) != merged:
+        raise ValueError("The merged or loadable RDF differs from the verified derived graphs.")
+    reasoned = set(recorded_graph("reasoned.ttl"))
+    expected_inferred = {triple for triple in reasoned - merged if kept_inference(triple)}
+    if set(verified_ntriples(inferred)) != expected_inferred:
+        raise ValueError("The inferred RDF differs from the kept inferences of the recorded reasoned graph.")
     return inferred
 
 def retain(run, release, index_path, *, preview=False):
