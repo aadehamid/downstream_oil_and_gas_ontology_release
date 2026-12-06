@@ -1,3 +1,4 @@
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
 @prefix ex: <https://example.org/technical-graph-fixture/> .
 @prefix measure: <https://w3id.org/ds-bp/ontology/measure/> .
@@ -49,7 +50,9 @@ ex:downstreamOutput a prov:Entity ;
 ex:sourceDatabase a dsbp:SourceDatabase ;
     dsbp:standsFor ex:sourceSystem .
 
-ex:sourceSystem a dsbp:System .
+ex:sourceSystem a dsbp:System ;
+    skos:prefLabel "Source System"@en ;
+    dsbp:systemKind <https://w3id.org/ds-bp/ontology/system-kind/application> .
 
 ex:inputCheck a dsbp:QualityCheck ;
     dsbp:checks ex:sourceAsset .

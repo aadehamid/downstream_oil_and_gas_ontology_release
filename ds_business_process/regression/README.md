@@ -8,7 +8,7 @@ For a violation query that should return zero rows, save its column names in the
 
 ## Process names
 
-Q16 lists the preferred labels, aliases, former preferred labels and scope notes recorded for active Core concepts. Each row identifies the field and the language. A former preferred label records the concept's naming history. The scope note shows any exclusions as written.
+Q16 checks the preferred labels, aliases, former preferred labels and scope notes for two named processes in the assembled Core. Set the query's process identifiers to inspect other Core concepts. Each row identifies the field and the language. A former preferred label records the concept's naming history. The scope note shows any exclusions as written.
 
 ## APQC comparison
 

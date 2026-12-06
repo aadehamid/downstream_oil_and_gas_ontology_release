@@ -88,6 +88,7 @@ Before a question is locked, every list of values a question names (fields, cate
 53. Which attributes identify a customer in each system (primary and alternate keys)?
 54. Which attributes stand for a business term, and which stand for none?
 55. Which data product or platform table implements each entity, and which entities have none?
+
 *(Changed: 1.2 named one modelling tool's export; the questions are asked of any exported logical model.)*
 
 ## XIII. Industry reference (new)

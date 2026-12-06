@@ -7,8 +7,17 @@ SELECT DISTINCT ?system ?database ?databaseVersion ?affectedAsset ?affectedVersi
   ?database a/rdfs:subClassOf* dsbp:SourceDatabase ; dsbp:standsFor ?system .
   ?system a/rdfs:subClassOf* dsbp:System .
   ?databaseVersion a/rdfs:subClassOf* prov:Entity ; dsbp:versionOf ?database .
-  ?affectedVersion a/rdfs:subClassOf* prov:Entity ; dsbp:versionOf ?affectedAsset ;
-      (prov:wasDerivedFrom|prov:qualifiedDerivation/prov:entity) ?databaseVersion .
+  ?affectedVersion a/rdfs:subClassOf* prov:Entity ; dsbp:versionOf ?affectedAsset .
   ?affectedAsset a/rdfs:subClassOf* dsbp:DataObject .
-  FILTER(!sameTerm(?affectedVersion, ?databaseVersion))
+  {
+    ?affectedVersion prov:wasDerivedFrom ?databaseVersion .
+  } UNION {
+    ?affectedVersion prov:qualifiedDerivation ?derivation .
+    ?derivation a prov:Derivation ; prov:entity ?databaseVersion .
+    FILTER NOT EXISTS {
+      ?derivation prov:hadActivity ?activity .
+      FILTER NOT EXISTS { ?affectedVersion prov:wasGeneratedBy ?activity }
+    }
+  }
+  FILTER(isIRI(?affectedVersion) && isIRI(?databaseVersion) && !sameTerm(?affectedVersion, ?databaseVersion))
 }

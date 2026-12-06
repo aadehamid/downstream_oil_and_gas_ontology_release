@@ -4,8 +4,8 @@ import csv
 from pathlib import Path
 
 from pyshacl import validate
-from rdflib import Graph, Namespace
-from rdflib.namespace import DCTERMS
+from rdflib import BNode, Graph, Namespace
+from rdflib.namespace import DCTERMS, RDF
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
@@ -67,21 +67,40 @@ def test_direct_source_system_impact_requires_recorded_version_derivation():
     name = "q47b-direct-source-system-impact"
     ex = Namespace("https://example.org/source-system-impact/")
     dsbp = Namespace("https://w3id.org/ds-bp/ontology/")
-    graph = Graph().parse(PROJECT / "ontology/technical-graph/technical-graph.ttl")
-    graph.parse(HERE / "fixtures/source-system-impact.ttl")
+    from ds_business_process.validation.dsbp_checks import answer_rows, read_answer
+
+    graph = Graph().parse(HERE / "fixtures/source-system-impact.ttl")
+    for module in ("core", "system", "technical-graph"):
+        graph.parse(PROJECT / f"ontology/{module}/{module}.ttl")
     shapes = Graph().parse(PROJECT / "ontology/technical-graph/technical-graph-shapes.ttl")
+    shapes.parse(PROJECT / "ontology/system/system-shapes.ttl")
     conforms, _, report = validate(graph, shacl_graph=shapes, inference="none")
     assert conforms, report
     query = (root / "queries" / f"{name}.rq").read_text(encoding="utf-8")
-    with (root / "answers" / f"{name}.csv").open(newline="", encoding="utf-8") as stream:
-        expected = {tuple(row.values()) for row in csv.DictReader(stream)}
+    columns, expected = read_answer(root / "answers" / f"{name}.csv")
 
-    def answers():
-        return {tuple(map(str, row)) for row in graph.query(query)}
+    def answers(sparql=query):
+        header, rows = answer_rows(graph, sparql)
+        assert header == columns
+        return sorted(rows)
 
-    assert len(expected) == 2 and answers() == expected
+    assert len(expected) == 2 and answers() == sorted(expected)
+    derivation = graph.value(ex.quantityVersion, PROV.qualifiedDerivation, any=False)
+    graph.add((derivation, PROV.hadActivity, ex.unrelatedRun))
+    assert len(answers()) == 1
+    graph.set((derivation, PROV.hadActivity, ex.refresh))
+    assert answers() == sorted(expected)
+    graph.remove((derivation, RDF.type, PROV.Derivation))
+    assert len(answers()) == 1
+    graph.add((derivation, RDF.type, PROV.Derivation))
     graph.add((ex.quantityVersion, PROV.wasDerivedFrom, ex.meteringSnapshot))
-    assert answers() == expected
+    assert answers() == sorted(expected)
+    assert len(answers(query.replace("SELECT DISTINCT", "SELECT"))) == 3
+    unnamed = BNode()
+    graph.add((unnamed, RDF.type, PROV.Entity))
+    graph.add((unnamed, dsbp.versionOf, ex.calendarTable))
+    graph.add((unnamed, PROV.wasDerivedFrom, ex.meteringSnapshot))
+    assert answers() == sorted(expected)
     graph.set((ex.balanceVersion, PROV.wasDerivedFrom, ex.otherSnapshot))
     assert {row.databaseVersion for row in graph.query(query)} == {ex.meteringSnapshot, ex.otherSnapshot}
     graph.remove((ex.meteringDatabase, dsbp.standsFor, ex.meteringSystem))

@@ -734,3 +734,36 @@ def test_party_replay_runs_shacl_after_the_fixture_boundary_check(case_name, tmp
     altered = {**case, "fixtures": ["fixture.ttl"]}
     with pytest.raises(ValueError, match="party: competency graph violates the packaged shapes"):
         replay.case_findings(altered, modules, replay.REGRESSION, shapes=shapes)
+
+
+def test_process_names_check_the_selected_staged_core_records():
+    from assemble_preview import core_stage
+
+    project = replay.PROJECT
+    working = Graph().parse(project / "ontology/core/core.ttl")
+    core = core_stage.prepare_core(working)
+    cases = json.loads((replay.REGRESSION / "cases.json").read_bytes())
+    assert not replay.case_findings(cases["process-names"], {"core": core}, replay.REGRESSION)
+
+
+def test_process_names_preserve_language_and_ignore_bad_labels_or_retired_concepts():
+    root = replay.REGRESSION
+    graph = Graph().parse(root / "fixtures/process-names.ttl")
+    query = (root / "queries/q16-process-names.rq").read_text(encoding="utf-8")
+    process = Namespace("https://w3id.org/ds-bp/ontology/process/")
+    review, correct = process["DSBP-P-000294"], process["DSBP-P-000010"]
+
+    def answers():
+        return Counter(tuple(map(str, row)) for row in graph.query(query))
+
+    active = Counter([
+        (str(review), "preferred", "Review Inventory", "en"),
+        (str(review), "alias", "Inventory Review", "en"),
+        (str(review), "alias", "Revue des stocks", "fr"),
+        (str(review), "former", "Check Inventory", "en"),
+        (str(review), "former", "Review Stock", "en"),
+        (str(review), "scopeNote", "Excludes posting inventory adjustments.", "en"),
+    ])
+    assert answers() == active + Counter([(str(correct), "preferred", "Post Inventory Adjustments", "en")])
+    graph.add((correct, OWL.deprecated, Literal("1", datatype=XSD.boolean, normalize=False)))
+    assert answers() == active

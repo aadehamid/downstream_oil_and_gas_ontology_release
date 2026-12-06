@@ -1,8 +1,11 @@
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
 @prefix ex: <https://example.org/source-system-impact/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 
-ex:meteringSystem a dsbp:System .
+ex:meteringSystem a dsbp:System ;
+    skos:prefLabel "Metering System"@en ;
+    dsbp:systemKind <https://w3id.org/ds-bp/ontology/system-kind/application> .
 ex:meteringDatabase a dsbp:SourceDatabase ; dsbp:standsFor ex:meteringSystem .
 ex:meteringSnapshot a prov:Entity ; dsbp:versionOf ex:meteringDatabase .
 ex:otherSnapshot a prov:Entity ; dsbp:versionOf ex:meteringDatabase .

@@ -8,7 +8,7 @@ OpenLineage's version 1-2-0 quality assertion schema distinguishes a failed chec
 
 ## Trace a source system's direct impact
 
-[Question 47b](../../regression/queries/q47b-direct-source-system-impact.rq) lists output versions with a recorded derivation from a version of a database that holds a system's records. The [fixture](fixtures/source-system-impact.ttl) exercises simple and qualified derivation. A second output from the same run has no recorded derivation and is absent from the result. So is the output that derives only from a downstream table. [Expected result](../../regression/answers/q47b-direct-source-system-impact.csv)
+[Question 47b](../../regression/queries/q47b-direct-source-system-impact.rq) lists output versions with a recorded derivation from a version of a database that holds a system's records. The [fixture](fixtures/source-system-impact.ttl) exercises simple and qualified derivation. A third output from the same run has no recorded derivation and is absent from the result. So is the output that derives only from a downstream table. [Expected result](../../regression/answers/q47b-direct-source-system-impact.csv)
 
 PROV-O supplies the entity-to-entity derivation and its qualified form. PROV Constraints gives an inference from a fully specified derivation to usage and generation. The query requires a recorded derivation for each output. The link from a database to a system and the decision to report one hop belong to this ontology's query. [PROV-O derivation](https://www.w3.org/TR/prov-o/#wasDerivedFrom) · [PROV Constraints, derivations](https://www.w3.org/TR/prov-constraints/#derivations)
 

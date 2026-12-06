@@ -130,9 +130,8 @@
     }
   },
   "process-names": {
-    "modules": [],
-    "queries": ["q16-process-names"],
-    "fixtures": ["regression/fixtures/process-names.ttl"]
+    "modules": ["core"],
+    "queries": ["q16-process-names"]
   },
   "measure-catalogue": {
     "modules": [],
@@ -258,9 +257,9 @@
     ]
   },
   "source-system-impact": {
-    "modules": ["system", "technical-graph"],
+    "modules": ["core", "system", "technical-graph"],
     "queries": ["q47b-direct-source-system-impact"],
-    "default_graph_shapes": ["technical-graph"],
+    "default_graph_shapes": ["system", "technical-graph"],
     "fixtures": ["batches/B62-technical-graph/fixtures/source-system-impact.ttl"]
   },
   "deployment": {
