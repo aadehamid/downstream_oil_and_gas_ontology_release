@@ -67,6 +67,8 @@ def test_taxonomy_checks_the_indexed_answer(monkeypatch):
         def execute_query(self, _, **params):
             assert params["broader"] == "skos_broader"
             assert params["retired"] == "owl_deprecated"
+            assert params["inScheme"] == "skos_inScheme" and params["notation"] == "skos_notation"
+            assert params["core"] == rehearsal.CORE_SCHEME
             assert params["database_"] == "neo4j"
             return SimpleNamespace(records=[{"parent": parent, "child": child} for parent, child in pairs])
 
@@ -111,13 +113,14 @@ def test_plan_checks_files_without_opening_stores(rehearsal_args, monkeypatch):
     args.source_env = args.target_env = None
     monkeypatch.setitem(sys.modules, "neo4j", None)
 
-    def checked_plan(command, *, cwd, env, check):
-        assert command[-3:] == ["--only", rehearsal.STEPS, "--plan"] and check
+    def checked_plan(command, *, cwd, env, check, capture_output, text):
+        assert command[-3:] == ["--only", rehearsal.STEPS, "--plan"] and check and capture_output and text
         assert (cwd / "source.env").is_file() and (cwd / "target.env").is_file()
         driver = Path(command[2])
         assert driver.name == "run_projection.py" and driver.is_relative_to(cwd)
         assert cwd.parent == work
         assert env["PYTHONDONTWRITEBYTECODE"] == "1" and "PYTHONPATH" not in env and "PYTHONHOME" not in env
+        return SimpleNamespace(stdout="load: runs\nreview: runs\ntags: runs\ncopy: runs\n")
 
     monkeypatch.setattr(rehearsal.subprocess, "run", checked_plan)
     rehearsal.execute(args)
@@ -205,13 +208,15 @@ def test_live_rehearsal_checks_both_stores_before_load_and_reset(rehearsal_args,
         stores[address] = driver
         return driver
 
-    def run(command, *, cwd, env, check):
+    def run(command, *, cwd, env, check, **kwargs):
         commands.append(command[-1])
         config = json.loads((args.work / "neo4j-run.json").read_bytes())
         assert "replace_target" not in config
         for role, key in (("source", "neo4j_env"), ("target", "target_env")):
             assert Path(config[key]).read_bytes() == getattr(args, f"{role}_env").read_bytes()
-        if command[-1] != "--plan":
+        if command[-1] == "--plan":
+            return SimpleNamespace(stdout="load: runs\nreview: runs\ntags: runs\ncopy: runs\n")
+        else:
             for store in stores.values():
                 store.nodes = 2
                 label = "Data" if target_state == "extra-schema" and not store.source else "Resource"
@@ -251,3 +256,11 @@ def test_plan_removes_credentials_after_a_partial_write(rehearsal_args, monkeypa
     with pytest.raises(OSError, match="write interrupted"):
         rehearsal.execute(args)
     assert not list(args.work.rglob("*.env"))
+
+
+
+def test_zero_exit_does_not_accept_a_plan_that_skips_a_step(tmp_path, monkeypatch):
+    monkeypatch.setattr(rehearsal.subprocess, "run", lambda *args, **kwargs: SimpleNamespace(
+        stdout="load: runs\nreview: runs\ntags: runs\ncopy: skipped, missing inputs\n"))
+    with pytest.raises(ValueError, match="does not schedule the expected"):
+        rehearsal.verify_plan(["driver"], cwd=tmp_path, env={})

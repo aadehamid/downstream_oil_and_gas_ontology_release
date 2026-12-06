@@ -22,7 +22,7 @@ PLUGIN_DIGESTS = {
     "4c461087e08405c7cb472ecfefc043e9e8ed93628ed74988e4fda1f1bac54b3e": "neosemantics.jar",
 }
 ANSWER = "ds_business_process/regression/answers/q01a-children.csv"
-PROCESS_PREFIX = "https://w3id.org/ds-bp/ontology/process/"
+CORE_SCHEME = "https://w3id.org/ds-bp/ontology/modules/core"
 STEPS = "load,review,tags,copy"
 LOGIN_KEYS = {"NEO4J_URI", "NEO4J_USERNAME", "NEO4J_PASSWORD", "NEO4J_DATABASE"}
 SOURCE_PROCEDURES = {"n10s.rdf.import.inline", "n10s.rdf.export.cypher", "apoc.periodic.iterate"}
@@ -186,17 +186,36 @@ def reset_store(driver, role):
 
 def verify_taxonomy(driver, expected, separator):
     records = driver.execute_query(
-        """MATCH (child:Resource)-[step]->(parent:Resource)
-           WHERE type(step) = $broader AND child.uri STARTS WITH $prefix AND parent.uri STARTS WITH $prefix
-             AND coalesce(child[$retired], false) = false AND coalesce(parent[$retired], false) = false
-           RETURN DISTINCT substring(parent.uri, $length) AS parent, substring(child.uri, $length) AS child""",
-        broader=f"skos{separator}broader", retired=f"owl{separator}deprecated",
-        prefix=PROCESS_PREFIX, length=len(PROCESS_PREFIX), database_="neo4j",
+        """MATCH (child:Resource)-[step]->(parent:Resource),
+                 (child)-[childScheme]->(scheme:Resource {uri: $core}),
+                 (parent)-[parentScheme]->(scheme)
+           WHERE type(step) = $broader AND type(childScheme) = $inScheme AND type(parentScheme) = $inScheme
+           WITH child[$notation] AS childIds, parent[$notation] AS parentIds,
+                child[$retired] AS childRetired, parent[$retired] AS parentRetired
+           WHERE NOT (true IN CASE WHEN valueType(childRetired) STARTS WITH 'LIST<' THEN childRetired
+                                    ELSE [coalesce(childRetired, false)] END)
+             AND NOT (true IN CASE WHEN valueType(parentRetired) STARTS WITH 'LIST<' THEN parentRetired
+                                    ELSE [coalesce(parentRetired, false)] END)
+           UNWIND CASE WHEN valueType(parentIds) STARTS WITH 'LIST<' THEN parentIds ELSE [parentIds] END AS parent
+           UNWIND CASE WHEN valueType(childIds) STARTS WITH 'LIST<' THEN childIds ELSE [childIds] END AS child
+           WITH parent, child WHERE parent IS NOT NULL AND child IS NOT NULL
+           RETURN DISTINCT parent, child""",
+        broader=f"skos{separator}broader", inScheme=f"skos{separator}inScheme",
+        notation=f"skos{separator}notation", retired=f"owl{separator}deprecated",
+        core=CORE_SCHEME, database_="neo4j",
     ).records
     actual = {(row["parent"], row["child"]) for row in records}
     if actual != expected:
         raise ValueError(f"q01a differs from the indexed answer: {len(expected-actual)} missing, {len(actual-expected)} extra.")
     return len(actual)
+
+
+def verify_plan(command, *, cwd, env):
+    plan = subprocess.run(command + ["--plan"], cwd=cwd, env=env, check=True, capture_output=True, text=True)
+    planned = [line.split(":", 1)[0] for line in plan.stdout.splitlines() if line.endswith(": runs")]
+    if planned != STEPS.split(","):
+        raise ValueError("The driver plan does not schedule the expected rehearsal steps.")
+    print(plan.stdout, end="")
 
 
 def execute(args):
@@ -263,7 +282,7 @@ def execute(args):
             write_login(login, address, auth)
             config["neo4j_env" if role == "source" else "target_env"] = str(login)
         plan.write_bytes(indexer.document_bytes(config))
-        subprocess.run(command + ["--plan"], cwd=scratch, env=env, check=True)
+        verify_plan(command, cwd=scratch, env=env)
         if not args.plan:
             subprocess.run(command, cwd=scratch, env=env, check=True)
         indexed.preflight.skills.verify(scratch, skill_receipt, allow_preview=args.preview)
