@@ -164,7 +164,9 @@ def test_export_rejects_non_products(graphs, predicate, resource_type):
 
 
 @pytest.mark.parametrize("predicate", [DS.realizes, DS.alignsToProcessGroup])
-@pytest.mark.parametrize("defect", ["retired", "typed outside Core", "wrong scheme", "malformed ID"])
+@pytest.mark.parametrize(
+    "defect", ["retired", "typed outside Core", "wrong scheme", "malformed ID", "aliased IRI"]
+)
 def test_export_rejects_inactive_or_invalid_core_targets(graphs, predicate, defect):
     graph, core, products, kpi = graphs
     graph = Graph() + graph
@@ -178,11 +180,14 @@ def test_export_rejects_inactive_or_invalid_core_targets(graphs, predicate, defe
     elif defect == "wrong scheme":
         core.set((target, SKOS.inScheme, DS.otherScheme))
     else:
-        malformed = DS["process/DSBP-P-invalid"]
+        invalid_target = (
+            DS["process/DSBP-P-invalid"] if defect == "malformed ID" else DS["process/alias"]
+        )
         for key, value in list(core.predicate_objects(target)):
-            core.add((malformed, key, value))
-        core.set((malformed, SKOS.notation, Literal("DSBP-P-invalid")))
-        graph.set((subject, predicate, malformed))
+            core.add((invalid_target, key, value))
+        if defect == "malformed ID":
+            core.set((invalid_target, SKOS.notation, Literal("DSBP-P-invalid")))
+        graph.set((subject, predicate, invalid_target))
     with pytest.raises(ValueError, match="Unknown Core process|Invalid Core concept identity"):
         exporter.build_documents(graph, core, products, kpi)
 
