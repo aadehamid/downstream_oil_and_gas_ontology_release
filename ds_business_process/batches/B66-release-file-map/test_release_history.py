@@ -9,7 +9,7 @@ from pathlib import Path
 import re
 
 import pytest
-from rdflib import Graph, URIRef
+from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import RDF, SKOS
 
 import verify_release_history as history
@@ -97,38 +97,90 @@ def test_proposal_packets_trace_to_current_core_dispositions():
         ledger = list(csv.DictReader(stream))
     assert len(ledger) == 12
     assert {row["path"] for row in ledger} == {path for path in paths if path.startswith(directory)}
+    tracked = set(baseline_git(REPO, "ls-files", "-z").decode("utf-8").split("\0"))
+    trace_path = "ds_business_process/migration/process-proposal-trace.md"
+    trace = (REPO / trace_path).read_text(encoding="utf-8")
+    sections = {line.split()[1]: line for line in trace.splitlines() if re.match(r"^\| P[0-9]+ ", line)}
+    assert set(sections) == {"P02", "P03", "P04", "P10", "P11", "P12"}
     for row in ledger:
-        decision = "DSBP-DEC-0204" if Path(row["path"]).name.startswith(("MPC-P10", "MPC-P11")) else "DSBP-DEC-0201"
+        name = Path(row["path"]).name
+        proposal = name.split("-")[1]
+        decision = "DSBP-DEC-0204" if proposal in {"P10", "P11"} else "DSBP-DEC-0201"
         assert (row["disposition"], row["kind"], row["basis"]) == (
             "superseded", "excluded", f"{decision} (file exclusion awaits owner approval)")
-        assert row["target_path"] == "ds_business_process/migration/process-proposal-trace.md"
-        assert regular_target(REPO, row["target_path"])
+        assert row["reason"].strip()
+        assert row["target_path"] == trace_path and trace_path in tracked
+        assert regular_target(REPO, trace_path)
+        protected = baseline_git(REPO, "cat-file", "blob", f"{BASELINE}:{row['path']}").decode("utf-8")
+        assert f"MPC-{proposal}" in protected
+        if name.endswith(".html"):
+            assert "</html>" in protected
+        else:
+            assert protected.startswith("# ")
 
     renames = baseline_git(REPO, "cat-file", "blob",
         f"{BASELINE}:{directory}MPC-P12-shared-process-names.md").decode("utf-8")
-    renamed_ids = {item.replace(" ", "-").replace(".", "-")
-                   for item in re.findall(r"^\| (CM \d+(?:[.]\d+)+) \|", renames, re.MULTILINE)}
-    assert len(renamed_ids) == 25
+    rename_rows = re.findall(r"^\| (CM [0-9.]+) \| ([^|]+?) \| ([^|]+?) \|", renames, re.MULTILINE)
+    assert len(rename_rows) == 25
     prefix = "https://w3id.org/mpc/ontology/process/"
+    ds = Namespace("https://w3id.org/ds-bp/ontology/")
     with (PROJECT / "migration/core-process-map.csv").open(newline="", encoding="utf-8") as stream:
-        mapped = {row["baseline_iri"]: row for row in csv.DictReader(stream)}
+        mapped = {row["baseline_iri"].removeprefix(prefix): row for row in csv.DictReader(stream)}
     core = Graph().parse(PROJECT / "ontology/core/core.ttl")
-    for slug in renamed_ids:
-        row = mapped[prefix + slug]
+
+    def concept(number):
+        return ds[f"process/DSBP-P-{number:06}"]
+
+    for notation, former, preferred in rename_rows:
+        slug = notation.replace(" ", "-").replace(".", "-")
+        row = mapped[slug]
         if slug in {"CM-1-1-2-6-1", "CM-1-1-2-7-1"}:
             assert row["status"] == "excluded" and not row["new_iri"]
         else:
-            assert (URIRef(row["new_iri"]), RDF.type, SKOS.Concept) in core
+            target = URIRef(row["new_iri"])
+            assert row["status"] in {"retained", "modified", "relabeled"}
+            assert (target, RDF.type, SKOS.Concept) in core
+            assert (target, SKOS.prefLabel, Literal(preferred, lang="en")) in core
+            assert (target, ds.priorPreferredLabel, Literal(former, lang="en")) in core
+    assert core.value(concept(295), SKOS.prefLabel) == Literal("Record Actual Quantities on Trades", lang="en")
+
     for slug, expected in {
-        "L1-refining": "DSBP-P-000684",
-        "L2-refinery-asset-reliability-and-turnaround-coordination": "DSBP-P-000688",
-        "CM-1-1-3-7-13": "DSBP-P-000114",
-        "CM-1-2-5-1": "DSBP-P-000360",
-        "CM-1-2-5-1-5": "DSBP-P-000365",
+        "L1-refining": 684,
+        "L2-refinery-asset-reliability-and-turnaround-coordination": 688,
+        "CM-1-1-4": 128,
+        "CM-1-1-7": 213,
+        "CM-1-1-4-6-3": 146,
+        "CM-1-1-3-7-13": 114,
+        "CM-1-2-3": 295,
+        "CM-1-2-5-1": 360,
+        "CM-1-2-5-1-5": 365,
     }.items():
-        target = URIRef("https://w3id.org/ds-bp/ontology/process/" + expected)
-        assert mapped[prefix + slug]["new_iri"] == str(target)
-        assert (target, RDF.type, SKOS.Concept) in core
+        assert mapped[slug]["new_iri"] == str(concept(expected))
+        assert (concept(expected), RDF.type, SKOS.Concept) in core
+    for slug, rationale in {
+        "L2-refinery-performance-and-risk-coordination": "DSBP-P-000711",
+        "CM-1-1-3-7-2": "DSBP-P-000110",
+        "CM-1-1-5-1-2-5": "company-specific",
+        "CM-1-2-4-1-18": "DSBP-P-000307",
+    }.items():
+        assert mapped[slug]["status"] == "excluded"
+        assert not mapped[slug]["new_iri"]
+        assert rationale in mapped[slug]["note"]
+    for index, status in enumerate(("relabeled", "retained", "relabeled", "relabeled", "retained"), 1):
+        row = mapped[f"RF-1-2-{index}"]
+        assert row["status"] == status and row["new_iri"] == str(concept(702 + index))
+        assert (concept(702 + index), SKOS.broader, concept(688)) in core
+    for child, parent in {128: 2, 146: 711, 213: 684, 739: 688, 365: 864, 348: 347, 349: 347,
+                          860: 676, 861: 860, 862: 860, 863: 860, 864: 860}.items():
+        assert core.value(concept(child), SKOS.broader) == concept(parent)
+    for proposal, required in {
+        "P02": ("P02b", "DSBP-DEC-0022", "DSBP-DEC-0027", "DSBP-DEC-0081", "DSBP-DEC-0112"),
+        "P03": ("DSBP-DEC-0069", "coverage gap", "DSBP-DEC-0114", "DSBP-DEC-0117"),
+        "P04": ("DSBP-DEC-0129", "DSBP-P-000359", "DSBP-P-000365", "DSBP-P-000861",
+                "DSBP-P-000862", "DSBP-P-000863", "DSBP-P-000864"),
+        "P12": ("DSBP-DEC-0081", "DSBP-P-000295"),
+    }.items():
+        assert all(item in sections[proposal] for item in required), proposal
 
 
 def test_customer_proposal_retains_the_exact_neutral_realizations():
