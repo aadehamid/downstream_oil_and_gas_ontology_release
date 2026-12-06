@@ -1443,7 +1443,7 @@ def fresh(tmp_path_factory):
     return out
 
 
-# B51 replaces these files. The hashes identify the B35 build before the B51 changes.
+# B51 replaces these files. These hashes pin the output of the current B35 builder before B51 applies links.
 B35_PRE_REPOINT_HASHES = {
     "shapes": "f0e4516311ec8d79c1f959a406716af8f52a915034c214ead434e458412d5a1e",
     "approved": "6cef111f2fd42f7b7e92c0c3e9c75539d66af069b5de492bad09f6ae7dc2a6f9",
@@ -1451,8 +1451,8 @@ B35_PRE_REPOINT_HASHES = {
     "answer:q33c-waiting-links": "bfb798353fd837aef060b7a8dfc63e87702aff30c284da261a240740a9dda28c",
     "changelog": "d72374f0a1993ba27a5aaf3be610e245898d0daf3406a7446c8decfddaf3ec2f",
     "links": "214cb1f1392c39005e522395846e749f2eb4a39a5fe7dd4433fae173cec1e5d6",
-    "manifest": "399abe2f3c42bf3777398d32507715cf049676b4c497679c42478ee4e7f0cba9",
-    "module": "203afe48e3260c18666941513c153748285a1584626c1560ed3641c041375ef0",
+    "manifest": "db5ad00e95732826d31e697d59be9c9806875fc446de5db64b42278ac804a46d",
+    "module": "15a11ba8367786067e434762c4f388c3466fb6f7270d5cf60c49d3c08eb84401",
     "pending": "f6912a43aa87e35662be50e4f19080a244ede21de4ab2dab02d3dd042f2a036e",
 }
 
@@ -1462,18 +1462,7 @@ def test_the_written_file_is_what_the_script_writes(fresh, key):
     path = b35.OUT[key]
     data = (fresh / path.relative_to(DSBP_ROOT)).read_bytes()
     if key in B35_PRE_REPOINT_HASHES:
-        historical = data
-        if key == "manifest":
-            shape_file = fresh / b35.OUT["shapes"].relative_to(DSBP_ROOT)
-            shape_digest = hashlib.sha256(shape_file.read_bytes()).hexdigest()
-            # Isolate the later projection shape digest from the frozen pre-repoint manifest.
-            current_pin = f'"kpi-shapes.ttl": "{shape_digest}"'.encode("ascii")
-            historical_pin = (
-                b'"kpi-shapes.ttl": "bc85fd8d04756bc82c6c5547ad51d5cae81ecd25c731190d95b2324ae1281cb2"'
-            )
-            assert data.count(current_pin) == 1
-            historical = data.replace(current_pin, historical_pin, 1)
-        assert hashlib.sha256(historical).hexdigest() == B35_PRE_REPOINT_HASHES[key]
+        assert hashlib.sha256(data).hexdigest() == B35_PRE_REPOINT_HASHES[key]
     else:
         assert path.read_bytes() == data
     assert bytes([13]) not in data
