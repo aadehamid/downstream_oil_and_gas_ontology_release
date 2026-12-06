@@ -6,3 +6,6 @@ kpi-intake/how-to-use-the-form.html,migrate-generalized,generalized,ds_business_
 kpi-intake/kpi-intake-form.html,migrate-generalized,rebuilt,ds_business_process/intake/kpi-intake-form.html,Render the offline browser forms from the selected packages and neutral catalogue.,GOAL.md done line 5,,,,
 kpi-intake/kpi-intake-form.xlsx,migrate-generalized,rebuilt,ds_business_process/intake/kpi-intake-form.xlsx,Render the Excel forms from the same catalogue and choices as the browser.,GOAL.md done line 5,,,,
 kpi-intake/pick-lists.json,migrate-generalized,rebuilt,ds_business_process/intake/pick-lists.json,Generate the pick lists from the verified package index and keep its source digest.,GOAL.md done line 5,,,,
+kpi-intake/examples/sample-blend-planning.process-map-request.json,migrate-generalized,generalized,ds_business_process/intake/examples/sample-blend-planning.process-map-request.json,Keep the practice request and link it to a parent process in 1.0.,GOAL.md done line 5,,,,
+kpi_store/intake/answers.py,migrate-as-is,as-is,kpi_store/intake/answers.py,Read saved forms and workbooks with the same answer schema.,GOAL.md done line 5,,,,
+kpi_store/intake/check.py,migrate-generalized,generalized,ds_business_process/intake/check_answers.py,Check routing and signatures against the selected package index with the shared checks.,GOAL.md done line 5,,,,

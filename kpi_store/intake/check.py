@@ -170,8 +170,11 @@ def _to_add(cat, lists, intake, report):
         for value in rules.values(intake.answers, question["id"]):
             if offered.get(value, {}).get("added"):
                 name = offered[value]["label"].removesuffix(ADDED_MARK)
+                next_step = (f"Confirm the entry in the deployment's {module} module before authoring the change."
+                             if cat.version == "dsbp-1.0"
+                             else f"Add it to the {module} module with HOW-TO-UPDATE.md before you apply this KPI.")
                 lines.append(f'{question["id"]} names "{name}". The organization\'s settings added it, and the ontology does not hold it yet. '
-                             f"Add it to the {module} module with HOW-TO-UPDATE.md before you apply this KPI.")
+                             + next_step)
     if lines:
         report.say("To add to the ontology first")
         for line in lines:
@@ -286,7 +289,7 @@ def _derived(cat, lists, terms, intake, report):
                 report.block("The selected process has no effective business area for 1.1.")
     register = {r["id"] for r in lists["roles"] if r.get("group") == "Role register"}
     outside = [r for r in rules.real_values(answers, "6.1") if r in register]
-    if outside:
+    if outside and cat.version != "dsbp-1.0":
         found = True
         report.say(f"  Roles: {len(outside)} of the chosen roles are in the role register. The kpi builder writes only the four "
                    "planning personas today, so the Architect must extend it before these roles can be recorded.")
@@ -346,7 +349,7 @@ def _term_change(lists, intake, report):
     report.say()
 
 
-def _reference_item(lists, terms, intake, report):
+def _reference_item(lists, terms, intake, report, *, legacy_sandbox=True):
     """The checks of a new system or table against the lists. The propose command checks the same against the
     module's tables again. A kind that needs a specialist is refused by its route, so it is not checked here."""
     from kpi_store.change.kgcl import text_problem
@@ -394,7 +397,7 @@ def _reference_item(lists, terms, intake, report):
     if kind == "table" and name:
         if not FULL_NAME.fullmatch(name):
             lines.append(f'R1: "{_short(name)}" is not a full name of the form catalog.schema.table')
-        elif not name.startswith(SANDBOX):
+        elif legacy_sandbox and not name.startswith(SANDBOX):
             lines.append(f'R1: the ontology holds the sandbox\'s tables only, whose names start with {" or ".join(SANDBOX)}')
         if name.casefold() in {i["label"].casefold() for i in lists["platform-tables"]}:
             lines.append(f'R1: the ontology holds the table {name} already')
@@ -541,6 +544,7 @@ def check(cat, data, intake, stale=None):
     newer than the lists."""
     lists, terms = data["lists"], data.get("terms", [])
     report = Report()
+    current = cat.version == "dsbp-1.0"
     intake, renamed = _resolve(cat, lists, intake)
     first = "2.1" if intake.form == "kpi-intake" else cat.questions_of(intake.form)[0]["id"]
     name = intake.kpi_name or "; ".join(rules.values(intake.answers, first)[:2])
@@ -554,8 +558,16 @@ def check(cat, data, intake, stale=None):
         changed = ", ".join(f"{m} ({old} then, {new} now)" for m, (old, new) in stale.items())
         report.say(f"The pick lists are older than the release packages: {changed}. Rebuild them first: python -m kpi_store.intake build")
         report.block("the pick lists are older than the release packages")
-    for key in intake.unknown_keys:
-        report.say(f"Note: the workbook holds an answer under {key}, which is no question of this form. It was not read.")
+    if current:
+        questions = cat.questions_of(intake.form)
+        keys = {q["id"] for q in questions} | {q["id"] + ".detail" for q in questions if "detail" in q}
+        unexpected = {key for key in intake.answers if key not in keys and rules.values(intake.answers, key)}
+        unknown = set(intake.unknown_keys) | unexpected
+        for key in sorted(unknown):
+            report.block(f"{key} is not an answer field for this form. Use the current form and review the answer.")
+    else:
+        for key in intake.unknown_keys:
+            report.say(f"Note: the workbook holds an answer under {key}, which is no question of this form. It was not read.")
     for line in renamed:
         report.say("Note: " + line)
     report.say()
@@ -580,7 +592,7 @@ def check(cat, data, intake, stale=None):
     if intake.form == "term-change":
         _term_change(lists, intake, report)
     if intake.form == "reference-item":
-        _reference_item(lists, terms, intake, report)
+        _reference_item(lists, terms, intake, report, legacy_sandbox=not current)
     if intake.form == "new-module":
         _new_module(lists, intake, report)
     _sign_off(cat, intake, report, consult, conflict)
@@ -591,7 +603,7 @@ def check(cat, data, intake, stale=None):
         report.say(f"Result: not complete. {count} {'thing' if count == 1 else 'things'} to settle:")
         for line in report.blocking:
             report.say("  - " + line)
-    if cat.version == "dsbp-1.0":
+    if current:
         report.say("This check records the intake disposition. It makes no changes to the ontology.")
     else:
         report.say(PROPOSE.format(FORMS[intake.form] if intake.form == "kpi-intake" else FORMS[intake.form].lower()))

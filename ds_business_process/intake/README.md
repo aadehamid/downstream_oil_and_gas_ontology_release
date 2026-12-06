@@ -32,3 +32,29 @@ uv run --no-project --with rdflib==7.6.0 --with openpyxl==3.1.5 python ds_busine
 ```
 
 For a marked file preview, pass `--preview` and select its index. Add `--verify` to check the existing pack. Verification compares the browser form and lists byte for byte and compares the workbook's sheets, cells, validation rules and hidden columns with a fresh build.
+
+## Check a filled form
+
+Use the same checkout, package index and intake pack that supplied the form.
+The checker rebuilds the choices from the selected packages and compares them
+with the pack. It then checks the answers, routing and signatures.
+
+```sh usage=ds_business_process/intake/check_answers.py
+uv run --no-project --with rdflib==7.6.0 --with openpyxl==3.1.5 python ds_business_process/intake/check_answers.py \
+  --source "$bundle" --index "$bundle/package-index.json" --pack "$bundle/intake" "$answers"
+```
+
+For an Excel workbook, pass `--form` to select a form other than the KPI intake.
+For a marked file preview, pass `--preview` and its index. Exit status 0 means
+the form is complete and signed. Status 1 means it needs work. Status 2 means
+the checker could not read or verify its inputs. Save the printed report with
+the answer file. A report records the intake disposition and applies no
+ontology change.
+
+Try the [sample blend planning request](examples/sample-blend-planning.process-map-request.json)
+with the same command. Its parent process comes from the release. Its source
+description and signatures are fictional.
+
+The reference-table request uses the `catalog.schema.table` naming convention.
+Enter the name from your deployment. The checker verifies the form and leaves
+catalog permissions and naming policy to the deployment. [Databricks Unity Catalog object hierarchy](https://docs.databricks.com/aws/en/data-governance/unity-catalog/securable-objects)

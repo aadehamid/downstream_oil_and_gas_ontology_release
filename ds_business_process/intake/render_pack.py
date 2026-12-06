@@ -18,6 +18,14 @@ XLSX = "kpi-intake-form.xlsx"
 FILES = {*INPUTS, HTML, XLSX, picklists.FILE}
 
 
+def load_selection(source, index, *, preview=False):
+    """Load the questions and build their choices from the selected packages."""
+    cat = classification.apply(catalogue.load(HERE))
+    built = build_picklists.build(source, index, preview=preview)
+    picklists.apply_settings(built, cat.pick_lists)
+    return cat, built
+
+
 def render(source, index, output, *, preview=False, verify=False):
     source = Path(source).resolve()
     output = Path(output).absolute()
@@ -26,9 +34,7 @@ def render(source, index, output, *, preview=False, verify=False):
     verifier.protect_output_paths([output], [], HERE.parents[1])
     if output.is_symlink() or verify != output.is_dir() or (not verify and output.exists()):
         raise ValueError("Use a new output directory to build, or a regular pack directory with --verify.")
-    cat = classification.apply(catalogue.load(HERE))
-    built = build_picklists.build(source, index, preview=preview)
-    picklists.apply_settings(built, cat.pick_lists)
+    cat, built = load_selection(source, index, preview=preview)
 
     outputs = {name: (HERE / name).read_bytes() for name in INPUTS}
     outputs[picklists.FILE] = picklists.dumps(built).encode("utf-8")

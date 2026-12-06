@@ -1,0 +1,47 @@
+"""Check one filled 1.0 intake form against its selected packages."""
+
+from argparse import ArgumentParser
+from pathlib import Path
+import sys
+
+HERE = Path(__file__).resolve().parent
+if __name__ == "__main__" and not __package__:
+    sys.path.insert(0, str(HERE.parents[1]))
+
+from ds_business_process.intake import build_picklists, render_pack
+from kpi_store.intake import answers, catalogue, check, picklists
+
+
+def run(file, source, index, pack, *, form=None, preview=False):
+    """Read one JSON or workbook answer and return its completeness report."""
+    cat, data = render_pack.load_selection(source, index, preview=preview)
+    verifier = build_picklists.package_index()
+    for name in ("catalogue.toml", "settings.toml"):
+        if verifier.read_regular(pack / name) != (HERE / name).read_bytes():
+            raise ValueError(f"Rebuild the intake pack. Its {name} differs from the checker input.")
+    if verifier.read_regular(pack / picklists.FILE) != picklists.dumps(data).encode("utf-8"):
+        raise ValueError("Rebuild the intake pack. Its pick lists differ from the selected packages and settings.")
+    intake = answers.read(file, cat, data["lists"], form)
+    return check.check(cat, data, intake)
+
+
+def main(argv=None):
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("file", type=Path, help="A JSON answer file or a filled Excel workbook.")
+    parser.add_argument("--source", required=True, type=Path)
+    parser.add_argument("--index", required=True, type=Path)
+    parser.add_argument("--pack", required=True, type=Path)
+    parser.add_argument("--form", choices=catalogue.FORMS, help="Choose the workbook form. Default: kpi-intake.")
+    parser.add_argument("--preview", action="store_true", help="Use a marked preview index.")
+    args = parser.parse_args(argv)
+    try:
+        report = run(args.file, args.source, args.index, args.pack, form=args.form, preview=args.preview)
+        sys.stdout.write(report.text())
+        sys.stdout.flush()
+    except (OSError, ValueError, answers.AnswersError, catalogue.CatalogueError) as exc:
+        parser.exit(2, f"{exc}\n")
+    return 0 if report.complete else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
