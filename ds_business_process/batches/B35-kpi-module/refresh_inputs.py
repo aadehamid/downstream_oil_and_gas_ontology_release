@@ -208,10 +208,16 @@ def publication_version(note: str) -> str:
         r"\s+\d{4}-\d{2}-\d{2}\)?\.?$",
         "", note.strip(), flags=re.IGNORECASE,
     ).rstrip(" ,;")
+    # An eCFR display stamp is not the publisher's version. Remove the
+    # parenthetical or semicolon-delimited note, preserving adjacent metadata.
     note = re.sub(
-        rf"(?:[,;]\s*|^|\s+\(){builder.ECFR_FETCH_NOTE}.*$",
+        rf"\s*\(\s*{builder.ECFR_FETCH_NOTE}(?:[^()]|\([^()]*\))*\)",
         "", note, flags=re.IGNORECASE,
-    ).rstrip(" ,;")
+    )
+    note = re.sub(
+        rf"(?:^|[,;]\s*){builder.ECFR_FETCH_NOTE}[^;]*(?=;|$)",
+        "", note, flags=re.IGNORECASE,
+    ).strip(" ,;")
     note = re.sub(r"(?:[,;]\s*|\s+|^)\(?(?:as read )?on (?:the )?access date\)?\.?$",
                   "", note, flags=re.IGNORECASE).rstrip(" ,;")
     if note.casefold() == "accessed live page, undated":

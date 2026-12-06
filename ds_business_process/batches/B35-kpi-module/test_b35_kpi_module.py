@@ -493,12 +493,17 @@ def test_k5_each_measure_is_a_measure_of_one_core_process(module, core, pending)
         assert p["proposed_level"] in {"L0", "L1", "L2", "L3", "L4", "L5"} and not p["proposal"], p
         parent = p["proposed_parent"].casefold()
         if target := core_targets.get(p["gap_process"].casefold()):
+            assert core.value(target, SKOS.prefLabel, any=False) == Literal(p["gap_process"], lang="en"), p
             assert int(p["proposed_level"][1:]) == levels[p["gap_process"].casefold()], p
             direct_parent = core.value(target, SKOS.broader, any=False)
             if direct_parent:
                 assert core.value(direct_parent, SKOS.prefLabel, any=False) == Literal(p["proposed_parent"], lang="en"), p
             else:
                 assert not p["proposed_parent"] and p["proposed_level"] == "L0", p
+                scheme = core.value(target, SKOS.inScheme, any=False)
+                assert (target, SKOS.topConceptOf, scheme) in core and (scheme, SKOS.hasTopConcept, target) in core, p
+        else:
+            assert parent and p["proposed_level"] != "L0", p
         if parent in levels:
             assert int(p["proposed_level"][1:]) == levels[parent] + 1, p
     assert len({p["gap_process"] for p in pending if p["gap_process"] not in b35.NO_PROPOSAL}) == 25
@@ -969,10 +974,23 @@ def test_keep_inputs_rebuilds_sources_from_the_frozen_quotes(tmp_path, monkeypat
 
 def labeled_core(levels):
     graph = rdflib.Graph()
-    for index, (label, level) in enumerate(levels.items()):
-        process = URIRef(f"https://example.org/core/{index}")
+    scheme = URIRef("https://example.org/core")
+    hierarchy = dict(levels)
+    for level in range(max(levels.values(), default=0)):
+        if level not in hierarchy.values():
+            hierarchy[f"Fixture Parent {level}"] = level
+    nodes = {label: URIRef(f"https://example.org/core/{index}") for index, label in enumerate(hierarchy)}
+    for label, level in hierarchy.items():
+        process = nodes[label]
         graph.add((process, DS.taxonomyLevel, Literal(level)))
         graph.add((process, SKOS.prefLabel, Literal(label, lang="en")))
+        graph.add((process, SKOS.inScheme, scheme))
+        if level:
+            parent = next(nodes[name] for name, depth in hierarchy.items() if depth == level - 1)
+            graph.add((process, SKOS.broader, parent))
+        else:
+            graph.add((process, SKOS.topConceptOf, scheme))
+            graph.add((scheme, SKOS.hasTopConcept, process))
     return graph
 
 
@@ -1015,11 +1033,42 @@ def test_existing_core_target_uses_its_canonical_label_and_parent():
     core = labeled_core({"Enterprise": 0, "Manage Legal": 1, "Report on SEC Filings": 2})
     target = URIRef("https://example.org/core/2")
     core.add((target, SKOS.broader, URIRef("https://example.org/core/1")))
-    table = b35.gap_table(["Report on sec filings (L1 under Enterprise)", "Enterprise (L2 under Finance)"], core)
+    table = b35.gap_table([
+        "Approve SEC Disclosures (under Report on sec filings)",
+        "Report on sec filings (L1 under Enterprise)",
+        "Enterprise (L2 under Finance)",
+    ], core)
     child = table["report on sec filings"]
     assert (child["name"], child["level"], child["parent"]) == ("Report on SEC Filings", "L2", "Manage Legal")
+    assert table["approve sec disclosures"]["parent"] == "Report on SEC Filings"
+    core_parent_only = b35.gap_table(["Approve SEC Disclosures (under Z1-SEC REPORT ON SEC FILINGS)"], core)
+    assert core_parent_only["approve sec disclosures"]["parent"] == "Report on SEC Filings"
     root = b35.pending_row({"gap_process": "Enterprise", "measure_key": "fixture"}, table)
     assert root["proposed_level"] == "L0" and root["proposed_parent"] == ""
+
+
+def test_a_non_core_waiting_target_cannot_claim_to_be_a_top_concept():
+    table = b35.gap_table(["New Root (L0)"], labeled_core({"Enterprise": 0}))
+    with pytest.raises(ValueError, match="no proposed level or parent"):
+        b35.pending_row({"gap_process": "New Root", "measure_key": "fixture"}, table)
+
+
+def test_core_index_rejects_an_unlabeled_parent():
+    core = labeled_core({"Enterprise": 0, "Refining": 1})
+    refining = URIRef("https://example.org/core/1")
+    core.set((refining, SKOS.broader, URIRef("https://example.org/unknown-parent")))
+    with pytest.raises(ValueError, match="expected a labeled direct Core parent"):
+        b35.core_process_labels(core)
+
+
+def test_core_index_uses_english_labels_and_rejects_a_broken_root():
+    core = labeled_core({"Enterprise": 0})
+    root = URIRef("https://example.org/core/0")
+    core.add((root, SKOS.prefLabel, Literal("Entreprise", lang="fr")))
+    assert b35.core_process_labels(core) == {"enterprise": ("Enterprise", 0, "")}
+    core.remove((root, SKOS.topConceptOf, None))
+    with pytest.raises(ValueError, match="expected a parentless Core top concept"):
+        b35.core_process_labels(core)
 
 
 def test_refresh_separates_the_publisher_version_from_the_latest_read_date(monkeypatch):
@@ -1048,6 +1097,14 @@ def test_refresh_separates_the_publisher_version_from_the_latest_read_date(monke
     ("eCFR text as of 2026-11-30", ""),
     ("eCFR displayed as of 11/30/2026", ""),
     ("eCFR as displayed", ""),
+    ("eCFR, as displayed", ""),
+    ("eCFR (current)", ""),
+    ("eCFR (as of 2026-11-30)", ""),
+    ("eCFR title 40 as of 2026-11-30", ""),
+    ("72 FR 41223; eCFR, text as of 2026-11-30", "72 FR 41223"),
+    ("61 FR 7421 (eCFR current), Feb. 28, 1996", "61 FR 7421, Feb. 28, 1996"),
+    ("72 FR 41223; eCFR up to date as of 11/30/2026", "72 FR 41223"),
+    ("eCFR text as of 2026-11-30; 72 FR 41223", "72 FR 41223"),
     ("72 FR 41223; eCFR text as of 2026-11-30", "72 FR 41223"),
     ("61 FR 7421 (eCFR current (title 17 up to date as of 11/30/2026))", "61 FR 7421"),
     ("eCFR current as accessed 2026-12-02", ""),
@@ -1078,6 +1135,19 @@ def test_builder_detects_working_notes_in_a_bibliographic_version(module):
     assert b35.module_text_problems(altered) == [
         f"{source} {DCTERMS.hasVersion}: access or working note in the publication version"
     ]
+
+def test_reused_ecfr_citation_rejects_display_date(module):
+    party = d.load(DSBP_ROOT / "ontology" / "party" / "party.ttl")
+    source = URIRef(
+        "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-63/subpart-CCCCCC/section-63.11132"
+    )
+    assert source in set(module.objects(None, DCTERMS.source))
+    assert b35.reused_regulation_version_problems(module, party) == []
+    party.set((source, DCTERMS.hasVersion, Literal("eCFR, text as of 2026-11-30", lang="en")))
+    assert b35.reused_regulation_version_problems(module, party) == [
+        f"{source}: eCFR access or working note in a dependency publication version"
+    ]
+
 
 def test_eia_table_definition_records_keep_their_publisher_notes(module):
     sources = {row["key"]: row for row in read_csv(HERE / "sources.csv")}
@@ -1115,6 +1185,9 @@ def test_futures_open_interest_cites_the_opened_cftc_pages(module, ids):
     assert all(b35.checked_passage(quotes[key]) for key in ("WH1", "WH3"))
     nature = DS["measure-nature/market"]
     assert (nature, DCTERMS.source, URIRef(quotes["WH1"]["url"])) in module
+    assert "not yet offset by a transaction, by delivery, by exercise" in quotes["WH1"]["passage"]
+    assert "not been offset by a transaction, delivery, or exercise" in str(module.value(measure, SKOS.definition))
+    assert "not been offset by a transaction, delivery, or exercise" in str(module.value(nature, SKOS.editorialNote))
     assert all("search-result" not in str(note) for note in module.objects(nature, SKOS.editorialNote))
 
 

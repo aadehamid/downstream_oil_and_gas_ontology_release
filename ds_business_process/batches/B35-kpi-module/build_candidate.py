@@ -256,12 +256,11 @@ SASB_HELD = {"spill-volume-sensitive-locations": (
 # holds no passage for them and they back no measure. WG33 is an iso.org white paper quoting ISO 8000-2.
 SRC1_EXCLUDED = {"WJ7", "WJ8", "WJ9", "WJ10", "WJ11", "WJ12", "WG24", "WG25", "WG26", "WG30", "B34", "B35"}
 HC6_LINK_ONLY = {"B33", "WE29", "WE30", "WE32", "WG33"}
-# Two SASB measures whose definitions said other than the current text: "federal" is not in EM-MD-520a.1, and
-# EM-RM-520a.1 asks for monetary losses, price gouging included.
+# Use the verified wording for the selected reference definitions.
 DEFINITION_FIXES = {
     "futures-open-interest": (
-        "The total of futures or option contracts that traders have entered into and that remain open, "
-        "reported by CFTC trader category."
+        "The total of futures or option contracts that have not been offset by a transaction, delivery, or exercise. "
+        "The CFTC disaggregated report breaks down positions by trader category."
     ),
     "work-related-fatalities": "The number of workers who died from work-related injuries in a period.",
     "energy-intensity-index": "A refinery's actual energy use compared with a standard energy use for its "
@@ -340,7 +339,10 @@ WORKING = re.compile(r"not quoted here|before the build|before release|held if n
                      r"|[Nn]eeds (?:one|the current)|could not be opened|snippets?\b|gap-fill|sweep|\bISO \d|scope note"
                      r" names|SASB text read from|settled by the owner|metric code is in|was dropped|\bverified\b|is shipped"
                      r"|[Dd]eprecated after|1\.2(?:'s)? (?:\w+ )?planners|Further properties", re.I)
-ECFR_FETCH_NOTE = r"\beCFR (?:current|(?:as )?displayed|(?:text )?as of)\b"
+ECFR_FETCH_NOTE = (
+    r"\beCFR(?:\s*,\s*|\s*\(\s*|\s+)"
+    r"(?:current|(?:as )?displayed|(?:(?:title \d+|text|up to date) )?as of)\b"
+)
 
 VERSION_WORKING_NOTE = re.compile(
     r"\b(?:accessed|retrieved|consulted|viewed|as read|search date|snippets?|at build|to confirm)\b"
@@ -733,10 +735,11 @@ def proposed_parent(label: str) -> tuple[str, str]:
 
 
 def gap_table(labels: list[str], core: rdflib.Graph) -> dict[str, dict]:
-    """Each missing process once, by its name case folded: its name in title case, as the core's labels are, and the
-    proposed ID, level and parent that any of the research's labels for it gives. The research labels some missing
-    processes in two ways (\"Operate refinery process units (L2 under Refining)\", \"Operate Refinery Process Units
-    (proposed C2-UNITS, L2 under Refining)\"); one name keeps the re-pointing to one process. A resolved parent sets the child one level below it. A Core target keeps its Core parent and level."""
+    """Resolve each waiting target once by case-folded name.
+
+    A target already in Core uses its label, level and direct parent. A proposed
+    target uses its research label and the level below its recorded parent.
+    """
     table: dict[str, dict] = {}
     for label in sorted({x for x in labels if x}):
         name = gap_name(label)
@@ -775,23 +778,43 @@ def gap_table(labels: list[str], core: rdflib.Graph) -> dict[str, dict]:
 
     for name, entry in table.items():
         entry["level"] = resolve_level(name)
-        if name in core_processes:
+        entry["in_core"] = name in core_processes
+        if entry["in_core"]:
             entry["name"], _, entry["parent"] = core_processes[name]
-        else:
-            label, code = proposed_parent(entry["parent"])
-            if parent := table.get(label.casefold()):
-                entry["parent"] = parent["name"] + (f" (proposed {code})" if code else "")
+            continue
+        label, code = proposed_parent(entry["parent"])
+        parent_name = label.casefold()
+        if parent_name in core_processes:
+            entry["parent"] = core_processes[parent_name][0]
+        elif parent := table.get(parent_name):
+            entry["parent"] = parent["name"] + (f" (proposed {code})" if code else "")
     return table
 
 
 def core_process_labels(core: rdflib.Graph) -> dict[str, tuple[str, int, str]]:
-    """Index the Core label, level and direct parent for each process."""
+    """Index canonical English labels and validate direct Core placement."""
+    levels = {process: int(level) for process, level in core.subject_objects(DS.taxonomyLevel)}
+    labels = {}
+    for process in levels:
+        options = [label for label in core.objects(process, SKOS.prefLabel)
+                   if isinstance(label, Literal) and label.language == "en" and str(label).strip()]
+        if len(options) != 1:
+            raise ValueError(f"{process}: expected one English Core preferred label")
+        labels[process] = str(options[0])
     processes = {}
-    for process, level in core.subject_objects(DS.taxonomyLevel):
-        direct_parent = core.value(process, SKOS.broader, any=False)
-        parent_label = core.value(direct_parent, SKOS.prefLabel, any=False) if direct_parent else None
-        for label in core.objects(process, SKOS.prefLabel):
-            processes[str(label).casefold()] = (str(label), int(level), str(parent_label or ""))
+    for process, level in levels.items():
+        parent = core.value(process, SKOS.broader, any=False)
+        if level == 0:
+            scheme = core.value(process, SKOS.inScheme, any=False)
+            if (parent is not None or scheme is None or (process, SKOS.topConceptOf, scheme) not in core
+                    or (scheme, SKOS.hasTopConcept, process) not in core):
+                raise ValueError(f"{process}: expected a parentless Core top concept")
+        elif parent not in labels or levels[parent] != level - 1:
+            raise ValueError(f"{process}: expected a labeled direct Core parent at level {level - 1}")
+        key = labels[process].casefold()
+        if key in processes:
+            raise ValueError(f"{process}: duplicate English Core process label {labels[process]!r}")
+        processes[key] = (labels[process], level, labels[parent] if parent is not None else "")
     return processes
 
 
@@ -897,11 +920,22 @@ def read_sources() -> dict[str, dict]:
         return {r["url"]: r for r in csv.DictReader(fh)}
 
 
-def described(core: rdflib.Graph) -> set[str]:
-    """The sources already described by the core or the party module."""
-    party = d.load(DSBP_ROOT / "ontology" / "party" / "party.ttl")
+def described(core: rdflib.Graph, party: rdflib.Graph | None = None) -> set[str]:
+    """The sources already described by Core or the Party module."""
+    if party is None:
+        party = d.load(DSBP_ROOT / "ontology" / "party" / "party.ttl")
     return {str(s) for g in (core, party)
             for s in g.subjects(RDF.type, DCTERMS.BibliographicResource) if isinstance(s, URIRef)}
+
+
+def reused_regulation_version_problems(module: rdflib.Graph, *dependencies: rdflib.Graph) -> list[str]:
+    """Check cited eCFR versions in the dependency graphs without copying their records."""
+    citations = {s for s in module.objects(None, DCTERMS.source) if str(s).startswith("https://www.ecfr.gov/")}
+    return sorted(
+        f"{source}: eCFR access or working note in a dependency publication version"
+        for graph in dependencies for source in citations
+        if any(VERSION_WORKING_NOTE.search(str(value)) for value in graph.objects(source, DCTERMS.hasVersion))
+    )
 
 
 def add_source(g: rdflib.Graph, url: str, s: dict) -> URIRef:
@@ -928,7 +962,8 @@ def build_module(quotes: dict[str, dict], core: rdflib.Graph) -> tuple[rdflib.Gr
     for p, ns in (("dsbp", DS), ("dcterms", DCTERMS), ("skos", SKOS), ("owl", OWL), ("m", MEASURE),
                   ("process", PROCESS), ("xsd", XSD)):
         g.bind(p, ns)
-    srcs, known = read_sources(), described(core)
+    party = d.load(DSBP_ROOT / "ontology" / "party" / "party.ttl")
+    srcs, known = read_sources(), described(core, party)
     by_id = {q["id"]: q["url"] for q in quotes.values()}
 
     def src(key: str) -> URIRef:
@@ -973,7 +1008,7 @@ def build_module(quotes: dict[str, dict], core: rdflib.Graph) -> tuple[rdflib.Gr
                 g.add((c, DCTERMS.source, src("WH1")))
                 g.add((c, SKOS.editorialNote, Literal(
                     "The IOSCO principles cover agency price assessments. The CFTC defines open interest using "
-                    "futures or option contracts that traders have entered into and that remain open.",
+                    "futures or option contracts that have not been offset by a transaction, delivery, or exercise.",
                     lang="en")))
         return sc
 
@@ -1190,6 +1225,8 @@ def build_module(quotes: dict[str, dict], core: rdflib.Graph) -> tuple[rdflib.Gr
         sb = next((x for x in rows if legacy.get(x["key"], {}).get("old_measure") == b), None)
         if sa and sb:
             g.add((m_iri(keys[sa["key"]]), DS.notToBeConfusedWith, m_iri(keys[sb["key"]])))
+    if versions := reused_regulation_version_problems(g, core, party):
+        raise ValueError("; ".join(versions))
     if text_errors := module_text_problems(g):
         raise ValueError("the module's own text: " + "; ".join(text_errors[:20]))
     if unused := set(REASON_FIXES) - used:
@@ -1566,14 +1603,16 @@ def pending_row(p: dict, table: dict[str, dict]) -> dict:
     if p["gap_process"] in NO_PROPOSAL:
         return {**p, "proposed_id": "", "proposed_level": "", "proposed_parent": "",
                 "proposal": "none: decision pack 4, K-2, proposes no process"}
-    if not e["level"] or (not e["parent"] and e["level"] != "L0"):
+    if not e["level"] or (not e["parent"] and not (e["level"] == "L0" and e["in_core"])):
         raise ValueError(f"{p['measure_key']}: the target {p['gap_process']!r} has no proposed level or parent")
     return {**p, "proposed_id": e["id"], "proposed_level": e["level"], "proposed_parent": e["parent"], "proposal": ""}
 
 
 def with_parent_status(rows: list[dict], core: rdflib.Graph) -> list[dict]:
-    """Where each target's parent is: in the core, among the targets in this file, or proposed
-    elsewhere in the research and in neither yet; a "(proposed ID)" in the parent's name moves to the status."""
+    """Classify the parent when a target has one.
+
+    A Core root and a waiting link with no proposal have no parent status.
+    """
     core_labels = core_process_labels(core)
     missing = {row["gap_process"].casefold(): row["gap_process"] for row in rows}
     out = []
