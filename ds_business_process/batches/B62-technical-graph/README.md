@@ -8,6 +8,8 @@ OpenLineage's version 1-2-0 quality assertion schema distinguishes a failed chec
 
 The refresh query compares the values of the recorded completion times. Two timestamps with different UTC offsets can represent the same instant. The fixture tests that both writes appear when their completion times are equal. The Builder Run shape validates a recorded end time as an RDF date and time value. The result gives each check's observation time when recorded. [W3C PROV-O end time](https://www.w3.org/TR/prov-o/#endedAtTime) · [SPARQL date and time comparison](https://www.w3.org/TR/sparql-query/#OperatorMapping)
 
+Q47a builds a temporary graph of eligible direct derivations before following multi-step paths. An ineligible edge cannot create a path. Another eligible route to the same version still counts. The result distinguishes one recorded edge from reachability through other versions. [Q47a preparation](../../regression/preparations/q47a-observed-technical-impact.rq) · [SPARQL property paths](https://www.w3.org/TR/sparql-query/#propertypaths)
+
 ## Trace a source system's direct impact
 
 [Question 47b](../../regression/queries/q47b-direct-source-system-impact.rq) lists output versions with a recorded derivation from a version of a database that holds a system's records. The [fixture](fixtures/source-system-impact.ttl) exercises simple and qualified derivation. A third output from the same run has no recorded derivation and is absent from the result. So is the output that derives only from a downstream table. [Expected result](../../regression/answers/q47b-direct-source-system-impact.csv)

@@ -501,6 +501,34 @@ def test_question_displays_named_graph_labels_unbound_values_and_full_count(tmp_
     ]
 
 
+def test_question_inspection_uses_the_prepared_graph(tmp_path, capsys):
+    for name in ("queries", "preparations", "answers"):
+        (tmp_path / name).mkdir()
+    query = tmp_path / "queries/inspect.rq"
+    query.write_text("SELECT ?asset WHERE { ?asset <urn:verified-link> <urn:input> }", encoding="utf-8")
+    answer = tmp_path / "answers/inspect.csv"
+    answer.write_text("asset\nurn:reported\n", encoding="utf-8")
+    preparation = tmp_path / "preparations/inspect.rq"
+    preparation.write_text(
+        "CONSTRUCT { ?asset <urn:verified-link> <urn:input> } WHERE { ?asset <urn:recorded-link> <urn:input> }",
+        encoding="utf-8",
+    )
+    graph = Graph()
+    graph.add((URIRef("urn:reported"), URIRef("urn:recorded-link"), URIRef("urn:input")))
+    graph.add((URIRef("urn:raw"), URIRef("urn:verified-link"), URIRef("urn:input")))
+    replay.show_question(graph, query, limit=10)
+    assert capsys.readouterr().out.splitlines()[-3:] == ["1 row(s)", "  asset", "  urn:reported"]
+    case = {"modules": ["sample"], "queries": ["inspect"]}
+    assert replay.case_findings(case, {"sample": graph}, tmp_path) == []
+
+    preparation.write_text("SELECT * WHERE { ?s ?p ?o }", encoding="utf-8")
+    with pytest.raises(ValueError, match="question preparation must return a CONSTRUCT graph"):
+        replay.show_question(graph, query, limit=10)
+    assert "question preparation must return a CONSTRUCT graph" in replay.case_findings(
+        case, {"sample": graph}, tmp_path,
+    )[0]
+
+
 def test_zero_result_query_checks_the_exact_control_and_the_clean_case(tmp_path):
     question = "q14b-processes-are-not-measures"
     actual_case = json.loads((replay.REGRESSION / "cases.json").read_bytes())["kpi"]

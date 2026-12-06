@@ -1,12 +1,12 @@
-# Q47. Follow recorded derivation links and label reachability separately from a direct edge.
+# Q47. Traverse the verified derivation edges constructed by the companion preparation query.
 PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
 PREFIX prov: <http://www.w3.org/ns/prov#>
 SELECT DISTINCT ?changedAsset ?changedVersion ?affectedAsset ?affectedVersion ?directDerivation WHERE {
-  ?affectedVersion (prov:wasDerivedFrom|prov:qualifiedDerivation/prov:entity)+ ?changedVersion ;
+  ?affectedVersion prov:wasDerivedFrom+ ?changedVersion ;
       dsbp:versionOf ?affectedAsset .
   ?changedVersion dsbp:versionOf ?changedAsset .
   FILTER(!sameTerm(?affectedVersion, ?changedVersion))
   BIND(EXISTS {
-    ?affectedVersion (prov:wasDerivedFrom|prov:qualifiedDerivation/prov:entity) ?changedVersion
+    ?affectedVersion prov:wasDerivedFrom ?changedVersion
   } AS ?directDerivation)
 }

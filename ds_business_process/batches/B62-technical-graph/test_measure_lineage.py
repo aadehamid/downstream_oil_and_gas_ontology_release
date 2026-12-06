@@ -95,17 +95,35 @@ def test_recorded_write_time_must_be_a_date_time():
 
 
 def test_observed_impact_distinguishes_direct_derivation_from_reachability():
+    from ds_business_process.validation.dsbp_checks import question_graph
+
     graph = Graph().parse(HERE / "fixtures/measure-lineage.ttl")
-    query = (PROJECT / "regression/queries/q47a-observed-technical-impact.rq").read_text(encoding="utf-8")
+    graph.parse(PROJECT / "ontology/technical-graph/technical-graph.ttl")
+    query_path = PROJECT / "regression/queries/q47a-observed-technical-impact.rq"
+    query = query_path.read_text(encoding="utf-8")
     with (PROJECT / "regression/answers/q47a-observed-technical-impact.csv").open(newline="", encoding="utf-8") as stream:
         expected = {tuple(row.values()) for row in csv.DictReader(stream)}
 
     def answers():
-        return {tuple(map(str, row)) for row in graph.query(query)}
+        return {tuple(map(str, row)) for row in question_graph(graph, query_path).query(query)}
 
     assert answers() == expected
     graph.add((EX.downstreamAsset, DCTERMS.replaces, EX.otherAsset))
     assert answers() == expected
+
+    derivation = graph.value(EX.publishedOutput, PROV.qualifiedDerivation, any=False)
+    graph.set((derivation, PROV.hadActivity, EX.differentRun))
+    without_qualified = {row for row in expected if row[1] != str(EX.qualifiedInput)}
+    assert answers() == without_qualified
+
+    # A separate valid path still connects the qualified input to the downstream version.
+    graph.add((EX.otherOutput, PROV.wasDerivedFrom, EX.qualifiedInput))
+    graph.add((EX.downstreamOutput, PROV.wasDerivedFrom, EX.otherOutput))
+    assert answers() == without_qualified | {
+        (str(EX.sourceAsset), str(EX.qualifiedInput), str(EX.otherAsset), str(EX.otherOutput), "true"),
+        (str(EX.sourceAsset), str(EX.qualifiedInput), str(EX.downstreamAsset), str(EX.downstreamOutput), "false"),
+        (str(EX.otherAsset), str(EX.otherOutput), str(EX.downstreamAsset), str(EX.downstreamOutput), "true"),
+    }
 
 
 

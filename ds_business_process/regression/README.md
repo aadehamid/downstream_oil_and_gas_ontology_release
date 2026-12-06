@@ -6,6 +6,8 @@ Each SPARQL file in [queries](queries/) has a CSV in [answers](answers/) with th
 
 For a violation query that should return zero rows, save its column names in the answer CSV. Give it an `empty_result_controls` entry in the same case. The full replay applies any packaged shapes to the original case. It adds the synthetic fixture to a fresh copy of the case and checks the exact rows from [control-answers](control-answers/). The fixture can deliberately break a shape. The replay then runs the same query against the original case. Zero rows show that the query found no match in that case. [SPARQL 1.1 Query Language](https://www.w3.org/TR/sparql-query/#queryDataset)
 
+A query can have a SPARQL CONSTRUCT file with the same name under [preparations](preparations/). For Q47a, the preparation selects named asset versions joined by recorded direct derivations. It checks the type and recorded activity of each qualified derivation before building the edge. The replay then runs the SELECT on the temporary graph. To run Q47a in a SPARQL client, run the CONSTRUCT against the selected source graphs and use only its result as the SELECT's default graph. [Q47a preparation](preparations/q47a-observed-technical-impact.rq) · [SPARQL graph construction](https://www.w3.org/TR/sparql-query/#construct)
+
 ## Process names
 
 Q16 checks the preferred labels, aliases, former preferred labels and scope notes for two named processes in the assembled Core. Set the query's process identifiers to inspect other Core concepts. Each row identifies the field and the language. A former preferred label records the concept's naming history. The scope note shows any exclusions as written.

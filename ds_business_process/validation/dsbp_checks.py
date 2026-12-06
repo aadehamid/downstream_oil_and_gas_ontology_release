@@ -1310,6 +1310,17 @@ def answer_rows(graph: rdflib.Graph, query: str) -> tuple[list[str], list[tuple]
     return names, [tuple(_cell(r[v]) for v in result.vars) for r in result]
 
 
+def question_graph(graph: rdflib.Graph, query: Path) -> rdflib.Graph:
+    """Build the temporary CONSTRUCT result when the question supplies a preparation query."""
+    preparation = query.parent.parent / "preparations" / query.name
+    if not preparation.is_file():
+        return graph
+    result = graph.query(preparation.read_text(encoding="utf-8"))
+    if result.type != "CONSTRUCT" or result.graph is None:
+        raise ValueError(f"{preparation.name}: question preparation must return a CONSTRUCT graph.")
+    return result.graph
+
+
 def competency_questions(graph: rdflib.Graph, queries: Path, answers: Path, only: list[str] | None = None,
                          *, control_checked: frozenset[str] = frozenset()) -> list[str]:
     """Each `*.rq` under ``queries`` has an answer file of the same name under ``answers`` (`.csv`: a header of the
@@ -1337,7 +1348,7 @@ def competency_questions(graph: rdflib.Graph, queries: Path, answers: Path, only
             fails.append(f"V9: answer {name}.csv records no rows, which would prove nothing")
             continue
         try:
-            names, got = answer_rows(graph, path.read_text(encoding="utf-8"))
+            names, got = answer_rows(question_graph(graph, path), path.read_text(encoding="utf-8"))
         except Exception as e:  # noqa: BLE001 - a query that does not run is a failure, not a crash
             fails.append(f"V9: query {name}.rq does not run ({type(e).__name__}: {e})")
             continue

@@ -18,7 +18,9 @@ import build_index
 PROJECT = Path(__file__).resolve().parents[2]
 REGRESSION = PROJECT / "regression"
 sys.path.insert(0, str(PROJECT / "validation"))
-from dsbp_checks import competency_questions, fixture_defects, read_answer, valid_fixture_namespace  # noqa: E402
+from dsbp_checks import (  # noqa: E402
+    competency_questions, fixture_defects, question_graph, read_answer, valid_fixture_namespace,
+)
 
 
 def project_fixture(value):
@@ -60,6 +62,7 @@ def validate_query_coverage(cases, regression):
                 raise ValueError(f"{name}: invalid empty-result control for {query}.")
             project_fixture(fixture)
             controls.add(query)
+    preparations = {path.stem for path in (regression / "preparations").glob("*.rq")}
     control_answers = {path.stem for path in (regression / "control-answers").glob("*.csv")}
     differences = {
         "unassigned queries": queries - counts.keys(),
@@ -67,6 +70,7 @@ def validate_query_coverage(cases, regression):
         "duplicate assignments": {name for name, count in counts.items() if count > 1},
         "missing answers": queries - answers,
         "answers without queries": answers - queries,
+        "preparations without queries": preparations - queries,
         "missing control answers": controls - control_answers,
         "answers without controls": control_answers - controls,
     }
@@ -173,7 +177,7 @@ def show_question(graph, path, limit):
 
     text = path.read_text(encoding="utf-8")
     try:
-        result = graph.query(text)
+        result = question_graph(graph, path).query(text)
         if result.type != "SELECT":
             raise ValueError("Inspection expects a SELECT query.")
         rows = list(result)
