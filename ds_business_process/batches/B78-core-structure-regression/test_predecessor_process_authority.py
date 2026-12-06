@@ -154,16 +154,23 @@ def test_each_predecessor_system_field_has_one_disposition(predecessor_processes
     assert supported == [str(dsbp["system-capability/sanctions-screening"])]
 
 
-def test_predecessor_raci_assignments_belong_to_the_moved_company_scope(predecessor_processes):
+@pytest.fixture(scope="module")
+def moved_planning_rows():
     with (BATCH.parent / "B8-planning-cycle/map-rows.csv").open(newline="", encoding="utf-8") as stream:
-        moved_rows = {row["baseline_iri"]: row for row in csv.DictReader(stream)}
+        rows = list(csv.DictReader(stream))
+    indexed = {row["baseline_iri"]: row for row in rows}
+    assert len(rows) == len(indexed) == 153
+    return indexed
+
+
+def test_predecessor_raci_assignments_belong_to_the_moved_company_scope(predecessor_processes, moved_planning_rows):
     observed = set()
     counts = Counter()
     for pointer, record, disposition in predecessor_processes:
         if "raci" not in record:
             continue
         iri = disposition["baseline_iri"]
-        assert disposition == moved_rows[iri], pointer
+        assert disposition == moved_planning_rows[iri], pointer
         assert disposition["status"] == "excluded" and not disposition["new_iri"], pointer
         roles = record["raci"]
         assert set(roles) == {"responsible", "accountable", "consulted", "informed"}, pointer
@@ -171,5 +178,23 @@ def test_predecessor_raci_assignments_belong_to_the_moved_company_scope(predeces
             assert isinstance(assignments, list), pointer
             counts[level] += len(assignments)
         observed.add(iri)
-    assert observed == moved_rows.keys() and len(observed) == 153
+    assert observed == moved_planning_rows.keys() and len(observed) == 153
     assert counts == {"responsible": 157, "accountable": 156, "consulted": 377, "informed": 223}
+
+
+def test_predecessor_local_instructions_belong_to_the_moved_company_scope(predecessor_processes, moved_planning_rows):
+    counts = Counter()
+    for pointer, record, disposition in predecessor_processes:
+        for field in ("jobAidNeeded", "regionalNuance"):
+            if field not in record:
+                continue
+            iri = disposition["baseline_iri"]
+            assert disposition == moved_planning_rows[iri], f"{pointer}/{field}"
+            assert disposition["status"] == "excluded" and not disposition["new_iri"], f"{pointer}/{field}"
+            value = record[field]
+            if field == "jobAidNeeded":
+                assert value is True or isinstance(value, str) and value.strip(), f"{pointer}/{field}"
+            else:
+                assert isinstance(value, str) and value.strip(), f"{pointer}/{field}"
+            counts[field, type(value)] += 1
+    assert counts == {("jobAidNeeded", bool): 38, ("jobAidNeeded", str): 2, ("regionalNuance", str): 20}

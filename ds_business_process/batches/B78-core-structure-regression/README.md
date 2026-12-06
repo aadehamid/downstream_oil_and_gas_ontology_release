@@ -26,3 +26,9 @@ DSBP-DEC-0105 carries industry capabilities into the System module when public e
 The 153 predecessor nodes with RACI lists are the 153 planning steps moved to the company layer under DSBP-DEC-0069. The replay joins each archived JSON node to [the planning decision's map row](../B8-planning-cycle/map-rows.csv) through its frozen process identity. It checks all four assignment lists on each node and counts 913 list entries across the archived JSON. This counts entries in the process map. The Organization module's predecessor RDF has a separate assignment inventory.
 
 DSBP-DEC-0106 retains the generic assignment pattern in the reference Organization module. The archived lists remain available as company context. Add a reference assignment when public evidence establishes a generic role's responsibility for a reference process. [Organization migration decision](../B31-organization-module/README.md)
+
+### Regional operating notes and job-aid flags
+
+The predecessor map carries 20 regional operating notes and 40 job-aid flags. They belong to the company planning steps moved under DSBP-DEC-0069. The regional notes describe local system handoffs, meetings, team assignments, inventory constraints and forms. The job-aid fields are requests for company procedures, including two entries recorded as text. The frozen process map preserves the wording. The replay verifies each field's parent process against the planning decision's map.
+
+Carry broader practices, such as inventory constraints, into the reference process where the evidence supports them. The local flag alone neither describes the procedure nor establishes that other operators perform it.
