@@ -4,7 +4,7 @@ The working ontology and shapes came from the verified 12-module preview. The ma
 
 `sources.csv` recovers the publications whose addresses were missing from the source register. The recovered rows use the title, publisher, date or version, and access date carried by the preview. Later rows record the sources for the issuer and correction profile. The market source tiers need confirmation against the reviewed B33 evidence.
 
-The working graph distinguishes market observations, their price basis and pricing location, and the recipes for crack spreads. The original observation question still needs explicit commodity, specification, differential marker and currency coverage. The final predecessor map and publication package remain open.
+The working graph distinguishes market observations, their price basis and pricing location, and the recipes for crack spreads. The complete profile now has a synthetic replay for commodity, specification, differential marker and currency. The final predecessor map and publication package remain open.
 
 ## Issued assessment versions
 
@@ -28,7 +28,7 @@ The predecessor pricing enumeration CSV records six sets of view bindings. Each 
 
 ## Evidence and expected results for Question 67
 
-Question 67 still needs a packaged replay for commodity, product specification, price location or delivery basis, differential marker, assessment time, delivery period, price unit and currency, and the source and methodology version. The observations in the current package tests use the sparse shape. DSBP-DEC-0191 approves a separate completeness profile. It keeps the sparse records readable and permits the replay to resolve descriptors from a cited price definition when the methodology applies to the observation.
+The Question 67 replay covers commodity, product specification, price location or delivery basis, differential marker, assessment time, delivery period, price unit and currency, and the source and methodology version. The issued-version tests also exercise sparse observations. DSBP-DEC-0191 approves a separate completeness profile. It keeps the sparse records readable and permits the replay to resolve descriptors from a cited price definition when the methodology applies to the observation.
 
 | Source checked | Evidence | Expected result |
 | --- | --- | --- |
@@ -37,6 +37,8 @@ Question 67 still needs a packaged replay for commodity, product specification, 
 | [ICE Brent Crude Futures, Delivery/Settlement Terms](https://www.ice.com/products/219/Brent-Crude-Futures/data-ICE) | ICE provides exchange-for-physical delivery with an option to settle against the ICE Brent Index. | The test preserves both alternatives. The settlement option supplies no physical location. |
 | [Argus WTI Midland, assessment description](https://www.argusmedia.com/en/methodology/key-commodity-prices/argus-wti-midland) | Argus describes prompt-month physical WTI at Midland and expresses its price as a differential to the relevant NYMEX light sweet crude futures settlement published as the Argus WTI Formula Basis. | The test identifies the published basis. A link to generic WTI leaves the marker unresolved. |
 
-Perplexity Context read each publisher page or rulebook on December 6, 2026 UTC. Use version and access dates in the [source register](../../registers/sources.csv). Apply each example to the definition and method its publisher describes.
+Perplexity Context read each publisher page or rulebook on December 6, 2026 UTC. The EIA series title and the Argus sample's WTI table confirm the unit in dollars per barrel. ICE's Currency and Trading Price sections specify US dollars and cents per barrel. The examples use synthetic observation dates and carry no price values. [EIA series](https://www.eia.gov/dnav/pet/hist/rwtca.htm) · [Argus sample, number 25-233, page 2](https://view.argusmedia.com/rs/584-BUW-606/images/SAMPLE-CRU-CN-Argus-Americas-Crude.pdf) · [ICE specifications](https://www.ice.com/products/219/Brent-Crude-Futures/data-ICE)
 
-The packaged replay should include a sparse observation with no suitable specification, a spot observation with a known market location, a futures example with explicit contract terms, and a simple differential with a named marker. Include a synthetic observation with the right definition but a different methodology version. It must leave definition-derived descriptors unresolved unless the recorded method makes them applicable. Preserve the source unit text. The profile should reject unsupported substitutions for a currency, product specification or marker. The assessed time, delivery period and publication time stay distinct. Licensed numeric values remain in their source systems.
+Use version and access dates in the [source register](../../registers/sources.csv). Apply each example to the definition and method its publisher describes.
+
+The replay checks a sparse observation, spot and futures observations, and a simple differential. Each complete record names a quotation profile with its own evidence and the same price definition, source and methodology version as the observation. The negative tests change those bindings and also check missing descriptors, a currency that does not apply, and the marker rule. The assessed time, delivery period and publication time stay distinct. Licensed numeric values remain in their source systems.

@@ -343,6 +343,13 @@
       "batches/B61-logical-model/fixtures/fuel-sustainability-evidence.ttl"
     ]
   },
+  "market-observation-terms": {
+    "modules": ["market-data"],
+    "default_graph_shapes": ["market-data"],
+    "queries": ["q67-market-observation-terms"],
+    "local_fixture_namespace": "https://example.org/dsbp/market-observation/",
+    "fixtures": ["batches/B33-market-data-module/fixtures/market-observation-terms.ttl"]
+  },
   "market-issuance": {
     "modules": [
       "market-data"

@@ -83,7 +83,7 @@ shp:Leg a sh:NodeShape ;
 shp:MarketObservation a sh:NodeShape ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) ;
-    sh:message "A market observation carries the fields of competency question 67, and no price value or status." ;
+    sh:message "Market observations record assessment metadata. Keep values and issued versions in their separate records." ;
     sh:property [ sh:maxCount 1 ;
             sh:minCount 1 ;
             sh:or ( [ sh:class dsbp:MarketPrice ] [ sh:class dsbp:PriceSpread ] ) ;
@@ -106,7 +106,12 @@ shp:MarketObservation a sh:NodeShape ;
         [ sh:datatype xsd:string ;
             sh:maxCount 1 ;
             sh:minCount 1 ;
-            sh:path dsbp:priceUnit ] ;
+            sh:path dsbp:priceUnit ],
+        [ sh:class dsbp:MarketQuotationProfile ;
+            sh:nodeKind sh:IRI ;
+            sh:maxCount 1 ;
+            sh:path dsbp:quotationProfile ] ;
+    sh:sparql shp:QuotationProfileMatchesObservation ;
     sh:targetClass dsbp:MarketObservation .
 
 shp:NoPrices a sh:NodeShape ;
@@ -299,3 +304,68 @@ shp:IssuedAssessmentVersion a sh:NodeShape ;
             }
         """
     ] .
+
+shp:CompleteMarketObservation a sh:NodeShape ;
+    sh:targetClass dsbp:CompleteMarketObservation ;
+    sh:property [ sh:path dsbp:quotationProfile ; sh:minCount 1 ],
+        [ sh:path dsbp:deliveryPeriod ; sh:minCount 1 ; sh:pattern "\\S" ],
+        [ sh:path dsbp:methodologyVersion ; sh:pattern "\\S" ],
+        [ sh:path dsbp:priceUnit ; sh:pattern "\\S" ] .
+
+shp:QuotationProfileMatchesObservation a sh:SPARQLConstraint ;
+    sh:message "A quotation profile must match the observation's price definition, source and methodology version." ;
+    sh:select """
+        PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+        PREFIX dcterms: <http://purl.org/dc/terms/>
+        SELECT $this WHERE {
+            $this dsbp:quotationProfile ?profile .
+            FILTER NOT EXISTS {
+                $this dsbp:observationOf ?price ;
+                    dcterms:source ?source ; dsbp:methodologyVersion ?version .
+                ?profile dsbp:profilePriceDefinition ?price ;
+                    dcterms:source ?source ; dsbp:profileMethodologyVersion ?version .
+            }
+        }
+    """ .
+
+shp:MarketQuotationProfile a sh:NodeShape ;
+    sh:targetClass dsbp:MarketQuotationProfile ;
+    sh:targetObjectsOf dsbp:quotationProfile ;
+    sh:class dsbp:MarketQuotationProfile ;
+    sh:nodeKind sh:IRI ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:path dsbp:profilePriceDefinition ; sh:nodeKind sh:IRI ;
+            sh:class dsbp:MarketPriceDefinition ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path dcterms:source ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path dsbp:profileMethodologyVersion ; sh:datatype xsd:string ;
+            sh:pattern "\\S" ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path dsbp:quotedCommodity ; sh:nodeKind sh:IRI ; sh:class skos:Concept ; sh:minCount 1 ],
+        [ sh:path dsbp:quotedSpecification ; sh:datatype xsd:string ; sh:pattern "\\S" ; sh:minCount 1 ],
+        [ sh:path dsbp:quotationLocation ; sh:nodeKind sh:IRI ; sh:class skos:Concept ],
+        [ sh:path dsbp:quotationDeliveryTerms ; sh:datatype xsd:string ; sh:pattern "\\S" ],
+        [ sh:path dsbp:quotationCurrency ; sh:datatype xsd:string ; sh:pattern "^[A-Z]{3}$" ; sh:maxCount 1 ],
+        [ sh:path dsbp:currencyNotApplicable ; sh:datatype xsd:boolean ; sh:maxCount 1 ],
+        [ sh:path dsbp:differentialMarker ; sh:nodeKind sh:IRI ;
+            sh:class dsbp:MarketPriceDefinition ; sh:maxCount 1 ] ;
+    sh:or ( [ sh:property [ sh:path dsbp:quotationLocation ; sh:minCount 1 ] ]
+            [ sh:property [ sh:path dsbp:quotationDeliveryTerms ; sh:minCount 1 ] ] ) ;
+    sh:xone ( [ sh:property [ sh:path dsbp:quotationCurrency ; sh:minCount 1 ],
+                            [ sh:path dsbp:currencyNotApplicable ; sh:maxCount 0 ] ]
+              [ sh:property [ sh:path dsbp:currencyNotApplicable ; sh:hasValue true ; sh:maxCount 1 ],
+                            [ sh:path dsbp:quotationCurrency ; sh:maxCount 0 ] ] ) ;
+    sh:sparql shp:SimpleDifferentialMarker .
+
+shp:SimpleDifferentialMarker a sh:SPARQLConstraint ;
+    sh:message "A simple price differential needs its own marker. Other price definitions use their applicable quotation or recipe profile." ;
+    sh:select """
+        PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+        PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        SELECT $this WHERE {
+            $this dsbp:profilePriceDefinition ?price .
+            BIND(EXISTS { ?price rdf:type/rdfs:subClassOf* dsbp:SimplePriceDifferential } AS ?simple)
+            FILTER((?simple && NOT EXISTS { $this dsbp:differentialMarker ?marker . FILTER(?marker != ?price) })
+                   || (!?simple && EXISTS { $this dsbp:differentialMarker ?marker }))
+        }
+    """ .

@@ -364,3 +364,76 @@ def test_market_projection_ranges_preserve_the_existing_observation_and_issued_r
     assert validate(modeled, shacl_graph=shapes, inference="none")[0]
     modeled.set((EX.spread, RDF.type, DS.MarketPriceDefinition))
     assert not validate(modeled, shacl_graph=shapes, inference="none")[0]
+
+TERMS_FIXTURE = Path(__file__).with_name("fixtures") / "market-observation-terms.ttl"
+TERMS = Namespace("https://example.org/dsbp/market-observation/")
+MARKET = PROJECT / "ontology/market-data"
+
+
+@pytest.fixture(scope="module")
+def quotation_graphs():
+    data = Graph().parse(MARKET / "market-data.ttl").parse(TERMS_FIXTURE)
+    return data, Graph().parse(MARKET / "market-data-shapes.ttl")
+
+
+def test_complete_observation_terms_replay(quotation_graphs):
+    from ds_business_process.validation.dsbp_checks import competency_questions
+
+    data, shapes = quotation_graphs
+    conforms, _, report = validate(data, shacl_graph=shapes, inference="none")
+    assert conforms, report
+    regression = PROJECT / "regression"
+    question = "q67-market-observation-terms"
+    assert competency_questions(data, regression / "queries", regression / "answers", [question]) == []
+    query = (regression / "queries" / (question + ".rq")).read_text(encoding="utf-8")
+    rows = {row.observation: row for row in data.query(query)}
+    assert rows[TERMS.midlandDifferential].marker == TERMS.argusWtiFormulaBasis
+    assert rows[TERMS.iceFuture].marketLocation is None
+    assert "option to cash settle" in str(rows[TERMS.iceFuture].deliveryTerms)
+    assert rows[TERMS.eiaSpot].marketLocation == DS["region/cushing"]
+    assert rows[TERMS.sparse].profile is None and rows[TERMS.sparse].currency is None
+
+    altered = data + Graph()
+    altered.set((TERMS.eiaSpot, DS.methodologyVersion, Literal("Unrelated edition")))
+    result = {row.observation: row for row in altered.query(query)}
+    assert result[TERMS.eiaSpot].profile is None
+    assert result[TERMS.eiaSpot].commodity is None
+    assert result[TERMS.eiaSpot].currency is None
+
+
+@pytest.mark.parametrize(("subject", "path", "replacement", "constraint"), [
+    (TERMS.eiaSpot, DS.quotationProfile, None, SH.MinCountConstraintComponent),
+    (TERMS.cmeFuture, DS.deliveryPeriod, None, SH.MinCountConstraintComponent),
+    (TERMS.eiaSpot, DS.methodologyVersion, Literal("Another edition"), SH.SPARQLConstraintComponent),
+    (TERMS.argusTerms, DCTERMS.source, URIRef("https://example.org/different-source"), SH.SPARQLConstraintComponent),
+    (TERMS.iceTerms, DS.profilePriceDefinition, DS["benchmark/nymex-wti"], SH.SPARQLConstraintComponent),
+    (TERMS.eiaTerms, DS.quotedCommodity, None, SH.MinCountConstraintComponent),
+    (TERMS.eiaTerms, DS.quotedSpecification, Literal("  "), SH.PatternConstraintComponent),
+    (TERMS.iceTerms, DS.quotationDeliveryTerms, None, SH.OrConstraintComponent),
+    (TERMS.cmeTerms, DS.quotationCurrency, None, SH.XoneConstraintComponent),
+    (TERMS.cmeTerms, DS.quotationCurrency, Literal("usd"), SH.PatternConstraintComponent),
+    (TERMS.cmeTerms, DS.currencyNotApplicable, Literal(True), SH.XoneConstraintComponent),
+    (TERMS.argusTerms, DS.differentialMarker, None, SH.SPARQLConstraintComponent),
+    (TERMS.argusTerms, DS.differentialMarker, TERMS.argusMidland, SH.SPARQLConstraintComponent),
+    (TERMS.eiaTerms, DS.differentialMarker, TERMS.argusWtiFormulaBasis, SH.SPARQLConstraintComponent),
+    (TERMS.eiaSpot, DS.priceValue, Literal("1.23", datatype=XSD.decimal), SH.ClosedConstraintComponent),
+])
+def test_complete_market_observation_rejects_unsupported_terms(quotation_graphs, subject, path, replacement, constraint):
+    graph, shapes = quotation_graphs
+    data = graph + Graph()
+    data.remove((subject, path, None))
+    if replacement is not None:
+        data.add((subject, path, replacement))
+    conforms, result, _ = validate(data, shacl_graph=shapes, inference="none")
+    assert not conforms
+    assert list(result.subjects(SH.sourceConstraintComponent, constraint))
+
+
+def test_nonmonetary_quotation_records_that_currency_does_not_apply(quotation_graphs):
+    graph, shapes = quotation_graphs
+    data = graph + Graph()
+    data.remove((TERMS.argusTerms, DS.quotationCurrency, None))
+    data.set((TERMS.midlandDifferential, DS.priceUnit, Literal("Synthetic percentage differential")))
+    data.add((TERMS.argusTerms, DS.currencyNotApplicable, Literal(True)))
+    conforms, _, report = validate(data, shacl_graph=shapes, inference="none")
+    assert conforms, report
