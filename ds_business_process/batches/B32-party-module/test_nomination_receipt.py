@@ -1,11 +1,14 @@
 """Verify the synthetic evidence case and the boundaries of the Party profile."""
 
+import json
 from pathlib import Path
 
 import pytest
 from pyshacl import validate
-from rdflib import Graph, Literal, Namespace
-from rdflib.namespace import XSD
+from rdflib import Graph, Literal, Namespace, URIRef
+from rdflib.namespace import RDF, SH, SKOS, XSD
+
+from ds_business_process.validation.dsbp_checks import company_neutral, competency_questions
 
 PROJECT = Path(__file__).resolve().parents[2]
 EX = Namespace("https://example.org/dsbp/nomination-receipt/")
@@ -19,32 +22,63 @@ def answers(graph, name):
     return list(graph.query((PROJECT / "regression" / "queries" / f"{name}.rq").read_text()))
 
 
+def fixture_defects(fixture, vocabulary):
+    declared = set(vocabulary.subjects())
+    governed_schemes = set(vocabulary.subjects(RDF.type, SKOS.ConceptScheme))
+    defects = []
+    for subject, predicate, object_ in fixture:
+        for term in (subject, predicate, object_):
+            if isinstance(term, URIRef) and str(term).startswith("https://w3id.org/ds-bp/") and term not in declared:
+                defects.append(f"Unpublished reference term: {term}")
+        if isinstance(subject, URIRef) and not str(subject).startswith(str(EX)):
+            defects.append(f"Fixture statement outside its local namespace: {subject}")
+        if predicate in (SKOS.inScheme, SKOS.topConceptOf) and object_ in governed_schemes:
+            defects.append(f"Fixture changes a governed concept scheme: {object_}")
+    return defects
+
+
+def party_vocabulary():
+    return Graph().parse(PROJECT / "ontology" / "party" / "party.ttl")
+
+
 def test_existing_party_shapes_accept_governed_participation():
-    party = PROJECT / "ontology" / "party"
     fixture = Graph().parse(FIXTURE)
-    vocabulary = Graph().parse(party / "party.ttl")
-    published_terms = set(vocabulary.subjects())
-    used_terms = {term for triple in fixture for term in triple if str(term).startswith(str(DSBP))}
-    assert used_terms <= published_terms
+    vocabulary = party_vocabulary()
+    assert fixture_defects(fixture, vocabulary) == []
+    assert company_neutral(fixture) == []
     graph = fixture + vocabulary
-    shapes = Graph().parse(party / "party-shapes.ttl")
+    shapes = Graph().parse(PROJECT / "ontology" / "party" / "party-shapes.ttl")
     conforms, _, report = validate(graph, shacl_graph=shapes, inference="none")
     assert conforms, report
 
     graph.set((EX.shipperRole, DSBP.roleType, EX.agentRole))
-    conforms, _, report = validate(graph, shacl_graph=shapes, inference="none")
+    conforms, report, report_text = validate(graph, shacl_graph=shapes, inference="none")
     assert not conforms
-    assert "agentRole" in report
-    assert "roleType" in report
+    assert any(report.value(result, SH.focusNode) == EX.shipperRole and
+               report.value(result, SH.resultPath) == DSBP.roleType and
+               report.value(result, SH.value) == EX.agentRole
+               for result in report.subjects(RDF.type, SH.ValidationResult)), report_text
+
+
+@pytest.mark.parametrize(("statement", "message"), [
+    ((EX.agentRole, SKOS.inScheme, DSBP["party-role"]), "governed concept scheme"),
+    ((DSBP.PartyRole, SKOS.prefLabel, Literal("Company label")), "outside its local namespace"),
+    ((EX.agentRole, EX.policy, URIRef("https://w3id.org/ds-bp/private/unknown")), "Unpublished reference term"),
+])
+def test_the_fixture_can_neither_extend_the_reference_nor_append_to_its_schemes(statement, message):
+    graph = Graph().parse(FIXTURE)
+    graph.add(statement)
+    assert any(message in defect for defect in fixture_defects(graph, party_vocabulary()))
 
 
 def test_saved_answers_cover_the_observed_evidence():
-    from ds_business_process.validation.dsbp_checks import competency_questions
-
     regression = PROJECT / "regression"
-    assert competency_questions(
-        Graph().parse(FIXTURE), regression / "queries", regression / "answers", [AUTHORITY, RECEIPT]
-    ) == []
+    cases = json.loads((regression / "cases.json").read_text())
+    case = cases["nomination-receipt"]
+    assert case["modules"] == ["party"] and case["queries"] == [AUTHORITY, RECEIPT]
+    assert case["fixtures"] == [FIXTURE.relative_to(PROJECT).as_posix()]
+    graph = Graph().parse(FIXTURE) + party_vocabulary()
+    assert competency_questions(graph, regression / "queries", regression / "answers", case["queries"]) == []
 
 
 def instant(text):
@@ -70,7 +104,9 @@ def test_authority_requires_each_element_of_the_record(subject, predicate, repla
     graph.remove((subject, predicate, None))
     if replacement is not None:
         graph.add((subject, predicate, replacement))
-    rows = {row.nomination: row for row in answers(graph, AUTHORITY)}
+    observed = answers(graph, AUTHORITY)
+    assert len(observed) == 2
+    rows = {row.nomination: row for row in observed}
     assert set(rows) == {EX.delegatedNomination, EX.ownAccountNomination}
     submitter = replacement if predicate == EX.submittedBy else EX.agent
     assert rows[EX.delegatedNomination].submitter == submitter
@@ -83,11 +119,12 @@ def test_authority_requires_each_element_of_the_record(subject, predicate, repla
 def test_acceptance_is_distinct_from_receipt_and_signatures():
     graph = Graph().parse(FIXTURE)
     graph.remove((EX.delegatedNomination, EX.acceptance, None))
-    for row in answers(graph, RECEIPT):
-        assert row.acceptedBy is None
-        if row.nomination == EX.delegatedNomination:
-            assert row.custodian == EX.operator
-            assert row.quantity.toPython() == 1238
+    observed = answers(graph, RECEIPT)
+    assert {row.nomination for row in observed} == {EX.delegatedNomination, EX.ownAccountNomination}
+    assert all(row.acceptedBy is None for row in observed)
+    delegated = [row for row in observed if row.nomination == EX.delegatedNomination]
+    assert len(delegated) == 3
+    assert {(row.custodian, int(row.quantity)) for row in delegated} == {(EX.operator, 1238)}
 
     graph.set((EX.adjustment, EX.forMovement, EX.otherMovement))
     rows = [row for row in answers(graph, RECEIPT) if row.nomination == EX.delegatedNomination]
@@ -98,3 +135,103 @@ def test_acceptance_is_distinct_from_receipt_and_signatures():
         (EX.deliveryTicket, None, EX.operator),
         (EX.deliveryTicket, None, EX.master),
     }
+
+
+def test_all_required_parties_have_to_approve_before_submission():
+    graph = Graph().parse(FIXTURE)
+    graph.add((EX.appointment, EX.approvalRequiredFrom, EX.operator))
+    assert all(row.appointment is None for row in answers(graph, AUTHORITY))
+
+    evidence = EX.operatorApproval
+    for statement in (
+        (EX.appointment, EX.recordedApproval, evidence),
+        (evidence, RDF.type, EX.AppointmentApproval),
+        (evidence, EX.approvesAppointment, EX.appointment),
+        (evidence, EX.approvedBy, EX.operator),
+        (evidence, EX.approvedAt, instant("2026-06-10T10:00:01Z")),
+    ):
+        graph.add(statement)
+    assert all(row.appointment is None for row in answers(graph, AUTHORITY))
+    submission = instant("2026-06-10T10:00:00Z")
+    graph.set((EX.appointment, EX.validFrom, submission))
+    graph.set((evidence, EX.approvedAt, submission))
+    rows = [row for row in answers(graph, AUTHORITY) if row.nomination == EX.delegatedNomination]
+    assert len(rows) == 2
+    assert {(row.appointment, row.approver, row.approval) for row in rows} == {
+        (EX.appointment, EX.carrier, EX.carrierApproval),
+        (EX.appointment, EX.operator, evidence),
+    }
+
+
+@pytest.mark.parametrize(("statement", "replace"), [
+    ((EX.delegatedNomination, EX.declaredCapacity, EX.ownAccount), False),
+    ((EX.delegatedNomination, EX.principal, EX.differentShipper), False),
+    ((EX.delegatedNomination, EX.submittedAt, instant("2026-07-15T10:00:00Z")), False),
+    ((EX.appointment, EX.validUntil, instant("2026-01-01T10:00:00Z")), False),
+    ((EX.carrierApproval, EX.approvedAt, instant("2026-07-10T10:00:00Z")), False),
+    ((EX.carrierApproval, EX.approvedAt, Literal("2026-06-10T10:00:00-05:00")), True),
+    ((EX.carrierApproval, EX.approvedAt, instant("2026-06-03T10:00:00")), True),
+    ((EX.delegatedNomination, EX.submittedAt, instant("2026-06-10T10:00:00")), True),
+    ((EX.appointment, EX.validFrom, instant("2026-06-01T00:00:00")), True),
+    ((EX.appointment, EX.validUntil, instant("2026-07-01T00:00:00")), True),
+])
+def test_conflicting_fields_and_unzoned_times_leave_authority_unresolved(statement, replace):
+    graph = Graph().parse(FIXTURE)
+    if replace:
+        graph.set(statement)
+    else:
+        graph.add(statement)
+    rows = answers(graph, AUTHORITY)
+    assert {row.nomination for row in rows} == {EX.delegatedNomination, EX.ownAccountNomination}
+    assert all(row.appointment is None and row.approval is None for row in rows)
+    assert all(row.principal is None for row in rows if row.capacity == EX.ownAccount)
+
+
+def test_role_and_agreement_do_not_supply_authority():
+    graph = Graph().parse(FIXTURE)
+    graph.remove((EX.appointment, RDF.type, EX.Appointment))
+    for statement in (
+        (EX.agent, DSBP.plays, EX.agentShipperRole),
+        (EX.agentShipperRole, RDF.type, DSBP.PartyRole),
+        (EX.agentShipperRole, DSBP.roleType, DSBP["party-role/throughput-holder"]),
+        (EX.agentShipperRole, DSBP.worksUnderAgreement, EX.contract),
+    ):
+        graph.add(statement)
+    rows = answers(graph, AUTHORITY)
+    assert len(rows) == 2
+    assert all(row.appointment is None for row in rows)
+
+
+def test_acceptance_without_receipt_leaves_quantity_unresolved():
+    graph = Graph().parse(FIXTURE)
+    graph.remove((EX.receipt, EX.fulfillsNomination, EX.delegatedNomination))
+    rows = [row for row in answers(graph, RECEIPT) if row.nomination == EX.delegatedNomination]
+    row, = rows
+    assert row.acceptedBy == EX.carrier
+    assert row.receipt is None and row.custodian is None and row.quantity is None
+
+
+def test_nomination_acceptance_and_ticket_signing_require_separate_explicit_records():
+    graph = Graph().parse(FIXTURE)
+    graph.set((EX.carrierAcceptance, EX.acceptsNomination, EX.ownAccountNomination))
+    graph.remove((EX.deliveryTicket, EX.signedBy, EX.operator))
+    rows = [row for row in answers(graph, RECEIPT) if row.nomination == EX.delegatedNomination]
+    assert len(rows) == 2 and all(row.acceptedBy is None for row in rows)
+    assert {(row.document, row.signer) for row in rows} == {
+        (EX.deliveryTicket, EX.master), (EX.qualityCertificate, EX.inspector),
+    }
+
+
+@pytest.mark.parametrize("statement", [
+    (EX.adjustment, EX.revisesMeasurement, EX.adjustment),
+    (EX.receipt, EX.currentMeasurement, EX.meterReading),
+    (EX.meterReading, EX.revisesMeasurement, EX.adjustment),
+])
+def test_invalid_current_measurement_hides_quantity_only(statement):
+    graph = Graph().parse(FIXTURE)
+    graph.set(statement)
+    rows = [row for row in answers(graph, RECEIPT) if row.nomination == EX.delegatedNomination]
+    assert len(rows) == 3
+    assert all(row.acceptedBy == EX.carrier and row.custodian == EX.operator for row in rows)
+    assert all(row.measurement is None and row.quantity is None and row.priorMeasurement is None for row in rows)
+    assert {row.signer for row in rows} == {EX.operator, EX.master, EX.inspector}

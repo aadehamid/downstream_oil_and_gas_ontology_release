@@ -154,3 +154,7 @@ Smaller findings of the quick check of 09132fc, left as they are:
 DSBP-DEC-0136 aligns the gasoline and middle-distillates families with their children and records the EIA and IEA reporting boundaries. The site brand assignment records dates of authorized brand use. The model treats agreement renewal and site conversion as separate outcomes. Section 2802(a) of the U.S. Petroleum Marketing Practices Act provides the example of separate termination and nonrenewal rules for covered franchises.
 
 Under DSBP-DEC-0162, Core supplies the shared 15 USC 2801 bibliography record. Party keeps its citations and evidence passages.
+
+## Nomination and receipt evidence
+
+Load the Party vocabulary with the [synthetic deployment](fixtures/nomination-and-receipt.ttl). Q75a checks the terms of the recorded appointment and every required approval. It leaves authorization unresolved when the evidence conflicts. Q75b keeps nomination acceptance, custody, the receipt's valid current measurement and explicit document signatures independent. A superseded or cyclic measurement leaves quantity unresolved. This exercise uses local deployment terms. DSBP-DEC-0173 and DSBP-DEC-0175 set its scope. [Package rehearsal](../B72-release-package-inputs/README.md#run-the-package-questions)

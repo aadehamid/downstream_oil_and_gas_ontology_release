@@ -19,6 +19,15 @@ WHERE {
       ?measurement a ex:Measurement ;
         ex:forMovement ?movement ; ex:quantity ?quantity ;
         ex:unit ?unit ; ex:evidence ?measurementEvidence .
+      FILTER NOT EXISTS {
+        ?receipt ex:currentMeasurement ?other .
+        FILTER(!sameTerm(?measurement, ?other))
+      }
+      FILTER NOT EXISTS { ?measurement ex:revisesMeasurement+ ?measurement . }
+      FILTER NOT EXISTS {
+        ?later a ex:Measurement ; ex:forMovement ?movement ;
+          ex:revisesMeasurement ?measurement ; ex:evidence ?laterEvidence .
+      }
       OPTIONAL {
         ?measurement ex:revisesMeasurement ?priorMeasurement .
         ?priorMeasurement a ex:Measurement ; ex:forMovement ?movement .

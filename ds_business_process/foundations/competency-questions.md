@@ -113,3 +113,5 @@ Before a question is locked, every list of values a question names (fields, cate
 - Q72. Which job or pipeline plan is designated to write each object?
 - Q73. Which operator recorded a fuel transaction, and which consignment, quantities, declaration and certificate does that transaction reference?
 - Q74. For the given assessment, publisher and price kind, which issue was available at the cutoff? (DSBP-DEC-0170)
+- Q75a. Which recorded appointment and approvals cover the submitter's stated action and capacity? (DSBP-DEC-0173 and DSBP-DEC-0175)
+- Q75b. Which acceptance, custody, measurement and document roles does the deployment record? (DSBP-DEC-0173 and DSBP-DEC-0175)
