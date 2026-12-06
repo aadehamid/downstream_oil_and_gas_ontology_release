@@ -6,7 +6,7 @@ import pytest
 from pyoxigraph import RdfFormat, Store
 from pyshacl import validate
 from rdflib import Graph, Literal, Namespace, URIRef
-from rdflib.namespace import DCTERMS, RDF, SH, XSD
+from rdflib.namespace import DCTERMS, RDF, RDFS, SH, XSD
 
 PROJECT = Path(__file__).resolve().parents[2]
 DS = Namespace("https://w3id.org/ds-bp/ontology/")
@@ -281,3 +281,14 @@ def test_correction_comparison_in_both_sparql_engines():
         expected = {str(EX.correction)} if is_reversed else set()
         assert {str(row.this) for row in data.query(sparql)} == expected, (original, correction)
         assert {row["this"].value for row in store.query(sparql)} == expected, (original, correction)
+
+
+@pytest.mark.parametrize("predicate", [DS.priceOf, DS.seriesOf])
+def test_market_measure_ranges_match_the_declared_targets(predicate):
+    modules = PROJECT / "ontology"
+    market = Graph().parse(modules / "market-data/market-data.ttl")
+    kpi = Graph().parse(modules / "kpi/kpi.ttl")
+    assert set(market.objects(predicate, RDFS.range)) == {DS.MeasureDefinition}
+    targets = set(market.objects(None, predicate))
+    assert targets
+    assert all((target, RDF.type, DS.MeasureDefinition) in kpi for target in targets)

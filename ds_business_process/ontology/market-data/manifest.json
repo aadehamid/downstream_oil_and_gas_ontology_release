@@ -27,7 +27,7 @@
   "triples": 765,
   "approved_by": null,
   "files": {
-    "market-data.ttl": "905cb4234adc09b8c2d59bcb45b553a42742d57b1304b1b6ed307a0e3e0397dc",
+    "market-data.ttl": "04c22dc12e398c94dff9771d70cbf148b0bc9635840f0ac6b1ed46e66f6d092b",
     "market-data-shapes.ttl": "de24c15e6c54d4398736ef9578013e178fce0aaed3a27a721b3269357f05b75c"
   },
   "recovered_from": {

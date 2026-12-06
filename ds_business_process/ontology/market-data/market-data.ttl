@@ -112,6 +112,7 @@ dsbp:priceBasis a owl:ObjectProperty ;
 dsbp:priceOf a owl:ObjectProperty ;
     rdfs:label "price of"@en ;
     dcterms:source <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm> ;
+    rdfs:range dsbp:MeasureDefinition ;
     skos:definition "The measure of the kpi module that presents this market price."@en ;
     skos:scopeNote "The link identifies the measure definition that covers this price basis and commodity. A price stays unlinked if the catalogue has no measure with the same scope and aggregation basis."@en .
 
@@ -155,6 +156,7 @@ dsbp:seriesOf a owl:ObjectProperty ;
     dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm> ;
     rdfs:domain dsbp:BenchmarkSeries ;
+    rdfs:range dsbp:MeasureDefinition ;
     skos:definition "The measure of the kpi module that this crack spread is one published form of."@en ;
     skos:scopeNote "Distinct published recipes may represent the same measure definition and use the same published ratio. Each recipe keeps its own benchmark legs and barrel ratios."@en .
 
