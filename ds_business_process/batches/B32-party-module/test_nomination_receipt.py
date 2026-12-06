@@ -21,7 +21,12 @@ def answers(graph, name):
 
 def test_existing_party_shapes_accept_governed_participation():
     party = PROJECT / "ontology" / "party"
-    graph = Graph().parse(FIXTURE).parse(party / "party.ttl")
+    fixture = Graph().parse(FIXTURE)
+    vocabulary = Graph().parse(party / "party.ttl")
+    published_terms = set(vocabulary.subjects())
+    used_terms = {term for triple in fixture for term in triple if str(term).startswith(str(DSBP))}
+    assert used_terms <= published_terms
+    graph = fixture + vocabulary
     shapes = Graph().parse(party / "party-shapes.ttl")
     conforms, _, report = validate(graph, shacl_graph=shapes, inference="none")
     assert conforms, report
