@@ -51,10 +51,18 @@ def read_regular(path):
     return path.read_bytes()
 
 
+def operator_directory(path):
+    """Resolve an existing operator directory, including aliases to directories."""
+    path = Path(path)
+    if not path.is_dir():
+        raise ValueError(f"Expected an existing directory: {path}")
+    return selector.resolve_path(path)
+
+
 def read_operator_file(path):
     """Allow an operator's directory alias while still refusing a file symlink."""
     path = Path(path)
-    return read_regular(path.parent.resolve() / path.name)
+    return read_regular(operator_directory(path.parent) / path.name)
 
 
 def read_package_file(source, relative_path):

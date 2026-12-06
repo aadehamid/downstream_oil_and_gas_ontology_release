@@ -35,6 +35,7 @@ def fixture_package(tmp_path, header=HEADER):
     HEADER.replace(MODULE, "https://example.org/other-module"),
     HEADER + f" <urn:second> a <{OWL}Ontology> .",
     HEADER + f' <{MODULE}> <{OWL}versionIRI> "not an IRI" .',
+    HEADER + f" <urn:second> <{OWL}versionIRI> <urn:second:version> .",
 ])
 def test_derived_graph_refuses_wrong_ontology_identity(tmp_path, header):
     bundle, index, out = fixture_package(tmp_path, header)
@@ -46,7 +47,7 @@ def test_derived_graph_refuses_wrong_ontology_identity(tmp_path, header):
 @pytest.mark.parametrize("authority", [
     "", "https://example.org:", "https://example.org:abc", "https://example.org:99999",
     "https://example.org/extra", "https://bad|host", "https://user@example.org",
-    "https://[::1]extra",
+    "https://[::1]extra", "https://bücher.example",
 ])
 def test_genid_refuses_malformed_authorities(authority):
     with pytest.raises(ValueError, match="HTTPS authority"):
@@ -91,4 +92,40 @@ def test_reversal_refuses_minted_identifier_used_as_datatype():
     source = derived.read_graph('_:detail <urn:test:p> "01" .', VERSION)
     projected = derived.read_graph(f'{identifier} <urn:test:p> "01"^^{identifier} .', VERSION)
     with pytest.raises(ValueError, match="literal datatype"):
+        derived.reverse(source, projected, prefix)
+
+
+def test_skolemizer_resolves_relative_inputs_in_an_isolated_workspace(tmp_path, monkeypatch):
+    bundle, index, folder = fixture_package(tmp_path)
+    real_script = Path(__file__).resolve().parents[3] / derived.SKOLEMIZER
+    row, = index["inputs"]
+    original = bundle / row["path"]
+    with original.open("a", encoding="utf-8") as source:
+        source.write('<item> <urn:test:label> "échantillon"^^<http://www.w3.org/2001/XMLSchema#string> ;\n')
+        source.write('    <urn:test:translation> "Sample"@en-GB .\n')
+    row["sha256"] = sha256(original.read_bytes()).hexdigest()
+    monkeypatch.chdir(tmp_path)
+    script = Path("verify_skolemizer.py")
+    script.write_text(
+        "import runpy\nimport sys\nfrom pathlib import Path\n"
+        "assert sys.flags.isolated and sys.dont_write_bytecode and sys.flags.utf8_mode\n"
+        "assert Path.cwd() == Path(sys.argv[sys.argv.index('--out') + 1]).parent\n"
+        f"runpy.run_path({str(real_script)!r}, run_name='__main__')\n",
+        encoding="utf-8",
+    )
+    evidence, = derived.write_graphs(Path(bundle.name), index, "https://example.org", Path(folder.name),
+                                     skolemizer=script)
+    assert evidence["minted"] == 1
+    result = (folder / evidence["path"]).read_text(encoding="utf-8")
+    assert "échantillon" in result
+    assert "@en-gb" in result.lower()
+
+
+def test_reversal_refuses_a_changed_numeric_lexical_form():
+    prefix = derived.genid_prefix("https://example.org")
+    identifier = f"<{prefix}{'a' * 32}>"
+    datatype = "^^<http://www.w3.org/2001/XMLSchema#integer>"
+    source = derived.read_graph(f'_:detail <urn:test:p> "01"{datatype} .', VERSION)
+    projected = derived.read_graph(f'{identifier} <urn:test:p> "1"{datatype} .', VERSION)
+    with pytest.raises(ValueError, match="does not recover"):
         derived.reverse(source, projected, prefix)

@@ -12,7 +12,9 @@ from urllib.parse import urlsplit
 import rdflib
 from rdflib import BNode, Graph, Literal, URIRef
 from rdflib.compare import isomorphic
-from rdflib.namespace import OWL, RDF
+from rdflib.exceptions import ParserError
+from rdflib.namespace import OWL, RDF, XSD
+from rdflib.plugins.parsers.notation3 import BadSyntax
 
 import build_index
 
@@ -35,7 +37,7 @@ def genid_prefix(authority):
                 r"(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*\.?", host))
     except ValueError as error:
         raise ValueError(message) from error
-    if (url.scheme != "https" or not valid_host or port == 0 or url.netloc.endswith(":")
+    if (url.scheme != "https" or not url.netloc.isascii() or not valid_host or port == 0 or url.netloc.endswith(":")
             or url.username is not None or authority != f"https://{url.netloc}"
             or any(character.isspace() for character in authority)):
         raise ValueError(message)
@@ -49,6 +51,8 @@ def read_graph(data, source):
         rdflib.NORMALIZE_LITERALS = False
         return Graph().parse(data=data, publicID=source if isinstance(source, str) else source.as_uri(),
                              format="turtle")
+    except (ParserError, BadSyntax) as error:
+        raise ValueError(f"Invalid Turtle in {source}: {error}") from error
     finally:
         rdflib.NORMALIZE_LITERALS = normalize
 
@@ -74,38 +78,56 @@ def reverse(source, derived, prefix):
         if isinstance(obj, Literal) and obj.datatype in minted:
             raise ValueError("A minted identifier cannot be a literal datatype.")
         restored.add((mapping.get(subject, subject), predicate, mapping.get(obj, obj)))
-    if not isomorphic(restored, source):
+    if not isomorphic(rdf11_strings(restored), rdf11_strings(source)):
         raise ValueError("Reversing the derived RDF does not recover the source graph.")
     return minted
 
 
+def rdf11_strings(graph):
+    """Give the RDF 1.1 forms of string and language literals one representation."""
+    equivalent = Graph()
+    for subject, predicate, obj in graph:
+        if isinstance(obj, Literal):
+            if obj.datatype == XSD.string:
+                obj = Literal(str(obj))
+            elif obj.language:
+                obj = Literal(str(obj), lang=obj.language.lower())
+        equivalent.add((subject, predicate, obj))
+    return equivalent
+
+
+def verified_graph(bundle, row):
+    content = build_index.read_package_file(bundle, row["path"])
+    if sha256(content).hexdigest() != row["sha256"]:
+        raise ValueError(f"Package input changed: {row['path']}")
+    module_iri = URIRef(build_index.MODULE_NAMESPACE + row["module"])
+    graph_iri = f"{module_iri}/{row['version']}"
+    graph = read_graph(content, graph_iri)
+    if (set(graph.subjects(RDF.type, OWL.Ontology)) != {module_iri}
+            or set(graph.subject_objects(OWL.versionIRI)) != {(module_iri, URIRef(graph_iri))}):
+        raise ValueError(f"The RDF ontology identity differs from the index: {row['path']}")
+    return graph, graph_iri
+
 def write_graphs(bundle, index, authority, folder, *, skolemizer):
     prefix = genid_prefix(authority)
+    folder = build_index.operator_directory(folder)
+    skolemizer = Path(skolemizer).absolute()
     used = set()
     evidence = []
     for row in index["inputs"]:
-        original = bundle / row["path"]
-        content = build_index.read_package_file(bundle, row["path"])
-        if sha256(content).hexdigest() != row["sha256"]:
-            raise ValueError(f"Package input changed: {row['path']}")
-        module_iri = URIRef(build_index.MODULE_NAMESPACE + row["module"])
-        graph_iri = f"{module_iri}/{row['version']}"
-        graph = read_graph(content, graph_iri)
-        if (set(graph.subjects(RDF.type, OWL.Ontology)) != {module_iri}
-                or set(graph.objects(module_iri, OWL.versionIRI)) != {URIRef(graph_iri)}):
-            raise ValueError(f"The RDF ontology identity differs from the index: {row['path']}")
+        graph, graph_iri = verified_graph(bundle, row)
         if any(isinstance(term, URIRef) and term.startswith(prefix) for term in graph_terms(graph)):
             raise ValueError(f"The source already uses the derived identifier namespace: {row['path']}")
-        output = folder / original.name
+        output = folder / Path(row["path"]).name
         statements = graph.serialize(format="nt", encoding="utf-8")
         if any(isinstance(term, BNode) for term in graph_terms(graph)):
             with TemporaryDirectory(prefix="verified-rdf-", dir=folder.parent) as scratch:
-                snapshot = Path(scratch) / original.name
+                snapshot = Path(scratch) / output.name
                 snapshot.write_bytes(statements)
                 result = subprocess.run([
-                    sys.executable, "-I", "-B", str(skolemizer), "skolemize", "--authority", authority,
+                    sys.executable, "-I", "-B", "-X", "utf8", str(skolemizer), "skolemize", "--authority", authority,
                     "--out", str(folder), str(snapshot),
-                ], cwd=folder.parent, capture_output=True, text=True)
+                ], cwd=folder.parent, capture_output=True, encoding="utf-8")
             if result.returncode:
                 raise ValueError(f"Skolemization failed for {row['module']}: {result.stderr.strip()}")
         else:

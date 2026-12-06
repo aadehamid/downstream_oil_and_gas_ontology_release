@@ -50,6 +50,7 @@ sys.exit(status)
 
 
 def run_check(root, script, args):
+    script = Path(script).absolute()
     result = subprocess.run([sys.executable, "-I", "-B", "-c", RUN_CHECK, str(script), *args], cwd=root)
     if result.returncode not in (0, 1):
         raise ValueError(f"The packaged checker did not complete its check (exit {result.returncode}): {script.name}")
@@ -76,6 +77,7 @@ def snapshot(bundle, root, index, required, receipt, *, preview):
 
 
 def publish(stage, output, records, profile_bytes, manifest):
+    stage = build_index.operator_directory(stage)
     expected = {item["path"]: item["sha256"] for item in records}
     if len(expected) != len(records) or {path.name for path in stage.iterdir()} != expected.keys():
         raise ValueError("The derived graph inventory changed during projection checks.")
@@ -100,7 +102,7 @@ def publish(stage, output, records, profile_bytes, manifest):
 
 
 def check(bundle, index_path, profile_path, *, preview=False, candidate=False, authority=None, derived_out=None):
-    bundle = Path(bundle).resolve()
+    bundle = build_index.operator_directory(bundle)
     index_bytes = build_index.read_operator_file(index_path)
     index = build_index.verify_index_bytes(bundle, index_bytes, allow_preview=preview)
     if set(index["modules"]) != build_index.MODULES:
@@ -123,8 +125,9 @@ def check(bundle, index_path, profile_path, *, preview=False, candidate=False, a
         output_parent = Path(os.getenv("TMPDIR") or os.getenv("TEMP") or os.getenv("TMP") or default_temp)
     else:
         output_parent = derived_out.parent
+    canonical_parent = build_index.operator_directory(output_parent)
     for protected in (bundle, PROJECT.parent):
-        build_index.protect_output_paths([output_parent.resolve()], (), protected)
+        build_index.protect_output_paths([output_parent], (), protected)
         if derived_out is not None:
             build_index.protect_output_paths([derived_out], (), protected)
     receipt = PROJECT / "migration/skills-source.json"
@@ -136,7 +139,7 @@ def check(bundle, index_path, profile_path, *, preview=False, candidate=False, a
         raise ValueError("Use a projection profile whose package pins come from the index.")
     profile["packages"] = versions
     profile_bytes = build_index.document_bytes(profile)
-    with TemporaryDirectory(prefix="projection-preflight-", dir=output_parent.resolve()) as folder:
+    with TemporaryDirectory(prefix="projection-preflight-", dir=canonical_parent) as folder:
         scratch = Path(folder)
         receipt_snapshot = scratch / "skills-source.json"
         receipt_snapshot.write_bytes(receipt_bytes)
@@ -154,6 +157,9 @@ def check(bundle, index_path, profile_path, *, preview=False, candidate=False, a
             if run_check(scratch, scratch / SHACL_CHECKER, ["--shapes", *shapes, "--data", *data]):
                 raise ValueError("The derived graph fails the packaged SHACL shapes.")
             pins = []  # The derived files are bound to the original pins by the snapshot and manifest.
+        else:
+            for row in index["inputs"]:
+                derived.verified_graph(scratch, row)
         shape_args = [value for path in shapes for value in ("--shapes", path)]
         status = run_check(scratch, scratch / CHECKER, ["--config", str(config), *pins, *shape_args, *data])
         if (build_index.read_regular(config) != profile_bytes

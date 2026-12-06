@@ -23,12 +23,15 @@ CANDIDATE = "1.0.0-rc.1"
 def write_package(tree, module, version, *, dependencies=None, data=None):
     folder = tree / "releases" / module / version
     folder.mkdir(parents=True)
+    iri = INDEX.MODULE_NAMESPACE + module
+    if data is None:
+        data = (f"@prefix owl: <http://www.w3.org/2002/07/owl#> .\n"
+                f"<{iri}> a owl:Ontology ; owl:versionIRI <{iri}/{version}> .\n").encode()
     files = {}
     for name in (f"{module}.ttl", "catalog.ttl", "shapes.ttl", "CHANGELOG.md"):
-        payload = data if data is not None and name == f"{module}.ttl" else f"# {module}/{version}/{name}\n".encode()
+        payload = data if name == f"{module}.ttl" else f"# {module}/{version}/{name}\n".encode()
         (folder / name).write_bytes(payload)
         files[name] = sha256(payload).hexdigest()
-    iri = INDEX.MODULE_NAMESPACE + module
     manifest = {"module": module, "version": version, "ontology_iri": iri,
                 "version_iri": f"{iri}/{version}", "files": files, "depends_on": dependencies or {}}
     (folder / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
@@ -432,7 +435,7 @@ def test_projection_preflight_uses_only_verified_inputs(full_selection, tmp_path
     assert len(calls) == 1
 
 
-def test_projection_accepts_a_parent_alias_and_refuses_profile_drift(full_selection, tmp_path, monkeypatch,
+def test_projection_refuses_profile_drift(full_selection, tmp_path, monkeypatch,
                                                                     projection_tools):
     preflight, receipt = projection_tools
     tree, document = full_selection
@@ -442,8 +445,6 @@ def test_projection_accepts_a_parent_alias_and_refuses_profile_drift(full_select
     index.write_bytes(INDEX.document_bytes(document))
     profile = source / "profile.json"
     profile.write_text("{}", encoding="utf-8")
-    alias = tmp_path / "alias"
-    alias.symlink_to(source, target_is_directory=True)
     install_projection_tools(tree, receipt, preflight.CHECKER_TOOLS, preview=False)
 
     def changed_profile(root, script, args):
@@ -452,11 +453,26 @@ def test_projection_accepts_a_parent_alias_and_refuses_profile_drift(full_select
 
     monkeypatch.setattr(preflight, "run_check", changed_profile)
     with pytest.raises(ValueError, match="projection profile changed"):
-        preflight.check(tree, alias / index.name, alias / profile.name, candidate=True)
-    leaf = alias / "profile-link"
-    leaf.symlink_to(profile)
+        preflight.check(tree, index, profile, candidate=True)
+
+
+def test_operator_inputs_accept_directory_aliases_and_require_regular_files(tmp_path):
+    source = tmp_path / "operator"
+    source.mkdir()
+    profile = source / "profile.json"
+    profile.write_text("{}", encoding="utf-8")
+    with pytest.raises(ValueError, match="existing directory"):
+        INDEX.read_operator_file(profile / "absent")
+    alias = tmp_path / "alias"
+    leaf = source / "profile-link"
+    try:
+        alias.symlink_to(source, target_is_directory=True)
+        leaf.symlink_to(profile)
+    except OSError:
+        pytest.skip("This workstation does not allow symlinks.")
+    assert INDEX.read_operator_file(alias / profile.name) == b"{}"
     with pytest.raises(ValueError, match="Expected a regular file"):
-        preflight.check(tree, alias / index.name, leaf, candidate=True)
+        INDEX.read_operator_file(alias / leaf.name)
 
 
 def test_projection_preflight_requires_candidate_and_reviewed_tools(full_selection, tmp_path, projection_tools):
@@ -486,18 +502,23 @@ def test_projection_preflight_requires_candidate_and_reviewed_tools(full_selecti
         preflight.check(tree, index, profile, candidate=True)
 
 
-def test_projection_runner_distinguishes_findings_from_execution_failure(tmp_path):
+def test_projection_runner_distinguishes_findings_from_execution_failure(tmp_path, monkeypatch):
     import projection_preflight as preflight
 
-    checker = tmp_path / "checker.py"
-    checker.write_text("import sys\ndef main(args):\n    assert sys.flags.isolated\n    return 1\n",
-                       encoding="utf-8")
-    assert preflight.run_check(tmp_path, checker, []) == 1
+    monkeypatch.chdir(tmp_path)
+    checker = Path("checker.py")
+    scratch = tmp_path / "scratch"
+    scratch.mkdir()
+    checker.write_text(
+        "from pathlib import Path\nimport sys\ndef main(args):\n"
+        "    assert sys.flags.isolated and sys.dont_write_bytecode\n"
+        "    assert Path.cwd() == Path(args[0])\n    return 1\n", encoding="utf-8")
+    assert preflight.run_check(scratch, checker, [str(scratch)]) == 1
     for body in ("raise RuntimeError('fixture checker failure')", "raise SystemExit()", "raise SystemExit(1)",
-                 "return None", "return False", "return '1'"):
+                 "return None", "return False", "return '1'", "return 256", "return 257"):
         checker.write_text(f"def main(args):\n    {body}\n", encoding="utf-8")
         with pytest.raises(ValueError, match="did not complete its check"):
-            preflight.run_check(tmp_path, checker, [])
+            preflight.run_check(scratch, checker, [])
 
 
 @pytest.mark.parametrize("phase,version,flag,expected", [
@@ -529,7 +550,15 @@ def test_projection_cli_checks_the_phase_and_binds_derived_output(
     output = tmp_path / "derived"
     tools = preflight.CHECKER_TOOLS | {preflight.SHACL_CHECKER, preflight.derived.SKOLEMIZER}
     install_projection_tools(tree, receipt, tools, preview=phase == "preview", contents={
-        preflight.CHECKER: f"def main(args):\n    return {expected}\n".encode(),
+        preflight.CHECKER: (
+            "from pathlib import Path\n"
+            "def main(args):\n"
+            "    assert '--releases' not in args and '--candidate' not in args\n"
+            "    core = next(Path(arg) for arg in args if Path(arg).name == 'core.ttl')\n"
+            "    assert core.parent.name == 'data'\n"
+            "    assert b'https://example.org/.well-known/genid/' in core.read_bytes()\n"
+            f"    return {expected}\n"
+        ).encode(),
         preflight.SHACL_CHECKER: (REPO / preflight.SHACL_CHECKER).read_bytes(),
         preflight.derived.SKOLEMIZER: (REPO / preflight.derived.SKOLEMIZER).read_bytes(),
     })
@@ -651,3 +680,27 @@ def test_projection_reversal_preserves_literal_spellings(tmp_path):
     rewritten = derived.read_graph(f'{subject} {predicate} "1"^^{integer} .', location)
     with pytest.raises(ValueError, match="does not recover the source"):
         derived.reverse(source, rewritten, prefix)
+
+
+@pytest.mark.parametrize("problem,message", [
+    ("@prefix broken", "Invalid Turtle"),
+    ("# No ontology header", "ontology identity"),
+])
+def test_projection_cli_reports_invalid_package_data_as_operational_error(
+        full_selection, tmp_path, monkeypatch, projection_tools, capsys, problem, message):
+    preflight, receipt = projection_tools
+    tree, reviewed = full_selection
+    row = next(row for row in reviewed["inputs"] if row["module"] == "core")
+    replace_package_file(tree / row["path"], problem)
+    pins = {row["module"]: row["version"] for row in reviewed["inputs"]}
+    index = tmp_path / "index.json"
+    index.write_bytes(INDEX.document_bytes(INDEX.release_index(tree, pins, COMMIT)))
+    profile = tmp_path / "profile.json"
+    profile.write_text("{}", encoding="utf-8")
+    install_projection_tools(tree, receipt, preflight.CHECKER_TOOLS, preview=False)
+    monkeypatch.setattr(sys, "argv", ["projection_preflight.py", "--release-tree", str(tree),
+                                     "--index", str(index), "--profile", str(profile), "--candidate"])
+    with pytest.raises(SystemExit) as stopped:
+        preflight.main()
+    assert stopped.value.code == 2
+    assert message in capsys.readouterr().err
