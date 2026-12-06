@@ -4,6 +4,7 @@ from collections import Counter, defaultdict
 import csv
 from io import BytesIO
 import json
+import runpy
 from pathlib import Path
 import subprocess
 import sys
@@ -108,6 +109,12 @@ def test_curated_predecessor_identity_map_matches_core_migration(predecessor_pro
         assert identity["deprecated"] == original.get("deprecated", False)
         if identity["deprecated"]:
             assert disposition["status"] in {"excluded", "deprecated"}
+
+
+def test_structure_report_matches_the_current_core_and_dispositions():
+    report = runpy.run_path(str(BATCH / "core_structure_report.py"))
+    actual = (PROJECT / "migration/core-structure-report.md").read_text(encoding="utf-8")
+    assert actual == report["current_report"](), "Run core_structure_report.py after changing the working Core."
 
 
 def test_historical_step3_taxonomy_has_a_disposition_and_a_current_graph(predecessor_processes):

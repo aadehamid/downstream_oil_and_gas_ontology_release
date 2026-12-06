@@ -7,6 +7,8 @@ The four queries carry forward the Core structure checks from 1.2. They use the 
 
 This replay expects two declared roots. The saved parent-child answer lists the current direct links. The orphan query expects `none`. The planned-children query expects 12 rows. The file rehearsal translates the Core scheme IRI to its neutral form before matching the answers. Run the queries against the exact final package and reconcile any answer changes with the approved hierarchy.
 
+The [Core identity and taxonomy report](../../migration/core-structure-report.md) gives the current counts of process identities, roots, hierarchy links and labels. Regenerate it with `core_structure_report.py` when Core changes. The predecessor replay verifies the 707 curated identities and traces all 683 nodes in the earlier SKOS taxonomy to the migration map.
+
 ## Process authority integrity tests
 
 The [predecessor replay](test_predecessor_process_authority.py) runs the ten original process-authority integrity tests against files from the protected Git commit. It traces every process node and every value-stream gap target through the Core migration map. It uses exact Core notations for numbered JSON nodes and unique frozen labels for the structural nodes without a JSON ID.
