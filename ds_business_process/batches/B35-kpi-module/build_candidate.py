@@ -32,7 +32,6 @@ fresh run (DSBP-DEC-0050).
 from __future__ import annotations
 
 import csv
-import functools
 import hashlib
 import io
 import json
@@ -722,7 +721,7 @@ def proposed_parent(label: str) -> tuple[str, str]:
     return (match.group(1), match.group(2)) if match else (label, "")
 
 
-def gap_table(labels: list[str]) -> dict[str, dict]:
+def gap_table(labels: list[str], core: rdflib.Graph) -> dict[str, dict]:
     """Each missing process once, by its name case folded: its name in title case, as the core's labels are, and the
     proposed ID, level and parent that any of the research's labels for it gives. The research labels some missing
     processes in two ways (\"Operate refinery process units (L2 under Refining)\", \"Operate Refinery Process Units
@@ -741,7 +740,7 @@ def gap_table(labels: list[str]) -> dict[str, dict]:
         if m := re.search(r"under (.+?)(?:;|$)", rest):
             e["parent"] = e["parent"] or re.sub(r"^([A-Z][A-Z0-9]*-[A-Z0-9-]+) (.+)$", r"\2 (proposed \1)",
                                                 m.group(1).strip())
-    levels = core_levels()
+    levels = {name: level for name, (_, level) in core_process_labels(core).items()}
 
     resolved_levels: dict[str, str] = {}
 
@@ -755,9 +754,11 @@ def gap_table(labels: list[str]) -> dict[str, dict]:
         # Walk the proposed hierarchy even when core supplies the level.
         parent_level = resolve_level(parent, (*trail, name)) if parent in table else ""
         if parent in levels:
-            # The current core takes precedence over a proposed level in a research label.
             parent_level = f"L{levels[parent]}"
-        level = f"L{int(parent_level[1:]) + 1}" if parent_level else entry["level"]
+        if name in levels:
+            level = f"L{levels[name]}"
+        else:
+            level = f"L{int(parent_level[1:]) + 1}" if parent_level else entry["level"]
         resolved_levels[name] = level
         return level
 
@@ -769,11 +770,11 @@ def gap_table(labels: list[str]) -> dict[str, dict]:
     return table
 
 
-@functools.lru_cache(maxsize=1)
-def core_levels() -> dict[str, int]:
-    """Each process of the working core by its label, case folded, with its level."""
-    core = d.load(d.WORKING_CORE)
-    return {str(core.value(p, SKOS.prefLabel)).casefold(): int(lv) for p, lv in core.subject_objects(DS.taxonomyLevel)}
+def core_process_labels(core: rdflib.Graph) -> dict[str, tuple[str, int]]:
+    """Index the Core labels and their levels using the same keys as proposed names."""
+    return {str(label).casefold(): (str(label), int(level))
+            for process, level in core.subject_objects(DS.taxonomyLevel)
+            for label in core.objects(process, SKOS.prefLabel)}
 
 
 def gap_labels() -> list[str]:
@@ -781,7 +782,7 @@ def gap_labels() -> list[str]:
     return [r["gap_process"] for r in read("measure-process-links.csv")] + [x[2] for x in K2.values()]
 
 
-def links() -> list[dict]:
+def links(core: rdflib.Graph | None = None) -> list[dict]:
     """The research's links with decision pack 4's K-2 applied: each row a measure, a process, primary or not, the
     match (exact, parent-rollup or gap), the reason, and the missing process a gap waits for."""
     out = []
@@ -800,7 +801,7 @@ def links() -> list[dict]:
         if key in K2_PRIMARY:
             r["primary"] = "yes" if proc == K2_PRIMARY[key] else "no"
         out.append(r)
-    table = gap_table(gap_labels())
+    table = gap_table(gap_labels(), d.load(d.WORKING_CORE) if core is None else core)
     for x in out:
         x["gap_process"] = table[gap_name(x["gap_process"]).casefold()]["name"] if x["gap_process"] else ""
     # A secondary link that lands on the measure's own process (after K-2, or as a roll-up) is folded into the primary
@@ -1031,7 +1032,7 @@ def build_module(quotes: dict[str, dict], core: rdflib.Graph) -> tuple[rdflib.Gr
     legacy = {r["new_measure"]: r for r in read("legacy-map.csv") if r["old_measure"] in KEEPS_MEANING}
     old_labels = {str(s).rsplit("/", 1)[-1]: str(o) for s, o in base.subject_objects(SKOS.prefLabel)
                   if "/measure/" in str(s)}
-    link_rows = [x for x in links() if x["measure_key"] in keys]
+    link_rows = [x for x in links(core) if x["measure_key"] in keys]
     pending = []
     used: set[tuple[str, str]] = set()
     problems: list[str] = []
@@ -1554,15 +1555,14 @@ def pending_row(p: dict, table: dict[str, dict]) -> dict:
 def with_parent_status(rows: list[dict], core: rdflib.Graph) -> list[dict]:
     """Where each target's parent is: in the core, among the targets in this file, or proposed
     elsewhere in the research and in neither yet; a "(proposed ID)" in the parent's name moves to the status."""
-    core_labels = {str(label).casefold(): str(label) for entity, _ in core.subject_objects(DS.taxonomyLevel)
-                   for label in core.objects(entity, SKOS.prefLabel)}
+    core_labels = core_process_labels(core)
     missing = {row["gap_process"].casefold(): row["gap_process"] for row in rows}
     out = []
     for row in rows:
         parent, proposed = proposed_parent(row["proposed_parent"])
         folded = parent.casefold()
         if folded in core_labels:
-            parent, status = core_labels[folded], "core"
+            parent, status = core_labels[folded][0], "core"
         elif folded in missing:
             parent, status = missing[folded], "target in this file"
         elif parent:
@@ -1659,7 +1659,7 @@ def build() -> dict:
     rows = ready_measures()
     c = counts(rows, pending)
     ids = measure_ids()
-    gaps = gap_table(gap_labels())
+    gaps = gap_table(gap_labels(), core)
     out = {"module": module_text.decode("utf-8"), "shapes": shapes_text.decode("utf-8"),
            "manifest": manifest(module_text, shapes_text, len(module), c), "changelog": changelog(c),
            "map": dict_csv(MAP_COLUMNS, term_rows(base)),
@@ -1673,7 +1673,7 @@ def build() -> dict:
                                      x["process_notation"], x["match_type"],
                                      (f"Reason from the original research. {x['link_reason']}" if x["gap_process"] and not x["link_reason"].endswith("(decision pack 4, K-2)")
                                       else x["link_reason"]), x["gap_process"])
-                                    for x in links() if x["measure_key"] in ids
+                                    for x in links(core) if x["measure_key"] in ids
                                     and x["measure_key"] in {r["key"] for r in rows})),
            "pending": dict_csv(["measure", "measure_key", "link", "current_process", "gap_process", "proposed_id",
                                 "proposed_level", "proposed_parent", "parent_status", "proposal"],

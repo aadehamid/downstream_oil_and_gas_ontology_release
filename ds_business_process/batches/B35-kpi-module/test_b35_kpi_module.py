@@ -478,6 +478,9 @@ def test_k5_each_measure_is_a_measure_of_one_core_process(module, core, pending)
     assert len({p["gap_process"] for p in pending}) == 26
     names = {p["gap_process"].casefold(): p["gap_process"] for p in pending}
     assert len(names) == len({p["gap_process"] for p in pending}), "one missing process under two names"
+    core_labels = {str(lab).casefold()
+                   for entity, _ in core.subject_objects(DS.taxonomyLevel)
+                   for lab in core.objects(entity, SKOS.prefLabel)}
     # A missing process sits one level below its parent, in the core or among the missing processes; a process the
     # research proposes no home for (decision pack 4, K-2) has no level and says so.
     levels = {p["gap_process"].casefold(): int(p["proposed_level"][1:]) for p in pending if p["proposed_level"]}
@@ -489,18 +492,19 @@ def test_k5_each_measure_is_a_measure_of_one_core_process(module, core, pending)
             continue
         assert p["proposed_level"] in {"L2", "L3", "L4", "L5"} and not p["proposal"], p
         parent = p["proposed_parent"].casefold()
-        if parent in levels:
+        if p["gap_process"].casefold() in core_labels:
+            assert int(p["proposed_level"][1:]) == levels[p["gap_process"].casefold()], p
+        elif parent in levels:
             assert int(p["proposed_level"][1:]) == levels[parent] + 1, p
     assert len({p["gap_process"] for p in pending if p["gap_process"] not in b35.NO_PROPOSAL}) == 25
     # Each parent says where it is; the re-pointing script needs it.
-    core_labels = {str(lab) for s, _ in core.subject_objects(DS.taxonomyLevel) for lab in core.objects(s, SKOS.prefLabel)}
-    gaps = {p["gap_process"] for p in pending}
+    gaps = {p["gap_process"].casefold() for p in pending}
     for p in pending:
         if p["gap_process"] in b35.NO_PROPOSAL:
             assert not p["parent_status"], p
-        elif p["proposed_parent"] in core_labels:
+        elif p["proposed_parent"].casefold() in core_labels:
             assert p["parent_status"] == "core", p
-        elif p["proposed_parent"] in gaps:
+        elif p["proposed_parent"].casefold() in gaps:
             assert p["parent_status"] == "target in this file", p
         else:
             assert p["parent_status"].startswith("proposed elsewhere") and "(" not in p["proposed_parent"], p
@@ -956,11 +960,20 @@ def test_keep_inputs_rebuilds_sources_from_the_frozen_quotes(tmp_path, monkeypat
         assert catalogue[owned["url"]] == owned
 
 
-def test_gap_level_follows_a_chain_of_parents_independent_of_labels(monkeypatch):
-    monkeypatch.setattr(b35, "core_levels", lambda: {"known root (business)": 0})
+def labeled_core(levels):
+    graph = rdflib.Graph()
+    for index, (label, level) in enumerate(levels.items()):
+        process = URIRef(f"https://example.org/core/{index}")
+        graph.add((process, DS.taxonomyLevel, Literal(level)))
+        graph.add((process, SKOS.prefLabel, Literal(label, lang="en")))
+    return graph
+
+
+def test_gap_level_follows_a_chain_of_parents_independent_of_labels():
+    core = labeled_core({"Known Root (Business)": 0})
     gaps = b35.gap_table([
         "A child (under B parent)", "B parent (L1 under ID-C C parent)", "C parent (L3 under Known Root (Business))",
-    ])
+    ], core)
     assert {name: gap["level"] for name, gap in gaps.items()} == {
         "a child": "L3", "b parent": "L2", "c parent": "L1",
     }
@@ -970,20 +983,17 @@ def test_gap_level_follows_a_chain_of_parents_independent_of_labels(monkeypatch)
 
 @pytest.mark.parametrize("target", ("A step (under B step)", "A step (L2 under B step)", "A step (L2 under A step)"))
 @pytest.mark.parametrize("core_levels", ({}, {"a step": 2}, {"a step": 2, "b step": 3}))
-def test_gap_level_rejects_a_cycle_even_when_a_level_is_given(target, core_levels, monkeypatch):
-    monkeypatch.setattr(b35, "core_levels", lambda: core_levels)
+def test_gap_level_rejects_a_cycle_even_when_a_level_is_given(target, core_levels):
+    core = labeled_core(core_levels)
     with pytest.raises(ValueError, match="proposed process hierarchy has a cycle"):
-        b35.gap_table([target, "B step (under A step)"])
+        b35.gap_table([target, "B step (under A step)"], core)
 
 
 
-def test_reviewed_core_parent_takes_precedence_over_a_proposal(monkeypatch):
-    core = rdflib.Graph()
-    parent = URIRef("https://example.org/core/refining")
-    core.add((parent, DS.taxonomyLevel, Literal(1)))
-    core.add((parent, SKOS.prefLabel, Literal("Refining", lang="en")))
-    monkeypatch.setattr(b35, "core_levels", lambda: {"refining": 1})
-    gaps = b35.gap_table(["Example child (L4 under REFINING)", "refining (L3)"])
+def test_reviewed_core_parent_takes_precedence_over_a_proposal():
+    core = labeled_core({"Refining": 1})
+    gaps = b35.gap_table(["Example child (L4 under REFINING)", "refining (L3)"], core)
+    assert gaps["refining"]["level"] == "L1"
     assert gaps["example child"]["level"] == "L2"
     rows = [
         {"gap_process": "Example Child", "proposed_parent": "REFINING (proposed NEW-REFINING)"},
