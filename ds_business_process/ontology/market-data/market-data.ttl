@@ -330,6 +330,28 @@ dsbp:seriesOf a owl:ObjectProperty ;
     skos:prefLabel "Oregon Clean Fuels Program credit price"@en ;
     skos:topConceptOf dsbp:Series .
 
+<https://w3id.org/ds-bp/ontology/price/opis-mont-belvieu-enterprise-normal-butane> a skos:Concept,
+        dsbp:MarketPrice ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> ;
+    skos:definition "The OPIS physical cash assessment for normal butane in-well transactions at Mont Belvieu Caverns, the Enterprise location."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:notation "price-opis-mont-belvieu-enterprise-normal-butane"^^xsd:string ;
+    skos:prefLabel "Mont Belvieu Enterprise (Non-TET) normal butane assessment"@en ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/mont-belvieu-enterprise-non-tet> .
+
+<https://w3id.org/ds-bp/ontology/price/opis-mont-belvieu-enterprise-isobutane> a skos:Concept,
+        dsbp:MarketPrice ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> ;
+    skos:definition "The OPIS physical cash assessment for isobutane in-well transactions at Mont Belvieu Caverns, the Enterprise location."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:notation "price-opis-mont-belvieu-enterprise-isobutane"^^xsd:string ;
+    skos:prefLabel "Mont Belvieu Enterprise (Non-TET) isobutane assessment"@en ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/mont-belvieu-enterprise-non-tet> .
+
 <https://w3id.org/ds-bp/ontology/price/propane-mt-belvieu-non-tet> a skos:Concept,
         dsbp:MarketPrice ;
     dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> ;
@@ -866,6 +888,8 @@ dsbp:Series a skos:ConceptScheme ;
         <https://w3id.org/ds-bp/ontology/price/ethanol-d6-rin>,
         <https://w3id.org/ds-bp/ontology/price/henry-hub-natural-gas>,
         <https://w3id.org/ds-bp/ontology/price/nyh-ulsd>,
+        <https://w3id.org/ds-bp/ontology/price/opis-mont-belvieu-enterprise-isobutane>,
+        <https://w3id.org/ds-bp/ontology/price/opis-mont-belvieu-enterprise-normal-butane>,
         <https://w3id.org/ds-bp/ontology/price/oregon-cfp-credit>,
         <https://w3id.org/ds-bp/ontology/price/propane-mt-belvieu-eia-fob>,
         <https://w3id.org/ds-bp/ontology/price/propane-mt-belvieu-non-tet>,

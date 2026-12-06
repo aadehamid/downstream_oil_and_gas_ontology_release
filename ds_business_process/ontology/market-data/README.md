@@ -12,6 +12,8 @@ Market price definitions describe the commodity and applicable location or contr
 
 A pricing location belongs to one scheme. It is a top concept or has one broader location in that scheme. The location hierarchy has no cycles. [Decision DSBP-DEC-0196](../../registers/decision-register.md)
 
+At Mont Belvieu Enterprise, OPIS assesses normal butane and isobutane as separate physical cash prices for in-well transactions. OPIS also publishes aggregate prices that combine assessments from several locations. Use the individual definition and the delivery window specified by the source when recording an Enterprise observation. [OPIS North America NGL Market Methodology, Mont Belvieu and Spot Gas Liquids Aggregate Prices](https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf)
+
 A benchmark series names its recipe legs. Each leg names its benchmark and the number of barrels. When a series uses a published three-part ratio, record the ratio as published and give each leg its position. The NYMEX and EIA Gulf Coast LLS series both use 3:2:1. They identify different benchmark legs and have separate series identifiers. The recipe identifies the benchmarks used in the calculation. KPI measure composition describes the measures used to build another measure. Q34b reads KPI components that point to another named measure and returns their roles. The package replay loads Core, Party and KPI for that case. [CME crack spread example](https://www.cmegroup.com/articles/2024/trading-crack-spreads.html) · [EIA Gulf Coast calculation](https://www.eia.gov/todayinenergy/includes/crackspread_explain.php) · [Measure components query](../../regression/queries/q34b-measure-components.rq)
 
 ## Assessments and issue history

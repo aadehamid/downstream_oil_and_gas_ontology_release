@@ -1,5 +1,6 @@
 """Replay published recipe identity and concept retrieval against the current graph."""
 
+from collections import Counter
 import csv
 from hashlib import sha256
 import json
@@ -419,3 +420,66 @@ def test_a_physical_cash_assessment_requires_a_location():
     assert any((result, SH.focusNode, definition) in results
                and (result, SH.sourceConstraintComponent, SH.OrConstraintComponent) in results
                for result in results.subjects(SH.sourceShape, shape))
+
+
+@pytest.mark.parametrize("product", ["normal-butane", "isobutane"])
+def test_opis_enterprise_butane_assessments_are_separate_prices(product):
+    graph = Graph().parse(MODULE)
+    price = DS[f"price/opis-mont-belvieu-enterprise-{product}"]
+    location = DS["region/mont-belvieu-enterprise-non-tet"]
+    basis = DS["price-basis/physical-cash-assessment"]
+    source = URIRef("https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf")
+    assert set(graph.objects(price, RDF.type)) == {SKOS.Concept, DS.MarketPrice}
+    assert set(graph.objects(price, DS.region)) == {location}
+    assert set(graph.objects(price, DS.priceBasis)) == {basis}
+    assert set(graph.objects(price, DCTERMS.source)) == {source}
+    assert (source, RDF.type, DCTERMS.BibliographicResource) in graph
+    assert product.replace("-", " ") in str(graph.value(price, SKOS.definition, any=False))
+    for predicate in (DS.priceOf, DS.seriesOf, DS.benchmarkKind, SKOS.exactMatch):
+        assert not list(graph.objects(price, predicate))
+    migrations = read_map(PROJECT / "migration/market-data-term-map.csv")
+    assert not any(row["new_iri"] == str(price) for row in migrations)
+
+
+def test_predecessor_table_review_names_frozen_rows_and_current_public_targets():
+    prefix = "business_architecture/ontology/market-data/"
+    baseline = "ddf6b68b614c8ae5cdaeb935fe435562bf2678d0"
+    sizes = {"benchmarks": 24, "series": 15, "market-prices": 44}
+    original = set()
+    for table, expected in sizes.items():
+        content = subprocess.check_output(
+            ["git", "show", f"{baseline}:{prefix}{table}.csv"],
+            cwd=PROJECT.parent, text=True, encoding="utf-8",
+        )
+        keys = {(table, row["slug"]) for row in csv.DictReader(content.splitlines())}
+        assert len(keys) == expected
+        original.update(keys)
+    with Path(__file__).with_name("predecessor-table-review.csv").open(newline="", encoding="utf-8") as stream:
+        reviewed = list(csv.DictReader(stream))
+    keys = {(row["table"], row["slug"]) for row in reviewed}
+    assert len(keys) == len(reviewed) == 13
+    assert keys <= original
+    assert len(original - keys) == 70
+    assert Counter(row["coverage"] for row in reviewed) == {
+        "public-identity": 4, "public-analogue": 8, "unresolved": 1,
+    }
+
+    graph = Graph().parse(MODULE)
+    migrated = {row["baseline_iri"]: row for row in read_map(PROJECT / "migration/market-data-term-map.csv")}
+    old = "https://w3id.org/mpc/ontology/modules/market-data/"
+    categories = {"benchmarks": "benchmark", "series": "series"}
+    for row in reviewed:
+        assert row["scope"].strip()
+        assert row["evidence_url"].startswith("https://")
+        links = tuple(map(URIRef, filter(None, row["reference_iris"].split(";"))))
+        if row["coverage"] == "unresolved":
+            assert not links
+            continue
+        assert links and len(set(links)) == len(links)
+        for link in links:
+            assert (link, RDF.type, SKOS.Concept) in graph
+            assert any(str(source).startswith("https://") for source in graph.objects(link, DCTERMS.source))
+        if row["coverage"] == "public-identity":
+            original_iri = old + categories[row["table"]] + "/" + row["slug"]
+            assert [migrated[original_iri]["new_iri"]] == list(map(str, links))
+            assert (links[0], DCTERMS.source, URIRef(row["evidence_url"])) in graph
