@@ -175,6 +175,11 @@ def all_pages():
                       scope="DS_Business_Process Integration")
         spec.update(guide="ds_business_process/ontology/MODULES.md", legacy_decision_nav=False)
         out.append(spec)
+    process_run = single("ds_business_process/profiles/process-run/README.md",
+                         "Validate selected deployment runs against an eligible Core process.",
+                         scope="DS_Business_Process deployment")
+    process_run.update(guide="ds_business_process/ontology/MODULES.md", legacy_decision_nav=False)
+    out.append(process_run)
     for source, lead in {
         "regression/README.md": "Run the saved competency questions against an assembled package.",
         "validation/SHACL.md": "Check the release and its combined package shapes.",

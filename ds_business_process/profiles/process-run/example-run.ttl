@@ -1,0 +1,18 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://example.org/process-run/> .
+@prefix proc: <https://w3id.org/ds-bp/ontology/process/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# The deployment records are synthetic. Core provides the referenced process definition.
+ex:authorization-run a prov:Activity ;
+    prov:startedAtTime "2026-12-03T08:00:00Z"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-03T08:21:00Z"^^xsd:dateTime ;
+    prov:qualifiedAssociation ex:authorization-association .
+
+ex:authorization-association a prov:Association ;
+    prov:hadPlan ex:authorization-plan ;
+    prov:agent ex:operator-on-duty .
+
+ex:authorization-plan a prov:Plan ;
+    dcterms:subject proc:DSBP-P-000428 .

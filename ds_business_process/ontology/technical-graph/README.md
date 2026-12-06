@@ -2,6 +2,8 @@
 
 Use Technical Graph to describe the evidence a deployment records about asset versions, executions, reported measures and data quality. Put observed records in the deployment's graph. Data Product describes intended design. [Vocabulary](technical-graph.ttl) · [Shapes](technical-graph-shapes.ttl) · [Manifest](manifest.json)
 
+Use the [process-run profile](../../profiles/process-run/README.md) when a deployment records a run of a Core process. Technical Graph records execution of data assets and builders.
+
 ## Record what ran and what it produced
 
 1. Identify the technical object and each observed version. Link a reported measure to its exact definition and the output version from which it was reported.
