@@ -839,7 +839,7 @@ def links(core: rdflib.Graph | None = None) -> list[dict]:
     research += [
         {"measure_key": row["key"], "process_notation": row["process"], "primary": "yes",
          "match_type": row["process_match"], "gap_process": "",
-         "link_reason": f"The reported acquisitions are a volume of purchasing activity within Supply and Trading ({FOREIGN_CRUDE_DECISION})."}
+         "link_reason": row["process_reason"]}
         for row in adopted_measures()
     ]
     if malformed := [row["measure_key"] for row in research if None in row or None in row.values()]:
