@@ -2384,7 +2384,7 @@ m:DSBP-M-000110 a skos:Concept,
     skos:topConceptOf dsbp:Measures ;
     dsbp:additivity <https://w3id.org/ds-bp/ontology/additivity/non-additive> ;
     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/derived> ;
-    dsbp:grain "By refinery, over the 26 most recent 14-day sampling periods. Update after each subsequent period's results." ;
+    dsbp:grain "Per refinery and 14-day sampling period, as a rolling average of the latest 26 period-level facility impact values." ;
     dsbp:hasClassification [ dsbp:classificationReason "Derived from measured air concentrations (40 CFR 63.658(f)); by rule 1 it takes the nature of what it compares."@en ;
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/observation> ],
         [ dsbp:classificationReason "Compared against the 9 µg/m3 action level."@en ;

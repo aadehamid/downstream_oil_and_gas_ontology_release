@@ -30,6 +30,19 @@ _spec.loader.exec_module(b35)
 
 DS = b35.DS
 RECORD_DECISION = "DSBP-DEC-0184"
+GRAIN_DECISION = "DSBP-DEC-0188"
+BENZENE_GRAIN = "Per refinery and 14-day sampling period, as a rolling average of the latest 26 period-level facility impact values."
+BENZENE_SOURCE = URIRef("https://www.ecfr.gov/current/title-40/section-63.658")
+GRAIN_ANSWER = HERE.parents[1] / "regression/answers/q29-grain.csv"
+GRAIN_SHAPE = r"""
+shp:Measure sh:property shp:Grain ;
+    sh:targetSubjectsOf dsbp:grain .
+
+shp:Grain sh:path dsbp:grain ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:pattern "\\S" .
+"""
 QUALIFIED_RECORD_PATTERN = URIRef("https://www.w3.org/TR/swbp-n-aryRelations/")
 RECORD_RANGES = (
     (DS.hasClassification, DS.MeasureClassification, "measure classification record",
@@ -281,18 +294,29 @@ def build(outputs: dict, core: rdflib.Graph, module: rdflib.Graph) -> dict:
         module_new.add((record, SKOS.definition, Literal(definition, lang="en")))
         module_new.add((record, DCTERMS.source, content_source))
         module_new.add((record, DCTERMS.source, QUALIFIED_RECORD_PATTERN))
+    benzene = b35.m_iri("DSBP-M-000110")
+    if (benzene, RDF.type, DS.MeasureDefinition) not in module_new or (
+            benzene, DCTERMS.source, BENZENE_SOURCE) not in module_new:
+        raise ValueError("The benzene calculation grain requires the measure and its cited regulation.")
+    module_new.set((benzene, DS.grain, Literal(BENZENE_GRAIN)))
     if problems := b35.module_text_problems(module_new):
         raise ValueError("the module's own text: " + "; ".join(problems[:20]))
     module_text = (module_new.serialize(format="turtle").rstrip() + "\n").encode("utf-8")
     c = b35.counts(b35.ready_measures(), remaining)
     out = dict(outputs)
     out["module"] = module_text.decode("utf-8")
-    manifest = json.loads(b35.manifest(module_text, outputs["shapes"].encode("utf-8"), len(module_new), c))
-    manifest["decisions"] = manifest["decisions"] + [DECISION, "DSBP-DEC-0176", RECORD_DECISION]
+    out["shapes"] = outputs["shapes"] + GRAIN_SHAPE
+    manifest = json.loads(b35.manifest(module_text, out["shapes"].encode("utf-8"), len(module_new), c))
+    manifest["decisions"] += [DECISION, "DSBP-DEC-0176", RECORD_DECISION, GRAIN_DECISION]
+    manifest["questions"]["29"] = ["q29-grain"]
+    manifest["questions"] = dict(sorted(manifest["questions"].items()))
     out["manifest"] = json.dumps(manifest, indent=2) + "\n"
     out["changelog"] = (b35.changelog(c) + changelog_entry(report) + f"\n## KPI record ranges ({RECORD_DECISION})\n\n"
                         "Declare the range class of each classification, component, public formula and population link. "
-                        "Structural validation still accepts linked records without asserted types.\n")
+                        "Structural validation still accepts linked records without asserted types.\n"
+                        f"\n## Measure grain ({GRAIN_DECISION})\n\n"
+                        "Record the calculation grain of the regulated refinery fenceline benzene measure. "
+                        "The shapes allow one nonblank string when a measure states a grain.\n")
     out["approved"] = "".join(f"{term}\n" for term in b35.approved(module_new))
     out["pending"] = b35.dict_csv(PENDING_COLUMNS, remaining)
     out["links"] = b35.csv_text(LINK_COLUMNS, sorted(tuple(x[k] for k in LINK_COLUMNS) for x in links))
@@ -301,6 +325,10 @@ def build(outputs: dict, core: rdflib.Graph, module: rdflib.Graph) -> dict:
         sorted((x["notation"], str(b35.p_iri(x["process"]))) for x in links if x["link"] == "isMeasureOf"))
     out["answer:q33c-waiting-links"] = b35.csv_text(
         b35.HEADERS["q33c-waiting-links"], sorted({(r["measure"],) for r in remaining}))
+    measures = sorted(set(module_new.subjects(RDF.type, DS.MeasureDefinition)))
+    out["answer:q29-grain"] = b35.csv_text(
+        ["measure", "grain"], [(str(measure), str(module_new.value(measure, DS.grain, default="")))
+                              for measure in measures])
     out["report"] = b35.dict_csv(["measure", "link", "gap_process", "outcome", "process"], report)
     return out
 
@@ -324,6 +352,6 @@ if __name__ == "__main__":
     core = b35.d.load(args.core)
     predecessor, module = b35.build_with_graph(core)
     outputs = build(predecessor, core, module)
-    targets = {**b35.OUT, "report": HERE / "link-results.csv"}
+    targets = {**b35.OUT, "report": HERE / "link-results.csv", "answer:q29-grain": GRAIN_ANSWER}
     paths = {name: args.out_dir / path.relative_to(HERE.parents[1]) for name, path in targets.items()}
     b35.write(outputs, paths)

@@ -112,7 +112,6 @@
       "q14b-processes-are-not-measures",
       "q27b-typical-kpis",
       "q28-measure-population",
-      "q29-grain",
       "q32b-crack-is-not",
       "q33b-measure-of-process",
       "q33c-waiting-links",
@@ -122,6 +121,11 @@
     "empty_result_controls": {
       "q14b-processes-are-not-measures": "regression/fixtures/process-measure-overlap.ttl"
     }
+  },
+  "measure-grain": {
+    "modules": ["core", "party", "kpi"],
+    "default_graph_shapes": ["kpi"],
+    "queries": ["q29-grain"]
   },
   "party": {
     "modules": [

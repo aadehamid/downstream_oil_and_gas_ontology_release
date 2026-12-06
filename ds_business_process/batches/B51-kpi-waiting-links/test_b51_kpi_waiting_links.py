@@ -36,7 +36,7 @@ import pytest
 import rdflib
 from rdflib import URIRef
 from rdflib.compare import isomorphic
-from rdflib.namespace import RDFS, DCTERMS, RDF, SKOS
+from rdflib.namespace import RDFS, DCTERMS, RDF, SH, SKOS
 
 HERE = Path(__file__).resolve().parent
 DSBP_ROOT = HERE.parents[1]
@@ -418,6 +418,28 @@ def test_w5_no_count_stands_before_the_word_held_in_this_batchs_files():
     assert found == []
 
 
+@pytest.mark.parametrize("values, expected", [
+    ([], None),
+    (["Rolling by facility"], None),
+    (["   "], SH.PatternConstraintComponent),
+    (["One", "Two"], SH.MaxCountConstraintComponent),
+    ([1], SH.DatatypeConstraintComponent),
+])
+def test_grain_accepts_only_one_nonblank_string(values, expected):
+    from pyshacl import validate
+    from rdflib import Literal
+
+    shapes = rdflib.Graph().parse(DSBP_ROOT / "ontology/kpi/kpi-shapes.ttl")
+    measure = b35.m_iri("DSBP-M-000110")
+    focus = URIRef("https://w3id.org/ds-bp/ontology/modules/kpi/shapes/Grain")
+    shapes.add((focus, SH.targetNode, measure))
+    data = rdflib.Graph()
+    for value in values:
+        data.add((measure, DS.grain, Literal(value)))
+    _, report, _ = validate(data, shacl_graph=shapes, use_shapes=[focus])
+    assert set(report.objects(None, SH.sourceConstraintComponent)) == ({expected} if expected else set())
+
+
 def test_working_core_closes_every_approved_decision(tmp_path):
     from collections import Counter
     from rdflib import Literal
@@ -431,6 +453,7 @@ def test_working_core_closes_every_approved_decision(tmp_path):
     for key, target in b35.OUT.items():
         assert target.read_bytes() == output[key].encode("utf-8"), key
     assert (HERE / "link-results.csv").read_bytes() == output["report"].encode("utf-8")
+    assert b51.GRAIN_ANSWER.read_bytes() == output["answer:q29-grain"].encode("utf-8")
     graph = rdflib.Graph().parse(data=output["module"], format="turtle")
     assert set(graph.objects(DS.classificationValue, RDFS.range)) == {SKOS.Concept}
     values = set(graph.objects(None, DS.classificationValue))

@@ -16,3 +16,7 @@ Predecessor: the kpi module of KPI Store 1.2, release 1.3.0 (`business_architect
 ## KPI record ranges (DSBP-DEC-0184)
 
 Declare the range class of each classification, component, public formula and population link. Structural validation still accepts linked records without asserted types.
+
+## Measure grain (DSBP-DEC-0188)
+
+Record the calculation grain of the regulated refinery fenceline benzene measure. The shapes allow one nonblank string when a measure states a grain.

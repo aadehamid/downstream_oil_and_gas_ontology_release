@@ -238,3 +238,11 @@ shp:typicalKpiDirection a sh:SPARQLConstraint ;
 shp:Process a sh:NodeShape ;
     sh:property [ sh:minCount 1 ;
             sh:path dsbp:taxonomyLevel ] .
+
+shp:Measure sh:property shp:Grain ;
+    sh:targetSubjectsOf dsbp:grain .
+
+shp:Grain sh:path dsbp:grain ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:pattern "\\S" .

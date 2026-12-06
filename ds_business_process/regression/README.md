@@ -38,7 +38,7 @@ Q08b lists processes with text in both their input and output flow fields. That 
 
 ## Measure grain
 
-Q29 reports the time and dimensions stated on each active measure definition. A blank cell flags a definition with no recorded grain. Check the definition and cited methodology before adding a grain. For example, EIA publishes both monthly and annual refiner acquisition cost tables. The reporting period of one table belongs to that publication. The fenceline benzene measure has a calculation grain specified in the governing rule. [EIA monthly table](https://www.eia.gov/dnav/pet/pet_pri_rac2_a_epc0_pdt_dpbbl_m.htm) · [EIA annual table](https://www.eia.gov/dnav/pet/pet_pri_rac2_a_epc0_pdt_dpbbl_a.htm) · [40 CFR 63.658(f)](https://www.ecfr.gov/current/title-40/section-63.658)
+Q29 reports the time and dimensions stated on each active measure definition. A blank cell flags a definition with no recorded grain. Check the definition and cited methodology before adding a grain. For example, EIA publishes both monthly and annual refiner acquisition cost tables. The reporting period of one table belongs to that publication. The fenceline benzene measure states the facility-level rolling calculation in DSBP-DEC-0188. Its calculation updates when the next sampling result arrives. The reporting period belongs to the report. [EIA monthly table](https://www.eia.gov/dnav/pet/pet_pri_rac2_a_epc0_pdt_dpbbl_m.htm) · [EIA annual table](https://www.eia.gov/dnav/pet/pet_pri_rac2_a_epc0_pdt_dpbbl_a.htm) · [40 CFR 63.658(f)](https://www.ecfr.gov/current/title-40/section-63.658)
 
 ## Change impact
 

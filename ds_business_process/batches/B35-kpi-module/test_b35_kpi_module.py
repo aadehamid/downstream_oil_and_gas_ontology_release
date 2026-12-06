@@ -1398,6 +1398,7 @@ def fresh(tmp_path_factory):
 
 # B51 replaces these files. The hashes identify the B35 build before the B51 changes.
 B35_PRE_REPOINT_HASHES = {
+    "shapes": "f0e4516311ec8d79c1f959a406716af8f52a915034c214ead434e458412d5a1e",
     "approved": "6cef111f2fd42f7b7e92c0c3e9c75539d66af069b5de492bad09f6ae7dc2a6f9",
     "answer:q33b-measure-of-process": "6c7b1c45ac6e2eb7cf124cc5242e5a0ed1f0efd99d17f9f14be9e928f9258c02",
     "answer:q33c-waiting-links": "bfb798353fd837aef060b7a8dfc63e87702aff30c284da261a240740a9dda28c",
