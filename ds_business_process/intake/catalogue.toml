@@ -1063,8 +1063,8 @@ type = "choice"
 source = "data-products"
 required = "optional"
 why = "It tells IT where to look, and it tells readers whom to ask about the data."
-feeds = "Record the operational data product in the deployment. If its catalogue entry points to the KPI definition, record that metadata reference separately with `dcterms:references`."
-fact = ["F26", "F27"]
+feeds = "Record the data product that supplies the values in the deployment."
+fact = ["F27"]
 
   [[question.option]]
   id = "@none-yet"
@@ -1132,7 +1132,7 @@ fact = []
 [[question]]
 id = "7.1"
 section = "7"
-text = "Which view or table gives this KPI's values? Give the full name."
+text = "Which view or table supplies the values for this measure? Give the full name."
 asked_of = ["digital-it"]
 type = "choice"
 source = "platform-tables"
@@ -1152,12 +1152,12 @@ fact = ["F25"]
   [[question.route]]
   when = "@not-in-list"
   outcome = "note"
-  notice = "The ontology does not hold this view or table. Answer 7.2 to 7.6 and 7.9, so that the Architect can add it."
+  notice = "Answer 7.2 to 7.6 and 7.9 so the Architect can record the view or table in the deployment."
 
   [[question.route]]
   when = "@no-data-yet"
   outcome = "note"
-  notice = "The KPI has no data yet. It can be defined before anyone builds it."
+  notice = "You can define the measure before its data is available."
 
 [[question]]
 id = "7.2"
@@ -1168,7 +1168,7 @@ type = "choice"
 source = "settings:platform-layers"
 required = "required"
 ask_when = [{ question = "7.1", is = "@not-in-list" }]
-why = "The ontology must hold the view before it can bind a KPI to it."
+why = "The full name identifies the view in the deployment."
 example = "Not asked for the filled examples. Their view is in the list, in the metric view layer."
 feeds = "The name and local layer for the deployment record."
 fact = ["F26"]
@@ -1190,7 +1190,7 @@ required = "required"
 ask_when = [{ question = "7.1", is = "@not-in-list" }]
 why = "The lineage shows what is affected when a table changes."
 example = "Not asked for the filled examples. An answer would be the gold table example_analytics.pricing.price_observation."
-feeds = "`prov:wasDerivedFrom` (`lineage.csv`)."
+feeds = "Record the input views or tables in the deployment lineage."
 fact = ["F26"]
 
   [[question.option]]
@@ -1214,7 +1214,7 @@ required = "required"
 ask_when = [{ question = "7.1", is = "@not-in-list" }]
 why = "It names the systems of record behind the number."
 example = "Not asked for the filled examples. An answer would be a price reporting system and an assessment archive."
-feeds = "`dp:dependsOnSystem`, or `dp:copiesSystem` for a replica."
+feeds = "Record the source systems for the view in the deployment."
 fact = ["F26"]
 
   [[question.option]]
@@ -1255,22 +1255,22 @@ type = "choice"
 source = "choices:environment"
 required = "required"
 ask_when = [{ question = "7.1", is = "@not-in-list" }]
-why = "A sandbox name will change, and the ontology must follow it."
+why = "The environment helps readers identify the deployed instance."
 example = "Not asked for the filled examples. An answer would be \"Sandbox\"."
-feeds = "`dp:sandbox`."
+feeds = "Record the deployment environment."
 fact = ["F26"]
 
 [[question]]
 id = "7.7"
 section = "7"
-text = "Which measure or column of the view holds the KPI, and with what filter?"
+text = "Which column or view measure supplies the values, and which filter applies?"
 asked_of = ["digital-it"]
 type = "text"
 required = "optional"
 why = "One view can hold several measures."
-example = "The ontology holds no such link yet, so the filled examples leave this empty."
-feeds = "No property today. Release 1.1 lists such a link as a proposal that needs a minor version of `data-product`."
-fact = []
+example = "Average daily concentration for the selected facility."
+feeds = "Record the column or view measure and any filter with the deployment binding."
+fact = ["F25"]
 
 [[question]]
 id = "7.8"
@@ -1280,7 +1280,7 @@ asked_of = ["digital-it"]
 type = "text"
 required = "optional"
 why = "It tells us who is affected when the view changes."
-feeds = "`prov:used` from a `prov:SoftwareAgent` in `data-product`."
+feeds = "Record the consumers of the view in the deployment."
 fact = ["F26"]
 
 [[question]]
@@ -1293,7 +1293,7 @@ required = "required"
 ask_when = [{ question = "7.1", is = "@not-in-list" }]
 why = "The table facts need a source, like the definition."
 example = "Not asked for the filled examples. An answer names the document and its date."
-feeds = "`dcterms:source` on the platform table, which the shape requires. A new source needs a tier in `integration`."
+feeds = "Keep the evidence and its date with the deployment record."
 fact = ["F26"]
 
 [[question]]
@@ -2232,25 +2232,24 @@ name = "The view that gives its values"
 property = "A deployment binding from the platform table or view to the exact measure definition IRI."
 module = "company layer"
 status = "optional"
-supplied_by = ["7.1"]
+supplied_by = ["7.1", "7.7"]
 
 [[fact]]
 id = "F26"
 name = "Facts about that view"
-property = "`dp:fullName`, `dp:layer`, `prov:wasDerivedFrom`, `dp:dependsOnSystem`, `dcterms:isPartOf`, `dp:sandbox`, `dp:dataProductKind` with its test and reason, `dcterms:source`"
-module = "data-product"
+property = "Full name, layer, lineage, source systems, environment, classification, consumers and evidence for the deployment view."
+module = "company layer"
 status = "optional"
-supplied_by = ["6.6", "7.2", "7.3", "7.4", "7.5", "7.6", "7.8", "7.9"]
+supplied_by = ["7.2", "7.3", "7.4", "7.5", "7.6", "7.8", "7.9"]
 note = "Needed only when the view is new."
 
 [[fact]]
 id = "F27"
 name = "The data product that supplies the values"
-property = "The deployment records the supplying product. A catalogue record can separately reference the active KPI definition."
+property = "The deployment records the data product that supplies the values."
 module = "company layer"
 status = "optional"
 supplied_by = ["6.6"]
-note = "The ontology holds no instance today."
 
 [[fact]]
 id = "F28"

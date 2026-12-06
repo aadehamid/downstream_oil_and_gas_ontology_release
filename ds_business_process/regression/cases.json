@@ -130,7 +130,7 @@
     }
   },
   "measure-catalogue": {
-    "modules": ["kpi"],
+    "modules": [],
     "named_modules": ["kpi"],
     "queries": ["q35-catalog-binding"],
     "local_fixture_namespace": "https://example.org/dsbp/measure-catalogue/",

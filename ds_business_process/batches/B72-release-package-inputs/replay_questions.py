@@ -93,10 +93,15 @@ def scoped_graph(case, modules, *, extra_fixtures=()):
         context += modules[module]
     fixtures = Graph()
     namespace = fixture_namespace(case)
+    reference = data
+    if namespace is not None and set(named) - set(case["modules"]):
+        reference = Graph() + data
+        for module in set(named) - set(case["modules"]):
+            reference += modules[module]
     for path in (*case.get("fixtures", ()), *extra_fixtures):
         source = read_turtle(project_fixture(path))
         if namespace is not None:
-            if problems := fixture_defects(source, data, namespace):
+            if problems := fixture_defects(source, reference, namespace):
                 raise ValueError(f"{path}: " + "\n".join(problems))
         fixtures += source
     data += fixtures

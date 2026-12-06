@@ -186,24 +186,57 @@ def test_shared_process_names_count_only_active_core_parents():
     assert set(graph.query(query)) == {(Literal("loading"), Literal(2), Literal(1))}
 
 
+def test_registered_measure_catalogue_replay_keeps_the_kpi_package_named():
+    case = json.loads((replay.REGRESSION / "cases.json").read_bytes())["measure-catalogue"]
+    kpi = Graph().parse(replay.PROJECT / "ontology/kpi/kpi.ttl")
+    dsbp = Namespace("https://w3id.org/ds-bp/ontology/")
+    graph = replay.scoped_graph(case, {"kpi": kpi})
+    assert not list(graph.default_graph.subjects(RDF.type, dsbp.MeasureDefinition))
+    assert replay.case_findings(case, {"kpi": kpi}, replay.REGRESSION) == []
+
+
 def test_measure_catalogue_uses_the_named_package_for_eligible_definitions():
     dsbp = Namespace("https://w3id.org/ds-bp/ontology/")
+    measures = Namespace(str(dsbp) + "measure/")
     local = Namespace("https://example.org/dsbp/catalogue-control/")
     dcat = Namespace("http://www.w3.org/ns/dcat#")
+    foaf = Namespace("http://xmlns.com/foaf/0.1/")
     data = Dataset()
-    package = data.graph(dsbp["modules/kpi"])
+    package_name = dsbp["modules/kpi"]
+    package = data.graph(package_name)
     default = data.default_graph
-    for target in (local.active, local.retired, local.spoofed):
-        owner = default if target == local.spoofed else package
-        owner.add((target, RDF.type, dsbp.MeasureDefinition))
-        owner.add((target, SKOS.inScheme, dsbp.Measures))
-        default.add((local.entry, DCTERMS.references, target))
-    package.add((local.retired, OWL.deprecated, Literal(True)))
+    package.add((package_name, RDF.type, OWL.Ontology))
+    active, retired, spoofed, wrong_type, wrong_scheme, other = (
+        measures[f"DSBP-M-{number:06}"] for number in range(1, 7)
+    )
+    for owner, targets in ((package, (active, retired, wrong_type, wrong_scheme, local.badId, BNode())),
+                           (default, (spoofed,)), (data.graph(local.other), (other,))):
+        for target in targets:
+            if target != wrong_type:
+                owner.add((target, RDF.type, dsbp.MeasureDefinition))
+            if target != wrong_scheme:
+                owner.add((target, SKOS.inScheme, dsbp.Measures))
+            default.add((local.entry, DCTERMS.references, target))
+    lexical_true = Literal("1", datatype=XSD.boolean, normalize=False)
+    package.add((retired, OWL.deprecated, lexical_true))
+    package.add((active, OWL.deprecated, Literal(False)))
     default.add((local.entry, RDF.type, dcat.CatalogRecord))
-    default.add((local.nonRecord, DCTERMS.references, local.active))
-    default.add((local.entry, DCTERMS.references, Literal("The name of the measure")))
+    default.add((local.entry, foaf.primaryTopic, local.topic))
+    for graph, entry, topic in ((default, local.deprecated, local.topic), (default, local.noTopic, None),
+                                (default, local.topicIsMeasure, active), (default, BNode(), local.topic),
+                                (package, local.wrongGraph, local.topic)):
+        graph.add((entry, RDF.type, dcat.CatalogRecord))
+        graph.add((entry, DCTERMS.references, active))
+        if topic is not None:
+            graph.add((entry, foaf.primaryTopic, topic))
+    default.add((local.deprecated, OWL.deprecated, lexical_true))
+    default.add((local.dataset, RDF.type, dcat.Dataset))
+    default.add((local.dataset, foaf.primaryTopic, local.topic))
+    default.add((local.dataset, DCTERMS.references, active))
     query = (replay.REGRESSION / "queries/q35-catalog-binding.rq").read_text()
-    assert set(data.query(query)) == {(local.entry, DCTERMS.references, local.active)}
+    assert set(data.query(query)) == {(local.entry, DCTERMS.references, active)}
+    package.remove((package_name, RDF.type, OWL.Ontology))
+    assert not list(data.query(query))
 
 
 def test_core_identity_question_requires_one_coherent_module_version():
