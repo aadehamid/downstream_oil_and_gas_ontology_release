@@ -156,6 +156,22 @@
       "batches/B63-integration/fixtures/source-adjudication.ttl"
     ]
   },
+  "core-process-dependencies": {
+    "modules": ["core"],
+    "queries": ["q39-downstream"],
+    "empty_result_controls": {
+      "q39-downstream": "regression/fixtures/core-process-dependencies.ttl"
+    }
+  },
+  "definition-and-use": {
+    "modules": ["core", "data-product", "kpi", "market-data", "value-stream"],
+    "default_graph_shapes": ["data-product", "kpi", "market-data", "value-stream"],
+    "queries": ["q39b-meaning-dependents"],
+    "fixtures": [
+      "batches/B60-data-product/fixtures/data-products.ttl",
+      "regression/fixtures/benchmark-series-placement.ttl"
+    ]
+  },
   "wording-publication": {
     "modules": ["core", "integration"],
     "queries": ["q40-official-wording"],

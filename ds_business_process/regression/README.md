@@ -24,6 +24,12 @@ uv run --no-project --with rdflib==7.6.0 --with openpyxl==3.1.5 python ds_busine
 
 Use `--write` to rebuild the replay file from that workbook.
 
+## Change impact
+
+Q39a follows the recorded Core relationships between active processes. Read each row from the referenced process in the first column to the process that depends on it in the third column. The predicate distinguishes output dependencies, triggers, information links, requirements, assurances, constraints and enablement. The preview has no such assertions between active Core processes. [Batch B22](../batches/B22-fact-dispositions/README.md#still-open) records which predecessor links need public evidence. A synthetic control exercises the seven predicates and checks that taxonomy, self-links and indirect paths do not appear in the results.
+
+Q39b distinguishes three kinds of recorded links. Definition links show a measure's named components, the process it measures, and the market prices and series that represent it. A process or value-stream step can use a measure. A process or step can also declare consumption of a data product. The replay uses synthetic records for the value-stream measure link and data product consumption. The links identify records to review after a change. Operational failures and indirect effects require evidence from the deployment. [SPARQL graph patterns](https://www.w3.org/TR/sparql-query/#BasicGraphPatterns) · [EIA crack-spread definition](https://www.eia.gov/todayinenergy/includes/crackspread_explain.php)
+
 ## Verify or inspect the answers
 
 1. [Assemble the preview](../batches/B72-release-package-inputs/README.md) from a clean checkout.

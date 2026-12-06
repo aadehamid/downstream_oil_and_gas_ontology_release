@@ -1,0 +1,9 @@
+changed,relation,dependent
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000404,https://w3id.org/ds-bp/ontology/assuredBy,https://w3id.org/ds-bp/ontology/process/DSBP-P-000217
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000404,https://w3id.org/ds-bp/ontology/constrainedBy,https://w3id.org/ds-bp/ontology/process/DSBP-P-000217
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000404,https://w3id.org/ds-bp/ontology/dependsOnOutputOf,https://w3id.org/ds-bp/ontology/process/DSBP-P-000217
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000404,https://w3id.org/ds-bp/ontology/enabledBy,https://w3id.org/ds-bp/ontology/process/DSBP-P-000217
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000404,https://w3id.org/ds-bp/ontology/informedBy,https://w3id.org/ds-bp/ontology/process/DSBP-P-000217
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000404,https://w3id.org/ds-bp/ontology/requires,https://w3id.org/ds-bp/ontology/process/DSBP-P-000217
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000404,https://w3id.org/ds-bp/ontology/triggeredBy,https://w3id.org/ds-bp/ontology/process/DSBP-P-000217
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000840,https://w3id.org/ds-bp/ontology/dependsOnOutputOf,https://w3id.org/ds-bp/ontology/process/DSBP-P-000404

@@ -1,0 +1,54 @@
+# Q39b. Which definitions and uses have a recorded link to a changed term or data product?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX dprod: <https://www.omg.org/spec/DPROD/>
+PREFIX kind: <https://w3id.org/ds-bp/ontology/concept-kind/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT DISTINCT ?changed ?relation ?dependent ?scope WHERE {
+  {
+    ?dependent a dsbp:MeasureDefinition ; dsbp:hasComponent ?component .
+    ?component dsbp:componentMeasure ?changed .
+    ?changed a dsbp:MeasureDefinition .
+    BIND(dsbp:componentMeasure AS ?relation)
+    BIND("definition" AS ?scope)
+  } UNION {
+    ?dependent a dsbp:MeasureDefinition ; dsbp:isMeasureOf ?changed .
+    ?changed a skos:Concept ; skos:inScheme <https://w3id.org/ds-bp/ontology/modules/core> .
+    FILTER NOT EXISTS { ?changed dsbp:conceptKind kind:structural-anchor }
+    BIND(dsbp:isMeasureOf AS ?relation)
+    BIND("definition" AS ?scope)
+  } UNION {
+    VALUES ?relation { dsbp:seriesOf dsbp:priceOf }
+    ?dependent ?relation ?changed .
+    ?changed a dsbp:MeasureDefinition .
+    BIND("definition" AS ?scope)
+  } UNION {
+    ?changed a dsbp:MeasureDefinition ; dsbp:informsProcess ?dependent .
+    ?dependent a skos:Concept ; skos:inScheme <https://w3id.org/ds-bp/ontology/modules/core> .
+    FILTER NOT EXISTS { ?dependent dsbp:conceptKind kind:structural-anchor }
+    BIND(dsbp:informsProcess AS ?relation)
+    BIND("use" AS ?scope)
+  } UNION {
+    ?dependent a dsbp:ValueStreamProcess ; dsbp:measureLink ?link .
+    ?link a dsbp:MeasureLink ; dsbp:measure ?changed .
+    ?changed a dsbp:MeasureDefinition .
+    BIND(dsbp:measureLink AS ?relation)
+    BIND("use" AS ?scope)
+  } UNION {
+    ?dependent dsbp:consumes ?changed .
+    ?changed a dprod:DataProduct .
+    {
+      ?dependent a dsbp:ValueStreamProcess .
+    } UNION {
+      ?dependent a skos:Concept ; skos:inScheme <https://w3id.org/ds-bp/ontology/modules/core> .
+      FILTER NOT EXISTS { ?dependent dsbp:conceptKind kind:structural-anchor }
+    }
+    BIND(dsbp:consumes AS ?relation)
+    BIND("consumption" AS ?scope)
+  }
+  FILTER(isIRI(?dependent) && isIRI(?changed) && ?dependent != ?changed)
+  FILTER NOT EXISTS { ?dependent owl:deprecated true }
+  FILTER NOT EXISTS { ?changed owl:deprecated true }
+}
+ORDER BY ?scope ?changed ?relation ?dependent

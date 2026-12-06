@@ -1,0 +1,24 @@
+# Synthetic assertions for the empty-result control. The Core graph supplies the process definitions.
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix process: <https://w3id.org/ds-bp/ontology/process/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix test: <https://example.org/dsbp/dependency-control/> .
+
+process:DSBP-P-000217 dsbp:dependsOnOutputOf process:DSBP-P-000404 ;
+    dsbp:triggeredBy process:DSBP-P-000404 ;
+    dsbp:informedBy process:DSBP-P-000404 ;
+    dsbp:requires process:DSBP-P-000404 ;
+    dsbp:assuredBy process:DSBP-P-000404 ;
+    dsbp:constrainedBy process:DSBP-P-000404 ;
+    dsbp:enabledBy process:DSBP-P-000404 ;
+    dsbp:dependsOnOutputOf process:DSBP-P-000217, process:DSBP-P-000676 ;
+    dsbp:requires test:retired, test:unrelated .
+
+process:DSBP-P-000404 dsbp:dependsOnOutputOf process:DSBP-P-000840 .
+process:DSBP-P-000840 skos:related process:DSBP-P-000217 .
+
+test:retired a skos:Concept ;
+    skos:inScheme <https://w3id.org/ds-bp/ontology/modules/core> ;
+    owl:deprecated true .
+test:unrelated a skos:Concept .
