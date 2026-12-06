@@ -1,0 +1,21 @@
+baseline_iri,new_iri,status,note
+https://w3id.org/mpc/ontology/modules/market-data/Leg,https://w3id.org/ds-bp/ontology/Leg,modified,Keeps the leg of a crack spread recipe. The current model also records its position.
+https://w3id.org/mpc/ontology/modules/market-data/barrels,https://w3id.org/ds-bp/ontology/barrels,modified,Keeps the signed barrel weight of each recipe leg.
+https://w3id.org/mpc/ontology/modules/market-data/benchmark,https://w3id.org/ds-bp/ontology/benchmark,modified,Keeps the link from a recipe leg to its benchmark price definition.
+https://w3id.org/mpc/ontology/modules/market-data/benchmark/nymex-ny-harbor-ulsd,https://w3id.org/ds-bp/ontology/benchmark/nymex-ny-harbor-ulsd,modified,Carries the NYMEX NY Harbor ULSD futures contract under CME's contract specification.
+https://w3id.org/mpc/ontology/modules/market-data/benchmark/nymex-rbob,https://w3id.org/ds-bp/ontology/benchmark/nymex-rbob,modified,Carries the NYMEX RBOB gasoline futures contract under CME's contract specification.
+https://w3id.org/mpc/ontology/modules/market-data/benchmark/nymex-wti,https://w3id.org/ds-bp/ontology/benchmark/nymex-wti,modified,Carries the NYMEX WTI crude oil futures contract under CME's contract specification.
+https://w3id.org/mpc/ontology/modules/market-data/enumeration/additional-market-prices,,excluded,Company pricing view and column binding kept in the protected predecessor under DSBP-DEC-0190.
+https://w3id.org/mpc/ontology/modules/market-data/enumeration/crack-spreads,,excluded,Company pricing view and column binding kept in the protected predecessor under DSBP-DEC-0190.
+https://w3id.org/mpc/ontology/modules/market-data/enumeration/crude-prices-benchmarks,,excluded,Company pricing view and column binding kept in the protected predecessor under DSBP-DEC-0190.
+https://w3id.org/mpc/ontology/modules/market-data/enumeration/crude-prices-differentials,,excluded,Company pricing view and column binding kept in the protected predecessor under DSBP-DEC-0190.
+https://w3id.org/mpc/ontology/modules/market-data/enumeration/distillate-prices,,excluded,Company pricing view and column binding kept in the protected predecessor under DSBP-DEC-0190.
+https://w3id.org/mpc/ontology/modules/market-data/enumeration/gasoline-prices,,excluded,Company pricing view and column binding kept in the protected predecessor under DSBP-DEC-0190.
+https://w3id.org/mpc/ontology/modules/market-data/leg,https://w3id.org/ds-bp/ontology/leg,modified,Keeps the link from a recipe to its component legs.
+https://w3id.org/mpc/ontology/modules/market-data/leg/crack-nymex-3-2-1--nymex-ny-harbor-ulsd,https://w3id.org/ds-bp/ontology/leg/crack-nymex-3-2-1--nymex-ny-harbor-ulsd,modified,Keeps the one-barrel ULSD position of the long CME 3:2:1 recipe.
+https://w3id.org/mpc/ontology/modules/market-data/leg/crack-nymex-3-2-1--nymex-rbob,https://w3id.org/ds-bp/ontology/leg/crack-nymex-3-2-1--nymex-rbob,modified,Keeps the two-barrel RBOB position of the long CME 3:2:1 recipe.
+https://w3id.org/mpc/ontology/modules/market-data/leg/crack-nymex-3-2-1--nymex-wti,https://w3id.org/ds-bp/ontology/leg/crack-nymex-3-2-1--nymex-wti,modified,Keeps the minus-three-barrel WTI position of the long CME 3:2:1 recipe.
+https://w3id.org/mpc/ontology/modules/market-data/price/propane-mt-belvieu-non-tet,https://w3id.org/ds-bp/ontology/price/propane-mt-belvieu-non-tet,modified,Defines the Non-TET propane assessment against the Enterprise location in the public OPIS methodology. The predecessor does not identify a publisher or timing window.
+https://w3id.org/mpc/ontology/modules/market-data/region/la,https://w3id.org/ds-bp/ontology/region/la,modified,Defines the Los Angeles pricing location using EIA's spot table coverage of Southern California ports.
+https://w3id.org/mpc/ontology/modules/market-data/region/usgc,https://w3id.org/ds-bp/ontology/region/usgc,modified,Defines the U.S. Gulf Coast pricing location using EIA's spot table coverage of Texas and Louisiana ports.
+https://w3id.org/mpc/ontology/modules/market-data/series/crack-nymex-3-2-1,https://w3id.org/ds-bp/ontology/series/crack-nymex-3-2-1,modified,Keeps the CME 3:2:1 futures recipe with the three named contracts and a recorded position for each leg.

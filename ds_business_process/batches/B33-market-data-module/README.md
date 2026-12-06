@@ -4,7 +4,7 @@ The working ontology and shapes came from the verified 12-module preview. The ma
 
 `sources.csv` recovers the publications whose addresses were missing from the source register. The recovered rows use the title, publisher, date or version, and access date carried by the preview. Later rows record the sources for the issuer and correction profile. The [source map](../../migration/market-data-source-map.csv) accounts for all five records in the predecessor source roster. The two public CME publications keep their publisher URLs. The three company records stay in the protected baseline. The map covers source records. The dispositions of the market terms that cited them are still open.
 
-The working graph distinguishes market observations, their price basis and pricing location, and the recipes for crack spreads. The complete profile now has a synthetic replay for commodity, specification, differential marker and currency. The final predecessor map and publication package remain open.
+The working graph distinguishes market observations, their price basis and pricing location, and the recipes for crack spreads. The complete profile now has a synthetic replay for commodity, specification, differential marker and currency. The [term map](../../migration/market-data-term-map.csv) records the terms checked so far. Remaining terms need dispositions before the full V2 check and publication package.
 
 ## Issued assessment versions
 
@@ -25,6 +25,10 @@ The predecessor Q31a had optional blend and RIN-cost fields for particular recip
 ## Predecessor pricing view bindings
 
 The predecessor pricing enumeration CSV records six sets of view bindings. Each row names a deployed view, its identifier and name columns, and the settings used to enumerate the available prices. DSBP-DEC-0190 leaves the file in the protected predecessor. The company's deployment can use those bindings. The reference module still needs public evidence for price categories, benchmark identities, secondary markers and recipes. [File migration ledger](../../migration/market-data-files.csv) · [Decision register](../../registers/decision-register.md)
+
+## Mont Belvieu propane
+
+OPIS assesses propane for three distinct in-well locations at Mont Belvieu. The predecessor's Non-TET label matches the Enterprise location in the OPIS methodology. The reference graph also covers Energy Transfer (TET) and Targa (Other Non-TET). OPIS defines several timing windows for a location, so use the window from the source when identifying an observation. The EIA daily FOB series has its own definition. The EIA series title identifies Mont Belvieu and provides no terminal qualifier. [OPIS North America NGL Market Methodology](https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf) · [EIA Mont Belvieu propane series](https://www.eia.gov/dnav/pet/hist/EER_EPLLPA_PF4_Y44MB_DPGD.htm)
 
 ## Evidence and expected results for Question 67
 

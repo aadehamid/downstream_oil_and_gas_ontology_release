@@ -166,11 +166,18 @@ SELECT $this WHERE {
     sh:targetSubjectsOf dsbp:recipeRatio .
 
 shp:Region a sh:NodeShape ;
-    sh:message "A pricing location or a price basis carries its definition, never a value." ;
+    sh:message "A pricing location or a price basis carries its definition. Only a pricing location can name a broader pricing location." ;
     sh:or ( [ sh:not [ sh:or ( [ sh:property [ sh:hasValue dsbp:MarketRegions ;
                                             sh:path skos:inScheme ] ] [ sh:property [ sh:hasValue dsbp:PriceBasis ;
                                             sh:path skos:inScheme ] ] ) ] ] [ sh:closed true ;
-                sh:ignoredProperties ( rdf:type skos:prefLabel skos:notation skos:definition skos:inScheme skos:topConceptOf dcterms:source skos:example ) ] ) ;
+                sh:ignoredProperties ( rdf:type skos:prefLabel skos:notation skos:definition skos:inScheme skos:topConceptOf dcterms:source skos:example ) ;
+                sh:property [ sh:path skos:broader ;
+                    sh:maxCount 1 ;
+                    sh:nodeKind sh:IRI ;
+                    sh:class skos:Concept ;
+                    sh:node [ sh:property [ sh:path skos:inScheme ; sh:hasValue dsbp:MarketRegions ] ] ] ;
+                sh:or ( [ sh:property [ sh:path skos:broader ; sh:maxCount 0 ] ]
+                        [ sh:property [ sh:path skos:inScheme ; sh:hasValue dsbp:MarketRegions ] ] ) ] ) ;
     sh:targetSubjectsOf skos:inScheme .
 
 shp:Series a sh:NodeShape ;

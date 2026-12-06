@@ -336,11 +336,41 @@ dsbp:seriesOf a owl:ObjectProperty ;
 
 <https://w3id.org/ds-bp/ontology/price/propane-mt-belvieu-non-tet> a skos:Concept,
         dsbp:MarketPrice ;
-    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp> ;
-    skos:definition "The spot price of propane for delivery in Mont Belvieu, Texas."@en ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> ;
+    skos:definition "The OPIS propane assessment for in-well transactions at Mont Belvieu Caverns, the Enterprise location."@en ;
     skos:inScheme dsbp:Series ;
     skos:notation "price-propane-mt-belvieu-non-tet"^^xsd:string ;
-    skos:prefLabel "Mont Belvieu propane"@en ;
+    skos:prefLabel "Mont Belvieu Enterprise (Non-TET) propane assessment"@en ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/mont-belvieu-enterprise-non-tet> .
+
+<https://w3id.org/ds-bp/ontology/price/propane-mt-belvieu-tet> a skos:Concept,
+        dsbp:MarketPrice ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> ;
+    skos:definition "The OPIS propane assessment for in-well transactions at the Energy Transfer storage caverns in Mont Belvieu."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:notation "price-propane-mt-belvieu-tet"^^xsd:string ;
+    skos:prefLabel "Mont Belvieu Energy Transfer (TET) propane assessment"@en ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/mont-belvieu-energy-transfer-tet> .
+
+<https://w3id.org/ds-bp/ontology/price/propane-mt-belvieu-other-non-tet> a skos:Concept,
+        dsbp:MarketPrice ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> ;
+    skos:definition "The OPIS propane assessment for in-well transactions at the Targa storage caverns in Mont Belvieu."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:notation "price-propane-mt-belvieu-other-non-tet"^^xsd:string ;
+    skos:prefLabel "Mont Belvieu Targa (Other Non-TET) propane assessment"@en ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/mont-belvieu-targa-other-non-tet> .
+
+<https://w3id.org/ds-bp/ontology/price/propane-mt-belvieu-eia-fob> a skos:Concept,
+        dsbp:MarketPrice ;
+    dcterms:source <https://www.eia.gov/dnav/pet/hist/EER_EPLLPA_PF4_Y44MB_DPGD.htm> ;
+    skos:definition "The EIA's published daily spot price in dollars per gallon for propane sold FOB at Mont Belvieu, Texas."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:notation "price-propane-mt-belvieu-eia-fob"^^xsd:string ;
+    skos:prefLabel "Mont Belvieu propane spot price FOB (EIA)"@en ;
     skos:topConceptOf dsbp:Series ;
     dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/spot> ;
     dsbp:region <https://w3id.org/ds-bp/ontology/region/mont-belvieu> .
@@ -573,6 +603,30 @@ dsbp:PriceSpread a owl:Class ;
     skos:notation "mont-belvieu" ;
     skos:prefLabel "Mont Belvieu"@en ;
     skos:topConceptOf dsbp:MarketRegions .
+
+<https://w3id.org/ds-bp/ontology/region/mont-belvieu-enterprise-non-tet> a skos:Concept ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/region/mont-belvieu> ;
+    skos:definition "Mont Belvieu Caverns, the Enterprise location for in-well transactions."@en ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:notation "mont-belvieu-enterprise-non-tet"^^xsd:string ;
+    skos:prefLabel "Mont Belvieu Enterprise (Non-TET)"@en .
+
+<https://w3id.org/ds-bp/ontology/region/mont-belvieu-energy-transfer-tet> a skos:Concept ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/region/mont-belvieu> ;
+    skos:definition "The Energy Transfer storage caverns in Mont Belvieu for in-well transactions."@en ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:notation "mont-belvieu-energy-transfer-tet"^^xsd:string ;
+    skos:prefLabel "Mont Belvieu Energy Transfer (TET)"@en .
+
+<https://w3id.org/ds-bp/ontology/region/mont-belvieu-targa-other-non-tet> a skos:Concept ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/region/mont-belvieu> ;
+    skos:definition "The Targa storage caverns in Mont Belvieu for in-well transactions."@en ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:notation "mont-belvieu-targa-other-non-tet"^^xsd:string ;
+    skos:prefLabel "Mont Belvieu Targa (Other Non-TET)"@en .
 
 <https://w3id.org/ds-bp/ontology/region/new-york-harbor> a skos:Concept ;
     dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp> ;
@@ -807,7 +861,10 @@ dsbp:Series a skos:ConceptScheme ;
         <https://w3id.org/ds-bp/ontology/price/henry-hub-natural-gas>,
         <https://w3id.org/ds-bp/ontology/price/nyh-ulsd>,
         <https://w3id.org/ds-bp/ontology/price/oregon-cfp-credit>,
+        <https://w3id.org/ds-bp/ontology/price/propane-mt-belvieu-eia-fob>,
         <https://w3id.org/ds-bp/ontology/price/propane-mt-belvieu-non-tet>,
+        <https://w3id.org/ds-bp/ontology/price/propane-mt-belvieu-other-non-tet>,
+        <https://w3id.org/ds-bp/ontology/price/propane-mt-belvieu-tet>,
         <https://w3id.org/ds-bp/ontology/price/usgc-jet>,
         <https://w3id.org/ds-bp/ontology/series/crack-nymex-3-2-1>,
         <https://w3id.org/ds-bp/ontology/series/crack-usgc-lls-3-2-1> .
@@ -1033,4 +1090,16 @@ dsbp:differentialMarker a owl:ObjectProperty ;
     dcterms:title "Producer Price Index Frequently Asked Questions"@en ;
     dcterms:publisher "U.S. Bureau of Labor Statistics"@en ;
     dcterms:hasVersion "FAQ page dated 2026-09-24 in publisher metadata"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "August 2026"@en ;
+    dcterms:publisher "Oil Price Information Service (OPIS)"@en ;
+    dcterms:title "OPIS North America NGL Market Methodology"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.eia.gov/dnav/pet/hist/EER_EPLLPA_PF4_Y44MB_DPGD.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "December 2, 2026 data release"@en ;
+    dcterms:publisher "U.S. Energy Information Administration"@en ;
+    dcterms:title "Mont Belvieu, TX Propane Spot Price FOB (Dollars per Gallon)"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .

@@ -9,13 +9,14 @@ import pytest
 from pyshacl import validate
 
 from rdflib import Graph, Literal, Namespace, URIRef
-from rdflib.namespace import SH, XSD
+from rdflib.namespace import DCTERMS, RDF, SH, SKOS, XSD
 
 from ds_business_process.validation.dsbp_checks import (
     competency_questions,
     module_questions,
     read_map,
     sources_moved,
+    terms_moved,
 )
 
 PROJECT = Path(__file__).resolve().parents[2]
@@ -104,7 +105,8 @@ def test_incomplete_recipe_reports_the_missing_position_or_leg_value(property_ir
                for result in report.subjects(SH.focusNode, focus))
 
 
-def test_market_source_map_covers_the_frozen_source_roster():
+@pytest.fixture
+def frozen_market():
     baseline = "ddf6b68b614c8ae5cdaeb935fe435562bf2678d0"
     git = ["git", "--no-replace-objects"]
     result = subprocess.run(
@@ -124,12 +126,60 @@ def test_market_source_map_covers_the_frozen_source_roster():
     old_graph = Graph().parse(data=subprocess.check_output(
         [*git, "show", f"{baseline}:{release}/market-data.ttl"], cwd=PROJECT.parent,
     ), format="turtle")
+    return old_graph, list(csv.DictReader(roster.splitlines()))
+
+
+def test_market_source_map_covers_the_frozen_source_roster(frozen_market):
+    old_graph, roster = frozen_market
     rows = read_map(PROJECT / "migration/market-data-source-map.csv")
     assert {row["baseline_iri"].rsplit("/", 1)[1] for row in rows} == {
-        row["slug"] for row in csv.DictReader(roster.splitlines())
+        row["slug"] for row in roster
     }
     assert sources_moved(old_graph, rows, market_graph()) == []
 
     with Path(__file__).with_name("sources.csv").open(encoding="utf-8", newline="") as source_file:
         registered_urls = {row["url"] for row in csv.DictReader(source_file)}
     assert {row["new_iri"] for row in rows if row["new_iri"]} <= registered_urls
+
+
+def test_market_term_dispositions_match_the_candidate_for_reviewed_rows(frozen_market):
+    baseline, _ = frozen_market
+    namespace = Namespace("https://w3id.org/mpc/ontology/modules/market-data/")
+    rows = read_map(PROJECT / "migration/market-data-term-map.csv")
+    reviewed = Graph()
+    for row in rows:
+        for triple in baseline.triples((URIRef(row["baseline_iri"]), None, None)):
+            reviewed.add(triple)
+    assert terms_moved(reviewed, rows, market_graph(), namespace) == []
+
+
+def test_mont_belvieu_propane_definitions_keep_the_published_locations_distinct():
+    graph = market_graph()
+    eia = DS["price/propane-mt-belvieu-eia-fob"]
+    locations = {
+        "non-tet": "enterprise-non-tet",
+        "tet": "energy-transfer-tet",
+        "other-non-tet": "targa-other-non-tet",
+    }
+    source = URIRef("https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf")
+    for price, site in locations.items():
+        definition = DS[f"price/propane-mt-belvieu-{price}"]
+        location = DS[f"region/mont-belvieu-{site}"]
+        assert (definition, RDF.type, DS.MarketPrice) in graph
+        assert set(graph.objects(definition, DS.region)) == {location}
+        assert (definition, DCTERMS.source, source) in graph
+        assert (location, SKOS.broader, DS["region/mont-belvieu"]) in graph
+    assert set(graph.objects(eia, DS.region)) == {DS["region/mont-belvieu"]}
+    assert (eia, DCTERMS.source, source) not in graph
+
+
+@pytest.mark.parametrize(("child", "parent"), [
+    ("price-basis/spot", "region/mont-belvieu"),
+    ("region/mont-belvieu-enterprise-non-tet", "price-basis/spot"),
+])
+def test_a_broader_pricing_location_stays_inside_the_location_scheme(child, parent):
+    graph = market_graph()
+    graph.set((DS[child], SKOS.broader, DS[parent]))
+    conforms, _, report = validate(graph, shacl_graph=Graph().parse(SHAPES), inference="none")
+    assert not conforms
+    assert "Only a pricing location can name a broader pricing location" in report
