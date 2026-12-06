@@ -3364,7 +3364,7 @@ m:DSBP-M-000159 a skos:Concept,
         dsbp:MeasureDefinition ;
     dcterms:source <https://www.cftc.gov/MarketReports/CommitmentsofTraders/DisaggregatedExplanatoryNotes/index.htm>,
         <https://www.cftc.gov/MarketReports/CommitmentsofTraders/ExplanatoryNotes/index.htm> ;
-    skos:definition "Open interest by CFTC trader category. Open interest totals futures or option contracts that have not been closed by offset, delivery or exercise."@en ;
+    skos:definition "The total of futures or option contracts that traders have entered into and that remain open, reported by CFTC trader category."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000159" ;
     skos:prefLabel "Futures open interest by trader category"@en ;
@@ -5984,7 +5984,7 @@ m:DSBP-M-000022 a skos:Concept,
     dcterms:source <https://www.cftc.gov/MarketReports/CommitmentsofTraders/ExplanatoryNotes/index.htm>,
         <https://www.iosco.org/library/pubdocs/pdf/IOSCOPD391.pdf> ;
     skos:definition "A price, a price spread or another statistic formed by a market as a whole, such as open interest, not by one company's activity."@en ;
-    skos:editorialNote "The IOSCO principles cover agency price assessments. The CFTC defines open interest using futures or option contracts that have not been closed by offset, delivery or exercise."@en ;
+    skos:editorialNote "The IOSCO principles cover agency price assessments. The CFTC defines open interest using futures or option contracts that traders have entered into and that remain open."@en ;
     skos:inScheme dsbp:MeasureNature ;
     skos:notation "measure-nature/market" ;
     skos:prefLabel "Market"@en ;

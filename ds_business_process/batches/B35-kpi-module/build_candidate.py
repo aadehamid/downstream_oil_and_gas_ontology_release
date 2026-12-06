@@ -260,8 +260,8 @@ HC6_LINK_ONLY = {"B33", "WE29", "WE30", "WE32", "WG33"}
 # EM-RM-520a.1 asks for monetary losses, price gouging included.
 DEFINITION_FIXES = {
     "futures-open-interest": (
-        "Open interest by CFTC trader category. Open interest totals futures or option contracts "
-        "that have not been closed by offset, delivery or exercise."
+        "The total of futures or option contracts that traders have entered into and that remain open, "
+        "reported by CFTC trader category."
     ),
     "work-related-fatalities": "The number of workers who died from work-related injuries in a period.",
     "energy-intensity-index": "A refinery's actual energy use compared with a standard energy use for its "
@@ -340,9 +340,12 @@ WORKING = re.compile(r"not quoted here|before the build|before release|held if n
                      r"|[Nn]eeds (?:one|the current)|could not be opened|snippets?\b|gap-fill|sweep|\bISO \d|scope note"
                      r" names|SASB text read from|settled by the owner|metric code is in|was dropped|\bverified\b|is shipped"
                      r"|[Dd]eprecated after|1\.2(?:'s)? (?:\w+ )?planners|Further properties", re.I)
+ECFR_FETCH_NOTE = r"\beCFR (?:current|(?:as )?displayed|(?:text )?as of)\b"
+
 VERSION_WORKING_NOTE = re.compile(
     r"\b(?:accessed|retrieved|consulted|viewed|as read|search date|snippets?|at build|to confirm)\b"
-    r"|\b(?:on (?:the )?access date|(?:current|up to date) as of|eCFR current)\b"
+    r"|\b(?:on (?:the )?access date|(?:current|up to date) as of)\b"
+    rf"|{ECFR_FETCH_NOTE}"
     r"|^(?:current (?:CFR|text|web page)|live page)$"
     r"|\bread (?:on )?\d{4}-\d{2}-\d{2}\b", re.I,
 )
@@ -773,7 +776,7 @@ def gap_table(labels: list[str], core: rdflib.Graph) -> dict[str, dict]:
     for name, entry in table.items():
         entry["level"] = resolve_level(name)
         if name in core_processes:
-            entry["parent"] = core_processes[name][2]
+            entry["name"], _, entry["parent"] = core_processes[name]
         else:
             label, code = proposed_parent(entry["parent"])
             if parent := table.get(label.casefold()):
@@ -970,7 +973,7 @@ def build_module(quotes: dict[str, dict], core: rdflib.Graph) -> tuple[rdflib.Gr
                 g.add((c, DCTERMS.source, src("WH1")))
                 g.add((c, SKOS.editorialNote, Literal(
                     "The IOSCO principles cover agency price assessments. The CFTC defines open interest using "
-                    "futures or option contracts that have not been closed by offset, delivery or exercise.",
+                    "futures or option contracts that traders have entered into and that remain open.",
                     lang="en")))
         return sc
 
@@ -1558,12 +1561,12 @@ def expected_answers(pending: list[dict]) -> dict[str, list[tuple]]:
 
 def pending_row(p: dict, table: dict[str, dict]) -> dict:
     """A waiting link as decision pack 4, K-1, lists it: the measure, its link and current process, and the proposed
-    target by name, with the ID, level and parent the research proposes for it."""
+    target by name, with the research ID and its applicable level and parent."""
     e = table[p["gap_process"].casefold()]
     if p["gap_process"] in NO_PROPOSAL:
         return {**p, "proposed_id": "", "proposed_level": "", "proposed_parent": "",
                 "proposal": "none: decision pack 4, K-2, proposes no process"}
-    if not e["level"] or not e["parent"]:
+    if not e["level"] or (not e["parent"] and e["level"] != "L0"):
         raise ValueError(f"{p['measure_key']}: the target {p['gap_process']!r} has no proposed level or parent")
     return {**p, "proposed_id": e["id"], "proposed_level": e["level"], "proposed_parent": e["parent"], "proposal": ""}
 

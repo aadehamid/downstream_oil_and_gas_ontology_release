@@ -209,7 +209,7 @@ def publication_version(note: str) -> str:
         "", note.strip(), flags=re.IGNORECASE,
     ).rstrip(" ,;")
     note = re.sub(
-        r"(?:[,;]\s*|^)eCFR(?: current)?(?:,? (?:as )?displayed)?(?:,? (?:up to date )?as of .+)?\.?$",
+        rf"(?:[,;]\s*|^|\s+\(){builder.ECFR_FETCH_NOTE}.*$",
         "", note, flags=re.IGNORECASE,
     ).rstrip(" ,;")
     note = re.sub(r"(?:[,;]\s*|\s+|^)\(?(?:as read )?on (?:the )?access date\)?\.?$",

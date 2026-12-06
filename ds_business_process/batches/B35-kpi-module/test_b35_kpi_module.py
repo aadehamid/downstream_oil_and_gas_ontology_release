@@ -490,12 +490,15 @@ def test_k5_each_measure_is_a_measure_of_one_core_process(module, core, pending)
         if p["gap_process"] in b35.NO_PROPOSAL:
             assert not p["proposed_level"] and p["proposal"].startswith("none: decision pack 4, K-2"), p
             continue
-        assert p["proposed_level"] in {"L2", "L3", "L4", "L5"} and not p["proposal"], p
+        assert p["proposed_level"] in {"L0", "L1", "L2", "L3", "L4", "L5"} and not p["proposal"], p
         parent = p["proposed_parent"].casefold()
         if target := core_targets.get(p["gap_process"].casefold()):
             assert int(p["proposed_level"][1:]) == levels[p["gap_process"].casefold()], p
             direct_parent = core.value(target, SKOS.broader, any=False)
-            assert core.value(direct_parent, SKOS.prefLabel, any=False) == Literal(p["proposed_parent"], lang="en"), p
+            if direct_parent:
+                assert core.value(direct_parent, SKOS.prefLabel, any=False) == Literal(p["proposed_parent"], lang="en"), p
+            else:
+                assert not p["proposed_parent"] and p["proposed_level"] == "L0", p
         if parent in levels:
             assert int(p["proposed_level"][1:]) == levels[parent] + 1, p
     assert len({p["gap_process"] for p in pending if p["gap_process"] not in b35.NO_PROPOSAL}) == 25
@@ -504,6 +507,8 @@ def test_k5_each_measure_is_a_measure_of_one_core_process(module, core, pending)
     for p in pending:
         if p["gap_process"] in b35.NO_PROPOSAL:
             assert not p["parent_status"], p
+        elif not p["proposed_parent"]:
+            assert p["proposed_level"] == "L0" and not p["parent_status"], p
         elif p["proposed_parent"].casefold() in core_targets:
             assert p["parent_status"] == "core", p
         elif p["proposed_parent"].casefold() in gaps:
@@ -1006,6 +1011,17 @@ def test_reviewed_core_parent_takes_precedence_over_a_proposal():
     assert (resolved[0]["proposed_parent"], resolved[0]["parent_status"]) == ("Refining", "core")
     assert (resolved[2]["proposed_parent"], resolved[2]["parent_status"]) == ("Example Child", "target in this file")
 
+def test_existing_core_target_uses_its_canonical_label_and_parent():
+    core = labeled_core({"Enterprise": 0, "Manage Legal": 1, "Report on SEC Filings": 2})
+    target = URIRef("https://example.org/core/2")
+    core.add((target, SKOS.broader, URIRef("https://example.org/core/1")))
+    table = b35.gap_table(["Report on sec filings (L1 under Enterprise)", "Enterprise (L2 under Finance)"], core)
+    child = table["report on sec filings"]
+    assert (child["name"], child["level"], child["parent"]) == ("Report on SEC Filings", "L2", "Manage Legal")
+    root = b35.pending_row({"gap_process": "Enterprise", "measure_key": "fixture"}, table)
+    assert root["proposed_level"] == "L0" and root["proposed_parent"] == ""
+
+
 def test_refresh_separates_the_publisher_version_from_the_latest_read_date(monkeypatch):
     monkeypatch.syspath_prepend(str(HERE))
     import refresh_inputs
@@ -1029,6 +1045,11 @@ def test_refresh_separates_the_publisher_version_from_the_latest_read_date(monke
     ("Revision 2 on the access date", "Revision 2"),
     ("87 FR 63955; eCFR current, displayed up to date as of 11/30/2026", "87 FR 63955"),
     ("eCFR current as of 2026-12-02", ""),
+    ("eCFR text as of 2026-11-30", ""),
+    ("eCFR displayed as of 11/30/2026", ""),
+    ("eCFR as displayed", ""),
+    ("72 FR 41223; eCFR text as of 2026-11-30", "72 FR 41223"),
+    ("61 FR 7421 (eCFR current (title 17 up to date as of 11/30/2026))", "61 FR 7421"),
     ("eCFR current as accessed 2026-12-02", ""),
     ("eCFR current as displayed, accessed 2026-12-02", ""),
     ("live page, accessed 2026-12-02", ""),
