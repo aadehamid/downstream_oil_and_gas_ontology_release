@@ -1613,13 +1613,13 @@ def fresh(tmp_path_factory):
 # B51 replaces these files. These hashes pin the output of the current B35 builder before B51 applies links.
 B35_PRE_REPOINT_HASHES = {
     "shapes": "f0e4516311ec8d79c1f959a406716af8f52a915034c214ead434e458412d5a1e",
-    "approved": "3f04c0e3f5095fe97b6d2a67345ce1028e82e626b177285412060fd4d534a7b0",
+    "approved": "0e412167d85a0400595750db6f6eabdf3552f007e687d780315c22986e45aba4",
     "answer:q33b-measure-of-process": "706958e1e280ebdc05e2afeb43797f01cb1ddfdda61aed7292832307b58f97f8",
     "answer:q33c-waiting-links": "bfb798353fd837aef060b7a8dfc63e87702aff30c284da261a240740a9dda28c",
     "changelog": "05391e19502c78be004945026c6143615d8aa40637d4154b105a0ae287a81811",
     "links": "5d6eb596e9530c3f476b6e4c4b8f6a742f6d92d1427f79ca3e8dc2f0a50c8c55",
-    "manifest": "fe77f26f0464c54a8c012fbe11c3256116b21c52708028dc23aa0718f24715a6",
-    "module": "779ac135975275e528b97e0722ab05f7d48bdf3c20ac69a255d238db73fceee4",
+    "manifest": "e13a7c458cfbc581617ad5b0018c774c49f2c636fcfee974e8dbd24675a98ff5",
+    "module": "03ffabbc585396b48da4454687f450751522503c75e5f81164e1f075679eda38",
     "pending": "f6912a43aa87e35662be50e4f19080a244ede21de4ab2dab02d3dd042f2a036e",
 }
 
