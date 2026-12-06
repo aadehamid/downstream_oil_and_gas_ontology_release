@@ -6,7 +6,7 @@
 * Each key and each address is on one row only.
 * A source to confirm or replace is flagged: 1.2's partial, unverified, not-found and paywalled sources, APQC's
   framework (a crosswalk only), and the source author's answers 1.2 cites.
-* Every row of the survey register's two tables, and every batch's sources.csv, is read.
+* Every row of the survey register's two tables and batch source lists is read. B93 corrects three B91 records.
 * The build refuses a cited source that no list holds, an address on two rows, and a survey row it cannot read.
 * A surveyed standard that a batch's list also holds keeps its survey row, with its address on the batch's row
   (ISO 14224, batch B37, DSBP-DEC-0112), but only under a key named in `HANDOVER`; a batch key not named there that
@@ -99,9 +99,41 @@ def test_every_list_row_is_read(rows):
             assert canonical["address"] == shared["url"] and canonical["version"] == shared["version"]
             assert canonical["access_date"] == shared["access_date"]
             entries.remove(shared)
+        if location == reg.FEEDSTOCK_ORIGINAL:
+            entries = [entry for entry in entries if entry["key"] not in reg.FEEDSTOCK_CORRECTED_KEYS]
         assert listed[location] == len(entries)
     with reg.B6.open(newline="", encoding="utf-8") as fh:
         assert listed["batches/B6-sources/register.csv"] == len(list(csv.DictReader(fh)))
+
+
+def test_feedstock_filing_corrections_keep_current_and_original_provenance(rows):
+    path = reg.ROOT / reg.FEEDSTOCK_ORIGINAL
+    with path.open(newline="", encoding="utf-8") as stream:
+        originals = {row["key"]: row for row in csv.DictReader(stream)}
+    expected = {"valero-2022-feedstock-supply": ("valero-2022-feedstock-supply", "2023-02-23"),
+                "par-pacific-2021-refining": ("par-pacific-2021-refining", "2022-02-25"),
+                "vertex-equilon-2022-crude-supply": ("vertex-shell-2022-crude-feedstock-supply", "2022-04-26")}
+    for old_key, (new_key, date) in expected.items():
+        original = originals[old_key]
+        canonical, = (row for row in rows if row["address"] == original["url"])
+        assert canonical["key"] == new_key
+        assert canonical["listed_in"] == reg.FEEDSTOCK_CORRECTION
+        assert canonical["issued"] == date and original["issued"] != date
+        assert canonical["note"] == f"Corrects {old_key} in {reg.FEEDSTOCK_ORIGINAL}."
+
+
+def test_feedstock_correction_cannot_take_over_a_different_source(tmp_path, monkeypatch):
+    batches = tmp_path / "batches"
+    for relative in (reg.FEEDSTOCK_ORIGINAL, reg.FEEDSTOCK_CORRECTION):
+        target = tmp_path / relative
+        target.parent.mkdir(parents=True)
+        target.write_bytes((reg.ROOT / relative).read_bytes())
+    path = tmp_path / reg.FEEDSTOCK_CORRECTION
+    content = path.read_text(encoding="utf-8")
+    path.write_text(content.replace("/ex10-12.htm", "/ex10-13.htm"), encoding="utf-8")
+    monkeypatch.setattr(reg, "BATCHES", batches)
+    with pytest.raises(ValueError, match="must match the original source address in B91"):
+        reg._batch_rows()
 
 
 def test_a_cited_source_in_no_list_is_refused(core):

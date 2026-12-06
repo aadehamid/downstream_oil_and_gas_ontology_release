@@ -38,9 +38,9 @@ The sources DS_Business_Process lists and cites, in one place. `build_source_reg
 | `batches/B87-nomination-information-flow/sources.csv` | 3 |
 | `batches/B89-fuel-ethanol-production/sources.csv` | 3 |
 | `batches/B90-plant-dispatch/sources.csv` | 4 |
-| `batches/B91-feedstock-arrival-sources/sources.csv` | 5 |
+| `batches/B91-feedstock-arrival-sources/sources.csv` | 2 |
 | `batches/B92-marketing-boundaries/sources.csv` | 2 |
-| `batches/B93-feedstock-evidence-scope/sources.csv` | 1 |
+| `batches/B93-feedstock-evidence-scope/sources.csv` | 4 |
 | `batches/B94-supplier-performance/sources.csv` | 3 |
 | `batches/B6-sources/register.csv` | 47 |
 | `foundations/survey-register.md` | 31 |

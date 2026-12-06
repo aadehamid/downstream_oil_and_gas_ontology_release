@@ -1,6 +1,7 @@
 """Verify source scope and metadata for the feedstock branch."""
 
 import csv
+import hashlib
 import importlib.util
 from pathlib import Path
 import subprocess
@@ -26,31 +27,40 @@ SNAPSHOT_FILES = {
 }
 
 
-def snapshot(path):
-    relative = path.relative_to(PROJECT.parent).as_posix()
-    return subprocess.check_output(
-        ["git", "--no-replace-objects", "show", f"7f417b46fd17a7556dc4e8f98b0106495fff216d:{relative}"], cwd=PROJECT.parent,
-    )
-
-
-def test_the_feedstock_snapshot_is_what_the_script_writes(tmp_path):
-    paths = {flag: tmp_path / file.name for flag, file in SNAPSHOT_FILES.items()}
+@pytest.fixture(scope="module")
+def fixture_paths(tmp_path_factory):
+    directory = tmp_path_factory.mktemp("b91")
+    paths = {flag: directory / file.name for flag, file in SNAPSHOT_FILES.items()}
     arguments = [value for flag, path in paths.items() for value in (flag, str(path))]
     subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *arguments], check=True)
-    for flag, path in paths.items():
-        assert path.read_bytes() == snapshot(SNAPSHOT_FILES[flag]), path.name
+    return paths
 
 
-def test_primary_evidence_supports_feedstock_planning_without_product_terminal_guidance():
+def test_the_feedstock_snapshot_is_what_the_script_writes(fixture_paths):
+    paths = fixture_paths
+    # Snapshot recorded at 7f417b4, before later Core changes.
+    expected = {
+        "core.ttl": "1b3ef848af5cef11d4e4db3fc4f8ad0a793497cdc1adbad77aa68a6f2ad07681",
+        "core-process-map.csv": "e9d1e04448807aa15c21987164606b5c63b63e02bd2ee474ead13e04f4a25ac8",
+        "core-approved.txt": "232a9a3bb86cd148791ddb6d98bc4728bc701a6ab61ea3ccd14fee890ad25148",
+        "core-term-map.csv": "2348870649aea4c4208097ba757bc750d3729e5b7007d3daee6592a4a9aa2a91",
+        "core-source-map.csv": "9419f2b14258f38b1115eba52676b2c675487e73b4137f62b848d1506a598fe1",
+        "core-fact-map.csv": "525a413be1ee59c1e69c0c6bf5c23ae66ea9eaa6afed090686764ba4d781dbc3",
+        "core-removals.txt": "05f7df059e6bee94fd0c9e381dfb60f4ea917d075a216b60bb770c8aa70311f4",
+    }
+    assert {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in paths.values()} == expected
+
+
+def test_primary_evidence_supports_feedstock_planning_without_product_terminal_guidance(fixture_paths):
     with (HERE / "sources.csv").open(newline="", encoding="utf-8") as stream:
         sources = {row["key"]: row for row in csv.DictReader(stream)}
-    graph = Graph().parse(PROJECT / "ontology/core/core.ttl")
+    graph = Graph().parse(fixture_paths["--out"])
     expected = {
         "imo-green-voyage-oil-terminal-call": ("DSBP-P-000373",),
         "src-berth-regulations-2021": ("DSBP-P-000373",),
         "valero-2022-feedstock-supply": ("DSBP-P-000374",),
         "par-pacific-2021-refining": ("DSBP-P-000374",),
-        "vertex-shell-2022-crude-feedstock-supply": ("DSBP-P-000374",),
+        "vertex-equilon-2022-crude-supply": ("DSBP-P-000374",),
     }
     assert set(sources) == set(expected)
     expected_links = {
@@ -80,13 +90,13 @@ def test_primary_evidence_supports_feedstock_planning_without_product_terminal_g
         assert set(graph.objects(DS[f"process/{ident}"], DCTERMS.source)) == links
 
 
-def test_core_changes_only_the_recorded_feedstock_evidence():
-    before = subprocess.check_output(
-        ["git", "--no-replace-objects", "show", "ce7e9c7d2ac596f987b59d8ecf58d314f0e4a0d0:ds_business_process/ontology/core/core.ttl"],
-        cwd=PROJECT.parent, text=True, encoding="utf-8",
-    )
-    old = Graph().parse(data=before, format="turtle")
-    new = Graph().parse(data=snapshot(SNAPSHOT_FILES["--out"]), format="turtle")
+def test_core_changes_only_the_recorded_feedstock_evidence(tmp_path, fixture_paths):
+    previous = HERE.parent / "B90-plant-dispatch" / "build_candidate.py"
+    paths = {flag: tmp_path / file.name for flag, file in SNAPSHOT_FILES.items()}
+    arguments = [value for flag, path in paths.items() for value in (flag, str(path))]
+    subprocess.run([sys.executable, str(previous), *arguments], check=True)
+    old = Graph().parse(paths["--out"])
+    new = Graph().parse(fixture_paths["--out"])
     with (HERE / "sources.csv").open(newline="", encoding="utf-8") as stream:
         sources = {URIRef(row["url"]) for row in csv.DictReader(stream)}
 

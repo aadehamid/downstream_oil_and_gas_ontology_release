@@ -1,2 +1,5 @@
 key,url,title,publisher,version,issued,access_date,tier,kind
 src-berth-regulations-2023,https://src.com.sg/wp-content/uploads/2023/01/SRCBerthRegulations2023.pdf,Berth Regulations,Singapore Refining Company Private Limited,January 2023 edition,2023-01,2026-12-06,2,operator publication
+valero-2022-feedstock-supply,https://www.sec.gov/Archives/edgar/data/1035002/000103500223000027/vlo-20221231.htm,Valero Energy Corporation Form 10-K,Valero Energy Corporation,Form 10-K for the fiscal year ended 2022-12-31,2023-02-23,2026-12-06,2,operator filing
+par-pacific-2021-refining,https://www.sec.gov/Archives/edgar/data/821483/000082148322000017/parr-20211231.htm,"Par Pacific Holdings, Inc. Form 10-K","Par Pacific Holdings, Inc.",Form 10-K for the fiscal year ended 2021-12-31,2022-02-25,2026-12-06,2,operator filing
+vertex-shell-2022-crude-feedstock-supply,https://www.sec.gov/Archives/edgar/data/890447/000158069522000039/ex10-12.htm,Crude Oil & Hydrocarbon Feedstock Supply Agreement,Shell Trading (US) Company and Vertex Refining Alabama LLC,"Exhibit 10.12 to Form 8-K/A, SEC accession 0001580695-22-000039",2022-04-26,2026-12-06,2,operator contract

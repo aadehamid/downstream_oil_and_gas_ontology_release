@@ -1,6 +1,7 @@
 """Check that Marketing evidence changes the definition and preserves the tree."""
 
 import csv
+import hashlib
 from pathlib import Path
 import subprocess
 import sys
@@ -27,13 +28,17 @@ def test_marketing_build_reproduces_its_recorded_snapshot(tmp_path):
     paths = {flag: tmp_path / file.name for flag, file in SNAPSHOT_FILES.items()}
     arguments = [value for flag, path in paths.items() for value in (flag, str(path))]
     subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *arguments], check=True)
-    for flag, path in paths.items():
-        relative = SNAPSHOT_FILES[flag].relative_to(PROJECT.parent).as_posix()
-        expected = subprocess.check_output(
-            ["git", "--no-replace-objects", "show", f"321342414ff98f335a6d509e1149a5919446dae8:{relative}"],
-            cwd=PROJECT.parent,
-        )
-        assert path.read_bytes() == expected, path.name
+    # Snapshot recorded at 3213424, before later Core changes.
+    expected = {
+        "core.ttl": "51f43d8458a276915af3b11adcbfd34fd82ccc4fbbe0c5cd70f40ba31cf95fc2",
+        "core-process-map.csv": "3f3d8528582d1efd2485c477a105f773e6f7597da412debe5ee8eaa9f3770ac0",
+        "core-approved.txt": "c752db3f94b5310b1c49784c7044a70ee0ff834914cebe38e819701067707abd",
+        "core-term-map.csv": "2348870649aea4c4208097ba757bc750d3729e5b7007d3daee6592a4a9aa2a91",
+        "core-source-map.csv": "9419f2b14258f38b1115eba52676b2c675487e73b4137f62b848d1506a598fe1",
+        "core-fact-map.csv": "525a413be1ee59c1e69c0c6bf5c23ae66ea9eaa6afed090686764ba4d781dbc3",
+        "core-removals.txt": "05f7df059e6bee94fd0c9e381dfb60f4ea917d075a216b60bb770c8aa70311f4",
+    }
+    assert {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in paths.values()} == expected
 
 
 def test_marketing_keeps_its_children_and_cites_independent_channel_evidence():

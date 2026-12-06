@@ -39,6 +39,14 @@ B6 = BATCHES / "B6-sources" / "register.csv"
 SURVEY = ROOT / "foundations" / "survey-register.md"
 # A batch may take ownership of the same address only when the survey and batch cite the same item.
 HANDOVER = {"iso-14224-2016"}
+FEEDSTOCK_ORIGINAL = "batches/B91-feedstock-arrival-sources/sources.csv"
+FEEDSTOCK_CORRECTION = "batches/B93-feedstock-evidence-scope/sources.csv"
+# B93 corrects the metadata for these publications. B91 remains the historical batch input.
+FEEDSTOCK_CORRECTED_KEYS = {
+    "valero-2022-feedstock-supply": "valero-2022-feedstock-supply",
+    "par-pacific-2021-refining": "par-pacific-2021-refining",
+    "vertex-equilon-2022-crude-supply": "vertex-shell-2022-crude-feedstock-supply",
+}
 CORE = ROOT / "ontology" / "core" / "core.ttl"
 OUT_CSV = HERE / "sources.csv"
 OUT_MD = HERE / "sources.md"
@@ -83,6 +91,16 @@ def _batch_rows() -> list[dict]:
                       "tier": r["tier"], "kind": r["kind"], "listed_in": f"batches/{path.parent.name}/sources.csv",
                       "status": "read"}
                      for r in csv.DictReader(fh)]
+    by_location = {(row["listed_in"], row["key"]): row for row in rows}
+    if len(by_location) != len(rows):
+        raise ValueError("A batch source file contains a repeated key.")
+    for old_key, new_key in FEEDSTOCK_CORRECTED_KEYS.items():
+        original = by_location.get((FEEDSTOCK_ORIGINAL, old_key))
+        correction = by_location.get((FEEDSTOCK_CORRECTION, new_key))
+        if original is None or correction is None or original["address"] != correction["address"]:
+            raise ValueError(f"Feedstock correction {new_key} must match the original source address in B91.")
+        correction["note"] = f"Corrects {old_key} in {FEEDSTOCK_ORIGINAL}."
+        rows.remove(original)
     return rows
 
 
