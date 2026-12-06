@@ -47,7 +47,7 @@ The sources DS_Business_Process lists and cites, in one place. `build_source_reg
 
 | Key | Title | Status | Citations | Why it is flagged |
 |---|---|---|---|---|
-| `src-ei-hm32-001` | HM 32. Guide to hydrocarbon management at petroleum product marketing and distribution terminals | verified-paywalled | 32 | Its text is sold or for members, so only the publisher's page for it was read; check V6 counts it, but the claims it is cited for were not read in it |
+| `src-ei-hm32-001` | HM 32. Guide to hydrocarbon management at petroleum product marketing and distribution terminals | verified-paywalled | 29 | Its text is sold or for members, so only the publisher's page for it was read; check V6 counts it, but the claims it is cited for were not read in it |
 | `src-ascm-cscp-001` | CSCP Exam Content Manual | unverified | 23 | Its page refused an automated read, so the core gives it no access date; check V6 does not count it as the public source a new or changed definition needs |
 | `src-orp-dpsc-001` | Integrated planning of downstream petroleum supply chain: a multi-objective stochastic approach | unverified | 22 | Its page refused an automated read, so the core gives it no access date; check V6 does not count it as the public source a new or changed definition needs |
 | `src-pmpa-001` | Petroleum Marketing Practices Act, 15 U.S.C. 2801 et seq. | unverified | 18 | Its page refused an automated read, so the core gives it no access date; check V6 does not count it as the public source a new or changed definition needs |
