@@ -1,15 +1,31 @@
-# Q45. A run can use inputs that did not contribute to a particular output.
+# Q45. Follow derivation recorded for each reported output version.
 PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
 PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?report ?measure ?output ?run ?input ?asset WHERE {
-  ?report a dsbp:ReportedMeasure ; dsbp:reportsMeasure ?measure ; dsbp:reportedVersion ?output .
-  OPTIONAL { ?output prov:wasGeneratedBy ?run . }
+  ?report a/rdfs:subClassOf* dsbp:ReportedMeasure ; dsbp:reportsMeasure ?measure ; dsbp:reportedVersion ?output .
+  ?output a/rdfs:subClassOf* prov:Entity .
+  FILTER(isIRI(?report) && isIRI(?measure) && isIRI(?output))
   OPTIONAL {
-    { ?output prov:wasDerivedFrom ?input . }
+    ?output prov:wasGeneratedBy ?run .
+    FILTER(isIRI(?run))
+  }
+  OPTIONAL {
+    { ?output (prov:wasDerivedFrom|prov:wasRevisionOf|prov:wasQuotedFrom|prov:hadPrimarySource) ?input . }
     UNION {
-      ?output prov:qualifiedDerivation ?derivation ; prov:wasGeneratedBy ?run .
-      ?derivation a prov:Derivation ; prov:entity ?input ; prov:hadActivity ?run .
+      ?output (prov:qualifiedDerivation|prov:qualifiedRevision|prov:qualifiedQuotation|prov:qualifiedPrimarySource) ?derivation .
+      ?derivation prov:entity ?input .
+      FILTER EXISTS {
+        VALUES ?kind { prov:Derivation prov:Revision prov:Quotation prov:PrimarySource }
+        ?derivation a/rdfs:subClassOf* ?kind .
+      }
+      FILTER NOT EXISTS {
+        ?derivation prov:hadActivity ?activity .
+        FILTER NOT EXISTS { ?output prov:wasGeneratedBy ?activity }
+      }
     }
-    ?input a prov:Entity ; dsbp:versionOf ?asset .
+    ?input a/rdfs:subClassOf* prov:Entity ; dsbp:versionOf ?asset .
+    ?asset a/rdfs:subClassOf* dsbp:DataObject .
+    FILTER(isIRI(?input) && isIRI(?asset) && !sameTerm(?output, ?input))
   }
 }

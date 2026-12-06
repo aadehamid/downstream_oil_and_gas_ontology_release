@@ -5,7 +5,7 @@ from pathlib import Path
 
 from pyshacl import validate
 from rdflib import BNode, Graph, Literal, Namespace
-from rdflib.namespace import DCTERMS, RDF, SH
+from rdflib.namespace import DCTERMS, RDF, RDFS, SH
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
@@ -31,6 +31,20 @@ def test_reported_measure_lineage_requires_a_derivation_for_each_input():
     association = graph.value(EX.publishedOutput, PROV.qualifiedDerivation)
     graph.set((association, PROV.hadActivity, EX.differentRun))
     assert EX.qualifiedInput not in {row.input for row in graph.query(query)}
+    graph.remove((association, PROV.hadActivity, None))
+    graph.set((association, RDF.type, EX.RecordedRevision))
+    graph.add((EX.RecordedRevision, RDFS.subClassOf, PROV.Revision))
+    assert answers() == expected
+    graph.remove((EX.publishedOutput, PROV.qualifiedDerivation, association))
+    graph.add((EX.publishedOutput, PROV.qualifiedRevision, association))
+    assert answers() == expected
+
+    unnamed = BNode()
+    graph.add((unnamed, RDF.type, PROV.Entity))
+    graph.add((unnamed, Namespace("https://w3id.org/ds-bp/ontology/").versionOf, EX.sourceAsset))
+    graph.add((EX.publishedOutput, PROV.wasDerivedFrom, unnamed))
+    graph.add((EX.publishedOutput, PROV.wasDerivedFrom, EX.publishedOutput))
+    assert answers() == expected
     graph.add((EX.otherOutput, PROV.wasDerivedFrom, EX.otherInput))
     assert any(row.report == EX.untracedReport and row.input == EX.otherInput for row in graph.query(query))
 
@@ -124,7 +138,12 @@ def test_direct_source_system_impact_requires_recorded_version_derivation():
     assert answers() == sorted(expected)
     graph.remove((derivation, RDF.type, PROV.Derivation))
     assert len(answers()) == 1
-    graph.add((derivation, RDF.type, PROV.Derivation))
+    graph.add((derivation, RDF.type, ex.RecordedRevision))
+    graph.add((ex.RecordedRevision, RDFS.subClassOf, PROV.Revision))
+    assert answers() == sorted(expected)
+    graph.remove((ex.quantityVersion, PROV.qualifiedDerivation, derivation))
+    graph.add((ex.quantityVersion, PROV.qualifiedRevision, derivation))
+    assert answers() == sorted(expected)
     graph.add((ex.quantityVersion, PROV.wasDerivedFrom, ex.meteringSnapshot))
     assert answers() == sorted(expected)
     assert len(answers(query.replace("SELECT DISTINCT", "SELECT"))) == 3
@@ -136,4 +155,8 @@ def test_direct_source_system_impact_requires_recorded_version_derivation():
     graph.set((ex.balanceVersion, PROV.wasDerivedFrom, ex.otherSnapshot))
     assert {row.databaseVersion for row in graph.query(query)} == {ex.meteringSnapshot, ex.otherSnapshot}
     graph.remove((ex.meteringDatabase, dsbp.standsFor, ex.meteringSystem))
+    assert not answers()
+    unnamed_system = BNode()
+    graph.add((unnamed_system, RDF.type, dsbp.System))
+    graph.add((ex.meteringDatabase, dsbp.standsFor, unnamed_system))
     assert not answers()
