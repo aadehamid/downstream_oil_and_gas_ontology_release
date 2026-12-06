@@ -59,3 +59,30 @@ def test_observed_impact_distinguishes_direct_derivation_from_reachability():
     assert answers() == expected
     graph.add((EX.downstreamAsset, DCTERMS.replaces, EX.otherAsset))
     assert answers() == expected
+
+
+
+def test_direct_source_system_impact_requires_recorded_version_derivation():
+    root = PROJECT / "regression"
+    name = "q47b-direct-source-system-impact"
+    ex = Namespace("https://example.org/source-system-impact/")
+    dsbp = Namespace("https://w3id.org/ds-bp/ontology/")
+    graph = Graph().parse(PROJECT / "ontology/technical-graph/technical-graph.ttl")
+    graph.parse(HERE / "fixtures/source-system-impact.ttl")
+    shapes = Graph().parse(PROJECT / "ontology/technical-graph/technical-graph-shapes.ttl")
+    conforms, _, report = validate(graph, shacl_graph=shapes, inference="none")
+    assert conforms, report
+    query = (root / "queries" / f"{name}.rq").read_text(encoding="utf-8")
+    with (root / "answers" / f"{name}.csv").open(newline="", encoding="utf-8") as stream:
+        expected = {tuple(row.values()) for row in csv.DictReader(stream)}
+
+    def answers():
+        return {tuple(map(str, row)) for row in graph.query(query)}
+
+    assert len(expected) == 2 and answers() == expected
+    graph.add((ex.quantityVersion, PROV.wasDerivedFrom, ex.meteringSnapshot))
+    assert answers() == expected
+    graph.set((ex.balanceVersion, PROV.wasDerivedFrom, ex.otherSnapshot))
+    assert {row.databaseVersion for row in graph.query(query)} == {ex.meteringSnapshot, ex.otherSnapshot}
+    graph.remove((ex.meteringDatabase, dsbp.standsFor, ex.meteringSystem))
+    assert not answers()

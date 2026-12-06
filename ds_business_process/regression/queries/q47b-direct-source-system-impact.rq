@@ -1,0 +1,14 @@
+# Q47. Which output versions directly derive from a recorded database version for a source system?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?system ?database ?databaseVersion ?affectedAsset ?affectedVersion WHERE {
+  ?database a/rdfs:subClassOf* dsbp:SourceDatabase ; dsbp:standsFor ?system .
+  ?system a/rdfs:subClassOf* dsbp:System .
+  ?databaseVersion a/rdfs:subClassOf* prov:Entity ; dsbp:versionOf ?database .
+  ?affectedVersion a/rdfs:subClassOf* prov:Entity ; dsbp:versionOf ?affectedAsset ;
+      (prov:wasDerivedFrom|prov:qualifiedDerivation/prov:entity) ?databaseVersion .
+  ?affectedAsset a/rdfs:subClassOf* dsbp:DataObject .
+  FILTER(!sameTerm(?affectedVersion, ?databaseVersion))
+}

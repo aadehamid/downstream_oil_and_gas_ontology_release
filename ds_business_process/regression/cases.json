@@ -252,6 +252,12 @@
       "batches/B62-technical-graph/fixtures/refresh-outcomes.ttl"
     ]
   },
+  "source-system-impact": {
+    "modules": ["system", "technical-graph"],
+    "queries": ["q47b-direct-source-system-impact"],
+    "default_graph_shapes": ["technical-graph"],
+    "fixtures": ["batches/B62-technical-graph/fixtures/source-system-impact.ttl"]
+  },
   "deployment": {
     "modules": [
       "core",

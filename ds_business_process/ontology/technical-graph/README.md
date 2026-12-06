@@ -12,7 +12,7 @@ Use the [process-run profile](../../profiles/process-run/README.md) when a deplo
 4. Give each evaluated quality assertion an observation. The latest refresh query uses the latest completed run that wrote the asset and belongs to its recorded builder. It distinguishes observed failures, unknown evaluations and missing checks.
 5. If a deployment records a replacement, use `dcterms:replaces` and check the replacement links for cycles.
 
-The lineage tests distinguish recorded direct derivation from downstream reachability. Q71 reads declared replacement links. Q72 reads the designated builder. Q71b tests cycle detection by adding the broken replacement fixture to the valid asset transition example. The valid example returns no cycle rows. The lineage and refresh fixtures exercise observed runs. [Lineage and refresh fixtures](../../batches/B62-technical-graph/README.md) · [Replacement and builder questions](../../batches/B62-technical-graph/README.md#replacement-and-designated-builders)
+The lineage tests distinguish recorded direct derivation from downstream reachability. Q47b traces direct derivation from a recorded database version to an output and names the source system. Q71 reads declared replacement links. Q72 reads the designated builder. Q71b tests cycle detection by adding the broken replacement fixture to the valid asset transition example. The valid example returns no cycle rows. The lineage and refresh fixtures exercise observed runs. [Lineage and refresh fixtures](../../batches/B62-technical-graph/README.md) · [Replacement and builder questions](../../batches/B62-technical-graph/README.md#replacement-and-designated-builders)
 
 ## Compare a deployment with its design
 

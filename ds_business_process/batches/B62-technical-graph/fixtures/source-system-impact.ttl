@@ -1,0 +1,26 @@
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix ex: <https://example.org/source-system-impact/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+ex:meteringSystem a dsbp:System .
+ex:meteringDatabase a dsbp:SourceDatabase ; dsbp:standsFor ex:meteringSystem .
+ex:meteringSnapshot a prov:Entity ; dsbp:versionOf ex:meteringDatabase .
+ex:otherSnapshot a prov:Entity ; dsbp:versionOf ex:meteringDatabase .
+
+ex:balanceTable a dsbp:Table .
+ex:balanceVersion a prov:Entity ; dsbp:versionOf ex:balanceTable ;
+    prov:wasGeneratedBy ex:refresh ; prov:wasDerivedFrom ex:meteringSnapshot .
+
+ex:quantityTable a dsbp:Table .
+ex:quantityVersion a prov:Entity ; dsbp:versionOf ex:quantityTable ;
+    prov:wasGeneratedBy ex:refresh ;
+    prov:qualifiedDerivation [ a prov:Derivation ; prov:entity ex:meteringSnapshot ] .
+
+ex:varianceTable a dsbp:Table .
+ex:varianceVersion a prov:Entity ; dsbp:versionOf ex:varianceTable ;
+    prov:wasDerivedFrom ex:balanceVersion .
+
+ex:calendarTable a dsbp:Table .
+ex:calendarVersion a prov:Entity ; dsbp:versionOf ex:calendarTable ;
+    prov:wasGeneratedBy ex:refresh .
+ex:refresh a prov:Activity ; prov:used ex:meteringSnapshot, ex:otherSnapshot .

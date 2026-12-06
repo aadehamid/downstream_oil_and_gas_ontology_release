@@ -1,0 +1,3 @@
+system,database,databaseVersion,affectedAsset,affectedVersion
+https://example.org/source-system-impact/meteringSystem,https://example.org/source-system-impact/meteringDatabase,https://example.org/source-system-impact/meteringSnapshot,https://example.org/source-system-impact/balanceTable,https://example.org/source-system-impact/balanceVersion
+https://example.org/source-system-impact/meteringSystem,https://example.org/source-system-impact/meteringDatabase,https://example.org/source-system-impact/meteringSnapshot,https://example.org/source-system-impact/quantityTable,https://example.org/source-system-impact/quantityVersion

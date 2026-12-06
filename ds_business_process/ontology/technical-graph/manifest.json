@@ -44,7 +44,8 @@
       "q46a-latest-recorded-refresh"
     ],
     "47": [
-      "q47a-observed-technical-impact"
+      "q47a-observed-technical-impact",
+      "q47b-direct-source-system-impact"
     ]
   }
 }
