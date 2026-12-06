@@ -248,8 +248,8 @@ def test_controlled_values_target_objects_and_use_the_right_scheme(profile, prop
     member = next(data.subjects(SKOS.inScheme, scheme))
     isolated += (triple for triple in data if triple[0] == member)
     isolated.add((owner, predicate, member))
-    options = {"shacl_graph": shapes, "use_shapes": [str(target)], "inference": "none"}
-    ok, _, message = validate(isolated, **options)
+    options = {"shacl_graph": shapes, "inference": "none"}
+    ok, _, message = validate(isolated, focus_nodes=[str(member)], **options)
     assert ok, message
 
     other = DSBP["cadence/weekly"] if scheme != DSBP.Cadence else DSBP["planning-level/strategic"]
@@ -257,7 +257,7 @@ def test_controlled_values_target_objects_and_use_the_right_scheme(profile, prop
     assert (other, SKOS.inScheme, other_scheme) in core
     isolated.set((owner, predicate, other))
     isolated.add((other, SKOS.inScheme, other_scheme))
-    ok, report, message = validate(isolated, **options)
+    ok, report, message = validate(isolated, focus_nodes=[str(other)], **options)
     assert not ok, message
     assert any((result, SH.focusNode, other) in report
                and (result, SH.resultPath, SKOS.inScheme) in report
