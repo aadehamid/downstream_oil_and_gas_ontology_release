@@ -94,6 +94,22 @@ def predecessor_processes():
     return reconciled
 
 
+def test_curated_predecessor_identity_map_matches_core_migration(predecessor_processes):
+    path = Path("business_architecture/ontology/build/output/step2-identity-map.json")
+    identities = json.loads(predecessor(path))
+    predecessor_iris = {identity["uri"] for identity in identities}
+    assert len(identities) == len(predecessor_iris) == 707
+    assert len({identity["slug"] for identity in identities}) == len(identities)
+    assert predecessor_iris == {row["baseline_iri"] for _, _, row in predecessor_processes}
+    by_iri = {row["baseline_iri"]: (original, row) for _, original, row in predecessor_processes}
+    for identity in identities:
+        original, disposition = by_iri[identity["uri"]]
+        assert identity["skos_notation"] == original.get("id")
+        assert identity["deprecated"] == original.get("deprecated", False)
+        if identity["deprecated"]:
+            assert disposition["status"] in {"excluded", "deprecated"}
+
+
 def test_every_predecessor_map_node_and_gap_target_has_one_core_disposition(predecessor_processes):
     active = {
         row["iri"] for _, row in located_nodes(json.loads((PROJECT / "process-authority" / TREE).read_text(encoding="utf-8")))
