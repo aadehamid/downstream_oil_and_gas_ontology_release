@@ -714,11 +714,24 @@ def test_k8_fails_without_the_declared_party_source_records(module, core, resear
 
 def test_k8_every_cited_source_is_complete_and_rests_on_checked_evidence(module, source_records, research, ids):
     assert k8(module, source_records, research, ids) == []
-    snippet_only = {"minimum-volume-commitment", "third-party-purchase-volume"}
-    quotes = {r["id"]: r for r in read_csv(HERE / "quotes.csv")}
-    for r in research:
-        if r["key"] in snippet_only:
-            assert not [i for i in b35.evidence_ids(r["evidence"]) if quotes.get(i, {}).get("verdict") in CHECKED]
+
+
+@pytest.mark.parametrize(("key", "evidence", "category", "scope"), (
+    ("minimum-volume-commitment", ("B35-V1", "B35-V2", "B35-V3"), "non-additive", "actual throughput"),
+    ("third-party-purchase-volume", ("B35-V4", "B35-V5", "B35-V6", "B35-V7"), "semi-additive",
+     "physical receipt and daily rates distinct"),
+))
+def test_purchase_and_commitment_volumes_use_opened_primary_evidence(module, ids, key, evidence, category, scope):
+    measure = by_key(module, ids)[key]
+    receipts = {row["id"]: row for row in read_csv(HERE / "volume-evidence.csv")}
+    quotes = b35.read_quotes()
+    reviewed = [receipts[identifier] for identifier in evidence]
+    assert all(quotes[row["id"]] == row and b35.checked_passage(row) for row in reviewed)
+    assert set(module.objects(measure, DCTERMS.source)) == {URIRef(row["url"]) for row in reviewed}
+    assert set(module.objects(measure, DS.unitOfMeasure)) == {Literal("barrels")}
+    assert set(module.objects(measure, DS.additivity)) == {DS[f"additivity/{category}"]}
+    assert any(scope in str(note) for note in module.objects(measure, SKOS.scopeNote))
+    assert not any("search-result excerpts only" in str(note) for note in module.objects(measure, SKOS.editorialNote))
 
 
 def test_k8_fails_on_a_copy_citing_a_failed_row_or_an_incomplete_record(module, source_records, research, ids):
@@ -869,7 +882,7 @@ def test_refresh_keeps_the_rechecked_phmsa_passage_and_source_date(tmp_path, mon
 
     scratch_batch = tmp_path / "batch"
     copytree(HERE / "inputs", scratch_batch / "inputs")
-    for name in ("opened-rows.csv", "population-method.csv", "publication-versions.csv"):
+    for name in ("opened-rows.csv", "population-method.csv", "volume-evidence.csv", "publication-versions.csv"):
         copyfile(HERE / name, scratch_batch / name)
     monkeypatch.setattr(refresh_inputs, "HERE", scratch_batch)
 
@@ -1357,9 +1370,9 @@ def test_the_manifest_names_the_core_and_hashes_its_files(outputs):
     }
     assert "Publisher terms govern the quoted passages." in m["quotations"]
     assert "stay outside the package" in m["quotations"]
-    for name in ("quotes.csv", "opened-rows.csv", "population-method.csv", "rechecked-rows.csv"):
+    for name in ("quotes.csv", "opened-rows.csv", "population-method.csv", "rechecked-rows.csv", "volume-evidence.csv"):
         assert name in m["quotations"]
-    assert m["decisions"] == [b35.DECISION, b35.POPULATION_DECISION]
+    assert m["decisions"] == [b35.DECISION, b35.POPULATION_DECISION, b35.VOLUME_DECISION]
     assert "proposed_decisions" not in m
     assert b35.POPULATION_DECISION not in m["release_gate"]
     assert m["requires"]["party"]["path"] == "ds_business_process/ontology/party/party.ttl"
@@ -1446,13 +1459,13 @@ def fresh(tmp_path_factory):
 # B51 replaces these files. These hashes pin the output of the current B35 builder before B51 applies links.
 B35_PRE_REPOINT_HASHES = {
     "shapes": "f0e4516311ec8d79c1f959a406716af8f52a915034c214ead434e458412d5a1e",
-    "approved": "6cef111f2fd42f7b7e92c0c3e9c75539d66af069b5de492bad09f6ae7dc2a6f9",
+    "approved": "5df32aab97e0ec23a4dc30c3f1977843e44c67fa83ebb34521cda42e2775b304",
     "answer:q33b-measure-of-process": "6c7b1c45ac6e2eb7cf124cc5242e5a0ed1f0efd99d17f9f14be9e928f9258c02",
     "answer:q33c-waiting-links": "bfb798353fd837aef060b7a8dfc63e87702aff30c284da261a240740a9dda28c",
     "changelog": "d72374f0a1993ba27a5aaf3be610e245898d0daf3406a7446c8decfddaf3ec2f",
     "links": "214cb1f1392c39005e522395846e749f2eb4a39a5fe7dd4433fae173cec1e5d6",
-    "manifest": "db5ad00e95732826d31e697d59be9c9806875fc446de5db64b42278ac804a46d",
-    "module": "15a11ba8367786067e434762c4f388c3466fb6f7270d5cf60c49d3c08eb84401",
+    "manifest": "249c4b7cf1512b847be85ff563102900ed2d262553d1ba7ef759be76a7deea5c",
+    "module": "85bf5063301320675974cb73fe0c0e1b1d702cc4de41ead5db39252ae4a6356a",
     "pending": "f6912a43aa87e35662be50e4f19080a244ede21de4ab2dab02d3dd042f2a036e",
 }
 

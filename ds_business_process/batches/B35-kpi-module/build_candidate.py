@@ -52,6 +52,7 @@ import dsbp_checks as d  # noqa: E402
 
 DECISION = "DSBP-DEC-0110"
 POPULATION_DECISION = "DSBP-DEC-0151"
+VOLUME_DECISION = "DSBP-DEC-0199"
 MODULE = "kpi"
 OLD_NS = d.module_namespace(MODULE)
 BASELINE = d.MODULE_BASELINES[MODULE]
@@ -133,6 +134,8 @@ ADDED_EVIDENCE = {
     "refining-margin-per-barrel": ["B35-R1b", "B35-R1c", "B35-R2a", "B35-R2b", "B35-R4a", "B35-R4b"],
     "crude-unit-utilization": ["B35-U2a", "B35-U2b"],
     "underground-storage-tanks": ["WA36"],
+    "minimum-volume-commitment": ["B35-V1", "B35-V2", "B35-V3"],
+    "third-party-purchase-volume": ["B35-V4", "B35-V5", "B35-V6", "B35-V7"],
 }
 # A role whose evidence falls below the rule leaves the measure (decision pack 2): crude unit utilization's typical-KPI
 # role has two companies' headline reports quoted (one opened page failed, one company reports no rate).
@@ -166,6 +169,18 @@ COMPONENT_FIXES = {
 SCOPE_NOTES = {"work-related-fatalities": "BLS counts fatal work injuries. The ISSB's July 2025 proposal for the SASB "
                                           "standard would ask for the count for employees and contract workers, "
                                           "illness included.",
+               "minimum-volume-commitment": (
+                   "Record the agreement, service scope, commodity and commitment period. A contract may state its "
+                   "threshold as an average volume per day. Preserve that rate and use a period volume only when "
+                   "the agreement supplies a basis for conversion. Keep actual throughput, capacity, committed "
+                   "revenue and shortfall charges separate."
+               ),
+               "third-party-purchase-volume": (
+                   "Count purchases by buyer, commodity and reporting period on a stated recognition basis. "
+                   "Exclude own production, internal transfers, unfulfilled commitments and movements without an "
+                   "underlying purchase. State whether the reporting method includes exchange transactions. Keep "
+                   "trade recognition, physical receipt and daily rates distinct."
+               ),
                "crack-spread": "Not a company's refining margin: a crack spread is computed from benchmark market "
                                "prices for a standard yield, while a refining margin is one company's own result from "
                                "the crude and products it actually bought and sold."}
@@ -259,7 +274,19 @@ SRC1_EXCLUDED = {"WJ7", "WJ8", "WJ9", "WJ10", "WJ11", "WJ12", "WG24", "WG25", "W
 HC6_LINK_ONLY = {"B33", "WE29", "WE30", "WE32", "WG33"}
 # Two SASB measures whose definitions said other than the current text: "federal" is not in EM-MD-520a.1, and
 # EM-RM-520a.1 asks for monetary losses, price gouging included.
+VOLUME_ADDIVITY = {
+    "minimum-volume-commitment": "non-additive across agreement scopes without a contractual basis for combining them",
+    "third-party-purchase-volume": "additive across disjoint purchases with the same unit and recognition basis",
+}
 DEFINITION_FIXES = {
+    "minimum-volume-commitment": (
+        "The minimum volume a service agreement requires a party to tender, ship or move through a facility "
+        "over a specified commitment period."
+    ),
+    "third-party-purchase-volume": (
+        "The total volume of crude oil or refined petroleum products that a buyer purchased from external parties "
+        "in a reporting period."
+    ),
     "work-related-fatalities": "The number of workers who died from work-related injuries in a period.",
     "energy-intensity-index": "A refinery's actual energy use compared with a standard energy use for its "
                               "configuration. A proprietary benchmark: its method is not public.",
@@ -372,9 +399,12 @@ REASON_FIXES = {
         "Explains lost throughput and utilization; EIA separates scheduled downtime and planned turnarounds from "
         "unplanned outages."),
     ("demurrage", "analysis"): "Logistics cost and revenue; FERC sets an account for it.",
-    ("minimum-volume-commitment", "decision-support"): (
-        "Sets shipping volumes and deficiency payments; six companies report it."),
-    ("third-party-purchase-volume", "input"): "To marketing margin. Five companies report it.",
+    ("minimum-volume-commitment", "operational"): "A contractual threshold for the physical volume of a service.",
+    ("minimum-volume-commitment", "analysis"): "Compares measured throughput with the contract threshold.",
+    ("minimum-volume-commitment", "decision-support"): "Supports shipping plans and review of shortfalls under the contract.",
+    ("third-party-purchase-volume", "operational"): "A physical quantity of purchased crude oil or refined products.",
+    ("third-party-purchase-volume", "analysis"): "Shows supply obtained from external sellers by commodity.",
+    ("third-party-purchase-volume", "input"): "Provides a volume input for internal marketing margin analysis.",
     ("work-related-fatalities", "operational"): (
         "A count of people: the fatal work injuries that are the numerator of the fatality rate (BLS)."),
     ("refinery-net-production", "analysis"): "Product volume by refinery, the supply that distribution moves.",
@@ -689,6 +719,9 @@ def ready_measures() -> list[dict]:
                                    if x.strip() and x.strip() not in ROLE_DROPS[r["key"]])
         if r["key"] in DEFINITION_FIXES:
             r["definition"] = DEFINITION_FIXES[r["key"]]
+        if r["key"] in VOLUME_ADDIVITY:
+            r["unit"] = "barrels"
+            r["additivity"] = VOLUME_ADDIVITY[r["key"]]
         rows.append(r)
     return rows
 
@@ -1626,13 +1659,13 @@ def manifest(module_text: bytes, shapes_text: bytes, triples: int, counts: dict)
                                "purpose": "public source records"}},
         "baseline": {"module": MODULE, "version": "1.3.0",
                      "path": "business_architecture/ontology/releases/kpi/1.3.0/kpi.ttl"},
-        "decisions": [DECISION, POPULATION_DECISION],
+        "decisions": [DECISION, POPULATION_DECISION, VOLUME_DECISION],
         "questions": {"13": ["q13c-measure-natures"], "27": ["q27b-typical-kpis"], "28": ["q28-measure-population"], "32": ["q32b-crack-is-not"],
                       "33": ["q33b-measure-of-process", "q33c-waiting-links"], "34": ["q34b-measure-components"]},
         "measures": counts,
         "release_gate": "the release fails while pending-repoint.csv in batch B35 holds a row, unless the owner "
                         "declined the process it waits for (decision pack 4, K-1).",
-        "quotations": "B35's quotes.csv, opened-rows.csv, population-method.csv and rechecked-rows.csv stay outside "
+        "quotations": "B35's quotes.csv, opened-rows.csv, population-method.csv, rechecked-rows.csv and volume-evidence.csv stay outside "
                       "the package. Publisher terms govern the quoted passages.",
         "triples": triples, "approved_by": None,
         "files": {f"{MODULE}-shapes.ttl": hashlib.sha256(shapes_text).hexdigest(),
