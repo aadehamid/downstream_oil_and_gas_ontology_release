@@ -105,10 +105,10 @@ dsbp:priceBasis a owl:ObjectProperty ;
     rdfs:label "price basis"@en ;
     dcterms:source <https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm>,
         <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp>,
-        <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf> ;
+        <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf>, <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf>, <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx> ;
     rdfs:domain dsbp:MarketPrice ;
     rdfs:range skos:Concept ;
-    skos:definition "How the market price is set: by a one-time open-market transaction for immediate delivery, by daily futures settlement, or by a kind of wholesale sale."@en .
+    skos:definition "The terms under which a market price is quoted, such as a spot transaction, a physical cash assessment, a futures settlement or a wholesale sale."@en .
 
 dsbp:priceOf a owl:ObjectProperty ;
     rdfs:label "price of"@en ;
@@ -179,21 +179,18 @@ dsbp:seriesOf a owl:ObjectProperty ;
     dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/futures-settlement> ;
     dsbp:priceOf <https://w3id.org/ds-bp/ontology/measure/DSBP-M-000031> .
 
-<https://w3id.org/ds-bp/ontology/benchmark/usgc-cbob> a skos:Concept,
+<https://w3id.org/ds-bp/ontology/benchmark/argus-usgc-waterborne-cbob-a-cash> a skos:Concept,
         dsbp:Benchmark ;
-    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx>,
-        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> ;
-    skos:definition "The Argus cash price assessment for waterborne regular CBOB A gasoline sold FOB U.S. Gulf Coast for domestic shipment."@en ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx> ;
+    skos:definition "The Argus cash price assessment for waterborne regular CBOB A gasoline sold FOB U.S. Gulf Coast for domestic shipment, with delivery 5 to 15 days forward."@en ;
     skos:inScheme dsbp:Series ;
-    skos:notation "usgc-cbob"^^xsd:string ;
-    skos:prefLabel "U.S. Gulf Coast waterborne regular CBOB A"@en ;
+    skos:notation "argus-usgc-waterborne-cbob-a-cash"^^xsd:string ;
+    skos:prefLabel "Argus U.S. Gulf Coast waterborne regular CBOB A cash assessment"@en ;
+    skos:scopeNote "Argus bases this cash assessment on the corresponding Colonial Pipeline prompt cycle plus its published waterborne premium. The methodology table lists CME NYMEX RBOB settlement for the separately quoted differential."@en ;
     skos:topConceptOf dsbp:Series ;
     dsbp:benchmarkKind <https://w3id.org/ds-bp/ontology/benchmark-kind/product-benchmark> ;
-    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-assessment> ;
-    dsbp:priceOf <https://w3id.org/ds-bp/ontology/measure/DSBP-M-000030> ;
-    dsbp:region <https://w3id.org/ds-bp/ontology/region/usgc> .
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/argus-usgc-waterborne> .
 
 <https://w3id.org/ds-bp/ontology/benchmark/wti> a skos:Concept,
         dsbp:Benchmark ;
@@ -343,7 +340,7 @@ dsbp:seriesOf a owl:ObjectProperty ;
     skos:prefLabel "Mont Belvieu Enterprise (Non-TET) propane assessment"@en ;
     skos:scopeNote "The OPIS methodology distinguishes delivery timing. Use the window stated by the applicable assessment for an observation."@en ;
     skos:topConceptOf dsbp:Series ;
-    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-assessment> ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
     dsbp:region <https://w3id.org/ds-bp/ontology/region/mont-belvieu-enterprise-non-tet> .
 
 <https://w3id.org/ds-bp/ontology/price/propane-mt-belvieu-tet> a skos:Concept,
@@ -355,7 +352,7 @@ dsbp:seriesOf a owl:ObjectProperty ;
     skos:prefLabel "Mont Belvieu Energy Transfer (TET) propane assessment"@en ;
     skos:scopeNote "The OPIS methodology distinguishes delivery timing. Use the window stated by the applicable assessment for an observation."@en ;
     skos:topConceptOf dsbp:Series ;
-    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-assessment> ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
     dsbp:region <https://w3id.org/ds-bp/ontology/region/mont-belvieu-energy-transfer-tet> .
 
 <https://w3id.org/ds-bp/ontology/price/propane-mt-belvieu-other-non-tet> a skos:Concept,
@@ -367,7 +364,7 @@ dsbp:seriesOf a owl:ObjectProperty ;
     skos:prefLabel "Mont Belvieu Targa (Other Non-TET) propane assessment"@en ;
     skos:scopeNote "The OPIS methodology distinguishes delivery timing. Use the window stated by the applicable assessment for an observation."@en ;
     skos:topConceptOf dsbp:Series ;
-    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-assessment> ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
     dsbp:region <https://w3id.org/ds-bp/ontology/region/mont-belvieu-targa-other-non-tet> .
 
 <https://w3id.org/ds-bp/ontology/price/propane-mt-belvieu-eia-fob> a skos:Concept,
@@ -797,12 +794,12 @@ dsbp:PriceBasis a skos:ConceptScheme ;
     rdfs:label "price bases"@en ;
     dcterms:source <https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm>,
         <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp>,
-        <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf>, <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf>, <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> ;
-    skos:definition "The basis on which a price is quoted, such as a spot transaction, a physical price assessment, a futures settlement or a kind of wholesale sale."@en ;
+        <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf>, <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf>, <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf>, <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx> ;
+    skos:definition "The basis on which a price is quoted, such as a spot transaction, a physical cash assessment, a futures settlement or a kind of wholesale sale."@en ;
     skos:hasTopConcept <https://w3id.org/ds-bp/ontology/price-basis/bulk>,
         <https://w3id.org/ds-bp/ontology/price-basis/dealer-tank-wagon>,
         <https://w3id.org/ds-bp/ontology/price-basis/futures-settlement>,
-        <https://w3id.org/ds-bp/ontology/price-basis/physical-assessment>,
+        <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment>,
         <https://w3id.org/ds-bp/ontology/price-basis/rack>,
         <https://w3id.org/ds-bp/ontology/price-basis/spot> .
 
@@ -837,7 +834,8 @@ dsbp:MarketRegions a skos:ConceptScheme ;
         <https://w3id.org/ds-bp/ontology/region/mont-belvieu>,
         <https://w3id.org/ds-bp/ontology/region/new-york-harbor>,
         <https://w3id.org/ds-bp/ontology/region/st-james-la>,
-        <https://w3id.org/ds-bp/ontology/region/usgc> .
+        <https://w3id.org/ds-bp/ontology/region/usgc>, <https://w3id.org/ds-bp/ontology/region/argus-usgc-waterborne>, <https://w3id.org/ds-bp/ontology/region/usgc-colonial-pasadena>,
+        <https://w3id.org/ds-bp/ontology/region/opis-group-3-central-oklahoma> .
 
 <https://www.cmegroup.com/articles/2024/trading-crack-spreads.html> a dcterms:BibliographicResource ;
     dcterms:hasVersion "2024 article as read on the access date"@en ;
@@ -861,8 +859,8 @@ dsbp:Series a skos:ConceptScheme ;
         <https://w3id.org/ds-bp/ontology/benchmark/nymex-ny-harbor-ulsd>,
         <https://w3id.org/ds-bp/ontology/benchmark/nymex-rbob>,
         <https://w3id.org/ds-bp/ontology/benchmark/nymex-wti>,
-        <https://w3id.org/ds-bp/ontology/benchmark/usgc-cbob>,
-        <https://w3id.org/ds-bp/ontology/benchmark/usgc-colonial-cbob>,
+        <https://w3id.org/ds-bp/ontology/benchmark/argus-usgc-waterborne-cbob-a-cash>,
+        <https://w3id.org/ds-bp/ontology/benchmark/argus-colonial-pasadena-cbob-a-cash>,
         <https://w3id.org/ds-bp/ontology/benchmark/usgc-conventional-gasoline>,
         <https://w3id.org/ds-bp/ontology/benchmark/usgc-lls>,
         <https://w3id.org/ds-bp/ontology/benchmark/usgc-ulsd>,
@@ -880,12 +878,12 @@ dsbp:Series a skos:ConceptScheme ;
         <https://w3id.org/ds-bp/ontology/price/usgc-jet>,
         <https://w3id.org/ds-bp/ontology/series/crack-nymex-3-2-1>,
         <https://w3id.org/ds-bp/ontology/series/crack-usgc-lls-3-2-1>,
-        <https://w3id.org/ds-bp/ontology/benchmark/chicago-cbob>,
-        <https://w3id.org/ds-bp/ontology/benchmark/chicago-ulsd>,
-        <https://w3id.org/ds-bp/ontology/price/chi-cbob-wolvy-cash>,
-        <https://w3id.org/ds-bp/ontology/price/chi-ulsd-wolvy-cash>,
-        <https://w3id.org/ds-bp/ontology/price/group-3-ulsd-cash>,
-        <https://w3id.org/ds-bp/ontology/price/group-3-suboctane-cash> .
+        <https://w3id.org/ds-bp/ontology/benchmark/opis-chicago-comprehensive-cbob-cash>,
+        <https://w3id.org/ds-bp/ontology/benchmark/opis-chicago-comprehensive-ulsd-cash>,
+        <https://w3id.org/ds-bp/ontology/price/opis-chicago-wolverine-cbob-cash>,
+        <https://w3id.org/ds-bp/ontology/price/opis-chicago-wolverine-ulsd-cash>,
+        <https://w3id.org/ds-bp/ontology/price/opis-group-3-ulsd-cash>,
+        <https://w3id.org/ds-bp/ontology/price/opis-group-3-suboctane-cash> .
 
 
 dsbp:IssuedAssessmentVersion a owl:Class ;
@@ -1122,12 +1120,12 @@ dsbp:differentialMarker a owl:ObjectProperty ;
     dcterms:title "Mont Belvieu, TX Propane Spot Price FOB (Dollars per Gallon)"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
 
-<https://w3id.org/ds-bp/ontology/price-basis/physical-assessment> a skos:Concept ;
-    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf>, <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> ;
+<https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> a skos:Concept ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf>, <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf>, <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx> ;
     skos:definition "A cash price assessed by a publisher for physical delivery under a stated product specification, pricing location and delivery window."@en ;
     skos:inScheme dsbp:PriceBasis ;
-    skos:notation "physical-assessment" ;
-    skos:prefLabel "physical price assessment"@en ;
+    skos:notation "physical-cash-assessment" ;
+    skos:prefLabel "physical cash assessment"@en ;
     skos:topConceptOf dsbp:PriceBasis .
 
 <https://w3id.org/ds-bp/ontology/region/chicago> a skos:Concept ;
@@ -1154,83 +1152,102 @@ dsbp:differentialMarker a owl:ObjectProperty ;
     skos:prefLabel "Group 3 (Tulsa)"@en ;
     skos:topConceptOf dsbp:MarketRegions .
 
-<https://w3id.org/ds-bp/ontology/benchmark/chicago-cbob> a skos:Concept, dsbp:Benchmark ;
+<https://w3id.org/ds-bp/ontology/benchmark/opis-chicago-comprehensive-cbob-cash> a skos:Concept, dsbp:Benchmark ;
     dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf> ;
-    skos:definition "The OPIS Chicago Comprehensive cash assessment for regular CBOB gasoline. The method evaluates eligible Chicago pipeline and storage delivery locations."@en ;
+    skos:definition "The OPIS cash assessment of regular CBOB for seller’s-option FOB delivery at eligible Chicago-area pipeline or storage locations in the published assessment cycle."@en ;
     skos:inScheme dsbp:Series ;
-    skos:notation "benchmark-chicago-cbob"^^xsd:string ;
-    skos:prefLabel "Chicago Comprehensive regular CBOB"@en ;
+    skos:notation "opis-chicago-comprehensive-cbob-cash"^^xsd:string ;
+    skos:prefLabel "OPIS Chicago Comprehensive regular CBOB cash assessment"@en ;
     skos:topConceptOf dsbp:Series ;
     dsbp:benchmarkKind <https://w3id.org/ds-bp/ontology/benchmark-kind/product-benchmark> ;
-    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-assessment> ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
     dsbp:region <https://w3id.org/ds-bp/ontology/region/chicago> .
 
-<https://w3id.org/ds-bp/ontology/benchmark/chicago-ulsd> a skos:Concept, dsbp:Benchmark ;
+<https://w3id.org/ds-bp/ontology/benchmark/opis-chicago-comprehensive-ulsd-cash> a skos:Concept, dsbp:Benchmark ;
     dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf> ;
-    skos:definition "The OPIS Chicago Comprehensive cash assessment for ultra-low sulfur diesel with a maximum of 15 parts per million sulfur. The method evaluates eligible Chicago pipeline and storage delivery locations."@en ;
+    skos:definition "The OPIS cash assessment of ultra-low sulfur diesel with at most 15 parts per million sulfur for seller’s-option FOB delivery at eligible Chicago-area pipeline or storage locations in the published assessment cycle."@en ;
     skos:inScheme dsbp:Series ;
-    skos:notation "benchmark-chicago-ulsd"^^xsd:string ;
-    skos:prefLabel "Chicago Comprehensive ULSD"@en ;
+    skos:notation "opis-chicago-comprehensive-ulsd-cash"^^xsd:string ;
+    skos:prefLabel "OPIS Chicago Comprehensive ULSD cash assessment"@en ;
     skos:topConceptOf dsbp:Series ;
     dsbp:benchmarkKind <https://w3id.org/ds-bp/ontology/benchmark-kind/product-benchmark> ;
-    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-assessment> ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
     dsbp:region <https://w3id.org/ds-bp/ontology/region/chicago> .
 
-<https://w3id.org/ds-bp/ontology/price/chi-cbob-wolvy-cash> a skos:Concept, dsbp:MarketPrice ;
+<https://w3id.org/ds-bp/ontology/price/opis-chicago-wolverine-cbob-cash> a skos:Concept, dsbp:MarketPrice ;
     dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf> ;
-    skos:definition "The OPIS prompt-cycle cash assessment of regular CBOB gasoline for delivery at the Wolverine Pipeline origin."@en ;
+    skos:definition "The OPIS prompt-cycle cash assessment of regular CBOB at 84 octane before blending, for FOB delivery at the Wolverine Pipeline origin."@en ;
     skos:inScheme dsbp:Series ;
-    skos:notation "price-chi-cbob-wolvy-cash"^^xsd:string ;
-    skos:prefLabel "Chicago Wolverine regular CBOB cash assessment"@en ;
+    skos:notation "opis-chicago-wolverine-cbob-cash"^^xsd:string ;
+    skos:prefLabel "OPIS Chicago Wolverine regular CBOB cash assessment"@en ;
     skos:topConceptOf dsbp:Series ;
-    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-assessment> ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
     dsbp:region <https://w3id.org/ds-bp/ontology/region/chicago-wolverine> .
 
-<https://w3id.org/ds-bp/ontology/price/chi-ulsd-wolvy-cash> a skos:Concept, dsbp:MarketPrice ;
+<https://w3id.org/ds-bp/ontology/price/opis-chicago-wolverine-ulsd-cash> a skos:Concept, dsbp:MarketPrice ;
     dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf> ;
-    skos:definition "The OPIS prompt-cycle cash assessment of ultra-low sulfur diesel for delivery at the Wolverine Pipeline origin."@en ;
+    skos:definition "The OPIS prompt-cycle cash assessment of ultra-low sulfur diesel with at most 15 parts per million sulfur, for FOB delivery at the Wolverine Pipeline origin."@en ;
     skos:inScheme dsbp:Series ;
-    skos:notation "price-chi-ulsd-wolvy-cash"^^xsd:string ;
-    skos:prefLabel "Chicago Wolverine ULSD cash assessment"@en ;
+    skos:notation "opis-chicago-wolverine-ulsd-cash"^^xsd:string ;
+    skos:prefLabel "OPIS Chicago Wolverine ULSD cash assessment"@en ;
     skos:topConceptOf dsbp:Series ;
-    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-assessment> ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
     dsbp:region <https://w3id.org/ds-bp/ontology/region/chicago-wolverine> .
 
-<https://w3id.org/ds-bp/ontology/price/group-3-ulsd-cash> a skos:Concept, dsbp:MarketPrice ;
+<https://w3id.org/ds-bp/ontology/price/opis-group-3-ulsd-cash> a skos:Concept, dsbp:MarketPrice ;
     dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf> ;
-    skos:definition "The OPIS cash assessment for Group 3 ultra-low sulfur diesel with a maximum of 15 parts per million sulfur, under the pipeline X grade specification."@en ;
+    skos:definition "The OPIS cash assessment for Group 3 ultra-low sulfur diesel with at most 15 parts per million sulfur, under the pipeline X grade specification and the published Group 3 delivery window."@en ;
     skos:inScheme dsbp:Series ;
-    skos:notation "price-group-3-ulsd-cash"^^xsd:string ;
-    skos:prefLabel "Group 3 ULSD cash assessment"@en ;
+    skos:notation "opis-group-3-ulsd-cash"^^xsd:string ;
+    skos:prefLabel "OPIS Group 3 ULSD cash assessment"@en ;
+    skos:scopeNote "Use the OPIS prompt or forward timing of the published assessment when identifying an observation. Prompt covers same-day and next-day deals."@en ;
     skos:topConceptOf dsbp:Series ;
-    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-assessment> ;
-    dsbp:region <https://w3id.org/ds-bp/ontology/region/group-3> .
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/opis-group-3-central-oklahoma> .
 
-<https://w3id.org/ds-bp/ontology/price/group-3-suboctane-cash> a skos:Concept, dsbp:MarketPrice ;
+<https://w3id.org/ds-bp/ontology/price/opis-group-3-suboctane-cash> a skos:Concept, dsbp:MarketPrice ;
     dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf> ;
-    skos:definition "The OPIS cash assessment for Group 3 regular sub-octane gasoline under the pipeline V grade specification."@en ;
+    skos:definition "The OPIS cash assessment for Group 3 regular sub-octane gasoline under the pipeline V grade specification and the published Group 3 delivery window."@en ;
     skos:inScheme dsbp:Series ;
-    skos:notation "price-group-3-suboctane-cash"^^xsd:string ;
-    skos:prefLabel "Group 3 regular sub-octane cash assessment"@en ;
+    skos:notation "opis-group-3-suboctane-cash"^^xsd:string ;
+    skos:prefLabel "OPIS Group 3 regular sub-octane cash assessment"@en ;
+    skos:scopeNote "Use the OPIS prompt or forward timing of the published assessment when identifying an observation. Prompt covers same-day and next-day deals."@en ;
     skos:topConceptOf dsbp:Series ;
-    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-assessment> ;
-    dsbp:region <https://w3id.org/ds-bp/ontology/region/group-3> .
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/opis-group-3-central-oklahoma> .
 
 <https://w3id.org/ds-bp/ontology/region/usgc-colonial-pasadena> a skos:Concept ;
     dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/region/usgc> ;
     skos:definition "The Colonial Pipeline pricing location at Pasadena, Texas."@en ;
     skos:inScheme dsbp:MarketRegions ;
     skos:notation "usgc-colonial-pasadena" ;
-    skos:prefLabel "Colonial Pipeline at Pasadena, Texas"@en .
+    skos:prefLabel "Colonial Pipeline at Pasadena, Texas"@en ;
+    skos:topConceptOf dsbp:MarketRegions .
 
-<https://w3id.org/ds-bp/ontology/benchmark/usgc-colonial-cbob> a skos:Concept, dsbp:Benchmark ;
+<https://w3id.org/ds-bp/ontology/benchmark/argus-colonial-pasadena-cbob-a-cash> a skos:Concept, dsbp:Benchmark ;
     dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx> ;
     skos:definition "The Argus cash price assessment of regular CBOB A gasoline sold FOB Colonial Pipeline at Pasadena for the named cycle."@en ;
     skos:inScheme dsbp:Series ;
-    skos:notation "usgc-colonial-cbob" ;
-    skos:prefLabel "U.S. Gulf Coast Colonial regular CBOB A"@en ;
+    skos:notation "argus-colonial-pasadena-cbob-a-cash" ;
+    skos:prefLabel "Argus Colonial Pipeline at Pasadena regular CBOB A cash assessment"@en ;
+    skos:scopeNote "Use the CME NYMEX RBOB settlement and contract period stated in the Argus methodology when identifying the separately quoted differential."@en ;
     skos:topConceptOf dsbp:Series ;
     dsbp:benchmarkKind <https://w3id.org/ds-bp/ontology/benchmark-kind/product-benchmark> ;
-    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-assessment> ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
     dsbp:region <https://w3id.org/ds-bp/ontology/region/usgc-colonial-pasadena> .
+
+<https://w3id.org/ds-bp/ontology/region/argus-usgc-waterborne> a skos:Concept ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx> ;
+    skos:definition "The U.S. Gulf Coast pricing location specified for waterborne cargoes in the Argus domestic shipment assessment method."@en ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:notation "argus-usgc-waterborne" ;
+    skos:prefLabel "Argus U.S. Gulf Coast waterborne delivery area"@en ;
+    skos:topConceptOf dsbp:MarketRegions .
+
+<https://w3id.org/ds-bp/ontology/region/opis-group-3-central-oklahoma> a skos:Concept ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf> ;
+    skos:definition "The Central Oklahoma locations for FOB shipment on ONEOK Pipeline in the OPIS Group 3 methodology."@en ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:notation "opis-group-3-central-oklahoma" ;
+    skos:prefLabel "OPIS Group 3 Central Oklahoma pricing area"@en ;
+    skos:topConceptOf dsbp:MarketRegions .

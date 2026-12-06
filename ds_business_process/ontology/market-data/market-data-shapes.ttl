@@ -236,11 +236,11 @@ shp:Series a sh:NodeShape ;
     sh:targetClass dsbp:BenchmarkSeries .
 
 shp:PhysicalPriceLocation a sh:NodeShape ;
-    sh:message "A spot price or physical price assessment names exactly one pricing location." ;
+    sh:message "A spot price or physical cash assessment names exactly one pricing location." ;
     sh:or ( [ sh:not [ sh:or (
                 [ sh:property [ sh:hasValue <https://w3id.org/ds-bp/ontology/price-basis/spot> ;
                                 sh:path dsbp:priceBasis ] ]
-                [ sh:property [ sh:hasValue <https://w3id.org/ds-bp/ontology/price-basis/physical-assessment> ;
+                [ sh:property [ sh:hasValue <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
                                 sh:path dsbp:priceBasis ] ] ) ] ]
             [ sh:property [ sh:maxCount 1 ; sh:minCount 1 ; sh:path dsbp:region ] ] ) ;
     sh:targetClass dsbp:MarketPrice .

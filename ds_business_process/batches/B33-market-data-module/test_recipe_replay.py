@@ -243,7 +243,7 @@ def test_mont_belvieu_propane_definitions_keep_the_published_locations_distinct(
         assert (definition, RDF.type, DS.MarketPrice) in graph
         assert set(graph.objects(definition, DS.region)) == {location}
         assert (definition, DCTERMS.source, source) in graph
-        assert set(graph.objects(definition, DS.priceBasis)) == {DS["price-basis/physical-assessment"]}
+        assert set(graph.objects(definition, DS.priceBasis)) == {DS["price-basis/physical-cash-assessment"]}
         assert (location, SKOS.broader, DS["region/mont-belvieu"]) in graph
     assert set(graph.objects(eia, DS.region)) == {DS["region/mont-belvieu"]}
     assert (eia, RDF.type, DS.MarketPrice) in graph
@@ -302,18 +302,18 @@ def test_pricing_location_hierarchy_rejects_bad_links(change, member, scheme):
 
 
 @pytest.mark.parametrize(("price", "region"), [
-    ("benchmark/chicago-cbob", "chicago"),
-    ("benchmark/chicago-ulsd", "chicago"),
-    ("price/chi-cbob-wolvy-cash", "chicago-wolverine"),
-    ("price/chi-ulsd-wolvy-cash", "chicago-wolverine"),
-    ("price/group-3-ulsd-cash", "group-3"),
-    ("price/group-3-suboctane-cash", "group-3"),
-    ("benchmark/usgc-cbob", "usgc"),
-    ("benchmark/usgc-colonial-cbob", "usgc-colonial-pasadena"),
+    ("benchmark/opis-chicago-comprehensive-cbob-cash", "chicago"),
+    ("benchmark/opis-chicago-comprehensive-ulsd-cash", "chicago"),
+    ("price/opis-chicago-wolverine-cbob-cash", "chicago-wolverine"),
+    ("price/opis-chicago-wolverine-ulsd-cash", "chicago-wolverine"),
+    ("price/opis-group-3-ulsd-cash", "opis-group-3-central-oklahoma"),
+    ("price/opis-group-3-suboctane-cash", "opis-group-3-central-oklahoma"),
+    ("benchmark/argus-usgc-waterborne-cbob-a-cash", "argus-usgc-waterborne"),
+    ("benchmark/argus-colonial-pasadena-cbob-a-cash", "usgc-colonial-pasadena"),
 ])
 def test_cash_assessments_keep_their_published_location(price, region):
     graph = market_graph()
     definition = DS[price]
-    assert set(graph.objects(definition, DS.priceBasis)) == {DS["price-basis/physical-assessment"]}
+    assert set(graph.objects(definition, DS.priceBasis)) == {DS["price-basis/physical-cash-assessment"]}
     assert set(graph.objects(definition, DS.region)) == {DS[f"region/{region}"]}
     assert (definition, RDF.type, DS.SimplePriceDifferential) not in graph
