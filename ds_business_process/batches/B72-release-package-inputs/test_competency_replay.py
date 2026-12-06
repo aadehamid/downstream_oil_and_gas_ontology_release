@@ -4,7 +4,7 @@ import json
 
 import pytest
 from rdflib import Graph, Literal, URIRef
-from rdflib.namespace import RDF, SKOS
+from rdflib.namespace import OWL, RDF, SKOS
 
 import replay_questions as replay
 
@@ -12,6 +12,29 @@ import replay_questions as replay
 def test_registry_covers_every_current_query_exactly_once():
     cases = json.loads((replay.REGRESSION / "cases.json").read_bytes())
     replay.validate_query_coverage(cases, replay.REGRESSION)
+
+
+def test_core_identity_question_requires_one_coherent_module_version():
+    module = URIRef(replay.build_index.MODULE_NAMESPACE + "core")
+    identity = URIRef("https://example.org/process/one")
+    notation = Literal("DSBP-P-000001")
+    released = URIRef(f"{module}/1.0.0")
+    candidate = URIRef(f"{module}/1.0.0-rc.2")
+    graph = Graph()
+    graph.add((module, RDF.type, OWL.Ontology))
+    graph.add((module, OWL.versionIRI, released))
+    graph.add((module, OWL.versionInfo, Literal("1.0.0")))
+    graph.add((identity, SKOS.inScheme, module))
+    graph.add((identity, SKOS.notation, notation))
+    query = (replay.REGRESSION / "queries/q18-identity-version.rq").read_text()
+
+    assert list(graph.query(query)) == [(identity, notation, module)]
+    graph.set((module, OWL.versionIRI, candidate))
+    assert not list(graph.query(query))
+    graph.set((module, OWL.versionInfo, Literal("1.0.0-rc.2")))
+    assert list(graph.query(query)) == [(identity, notation, module)]
+    graph.add((module, OWL.versionIRI, released))
+    assert not list(graph.query(query))
 
 
 def test_registry_refuses_duplicate_queries_and_missing_answers(tmp_path):

@@ -7,7 +7,8 @@
       "q01a-children",
       "q01b-path-to-root",
       "q02a-no-parent",
-      "q02b-children-expected"
+      "q02b-children-expected",
+      "q18-identity-version"
     ]
   },
   "raci": {

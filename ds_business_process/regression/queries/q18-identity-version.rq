@@ -1,0 +1,15 @@
+# Which Core identities and notations belong to the versioned Core module?
+# The module IRI and version literal must agree with the versioned module IRI.
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX mod: <https://w3id.org/ds-bp/ontology/modules/>
+
+SELECT ?concept ?notation ?module WHERE {
+  BIND(mod:core AS ?module)
+  ?module a owl:Ontology ; owl:versionIRI ?versionIRI ; owl:versionInfo ?version .
+  FILTER(isIRI(?versionIRI) && STRLEN(STR(?version)) > 0 &&
+    STR(?versionIRI) = CONCAT(STR(?module), "/", STR(?version)))
+  FILTER NOT EXISTS { ?module owl:versionIRI ?otherIRI . FILTER(!sameTerm(?versionIRI, ?otherIRI)) }
+  FILTER NOT EXISTS { ?module owl:versionInfo ?otherVersion . FILTER(!sameTerm(?version, ?otherVersion)) }
+  ?concept skos:inScheme ?module ; skos:notation ?notation .
+}
