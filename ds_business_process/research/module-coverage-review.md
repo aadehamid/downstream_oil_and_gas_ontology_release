@@ -20,7 +20,7 @@ Review each module against public evidence from different operators, asset types
 
 For each proposed addition, record the exact current gap and a competency question that exposes it. Read the primary source and record the edition or filing date, exact passage, and limits of applicability. Use an applicable standard or three independent companies for industry-wide claims. Carry jurisdiction, product, ownership, and reporting conditions into the model when they matter. Record the decision and validation result before counting coverage as complete.
 
-The review is open. The final coverage register and its approval follow evidence review and validation under [GOAL.md](../GOAL.md).
+The review is open. The [working coverage register](../registers/coverage.md) records the process areas and their open checks. Final coverage and approval follow evidence review and validation under [GOAL.md](../GOAL.md).
 
 ## First evidence checks
 
