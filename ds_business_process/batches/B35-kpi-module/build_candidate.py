@@ -176,14 +176,22 @@ COMPONENT_FIXES = {
                     "subtrahend: crude-oil-spot-price (crude oil, 3)",
 }
 # Scope notes the module adds: 1.2's not-to-be-confused-with pairs say in a scope note how the two differ.
+PURCHASE_VOLUME = "third-party-purchase-volume"
+PURCHASE_LABEL = "Crude oil and refined product purchase volume from unrelated sellers"
+PURCHASE_LINK_REASONS = {
+    "DSBP-P-000255": "Physical trade capture identifies purchase deals. The measure also needs evidence of actual recognized volumes and unrelated seller status.",
+    "DSBP-P-000296": "Actualization validates quantities for trade-linked movements. Use those records to support the recognized purchase volume when the recognition basis calls for them.",
+}
+
 SCOPE_NOTES = {"work-related-fatalities": "BLS counts fatal work injuries. The ISSB's July 2025 proposal for the SASB "
                                           "standard would ask for the count for employees and contract workers, "
                                           "illness included.",
                "third-party-purchase-volume": (
-                   "Record the reporting buyer and its scope, commodity, period, recognition basis and unit. "
+                   "Record the reporting buyer and its scope, commodity, period, recognition basis and source unit. "
+                   "State the normalized total in barrels. "
                    "Include only physical purchases from sellers with a documented unrelated relationship to the buyer. "
                    "Exclude related sellers, unconsolidated affiliates, sellers of unknown relationship, internal transfers, "
-                   "and nonphysical settlements. Count an exchange leg only when the source identifies it as a qualifying purchase. "
+                   "and nonphysical settlements. "
                    "Keep receipt events and daily rates separate from the period purchase total. "
                    "Use a published aggregate only when it separately establishes the qualifying purchase volume."
                ),
@@ -860,6 +868,8 @@ def links(core: rdflib.Graph | None = None) -> list[dict]:
         if (key, proc) in K2_DROP:
             continue
         r = dict(r, link_reason=neutral(r["link_reason"]))
+        if key == PURCHASE_VOLUME and proc in PURCHASE_LINK_REASONS:
+            r["link_reason"] = PURCHASE_LINK_REASONS[proc]
         if (key, proc) in K2:
             new, match, gap, why = K2[(key, proc)]
             r.update(process_notation=new, match_type=match, gap_process=gap, link_reason=f"{why} (decision pack 4, K-2)")
@@ -1108,7 +1118,16 @@ def build_module(quotes: dict[str, dict], core: rdflib.Graph) -> tuple[rdflib.Gr
         s = m_iri(keys[r["key"]])
         g.add((s, RDF.type, DS.MeasureDefinition))
         g.add((s, RDF.type, SKOS.Concept))
-        g.add((s, SKOS.prefLabel, Literal(r["name"], lang="en")))
+        label = PURCHASE_LABEL if r["key"] == PURCHASE_VOLUME else r["name"]
+        g.add((s, SKOS.prefLabel, Literal(label, lang="en")))
+        if r["key"] == PURCHASE_VOLUME:
+            g.add((s, SKOS.historyNote, Literal(
+                f'Previously titled "{r["name"]}". {PURCHASE_SCOPE_DECISION} defines the eligible seller relationship.',
+                lang="en")))
+            g.add((s, SKOS.editorialNote, Literal(
+                "The cited sources illustrate purchase reporting and seller distinctions. "
+                f"{PURCHASE_SCOPE_DECISION} sets the unrelated-seller and period-total rules for this measure.",
+                lang="en")))
         definition, _, scope = r["definition"].partition(" Scope: ")
         g.add((s, SKOS.definition, Literal(neutral(definition), lang="en")))
         if neutral(scope):
@@ -1690,8 +1709,8 @@ def manifest(module_text: bytes, shapes_text: bytes, triples: int, counts: dict)
         "measures": counts,
         "release_gate": "the release fails while pending-repoint.csv in batch B35 holds a row, unless the owner "
                         "declined the process it waits for (decision pack 4, K-1).",
-        "quotations": "B35's quotes.csv, opened-rows.csv, population-method.csv, rechecked-rows.csv, volume-evidence.csv and "
-                      "workforce-and-loading-evidence.csv stay outside "
+        "quotations": "B35's quotes.csv, opened-rows.csv, population-method.csv, rechecked-rows.csv, volume-evidence.csv, "
+                      "volume-context.csv and workforce-and-loading-evidence.csv stay outside "
                       "the package. Publisher terms govern the quoted passages.",
         "triples": triples, "approved_by": None,
         "files": {f"{MODULE}-shapes.ttl": hashlib.sha256(shapes_text).hexdigest(),

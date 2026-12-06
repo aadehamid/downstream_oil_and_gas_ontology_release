@@ -33,6 +33,7 @@ fails it.
 from __future__ import annotations
 
 import csv
+import io
 import hashlib
 import importlib.util
 import json
@@ -203,6 +204,7 @@ def k2(module: rdflib.Graph, research: list[dict], ids: dict[str, str]) -> list[
     fails += [f"{k} is in the module but is not a ready measure the module keeps" for k in sorted(set(got) - want)]
     fails += [f"{k} is not in the module" for k in sorted(want - set(got))]
     names = {r["key"]: r["name"] for r in research}
+    names["third-party-purchase-volume"] = "Crude oil and refined product purchase volume from unrelated sellers"
     for k, m in got.items():
         if str(m) != f"{DS}measure/{ids[k]}":
             fails.append(f"{k}: IRI {m} is not its neutral ID")
@@ -716,7 +718,7 @@ def test_k8_every_cited_source_is_complete_and_rests_on_checked_evidence(module,
     assert k8(module, source_records, research, ids) == []
 
 
-def test_purchase_volume_requires_eligible_sellers_and_physical_purchases(module, ids):
+def test_purchase_volume_requires_eligible_sellers_and_physical_purchases(module, ids, outputs):
     measure = by_key(module, ids)["third-party-purchase-volume"]
     source = "https://www.eia.gov/finance/form/eia28_instructions_2010.pdf"
     evidence = read_csv(HERE / "volume-evidence.csv")
@@ -734,10 +736,22 @@ def test_purchase_volume_requires_eligible_sellers_and_physical_purchases(module
         "https://www.sec.gov/Archives/edgar/data/1552797/000155279722000012/dkl-20211231.htm",
     }
     assert set(module.objects(measure, DS.unitOfMeasure)) == {Literal("barrels")}
+    assert set(module.objects(measure, SKOS.prefLabel)) == {
+        Literal("Crude oil and refined product purchase volume from unrelated sellers", lang="en"),
+    }
+    assert "Third-party crude and product purchase volume" in str(module.value(measure, SKOS.historyNote))
+    assert "DSBP-DEC-0206" in str(module.value(measure, SKOS.editorialNote))
+    assert "volume-context.csv" in json.loads(outputs["manifest"])["quotations"]
+    link_rows = {row["process"]: row for row in csv.DictReader(io.StringIO(outputs["links"]))
+                 if row["notation"] == "DSBP-M-000158"}
+    assert set(link_rows) == {"DSBP-P-000255", "DSBP-P-000296"}
+    assert "actual recognized volumes and unrelated seller status" in link_rows["DSBP-P-000255"]["reason"]
+    assert "recognition basis" in link_rows["DSBP-P-000296"]["reason"]
     assert set(module.objects(measure, DS.additivity)) == {DS["additivity/additive"]}
     notes = " ".join(str(note) for note in module.objects(measure, SKOS.scopeNote))
     for phrase in ("unrelated relationship", "sellers of unknown relationship", "internal transfers",
-                   "receipt events and daily rates separate", "disjoint purchases"):
+                   "receipt events and daily rates separate", "disjoint purchases",
+                   "source unit", "normalized total in barrels"):
         assert phrase in notes
     assert set(module.objects(measure, DS.measureRole)) == {DS["measure-role/analysis"]}
 
@@ -1517,9 +1531,9 @@ B35_PRE_REPOINT_HASHES = {
     "answer:q33b-measure-of-process": "bcab6f0df5b6d8862fe78a7c9ac96b3c4ddec860d9f16dbff1d09fd47ec64e2f",
     "answer:q33c-waiting-links": "bfb798353fd837aef060b7a8dfc63e87702aff30c284da261a240740a9dda28c",
     "changelog": "7d738206ffd005822835aada49f39dc3acc9dc1a98ec42c3cdc370f54c02a2a0",
-    "links": "5814682ed8aa8f68f0ae634ffd6650892b50394bfdebcdcbefffb0d95e8c8ae7",
-    "manifest": "14995c2010994813f682c55b4038dba5617a8ba32cb31a1173833fc838f65d7f",
-    "module": "c484eab24e8997bb0276c92feed4b0c6a8bdb5d3b92473dff9f911e644cac845",
+    "links": "c74c3c5e1caeae50cb7e9de6aec58aa88d4c5d05728036a9fb813194d381abff",
+    "manifest": "19a40c117992bf8e2a1a76df4e6d6d13cde5d8aba6d7164e7c829739c343ef07",
+    "module": "8d8ed9481d3dc3e88c2c8141a11ee237f5cd67d5f1c0f89b82d19b366ead7d57",
     "pending": "f6912a43aa87e35662be50e4f19080a244ede21de4ab2dab02d3dd042f2a036e",
 }
 
