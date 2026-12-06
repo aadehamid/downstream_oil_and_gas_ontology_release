@@ -602,10 +602,10 @@ def test_the_module_adds_no_taxonomy_failure():
         for link in ("produces", "consumes") for constraint in ("domain", "range")
     }
     assert product_links <= added
-    legacy = re.compile(r"FAIL (untagged: <[^>]+/stream/[a-z-]+> dsbp:(trigger|outcome) "
-                        r"|domain-range: dsbp:measure has 0 rdfs:range values)")
+    legacy = re.compile(r"FAIL untagged: <[^>]+/stream/[a-z-]+> dsbp:(trigger|outcome) ")
     assert [failure for failure in added - product_links if not legacy.match(failure)] == []
-    assert sum("dsbp:measure" in failure for failure in added) == 1
+    current = Graph().parse(VS_DIR / "value-stream.ttl")
+    assert set(current.objects(dsbp("measure"), RDFS.range)) == {dsbp("MeasureDefinition")}
 
 
 def header_ok(g) -> bool:

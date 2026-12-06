@@ -57,6 +57,7 @@ dsbp:measure a owl:ObjectProperty ;
     rdfs:label "measure"@en ;
     dcterms:bibliographicCitation "1.2's value-stream schema, its measureId field"@en ;
     rdfs:domain dsbp:MeasureLink ;
+    rdfs:range dsbp:MeasureDefinition ;
     skos:definition "The measure the link names."@en .
 
 dsbp:measureLink a owl:ObjectProperty ;

@@ -36,7 +36,7 @@ import pytest
 import rdflib
 from rdflib import URIRef
 from rdflib.compare import isomorphic
-from rdflib.namespace import DCTERMS, RDF, SKOS
+from rdflib.namespace import RDFS, DCTERMS, RDF, SKOS
 
 HERE = Path(__file__).resolve().parent
 DSBP_ROOT = HERE.parents[1]
@@ -432,6 +432,12 @@ def test_working_core_closes_every_approved_decision(tmp_path):
         assert target.read_bytes() == output[key].encode("utf-8"), key
     assert (HERE / "link-results.csv").read_bytes() == output["report"].encode("utf-8")
     graph = rdflib.Graph().parse(data=output["module"], format="turtle")
+    assert set(graph.objects(DS.classificationValue, RDFS.range)) == {SKOS.Concept}
+    values = set(graph.objects(None, DS.classificationValue))
+    assert values
+    assert all((value, RDF.type, SKOS.Concept) in graph
+               and any((value, SKOS.inScheme, scheme) in graph
+                       for scheme in (DS.MeasureNature, DS.MeasureRole)) for value in values)
     assert not rows_of(output["pending"])
     assert t35.k5(graph, current_core, []) == []
     query_name = "q33c-waiting-links"

@@ -34,6 +34,7 @@ dsbp:classificationValue a owl:ObjectProperty ;
     rdfs:label "classification value"@en ;
     dcterms:source <https://govinfo.gov/content/pkg/FR-2020-02-25/pdf/2020-02296.pdf> ;
     rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/kpi> ;
+    rdfs:range skos:Concept ;
     skos:definition "The code-list value a classification record assigns."@en .
 
 dsbp:coefficient a owl:DatatypeProperty ;

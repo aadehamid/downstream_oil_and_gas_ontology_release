@@ -6,7 +6,7 @@ import pytest
 from pyoxigraph import RdfFormat, Store
 from pyshacl import validate
 from rdflib import Graph, Literal, Namespace, URIRef
-from rdflib.namespace import DCTERMS, RDF, RDFS, SH, XSD
+from rdflib.namespace import DCTERMS, RDF, RDFS, SH, SKOS, XSD
 
 PROJECT = Path(__file__).resolve().parents[2]
 DS = Namespace("https://w3id.org/ds-bp/ontology/")
@@ -292,3 +292,12 @@ def test_market_measure_ranges_match_the_declared_targets(predicate):
     targets = set(market.objects(None, predicate))
     assert targets
     assert all((target, RDF.type, DS.MeasureDefinition) in kpi for target in targets)
+
+
+def test_pricing_regions_use_the_existing_scheme():
+    market = Graph().parse(PROJECT / "ontology/market-data/market-data.ttl")
+    assert set(market.objects(DS.region, RDFS.range)) == {SKOS.Concept}
+    values = set(market.objects(None, DS.region))
+    assert values
+    assert all((value, RDF.type, SKOS.Concept) in market
+               and (value, SKOS.inScheme, DS.MarketRegions) in market for value in values)

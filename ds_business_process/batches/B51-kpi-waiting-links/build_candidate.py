@@ -16,7 +16,7 @@ from pathlib import Path
 
 import rdflib
 from rdflib import Literal, URIRef
-from rdflib.namespace import SKOS
+from rdflib.namespace import RDFS, SKOS
 
 HERE = Path(__file__).resolve().parent
 B35_DIR = HERE.parent / "B35-kpi-module"
@@ -257,6 +257,7 @@ def rows_of(text: str) -> list[dict]:
 def build(outputs: dict, core: rdflib.Graph, module: rdflib.Graph) -> dict:
     """Apply waiting links to the B35 graph without reassigning its blank-node identifiers."""
     module_new, remaining, links, report = apply(module, rows_of(outputs["pending"]), rows_of(outputs["links"]), core)
+    module_new.add((DS.classificationValue, RDFS.range, SKOS.Concept))
     if problems := b35.module_text_problems(module_new):
         raise ValueError("the module's own text: " + "; ".join(problems[:20]))
     module_text = (module_new.serialize(format="turtle").rstrip() + "\n").encode("utf-8")
@@ -264,7 +265,7 @@ def build(outputs: dict, core: rdflib.Graph, module: rdflib.Graph) -> dict:
     out = dict(outputs)
     out["module"] = module_text.decode("utf-8")
     manifest = json.loads(b35.manifest(module_text, outputs["shapes"].encode("utf-8"), len(module_new), c))
-    manifest["decisions"] = manifest["decisions"] + [DECISION]
+    manifest["decisions"] = manifest["decisions"] + [DECISION, "DSBP-DEC-0176"]
     out["manifest"] = json.dumps(manifest, indent=2) + "\n"
     out["changelog"] = b35.changelog(c) + changelog_entry(report)
     out["pending"] = b35.dict_csv(PENDING_COLUMNS, remaining)

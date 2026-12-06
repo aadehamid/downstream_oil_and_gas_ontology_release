@@ -269,6 +269,7 @@ def build():
         graph.remove((predicate, RDFS.range, None))
         graph.set((predicate, SKOS.definition, definition))
         graph.add((predicate, DCTERMS.source, PRODUCT_SOURCE))
+    graph.add((DSBP.measure, RDFS.range, DSBP.MeasureDefinition))
     module = graph.serialize(format="turtle")
     manifest["decisions"].extend(f"DSBP-DEC-{number:04d}" for number in range(146, 150))
     manifest["evidence"] = (
@@ -276,9 +277,9 @@ def build():
         "Each value-stream process realizes retained core processes. Public evidence varies by target."
     )
     del manifest["owed"]["definition-review"]
-    manifest["owed"]["kpi"] = ("KPI is required for bibliography. Reconnect the measure range and eligible measure "
+    manifest["owed"]["kpi"] = ("KPI supplies the measure range and bibliography. Reconnect eligible measure "
                                 "links in the separate KPI relationship batch. Turnaround cost stays held.")
-    manifest["decisions"].extend((FLOW_DECISION, "DSBP-DEC-0159", "DSBP-DEC-0160", PRODUCT_LINK_DECISION))
+    manifest["decisions"].extend((FLOW_DECISION, "DSBP-DEC-0159", "DSBP-DEC-0160", PRODUCT_LINK_DECISION, "DSBP-DEC-0176"))
     manifest["owed"]["data-product"] = (
         "Review the inherited production and consumption assertions and the twelve scope notes that name a product."
     )

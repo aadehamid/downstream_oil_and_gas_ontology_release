@@ -147,6 +147,7 @@ dsbp:recipeRatio a owl:DatatypeProperty ;
 dsbp:region a owl:ObjectProperty ;
     rdfs:label "pricing location"@en ;
     dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp> ;
+    rdfs:range skos:Concept ;
     skos:altLabel "region"@en ;
     skos:definition "The location specified for delivery of the product or crude that a spot price is for."@en ;
     skos:scopeNote "Only a spot price names a pricing location here. A futures price is identified by its contract, whose delivery terms the exchange sets; the delivery point of each contract is owed to a later batch."@en .
