@@ -10,7 +10,7 @@ Use Logical Model to describe a model's entities, attributes and keys independen
 4. To map an attribute to a business term, use `dcterms:subject` on its property shape and use `sh:path` to identify the attribute. Attach that property shape with `sh:property` and target the entity with `sh:targetClass`.
 5. Add `dsbp:implementedBy` when the model records an implementation as a data product or platform table. An absent link means the model records no implementation.
 
-The [synthetic customer model](../../batches/B61-logical-model/fixtures/customer-keys.ttl) shows these links and a compound key. Validate the model with the Logical Model shapes and the graphs that define its referenced targets. The key checks validate the recorded declarations and attribute order. Enforce uniqueness separately on the deployed data. Verification of the exporter adapter and store load is still pending.
+The [synthetic customer model](../../batches/B61-logical-model/fixtures/customer-keys.ttl) shows these links and a compound key. Validate the model with the Logical Model shapes and the graphs that define its referenced targets. The key checks validate the recorded declarations and attribute order. Enforce uniqueness separately on the deployed data. Migration and verification of the exporter adapter remain open. The store load still needs a rehearsal.
 
 ## Replay the questions
 
