@@ -1,13 +1,18 @@
 """Check that the reference distinguishes requests, schedules and conditional capacity decisions."""
 
 import csv
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
-from rdflib import Graph, Literal, Namespace, URIRef
+from rdflib import Graph, Literal, Namespace, URIRef, XSD
 from rdflib.namespace import DCTERMS, RDF, SKOS
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from historical_inputs import CORE, PRE_NOMINATION_CORE, committed_file  # noqa: E402
+
 PROJECT = HERE.parents[1]
 DS = Namespace("https://w3id.org/ds-bp/ontology/")
 SHIPPER = DS["process/DSBP-P-000105"]
@@ -52,3 +57,33 @@ def test_source_records_match_the_cited_primary_documents(core):
             assert str(core.value(source, predicate, any=False)) == row[column]
         date = Literal(row["access_date"], datatype=URIRef("http://www.w3.org/2001/XMLSchema#date"))
         assert (source, DS.accessDate, date) in core
+        expected_issue = {Literal(row["issued"], datatype=XSD.date)} if row["issued"] else set()
+        assert set(core.objects(source, DCTERMS.issued)) == expected_issue
+
+
+@pytest.mark.parametrize("changed", [False, True])
+def test_working_core_replays_from_the_pre_nomination_graph(tmp_path, changed):
+    previous = tmp_path / "previous.ttl"
+    output = tmp_path / "output.ttl"
+    if changed:
+        previous.write_bytes((PROJECT / "ontology/core/core.ttl").read_bytes())
+    else:
+        previous.write_bytes(committed_file(PRE_NOMINATION_CORE, CORE))
+    result = subprocess.run(
+        [sys.executable, str(HERE / "build_candidate.py"), "--previous", str(previous), "--out", str(output)],
+        capture_output=True, text=True,
+    )
+    if changed:
+        assert result.returncode != 0
+        assert "does not match the expected nomination change" in result.stderr
+        assert not output.exists()
+    else:
+        assert result.returncode == 0, result.stderr
+        assert output.read_bytes() == (PROJECT / "ontology/core/core.ttl").read_bytes()
+
+
+def test_nomination_edits_preserve_the_unrelated_fuel_program_source(core):
+    graph = Graph().parse(data=committed_file(PRE_NOMINATION_CORE, CORE), format="turtle")
+    source = URIRef("https://ww2.arb.ca.gov/sites/default/files/2026-07/2026.7.14%20LCFS%20FAQ.pdf")
+    assert (source, DCTERMS.hasVersion, Literal("July 2026", lang="en")) in graph
+    assert set(core.predicate_objects(source)) == set(graph.predicate_objects(source))

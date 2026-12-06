@@ -40,6 +40,9 @@ from rdflib import RDF, Literal, URIRef
 from rdflib.namespace import DCTERMS, SKOS
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from historical_inputs import B22_COMMIT, source_rows  # noqa: E402
+
 sys.path.insert(0, str(HERE.parents[1] / "validation"))
 import dsbp_checks as d  # noqa: E402
 
@@ -338,35 +341,8 @@ def row(ident: str) -> str:
 
 
 def register_figures(graph) -> tuple[int, int, int]:
-    """The source register's rows, cited rows and flagged rows, read from sources.csv, as this batch left it: the rows
-    a later batch's list added are left out (batch B24, DSBP-DEC-0095, adds 4, and batch B25, DSBP-DEC-0096, 4 more; batch B31,
-    DSBP-DEC-0106, adds 11, which only the organization module cites)."""
-    later = {"batches/B24-relationships/sources.csv", "batches/B25-relationships-2/sources.csv",
-             "batches/B26-relationship-vocabulary/sources.csv", "batches/B29-lane-module/sources.csv",
-             "batches/B30-system-module/sources.csv",  # batch B30, DSBP-DEC-0105, adds 13
-             "batches/B32-party-module/sources.csv",  # batch B32, DSBP-DEC-0107, adds 11, cited by the party module
-             "batches/B31-organization-module/sources.csv",  # batch B31, DSBP-DEC-0106, adds 11, cited by the organization module
-             "batches/B36-ehs-processes/sources.csv",  # batch B36, DSBP-DEC-0111, adds 27
-             "batches/B37-core-c2-processes/sources.csv",  # batch B37, DSBP-DEC-0112, adds 16
-             "batches/B41-hr-it-additions/sources.csv",  # batch B41, DSBP-DEC-0116, adds 5
-             "batches/B43-procurement-lubricants/sources.csv",  # batch B43, DSBP-DEC-0118, adds 6
-             "batches/B40-finance-tax/sources.csv",  # batch B40, DSBP-DEC-0115, adds 3
-             "batches/B50-lact-boundary/sources.csv",  # batch B50, DSBP-DEC-0130, adds 3
-             "batches/B42-logistics-operations/sources.csv",
-             "batches/B58-commercial-hydrocarbon-lifecycle/sources.csv",
-             "batches/B46-transport-lanes/sources.csv",  # batch B46, DSBP-DEC-0126, adds 10
-             "batches/B47-handoff-chain/sources.csv",  # batch B47, DSBP-DEC-0127, adds none
-             "batches/B48-refining-depth/sources.csv",  # batch B48, DSBP-DEC-0128, adds 9
-             "batches/B49-renewable-fuels/sources.csv",  # batch B49, DSBP-DEC-0129, adds 4
-             "batches/B34-value-stream-module/sources.csv",
-             "batches/B35-kpi-module/sources.csv",
-             "batches/B56-core-review-corrections/sources.csv",
-             "batches/B57-order-to-cash/sources.csv", "batches/B60-data-product/sources.csv",
-             "batches/B33-market-data-module/sources.csv",
-             "batches/B61-logical-model/sources.csv",
-             "batches/B62-technical-graph/sources.csv", "batches/B63-integration/sources.csv"}
-    with (HERE.parents[1] / "registers" / "sources.csv").open(newline="", encoding="utf-8") as fh:
-        rows = [r for r in csv.DictReader(fh) if r["listed_in"] not in later and r["key"] not in LATER_KEYS]
+    """Count rows, citations and flags in the source register as B22 left it."""
+    rows = source_rows(B22_COMMIT)
     cited = set(graph.objects(None, DCTERMS.source))
     citing_rows = sum(any(URIRef(address) in cited for address in (r["address"], *r["also_cited_as"].split()))
                       for r in rows)
@@ -374,10 +350,6 @@ def register_figures(graph) -> tuple[int, int, int]:
 
 
 ANSWERS = len(SOURCES)  # the source author's answers, whose register rows go with the sequences
-# rows that a later part of batch B7 added to its own list after this batch: part 16, DSBP-DEC-0099, adds 3, and
-# the change that cites them alters no other row's count
-LATER_KEYS = {"pbf-10q-q3-2026", "dk-10q-q3-2026", "sun-10q-q3-2026",
-              "survey-omg-data-product-ontology"}  # Added to the survey during B60.
 
 
 def test_the_readme_states_the_counts(built):

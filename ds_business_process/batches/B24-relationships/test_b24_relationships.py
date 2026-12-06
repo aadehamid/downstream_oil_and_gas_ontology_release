@@ -37,6 +37,9 @@ from rdflib import RDF, Literal, URIRef
 from rdflib.namespace import DCTERMS, SKOS
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from historical_inputs import B26_COMMIT, source_rows  # noqa: E402
+
 sys.path.insert(0, str(HERE.parents[1] / "validation"))
 import dsbp_checks as d  # noqa: E402
 
@@ -305,43 +308,11 @@ def test_the_built_core_passes_v8(built):
 
 NUM = r"(?<![\d,])(\d[\d,]*)(?![\d,])"
 DISPOSITIONS = HERE.parent / "B22-fact-dispositions" / "dispositions.csv"
-REGISTER = HERE.parents[1] / "registers" / "sources.csv"
 LISTED_IN = "batches/B24-relationships/sources.csv"
 # the register as this batch left it: the rows a later batch's list added are left out (batch B25, DSBP-DEC-0096,
 # adds 4, which cite no row of this batch's or an earlier list; batch B26, DSBP-DEC-0097, adds 2 more, which do not either)
-# batch B29, DSBP-DEC-0102, adds 1, which the lane module cites, not the core; batch B36, DSBP-DEC-0111, adds 27, and
-# its citations of two earlier rows, already cited, change no count here; batch B37, DSBP-DEC-0112, adds 16, and
-# cites 8 earlier rows, all already cited; batch B32, DSBP-DEC-0107, adds 11, which the party module cites, not the core;
-# batch B41, DSBP-DEC-0116, adds 5, which only its new processes cite;
-# batch B31, DSBP-DEC-0106, adds 11, which only the organization module cites;
-# batch B48, DSBP-DEC-0128, adds 9, and cites 3 earlier rows, all already cited;
-# batch B49, DSBP-DEC-0129, adds 4, and cites 7 rows already cited
-LATER = {"batches/B25-relationships-2/sources.csv", "batches/B26-relationship-vocabulary/sources.csv",
-         "batches/B29-lane-module/sources.csv", "batches/B30-system-module/sources.csv",
-         "batches/B31-organization-module/sources.csv",
-         "batches/B32-party-module/sources.csv", "batches/B36-ehs-processes/sources.csv",
-         "batches/B37-core-c2-processes/sources.csv",
-         "batches/B41-hr-it-additions/sources.csv",
-         "batches/B43-procurement-lubricants/sources.csv",  # batch B43, DSBP-DEC-0118, adds 6
-         "batches/B40-finance-tax/sources.csv",  # batch B40, DSBP-DEC-0115, adds 3
-         "batches/B50-lact-boundary/sources.csv",  # batch B50, DSBP-DEC-0130, adds 3
-         "batches/B42-logistics-operations/sources.csv",
-         "batches/B58-commercial-hydrocarbon-lifecycle/sources.csv",
-         "batches/B46-transport-lanes/sources.csv",  # batch B46, DSBP-DEC-0126, adds 10
-         "batches/B47-handoff-chain/sources.csv",  # batch B47, DSBP-DEC-0127, adds none
-         "batches/B48-refining-depth/sources.csv",  # batch B48, DSBP-DEC-0128, adds 9
-         "batches/B49-renewable-fuels/sources.csv",  # batch B49, DSBP-DEC-0129, adds 4
-         "batches/B34-value-stream-module/sources.csv",
-         "batches/B35-kpi-module/sources.csv",
-         "batches/B56-core-review-corrections/sources.csv",
-         "batches/B57-order-to-cash/sources.csv", "batches/B60-data-product/sources.csv",
-         "batches/B33-market-data-module/sources.csv",
-         "batches/B61-logical-model/sources.csv",
-         "batches/B62-technical-graph/sources.csv", "batches/B63-integration/sources.csv"}
-# rows that a later part of batch B7 added to its own list after this batch: part 16, DSBP-DEC-0099, adds 3, and
-# the change that cites them alters no other row's count
-LATER_KEYS = {"pbf-10q-q3-2026", "dk-10q-q3-2026", "sun-10q-q3-2026",
-              "survey-omg-data-product-ontology"}  # Added to the survey during B60.
+LATER = ("batches/B25-relationships-2/sources.csv", "batches/B26-relationship-vocabulary/sources.csv")
+
 CQ39 = ("dependsOnOutputOf", "informedBy")  # with triggeredBy, which has no held fact
 
 
@@ -371,8 +342,7 @@ def counts(built, restored):
     with DISPOSITIONS.open(newline="", encoding="utf-8") as fh:
         dispositions = list(csv.DictReader(fh))
     held = [r for r in dispositions if r["disposition"] == "held"]
-    with REGISTER.open(newline="", encoding="utf-8") as fh:
-        register = [r for r in csv.DictReader(fh) if r["listed_in"] not in LATER and r["key"] not in LATER_KEYS]
+    register = source_rows(B26_COMMIT, LATER)
     new = [r for r in register if r["listed_in"] == LISTED_IN]
     g = built[0]
     cited = set(g.objects(None, DCTERMS.source))

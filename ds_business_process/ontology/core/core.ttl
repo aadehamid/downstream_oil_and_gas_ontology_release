@@ -610,8 +610,8 @@ Out of scope: Trade negotiation and execution (Supply And Trading) | plan-period
         <https://www.rrc.texas.gov/media/gpkf2zsy/150.pdf> ;
     skos:altLabel "Nominations Management"@en ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000104> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
-        "Nomination information flows clarified under DSBP-DEC-0209."@en ;
+    skos:changeNote "Nomination information flows clarified under DSBP-DEC-0209."@en,
+        "Revised by batch B14 under DSBP-DEC-0085."@en ;
     skos:definition "Prepare, submit, and manage volume nominations to pipelines, vessels, rail, and terminal operators — matching the short-term schedule to each carrier's cycles, batch specifications, and deadlines, and managing confirmations, revisions, and allocations through the cycle."@en ;
     skos:editorialNote "1.2's intake review of 2026-09-19. Nomination practice per the DOE backgrounder: shippers nominate to common carriers roughly monthly, movements schedule in multi-day cycles, batches are segregated or fungible per tariff specification; revision and allocation management is intra-cycle. Evidence is contextual — nomination frequency, tariffs, and cycle structures vary by carrier and are not asserted as this organization's model. 'Execute' is read as executing the nomination process, not the physical movement. APQC 20851 is an unrelated IT candidate."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -625,8 +625,8 @@ Out of scope: Carrier pipeline scheduling and batching operation (carriers, Mids
     dsbp:cadence <https://w3id.org/ds-bp/ontology/cadence/monthly> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
     dsbp:keyInputFlow "batch specifications"@en,
-        "carrier tariffs, cycles, and deadlines"@en,
         "carrier confirmation of allocated capacity, where applicable"@en,
+        "carrier tariffs, cycles, and deadlines"@en,
         "carrier-issued movement schedule"@en,
         "planned movements"@en ;
     dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/periodic> ;
@@ -10760,9 +10760,9 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
         <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm>,
         <https://www.valero.com/sites/default/files/valero-documents/2026-01/Valero%20Partners%20Lucas%20LLC%20FERC%20No.%204.1.0%20Rules%20%26%20Regulations.pdf> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000690> ;
-    skos:changeNote "Revised by batch B10 under DSBP-DEC-0081."@en,
+    skos:changeNote "Nomination information flows clarified under DSBP-DEC-0209."@en,
+        "Revised by batch B10 under DSBP-DEC-0081."@en,
         "Revised by batch B11 under DSBP-DEC-0082."@en,
-        "Nomination information flows clarified under DSBP-DEC-0209."@en,
         "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;
     skos:definition "Use shippers' nominations to schedule pipeline shipments for the applicable nomination and scheduling period, such as by sequencing batches. Allocate limited capacity when nominations exceed available capacity under the governing rules."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -13603,7 +13603,7 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Financial Instruments — Credit Losses (Topic 326) — ASU 2016-13, the current expected credit loss (CECL) model (amendment document; the authoritative codification is FASB ASC 326, access-controlled)"@en .
 
 <https://ww2.arb.ca.gov/sites/default/files/2026-07/2026.7.14%20LCFS%20FAQ.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Issued October 2026, effective Cycle 61 of 2026"@en ;
+    dcterms:hasVersion "July 2026"@en ;
     dcterms:issued "2026-07-14"^^xsd:date ;
     dcterms:publisher "California Air Resources Board"@en ;
     dcterms:title "Low Carbon Fuel Standard: Frequently Asked Questions"@en ;
@@ -14856,6 +14856,12 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "Colonial Pipeline Company, Rules and Regulations Tariff Governing the Transportation of Petroleum Products, FERC No. 98.66.1"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
+<https://www.colpipe.com/wp-content/uploads/2026/10/Section-2-Informational-Topics-Effect.-C61-2026.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Issued October 2026, effective Cycle 61 of 2026"@en ;
+    dcterms:publisher "Colonial Pipeline Company"@en ;
+    dcterms:title "Colonial Pipeline Section Two Informational Topics"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
 <https://www.consumerfinance.gov/rules-policy/regulations/1002/> a dcterms:BibliographicResource ;
     dcterms:hasVersion "most recently amended 2026-07-21"@en ;
     dcterms:publisher "Consumer Financial Protection Bureau"@en ;
@@ -15066,6 +15072,19 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:publisher "Repsol Trading"@en ;
     dcterms:title "General Terms & Conditions for Sales and Purchases of Crude Oil & Petroleum Products"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
+
+<https://www.rrc.texas.gov/media/05rbswaj/200230.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "TX No. 200.23.0 effective 2026-10-01"@en ;
+    dcterms:publisher "Plains Marketing, L.P."@en ;
+    dcterms:title "Plains Marketing Local Tariff TX No. 200.23.0"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.rrc.texas.gov/media/gpkf2zsy/150.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "No. 1.5.0 effective 2026-11-01"@en ;
+    dcterms:issued "2026-10-29"^^xsd:date ;
+    dcterms:publisher "Enbridge Ingleside Oil Pipeline, LLC"@en ;
+    dcterms:title "Enbridge Ingleside Local Tariff No. 1.5.0"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1035002/000162828026066795/a9302026exh9901earningsrel.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001628280-26-066795"@en ;
@@ -18091,14 +18110,6 @@ Out of scope: Legal services and legal-risk management (Legal & Corporate Commun
     rdfs:comment "Title and author corrected to the paper"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
 
-<https://www.energy.gov/sites/default/files/2023-08/Pipeline%20Backgrounder_FINAL_508.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "backgrounder as read on the access date"@en ;
-    dcterms:publisher "U.S. Department of Energy"@en ;
-    dcterms:rights "Nomination, cycle, batching, and FERC common-carrier practice; contextual evidence only, not text to copy and not asserted as this organization's commercial model"@en ;
-    dcterms:title "How it Works: Refined Petroleum Product Pipelines"@en ;
-    rdfs:comment "No date is printed on the document"@en ;
-    dsbp:accessDate "2026-11-28"^^xsd:date .
-
 dsbp:ApqcMappingDecision a skos:ConceptScheme ;
     rdfs:label "APQC mapping decision"@en ;
     skos:definition "Outcomes of aligning a concept with the APQC Process Classification Framework (Step 3b)."@en ;
@@ -18189,6 +18200,14 @@ Out of scope: Communications strategy (DSBP-P-000478) | program execution/activa
     dcterms:rights "Petroleum-product demand forecasting practice and driver-based modeling; evidence only, not text to copy"@en ;
     dcterms:title "Short-Term Energy Outlook"@en ;
     rdfs:comment "The outlook page; the model documentation 1.2 names was not on it. The page was read on 2026-11-28; the work itself was not."@en .
+
+<https://www.energy.gov/sites/default/files/2023-08/Pipeline%20Backgrounder_FINAL_508.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "backgrounder as read on the access date"@en ;
+    dcterms:publisher "U.S. Department of Energy"@en ;
+    dcterms:rights "Nomination, cycle, batching, and FERC common-carrier practice; contextual evidence only, not text to copy and not asserted as this organization's commercial model"@en ;
+    dcterms:title "How it Works: Refined Petroleum Product Pipelines"@en ;
+    rdfs:comment "No date is printed on the document"@en ;
+    dsbp:accessDate "2026-11-28"^^xsd:date .
 
 <https://www.energyinst.org/industry/publications/topics/hydrocarbon-management/hm-31.-guide-to-hydrocarbon-management-in-petroleum-refinery-operations> a dcterms:BibliographicResource ;
     dcterms:hasVersion "3rd edition, ISBN 9781787252776"@en ;
@@ -18767,21 +18786,3 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     owl:versionInfo "2.4.0" ;
     skos:hasTopConcept <https://w3id.org/ds-bp/ontology/process/DSBP-P-000676>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> .
-
-<https://www.colpipe.com/wp-content/uploads/2026/10/Section-2-Informational-Topics-Effect.-C61-2026.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Issued October 2026, effective Cycle 61 of 2026"@en ;
-    dcterms:publisher "Colonial Pipeline Company"@en ;
-    dcterms:title "Colonial Pipeline Section Two Informational Topics"@en ;
-    dsbp:accessDate "2026-12-06"^^xsd:date .
-
-<https://www.rrc.texas.gov/media/05rbswaj/200230.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "TX No. 200.23.0 effective 2026-10-01"@en ;
-    dcterms:publisher "Plains Marketing, L.P."@en ;
-    dcterms:title "Plains Marketing Local Tariff TX No. 200.23.0"@en ;
-    dsbp:accessDate "2026-12-06"^^xsd:date .
-
-<https://www.rrc.texas.gov/media/gpkf2zsy/150.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "No. 1.5.0 effective 2026-11-01"@en ;
-    dcterms:publisher "Enbridge Ingleside Oil Pipeline, LLC"@en ;
-    dcterms:title "Enbridge Ingleside Local Tariff No. 1.5.0"@en ;
-    dsbp:accessDate "2026-12-06"^^xsd:date .

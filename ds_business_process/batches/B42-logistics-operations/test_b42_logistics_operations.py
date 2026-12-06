@@ -35,6 +35,9 @@ from rdflib import Literal, URIRef
 from rdflib.namespace import DCTERMS, RDF, SKOS
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from historical_inputs import CORE, PRE_NOMINATION_CORE, committed_file  # noqa: E402
+
 sys.path.insert(0, str(HERE.parents[1] / "validation"))
 import dsbp_checks as d  # noqa: E402
 
@@ -571,7 +574,11 @@ def fresh_build(tmp_path_factory):
 
 @pytest.mark.parametrize("flag", sorted(RELEASE_FILES))
 def test_the_release_file_is_what_the_script_writes(fresh_build, flag):
-    assert RELEASE_FILES[flag].read_bytes() == fresh_build[flag].read_bytes()
+    expected = (
+        committed_file(PRE_NOMINATION_CORE, CORE)
+        if flag == "--out" else RELEASE_FILES[flag].read_bytes()
+    )
+    assert expected == fresh_build[flag].read_bytes()
 
 
 @pytest.mark.parametrize("flag", ["--map-out", "--term-map-out", "--source-map-out", "--fact-map-out"])
