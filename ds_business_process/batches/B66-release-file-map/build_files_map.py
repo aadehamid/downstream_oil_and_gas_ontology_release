@@ -289,7 +289,13 @@ def audit(rows, expected, repo, release=None, release_targets=None, *, tracked_t
         if old in VIEWER_MIGRATIONS and (disposition, row["kind"], target) != (
                 "migrate-generalized", "rebuilt", f"ds_business_process/{old}"):
             findings.append(f"Invalid assembled viewer disposition: {old}")
+        release_name = target.removeprefix("ds_business_process/")
         projection = PROJECTION_MIGRATIONS.get(old)
+        if release_name.startswith("projection/offline/") and projection != release_name:
+            findings.append(f"Target is reserved for verified offline projection outputs: {old} -> {target}")
+        if release_name in {f"intake/{name}" for name in INTAKE_MIGRATIONS} and old != release_name.replace(
+                "intake/", "kpi-intake/", 1):
+            findings.append(f"Target is reserved for verified intake outputs: {old} -> {target}")
         if projection and (disposition, row["kind"], target) != ("migrate-generalized", "rebuilt", projection):
             findings.append(f"Invalid retained projection disposition: {old}")
         intake_file = old.removeprefix("kpi-intake/")
@@ -309,7 +315,6 @@ def audit(rows, expected, repo, release=None, release_targets=None, *, tracked_t
                 kinds = {"as-is"} if disposition == "migrate-as-is" else {"generalized", "rebuilt"}
                 if row["kind"] not in kinds:
                     findings.append(f"Wrong migration kind: {old} -> {row['kind']}")
-            release_name = target.removeprefix("ds_business_process/")
             alias = package_alias(row)
             if alias is None:
                 if projection:

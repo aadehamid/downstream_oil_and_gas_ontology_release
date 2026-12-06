@@ -22,17 +22,23 @@ def make_receipt(root):
     source = root / "migration"
     source.mkdir()
     (source / "skills-source.json").write_bytes(skill)
+    driver = root / retention.indexed.DRIVER
+    driver.parent.mkdir(parents=True)
+    driver.write_text(f'ROBOT_SHA256 = "{"b" * 64}"\n')
     path = root / retention.DESTINATION
     path.mkdir(parents=True)
     inferred = b"<urn:s> <urn:p> <urn:o> .\n"
     (path / retention.INFERRED).write_bytes(inferred)
     receipt = {
         "phase": "preview", "sourceCommit": "a" * 40,
+        "derivedInputsSha256": "b" * 64, "runConfigSha256": "b" * 64, "robotSha256": "b" * 64,
+        "runtime": {"java": ["java version"], **{key: "test" for key in retention.RUNTIME_FIELDS - {"java"}}},
+        "operatorTools": {"driver.py": "b" * 64},
         "sourceIndexSha256": sha256(index).hexdigest(),
         "skillReceiptSha256": sha256(skill).hexdigest(),
         "packageRecords": {"source-records/releases/core/shapes.ttl": "b" * 64},
-        "steps": list(retention.STEPS),
-        "outputs": {f"projection/{name}": sha256(inferred).hexdigest() for name in retention.OUTPUTS},
+        "steps": list(retention.indexed.STEPS),
+        "outputs": {f"projection/{name}": sha256(inferred).hexdigest() for name in retention.indexed.OUTPUTS},
     }
     return index, path, receipt
 
@@ -40,7 +46,7 @@ def make_receipt(root):
 def test_retained_files_are_checked_and_a_missing_folder_is_unresolved(tmp_path, receipt_only):
     assert retention.verified_retained(tmp_path, b"") == {}
     index, path, receipt = make_receipt(tmp_path)
-    (path / retention.RECEIPT).write_text(json.dumps(receipt))
+    (path / retention.RECEIPT).write_bytes(retention.build_index.document_bytes(receipt))
     assert set(retention.verified_retained(tmp_path, index)) == {
         f"{retention.DESTINATION}/{name}" for name in (retention.RECEIPT, retention.INFERRED)
     }
@@ -57,11 +63,14 @@ def test_retained_files_are_checked_and_a_missing_folder_is_unresolved(tmp_path,
     ("steps", ["project"], "does not match"),
     ("packageRecords", {}, "does not match"),
     ("outputs", {"../unexpected": "b" * 64}, "complete offline output set"),
+    ("robotSha256", "c" * 64, "differs from the staged driver pin"),
+    ("runtime", {}, "incomplete tool or input provenance"),
+    ("storeReport", {}, "complete, canonical"),
 ])
 def test_retained_projection_rejects_changed_proof(tmp_path, receipt_only, key, value, message):
     index, path, receipt = make_receipt(tmp_path)
     receipt[key] = value
-    (path / retention.RECEIPT).write_text(json.dumps(receipt))
+    (path / retention.RECEIPT).write_bytes(retention.build_index.document_bytes(receipt))
     with pytest.raises(ValueError, match=message):
         retention.verified_retained(tmp_path, index)
 
@@ -92,7 +101,99 @@ def test_selection_checks_phase_and_complete_modules(tmp_path, monkeypatch, modu
 
 def test_retained_projection_directory_rejects_a_store_report(tmp_path, receipt_only):
     index, path, receipt = make_receipt(tmp_path)
-    (path / retention.RECEIPT).write_text(json.dumps(receipt))
+    (path / retention.RECEIPT).write_bytes(retention.build_index.document_bytes(receipt))
     (path / "projection-report.json").write_text("{}")
     with pytest.raises(ValueError, match="Unexpected files"):
         retention.verified_retained(tmp_path, index)
+
+
+def test_transfer_checks_the_recorded_plan_and_rdf_in_a_moved_run(tmp_path, monkeypatch):
+    release = tmp_path / "release"
+    release.mkdir()
+    index_bytes, _, receipt = make_receipt(release)
+    index = json.loads(index_bytes)
+    content_path = "releases/core/core.ttl"
+    graph_iri = retention.build_index.MODULE_NAMESPACE + "core/1.0.0-rc.1"
+    data = (f"<{retention.build_index.MODULE_NAMESPACE}core> a <http://www.w3.org/2002/07/owl#Ontology> ; "
+            f"<http://www.w3.org/2002/07/owl#versionIRI> <{graph_iri}> .\n").encode()
+    (release / content_path).parent.mkdir(parents=True)
+    (release / content_path).write_bytes(data)
+    index["inputs"] = [{"module": "core", "version": "1.0.0-rc.1", "path": content_path,
+                        "sha256": sha256(data).hexdigest()}]
+    index["modules"] = ["core"]
+    shape = b"# SHACL"
+    shape_path = "source-records/releases/core/shapes.ttl"
+    index["packageRecords"]["core"]["shapes"]["sha256"] = sha256(shape).hexdigest()
+    receipt["packageRecords"][shape_path] = sha256(shape).hexdigest()
+    index_bytes = retention.build_index.document_bytes(index)
+    receipt["sourceIndexSha256"] = sha256(index_bytes).hexdigest()
+    run = tmp_path / "moved"
+    run.mkdir()
+
+    def write(name, value):
+        path = run / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        content = value if isinstance(value, bytes) else retention.build_index.document_bytes(value)
+        path.write_bytes(content)
+        return sha256(content).hexdigest()
+
+    recorded = tmp_path / "original"
+    profile = {"versions": {"robot": "1.9.10", "reasoner": "ELK (through ROBOT)"}}
+    profile_hash = write("derived/projection-config.json", profile)
+    derived_hash = write("derived/core.ttl", data)
+    write(shape_path, shape)
+    proof = {"sourceIndexSha256": receipt["sourceIndexSha256"], "skillReceiptSha256": receipt["skillReceiptSha256"],
+             "phase": "preview", "sourceCommit": index["commit"], "designExitStatus": 0,
+             "authority": "https://example.org", "profile": "projection-config.json", "profileSha256": profile_hash,
+             "files": [{"module": "core", "source": content_path, "sourceSha256": sha256(data).hexdigest(),
+                        "graph": graph_iri, "path": "core.ttl", "sha256": derived_hash, "minted": 0}]}
+    receipt["derivedInputsSha256"] = write("derived/derived-inputs.json", proof)
+    config = retention.indexed.offline_config(
+        recorded / "projection", recorded / "derived/projection-config.json",
+        [recorded / "derived/core.ttl"], [recorded / shape_path], tmp_path / "robot.jar")
+    receipt["runConfigSha256"] = write("offline-run.json", config)
+    written = {"mode": "files", "default_shapes": False, "catalogs": [],
+               "data": [{"path": str(recorded / "derived/core.ttl"), "sha256": derived_hash,
+                         "graph": graph_iri, "graph_from": "owl:versionIRI"}],
+               "shapes": [{"path": str(recorded / shape_path), "sha256": sha256(shape).hexdigest()}]}
+    project = {"inputs": {"../derived/core.ttl": derived_hash}, "shapes": {"../" + shape_path: sha256(shape).hexdigest()},
+               "versions": profile["versions"], "loadable_triples": 0, "inferred_triples": 1}
+    inferred = b"<urn:s> <urn:p> <urn:o> .\n"
+    project["input_fingerprint"] = sha256(inferred).hexdigest()
+    for name in retention.indexed.OUTPUTS:
+        receipt["outputs"][f"projection/{name}"] = write(f"projection/{name}", b"")
+    receipt["outputs"]["projection/run-manifest.json"] = write("projection/run-manifest.json", written)
+    receipt["outputs"]["projection/projection-manifest.json"] = write("projection/projection-manifest.json", project)
+    receipt["outputs"]["projection/inferred.nt"] = write("projection/inferred.nt", inferred)
+    write("package-index.json", index_bytes)
+    write("skills-source.json", b"skill receipt")
+    write(retention.RECEIPT, receipt)
+    index_path = release / "preview-index.json"
+    index_path.write_bytes(index_bytes)
+    monkeypatch.setattr(retention, "verify_selection", lambda *args, **kwargs: b"skill receipt")
+    monkeypatch.setattr(retention.indexed, "operator_tools", lambda: receipt["operatorTools"])
+    saved = release / retention.DESTINATION
+    for child in saved.iterdir():
+        child.unlink()
+    saved.rmdir()
+
+    changed = b"<urn:x> <urn:p> <urn:o> .\n"
+    receipt["outputs"]["projection/inferred.nt"] = write("projection/inferred.nt", changed)
+    write(retention.RECEIPT, receipt)
+    with pytest.raises(ValueError, match="do not match the projection manifest"):
+        retention.retain(run, release, index_path, preview=True)
+    assert not saved.exists()
+
+    receipt["outputs"]["projection/inferred.nt"] = write("projection/inferred.nt", inferred)
+    config["neo4j_env"] = "fixtures.env"
+    receipt["runConfigSha256"] = write("offline-run.json", config)
+    write(retention.RECEIPT, receipt)
+    with pytest.raises(ValueError, match="differs from the file-only plan"):
+        retention.retain(run, release, index_path, preview=True)
+    assert not saved.exists()
+
+    del config["neo4j_env"]
+    receipt["runConfigSha256"] = write("offline-run.json", config)
+    write(retention.RECEIPT, receipt)
+    assert retention.retain(run, release, index_path, preview=True) == saved
+    assert (saved / retention.INFERRED).read_bytes() == inferred

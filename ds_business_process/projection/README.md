@@ -101,4 +101,4 @@ uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigrap
     --run "$output" --release-tree "$bundle" --index "$index" --preview
 ```
 
-The command checks the original package records and all recorded offline output hashes. It copies the completion receipt and the kept inferred triples into a new `projection/offline/` folder. Keep the working run directory as rehearsal evidence. The file migration audit checks that the retained receipt and RDF match the selected package, staged skills and recorded inference bytes.
+Use the same source checkout as the offline run. The retention command checks the staged skill, original package records, reversible RDF, run configuration and both driver manifests. It copies the completion receipt and kept inferred triples into a new `projection/offline/` folder. Keep the working run directory. It contains the evidence needed to repeat the transfer checks. The file migration audit checks the retained receipt and inference bytes against the selected package and staged skills.

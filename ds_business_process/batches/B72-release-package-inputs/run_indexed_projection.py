@@ -43,13 +43,18 @@ def runtime():
             **{name: version(name) for name in ("rdflib", "pyshacl", "pyoxigraph")}}
 
 
-def verify_driver_inputs(folder, files, shapes, hashes, graph_names):
+def verify_driver_inputs(folder, files, shapes, hashes, graph_names, *, recorded_folder=None):
     """Compare the driver's recorded graph identities and bytes to the actual selection."""
     run = json.loads(build_index.read_regular(folder / "run-manifest.json"))
     project = json.loads(build_index.read_regular(folder / "projection-manifest.json"))
-    expected_data = [{"path": str(path), "sha256": hashes[path], "graph": graph_names[path],
+    recorded_folder = recorded_folder or folder
+
+    def recorded(path):
+        return str(recorded_folder.parent / path.relative_to(folder.parent))
+
+    expected_data = [{"path": recorded(path), "sha256": hashes[path], "graph": graph_names[path],
                       "graph_from": "owl:versionIRI"} for path in files]
-    expected_shapes = [{"path": str(path), "sha256": hashes[path]} for path in shapes]
+    expected_shapes = [{"path": recorded(path), "sha256": hashes[path]} for path in shapes]
 
     def relative(paths):
         return {Path(os.path.relpath(path, folder)).as_posix(): hashes[path] for path in paths}
@@ -58,6 +63,30 @@ def verify_driver_inputs(folder, files, shapes, hashes, graph_names):
             or run["catalogs"] != [] or run["default_shapes"] is not False
             or project["inputs"] != relative(files) or project["shapes"] != relative(shapes)):
         raise ValueError("The projection driver's manifests name a different input selection.")
+    return project
+
+
+def verify_derived_selection(proof, index, index_hash, receipt_hash, phase):
+    """Bind the derived files to the phase and each graph in the package index."""
+    if proof["sourceIndexSha256"] != index_hash or proof["skillReceiptSha256"] != receipt_hash:
+        raise ValueError("The projection preflight used a different source index or skill receipt.")
+    expected_selection = [(row["module"], row["path"], row["sha256"],
+                           f'{build_index.MODULE_NAMESPACE}{row["module"]}/{row["version"]}',
+                           Path(row["path"]).name) for row in index["inputs"]]
+    proof_selection = [tuple(row[key] for key in ("module", "source", "sourceSha256", "graph", "path"))
+                       for row in proof["files"]]
+    if (proof["phase"] != phase or proof["sourceCommit"] != index["commit"]
+            or proof["designExitStatus"] != 0 or proof["profile"] != "projection-config.json"
+            or proof_selection != expected_selection):
+        raise ValueError("The derived projection proof differs from the indexed package selection.")
+
+
+def offline_config(output, profile, files, shapes, robot):
+    return {
+        "mode": "files", "store_mode": "external", "projection_config": str(profile),
+        "files": list(map(str, files)), "shapes": list(map(str, shapes)),
+        "robot_jar": str(robot), "out": str(output), "separator": "_",
+    }
 
 
 def run(bundle, index_path, profile, authority, robot, out, *, preview=False, candidate=False):
@@ -83,18 +112,8 @@ def run(bundle, index_path, profile, authority, robot, out, *, preview=False, ca
     proof_bytes = build_index.read_regular(proof_path)
     proof = json.loads(proof_bytes)
     index_hash = sha256(index_bytes).hexdigest()
-    if proof["sourceIndexSha256"] != index_hash or proof["skillReceiptSha256"] != receipt_hash:
-        raise ValueError("The projection preflight used a different source index or skill receipt.")
     phase = "preview" if preview else "candidate" if candidate else "issued"
-    expected_selection = [(row["module"], row["path"], row["sha256"],
-                           f'{build_index.MODULE_NAMESPACE}{row["module"]}/{row["version"]}',
-                           Path(row["path"]).name) for row in index["inputs"]]
-    proof_selection = [tuple(row[key] for key in ("module", "source", "sourceSha256", "graph", "path"))
-                       for row in proof["files"]]
-    if (proof["phase"] != phase or proof["sourceCommit"] != index["commit"]
-            or proof["designExitStatus"] != 0 or proof["profile"] != "projection-config.json"
-            or proof_selection != expected_selection):
-        raise ValueError("The derived projection proof differs from the indexed package selection.")
+    verify_derived_selection(proof, index, index_hash, receipt_hash, phase)
 
     # The driver reads derived files. The source package identity and its original RDF, shape
     # and catalog hashes are kept in an independent copy of the exact verified index.
@@ -124,11 +143,8 @@ def run(bundle, index_path, profile, authority, robot, out, *, preview=False, ca
     robot = Path(robot).resolve()
     robot_hash = sha256(build_index.read_regular(robot)).hexdigest()
     versions = runtime()
-    config_bytes = build_index.document_bytes({
-        "mode": "files", "store_mode": "external", "projection_config": str(derived / proof["profile"]),
-        "files": list(map(str, files)), "shapes": list(map(str, shape_paths)),
-        "robot_jar": str(robot), "out": str(out / "projection"), "separator": "_",
-    })
+    config_bytes = build_index.document_bytes(
+        offline_config(out / "projection", derived / proof["profile"], files, shape_paths, robot))
     config.write_bytes(config_bytes)
     input_hashes.update({config: sha256(config_bytes).hexdigest(), robot: robot_hash,
                          out / "package-index.json": index_hash, out / "skills-source.json": receipt_hash})
@@ -184,8 +200,11 @@ def run(bundle, index_path, profile, authority, robot, out, *, preview=False, ca
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    for name in ("release-tree", "index", "profile", "robot-jar", "out"):
-        parser.add_argument("--" + name, required=True, type=Path)
+    parser.add_argument("--release-tree", required=True, type=Path)
+    parser.add_argument("--index", required=True, type=Path)
+    parser.add_argument("--profile", required=True, type=Path)
+    parser.add_argument("--robot-jar", required=True, type=Path)
+    parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--skolem-authority", required=True)
     phase = parser.add_mutually_exclusive_group()
     phase.add_argument("--preview", action="store_true")

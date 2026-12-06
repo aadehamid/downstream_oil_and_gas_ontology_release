@@ -210,6 +210,17 @@ def test_viewer_migration_requires_a_verified_release_output(tmp_path):
     ]
 
 
+@pytest.mark.parametrize("target", ["projection/offline/indexed-projection.json",
+                                    "ds_business_process/intake/kpi-intake-form.xlsx"])
+def test_unrelated_predecessor_cannot_claim_reserved_release_output(tmp_path, target):
+    local = tmp_path / target
+    local.parent.mkdir(parents=True)
+    local.write_text("unverified working copy")
+    old = "legacy/live-store-result.json"
+    assert any("Target is reserved" in finding for finding in
+               builder.audit([row(old, target, kind="rebuilt")], {old}, tmp_path, tracked_targets={target})[2])
+
+
 def test_verifier_refuses_to_credit_partial_or_stale_viewers(tmp_path, monkeypatch):
     index = tmp_path / "preview-index.json"
     index.write_text("{}")
