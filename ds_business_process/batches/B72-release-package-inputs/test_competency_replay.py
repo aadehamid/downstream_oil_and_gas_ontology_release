@@ -14,6 +14,26 @@ def test_registry_covers_every_current_query_exactly_once():
     replay.validate_query_coverage(cases, replay.REGRESSION)
 
 
+def test_measure_grain_reports_missing_grain_and_preserves_published_text():
+    dsbp = Namespace("https://w3id.org/ds-bp/ontology/")
+    local = Namespace("https://example.org/dsbp/grain-control/")
+    graph = Graph()
+    for subject in (local.defined, local.missing, local.whitespace, local.retired):
+        graph.add((subject, RDF.type, dsbp.MeasureDefinition))
+    graph.add((local.defined, dsbp.grain, Literal("Monthly by refinery")))
+    graph.add((local.whitespace, dsbp.grain, Literal(" \t\n")))
+    graph.add((local.retired, OWL.deprecated, Literal(True)))
+    graph.add((local.retired, dsbp.grain, Literal("Daily")))
+    graph.add((local.report, dsbp.grain, Literal("Weekly")))
+
+    query = (replay.REGRESSION / "queries/q29-grain.rq").read_text()
+    assert set(graph.query(query)) == {
+        (local.defined, Literal("Monthly by refinery")),
+        (local.missing, None),
+        (local.whitespace, None),
+    }
+
+
 def test_core_identity_question_requires_one_coherent_module_version():
     module = URIRef(replay.build_index.MODULE_NAMESPACE + "core")
     identity = URIRef("https://example.org/process/one")

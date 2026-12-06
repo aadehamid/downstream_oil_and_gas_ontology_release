@@ -156,6 +156,7 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
         <p>Contents</p>
         <ul>
 <li class="l2"><a href="#apqc-comparison">APQC comparison</a></li>
+<li class="l2"><a href="#measure-grain">Measure grain</a></li>
 <li class="l2"><a href="#change-impact">Change impact</a></li>
 <li class="l2"><a href="#verify-or-inspect-the-answers">Verify or inspect the answers</a></li>
         </ul>
@@ -173,6 +174,8 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
 <p>Verify the edition graph from the pinned workbook. Set <code>core_turtle</code> to the Core Turtle file from the selected package. The check compares its APQC records with the edition. The edition graph carries the APQC and IBM copyright, license and attribution.</p>
 <pre><code class="lang-sh">uv run --no-project --with rdflib==7.6.0 --with openpyxl==3.1.5 python ds_business_process/batches/B82-apqc-coverage/build_apqc_elements.py --verify --core "$core_turtle"</code></pre>
 <p>Use <code>--write</code> to rebuild the replay file from that workbook.</p>
+<h2 id="measure-grain">Measure grain<a class="hl" href="#measure-grain" aria-label="Link to this section">#</a></h2>
+<p>Q29 reports the time and dimensions stated on each active measure definition. A blank cell flags a definition with no recorded grain. The preview currently leaves this field blank on every measure definition. Check the definition and cited methodology before adding a grain. For example, EIA publishes both monthly and annual refiner acquisition cost tables. The reporting period of one table belongs to that publication. <a href="https://www.eia.gov/dnav/pet/pet_pri_rac2_a_epc0_pdt_dpbbl_m.htm">EIA monthly table</a> · <a href="https://www.eia.gov/dnav/pet/pet_pri_rac2_a_epc0_pdt_dpbbl_a.htm">EIA annual table</a></p>
 <h2 id="change-impact">Change impact<a class="hl" href="#change-impact" aria-label="Link to this section">#</a></h2>
 <p>Q39a follows the recorded Core relationships between active processes. Read each row from the referenced process in the first column to the process that depends on it in the third column. The predicate distinguishes output dependencies, triggers, information links, requirements, assurances, constraints and enablement. The preview has no such assertions between active Core processes. <a href="../batches/B22-fact-dispositions/README.md#still-open">Batch B22</a> records which predecessor links need public evidence. A synthetic control exercises the seven predicates and checks that taxonomy, self-links and indirect paths do not appear in the results.</p>
 <p>Q39b distinguishes three kinds of recorded links. Definition links show a measure's named components, the process it measures, and the market prices and series that represent it. A process or value-stream step can use a measure. A process or step can also declare consumption of a data product. The replay uses synthetic records for the value-stream measure link and data product consumption. The links identify records to review after a change. Operational failures and indirect effects require evidence from the deployment. <a href="https://www.w3.org/TR/sparql-query/#BasicGraphPatterns">SPARQL graph patterns</a> · <a href="https://www.eia.gov/todayinenergy/includes/crackspread_explain.php">EIA crack-spread definition</a></p>

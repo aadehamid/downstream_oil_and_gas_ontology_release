@@ -24,6 +24,10 @@ uv run --no-project --with rdflib==7.6.0 --with openpyxl==3.1.5 python ds_busine
 
 Use `--write` to rebuild the replay file from that workbook.
 
+## Measure grain
+
+Q29 reports the time and dimensions stated on each active measure definition. A blank cell flags a definition with no recorded grain. The preview currently leaves this field blank on every measure definition. Check the definition and cited methodology before adding a grain. For example, EIA publishes both monthly and annual refiner acquisition cost tables. The reporting period of one table belongs to that publication. [EIA monthly table](https://www.eia.gov/dnav/pet/pet_pri_rac2_a_epc0_pdt_dpbbl_m.htm) · [EIA annual table](https://www.eia.gov/dnav/pet/pet_pri_rac2_a_epc0_pdt_dpbbl_a.htm)
+
 ## Change impact
 
 Q39a follows the recorded Core relationships between active processes. Read each row from the referenced process in the first column to the process that depends on it in the third column. The predicate distinguishes output dependencies, triggers, information links, requirements, assurances, constraints and enablement. The preview has no such assertions between active Core processes. [Batch B22](../batches/B22-fact-dispositions/README.md#still-open) records which predecessor links need public evidence. A synthetic control exercises the seven predicates and checks that taxonomy, self-links and indirect paths do not appear in the results.
