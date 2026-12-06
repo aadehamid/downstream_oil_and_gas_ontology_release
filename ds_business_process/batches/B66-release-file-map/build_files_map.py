@@ -20,6 +20,7 @@ BASELINE = "ddf6b68b614c8ae5cdaeb935fe435562bf2678d0"
 APPROVED_EXCLUSIONS = "ds_business_process/migration/owner-approved-exclusions.csv"
 SKILL_RECEIPT = "ds_business_process/migration/skills-source.json"
 FILE_MAP = "ds_business_process/migration/files.csv"
+CORE_STAGE = "ds_business_process/batches/B70-core-release-shapes/stage_core.py"
 REGULAR_MODES = {b"100644", b"100755"}
 COLUMNS = (
     "path", "disposition", "kind", "target_path", "reason", "basis",
@@ -125,6 +126,21 @@ def regular_target(root, name):
     return path if path.resolve() == path and path.is_file() else None
 
 
+def indexed_core_stage(repo, source_commit):
+    """Load the committed staging transform when the operator checkout uses those same bytes."""
+    operator_commit = baseline_git(repo, "rev-parse", "--verify", "HEAD").decode("ascii").strip()
+    operator_bytes = committed_blob(repo, operator_commit, CORE_STAGE)
+    source_bytes = committed_blob(repo, source_commit, CORE_STAGE)
+    if operator_bytes != source_bytes:
+        raise ValueError(
+            f"Core staging differs between the audit checkout ({operator_commit}) and package source "
+            f"({source_commit}). Run the audit from a checkout of the package source commit."
+        )
+    scope = {"__name__": "migration_core_stage", "__file__": str(repo / CORE_STAGE)}
+    exec(compile(operator_bytes, f"{operator_commit}:{CORE_STAGE}", "exec"), scope)
+    return scope["prepare_core"]
+
+
 def verify_package_artifacts(root, index, index_builder):
     """Compare indexed graphs to their source commit and rebuild the collection catalog."""
     from rdflib import Graph, Literal, URIRef
@@ -140,12 +156,9 @@ def verify_package_artifacts(root, index, index_builder):
     finally:
         del sys.path[:len(scripts)]
 
-    spec = importlib.util.spec_from_file_location(
-        "migration_core_stage", HERE.parent / "B70-core-release-shapes/stage_core.py")
-    core_stage = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(core_stage)
     commit = index["commit"]
     verify_commit(REPO, commit)
+    stage_core = indexed_core_stage(REPO, commit) if any(row["module"] == "core" for row in index["inputs"]) else None
 
     def source(relative):
         return committed_blob(REPO, commit, f"ds_business_process/ontology/{relative}")
@@ -182,7 +195,7 @@ def verify_package_artifacts(root, index, index_builder):
         actual = turtle(index_builder.read_package_file(root, relative))
         expected = turtle(source(f"{module}/{module}.ttl"))
         if module == "core":
-            expected = core_stage.prepare_core(expected)
+            expected = stage_core(expected)
         header = URIRef(manifest["ontology_iri"])
         expected_pins = {URIRef(f"{index_builder.MODULE_NAMESPACE}{name}/{version}")
                          for name, version in manifest["depends_on"].items()}

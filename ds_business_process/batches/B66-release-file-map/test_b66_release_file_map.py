@@ -525,6 +525,7 @@ def indexed_core_package(tmp_path, monkeypatch):
 <https://example.org/VerifiedClass> a owl:Class .
 """,
         "core-shapes.ttl": b"# No instance constraints for this test package.\n",
+        "stage_core.py": (builder.REPO / builder.CORE_STAGE).read_bytes(),
     }
     for name, contents in sources.items():
         (tmp_path / name).write_bytes(contents)
@@ -556,6 +557,21 @@ def indexed_core_package(tmp_path, monkeypatch):
         return path
 
     return tmp_path.resolve(), release / "core" / version, index, build_package
+
+
+def test_indexed_targets_rejects_a_different_committed_staging_transform(indexed_core_package, monkeypatch):
+    root, _, reseal, _ = indexed_core_package
+    original = builder.committed_blob
+
+    def source_blob(repo, commit, path):
+        contents = original(repo, commit, path)
+        if commit == "a" * 40 and path == builder.CORE_STAGE:
+            return contents + b"\n# Different staging revision.\n"
+        return contents
+
+    monkeypatch.setattr(builder, "committed_blob", source_blob)
+    with pytest.raises(ValueError, match="Core staging differs"):
+        builder.indexed_targets(root, reseal(), preview=True)
 
 
 def test_indexed_targets_rejects_a_resealed_catalog_that_drops_a_dataset(indexed_core_package):
@@ -624,6 +640,27 @@ def test_indexed_targets_rejects_resealed_core_without_either_report(indexed_cor
 
     with pytest.raises(ValueError, match="must list both current graph-derived reports"):
         builder.indexed_targets(root, reseal(), preview=True)
+
+
+def test_core_stage_uses_the_committed_transform_and_rejects_a_different_indexed_version(tmp_path):
+    builder.baseline_git(tmp_path, "init", "-q")
+    path = tmp_path / builder.CORE_STAGE
+    path.parent.mkdir(parents=True)
+
+    def commit_stage(source):
+        path.write_text(source, encoding="utf-8")
+        builder.baseline_git(tmp_path, "add", builder.CORE_STAGE)
+        builder.baseline_git(tmp_path, "-c", "user.name=Test", "-c", "user.email=test@example.org",
+                             "commit", "-qm", "Stage fixture")
+        return builder.baseline_git(tmp_path, "rev-parse", "HEAD").decode("ascii").strip()
+
+    earlier = commit_stage("def prepare_core(graph):\n    return 'earlier'\n")
+    current = commit_stage("def prepare_core(graph):\n    return 'current'\n")
+    path.write_text("def prepare_core(graph):\n    return 'dirty'\n", encoding="utf-8")
+
+    assert builder.indexed_core_stage(tmp_path, current)(None) == "current"
+    with pytest.raises(ValueError, match="Core staging differs"):
+        builder.indexed_core_stage(tmp_path, earlier)
 
 
 @pytest.mark.parametrize("review", [True, False])
