@@ -1,0 +1,12 @@
+# Expected results for fuel ethanol production
+
+DSBP-DEC-0211 approves the scope below. The Core graph has yet to be updated.
+
+- Keep Renewable Fuels (DSBP-P-000860) under Downstream Operations and Produce Renewable Fuels (DSBP-P-000863) directly under Renewable Fuels. Update both definitions and scope notes to include fuel ethanol. Keep their identifiers, existing oils-and-fats examples, and links to the other renewable fuels activities.
+- Add one level-three process, Produce Fuel Ethanol, directly under Produce Renewable Fuels. Its output is ethanol made for fuel or use as a blendstock. Treat renewable feedstock, conversion route and coproduct as dimensions. Use fermentation as the evidenced example. Keep terminal gasoline blending, transportation, credit trading and pathway certification in their existing scopes.
+- Test that the production question returns the new child through both parent levels and that a gasoline-blending process fails the production selection. Confirm that the existing gasoline ethanol blending measure keeps its scope.
+- Distinguish produced volume, production capacity, shipments and blended volume in the measure review. Compare volume and rate only with their reporting period and units present. Keep the reporting basis for any company-defined margin with its source.
+
+The DOE describes starch-based dry and wet milling and cellulosic routes, and separately describes distribution to terminals for blending. Valero reports ethanol plant capacity and actual production separately. CHS reports fuel-grade ethanol and coproducts. REX reports shipments for its consolidated ethanol entities. These records describe distinct outputs and reporting populations. [DOE Alternative Fuels Data Center](https://afdc.energy.gov/fuels/ethanol-production) · [Valero FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm) · [CHS FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/823277/000082327725000038/chscp-20250831.htm) · [REX FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/744187/000093041326000937/c115944_10k-ixbrl.htm)
+
+Valero's earnings release reconciles its ethanol margin to segment operating income using company-specific adjustments. Keep this formula as a source-specific example. [Valero fourth-quarter 2025 earnings release](https://www.sec.gov/Archives/edgar/data/1035002/000162828026003974/a12312025exh9901earningsre.htm) · [Coverage review and source passages](module-coverage-review.md#fuel-ethanol-production-and-measures)
