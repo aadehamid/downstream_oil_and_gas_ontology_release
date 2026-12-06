@@ -444,55 +444,98 @@ def test_opis_enterprise_butane_assessments_are_separate_prices(product):
     assert not any(row["new_iri"] == str(price) for row in migrations)
 
 
+def predecessor_market_identity(table, row):
+    old = "https://w3id.org/mpc/ontology/modules/market-data/"
+    if table == "market-prices" and row["reuses"]:
+        return old + "benchmark/" + row["reuses"], DS.Benchmark
+    categories = {
+        "benchmarks": ("benchmark", DS.Benchmark),
+        "series": ("series", DS.BenchmarkSeries),
+        "market-prices": ("price", DS.MarketPrice),
+    }
+    category, expected_type = categories[table]
+    slug = row["slug"].removeprefix("price-") if category == "price" else row["slug"]
+    return f"{old}{category}/{slug}", expected_type
+
+
+def assert_reviewed_market_row(row, original_iri, expected_type, registered_urls, graph, migrated):
+    assert row["scope"].strip()
+    assert row["evidence_url"] in registered_urls
+    links = tuple(map(URIRef, filter(None, row["reference_iris"].split(";"))))
+    disposition = migrated.get(original_iri)
+    if row["coverage"] == "unresolved":
+        assert not links and disposition is None
+        return
+    assert links and len(set(links)) == len(links)
+    for link in links:
+        assert (link, RDF.type, expected_type) in graph
+        assert (link, RDF.type, SKOS.Concept) in graph
+        assert (link, SKOS.inScheme, DS.Series) in graph
+        assert any(str(source).startswith("https://") for source in graph.objects(link, DCTERMS.source))
+    if disposition is not None:
+        assert disposition["status"] in {"retained", "relabeled", "modified"}
+        assert disposition["new_iri"] in set(map(str, links))
+    if row["coverage"] == "public-identity":
+        assert disposition is not None and len(links) == 1
+        assert (links[0], DCTERMS.source, URIRef(row["evidence_url"])) in graph
+
+
+def test_a_predecessor_price_reusing_a_benchmark_keeps_that_identity():
+    row = {"slug": "la-carbob", "reuses": "la-carbob"}
+    uri, kind = predecessor_market_identity("market-prices", row)
+    assert uri == "https://w3id.org/mpc/ontology/modules/market-data/benchmark/la-carbob"
+    assert kind == DS.Benchmark
+
+
+def test_reviewed_market_row_rejects_unlogged_evidence_and_conflicting_map():
+    graph = Graph().parse(MODULE)
+    source = "https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp"
+    target = DS["price/california-lcfs-credit"]
+    old = "https://example.org/baseline-price"
+    row = {"scope": "Compare the published market price.", "evidence_url": source,
+           "reference_iris": str(target), "coverage": "public-analogue"}
+    assert_reviewed_market_row(row, old, DS.MarketPrice, {source}, graph, {})
+    with pytest.raises(AssertionError):
+        assert_reviewed_market_row(dict(row, evidence_url=""), old, DS.MarketPrice, {source}, graph, {})
+    with pytest.raises(AssertionError):
+        assert_reviewed_market_row(
+            row, old, DS.MarketPrice, {source}, graph, {old: {"status": "excluded", "new_iri": str(target)}},
+        )
+    graph.remove((target, RDF.type, SKOS.Concept))
+    with pytest.raises(AssertionError):
+        assert_reviewed_market_row(row, old, DS.MarketPrice, {source}, graph, {})
+
+
 def test_predecessor_table_review_names_frozen_rows_and_current_public_targets():
     prefix = "business_architecture/ontology/market-data/"
     baseline = "ddf6b68b614c8ae5cdaeb935fe435562bf2678d0"
     sizes = {"benchmarks": 24, "series": 15, "market-prices": 44}
-    original = set()
+    original = {}
     for table, expected in sizes.items():
         content = subprocess.check_output(
             ["git", "--no-replace-objects", "show", f"{baseline}:{prefix}{table}.csv"],
             cwd=PROJECT.parent, text=True, encoding="utf-8",
         )
-        keys = {(table, row["slug"]) for row in csv.DictReader(content.splitlines())}
-        assert len(keys) == expected
+        frozen = list(csv.DictReader(content.splitlines()))
+        keys = {(table, row["slug"]): row for row in frozen}
+        assert len(keys) == len(frozen) == expected
         original.update(keys)
     with Path(__file__).with_name("predecessor-table-review.csv").open(newline="", encoding="utf-8") as stream:
         reviewed = list(csv.DictReader(stream))
     keys = {(row["table"], row["slug"]) for row in reviewed}
     assert len(keys) == len(reviewed) == 13
-    assert keys <= original
-    assert len(original - keys) == 70
+    assert keys <= original.keys()
+    assert len(original.keys() - keys) == 70
     assert Counter(row["coverage"] for row in reviewed) == {
         "public-identity": 4, "public-analogue": 8, "unresolved": 1,
     }
 
     graph = Graph().parse(MODULE)
     migrated = {row["baseline_iri"]: row for row in read_map(PROJECT / "migration/market-data-term-map.csv")}
-    old = "https://w3id.org/mpc/ontology/modules/market-data/"
-    categories = {
-        "benchmarks": ("benchmark", DS.Benchmark),
-        "series": ("series", DS.BenchmarkSeries),
-        "market-prices": ("price", DS.MarketPrice),
-    }
     with (PROJECT / "registers/sources.csv").open(newline="", encoding="utf-8") as stream:
-        registered_urls = {row["address"] for row in csv.DictReader(stream)}
+        registered_urls = {row["address"] for row in csv.DictReader(stream)
+                           if row["address"].startswith("https://") and not row["flag"]}
     for row in reviewed:
-        assert row["scope"].strip()
-        assert row["evidence_url"] in registered_urls
-        category, expected_type = categories[row["table"]]
-        slug = row["slug"].removeprefix("price-") if category == "price" else row["slug"]
-        original_iri = f"{old}{category}/{slug}"
-        links = tuple(map(URIRef, filter(None, row["reference_iris"].split(";"))))
-        if row["coverage"] == "unresolved":
-            assert not links
-            assert original_iri not in migrated
-            continue
-        assert links and len(set(links)) == len(links)
-        for link in links:
-            assert (link, RDF.type, expected_type) in graph
-            assert (link, SKOS.inScheme, DS.Series) in graph
-            assert any(str(source).startswith("https://") for source in graph.objects(link, DCTERMS.source))
-        if row["coverage"] == "public-identity":
-            assert [migrated[original_iri]["new_iri"]] == list(map(str, links))
-            assert (links[0], DCTERMS.source, URIRef(row["evidence_url"])) in graph
+        table = row["table"]
+        uri, kind = predecessor_market_identity(table, original[(table, row["slug"])])
+        assert_reviewed_market_row(row, uri, kind, registered_urls, graph, migrated)
