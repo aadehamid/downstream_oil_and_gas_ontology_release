@@ -161,9 +161,12 @@ def all_pages():
         "data-product": "How the reference profile describes declared inputs and process links.",
         "kpi": "How to read measure definitions, calculations and population boundaries.",
         "lane": "How the reference classifies commercial processes by office function.",
+        "logical-model": "How to record logical entities and declared keys and replay the model questions.",
+        "market-data": "How to identify benchmarks and verify the issue available at a cutoff.",
         "organization": "How role types and responsibility assignments relate to Core processes.",
         "party": "How to read parties, roles and accounts and run the synthetic examples.",
         "system": "How system capabilities support Core processes.",
+        "technical-graph": "How to record asset evidence and compare a deployment with its design.",
         "value-stream": "How to read and regenerate the Commercial Hydrocarbon Lifecycle and Order to Cash exports.",
     }
     for module, lead in downstream_module_leads.items():
