@@ -30,7 +30,7 @@ SHARED = {ER[name] for name in (
 LINK_COLUMNS = ("model", "erstudio_id", "source_system", "describes", "implemented_by", "status", "evidence")
 ORDER_COLUMNS = ("model", "key_shape", "position", "attribute")
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
-REQUIRED = {"party", "system", "data-product", "logical-model"}
+REQUIRED = {"core", "party", "system", "data-product", "logical-model"}
 
 
 @cache
@@ -57,7 +57,10 @@ def package_inputs(source, index, *, preview):
         return Graph().parse(data=raw.decode("utf-8-sig"), format="turtle")
 
     graphs = {row["module"]: graph(row) for row in selection["inputs"]}
-    return graphs, graph(selection["packageRecords"]["logical-model"]["shapes"])
+    records = selection["packageRecords"]
+    shapes = graph(records["logical-model"]["shapes"])
+    shapes += graph(records["system"]["shapes"])
+    return graphs, shapes
 
 
 def read_table(path, columns):
@@ -268,7 +271,7 @@ def build(models, model_base, graphs, shapes, order_rows=()):
             merged += graph
         conforms, _, report = validate(merged, shacl_graph=shapes, inference="none")
         if not conforms:
-            raise ValueError(f"{slug}: Logical Model SHACL did not conform:\n{report}")
+            raise ValueError(f"{slug}: Logical Model or System SHACL did not conform:\n{report}")
         outputs[f"{slug}.erstudio.ttl"] = raw
         lines = sorted(layer.serialize(format="nt").splitlines())
         outputs[f"{slug}.layer.ttl"] = ("\n".join(lines) + "\n").encode("utf-8")

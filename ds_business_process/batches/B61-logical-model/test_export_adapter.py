@@ -4,8 +4,8 @@ import importlib.util
 from pathlib import Path
 
 import pytest
-from rdflib import Dataset, Graph, URIRef
-from rdflib.namespace import RDF, SH
+from rdflib import Dataset, Graph, Literal, URIRef
+from rdflib.namespace import RDF, SH, SKOS
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
@@ -28,9 +28,10 @@ PRIMARY = ER.example_core_Example_Account_Dim_PK
 def reference():
     graphs = {
         name: Graph().parse(VOCABULARY / name / f"{name}.ttl")
-        for name in ("logical-model", "party", "system", "data-product")
+        for name in ("core", "logical-model", "party", "system", "data-product")
     }
     shapes = Graph().parse(VOCABULARY / "logical-model/logical-model-shapes.ttl")
+    shapes.parse(VOCABULARY / "system/system-shapes.ttl")
     return graphs, shapes
 
 
@@ -97,6 +98,34 @@ def test_accepts_typed_deployment_implementation_and_refuses_wrong_kind(referenc
     assert layer.value(ACCOUNT, DS.implementedBy) == table
     with pytest.raises(ValueError, match="implemented_by target has no matching type"):
         adapter.build([model(links=links)], BASE, graphs, shapes)
+
+
+@pytest.mark.parametrize("kind,required", [
+    (DS.System, "systemKind"),
+    (DS.SystemCapability, "skos:definition"),
+], ids=["system", "system-capability"])
+def test_adapter_validates_deployment_source_system_shapes(reference, tmp_path, kind, required):
+    graphs, shapes = reference
+    target = URIRef("https://example.org/operations/local-system")
+    deployment = Graph().add((target, RDF.type, kind))
+    links = tmp_path / "links.csv"
+    original = (FIXTURE / "example-links.csv").read_text()
+    reference_target = str(DS["system-capability/terminal-automation"])
+    links.write_text(original.replace(reference_target, str(target)), encoding="utf-8")
+
+    with pytest.raises(ValueError, match=required):
+        adapter.build([model(links=links)], BASE, {**graphs, "deployment": deployment}, shapes)
+
+    if kind == DS.System:
+        deployment.add((target, SKOS.prefLabel, Literal("Local system", lang="en")))
+        deployment.add((target, DS.systemKind, DS["system-kind/application"]))
+    else:
+        source = URIRef(reference_target)
+        for predicate, value in graphs["system"].predicate_objects(source):
+            deployment.add((target, predicate, value))
+    outputs, _ = adapter.build([model(links=links)], BASE, {**graphs, "deployment": deployment}, shapes)
+    layer = Graph().parse(data=outputs[f"{SLUG}.layer.ttl"].decode(), format="turtle")
+    assert layer.value(ACCOUNT, DS.sourceSystem) == target
 
 
 def test_rejects_missing_link_and_cross_model_entity_collision(reference, tmp_path):

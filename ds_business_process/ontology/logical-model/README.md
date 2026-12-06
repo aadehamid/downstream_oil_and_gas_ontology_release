@@ -16,7 +16,8 @@ The [synthetic customer model](../../batches/B61-logical-model/fixtures/customer
 
 Use [the adapter](build_logical_model.py) with the selected package index. The
 adapter checks each asserted link against its owning module, then validates the
-export and annotations with the selected Logical Model shapes. A doubtful row
+export, annotations and deployment declarations with the selected Logical Model
+and System shapes. A doubtful row
 adds the model membership and reports the doubt. The adapter skips its proposed
 links.
 
