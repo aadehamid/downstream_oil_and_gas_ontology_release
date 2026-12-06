@@ -1,6 +1,6 @@
 # Batch B49: the Renewable Fuels area
 
-Status: applied to the working core, DSBP-DEC-0129 (decided: the owner approved the batch's open question on 2026-12-02 at 22:38 UTC, and the independent review approved it). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` applies the batch on top of batch B48 and writes the working core, `../../ontology/core/core.ttl`, with the migration map, the approved list, the term map, the source map, the fact map and the removals list under `../../migration/`. This batch's test takes the byte comparison of those files over from B48's (DSBP-DEC-0050). (Note of 2026-12-02: the batch was built and reviewed on batch B37, whose test it took the comparison from; on integration it was chained on B48, the last core batch before it, so the figures below are on B48's core.)
+Status: applied to the working core, DSBP-DEC-0129 (decided: the owner approved the batch's open question on 2026-12-02 at 22:38 UTC, and the independent review approved it). `build_candidate.py --out --map-out --approved-out --term-map-out --source-map-out --fact-map-out --removals-out` reproduces this batch on top of B48. [B89](../B89-fuel-ethanol-production/README.md) now owns the working Core and its migration files. (Note of 2026-12-02: the batch was built and reviewed on batch B37, whose test it took the comparison from; on integration it was chained on B48, the last core batch before it, so the figures below are on B48's core.)
 
 ## Why
 
@@ -86,4 +86,4 @@ Two parts of the batch go beyond the three topics the owner named (feedstock, pr
 - An ID outside the block or held by the core, a parent that is not a process, a wrong level, a label another process holds, an evidence column that misses a row, a source in no list, a new source the core already holds, an existing process under a wrong label, an amended text the core does not hold, a move from a wrong parent, a new process with no scope note, and a scope-note mode other than new or append are refused, each with a tamper test.
 - Nothing else changes; checks V2 to V4 and V6 to V8 pass, V5 stays at 3, and the taxonomy gate holds with B28's list.
 - The README, the decision row, BUILD-STATUS, DSBP-DEC-0023's superseded note and B48's dated notes state what the batch did.
-- The release files are what `build_candidate.py` writes, byte for byte, and `scripts/check.sh` runs this test.
+- The tests check the working migration maps and the semantic results of the historical B49 build.

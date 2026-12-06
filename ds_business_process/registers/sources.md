@@ -36,6 +36,7 @@ The sources DS_Business_Process lists and cites, in one place. `build_source_reg
 | `batches/B63-integration/sources.csv` | 1 |
 | `batches/B7-sources/sources.csv` | 65 |
 | `batches/B87-nomination-information-flow/sources.csv` | 3 |
+| `batches/B89-fuel-ethanol-production/sources.csv` | 3 |
 | `batches/B6-sources/register.csv` | 47 |
 | `foundations/survey-register.md` | 31 |
 

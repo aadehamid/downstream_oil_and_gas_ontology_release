@@ -19,16 +19,21 @@ def _previous_batch():
     return batch
 
 
-def apply(graph):
-    removed = Graph().parse(HERE / "remove.ttl", format="turtle")
-    added = Graph().parse(HERE / "add.ttl", format="turtle")
-    if removed - graph or added & graph:
-        raise ValueError("The preceding Core does not match the expected nomination change")
+def apply_changes(graph, folder, change):
+    removed = Graph().parse(folder / "remove.ttl", format="turtle")
+    added = Graph().parse(folder / "add.ttl", format="turtle")
+    new_subjects = set(added.subjects()) - set(removed.subjects())
+    if removed - graph or added & graph or any((subject, None, None) in graph for subject in new_subjects):
+        raise ValueError(f"The preceding Core does not match the expected {change} change")
     for triple in removed:
         graph.remove(triple)
     for triple in added:
         graph.add(triple)
     return {str(subject) for subject in set(removed.subjects()) | set(added.subjects())}
+
+
+def apply(graph):
+    return apply_changes(graph, HERE, "nomination")
 
 
 def build():

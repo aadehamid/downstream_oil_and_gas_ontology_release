@@ -1256,6 +1256,7 @@ DSBP-P-000861
 DSBP-P-000862
 DSBP-P-000863
 DSBP-P-000864
+DSBP-P-000865
 L0-downstream-operations
 L0-enabling-functions
 L1-ehs-gov-reporting
@@ -1300,6 +1301,7 @@ governanceStatus
 governedBy
 holdReason
 holdStatus
+https://afdc.energy.gov/fuels/ethanol-production
 https://api.org/-/media/files/ehs/climate-change/ipieca_sustainability-guide-2020.pdf
 https://asc.fasb.org/
 https://bp.com/content/dam/bp/business-sites/en/global/bp-supply-trading-and-shipping/documents/goa-gtc-2020.pdf
@@ -2253,9 +2255,11 @@ https://www.sec.gov/Archives/edgar/data/48039/000004803915000057/hfc2015analystd
 https://www.sec.gov/Archives/edgar/data/49938/000004993826000009/imo-20251231.htm
 https://www.sec.gov/Archives/edgar/data/56047/000119312526054016/kex-20251231.htm
 https://www.sec.gov/Archives/edgar/data/67646/000119312503054119/dex991.htm
+https://www.sec.gov/Archives/edgar/data/744187/000093041326000937/c115944_10k-ixbrl.htm
 https://www.sec.gov/Archives/edgar/data/789460/000078946026000015/wkc-20251231.htm
 https://www.sec.gov/Archives/edgar/data/821483/000082148324000018/a20240630991earningsreleas.htm
 https://www.sec.gov/Archives/edgar/data/821483/000082148326000005/parr-20251231.htm
+https://www.sec.gov/Archives/edgar/data/823277/000082327725000038/chscp-20250831.htm
 https://www.sec.gov/Archives/edgar/data/92344/000119312505052213/dex10iib1.htm
 https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/cvx-20251231.htm
 https://www.spr.doe.gov/reports/docs/crudeoilassaymanual.pdf

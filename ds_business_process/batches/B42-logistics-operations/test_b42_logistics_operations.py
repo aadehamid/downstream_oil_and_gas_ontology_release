@@ -16,7 +16,7 @@ before the release files were rebuilt (validation first, DSBP-DEC-0011).
 * Check V5 stays at 3; checks V2 to V4 and V6 to V8 pass; the taxonomy gate holds with B28's `taxonomy-known.csv`.
 * The README, the decision row and BUILD-STATUS state the changes and figures, each computed from the data, and the
   README holds the fidelity table.
-* All seven historical Core files are reproducible. B87 compares the current files.
+* All seven historical Core files are reproducible. B89 compares the current files.
 """
 from __future__ import annotations
 

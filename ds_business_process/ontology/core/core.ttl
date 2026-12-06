@@ -11788,22 +11788,20 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
     skos:scopeNote "One pretreatment unit can supply several renewable diesel units, giving them flexibility in the feedstocks they run. Sourcing the feedstocks belongs to Source Renewable Feedstocks; converting them belongs to Produce Renewable Fuels."@en ;
     dsbp:taxonomyLevel 2 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000863> a skos:Concept ;
-    dcterms:source <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1426>,
-        <https://www.eia.gov/energyexplained/biofuels/biodiesel-rd-other-basics.php>,
-        <https://www.eia.gov/tools/glossary/?id=renewable>,
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000865> a skos:Concept ;
+    dcterms:source <https://afdc.energy.gov/fuels/ethanol-production>,
         <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000860> ;
-    skos:changeNote "Added by batch B49 under DSBP-DEC-0129."@en ;
-    skos:definition "Convert renewable feedstocks into fuels such as renewable diesel, renewable jet fuel, renewable naphtha and biodiesel at dedicated plants or at petroleum refineries converted for renewable fuel production. Examples include hydrotreating oils and fats and transesterification for biodiesel."@en ;
+        <https://www.sec.gov/Archives/edgar/data/744187/000093041326000937/c115944_10k-ixbrl.htm>,
+        <https://www.sec.gov/Archives/edgar/data/823277/000082327725000038/chscp-20250831.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000863> ;
+    skos:changeNote "Added under DSBP-DEC-0211."@en ;
+    skos:definition "Convert renewable feedstocks into ethanol intended for use as a fuel or fuel blendstock."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000863" ;
-    skos:prefLabel "Produce Renewable Fuels"@en ;
-    skos:scopeNote "Covers running the units that make renewable fuels, such as hydroprocessing and isomerization, and the renewable diesel units of a refinery converted to renewable diesel production. Renewable feedstock co-processed with petroleum feedstocks in a petroleum refinery's own units is run by Operate Refinery Process Units, under Refining. Certifying each fuel's pathway belongs to Certify Renewable Fuel Pathways and Carbon Intensity."@en ;
-    dsbp:taxonomyLevel 2 .
+    skos:notation "DSBP-P-000865" ;
+    skos:prefLabel "Produce Fuel Ethanol"@en ;
+    skos:scopeNote "Includes converting renewable feedstocks and recovering fuel ethanol from the resulting process stream. Fermenting starch-based feedstocks is one production route. Feedstocks and coproducts vary by route. Terminal blending into finished gasoline, distribution, producer pathway certification and the management of environmental credits belong to their respective processes."@en ;
+    dsbp:primaryOutputFlow "Fuel ethanol for use as a fuel or fuel blendstock."@en ;
+    dsbp:taxonomyLevel 3 .
 
 dsbp:requires a owl:ObjectProperty ;
     rdfs:label "requires"@en ;
@@ -12828,6 +12826,25 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     skos:notation "DSBP-P-000820" ;
     skos:prefLabel "Market and Distribute Lubricants and Specialties"@en ;
     skos:scopeNote "Includes selling directly to customers and through distributors, and engine oil licensing to industry marks. Making base oils and blending and packaging finished products are not part of this process. Fuels marketing belongs to Commercial & Marketing."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000863> a skos:Concept ;
+    dcterms:source <https://afdc.energy.gov/fuels/ethanol-production>,
+        <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1426>,
+        <https://www.eia.gov/energyexplained/biofuels/biodiesel-rd-other-basics.php>,
+        <https://www.eia.gov/tools/glossary/?id=renewable>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000860> ;
+    skos:changeNote "Added by batch B49 under DSBP-DEC-0129."@en,
+        "Fuel ethanol production scope added under DSBP-DEC-0211."@en ;
+    skos:definition "Convert renewable feedstocks into fuels at facilities that run renewable fuel production processes. Examples include fermentation to produce fuel ethanol, hydrotreating oils and fats to produce renewable diesel, and transesterification to produce biodiesel."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000863" ;
+    skos:prefLabel "Produce Renewable Fuels"@en ;
+    skos:scopeNote "Covers running the units that make renewable fuels, such as fermentation, hydroprocessing and isomerization, and the renewable diesel units of a refinery converted to renewable diesel production. Renewable feedstock co-processed with petroleum feedstocks in a petroleum refinery's own units is run by Operate Refinery Process Units, under Refining. Certifying each fuel's pathway belongs to Certify Renewable Fuel Pathways and Carbon Intensity."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000864> a skos:Concept ;
@@ -14107,12 +14124,26 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Imperial Oil Limited, Form 10-K for the fiscal year ended December 31, 2025"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
+<https://www.sec.gov/Archives/edgar/data/744187/000093041326000937/c115944_10k-ixbrl.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Accession 0000930413-26-000937"@en ;
+    dcterms:issued "2026-03-30"^^xsd:date ;
+    dcterms:publisher "REX American Resources Corporation"@en ;
+    dcterms:title "REX American Resources Corporation Form 10-K for the fiscal year ended January 31, 2026"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
 <https://www.sec.gov/Archives/edgar/data/821483/000082148324000018/a20240630991earningsreleas.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0000821483-24-000018"@en ;
     dcterms:issued "2024-08-06"^^xsd:date ;
     dcterms:publisher "Par Pacific Holdings, Inc."@en ;
     dcterms:title "Par Pacific Holdings Reports Second Quarter 2024 Results (Exhibit 99.1 to Form 8-K)"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
+
+<https://www.sec.gov/Archives/edgar/data/823277/000082327725000038/chscp-20250831.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Accession 0000823277-25-000038"@en ;
+    dcterms:issued "2025-11-05"^^xsd:date ;
+    dcterms:publisher "CHS Inc."@en ;
+    dcterms:title "CHS Inc. Form 10-K for the fiscal year ended August 31, 2025"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/92344/000119312505052213/dex10iib1.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "SEC filing exhibit filed 2005"@en ;
@@ -15221,6 +15252,12 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:publisher "World Fuel Services, Inc., for itself and its subsidiaries and affiliates"@en ;
     dcterms:title "Refined Products General Terms and Conditions (North America)"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
+
+<https://afdc.energy.gov/fuels/ethanol-production> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Web page accessed 2026-12-06, no edition stated"@en ;
+    dcterms:publisher "U.S. Department of Energy, Alternative Fuels Data Center"@en ;
+    dcterms:title "Ethanol Production and Distribution"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://dir.ca.gov/title8/5189_1.html> a dcterms:BibliographicResource ;
     dcterms:hasVersion "section 5189.1 as filed 2017-07-27, operative 2017-10-01 (its History note); the page shows no later version date"@en ;
@@ -16813,7 +16850,8 @@ Out of scope: Credit-memo and correction issuance (DSBP-P-000633 controlled docu
     dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000860> a skos:Concept ;
-    dcterms:source <https://ww2.arb.ca.gov/sites/default/files/2025-08/2025_lcfs_fro_oal-approved_unofficial_08112025.pdf>,
+    dcterms:source <https://afdc.energy.gov/fuels/ethanol-production>,
+        <https://ww2.arb.ca.gov/sites/default/files/2025-08/2025_lcfs_fro_oal-approved_unofficial_08112025.pdf>,
         <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1426>,
         <https://www.eia.gov/energyexplained/biofuels/biodiesel-rd-other-basics.php>,
         <https://www.eia.gov/tools/glossary/?id=renewable>,
@@ -16822,12 +16860,13 @@ Out of scope: Credit-memo and correction issuance (DSBP-P-000633 controlled docu
         <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000676> ;
-    skos:changeNote "Added by batch B49 under DSBP-DEC-0129."@en ;
-    skos:definition "Make renewable fuels, such as renewable diesel, renewable jet fuel, renewable naphtha and biodiesel, from vegetable oils, animal fats and recycled greases, at dedicated plants or at petroleum refineries converted to renewable diesel production, and establish the program eligibility and carbon intensity on which the fuels' credits rest."@en ;
+    skos:changeNote "Added by batch B49 under DSBP-DEC-0129."@en,
+        "Fuel ethanol production scope added under DSBP-DEC-0211."@en ;
+    skos:definition "Produce fuels from renewable feedstocks and establish the eligibility and carbon intensity required by the fuel programs that apply. This area includes production of fuel ethanol and production of renewable diesel, renewable jet fuel, renewable naphtha and biodiesel."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000860" ;
     skos:prefLabel "Renewable Fuels"@en ;
-    skos:scopeNote "Includes sourcing and pretreating renewable feedstocks, converting them into fuel, and the registrations and carbon-intensity certifications that the credit programs require of a producer and on which its fuel's credits rest. A company may make the fuels alone or through a joint venture. Running the credits themselves, generating, buying, selling and retiring them and claiming the tax credit, belongs to Manage Environmental Credits and Clean-Fuel Incentives, under Supply & Trading, where a refiner that makes no renewable fuel also meets its obligation; trading renewable fuels and credits stays with Trading Management, and selling the fuels runs through the processes that sell the other refined products, under Commercial & Marketing, and delivering them through Midstream & Logistics. Renewable feedstock co-processed with petroleum feedstocks in a petroleum refinery's own units is run by Operate Refinery Process Units, under Refining; its feedstock is sourced under Source Renewable Feedstocks and its pathway registered under Certify Renewable Fuel Pathways and Carbon Intensity. Fuel ethanol production is not modeled here yet. A company without this business leaves this area empty."@en ;
+    skos:scopeNote "Includes sourcing and pretreating renewable feedstocks, converting them into fuel, and the registrations and carbon-intensity certifications that the credit programs require of a producer and on which its fuel's credits rest. A company may make the fuels alone or through a joint venture. Running the credits themselves, generating, buying, selling and retiring them and claiming the tax credit, belongs to Manage Environmental Credits and Clean-Fuel Incentives, under Supply & Trading, where a refiner that makes no renewable fuel also meets its obligation; trading renewable fuels and credits stays with Trading Management, and selling the fuels runs through the processes that sell the other refined products, under Commercial & Marketing, and delivering them through Midstream & Logistics. Renewable feedstock co-processed with petroleum feedstocks in a petroleum refinery's own units is run by Operate Refinery Process Units, under Refining; its feedstock is sourced under Source Renewable Feedstocks and its pathway registered under Certify Renewable Fuel Pathways and Carbon Intensity. Fuel ethanol production is included. Blending ethanol into finished gasoline at a terminal stays in Terminal Services. A company without this business leaves this area empty."@en ;
     dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10058> a dcterms:BibliographicResource ;

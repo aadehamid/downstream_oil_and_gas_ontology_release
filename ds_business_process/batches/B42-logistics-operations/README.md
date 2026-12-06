@@ -173,4 +173,4 @@ merged process's map row points to its survivor.
 
 Under DSBP-DEC-0162, Transport Mode cites the 49 CFR 195.2 record supplied by Organization and the 26 CFR 48.4081-1 record supplied by Party. The working manifest declares both dependencies. The package builder pins their selected versions. The B46 source lists and passages retain the evidence trail.
 
-B87 builds on this batch and verifies the working Core and its migration files. The B42 tests pin the seven files from the last Core commit before B87. [Nomination batch](../B87-nomination-information-flow/README.md)
+B87 builds on this batch. B89 verifies the working Core and its migration files. The B42 tests pin the seven files from the last Core commit before B87. [Nomination batch](../B87-nomination-information-flow/README.md)

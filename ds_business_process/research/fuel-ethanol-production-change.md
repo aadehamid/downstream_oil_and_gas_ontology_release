@@ -1,6 +1,6 @@
 # Expected results for fuel ethanol production
 
-DSBP-DEC-0211 approves the scope below. The Core graph has yet to be updated.
+DSBP-DEC-0211 approves the scope below. B89 adds the process to Core and Q76 checks its placement and the existing blending measure.
 
 - Keep Renewable Fuels (DSBP-P-000860) under Downstream Operations and Produce Renewable Fuels (DSBP-P-000863) directly under Renewable Fuels. Update both definitions and scope notes to include fuel ethanol. Keep their identifiers, existing oils-and-fats examples, and links to the other renewable fuels activities.
 - Add one level-three process, Produce Fuel Ethanol, directly under Produce Renewable Fuels. Its output is ethanol made for fuel or use as a blendstock. Treat renewable feedstock, conversion route and coproduct as dimensions. Use fermentation as the evidenced example. Keep terminal gasoline blending, transportation, credit trading and pathway certification in their existing scopes.

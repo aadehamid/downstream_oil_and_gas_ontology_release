@@ -115,3 +115,7 @@ Before a question is locked, every list of values a question names (fields, cate
 - Q74. For the given assessment, publisher and price kind, which issue was available at the cutoff? (DSBP-DEC-0170)
 - Q75a. Which recorded appointment and approvals cover the submitter's stated action and capacity? (DSBP-DEC-0173 and DSBP-DEC-0175)
 - Q75b. Which acceptance, custody, measurement and document roles does the deployment record? (DSBP-DEC-0173 and DSBP-DEC-0175)
+
+## Additional reference regressions
+
+- Q76. Which production process makes fuel ethanol, where does it sit, and which process does the renewable fuel blending measure evaluate? (DSBP-DEC-0211)

@@ -374,5 +374,10 @@
     "modules": ["market-data"],
     "default_graph_shapes": ["market-data"],
     "queries": ["q31a-series-of-one-measure", "q31b-same-ratio-different-series", "q34a-quantified-market-concepts"]
+  },
+  "fuel-ethanol-production": {
+    "modules": ["core", "kpi"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q76-fuel-ethanol-production"]
   }
 }

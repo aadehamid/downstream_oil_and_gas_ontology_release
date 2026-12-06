@@ -1,6 +1,7 @@
 """Check that the reference distinguishes requests, schedules and conditional capacity decisions."""
 
 import csv
+import hashlib
 import importlib.util
 import re
 import shutil
@@ -70,7 +71,7 @@ def test_source_records_match_the_cited_primary_documents(core):
         assert set(core.objects(source, DCTERMS.issued)) == expected_issue
 
 
-RELEASE_FILES = {
+CORE_FILES = {
     "--out": PROJECT / "ontology/core/core.ttl",
     "--map-out": PROJECT / "migration/core-process-map.csv",
     "--approved-out": PROJECT / "migration/core-approved.txt",
@@ -89,7 +90,7 @@ def preceding():
 @pytest.fixture(scope="module")
 def fresh_build(tmp_path_factory):
     directory = tmp_path_factory.mktemp("nomination-core")
-    paths = {flag: directory / path.name for flag, path in RELEASE_FILES.items()}
+    paths = {flag: directory / path.name for flag, path in CORE_FILES.items()}
     subprocess.run(
         [sys.executable, str(HERE / "build_candidate.py"),
          *[argument for flag, path in paths.items() for argument in (flag, str(path))]],
@@ -98,9 +99,18 @@ def fresh_build(tmp_path_factory):
     return paths
 
 
-@pytest.mark.parametrize("flag", RELEASE_FILES)
-def test_working_core_files_reproduce_through_the_batch_chain(flag, fresh_build):
-    assert fresh_build[flag].read_bytes() == RELEASE_FILES[flag].read_bytes()
+def test_cli_reproduces_the_nomination_snapshot(fresh_build):
+    # All seven files from the Core at c7d8290 before the fuel ethanol batch.
+    expected = {
+        "core.ttl": "0f13b4ae59d8e8e65d46777e71fa03da30d1cd60898b877a12d2636253cd5623",
+        "core-process-map.csv": "799a5aa2c0fb7109fe67925064c42637247e9dd0a886b58128b2f41db8259287",
+        "core-approved.txt": "675a94eb526d577e0a19318d2bf68045035ad0df1f0951123f6de23b6c2e9b3a",
+        "core-term-map.csv": "2348870649aea4c4208097ba757bc750d3729e5b7007d3daee6592a4a9aa2a91",
+        "core-source-map.csv": "9419f2b14258f38b1115eba52676b2c675487e73b4137f62b848d1506a598fe1",
+        "core-fact-map.csv": "525a413be1ee59c1e69c0c6bf5c23ae66ea9eaa6afed090686764ba4d781dbc3",
+        "core-removals.txt": "05f7df059e6bee94fd0c9e381dfb60f4ea917d075a216b60bb770c8aa70311f4",
+    }
+    assert {file.name: hashlib.sha256(file.read_bytes()).hexdigest() for file in fresh_build.values()} == expected
 
 
 def test_reapplying_changes_to_the_working_core_fails(core):
@@ -118,12 +128,12 @@ def test_nomination_edits_preserve_the_unrelated_fuel_program_source(core, prece
 def test_current_core_preserves_migration_and_evidence_invariants(core, preceding):
     checks = preceding.d
     baseline = checks.load(checks.BASELINE_CORE)
-    rows = checks.read_map(RELEASE_FILES["--map-out"])
-    approvals = checks.read_approved(RELEASE_FILES["--approved-out"])
-    term_map = checks.read_map(RELEASE_FILES["--term-map-out"])
-    source_map = checks.read_map(RELEASE_FILES["--source-map-out"])
-    fact_map = checks.read_map(RELEASE_FILES["--fact-map-out"])
-    removals = checks.read_removals(RELEASE_FILES["--removals-out"])
+    rows = checks.read_map(CORE_FILES["--map-out"])
+    approvals = checks.read_approved(CORE_FILES["--approved-out"])
+    term_map = checks.read_map(CORE_FILES["--term-map-out"])
+    source_map = checks.read_map(CORE_FILES["--source-map-out"])
+    fact_map = checks.read_map(CORE_FILES["--fact-map-out"])
+    removals = checks.read_removals(CORE_FILES["--removals-out"])
     ignore = frozenset({SKOS.notation})
 
     assert checks.nothing_lost(baseline, rows, core) == []
@@ -152,7 +162,7 @@ def test_working_core_has_no_new_taxonomy_failures():
     checker = PROJECT.parent / "skills/ontology/scripts/check_taxonomy.py"
     allowlist = HERE.parent / "B28-code-list-notations/taxonomy-known.csv"
     result = subprocess.run(
-        [sys.executable, str(checker), f"--code-property={DCTERMS.identifier}", str(RELEASE_FILES["--out"])],
+        [sys.executable, str(checker), f"--code-property={DCTERMS.identifier}", str(CORE_FILES["--out"])],
         capture_output=True, text=True, check=False,
     )
     assert result.returncode == 1, result.stdout + result.stderr
@@ -170,6 +180,13 @@ def test_working_core_has_no_new_taxonomy_failures():
 
 def test_working_core_is_logically_consistent(core, preceding):
     pytest.importorskip("owlready2")
-    if not shutil.which("java"):
-        pytest.skip("HermiT needs Java")
+    java = shutil.which("java")
+    if java is None:
+        pytest.skip("HermiT needs a working Java runtime")
+    try:
+        java_version = subprocess.run([java, "-version"], capture_output=True, timeout=60)
+    except (OSError, subprocess.TimeoutExpired):
+        pytest.skip("HermiT needs a working Java runtime")
+    if java_version.returncode != 0:
+        pytest.skip("HermiT needs a working Java runtime")
     assert preceding.d.logic(core) == []
