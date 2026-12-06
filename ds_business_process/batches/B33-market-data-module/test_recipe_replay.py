@@ -1,7 +1,9 @@
 """Replay published recipe identity and concept retrieval against the current graph."""
 
+import csv
 import json
 from pathlib import Path
+import subprocess
 
 import pytest
 from pyshacl import validate
@@ -9,7 +11,12 @@ from pyshacl import validate
 from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import SH, XSD
 
-from ds_business_process.validation.dsbp_checks import competency_questions, module_questions
+from ds_business_process.validation.dsbp_checks import (
+    competency_questions,
+    module_questions,
+    read_map,
+    sources_moved,
+)
 
 PROJECT = Path(__file__).resolve().parents[2]
 REGRESSION = PROJECT / "regression"
@@ -95,3 +102,34 @@ def test_incomplete_recipe_reports_the_missing_position_or_leg_value(property_ir
         focus, component = leg, SH.MinCountConstraintComponent
     assert any((result, SH.sourceConstraintComponent, component) in report
                for result in report.subjects(SH.focusNode, focus))
+
+
+def test_market_source_map_covers_the_frozen_source_roster():
+    baseline = "ddf6b68b614c8ae5cdaeb935fe435562bf2678d0"
+    git = ["git", "--no-replace-objects"]
+    result = subprocess.run(
+        [*git, "cat-file", "-e", f"{baseline}^{{tree}}"],
+        cwd=PROJECT.parent,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode:
+        pytest.skip("The frozen predecessor tree is unavailable in this checkout.")
+
+    source_dir = "business_architecture/ontology/market-data"
+    release = "business_architecture/ontology/releases/market-data/1.1.0"
+    roster = subprocess.check_output(
+        [*git, "show", f"{baseline}:{source_dir}/sources.csv"], cwd=PROJECT.parent,
+    ).decode()
+    old_graph = Graph().parse(data=subprocess.check_output(
+        [*git, "show", f"{baseline}:{release}/market-data.ttl"], cwd=PROJECT.parent,
+    ), format="turtle")
+    rows = read_map(PROJECT / "migration/market-data-source-map.csv")
+    assert {row["baseline_iri"].rsplit("/", 1)[1] for row in rows} == {
+        row["slug"] for row in csv.DictReader(roster.splitlines())
+    }
+    assert sources_moved(old_graph, rows, market_graph()) == []
+
+    with Path(__file__).with_name("sources.csv").open(encoding="utf-8", newline="") as source_file:
+        registered_urls = {row["url"] for row in csv.DictReader(source_file)}
+    assert {row["new_iri"] for row in rows if row["new_iri"]} <= registered_urls
