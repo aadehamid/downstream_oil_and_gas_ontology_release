@@ -117,9 +117,9 @@ def test_unselected_package_and_symlinked_input_are_rejected(tmp_path):
     core = write_package(tmp_path, "core", CANDIDATE)
     unselected = write_package(tmp_path, "party", CANDIDATE)
     pins = {"core": CANDIDATE}
-    with pytest.raises(ValueError, match="does not match the pins"):
+    with pytest.raises(ValueError, match="outside selected packages: party"):
         INDEX.release_index(tmp_path, pins, COMMIT)
-    unselected.rename(tmp_path / "outside")
+    unselected.parent.rename(tmp_path / "outside")
     file = core / "core.ttl"
     moved = file.rename(tmp_path / "original.ttl")
     try:
@@ -128,6 +128,14 @@ def test_unselected_package_and_symlinked_input_are_rejected(tmp_path):
         pytest.skip("This workstation does not allow symlinks.")
     with pytest.raises(ValueError, match="regular file"):
         INDEX.release_index(tmp_path, pins, COMMIT)
+
+
+@pytest.mark.parametrize("directory", ["archive", "PREVIOUS", "history", "party"])
+def test_empty_unselected_directories_are_not_release_packages(tmp_path, directory):
+    write_package(tmp_path, "core", CANDIDATE)
+    (tmp_path / "releases" / directory).mkdir()
+    with pytest.raises(ValueError, match=f"outside selected packages: {directory}"):
+        INDEX.release_index(tmp_path, {"core": CANDIDATE}, COMMIT)
 
 
 @pytest.mark.parametrize("name", ["previous/README.md", "core/CHANGELOG-2.0.0.md", "release-history.csv"])

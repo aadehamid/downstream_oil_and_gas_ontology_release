@@ -24,7 +24,7 @@ The Core package includes two [reports from its neutral graph](../B72-release-pa
 
 ## Predecessor release history
 
-The [release history inventory](release-history.csv) records the paths and SHA-256 digests for the original Core changelog, the selected cumulative changelogs and four historical packages. Other module ledgers account for the rest of the archive. Under owner card HC-3, the historical files stay in the protected Git tree at commit `ddf6b68b614c8ae5cdaeb935fe435562bf2678d0`. The new release selects current packages through its index. The live store rehearsal remains separate.
+The [release history inventory](release-history.csv) records the paths and SHA-256 digests for the Core changelogs, selected cumulative module changelogs, the predecessor archive guide and four historical packages. Other module ledgers account for the rest of the archive. Under owner card HC-3, the historical files stay in the protected Git tree at commit `ddf6b68b614c8ae5cdaeb935fe435562bf2678d0`. The new release selects current packages through its index. The live store rehearsal remains separate.
 
 Run the verifier from a Git checkout with the pinned predecessor commit. It reads the exact tree and compares the archived files with their manifests. Some archived packages depended on versions outside the protected tree. For example, Market Data 1.0.0 names KPI 1.0.1, which the tree does not contain.
 

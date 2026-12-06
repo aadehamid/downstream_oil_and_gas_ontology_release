@@ -1,5 +1,6 @@
 """Check that every query and expected answer are represented in the release replay."""
 
+from collections import Counter
 import json
 
 import pytest
@@ -150,21 +151,28 @@ def test_shared_names_keep_lexical_matches_separate_from_asserted_links():
         ex:spaces skos:prefLabel "  "@en ; skos:closeMatch ex:spacesOther .
         ex:spacesOther skos:prefLabel "  "@en .
         ex:new skos:prefLabel "Flow"@en ; dcterms:replaces ex:old .
-        ex:old skos:prefLabel "Flow"@en ; dcterms:isReplacedBy ex:new .
+        ex:old skos:prefLabel "Flow"@en .
+        ex:archived skos:prefLabel "Flow map"@en ; dcterms:isReplacedBy ex:current .
+        ex:current skos:prefLabel "Flow map"@en .
         """, format="turtle")
     ex = Namespace("https://example.org/shared-name/")
     queries = replay.REGRESSION / "queries"
     word = Literal("depot")
 
-    assert set(graph.query((queries / "q15a-same-word.rq").read_text())) == {
+    lexical = graph.query((queries / "q15a-same-word.rq").read_text())
+    assert list(map(str, lexical.vars)) == ["word", "thing"]
+    assert Counter(map(tuple, lexical)) == Counter((
         (word, ex.one), (word, ex.two), (word, ex.unlinked),
-        (Literal("flow"), ex.new), (Literal("flow"), ex.old)
-    }
-    assert set(graph.query((queries / "q15b-same-word-linked.rq").read_text())) == {
+        (Literal("flow"), ex.new), (Literal("flow"), ex.old),
+        (Literal("flow map"), ex.archived), (Literal("flow map"), ex.current),
+    ))
+    links = graph.query((queries / "q15b-same-word-linked.rq").read_text())
+    assert list(map(str, links.vars)) == ["word", "source", "relation", "target"]
+    assert Counter(map(tuple, links)) == Counter((
         (word, ex.one, SKOS.relatedMatch, ex.two),
         (Literal("flow"), ex.new, DCTERMS.replaces, ex.old),
-        (Literal("flow"), ex.old, DCTERMS.isReplacedBy, ex.new)
-    }
+        (Literal("flow map"), ex.archived, DCTERMS.isReplacedBy, ex.current),
+    ))
 
 
 def test_shared_process_names_count_only_active_core_parents():
@@ -172,18 +180,27 @@ def test_shared_process_names_count_only_active_core_parents():
     ex = Namespace("https://example.org/names/")
     dsbp = Namespace("https://w3id.org/ds-bp/ontology/")
     graph = Graph()
-    for concept in (ex.a, ex.b, ex.valid, ex.retired, ex.blank, ex.blankOther):
+    anonymous = BNode()
+    for concept in (ex.a, ex.b, ex.valid, ex.retired, ex.anchor, ex.blank, ex.blankOther, anonymous):
         graph.add((concept, RDF.type, SKOS.Concept))
         graph.add((concept, SKOS.inScheme, core))
+    graph.add((ex.outsideCore, RDF.type, SKOS.Concept))
+    graph.add((ex.untyped, SKOS.inScheme, core))
     graph.add((ex.a, SKOS.prefLabel, Literal("Loading", lang="en")))
     graph.add((ex.b, dsbp.priorPreferredLabel, Literal("Loading", lang="en")))
-    graph.add((ex.blank, SKOS.prefLabel, Literal("  ", lang="en")))
-    graph.add((ex.blankOther, SKOS.prefLabel, Literal("  ", lang="en")))
-    for parent in (ex.a, ex.outsideCore, ex.retired, ex.valid):
+    for concept in (ex.retired, ex.anchor):
+        graph.add((concept, SKOS.prefLabel, Literal("Loading", lang="en")))
+    graph.add((ex.anchor, dsbp.conceptKind, dsbp["concept-kind/structural-anchor"]))
+    for concept in (ex.blank, ex.blankOther):
+        graph.add((concept, SKOS.prefLabel, Literal("  ", lang="en")))
+    for parent in (ex.a, ex.outsideCore, ex.untyped, ex.retired, ex.valid, anonymous):
         graph.add((ex.a, SKOS.broader, parent))
-    graph.add((ex.retired, OWL.deprecated, Literal(True)))
+    graph.add((ex.b, SKOS.broader, ex.retired))
+    graph.add((ex.retired, OWL.deprecated, Literal("1", datatype=XSD.boolean, normalize=False)))
     query = (replay.REGRESSION / "queries/q38c-same-name-processes.rq").read_text()
-    assert set(graph.query(query)) == {(Literal("loading"), Literal(2), Literal(1))}
+    result = graph.query(query)
+    assert list(map(str, result.vars)) == ["name", "processes", "parents"]
+    assert list(map(tuple, result)) == [(Literal("loading"), Literal(2), Literal(1))]
 
 
 def test_registered_measure_catalogue_replay_keeps_the_kpi_package_named():

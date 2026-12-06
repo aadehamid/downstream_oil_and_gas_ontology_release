@@ -101,7 +101,7 @@ def release_index(source, pins, commit):
     for entry in releases.iterdir():
         if entry.name == "catalog.ttl":
             continue  # Verified against the catalog input below.
-        if entry.name == "previous" or entry.is_symlink() or not entry.is_dir():
+        if entry.name not in pins or entry.is_symlink() or not entry.is_dir():
             extra.append(entry.relative_to(releases).as_posix())
             continue
         extra.extend(path.relative_to(releases).as_posix() for path in entry.iterdir()
