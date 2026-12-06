@@ -26,6 +26,16 @@ Compare the root handout and update guide at the frozen predecessor with the wor
 | Load, replace and reset store content | [Local preview rehearsals](../../HANDOUT.md#rehearse-a-store-load) | Complete the target-environment instructions and verify recovery and upgrade behavior. Keep the first Databricks load with the release owner. |
 | Upgrade from 1.2 and check which release the stores hold | [Indexed inputs and retained projection](../../projection/README.md#replace-predecessor-projection-inputs) | Verify the release transition, the tool upgrade sequence and the store status check in a clean rehearsal. |
 
+## Predecessor competency questions
+
+The [roster check](verify_predecessor_questions.py) reads the original expected-answer roster from the protected commit. It verifies dispositions for all 83 query files. Seventy-six file dispositions link to registered package queries and their saved answers. Three point to module or validation checks. Four are excluded under the decisions in the file ledger and still require final owner approval of the exclusion list. Question 17 had no query in the predecessor and retains its recorded reason for waiting in this report. These counts describe predecessor files. Several old files can point to one current query.
+
+Run the roster check to verify the correspondence. Run the [package replay](../B72-release-package-inputs/README.md#run-the-package-questions) to check the current answers.
+
+```sh usage=ds_business_process/batches/B66-release-file-map/verify_predecessor_questions.py
+python3 ds_business_process/batches/B66-release-file-map/verify_predecessor_questions.py
+```
+
 ## Predecessor Core facts
 
 The [history check](verify_core_fact_history.py) verifies the predecessor's published fact table and counts against their release manifest. It joins every fact row to one approved disposition. The optional CSV keeps the predecessor's mentions, row IDs, raw verbs and notes for the internal migration audit. Keep that CSV outside the release tree.
