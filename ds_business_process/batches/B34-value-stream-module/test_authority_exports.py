@@ -167,8 +167,9 @@ def test_export_rejects_non_products(graphs, predicate, resource_type):
 @pytest.mark.parametrize("defect", ["retired", "typed outside Core", "wrong scheme", "malformed ID"])
 def test_export_rejects_inactive_or_invalid_core_targets(graphs, predicate, defect):
     graph, core, products, kpi = graphs
+    graph = Graph() + graph
     core = Graph() + core
-    _, target = next(graph.subject_objects(predicate))
+    subject, target = next(graph.subject_objects(predicate))
     if defect == "retired":
         flag = Literal("1", datatype=URIRef("http://www.w3.org/2001/XMLSchema#boolean"), normalize=False)
         core.add((target, OWL.deprecated, flag))
@@ -177,7 +178,11 @@ def test_export_rejects_inactive_or_invalid_core_targets(graphs, predicate, defe
     elif defect == "wrong scheme":
         core.set((target, SKOS.inScheme, DS.otherScheme))
     else:
-        core.set((target, SKOS.notation, Literal("DSBP-P-invalid")))
+        malformed = DS["process/DSBP-P-invalid"]
+        for key, value in list(core.predicate_objects(target)):
+            core.add((malformed, key, value))
+        core.set((malformed, SKOS.notation, Literal("DSBP-P-invalid")))
+        graph.set((subject, predicate, malformed))
     with pytest.raises(ValueError, match="Unknown Core process|Invalid Core concept identity"):
         exporter.build_documents(graph, core, products, kpi)
 
@@ -187,10 +192,13 @@ def test_export_rejects_inactive_or_invalid_core_targets(graphs, predicate, defe
     ("unknown measure", "Unknown KPI measure"),
     ("wrong KPI scheme", "Unknown KPI measure"),
     ("wrong KPI type", "Unknown KPI measure"),
+    ("not a measure definition", "Unknown KPI measure"),
     ("bad KPI notation", "Unrecognized or unsupported measure link"),
     ("wrong KPI IRI", "Unrecognized or unsupported measure link"),
     ("unrecognized relationship", "Unrecognized or unsupported measure link"),
     ("relationship alias", "Unrecognized or unsupported measure link"),
+    ("wrong relationship type", "Unknown KPI measure or relationship"),
+    ("multiple relationship schemes", "Unknown KPI measure or relationship"),
     ("retired relationship", "Unknown KPI measure or relationship"),
     ("retired link", "Unknown measure link type"),
     ("duplicate link", "Duplicate measure link"),
@@ -212,20 +220,34 @@ def test_export_rejects_invalid_measure_links(graphs, defect, message):
         kpi.set((measure, SKOS.inScheme, DS.foreignScheme))
     elif defect == "wrong KPI type":
         kpi.remove((measure, RDF.type, SKOS.Concept))
+    elif defect == "not a measure definition":
+        kpi.remove((measure, RDF.type, DS.MeasureDefinition))
     elif defect == "bad KPI notation":
-        kpi.set((measure, SKOS.notation, Literal("DSBP-M-X")))
+        invalid = DS["measure/DSBP-M-X"]
+        for predicate, value in list(kpi.predicate_objects(measure)):
+            kpi.add((invalid, predicate, value))
+        kpi.set((invalid, SKOS.notation, Literal("DSBP-M-X")))
+        measure = invalid
     elif defect == "wrong KPI IRI":
         alias = DS["measure/alias"]
         for predicate, value in list(kpi.predicate_objects(measure)):
             kpi.add((alias, predicate, value))
         measure = alias
     elif defect == "unrecognized relationship":
-        graph.set((relationship, SKOS.notation, Literal("unknown")))
+        unknown = DS["measure-relationship/unknown"]
+        for predicate, value in list(graph.predicate_objects(relationship)):
+            graph.add((unknown, predicate, value))
+        graph.set((unknown, SKOS.notation, Literal("unknown")))
+        relationship = unknown
     elif defect == "relationship alias":
         alias = DS["measure-relationship/alias"]
         for predicate, value in list(graph.predicate_objects(relationship)):
             graph.add((alias, predicate, value))
         relationship = alias
+    elif defect == "wrong relationship type":
+        graph.remove((relationship, RDF.type, SKOS.Concept))
+    elif defect == "multiple relationship schemes":
+        graph.add((relationship, SKOS.inScheme, DS.foreignScheme))
     elif defect == "retired relationship":
         graph.add((relationship, OWL.deprecated, Literal(True)))
     elif defect == "retired link":
