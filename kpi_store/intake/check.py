@@ -294,7 +294,10 @@ def _derived(cat, lists, terms, intake, report):
         report.say(f"  Roles: {len(outside)} of the chosen roles are in the role register. The kpi builder writes only the four "
                    "planning personas today, so the Architect must extend it before these roles can be recorded.")
     if not found:
-        report.say("  The name is new, and the chosen process agrees with the business area.")
+        if cat.version != "dsbp-1.0":
+            report.say("  The name is new, and the chosen process agrees with the business area.")
+        elif name:
+            report.say("  The name did not match a term in the selected packages.")
     report.say()
     return consult, conflict
 
@@ -419,7 +422,7 @@ def _reference_item(lists, terms, intake, report, *, legacy_sandbox=True):
 NEW_MODELLING = "new-modelling"   # N3: a module that an AI drafts (kpi_store/change/drafted.py), or a specialist
 
 
-def _new_module(lists, intake, report):
+def _new_module(lists, intake, report, *, current=False):
     """The checks of a new module against the lists, without the release: the name gives a short key that no module
     has, that starts with a letter and that is no prefix the ontology keeps for itself; each text fits a KGCL line; a
     vocabulary's terms, other names and broader terms reconcile; and each item of a reference table has a short key of
@@ -480,7 +483,9 @@ def _new_module(lists, intake, report):
     for line in lines:
         report.say("  " + line + ".")
         report.block(line)
-    if not lines and pattern == NEW_MODELLING:
+    if not lines and current:
+        report.say("  Give the completed request to the Architect to review the proposed model.")
+    elif not lines and pattern == NEW_MODELLING:
         report.say("  The new module is new modelling. Before anyone signs, the Architect asks the AI to draft it with "
                    "python -m kpi_store.propose --ai-draft <this file>. The propose command refuses the form unless the "
                    "draft beside it passed all five gates.")
@@ -594,7 +599,7 @@ def check(cat, data, intake, stale=None):
     if intake.form == "reference-item":
         _reference_item(lists, terms, intake, report, legacy_sandbox=not current)
     if intake.form == "new-module":
-        _new_module(lists, intake, report)
+        _new_module(lists, intake, report, current=current)
     _sign_off(cat, intake, report, consult, conflict)
     if report.complete:
         report.say("Result: the intake is complete and signed.")

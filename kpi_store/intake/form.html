@@ -1312,7 +1312,7 @@ function refresh() {
           const name = withoutMark(o.label, DATA.added_mark);
           notice(box, "to-add", "You can continue with this entry",
             `"${name}" is available in this form but is not yet in the ontology. Continue filling in the KPI. The Architect must add this entry before adding the KPI.`, false,
-            { analyst: `The Architect adds "${name}" to the ${module} module with HOW-TO-UPDATE.md. The check lists it under "To add to the ontology first".` });
+            { analyst: `The Architect adds "${name}" to the ${module} module__INTAKE_ENTRY_GUIDANCE__. The check lists it under "To add to the ontology first".` });
         }
         if (same) notice(box, "same-measure", "The ontology already holds this measure", `"${same.label}" has this name. Stop the form. The request becomes a change to that measure.`, true);
         if (there) notice(box, "same-name", `This name exists in the ${there} module`,

@@ -30,9 +30,12 @@ def test_offline_form_and_workbook_share_the_release_choices(tmp_path, monkeypat
     assert '"catalogue_version":"dsbp-1.0"' in html
     assert classification.MARKET in html
     assert "w3id.org/mpc/ontology" not in html
+    assert "with HOW-TO-UPDATE.md" not in html
+    assert "before authoring the change" in html
     book = load_workbook(output / render_pack.XLSX)
     try:
         assert len(book.sheetnames) >= len(catalogue.FORMS) + 2
+        assert book["Start"]["A7"].value == "The Architect runs the check in ds_business_process/intake/README.md."
         assert "Market" in {cell.value for sheet in book.worksheets for row in sheet.iter_rows() for cell in row}
     finally:
         book.close()
@@ -103,3 +106,46 @@ def test_retired_answers_and_malformed_deployment_names_receive_findings():
     report = check.check(cat, data, request)
     assert any("R1" in line and "catalog.schema.table" in line for line in report.blocking)
     assert any("4.5 is not an answer field" in line for line in report.blocking)
+
+
+def test_pack_build_verify_and_check_accept_a_directory_alias(tmp_path, monkeypatch):
+    from ds_business_process.intake import check_answers
+
+    real = tmp_path / "real"
+    real.mkdir()
+    alias = tmp_path / "alias"
+    try:
+        alias.symlink_to(real, target_is_directory=True)
+    except OSError:
+        pytest.skip("This workstation does not allow symlinks.")
+    cat = classification.apply(catalogue.load(render_pack.HERE))
+    artefacts = {"release": cat.release, "versions": {"core": "1.0.0"},
+                 "lists": {name: [] for name in cat.ontology_lists}}
+    monkeypatch.setattr(render_pack.build_picklists, "build", lambda *args, **kwargs: artefacts)
+    index = tmp_path / "index.json"
+    pack = alias / "intake"
+    render_pack.render(tmp_path, index, pack)
+    assert (real / "intake" / render_pack.HTML).is_file()
+    render_pack.render(tmp_path, index, pack, verify=True)
+    file = tmp_path / "answers.json"
+    file.write_text(answers.dumps(answers.Intake(form="process-map-request")), encoding="utf-8")
+    assert not check_answers.run(file, tmp_path, index, pack).complete
+
+
+def test_checker_reports_invalid_package_turtle_as_input_error(tmp_path, monkeypatch, capsys):
+    from hashlib import sha256
+
+    from ds_business_process.intake import check_answers
+
+    path = tmp_path / "core.ttl"
+    path.write_text("@prefix broken", encoding="utf-8")
+    record = {"path": path.name, "sha256": sha256(path.read_bytes()).hexdigest()}
+
+    def invalid_release(source, index, *, preview=False):
+        return render_pack.build_picklists.read_graph(source, record)
+
+    monkeypatch.setattr(render_pack.build_picklists, "build", invalid_release)
+    with pytest.raises(SystemExit) as error:
+        check_answers.main(["answers.json", "--source", str(tmp_path), "--index", "index.json", "--pack", str(tmp_path)])
+    assert error.value.code == 2
+    assert "Invalid Turtle in core.ttl" in capsys.readouterr().err

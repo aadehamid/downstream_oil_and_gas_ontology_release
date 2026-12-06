@@ -20,6 +20,7 @@ AREA_MATCH = "/* AREA_MATCH */"
 STRICT_AREA = "/* STRICT_AREA */"
 HIDE_AREA_OVERRIDE = "/* HIDE_AREA_OVERRIDE */"
 MEASURE_NAME = "/* MEASURE_NAME */"
+ENTRY_GUIDANCE = "__INTAKE_ENTRY_GUIDANCE__"
 GUIDE = "how-to-use-the-form.html"      # the hand-written guide, in the pack folder beside the built form
 
 
@@ -80,7 +81,8 @@ def embed(value):
 def render(cat, built, examples):
     """The page's text."""
     template = TEMPLATE.read_text(encoding="utf-8")
-    for mark in (MARK, KIND_CONDITION, PROCESS_FILTER, AREA_MATCH, STRICT_AREA, HIDE_AREA_OVERRIDE, MEASURE_NAME):
+    for mark in (MARK, KIND_CONDITION, PROCESS_FILTER, AREA_MATCH, STRICT_AREA,
+                 HIDE_AREA_OVERRIDE, MEASURE_NAME, ENTRY_GUIDANCE):
         if template.count(mark) != 1:
             raise ValueError(f"{TEMPLATE} must hold the mark {mark} exactly once")
     template = template.replace(KIND_CONDITION, "" if cat.kind_rules else " && DATA.kind_rules.length")
@@ -93,4 +95,6 @@ def render(cat, built, examples):
     template = template.replace(HIDE_AREA_OVERRIDE, "q.effective_area_only || " if strict_areas else "")
     labeled_measures = any(row.get("preferred_name") for row in built["lists"]["measures"])
     template = template.replace(MEASURE_NAME, "m.preferred_name || " if labeled_measures else "")
+    guidance = " before authoring the change" if cat.version == "dsbp-1.0" else " with HOW-TO-UPDATE.md"
+    template = template.replace(ENTRY_GUIDANCE, guidance)
     return template.replace(MARK, embed(data(cat, built, examples)))

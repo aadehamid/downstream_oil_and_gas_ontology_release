@@ -16,6 +16,10 @@ def run(file, source, index, pack, *, form=None, preview=False):
     """Read one JSON or workbook answer and return its completeness report."""
     cat, data = render_pack.load_selection(source, index, preview=preview)
     verifier = build_picklists.package_index()
+    pack = Path(pack)
+    if pack.is_symlink():
+        raise ValueError("Use the intake pack directory.")
+    pack = verifier.operator_directory(pack)
     for name in ("catalogue.toml", "settings.toml"):
         if verifier.read_regular(pack / name) != (HERE / name).read_bytes():
             raise ValueError(f"Rebuild the intake pack. Its {name} differs from the checker input.")

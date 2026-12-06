@@ -109,10 +109,10 @@ next = "Record the date and the outcome of their review in the sign-off block be
 [outcome.needs-specialist]
 title = "Needs a specialist"
 blocks = true
-next = "This form cannot add this kind of item. The Architect takes the request to a specialist, who changes the ontology with HOW-TO-UPDATE.md."
+next = "This form cannot add this kind of item. Send the request to a specialist and record the outcome."
 
 [outcome.new-modelling]
-title = "New modelling: an AI draft or a specialist"
+title = "New modelling: review the design"
 blocks = false
 next = "Ask the Architect to review a draft of the model and record the decision before sending it for signature."
 
@@ -291,8 +291,8 @@ form = "kpi-intake"
 name = "Where the data lives (IT only)"
 technical_name = "the knowledge graph"
 audience = "it"
-about = "Here Technical team names the view or table that gives the KPI's values, and what that view is built from. The business does not take part. IT fills this section after the business has signed sections 1 to 6. Record any assets already known to the team."
-who = "Technical team answers. The Data Product Owner confirms 7.1 if the view is new. The Architect checks each name against the deployment records."
+about = "Here Digital IT names the view or table that gives the KPI's values, and what that view is built from. The business does not take part. Digital IT fills this section after the business has signed sections 1 to 6. Record any assets already known to the team."
+who = "Digital IT answers. The Data Product Owner confirms 7.1 if the view is new. The Architect checks each name against the deployment records."
 done_when = "The form names one view or table that exists in the workspace under that exact name, or says that the KPI has no data yet. The first is not required. A KPI can be defined before anyone builds it."
 warning = "Check the recorded object names and links against your deployment before proposing a change."
 typical = "4 to 10"
@@ -341,7 +341,7 @@ name = "Reference item"
 technical_name = "a new system or a new table in a module that the ontology already holds"
 audience = "business"
 about = "Use this form to request a system or replica table reference. Record its identity and the source that supports it."
-who = "The Data Owner answers and signs. Technical team names a table's system and its record. The Architect checks the form and signs last. The Business analyst fills the form."
+who = "The Data Owner answers and signs. Digital IT names a table's system and its record. The Architect checks the form and signs last. The Business analyst fills the form."
 done_when = "The form names one new item of a kind the form adds, with every answer its kind needs. The Data Owner and the Architect have signed."
 typical = "4 to 7"
 minutes = "10"
@@ -1063,7 +1063,7 @@ type = "choice"
 source = "data-products"
 required = "optional"
 why = "It tells IT where to look, and it tells readers whom to ask about the data."
-feeds = "Tells Technical team where to look for the view of 7.1. `dcterms:isPartOf` of the view in 7.1. `con:publishesMeasure` if a catalog row publishes the KPI."
+feeds = "Tells Digital IT where to look for the view of 7.1. `dcterms:isPartOf` of the view in 7.1. `con:publishesMeasure` if a catalog row publishes the KPI."
 fact = ["F26", "F27"]
 
   [[question.option]]
@@ -1077,7 +1077,7 @@ fact = ["F26", "F27"]
   [[question.route]]
   when = "@not-in-list"
   outcome = "note"
-  notice = "This is a new data product. Technical team describes it in section 7."
+  notice = "This is a new data product. Digital IT describes it in section 7."
 
   [question.detail]
   label = "What is the new data product called?"
@@ -1838,13 +1838,13 @@ type = "choice"
 source = "choices:module-patterns"
 required = "required"
 why = "The pattern decides what the form asks next and what the module may hold."
-feeds = "The module's pattern: release/module_patterns.py builds and checks each one."
+feeds = "The module pattern the Architect will review."
 fact = []
 
   [[question.route]]
   when = "new-modelling"
   outcome = "new-modelling"
-  notice = "A new class, a new property or a rule of its own changes what the ontology can say, and someone has to design it. The form makes a vocabulary or a reference table itself. For anything else, an AI drafts the module from N13 under five extra gates, or a specialist designs it."
+  notice = "A new class, a new property or a rule of its own changes what the ontology can say, and someone has to design it. For new classes, properties or rules, describe the design in N13 for the Architect's review."
 
 [[question]]
 id = "N4"
@@ -1975,9 +1975,9 @@ asked_of = ["data-owner"]
 type = "long_text"
 required = "required"
 ask_when = [{ question = "N3", is = "new-modelling" }]
-help = "Write it in your own words. The AI drafts the classes, properties and rules from this answer, and the signers read its plain-words summary before they sign."
+help = "Write it in your own words. The Architect reviews the classes, properties and rules before the signers approve the design."
 why = "New modelling has no pattern to follow, so the draft rests on what you say here."
-feeds = "The AI draft of the module (kpi_store/ai/draft.py): its classes, properties, shapes, competency questions and examples."
+feeds = "The requested module's classes, properties, shapes, competency questions and examples."
 fact = []
 
 # ---- The explainer (what-we-will-ask-you.md and the "What we will ask you" view of the HTML form) ---------------

@@ -52,9 +52,9 @@ in_intake = "Gives the facts about the KPI and its other names."
 
 [[role]]
 id = "digital-it"
-title = "Technical team"
-short = "Technical team"
-definition = "The Technical team team designs, builds, and operates enterprise platforms, applications, and data solutions"
+title = "Digital IT"
+short = "Digital IT"
+definition = "Digital IT designs, builds, and operates enterprise platforms, applications, and data solutions"
 in_intake = "Says where the data lives, in section 7."
 
 [[role]]

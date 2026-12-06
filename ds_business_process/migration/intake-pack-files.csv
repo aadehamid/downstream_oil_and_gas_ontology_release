@@ -8,4 +8,4 @@ kpi-intake/kpi-intake-form.xlsx,migrate-generalized,rebuilt,ds_business_process/
 kpi-intake/pick-lists.json,migrate-generalized,rebuilt,ds_business_process/intake/pick-lists.json,Generate the pick lists from the verified package index and keep its source digest.,GOAL.md done line 5,,,,
 kpi-intake/examples/sample-blend-planning.process-map-request.json,migrate-generalized,generalized,ds_business_process/intake/examples/sample-blend-planning.process-map-request.json,Keep the practice request and link it to a parent process in 1.0.,GOAL.md done line 5,,,,
 kpi_store/intake/answers.py,migrate-as-is,as-is,kpi_store/intake/answers.py,Read saved forms and workbooks with the same answer schema.,GOAL.md done line 5,,,,
-kpi_store/intake/check.py,migrate-generalized,generalized,ds_business_process/intake/check_answers.py,Check routing and signatures against the selected package index with the shared checks.,GOAL.md done line 5,,,,
+kpi_store/intake/check.py,migrate-generalized,generalized,kpi_store/intake/check.py,Keep the shared completeness checks and call them from ds_business_process/intake/check_answers.py.,GOAL.md done line 5,,,,

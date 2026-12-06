@@ -55,6 +55,6 @@ Try the [sample blend planning request](examples/sample-blend-planning.process-m
 with the same command. Its parent process comes from the release. Its source
 description and signatures are fictional.
 
-The reference-table request uses the `catalog.schema.table` naming convention.
+A table request on the Reference item form uses the `catalog.schema.table` naming convention.
 Enter the name from your deployment. The checker verifies the form and leaves
 catalog permissions and naming policy to the deployment. [Databricks Unity Catalog object hierarchy](https://docs.databricks.com/aws/en/data-governance/unity-catalog/securable-objects)

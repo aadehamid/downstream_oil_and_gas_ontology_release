@@ -32,6 +32,7 @@ def render(source, index, output, *, preview=False, verify=False):
     verifier = build_picklists.package_index()
     verifier.protect_output_paths([output], [Path(index).resolve()], source / "releases")
     verifier.protect_output_paths([output], [], HERE.parents[1])
+    output = verifier.operator_directory(output.parent) / output.name
     if output.is_symlink() or verify != output.is_dir() or (not verify and output.exists()):
         raise ValueError("Use a new output directory to build, or a regular pack directory with --verify.")
     cat, built = load_selection(source, index, preview=preview)

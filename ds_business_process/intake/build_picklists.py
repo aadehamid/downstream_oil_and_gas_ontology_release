@@ -11,8 +11,9 @@ import re
 import sys
 
 from rdflib import Graph, Literal, Namespace, URIRef
+from rdflib.exceptions import ParserError
 from rdflib.namespace import DCTERMS, ORG, OWL, RDF, RDFS, SKOS, XSD
-from rdflib.plugins.parsers.notation3 import RDFSink, SinkParser
+from rdflib.plugins.parsers.notation3 import BadSyntax, RDFSink, SinkParser
 
 HERE = Path(__file__).resolve().parent
 INDEX = HERE.parent / "batches" / "B72-release-package-inputs" / "build_index.py"
@@ -355,7 +356,10 @@ def read_graph(source: Path, record: dict) -> Graph:
     # Preserve typed literals as written so integer validation can see invalid lexical forms.
     graph = Graph()
     parser = SinkParser(LexicalTurtleSink(graph), baseURI=path.as_uri(), turtle=True)
-    parser.loadBuf(data.decode("utf-8-sig"))
+    try:
+        parser.loadBuf(data.decode("utf-8-sig"))
+    except (BadSyntax, ParserError) as error:
+        raise ValueError(f"Invalid Turtle in {record['path']}: {error}") from error
     for prefix, namespace in parser._bindings.items():
         graph.bind(prefix, namespace)
     return graph
