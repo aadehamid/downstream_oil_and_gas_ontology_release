@@ -30,9 +30,9 @@ The [Neo4j JSON Schema](neo4j-spec-schema-1.1.0.json) is the publisher's version
 
 ## Inspect the package-based run plan
 
-Use the complete package selection that was reviewed for the rehearsal. The pin file gives one module and version per line. The commit identifies the source of the assembled selection. Keep the template, generated configuration and outputs in an operator directory outside the checkout and the assembled release. Use a scratch copy of the assembled tree for this rehearsal. Use Python's `-B` option to avoid writing bytecode files into that copy. [Skill receipt and assembly](../batches/B71-skill-bundle/README.md)
+Inspect the plan for the complete package selection. The pin file gives one module and version per line. The commit identifies the source of the assembled selection. Keep the template, generated configuration and outputs in an operator directory outside the checkout and the assembled release. Use a scratch copy of the assembled tree for this inspection. Use Python's `-B` option to avoid writing bytecode files into that copy. [Skill receipt and assembly](../batches/B71-skill-bundle/README.md)
 
-For a file-only plan, prepare `plan-template.json` in the operator directory. Put the effective projection profile from the preflight beside the template. The version pins in that profile must match the pin file. Supply the Java runtime and the ROBOT jar pinned by the bundled skill if the plan needs to include the reasoning step. [ROBOT prerequisite](../../skills/ontology-to-lpg/references/running.md)
+For a file-only plan, prepare `plan-template.json` in the operator directory. Put the effective projection profile from the preflight beside the template. Compare the profile pins with the pin file before you run the command. The index builder fills the run configuration from the pin file. It does not compare the profile. The runner resolves the template paths against the directory of the generated run configuration. Set `robot_jar` to include `project` in the plan. The plan checks the presence of the setting. The actual run checks the jar hash and needs Java. [ROBOT prerequisite](../../skills/ontology-to-lpg/references/running.md)
 
 ```json skip reason="illustration: save this example as the operator template"
 {
@@ -42,7 +42,7 @@ For a file-only plan, prepare `plan-template.json` in the operator directory. Pu
 }
 ```
 
-Set `bundle` to the assembled package directory, `work` to the operator directory, `pins` to the reviewed pin file and `commit` to the source commit. Use the source checkout to generate the run configuration.
+Set `bundle` to the scratch copy of the assembled package directory, `work` to the operator directory, `pins` to the reviewed pin file and `commit` to the source commit. Use the source checkout to generate the run configuration.
 
 ```sh usage=ds_business_process/batches/B72-release-package-inputs/build_index.py
 python3 -B ds_business_process/batches/B72-release-package-inputs/build_index.py \
@@ -58,6 +58,19 @@ uv run --no-project --with rdflib==7.6.0 python3 -B "$bundle/skills/ontology-to-
     --config "$work/run.json" --only project,graph-type --plan
 ```
 
-Expect `project` and `graph-type` to be marked to run. The plan skips all store steps and leaves the output directory absent. It does not check whether the data can project. Keep `--plan` for this package-based configuration until the runner can use the verified derived RDF in place of the original, which may contain blank nodes.
+Expect `project` and `graph-type` to be marked to run. The plan skips every other step and leaves the output directory absent. Use the indexed projection command below to check whether the data can project.
 
-The file-only projection experiment used the derived graphs and the packaged shapes. It produced the projected triples, retained inferences and an advisory Graph Type statement. The packaged run still needs to preserve the original module pins, release catalog and SHACL while projecting those derived graphs. The export derives Graph Type coverage from shapes it can represent. Inspect its omissions before relying on a constraint in Neo4j. [Neo4j Graph Type reference](https://neo4j.com/docs/cypher-manual/current/schema/graph-types/)
+## Build the projection from the verified package selection
+
+From the source checkout, set `index` to the index for the selected bundle, `authority` to the HTTPS authority for generated identifiers, `robot` to the pinned ROBOT jar and `output` to a new directory outside the checkout and package. Pass `--preview` for an explicitly marked preview. Use `--candidate` for an unmarked prerelease selection. Omit both flags for issued packages.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/run_indexed_projection.py
+uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 python3 -B \
+    ds_business_process/batches/B72-release-package-inputs/run_indexed_projection.py \
+    --release-tree "$bundle" --index "$index" --profile ds_business_process/projection/reference-profile.json \
+    --skolem-authority "$authority" --robot-jar "$robot" --out "$output" --preview
+```
+
+The command checks the package index, keeps the original catalog and shape records, builds the reversible RDF copy and runs the two file-producing steps. Read `indexed-projection.json` for the source commit, the package and derived-input fingerprints, and the output hashes. The command writes that record after both steps pass. The clean-store load, comparison and reset rehearsal remains outstanding.
+
+The driver writes an advisory statement and an omission list in `projection/graph-type.cypher`. It generates that file without sending the statement to Neo4j. Applying graph types requires Neo4j Enterprise Edition with Cypher 25. Neo4j introduced graph types in 2026.02 and made them generally available in 2026.06. A graph type constrains only its listed elements. Check the omissions before you rely on a constraint in the graph. [Neo4j Graph Type reference](https://neo4j.com/docs/cypher-manual/25/schema/graph-types/)
