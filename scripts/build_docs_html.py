@@ -157,6 +157,11 @@ def all_pages():
         src = f"{ONT}/{m}/README.md"
         out.append(single(src, f"The {m} folder of the ontology build: what it holds, "
                           "how it is built and checked, and its releases.", scope="Module"))
+    module_guide = single("ds_business_process/ontology/MODULES.md",
+                          "Select the package set and follow the connections between its modules.",
+                          scope="DS_Business_Process ontology")
+    module_guide.update(guide="ds_business_process/README.md", legacy_decision_nav=False)
+    out.append(module_guide)
     for source, lead in {
         "regression/README.md": "Run the saved competency questions against an assembled package.",
         "validation/SHACL.md": "Check the release and its combined package shapes.",
