@@ -3548,7 +3548,7 @@ m:DSBP-M-000172 a skos:Concept,
     skos:notation "DSBP-M-000172" ;
     skos:prefLabel "Reported foreign crude oil acquisition volume from direct nonaffiliated sellers"@en ;
     skos:scopeNote "Additivity: semi-additive across disjoint eligible parcels in one report month and revision basis."@en,
-        "Sum whole barrels from Form EIA-856 Part 3 column (I) for original report-month rows with Type of Transaction code T in column (b). The reporting population is firms acquiring at least 500,000 barrels of eligible foreign crude oil that month. Exclude same-month give-ups and keep prior-month resubmissions with their earlier reporting period."@en ;
+        "Sum whole barrels from Form EIA-856 Part 3 column (l) for original report-month rows with Type of Transaction code T in column (b). The reporting population is firms acquiring at least 500,000 barrels of foreign crude oil for importation into the United States that month across all transaction codes. Exclude same-month give-ups and keep prior-month resubmissions with their earlier reporting period."@en ;
     skos:topConceptOf dsbp:Measures ;
     dsbp:additivity <https://w3id.org/ds-bp/ontology/additivity/semi-additive> ;
     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/aggregate> ;

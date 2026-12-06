@@ -165,7 +165,8 @@ def main(research: Path, copy: bool = True) -> None:
 
     ids = read(HERE / "inputs" / "measure-ids.csv")
     have = {r["key"] for r in ids}
-    for r in ready:
+    adopted = [r for r in read(HERE / "adopted-measures.csv") if r["status"] == "ready"]
+    for r in [*ready, *adopted]:
         if r["key"] not in have:
             ids.append({"key": r["key"], "notation": f"DSBP-M-{len(ids) + 1:06d}"})
     write(HERE / "inputs" / "measure-ids.csv", ["key", "notation"], ids)
@@ -191,8 +192,8 @@ def main(research: Path, copy: bool = True) -> None:
     quotes += [dict(r, access_date="2026-12-02", verdict="verified") for r in read(HERE / "opened-rows.csv")]
     quotes += read(HERE / "population-method.csv")
     quotes += read(HERE / "volume-evidence.csv")
-    quotes += read(HERE / "eia-856-evidence.csv")
     quotes += read(HERE / "workforce-and-loading-evidence.csv")
+    quotes += read(HERE / "eia-856-evidence.csv")
     for q in quotes:
         q["url"] = SAME_SOURCE.get(q["url"], q["url"])
         if q["verdict"] == "failed":

@@ -748,12 +748,24 @@ def test_eia_856_volume_has_a_distinct_reported_population(module, ids, outputs)
     assert set(module.objects(measure, DS.additivity)) == {DS["additivity/semi-additive"]}
     assert set(module.objects(measure, DS.unitOfMeasure)) == {Literal("barrels")}
     note = " ".join(map(str, module.objects(measure, SKOS.scopeNote)))
-    for term in ("column (I)", "column (b)", "500,000", "same-month give-ups", "prior-month resubmissions"):
+    for term in ("column (l)", "column (b)", "500,000", "same-month give-ups", "prior-month resubmissions"):
         assert term in note
+    evidence = {row["id"]: row["passage"] for row in read_csv(HERE / "eia-856-evidence.csv")}
+    assert "T Cargo acquired directly from a nonaffiliated third party." in evidence["B35-EIA856b"]
+    assert "producing country-to-company transactions are not considered" in evidence["B35-EIA856h"]
     records = list(module.objects(measure, DS.measurePopulation))
     assert len(records) == 1
     assert "original report-month" in str(module.value(records[0], DS.includes)).lower()
     assert "parent-rollup" in next(row for row in outputs["links"].splitlines() if row.startswith(ids[key]))
+
+
+def test_adopted_measure_links_reject_an_unmodeled_secondary_process(core, monkeypatch):
+    row, = b35.adopted_measures()
+    monkeypatch.setattr(b35, "adopted_measures", lambda: [dict(row, status="held")])
+    assert all(item["measure_key"] != row["key"] for item in b35.links(core))
+    monkeypatch.setattr(b35, "adopted_measures", lambda: [dict(row, other_processes="DSBP-P-000255")])
+    with pytest.raises(ValueError, match="adopted measure requires one resolved primary process"):
+        b35.links(core)
 
 
 def test_contract_commitment_id_is_reserved_outside_the_measure_catalogue(module, ids, outputs):
@@ -941,9 +953,12 @@ def test_refresh_keeps_the_rechecked_phmsa_passage_and_source_date(tmp_path, mon
     scratch_batch = tmp_path / "batch"
     copytree(HERE / "inputs", scratch_batch / "inputs")
     for name in ("opened-rows.csv", "population-method.csv", "volume-evidence.csv",
-                 "eia-856-evidence.csv", "workforce-and-loading-evidence.csv", "publication-versions.csv"):
+                 "eia-856-evidence.csv", "adopted-measures.csv", "workforce-and-loading-evidence.csv", "publication-versions.csv"):
         copyfile(HERE / name, scratch_batch / name)
     monkeypatch.setattr(refresh_inputs, "HERE", scratch_batch)
+    ids_path = scratch_batch / "inputs" / "measure-ids.csv"
+    rows = ids_path.read_text().splitlines(keepends=True)
+    ids_path.write_text("".join(row for row in rows if "DSBP-M-000172" not in row))
 
     rechecked = next(row for row in read_csv(HERE / "rechecked-rows.csv") if row["id"] == "WC3")
     refresh_inputs.write(scratch_batch / "rechecked-rows.csv", refresh_inputs.QUOTE_COLUMNS, [rechecked])
@@ -965,6 +980,7 @@ def test_refresh_keeps_the_rechecked_phmsa_passage_and_source_date(tmp_path, mon
                          "passage": "An unopened result.", "access_date": "2026-12-05"})
 
     refresh_inputs.main(research)
+    assert read_csv(ids_path)[-1]["notation"] == "DSBP-M-000172"
 
     quote, = [row for row in read_csv(scratch_batch / "quotes.csv") if row["id"] == "WC3"]
     assert quote == rechecked
@@ -1537,8 +1553,8 @@ B35_PRE_REPOINT_HASHES = {
     "answer:q33c-waiting-links": "bfb798353fd837aef060b7a8dfc63e87702aff30c284da261a240740a9dda28c",
     "changelog": "05391e19502c78be004945026c6143615d8aa40637d4154b105a0ae287a81811",
     "links": "5d6eb596e9530c3f476b6e4c4b8f6a742f6d92d1427f79ca3e8dc2f0a50c8c55",
-    "manifest": "87ece68dfce521f6f47a502f8294a78381910390f7dbd07f1ee3e3519b3de2d3",
-    "module": "f3416abc2d6352660203d16e45b26ade9ff393970993ca90ea095820c887f75a",
+    "manifest": "fe77f26f0464c54a8c012fbe11c3256116b21c52708028dc23aa0718f24715a6",
+    "module": "779ac135975275e528b97e0722ab05f7d48bdf3c20ac69a255d238db73fceee4",
     "pending": "f6912a43aa87e35662be50e4f19080a244ede21de4ab2dab02d3dd042f2a036e",
 }
 

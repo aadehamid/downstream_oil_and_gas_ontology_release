@@ -836,12 +836,14 @@ def links(core: rdflib.Graph | None = None) -> list[dict]:
                      Literal("Revised by batch B42 under DSBP-DEC-0117.", lang="en")) in core
     out = []
     research = read("measure-process-links.csv")
-    research += [
-        {"measure_key": row["key"], "process_notation": row["process"], "primary": "yes",
-         "match_type": row["process_match"], "gap_process": "",
-         "link_reason": row["process_reason"]}
-        for row in adopted_measures()
-    ]
+    for row in adopted_measures():
+        if row["status"] != "ready":
+            continue
+        if (not row["process"] or not row["process_reason"] or row["gap_process"] or row["other_processes"]
+                or row["process_match"] not in {"exact", "parent-rollup"}):
+            raise ValueError(f"{row['key']}: adopted measure requires one resolved primary process")
+        research.append({"measure_key": row["key"], "process_notation": row["process"], "primary": "yes",
+                         "match_type": row["process_match"], "gap_process": "", "link_reason": row["process_reason"]})
     if malformed := [row["measure_key"] for row in research if None in row or None in row.values()]:
         raise ValueError(f"Malformed measure-process link rows: {', '.join(malformed)}")
     unmatched = sorted(set(K2) - {(r["measure_key"], r["process_notation"]) for r in research})
