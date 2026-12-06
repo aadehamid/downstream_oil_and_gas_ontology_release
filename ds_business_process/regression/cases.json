@@ -8,6 +8,7 @@
       "q01b-path-to-root",
       "q02a-no-parent",
       "q02b-children-expected",
+      "q08b-planned-flows",
       "q18-identity-version",
       "q40b-core-definition-gaps"
     ],
@@ -71,6 +72,7 @@
     "queries": [
       "q07a-process-data-products",
       "q07b-no-owning-process",
+      "q08a-no-planned-flows",
       "q59a-declared-input-status-domain"
     ],
     "default_graph_shapes": ["data-product", "value-stream"],

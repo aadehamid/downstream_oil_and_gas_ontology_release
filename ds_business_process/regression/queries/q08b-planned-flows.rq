@@ -1,0 +1,20 @@
+# Q08b. Which active Core processes name both their planned inputs and their main output?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX kind: <https://w3id.org/ds-bp/ontology/concept-kind/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT DISTINCT ?process WHERE {
+  ?process a skos:Concept ; skos:inScheme <https://w3id.org/ds-bp/ontology/modules/core> .
+  FILTER(isIRI(?process))
+  FILTER NOT EXISTS { ?process owl:deprecated true }
+  FILTER NOT EXISTS {
+    VALUES ?kind { kind:structural-anchor kind:capability }
+    ?process dsbp:conceptKind ?kind .
+  }
+  ?process (dsbp:plannedInput|dsbp:keyInputFlow) ?input ;
+           (dsbp:plannedOutput|dsbp:primaryOutputFlow) ?output .
+  FILTER(isLiteral(?input) && isLiteral(?output))
+  FILTER(REGEX(STR(?input), "\\S") && REGEX(STR(?output), "\\S"))
+}
+ORDER BY ?process

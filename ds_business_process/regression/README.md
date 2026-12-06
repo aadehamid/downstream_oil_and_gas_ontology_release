@@ -24,6 +24,12 @@ uv run --no-project --with rdflib==7.6.0 --with openpyxl==3.1.5 python ds_busine
 
 Use `--write` to rebuild the replay file from that workbook.
 
+## Process inputs and outputs
+
+Q08a lists each missing direction for active Core processes. A named data product counts when the process links to it directly or an active value-stream step that realizes the process links to it. The replay uses synthetic data products. A row shows a missing link in the selected graph.
+
+Q08b lists processes with text in both their input and output flow fields. That text describes what the process handles. A data product can have its own identity and lifecycle. [Data Product module](../ontology/data-product/README.md)
+
 ## Measure grain
 
 Q29 reports the time and dimensions stated on each active measure definition. A blank cell flags a definition with no recorded grain. Check the definition and cited methodology before adding a grain. For example, EIA publishes both monthly and annual refiner acquisition cost tables. The reporting period of one table belongs to that publication. The fenceline benzene measure has a calculation grain specified in the governing rule. [EIA monthly table](https://www.eia.gov/dnav/pet/pet_pri_rac2_a_epc0_pdt_dpbbl_m.htm) · [EIA annual table](https://www.eia.gov/dnav/pet/pet_pri_rac2_a_epc0_pdt_dpbbl_a.htm) · [40 CFR 63.658(f)](https://www.ecfr.gov/current/title-40/section-63.658)

@@ -34,6 +34,38 @@ def test_measure_grain_reports_missing_grain_and_preserves_published_text():
     }
 
 
+def test_process_flow_questions_distinguish_named_products_and_flow_text():
+    graph = Graph().parse(data="""
+        @prefix dprod: <https://www.omg.org/spec/DPROD/> .
+        @prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+        @prefix kind: <https://w3id.org/ds-bp/ontology/concept-kind/> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+        @prefix ex: <https://example.org/flow/> .
+        ex:process a skos:Concept ; dsbp:conceptKind kind:process ;
+            skos:inScheme <https://w3id.org/ds-bp/ontology/modules/core> ;
+            dsbp:keyInputFlow "Approved plan"@en ; dsbp:primaryOutputFlow "Schedule"@en ;
+            dsbp:consumes ex:other ; dsbp:produces [ a dprod:DataProduct ] .
+        ex:other a dsbp:Benchmark .
+        ex:step a dsbp:ValueStreamProcess ; dsbp:realizes ex:process ; dsbp:consumes ex:plan .
+        ex:plan a dprod:DataProduct .
+        ex:retiredStep a dsbp:ValueStreamProcess ; dsbp:realizes ex:process ;
+            dsbp:produces ex:plan ; owl:deprecated true .
+        ex:anchor a skos:Concept ; dsbp:conceptKind kind:structural-anchor ;
+            skos:inScheme <https://w3id.org/ds-bp/ontology/modules/core> .
+        ex:partial a skos:Concept ; skos:inScheme <https://w3id.org/ds-bp/ontology/modules/core> ;
+            dsbp:keyInputFlow "Approved plan"@en ; dsbp:primaryOutputFlow "   "@en ;
+            dsbp:produces ex:plan .
+        """, format="turtle")
+    dsbp = Namespace("https://w3id.org/ds-bp/ontology/")
+    ex = Namespace("https://example.org/flow/")
+    missing_query = (replay.REGRESSION / "queries/q08a-no-planned-flows.rq").read_text()
+    planned_query = (replay.REGRESSION / "queries/q08b-planned-flows.rq").read_text()
+
+    assert set(graph.query(missing_query)) == {(ex.process, dsbp.produces), (ex.partial, dsbp.consumes)}
+    assert set(graph.query(planned_query)) == {(ex.process,)}
+
+
 def test_core_identity_question_requires_one_coherent_module_version():
     module = URIRef(replay.build_index.MODULE_NAMESPACE + "core")
     identity = URIRef("https://example.org/process/one")
