@@ -24,14 +24,18 @@ SKILL_SPEC.loader.exec_module(skills)
 
 
 def check(bundle, index_path, profile_path, *, preview=False, authority=None, derived_out=None):
+    bundle = Path(bundle).resolve()
     index = build_index.verify_reviewed_index(bundle, index_path, allow_preview=preview)
     if set(index["modules"]) != build_index.MODULES:
         raise ValueError("Projection preflight needs the complete reference package selection.")
-    if bool(authority) != bool(derived_out):
+    if (authority is None) != (derived_out is None):
         raise ValueError("Use --skolem-authority and --derived-out together.")
     if derived_out is not None:
+        derived.genid_prefix(authority)
         derived_out = Path(derived_out).absolute()
         build_index.protect_output_paths([derived_out], (), bundle)
+        if derived_out.resolve().is_relative_to(PROJECT.parent):
+            raise ValueError("Use a derived output directory outside the source checkout.")
         if derived_out.exists() or derived_out.is_symlink():
             raise ValueError("Use a new output directory for derived RDF.")
     receipt = PROJECT / "migration/skills-source.json"
@@ -59,7 +63,7 @@ def check(bundle, index_path, profile_path, *, preview=False, authority=None, de
         if derived_out is not None:
             stage = scratch / "data"
             stage.mkdir()
-            evidence = derived.write_graphs(bundle, index, authority, stage)
+            evidence = derived.write_graphs(bundle, index, authority, stage, skolemizer=bundle / derived.SKOLEMIZER)
             data = [str(stage / row["path"]) for row in evidence]
             result = subprocess.run([sys.executable, "-B", str(bundle / SHACL_CHECKER),
                                      "--shapes", *shapes, "--data", *data])
