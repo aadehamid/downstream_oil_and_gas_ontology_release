@@ -573,7 +573,8 @@ def test_the_decision_row_holds_the_choice_and_figures(counts):
     # Once decided, the independent reviewer's record follows the owner's words (DSBP-DEC-0055).
     assert owner.endswith("Applying it: delegated under DSBP-DEC-0040.") or \
         ("Applying it: delegated under DSBP-DEC-0040. Independent reviewer (Claude Fable 5.2):" in owner
-         and owner.endswith("only the status of this decision changed, here, in B29's README and in BUILD-STATUS."))
+         and "The merge follow-up recorded the decision status" in owner
+         and "card HC-3 later supplied the release-history disposition" in owner)
     assert figures(r"moves the module's N terms", cells[2]) == [c["terms"]]
     assert figures(r"re-points its N placements", cells[2]) == [c["placements"]]
     assert figures(r"`migration/lane-term-map.csv` has N rows", cells[2]) == [c["rows"]]
