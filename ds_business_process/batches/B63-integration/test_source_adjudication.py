@@ -8,7 +8,7 @@ import pytest
 
 from pyoxigraph import RdfFormat, Store
 from pyshacl import validate
-from rdflib import Graph, Literal, Namespace
+from rdflib import BNode, Graph, Literal, Namespace
 from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SH
 
 
@@ -35,10 +35,17 @@ def test_authority_comes_from_a_valid_recorded_decision():
         expected = set(tuple(row.values()) for row in csv.DictReader(stream))
 
     def answers(data):
-        return {tuple(map(str, row)) for row in data.query(query.read_text(encoding="utf-8"))}
+        return {tuple("" if value is None else str(value) for value in row)
+                for row in data.query(query.read_text(encoding="utf-8"))}
 
     assert validate(graph, shacl_graph=shapes, inference="none")[0]
     assert answers(graph) == expected
+    anonymous = Graph()
+    decision = BNode()
+    for triple in graph:
+        anonymous.add(tuple(decision if term == EX.choice else term for term in triple))
+    assert validate(anonymous, shacl_graph=shapes, inference="none")[0]
+    assert answers(anonymous) == {(term, "", source, reason) for term, _, source, reason in expected}
     for added, removed in (
         ((EX.choice, DS.adoptedSource, EX.standard), None),
         (None, (EX.specifiedTerm, DCTERMS.source, EX.sectorSource)),
@@ -52,6 +59,30 @@ def test_authority_comes_from_a_valid_recorded_decision():
             altered.add(added)
         assert not validate(altered, shacl_graph=shapes, inference="none")[0]
         assert answers(altered) == set()
+
+
+def test_named_and_anonymous_qualified_citations_have_the_same_measure_attribution():
+    ontology = PROJECT / "ontology"
+    graph = Graph().parse(ontology / "core/core.ttl").parse(ontology / "kpi/kpi.ttl")
+    shapes = Graph().parse(ontology / "kpi/kpi-shapes.ttl")
+    query = (PROJECT / "regression/queries/q44-sources.rq").read_text(encoding="utf-8")
+    records = {}
+    expected = set()
+    for relation, identifier in ((DS.publicFormula, EX.formulaRecord), (DS.measurePopulation, EX.populationRecord)):
+        measure, record = next(graph.subject_objects(relation))
+        assert isinstance(record, BNode)
+        source = graph.value(record, DCTERMS.source, any=False)
+        title = graph.value(source, DCTERMS.title, any=False)
+        expected.add((measure, relation, source, title))
+        records[record] = identifier
+    named = Graph()
+    for triple in graph:
+        named.add(tuple(records.get(term, term) for term in triple))
+    assert validate(named, shacl_graph=shapes, inference="none")[0]
+    answers = set(named.query(query))
+    assert expected <= answers
+    assert not {row[0] for row in answers} & set(records.values())
+    assert answers == set(graph.query(query))
 
 
 @pytest.mark.parametrize("produce_kind_declared", [True, False])

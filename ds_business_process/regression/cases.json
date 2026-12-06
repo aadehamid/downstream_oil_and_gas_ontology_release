@@ -142,12 +142,15 @@
   },
   "integration": {
     "modules": [
-      "core",
-      "integration"
+      "core", "data-product", "integration", "kpi", "lane", "logical-model", "market-data",
+      "organization", "party", "system", "technical-graph", "transport-mode", "value-stream"
     ],
     "queries": [
-      "q44a-adopted-definition-source"
+      "q44a-adopted-definition-source",
+      "q44c-multiple-cited-sources"
     ],
+    "default_graph_shapes": ["integration"],
+    "local_fixture_namespace": "https://example.org/integration-fixture/",
     "fixtures": [
       "batches/B63-integration/fixtures/source-adjudication.ttl"
     ]

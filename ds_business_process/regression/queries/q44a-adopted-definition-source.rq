@@ -1,12 +1,18 @@
 # Q44. An asserted decision, its cited source and its recorded reason mark the authority.
+# Anonymous decisions have no decision IRI in the answer.
 PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+
 SELECT DISTINCT ?term ?decision ?source ?reason WHERE {
-  ?term dsbp:sourceDecision ?decision ; dcterms:source ?source .
-  ?decision dsbp:adoptedSource ?source ; dcterms:description ?reason .
+  ?term dsbp:sourceDecision ?record ; dcterms:source ?source .
+  ?record dsbp:adoptedSource ?source ; dcterms:description ?reason .
   ?source a dcterms:BibliographicResource .
-  FILTER(isIRI(?term) && isIRI(?source) && LANG(?reason) = "en" && REGEX(STR(?reason), "\\S"))
-  FILTER NOT EXISTS { ?term dsbp:sourceDecision ?otherDecision . FILTER(!sameTerm(?otherDecision, ?decision)) }
-  FILTER NOT EXISTS { ?decision dsbp:adoptedSource ?otherSource . FILTER(!sameTerm(?otherSource, ?source)) }
-  FILTER NOT EXISTS { ?decision dcterms:description ?otherReason . FILTER(!sameTerm(?otherReason, ?reason)) }
+  FILTER(isIRI(?term) && isIRI(?source) && LANGMATCHES(LANG(?reason), "en") && REGEX(STR(?reason), "\\S"))
+  FILTER NOT EXISTS { ?term dsbp:sourceDecision ?otherDecision . FILTER(!sameTerm(?otherDecision, ?record)) }
+  FILTER NOT EXISTS { ?record dsbp:adoptedSource ?otherSource . FILTER(!sameTerm(?otherSource, ?source)) }
+  FILTER NOT EXISTS { ?record dcterms:description ?otherReason . FILTER(!sameTerm(?otherReason, ?reason)) }
+  OPTIONAL {
+    ?term dsbp:sourceDecision ?decision .
+    FILTER(isIRI(?decision) && sameTerm(?decision, ?record))
+  }
 }
