@@ -89,7 +89,7 @@ Use the package index to see which graphs the projection reads. Each selected mo
 | Generate the run file for projection and inference | [Indexed projection driver](../batches/B72-release-package-inputs/run_indexed_projection.py) and its saved `offline-run.json`. |
 | Verify that the runner reads the pinned inputs | [Package index and driver-plan tests](../batches/B72-release-package-inputs/test_b72_release_package_inputs.py) and [indexed projection tests](../batches/B72-release-package-inputs/test_indexed_projection.py). The file-only rehearsal also runs the staged driver against the verified package. |
 
-Use the file-only steps above to rehearse the RDF transformation, inference and advisory property graph statement. The predecessor store settings and the Neo4j and Databricks operator steps still need migration. The Fuseki rehearsal below verifies the indexed RDF selection in a fresh local dataset. The file ledger will account for the predecessor projection guides, run configuration and test after that work is verified. The file-only command writes its results outside both the source checkout and the input bundle.
+Use the file-only steps above to rehearse the RDF transformation, inference and advisory property graph statement. The procedures below rehearse local Neo4j and Fuseki. Target-environment settings and the Databricks operator steps still need migration. The Fuseki rehearsal below verifies the indexed RDF selection in a fresh local dataset. The file ledger will account for the predecessor projection guides, run configuration and test after that work is verified. The file-only command writes its results outside both the source checkout and the input bundle.
 
 ## Retain the indexed inference outputs with the release
 
@@ -102,6 +102,22 @@ uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigrap
 ```
 
 Use the same source checkout as the offline run. The retention command checks the staged skill, original package records, reversible RDF, run configuration and both driver manifests. It copies the completion receipt and kept inferred triples into a new `projection/offline/` folder. Keep the working run directory. It contains the evidence needed to repeat the transfer checks. The file migration audit checks the retained receipt and inference bytes against the selected package and staged skills.
+
+## Rehearse the projection in disposable Neo4j databases
+
+Use the source checkout, bundle, index and working output directory from the verified file-only run. Keep that output in the directory where it ran. Install Python 3.11 or later, uv and local Docker. Run `docker pull neo4j@sha256:0347fe5b1126dd328cc68a54449c2cf83636e348e2da1547abf62b2dbfad67f2` to fetch the pinned Neo4j Community 2025.06.2 image. Put the two pinned n10s and APOC Core jars in a separate directory. [Plugin downloads and checksums](../../skills/ontology-to-lpg/references/running.md)
+
+Set `bundle` and `index` to the selected bundle and index, `output` to the completed file-only output, `plugins` to the directory of pinned jars, and `neo4j_work` to a new directory outside those inputs and the checkout. Include `--preview` for a marked preview. Add `--plan` to check the inputs and print the steps without starting a database.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/rehearse_neo4j.py
+uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 --with neo4j==6.4.1 python -B \
+    ds_business_process/batches/B72-release-package-inputs/rehearse_neo4j.py \
+    --release-tree "$bundle" --index "$index" --run "$output" --plugins "$plugins" --work "$neo4j_work"
+```
+
+The command starts two disposable databases on loopback ports. It loads and checks the source graph, verifies its module tags, and copies it to the second database. The driver compares the source and copy. Both databases must return the saved answer for the Core parent-child question. The command then resets both databases and checks that they are empty. It stops the containers and removes the temporary login files. Keep `rehearsal.json`, the store logs and the projection reports for release review.
+
+The second local database rehearses the copy step for an enterprise environment. The target environment and Databricks have their own operating procedures.
 
 ## Rehearse the release in Fuseki
 
