@@ -1,14 +1,16 @@
 """Check the archived package record and its migration entries."""
 
+import ast
 import csv
 from hashlib import sha256
 from io import StringIO
 import json
+import re
 
 import pytest
 
 import verify_release_history as history
-from build_files_map import PROJECT, REPO, regular_target
+from build_files_map import BASELINE, PROJECT, REPO, baseline_git, regular_target, tree_paths
 
 
 def test_archive_inventory_matches_the_protected_tree_and_the_migration_ledger():
@@ -32,12 +34,13 @@ def test_archive_inventory_matches_the_protected_tree_and_the_migration_ledger()
     wrappers = {f"{history.EDITORIAL_BUILD}/{name}" for name in history.EDITORIAL_WRAPPERS}
     assert len(wrappers) == 10
     assert {row["path"] for row in ledger if row["basis"] == "DSBP-DEC-0195"} == wrappers
+    tracked = tree_paths(REPO, "HEAD")
     for row in ledger:
         assert row["disposition"] == "superseded"
         assert row["kind"] == "excluded"
         assert row["reason"]
         if row["target_path"]:
-            assert regular_target(REPO, row["target_path"]), row["target_path"]
+            assert row["target_path"] in tracked and regular_target(REPO, row["target_path"]), row["target_path"]
         if row["basis"].startswith("DSBP-DEC-0194"):
             name = row["path"].removeprefix(history.ORIGINAL_RELEASE + "/")
             assert row["target_path"] == core_build[name]
@@ -50,6 +53,23 @@ def test_archive_inventory_matches_the_protected_tree_and_the_migration_ledger()
         manifest = row["verified_by_manifest"]
         if manifest:
             assert manifest in paths and manifest.rpartition("/")[0] == row["predecessor_path"].rpartition("/")[0]
+
+
+def test_core_map_accounts_for_process_ids_in_each_protected_editorial_script():
+    with (PROJECT / "migration/core-process-map.csv").open(newline="", encoding="utf-8") as stream:
+        mapped = {row["baseline_iri"].rsplit("/", 1)[-1] for row in csv.DictReader(stream)}
+
+    for name in history.EDITORIAL_WRAPPERS:
+        path = f"{history.EDITORIAL_BUILD}/{name}"
+        script = ast.parse(baseline_git(REPO, "cat-file", "blob", f"{BASELINE}:{path}"))
+        mentioned = {
+            node.value.replace(" ", "-").replace(".", "-")
+            for node in ast.walk(script)
+            if isinstance(node, ast.Constant) and isinstance(node.value, str)
+            and re.fullmatch(r"(?:CM(?:-\d+){3,}|CM \d+(?:[.]\d+){2,}|L2-[a-z-]+)", node.value)
+        }
+        assert mentioned, path
+        assert mentioned <= mapped, (path, sorted(mentioned - mapped))
 
 
 @pytest.mark.parametrize("change, message", [

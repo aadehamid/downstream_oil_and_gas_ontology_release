@@ -90,7 +90,14 @@ def history_csv(repo):
         f"{ORIGINAL_RELEASE}/{name}" for name in (*CORE_BUILDERS, *CORE_BUILD_TESTS, *CORE_BUILD_SUPPORT)
     ]
     historical.extend(recorded_frozen)
-    historical.extend(f"{EDITORIAL_BUILD}/{name}" for name in EDITORIAL_WRAPPERS)
+    editorial_prefix = f"{EDITORIAL_BUILD}/"
+    recorded_editorial = {editorial_prefix + name for name in EDITORIAL_WRAPPERS}
+    editorial_paths = {
+        path for path in paths if re.fullmatch(re.escape(editorial_prefix) + r"step3d-[^/]+[.]py", path)
+    }
+    if editorial_paths != recorded_editorial:
+        raise ValueError("The Step 3d editorial script inventory differs from the protected tree.")
+    historical.extend(editorial_paths)
     rows = [(path, sha256(read(path)).hexdigest(), "") for path in historical]
     for package in PACKAGES:
         rows.extend(archive_rows(package, paths, read))
