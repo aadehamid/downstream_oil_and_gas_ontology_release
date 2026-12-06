@@ -47,7 +47,7 @@ def test_core_identity_question_requires_one_coherent_module_version():
 
     graph.add((module, RDF.type, OWL.Ontology))
     for value in (URIRef("urn:version"), Literal(1), Literal("1.0.0", lang="en"),
-                  Literal("draft"), Literal("01.0.0"), Literal("1.0.0/extra"),
+                  Literal("draft"), Literal("01.0.0"), Literal("1.0.0/extra"), Literal("1.0.0\n"),
                   Literal("1.0.0-rc.02"), Literal("1.0.0-correction"),
                   Literal("1.0.0-correction.0")):
         graph.set((module, OWL.versionInfo, value))
