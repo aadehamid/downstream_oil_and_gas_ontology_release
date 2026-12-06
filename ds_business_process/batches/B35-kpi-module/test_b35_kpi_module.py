@@ -766,7 +766,8 @@ def test_eia_856_volume_has_a_distinct_reported_population(module, ids, outputs)
 
 
 def test_adopted_measure_links_reject_an_unmodeled_secondary_process(core, monkeypatch):
-    row, = b35.adopted_measures()
+    row = next(r for r in b35.adopted_measures()
+               if r["key"] == "eia-856-direct-nonaffiliated-crude-acquisition-volume")
     monkeypatch.setattr(b35, "adopted_measures", lambda: [dict(row, status="held")])
     assert all(item["measure_key"] != row["key"] for item in b35.links(core))
     monkeypatch.setattr(b35, "adopted_measures", lambda: [dict(row, other_processes="DSBP-P-000255")])
@@ -937,7 +938,8 @@ def module_args() -> list[str]:
     {"process_reason": "(DSBP-DEC-0208)"},
 ])
 def test_adopted_measure_links_reject_blank_values(core, monkeypatch, change):
-    row, = b35.adopted_measures()
+    row = next(r for r in b35.adopted_measures()
+               if r["key"] == "eia-856-direct-nonaffiliated-crude-acquisition-volume")
     monkeypatch.setattr(b35, "adopted_measures", lambda: [dict(row, **change)])
     with pytest.raises(ValueError, match="adopted measure requires one resolved primary process"):
         b35.links(core)
@@ -1030,7 +1032,8 @@ def test_refresh_keeps_the_rechecked_phmsa_passage_and_source_date(tmp_path, mon
                          "passage": "An unopened result.", "access_date": "2026-12-05"})
 
     adopted_path = scratch_batch / "adopted-measures.csv"
-    adopted, *_ = read_csv(adopted_path)
+    adopted = next(r for r in read_csv(adopted_path)
+                   if r["key"] == "eia-856-direct-nonaffiliated-crude-acquisition-volume")
     adopted["evidence"] += "; W-ADOPTED"
     refresh_inputs.write(adopted_path, list(adopted), [adopted])
     with (research / "evidence.csv").open("a", encoding="utf-8", newline="") as stream:
