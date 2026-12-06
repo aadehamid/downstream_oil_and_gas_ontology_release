@@ -2,6 +2,7 @@
 
 from argparse import ArgumentParser
 from pathlib import Path
+import stat
 import sys
 from tempfile import TemporaryDirectory
 
@@ -23,13 +24,18 @@ Keep the original pack and package index for requests already in progress.
 
 
 def require_path(path, *, directory=False, optional=False):
-    if path.is_symlink() or getattr(path, "is_junction", lambda: False)():
+    kind = "directory" if directory else "regular file"
+    try:
+        info = path.lstat()
+    except FileNotFoundError:
+        if optional:
+            return
+        raise ValueError(f"Expected a {kind}: {path}") from None
+    attributes = getattr(info, "st_file_attributes", 0)
+    if stat.S_ISLNK(info.st_mode) or attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT:
         raise ValueError(f"Use a path without links or junctions here: {path}")
-    if optional and not path.exists():
-        return
-    valid = path.is_dir() if directory else path.is_file()
+    valid = stat.S_ISDIR(info.st_mode) if directory else stat.S_ISREG(info.st_mode)
     if not valid:
-        kind = "directory" if directory else "regular file"
         raise ValueError(f"Expected a {kind}: {path}")
 
 
@@ -49,11 +55,13 @@ def create(place, pack):
     require_path(place, directory=True)
     require_path(pack, directory=True)
     top = place / ROOT_NAME
-    if top.is_relative_to(pack) or pack.is_relative_to(top):
+    if any(pack.samefile(parent) for parent in (place, *place.parents)):
         raise ValueError("Keep the shared folder and the built pack in separate directories.")
     directories = [top, top / FORM_FOLDER, *(top / folder for folder in REQUEST_FOLDERS)]
     for directory in directories:
         require_path(directory, directory=True, optional=True)
+    if top.exists() and any(top.samefile(parent) for parent in (pack, *pack.parents)):
+        raise ValueError("Keep the shared folder and the built pack in separate directories.")
 
     files = {top / "READ-ME.txt": INSTRUCTIONS}
     for name in FORM_FILES:
@@ -71,6 +79,9 @@ def create(place, pack):
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("place", type=Path, help="Existing directory for the shared folder.")
     parser.add_argument("--pack", required=True, type=Path, help="Directory of the built intake pack.")
