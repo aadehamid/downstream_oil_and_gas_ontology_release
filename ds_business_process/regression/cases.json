@@ -248,5 +248,10 @@
     "fixtures": [
       "batches/B33-market-data-module/fixtures/issued-assessment-versions.ttl"
     ]
+  },
+  "nomination-receipt": {
+    "modules": ["party"],
+    "queries": ["q75a-nomination-authority", "q75b-nomination-receipt-evidence"],
+    "fixtures": ["batches/B32-party-module/fixtures/nomination-and-receipt.ttl"]
   }
 }

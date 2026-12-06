@@ -1,0 +1,22 @@
+# Q75a. Which appointment and approval cover the submitter's stated action and capacity?
+# The example gives every appointment a bounded period and a required approval.
+PREFIX ex: <https://example.org/dsbp/nomination-receipt/>
+
+SELECT DISTINCT ?nomination ?submitter ?capacity ?principal ?contract ?action ?appointment ?approval ?approver
+WHERE {
+  ?nomination a ex:Nomination ;
+    ex:submittedBy ?submitter ; ex:declaredCapacity ?capacity ;
+    ex:forContract ?contract ; ex:action ?action ; ex:submittedAt ?submittedAt .
+  OPTIONAL { ?nomination ex:declaredCapacity ex:onBehalfOfPrincipal ; ex:principal ?principal . }
+  OPTIONAL {
+    ?nomination ex:declaredCapacity ex:onBehalfOfPrincipal ; ex:principal ?principal .
+    ?appointment a ex:Appointment ;
+      ex:agent ?submitter ; ex:principal ?principal ; ex:forContract ?contract ;
+      ex:permittedAction ?action ; ex:validFrom ?start ; ex:validUntil ?end ;
+      ex:approvalRequiredFrom ?approver ; ex:recordedApproval ?approval .
+    ?approval a ex:AppointmentApproval ;
+      ex:approvesAppointment ?appointment ; ex:approvedBy ?approver ; ex:approvedAt ?approvedAt .
+    FILTER(?start <= ?submittedAt && ?submittedAt < ?end && ?approvedAt <= ?submittedAt)
+  }
+}
+ORDER BY ?nomination ?appointment ?approval

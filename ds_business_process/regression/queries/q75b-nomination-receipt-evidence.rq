@@ -1,0 +1,34 @@
+# Q75b. Which acceptance, custody, measurement and document roles does the deployment record?
+PREFIX ex: <https://example.org/dsbp/nomination-receipt/>
+
+SELECT DISTINCT ?nomination ?acceptedBy ?receipt ?movement ?point ?custodian
+  ?measurement ?quantity ?unit ?measurementEvidence ?priorMeasurement ?document ?issuer ?signer
+WHERE {
+  ?nomination a ex:Nomination .
+  OPTIONAL {
+    ?nomination ex:acceptance ?acceptance .
+    ?acceptance a ex:NominationAcceptance ;
+      ex:acceptsNomination ?nomination ; ex:acceptedBy ?acceptedBy .
+  }
+  OPTIONAL {
+    ?receipt a ex:Receipt ;
+      ex:fulfillsNomination ?nomination ; ex:receivedMovement ?movement ;
+      ex:atPoint ?point ; ex:receivingCustodian ?custodian .
+    OPTIONAL {
+      ?receipt ex:currentMeasurement ?measurement .
+      ?measurement a ex:Measurement ;
+        ex:forMovement ?movement ; ex:quantity ?quantity ;
+        ex:unit ?unit ; ex:evidence ?measurementEvidence .
+      OPTIONAL {
+        ?measurement ex:revisesMeasurement ?priorMeasurement .
+        ?priorMeasurement a ex:Measurement ; ex:forMovement ?movement .
+      }
+    }
+    OPTIONAL {
+      ?receipt ex:document ?document .
+      OPTIONAL { ?document ex:issuedBy ?issuer . }
+      OPTIONAL { ?document ex:signedBy ?signer . }
+    }
+  }
+}
+ORDER BY ?nomination ?receipt ?document ?signer

@@ -1,0 +1,57 @@
+# Synthetic deployment records. The example terms do not extend the Party vocabulary.
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix ex: <https://example.org/dsbp/nomination-receipt/> .
+@prefix role: <https://w3id.org/ds-bp/ontology/party-role/> .
+@prefix kind: <https://w3id.org/ds-bp/ontology/transaction-kind/> .
+@prefix agreement: <https://w3id.org/ds-bp/ontology/agreement-type/> .
+@prefix type: <https://w3id.org/ds-bp/ontology/party-type/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:shipper a dsbp:Organization ; dsbp:partyType type:organization ;
+    dsbp:legalName "Example Shipper" ; dsbp:plays ex:shipperRole .
+ex:operator a dsbp:Organization ; dsbp:partyType type:organization ;
+    dsbp:legalName "Example Terminal" ; dsbp:plays ex:terminalRole .
+ex:shipperRole a dsbp:PartyRole ; dsbp:roleType role:throughput-holder ;
+    dsbp:validFrom "2026-01-01"^^xsd:date ;
+    dsbp:worksUnderAgreement ex:contract ; dsbp:participatesIn ex:deliveryTicket .
+ex:terminalRole a dsbp:PartyRole ; dsbp:roleType role:terminal-operator ;
+    dsbp:validFrom "2026-01-01"^^xsd:date ; dsbp:participatesIn ex:deliveryTicket .
+ex:contract a dsbp:Agreement ; dsbp:agreementType agreement:throughput-storage .
+ex:deliveryTicket a dsbp:PartyTransactionAssociation ;
+    dsbp:transactionKind kind:ticket-bol ; dsbp:transactionReference "Example receipt 001" .
+
+ex:delegatedNomination a ex:Nomination ;
+    ex:submittedBy ex:agent ; ex:declaredCapacity ex:onBehalfOfPrincipal ;
+    ex:principal ex:shipper ; ex:forContract ex:contract ; ex:action ex:submit ;
+    ex:submittedAt "2026-06-10T10:00:00Z"^^xsd:dateTime ;
+    ex:acceptance ex:carrierAcceptance ; ex:nominatedQuantity 1250 .
+ex:ownAccountNomination a ex:Nomination ;
+    ex:submittedBy ex:agent ; ex:declaredCapacity ex:ownAccount ;
+    ex:forContract ex:ownContract ; ex:action ex:submit ;
+    ex:submittedAt "2026-06-10T11:00:00Z"^^xsd:dateTime ; ex:nominatedQuantity 527 .
+
+ex:appointment a ex:Appointment ;
+    ex:principal ex:shipper ; ex:agent ex:agent ;
+    ex:forContract ex:contract ; ex:permittedAction ex:submit ;
+    ex:validFrom "2026-06-01T00:00:00Z"^^xsd:dateTime ;
+    ex:validUntil "2026-07-01T00:00:00Z"^^xsd:dateTime ;
+    ex:approvalRequiredFrom ex:carrier ; ex:recordedApproval ex:carrierApproval .
+ex:carrierApproval a ex:AppointmentApproval ;
+    ex:approvesAppointment ex:appointment ; ex:approvedBy ex:carrier ;
+    ex:approvedAt "2026-06-03T10:00:00Z"^^xsd:dateTime .
+ex:carrierAcceptance a ex:NominationAcceptance ;
+    ex:acceptsNomination ex:delegatedNomination ; ex:acceptedBy ex:carrier .
+
+ex:receipt a ex:Receipt ;
+    ex:fulfillsNomination ex:delegatedNomination ; ex:receivedMovement ex:movement ;
+    ex:atPoint ex:terminalInlet ; ex:receivingCustodian ex:operator ;
+    ex:currentMeasurement ex:adjustment ; ex:document ex:deliveryTicket, ex:qualityCertificate .
+ex:meterReading a ex:Measurement ;
+    ex:forMovement ex:movement ; ex:quantity 1240 ; ex:unit ex:barrel ;
+    ex:evidence ex:deliveryTicket .
+ex:adjustment a ex:Measurement ;
+    ex:forMovement ex:movement ; ex:quantity 1238 ; ex:unit ex:barrel ;
+    ex:revisesMeasurement ex:meterReading ; ex:evidence ex:adjustmentStatement .
+
+ex:deliveryTicket ex:signedBy ex:operator, ex:master .
+ex:qualityCertificate ex:issuedBy ex:operator ; ex:signedBy ex:inspector .
