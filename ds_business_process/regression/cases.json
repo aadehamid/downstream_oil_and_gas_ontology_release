@@ -82,7 +82,7 @@
     ]
   },
   "data-product-flow-coverage": {
-    "modules": ["core", "data-product", "integration", "value-stream"],
+    "modules": ["core", "data-product", "integration", "market-data", "value-stream"],
     "named_modules": ["core"],
     "default_graph_shapes": ["data-product", "value-stream", "integration"],
     "queries": ["q08c-no-data-product"],
@@ -196,7 +196,7 @@
     ]
   },
   "wording-publication": {
-    "modules": ["core", "integration"],
+    "modules": ["core", "integration", "market-data"],
     "queries": ["q40-official-wording"],
     "default_graph_shapes": ["integration"],
     "local_fixture_namespace": "https://example.org/wording-fixture/",
