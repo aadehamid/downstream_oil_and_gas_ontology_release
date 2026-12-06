@@ -138,13 +138,17 @@ def test_export_carries_approved_link_shapes_without_inventing_links(graphs):
     ):
         graph.add((link, predicate, value))
     doc = exporter.build_documents(graph, core, products, kpi)["value_stream_commercial_lifecycle.json"]
+    schema = json.loads((AUTHORITY / "schema/value_stream.schema.json").read_bytes())
+    Draft202012Validator(schema, format_checker=FormatChecker()).validate(doc)
     step = next(p for stage in doc["stages"] for p in stage["processes"] if p["iri"] == str(process))
     assert step["produces"] == [str(product)] and step["consumes"] == [str(product)]
     assert step["measures"] == [{"measureId": "DSBP-M-000001", "relationship": "informs", "basis": "Fixture"}]
 
 
 @pytest.mark.parametrize("predicate", [DS.produces, DS.consumes])
-@pytest.mark.parametrize("resource_type", [None, URIRef("http://www.w3.org/ns/dcat#Dataset"), OWL.Ontology])
+@pytest.mark.parametrize("resource_type", [
+    None, URIRef("http://www.w3.org/ns/dcat#Dataset"), OWL.Ontology, exporter.DPROD_DATA_PRODUCT,
+])
 def test_export_rejects_non_products(graphs, predicate, resource_type):
     graph, core, products, kpi = graphs
     graph = Graph() + graph
@@ -152,6 +156,8 @@ def test_export_rejects_non_products(graphs, predicate, resource_type):
     product = DS["product/export-test"]
     if resource_type is not None:
         products.add((product, RDF.type, resource_type))
+    if resource_type == exporter.DPROD_DATA_PRODUCT:
+        products.add((product, OWL.deprecated, Literal(True)))
     graph.add((DS["value-stream-process/rack-price-setting"], predicate, product))
     with pytest.raises(ValueError, match="unknown Data Product"):
         exporter.build_documents(graph, core, products, kpi)
@@ -176,27 +182,67 @@ def test_export_rejects_inactive_or_invalid_core_targets(graphs, predicate, defe
         exporter.build_documents(graph, core, products, kpi)
 
 
-@pytest.mark.parametrize("defect", ["retired measure", "unknown measure", "unrecognized relationship"])
-def test_export_rejects_invalid_measure_links(graphs, defect):
+@pytest.mark.parametrize(("defect", "message"), [
+    ("retired measure", "Unknown KPI measure"),
+    ("unknown measure", "Unknown KPI measure"),
+    ("wrong KPI scheme", "Unknown KPI measure"),
+    ("wrong KPI type", "Unknown KPI measure"),
+    ("bad KPI notation", "Unrecognized or unsupported measure link"),
+    ("wrong KPI IRI", "Unrecognized or unsupported measure link"),
+    ("unrecognized relationship", "Unrecognized or unsupported measure link"),
+    ("relationship alias", "Unrecognized or unsupported measure link"),
+    ("retired relationship", "Unknown KPI measure or relationship"),
+    ("retired link", "Unknown measure link type"),
+    ("duplicate link", "Duplicate measure link"),
+    ("retired step", "Unexpected Value Stream resource"),
+])
+def test_export_rejects_invalid_measure_links(graphs, defect, message):
     graph, core, products, kpi = graphs
     graph = Graph() + graph
     kpi = Graph() + kpi
     process = DS["value-stream-process/rack-price-setting"]
     link = DS["measure-link/export-test"]
     measure = DS["measure/DSBP-M-000001"]
+    relationship = DS["measure-relationship/informs"]
     if defect == "retired measure":
         kpi.add((measure, OWL.deprecated, Literal(True)))
     elif defect == "unknown measure":
         measure = DS["measure/unknown"]
-    relationship = DS["measure-relationship/informs"]
-    if defect == "unrecognized relationship":
+    elif defect == "wrong KPI scheme":
+        kpi.set((measure, SKOS.inScheme, DS.foreignScheme))
+    elif defect == "wrong KPI type":
+        kpi.remove((measure, RDF.type, SKOS.Concept))
+    elif defect == "bad KPI notation":
+        kpi.set((measure, SKOS.notation, Literal("DSBP-M-X")))
+    elif defect == "wrong KPI IRI":
+        alias = DS["measure/alias"]
+        for predicate, value in list(kpi.predicate_objects(measure)):
+            kpi.add((alias, predicate, value))
+        measure = alias
+    elif defect == "unrecognized relationship":
         graph.set((relationship, SKOS.notation, Literal("unknown")))
+    elif defect == "relationship alias":
+        alias = DS["measure-relationship/alias"]
+        for predicate, value in list(graph.predicate_objects(relationship)):
+            graph.add((alias, predicate, value))
+        relationship = alias
+    elif defect == "retired relationship":
+        graph.add((relationship, OWL.deprecated, Literal(True)))
+    elif defect == "retired link":
+        graph.add((link, OWL.deprecated, Literal(True)))
+    elif defect == "retired step":
+        graph.add((process, OWL.deprecated, Literal(True)))
     graph.add((process, DS.measureLink, link))
     graph.add((link, RDF.type, DS.MeasureLink))
     graph.add((link, DS.measure, measure))
     graph.add((link, DS.relationship, relationship))
     graph.add((link, DCTERMS.bibliographicCitation, Literal("Fixture")))
-    with pytest.raises(ValueError, match="Unknown KPI measure|Unrecognized or unsupported measure link"):
+    if defect == "duplicate link":
+        second = DS["measure-link/another-fixture"]
+        graph.add((process, DS.measureLink, second))
+        for predicate, value in list(graph.predicate_objects(link)):
+            graph.add((second, predicate, value))
+    with pytest.raises(ValueError, match=message):
         exporter.build_documents(graph, core, products, kpi)
 
 

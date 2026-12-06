@@ -3,6 +3,7 @@
 import argparse
 import json
 from pathlib import Path
+import re
 
 from rdflib import Graph, Literal, URIRef
 from rdflib.namespace import DCTERMS, OWL, RDF, SKOS
@@ -20,7 +21,8 @@ FLOWS = {DS.feeds: "feeds", DS.informs: "informs", DS.loopsTo: "loops_to"}
 
 def concept(graph, node, cls, id_prefix):
     ident = literal(graph, node, SKOS.notation)
-    if (node, RDF.type, cls) not in graph or not str(node).startswith(str(DS)) or not ident.startswith(id_prefix):
+    if ((node, RDF.type, cls) not in graph or deprecated(graph, node)
+            or not str(node).startswith(str(DS)) or not ident.startswith(id_prefix)):
         raise ValueError(f"Unexpected Value Stream resource, type or notation: {node}, {cls}, {ident}")
     fields = {
         "id": ident,
@@ -45,26 +47,34 @@ def core_ids(core, scheme, targets):
 
 
 def measure_links(graph, kpi, process):
-    result = []
+    result = set()
     for link in graph.objects(process, DS.measureLink):
-        if (link, RDF.type, DS.MeasureLink) not in graph:
+        if (link, RDF.type, DS.MeasureLink) not in graph or deprecated(graph, link):
             raise ValueError(f"Unknown measure link type: {link}")
         target = graph.value(link, DS.measure, any=False)
         relationship = graph.value(link, DS.relationship, any=False)
         if not isinstance(target, URIRef) or not isinstance(relationship, URIRef):
             raise ValueError(f"Incomplete measure link: {link}")
-        if ((target, RDF.type, DS.MeasureDefinition) not in kpi or deprecated(kpi, target)
-                or (relationship, SKOS.inScheme, DS.MeasureRelationship) not in graph):
+        if ((target, RDF.type, DS.MeasureDefinition) not in kpi or (target, RDF.type, SKOS.Concept) not in kpi
+                or refs(kpi, target, SKOS.inScheme) != [DS.Measures] or deprecated(kpi, target)
+                or (relationship, RDF.type, SKOS.Concept) not in graph
+                or refs(graph, relationship, SKOS.inScheme) != [DS.MeasureRelationship]
+                or deprecated(graph, relationship)):
             raise ValueError(f"Unknown KPI measure or relationship for {link}")
         ident = literal(kpi, target, SKOS.notation)
         kind = literal(graph, relationship, SKOS.notation)
         basis = literal(graph, link, DCTERMS.bibliographicCitation, required=False)
         if basis is None:
             basis = ", ".join(map(str, refs(graph, link, DCTERMS.source)))
-        if not ident.startswith("DSBP-M-") or kind not in {"informs", "benchmarks", "measures-performance"} or not basis:
+        if (not re.fullmatch(r"DSBP-M-[0-9]{6}", ident) or target != DS[f"measure/{ident}"]
+                or kind not in {"informs", "benchmarks", "measures-performance"}
+                or relationship != DS[f"measure-relationship/{kind}"] or not basis):
             raise ValueError(f"Unrecognized or unsupported measure link: {link}")
-        result.append({"measureId": ident, "relationship": kind, "basis": basis})
-    return sorted(result, key=lambda row: (row["measureId"], row["relationship"], row["basis"]))
+        record = (ident, kind, basis)
+        if record in result:
+            raise ValueError(f"Duplicate measure link on {process}: {link}")
+        result.add(record)
+    return [{"measureId": ident, "relationship": kind, "basis": basis} for ident, kind, basis in sorted(result)]
 
 
 def build_documents(graph, core, products, kpi):
