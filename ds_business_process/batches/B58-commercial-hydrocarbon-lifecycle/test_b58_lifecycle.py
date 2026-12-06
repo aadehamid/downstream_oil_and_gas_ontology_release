@@ -57,6 +57,7 @@ def test_lifecycle_has_the_reviewed_terms_and_withholds_only_the_three_decided_f
     for predicate, definition in builder.PRODUCT_LINKS.items():
         approved.add((predicate, SKOS.definition, definition))
         approved.add((predicate, DCTERMS.source, builder.PRODUCT_SOURCE))
+    approved.add((builder.DSBP.measure, RDFS.range, builder.DSBP.MeasureDefinition))
     assert approved <= set(after)
     assert set(after - before) <= approved
     for predicate in (SKOS.definition, SKOS.scopeNote):
