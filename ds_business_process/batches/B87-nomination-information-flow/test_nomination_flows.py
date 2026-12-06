@@ -11,7 +11,8 @@ HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
 DS = Namespace("https://w3id.org/ds-bp/ontology/")
 SHIPPER = DS["process/DSBP-P-000105"]
-CARRIER = DS["process/DSBP-P-000690"]
+CARRIER = DS["process/DSBP-P-000692"]
+CARRIER_GROUP = DS["process/DSBP-P-000690"]
 DOE = URIRef("https://www.energy.gov/sites/default/files/2023-08/Pipeline%20Backgrounder_FINAL_508.pdf")
 
 
@@ -30,6 +31,9 @@ def test_nomination_record_passes_from_shipper_to_carrier(core):
     assert (SHIPPER, DS.keyInputFlow, Literal("carrier-issued movement schedule", lang="en")) in core
     assert (SHIPPER, DS.keyInputFlow,
             Literal("carrier confirmation of allocated capacity, where applicable", lang="en")) in core
+    assert (CARRIER, SKOS.broader, CARRIER_GROUP) in core
+    assert core.value(CARRIER_GROUP, DS.primaryOutputFlow) is None
+    assert "applicable nomination and scheduling period" in str(core.value(CARRIER, SKOS.definition, any=False))
     assert "separately from the movement schedule" in str(core.value(CARRIER, SKOS.scopeNote, any=False))
 
 

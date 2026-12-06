@@ -604,7 +604,7 @@ Out of scope: Trade negotiation and execution (Supply And Trading) | plan-period
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000105> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20851> ;
-    dcterms:source <https://www.colpipe.com/wp-content/uploads/2026/07/Section-2-Informational-Topics-Jul-2026.pdf>,
+    dcterms:source <https://www.colpipe.com/wp-content/uploads/2026/10/Section-2-Informational-Topics-Effect.-C61-2026.pdf>,
         <https://www.energy.gov/sites/default/files/2023-08/Pipeline%20Backgrounder_FINAL_508.pdf>,
         <https://www.rrc.texas.gov/media/05rbswaj/200230.pdf>,
         <https://www.rrc.texas.gov/media/gpkf2zsy/150.pdf> ;
@@ -10753,16 +10753,24 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
     dcterms:source <https://commoncarrier.energytransfer.com/InfoPost/CommonCarriers/resources/SPLPNR/Tariffs/SPLP_FERC_195.19.0.pdf>,
         <https://www.colpipe.com/wp-content/uploads/2025/02/FERC-98.66.1.pdf>,
+        <https://www.colpipe.com/wp-content/uploads/2026/10/Section-2-Informational-Topics-Effect.-C61-2026.pdf>,
+        <https://www.energy.gov/sites/default/files/2023-08/Pipeline%20Backgrounder_FINAL_508.pdf>,
+        <https://www.rrc.texas.gov/media/05rbswaj/200230.pdf>,
+        <https://www.rrc.texas.gov/media/gpkf2zsy/150.pdf>,
         <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm>,
         <https://www.valero.com/sites/default/files/valero-documents/2026-01/Valero%20Partners%20Lucas%20LLC%20FERC%20No.%204.1.0%20Rules%20%26%20Regulations.pdf> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000690> ;
     skos:changeNote "Revised by batch B10 under DSBP-DEC-0081."@en,
         "Revised by batch B11 under DSBP-DEC-0082."@en,
+        "Nomination information flows clarified under DSBP-DEC-0209."@en,
         "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;
-    skos:definition "Take the shippers' nominations and schedule each month's shipments through the pipeline, such as in batches, and allocate capacity among shippers when they offer more than it can move."@en ;
+    skos:definition "Use shippers' nominations to schedule pipeline shipments for the applicable nomination and scheduling period, such as by sequencing batches. Allocate limited capacity when nominations exceed available capacity under the governing rules."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000692" ;
     skos:prefLabel "Schedule Pipeline Shipments"@en ;
+    skos:scopeNote "Covers carrier-side scheduling. The carrier uses nominations to plan and sequence shipments. The carrier-issued movement schedule describes expected receipt or delivery timing and may include volumes. Where the governing rules provide for allocation or confirmation, the carrier communicates that capacity decision separately from the movement schedule."@en ;
+    dsbp:keyInputFlow "shipper shipment nominations"@en ;
+    dsbp:primaryOutputFlow "Carrier-issued movement schedule and, where applicable, a separate capacity allocation or confirmation."@en ;
     dsbp:priorPreferredLabel "Schedule and Operate Pipeline Movements"@en ;
     dsbp:taxonomyLevel 3 .
 
@@ -13595,7 +13603,7 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Financial Instruments — Credit Losses (Topic 326) — ASU 2016-13, the current expected credit loss (CECL) model (amendment document; the authoritative codification is FASB ASC 326, access-controlled)"@en .
 
 <https://ww2.arb.ca.gov/sites/default/files/2026-07/2026.7.14%20LCFS%20FAQ.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "July 2026"@en ;
+    dcterms:hasVersion "Issued October 2026, effective Cycle 61 of 2026"@en ;
     dcterms:issued "2026-07-14"^^xsd:date ;
     dcterms:publisher "California Air Resources Board"@en ;
     dcterms:title "Low Carbon Fuel Standard: Frequently Asked Questions"@en ;
@@ -17082,12 +17090,8 @@ Out of scope: Price, terms, and rebate determination (their owners) | tax positi
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000690> a skos:Concept ;
     dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
-    dcterms:source <https://www.colpipe.com/wp-content/uploads/2026/07/Section-2-Informational-Topics-Jul-2026.pdf>,
-        <https://www.ecfr.gov/current/title-49/section-195.401>,
+    dcterms:source <https://www.ecfr.gov/current/title-49/section-195.401>,
         <https://www.ecfr.gov/current/title-49/section-195.402>,
-        <https://www.energy.gov/sites/default/files/2023-08/Pipeline%20Backgrounder_FINAL_508.pdf>,
-        <https://www.rrc.texas.gov/media/05rbswaj/200230.pdf>,
-        <https://www.rrc.texas.gov/media/gpkf2zsy/150.pdf>,
         <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1506307/000150630726000011/kmi-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm>,
@@ -17095,16 +17099,13 @@ Out of scope: Price, terms, and rebate determination (their owners) | tax positi
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000682> ;
     skos:changeNote "Definition and scope note revised by batch B37 under DSBP-DEC-0112."@en,
         "Revised by batch B11 under DSBP-DEC-0082."@en,
-        "Nomination information flows clarified under DSBP-DEC-0209."@en,
         "Revised by batch B39 under DSBP-DEC-0114."@en,
         "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;
     skos:definition "Provide pipeline transportation of crude oil and refined products under transportation agreements and tariffs, and operate and maintain the pipeline systems that carry them."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000690" ;
     skos:prefLabel "Pipeline Transportation Services"@en ;
-    skos:scopeNote "Covers the carrier's side: agreements and tariffs, shipment scheduling, billing, and the operation, maintenance and integrity of the pipelines. The carrier uses shipper nominations to plan and sequence shipments. The carrier-issued movement schedule reports expected receipt or delivery timing and may include volumes. Where the governing rules provide for capacity allocation or confirmation, the carrier communicates that decision separately from the movement schedule. The shipper's side is DSBP-P-000393 Manage Product Transport Agreements, DSBP-P-000105 Plan & Execute Nominations, DSBP-P-000297 Perform Physical Movement Actualization and DSBP-P-000310 Settle Transportation and Storage Charges."@en ;
-    dsbp:keyInputFlow "shipper shipment nominations"@en ;
-    dsbp:primaryOutputFlow "Carrier-issued movement schedule and, where applicable, a separate capacity allocation or confirmation."@en ;
+    skos:scopeNote "Covers the carrier's side: agreements and tariffs, shipment scheduling, billing, and the operation, maintenance and integrity of the pipelines. The shipper's side is DSBP-P-000393 Manage Product Transport Agreements, DSBP-P-000105 Plan & Execute Nominations, DSBP-P-000297 Perform Physical Movement Actualization and DSBP-P-000310 Settle Transportation and Storage Charges. For nomination-based shipment scheduling, see Schedule Pipeline Shipments (DSBP-P-000692)."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000694> a skos:Concept ;
@@ -18767,8 +18768,8 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     skos:hasTopConcept <https://w3id.org/ds-bp/ontology/process/DSBP-P-000676>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> .
 
-<https://www.colpipe.com/wp-content/uploads/2026/07/Section-2-Informational-Topics-Jul-2026.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "July 2026"@en ;
+<https://www.colpipe.com/wp-content/uploads/2026/10/Section-2-Informational-Topics-Effect.-C61-2026.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Issued October 2026, effective Cycle 61 of 2026"@en ;
     dcterms:publisher "Colonial Pipeline Company"@en ;
     dcterms:title "Colonial Pipeline Section Two Informational Topics"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .

@@ -3324,7 +3324,7 @@
                 "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000692",
                 "level": 3,
                 "name": "Schedule Pipeline Shipments",
-                "description": "Take the shippers' nominations and schedule each month's shipments through the pipeline, such as in batches, and allocate capacity among shippers when they offer more than it can move."
+                "description": "Use shippers' nominations to schedule pipeline shipments for the applicable nomination and scheduling period, such as by sequencing batches. Allocate limited capacity when nominations exceed available capacity under the governing rules."
               },
               {
                 "id": "DSBP-P-000693",
