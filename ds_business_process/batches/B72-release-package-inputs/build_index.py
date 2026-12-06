@@ -51,6 +51,12 @@ def read_regular(path):
     return path.read_bytes()
 
 
+def read_operator_file(path):
+    """Allow an operator's directory alias while still refusing a file symlink."""
+    path = Path(path)
+    return read_regular(path.parent.resolve() / path.name)
+
+
 def read_package_file(source, relative_path):
     relative = Path(relative_path)
     if relative.is_absolute() or ".." in relative.parts or relative.drive:
@@ -181,7 +187,7 @@ def verify_index_bytes(source, contents, *, allow_preview=False):
 
 
 def verify_reviewed_index(source, path, *, allow_preview=False):
-    return verify_index_bytes(source, read_regular(path), allow_preview=allow_preview)
+    return verify_index_bytes(source, read_operator_file(path), allow_preview=allow_preview)
 
 
 FUSEKI_KEYS = ("jena", "explore_fuseki", "triplestore_fuseki")

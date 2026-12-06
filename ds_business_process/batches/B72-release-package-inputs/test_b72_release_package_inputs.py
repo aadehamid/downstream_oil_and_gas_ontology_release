@@ -20,12 +20,12 @@ COMMIT = "a" * 40
 CANDIDATE = "1.0.0-rc.1"
 
 
-def write_package(tree, module, version, *, dependencies=None):
+def write_package(tree, module, version, *, dependencies=None, data=None):
     folder = tree / "releases" / module / version
     folder.mkdir(parents=True)
     files = {}
     for name in (f"{module}.ttl", "catalog.ttl", "shapes.ttl", "CHANGELOG.md"):
-        payload = f"# {module}/{version}/{name}\n".encode()
+        payload = data if data is not None and name == f"{module}.ttl" else f"# {module}/{version}/{name}\n".encode()
         (folder / name).write_bytes(payload)
         files[name] = sha256(payload).hexdigest()
     iri = INDEX.MODULE_NAMESPACE + module
@@ -381,12 +381,12 @@ def projection_tools(monkeypatch, tmp_path):
     return preflight, receipt
 
 
-def install_projection_tools(tree, receipt, paths, *, preview):
+def install_projection_tools(tree, receipt, paths, *, preview, contents=None):
     files = []
     for name in sorted(paths):
         path = tree / name
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(b"# fixture tool\n")
+        path.write_bytes((contents or {}).get(name, b"# fixture tool\n"))
         files.append({"path": name, "sha256": sha256(path.read_bytes()).hexdigest(), "mode": "100644"})
     content = INDEX.document_bytes({"preview": preview, "files": files})
     receipt.write_bytes(content)
@@ -432,6 +432,33 @@ def test_projection_preflight_uses_only_verified_inputs(full_selection, tmp_path
     assert len(calls) == 1
 
 
+def test_projection_accepts_a_parent_alias_and_refuses_profile_drift(full_selection, tmp_path, monkeypatch,
+                                                                    projection_tools):
+    preflight, receipt = projection_tools
+    tree, document = full_selection
+    source = tmp_path / "operator"
+    source.mkdir()
+    index = source / "index.json"
+    index.write_bytes(INDEX.document_bytes(document))
+    profile = source / "profile.json"
+    profile.write_text("{}", encoding="utf-8")
+    alias = tmp_path / "alias"
+    alias.symlink_to(source, target_is_directory=True)
+    install_projection_tools(tree, receipt, preflight.CHECKER_TOOLS, preview=False)
+
+    def changed_profile(root, script, args):
+        profile.write_text('{"rule4": "4a"}', encoding="utf-8")
+        return 0
+
+    monkeypatch.setattr(preflight, "run_check", changed_profile)
+    with pytest.raises(ValueError, match="projection profile changed"):
+        preflight.check(tree, alias / index.name, alias / profile.name, candidate=True)
+    leaf = alias / "profile-link"
+    leaf.symlink_to(profile)
+    with pytest.raises(ValueError, match="Expected a regular file"):
+        preflight.check(tree, alias / index.name, leaf, candidate=True)
+
+
 def test_projection_preflight_requires_candidate_and_reviewed_tools(full_selection, tmp_path, projection_tools):
     preflight, receipt = projection_tools
     tree, document = full_selection
@@ -466,9 +493,62 @@ def test_projection_runner_distinguishes_findings_from_execution_failure(tmp_pat
     checker.write_text("import sys\ndef main(args):\n    assert sys.flags.isolated\n    return 1\n",
                        encoding="utf-8")
     assert preflight.run_check(tmp_path, checker, []) == 1
-    checker.write_text("def main(args):\n    raise RuntimeError('fixture checker failure')\n", encoding="utf-8")
-    with pytest.raises(ValueError, match="did not complete its check"):
-        preflight.run_check(tmp_path, checker, [])
+    for body in ("raise RuntimeError('fixture checker failure')", "raise SystemExit()", "raise SystemExit(1)",
+                 "return None", "return False", "return '1'"):
+        checker.write_text(f"def main(args):\n    {body}\n", encoding="utf-8")
+        with pytest.raises(ValueError, match="did not complete its check"):
+            preflight.run_check(tmp_path, checker, [])
+
+
+@pytest.mark.parametrize("phase,version,flag,expected", [
+    ("preview", CANDIDATE, "--preview", 1),
+    ("candidate", CANDIDATE, "--candidate", 0),
+    ("issued", "1.0.0", None, 0),
+])
+def test_projection_cli_checks_the_phase_and_binds_derived_output(
+        tmp_path, monkeypatch, projection_tools, phase, version, flag, expected):
+    from assemble_preview import REPO
+
+    preflight, receipt = projection_tools
+    tree = tmp_path / "bundle"
+    pins = dict.fromkeys(INDEX.MODULES, version)
+    for module in pins:
+        iri = INDEX.MODULE_NAMESPACE + module
+        data = (f"@prefix owl: <http://www.w3.org/2002/07/owl#> .\n"
+                f"<{iri}> a owl:Ontology ; owl:versionIRI <{iri}/{version}> .\n")
+        if module == "core":
+            data += "<urn:fixture:owner> <urn:fixture:link> _:node .\n"
+        write_package(tree, module, version, data=data.encode())
+    document = INDEX.release_index(tree, pins, COMMIT)
+    if phase == "preview":
+        document["preview"] = True
+    index = tmp_path / "index.json"
+    index.write_bytes(INDEX.document_bytes(document))
+    profile = tmp_path / "profile.json"
+    profile.write_text("{}", encoding="utf-8")
+    output = tmp_path / "derived"
+    tools = preflight.CHECKER_TOOLS | {preflight.SHACL_CHECKER, preflight.derived.SKOLEMIZER}
+    install_projection_tools(tree, receipt, tools, preview=phase == "preview", contents={
+        preflight.CHECKER: f"def main(args):\n    return {expected}\n".encode(),
+        preflight.SHACL_CHECKER: (REPO / preflight.SHACL_CHECKER).read_bytes(),
+        preflight.derived.SKOLEMIZER: (REPO / preflight.derived.SKOLEMIZER).read_bytes(),
+    })
+    args = ["projection_preflight.py", "--release-tree", str(tree), "--index", str(index),
+            "--profile", str(profile), "--skolem-authority", "https://example.org", "--derived-out", str(output)]
+    monkeypatch.setattr(sys, "argv", args + ([flag] if flag else []))
+    assert preflight.main() == expected
+    manifest = json.loads((output / "derived-inputs.json").read_bytes())
+    assert (manifest["phase"], manifest["preview"], manifest["designExitStatus"]) == (phase, phase == "preview", expected)
+    assert manifest["sourceIndexSha256"] == sha256(index.read_bytes()).hexdigest()
+    assert json.loads((output / manifest["profile"]).read_bytes())["packages"] == pins
+    assert sum(row["minted"] for row in manifest["files"]) == 1
+    assert len(manifest["files"]) == len(pins)
+    for row in manifest["files"]:
+        assert sha256((output / row["path"]).read_bytes()).hexdigest() == row["sha256"]
+    monkeypatch.setattr(sys, "argv", args + ["--preview", "--candidate"])
+    with pytest.raises(SystemExit) as error:
+        preflight.main()
+    assert error.value.code == 2
 
 
 def test_projection_publishes_only_verified_files_and_keeps_the_effective_profile(tmp_path):

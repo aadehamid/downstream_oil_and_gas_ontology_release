@@ -39,8 +39,11 @@ script = Path(sys.argv[1])
 sys.path.insert(0, str(script.parent))
 try:
     status = runpy.run_path(str(script))["main"](sys.argv[2:])
-except Exception:
+except (Exception, SystemExit):
     traceback.print_exc()
+    status = 2
+if type(status) is not int or status not in (0, 1, 2):
+    print("Invalid checker return status", file=sys.stderr)
     status = 2
 sys.exit(status)
 """
@@ -98,7 +101,7 @@ def publish(stage, output, records, profile_bytes, manifest):
 
 def check(bundle, index_path, profile_path, *, preview=False, candidate=False, authority=None, derived_out=None):
     bundle = Path(bundle).resolve()
-    index_bytes = build_index.read_regular(index_path)
+    index_bytes = build_index.read_operator_file(index_path)
     index = build_index.verify_index_bytes(bundle, index_bytes, allow_preview=preview)
     if set(index["modules"]) != build_index.MODULES:
         raise ValueError("Projection preflight needs the complete reference package selection.")
@@ -127,7 +130,8 @@ def check(bundle, index_path, profile_path, *, preview=False, candidate=False, a
     receipt = PROJECT / "migration/skills-source.json"
     receipt_bytes = build_index.read_regular(receipt)
     required = CHECKER_TOOLS if derived_out is None else CHECKER_TOOLS | {derived.SKOLEMIZER, SHACL_CHECKER}
-    profile = json.loads(build_index.read_regular(profile_path))
+    operator_profile = build_index.read_operator_file(profile_path)
+    profile = json.loads(operator_profile)
     if not isinstance(profile, dict) or "packages" in profile:
         raise ValueError("Use a projection profile whose package pins come from the index.")
     profile["packages"] = versions
@@ -156,7 +160,10 @@ def check(bundle, index_path, profile_path, *, preview=False, candidate=False, a
                 or any(sha256(build_index.read_regular(scratch / path)).hexdigest() != digest
                        for path, digest in hashes.items())):
             raise ValueError("The verified input snapshot changed during projection checks.")
-        if build_index.read_regular(index_path) != index_bytes or build_index.read_regular(receipt) != receipt_bytes:
+        if build_index.read_operator_file(profile_path) != operator_profile:
+            raise ValueError("The projection profile changed during projection checks.")
+        if (build_index.read_operator_file(index_path) != index_bytes
+                or build_index.read_regular(receipt) != receipt_bytes):
             raise ValueError("The source index or skill receipt changed during projection checks.")
         build_index.verify_index(bundle, index, allow_preview=preview)
         if build_index.read_regular(receipt_snapshot) != receipt_bytes:

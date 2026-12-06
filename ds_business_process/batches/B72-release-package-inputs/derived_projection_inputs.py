@@ -103,9 +103,9 @@ def write_graphs(bundle, index, authority, folder, *, skolemizer):
                 snapshot = Path(scratch) / original.name
                 snapshot.write_bytes(statements)
                 result = subprocess.run([
-                    sys.executable, "-E", "-s", "-B", str(skolemizer), "skolemize", "--authority", authority,
+                    sys.executable, "-I", "-B", str(skolemizer), "skolemize", "--authority", authority,
                     "--out", str(folder), str(snapshot),
-                ], capture_output=True, text=True)
+                ], cwd=folder.parent, capture_output=True, text=True)
             if result.returncode:
                 raise ValueError(f"Skolemization failed for {row['module']}: {result.stderr.strip()}")
         else:
