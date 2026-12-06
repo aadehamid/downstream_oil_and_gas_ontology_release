@@ -200,7 +200,7 @@ def verified_viewer_targets(root, index, *, preview):
     return verified
 
 
-def verified_skill_targets(root, repo, tracked):
+def verified_skill_targets(root, repo, tracked, *, preview=False):
     receipt = "ds_business_process/migration/skills-source.json"
     committed = regular_target(repo, receipt)
     assembled = root / "migration" / "skills-source.json"
@@ -212,7 +212,7 @@ def verified_skill_targets(root, repo, tracked):
         "release_skills", HERE.parent / "B71-skill-bundle/stage_skills.py")
     skills = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(skills)
-    return {path: path for path in skills.verify(root, committed)}
+    return skills.verify(root, committed, allow_preview=preview)
 
 
 def package_alias(row):
@@ -243,7 +243,8 @@ def package_alias(row):
     return expected
 
 
-def audit(rows, expected, repo, release=None, release_targets=None, *, tracked_targets=None, predecessor_modes=None):
+def audit(rows, expected, repo, release=None, release_targets=None, *, tracked_targets=None,
+          predecessor_modes=None, skill_modes=None):
     counts = Counter(row["path"] for row in rows)
     missing = sorted(expected - counts.keys())
     findings = [f"Unknown predecessor path: {path}" for path in sorted(counts.keys() - expected)]
@@ -288,7 +289,9 @@ def audit(rows, expected, repo, release=None, release_targets=None, *, tracked_t
                     findings.append(f"As-is target differs from the predecessor: {old}")
                 if predecessor_modes is not None:
                     previous = predecessor_modes[old]
-                    mode = b"100755" if artifact.stat().st_mode & stat.S_IXUSR else b"100644"
+                    recorded = (skill_modes or {}).get(target) if alias else None
+                    mode = (recorded.encode("ascii") if recorded else
+                            b"100755" if artifact.stat().st_mode & stat.S_IXUSR else b"100644")
                     if mode != previous:
                         findings.append(f"As-is target changes the predecessor's Git file mode: {old}")
         elif disposition != "superseded":
@@ -341,14 +344,17 @@ def main():
                 raise ValueError(f"Migration ledgers absent from the source commit: {', '.join(uncommitted)}")
         rows = collect(shards)
         aliases = {}
+        skill_modes = {}
         if release:
             aliases, marked_preview = indexed_targets(
                 release, args.package_index, preview=args.preview,
                 expected_commit=commit if not args.inventory else None)
             aliases.update(verified_viewer_targets(release, args.package_index.resolve(), preview=marked_preview))
-            aliases.update(verified_skill_targets(release, repo, tracked))
+            skill_modes = verified_skill_targets(release, repo, tracked, preview=marked_preview)
+            aliases.update({path: path for path in skill_modes})
         resolved, missing, findings = audit(
-            rows, expected, repo, release, aliases, tracked_targets=tracked, predecessor_modes=predecessor_modes)
+            rows, expected, repo, release, aliases, tracked_targets=tracked, predecessor_modes=predecessor_modes,
+            skill_modes=skill_modes)
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"{error}\n")
     print(f"{len(expected) - len(missing)} of {len(expected)} predecessor paths recorded.")

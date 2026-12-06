@@ -35,9 +35,38 @@ COLUMNS = (
 )
 
 
-def git(repository: Path, *argv: str) -> bytes:
+def source_environment():
     env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
-    return subprocess.check_output(["git", "--no-replace-objects", "-C", str(repository), *argv], env=env)
+    env["GIT_NO_REPLACE_OBJECTS"] = "1"
+    return env
+
+
+def git(repository: Path, *argv: str) -> bytes:
+    return subprocess.check_output(
+        ["git", "--no-replace-objects", "-C", str(repository), *argv], env=source_environment()
+    )
+
+
+def file_mode(path: Path) -> int:
+    info = path.lstat()
+    if getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+        return 0
+    return info.st_mode
+
+
+def skill_files(directory: Path):
+    if not stat.S_ISDIR(file_mode(directory)):
+        raise ValueError("The staged skills must be in a regular directory.")
+    pending = [directory]
+    while pending:
+        for entry in pending.pop().iterdir():
+            mode = file_mode(entry)
+            if stat.S_ISREG(mode):
+                yield entry
+            elif stat.S_ISDIR(mode):
+                pending.append(entry)
+            else:
+                raise ValueError(f"Unexpected file type in staged skills: {entry.relative_to(directory)}")
 
 
 def tracked(repository: Path, revision: str, path: str) -> dict[str, tuple[str, str]]:
@@ -53,10 +82,14 @@ def tracked(repository: Path, revision: str, path: str) -> dict[str, tuple[str, 
     return found
 
 
-def stage(source: Path, revision: str, out: Path) -> int:
+def stage(source: Path, revision: str, out: Path, *, reviewed_source: bool = False) -> int:
     if not re.fullmatch(r"[a-f0-9]{40}", revision):
         raise ValueError("Pass the full shared skill source commit SHA.")
-    if out.exists() or out.is_symlink():
+    try:
+        out.lstat()
+    except FileNotFoundError:
+        pass
+    else:
         raise ValueError(f"The staging output already exists: {out}")
     try:
         pinned = git(source, "rev-parse", "--verify", "--end-of-options", f"{revision}^{{commit}}")
@@ -64,10 +97,11 @@ def stage(source: Path, revision: str, out: Path) -> int:
         raise ValueError("The shared skill source SHA must identify a commit.") from None
     if pinned.strip() != revision.encode("ascii"):
         raise ValueError("The shared skill source SHA must identify the commit itself.")
-    try:
-        copier_bytes = git(source, "show", f"{revision}:{PORTABLE_COPIER}")
-    except subprocess.CalledProcessError as error:
-        raise ValueError("The pinned skill source must provide the portable copy tool.") from error
+    copier_entry = tracked(source, revision, PORTABLE_COPIER).get(PORTABLE_COPIER)
+    if copier_entry is None:
+        raise ValueError("The pinned skill source must provide the portable copy tool.")
+    _, copier_blob = copier_entry
+    copier_bytes = git(source, "cat-file", "blob", copier_blob)
 
     out.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=out.parent) as tmp:
@@ -81,14 +115,16 @@ def stage(source: Path, revision: str, out: Path) -> int:
         ]
         for target in SKILL_ROOTS.values():
             command.extend(("--skill", target.removeprefix("skills/")))
-        subprocess.run(command, check=True)
-        subprocess.run([*command, "--check"], check=True)
+        env = source_environment()
+        subprocess.run(command, check=True, env=env)
+        subprocess.run([*command, "--check"], check=True, env=env)
+        copied_files = set(skill_files(package / "skills"))
 
         files = {}
         for origin, target in SKILL_ROOTS.items():
             entries = tracked(source, revision, origin)
-            for output in (package / target).rglob("*"):
-                if not output.is_file():
+            for output in copied_files:
+                if package / target not in output.parents:
                     continue
                 destination = output.relative_to(package).as_posix()
                 path = origin + destination.removeprefix(target)
@@ -138,22 +174,29 @@ def stage(source: Path, revision: str, out: Path) -> int:
                     })
 
         record = package / "migration" / "skills-source.json"
-        record.write_text(json.dumps(receipts, indent=2) + "\n", encoding="utf-8")
-        verify(package, record)
+        receipt = {"preview": not reviewed_source, "files": receipts}
+        record.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8", newline="\n")
+        verify(package, record, allow_preview=not reviewed_source)
         package.rename(out)
     return len(baseline)
 
 
-def verify(root: Path, committed_receipt: Path) -> set[str]:
+def verify(root: Path, committed_receipt: Path, *, allow_preview: bool = False) -> dict[str, str]:
     """Check the assembled skill tree against the receipt in the source checkout."""
     root = root.resolve()
     received = root / "migration" / "skills-source.json"
     expected_bytes = committed_receipt.read_bytes()
     if received.resolve() != received or not received.is_file() or received.read_bytes() != expected_bytes:
         raise ValueError("The assembled skill receipt differs from the source checkout's receipt.")
-    records = json.loads(expected_bytes)
-    paths = set()
-    for record in records:
+    receipt = json.loads(expected_bytes)
+    if (not isinstance(receipt, dict) or type(receipt.get("preview")) is not bool
+            or not isinstance(receipt.get("files"), list)):
+        raise ValueError("The skill receipt must declare its preview status and files.")
+    if receipt["preview"] and not allow_preview:
+        raise ValueError("A preview skill receipt is allowed only in a preview package.")
+    actual = {p.relative_to(root).as_posix() for p in skill_files(root / "skills")}
+    paths = {}
+    for record in receipt["files"]:
         path = record["path"]
         relative = PurePosixPath(path)
         if (relative.as_posix() != path or not path.startswith("skills/") or ".." in relative.parts
@@ -165,13 +208,11 @@ def verify(root: Path, committed_receipt: Path) -> set[str]:
         if hashlib.sha256(file.read_bytes()).hexdigest() != record["sha256"]:
             raise ValueError(f"Assembled skill file differs from its receipt: {path}")
         mode = "100755" if file.stat().st_mode & stat.S_IXUSR else "100644"
-        if os.name != "nt" and mode != record["mode"]:
+        if record["mode"] not in {"100644", "100755"} or (os.name != "nt" and mode != record["mode"]):
             raise ValueError(f"Assembled skill file has the wrong Git mode: {path}")
-        paths.add(path)
-    actual = {p.relative_to(root).as_posix() for p in (root / "skills").rglob("*")
-              if p.is_file() or p.is_symlink()}
-    if paths != actual or not paths:
-        extras = ", ".join(sorted(actual - paths))
+        paths[path] = record["mode"]
+    if paths.keys() != actual or not paths:
+        extras = ", ".join(sorted(actual - paths.keys()))
         raise ValueError(f"The assembled skill tree and receipt differ. Unrecorded files: {extras}")
     return paths
 
@@ -181,6 +222,7 @@ if __name__ == "__main__":
     parser.add_argument("--source", required=True, type=Path, help="checkout of the maintained skill repository")
     parser.add_argument("--commit", required=True, help="the full reviewed commit in the shared skill repository")
     parser.add_argument("--out", required=True, type=Path, help="a new staging directory")
+    parser.add_argument("--reviewed-source", action="store_true", help="attest the source commit has passed review")
     options = parser.parse_args()
-    count = stage(options.source, options.commit, options.out)
+    count = stage(options.source, options.commit, options.out, reviewed_source=options.reviewed_source)
     print(f"Recorded {count} predecessor skill files in the migration ledger.")

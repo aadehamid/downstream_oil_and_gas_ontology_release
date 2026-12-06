@@ -70,6 +70,11 @@ for skill in args.skill:
     )
     (shared / "skills/data/rdf-store/maintainer-only.txt").write_text("fixture marker")
     bundle.git(shared, "add", "skills", str(copier.relative_to(shared)))
+    for source, target in bundle.SKILL_ROOTS.items():
+        for path, (mode, _) in baseline.items():
+            if mode == "100755" and path.startswith(target + "/") and path not in bundle.LOCAL_COPIES:
+                bundle.git(shared, "update-index", "--chmod=+x", source + path.removeprefix(target))
+
     bundle.git(shared, "-c", "user.name=fixture", "-c", "user.email=fixture@example.org",
                "commit", "-qm", "Fixture skill source")
     head = bundle.git(shared, "rev-parse", "HEAD").decode().strip()
@@ -82,7 +87,11 @@ for skill in args.skill:
     copier.write_text('raise SystemExit("uncommitted change")')
     out = tmp_path / "bundle"
     assert bundle.stage(shared, head, out) == len(baseline)
-    manifest = json.loads((out / "migration/skills-source.json").read_text(encoding="utf-8"))
+    receipt_bytes = (out / "migration/skills-source.json").read_bytes()
+    parsed = json.loads(receipt_bytes)
+    assert parsed["preview"] is True
+    assert b"\r\n" not in receipt_bytes
+    manifest = parsed["files"]
     with (out / "migration/skills-files.csv").open(encoding="utf-8", newline="") as stream:
         rows = {row["path"]: row for row in csv.DictReader(stream)}
     assert rows.keys() == baseline.keys()
@@ -99,22 +108,43 @@ for skill in args.skill:
 
     receipt = tmp_path / "expected-source.json"
     receipt.write_bytes((out / "migration/skills-source.json").read_bytes())
-    assert bundle.verify(out, receipt) == {entry["path"] for entry in manifest}
+    with pytest.raises(ValueError, match="only in a preview package"):
+        bundle.verify(out, receipt)
+    assert bundle.verify(out, receipt, allow_preview=True) == {
+        entry["path"]: entry["mode"] for entry in manifest
+    }
 
     changed_file = out / changed
     original = changed_file.read_bytes()
     changed_file.write_bytes(original + b"unreviewed content")
     with pytest.raises(ValueError, match="differs from its receipt"):
-        bundle.verify(out, receipt)
+        bundle.verify(out, receipt, allow_preview=True)
     changed_file.write_bytes(original)
 
     unexpected = out / "skills" / "unrecorded.py"
     unexpected.touch()
     with pytest.raises(ValueError, match="Unrecorded files: skills/unrecorded.py"):
-        bundle.verify(out, receipt)
+        bundle.verify(out, receipt, allow_preview=True)
     unexpected.unlink()
 
     if os.name != "nt":
         changed_file.chmod(0o755 if changed_file.stat().st_mode & 0o111 == 0 else 0o644)
         with pytest.raises(ValueError, match="wrong Git mode"):
-            bundle.verify(out, receipt)
+            bundle.verify(out, receipt, allow_preview=True)
+
+
+def test_checked_in_skill_dispositions_match_the_source_receipt():
+    migration = bundle.REPO / "ds_business_process/migration"
+    receipt = json.loads((migration / "skills-source.json").read_bytes())
+    assert type(receipt["preview"]) is bool
+    files = {row["path"]: row for row in receipt["files"]}
+    with (migration / "skills-files.csv").open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    predecessor = bundle.tracked(bundle.REPO, bundle.BASELINE, "skills")
+    assert len(rows) == len(predecessor)
+    assert {row["path"] for row in rows} == predecessor.keys()
+    for row in rows:
+        assert row["target_path"] == row["path"]
+        entry = files[row["path"]]
+        assert entry["mode"] in {"100644", "100755"}
+        assert entry["source_commit"] in row["basis"]

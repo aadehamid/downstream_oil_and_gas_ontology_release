@@ -3,6 +3,7 @@
 import hashlib
 import importlib.util
 import json
+import os
 from pathlib import Path
 import subprocess
 
@@ -98,6 +99,36 @@ def test_as_is_uses_the_frozen_blob_bytes(monkeypatch, tmp_path):
     ]
 
 
+def test_only_preview_inventory_accepts_a_preview_skill_receipt(tmp_path):
+    repo = tmp_path / "source"
+    release = tmp_path / "release"
+    original = repo / "ds_business_process/migration/skills-source.json"
+    assembled = release / "migration/skills-source.json"
+    skill = release / "skills/demo/SKILL.md"
+    for file in (original, assembled, skill):
+        file.parent.mkdir(parents=True, exist_ok=True)
+    skill.write_bytes(b"# Example\n")
+    record = {
+        "preview": True,
+        "files": [{"path": "skills/demo/SKILL.md", "mode": "100644",
+                   "sha256": hashlib.sha256(skill.read_bytes()).hexdigest()}],
+    }
+    for path in (original, assembled):
+        path.write_bytes(json.dumps(record).encode())
+    with pytest.raises(ValueError, match="only in a preview package"):
+        builder.verified_skill_targets(release, repo, None)
+    assert builder.verified_skill_targets(release, repo, None, preview=True) == {
+        "skills/demo/SKILL.md": "100644"
+    }
+    record["preview"] = False
+    for path in (original, assembled):
+        path.write_bytes(json.dumps(record).encode())
+    assert builder.verified_skill_targets(release, repo, None) == {
+        "skills/demo/SKILL.md": "100644"
+    }
+
+
+@pytest.mark.skipif(os.name == "nt", reason="The test uses POSIX executable bits")
 def test_as_is_keeps_the_frozen_executable_mode(monkeypatch, tmp_path):
     target = tmp_path / "tool.sh"
     text = b"#!/bin/sh\n"
