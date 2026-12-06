@@ -1,0 +1,92 @@
+"""Verify package graph identity and refusal to overwrite or clear a foreign dataset."""
+
+from hashlib import sha256
+import importlib.util
+import json
+from pathlib import Path
+
+import pyoxigraph as ox
+import pytest
+
+import load_fuseki as loader
+
+
+@pytest.fixture
+def rdfstore():
+    path = loader.PROJECT.parent / "skills/rdf-store/scripts/rdfstore.py"
+    spec = importlib.util.spec_from_file_location("test_release_rdfstore", path)
+    library = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(library)
+    return library
+
+
+@pytest.fixture
+def package(tmp_path, monkeypatch, rdfstore):
+    folder = Path("releases/core/1.0.0-rc.2")
+
+    def record(path, content):
+        file = tmp_path / path
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_bytes(content)
+        return {"path": path.as_posix(), "sha256": sha256(content).hexdigest()}
+
+    data = b"<item> <https://example.test/p> _:local ."
+    content = record(folder / "core.ttl", data)
+    shapes = record(folder / "shapes.ttl", data)
+    manifest = record(folder / "manifest.json", json.dumps({
+        "files": {"core.ttl": content["sha256"], "shapes.ttl": shapes["sha256"]},
+    }).encode())
+    catalog = record(Path("releases/catalog.ttl"), data)
+    index = {"preview": True, "commit": "source-commit", "modules": ["core"],
+             "inputs": [dict(content, module="core", version="1.0.0-rc.2")],
+             "packageRecords": {"core": {"manifest": manifest}},
+             "bundleFiles": {"releases/catalog.ttl": catalog["sha256"]}}
+    monkeypatch.setattr(loader.build_index, "verify_reviewed_index", lambda *a, **kw: index)
+    monkeypatch.setattr(loader.build_index, "MODULES", {"core"})
+    monkeypatch.setattr(loader, "rdf_library", lambda *a: rdfstore)
+    return tmp_path, tmp_path / "preview-index.json"
+
+
+def test_named_graphs_keep_package_bases_and_blank_node_scopes(package):
+    dataset, commit, library = loader.release_dataset(*package, preview=True)
+    base = loader.build_index.MODULE_NAMESPACE
+    quads = {q.graph_name.value: q for q in dataset}
+    assert commit == "source-commit"
+    assert set(quads) == {base + "catalog", base + "core/1.0.0-rc.2", base + "core/1.0.0-rc.2/shapes"}
+    assert quads[base + "core/1.0.0-rc.2/shapes"].subject.value == base + "core/1.0.0-rc.2/item"
+    assert len({q.object for q in quads.values()}) == 3
+    assert not library.shared_blank_nodes(dataset)
+
+
+def test_store_input_changed_after_index_verification_is_refused(package):
+    bundle, _ = package
+    (bundle / "releases/core/1.0.0-rc.2/shapes.ttl").write_bytes(b"changed")
+    with pytest.raises(ValueError, match="changed after index verification"):
+        loader.release_dataset(*package, preview=True)
+
+
+def test_store_requires_the_complete_index_and_explicit_preview(package, monkeypatch):
+    with pytest.raises(ValueError, match="marked preview"):
+        loader.release_dataset(*package)
+    monkeypatch.setattr(loader.build_index, "MODULES", {"core", "kpi"})
+    with pytest.raises(ValueError, match="complete package"):
+        loader.release_dataset(*package, preview=True)
+
+
+@pytest.mark.parametrize("action", ["load", "reset"])
+def test_foreign_nonempty_dataset_is_not_written(action, rdfstore):
+    def dataset(graph):
+        return ox.Dataset(ox.parse(f"<urn:s> <urn:p> <urn:o> <urn:{graph}> .", format=ox.RdfFormat.N_QUADS))
+
+    class ForeignStore:
+        def export(self):
+            return dataset("foreign")
+
+        def publish(self, _):
+            pytest.fail("The loader must preserve unrelated data.")
+
+        def _request(self, *_):
+            pytest.fail("Reset must preserve unrelated data.")
+
+    with pytest.raises(ValueError, match="different graph selection|match the selected package"):
+        loader.operate(ForeignStore(), dataset("expected"), action, rdfstore)

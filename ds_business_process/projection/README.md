@@ -89,7 +89,7 @@ Use the package index to see which graphs the projection reads. Each selected mo
 | Generate the run file for projection and inference | [Indexed projection driver](../batches/B72-release-package-inputs/run_indexed_projection.py) and its saved `offline-run.json`. |
 | Verify that the runner reads the pinned inputs | [Package index and driver-plan tests](../batches/B72-release-package-inputs/test_b72_release_package_inputs.py) and [indexed projection tests](../batches/B72-release-package-inputs/test_indexed_projection.py). The file-only rehearsal also runs the staged driver against the verified package. |
 
-Use the file-only steps above to rehearse the RDF transformation, inference and advisory property graph statement. The predecessor store settings, saved store comparisons, and live load and reset steps still need migration. The file ledger will account for the predecessor projection guides, run configuration and test after that work is verified. The file-only command writes its results outside both the source checkout and the input bundle.
+Use the file-only steps above to rehearse the RDF transformation, inference and advisory property graph statement. The predecessor store settings and the Neo4j and Databricks operator steps still need migration. The Fuseki rehearsal below verifies the indexed RDF selection in a fresh local dataset. The file ledger will account for the predecessor projection guides, run configuration and test after that work is verified. The file-only command writes its results outside both the source checkout and the input bundle.
 
 ## Retain the indexed inference outputs with the release
 
@@ -102,3 +102,31 @@ uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigrap
 ```
 
 Use the same source checkout as the offline run. The retention command checks the staged skill, original package records, reversible RDF, run configuration and both driver manifests. It copies the completion receipt and kept inferred triples into a new `projection/offline/` folder. Keep the working run directory. It contains the evidence needed to repeat the transfer checks. The file migration audit checks the retained receipt and inference bytes against the selected package and staged skills.
+
+## Rehearse the release in Fuseki
+
+Use the assembled package tree with its package index and matching staged skills receipt. Start with the Git checkout for the release, Python 3.11 or later, uv and Java 21 or later. Obtain the [Jena Fuseki 6.2.0 server jar](https://repo.maven.apache.org/maven2/org/apache/jena/jena-fuseki-server/6.2.0/jena-fuseki-server-6.2.0.jar) and keep it outside the checkout and package. The rehearsal verifies the jar's SHA-256 against the pinned value.
+
+Set `bundle` to the assembled package directory, `index` to its index, `fuseki_jar` to the jar and `fuseki_work` to a new directory outside the checkout and package. Supply `--preview` with a complete marked preview and its matching staged preview skills. For a reviewed release selection, use its package index and reviewed skills receipt and omit `--preview`.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/rehearse_fuseki.py
+uv run --no-project --with rdflib==7.6.0 --with pyoxigraph==0.5.13 python -B \
+    ds_business_process/batches/B72-release-package-inputs/rehearse_fuseki.py \
+    --release-tree "$bundle" --index "$index" --jar "$fuseki_jar" --work "$fuseki_work" --preview
+```
+
+The command starts a new in-memory dataset on an available loopback port. It loads the verified package graphs, compares the store hash with the source dataset, repeats the load without a write, and checks the saved answer to the Core parent-child question. It resets the matching dataset and checks for remaining data with SPARQL. It stops its own server when the run ends. Keep the output and the JSON comparisons beside the Fuseki log for the release evidence.
+
+The version IRI names each primary module graph. A suffix names each shape, catalog or other Turtle file in the package. The collection catalog has its own graph. The command resolves relative Turtle identifiers against those package identifiers.
+
+### Check a dedicated local dataset
+
+The same loader can use a running Fuseki dataset dedicated to this release. Set `fuseki_dataset` to its dataset URL with an explicit loopback port. Run the command with `load`, `check` or `reset` as needed. The example uses a preview. Clear an earlier release with its own verified package before loading a new one. Reserve the dataset for the release during load and reset.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/load_fuseki.py
+uv run --no-project --with rdflib==7.6.0 --with pyoxigraph==0.5.13 python -B \
+    ds_business_process/batches/B72-release-package-inputs/load_fuseki.py check \
+    --release-tree "$bundle" --index "$index" --dataset "$fuseki_dataset" --preview
+```
+
+The loader reports matching hashes when the store holds the selected release. A load of the same release takes no action. Reset compares the live data with the full selection before dropping the named graphs and checking the result. Any other graph or a different value stops a write.
