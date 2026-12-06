@@ -5,6 +5,7 @@ import csv
 from hashlib import sha256
 from io import StringIO
 import json
+from pathlib import Path
 import re
 
 import pytest
@@ -92,15 +93,14 @@ def test_core_map_accounts_for_process_ids_in_each_protected_editorial_script():
 def test_proposal_packets_trace_to_current_core_dispositions():
     paths = history.tree_paths(REPO, BASELINE)
     directory = "business_architecture/business_process/proposals/"
-    pending_stems = {"MPC-P10-customer-lifecycle", "MPC-P11-customer-process-systems"}
-    pending_paths = {f"{directory}{stem}.{ext}" for stem in pending_stems for ext in ("md", "html")}
     with (PROJECT / "migration/process-proposal-files.csv").open(newline="", encoding="utf-8") as stream:
         ledger = list(csv.DictReader(stream))
-    assert len(ledger) == 8
-    assert {row["path"] for row in ledger} == {path for path in paths if path.startswith(directory)} - pending_paths
+    assert len(ledger) == 12
+    assert {row["path"] for row in ledger} == {path for path in paths if path.startswith(directory)}
     for row in ledger:
+        decision = "DSBP-DEC-0204" if Path(row["path"]).name.startswith(("MPC-P10", "MPC-P11")) else "DSBP-DEC-0201"
         assert (row["disposition"], row["kind"], row["basis"]) == (
-            "superseded", "excluded", "DSBP-DEC-0201 (file exclusion awaits owner approval)")
+            "superseded", "excluded", f"{decision} (file exclusion awaits owner approval)")
         assert row["target_path"] == "ds_business_process/migration/process-proposal-trace.md"
         assert regular_target(REPO, row["target_path"])
 
@@ -129,6 +129,54 @@ def test_proposal_packets_trace_to_current_core_dispositions():
         target = URIRef("https://w3id.org/ds-bp/ontology/process/" + expected)
         assert mapped[prefix + slug]["new_iri"] == str(target)
         assert (target, RDF.type, SKOS.Concept) in core
+
+
+def test_customer_proposal_retains_the_exact_neutral_realizations():
+    ds = "https://w3id.org/ds-bp/ontology/"
+    party = Graph().parse(PROJECT / "ontology/party/party.ttl")
+    stage = URIRef(ds + "lifecycle-stage/onboarding")
+    assert {URIRef(ds + "process/DSBP-P-000597"), URIRef(ds + "process/DSBP-P-000603")} <= set(
+        party.objects(stage, URIRef(ds + "stageProcess")))
+    stream = Graph().parse(PROJECT / "ontology/value-stream/value-stream.ttl")
+    credit = URIRef(ds + "value-stream-process/otc-review-credit-limit-risk-code")
+    assert set(stream.objects(credit, URIRef(ds + "realizes"))) == {URIRef(ds + "process/DSBP-P-000620")}
+    product = "https://w3id.org/mpc/ontology/modules/data-product/product/customer-master"
+    with (PROJECT / "migration/data-product-term-map.csv").open(newline="", encoding="utf-8") as stream:
+        [row] = [row for row in csv.DictReader(stream) if row["baseline_iri"] == product]
+    assert row["status"] == "excluded" and not row["new_iri"]
+    with (PROJECT / "batches/B60-data-product/relationship-dispositions.csv").open(newline="", encoding="utf-8") as stream:
+        assert any(product in row.values()
+                   and "https://w3id.org/mpc/ontology/process/CM-1-3-7-1-1" in row.values()
+                   and "company layer" in row.values() for row in csv.DictReader(stream))
+
+
+def test_customer_system_proposal_accounts_for_accepted_installation_links():
+    proposal = "business_architecture/business_process/proposals/MPC-P11-customer-process-systems.md"
+    source = baseline_git(REPO, "cat-file", "blob", f"{BASELINE}:{proposal}").decode("utf-8")
+    accepted = source.split("### Proposed (strong and medium evidence)", 1)[1].split("### Not proposed", 1)[0]
+    terms = {
+        "Salesforce": "salesforce", "Bridger Insight": "bridger-insight", "SAP MDG": "sap-mdg",
+        "MAGIC": "magic", "Information Steward": "information-steward", "Profisee": "profisee",
+        "SAP S/4HANA": "sap", "RightAngle": "rightangle", "Sirion": "sirion",
+        "Customer Portal (MyMPC)": "customer-portal",
+    }
+    links = {
+        (terms[system.strip()], process.replace(" ", "-").replace(".", "-"))
+        for process, names in re.findall(r"^\| (CM \d+(?:[.]\d+)+)[^|]*\| ([^|]+) \|", accepted, re.MULTILINE)
+        for system in names.split(",")
+    }
+    assert len(links) == 21 and len({process for _, process in links}) == 12
+    old_path = "business_architecture/ontology/releases/system/1.5.0/system.ttl"
+    predecessor = Graph().parse(data=baseline_git(REPO, "cat-file", "blob", f"{BASELINE}:{old_path}"), format="turtle")
+    prefix = "https://w3id.org/mpc/ontology/modules/system/"
+    with (PROJECT / "migration/system-term-map.csv").open(newline="", encoding="utf-8") as stream:
+        dispositions = {row["baseline_iri"]: row for row in csv.DictReader(stream)}
+    for system, process in links:
+        system_id = URIRef(prefix + "system/" + system)
+        process_id = URIRef("https://w3id.org/mpc/ontology/process/" + process)
+        assert (system_id, URIRef(prefix + "supports"), process_id) in predecessor
+        assert dispositions[str(system_id)]["status"] == "excluded"
+        assert not dispositions[str(system_id)]["new_iri"]
 
 
 @pytest.mark.parametrize("change, message", [
