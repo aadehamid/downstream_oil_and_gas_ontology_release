@@ -4473,6 +4473,8 @@ Out of scope: Refinery operations scheduling (Refining, DSBP-P-000218) | receipt
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000373> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10943> ;
+    dcterms:source <https://greenvoyage2050.imo.org/wp-content/uploads/2023/04/Business-process-appendix-220718.pdf>,
+        <https://src.com.sg/wp-content/uploads/2021/08/SRCBerthRegulations.pdf> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000370> ;
     skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
         "Revised by batch B39 under DSBP-DEC-0114."@en ;
@@ -18844,6 +18846,19 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     skos:notation "REVIEW LINK" ;
     skos:prefLabel "Review link"@en ;
     skos:topConceptOf dsbp:ApqcMappingDecision .
+
+<https://greenvoyage2050.imo.org/wp-content/uploads/2023/04/Business-process-appendix-220718.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher file Business-process-appendix-220718"@en ;
+    dcterms:publisher "IMO GreenVoyage2050"@en ;
+    dcterms:title "Business process appendix"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://src.com.sg/wp-content/uploads/2021/08/SRCBerthRegulations.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "January 2021 edition"@en ;
+    dcterms:issued "2021-01"^^xsd:gYearMonth ;
+    dcterms:publisher "Singapore Refining Company Private Limited"@en ;
+    dcterms:title "Berth Regulations"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001> a dcterms:BibliographicResource ;
     dcterms:bibliographicCitation "APQC PCF"@en ;
