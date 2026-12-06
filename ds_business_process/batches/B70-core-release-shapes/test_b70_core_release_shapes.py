@@ -138,6 +138,19 @@ def test_core_creator_requires_the_accountable_office(profile, defect, component
     assert (SCHEME, shape, DCTERMS.creator, component, SH.Violation) in violations(broken, shapes)
 
 
+def test_core_creator_other_labels_are_nonblank_language_tagged_literals(profile):
+    graph, shapes = profile
+    owner = core_stage.DECISION_OWNER
+    parent_shape = property_shape(shapes, SHP.CoreHeader, DCTERMS.creator)
+    for label in (Literal("Office"), Literal(" ", lang="fr"), DSBP["external-label"]):
+        broken = graph + Graph()
+        broken.add((owner, RDFS.label, label))
+        assert (SCHEME, parent_shape, DCTERMS.creator, SH.NodeConstraintComponent, SH.Violation) in violations(broken, shapes)
+    translated = graph + Graph()
+    translated.add((owner, RDFS.label, Literal("Bureau responsable", lang="fr")))
+    assert validate(translated, shacl_graph=shapes)[0]
+
+
 def test_staging_core_processes_and_public_facts_conform(profile):
     graph, shapes = profile
     assert len(set(graph.subjects(SKOS.inScheme, SCHEME))) > 500

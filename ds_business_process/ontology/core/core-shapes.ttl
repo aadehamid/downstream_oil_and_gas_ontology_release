@@ -73,8 +73,9 @@ shp:CoreCreator a sh:NodeShape ;
     sh:property [ sh:path rdf:type ;
             sh:hasValue dcterms:Agent ],
         [ sh:path rdfs:label ;
-            sh:qualifiedValueShape [ sh:languageIn ( "en" ) ;
-                    sh:pattern "\\S" ] ;
+            sh:datatype rdf:langString ;
+            sh:pattern "\\S" ;
+            sh:qualifiedValueShape [ sh:languageIn ( "en" ) ] ;
             sh:qualifiedMinCount 1 ] .
 
 shp:CoreHeader a sh:NodeShape ;
