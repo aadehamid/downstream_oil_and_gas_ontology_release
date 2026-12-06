@@ -2,6 +2,7 @@
 
 from argparse import ArgumentParser
 from hashlib import sha256
+from importlib.metadata import version
 import json
 import os
 from pathlib import Path
@@ -14,6 +15,7 @@ import projection_preflight as preflight
 
 
 DRIVER = "skills/ontology-to-lpg/scripts/run_projection.py"
+STEPS = ("project", "graph-type")
 OUTPUTS = ("merged.ttl", "reasoned.ttl", "loadable.nt", "inferred.nt", "projection-manifest.json",
            "run-manifest.json", "shapes-in-graph.ttl", "graph-type.cypher")
 
@@ -27,10 +29,42 @@ def checked_copy(root, name, expected, destination):
         stream.write(content)
 
 
+def operator_tools():
+    """Identify source-checkout code separately from the indexed package commit."""
+    paths = [Path(__file__), Path(preflight.__file__), Path(preflight.derived.__file__),
+             Path(build_index.__file__), Path(build_index.selector.__file__), Path(preflight.skills.__file__)]
+    root = preflight.PROJECT.parent
+    return {path.relative_to(root).as_posix(): sha256(build_index.read_regular(path)).hexdigest() for path in paths}
+
+
+def runtime():
+    java = subprocess.run(["java", "-version"], capture_output=True, text=True, check=True).stderr.splitlines()
+    return {"python": sys.version.split()[0], "java": java,
+            **{name: version(name) for name in ("rdflib", "pyshacl", "pyoxigraph")}}
+
+
+def verify_driver_inputs(folder, files, shapes, hashes, graph_names):
+    """Compare the driver's recorded graph identities and bytes to the actual selection."""
+    run = json.loads(build_index.read_regular(folder / "run-manifest.json"))
+    project = json.loads(build_index.read_regular(folder / "projection-manifest.json"))
+    expected_data = [{"path": str(path), "sha256": hashes[path], "graph": graph_names[path],
+                      "graph_from": "owl:versionIRI"} for path in files]
+    expected_shapes = [{"path": str(path), "sha256": hashes[path]} for path in shapes]
+
+    def relative(paths):
+        return {Path(os.path.relpath(path, folder)).as_posix(): hashes[path] for path in paths}
+
+    if (run["mode"] != "files" or run["data"] != expected_data or run["shapes"] != expected_shapes
+            or run["catalogs"] != [] or run["default_shapes"] is not False
+            or project["inputs"] != relative(files) or project["shapes"] != relative(shapes)):
+        raise ValueError("The projection driver's manifests name a different input selection.")
+
+
 def run(bundle, index_path, profile, authority, robot, out, *, preview=False, candidate=False):
     bundle = build_index.operator_directory(bundle)
     index_bytes = build_index.read_operator_file(index_path)
     index = build_index.verify_index_bytes(bundle, index_bytes, allow_preview=preview)
+    tool_hashes = operator_tools()
     receipt = preflight.PROJECT / "migration/skills-source.json"
     receipt_bytes = build_index.read_regular(receipt)
     receipt_hash = sha256(receipt_bytes).hexdigest()
@@ -51,6 +85,16 @@ def run(bundle, index_path, profile, authority, robot, out, *, preview=False, ca
     index_hash = sha256(index_bytes).hexdigest()
     if proof["sourceIndexSha256"] != index_hash or proof["skillReceiptSha256"] != receipt_hash:
         raise ValueError("The projection preflight used a different source index or skill receipt.")
+    phase = "preview" if preview else "candidate" if candidate else "issued"
+    expected_selection = [(row["module"], row["path"], row["sha256"],
+                           f'{build_index.MODULE_NAMESPACE}{row["module"]}/{row["version"]}',
+                           Path(row["path"]).name) for row in index["inputs"]]
+    proof_selection = [tuple(row[key] for key in ("module", "source", "sourceSha256", "graph", "path"))
+                       for row in proof["files"]]
+    if (proof["phase"] != phase or proof["sourceCommit"] != index["commit"]
+            or proof["designExitStatus"] != 0 or proof["profile"] != "projection-config.json"
+            or proof_selection != expected_selection):
+        raise ValueError("The derived projection proof differs from the indexed package selection.")
 
     # The driver reads derived files. The source package identity and its original RDF, shape
     # and catalog hashes are kept in an independent copy of the exact verified index.
@@ -79,6 +123,7 @@ def run(bundle, index_path, profile, authority, robot, out, *, preview=False, ca
     config = out / "offline-run.json"
     robot = Path(robot).resolve()
     robot_hash = sha256(build_index.read_regular(robot)).hexdigest()
+    versions = runtime()
     config_bytes = build_index.document_bytes({
         "mode": "files", "store_mode": "external", "projection_config": str(derived / proof["profile"]),
         "files": list(map(str, files)), "shapes": list(map(str, shape_paths)),
@@ -102,31 +147,39 @@ def run(bundle, index_path, profile, authority, robot, out, *, preview=False, ca
         if any(sha256(build_index.read_regular(path)).hexdigest() != expected
                for path, expected in input_hashes.items()):
             raise ValueError("The projection inputs changed after preflight.")
+        env = {key: value for key, value in os.environ.items() if key not in {"PYTHONPATH", "PYTHONHOME"}}
+        env["PYTHONDONTWRITEBYTECODE"] = "1"
         subprocess.run([sys.executable, "-B", str(scratch / DRIVER), "--config", str(config),
-                        "--only", "project,graph-type"], cwd=scratch, check=True,
-                       env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
+                        "--only", ",".join(STEPS)], cwd=scratch, check=True, env=env)
         preflight.skills.verify(scratch, receipt_snapshot, allow_preview=preview)
         if build_index.read_regular(receipt_snapshot) != receipt_bytes:
             raise ValueError("The snapshotted skill receipt changed during projection.")
 
-    if (build_index.read_operator_file(index_path) != index_bytes
+    if (operator_tools() != tool_hashes
+            or build_index.read_operator_file(index_path) != index_bytes
             or build_index.read_regular(receipt) != receipt_bytes
             or any(sha256(build_index.read_regular(path)).hexdigest() != expected
                    for path, expected in input_hashes.items())):
         raise ValueError("The indexed projection inputs changed during the run.")
     build_index.verify_index(bundle, index, allow_preview=preview)
     preflight.skills.verify(bundle, receipt, allow_preview=preview)
-    files = [out / "projection" / name for name in OUTPUTS]
-    (out / "indexed-projection.json").write_bytes(build_index.document_bytes({
+    projection = out / "projection"
+    graph_names = {derived / row["path"]: row["graph"] for row in proof["files"]}
+    verify_driver_inputs(projection, files, shape_paths, input_hashes, graph_names)
+    output_files = [projection / name for name in OUTPUTS]
+    completion = build_index.document_bytes({
         "phase": proof["phase"], "sourceCommit": index["commit"], "sourceIndexSha256": index_hash,
         "skillReceiptSha256": receipt_hash, "derivedInputsSha256": input_hashes[proof_path],
         "runConfigSha256": input_hashes[config], "robotSha256": robot_hash,
+        "runtime": versions, "operatorTools": tool_hashes, "steps": list(STEPS),
         "packageRecords": {path.relative_to(out).as_posix(): expected
                            for path, expected in input_hashes.items()
                            if path.is_relative_to(out / "source-records")},
         "outputs": {path.relative_to(out).as_posix(): sha256(build_index.read_regular(path)).hexdigest()
-                    for path in files},
-    }))
+                    for path in output_files},
+    })
+    with (out / "indexed-projection.json").open("xb") as stream:
+        stream.write(completion)
 
 
 def main():
@@ -141,7 +194,7 @@ def main():
     try:
         run(args.release_tree, args.index, args.profile, args.skolem_authority, args.robot_jar, args.out,
             preview=args.preview, candidate=args.candidate)
-    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+    except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"{error}\n")
     return 0
 

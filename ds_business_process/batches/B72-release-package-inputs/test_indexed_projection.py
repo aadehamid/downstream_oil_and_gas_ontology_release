@@ -2,6 +2,7 @@
 
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 
 import pytest
@@ -13,42 +14,70 @@ def digest(data):
     return sha256(data).hexdigest()
 
 
-@pytest.mark.parametrize("change", [None, "preflight-index", "runner-config", "runner-output"])
-def test_completion_binds_projected_files_to_verified_package(tmp_path, monkeypatch, change):
+@pytest.mark.parametrize(("change", "message"), [
+    (None, None),
+    ("preflight-index", "different source index or skill receipt"),
+    ("preflight-receipt", "different source index or skill receipt"),
+    ("preflight-phase", "differs from the indexed package selection"),
+    ("preflight-subset", "differs from the indexed package selection"),
+    ("preflight-status", "did not pass the projection design checks"),
+    ("runner-config", "indexed projection inputs changed"),
+    ("runner-manifest", "driver's manifests name a different input selection"),
+    ("runner-output", "Expected a regular file: .*loadable.nt"),
+])
+def test_completion_binds_projected_files_to_verified_package(tmp_path, monkeypatch, change, message):
     bundle = tmp_path / "bundle"
     bundle.mkdir()
     source = tmp_path / "project" / "ds_business_process"
     receipt = source / "migration/skills-source.json"
     receipt.parent.mkdir(parents=True)
-    receipt.write_text('{"files": []}', encoding="utf-8")
+    tool = indexed.DRIVER
+    source_tool = bundle / tool
+    source_tool.parent.mkdir(parents=True)
+    source_tool.write_bytes(b"# Fixture tool")
+    receipt.write_text(json.dumps({"files": [{"path": tool, "sha256": digest(source_tool.read_bytes()),
+                                              "mode": "100755"}]}), encoding="utf-8")
     index_path = bundle / "preview-index.json"
     index_path.write_text("{}", encoding="utf-8")
     shape = bundle / "releases/core/1.0.0-rc.1/shapes.ttl"
     shape.parent.mkdir(parents=True)
     shape.write_text("# Indexed SHACL", encoding="utf-8")
-    index = {"commit": "a" * 40, "modules": ["core"], "packageRecords": {
+    source_name = "releases/core/1.0.0-rc.1/core.ttl"
+    graph = indexed.build_index.MODULE_NAMESPACE + "core/1.0.0-rc.1"
+    index = {"commit": "a" * 40, "modules": ["core"], "inputs": [
+        {"path": source_name, "module": "core", "sha256": digest(b"# source"), "version": "1.0.0-rc.1"}],
+        "packageRecords": {
         "core": {"shapes": {"path": shape.relative_to(bundle).as_posix(), "sha256": digest(shape.read_bytes())}},
     }}
     monkeypatch.setattr(indexed.preflight, "PROJECT", source)
     monkeypatch.setattr(indexed.build_index, "verify_index_bytes", lambda *a, **kw: index)
     monkeypatch.setattr(indexed.build_index, "verify_index", lambda *a, **kw: index)
     monkeypatch.setattr(indexed.preflight.skills, "verify", lambda *a, **kw: {})
+    monkeypatch.setattr(indexed, "operator_tools", lambda: {"preflight.py": "fixture hash"})
+    monkeypatch.setattr(indexed, "runtime", lambda: {"python": "fixture"})
     calls = []
 
     def preflight(*args, derived_out, **kwargs):
         derived_out.mkdir()
         (derived_out / "core.ttl").write_bytes(b"# derived")
-        (derived_out / "profile.json").write_bytes(b"{}")
+        (derived_out / "projection-config.json").write_bytes(b"{}")
+        row = {"path": "core.ttl", "sha256": digest(b"# derived"), "module": "core", "source": source_name,
+               "sourceSha256": digest(b"# source"), "graph": graph}
         proof = {"sourceIndexSha256": ("0" * 64 if change == "preflight-index"
                                       else digest(index_path.read_bytes())),
-                 "skillReceiptSha256": digest(receipt.read_bytes()), "profile": "profile.json",
-                 "profileSha256": digest(b"{}"), "files": [{"path": "core.ttl", "sha256": digest(b"# derived")}],
-                 "phase": "preview"}
+                 "skillReceiptSha256": ("0" * 64 if change == "preflight-receipt" else digest(receipt.read_bytes())),
+                 "profile": "projection-config.json", "profileSha256": digest(b"{}"),
+                 "files": [] if change == "preflight-subset" else [row],
+                 "phase": "issued" if change == "preflight-phase" else "preview",
+                 "sourceCommit": index["commit"], "designExitStatus": 0}
         (derived_out / "derived-inputs.json").write_text(json.dumps(proof), encoding="utf-8")
-        return 0
+        return 1 if change == "preflight-status" else 0
 
     def driver(argv, **kwargs):
         assert argv[-2:] == ["--only", "project,graph-type"]
+        assert Path(argv[2]).read_bytes() == source_tool.read_bytes()
+        assert Path(argv[2]).stat().st_mode & 0o100
+        assert "PYTHONPATH" not in kwargs["env"]
         config_file = Path(argv[4])
         config = json.loads(config_file.read_text(encoding="utf-8"))
         calls.append(config)
@@ -59,6 +88,19 @@ def test_completion_binds_projected_files_to_verified_package(tmp_path, monkeypa
         for name in indexed.OUTPUTS:
             if name != "loadable.nt" or change != "runner-output":
                 (projection / name).write_text(name, encoding="utf-8")
+        derived, = map(Path, config["files"])
+        copied, = map(Path, config["shapes"])
+        (projection / "run-manifest.json").write_text(json.dumps({
+            "mode": "files", "default_shapes": False, "catalogs": [],
+            "data": [] if change == "runner-manifest" else [
+                {"path": str(derived), "sha256": digest(derived.read_bytes()), "graph": graph,
+                 "graph_from": "owl:versionIRI"}],
+            "shapes": [{"path": str(copied), "sha256": digest(copied.read_bytes())}],
+        }), encoding="utf-8")
+        (projection / "projection-manifest.json").write_text(json.dumps({
+            "inputs": {os.path.relpath(derived, projection): digest(derived.read_bytes())},
+            "shapes": {os.path.relpath(copied, projection): digest(copied.read_bytes())},
+        }), encoding="utf-8")
         if change == "runner-config":
             config_file.write_text("{}", encoding="utf-8")
 
@@ -70,10 +112,10 @@ def test_completion_binds_projected_files_to_verified_package(tmp_path, monkeypa
     args = (bundle, index_path, tmp_path / "profile", "https://example.org", robot, out)
     completion = out / "indexed-projection.json"
     if change is not None:
-        with pytest.raises((ValueError, OSError)):
+        with pytest.raises(ValueError, match=message):
             indexed.run(*args, preview=True)
         assert not completion.exists()
-        assert bool(calls) == (change != "preflight-index")
+        assert bool(calls) == change.startswith("runner-")
         return
     indexed.run(*args, preview=True)
     record = json.loads(completion.read_bytes())
@@ -86,3 +128,10 @@ def test_completion_binds_projected_files_to_verified_package(tmp_path, monkeypa
     with pytest.raises(FileExistsError):
         indexed.run(*args, preview=True)
     assert len(calls) == 1
+
+def test_indexed_copy_rejects_changed_package_bytes(tmp_path):
+    (tmp_path / "catalog.ttl").write_bytes(b"changed")
+    output = tmp_path / "copy.ttl"
+    with pytest.raises(ValueError, match="Indexed bytes changed: catalog.ttl"):
+        indexed.checked_copy(tmp_path, "catalog.ttl", digest(b"original"), output)
+    assert not output.exists()

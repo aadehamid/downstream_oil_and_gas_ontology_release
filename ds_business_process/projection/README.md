@@ -71,6 +71,8 @@ uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigrap
     --skolem-authority "$authority" --robot-jar "$robot" --out "$output" --preview
 ```
 
-The command checks the package index, keeps the original catalog and shape records, builds the reversible RDF copy and runs the two file-producing steps. Read `indexed-projection.json` for the source commit, the package and derived-input fingerprints, and the output hashes. The command writes that record after both steps pass. The clean-store load, comparison and reset rehearsal remains outstanding.
+The command copies the verified index to `package-index.json`. It keeps the original manifests, catalogs and shapes under `source-records/` and writes the reversible RDF copy under `derived/`. The two projection steps use that copy with the original shapes.
+
+Read `indexed-projection.json` for the source commit, the input and output hashes, and the tools used. The command writes it after both steps pass and their manifests agree with the selected inputs. A failed run can leave diagnostic files without this record. Use a new directory for each retry. The clean-store load, comparison and reset rehearsal remains outstanding.
 
 The driver writes an advisory statement and an omission list in `projection/graph-type.cypher`. It generates that file without sending the statement to Neo4j. Applying graph types requires Neo4j Enterprise Edition with Cypher 25. Neo4j introduced graph types in 2026.02 and made them generally available in 2026.06. A graph type constrains only its listed elements. Check the omissions before you rely on a constraint in the graph. [Neo4j Graph Type reference](https://neo4j.com/docs/cypher-manual/25/schema/graph-types/)
