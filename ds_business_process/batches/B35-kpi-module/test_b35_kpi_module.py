@@ -727,7 +727,8 @@ def test_purchase_volume_requires_eligible_sellers_and_physical_purchases(module
     assert not {r["id"] for r in context} & quotes.keys()
     assert all(quotes[row["id"]] == row and b35.checked_passage(row) for row in evidence)
     eia = [row["passage"] for row in evidence if row["url"] == source and row["tier"] == "tier1"]
-    for phrase in ("columns A and E", "columns C and G", "thousands of barrels", "not settled in physical quantities"):
+    for phrase in ("columns A and E", "columns C and G", "thousands of barrels", "not settled in physical quantities",
+                   "for use in the refining operations", "There should be no NGL sold by Refining/Marketing."):
         assert any(phrase in passage for passage in eia), phrase
     assert {str(value) for value in module.objects(measure, DCTERMS.source)} == {
         source,
@@ -1428,7 +1429,7 @@ def test_the_manifest_names_the_core_and_hashes_its_files(outputs):
     assert "Publisher terms govern the quoted passages." in m["quotations"]
     assert "stay outside the package" in m["quotations"]
     for name in ("quotes.csv", "opened-rows.csv", "population-method.csv", "rechecked-rows.csv",
-                 "volume-evidence.csv", "workforce-and-loading-evidence.csv"):
+                 "volume-evidence.csv", "volume-context.csv", "workforce-and-loading-evidence.csv"):
         assert name in m["quotations"]
     assert m["decisions"] == [b35.DECISION, b35.POPULATION_DECISION, b35.VOLUME_DECISION,
                               b35.WORKFORCE_LOADING_DECISION, b35.VOLUME_BOUNDARY_DECISION,
