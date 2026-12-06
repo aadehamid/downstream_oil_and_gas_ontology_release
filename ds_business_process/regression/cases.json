@@ -17,6 +17,7 @@
   },
   "apqc-edition": {
     "modules": ["core"],
+    "default_graph_shapes": ["core"],
     "queries": [
       "q11-apqc-references",
       "q11b-apqc-no-counterpart",

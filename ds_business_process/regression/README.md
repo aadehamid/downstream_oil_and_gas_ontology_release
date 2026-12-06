@@ -8,16 +8,16 @@ For a violation query that should return zero rows, save its column names in the
 
 ## APQC comparison
 
-Q11 uses all 2,012 elements of the APQC Downstream Petroleum Process Classification Framework, edition 7.2.2. The pinned 1.2 workbook's Combined sheet supplies each identifier, name and hierarchy identifier. The survey register records a description difference in that workbook. The replay uses only the three unchanged columns. The replay loads the [attributed edition graph](../batches/B82-apqc-coverage/apqc-elements.ttl) alongside the packaged Core graph. The edition graph stays outside the Core package.
+Q11 uses all 2,012 elements of the APQC Downstream Petroleum Process Classification Framework, edition 7.2.2. The [pinned APQC workbook](../reference/APQC-PCF-Downstream-Petroleum-v7.2.2.xlsx) supplies the identifier, name and hierarchy identifier from its Combined sheet. The [survey register](../foundations/survey-register.md) records the comparison with the 1.2 copy. The replay checks the assembled Core and edition graphs against the packaged Core shapes before running the questions. The replay loads the [attributed edition graph](../batches/B82-apqc-coverage/apqc-elements.ttl) alongside the packaged Core graph. The edition graph stays outside the Core package.
 
-Q11a gives each active process reference with its predicate and decision. A reference can preserve the record of a rejected candidate. Q11b reports an element as uncovered when it has no eligible recorded counterpart. Adoption, comparison marked as a review link, and explicit SKOS exact, close, broad or narrow matches each count toward recorded coverage. The predicate and decision give the kind of relationship. A review link records a comparison. An uncovered element can be outside this ontology's scope. [APQC Downstream Petroleum PCF 7.2.2](https://www.apqc.org/resource-library/resource-listing/apqc-process-classification-framework-pcf-downstream-petroleum-1) · [DCMI References](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/references/) · [SKOS mappings](https://www.w3.org/TR/skos-reference/#mapping)
+Q11a gives each active process reference with its predicate and decision. A reference can preserve the record of a rejected candidate. Q11b reports an element as uncovered when it has no eligible recorded counterpart. Adoption, comparison marked as a review link, and explicit SKOS exact, close, broad or narrow matches each count toward recorded coverage. The predicate and decision give the kind of relationship. The current count includes all links marked for review, including some unsuitable candidates. Treat its results as a list of recorded comparisons. The eligibility review is open. [APQC Downstream Petroleum PCF 7.2.2](https://www.apqc.org/resource-library/resource-listing/apqc-process-classification-framework-pcf-downstream-petroleum-1) · [DCMI References](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/references/) · [SKOS mappings](https://www.w3.org/TR/skos-reference/#mapping)
 
 Q12 shows rejected candidates and decisions that found no candidate. Each row preserves the source property of its note. The [survey register](../foundations/survey-register.md#boundary-notes) explains the hierarchy choices separately.
 
-Refresh or verify the edition graph from the pinned workbook. Its Turtle header includes the APQC and IBM copyright, license and attribution.
+Verify the edition graph from the pinned workbook. Set `core_turtle` to the Core Turtle file from the selected package. The check compares its APQC records with the edition. The edition graph carries the APQC and IBM copyright, license and attribution.
 
 ```sh usage=ds_business_process/batches/B82-apqc-coverage/build_apqc_elements.py
-uv run --no-project --with rdflib==7.6.0 --with openpyxl==3.1.5 python ds_business_process/batches/B82-apqc-coverage/build_apqc_elements.py --verify
+uv run --no-project --with rdflib==7.6.0 --with openpyxl==3.1.5 python ds_business_process/batches/B82-apqc-coverage/build_apqc_elements.py --verify --core "$core_turtle"
 ```
 
 Use `--write` to rebuild the replay file from that workbook.
