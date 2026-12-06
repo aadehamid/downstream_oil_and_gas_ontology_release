@@ -1,0 +1,37 @@
+# Q08c. Which active Core processes have no recorded input or output data product?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX dprod: <https://www.omg.org/spec/DPROD/>
+PREFIX kind: <https://w3id.org/ds-bp/ontology/concept-kind/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX process: <https://w3id.org/ds-bp/ontology/process/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT DISTINCT ?process ?missing WHERE {
+  GRAPH <https://w3id.org/ds-bp/ontology/modules/core> {
+    ?process a skos:Concept ; skos:inScheme <https://w3id.org/ds-bp/ontology/modules/core> ;
+             dsbp:taxonomyLevel [] .
+    FILTER(isIRI(?process) && STRSTARTS(STR(?process), STR(process:)) &&
+           REGEX(STRAFTER(STR(?process), STR(process:)), "^DSBP-P-[0-9]{6}$"))
+    FILTER NOT EXISTS { ?process owl:deprecated ?inactive . FILTER(?inactive = true) }
+    FILTER NOT EXISTS { ?process dsbp:conceptKind kind:structural-anchor }
+  }
+  VALUES ?missing { dsbp:consumes dsbp:produces }
+  MINUS {
+    VALUES ?missing { dsbp:consumes dsbp:produces }
+    {
+      ?process ?missing ?product .
+    } UNION {
+      ?step a dsbp:ValueStreamProcess ; dsbp:realizes ?process ; ?missing ?product .
+      ?stage a dsbp:Stage ; dsbp:hasProcess ?step .
+      ?stream a dsbp:ValueStream ; dsbp:hasStage ?stage .
+      FILTER(isIRI(?step) && !STRSTARTS(STR(?step), STR(process:)))
+      FILTER NOT EXISTS { ?step owl:deprecated ?inactiveStep . FILTER(?inactiveStep = true) }
+      FILTER NOT EXISTS { ?stage owl:deprecated ?inactiveStage . FILTER(?inactiveStage = true) }
+      FILTER NOT EXISTS { ?stream owl:deprecated ?inactiveStream . FILTER(?inactiveStream = true) }
+    }
+    ?product a dprod:DataProduct .
+    FILTER(isIRI(?product))
+    FILTER NOT EXISTS { ?product owl:deprecated ?inactiveProduct . FILTER(?inactiveProduct = true) }
+  }
+}
+ORDER BY ?process ?missing

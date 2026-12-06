@@ -8,6 +8,7 @@
       "q01b-path-to-root",
       "q02a-no-parent",
       "q02b-children-expected",
+      "q08a-no-planned-flows",
       "q08b-planned-flows",
       "q18-identity-version",
       "q38c-same-name-processes",
@@ -73,13 +74,19 @@
     "queries": [
       "q07a-process-data-products",
       "q07b-no-owning-process",
-      "q08a-no-planned-flows",
       "q59a-declared-input-status-domain"
     ],
     "default_graph_shapes": ["data-product", "value-stream"],
     "fixtures": [
       "batches/B60-data-product/fixtures/data-products.ttl"
     ]
+  },
+  "data-product-flow-coverage": {
+    "modules": ["core", "data-product", "integration", "value-stream"],
+    "named_modules": ["core"],
+    "default_graph_shapes": ["data-product", "value-stream", "integration"],
+    "queries": ["q08c-no-data-product"],
+    "fixtures": ["batches/B60-data-product/fixtures/data-products.ttl"]
   },
   "lane": {
     "modules": [

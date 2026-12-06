@@ -32,9 +32,9 @@ Q38c counts active Core processes and their direct parents for current or former
 
 ## Process inputs and outputs
 
-Q08a lists each missing direction for active Core processes. A named data product counts when the process links to it directly or an active value-stream step that realizes the process links to it. The replay uses synthetic data products. A row shows a missing link in the selected graph.
+Q08a lists active processes missing either planned SIPOC field. It keeps the predecessor's scope, which excludes capability and structural concepts. Q08b reports complete input and output pairs and identifies whether the pair uses the planned SIPOC fields or the current governed flow fields.
 
-Q08b lists processes with text in both their input and output flow fields. That text describes what the process handles. A data product can have its own identity and lifecycle. [Data Product module](../ontology/data-product/README.md)
+Q08c lists missing declarations of named data products. It reads the population from the packaged Core graph and includes eligible capabilities. A named data product counts when Core links to it directly or a placed, active value-stream step realizes Core and links to the product. The replay uses synthetic data products. A row shows a missing link in the selected graph. [Data Product module](../ontology/data-product/README.md)
 
 ## Measure grain
 

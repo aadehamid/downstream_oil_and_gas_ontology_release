@@ -3,8 +3,8 @@
 import json
 
 import pytest
-from rdflib import BNode, Graph, Literal, Namespace, URIRef
-from rdflib.namespace import DCTERMS, OWL, PROV, RDF, SKOS, SH
+from rdflib import BNode, Dataset, Graph, Literal, Namespace, URIRef
+from rdflib.namespace import DCTERMS, OWL, PROV, RDF, SKOS, SH, XSD
 
 import replay_questions as replay
 
@@ -35,35 +35,68 @@ def test_measure_grain_reports_missing_grain_and_preserves_published_text():
 
 
 def test_process_flow_questions_distinguish_named_products_and_flow_text():
-    graph = Graph().parse(data="""
-        @prefix dprod: <https://www.omg.org/spec/DPROD/> .
+    dsbp = Namespace("https://w3id.org/ds-bp/ontology/")
+    process = Namespace("https://w3id.org/ds-bp/ontology/process/")
+    active, capability, spoof, retired = (process[f"DSBP-P-{n:06d}"] for n in range(1, 5))
+    core_iri = dsbp["modules/core"]
+    data = Dataset()
+    core = data.graph(core_iri)
+    core.parse(data="""
         @prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
         @prefix kind: <https://w3id.org/ds-bp/ontology/concept-kind/> .
-        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix p: <https://w3id.org/ds-bp/ontology/process/> .
         @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
         @prefix ex: <https://example.org/flow/> .
-        ex:process a skos:Concept ; dsbp:conceptKind kind:process ;
+        p:DSBP-P-000001 a skos:Concept ; dsbp:conceptKind kind:process ; dsbp:taxonomyLevel 2 ;
             skos:inScheme <https://w3id.org/ds-bp/ontology/modules/core> ;
             dsbp:keyInputFlow "Approved plan"@en ; dsbp:primaryOutputFlow "Schedule"@en ;
-            dsbp:consumes ex:other ; dsbp:produces [ a dprod:DataProduct ] .
-        ex:other a dsbp:Benchmark .
-        ex:step a dsbp:ValueStreamProcess ; dsbp:realizes ex:process ; dsbp:consumes ex:plan .
-        ex:plan a dprod:DataProduct .
-        ex:retiredStep a dsbp:ValueStreamProcess ; dsbp:realizes ex:process ;
-            dsbp:produces ex:plan ; owl:deprecated true .
-        ex:anchor a skos:Concept ; dsbp:conceptKind kind:structural-anchor ;
+            dsbp:plannedInput "Planned input"@en ; dsbp:plannedOutput 2 .
+        p:DSBP-P-000002 a skos:Concept ; dsbp:conceptKind kind:capability ; dsbp:taxonomyLevel 2 ;
+            skos:inScheme <https://w3id.org/ds-bp/ontology/modules/core> ;
+            dsbp:keyInputFlow "Input"@en ; dsbp:primaryOutputFlow "Output"@en .
+        p:DSBP-P-000004 a skos:Concept ; dsbp:taxonomyLevel 2 ;
             skos:inScheme <https://w3id.org/ds-bp/ontology/modules/core> .
-        ex:partial a skos:Concept ; skos:inScheme <https://w3id.org/ds-bp/ontology/modules/core> ;
-            dsbp:keyInputFlow "Approved plan"@en ; dsbp:primaryOutputFlow "   "@en ;
-            dsbp:produces ex:plan .
+        ex:external a skos:Concept ; dsbp:taxonomyLevel 2 ;
+            skos:inScheme <https://w3id.org/ds-bp/ontology/modules/core> .
         """, format="turtle")
-    dsbp = Namespace("https://w3id.org/ds-bp/ontology/")
-    ex = Namespace("https://example.org/flow/")
-    missing_query = (replay.REGRESSION / "queries/q08a-no-planned-flows.rq").read_text()
-    planned_query = (replay.REGRESSION / "queries/q08b-planned-flows.rq").read_text()
+    core.add((retired, OWL.deprecated, Literal("1", datatype=XSD.boolean, normalize=False)))
+    default = data.default_graph
+    default += core
+    default.add((spoof, RDF.type, SKOS.Concept))
+    default.add((spoof, SKOS.inScheme, core_iri))
+    default.add((spoof, dsbp.taxonomyLevel, Literal(2)))
+    default.parse(data="""
+        @prefix dprod: <https://www.omg.org/spec/DPROD/> .
+        @prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+        @prefix p: <https://w3id.org/ds-bp/ontology/process/> .
+        @prefix ex: <https://example.org/flow/> .
+        p:DSBP-P-000001 dsbp:produces [ a dprod:DataProduct ] ; dsbp:consumes ex:other .
+        p:DSBP-P-000002 dsbp:produces ex:plan .
+        p:DSBP-P-000003 a dsbp:ValueStreamProcess ;
+            dsbp:produces ex:plan ; dsbp:realizes p:DSBP-P-000001 .
+        ex:other a dsbp:Benchmark .
+        ex:plan a dprod:DataProduct .
+        ex:stream a dsbp:ValueStream ; dsbp:hasStage ex:stage .
+        ex:stage a dsbp:Stage ; dsbp:hasProcess ex:step, p:DSBP-P-000003 .
+        ex:step a dsbp:ValueStreamProcess ; dsbp:realizes p:DSBP-P-000001 ; dsbp:consumes ex:plan .
+        ex:unplaced a dsbp:ValueStreamProcess ; dsbp:realizes p:DSBP-P-000002 ; dsbp:consumes ex:plan .
+        """, format="turtle")
+    queries = replay.REGRESSION / "queries"
+    planned_gaps = (queries / "q08a-no-planned-flows.rq").read_text()
+    complete = (queries / "q08b-planned-flows.rq").read_text()
+    product_gaps = (queries / "q08c-no-data-product.rq").read_text()
 
-    assert set(graph.query(missing_query)) == {(ex.process, dsbp.produces), (ex.partial, dsbp.consumes)}
-    assert set(graph.query(planned_query)) == {(ex.process,)}
+    assert set(core.query(planned_gaps)) == {(active, dsbp.plannedOutput)}
+    assert set(core.query(complete)) == {
+        (active, Literal("governed flow")), (capability, Literal("governed flow"))
+    }
+    assert set(data.query(product_gaps)) == {(active, dsbp.produces), (capability, dsbp.consumes)}
+    default.add((URIRef("https://example.org/flow/plan"), OWL.deprecated,
+                 Literal("1", datatype=XSD.boolean, normalize=False)))
+    assert set(data.query(product_gaps)) == {
+        (active, dsbp.produces), (active, dsbp.consumes),
+        (capability, dsbp.produces), (capability, dsbp.consumes),
+    }
 
 
 def test_shared_names_keep_lexical_matches_separate_from_asserted_links():
