@@ -63,6 +63,11 @@ def test_dispatch_placement_requires_the_logistics_parent_and_keeps_production_s
     assert exclusions.endswith("in-transit tracking (DSBP-P-000107)")
     assert "\nLoad authorization and confirmation establish the loading record." in loading_scope
 
+    dispatch_parent = graph.value(dispatch, SKOS.broader, any=False)
+    concept = (dispatch_parent, RDF.type, SKOS.Concept)
+    graph.remove(concept)
+    assert dispatch not in {row.process for row in graph.query(query)}
+    graph.add(concept)
     graph.set((dispatch, SKOS.broader, PROCESS["DSBP-P-000863"]))
     assert sorted(list(map(str, row)) for row in graph.query(query)) != expected
 

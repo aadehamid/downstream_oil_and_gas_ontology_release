@@ -11,5 +11,6 @@ SELECT ?process ?label ?parent ?level WHERE {
            skos:prefLabel ?label ;
            skos:broader ?parent ;
            dsbp:taxonomyLevel ?level .
+  ?parent a skos:Concept .
   FILTER NOT EXISTS { ?parent owl:deprecated ?retired . FILTER (?retired = true) }
 }

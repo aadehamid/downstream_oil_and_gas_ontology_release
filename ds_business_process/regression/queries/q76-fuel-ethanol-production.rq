@@ -11,6 +11,7 @@ WHERE {
     ?parent a skos:Concept ; skos:broader ?area .
     ?area a skos:Concept .
     m:DSBP-M-000143 a dsbp:MeasureDefinition ; dsbp:isMeasureOf ?blendingProcess .
+    ?blendingProcess a skos:Concept .
     FILTER NOT EXISTS { p:DSBP-P-000865 owl:deprecated ?retired . FILTER (?retired = true) }
     FILTER NOT EXISTS { ?parent owl:deprecated ?retired . FILTER (?retired = true) }
     FILTER NOT EXISTS { ?area owl:deprecated ?retired . FILTER (?retired = true) }

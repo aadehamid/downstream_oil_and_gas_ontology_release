@@ -88,7 +88,7 @@ def test_the_question_detects_a_blending_measure_attached_to_production(core):
         data.add(retired)
         assert not list(data.query(query)), resource
         data.remove(retired)
-    for term in (PARENT, AREA):
+    for term in (PARENT, AREA, expected[-1]):
         kind = (term, RDF.type, SKOS.Concept)
         data.remove(kind)
         assert not list(data.query(query)), term
