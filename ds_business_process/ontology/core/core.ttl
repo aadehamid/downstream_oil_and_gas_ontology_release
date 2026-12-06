@@ -4530,10 +4530,11 @@ Out of scope: Hedge strategy, authorization, and execution (DSBP-P-000262, DSBP-
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000376> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12942> ;
-    dcterms:source <https://egon.cheme.cmu.edu/Papers/paper_FOCAPO_extended_submittedVersion.pdf>,
-        <https://www.api.org/-/media/files/publications/2025-catalog/03_measurement_2025.pdf> ;
+    dcterms:source <https://www.api.org/-/media/files/publications/2025-catalog/03_measurement_2025.pdf>,
+        <https://www.eia.gov/survey/form/eia_810/instructions.pdf> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000374> ;
     skos:changeNote "B91 corrects source scope under the evidence policy in DSBP-DEC-0002."@en,
+        "B91 narrows public evidence to physical purchasing and stock reporting under DSBP-DEC-0218."@en,
         "Revised by batch B14 under DSBP-DEC-0085."@en,
         "Revised by batch B39 under DSBP-DEC-0114."@en ;
     skos:definition "Monitor and control actual and projected crude and feedstock inventory positions — identifying operating-limit, availability, quality, location, and balance exceptions against refinery requirements and the supply plan, coordinating timely response, and providing reliable current-position information to planning, trading, and logistics."@en ;
@@ -14154,6 +14155,13 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Genesis Energy, L.P., Form 10-K for the fiscal year ended December 31, 2025"@en ;
     dsbp:accessDate "2026-11-30"^^xsd:date .
 
+<https://www.sec.gov/Archives/edgar/data/1035002/000103500223000027/vlo-20221231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Fiscal year ended 2022-12-31"@en ;
+    dcterms:issued "2023-02"^^xsd:gYearMonth ;
+    dcterms:publisher "Valero Energy Corporation"@en ;
+    dcterms:title "Valero Energy Corporation Form 10-K"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
 <https://www.sec.gov/Archives/edgar/data/1323468/000110465926021381/glp-20251231x10k.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001104659-26-021381"@en ;
     dcterms:publisher "Global Partners LP"@en ;
@@ -14195,6 +14203,13 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "REX American Resources Corporation Form 10-K for the fiscal year ended January 31, 2026"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
 
+<https://www.sec.gov/Archives/edgar/data/821483/000082148322000017/parr-20211231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Fiscal year ended 2021-12-31"@en ;
+    dcterms:issued "2022-02"^^xsd:gYearMonth ;
+    dcterms:publisher "Par Pacific Holdings, Inc."@en ;
+    dcterms:title "Par Pacific Holdings, Inc. Form 10-K"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
 <https://www.sec.gov/Archives/edgar/data/821483/000082148324000018/a20240630991earningsreleas.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0000821483-24-000018"@en ;
     dcterms:issued "2024-08-06"^^xsd:date ;
@@ -14207,6 +14222,13 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:issued "2025-11-05"^^xsd:date ;
     dcterms:publisher "CHS Inc."@en ;
     dcterms:title "CHS Inc. Form 10-K for the fiscal year ended August 31, 2025"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.sec.gov/Archives/edgar/data/890447/000158069522000039/ex10-12.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Commencement date 2022-04-01"@en ;
+    dcterms:issued "2022-03"^^xsd:gYearMonth ;
+    dcterms:publisher "Vertex Refining Alabama LLC and Equilon Enterprises LLC"@en ;
+    dcterms:title "Crude Oil Supply Agreement"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/92344/000119312505052213/dex10iib1.htm> a dcterms:BibliographicResource ;
@@ -14292,12 +14314,6 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:publisher "Sunoco Pipeline L.P."@en ;
     dcterms:title "Sunoco Pipeline L.P., Local and Proportional Pipeline Tariff, F.E.R.C. No. 195.19.0"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
-
-<https://egon.cheme.cmu.edu/Papers/paper_FOCAPO_extended_submittedVersion.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Extended conference submission"@en ;
-    dcterms:publisher "Carnegie Mellon University, Department of Chemical Engineering"@en ;
-    dcterms:title "Petroleum Allocation at Petrobras: Mathematical Model and a Solution Algorithm"@en ;
-    dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/adopted> a skos:Concept ;
     skos:definition "The APQC element's text was adopted for the concept."@en ;
@@ -15554,11 +15570,14 @@ Out of scope: Carrier contracting (DSBP-P-000249) | transportation deal capture 
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000374> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12960> ;
-    dcterms:source <https://egon.cheme.cmu.edu/Papers/paper_FOCAPO_extended_submittedVersion.pdf>,
-        <https://www.sciencedirect.com/science/article/pii/S2214716021000129> ;
+    dcterms:source <https://www.sciencedirect.com/science/article/pii/S2214716021000129>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000103500223000027/vlo-20221231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/821483/000082148322000017/parr-20211231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/890447/000158069522000039/ex10-12.htm> ;
     skos:altLabel "Feedstock Supply Position Management"@en ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000359> ;
     skos:changeNote "B91 corrects source scope under the evidence policy in DSBP-DEC-0002."@en,
+        "B91 narrows public evidence to physical purchasing and stock reporting under DSBP-DEC-0218."@en,
         "Revised by batch B14 under DSBP-DEC-0085."@en,
         "Revised by batch B39 under DSBP-DEC-0114."@en ;
     skos:definition "The capability to keep the feedstock supply position sound — buying the crude oil and feedstocks under term supply agreements and other purchases, monitoring and controlling feedstock inventory positions against operating requirements, and assessing and managing the price, supply, and working-capital risk those positions carry — so the refinery is supplied without avoidable risk or trapped capital."@en ;
@@ -16122,12 +16141,6 @@ Out of scope: Staffing, technology, capital, and service-level decisions (Their 
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:title "Refining crude oil: the refining process (Oil and petroleum products explained)"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
-
-<https://www.eia.gov/survey/form/eia_810/instructions.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "OMB No. 1905-0165, expires 2029-07-31"@en ;
-    dcterms:publisher "U.S. Energy Information Administration"@en ;
-    dcterms:title "Form EIA-810, Monthly Refinery Report, Instructions"@en ;
-    dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.epa.gov/emissions-trading> a dcterms:BibliographicResource ;
     dcterms:hasVersion "last updated 2026-09-21"@en ;
@@ -16977,6 +16990,12 @@ Out of scope: Credit-memo and correction issuance (DSBP-P-000633 controlled docu
     dcterms:publisher "U.S. Energy Information Administration (Office of Oil and Gas)"@en ;
     dcterms:title "Refinery Outages: Description and Potential Impact on Petroleum Product Prices"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
+
+<https://www.eia.gov/survey/form/eia_810/instructions.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "OMB No. 1905-0165, expires 2029-07-31"@en ;
+    dcterms:publisher "U.S. Energy Information Administration"@en ;
+    dcterms:title "Form EIA-810, Monthly Refinery Report, Instructions"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.law.cornell.edu/cfr/text/17/229.101> a dcterms:BibliographicResource ;
     dcterms:hasVersion "current text as read on the access date"@en ;

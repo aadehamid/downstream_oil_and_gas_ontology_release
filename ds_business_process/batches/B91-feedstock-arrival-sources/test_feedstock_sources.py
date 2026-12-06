@@ -41,7 +41,9 @@ def test_primary_evidence_supports_feedstock_planning_without_product_terminal_g
     expected = {
         "imo-green-voyage-oil-terminal-call": ("DSBP-P-000373",),
         "src-berth-regulations-2021": ("DSBP-P-000373",),
-        "petrobras-petroleum-allocation": ("DSBP-P-000374", "DSBP-P-000376"),
+        "valero-2022-feedstock-supply": ("DSBP-P-000374",),
+        "par-pacific-2021-refining": ("DSBP-P-000374",),
+        "vertex-equilon-2022-crude-supply": ("DSBP-P-000374",),
     }
     assert set(sources) == set(expected)
     for key, processes in expected.items():
@@ -58,9 +60,13 @@ def test_primary_evidence_supports_feedstock_planning_without_product_terminal_g
         assert graph.value(source, DS.accessDate, any=False) == Literal(row["access_date"], datatype=XSD.date)
         issued = Literal(row["issued"], datatype=XSD.gYearMonth) if row["issued"] else None
         assert graph.value(source, DCTERMS.issued, any=False) == issued
+    inventory = DS["process/DSBP-P-000376"]
+    eia_form = URIRef("https://www.eia.gov/survey/form/eia_810/instructions.pdf")
+    assert (inventory, DCTERMS.source, eia_form) in graph
+    assert (eia_form, RDF.type, DCTERMS.BibliographicResource) in graph
     for process in ("DSBP-P-000373", "DSBP-P-000374", "DSBP-P-000376"):
         assert all(
-            "hm-32." not in str(source)
+            "hm-32." not in str(source) and "paper_FOCAPO" not in str(source)
             for source in graph.objects(DS[f"process/{process}"], DCTERMS.source)
         )
 
@@ -87,6 +93,13 @@ def test_core_changes_only_the_recorded_feedstock_evidence():
         process = DS[f"process/{notation}"]
         assert (process, SKOS.changeNote, note) in new
         new.remove((process, SKOS.changeNote, note))
+        if notation != "DSBP-P-000373":
+            scoped = Literal(
+                "B91 narrows public evidence to physical purchasing and stock reporting under DSBP-DEC-0218.",
+                lang="en",
+            )
+            assert (process, SKOS.changeNote, scoped) in new
+            new.remove((process, SKOS.changeNote, scoped))
         for graph in (old, new):
             graph.remove((process, DCTERMS.source, None))
     for graph in (old, new):

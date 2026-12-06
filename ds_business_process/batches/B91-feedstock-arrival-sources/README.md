@@ -4,7 +4,7 @@ The publisher's overview of HM 32 explicitly excludes the storage and handling o
 
 In Plan Feedstock Arrival, the IMO and Singapore Refining Company documents support berth and cargo coordination before arrival. Core cites the January 2021 edition. The January 2023 edition corroborates the practice and describes the crude jetty and requests estimated arrival time, vessel dimensions, manifold information and cargo quantities. [Singapore Refining Company, Berth Regulations, January 2023, MSP-5.04.03 and MSP-5.05.04](https://src.com.sg/wp-content/uploads/2023/01/SRCBerthRegulations2023.pdf)
 
-In Crude/Feed Supply Management and Manage Feedstock Inventory, the Petrobras paper supports the inventory-planning context and a modeled shortage signal. It leaves contract forms and import approval authority open. [Source scope and passages](../../research/module-coverage-review.md#feedstock-arrival-and-inventory-planning)
+The three operator disclosures corroborate physical purchasing and supply continuity in Crude/Feed Supply Management. EIA-810 Part 5 supports measured custody stocks in Manage Feedstock Inventory within the form's reporting scope. The Petrobras paper remains a research example for a projected shortage. [Source scope and passages](../../research/module-coverage-review.md#cross-company-evidence-for-supply-and-stock-positions)
 
 The removed statements record the earlier citation and editorial wording. The added change notes name the evidence policy in DSBP-DEC-0002. Core keeps the process names, definitions and hierarchy from B90.
 
