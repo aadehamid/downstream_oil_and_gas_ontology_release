@@ -225,7 +225,7 @@ def _derived(cat, lists, terms, intake, report):
                     report.say(f'    Its definition differs: "{_short(term["definition"], 160)}" '
                                "The Domain Owner decides between the two and signs.")
     area = "".join(rules.real_values(answers, "1.1")[:1])
-    selected_step = rules.real_values(answers, "1.3")
+    selected_step = rules.values(answers, "1.3")
     question = "1.3" if selected_step else "1.2"
     process = "".join(rules.real_values(answers, question)[:1])
     by_id = {p["id"]: p for p in lists["processes"]}

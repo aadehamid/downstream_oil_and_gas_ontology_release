@@ -556,8 +556,8 @@ asked_of = ["data-owner"]
 type = "text"
 required = "required"
 why = "One preferred name stops two teams from using two names for one thing."
-feeds = "`skos:prefLabel`. The Architect derives `skos:notation` from it."
-fact = ["F1", "F3"]
+feeds = "`skos:prefLabel`."
+fact = ["F1"]
 
 [[question]]
 id = "2.2"
@@ -614,7 +614,7 @@ type = "long_text"
 required = "required"
 ask_when = [{ question = "4.1", is_not = "no" }]
 why = "The ontology describes the calculation in words. It never calculates."
-feeds = "Contributes to the measure definition and construction evidence."
+feeds = "Supplies the calculation and construction evidence. The Architect records how the measure can be aggregated."
 fact = ["F14"]
 
 [[question]]
@@ -689,7 +689,7 @@ asked_of = ["data-steward"]
 type = "long_text"
 required = "optional"
 why = "We keep the old code, so that people who know the KPI by it can find it."
-feeds = "`skos:note`. The Architect assigns `dcterms:identifier`."
+feeds = "The deployment keeps the existing report or system identifier and maps it to the measure."
 fact = ["F22"]
 
 [[question]]
@@ -773,7 +773,7 @@ rows = 4
 required = "optional"
 why = "A threshold tells the reader when the number needs attention."
 example = "Leave this blank when the deployment has no threshold."
-feeds = "Recorded on the form; the ontology has no place for it yet. The closed shape forbids a value on a measure, so a threshold stays in the form's file."
+feeds = "Record the threshold in the intake for the deployment maintainer."
 fact = []
 
 [[question]]
@@ -1465,7 +1465,7 @@ levels = [0, 6]
 per = "P1"
 required = "optional"
 why = "The parent says where the new entry goes in the tree."
-feeds = "`skos:broader`. A new process or step is numbered under its parent, one level below it."
+feeds = "`skos:broader` links to the parent and its level sets the child level. The maintainer assigns an independent process ID."
 fact = []
 
   [[question.option]]
@@ -1543,7 +1543,7 @@ type = "list"
 rows = 6
 required = "required"
 why = "Every fact added needs a written source."
-feeds = "The note of each new role. For a new process, step or business area, the documents stay in the form's file."
+feeds = "Evidence for the proposed process or role. Cite the supporting publication with `dcterms:source` when adopting the term."
 fact = []
 
 [[question]]
@@ -2036,16 +2036,6 @@ status = "required"
 supplied_by = ["2.2"]
 
 [[fact]]
-id = "F3"
-name = "Short key"
-property = "`skos:notation`, exactly one"
-module = "kpi"
-status = "required"
-supplied_by = ["2.1"]
-derived = true
-note = "Derived from the name."
-
-[[fact]]
 id = "F4"
 name = "Place in the measure list"
 property = "`skos:inScheme` and `skos:topConceptOf` `dsbp:Measures`, `rdf:type`"
@@ -2112,10 +2102,10 @@ note = "Assign the next approved DSBP-M identifier."
 [[fact]]
 id = "F11"
 name = "Where the source says it"
-property = "`dcterms:bibliographicCitation`, at most one"
-module = "kpi"
-status = "usual"
-supplied_by = ["3.5", "4.6"]
+property = "The evidence record holds the page, section or other locator."
+module = "intake"
+status = "evidence for authoring"
+supplied_by = ["3.5"]
 
 [[fact]]
 id = "F12"
@@ -2129,7 +2119,7 @@ supplied_by = ["1.2", "1.3", "6.2"]
 id = "F13"
 name = "Roles that use it"
 property = "Audience information in the intake record."
-module = "kpi"
+module = "intake"
 status = "usual"
 supplied_by = ["6.1"]
 note = "Review role-specific deployment use separately from the KPI definition."
@@ -2137,10 +2127,19 @@ note = "Review role-specific deployment use separately from the KPI definition."
 [[fact]]
 id = "F14"
 name = "How it is formed"
-property = "`dsbp:constructionKind` and relevant component or documented formula evidence."
+property = "`dsbp:constructionKind`, exactly one. Record component or formula evidence where supported."
 module = "kpi"
-status = "usual"
-supplied_by = ["3.1", "3.2"]
+status = "required"
+supplied_by = ["3.1"]
+
+[[fact]]
+id = "F32"
+name = "Additivity"
+property = "`dsbp:additivity`, exactly one. The profile requires non-additive for a ratio."
+module = "kpi"
+status = "required"
+supplied_by = []
+note = "Before authoring, use the calculation, grain and population to establish where values can be summed."
 
 [[fact]]
 id = "F31"
@@ -2162,7 +2161,7 @@ supplied_by = ["3.8"]
 id = "F16"
 name = "What it is compared against"
 property = "Comparison context in the intake record."
-module = "kpi"
+module = "intake"
 status = "usual"
 supplied_by = ["3.4"]
 
@@ -2170,7 +2169,7 @@ supplied_by = ["3.4"]
 id = "F17"
 name = "Closest published measure"
 property = "A comparison publication for review. Cite the source if it defines the adopted measure."
-module = "kpi"
+module = "evidence review"
 status = "usual"
 supplied_by = ["5.4"]
 
@@ -2209,8 +2208,8 @@ supplied_by = ["2.3", "2.4", "3.5"]
 [[fact]]
 id = "F22"
 name = "An ID another asset gives it"
-property = "`skos:note`, at most one"
-module = "kpi"
+property = "A deployment mapping from the report or system ID to the measure."
+module = "deployment"
 status = "optional"
 supplied_by = ["3.6"]
 
@@ -2231,7 +2230,7 @@ property = "A `dsbp:MeasureLink` on a step, with `dsbp:measure`, `dsbp:relations
 module = "value-stream"
 status = "optional"
 supplied_by = ["6.3", "6.4", "6.5"]
-note = "The value-stream builder reads the link from the process authority's files, which change by proposal."
+note = "The value-stream maintainer reviews the proposed link and its evidence."
 
 [[fact]]
 id = "F25"
@@ -2261,7 +2260,7 @@ supplied_by = ["6.6"]
 [[fact]]
 id = "F28"
 name = "Market series behind it"
-property = "`dsbp:seriesOf` and `dsbp:priceOf`. Market indicators only"
+property = "`dsbp:seriesOf` and `dsbp:priceOf`. For applicable market measures"
 module = "market-data"
 status = "outside this form"
 supplied_by = ["6.7"]

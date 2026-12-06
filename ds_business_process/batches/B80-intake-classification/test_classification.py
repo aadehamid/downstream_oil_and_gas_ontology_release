@@ -28,6 +28,12 @@ def test_catalogue_classifies_by_nature_role_and_process():
     facts = {fact["id"]: fact for fact in cat.facts}
     assert len(facts) == len(cat.facts)
     assert facts["F28"]["name"] == "Market series behind it"
+    assert [fact["id"] for fact in cat.facts if "`skos:notation`" in fact["property"]] == ["F10"]
+    assert facts["F11"]["module"] == "intake"
+    assert facts["F14"]["status"] == "required" and facts["F14"]["supplied_by"] == ["3.1"]
+    assert facts["F31"]["supplied_by"] == ["3.2"]
+    assert facts["F32"]["status"] == "required" and "`dsbp:additivity`" in facts["F32"]["property"]
+    assert "closed shape" not in cat.by_id["3.12"]["feeds"]
     assert facts[CLASSIFICATION.DIRECTION_FACT]["supplied_by"] == [CLASSIFICATION.DIRECTION]
     assert "4.3" not in cat.by_id
     answers = {"4.1": "yes", CLASSIFICATION.MEASURE_NATURE: CLASSIFICATION.MARKET}
@@ -137,6 +143,8 @@ def test_measured_process_compares_with_the_selected_step_and_other_uses():
     message = "The measured process cannot also be an explicit process the measure informs."
     assert CLASSIFICATION.answer_errors(dict(response, **{"6.2": [PROCESS]}), []) == [message]
     assert CLASSIFICATION.answer_errors(dict(response, **{"1.3": ""}), []) == [message]
+    assert not CLASSIFICATION.answer_errors(dict(response, **{"1.3": "@not-in-list"}), [])
+    assert CLASSIFICATION.answer_errors(dict(response, **{"1.3": "@not-in-list", "6.2": [PROCESS]}), []) == [message]
 
 
 def test_check_rejects_multiple_natures_and_unknown_roles():

@@ -133,8 +133,10 @@ def apply(base):
     old["1.2"]["text"] = "Which process in that area uses the measure?"
     old["1.2"]["why"] = "Name the use described in the request."
     old["1.3"].update(narrow_by="1.1", effective_area_only=True)
-    for key in ("1.2", "1.3", "6.2"):
+    old["1.2"]["feeds"] = "Identifies the context. If no step is supplied, use `dsbp:informsProcess` for a distinct process that uses the measure."
+    for key in ("1.3", "6.2"):
         old[key]["feeds"] = "`dsbp:informsProcess` when this process uses the measure and differs from the measured process."
+    for key in ("1.2", "1.3", "6.2"):
         old[key]["operational_process"] = True
     for key in ("T6", "D8"):
         old[key]["operational_process"] = True
@@ -195,7 +197,8 @@ def answer_errors(answers, _processes):
         if role and not role.startswith("@") and (index >= len(reasons) or len(reasons[index]) < 10):
             errors.append(f"Give a reason of at least 10 characters for role {index + 1}.")
     measured = set(rules.real_values(answers, MEASURED_PROCESS))
-    step_or_process = rules.real_values(answers, "1.3") or rules.real_values(answers, "1.2")
+    context_field = "1.3" if rules.values(answers, "1.3") else "1.2"
+    step_or_process = rules.real_values(answers, context_field)
     context = set(step_or_process + rules.real_values(answers, "6.2"))
     if measured & context:
         errors.append("The measured process cannot also be an explicit process the measure informs.")
