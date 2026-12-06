@@ -7,8 +7,9 @@ Release 1.0 is in development. The [release goal](GOAL.md) defines the checks an
 ## Use the ontology
 
 - Open `viewer/index.html` or `horoi_viewer/index.html` in an assembled bundle. Both pages work offline and show which packages and source commit they use. [Viewer guide](batches/B69-offline-viewer/README.md)
-- Browse the modules to find the graph that owns a term, check its dependencies, and find the relevant competency questions. [Module guide](ontology/MODULES.md)
-- Open the browser form or Excel workbook in the bundle's `intake/` folder to request a measure or ontology change. The intake guide explains the form, evidence and example answers. [Intake guide](intake/README.md)
+- Browse the modules to find the graph that owns a term and check its dependencies. [Module guide](ontology/MODULES.md)
+- Open the browser form or Excel workbook in the bundle's `intake/` folder to request a measure or ontology change. The offline form guide explains how to complete it. The build guide explains how to rebuild the pack, validate answers and run its examples. [Form guide](intake/how-to-use-the-form.html) · [Intake build](intake/README.md)
+- List the competency questions or run an individual question against the selected packages. [Competency regression guide](regression/README.md)
 - Use Logical Model for entities, attributes and declared keys. A deployment keeps its original source export and owns its links to business terms and implementation. [Logical Model guide](ontology/logical-model/README.md)
 
 ## What the bundle contains
@@ -19,22 +20,27 @@ Release 1.0 is in development. The [release goal](GOAL.md) defines the checks an
 | `preview-index.json` | The file inventory and source commit for a preview. The release process uses a reviewed `package-index.json` for a candidate. |
 | `viewer/` and `horoi_viewer/` | The two offline viewers. Horoi's licence and notice sit beside its page. |
 | `intake/` | The browser form, workbook, answer schema, and guides for users and architects. |
-| `projection/offline/` | The retained inference output and its build receipt when the projection rehearsal has passed. |
+| `projection/offline/` | The retained inference output and its build receipt from the file-only projection run. |
 | `skills/` | The reusable method, review and operator files selected by the skill-bundle receipt. |
+| Skills source receipt in the migration folder | The pinned source commit, file hashes and modes for the staged skills. The current receipt is marked as a preview. |
 | `APQC-NOTICE.txt` | Attribution and licence notice for the APQC process classification material. |
 
-The RDF packages are the reference copy. A store holds a validated copy or projection of those packages. The [projection guide](projection/README.md) covers the file-only RDF and property graph preparation. Neo4j and Fuseki load, comparison and reset still need a clean rehearsal. The release owner runs the first Databricks load in the target environment after release approval.
+The RDF packages are the reference copy. A store holds a validated copy or projection of those packages. The [projection guide](projection/README.md) covers the file-only RDF and property graph preparation. The live loaders, store settings, comparisons and reset steps still need migration and a clean rehearsal. The 1.0 operator handout, update guide, store runbook and open-items guide are also pending. The release owner runs the first Databricks load in the target environment after release approval.
 
 ## Build and check a preview
 
-Use a clean checkout of the source commit, Git and uv. The assembly instructions pin the Python dependencies. The assembly checks the module packages and the combined shapes. The replay checks the selected graphs against the saved competency answers. Both steps run without a graph store. [Assembly and replay commands](batches/B72-release-package-inputs/README.md)
+Use a clean checkout of the source commit, Git, uv and Python 3.11 or later. Keep store settings, credentials and run outputs outside the source checkout and assembled bundle. The assembly instructions pin the Python dependencies. The assembly checks the module packages and the combined shapes. The replay checks the selected graphs against the saved competency answers. Both steps run without a graph store. [Assembly and replay commands](batches/B72-release-package-inputs/README.md)
 
-After assembly, use the [viewer build](batches/B69-offline-viewer/README.md), [intake build](intake/README.md), [skill staging](batches/B71-skill-bundle/README.md) and [file-only projection](projection/README.md) instructions for the supplementary files. The projection guide gives the Java and ROBOT requirements for its run.
+The preview assembler writes `preview-index.json`. Pass that index and `--preview` to the [viewer builds](batches/B69-offline-viewer/README.md), [intake builds](intake/README.md) and [file-only projection and retention](projection/README.md). For the projection, use the Java and pinned ROBOT version documented in that guide. Stage the skills first from a separate checkout of the maintained skills repository at the pinned commit. Copy the staged skills and the matching receipt into the preview. The four retained tools from the predecessor still need a rehearsal. [Skill staging](batches/B71-skill-bundle/README.md)
 
-From the source checkout, use `scripts/check-dsbp.sh` for changes confined to `ds_business_process/` and `scripts/check.sh` for the full repository check. Run the complete release checks on the final source commit. The source checkout includes the protected predecessor needed by the migration tests. [Release checks](validation/README.md)
+Use the [dependency report](batches/B72-release-package-inputs/README.md#check-the-impact-of-a-module-change) to see which packages a module change affects. Follow the lane selected by `scripts/lane.sh`. The full lane covers changes outside the ontology folder, shared batch machinery and pytest configuration. Run the complete release checks on the final source commit. The source checkout includes the protected predecessor needed by the migration tests. [Release checks](validation/README.md)
 
 ## Change the ontology
 
 Start with the [build and vocabulary guides](best-practices/README.md) and the current [module guide](ontology/MODULES.md). Record the evidence, the expected result, and the question that checks it. Each batch under `batches/` keeps its expected changes and validation alongside the implementation. Link changes to the [decision register](registers/decision-register.md) and the [migration ledgers](migration/). Send release decisions and guide defects to the release owner.
 
-The reference term namespace uses `https://w3id.org/ds-bp/ontology/`. The reference identifiers stay stable through changes of label or placement. The [projection guide](projection/README.md) records how the file-only run represents them. The [source register](registers/sources.md) lists the sources, their publishers, and the flags that still need attention. Module manifests and the bundle notices record licence terms.
+The reference term namespace uses `https://w3id.org/ds-bp/ontology/`. These working identifiers establish term identity. The release owner approves namespace hosting. The identifiers stay stable through changes of label or placement.
+
+The [source inventory](registers/sources.csv) lists the publications and publishers. The [source summary](registers/sources.md) explains the remaining flags. Module graphs carry the rights statements and the bundle includes the APQC and viewer notices. [Rights check](batches/B75-release-rights/README.md)
+
+Working research cited under `research/` stays in the project's working files because it discusses the internal 1.2 baseline. The reference graphs carry the public sources the build uses. The definition batch includes its company-neutral [evidence register](batches/B5-definitions/changes.csv).
