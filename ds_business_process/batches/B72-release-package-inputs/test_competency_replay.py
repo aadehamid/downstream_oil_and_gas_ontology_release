@@ -3,7 +3,7 @@
 import json
 
 import pytest
-from rdflib import Graph, Literal, URIRef
+from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import OWL, RDF, SKOS
 
 import replay_questions as replay
@@ -35,6 +35,50 @@ def test_core_identity_question_requires_one_coherent_module_version():
     assert list(graph.query(query)) == [(identity, notation, module)]
     graph.add((module, OWL.versionIRI, released))
     assert not list(graph.query(query))
+
+
+def test_apqc_queries_share_the_core_process_and_publication_boundary():
+    graph = Graph().parse(data="""
+        @prefix ex: <https://example.org/apqc-control/> .
+        @prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+        @prefix mod: <https://w3id.org/ds-bp/ontology/modules/> .
+        @prefix src: <https://w3id.org/ds-bp/ontology/source/> .
+        @prefix decision: <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/> .
+        @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+        @prefix dcterms: <http://purl.org/dc/terms/> .
+        ex:process skos:inScheme mod:core ;
+            dsbp:taxonomyLevel 2, 3 ;
+            dcterms:references ex:matched, ex:otherEdition ;
+            dsbp:apqcMappingDecision decision:rejected ;
+            skos:editorialNote "Different scope"@en .
+        ex:withoutNote skos:inScheme mod:core ;
+            dsbp:taxonomyLevel 3 ;
+            dsbp:apqcMappingDecision decision:no-candidate .
+        ex:nonProcess skos:inScheme mod:core ;
+            dcterms:references ex:gap ;
+            dsbp:apqcMappingDecision decision:rejected .
+        ex:matched a dcterms:BibliographicResource ;
+            dcterms:isPartOf src:apqc-pcf-7.2.2 ; dcterms:identifier "1" .
+        ex:gap a dcterms:BibliographicResource ;
+            dcterms:isPartOf src:apqc-pcf-7.2.2 ; dcterms:identifier "2" .
+        ex:otherEdition a dcterms:BibliographicResource ;
+            dcterms:isPartOf ex:anotherEdition ; dcterms:identifier "3" .
+    """, format="turtle")
+    fixture = Namespace("https://example.org/apqc-control/")
+    decision = Namespace("https://w3id.org/ds-bp/ontology/apqc-mapping-decision/")
+    expected = {
+        "q11-apqc-references": {(fixture.process, fixture.matched, Literal("1"))},
+        "q11b-apqc-no-counterpart": {(fixture.gap, Literal("2"))},
+        "q12-apqc-divergence": {
+            (fixture.process, decision.rejected, Literal("Different scope", lang="en")),
+            (fixture.withoutNote, decision["no-candidate"], None),
+        },
+    }
+    for question, rows in expected.items():
+        query = (replay.REGRESSION / f"queries/{question}.rq").read_text()
+        actual = list(graph.query(query))
+        assert len(actual) == len(rows)
+        assert set(actual) == rows
 
 
 def test_registry_refuses_duplicate_queries_and_missing_answers(tmp_path):

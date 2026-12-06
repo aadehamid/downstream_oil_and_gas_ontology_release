@@ -1,0 +1,15 @@
+# Which recorded APQC v7.2.2 elements have no reference from any Core process?
+# This covers the APQC element records shipped with Core.
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX mod: <https://w3id.org/ds-bp/ontology/modules/>
+PREFIX src: <https://w3id.org/ds-bp/ontology/source/>
+
+SELECT DISTINCT ?element ?id WHERE {
+  ?element a dcterms:BibliographicResource ;
+    dcterms:isPartOf src:apqc-pcf-7.2.2 ; dcterms:identifier ?id .
+  FILTER NOT EXISTS {
+    ?process skos:inScheme mod:core ; dsbp:taxonomyLevel ?level ; dcterms:references ?element .
+  }
+}

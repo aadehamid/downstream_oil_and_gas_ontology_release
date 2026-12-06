@@ -27,8 +27,8 @@ Before a question is locked, every list of values a question names (fields, cate
 10. Which processes realize capability C or take part in value stream V?
 
 ## V. Framework alignment
-11. Which processes reference APQC element E, and which APQC elements have no counterpart?
-12. Where does the reference deliberately depart from APQC, and why (boundary notes)?
+11. Which Core processes reference APQC element E? Which APQC elements recorded in Core have no reference from a Core process?
+12. Which Core mapping decisions reject an APQC match or record no candidate? What boundary notes does Core give for those decisions?
 
 ## VI. Shared meaning
 13. What is a concept, as against a named measure or a report?

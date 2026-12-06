@@ -8,6 +8,9 @@
       "q01b-path-to-root",
       "q02a-no-parent",
       "q02b-children-expected",
+      "q11-apqc-references",
+      "q11b-apqc-no-counterpart",
+      "q12-apqc-divergence",
       "q18-identity-version"
     ]
   },

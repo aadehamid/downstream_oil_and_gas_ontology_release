@@ -1,0 +1,12 @@
+# Which Core mapping decisions reject an APQC match or record no candidate?
+# Show the editorial note where Core records one.
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX mod: <https://w3id.org/ds-bp/ontology/modules/>
+PREFIX decision: <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/>
+
+SELECT DISTINCT ?process ?decision ?note WHERE {
+  ?process skos:inScheme mod:core ; dsbp:taxonomyLevel ?level ; dsbp:apqcMappingDecision ?decision .
+  VALUES ?decision { decision:rejected decision:no-candidate }
+  OPTIONAL { ?process skos:editorialNote ?note }
+}

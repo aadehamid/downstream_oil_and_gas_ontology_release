@@ -1,0 +1,12 @@
+# Which Core processes reference recorded elements of APQC Downstream Petroleum PCF v7.2.2?
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX mod: <https://w3id.org/ds-bp/ontology/modules/>
+PREFIX src: <https://w3id.org/ds-bp/ontology/source/>
+
+SELECT DISTINCT ?process ?element ?id WHERE {
+  ?process skos:inScheme mod:core ; dsbp:taxonomyLevel ?level ; dcterms:references ?element .
+  ?element a dcterms:BibliographicResource ;
+    dcterms:isPartOf src:apqc-pcf-7.2.2 ; dcterms:identifier ?id .
+}
