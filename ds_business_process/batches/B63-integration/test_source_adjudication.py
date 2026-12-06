@@ -1,12 +1,13 @@
 """Exercise the recovered authority rule against the selected working modules."""
 
 import csv
+import json
 from pathlib import Path
 
 from pyoxigraph import RdfFormat, Store
 from pyshacl import validate
 from rdflib import Graph, Literal, Namespace
-from rdflib.namespace import DCTERMS, SH
+from rdflib.namespace import DCTERMS, RDF, SH
 
 
 HERE = Path(__file__).resolve().parent
@@ -95,3 +96,30 @@ def test_typical_kpi_placements_preserve_relation_and_role():
     }
     graph.remove((measure, DS.measureRole, DS["measure-role/typical-kpi"]))
     assert all(row.measure != measure for row in graph.query(query))
+
+
+def test_concept_placement_keeps_data_products_and_benchmark_paths_distinct():
+    regression = PROJECT / "regression"
+    case = json.loads((regression / "cases.json").read_text(encoding="utf-8"))["concept-placement"]
+    data = Graph()
+    for name in case["modules"]:
+        data.parse(PROJECT / "ontology" / name / f"{name}.ttl")
+    for fixture in case["fixtures"]:
+        data.parse(PROJECT / fixture)
+    for name in case["default_graph_shapes"]:
+        shapes = Graph().parse(PROJECT / "ontology" / name / f"{name}-shapes.ttl")
+        conforms, _, report = validate(data, shacl_graph=shapes, inference="none")
+        assert conforms, report
+
+    query = (regression / "queries/q37b-concept-placement.rq").read_text(encoding="utf-8")
+    with (regression / "answers/q37b-concept-placement.csv").open(newline="", encoding="utf-8") as stream:
+        expected = [tuple(row.values()) for row in csv.DictReader(stream)]
+    actual = [tuple(str(term) if term is not None else "" for term in row) for row in data.query(query)]
+    assert sorted(actual) == sorted(expected)
+    store = Store()
+    store.load(data.serialize(format="nt"), format=RdfFormat.N_TRIPLES)
+    assert sorted(tuple(term.value if term is not None else "" for term in row) for row in store.query(query)) == sorted(expected)
+
+    measure = DS["measure/DSBP-M-000032"]
+    data.remove((measure, RDF.type, DS.MeasureDefinition))
+    assert {row.relation for row in data.query(query)} == {DS.consumes, DS.produces}

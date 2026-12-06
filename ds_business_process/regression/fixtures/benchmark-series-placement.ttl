@@ -1,0 +1,29 @@
+# A synthetic deployment uses the published crack-spread measure in a local study.
+@prefix ex: <https://example.org/dsbp/concept-placement/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+ex:marginStudy a dsbp:ValueStream ;
+    skos:prefLabel "Synthetic margin study"@en ;
+    skos:notation "TEST-MARGIN-STUDY" ;
+    dsbp:usesCapabilityInStream <https://w3id.org/ds-bp/ontology/capability/commercial-risk-position-management> ;
+    dsbp:hasStage ex:analysisStage .
+
+ex:analysisStage a dsbp:Stage ;
+    skos:prefLabel "Margin analysis"@en ;
+    skos:notation "TEST-MARGIN-STAGE" ;
+    dsbp:sequence 1 ;
+    dsbp:hasProcess ex:marginReview .
+
+ex:marginReview a dsbp:ValueStreamProcess ;
+    skos:prefLabel "Review market indicators"@en ;
+    skos:notation "TEST-MARGIN-REVIEW" ;
+    dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/commercial-risk-position-management> ;
+    dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000404> ;
+    dsbp:measureLink ex:indicator .
+
+ex:indicator a dsbp:MeasureLink ;
+    dsbp:measure <https://w3id.org/ds-bp/ontology/measure/DSBP-M-000032> ;
+    dsbp:relationship <https://w3id.org/ds-bp/ontology/measure-relationship/informs> ;
+    dcterms:bibliographicCitation "U.S. Energy Information Administration, 3:2:1 Crack Spread, used in this synthetic example." .

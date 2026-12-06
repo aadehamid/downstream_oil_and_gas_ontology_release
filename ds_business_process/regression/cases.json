@@ -137,6 +137,15 @@
       "batches/B63-integration/fixtures/source-adjudication.ttl"
     ]
   },
+  "concept-placement": {
+    "modules": ["core", "data-product", "integration", "kpi", "market-data", "value-stream"],
+    "default_graph_shapes": ["data-product", "integration", "value-stream"],
+    "queries": ["q37b-concept-placement"],
+    "fixtures": [
+      "batches/B60-data-product/fixtures/data-products.ttl",
+      "regression/fixtures/benchmark-series-placement.ttl"
+    ]
+  },
   "reference-placement": {
     "modules": [
       "core", "data-product", "integration", "kpi", "lane", "logical-model", "market-data",
