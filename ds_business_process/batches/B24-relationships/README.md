@@ -55,3 +55,5 @@ V5 stays at 4: the new sources' addresses and titles name companies, as a cited 
 - V5 stays at 4; checks V2 (with the term, source and fact maps) to V4 and V6 to V8 pass, V2 fails with B23's fact map, and the taxonomy gate holds.
 - The README, `PLAN.md`, the decision row, BUILD-STATUS and the dated notes in B22's README state the facts and the figures, each figure computed from the data: the held facts from `dispositions.csv` less `restored.csv`, the register's rows and citations from `registers/sources.csv`, the triples and processes from the built core, and `PLAN.md`'s tables from `dispositions.csv` and the core's hierarchy.
 - The release files are what `build_candidate.py` writes, byte for byte. (Note of 2026-12-01: batch B25's test takes that comparison over, DSBP-DEC-0096, and this test keeps the rest.)
+
+The historical citation counts read the four source-register fields in [source-register-snapshot.csv](source-register-snapshot.csv), captured from commit `054ab917f5c921898afcec25bc36887a099f0ab8`.

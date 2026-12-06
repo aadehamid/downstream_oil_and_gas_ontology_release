@@ -73,3 +73,5 @@ V5 falls from 669 to 13: the 656 records' IRI failures go, and none is new.
 - Checks V2 (with the term, source and fact maps) to V4 and V6 to V8 pass, V7 with the removals list and failing on exactly those 639 without it, and V8 with the reasoner when Java is installed. The taxonomy gate holds with B21's known failures, unchanged.
 - The README, the decision row, BUILD-STATUS and the earlier batches' dated notes state these figures, each computed from the data.
 - The release files, the fact map, the removals list and `dispositions.csv` among them, equal a fresh build, byte for byte, the core is still written with the `dsbp:` prefix, and B3's old approved list is gone (taken over from B21's test; note of 2026-12-01: B23's test takes over the release files, DSBP-DEC-0094, and this test keeps `dispositions.csv` and B3's approved list).
+
+The historical citation counts read the four source-register fields in [source-register-snapshot.csv](source-register-snapshot.csv), captured from commit `6c02e9bb5eea5f33a2ebd8188455446ec54fea9a`.

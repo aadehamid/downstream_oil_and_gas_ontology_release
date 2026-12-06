@@ -40,9 +40,6 @@ from rdflib import RDF, Literal, URIRef
 from rdflib.namespace import DCTERMS, SKOS
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
-from historical_inputs import B22_COMMIT, source_rows  # noqa: E402
-
 sys.path.insert(0, str(HERE.parents[1] / "validation"))
 import dsbp_checks as d  # noqa: E402
 
@@ -342,7 +339,8 @@ def row(ident: str) -> str:
 
 def register_figures(graph) -> tuple[int, int, int]:
     """Count rows, citations and flags in the source register as B22 left it."""
-    rows = source_rows(B22_COMMIT)
+    with (HERE / "source-register-snapshot.csv").open(newline="", encoding="utf-8") as stream:
+        rows = list(csv.DictReader(stream))
     cited = set(graph.objects(None, DCTERMS.source))
     citing_rows = sum(any(URIRef(address) in cited for address in (r["address"], *r["also_cited_as"].split()))
                       for r in rows)

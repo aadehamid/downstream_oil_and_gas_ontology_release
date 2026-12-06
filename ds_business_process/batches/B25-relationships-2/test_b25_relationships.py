@@ -35,9 +35,6 @@ from rdflib import RDF, Literal, URIRef
 from rdflib.namespace import DCTERMS, SKOS
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
-from historical_inputs import B26_COMMIT, source_rows  # noqa: E402
-
 sys.path.insert(0, str(HERE.parents[1] / "validation"))
 import dsbp_checks as d  # noqa: E402
 
@@ -349,7 +346,8 @@ def counts(built, restored):
     """The figures the records state, each read from the data."""
     with DISPOSITIONS.open(newline="", encoding="utf-8") as fh:
         held = [r for r in csv.DictReader(fh) if r["disposition"] == "held"]
-    register = source_rows(B26_COMMIT, LATER)
+    with (HERE / "source-register-snapshot.csv").open(newline="", encoding="utf-8") as stream:
+        register = list(csv.DictReader(stream))
     new = [r for r in register if r["listed_in"] == LISTED_IN]
     g = built[0]
     cited = {str(source) for source in g.objects(None, DCTERMS.source)}

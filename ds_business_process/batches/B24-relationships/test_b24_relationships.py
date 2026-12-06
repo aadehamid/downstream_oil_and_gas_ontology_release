@@ -37,9 +37,6 @@ from rdflib import RDF, Literal, URIRef
 from rdflib.namespace import DCTERMS, SKOS
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
-from historical_inputs import B26_COMMIT, source_rows  # noqa: E402
-
 sys.path.insert(0, str(HERE.parents[1] / "validation"))
 import dsbp_checks as d  # noqa: E402
 
@@ -311,8 +308,6 @@ DISPOSITIONS = HERE.parent / "B22-fact-dispositions" / "dispositions.csv"
 LISTED_IN = "batches/B24-relationships/sources.csv"
 # the register as this batch left it: the rows a later batch's list added are left out (batch B25, DSBP-DEC-0096,
 # adds 4, which cite no row of this batch's or an earlier list; batch B26, DSBP-DEC-0097, adds 2 more, which do not either)
-LATER = ("batches/B25-relationships-2/sources.csv", "batches/B26-relationship-vocabulary/sources.csv")
-
 CQ39 = ("dependsOnOutputOf", "informedBy")  # with triggeredBy, which has no held fact
 
 
@@ -342,7 +337,8 @@ def counts(built, restored):
     with DISPOSITIONS.open(newline="", encoding="utf-8") as fh:
         dispositions = list(csv.DictReader(fh))
     held = [r for r in dispositions if r["disposition"] == "held"]
-    register = source_rows(B26_COMMIT, LATER)
+    with (HERE / "source-register-snapshot.csv").open(newline="", encoding="utf-8") as stream:
+        register = list(csv.DictReader(stream))
     new = [r for r in register if r["listed_in"] == LISTED_IN]
     g = built[0]
     cited = set(g.objects(None, DCTERMS.source))

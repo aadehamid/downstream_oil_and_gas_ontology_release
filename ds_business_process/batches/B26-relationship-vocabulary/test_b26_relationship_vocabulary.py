@@ -35,9 +35,6 @@ from rdflib import RDF, RDFS, Literal, URIRef
 from rdflib.namespace import DCTERMS, OWL, SKOS
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
-from historical_inputs import B26_COMMIT, source_rows  # noqa: E402
-
 sys.path.insert(0, str(HERE.parents[1] / "validation"))
 import dsbp_checks as d  # noqa: E402
 
@@ -318,8 +315,6 @@ def test_the_built_core_passes_v8(built):
 # The record: every figure computed from the data ----------------------------------------------------------------------
 
 NUM = r"(?<![\d,])(\d[\d,]*)(?![\d,])"
-LATER = ()
-
 LISTED_IN = "batches/B26-relationship-vocabulary/sources.csv"
 
 
@@ -341,7 +336,8 @@ def row(ident: str) -> str:
 
 @pytest.fixture(scope="module")
 def counts(b25, built, terms):
-    register = source_rows(B26_COMMIT, LATER)
+    with (HERE / "source-register-snapshot.csv").open(newline="", encoding="utf-8") as stream:
+        register = list(csv.DictReader(stream))
     new = [r for r in register if r["listed_in"] == LISTED_IN]
     g = built[0]
     procs = d.processes(g)
