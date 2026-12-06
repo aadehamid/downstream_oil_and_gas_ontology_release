@@ -199,6 +199,7 @@ def all_pages():
     process_run.update(guide="ds_business_process/ontology/MODULES.md", legacy_decision_nav=False)
     out.append(process_run)
     for source, lead in {
+        "foundations/competency-questions.md": "Read the acceptance questions and the scope of the deployment regressions.",
         "regression/README.md": "Run the saved competency questions against an assembled package.",
         "validation/SHACL.md": "Check the release and its combined package shapes.",
         "projection/README.md": "Check the selected packages against the Neo4j projection design rules.",

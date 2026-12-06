@@ -4,7 +4,7 @@ Status: 61 questions locked on 2026-11-27 by the owner (DSBP-DEC-0044, Step 1, p
 
 The locked questions are the acceptance test for DS_Business_Process: if the ontology cannot answer one, the ontology is incomplete, not the question. The Step 11 regression will run each locked question as SPARQL. A held question joins the test, and may support a design choice, only once it is locked; a moved question does neither.
 
-Questions 1 to 55 carry over 1.2's 55 locked questions (`business_architecture/ontology/competency-questions.md` on `kpi-store/1.2`), with the same numbers. Where 1.2's wording named one company's systems, tools or data, the change is noted. Questions 56 to 70 are new, for an industry reference.
+Questions 1 to 55 carry over 1.2's 55 locked questions (`business_architecture/ontology/competency-questions.md` on `kpi-store/1.2`), with the same numbers. Where 1.2's wording named one company's systems, tools or data, the change is noted. Questions 56 to 70 add industry reference coverage. The predecessor's questions 56 and 57 carry over as Q71 and Q72 below. Q71 also retains the predecessor's replacement-cycle check.
 
 Before a question is locked, every list of values a question names (fields, categories, roles) needs a standard or 3 or more independent companies behind it, as any reference term does (DSBP-DEC-0002). Where a question names values without that evidence yet, it is marked *(Evidence needed)*. Questions 20 and 22 carried 1.2 assumptions (party-role functions, loading authorization) and were locked once their evidence was cited (DSBP-DEC-0059 and 0060). Questions 41 to 43 and 50 carried one too (about AI agents), had no such evidence cited, and were moved to the company layer (DSBP-DEC-0061).
 
