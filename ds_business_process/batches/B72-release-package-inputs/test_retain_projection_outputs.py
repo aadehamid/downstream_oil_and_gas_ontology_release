@@ -10,9 +10,15 @@ from rdflib.namespace import RDF
 import retain_projection_outputs as retention
 
 
+DRIVER_BYTES = f'ROBOT_SHA256 = "{"b" * 64}"\n'.encode()
+SKILL_RECEIPT = retention.build_index.document_bytes({
+    "files": [{"path": retention.indexed.DRIVER, "sha256": sha256(DRIVER_BYTES).hexdigest()}],
+})
+
+
 @pytest.fixture
 def receipt_only(monkeypatch):
-    monkeypatch.setattr(retention, "verify_selection", lambda *args, **kwargs: b"skill receipt")
+    monkeypatch.setattr(retention, "verify_selection", lambda *args, **kwargs: SKILL_RECEIPT)
 
 
 def make_receipt(root):
@@ -20,13 +26,13 @@ def make_receipt(root):
         "preview": True, "commit": "a" * 40, "inputs": [],
         "packageRecords": {"core": {"shapes": {"path": "releases/core/shapes.ttl", "sha256": "b" * 64}}},
     }).encode()
-    skill = b"skill receipt"
+    skill = SKILL_RECEIPT
     source = root / "migration"
     source.mkdir()
     (source / "skills-source.json").write_bytes(skill)
     driver = root / retention.indexed.DRIVER
     driver.parent.mkdir(parents=True)
-    driver.write_text(f'ROBOT_SHA256 = "{"b" * 64}"\n')
+    driver.write_bytes(DRIVER_BYTES)
     path = root / retention.DESTINATION
     path.mkdir(parents=True)
     inferred = f"<urn:s> <{RDF.type}> <urn:o> .\n".encode()
@@ -35,7 +41,7 @@ def make_receipt(root):
         "phase": "preview", "sourceCommit": "a" * 40,
         "derivedInputsSha256": "b" * 64, "runConfigSha256": "b" * 64, "robotSha256": "b" * 64,
         "runtime": {"java": ["java version"], **{key: "test" for key in retention.RUNTIME_FIELDS - {"java"}}},
-        "operatorTools": {"driver.py": "b" * 64},
+        "operatorTools": dict.fromkeys(retention.indexed.operator_tool_paths(), "b" * 64),
         "sourceIndexSha256": sha256(index).hexdigest(),
         "skillReceiptSha256": sha256(skill).hexdigest(),
         "packageRecords": {"source-records/releases/core/shapes.ttl": "b" * 64},
@@ -67,6 +73,7 @@ def test_retained_files_are_checked_and_a_missing_folder_is_unresolved(tmp_path,
     ("outputs", {"../unexpected": "b" * 64}, "complete offline output set"),
     ("robotSha256", "c" * 64, "differs from the staged driver pin"),
     ("runtime", {}, "incomplete tool or input provenance"),
+    ("operatorTools", {"unrecognized.py": "a" * 64}, "incomplete tool or input provenance"),
     ("storeReport", {}, "complete, canonical"),
 ])
 def test_retained_projection_rejects_changed_proof(tmp_path, receipt_only, key, value, message):
@@ -180,11 +187,11 @@ def test_transfer_checks_the_recorded_plan_and_rdf_in_a_moved_run(tmp_path, monk
     receipt["outputs"]["projection/projection-manifest.json"] = write("projection/projection-manifest.json", project)
     receipt["outputs"]["projection/inferred.nt"] = write("projection/inferred.nt", inferred)
     write("package-index.json", index_bytes)
-    write("skills-source.json", b"skill receipt")
+    write("skills-source.json", SKILL_RECEIPT)
     write(retention.RECEIPT, receipt)
     index_path = release / "preview-index.json"
     index_path.write_bytes(index_bytes)
-    monkeypatch.setattr(retention, "verify_selection", lambda *args, **kwargs: b"skill receipt")
+    monkeypatch.setattr(retention, "verify_selection", lambda *args, **kwargs: SKILL_RECEIPT)
     monkeypatch.setattr(retention.indexed, "operator_tools", lambda: receipt["operatorTools"])
     saved = release / retention.DESTINATION
     for child in saved.iterdir():

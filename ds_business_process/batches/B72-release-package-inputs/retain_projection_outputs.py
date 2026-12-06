@@ -41,7 +41,8 @@ def read_receipt(data):
             or not all(isinstance(runtime[key], str) and runtime[key] for key in RUNTIME_FIELDS - {"java"})
             or not isinstance(runtime["java"], list) or not runtime["java"]
             or not all(isinstance(line, str) and line for line in runtime["java"])
-            or not isinstance(tools, dict) or not tools or not all(map(digest, tools.values()))):
+            or not isinstance(tools, dict) or tools.keys() != indexed.operator_tool_paths().keys()
+            or not all(map(digest, tools.values()))):
         raise ValueError("The offline projection receipt has incomplete tool or input provenance.")
     return receipt
 
@@ -122,7 +123,7 @@ def verified_retained(release, index_bytes, *, preview=False):
     receipt = read_receipt(build_index.read_package_file(release, receipt_path))
     skill = verify_selection(release, index_bytes, preview=preview)
     outputs = verify_receipt(receipt, index_bytes, skill)
-    verify_robot_pin(release, receipt)
+    verify_robot_pin(release, receipt, skill)
     inferred = build_index.read_package_file(release, inferred_path)
     if sha256(inferred).hexdigest() != outputs[f"projection/{INFERRED}"]:
         raise ValueError("Retained inferred RDF differs from the recorded offline output.")
@@ -131,9 +132,12 @@ def verified_retained(release, index_bytes, *, preview=False):
     return {path: path for path in (receipt_path, inferred_path)}
 
 
-def verify_robot_pin(release, receipt):
+def verify_robot_pin(release, receipt, skill):
     """Read the pinned jar digest from the staged driver without executing it."""
     script = build_index.read_package_file(release, indexed.DRIVER)
+    hashes = [item["sha256"] for item in json.loads(skill)["files"] if item["path"] == indexed.DRIVER]
+    if hashes != [sha256(script).hexdigest()]:
+        raise ValueError("The offline driver bytes differ from its staged skill receipt.")
     assignments = [node.value for node in ast.parse(script).body if isinstance(node, ast.Assign)
                    and any(isinstance(target, ast.Name) and target.id == "ROBOT_SHA256" for target in node.targets)]
     if (len(assignments) != 1 or not isinstance(assignments[0], ast.Constant)
@@ -141,7 +145,7 @@ def verify_robot_pin(release, receipt):
         raise ValueError("The recorded ROBOT checksum differs from the staged driver pin.")
 
 
-def verify_working_evidence(run, release, index_bytes, receipt):
+def verify_working_evidence(run, release, index_bytes, receipt, skill):
     """Verify the full evidence chain before copying the two release artifacts."""
     def checked(name, expected):
         content = build_index.read_package_file(run, name)
@@ -151,7 +155,7 @@ def verify_working_evidence(run, release, index_bytes, receipt):
 
     if receipt["operatorTools"] != indexed.operator_tools():
         raise ValueError("The offline run used different source-checkout projection tools.")
-    verify_robot_pin(release, receipt)
+    verify_robot_pin(release, receipt, skill)
     index = json.loads(index_bytes)
     proof = json.loads(checked("derived/derived-inputs.json", receipt["derivedInputsSha256"]))
     indexed.verify_derived_selection(
@@ -205,8 +209,12 @@ def verify_working_evidence(run, release, index_bytes, receipt):
             or config_bytes != build_index.document_bytes(expected)):
         raise ValueError("The recorded run configuration differs from the file-only plan.")
 
-    project = indexed.verify_driver_inputs(run / "projection", list(derived), list(shapes),
-                                           derived | shapes, graph_names, recorded_folder=recorded_folder)
+    def read_manifest(path):
+        name = path.relative_to(run).as_posix()
+        return checked(name, receipt["outputs"][name])
+
+    project = indexed.verify_driver_inputs(run / "projection", list(derived), list(shapes), derived | shapes,
+                                           graph_names, recorded_folder=recorded_folder, read_manifest=read_manifest)
     inferred = checked(f"projection/{INFERRED}", receipt["outputs"][f"projection/{INFERRED}"])
     loadable = checked("projection/loadable.nt", receipt["outputs"]["projection/loadable.nt"])
     if (project["input_fingerprint"] != sha256(loadable + inferred).hexdigest()
@@ -247,7 +255,7 @@ def retain(run, release, index_path, *, preview=False):
     for name, digest in (receipt["packageRecords"] | outputs).items():
         if sha256(build_index.read_package_file(run, name)).hexdigest() != digest:
             raise ValueError(f"Offline run file differs from the recorded bytes: {name}")
-    inferred = verify_working_evidence(run, release, index_bytes, receipt)
+    inferred = verify_working_evidence(run, release, index_bytes, receipt, skill)
     destination = release / DESTINATION
     for protected in (preflight.PROJECT.parent, run):
         build_index.protect_output_paths([destination], (), protected)

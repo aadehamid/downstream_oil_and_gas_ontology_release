@@ -29,12 +29,16 @@ def checked_copy(root, name, expected, destination):
         stream.write(content)
 
 
-def operator_tools():
-    """Identify source-checkout code separately from the indexed package commit."""
+def operator_tool_paths():
+    root = Path(__file__).resolve().parents[3]
     paths = [Path(__file__), Path(preflight.__file__), Path(preflight.derived.__file__),
              Path(build_index.__file__), Path(build_index.selector.__file__), Path(preflight.skills.__file__)]
-    root = preflight.PROJECT.parent
-    return {path.relative_to(root).as_posix(): sha256(build_index.read_regular(path)).hexdigest() for path in paths}
+    return {path.resolve().relative_to(root).as_posix(): path for path in paths}
+
+
+def operator_tools():
+    """Identify source-checkout code separately from the indexed package commit."""
+    return {name: sha256(build_index.read_regular(path)).hexdigest() for name, path in operator_tool_paths().items()}
 
 
 def runtime():
@@ -43,10 +47,11 @@ def runtime():
             **{name: version(name) for name in ("rdflib", "pyshacl", "pyoxigraph")}}
 
 
-def verify_driver_inputs(folder, files, shapes, hashes, graph_names, *, recorded_folder=None):
+def verify_driver_inputs(folder, files, shapes, hashes, graph_names, *, recorded_folder=None, read_manifest=None):
     """Compare the driver's recorded graph identities and bytes to the actual selection."""
-    run = json.loads(build_index.read_regular(folder / "run-manifest.json"))
-    project = json.loads(build_index.read_regular(folder / "projection-manifest.json"))
+    read_manifest = read_manifest or build_index.read_regular
+    run = json.loads(read_manifest(folder / "run-manifest.json"))
+    project = json.loads(read_manifest(folder / "projection-manifest.json"))
     recorded_folder = recorded_folder or folder
 
     def recorded(path):
