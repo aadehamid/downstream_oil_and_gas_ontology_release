@@ -4,6 +4,8 @@ The reference ontology uses RDF as its master format. The Neo4j projection uses 
 
 The [reference profile](reference-profile.json) lists the required ends for each qualified record it checks. The profile uses the exact-one endpoints from the Market Data and Party shapes for series legs, party roles, party relationships and site brand assignments (DSBP-DEC-0177). It also uses the Party and Technical Graph shapes for customer classifications, reported measures and check observations (DSBP-DEC-0182).
 
+The profile reads the object class for `consumes` and `produces` from the pinned Data Product shape. The checker verifies that the active shape targets all subjects of each link and requires an IRI of the expected class. It checks the types already in the RDF graph and leaves the global ranges absent (DSBP-DEC-0186).
+
 Use an assembled bundle with its [staged skill files and receipt](../batches/B71-skill-bundle/README.md). Run this command from the source checkout. Set `preview` to the assembled preview folder.
 
 ```sh usage=ds_business_process/batches/B72-release-package-inputs/projection_preflight.py

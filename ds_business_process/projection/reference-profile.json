@@ -107,5 +107,15 @@
       ]
     }
   ],
-  "release_exceptions": {}
+  "release_exceptions": {},
+  "shape_object_targets": {
+    "dsbp:consumes": {
+      "shape": "https://w3id.org/ds-bp/ontology/modules/data-product/shapes/ProcessDataProductLinks",
+      "class": "dprod:DataProduct"
+    },
+    "dsbp:produces": {
+      "shape": "https://w3id.org/ds-bp/ontology/modules/data-product/shapes/ProcessDataProductLinks",
+      "class": "dprod:DataProduct"
+    }
+  }
 }

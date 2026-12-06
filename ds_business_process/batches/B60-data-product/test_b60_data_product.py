@@ -526,3 +526,46 @@ def test_declared_product_links_preserve_core_and_product_types_after_rdfs():
     for product in (example.directlyOwned, example.declaredInputProduct):
         assert (product, RDF.type, SKOS.Concept) not in graph
     assert (dsbp.feeds, RDFS.domain, dsbp.ValueStreamProcess) in graph
+
+
+def test_projection_checks_the_selected_data_product_shape_without_range_inference(monkeypatch):
+    import json
+
+    from pyshacl import validate
+    from rdflib.namespace import SH
+
+    monkeypatch.syspath_prepend(str(ROOT / "skills/ontology-to-lpg/scripts"))
+    import check_projection_rules as rules
+
+    project = ROOT / "ds_business_process"
+    ontology = project / "ontology"
+    dsbp = Namespace("https://w3id.org/ds-bp/ontology/")
+    dprod = Namespace("https://www.omg.org/spec/DPROD/")
+    example = Namespace("https://example.org/data-product-fixture/")
+    data = Graph()
+    for name in ("core", "value-stream", "data-product"):
+        data.parse(ontology / name / f"{name}.ttl")
+    data.parse(HERE / "fixtures/data-products.ttl")
+    shapes = Graph().parse(ontology / "data-product/data-product-shapes.ttl")
+    cfg = rules.Config(json.loads((project / "projection/reference-profile.json").read_bytes()))
+    assert set(cfg.shape_targets) == {dsbp.consumes, dsbp.produces}
+
+    process = URIRef("https://w3id.org/ds-bp/ontology/process/DSBP-P-000840")
+    product = example.declaredInputProduct
+    data.add((product, RDF.type, dprod.DataProduct))
+    for predicate in sorted(cfg.shape_targets):
+        assert not list(data.objects(predicate, RDFS.range))
+        data.add((process, predicate, product))
+    assert validate(data, shacl_graph=shapes, inference="none")[0]
+    assert not rules.check_shape_object_targets(data, shapes, cfg)
+
+    parent, _ = cfg.shape_targets[dsbp.consumes]
+    prop = next(prop for prop in shapes.objects(parent, SH.property)
+                if (prop, SH.path, dsbp.consumes) in shapes)
+    incomplete_shape = shapes + Graph()
+    incomplete_shape.remove((prop, SH["class"], None))
+    assert len(rules.check_shape_object_targets(data, incomplete_shape, cfg)) == 1
+
+    data.remove((product, RDF.type, dprod.DataProduct))
+    assert not validate(data, shacl_graph=shapes, inference="none")[0]
+    assert len(rules.check_shape_object_targets(data, shapes, cfg)) == 2
