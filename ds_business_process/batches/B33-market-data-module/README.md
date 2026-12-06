@@ -8,7 +8,7 @@ The working graph distinguishes market observations, their price basis and prici
 
 ## Build the current package
 
-The predecessor builder and its test suite stay in the protected 1.2 tree under DSBP-DEC-0197. They use the 1.2 tables, company recipes and pricing view bindings. For the current package, edit the committed [Market Data graph and shapes](../../ontology/market-data/README.md), then run the [assembly and replay](../B72-release-package-inputs/README.md). The tests here check published recipes, source records, pricing locations and observations. The predecessor working graph and four content tables still need migration dispositions.
+The predecessor builder and its test suite stay in the protected 1.2 tree under DSBP-DEC-0197. They use the 1.2 tables, company recipes and pricing view bindings. For the current package, edit the committed [Market Data graph and shapes](../../ontology/market-data/README.md), then run the [assembly and replay](../B72-release-package-inputs/README.md). The tests here check published recipes, source records, pricing locations and observations. The predecessor working graph and the benchmark, series and market price tables still need migration dispositions.
 
 ## Issued assessment versions
 
@@ -60,3 +60,11 @@ Perplexity Context checked the publisher terms and the quotation headers. The EI
 The matching EIA spot profile keeps the December 2 access date of its registered methodology. Use the [source register](../../registers/sources.csv). Apply each example to the definition and method its publisher describes.
 
 The replay checks a sparse observation, spot and futures observations, and a simple differential. Each complete record names a quotation profile with its own evidence and the same price definition, source and methodology version as the observation. The negative tests change those bindings and also check missing descriptors, a currency that does not apply, and the marker evidence. The nonmonetary case is synthetic and tests the reference profile’s applicability flag. BLS describes a producer price index for regular gasoline and explains how its index levels use a base period of 100. That is an example of a price statistic expressed as an index. [BLS Producer Price Index FAQ](https://www.bls.gov/ppi/faqs/questions-and-answers.htm) The assessed time, delivery period and publication time stay distinct. Licensed numeric values remain in their source systems.
+
+## Pricing locations and refinery portfolios
+
+The term map accounts for all nine rows in the predecessor regions table. Three groups describe one company's refining portfolio. The original group definitions and facility lists stay in the protected predecessor. Four pricing labels keep their current public-source definitions for the U.S. Gulf Coast, Chicago, Group 3 at Tulsa and Los Angeles.
+
+The September 2026 OPIS methodology gives separate FOB delivery locations for Portland gasoline and diesel and for Seattle gasoline. Both locations sit under the Pacific Northwest pricing area. The migration carries the geography and leaves the original crack-spread series for review with the series table. [OPIS U.S. Refined Products Market Methodology, pp. 7–8](https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf)
+
+Utah uses the Salt Lake City and Cedar City terminals' prices for branded regular unleaded motor fuel with 10 percent ethanol and a Reid vapor pressure of 9.0. Its calculation uses the daily average net closing prices for the two locations. The Salt Lake City concept carries the gasoline rack location. OPIS separately lists the city for calculated delivered spot jet fuel. [Utah Code Section 59-13-102(21)](https://le.utah.gov/xcode/Title59/Chapter13/C59-13-S102_2026050620260506.pdf) · [OPIS U.S. Refined Products Market Methodology, p. 21](https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf)

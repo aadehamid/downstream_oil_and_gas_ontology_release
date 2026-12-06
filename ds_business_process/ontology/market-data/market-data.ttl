@@ -826,6 +826,8 @@ dsbp:MarketRegions a skos:ConceptScheme ;
         <https://w3id.org/ds-bp/ontology/region/la>,
         <https://w3id.org/ds-bp/ontology/region/mont-belvieu>,
         <https://w3id.org/ds-bp/ontology/region/new-york-harbor>,
+        <https://w3id.org/ds-bp/ontology/region/pnw>,
+        <https://w3id.org/ds-bp/ontology/region/slc>,
         <https://w3id.org/ds-bp/ontology/region/st-james-la>,
         <https://w3id.org/ds-bp/ontology/region/usgc>, <https://w3id.org/ds-bp/ontology/region/argus-usgc-waterborne>, <https://w3id.org/ds-bp/ontology/region/argus-colonial-pasadena>,
         <https://w3id.org/ds-bp/ontology/region/opis-group-3-central-oklahoma> .
@@ -1259,3 +1261,41 @@ dsbp:differentialMarker a owl:ObjectProperty ;
     skos:notation "opis-chicago-wolverine" ;
     skos:prefLabel "OPIS Wolverine Pipeline origin"@en ;
     skos:broader <https://w3id.org/ds-bp/ontology/region/chicago> .
+
+<https://le.utah.gov/xcode/Title59/Chapter13/C59-13-S102_2026050620260506.pdf> a dcterms:BibliographicResource ;
+    dcterms:title "Utah Code Section 59-13-102"@en ;
+    dcterms:publisher "Utah State Legislature"@en ;
+    dcterms:hasVersion "Effective May 6, 2026"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://w3id.org/ds-bp/ontology/region/pnw> a skos:Concept ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf> ;
+    skos:definition "The Pacific Northwest pricing area that includes the Portland and Seattle delivery locations used in OPIS refined product assessments."@en ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:notation "pnw"^^xsd:string ;
+    skos:prefLabel "Pacific Northwest refined products market"@en ;
+    skos:topConceptOf dsbp:MarketRegions .
+
+<https://w3id.org/ds-bp/ontology/region/opis-portland> a skos:Concept ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf> ;
+    skos:definition "The FOB Portland delivery location for OPIS Pacific Northwest gasoline and diesel assessments."@en ;
+    skos:broader <https://w3id.org/ds-bp/ontology/region/pnw> ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:notation "opis-portland"^^xsd:string ;
+    skos:prefLabel "OPIS Portland gasoline and diesel delivery location"@en .
+
+<https://w3id.org/ds-bp/ontology/region/opis-seattle> a skos:Concept ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf> ;
+    skos:definition "The FOB Seattle delivery location for OPIS gasoline assessments of product originating from Olympic Pipeline."@en ;
+    skos:broader <https://w3id.org/ds-bp/ontology/region/pnw> ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:notation "opis-seattle"^^xsd:string ;
+    skos:prefLabel "OPIS Seattle gasoline delivery location"@en .
+
+<https://w3id.org/ds-bp/ontology/region/slc> a skos:Concept ;
+    dcterms:source <https://le.utah.gov/xcode/Title59/Chapter13/C59-13-S102_2026050620260506.pdf> ;
+    skos:definition "The Salt Lake City terminal pricing location used in the Utah statutory average for regular unleaded motor fuel sold at the rack."@en ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:notation "slc"^^xsd:string ;
+    skos:prefLabel "Salt Lake City gasoline rack pricing location"@en ;
+    skos:topConceptOf dsbp:MarketRegions .

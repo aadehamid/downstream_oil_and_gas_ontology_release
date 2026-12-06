@@ -5,6 +5,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
+import subprocess
 
 import pytest
 from pyshacl import validate
@@ -226,6 +227,54 @@ def test_market_term_dispositions_match_the_candidate_for_reviewed_rows(frozen_m
         for triple in baseline.triples((URIRef(row["baseline_iri"]), None, None)):
             reviewed.add(triple)
     assert module_moved(reviewed, rows, market_graph(), [], namespace) == []
+
+
+def test_region_migration_accounts_for_every_predecessor_row():
+    predecessor = subprocess.check_output(
+        ["git", "--no-replace-objects", "show",
+         "ddf6b68b614c8ae5cdaeb935fe435562bf2678d0:business_architecture/ontology/market-data/regions.csv"],
+        cwd=PROJECT.parent, text=True,
+    )
+    company = {row["slug"] for row in csv.DictReader(predecessor.splitlines()) if row["scheme"] == "refining"}
+    public = {row["slug"] for row in csv.DictReader(predecessor.splitlines()) if row["scheme"] == "market"}
+    assert company == {"gulf-coast", "mid-continent", "west-coast"}
+    assert public == {"usgc", "chicago", "group-3", "la", "pnw", "slc"}
+    namespace = "https://w3id.org/mpc/ontology/modules/market-data/region/"
+    mapped = [
+        row for row in read_map(PROJECT / "migration/market-data-term-map.csv")
+        if row["baseline_iri"].startswith(namespace)
+    ]
+    assert len(mapped) == len(company | public)
+    rows = {row["baseline_iri"].removeprefix(namespace): row for row in mapped}
+    assert rows.keys() == (company | public)
+    graph = market_graph()
+    for slug in company:
+        assert rows[slug]["status"] == "excluded"
+        assert not rows[slug]["new_iri"]
+        assert DS[f"region/{slug}"] not in graph.all_nodes()
+    for slug in public:
+        iri = DS[f"region/{slug}"]
+        assert rows[slug]["status"] == "modified"
+        assert rows[slug]["new_iri"] == str(iri)
+        assert (iri, SKOS.inScheme, DS.MarketRegions) in graph
+        assert list(graph.objects(iri, DCTERMS.source))
+
+
+def test_new_market_locations_keep_delivery_basis_and_market_type():
+    graph = market_graph()
+    pnw, slc = (DS[f"region/{slug}"] for slug in ("pnw", "slc"))
+    portland, seattle = (DS[f"region/{slug}"] for slug in ("opis-portland", "opis-seattle"))
+    assert set(graph.subjects(SKOS.broader, pnw)) == {portland, seattle}
+    assert "FOB Portland" in str(graph.value(portland, SKOS.definition))
+    assert "gasoline and diesel" in str(graph.value(portland, SKOS.definition))
+    assert "FOB Seattle" in str(graph.value(seattle, SKOS.definition))
+    assert "diesel" not in str(graph.value(seattle, SKOS.definition))
+    assert "rack" in str(graph.value(slc, SKOS.definition))
+    for location in (pnw, portland, seattle, slc):
+        assert (location, RDF.type, SKOS.Concept) in graph
+        assert (location, SKOS.inScheme, DS.MarketRegions) in graph
+        assert not list(graph.subjects(DS.region, location))
+        assert not list(graph.objects(location, DS.priceBasis))
 
 
 def test_mont_belvieu_propane_definitions_keep_the_published_locations_distinct():
