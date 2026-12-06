@@ -2,9 +2,8 @@
 
 Use the browser form or Excel workbook to record a measure or request a change to
 the ontology. See the [offline guide](how-to-use-the-form.html) for the steps.
-Build the pack from the 1.0 source and the selected release packages. The
-answer checker still needs the full repository while its 1.2 validation code
-is being migrated.
+Build the pack and check answers from the 1.0 source and the selected release
+packages. Both commands run on local files.
 
 ## Build the pick lists
 
@@ -43,7 +42,7 @@ For a marked file preview, pass `--preview` and select its index. Add `--verify`
 
 ## Check a filled form
 
-Run the checker from the checkout that supplied the form. Pass the assembled bundle as `--source`, with its package index and intake pack. The checker rebuilds the choices from the selected packages and compares them
+Run the checker from the 1.0 source that supplied the form. Pass the assembled bundle as `--source`, with its package index and intake pack. The checker rebuilds the choices from the selected packages and compares them
 with the pack. It then checks the answers, routing and signatures.
 
 ```sh usage=ds_business_process/intake/check_answers.py

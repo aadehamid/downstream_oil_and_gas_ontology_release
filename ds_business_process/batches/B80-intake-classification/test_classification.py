@@ -3,8 +3,8 @@
 from pathlib import Path
 
 from ds_business_process.intake import classification as CLASSIFICATION
-from kpi_store.intake import catalogue, check, page, rules, workbook
-from kpi_store.intake.answers import Intake
+from ds_business_process.intake import catalogue, checker as check, page, rules, workbook
+from ds_business_process.intake.answers import Intake
 
 LEGACY = Path(__file__).resolve().parents[3] / "kpi-intake"
 BASE = "https://w3id.org/ds-bp/ontology/"

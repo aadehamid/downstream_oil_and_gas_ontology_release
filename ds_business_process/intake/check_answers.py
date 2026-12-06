@@ -8,8 +8,7 @@ HERE = Path(__file__).resolve().parent
 if __name__ == "__main__" and not __package__:
     sys.path.insert(0, str(HERE.parents[1]))
 
-from ds_business_process.intake import answers, build_picklists, catalogue, picklist_settings, render_pack
-from kpi_store.intake import check
+from ds_business_process.intake import answers, build_picklists, catalogue, checker, picklist_settings, render_pack
 
 
 def run(file, source, index, pack, *, form=None, preview=False):
@@ -26,7 +25,7 @@ def run(file, source, index, pack, *, form=None, preview=False):
     if verifier.read_regular(pack / picklist_settings.FILE) != picklist_settings.dumps(data).encode("utf-8"):
         raise ValueError("Rebuild the intake pack. Its pick lists differ from the selected packages and settings.")
     intake = answers.read(file, cat, data["lists"], form)
-    return check.check(cat, data, intake)
+    return checker.check(cat, data, intake)
 
 
 def main(argv=None):

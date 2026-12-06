@@ -63,7 +63,7 @@ def test_offline_form_and_workbook_share_the_release_choices(tmp_path, monkeypat
 @pytest.mark.parametrize("format", ["json", "xlsx"])
 def test_check_command_checks_the_same_workflow_in_both_formats(tmp_path, monkeypatch, capsys, format):
     from ds_business_process.intake import check_answers
-    from kpi_store.intake import picklists, workbook
+    from ds_business_process.intake import picklist_settings, workbook
 
     cat = classification.apply(catalogue.load(render_pack.HERE))
     example = render_pack.HERE / "examples" / "sample-blend-planning.process-map-request.json"
@@ -99,7 +99,7 @@ def test_check_command_checks_the_same_workflow_in_both_formats(tmp_path, monkey
     assert check_answers.main(args) == 1
     assert "Architect has not signed" in capsys.readouterr().out
 
-    (pack / picklists.FILE).write_text("{}", encoding="utf-8")
+    (pack / picklist_settings.FILE).write_text("{}", encoding="utf-8")
     with pytest.raises(SystemExit) as stale:
         check_answers.main(args)
     assert stale.value.code == 2
@@ -107,15 +107,15 @@ def test_check_command_checks_the_same_workflow_in_both_formats(tmp_path, monkey
 
 
 def test_retired_answers_and_malformed_deployment_names_receive_findings():
-    from kpi_store.intake import check
+    from ds_business_process.intake import checker
 
     cat = classification.apply(catalogue.load(render_pack.HERE))
     data = {"lists": {name: [] for name in cat.ontology_lists}}
     request = answers.Intake(form="reference-item", answers={"R2": "table", "R1": "operations.fuels.blend"})
-    report = check.check(cat, data, request)
+    report = checker.check(cat, data, request)
     assert not any("R1" in line for line in report.blocking)
     request.answers.update({"R1": "blend", "4.5": "yes"})
-    report = check.check(cat, data, request)
+    report = checker.check(cat, data, request)
     assert any("R1" in line and "catalog.schema.table" in line for line in report.blocking)
     assert any("4.5 is not an answer field" in line for line in report.blocking)
 
@@ -201,3 +201,21 @@ def test_measure_examples_use_selected_package_records_and_keep_roles_in_order()
     measures[1]["informs"] = []
     with pytest.raises(ValueError, match="does not inform the configured example process"):
         measure_examples.build(spec, cat, selection)
+
+
+def test_new_module_checker_rejects_circular_broader_terms():
+    from ds_business_process.intake import checker
+
+    cat = classification.apply(catalogue.load(render_pack.HERE))
+    data = {"lists": {name: [] for name in cat.ontology_lists}}
+    example = render_pack.HERE / "examples/sample-equipment-terms.new-module.json"
+    request = answers.read_json(example)
+    assert checker.check(cat, data, request).complete
+
+    request.answers["N7"][0] = "Pump"
+    report = checker.check(cat, data, request)
+    assert not report.complete
+    assert report.blocking == [
+        'N7: the chain of broader terms of "Rotating equipment" comes back to "Rotating equipment". '
+        'Give the chain a term at the top'
+    ]
