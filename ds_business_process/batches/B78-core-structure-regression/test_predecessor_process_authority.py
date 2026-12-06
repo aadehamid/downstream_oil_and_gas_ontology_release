@@ -420,3 +420,47 @@ def test_the_archived_classification_questions_have_traceable_decisions(predeces
     decisions = (PROJECT / "registers/decision-register.md").read_text(encoding="utf-8")
     for decision in ("0020", "0028", "0114", "0117", "0129"):
         assert f"| DSBP-DEC-{decision} |" in decisions
+
+
+def test_process_map_field_migration_covers_every_archived_field(predecessor_processes, moved_planning_rows):
+    """Check the schema inventory and the three fields outside the cohort-specific tests."""
+    expected_fields = {
+        "name", "level", "id", "children", "description", "deprecated", "officeLane",
+        "openDecisions", "raci", "sioc", "systems", "jobAidNeeded", "regionalNuance", "variants",
+        "renewablesSpecific", "salesforce", "financeFunction",
+    }
+    assert {key for _, node, _ in predecessor_processes for key in node} == expected_fields
+    current_tree = json.loads((PROJECT / "process-authority" / TREE).read_text(encoding="utf-8"))
+    active = {row["iri"]: row for _, row in located_nodes(current_tree)}
+    core = Graph().parse(PROJECT / "ontology/core/core.ttl")
+    counts = Counter()
+    for pointer, old, mapped in predecessor_processes:
+        archived_id = mapped["baseline_iri"]
+        active_id = mapped["new_iri"]
+        if "deprecated" in old:
+            assert old["deprecated"] is True and archived_id.endswith("/CM-1-1-4-6"), pointer
+            assert mapped["status"] == "excluded" and not active_id, pointer
+            assert "DSBP-DEC-0043" in mapped["note"], pointer
+            counts["retired_flag"] += 1
+        if "officeLane" in old:
+            assert active[active_id]["officeLane"] == old["officeLane"], pointer
+            counts["office_lane"] += 1
+        if "description" not in old:
+            continue
+        assert isinstance(old["description"], str) and old["description"].strip(), pointer
+        if archived_id in moved_planning_rows:
+            assert mapped == moved_planning_rows[archived_id] and not active_id, pointer
+            counts["company_description"] += 1
+        elif mapped["status"] == "excluded":
+            assert archived_id.endswith("/CM-1-4") and not active_id, pointer
+            assert "DSBP-DEC-0017" in mapped["note"], pointer
+            counts["excluded_group_description"] += 1
+        else:
+            definition = core.value(URIRef(active_id), SKOS.definition, any=False)
+            assert active[active_id]["description"] == str(definition) and definition, pointer
+            label = "retained_description" if old["description"] == str(definition) else "reference_definition"
+            counts[label] += 1
+    assert counts == {
+        "retired_flag": 1, "office_lane": 7, "company_description": 153, "excluded_group_description": 1,
+        "retained_description": 11, "reference_definition": 42,
+    }
