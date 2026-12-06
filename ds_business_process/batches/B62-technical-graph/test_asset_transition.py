@@ -69,6 +69,9 @@ def test_asset_links_allow_zero_or_more_values(asset_transition, path, shape):
     (DCTERMS.replaces, EX.currentTable, EX.designatedJob, None, SHP["AssetReplacement-object"], SH.ClassConstraintComponent),
     (DCTERMS.replaces, EX.currentTable, BNode(), DS.Table, SHP["AssetReplacement-object"], SH.NodeKindConstraintComponent),
     (DCTERMS.replaces, EX.designatedJob, EX.previousTable, None, SHP.AssetReplacement, SH.ClassConstraintComponent),
+], ids=[
+    "builder-target-class", "builder-target-iri", "builder-subject-class",
+    "replacement-target-class", "replacement-target-iri", "replacement-subject-class",
 ])
 def test_asset_links_require_named_objects_of_the_expected_kind(
     asset_transition, predicate, subject, value, value_type, source_shape, constraint,
