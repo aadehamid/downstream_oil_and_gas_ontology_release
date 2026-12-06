@@ -1227,10 +1227,13 @@ shp:Measure a sh:NodeShape ; sh:targetClass dsbp:MeasureDefinition ;
     [ sh:path dsbp:directionOfBetter ; sh:maxCount 1 ;
       sh:in ( <{DS}direction/higher-is-better> <{DS}direction/lower-is-better> <{DS}direction/within-range> ) ] ,
     [ sh:path dsbp:isMeasureOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:node shp:Process ] ,
-    [ sh:path dsbp:informsProcess ; sh:node shp:Process ] ,
-    [ sh:path dsbp:hasComponent ; sh:node shp:Component ] ,
+    [ sh:path dsbp:informsProcess ; sh:minCount 0 ; sh:node shp:Process ] ,
+    [ sh:path dsbp:hasComponent ; sh:minCount 0 ; sh:node shp:Component ] ,
     [ sh:path dsbp:publicFormula ; sh:maxCount 1 ; sh:node shp:Formula ] ,
-    [ sh:path dsbp:hasClassification ; sh:node shp:Classification ] ;
+    [ sh:path dsbp:hasClassification ; sh:minCount 0 ; sh:node shp:Classification ] ,
+    [ sh:path dsbp:hasComponentMeasure ; sh:minCount 0 ] ,
+    [ sh:path dsbp:measurePopulation ; sh:minCount 0 ] ,
+    [ sh:path dsbp:notToBeConfusedWith ; sh:minCount 0 ] ;
   sh:sparql shp:typicalKpiDirection , shp:marketNotKpi , shp:classifiedWithReason , shp:baseNoComponents ,
     shp:ratioParts , shp:derivedNotOneRatio , shp:aggregateOneInput , shp:shortcutMatches , shp:noComponentLoop ,
     shp:oneLinkPerProcess .
@@ -1254,7 +1257,8 @@ shp:NatureValue a sh:NodeShape ; sh:property [ sh:path skos:inScheme ; sh:hasVal
 shp:RoleValue a sh:NodeShape ; sh:property [ sh:path skos:inScheme ; sh:hasValue dsbp:MeasureRole ] .
 shp:Process a sh:NodeShape ; sh:property [ sh:path dsbp:taxonomyLevel ; sh:minCount 1 ] .
 shp:Component a sh:NodeShape ;
-  sh:property [ sh:path dsbp:componentRole ; sh:minCount 1 ; sh:maxCount 1 ;
+  sh:property [ sh:path dsbp:coefficient ; sh:minCount 0 ] ,
+    [ sh:path dsbp:componentRole ; sh:minCount 1 ; sh:maxCount 1 ;
       sh:node [ sh:property [ sh:path skos:inScheme ; sh:hasValue dsbp:ComponentRole ] ] ] ;
   sh:xone ( [ sh:property [ sh:path dsbp:componentMeasure ; sh:minCount 1 ; sh:maxCount 1 ;
                             sh:class dsbp:MeasureDefinition ] ;
@@ -1264,7 +1268,8 @@ shp:Component a sh:NodeShape ;
 shp:Formula a sh:NodeShape ;
   sh:property [ sh:path dsbp:expression ; sh:minCount 1 ; sh:maxCount 1 ] , [ sh:path dcterms:source ; sh:minCount 1 ] .
 shp:Classification a sh:NodeShape ;
-  sh:property [ sh:path dsbp:classificationValue ; sh:minCount 1 ; sh:maxCount 1 ] ,
+  sh:property [ sh:path dsbp:classificationTest ; sh:minCount 0 ] ,
+    [ sh:path dsbp:classificationValue ; sh:minCount 1 ; sh:maxCount 1 ] ,
     [ sh:path dsbp:classificationReason ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 10 ] .
 shp:typicalKpiDirection a sh:SPARQLConstraint ; sh:message "A typical KPI states its direction of better" ;
   sh:select '''SELECT $this WHERE {{ $this <{DS}measureRole> <{DS}measure-role/typical-kpi> .

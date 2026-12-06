@@ -83,6 +83,7 @@ shp:SystemCapability-broader a sh:PropertyShape ;
 
 shp:SystemCapability-capabilityUsedIn a sh:PropertyShape ;
     sh:class skos:Concept ;
+    sh:minCount 0 ;
     sh:nodeKind sh:IRI ;
     sh:path dsbp:capabilityUsedIn ;
     sh:pattern "^https://w3id\\.org/ds-bp/ontology/process/DSBP-P-[0-9]{6}$" .

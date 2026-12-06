@@ -35,7 +35,7 @@
   "triples": 155,
   "approved_by": null,
   "files": {
-    "transport-mode-shapes.ttl": "be4e12a352531dc6d1af9704dc0c8b5cd4a8c0fe30591b5ffb240b0be3639147",
+    "transport-mode-shapes.ttl": "0c634fb3e5d1c81e908106ced91ad5c844d527228b37c772b5539aa8a47a7b12",
     "transport-mode.ttl": "90cd53a483f0174bfc9c5d3f76ccba6227f5f754efd824d350c8e5dc95c5dc45"
   }
 }

@@ -410,3 +410,18 @@ def test_projection_preflight_uses_only_verified_inputs(full_selection, tmp_path
     with pytest.raises(ValueError, match="Manifest hash does not match"):
         preflight.check(tree, index, profile, preview=True)
     assert len(calls) == 1
+
+
+def test_reference_projection_has_applied_cardinalities_for_used_properties():
+    from assemble_preview import MODULE_DIR, REPO
+
+    project = MODULE_DIR.parent
+    checker = REPO / "skills/ontology-to-lpg/scripts/check_projection_rules.py"
+    command = [sys.executable, str(checker), "--config", str(project / "projection/reference-profile.json")]
+    modules = sorted(INDEX.MODULES)
+    for name in modules:
+        command += ["--shapes", str(MODULE_DIR / name / f"{name}-shapes.ttl")]
+    command += [str(MODULE_DIR / name / f"{name}.ttl") for name in modules]
+    checked = subprocess.run(command, capture_output=True, text=True)
+    assert checked.returncode in (0, 1), checked.stdout + checked.stderr
+    assert not any(line.startswith("FAIL rule-2:") for line in checked.stdout.splitlines()), checked.stdout

@@ -27,7 +27,8 @@ shp:Defined a sh:NodeShape ;
             sh:maxCount 1 ;
             sh:minCount 1 ;
             sh:path skos:topConceptOf ],
-        [ sh:nodeKind sh:IRI ;
+        [ sh:minCount 0 ;
+            sh:nodeKind sh:IRI ;
             sh:path dsbp:priceOf ],
         [ sh:minCount 1 ;
             sh:nodeKind sh:IRI ;

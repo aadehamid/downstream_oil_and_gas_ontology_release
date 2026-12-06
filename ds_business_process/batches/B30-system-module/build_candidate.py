@@ -418,7 +418,7 @@ def build_shapes() -> rdflib.Graph:
     prop(c, SKOS.inScheme, minCount=one, maxCount=one, hasValue=DSBP.SystemCapabilities)
     prop(c, SKOS.broader, maxCount=one,
          in_=[cap(slug) for slug, *_ in LEVELS])
-    prop(c, DSBP.capabilityUsedIn, nodeKind=SH.IRI,
+    prop(c, DSBP.capabilityUsedIn, minCount=Literal(0), nodeKind=SH.IRI,
          pattern=Literal(r"^https://w3id\.org/ds-bp/ontology/process/DSBP-P-[0-9]{6}$"),
          **{"class": SKOS.Concept})
     prop(c, SKOS.example, nodeKind=SH.IRI, node=SHAPES_NS.Example, **{"class": DCTERMS.BibliographicResource})

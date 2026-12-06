@@ -24,15 +24,24 @@ shp:Measure a sh:NodeShape ;
             sh:minCount 1 ;
             sh:node shp:Process ;
             sh:path dsbp:isMeasureOf ],
-        [ sh:node shp:Process ;
+        [ sh:minCount 0 ;
+            sh:node shp:Process ;
             sh:path dsbp:informsProcess ],
-        [ sh:node shp:Component ;
+        [ sh:minCount 0 ;
+            sh:node shp:Component ;
             sh:path dsbp:hasComponent ],
         [ sh:maxCount 1 ;
             sh:node shp:Formula ;
             sh:path dsbp:publicFormula ],
-        [ sh:node shp:Classification ;
+        [ sh:minCount 0 ;
+            sh:node shp:Classification ;
             sh:path dsbp:hasClassification ],
+        [ sh:minCount 0 ;
+            sh:path dsbp:hasComponentMeasure ],
+        [ sh:minCount 0 ;
+            sh:path dsbp:measurePopulation ],
+        [ sh:minCount 0 ;
+            sh:path dsbp:notToBeConfusedWith ],
         [ sh:maxCount 1 ;
             sh:minCount 1 ;
             sh:path skos:notation ;
@@ -111,7 +120,9 @@ shp:PopulationRecord a sh:NodeShape ;
         dsbp:includes .
 
 shp:Classification a sh:NodeShape ;
-    sh:property [ sh:maxCount 1 ;
+    sh:property [ sh:minCount 0 ;
+            sh:path dsbp:classificationTest ],
+        [ sh:maxCount 1 ;
             sh:minCount 1 ;
             sh:path dsbp:classificationValue ],
         [ sh:maxCount 1 ;
@@ -120,7 +131,9 @@ shp:Classification a sh:NodeShape ;
             sh:path dsbp:classificationReason ] .
 
 shp:Component a sh:NodeShape ;
-    sh:property [ sh:maxCount 1 ;
+    sh:property [ sh:minCount 0 ;
+            sh:path dsbp:coefficient ],
+        [ sh:maxCount 1 ;
             sh:minCount 1 ;
             sh:node [ sh:property [ sh:hasValue dsbp:ComponentRole ;
                             sh:path skos:inScheme ] ] ;
