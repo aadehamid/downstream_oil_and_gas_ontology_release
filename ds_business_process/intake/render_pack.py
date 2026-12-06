@@ -29,24 +29,27 @@ FILES = {
 }
 
 
-def load_selection(source, index, *, preview=False):
+def load_selection(source, index, *, preview=False, deployment=None):
     """Load the questions and build their choices from the selected packages."""
     cat = classification.apply(catalogue.load(HERE))
-    built = build_picklists.build(source, index, preview=preview)
+    options = {"deployment": deployment} if deployment is not None else {}
+    built = build_picklists.build(source, index, preview=preview, **options)
     picklist_settings.apply_settings(built, cat.pick_lists)
     return cat, built
 
 
-def render(source, index, output, *, preview=False, verify=False):
+def render(source, index, output, *, preview=False, verify=False, deployment=None):
     source = Path(source).resolve()
     output = Path(output).absolute()
     verifier = build_picklists.package_index()
-    verifier.protect_output_paths([output], [Path(index).resolve()], source / "releases")
+    protected = [Path(index).resolve()] + ([deployment] if deployment is not None else [])
+    protected_tree = source if deployment is not None else source / "releases"
+    verifier.protect_output_paths([output], protected, protected_tree)
     verifier.protect_output_paths([output], [], HERE.parents[1])
     output = verifier.operator_directory(output.parent) / output.name
     if output.is_symlink() or verify != output.is_dir() or (not verify and output.exists()):
         raise ValueError("Use a new output directory to build, or a regular pack directory with --verify.")
-    cat, built = load_selection(source, index, preview=preview)
+    cat, built = load_selection(source, index, preview=preview, deployment=deployment)
 
     outputs = {name: verifier.read_regular(HERE / name) for name in (*INPUTS, *EXAMPLES)}
     outputs[measure_examples.SPEC] = verifier.read_regular(HERE / measure_examples.SPEC)
@@ -118,11 +121,13 @@ def main():
     parser.add_argument("--source", required=True, type=Path)
     parser.add_argument("--index", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--deployment", type=Path, help="Turtle file of deployment intake choices.")
     parser.add_argument("--preview", action="store_true")
     parser.add_argument("--verify", action="store_true")
     args = parser.parse_args()
     try:
-        result = render(args.source, args.index, args.out, preview=args.preview, verify=args.verify)
+        result = render(args.source, args.index, args.out, preview=args.preview, verify=args.verify,
+                        deployment=args.deployment)
     except (ValueError, OSError, catalogue.CatalogueError) as error:
         parser.exit(1, f"{error}\n")
     print(f"Intake pack checked against {result['commit']}.")

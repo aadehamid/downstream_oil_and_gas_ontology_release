@@ -60,7 +60,7 @@ def architect_text(cat, lists, *, introduction, classification_note, gaps_note, 
     return "\n".join(out)
 
 
-QUESTION_OF_LIST = {"sources": "3.5", "roles": "6.1 and P5", "data-products": "6.6 and D6", "systems": "7.4"}
+QUESTION_OF_LIST = {"sources": "3.5", "roles": "6.1 and P5", "data-products": "6.6 and D6", "systems": "7.4 and R8"}
 
 
 def lists_text(cat, lists, *, rebuild_command):
@@ -101,7 +101,7 @@ def lists_text(cat, lists, *, rebuild_command):
                 detail.append(f'- `{name}`: {_cell(item["label"])} is in the ontology and is not offered, because {how}.')
         if added:
             detail.append(f'- `{name}` adds: {", ".join(added)}. Each is offered with the mark "{catalogue.ADDED_MARK.strip(" ()")}". '
-                          f"When a form names one, the check tells you to add it to the `{module}` module before you apply the KPI.")
+                          f"When a form names one, confirm it in the deployment's `{module}` module before authoring the change.")
     out += [""] + detail + [""]
     out += ["Keep the lists in step with the ontology:", "",
             "- A hidden entry stays known. A form that already holds it still checks, with a note.",
@@ -111,5 +111,5 @@ def lists_text(cat, lists, *, rebuild_command):
             "- When you have added an entry to the ontology under the same label, rebuild. Leave the entry under `add` for now: the forms offer the ontology's entry only, and an answer that a form in progress saved under the added entry is read as the ontology's. The list above then names the entry. Remove it from `add` once no form in progress uses it. After that, such an answer no longer checks.",
             "- The build stops when `add` names an entry that `hide` names, when an added entry matches more than one entry, or when two added entries share a label.",
             "- One rule reads every saved answer: a saved value names an entry when it is the entry's id, an id your settings once added it under, its label of today or a label it had before, with or without the mark of a hidden or a new entry.",
-            "- `KNOWN-OPEN-ITEMS.md` lists the changes to the ontology that these settings stand in for.", ""]
+            ""]
     return out

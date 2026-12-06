@@ -40,6 +40,31 @@ uv run --no-project --with rdflib==7.6.0 --with openpyxl==3.1.5 python ds_busine
 
 For a marked file preview, pass `--preview` and select its index. Add `--verify` to check the existing pack. Verification compares the browser form and lists byte for byte and compares the workbook's sheets, cells, validation rules and hidden columns with a fresh build.
 
+
+## Build a pack for a deployment
+
+Keep a Turtle file of the deployment's available records in its own workspace.
+Use stable IRIs for the systems, tables, views and data products. Include the
+bibliographic records for documents cited by those systems and tables, unless
+the selected reference packages already hold them. Give each cited document a
+title. A system cites the document that names it. A table cites the document
+that records it. Use the same indexed reference packages for the deployment
+build and answer check.
+
+Set `deployment` to the Turtle file and `pack` to a new output directory in the
+deployment workspace. Set `preview` to the reference preview directory.
+
+```sh usage=ds_business_process/intake/render_pack.py
+uv run --no-project --with rdflib==7.6.0 --with openpyxl==3.1.5 --with pyshacl==0.40.2 python ds_business_process/intake/render_pack.py \
+  --source "$preview" --index "$preview/preview-index.json" --out "$pack" --preview --deployment "$deployment"
+```
+
+The build checks the records against the indexed package shapes and records the
+file hash in the pick lists. Keep the pack with the deployment. The reference
+packages stay unchanged. Use the same deployment file when verifying the pack
+or checking answers. If the deployment file changes, rebuild the pack before
+checking answers against the new choices.
+
 ## Check a filled form
 
 Run the checker from the 1.0 source that supplied the form. Pass the assembled bundle as `--source`, with its package index and intake pack. The checker rebuilds the choices from the selected packages and compares them
@@ -51,7 +76,9 @@ uv run --no-project --with rdflib==7.6.0 --with openpyxl==3.1.5 python ds_busine
 ```
 
 For an Excel workbook, pass `--form` to select a form other than the KPI intake.
-For a marked file preview, pass `--preview` and its index. Exit status 0 means
+For a marked file preview, pass `--preview` and its index. For a deployment pack,
+add `--with pyshacl==0.40.2` to the uv dependencies and pass `--deployment "$deployment"`
+to the checker. Exit status 0 means
 the form is complete and signed. Status 1 means it needs work. Status 2 means
 the checker could not read or verify its inputs. Save the printed report with
 the answer file. A report records the intake disposition and applies no

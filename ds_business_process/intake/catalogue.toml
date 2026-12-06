@@ -1755,7 +1755,7 @@ type = "choice"
 source = "system-sources"
 required = "required"
 ask_when = [{ question = "R2", is = "system" }]
-help = "The list holds the documents the system module already cites. A document that is not in the list needs a specialist first."
+help = "The list holds documents cited by the systems available to this pack. Ask the deployment maintainer about a missing source."
 why = "Every system of the ontology is named by a document that a reader can check."
 feeds = "`sys:namedBy`, and `dcterms:source`."
 fact = []
@@ -1797,7 +1797,7 @@ type = "choice"
 source = "table-sources"
 required = "required"
 ask_when = [{ question = "R2", is = "table" }]
-help = "The list holds the documents that record the module's tables. A document that is not in the list needs a specialist first."
+help = "The list holds documents that record tables available to this pack. Ask the deployment maintainer about a missing source."
 why = "Every table of the ontology is recorded by a document that a reader can check."
 feeds = "`dcterms:source`."
 fact = []

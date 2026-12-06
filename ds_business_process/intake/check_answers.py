@@ -11,9 +11,9 @@ if __name__ == "__main__" and not __package__:
 from ds_business_process.intake import answers, build_picklists, catalogue, checker, picklist_settings, render_pack
 
 
-def run(file, source, index, pack, *, form=None, preview=False):
+def run(file, source, index, pack, *, form=None, preview=False, deployment=None):
     """Read one JSON or workbook answer and return its completeness report."""
-    cat, data = render_pack.load_selection(source, index, preview=preview)
+    cat, data = render_pack.load_selection(source, index, preview=preview, deployment=deployment)
     verifier = build_picklists.package_index()
     pack = Path(pack)
     if pack.is_symlink():
@@ -35,10 +35,12 @@ def main(argv=None):
     parser.add_argument("--index", required=True, type=Path)
     parser.add_argument("--pack", required=True, type=Path)
     parser.add_argument("--form", choices=catalogue.FORMS, help="Choose the workbook form. Default: kpi-intake.")
+    parser.add_argument("--deployment", type=Path, help="Same deployment Turtle file used to build the pack.")
     parser.add_argument("--preview", action="store_true", help="Use a marked preview index.")
     args = parser.parse_args(argv)
     try:
-        report = run(args.file, args.source, args.index, args.pack, form=args.form, preview=args.preview)
+        report = run(args.file, args.source, args.index, args.pack, form=args.form, preview=args.preview,
+                     deployment=args.deployment)
         sys.stdout.write(report.text())
         sys.stdout.flush()
     except (OSError, ValueError, answers.AnswersError, catalogue.CatalogueError) as exc:
