@@ -73,6 +73,11 @@ for skill in args.skill:
     bundle.git(shared, "-c", "user.name=fixture", "-c", "user.email=fixture@example.org",
                "commit", "-qm", "Fixture skill source")
     head = bundle.git(shared, "rev-parse", "HEAD").decode().strip()
+    hex_ref = "a" * 40
+    bundle.git(shared, "update-ref", "refs/heads/" + hex_ref, head)
+    with pytest.raises(ValueError, match="must identify (a|the) commit"):
+        bundle.stage(shared, hex_ref, tmp_path / "false-pin")
+    assert not (tmp_path / "false-pin").exists()
     # The selected commit must supply the tool, even if its working copy has changed.
     copier.write_text('raise SystemExit("uncommitted change")')
     out = tmp_path / "bundle"

@@ -58,8 +58,12 @@ def stage(source: Path, revision: str, out: Path) -> int:
         raise ValueError("Pass the full shared skill source commit SHA.")
     if out.exists() or out.is_symlink():
         raise ValueError(f"The staging output already exists: {out}")
-    if git(source, "cat-file", "-t", revision).strip() != b"commit":
-        raise ValueError("The shared skill source SHA must identify a commit.")
+    try:
+        pinned = git(source, "rev-parse", "--verify", "--end-of-options", f"{revision}^{{commit}}")
+    except subprocess.CalledProcessError:
+        raise ValueError("The shared skill source SHA must identify a commit.") from None
+    if pinned.strip() != revision.encode("ascii"):
+        raise ValueError("The shared skill source SHA must identify the commit itself.")
     try:
         copier_bytes = git(source, "show", f"{revision}:{PORTABLE_COPIER}")
     except subprocess.CalledProcessError as error:
