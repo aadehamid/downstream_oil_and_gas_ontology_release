@@ -20,6 +20,7 @@ scripts/doc_snippets_parts/static.py,migrate-as-is,as-is,scripts/doc_snippets_pa
 scripts/docs_template.html,migrate-as-is,as-is,scripts/docs_template.html,Keep the shared offline documentation template.,GOAL.md done line 5,,,,
 scripts/hooks/pre-push,migrate-generalized,generalized,scripts/hooks/pre-push,Choose the scoped or full check before pushing according to the project lane rule.,DSBP-DEC-0103; GOAL.md done lines 5 and 10,,,,
 scripts/no-links/sitecustomize.py,migrate-as-is,as-is,scripts/no-links/sitecustomize.py,Keep the helper for rehearsals on filesystems without symbolic links.,GOAL.md done line 5,,,,
+scripts/standalone-pending.txt,migrate-as-is,as-is,scripts/standalone-pending.txt,Keep the empty pending list that the standalone documentation check reads.,GOAL.md done lines 5 and 10,,,,
 scripts/test_check_script.py,migrate-generalized,generalized,scripts/test_check_script.py,Check coverage and behavior of the full repository script and the scoped 1.0 lane.,GOAL.md done lines 5 and 10,,,,
 scripts/test_check_standalone.py,migrate-generalized,generalized,scripts/test_check_standalone.py,Test the standalone validation rules for the maintained repository.,GOAL.md done lines 5 and 10,,,,
 scripts/test_doc_snippets.py,migrate-as-is,as-is,scripts/test_doc_snippets.py,Keep the existing tests for snippet extraction and validation as part of the repository checks.,GOAL.md done lines 5 and 10,,,,
