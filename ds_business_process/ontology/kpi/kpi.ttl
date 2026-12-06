@@ -3542,13 +3542,14 @@ m:DSBP-M-000171 a skos:Concept,
 
 m:DSBP-M-000172 a skos:Concept,
         dsbp:MeasureDefinition ;
-    dcterms:source <https://www.eia.gov/survey/form/eia_856/instructions.pdf> ;
+    dcterms:source <https://www.eia.gov/survey/form/eia_856/form.pdf>,
+        <https://www.eia.gov/survey/form/eia_856/instructions.pdf> ;
     skos:definition "The sum of reported foreign crude oil acquisition volumes acquired directly from nonaffiliated third parties in the report month for importation into the United States."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000172" ;
     skos:prefLabel "Reported foreign crude oil acquisition volume from direct nonaffiliated sellers"@en ;
     skos:scopeNote "Additivity: semi-additive across disjoint eligible parcels in one report month and revision basis."@en,
-        "Sum whole barrels from Form EIA-856 Part 3 column (l) for original report-month rows with Type of Transaction code T in column (b). The reporting population is firms acquiring at least 500,000 barrels of foreign crude oil for importation into the United States that month across all transaction codes. Exclude same-month give-ups and keep prior-month resubmissions with their earlier reporting period."@en ;
+        "Sum whole barrels from Form EIA-856 Part 3 column (l) for original report-month rows with Type of Transaction code T in column (b). The reporting population is firms acquiring at least 500,000 barrels of foreign crude oil for importation into the United States that month across all transaction codes. Exclude producing country-to-company transactions, including direct host-government or agent acquisitions coded H, and all other non-T transaction codes. Exclude same-month give-ups and keep prior-month resubmissions with their earlier reporting period."@en ;
     skos:topConceptOf dsbp:Measures ;
     dsbp:additivity <https://w3id.org/ds-bp/ontology/additivity/semi-additive> ;
     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/aggregate> ;
@@ -3559,7 +3560,7 @@ m:DSBP-M-000172 a skos:Concept,
     dsbp:isMeasureOf process:DSBP-P-000229 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measurePopulation [ dcterms:source <https://www.eia.gov/survey/form/eia_856/instructions.pdf> ;
-            dsbp:excludes "Other transaction codes, same-month cargo give-ups and resubmissions affecting earlier report months."@en ;
+            dsbp:excludes "Producing country-to-company transactions, including direct host-government or agent acquisitions coded H, and all other non-T transaction codes. Exclude same-month cargo give-ups and resubmissions affecting earlier report months."@en ;
             dsbp:includes "Original report-month foreign crude oil acquisitions for U.S. import coded T in Part 3 column (b). Reporting firms acquired at least 500,000 barrels of foreign crude oil for U.S. import in the month."@en ] ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:unitOfMeasure "barrels" .
@@ -3767,6 +3768,12 @@ m:DSBP-M-000172 a skos:Concept,
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:title "Working and Net Available Shell Storage Capacity"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
+
+<https://www.eia.gov/survey/form/eia_856/form.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Reporting form (OMB approval expires 2028-01-31)"@en ;
+    dcterms:publisher "U.S. Energy Information Administration"@en ;
+    dcterms:title "Form EIA-856, Monthly Foreign Crude Oil Acquisition Report"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://www.eia.gov/todayinenergy/detail.php?id=7110> a dcterms:BibliographicResource ;
     dcterms:hasVersion "2012-07-16"@en ;

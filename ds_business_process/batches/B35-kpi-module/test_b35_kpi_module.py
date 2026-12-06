@@ -739,7 +739,8 @@ def test_eia_856_volume_has_a_distinct_reported_population(module, ids, outputs)
     assert ids[key] == "DSBP-M-000172"
     measure = by_key(module, ids)[key]
     source = URIRef("https://www.eia.gov/survey/form/eia_856/instructions.pdf")
-    assert set(module.objects(measure, DCTERMS.source)) == {source}
+    form = URIRef("https://www.eia.gov/survey/form/eia_856/form.pdf")
+    assert set(module.objects(measure, DCTERMS.source)) == {source, form}
     assert set(module.objects(measure, DS.isMeasureOf)) == {b35.p_iri("DSBP-P-000229")}
     assert not list(module.objects(measure, DS.informsProcess))
     assert set(module.objects(measure, DS.measureNature)) == {NATURE["operational"]}
@@ -753,9 +754,14 @@ def test_eia_856_volume_has_a_distinct_reported_population(module, ids, outputs)
     evidence = {row["id"]: row["passage"] for row in read_csv(HERE / "eia-856-evidence.csv")}
     assert "T Cargo acquired directly from a nonaffiliated third party." in evidence["B35-EIA856b"]
     assert "producing country-to-company transactions are not considered" in evidence["B35-EIA856h"]
+    assert "producing country-to-company" in note and "coded H" in note
+    form_row = b35.read_quotes()["B35-EIA856i"]
+    assert form_row["url"] == str(form) and form_row["passage"] == "Volume Acquired (BBLs)"
+    assert "column (l)" in form_row["read_method"]
     records = list(module.objects(measure, DS.measurePopulation))
     assert len(records) == 1
     assert "original report-month" in str(module.value(records[0], DS.includes)).lower()
+    assert "coded H" in str(module.value(records[0], DS.excludes))
     assert "parent-rollup" in next(row for row in outputs["links"].splitlines() if row.startswith(ids[key]))
 
 

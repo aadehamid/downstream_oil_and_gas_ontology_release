@@ -73,10 +73,10 @@
   },
   "release_gate": "the release fails while pending-repoint.csv in batch B35 holds a row, unless the owner declined the process it waits for (decision pack 4, K-1).",
   "quotations": "B35's quotes.csv, opened-rows.csv, population-method.csv, rechecked-rows.csv, volume-evidence.csv, volume-context.csv, eia-856-evidence.csv and workforce-and-loading-evidence.csv stay outside the package. Publisher terms govern the quoted passages. B51's grain-quotes.csv stays outside the package.",
-  "triples": 6280,
+  "triples": 6286,
   "approved_by": null,
   "files": {
     "kpi-shapes.ttl": "cf8391066e1b4696ac46832d1492513cb58605ea74da0b64f05779eee625ae50",
-    "kpi.ttl": "4896783bc862051e954d51dfa011ccb6006fa56b7ff52a430bc53ca59d6caf15"
+    "kpi.ttl": "02b3b17af5c91a8684181285ee9b5295b88962a32a45adbfb089b0a431fbd823"
   }
 }
