@@ -134,8 +134,8 @@ INLINE = {"a", "abbr", "b", "code", "em", "i", "kbd", "mark", "q", "s", "small",
 
 
 class Visible(html_parser.HTMLParser):
-    """The text a reader sees: no script or style, inline tags joined without a gap (so Mar<b>athon</b> reads
-    Marathon), block tags separated by a line break."""
+    """The text a reader sees: no script or style, inline tags joined without a gap (so Ever<b>green</b> reads
+    Evergreen), block tags separated by a line break."""
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -213,7 +213,7 @@ def test_prose_and_placeholders_are_not_credentials(text):
 
 
 def test_visible_text_joins_inline_tags_and_drops_scripts():
-    assert visible_text("<p>Mar<b>athon</b></p><script>x()</script><p>next</p>").split() == ["Marathon", "next"]
+    assert visible_text("<p>Ever<b>green</b></p><script>x()</script><p>next</p>").split() == ["Evergreen", "next"]
 
 
 def test_unsupported_markdown_stops_the_build_with_its_line():
