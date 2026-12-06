@@ -208,19 +208,20 @@ def publication_version(note: str) -> str:
         r"\s+\d{4}-\d{2}-\d{2}\)?\.?$",
         "", note.strip(), flags=re.IGNORECASE,
     ).rstrip(" ,;")
-    # An eCFR display stamp is not the publisher's version. Remove the
-    # parenthetical or semicolon-delimited note, preserving adjacent metadata.
+    # Remove only a recognized display stamp and its date, keeping adjacent publisher citations.
+    display_date = r"(?:\d{4}-\d{2}-\d{2}|\d{1,2}/\d{1,2}/\d{4}|[a-z]{3,9}\.?\s+\d{1,2},\s+\d{4})"
+    display_prefix = r"(?:(?:as\s+)?displayed(?:\s+(?:up to date\s+)?as of)?|(?:up to date\s+)?as of)"
+    display_parenthesis = rf"\(\s*(?:title\s+\d+\s+)?{display_prefix}\s+{display_date}\s*\)"
+    note = re.sub(
+        rf"(?:^|[,;]\s*)(?:{builder.ECFR_FETCH_NOTE})"
+        rf"(?:(?:\s*,\s*|\s+){display_prefix})?(?:\s+{display_date}\)?)?"
+        rf"(?:\s*{display_parenthesis})?\s*(?=[,;]|$)",
+        "", note, flags=re.IGNORECASE,
+    ).strip(" ,;")
     note = re.sub(
         rf"\s*\(\s*(?:{builder.ECFR_FETCH_NOTE})(?:[^()]|\([^()]*\))*\)",
         "", note, flags=re.IGNORECASE,
     )
-    display_date = r"(?:\d{4}-\d{2}-\d{2}|\d{1,2}/\d{1,2}/\d{4})"
-    note = re.sub(
-        rf"(?:^|[,;]\s*)(?:{builder.ECFR_FETCH_NOTE})"
-        rf"(?:(?:\s*,\s*|\s+)(?:(?:as\s+)?displayed(?:\s+(?:up to date\s+)?as of)?|(?:up to date\s+)?as of))?(?:\s+{display_date}\)?)?"
-        r"\s*(?=[,;]|$)",
-        "", note, flags=re.IGNORECASE,
-    ).strip(" ,;")
     note = re.sub(r"(?:[,;]\s*|\s+|^)\(?(?:as read )?on (?:the )?access date\)?\.?$",
                   "", note, flags=re.IGNORECASE).rstrip(" ,;")
     if re.fullmatch(r"accessed live page\s*,\s*undated\.?", note, flags=re.IGNORECASE):

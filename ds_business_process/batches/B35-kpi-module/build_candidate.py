@@ -343,8 +343,8 @@ WORKING = re.compile(r"not quoted here|before the build|before release|held if n
                      r" names|SASB text read from|settled by the owner|metric code is in|was dropped|\bverified\b|is shipped"
                      r"|[Dd]eprecated after|1\.2(?:'s)? (?:\w+ )?planners|Further properties", re.I)
 ECFR_FETCH_NOTE = (
-    r"\beCFR(?:\s+title\s+\d+)?(?:(?:\s*,\s*|\s+)text)?(?:\s*,\s*|\s*\(\s*|\s+)"
-    r"(?:current|(?:as\s+)?displayed|(?:up to date\s+)?as of)\b"
+    r"\beCFR(?:\s+title\s+\d+)?(?:\s+text)?(?:\s*,\s*|\s*\(\s*|\s+)"
+    r"(?:current|(?:as\s+)?displayed|(?:(?:text|up to date)\s+)?as of)\b"
     r"|\btext\s+as\s+of\b"
 )
 ECFR_URL = re.compile(r"^https?://(?:www\.)?ecfr\.gov/", re.I)
