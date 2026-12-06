@@ -183,9 +183,13 @@ def stage(source: Path, revision: str, out: Path, *, reviewed_source: bool = Fal
 
 def verify(root: Path, committed_receipt: Path, *, allow_preview: bool = False) -> dict[str, str]:
     """Check the assembled skill tree against the receipt in the source checkout."""
+    return verify_receipt(root, committed_receipt.read_bytes(), allow_preview=allow_preview)
+
+
+def verify_receipt(root: Path, expected_bytes: bytes, *, allow_preview: bool = False) -> dict[str, str]:
+    """Check the staged tree against the supplied receipt bytes."""
     root = root.resolve()
     received = root / "migration" / "skills-source.json"
-    expected_bytes = committed_receipt.read_bytes()
     if received.resolve() != received or not received.is_file() or received.read_bytes() != expected_bytes:
         raise ValueError("The assembled skill receipt differs from the source checkout's receipt.")
     receipt = json.loads(expected_bytes)

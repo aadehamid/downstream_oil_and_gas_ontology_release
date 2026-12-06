@@ -115,7 +115,7 @@ uv run --no-project --with rdflib==7.6.0 --with pyoxigraph==0.5.13 python -B \
     --release-tree "$bundle" --index "$index" --jar "$fuseki_jar" --work "$fuseki_work" --preview
 ```
 
-The command starts a new in-memory dataset on an available loopback port. It loads the verified package graphs, compares the store hash with the source dataset, repeats the load without a write, and checks the saved answer to the Core parent-child question. It resets the matching dataset and checks for remaining data with SPARQL. It stops its own server when the run ends. Keep the output and the JSON comparisons beside the Fuseki log for the release evidence.
+The command starts a new in-memory dataset on a loopback port. It verifies that the first load writes the package graphs and that the repeat load leaves them in place without a write. It checks the store hash and replays the Core parent-child question and answer from the package index’s Git commit. It resets the matching dataset and verifies through SPARQL that the dataset is empty. The command stops its own server and force-stops it if shutdown times out. Keep the four step reports and the Fuseki log as release evidence.
 
 The version IRI names each primary module graph. A suffix names each shape, catalog or other Turtle file in the package. The collection catalog has its own graph. The command resolves relative Turtle identifiers against those package identifiers.
 

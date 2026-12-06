@@ -90,3 +90,33 @@ def test_foreign_nonempty_dataset_is_not_written(action, rdfstore):
 
     with pytest.raises(ValueError, match="different graph selection|match the selected package"):
         loader.operate(ForeignStore(), dataset("expected"), action, rdfstore)
+
+
+def test_unknown_operation_is_refused_before_store_access():
+    with pytest.raises(ValueError, match="Unknown Fuseki action"):
+        loader.operate(None, None, "repeat", None)
+
+
+def test_rdf_library_uses_the_selected_commit_receipt(tmp_path, monkeypatch):
+    script = tmp_path / loader.SKILL
+    script.parent.mkdir(parents=True)
+    script.write_bytes(b"PROOF = 'indexed bytes'\n")
+    receipt = json.dumps({"preview": True, "files": [{
+        "path": loader.SKILL, "mode": "100644", "sha256": sha256(script.read_bytes()).hexdigest(),
+    }]}).encode()
+    path = tmp_path / "migration/skills-source.json"
+    path.parent.mkdir()
+    path.write_bytes(receipt)
+
+    def indexed_files(commit, names):
+        assert commit == "selected-commit" and names == (loader.RECEIPT,)
+        return {loader.RECEIPT: receipt}
+
+    monkeypatch.setattr(loader, "committed_files", indexed_files)
+    assert loader.rdf_library(tmp_path, True, "selected-commit").PROOF == "indexed bytes"
+    script.write_bytes(b"raise RuntimeError('untrusted script ran')\n")
+    with pytest.raises(ValueError, match="differs from its receipt"):
+        loader.rdf_library(tmp_path, True, "selected-commit")
+    path.write_bytes(b"{}")
+    with pytest.raises(ValueError, match="assembled skill receipt differs"):
+        loader.rdf_library(tmp_path, True, "selected-commit")

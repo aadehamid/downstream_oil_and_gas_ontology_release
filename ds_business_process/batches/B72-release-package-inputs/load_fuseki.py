@@ -2,6 +2,7 @@
 
 import argparse
 from hashlib import sha256
+from http.client import HTTPException
 import importlib.util
 import json
 from pathlib import Path, PurePosixPath
@@ -11,21 +12,25 @@ from urllib.parse import quote
 import pyoxigraph as ox
 
 import build_index
+from run_indexed_projection import committed_files
 
 PROJECT = Path(__file__).resolve().parents[2]
 SKILL = "skills/rdf-store/scripts/rdfstore.py"
+RECEIPT = "ds_business_process/migration/skills-source.json"
+ACTIONS = ("load", "check", "reset")
+STORE_ERRORS = (OSError, HTTPException, ValueError, SyntaxError, RuntimeError, KeyError, TypeError)
 verifier_path = PROJECT / "batches/B71-skill-bundle/stage_skills.py"
 verifier_spec = importlib.util.spec_from_file_location("b72_stage_skills", verifier_path)
 stage_skills = importlib.util.module_from_spec(verifier_spec)
 verifier_spec.loader.exec_module(stage_skills)
 
 
-def rdf_library(bundle, preview):
-    receipt_path = PROJECT / "migration/skills-source.json"
-    modes = stage_skills.verify(bundle, receipt_path, allow_preview=preview)
+def rdf_library(bundle, preview, commit):
+    receipt_bytes = committed_files(commit, (RECEIPT,))[RECEIPT]
+    modes = stage_skills.verify_receipt(bundle, receipt_bytes, allow_preview=preview)
     if SKILL not in modes:
         raise ValueError("The staged skills need the verified RDF-store script.")
-    receipt = json.loads(receipt_path.read_bytes())
+    receipt = json.loads(receipt_bytes)
     [record] = [item for item in receipt["files"] if item["path"] == SKILL]
     content = verified_bytes(bundle, record)
     filename = str(bundle / SKILL)
@@ -70,7 +75,7 @@ def release_dataset(bundle, index_path, *, preview=False):
         raise ValueError("The Fuseki load requires the complete package selection.")
     if ("preview" in index) != preview:
         raise ValueError("Use --preview only with a marked preview index.")
-    rdfstore = rdf_library(bundle, preview)
+    rdfstore = rdf_library(bundle, preview, index["commit"])
     dataset = ox.Dataset()
     identities = set()
     for scope, (iri, base, record) in enumerate(graph_files(bundle, index)):
@@ -101,6 +106,8 @@ def local_store(dataset_url, rdfstore):
 
 
 def operate(store, expected, action, rdfstore):
+    if action not in ACTIONS:
+        raise ValueError(f"Unknown Fuseki action: {action!r}")
     actual = store.export()
     equal, report = rdfstore.compare(expected, actual)
     if action == "check":
@@ -124,7 +131,7 @@ def operate(store, expected, action, rdfstore):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("load", "check", "reset"))
+    parser.add_argument("action", choices=ACTIONS)
     parser.add_argument("--release-tree", type=Path, required=True)
     parser.add_argument("--index", type=Path, required=True)
     parser.add_argument("--dataset", required=True, help="URL of a dedicated local Fuseki dataset")
@@ -137,7 +144,7 @@ def main():
         parser.exit(2, f"{error}\n")
     try:
         passed, report = operate(store, expected, args.action, rdfstore)
-    except (OSError, ValueError, RuntimeError, rdfstore.BadInput) as error:
+    except (*STORE_ERRORS, rdfstore.BadInput) as error:
         parser.exit(1, f"{error}\n")
     print(json.dumps(dict(report, commit=commit, action=args.action, preview=args.preview), sort_keys=True))
     return 0 if passed else 1
