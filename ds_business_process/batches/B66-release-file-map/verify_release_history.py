@@ -23,10 +23,9 @@ CORE_BUILDERS = (
     "build_core.py", "build_core_next.py", "build_core_2_1.py", "build_core_2_2.py",
     "build_core_2_3.py", "build_core_2_4.py",
 )
-CORE_BUILD_TESTS = ("test_build_core_2_4.py", "test_frozen_sources.py")
+CORE_BUILD_TESTS = ("test_build_core_2_4.py",)
+CORE_BUILD_SUPPORT = ("core-2-2-0-expected-text.json", "frozen_sources.py")
 CORE_BUILD_INPUTS = (
-    "core-2-2-0-expected-text.json",
-    "frozen_sources.py",
     "frozen/.gitkeep",
     "frozen/4906666a0650-downstream_process_map.json",
     "frozen/82593547cc16-downstream_process_map.json",
@@ -83,9 +82,14 @@ def history_csv(repo):
 
     notes = [f"{RELEASES}/{suffix}" for suffix in (*CHANGELOGS, "previous/README.md")]
     notes.extend(f"{ORIGINAL_RELEASE}/CHANGELOG.{ext}" for ext in ("md", "html"))
+    frozen_prefix = f"{ORIGINAL_RELEASE}/frozen/"
+    recorded_frozen = {f"{ORIGINAL_RELEASE}/{name}" for name in CORE_BUILD_INPUTS}
+    if {path for path in paths if path.startswith(frozen_prefix)} != recorded_frozen:
+        raise ValueError("The frozen Core input inventory differs from the protected tree.")
     historical = notes + [
-        f"{ORIGINAL_RELEASE}/{name}" for name in (*CORE_BUILDERS, *CORE_BUILD_TESTS, *CORE_BUILD_INPUTS)
+        f"{ORIGINAL_RELEASE}/{name}" for name in (*CORE_BUILDERS, *CORE_BUILD_TESTS, *CORE_BUILD_SUPPORT)
     ]
+    historical.extend(recorded_frozen)
     historical.extend(f"{EDITORIAL_BUILD}/{name}" for name in EDITORIAL_WRAPPERS)
     rows = [(path, sha256(read(path)).hexdigest(), "") for path in historical]
     for package in PACKAGES:

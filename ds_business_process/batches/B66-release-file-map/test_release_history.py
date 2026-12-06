@@ -8,7 +8,7 @@ import json
 import pytest
 
 import verify_release_history as history
-from build_files_map import PROJECT
+from build_files_map import PROJECT, REPO, regular_target
 
 
 def test_archive_inventory_matches_the_protected_tree_and_the_migration_ledger():
@@ -23,10 +23,10 @@ def test_archive_inventory_matches_the_protected_tree_and_the_migration_ledger()
     core_build = {
         **dict.fromkeys(history.CORE_BUILDERS, "ds_business_process/batches/B72-release-package-inputs/assemble_preview.py"),
         **dict.fromkeys(history.CORE_BUILD_TESTS, "ds_business_process/batches/B66-release-file-map/verify_release_history.py"),
-        **dict.fromkeys(history.CORE_BUILD_INPUTS, ""),
+        **dict.fromkeys((*history.CORE_BUILD_SUPPORT, *history.CORE_BUILD_INPUTS), ""),
     }
-    assert len(core_build) == 15
-    assert {row["path"] for row in ledger if row["basis"] == "DSBP-DEC-0194"} == {
+    assert len(core_build) == 14
+    assert {row["path"] for row in ledger if row["basis"].startswith("DSBP-DEC-0194")} == {
         f"{history.ORIGINAL_RELEASE}/{name}" for name in core_build
     }
     wrappers = {f"{history.EDITORIAL_BUILD}/{name}" for name in history.EDITORIAL_WRAPPERS}
@@ -36,7 +36,9 @@ def test_archive_inventory_matches_the_protected_tree_and_the_migration_ledger()
         assert row["disposition"] == "superseded"
         assert row["kind"] == "excluded"
         assert row["reason"]
-        if row["basis"] == "DSBP-DEC-0194":
+        if row["target_path"]:
+            assert regular_target(REPO, row["target_path"]), row["target_path"]
+        if row["basis"].startswith("DSBP-DEC-0194"):
             name = row["path"].removeprefix(history.ORIGINAL_RELEASE + "/")
             assert row["target_path"] == core_build[name]
         elif row["basis"] == "DSBP-DEC-0195":
