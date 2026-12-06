@@ -313,7 +313,9 @@ def indexed_core_package(tmp_path, monkeypatch):
 
 def test_indexed_targets_rejects_a_resealed_catalog_that_drops_a_dataset(indexed_core_package):
     root, _, reseal, _ = indexed_core_package
-    files, marked = builder.indexed_targets(root, reseal(), preview=True)
+    index_path = reseal()
+    files, marked, index_bytes = builder.indexed_targets(root, index_path, preview=True)
+    assert index_bytes == index_path.read_bytes()
     assert marked and files["releases/catalog.ttl"] == "releases/catalog.ttl"
 
     catalog = root / "releases/catalog.ttl"
@@ -327,7 +329,7 @@ def test_indexed_targets_rejects_a_resealed_catalog_that_drops_a_dataset(indexed
 
 def test_indexed_targets_rejects_a_resealed_graph_that_drops_a_source_fact(indexed_core_package):
     root, folder, reseal, package_tools = indexed_core_package
-    files, _ = builder.indexed_targets(root, reseal(), preview=True)
+    files, _, _ = builder.indexed_targets(root, reseal(), preview=True)
     assert "releases/core/core.ttl" in files
 
     ontology = folder / "core.ttl"
@@ -352,7 +354,7 @@ def test_indexed_targets_rejects_resealed_core_without_either_report(indexed_cor
     import build_catalog
 
     root, folder, reseal, _ = indexed_core_package
-    files, _ = builder.indexed_targets(root, reseal(), preview=True)
+    files, _, _ = builder.indexed_targets(root, reseal(), preview=True)
     manifest_path = folder / "manifest.json"
     manifest = json.loads(manifest_path.read_bytes())
     catalog_path = folder / "catalog.ttl"

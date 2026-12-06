@@ -170,7 +170,8 @@ def indexed_targets(root, path, *, preview=False, expected_commit=None):
         "migration_package_index", HERE.parent / "B72-release-package-inputs/build_index.py")
     index_builder = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(index_builder)
-    index = index_builder.verify_reviewed_index(root, path, allow_preview=preview)
+    index_bytes = index_builder.read_operator_file(path)
+    index = index_builder.verify_index_bytes(root, index_bytes, allow_preview=preview)
     if expected_commit and index["commit"] != expected_commit:
         raise ValueError("The verified package index does not describe the source checkout commit.")
     verify_package_artifacts(root, index, index_builder)
@@ -180,7 +181,7 @@ def indexed_targets(root, path, *, preview=False, expected_commit=None):
         manifest = json.loads(index_builder.read_package_file(root, manifest_path))
         for name in (*manifest["files"], manifest_path.name):
             files[f"releases/{module}/{name}"] = manifest_path.with_name(name).as_posix()
-    return files, index.get("preview", False)
+    return files, index.get("preview", False), index_bytes
 
 
 def verified_viewer_targets(root, index, *, preview):
@@ -236,14 +237,14 @@ def verified_intake_targets(root, index, *, preview):
     return {f"kpi-intake/{name}": f"intake/{name}" for name in INTAKE_MIGRATIONS}
 
 
-def verified_projection_targets(release, index, *, preview):
+def verified_projection_targets(release, index_bytes, *, preview):
     scripts = str(HERE.parent / "B72-release-package-inputs")
     sys.path.insert(0, scripts)
     try:
-        from retain_projection_outputs import build_index, verified_retained
+        from retain_projection_outputs import verified_retained
     finally:
         sys.path.remove(scripts)
-    return verified_retained(release, build_index.read_operator_file(index), preview=preview)
+    return verified_retained(release, index_bytes, preview=preview)
 
 
 def package_alias(row):
@@ -387,15 +388,15 @@ def main():
         aliases = {}
         skill_modes = {}
         if release:
-            aliases, marked_preview = indexed_targets(
+            aliases, marked_preview, index_bytes = indexed_targets(
                 release, args.package_index, preview=args.preview,
                 expected_commit=commit if not args.inventory else None)
-            aliases.update(verified_viewer_targets(release, args.package_index.resolve(), preview=marked_preview))
-            aliases.update(verified_intake_targets(release, args.package_index.resolve(), preview=marked_preview))
+            aliases.update(verified_viewer_targets(release, args.package_index, preview=marked_preview))
+            aliases.update(verified_intake_targets(release, args.package_index, preview=marked_preview))
             skill_modes = verified_skill_targets(release, repo, tracked, preview=marked_preview)
             aliases.update({path: path for path in skill_modes})
             if any(path in PROJECTION_MIGRATIONS for path in (row["path"] for row in rows)):
-                aliases.update(verified_projection_targets(release, args.package_index, preview=marked_preview))
+                aliases.update(verified_projection_targets(release, index_bytes, preview=marked_preview))
         resolved, missing, findings = audit(
             rows, expected, repo, release, aliases, tracked_targets=tracked, predecessor_modes=predecessor_modes,
             skill_modes=skill_modes)
