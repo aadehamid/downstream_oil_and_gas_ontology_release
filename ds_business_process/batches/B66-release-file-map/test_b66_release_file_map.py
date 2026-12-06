@@ -72,6 +72,27 @@ def test_package_artifact_cannot_be_credited_as_another_kind_of_file(tmp_path, p
         builder.audit([row(old, target)], {old}, tmp_path, tmp_path, {alias: target})
 
 
+def test_process_authority_export_requires_the_verified_release_copy(tmp_path):
+    filename = "downstream_process_map.json"
+    old = f"business_architecture/business_process/{filename}"
+    working = f"ds_business_process/process-authority/{filename}"
+    checkout_file = tmp_path / working
+    checkout_file.parent.mkdir(parents=True)
+    checkout_file.write_text("working export", encoding="utf-8")
+    release = tmp_path / "bundle"
+    artifact = f"process-authority/{filename}"
+    output = release / artifact
+    output.parent.mkdir(parents=True)
+    output.write_text("packaged export", encoding="utf-8")
+
+    rows = [row(old, working)]
+    _, _, findings = builder.audit(rows, {old}, tmp_path, release, {})
+    assert findings == [f"Missing or unsafe target: {old} -> {working}"]
+    resolved, missing, findings = builder.audit(rows, {old}, tmp_path, release, {artifact: artifact})
+    assert not missing and not findings
+    assert resolved[0]["target_path"] == artifact
+
+
 def test_reports_each_missing_duplicate_and_unexpected_path(tmp_path):
     target = tmp_path / "valid.txt"
     target.write_text("target")

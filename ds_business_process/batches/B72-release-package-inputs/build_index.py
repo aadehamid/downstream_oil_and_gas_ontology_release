@@ -16,7 +16,14 @@ MODULES = frozenset({
     "core", "data-product", "integration", "kpi", "lane", "logical-model", "market-data",
     "organization", "party", "system", "technical-graph", "transport-mode", "value-stream",
 })
-BUNDLE_FILES = ("releases/catalog.ttl", "APQC-NOTICE.txt")
+AUTHORITY_FILES = (
+    "process-authority/downstream_process_map.json",
+    "process-authority/office_lanes.json",
+    "process-authority/schema/value_stream.schema.json",
+    "process-authority/value_stream_commercial_lifecycle.json",
+    "process-authority/value_stream_order_to_cash.json",
+)
+BUNDLE_FILES = ("releases/catalog.ttl", "APQC-NOTICE.txt", *AUTHORITY_FILES)
 MODULE_NAMESPACE = "https://w3id.org/ds-bp/ontology/modules/"
 selector_path = Path(__file__).resolve().parents[3] / "skills/ontology-to-lpg/scripts/package_selection.py"
 selector_spec = importlib.util.spec_from_file_location("b72_package_selection", selector_path)

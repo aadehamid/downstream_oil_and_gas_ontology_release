@@ -10,6 +10,8 @@ uv run --no-project --with rdflib==7.6.0 python ds_business_process/process-auth
 
 Use `--out-dir` for a separate output folder. Use `--ontology-root` for a folder with the Core and Lane Turtle files at `<module>/<module>.ttl`.
 
+The assembled bundle includes the process map, the approved lane list, both Value Stream exports and their schema under `process-authority/`. The assembler builds the three exports from the selected module packages. The package index records the bytes, and the migration audit rebuilds the exports from the indexed graphs before crediting the bundled copies.
+
 ## Value Stream files
 
 The two Value Stream files are JSON exports of the working reference graph. They carry the stream, stage, capability and process notations. Core links use the neutral process notations. The source URLs, scope notes, trigger and outcome come from the graph.

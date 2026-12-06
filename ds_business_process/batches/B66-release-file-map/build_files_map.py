@@ -239,12 +239,27 @@ def indexed_targets(root, path, *, preview=False, expected_commit=None):
     if expected_commit and index["commit"] != expected_commit:
         raise ValueError("The verified package index does not describe the source checkout commit.")
     verify_package_artifacts(root, index, index_builder)
+    authority_paths = set(index.get("bundleFiles", {})) & set(index_builder.AUTHORITY_FILES)
+    if authority_paths:
+        if authority_paths != set(index_builder.AUTHORITY_FILES):
+            raise ValueError("The package index lists an incomplete process authority export.")
+        scripts = str(HERE.parent / "B72-release-package-inputs")
+        sys.path.insert(0, scripts)
+        try:
+            from process_authority_files import authority_bytes
+        finally:
+            sys.path.remove(scripts)
+        module_inputs = {row["module"]: row["path"] for row in index["inputs"]}
+        for relative, expected in authority_bytes(root, module_inputs, index_builder.read_package_file).items():
+            if index_builder.read_package_file(root, relative) != expected:
+                raise ValueError(f"Process authority export differs from the indexed source graphs: {relative}")
     files = {name: name for name in index.get("bundleFiles", {}) if name.startswith("releases/")}
     for module, records in index["packageRecords"].items():
         manifest_path = PurePosixPath(records["manifest"]["path"])
         manifest = json.loads(index_builder.read_package_file(root, manifest_path))
         for name in (*manifest["files"], manifest_path.name):
             files[f"releases/{module}/{name}"] = manifest_path.with_name(name).as_posix()
+    files.update({path: path for path in authority_paths})
     return files, index.get("preview", False), index_bytes
 
 
@@ -394,6 +409,8 @@ def audit(rows, expected, repo, release=None, release_targets=None, *, source_tr
                 elif old in VIEWER_MIGRATIONS or assembled_intake or (old.startswith("skills/") and target == old):
                     alias = old
                 elif release_name in VIEWER_MIGRATIONS or target.startswith("skills/"):
+                    alias = release_name
+                elif release and target.startswith("ds_business_process/process-authority/"):
                     alias = release_name
             root = release if alias else repo
             if alias:

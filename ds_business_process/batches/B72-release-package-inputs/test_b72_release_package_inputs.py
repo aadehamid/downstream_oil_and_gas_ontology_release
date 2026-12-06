@@ -231,6 +231,7 @@ def test_reviewed_index_binds_top_level_bundle_files(tmp_path, name):
     pins = {"core": CANDIDATE}
     write_package(tmp_path, "core", CANDIDATE)
     file = tmp_path / name
+    file.parent.mkdir(parents=True, exist_ok=True)
     file.write_bytes(b"reviewed")
     document = {**INDEX.release_index(tmp_path, pins, COMMIT), "preview": True}
     reviewed = INDEX.document_bytes(document)

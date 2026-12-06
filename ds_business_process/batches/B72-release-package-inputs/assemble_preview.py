@@ -18,6 +18,7 @@ import yaml
 import build_index
 import check_combined_shapes
 from core_reports import write_reports
+from process_authority_files import authority_bytes
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
@@ -138,6 +139,13 @@ def assemble(out, version):
         if findings:
             raise ValueError("Catalog: " + "; ".join(findings))
         (releases / "catalog.ttl").write_text(catalog, encoding="utf-8", newline="\n")
+        module_files = {
+            module: f"releases/{module}/{version}/{module}.ttl" for module in pins
+        }
+        for relative, content in authority_bytes(stage, module_files, build_index.read_package_file).items():
+            output = stage / relative
+            output.parent.mkdir(parents=True, exist_ok=True)
+            output.write_bytes(content)
         if git("rev-parse", "HEAD") != commit or git(
                 "status", "--porcelain", "--untracked-files=all", "--", "ds_business_process", "skills"):
             raise ValueError("The checkout changed during assembly.")
