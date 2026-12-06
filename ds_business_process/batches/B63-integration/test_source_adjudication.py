@@ -2,6 +2,7 @@
 
 import csv
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -9,7 +10,7 @@ import pytest
 from pyoxigraph import RdfFormat, Store
 from pyshacl import validate
 from rdflib import BNode, Graph, Literal, Namespace
-from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SH
+from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SH, SKOS
 
 
 HERE = Path(__file__).resolve().parent
@@ -138,6 +139,18 @@ def test_measure_placement_counterexamples_match_shape_focus_nodes(produce_kind_
     assert found == {row[0] for row in expected}
 
 
+def test_authority_guide_ranks_match_the_integration_scheme():
+    folder = PROJECT / "ontology/integration"
+    graph = Graph().parse(folder / "integration.ttl")
+    guide = (folder / "authority.md").read_text(encoding="utf-8")
+    ranks = [(int(rank), label) for rank, label in re.findall(r"^\| (\d+) \| ([^|]+) \|$", guide, re.M)]
+    expected = sorted((int(graph.value(tier, DS.rank, any=False)),
+                       str(graph.value(tier, SKOS.prefLabel, any=False)))
+                      for tier in graph.subjects(SKOS.inScheme, DS.EvidencePriorityTiers))
+    assert len(expected) == 4
+    assert ranks == expected
+
+
 def test_placement_kinds_apply_to_declared_provider_properties():
     ontology = PROJECT / "ontology"
     data = Graph().parse(ontology / "integration/integration.ttl")
@@ -151,6 +164,7 @@ def test_placement_kinds_apply_to_declared_provider_properties():
     expected = {DS[name]: DS["placement-kind/owning-process" if name == "produces" else "placement-kind/context"]
                 for names in providers.values() for name in names}
     assert set(data.subject_objects(DS.placementKind)) == set(expected.items())
+    assert set(data.subjects(SKOS.inScheme, DS.ProcessPlacementKinds)) == set(expected.values())
     placement_shape = DS["modules/integration/shapes/PlacementClaims"]
     assert set(shapes.objects(placement_shape, SH.targetNode)) == expected.keys()
     for module, names in providers.items():

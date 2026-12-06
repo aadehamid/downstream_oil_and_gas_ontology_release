@@ -6,7 +6,7 @@ Evidence tiers tell a reviewer which sources to examine first. A definition sour
 
 Open the cited publication and check the passage, edition or issue date, and scope. Log the bibliography before using it in a definition. A regulation or market methodology supports the part of the definition that it actually addresses. Compare relevant peer evidence when a claim describes industry-wide practice. Use an explicit tier when the evidence policy assigns one. Leave the tier absent when the sources have not received a tier assignment. [Release checks and source records](../../validation/README.md)
 
-The Integration vocabulary defines this review order.
+The downstream evidence policy gives standards and sector bodies the first review tier and treats company disclosures as peer evidence (DSBP-DEC-0002). The four tiers below are the current Integration scheme. They replace the company-specific order of the predecessor.
 
 | Rank | Evidence tier |
 |---|---|
@@ -15,7 +15,7 @@ The Integration vocabulary defines this review order.
 | 3 | Sector-specific sources |
 | 4 | Generic reference frameworks |
 
-Assignments in the graph use `dsbp:evidenceTier`. The Integration shapes check that an assigned tier is part of the declared scheme, has an integer rank, and applies to a named bibliographic resource. This check covers recorded assignments. A missing tier has no implied rank.
+Assignments in the graph use `dsbp:evidenceTier`. The Integration shapes check that an assigned tier is part of the declared scheme, has an integer rank, and applies to a named bibliographic resource. This check covers recorded assignments. The Integration package carries explicit assignments for selected sources, including DCAT 3. Use the citation reports for the wider source inventory. A source without an assignment has no recorded rank.
 
 ## Record the choice and the publication
 
