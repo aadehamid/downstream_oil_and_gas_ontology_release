@@ -208,8 +208,10 @@ def publication_version(note: str) -> str:
         r"\s+\d{4}-\d{2}-\d{2}\)?\.?$",
         "", note.strip(), flags=re.IGNORECASE,
     ).rstrip(" ,;")
-    note = re.sub(r"(?:[,;]\s*|^)eCFR current(?:, displayed)?[,]? (?:up to date )?as of .+$",
-                  "", note, flags=re.IGNORECASE).rstrip(" ,;")
+    note = re.sub(
+        r"(?:[,;]\s*|^)eCFR(?: current)?(?:,? (?:as )?displayed)?(?:,? (?:up to date )?as of .+)?\.?$",
+        "", note, flags=re.IGNORECASE,
+    ).rstrip(" ,;")
     note = re.sub(r"(?:[,;]\s*|\s+|^)\(?(?:as read )?on (?:the )?access date\)?\.?$",
                   "", note, flags=re.IGNORECASE).rstrip(" ,;")
     if note.casefold() == "accessed live page, undated":

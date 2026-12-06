@@ -80,7 +80,7 @@ DSBP-M-000138,gasoline-benzene-annual-average,informsProcess,DSBP-P-000684,Blend
 DSBP-M-000142,octane-rating,isMeasureOf,DSBP-P-000684,Blend and Certify Finished Fuels,,L2,Refining,core,
 DSBP-M-000143,renewable-fuel-blended,isMeasureOf,DSBP-P-000684,Blend and Certify Finished Fuels,,L2,Refining,core,
 DSBP-M-000144,renewable-blend-share,isMeasureOf,DSBP-P-000684,Blend and Certify Finished Fuels,,L2,Refining,core,
-DSBP-M-000148,excise-taxes-collected,informsProcess,DSBP-P-000679,Manage Fuel Excise Taxes and Registrations,E-F3a,L3,Finance,core,
+DSBP-M-000148,excise-taxes-collected,informsProcess,DSBP-P-000679,Manage Fuel Excise Taxes and Registrations,E-F3a,L3,Manage Enterprise Taxes,core,
 DSBP-M-000161,gdf-monthly-throughput,isMeasureOf,DSBP-P-000714,Manage Site Fuel Inventory and Tank Compliance,G5(b),L4,Retail,core,
 DSBP-M-000162,maintenance-production-loss,informsProcess,DSBP-P-000684,Operate Refinery Process Units,C2-UNITS,L2,Refining,core,
 DSBP-M-000162,maintenance-production-loss,isMeasureOf,DSBP-P-000688,Manage Equipment Reliability and Maintenance,C2-MAINT,L3,Refinery Asset Reliability and Turnaround Coordination,core,

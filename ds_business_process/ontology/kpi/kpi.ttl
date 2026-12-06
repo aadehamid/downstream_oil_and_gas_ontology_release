@@ -3364,7 +3364,7 @@ m:DSBP-M-000159 a skos:Concept,
         dsbp:MeasureDefinition ;
     dcterms:source <https://www.cftc.gov/MarketReports/CommitmentsofTraders/DisaggregatedExplanatoryNotes/index.htm>,
         <https://www.cftc.gov/MarketReports/CommitmentsofTraders/ExplanatoryNotes/index.htm> ;
-    skos:definition "Open interest by commodity market, reporting date and CFTC trader category. The futures-only report counts open futures contracts. The combined report adds open options on a futures-equivalent basis."@en ;
+    skos:definition "Open interest by CFTC trader category. Open interest totals futures or option contracts that have not been closed by offset, delivery or exercise."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000159" ;
     skos:prefLabel "Futures open interest by trader category"@en ;
@@ -3702,7 +3702,7 @@ m:DSBP-M-000171 a skos:Concept,
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-17/section-229.101> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "current text" ;
+    dcterms:hasVersion "Version not recorded" ;
     dcterms:publisher "U.S. SEC"@en ;
     dcterms:title "17 CFR 229.101 (Regulation S-K Item 101)"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
@@ -4363,7 +4363,7 @@ m:DSBP-M-000014 a skos:Concept,
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/section-110.3> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "61 FR 7421, Feb. 28, 1996; eCFR current" ;
+    dcterms:hasVersion "61 FR 7421, Feb. 28, 1996" ;
     dcterms:publisher "EPA, eCFR"@en ;
     dcterms:title "40 CFR 110.3 -- Discharge of oil in such quantities as “may be harmful” pursuant to section 311(b)(4) of the Act."@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
@@ -4453,7 +4453,7 @@ m:DSBP-M-000014 a skos:Concept,
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.law.cornell.edu/cfr/text/17/229.305> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "current CFR" ;
+    dcterms:hasVersion "Version not recorded" ;
     dcterms:publisher "Cornell LII (reproducing 17 CFR 229.305, U.S. SEC)"@en ;
     dcterms:title "17 CFR § 229.305 - (Item 305) Quantitative and qualitative disclosures about market risk"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .

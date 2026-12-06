@@ -260,8 +260,8 @@ HC6_LINK_ONLY = {"B33", "WE29", "WE30", "WE32", "WG33"}
 # EM-RM-520a.1 asks for monetary losses, price gouging included.
 DEFINITION_FIXES = {
     "futures-open-interest": (
-        "Open interest by commodity market, reporting date and CFTC trader category. The futures-only report "
-        "counts open futures contracts. The combined report adds open options on a futures-equivalent basis."
+        "Open interest by CFTC trader category. Open interest totals futures or option contracts "
+        "that have not been closed by offset, delivery or exercise."
     ),
     "work-related-fatalities": "The number of workers who died from work-related injuries in a period.",
     "energy-intensity-index": "A refinery's actual energy use compared with a standard energy use for its "
@@ -342,7 +342,8 @@ WORKING = re.compile(r"not quoted here|before the build|before release|held if n
                      r"|[Dd]eprecated after|1\.2(?:'s)? (?:\w+ )?planners|Further properties", re.I)
 VERSION_WORKING_NOTE = re.compile(
     r"\b(?:accessed|retrieved|consulted|viewed|as read|search date|snippets?|at build|to confirm)\b"
-    r"|\b(?:on (?:the )?access date|(?:current|up to date) as of)\b"
+    r"|\b(?:on (?:the )?access date|(?:current|up to date) as of|eCFR current)\b"
+    r"|^(?:current (?:CFR|text|web page)|live page)$"
     r"|\bread (?:on )?\d{4}-\d{2}-\d{2}\b", re.I,
 )
 NUMBER = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten"}
@@ -732,7 +733,7 @@ def gap_table(labels: list[str], core: rdflib.Graph) -> dict[str, dict]:
     """Each missing process once, by its name case folded: its name in title case, as the core's labels are, and the
     proposed ID, level and parent that any of the research's labels for it gives. The research labels some missing
     processes in two ways (\"Operate refinery process units (L2 under Refining)\", \"Operate Refinery Process Units
-    (proposed C2-UNITS, L2 under Refining)\"); one name keeps the re-pointing to one process. A resolved parent sets the child one level below it. Core levels take precedence over proposed levels."""
+    (proposed C2-UNITS, L2 under Refining)\"); one name keeps the re-pointing to one process. A resolved parent sets the child one level below it. A Core target keeps its Core parent and level."""
     table: dict[str, dict] = {}
     for label in sorted({x for x in labels if x}):
         name = gap_name(label)
@@ -747,7 +748,7 @@ def gap_table(labels: list[str], core: rdflib.Graph) -> dict[str, dict]:
         if m := re.search(r"under (.+?)(?:;|$)", rest):
             e["parent"] = e["parent"] or re.sub(r"^([A-Z][A-Z0-9]*-[A-Z0-9-]+) (.+)$", r"\2 (proposed \1)",
                                                 m.group(1).strip())
-    levels = {name: level for name, (_, level) in core_process_labels(core).items()}
+    core_processes = core_process_labels(core)
 
     resolved_levels: dict[str, str] = {}
 
@@ -760,10 +761,10 @@ def gap_table(labels: list[str], core: rdflib.Graph) -> dict[str, dict]:
         parent = proposed_parent(entry["parent"])[0].casefold()
         # Walk the proposed hierarchy even when core supplies the level.
         parent_level = resolve_level(parent, (*trail, name)) if parent in table else ""
-        if parent in levels:
-            parent_level = f"L{levels[parent]}"
-        if name in levels:
-            level = f"L{levels[name]}"
+        if parent in core_processes:
+            parent_level = f"L{core_processes[parent][1]}"
+        if name in core_processes:
+            level = f"L{core_processes[name][1]}"
         else:
             level = f"L{int(parent_level[1:]) + 1}" if parent_level else entry["level"]
         resolved_levels[name] = level
@@ -771,17 +772,24 @@ def gap_table(labels: list[str], core: rdflib.Graph) -> dict[str, dict]:
 
     for name, entry in table.items():
         entry["level"] = resolve_level(name)
-        label, code = proposed_parent(entry["parent"])
-        if parent := table.get(label.casefold()):
-            entry["parent"] = parent["name"] + (f" (proposed {code})" if code else "")
+        if name in core_processes:
+            entry["parent"] = core_processes[name][2]
+        else:
+            label, code = proposed_parent(entry["parent"])
+            if parent := table.get(label.casefold()):
+                entry["parent"] = parent["name"] + (f" (proposed {code})" if code else "")
     return table
 
 
-def core_process_labels(core: rdflib.Graph) -> dict[str, tuple[str, int]]:
-    """Index the Core labels and their levels using the same keys as proposed names."""
-    return {str(label).casefold(): (str(label), int(level))
-            for process, level in core.subject_objects(DS.taxonomyLevel)
-            for label in core.objects(process, SKOS.prefLabel)}
+def core_process_labels(core: rdflib.Graph) -> dict[str, tuple[str, int, str]]:
+    """Index the Core label, level and direct parent for each process."""
+    processes = {}
+    for process, level in core.subject_objects(DS.taxonomyLevel):
+        direct_parent = core.value(process, SKOS.broader, any=False)
+        parent_label = core.value(direct_parent, SKOS.prefLabel, any=False) if direct_parent else None
+        for label in core.objects(process, SKOS.prefLabel):
+            processes[str(label).casefold()] = (str(label), int(level), str(parent_label or ""))
+    return processes
 
 
 def gap_labels() -> list[str]:

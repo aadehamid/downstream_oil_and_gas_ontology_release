@@ -478,9 +478,9 @@ def test_k5_each_measure_is_a_measure_of_one_core_process(module, core, pending)
     assert len({p["gap_process"] for p in pending}) == 26
     names = {p["gap_process"].casefold(): p["gap_process"] for p in pending}
     assert len(names) == len({p["gap_process"] for p in pending}), "one missing process under two names"
-    core_labels = {str(lab).casefold()
-                   for entity, _ in core.subject_objects(DS.taxonomyLevel)
-                   for lab in core.objects(entity, SKOS.prefLabel)}
+    core_targets = {str(lab).casefold(): entity
+                    for entity, _ in core.subject_objects(DS.taxonomyLevel)
+                    for lab in core.objects(entity, SKOS.prefLabel)}
     # A missing process sits one level below its parent, in the core or among the missing processes; a process the
     # research proposes no home for (decision pack 4, K-2) has no level and says so.
     levels = {p["gap_process"].casefold(): int(p["proposed_level"][1:]) for p in pending if p["proposed_level"]}
@@ -492,9 +492,11 @@ def test_k5_each_measure_is_a_measure_of_one_core_process(module, core, pending)
             continue
         assert p["proposed_level"] in {"L2", "L3", "L4", "L5"} and not p["proposal"], p
         parent = p["proposed_parent"].casefold()
-        if p["gap_process"].casefold() in core_labels:
+        if target := core_targets.get(p["gap_process"].casefold()):
             assert int(p["proposed_level"][1:]) == levels[p["gap_process"].casefold()], p
-        elif parent in levels:
+            direct_parent = core.value(target, SKOS.broader, any=False)
+            assert core.value(direct_parent, SKOS.prefLabel, any=False) == Literal(p["proposed_parent"], lang="en"), p
+        if parent in levels:
             assert int(p["proposed_level"][1:]) == levels[parent] + 1, p
     assert len({p["gap_process"] for p in pending if p["gap_process"] not in b35.NO_PROPOSAL}) == 25
     # Each parent says where it is; the re-pointing script needs it.
@@ -502,7 +504,7 @@ def test_k5_each_measure_is_a_measure_of_one_core_process(module, core, pending)
     for p in pending:
         if p["gap_process"] in b35.NO_PROPOSAL:
             assert not p["parent_status"], p
-        elif p["proposed_parent"].casefold() in core_labels:
+        elif p["proposed_parent"].casefold() in core_targets:
             assert p["parent_status"] == "core", p
         elif p["proposed_parent"].casefold() in gaps:
             assert p["parent_status"] == "target in this file", p
@@ -1027,6 +1029,13 @@ def test_refresh_separates_the_publisher_version_from_the_latest_read_date(monke
     ("Revision 2 on the access date", "Revision 2"),
     ("87 FR 63955; eCFR current, displayed up to date as of 11/30/2026", "87 FR 63955"),
     ("eCFR current as of 2026-12-02", ""),
+    ("eCFR current as accessed 2026-12-02", ""),
+    ("eCFR current as displayed, accessed 2026-12-02", ""),
+    ("live page, accessed 2026-12-02", ""),
+    ("current CFR", ""),
+    ("current text, accessed 2026-12-02", ""),
+    ("61 FR 7421, Feb. 28, 1996; eCFR current", "61 FR 7421, Feb. 28, 1996"),
+    ("61 FR 14032, Mar. 29, 1996; eCFR displayed up to date as of 11/30/2026", "61 FR 14032, Mar. 29, 1996"),
     ("Report edition (snippet)", ""),
     ("Read on 2026-12-05", ""),
     ("press release (undated in snippet)", ""),
