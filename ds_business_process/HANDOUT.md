@@ -37,7 +37,9 @@ The Fuseki rehearsal starts its own in-memory test dataset on a loopback port. I
 
 For an already running local Fuseki dataset, use a dedicated dataset and check that its URL names the intended environment before any write. A reset drops the matching named graphs. Get authorization for that dataset and stop other writers before reset. [Dedicated dataset instructions](projection/README.md#check-a-dedicated-local-dataset)
 
-This step is done when the rehearsal records the load, comparison, question and empty-dataset result. The Neo4j and target-environment instructions and the release upgrade procedure are still in preparation. The release owner runs the first Databricks load after release approval.
+For Neo4j, use the verified file-only output and two fresh test servers. The rehearsal records the comparison, the Core question results and the empty databases after reset. Target-environment instructions and the release upgrade procedure are still in preparation. [Neo4j rehearsal and expected outputs](projection/README.md#rehearse-the-projection-in-disposable-neo4j-databases)
+
+The release owner runs the first Databricks load after release approval.
 
 ## Refresh the files people use
 

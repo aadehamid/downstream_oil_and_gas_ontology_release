@@ -37,7 +37,7 @@ Compare the proposed meaning with the answers and integrations that depend on th
 
 When a deployed table, column or view changes, resolve the impact in that deployment's logical or technical mapping. Propose a reference ontology change only if the shared meaning or reference contract also changes. Keep the original extract and the mapping evidence with the deployment so the correction can be reproduced. [Logical Model](ontology/logical-model/README.md) · [Technical Graph](ontology/technical-graph/README.md)
 
-To prepare a new environment, keep its settings and data in that environment's operator directory. Use the verified preview packages for a rehearsal. Build the form pack from the same verified reference index and the deployment records. Use the same deployment Turtle file to check filled requests. The working preview includes file-only projection and a local Fuseki rehearsal. Target-environment loads require the approved operating instructions. [Build a deployment pack](intake/README.md#build-a-pack-for-a-deployment) · [Projection and Fuseki procedures](projection/README.md)
+To prepare a new environment, keep its settings and data in that environment's operator directory. Use the verified preview packages for a rehearsal. Build the form pack from the same verified reference index and the deployment records. Use the same deployment Turtle file to check filled requests. The working preview has instructions for file-only projection and local Neo4j and Fuseki rehearsals. Target-environment loads require the approved operating instructions. [Build a deployment pack](intake/README.md#build-a-pack-for-a-deployment) · [Projection and Fuseki procedures](projection/README.md)
 
 ## Refresh the preview
 

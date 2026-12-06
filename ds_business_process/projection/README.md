@@ -105,17 +105,22 @@ Use the same source checkout as the offline run. The retention command checks th
 
 ## Rehearse the projection in disposable Neo4j databases
 
-Use the source checkout, bundle, index and working output directory from the verified file-only run. Keep that output in the directory where it ran. Install Python 3.11 or later, uv and local Docker. Run `docker pull neo4j@sha256:0347fe5b1126dd328cc68a54449c2cf83636e348e2da1547abf62b2dbfad67f2` to fetch the pinned Neo4j Community 2025.06.2 image. Put the two pinned n10s and APOC Core jars in a separate directory. [Plugin downloads and checksums](../../skills/ontology-to-lpg/references/running.md)
+Use the source checkout, bundle, index and output directory from the verified file-only run. Keep that output in its original directory. Install Python 3.11 or later and uv.
 
-Set `bundle` and `index` to the selected bundle and index, `output` to the completed file-only output, `plugins` to the directory of pinned jars, and `neo4j_work` to a new directory outside those inputs and the checkout. Include `--preview` for a marked preview. Add `--plan` to check the inputs and print the steps without starting a database.
+1. Prepare two fresh, disposable Neo4j Community 2025.06.2 servers outside the checkout and package. Bind each to `127.0.0.1` on a different Bolt port. Reserve both servers for this rehearsal.
+2. Install the pinned n10s and APOC Core jars on the source server. Leave both plugins off the target server. [Plugin downloads and checksums](../../skills/ontology-to-lpg/references/running.md)
+3. Create two private login files outside the checkout and package. Give each file the server's `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD`, and `NEO4J_DATABASE=neo4j` as separate key-value lines. Set `source_env` and `target_env` to their paths.
+4. Set `bundle`, `index` and `output` to the inputs from the file-only run. Set `plugins` to the directory of pinned jars and `neo4j_work` to a new directory outside the checkout and inputs.
+5. Run the command. Add `--preview` for a marked preview. For a file-only check, omit both login options and add `--plan`.
 
 ```sh usage=ds_business_process/batches/B72-release-package-inputs/rehearse_neo4j.py
 uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 --with neo4j==6.4.1 python -B \
     ds_business_process/batches/B72-release-package-inputs/rehearse_neo4j.py \
-    --release-tree "$bundle" --index "$index" --run "$output" --plugins "$plugins" --work "$neo4j_work"
+    --release-tree "$bundle" --index "$index" --run "$output" --plugins "$plugins" --work "$neo4j_work" \
+    --source-env "$source_env" --target-env "$target_env"
 ```
 
-The command starts two disposable databases on loopback ports. It loads and checks the source graph, verifies its module tags, and copies it to the second database. The driver compares the source and copy. Both databases must return the saved answer for the Core parent-child question. The command then resets both databases and checks that they are empty. It stops the containers and removes the temporary login files. Keep `rehearsal.json`, the store logs and the projection reports for release review.
+The command checks that both databases are empty. It loads and checks the source graph, verifies its module tags and copies it to the target. The driver compares the source and copy. Both databases must return the saved answer for the Core parent-child question. The command then deletes the rehearsal data and verifies that each database is empty. Keep `rehearsal.json` and the projection reports for release review. Dispose of both test servers after the run.
 
 The second local database rehearses the copy step for an enterprise environment. The target environment and Databricks have their own operating procedures.
 

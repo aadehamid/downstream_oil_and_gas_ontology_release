@@ -1,5 +1,7 @@
 from hashlib import sha256
+import json
 from pathlib import Path
+import sys
 from types import SimpleNamespace
 
 import pytest
@@ -24,11 +26,25 @@ def test_stages_only_pinned_plugins(tmp_path, monkeypatch):
     assert not (tmp_path / "unexpected").exists()
 
 
-def test_rejects_store_rehearsal_over_remote_docker(monkeypatch):
-    monkeypatch.delenv("DOCKER_CONTEXT", raising=False)
-    monkeypatch.setenv("DOCKER_HOST", "ssh://example.com")
-    with pytest.raises(ValueError, match="local Docker socket"):
-        rehearsal.require_local_docker()
+def sample_login(address):
+    return f"NEO4J_URI={address}\nNEO4J_USERNAME=neo4j\nNEO4J_PASSWORD=sample\n".encode()
+
+
+@pytest.mark.parametrize("address", [
+    "bolt://example.com:7687", "neo4j://127.0.0.1:7687", "bolt://127.0.0.1:65536",
+    "bolt://127.0.0.1", "bolt://127.0.0.1:7687/path",
+])
+def test_refuses_unverified_bolt_addresses(address):
+    with pytest.raises(ValueError, match="requires a loopback Bolt URI"):
+        rehearsal.store_login(sample_login(address), "source")
+
+
+def test_refuses_duplicate_login_keys_and_non_rehearsal_database():
+    content = sample_login("bolt://127.0.0.1:7687")
+    with pytest.raises(ValueError, match="Invalid target login entry"):
+        rehearsal.store_login(content + b"NEO4J_URI=bolt://127.0.0.1:7688\n", "target")
+    with pytest.raises(ValueError, match="disposable neo4j database"):
+        rehearsal.store_login(content + b"NEO4J_DATABASE=other\n", "target")
 
 
 def test_taxonomy_checks_the_indexed_answer(monkeypatch):
@@ -46,32 +62,130 @@ def test_taxonomy_checks_the_indexed_answer(monkeypatch):
         rehearsal.verify_taxonomy(Driver(), {("DSBP-P-000002", "DSBP-P-000001")}, "_")
 
 
-def test_plan_does_not_start_containers_or_keep_login_files(tmp_path, monkeypatch):
+@pytest.fixture
+def rehearsal_args(tmp_path, monkeypatch):
     for name in ("run", "pack", "plugins"):
         (tmp_path / name).mkdir()
-    work = tmp_path / "work"
     args = SimpleNamespace(bundle=tmp_path / "pack", run=tmp_path / "run", index=tmp_path / "index.json",
-                           plugins=tmp_path / "plugins", work=work, preview=True, plan=True)
+                           plugins=tmp_path / "plugins", work=tmp_path / "work", preview=True, plan=True,
+                           source_env=tmp_path / "input-source.env", target_env=tmp_path / "input-target.env")
+    args.source_env.write_bytes(sample_login("bolt://127.0.0.1:7687"))
+    args.target_env.write_bytes(sample_login("bolt://127.0.0.1:7688"))
 
-    def reject_docker(*args, **kwargs):
-        raise AssertionError("The file-only plan tried to start Docker.")
-
-    monkeypatch.setattr(rehearsal, "docker", reject_docker)
     monkeypatch.setattr(rehearsal, "verified_inputs",
-                        lambda *args, **kwargs: ("a" * 40, {}, {"projection/run-manifest.json": "hash"}))
+                        lambda *args, **kwargs: ("a" * 40, {"separator": "_", "replace_target": True},
+                                                {"projection/run-manifest.json": "hash"}, b"receipt", {}))
     monkeypatch.setattr(rehearsal, "stage_plugins", lambda *args: None)
     monkeypatch.setattr(rehearsal.indexed, "OUTPUTS", ("run-manifest.json",))
     monkeypatch.setattr(rehearsal.indexed, "committed_files",
                         lambda *args: {rehearsal.ANSWER: b"parent,child\nDSBP-P-000001,DSBP-P-000002\n"})
     monkeypatch.setattr(rehearsal, "checked_file", lambda *args: b"manifest")
+    monkeypatch.setattr(rehearsal, "snapshot_inputs", lambda *args: None)
+    monkeypatch.setattr(rehearsal.indexed.preflight.skills, "verify", lambda *args, **kwargs: None)
 
-    def checked_plan(command, *, check):
+    def snapshot(bundle, scratch, content, *, preview):
+        receipt = scratch / "receipt.json"
+        receipt.write_bytes(content)
+        return receipt
+
+    monkeypatch.setattr(rehearsal, "snapshot_skill", snapshot)
+    return args
+
+
+def test_plan_checks_files_without_opening_stores(rehearsal_args, monkeypatch):
+    args = rehearsal_args
+    work = args.work
+    monkeypatch.setitem(sys.modules, "neo4j", None)
+
+    def checked_plan(command, *, cwd, env, check):
         assert command[-3:] == ["--only", rehearsal.STEPS, "--plan"] and check
         assert (work / "source.env").is_file() and (work / "target.env").is_file()
-        assert Path(command[2]).name == "run_projection.py"
+        driver = Path(command[2])
+        assert driver.name == "run_projection.py" and driver.is_relative_to(cwd)
+        assert cwd.parent == work
+        assert env["PYTHONDONTWRITEBYTECODE"] == "1" and "PYTHONPATH" not in env and "PYTHONHOME" not in env
 
     monkeypatch.setattr(rehearsal.subprocess, "run", checked_plan)
     rehearsal.execute(args)
     assert not list(work.glob("*.env"))
     assert (work / "projection" / "run-manifest.json").read_bytes() == b"manifest"
     assert (work / "rehearsal.json").is_file()
+
+
+
+def test_live_rehearsal_refuses_the_same_port(rehearsal_args):
+    args = rehearsal_args
+    args.plan = False
+    args.target_env.write_bytes(args.source_env.read_bytes())
+    with pytest.raises(ValueError, match="different loopback ports"):
+        rehearsal.execute(args)
+    assert not args.work.exists()
+
+
+@pytest.mark.parametrize("target_state", ["populated", "plugin", "different", "matches"])
+def test_live_rehearsal_checks_both_stores_before_load_and_reset(rehearsal_args, monkeypatch, target_state):
+    args = rehearsal_args
+    args.plan = False
+    stores = {}
+    commands = []
+
+    class Driver:
+        def __init__(self, source):
+            self.source = source
+            self.nodes = int(not source and target_state == "populated")
+            self.reset = False
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_):
+            pass
+
+        def execute_query(self, query, **params):
+            assert params["database_"] == "neo4j"
+            if query.startswith("SHOW PROCEDURES"):
+                procedures = rehearsal.SOURCE_PROCEDURES if self.source or target_state == "plugin" else []
+                records = [{"name": name} for name in procedures]
+            elif query.startswith("MATCH (child"):
+                records = [] if not self.source and target_state == "different" else [
+                    {"parent": "DSBP-P-000001", "child": "DSBP-P-000002"}]
+            elif "DELETE" in query:
+                self.reset = True
+                self.nodes = 0
+                records = []
+            else:
+                records = [{"nodes": self.nodes}]
+            return SimpleNamespace(records=records)
+
+    def connect(address, *, auth, **_):
+        assert auth == ("neo4j", "sample")
+        driver = Driver(source=address.endswith(":7687"))
+        stores[address] = driver
+        return driver
+
+    def run(command, *, cwd, env, check):
+        commands.append(command[-1])
+        config = json.loads((args.work / "neo4j-run.json").read_bytes())
+        assert "replace_target" not in config
+        for role, key in (("source", "neo4j_env"), ("target", "target_env")):
+            assert Path(config[key]).read_bytes() == getattr(args, f"{role}_env").read_bytes()
+        if command[-1] != "--plan":
+            for store in stores.values():
+                store.nodes = 2
+
+    monkeypatch.setitem(sys.modules, "neo4j", SimpleNamespace(GraphDatabase=SimpleNamespace(driver=connect)))
+    monkeypatch.setattr(rehearsal.subprocess, "run", run)
+    if target_state == "matches":
+        rehearsal.execute(args)
+        assert all(store.reset for store in stores.values())
+        receipt = json.loads((args.work / "rehearsal.json").read_bytes())
+        assert receipt["source"] == receipt["target"] == {"q01a_rows": 1, "after_reset_nodes": 0}
+    else:
+        failure = {"populated": "not empty at start", "plugin": "must run without", "different": "q01a differs"}
+        with pytest.raises(ValueError, match=failure[target_state]):
+            rehearsal.execute(args)
+        assert not any(store.reset for store in stores.values())
+        assert not (args.work / "rehearsal.json").exists()
+    assert commands == (["--plan", rehearsal.STEPS] if target_state in {"different", "matches"} else [])
+    assert not list(args.work.glob("*.env"))
+    assert args.source_env.is_file() and args.target_env.is_file()
