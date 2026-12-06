@@ -1,15 +1,31 @@
-# Which recorded APQC v7.2.2 elements have no reference from any Core process?
-# This covers the APQC element records shipped with Core.
+# Which APQC Downstream Petroleum PCF v7.2.2 elements have no eligible recorded counterpart?
+# The replay includes the complete edition as a separate bibliography input.
 PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX decision: <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/>
+PREFIX kind: <https://w3id.org/ds-bp/ontology/concept-kind/>
 PREFIX mod: <https://w3id.org/ds-bp/ontology/modules/>
 PREFIX src: <https://w3id.org/ds-bp/ontology/source/>
 
-SELECT DISTINCT ?element ?id WHERE {
+SELECT DISTINCT ?element ?id ?name WHERE {
+  mod:core a owl:Ontology .
   ?element a dcterms:BibliographicResource ;
-    dcterms:isPartOf src:apqc-pcf-7.2.2 ; dcterms:identifier ?id .
-  FILTER NOT EXISTS {
-    ?process skos:inScheme mod:core ; dsbp:taxonomyLevel ?level ; dcterms:references ?element .
+    dcterms:isPartOf src:apqc-pcf-7.2.2 ; dcterms:identifier ?id ; rdfs:label ?name .
+  MINUS {
+    SELECT DISTINCT ?element WHERE {
+      { ?process skos:exactMatch|skos:closeMatch|skos:broadMatch|skos:narrowMatch ?element }
+      UNION {
+        ?process dcterms:references ?element ; dsbp:apqcMappingDecision ?decision .
+        VALUES ?decision { decision:adopted decision:review-link }
+      }
+      ?process a skos:Concept ; skos:inScheme mod:core ; dsbp:taxonomyLevel ?level .
+      FILTER(isIRI(?process) && DATATYPE(?level) = xsd:integer && ?level > 0)
+      FILTER NOT EXISTS { ?process owl:deprecated true }
+      FILTER NOT EXISTS { ?process dsbp:conceptKind kind:structural-anchor }
+    }
   }
 }

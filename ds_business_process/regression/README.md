@@ -6,6 +6,22 @@ Each SPARQL file in [queries](queries/) has a CSV in [answers](answers/) with th
 
 For a violation query that should return zero rows, save its column names in the answer CSV. Give it an `empty_result_controls` entry in the same case. The full replay applies any packaged shapes to the original case. It adds the synthetic fixture to a fresh copy of the case and checks the exact rows from [control-answers](control-answers/). The fixture can deliberately break a shape. The replay then runs the same query against the original case. Zero rows show that the query found no match in that case. [SPARQL 1.1 Query Language](https://www.w3.org/TR/sparql-query/#queryDataset)
 
+## APQC comparison
+
+Q11 uses all 2,012 elements of the APQC Downstream Petroleum Process Classification Framework, edition 7.2.2. The pinned 1.2 workbook's Combined sheet supplies each identifier, name and hierarchy identifier. The survey register records a description difference in that workbook. The replay uses only the three unchanged columns. The replay loads the [attributed edition graph](../batches/B82-apqc-coverage/apqc-elements.ttl) alongside the packaged Core graph. The edition graph stays outside the Core package.
+
+Q11a gives each active process reference with its predicate and decision. A reference can preserve the record of a rejected candidate. Q11b reports an element as uncovered when it has no eligible recorded counterpart. Adoption, comparison marked as a review link, and explicit SKOS exact, close, broad or narrow matches each count toward recorded coverage. The predicate and decision give the kind of relationship. A review link records a comparison. An uncovered element can be outside this ontology's scope. [APQC Downstream Petroleum PCF 7.2.2](https://www.apqc.org/resource-library/resource-listing/apqc-process-classification-framework-pcf-downstream-petroleum-1) · [DCMI References](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/references/) · [SKOS mappings](https://www.w3.org/TR/skos-reference/#mapping)
+
+Q12 shows rejected candidates and decisions that found no candidate. Each row preserves the source property of its note. The [survey register](../foundations/survey-register.md#boundary-notes) explains the hierarchy choices separately.
+
+Refresh or verify the edition graph from the pinned workbook. Its Turtle header includes the APQC and IBM copyright, license and attribution.
+
+```sh usage=ds_business_process/batches/B82-apqc-coverage/build_apqc_elements.py
+uv run --no-project --with rdflib==7.6.0 --with openpyxl==3.1.5 python ds_business_process/batches/B82-apqc-coverage/build_apqc_elements.py --verify
+```
+
+Use `--write` to rebuild the replay file from that workbook.
+
 ## Verify or inspect the answers
 
 1. [Assemble the preview](../batches/B72-release-package-inputs/README.md) from a clean checkout.

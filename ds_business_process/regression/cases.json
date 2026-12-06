@@ -8,15 +8,21 @@
       "q01b-path-to-root",
       "q02a-no-parent",
       "q02b-children-expected",
-      "q11-apqc-references",
-      "q11b-apqc-no-counterpart",
-      "q12-apqc-divergence",
       "q18-identity-version",
       "q40b-core-definition-gaps"
     ],
     "empty_result_controls": {
       "q40b-core-definition-gaps": "regression/fixtures/core-definition-gap.ttl"
     }
+  },
+  "apqc-edition": {
+    "modules": ["core"],
+    "queries": [
+      "q11-apqc-references",
+      "q11b-apqc-no-counterpart",
+      "q12-apqc-divergence"
+    ],
+    "fixtures": ["batches/B82-apqc-coverage/apqc-elements.ttl"]
   },
   "raci": {
     "modules": [

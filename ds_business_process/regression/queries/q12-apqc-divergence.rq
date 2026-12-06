@@ -1,12 +1,23 @@
-# Which Core mapping decisions reject an APQC match or record no candidate?
-# Show the editorial note where Core records one.
+# Which active Core processes record a rejected APQC match or no candidate?
+# Show recorded context with its original predicate. Some decisions have no context in Core.
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
-PREFIX mod: <https://w3id.org/ds-bp/ontology/modules/>
 PREFIX decision: <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/>
+PREFIX kind: <https://w3id.org/ds-bp/ontology/concept-kind/>
+PREFIX mod: <https://w3id.org/ds-bp/ontology/modules/>
 
-SELECT DISTINCT ?process ?decision ?note WHERE {
-  ?process skos:inScheme mod:core ; dsbp:taxonomyLevel ?level ; dsbp:apqcMappingDecision ?decision .
+SELECT DISTINCT ?process ?decision ?noteProperty ?note WHERE {
+  mod:core a owl:Ontology .
+  ?process a skos:Concept ; skos:inScheme mod:core ; dsbp:taxonomyLevel ?level ; dsbp:apqcMappingDecision ?decision .
+  FILTER(isIRI(?process) && DATATYPE(?level) = xsd:integer && ?level > 0)
+  FILTER NOT EXISTS { ?process owl:deprecated true }
+  FILTER NOT EXISTS { ?process dsbp:conceptKind kind:structural-anchor }
   VALUES ?decision { decision:rejected decision:no-candidate }
-  OPTIONAL { ?process skos:editorialNote ?note }
+  OPTIONAL {
+    VALUES ?noteProperty { skos:editorialNote dcterms:provenance skos:changeNote }
+    ?process ?noteProperty ?note .
+  }
 }

@@ -4,7 +4,7 @@ import json
 
 import pytest
 from rdflib import Graph, Literal, Namespace, URIRef
-from rdflib.namespace import OWL, RDF, SKOS, SH
+from rdflib.namespace import DCTERMS, OWL, RDF, SKOS, SH
 
 import replay_questions as replay
 
@@ -60,41 +60,57 @@ def test_core_identity_question_requires_one_coherent_module_version():
         assert list(graph.query(query)) == [(identity, notation, module)]
 
 
-def test_apqc_queries_share_the_core_process_and_publication_boundary():
+def test_apqc_queries_distinguish_coverage_from_audit_references():
     graph = Graph().parse(data="""
         @prefix ex: <https://example.org/apqc-control/> .
         @prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
         @prefix mod: <https://w3id.org/ds-bp/ontology/modules/> .
         @prefix src: <https://w3id.org/ds-bp/ontology/source/> .
         @prefix decision: <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/> .
+        @prefix kind: <https://w3id.org/ds-bp/ontology/concept-kind/> .
         @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
         @prefix dcterms: <http://purl.org/dc/terms/> .
-        ex:process skos:inScheme mod:core ;
-            dsbp:taxonomyLevel 2, 3 ;
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        mod:core a owl:Ontology .
+        ex:comparison a skos:Concept ; skos:inScheme mod:core ; dsbp:taxonomyLevel 2 ;
             dcterms:references ex:matched, ex:otherEdition ;
-            dsbp:apqcMappingDecision decision:rejected ;
-            skos:editorialNote "Different scope"@en .
-        ex:withoutNote skos:inScheme mod:core ;
-            dsbp:taxonomyLevel 3 ;
+            dsbp:apqcMappingDecision decision:review-link .
+        ex:rejected a skos:Concept ; skos:inScheme mod:core ; dsbp:taxonomyLevel 2 ;
+            dcterms:references ex:gap ; dsbp:apqcMappingDecision decision:rejected ;
+            dcterms:provenance "Different scope"@en .
+        ex:withoutNote a skos:Concept ; skos:inScheme mod:core ; dsbp:taxonomyLevel 3 ;
             dsbp:apqcMappingDecision decision:no-candidate .
-        ex:nonProcess skos:inScheme mod:core ;
-            dcterms:references ex:gap ;
-            dsbp:apqcMappingDecision decision:rejected .
-        ex:matched a dcterms:BibliographicResource ;
-            dcterms:isPartOf src:apqc-pcf-7.2.2 ; dcterms:identifier "1" .
-        ex:gap a dcterms:BibliographicResource ;
-            dcterms:isPartOf src:apqc-pcf-7.2.2 ; dcterms:identifier "2" .
-        ex:otherEdition a dcterms:BibliographicResource ;
-            dcterms:isPartOf ex:anotherEdition ; dcterms:identifier "3" .
+        ex:asserted a skos:Concept ; skos:inScheme mod:core ; dsbp:taxonomyLevel 2 ;
+            skos:closeMatch ex:close, ex:otherEdition .
+        ex:retired a skos:Concept ; skos:inScheme mod:core ; dsbp:taxonomyLevel 2 ;
+            owl:deprecated true ; dsbp:apqcMappingDecision decision:adopted ; dcterms:references ex:gap .
+        ex:anchor a skos:Concept ; skos:inScheme mod:core ; dsbp:taxonomyLevel 0 ;
+            dsbp:conceptKind kind:structural-anchor ; skos:closeMatch ex:gap .
+        ex:foreign a skos:Concept ; skos:inScheme ex:otherScheme ;
+            dsbp:taxonomyLevel 2 ; skos:closeMatch ex:gap .
+        ex:untyped skos:inScheme mod:core ; dsbp:taxonomyLevel 2 ; skos:closeMatch ex:gap .
+        ex:matched a dcterms:BibliographicResource ; dcterms:isPartOf src:apqc-pcf-7.2.2 ;
+            dcterms:identifier "1" ; rdfs:label "Comparison"@en .
+        ex:gap a dcterms:BibliographicResource ; dcterms:isPartOf src:apqc-pcf-7.2.2 ;
+            dcterms:identifier "2" ; rdfs:label "Audit history"@en .
+        ex:close a dcterms:BibliographicResource ; dcterms:isPartOf src:apqc-pcf-7.2.2 ;
+            dcterms:identifier "3" ; rdfs:label "Close match"@en .
+        ex:otherEdition a dcterms:BibliographicResource ; dcterms:isPartOf ex:anotherEdition ;
+            dcterms:identifier "4" ; rdfs:label "Other edition"@en .
     """, format="turtle")
     fixture = Namespace("https://example.org/apqc-control/")
     decision = Namespace("https://w3id.org/ds-bp/ontology/apqc-mapping-decision/")
     expected = {
-        "q11-apqc-references": {(fixture.process, fixture.matched, Literal("1"))},
-        "q11b-apqc-no-counterpart": {(fixture.gap, Literal("2"))},
+        "q11-apqc-references": {
+            (fixture.comparison, fixture.matched, Literal("1"), DCTERMS.references, decision["review-link"]),
+            (fixture.rejected, fixture.gap, Literal("2"), DCTERMS.references, decision.rejected),
+            (fixture.asserted, fixture.close, Literal("3"), SKOS.closeMatch, None),
+        },
+        "q11b-apqc-no-counterpart": {(fixture.gap, Literal("2"), Literal("Audit history", lang="en"))},
         "q12-apqc-divergence": {
-            (fixture.process, decision.rejected, Literal("Different scope", lang="en")),
-            (fixture.withoutNote, decision["no-candidate"], None),
+            (fixture.rejected, decision.rejected, DCTERMS.provenance, Literal("Different scope", lang="en")),
+            (fixture.withoutNote, decision["no-candidate"], None, None),
         },
     }
     for question, rows in expected.items():

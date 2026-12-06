@@ -1,12 +1,22 @@
-# Which Core processes reference recorded elements of APQC Downstream Petroleum PCF v7.2.2?
+# Which active Core processes refer to APQC Downstream Petroleum PCF v7.2.2 elements?
+# The reference predicate and decision distinguish comparisons, mappings and audit history.
 PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX kind: <https://w3id.org/ds-bp/ontology/concept-kind/>
 PREFIX mod: <https://w3id.org/ds-bp/ontology/modules/>
 PREFIX src: <https://w3id.org/ds-bp/ontology/source/>
 
-SELECT DISTINCT ?process ?element ?id WHERE {
-  ?process skos:inScheme mod:core ; dsbp:taxonomyLevel ?level ; dcterms:references ?element .
+SELECT DISTINCT ?process ?element ?id ?relation ?decision WHERE {
+  mod:core a owl:Ontology .
+  ?process a skos:Concept ; skos:inScheme mod:core ; dsbp:taxonomyLevel ?level ; ?relation ?element .
+  FILTER(isIRI(?process) && DATATYPE(?level) = xsd:integer && ?level > 0)
+  FILTER NOT EXISTS { ?process owl:deprecated true }
+  FILTER NOT EXISTS { ?process dsbp:conceptKind kind:structural-anchor }
+  VALUES ?relation { dcterms:references skos:exactMatch skos:closeMatch skos:broadMatch skos:narrowMatch skos:relatedMatch }
   ?element a dcterms:BibliographicResource ;
     dcterms:isPartOf src:apqc-pcf-7.2.2 ; dcterms:identifier ?id .
+  OPTIONAL { ?process dsbp:apqcMappingDecision ?decision }
 }
