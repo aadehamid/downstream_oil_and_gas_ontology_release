@@ -27,7 +27,7 @@ Open the form that matches your request. Use the terms and identifiers offered b
 
 Run the answer checker with the checkout, package index and intake pack that supplied the form. A result of 0 means the form is complete and signed. A result of 1 means the request needs work. A result of 2 means the checker could not read or verify its inputs. Save the report with the form and send both to your ontology maintainer. [Answer check and worked examples](intake/README.md#check-a-filled-form)
 
-For an accepted change, use the module guide to find the owning graph. Record the expected result and the question that checks it before editing. Record the evidence and the decision that authorizes the change. Rebuild from the changed commit, run the affected checks and package questions, and submit the change for review. [Module guide](ontology/MODULES.md) · [Modeling guides](best-practices/README.md) · [Release checks](validation/README.md)
+For an accepted change, use the module guide to find the owning graph. Record the expected result and the question that checks it before editing. Record the evidence and the decision that authorizes the change. Rebuild from the changed commit, run the affected checks and package questions, and submit the change for review. [Module guide](ontology/MODULES.md) · [Modeling guides](best-practices/README.md) · [Release checks](validation/README.md) · [Update guide](HOW-TO-UPDATE.md)
 
 This step is done when the request and its check report are saved. For an accepted change, the maintainer also records the review and validation results against the changed commit.
 

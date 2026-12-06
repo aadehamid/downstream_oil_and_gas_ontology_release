@@ -473,3 +473,15 @@ def test_standalone_root_guides_point_to_the_generated_reference_guide(tmp_path,
         assert out in built
         assert f'<a href="{guide_source[:-3]}.html">Ontology guide</a>' in built[out]
         assert ">Decisions</a>" not in built[out]
+
+
+def test_reference_operator_guides_are_linked_without_predecessor_navigation():
+    built = b.build_all()
+    handout = built["ds_business_process/HANDOUT.html"]
+    update = built["ds_business_process/HOW-TO-UPDATE.html"]
+    assert '<a href="HOW-TO-UPDATE.html">Update guide</a>' in handout
+    assert '<a href="HANDOUT.html">Operator handout</a>' in update
+    for page in (handout, update):
+        assert '<a href="ontology/MODULES.html">Ontology guide</a>' in page
+        assert "business_architecture/" not in page
+        assert ">Decisions</a>" not in page

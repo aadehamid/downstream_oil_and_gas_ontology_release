@@ -25,7 +25,7 @@ Release 1.0 is in development. The [release goal](GOAL.md) defines the checks an
 | Skills source receipt in the migration folder | The pinned source commit, file hashes and modes for the staged skills. The current receipt is marked as a preview. |
 | `APQC-NOTICE.txt` | Attribution and licence notice for the APQC process classification material. |
 
-The RDF packages are the reference copy. A store holds a validated copy or projection of those packages. The [projection guide](projection/README.md) covers the file-only RDF and property graph preparation. The Fuseki guide covers load, comparison and reset against a throwaway local dataset. The other live loaders, store settings and target-environment checks still need migration and rehearsal. The 1.0 operator handout, update guide, store runbook and open-items guide are also pending. The release owner runs the first Databricks load in the target environment after release approval.
+The RDF packages are the reference copy. A store holds a validated copy or projection of those packages. The [projection guide](projection/README.md) covers the file-only RDF and property graph preparation. The Fuseki guide covers load, comparison and reset against a throwaway local dataset. The other live loaders, store settings and target-environment checks still need migration and rehearsal. Use the working [operator handout](HANDOUT.md) and [update guide](HOW-TO-UPDATE.md) for the supported preview steps. The store runbook and open-items guide are pending. The release owner runs the first Databricks load in the target environment after release approval.
 
 ## Build and check a preview
 
