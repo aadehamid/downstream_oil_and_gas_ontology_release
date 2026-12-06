@@ -891,7 +891,10 @@ DSBP-P-000501,source,https://www.ecfr.gov/current/title-40/chapter-I/subchapter-
 DSBP-P-000502,comparison,https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19696,,,
 DSBP-P-000502,source,https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001,survey-apqc-pcf-downstream-petroleum,crosswalk only,"A crosswalk only (DSBP-DEC-0005); the core cites it by a minted IRI, 1.2's moved to the new namespace, with no address or access date; check V6 does not count it as the public source a new or changed definition needs"
 DSBP-P-000503,comparison,https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11428,,,
+DSBP-P-000503,source,https://franchise.7-eleven.com/franchise-press-releases/7-eleven-pilots-cashierless-store-concept,seven-eleven-2020-checkout-pilot,read,
+DSBP-P-000503,source,https://lubmarine.totalenergies.com/blog/services/early-focus-lubmarine-revamped-range-services,totalenergies-2022-lubmarine-service-pilots,read,
 DSBP-P-000503,source,https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001,survey-apqc-pcf-downstream-petroleum,crosswalk only,"A crosswalk only (DSBP-DEC-0005); the core cites it by a minted IRI, 1.2's moved to the new namespace, with no address or access date; check V6 does not count it as the public source a new or changed definition needs"
+DSBP-P-000503,source,https://www.daimlertruck.com/en/newsroom/pressrelease/mercedes-benz-trucks-pay-automatically-for-fueling-at-shell-stations-mercedes-benz-trucks-and-shell-successfully-trial-digital-fuel-payments-49928983,daimler-shell-2021-payment-pilot,read,
 DSBP-P-000503,source,https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-79,src-epa-ff-001,verified,
 DSBP-P-000504,comparison,https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10061,,,
 DSBP-P-000504,source,https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001,survey-apqc-pcf-downstream-petroleum,crosswalk only,"A crosswalk only (DSBP-DEC-0005); the core cites it by a minted IRI, 1.2's moved to the new namespace, with no address or access date; check V6 does not count it as the public source a new or changed definition needs"

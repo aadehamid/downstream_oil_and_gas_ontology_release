@@ -1,0 +1,5 @@
+# Develop products and services
+
+DSBP-DEC-0222 names the existing process Conduct Product and Service Development (DSBP-P-000503). It adds the three verified sources for service development that used prototypes or pilots. The ID and placement carry forward, as do the sources on physical product development and applicable registration. Offer design, routine service delivery and launch retain their separate scopes. [Primary evidence and limits](../../research/module-coverage-review.md#develop-and-test-a-customer-service) · [Decision register](../../registers/decision-register.md)
+
+B97 builds Core and its migration records after B96. The Core authority export gives the current label. The source trace records the added citations. [Expected results](expected-results.md)

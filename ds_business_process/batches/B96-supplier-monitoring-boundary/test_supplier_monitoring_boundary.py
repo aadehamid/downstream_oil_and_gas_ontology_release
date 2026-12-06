@@ -1,6 +1,7 @@
 """Check the supplier monitoring scope and the unchanged qualification evidence."""
 
 import csv
+import hashlib
 import runpy
 import subprocess
 import sys
@@ -17,7 +18,7 @@ MANAGEMENT = DS["process/DSBP-P-000823"]
 SELECTION = DS["process/DSBP-P-000822"]
 
 
-RELEASE_FILES = {
+SNAPSHOT_FILES = {
     "--out": PROJECT / "ontology/core/core.ttl",
     "--map-out": PROJECT / "migration/core-process-map.csv",
     "--approved-out": PROJECT / "migration/core-approved.txt",
@@ -28,12 +29,22 @@ RELEASE_FILES = {
 }
 
 
-def test_working_core_and_migration_reproduce(tmp_path):
-    paths = {flag: tmp_path / file.name for flag, file in RELEASE_FILES.items()}
+def test_b96_core_and_migration_reproduce_the_recorded_snapshot(tmp_path):
+    paths = {flag: tmp_path / file.name for flag, file in SNAPSHOT_FILES.items()}
     args = [arg for flag, file in paths.items() for arg in (flag, str(file))]
     subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *args], check=True)
-    for flag, file in paths.items():
-        assert file.read_bytes() == RELEASE_FILES[flag].read_bytes(), file.name
+    # B96 outputs recorded at 4ece7a1.
+    expected = {
+        "core.ttl": "c4e2c2f80450c41f7dcbfd3742e2d2275ba1812ce6cc00581d144e4175b54b4d",
+        "core-process-map.csv": "da025cbc6b749e90234fc5cb6a6336e21b85810eaa264feb8058244bcb4f9e07",
+        "core-approved.txt": "ceb0c5606fb1041849c9fc3945e67bb9d7a7ea1fc4ab6e896e928fc3ca8522b2",
+        "core-term-map.csv": "2348870649aea4c4208097ba757bc750d3729e5b7007d3daee6592a4a9aa2a91",
+        "core-source-map.csv": "9419f2b14258f38b1115eba52676b2c675487e73b4137f62b848d1506a598fe1",
+        "core-fact-map.csv": "525a413be1ee59c1e69c0c6bf5c23ae66ea9eaa6afed090686764ba4d781dbc3",
+        "core-removals.txt": "05f7df059e6bee94fd0c9e381dfb60f4ea917d075a216b60bb770c8aa70311f4",
+    }
+    assert {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in paths.values()} == expected
+
 
 
 def builder():
@@ -45,8 +56,8 @@ def predecessor():
     return builder()["previous_batch"]().build()[0]
 
 
-def test_working_core_replaces_only_the_supplier_scope(predecessor):
-    after = Graph().parse(PROJECT / "ontology/core/core.ttl")
+def test_b96_core_replaces_only_the_supplier_scope(predecessor):
+    after = builder()["build"]()[0]
     assert set(after - predecessor) == set(Graph().parse(HERE / "add.ttl"))
     assert set(predecessor - after) == set(Graph().parse(HERE / "remove.ttl"))
     note = str(after.value(MANAGEMENT, SKOS.scopeNote, any=False))

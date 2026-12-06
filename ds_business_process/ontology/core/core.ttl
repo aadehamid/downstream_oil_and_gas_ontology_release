@@ -7153,20 +7153,24 @@ Out of scope: Development execution (DSBP-P-000503) | investment/regulatory/laun
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000503> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11428> ;
-    dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001>,
+    dcterms:source <https://franchise.7-eleven.com/franchise-press-releases/7-eleven-pilots-cashierless-store-concept>,
+        <https://lubmarine.totalenergies.com/blog/services/early-focus-lubmarine-revamped-range-services>,
+        <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001>,
+        <https://www.daimlertruck.com/en/newsroom/pressrelease/mercedes-benz-trucks-pay-automatically-for-fueling-at-shell-stations-mercedes-benz-trucks-and-shell-successfully-trial-digital-fuel-payments-49928983>,
         <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-79> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000501> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+    skos:changeNote "B97 documents product and service development under DSBP-DEC-0222."@en,
+        "Revised by batch B14 under DSBP-DEC-0085."@en,
         "Revised by batch B16 under DSBP-DEC-0087."@en,
         "Revised by batch B39 under DSBP-DEC-0114."@en ;
-    skos:definition "Conduct the development of each product or service — specification, formulation or service design, testing and validation, and pre-launch readiness evidence — from gate entry to development completion under the program's standards."@en ;
-    skos:editorialNote "1.2's intake review of 2026-09-20. Execution child — the batches 03/08 per-variant lifecycle; review test/clearance distinction verbatim — development generates evidence for, and coordinates with, the accountable functions; it owns no testing classification or submission. Change control applies during late development, validation, and after release (see CM-1-3-4-3-3 relation rule). APQC 'Conduct new product development process assessment' STRONG, no validator — adjacent (assessment vs execution); comparative only."@en ;
+    skos:definition "Develop each product or service from an approved concept. Specify the product or service, formulate the product or design the service, test the result and prepare the evidence for its launch approvals. Use prototypes or pilots where a service design changes functionality or delivery and the trial suits the change."@en ;
+    skos:editorialNote "1.2's intake review of 2026-09-20. Execution child — the batches 03/08 per-variant lifecycle; review test/clearance distinction verbatim — development generates evidence for, and coordinates with, the accountable functions; it owns no testing classification or submission. Change control applies during late development, validation, and after release (see CM-1-3-4-3-3 relation rule). APQC 'Conduct new product development process assessment' STRONG, no validator — adjacent (assessment vs execution); comparative only. B97 cites three optional trial examples. The Daimler Truck and Shell case reports a prototype test and plans for wider use. TotalEnergies reports pilot participation and operating constraints. The 7-Eleven trial involved employees at headquarters."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000503" ;
-    skos:prefLabel "Conduct Product Development"@en ;
-    skos:scopeNote """Covers per-product development execution: developing specifications and formulations (fuels, additives, lubricants, blend components, packaged products) or service designs (commercial programs, convenience/retail, digital, loyalty, channel/customer services); planning and executing testing and validation, including testing and evidence generation that may be required for an applicable fuel/additive registration or other regulatory pathway, coordinated with the accountable Regulatory, Quality, Product Stewardship, and Legal functions; assembling pre-launch readiness evidence for the gates; and documenting the developed product under specification control. Where the Q3 gate applies, the regulated party's registration precedes introduction into US commerce — applicability and readiness are the accountable functions' determinations. Excludes gate coordination and outcomes (DSBP-P-000502); registration submission and regulatory clearance (Regulatory, Legal, Product Stewardship); quality operations (batch 18 processes); launch (DSBP-P-000522, DSBP-P-000549); offer assembly (DSBP-P-000456).
+    skos:prefLabel "Conduct Product and Service Development"@en ;
+    skos:scopeNote """Covers development of each product or service: developing specifications and formulations (fuels, additives, lubricants, blend components, packaged products) or service designs (commercial programs, convenience/retail, digital, loyalty, channel/customer services); planning and executing testing and validation, including testing and evidence generation that may be required for an applicable fuel/additive registration or other regulatory pathway, coordinated with the accountable Regulatory, Quality, Product Stewardship, and Legal functions; assembling pre-launch readiness evidence for the gates; and documenting the developed product under specification control. Use a prototype or pilot where appropriate to test new service functionality or a changed delivery method. Where the Q3 gate applies, the regulated party's registration precedes introduction into US commerce — applicability and readiness are the accountable functions' determinations. Excludes gate coordination and outcomes (DSBP-P-000502); registration submission and regulatory clearance (Regulatory, Legal, Product Stewardship); quality operations (batch 18 processes); launch (DSBP-P-000522, DSBP-P-000549); offer assembly (DSBP-P-000456) and routine service operations.
 In scope: Develop specifications, formulations, and service designs | plan and execute testing and evidence generation coordinated with the accountable functions | assemble pre-launch readiness evidence | document under specification control
-Out of scope: Gate coordination (DSBP-P-000502) | registration submission/regulatory clearance (Regulatory, Legal, Product Stewardship) | quality operations (batch 18) | launch (DSBP-P-000522, DSBP-P-000549) | offer assembly (DSBP-P-000456)"""@en ;
+Out of scope: Gate coordination (DSBP-P-000502) | registration submission/regulatory clearance (Regulatory, Legal, Product Stewardship) | quality operations (batch 18) | launch (DSBP-P-000522, DSBP-P-000549) | offer assembly (DSBP-P-000456) | routine service operations"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-source> ;
     dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/cross-functional> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
@@ -7175,7 +7179,8 @@ Out of scope: Gate coordination (DSBP-P-000502) | registration submission/regula
         "testing and validation capacity"@en ;
     dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/event-driven> ;
     dsbp:primaryOutputFlow "Developed products and services with validation evidence under specification control"@en ;
-    dsbp:primaryPurpose "Each product developed to spec, tested, and ready for its gates."@en ;
+    dsbp:primaryPurpose "Each product or service meets its specification and has test evidence for its approval gates."@en ;
+    dsbp:priorPreferredLabel "Conduct Product Development"@en ;
     dsbp:responsibleDomain "Cross-functional"@en ;
     dsbp:taxonomyLevel 3 .
 
@@ -7186,7 +7191,7 @@ Out of scope: Gate coordination (DSBP-P-000502) | registration submission/regula
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000501> ;
     skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en ;
     skos:definition "Manage controlled change to existing products and services by assessing specification, formulation, service-design, regulatory, quality, supply, customer, pricing, tax, data, offer, channel, inventory, and operational impacts; obtaining required approvals; and coordinating effective-dated implementation and transition."@en ;
-    skos:editorialNote "1.2's intake review of 2026-09-20. Change-control child; review definition adopted verbatim with the broadened impact domains and effective-dated transition. Regulated-characteristic changes are potential triggers — Regulatory and Legal determine the applicable action (review wording verbatim in scope note). Relation rule (the decision owner, review): change control 'governs-change-to' development outputs and 'may-follow' release rather than strictly following Conduct Product Development — these relation types are vocabulary-missing, so the strict precedes/follows chain is omitted per the batch 10 conditional-relation precedent and this rule is recorded verbatim: change control can apply during late development, validation, post-release maintenance, or service evolution. APQC 'Manage product and service portfolio' STRONG, no validator — adjacent match (portfolio is CM-1-3-4-5's); comparative only."@en ;
+    skos:editorialNote "1.2's intake review of 2026-09-20. Change-control child; review definition adopted verbatim with the broadened impact domains and effective-dated transition. Regulated-characteristic changes are potential triggers — Regulatory and Legal determine the applicable action (review wording verbatim in scope note). Relation rule (the decision owner, review): change control 'governs-change-to' development outputs and 'may-follow' release rather than strictly following Conduct Product and Service Development — these relation types are vocabulary-missing, so the strict precedes/follows chain is omitted per the batch 10 conditional-relation precedent and this rule is recorded verbatim: change control can apply during late development, validation, post-release maintenance, or service evolution. APQC 'Manage product and service portfolio' STRONG, no validator — adjacent match (portfolio is CM-1-3-4-5's); comparative only."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000504" ;
     skos:prefLabel "Manage Product/Service Change"@en ;
@@ -7494,7 +7499,7 @@ Out of scope: Investment/portfolio approval (delegated authorities) | change exe
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000518" ;
     skos:prefLabel "Collaborate with Manufacturing"@en ;
-    skos:scopeNote """Covers the manufacturing collaboration channel: engaging refining, blending, lubricants, and packaging operations on candidate-product developability and cost; blend and formulation feasibility within operational constraints; scale-up planning and trial coordination; and feeding manufacturing insight into concepts and development. Trial production, scale-up, blend trials, plant trials, and operational experiments require the owning operating function's safety, quality, engineering, production-planning, scheduling, and change-control approvals. The locked boundaries govern: refining, blending, terminal, and manufacturing operations are directed by their owners (Refining, Midstream locks, batch 20 architecture) — collaboration informs and requests, never directs. Excludes manufacturing/refining operational direction (their owners, locked rules); trial approvals (owning operating functions); production scheduling (operations); quality operations (batch 18); development decisions (DSBP-P-000501). Collaborate with Manufacturing (DSBP-P-000518) provides manufacturing developability, formulation feasibility, scale-up, and trial evidence to inform Conduct Product Development (DSBP-P-000503); the recipient retains its own decisions.
+    skos:scopeNote """Covers the manufacturing collaboration channel: engaging refining, blending, lubricants, and packaging operations on candidate-product developability and cost; blend and formulation feasibility within operational constraints; scale-up planning and trial coordination; and feeding manufacturing insight into concepts and development. Trial production, scale-up, blend trials, plant trials, and operational experiments require the owning operating function's safety, quality, engineering, production-planning, scheduling, and change-control approvals. The locked boundaries govern: refining, blending, terminal, and manufacturing operations are directed by their owners (Refining, Midstream locks, batch 20 architecture) — collaboration informs and requests, never directs. Excludes manufacturing/refining operational direction (their owners, locked rules); trial approvals (owning operating functions); production scheduling (operations); quality operations (batch 18); development decisions (DSBP-P-000501). Collaborate with Manufacturing (DSBP-P-000518) provides manufacturing developability, formulation feasibility, scale-up, and trial evidence to inform Conduct Product and Service Development (DSBP-P-000503); the recipient retains its own decisions.
 In scope: Engage operations on developability, feasibility, and cost | coordinate scale-up and trials under the owning function's approvals | feed manufacturing insight into concepts and development
 Out of scope: Operational direction (Refining/Midstream locks) | trial approvals (owning operating functions) | production scheduling (operations) | quality operations (batch 18) | development decisions (DSBP-P-000501)"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
@@ -7520,7 +7525,7 @@ Out of scope: Operational direction (Refining/Midstream locks) | trial approvals
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000519" ;
     skos:prefLabel "Collaborate with Customers/Technical Service"@en ;
-    skos:scopeNote """Covers the customer collaboration channel: engaging customers, marketers, and technical service on product performance needs and field experience; coordinating field trials with customer consent and clear IP/confidentiality terms (through approved intake channels and Legal-executed agreements — batch 25 rule); and feeding validated field evidence into concepts (DSBP-P-000497) and development (DSBP-P-000501). Customer or field trials require appropriate product suitability, safety, insurance/liability, privacy/confidentiality, product stewardship, consent, technical-service, and contractual controls before use. Customer data and feedback operate under the batch 21 privacy and counterparty-confidentiality controls; competitively sensitive information about other parties is never solicited (batch 21 prohibition). Technical-service delivery itself is Service & Support's (DSBP-P-000659). Excludes technical-service delivery (DSBP-P-000659); account management (DSBP-P-000549); agreement drafting (Legal); trial-readiness control ownership (accountable functions); the analyses (DSBP-P-000416). Collaborate with Customers/Technical Service (DSBP-P-000519) provides validated customer performance needs, field experience, and concept-trial evidence to inform Conduct Research (DSBP-P-000499); the recipient retains its own decisions. Collaborate with Customers/Technical Service (DSBP-P-000519) provides validated field-trial results and customer performance needs to inform Conduct Product Development (DSBP-P-000503); the recipient retains its own decisions.
+    skos:scopeNote """Covers the customer collaboration channel: engaging customers, marketers, and technical service on product performance needs and field experience; coordinating field trials with customer consent and clear IP/confidentiality terms (through approved intake channels and Legal-executed agreements — batch 25 rule); and feeding validated field evidence into concepts (DSBP-P-000497) and development (DSBP-P-000501). Customer or field trials require appropriate product suitability, safety, insurance/liability, privacy/confidentiality, product stewardship, consent, technical-service, and contractual controls before use. Customer data and feedback operate under the batch 21 privacy and counterparty-confidentiality controls; competitively sensitive information about other parties is never solicited (batch 21 prohibition). Technical-service delivery itself is Service & Support's (DSBP-P-000659). Excludes technical-service delivery (DSBP-P-000659); account management (DSBP-P-000549); agreement drafting (Legal); trial-readiness control ownership (accountable functions); the analyses (DSBP-P-000416). Collaborate with Customers/Technical Service (DSBP-P-000519) provides validated customer performance needs, field experience, and concept-trial evidence to inform Conduct Research (DSBP-P-000499); the recipient retains its own decisions. Collaborate with Customers/Technical Service (DSBP-P-000519) provides validated field-trial results and customer performance needs to inform Conduct Product and Service Development (DSBP-P-000503); the recipient retains its own decisions.
 In scope: Engage customers and technical service on performance needs and field experience | coordinate consented field trials only after the required readiness controls are satisfied | feed validated field evidence into concepts and development
 Out of scope: Technical-service delivery (DSBP-P-000659) | account management (DSBP-P-000549) | agreement drafting (Legal) | trial-readiness control ownership (accountable functions) | the analyses (DSBP-P-000416)"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-source> ;
@@ -11936,6 +11941,13 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:title "NIST CSWP 29, The NIST Cybersecurity Framework (CSF) 2.0"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
 
+<https://franchise.7-eleven.com/franchise-press-releases/7-eleven-pilots-cashierless-store-concept> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Press release of 5 February 2020"@en ;
+    dcterms:issued "2020-02-05"^^xsd:date ;
+    dcterms:publisher "7-Eleven, Inc."@en ;
+    dcterms:title "7-Eleven Pilots Cashierless Store Concept"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
 <https://greenvoyage2050.imo.org/wp-content/uploads/2023/04/Business-process-appendix-220718.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Publisher file Business-process-appendix-220718"@en ;
     dcterms:publisher "IMO GreenVoyage2050"@en ;
@@ -11955,6 +11967,13 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:publisher "HF Sinclair Corporation"@en ;
     dcterms:title "HF Sinclair Reports 2026 Third Quarter Results and Announces Regular Cash Dividend"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://lubmarine.totalenergies.com/blog/services/early-focus-lubmarine-revamped-range-services> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Interview published 17 March 2022"@en ;
+    dcterms:issued "2022-03-17"^^xsd:date ;
+    dcterms:publisher "TotalEnergies Lubmarine"@en ;
+    dcterms:title "Early Focus on Lubmarine’s Revamped Range of Services"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://marathonarcorewards.com/faq> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
@@ -13752,6 +13771,13 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:publisher "U.S. Chemical Safety and Hazard Investigation Board"@en ;
     dcterms:title "Chevron Richmond Refinery Pipe Rupture and Fire, Final Investigation Report, Report No. 2012-03-I-CA"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.daimlertruck.com/en/newsroom/pressrelease/mercedes-benz-trucks-pay-automatically-for-fueling-at-shell-stations-mercedes-benz-trucks-and-shell-successfully-trial-digital-fuel-payments-49928983> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Press release of 11 May 2021"@en ;
+    dcterms:issued "2021-05-11"^^xsd:date ;
+    dcterms:publisher "Daimler Truck AG"@en ;
+    dcterms:title "Mercedes-Benz trucks pay automatically for fueling at Shell stations: Mercedes-Benz Trucks and Shell successfully trial digital fuel payments"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-16/section-306.5> a dcterms:BibliographicResource ;
     dcterms:hasVersion "section 306.5: no amendment in eCFR's versions of title 16, whose earliest version of it is dated 2016-12-22"@en ;
