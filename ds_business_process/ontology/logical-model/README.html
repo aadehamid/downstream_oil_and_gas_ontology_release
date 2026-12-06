@@ -169,10 +169,10 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
 <h2 id="build-from-an-er-studio-export">Build from an ER Studio export<a class="hl" href="#build-from-an-er-studio-export" aria-label="Link to this section">#</a></h2>
 <p>Use <a href="build_logical_model.py">the adapter</a> with the selected package index. The adapter checks each asserted link against its owning module, then validates the export and annotations with the selected Logical Model shapes. A doubtful row adds the model membership and reports the doubt. The adapter skips its proposed links.</p>
 <p>From the repository root, set <code>bundle</code> to the assembled package directory and <code>out</code> to a new destination inside an existing directory. Run the sample with the <a href="../../batches/B61-logical-model/fixtures/er-studio">export and link table</a>.</p>
-<pre><code class="lang-sh">fixture=ds_business_process/batches/B61-logical-model/fixtures/er-studio
-uv run --no-project --with rdflib==7.6.0 --with pyshacl python ds_business_process/ontology/logical-model/build_logical_model.py \
+<pre><code class="lang-sh">uv run --no-project --with rdflib==7.6.0 --with pyshacl python ds_business_process/ontology/logical-model/build_logical_model.py \
   --source "$bundle" --index "$bundle/package-index.json" \
-  --export "$fixture/example-export.ttl" --links "$fixture/example-links.csv" \
+  --export ds_business_process/batches/B61-logical-model/fixtures/er-studio/example-export.ttl \
+  --links ds_business_process/batches/B61-logical-model/fixtures/er-studio/example-links.csv \
   --model example-logical-model --title "An example logical model" \
   --model-base https://example.org/logical-model/ --out "$out" --write</code></pre>
 <p>Use your deployment's model base IRI for real models. For a marked preview, give its index and pass <code>--preview</code>. Use <code>--verify</code> in place of <code>--write</code> to compare the files with a fresh build. Repeat the export, links, model and title arguments together to check several models for shared identities in one build.</p>

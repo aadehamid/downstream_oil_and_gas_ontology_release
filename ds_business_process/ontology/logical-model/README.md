@@ -25,10 +25,10 @@ From the repository root, set `bundle` to the assembled package directory and
 the [export and link table](../../batches/B61-logical-model/fixtures/er-studio).
 
 ```sh usage=ds_business_process/ontology/logical-model/build_logical_model.py
-fixture=ds_business_process/batches/B61-logical-model/fixtures/er-studio
 uv run --no-project --with rdflib==7.6.0 --with pyshacl python ds_business_process/ontology/logical-model/build_logical_model.py \
   --source "$bundle" --index "$bundle/package-index.json" \
-  --export "$fixture/example-export.ttl" --links "$fixture/example-links.csv" \
+  --export ds_business_process/batches/B61-logical-model/fixtures/er-studio/example-export.ttl \
+  --links ds_business_process/batches/B61-logical-model/fixtures/er-studio/example-links.csv \
   --model example-logical-model --title "An example logical model" \
   --model-base https://example.org/logical-model/ --out "$out" --write
 ```

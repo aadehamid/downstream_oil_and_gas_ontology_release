@@ -287,10 +287,14 @@ def build(models, model_base, graphs, shapes, order_rows=()):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("export", "links", "model", "title"):
-        parser.add_argument(f"--{name}", action="append", required=True)
-    for name in ("source", "index", "out", "key-order"):
-        parser.add_argument(f"--{name}", type=Path, required=name != "key-order")
+    parser.add_argument("--export", action="append", required=True)
+    parser.add_argument("--links", action="append", required=True)
+    parser.add_argument("--model", action="append", required=True)
+    parser.add_argument("--title", action="append", required=True)
+    parser.add_argument("--source", type=Path, required=True)
+    parser.add_argument("--index", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--key-order", type=Path)
     parser.add_argument("--model-base", required=True)
     parser.add_argument("--preview", action="store_true")
     parser.add_argument("--deployment-graph", type=Path)
