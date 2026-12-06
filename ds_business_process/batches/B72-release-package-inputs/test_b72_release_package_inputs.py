@@ -425,3 +425,19 @@ def test_reference_projection_has_applied_cardinalities_for_used_properties():
     checked = subprocess.run(command, capture_output=True, text=True)
     assert checked.returncode in (0, 1), checked.stdout + checked.stderr
     assert not any(line.startswith("FAIL rule-2:") for line in checked.stdout.splitlines()), checked.stdout
+
+
+def test_projection_reversal_preserves_literal_spellings(tmp_path):
+    import derived_projection_inputs as derived
+
+    location = (tmp_path / "data.ttl").resolve()
+    prefix = derived.genid_prefix("https://example.org")
+    subject = f"<{prefix}{'a' * 32}>"
+    predicate = "<urn:test:coefficient>"
+    integer = "<http://www.w3.org/2001/XMLSchema#integer>"
+    source = derived.read_graph(f'_:record {predicate} "01"^^{integer} .', location)
+    unchanged = derived.read_graph(f'{subject} {predicate} "01"^^{integer} .', location)
+    assert len(derived.reverse(source, unchanged, prefix)) == 1
+    rewritten = derived.read_graph(f'{subject} {predicate} "1"^^{integer} .', location)
+    with pytest.raises(ValueError, match="does not recover the source"):
+        derived.reverse(source, rewritten, prefix)

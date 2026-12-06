@@ -12,4 +12,14 @@ For a reviewed selection use its package index and omit `--preview`. The check v
 
 Exit status 0 means the selected packages pass the projection design rules. Status 1 reports design findings and status 2 reports invalid inputs. A passing preflight is required before the projection rehearsal. Inference, Neo4j projection and store comparison are later rehearsal steps.
 
+## Derived projection inputs
+
+Set `authority` to your project's HTTPS authority for the generated identifiers. Set `derived` to a new directory beside the bundle. The RDF store tool assigns identifiers under `/.well-known/genid/` using RDF Dataset Canonicalization. [W3C RDF 1.1, replacing blank nodes with IRIs](https://www.w3.org/TR/rdf11-concepts/#section-skolemization) · [W3C RDF Dataset Canonicalization](https://www.w3.org/TR/rdf-canon/)
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/projection_preflight.py
+uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 python ds_business_process/batches/B72-release-package-inputs/projection_preflight.py --release-tree "$preview" --index "$preview/preview-index.json" --profile ds_business_process/projection/reference-profile.json --preview --skolem-authority "$authority" --derived-out "$derived"
+```
+
+The command proves that reversing the generated identifiers recovers the source graph. It checks the derived graphs with the packaged shapes and records the source and output hashes in `derived-inputs.json`. The manifest includes the projection design check's exit status. Use status 0 as the gate for projection design readiness.
+
 The [Neo4j JSON Schema](neo4j-spec-schema-1.1.0.json) is the publisher's version 1.1.0, retained byte for byte for offline verification of the future graph specification export. [Neo4j Ontology Graph Specification](https://neo4j.com/docs/ontology-graph-spec/)
