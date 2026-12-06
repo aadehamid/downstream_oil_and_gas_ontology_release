@@ -1,0 +1,2 @@
+path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like
+business_architecture/ontology/regression/queries/q29-grain.rq,migrate-generalized,generalized,ds_business_process/regression/queries/q29-grain.rq,Report the recorded grain of each active measure and leave a blank answer when the grain is missing.,GOAL.md done lines 5 and 15,,,,
