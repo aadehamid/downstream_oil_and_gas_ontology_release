@@ -372,7 +372,12 @@ def build(outputs: dict, core: rdflib.Graph, module: rdflib.Graph) -> dict:
     verify_grain_evidence(HERE / "grain-quotes.csv")
     module_new.set((benzene, DS.grain, Literal(BENZENE_GRAIN)))
     ids = b35.measure_ids()
-    add_eia_grains(module_new, b35.adopted_measures(), ids, b35.read_quotes())
+    adopted_eia = [
+        row for row in b35.adopted_measures()
+        if row["key"] in EIA_GRAINS and row["status"] == "ready"
+        and (b35.p_iri(row["process"]), RDF.type, SKOS.Concept) in core
+    ]
+    add_eia_grains(module_new, adopted_eia, ids, b35.read_quotes())
     if problems := b35.module_text_problems(module_new):
         raise ValueError("the module's own text: " + "; ".join(problems[:20]))
     module_text = (module_new.serialize(format="turtle").rstrip() + "\n").encode("utf-8")
