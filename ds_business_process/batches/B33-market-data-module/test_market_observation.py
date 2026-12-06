@@ -413,6 +413,11 @@ def test_quotation_profile_subclass_and_named_differential_evidence(quotation_gr
     assert validate(data, shacl_graph=shapes, inference="none")[0]
     result = {row.observation: row for row in data.query(query)}
     assert result[TERMS.midlandDifferential].marker == TERMS.argusWtiFormulaBasis
+    data.add((TERMS.cmeFuture, RDF.type, DS.MarketObservation))
+    data.add((TERMS.argusTerms, RDF.type, DS.MarketQuotationProfile))
+    data.add((TERMS.argusMidland, RDF.type, DS.SimplePriceDifferential))
+    assert validate(data, shacl_graph=shapes, inference="none")[0]
+    assert len(list(data.query(query))) == 5
 
     data.set((TERMS.argusTerms, DS.differentialMarker, DS["benchmark/wti"]))
     result = {row.observation: row for row in data.query(query)}

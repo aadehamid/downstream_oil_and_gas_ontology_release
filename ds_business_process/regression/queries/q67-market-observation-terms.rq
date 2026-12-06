@@ -4,7 +4,7 @@ PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
-SELECT ?observation ?price ?profile ?commodity ?specification ?marketLocation ?deliveryTerms ?marker
+SELECT DISTINCT ?observation ?price ?profile ?commodity ?specification ?marketLocation ?deliveryTerms ?marker
        ?assessedFor ?deliveryPeriod ?unit ?currency ?currencyNotApplicable ?source ?methodologyVersion WHERE {
   ?observation rdf:type/rdfs:subClassOf* dsbp:MarketObservation ;
       dsbp:observationOf ?price ;
@@ -26,7 +26,7 @@ SELECT ?observation ?price ?profile ?commodity ?specification ?marketLocation ?d
     OPTIONAL { ?profile dsbp:quotationLocation ?marketLocation . }
     OPTIONAL { ?profile dsbp:quotationDeliveryTerms ?deliveryTerms . }
     OPTIONAL {
-      SELECT ?profile ?price ?source ?marker WHERE {
+      SELECT DISTINCT ?profile ?price ?source ?marker WHERE {
         ?price rdf:type/rdfs:subClassOf* dsbp:SimplePriceDifferential .
         ?profile dsbp:differentialMarker ?marker ;
             dsbp:profilePriceDefinition ?price ; dcterms:source ?source .

@@ -81,6 +81,7 @@ shp:Leg a sh:NodeShape ;
     sh:targetClass dsbp:Leg .
 
 shp:MarketObservation a sh:NodeShape ;
+    sh:nodeKind sh:IRI ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) ;
     sh:message "Market observations record assessment metadata. Keep values and issued versions in their separate records." ;

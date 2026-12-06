@@ -985,6 +985,7 @@ dsbp:quotationCurrency a owl:DatatypeProperty ;
 
 dsbp:currencyNotApplicable a owl:DatatypeProperty ;
     rdfs:label "currency does not apply"@en ;
+    dcterms:source <https://www.bls.gov/ppi/faqs/questions-and-answers.htm> ;
     skos:scopeNote "Explicit applicability flag of the reference profile under DSBP-DEC-0191."@en ;
     rdfs:domain dsbp:MarketQuotationProfile ;
     rdfs:range xsd:boolean ;
@@ -1026,4 +1027,10 @@ dsbp:differentialMarker a owl:ObjectProperty ;
     dcterms:publisher "Argus Media"@en ;
     dcterms:hasVersion "Number 25-233, WTI table, page 2"@en ;
     dcterms:issued "2025-12-05"^^xsd:date ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.bls.gov/ppi/faqs/questions-and-answers.htm> a dcterms:BibliographicResource ;
+    dcterms:title "Producer Price Index Frequently Asked Questions"@en ;
+    dcterms:publisher "U.S. Bureau of Labor Statistics"@en ;
+    dcterms:hasVersion "FAQ page dated 2026-09-24 in publisher metadata"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
