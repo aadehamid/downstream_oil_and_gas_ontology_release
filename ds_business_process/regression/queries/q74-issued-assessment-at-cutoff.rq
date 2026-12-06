@@ -2,6 +2,8 @@
 PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
 PREFIX ex: <https://example.org/market-version-fixture/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 SELECT DISTINCT ?cutoff ?result ?version ?priceRecord WHERE {
     VALUES (?observation ?publisher ?kind ?cutoff) {
@@ -17,7 +19,7 @@ SELECT DISTINCT ?cutoff ?result ?version ?priceRecord WHERE {
     # A timestamp is a point. An unzoned publication date may span UTC+14 through UTC-14.
     # Its upper bound is exclusive. An invalid or ambiguous date supplies no bounds.
     OPTIONAL {
-        ?candidate a dsbp:IssuedAssessmentVersion ;
+        ?candidate rdf:type/rdfs:subClassOf* dsbp:IssuedAssessmentVersion ;
             dsbp:versionOfAssessment ?observation ;
             dcterms:publisher ?publisher ;
             dsbp:issuedPriceKind ?kind .
@@ -41,7 +43,7 @@ SELECT DISTINCT ?cutoff ?result ?version ?priceRecord WHERE {
         FILTER (IF(?candidateDay, ?candidateMidnight <= (?cutoff - "P1D"^^xsd:dayTimeDuration),
                                  ?candidateInstant <= ?cutoff))
         FILTER NOT EXISTS {
-            ?other a dsbp:IssuedAssessmentVersion ;
+            ?other rdf:type/rdfs:subClassOf* dsbp:IssuedAssessmentVersion ;
                 dsbp:versionOfAssessment ?observation ;
                 dcterms:publisher ?publisher ;
                 dsbp:issuedPriceKind ?kind .
@@ -73,7 +75,7 @@ SELECT DISTINCT ?cutoff ?result ?version ?priceRecord WHERE {
     }
 
     BIND(IF(BOUND(?candidate), "issued", IF(EXISTS {
-        ?possible a dsbp:IssuedAssessmentVersion ;
+        ?possible rdf:type/rdfs:subClassOf* dsbp:IssuedAssessmentVersion ;
             dsbp:versionOfAssessment ?observation ;
             dcterms:publisher ?publisher ;
             dsbp:issuedPriceKind ?kind .

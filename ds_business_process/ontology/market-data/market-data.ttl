@@ -123,7 +123,9 @@ dsbp:priceUnit a owl:DatatypeProperty ;
         <https://www.iosco.org/library/pubdocs/pdf/IOSCOPD391.pdf>,
         <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf>,
         <https://www.spglobal.com/platts/plattscontent/_assets/_files/en/our-methodology/methodology-specifications/europe-africa-refined-products-methodology.pdf>,
-        <https://www.spglobal.com/platts/plattscontent/_assets/_files/en/our-methodology/methodology-specifications/oil-timing-increment-guidelines.pdf> ;
+        <https://www.spglobal.com/platts/plattscontent/_assets/_files/en/our-methodology/methodology-specifications/oil-timing-increment-guidelines.pdf>,
+        <https://www.eia.gov/dnav/pet/hist/rwtca.htm>,
+        <https://view.argusmedia.com/rs/584-BUW-606/images/SAMPLE-CRU-CN-Argus-Americas-Crude.pdf> ;
     rdfs:domain dsbp:MarketObservation ;
     rdfs:range xsd:string ;
     skos:definition "The unit and currency the price is stated in, such as US dollars per barrel."@en .
@@ -896,8 +898,8 @@ dsbp:correctsIssuedVersion a owl:ObjectProperty ;
 # Question 67
 dsbp:CompleteMarketObservation a owl:Class ;
     rdfs:label "complete market observation"@en ;
-    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp>,
-        <https://www.cmegroup.com/rulebook/NYMEX/2/200.pdf>,
+    dcterms:source <https://www.cmegroup.com/rulebook/NYMEX/2/200.pdf>,
+        <https://www.ice.com/products/219/Brent-Crude-Futures/data-ICE>,
         <https://www.argusmedia.com/en/methodology/key-commodity-prices/argus-wti-midland> ;
     rdfs:subClassOf dsbp:MarketObservation ;
     skos:definition "A market observation that records its delivery period and identifies a quotation profile backed by the same price definition, source and methodology version."@en .
@@ -983,8 +985,7 @@ dsbp:quotationCurrency a owl:DatatypeProperty ;
 
 dsbp:currencyNotApplicable a owl:DatatypeProperty ;
     rdfs:label "currency does not apply"@en ;
-    dcterms:source <https://www.cmegroup.com/rulebook/NYMEX/2/200.pdf>,
-        <https://www.ice.com/products/219/Brent-Crude-Futures/data-ICE> ;
+    skos:scopeNote "Explicit applicability flag of the reference profile under DSBP-DEC-0191."@en ;
     rdfs:domain dsbp:MarketQuotationProfile ;
     rdfs:range xsd:boolean ;
     skos:definition "A statement that the quote uses a nonmonetary basis for which a currency does not apply."@en .
@@ -994,7 +995,7 @@ dsbp:differentialMarker a owl:ObjectProperty ;
     dcterms:source <https://www.argusmedia.com/en/methodology/key-commodity-prices/argus-wti-midland> ;
     rdfs:domain dsbp:MarketQuotationProfile ;
     rdfs:range dsbp:MarketPriceDefinition ;
-    skos:definition "The specific price definition used as the reference in a simple price differential."@en .
+    skos:definition "The specific price definition identified by the quotation methodology as the reference in a simple price differential."@en .
 
 <https://www.cmegroup.com/rulebook/NYMEX/2/200.pdf> a dcterms:BibliographicResource ;
     dcterms:title "Chapter 200 Light Sweet Crude Oil Futures"@en ;
@@ -1012,4 +1013,17 @@ dsbp:differentialMarker a owl:ObjectProperty ;
     dcterms:title "Argus WTI Midland"@en ;
     dcterms:publisher "Argus Media"@en ;
     dcterms:hasVersion "Publisher page displaying 2024-09-20 in its metadata"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.eia.gov/dnav/pet/hist/rwtca.htm> a dcterms:BibliographicResource ;
+    dcterms:title "Cushing, OK WTI Spot Price FOB (Dollars per Barrel)"@en ;
+    dcterms:publisher "U.S. Energy Information Administration"@en ;
+    dcterms:hasVersion "Series page as read on access date"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://view.argusmedia.com/rs/584-BUW-606/images/SAMPLE-CRU-CN-Argus-Americas-Crude.pdf> a dcterms:BibliographicResource ;
+    dcterms:title "Argus Americas Crude sample, number 25-233"@en ;
+    dcterms:publisher "Argus Media"@en ;
+    dcterms:hasVersion "Number 25-233, WTI table, page 2"@en ;
+    dcterms:issued "2025-12-05"^^xsd:date ;
     dsbp:accessDate "2026-12-06"^^xsd:date .

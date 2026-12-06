@@ -20,7 +20,7 @@ https://w3id.org/ds-bp/ontology/CheckResults,http://purl.org/dc/terms/source,htt
 https://w3id.org/ds-bp/ontology/CheckSeverities,http://purl.org/dc/terms/source,https://openlineage.io/spec/facets/1-2-0/DataQualityAssertionsDatasetFacet.json,OpenLineage Data Quality Assertions Dataset Facet
 https://w3id.org/ds-bp/ontology/CompleteMarketObservation,http://purl.org/dc/terms/source,https://www.argusmedia.com/en/methodology/key-commodity-prices/argus-wti-midland,Argus WTI Midland
 https://w3id.org/ds-bp/ontology/CompleteMarketObservation,http://purl.org/dc/terms/source,https://www.cmegroup.com/rulebook/NYMEX/2/200.pdf,Chapter 200 Light Sweet Crude Oil Futures
-https://w3id.org/ds-bp/ontology/CompleteMarketObservation,http://purl.org/dc/terms/source,https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp,"Spot Prices: Table Definitions, Sources, and Explanatory Notes"
+https://w3id.org/ds-bp/ontology/CompleteMarketObservation,http://purl.org/dc/terms/source,https://www.ice.com/products/219/Brent-Crude-Futures/data-ICE,Brent Crude Futures
 https://w3id.org/ds-bp/ontology/ComponentRole,http://purl.org/dc/terms/source,https://ifrs.org/content/dam/ifrs/sasb/general/sasb-standards-application-guidance-2018-10.pdf,SASB Standards Application Guidance
 https://w3id.org/ds-bp/ontology/ConstructionKind,http://purl.org/dc/terms/source,https://ifrs.org/content/dam/ifrs/sasb/general/sasb-standards-application-guidance-2018-10.pdf,SASB Standards Application Guidance
 https://w3id.org/ds-bp/ontology/CrudeDifferential,http://purl.org/dc/terms/source,https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm,"Valero Energy Corporation, Form 10-K for the fiscal year ended December 31, 2025"
@@ -301,8 +301,6 @@ https://w3id.org/ds-bp/ontology/correctsIssuedVersion,http://purl.org/dc/terms/s
 https://w3id.org/ds-bp/ontology/correctsIssuedVersion,http://purl.org/dc/terms/source,https://www.opis.com/wp-content/uploads/2026/08/OPIS-Spot-Price-Assessment-General-Methodology.pdf,OPIS Spot Price Assessment General Methodology
 https://w3id.org/ds-bp/ontology/correctsIssuedVersion,http://purl.org/dc/terms/source,https://www.spglobal.com/content/dam/spglobal/ci/en/documents/platts/en/our-methodology/methodology-specifications/platts-assessments-methodology-guide.pdf,Platts Assessments Methodology Guide
 https://w3id.org/ds-bp/ontology/coversBrand,http://purl.org/dc/terms/source,https://www.law.cornell.edu/uscode/text/15/2801,"15 U.S.C. 2801, Definitions (Petroleum Marketing Practices Act)"
-https://w3id.org/ds-bp/ontology/currencyNotApplicable,http://purl.org/dc/terms/source,https://www.cmegroup.com/rulebook/NYMEX/2/200.pdf,Chapter 200 Light Sweet Crude Oil Futures
-https://w3id.org/ds-bp/ontology/currencyNotApplicable,http://purl.org/dc/terms/source,https://www.ice.com/products/219/Brent-Crude-Futures/data-ICE,Brent Crude Futures
 https://w3id.org/ds-bp/ontology/customer-class,http://purl.org/dc/terms/source,https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf,"Petroleum Marketing Monthly, Glossary"
 https://w3id.org/ds-bp/ontology/customer-class/branded-jobber,http://purl.org/dc/terms/source,https://www.law.cornell.edu/uscode/text/15/2801,"15 U.S.C. 2801, Definitions (Petroleum Marketing Practices Act)"
 https://w3id.org/ds-bp/ontology/customer-class/commercial-industrial-end-user,http://purl.org/dc/terms/source,https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf,"Petroleum Marketing Monthly, Glossary"
@@ -965,7 +963,9 @@ https://w3id.org/ds-bp/ontology/priceBasis,http://purl.org/dc/terms/source,https
 https://w3id.org/ds-bp/ontology/priceBasis,http://purl.org/dc/terms/source,https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp,"Spot Prices: Table Definitions, Sources, and Explanatory Notes"
 https://w3id.org/ds-bp/ontology/priceBasis,http://purl.org/dc/terms/source,https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf,"Petroleum Marketing Monthly, Glossary"
 https://w3id.org/ds-bp/ontology/priceOf,http://purl.org/dc/terms/source,https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm,"PBF Energy Inc., Form 10-K for the fiscal year ended December 31, 2025"
+https://w3id.org/ds-bp/ontology/priceUnit,http://purl.org/dc/terms/source,https://view.argusmedia.com/rs/584-BUW-606/images/SAMPLE-CRU-CN-Argus-Americas-Crude.pdf,"Argus Americas Crude sample, number 25-233"
 https://w3id.org/ds-bp/ontology/priceUnit,http://purl.org/dc/terms/source,https://www.argusmedia.com/-/media/Files/methodology/argus-us-products.ashx,Argus US Products: methodology and specifications guide
+https://w3id.org/ds-bp/ontology/priceUnit,http://purl.org/dc/terms/source,https://www.eia.gov/dnav/pet/hist/rwtca.htm,"Cushing, OK WTI Spot Price FOB (Dollars per Barrel)"
 https://w3id.org/ds-bp/ontology/priceUnit,http://purl.org/dc/terms/source,https://www.iosco.org/library/pubdocs/pdf/IOSCOPD391.pdf,Principles for Oil Price Reporting Agencies - Final Report
 https://w3id.org/ds-bp/ontology/priceUnit,http://purl.org/dc/terms/source,https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf,OPIS U.S. Refined Products Market Methodology
 https://w3id.org/ds-bp/ontology/priceUnit,http://purl.org/dc/terms/source,https://www.spglobal.com/platts/plattscontent/_assets/_files/en/our-methodology/methodology-specifications/europe-africa-refined-products-methodology.pdf,Specifications Guide: Europe and Africa Refined Oil Products

@@ -17,7 +17,7 @@ ex:argusWtiFormulaBasis a dsbp:MarketPriceDefinition ;
 ex:eiaTerms a dsbp:MarketQuotationProfile ;
     dsbp:profilePriceDefinition dsbp:benchmark\/wti ;
     dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp> ;
-    dsbp:profileMethodologyVersion "EIA spot-price Key Terms as read 2026-12-06" ;
+    dsbp:profileMethodologyVersion "EIA spot-price Key Terms as read 2026-12-02" ;
     dsbp:quotedCommodity ex:crudeOil ;
     dsbp:quotedSpecification "West Texas Intermediate at Cushing" ;
     dsbp:quotationLocation dsbp:region\/cushing ;
@@ -56,9 +56,9 @@ ex:eiaSpot a dsbp:MarketObservation ;
     dsbp:observationOf dsbp:benchmark\/wti ;
     dsbp:quotationProfile ex:eiaTerms ;
     dsbp:assessedFor "2026-09-15T18:00:00Z"^^xsd:dateTime ;
-    dsbp:priceUnit "US dollars per barrel" ;
+    dsbp:priceUnit "Dollars per Barrel" ;
     dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp> ;
-    dsbp:methodologyVersion "EIA spot-price Key Terms as read 2026-12-06" .
+    dsbp:methodologyVersion "EIA spot-price Key Terms as read 2026-12-02" .
 
 ex:cmeFuture a dsbp:CompleteMarketObservation ;
     dsbp:observationOf dsbp:benchmark\/nymex-wti ;
@@ -74,7 +74,7 @@ ex:iceFuture a dsbp:CompleteMarketObservation ;
     dsbp:quotationProfile ex:iceTerms ;
     dsbp:assessedFor "2026-09-15T18:00:00Z"^^xsd:dateTime ;
     dsbp:deliveryPeriod "November 2026 contract month" ;
-    dsbp:priceUnit "US dollars per barrel" ;
+    dsbp:priceUnit "US Dollars and cents per barrel" ;
     dcterms:source <https://www.ice.com/products/219/Brent-Crude-Futures/data-ICE> ;
     dsbp:methodologyVersion "ICE Brent contract specification as read 2026-12-06" .
 

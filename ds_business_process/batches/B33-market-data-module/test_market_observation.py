@@ -390,6 +390,8 @@ def test_complete_observation_terms_replay(quotation_graphs):
     assert rows[TERMS.midlandDifferential].marker == TERMS.argusWtiFormulaBasis
     assert rows[TERMS.iceFuture].marketLocation is None
     assert "option to cash settle" in str(rows[TERMS.iceFuture].deliveryTerms)
+    assert rows[TERMS.iceFuture].unit == Literal("US Dollars and cents per barrel")
+    assert rows[TERMS.eiaSpot].unit == Literal("Dollars per Barrel")
     assert rows[TERMS.eiaSpot].marketLocation == DS["region/cushing"]
     assert rows[TERMS.eiaSpot].deliveryPeriod is None
     assert rows[TERMS.sparse].profile is None and rows[TERMS.sparse].currency is None
@@ -400,6 +402,35 @@ def test_complete_observation_terms_replay(quotation_graphs):
     assert result[TERMS.eiaSpot].profile is None
     assert result[TERMS.eiaSpot].commodity is None
     assert result[TERMS.eiaSpot].currency is None
+
+
+def test_quotation_profile_subclass_and_named_differential_evidence(quotation_graphs):
+    graph, shapes = quotation_graphs
+    data = graph + Graph()
+    data.add((TERMS.PublishedProfile, RDFS.subClassOf, DS.MarketQuotationProfile))
+    data.set((TERMS.argusTerms, RDF.type, TERMS.PublishedProfile))
+    query = (PROJECT / "regression/queries/q67-market-observation-terms.rq").read_text()
+    assert validate(data, shacl_graph=shapes, inference="none")[0]
+    result = {row.observation: row for row in data.query(query)}
+    assert result[TERMS.midlandDifferential].marker == TERMS.argusWtiFormulaBasis
+
+    data.set((TERMS.argusTerms, DS.differentialMarker, DS["benchmark/wti"]))
+    result = {row.observation: row for row in data.query(query)}
+    assert result[TERMS.midlandDifferential].profile == TERMS.argusTerms
+    assert result[TERMS.midlandDifferential].marker is None
+    assert not validate(data, shacl_graph=shapes, inference="none")[0]
+
+
+def test_cutoff_uses_valid_issued_version_subclasses():
+    from ds_business_process.validation.dsbp_checks import competency_questions
+
+    shapes = Graph().parse(MARKET / "market-data-shapes.ttl")
+    data = Graph().parse(MARKET / "market-data.ttl").parse(FIXTURE)
+    data.add((EX.PublisherVersion, RDFS.subClassOf, DS.IssuedAssessmentVersion))
+    data.set((EX.correction, RDF.type, EX.PublisherVersion))
+    assert validate(data, shacl_graph=shapes, inference="none")[0]
+    regression = PROJECT / "regression"
+    assert competency_questions(data, regression / "queries", regression / "answers", [QUESTION]) == []
 
 
 @pytest.mark.parametrize(("subject", "path", "replacement", "constraint"), [
@@ -417,6 +448,10 @@ def test_complete_observation_terms_replay(quotation_graphs):
     (TERMS.argusTerms, DS.differentialMarker, None, SH.SPARQLConstraintComponent),
     (TERMS.argusTerms, DS.differentialMarker, TERMS.argusMidland, SH.SPARQLConstraintComponent),
     (TERMS.eiaTerms, DS.differentialMarker, TERMS.argusWtiFormulaBasis, SH.SPARQLConstraintComponent),
+    (TERMS.eiaSpot, DS.priceUnit, Literal(" "), SH.PatternConstraintComponent),
+    (TERMS.eiaSpot, DS.deliveryPeriod, Literal("\t"), SH.PatternConstraintComponent),
+    (TERMS.sparse, DS.methodologyVersion, Literal(" "), SH.PatternConstraintComponent),
+    (TERMS.argusWtiFormulaBasis, DS.priceValue, Literal("1.23", datatype=XSD.decimal), SH.ClosedConstraintComponent),
     (TERMS.eiaSpot, DS.priceValue, Literal("1.23", datatype=XSD.decimal), SH.ClosedConstraintComponent),
 ])
 def test_complete_market_observation_rejects_unsupported_terms(quotation_graphs, subject, path, replacement, constraint):

@@ -354,6 +354,7 @@
     "modules": [
       "market-data"
     ],
+    "default_graph_shapes": ["market-data"],
     "queries": [
       "q74-issued-assessment-at-cutoff"
     ],

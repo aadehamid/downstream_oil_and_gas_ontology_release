@@ -698,9 +698,10 @@ def test_issuance_replay_uses_the_registered_deployment_fixture():
     case = cases["market-issuance"]
     module = replay.PROJECT / "ontology/market-data/market-data.ttl"
     modules = {"market-data": Graph().parse(module)}
-    assert replay.case_findings(case, modules, replay.REGRESSION) == []
+    shapes = {"market-data": Graph().parse(module.with_name("market-data-shapes.ttl"))}
+    assert replay.case_findings(case, modules, replay.REGRESSION, shapes=shapes) == []
     without_fixture = {**case, "fixtures": []}
-    assert replay.case_findings(without_fixture, modules, replay.REGRESSION)
+    assert replay.case_findings(without_fixture, modules, replay.REGRESSION, shapes=shapes)
 
 
 @pytest.mark.parametrize("namespace", ["", None, 1, "https://example.org/", "https://example.org/a",

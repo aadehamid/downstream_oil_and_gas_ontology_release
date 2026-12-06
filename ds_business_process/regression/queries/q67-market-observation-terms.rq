@@ -16,7 +16,7 @@ SELECT ?observation ?price ?profile ?commodity ?specification ?marketLocation ?d
   OPTIONAL { ?observation dsbp:deliveryPeriod ?deliveryPeriod . }
   OPTIONAL {
     ?observation dsbp:quotationProfile ?profile .
-    ?profile a dsbp:MarketQuotationProfile ;
+    ?profile rdf:type/rdfs:subClassOf* dsbp:MarketQuotationProfile ;
         dsbp:profilePriceDefinition ?price ;
         dcterms:source ?source ;
         dsbp:profileMethodologyVersion ?methodologyVersion ;
@@ -25,7 +25,15 @@ SELECT ?observation ?price ?profile ?commodity ?specification ?marketLocation ?d
     FILTER(isIRI(?profile))
     OPTIONAL { ?profile dsbp:quotationLocation ?marketLocation . }
     OPTIONAL { ?profile dsbp:quotationDeliveryTerms ?deliveryTerms . }
-    OPTIONAL { ?profile dsbp:differentialMarker ?marker . }
+    OPTIONAL {
+      SELECT ?profile ?price ?source ?marker WHERE {
+        ?price rdf:type/rdfs:subClassOf* dsbp:SimplePriceDifferential .
+        ?profile dsbp:differentialMarker ?marker ;
+            dsbp:profilePriceDefinition ?price ; dcterms:source ?source .
+        ?marker rdf:type/rdfs:subClassOf* dsbp:MarketPriceDefinition ; dcterms:source ?source .
+        FILTER(isIRI(?marker) && ?marker != ?price)
+      }
+    }
     OPTIONAL { ?profile dsbp:quotationCurrency ?currency . }
     OPTIONAL { ?profile dsbp:currencyNotApplicable ?currencyNotApplicable . }
   }
