@@ -391,6 +391,7 @@ def test_complete_observation_terms_replay(quotation_graphs):
     assert rows[TERMS.iceFuture].marketLocation is None
     assert "option to cash settle" in str(rows[TERMS.iceFuture].deliveryTerms)
     assert rows[TERMS.eiaSpot].marketLocation == DS["region/cushing"]
+    assert rows[TERMS.eiaSpot].deliveryPeriod is None
     assert rows[TERMS.sparse].profile is None and rows[TERMS.sparse].currency is None
 
     altered = data + Graph()
@@ -402,7 +403,7 @@ def test_complete_observation_terms_replay(quotation_graphs):
 
 
 @pytest.mark.parametrize(("subject", "path", "replacement", "constraint"), [
-    (TERMS.eiaSpot, DS.quotationProfile, None, SH.MinCountConstraintComponent),
+    (TERMS.cmeFuture, DS.quotationProfile, None, SH.MinCountConstraintComponent),
     (TERMS.cmeFuture, DS.deliveryPeriod, None, SH.MinCountConstraintComponent),
     (TERMS.eiaSpot, DS.methodologyVersion, Literal("Another edition"), SH.SPARQLConstraintComponent),
     (TERMS.argusTerms, DCTERMS.source, URIRef("https://example.org/different-source"), SH.SPARQLConstraintComponent),

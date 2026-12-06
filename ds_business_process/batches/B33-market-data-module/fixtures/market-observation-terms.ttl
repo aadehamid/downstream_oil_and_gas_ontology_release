@@ -52,11 +52,10 @@ ex:argusTerms a dsbp:MarketQuotationProfile ;
     dsbp:quotationCurrency "USD" ;
     dsbp:differentialMarker ex:argusWtiFormulaBasis .
 
-ex:eiaSpot a dsbp:CompleteMarketObservation ;
+ex:eiaSpot a dsbp:MarketObservation ;
     dsbp:observationOf dsbp:benchmark\/wti ;
     dsbp:quotationProfile ex:eiaTerms ;
     dsbp:assessedFor "2026-09-15T18:00:00Z"^^xsd:dateTime ;
-    dsbp:deliveryPeriod "Immediate spot delivery" ;
     dsbp:priceUnit "US dollars per barrel" ;
     dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp> ;
     dsbp:methodologyVersion "EIA spot-price Key Terms as read 2026-12-06" .
