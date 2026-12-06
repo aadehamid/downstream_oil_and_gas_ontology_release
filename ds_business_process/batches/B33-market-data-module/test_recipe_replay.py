@@ -15,9 +15,10 @@ from rdflib.namespace import DCTERMS, RDF, SH, SKOS, XSD
 from ds_business_process.validation.dsbp_checks import (
     competency_questions,
     module_questions,
+    read_manifest_list,
     read_map,
     sources_moved,
-    terms_moved,
+    module_moved,
 )
 
 PROJECT = Path(__file__).resolve().parents[2]
@@ -110,8 +111,10 @@ def test_incomplete_recipe_reports_the_missing_position_or_leg_value(property_ir
 def frozen_market():
     predecessor = PROJECT.parent / "business_architecture/ontology"
     graph = predecessor / "releases/market-data/1.1.0/market-data.ttl"
-    with graph.with_name("manifest.json").open(encoding="utf-8") as manifest:
-        assert sha256(graph.read_bytes()).hexdigest() == json.load(manifest)["files"][graph.name]
+    manifest = graph.with_name("manifest.json")
+    pins = read_manifest_list(PROJECT / "registers/baseline-manifests.csv")
+    assert sha256(manifest.read_bytes()).hexdigest() == pins["market-data/1.1.0/manifest.json"]
+    assert sha256(graph.read_bytes()).hexdigest() == json.loads(manifest.read_bytes())["files"][graph.name]
     roster = (predecessor / "market-data/sources.csv").read_bytes()
     assert sha256(roster).hexdigest() == "610178986f7e925e3089e2a89073c886ec11b875912c71efab712d2959ef0b41"
     return Graph().parse(graph), list(csv.DictReader(roster.decode().splitlines()))
@@ -163,15 +166,29 @@ def test_owned_market_bibliography_matches_the_source_register():
         register = {row["address"]: row for row in csv.DictReader(source_file)}
     used = set(graph.objects(None, DCTERMS.source))
     assert used
-    assert {str(source) for source in used} <= register.keys()
+    dependencies = json.loads(MODULE.with_name("manifest.json").read_bytes())["requires"]
+    dependency_sources = set()
+    for dependency in dependencies.values():
+        dependencies_graph = Graph().parse(PROJECT.parent / dependency["path"])
+        dependency_sources.update(dependencies_graph.subjects(RDF.type, DCTERMS.BibliographicResource))
+    owned = set(graph.subjects(RDF.type, DCTERMS.BibliographicResource))
+    assert not owned & dependency_sources
+    assert used <= owned | dependency_sources
     fields = {"title": DCTERMS.title, "publisher": DCTERMS.publisher, "version": DCTERMS.hasVersion,
               "issued": DCTERMS.issued, "access_date": DS.accessDate}
-    for subject in graph.subjects(RDF.type, DCTERMS.BibliographicResource):
+    for subject in owned:
         assert subject in used
         row = register[str(subject)]
+        assert row["listed_in"] == "batches/B33-market-data-module/sources.csv"
         for field, predicate in fields.items():
-            expected = {row[field]} if row[field] else set()
-            assert {str(value) for value in graph.objects(subject, predicate)} == expected, (subject, field)
+            value = row[field]
+            expected = set()
+            if value:
+                if field in ("issued", "access_date"):
+                    expected.add(Literal(value, datatype=XSD.gYear if len(value) == 4 else XSD.date))
+                else:
+                    expected.add(Literal(value, lang="en"))
+            assert set(graph.objects(subject, predicate)) == expected, (subject, field)
 
 
 def test_market_term_dispositions_match_the_candidate_for_reviewed_rows(frozen_market):
@@ -182,7 +199,7 @@ def test_market_term_dispositions_match_the_candidate_for_reviewed_rows(frozen_m
     for row in rows:
         for triple in baseline.triples((URIRef(row["baseline_iri"]), None, None)):
             reviewed.add(triple)
-    assert terms_moved(reviewed, rows, market_graph(), namespace) == []
+    assert module_moved(reviewed, rows, market_graph(), [], namespace) == []
 
 
 def test_mont_belvieu_propane_definitions_keep_the_published_locations_distinct():
@@ -200,21 +217,62 @@ def test_mont_belvieu_propane_definitions_keep_the_published_locations_distinct(
         assert (definition, RDF.type, DS.MarketPrice) in graph
         assert set(graph.objects(definition, DS.region)) == {location}
         assert (definition, DCTERMS.source, source) in graph
+        assert set(graph.objects(definition, DS.priceBasis)) == {DS["price-basis/physical-assessment"]}
         assert (location, SKOS.broader, DS["region/mont-belvieu"]) in graph
     assert set(graph.objects(eia, DS.region)) == {DS["region/mont-belvieu"]}
-    assert (eia, DCTERMS.source, source) not in graph
+    assert (eia, RDF.type, DS.MarketPrice) in graph
+    assert set(graph.objects(eia, DCTERMS.source)) == {
+        URIRef("https://www.eia.gov/dnav/pet/hist/EER_EPLLPA_PF4_Y44MB_DPGD.htm")
+    }
+    assert set(graph.objects(eia, DS.priceBasis)) == {DS["price-basis/spot"]}
 
 
-@pytest.mark.parametrize(("child", "parent"), [
-    ("price-basis/spot", "region/mont-belvieu"),
-    ("region/mont-belvieu-enterprise-non-tet", "price-basis/spot"),
+@pytest.mark.parametrize(("change", "member", "scheme"), [
+    ("add", "price-basis/spot", "PriceBasis"),
+    ("non-location", "region/mont-belvieu-enterprise-non-tet", "MarketRegions"),
+    ("self-loop", "region/mont-belvieu-enterprise-non-tet", "MarketRegions"),
+    ("cycle", "region/mont-belvieu", "MarketRegions"),
+    ("both", "region/mont-belvieu-enterprise-non-tet", "MarketRegions"),
+    ("neither", "region/mont-belvieu-enterprise-non-tet", "MarketRegions"),
+    ("two schemes", "region/mont-belvieu-enterprise-non-tet", "MarketRegions"),
+    ("missing inverse", "region/mont-belvieu", "MarketRegions"),
+    ("two parents", "region/mont-belvieu-enterprise-non-tet", "MarketRegions"),
 ])
-def test_a_broader_pricing_location_stays_inside_the_location_scheme(child, parent):
+def test_pricing_location_hierarchy_rejects_bad_links(change, member, scheme):
     graph = market_graph()
-    graph.set((DS[child], SKOS.broader, DS[parent]))
-    conforms, _, report = validate(graph, shacl_graph=Graph().parse(SHAPES), inference="none")
+    node, focus = DS[member], DS[scheme]
+    mont_belvieu = DS["region/mont-belvieu"]
+    enterprise = DS["region/mont-belvieu-enterprise-non-tet"]
+    if change == "add":
+        graph.add((node, SKOS.broader, mont_belvieu))
+    elif change == "non-location":
+        graph.set((node, SKOS.broader, DS["price-basis/spot"]))
+    elif change == "self-loop":
+        graph.set((node, SKOS.broader, node))
+    elif change == "cycle":
+        graph.remove((node, SKOS.topConceptOf, focus))
+        graph.remove((focus, SKOS.hasTopConcept, node))
+        graph.add((node, SKOS.broader, enterprise))
+    elif change == "both":
+        graph.add((node, SKOS.topConceptOf, focus))
+        graph.add((focus, SKOS.hasTopConcept, node))
+    elif change == "neither":
+        graph.remove((node, SKOS.broader, None))
+    elif change == "two schemes":
+        graph.add((node, SKOS.inScheme, DS.PriceBasis))
+    elif change == "missing inverse":
+        graph.remove((focus, SKOS.hasTopConcept, node))
+    else:
+        graph.add((node, SKOS.broader, DS["region/chicago"]))
+    conforms, results, _ = validate(graph, shacl_graph=Graph().parse(SHAPES), inference="none")
     assert not conforms
-    assert "Only a pricing location can name a broader pricing location" in report
+    shape = URIRef("https://w3id.org/ds-bp/ontology/modules/market-data/shapes/PricingLocationHierarchy")
+    assert any(
+        (result, SH.focusNode, focus) in results
+        and (result, SH.value, node) in results
+        and (result, SH.sourceConstraintComponent, SH.SPARQLConstraintComponent) in results
+        for result in results.subjects(SH.sourceShape, shape)
+    )
 
 
 @pytest.mark.parametrize(("price", "region"), [

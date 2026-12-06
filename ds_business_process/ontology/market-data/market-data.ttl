@@ -86,7 +86,7 @@ dsbp:methodologyVersion a owl:DatatypeProperty ;
     skos:definition "The version or dated edition of the methodology or contract specification under which the price was set."@en .
 
 <https://w3id.org/ds-bp/ontology/modules/market-data> a owl:Ontology ;
-    dcterms:description "Selected supporting package for the Integration rehearsal."@en ;
+    dcterms:description "Reference definitions for market prices, quotation terms, price spread recipes and publisher-issued assessment versions."@en ;
     dcterms:rights "Pre-release working copy. On release this module is licensed under CC BY 4.0."@en ;
     dcterms:title "market-data"@en .
 
@@ -149,11 +149,11 @@ dsbp:recipeRatio a owl:DatatypeProperty ;
 
 dsbp:region a owl:ObjectProperty ;
     rdfs:label "pricing location"@en ;
-    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp> ;
+    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp>, <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> ;
     rdfs:range skos:Concept ;
     skos:altLabel "region"@en ;
-    skos:definition "The location specified for delivery of the product or crude that a spot price is for."@en ;
-    skos:scopeNote "Only a spot price names a pricing location here. A futures price is identified by its contract, whose delivery terms the exchange sets; the delivery point of each contract is owed to a later batch."@en .
+    skos:definition "The delivery or transfer location specified by the method that defines a quoted price."@en ;
+    skos:scopeNote "Use the pricing location for a physical assessment or spot quote when the method names one. Identify a futures price by its contract and use the exchange specification for delivery terms."@en .
 
 dsbp:seriesOf a owl:ObjectProperty ;
     rdfs:label "series of"@en ;
@@ -341,7 +341,9 @@ dsbp:seriesOf a owl:ObjectProperty ;
     skos:inScheme dsbp:Series ;
     skos:notation "price-propane-mt-belvieu-non-tet"^^xsd:string ;
     skos:prefLabel "Mont Belvieu Enterprise (Non-TET) propane assessment"@en ;
+    skos:scopeNote "The OPIS methodology distinguishes delivery timing. Use the window stated by the applicable assessment for an observation."@en ;
     skos:topConceptOf dsbp:Series ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-assessment> ;
     dsbp:region <https://w3id.org/ds-bp/ontology/region/mont-belvieu-enterprise-non-tet> .
 
 <https://w3id.org/ds-bp/ontology/price/propane-mt-belvieu-tet> a skos:Concept,
@@ -351,7 +353,9 @@ dsbp:seriesOf a owl:ObjectProperty ;
     skos:inScheme dsbp:Series ;
     skos:notation "price-propane-mt-belvieu-tet"^^xsd:string ;
     skos:prefLabel "Mont Belvieu Energy Transfer (TET) propane assessment"@en ;
+    skos:scopeNote "The OPIS methodology distinguishes delivery timing. Use the window stated by the applicable assessment for an observation."@en ;
     skos:topConceptOf dsbp:Series ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-assessment> ;
     dsbp:region <https://w3id.org/ds-bp/ontology/region/mont-belvieu-energy-transfer-tet> .
 
 <https://w3id.org/ds-bp/ontology/price/propane-mt-belvieu-other-non-tet> a skos:Concept,
@@ -361,7 +365,9 @@ dsbp:seriesOf a owl:ObjectProperty ;
     skos:inScheme dsbp:Series ;
     skos:notation "price-propane-mt-belvieu-other-non-tet"^^xsd:string ;
     skos:prefLabel "Mont Belvieu Targa (Other Non-TET) propane assessment"@en ;
+    skos:scopeNote "The OPIS methodology distinguishes delivery timing. Use the window stated by the applicable assessment for an observation."@en ;
     skos:topConceptOf dsbp:Series ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-assessment> ;
     dsbp:region <https://w3id.org/ds-bp/ontology/region/mont-belvieu-targa-other-non-tet> .
 
 <https://w3id.org/ds-bp/ontology/price/propane-mt-belvieu-eia-fob> a skos:Concept,
@@ -597,8 +603,8 @@ dsbp:PriceSpread a owl:Class ;
     skos:topConceptOf dsbp:MarketRegions .
 
 <https://w3id.org/ds-bp/ontology/region/mont-belvieu> a skos:Concept ;
-    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp> ;
-    skos:definition "The location specified in either spot or futures contracts for delivery of propane in Mont Belvieu, Texas."@en ;
+    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp>, <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> ;
+    skos:definition "The pricing area in Mont Belvieu, Texas, where published methods identify delivery or transfer locations for natural gas liquids."@en ;
     skos:inScheme dsbp:MarketRegions ;
     skos:notation "mont-belvieu" ;
     skos:prefLabel "Mont Belvieu"@en ;
@@ -791,7 +797,7 @@ dsbp:PriceBasis a skos:ConceptScheme ;
     rdfs:label "price bases"@en ;
     dcterms:source <https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm>,
         <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp>,
-        <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf>, <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf> ;
+        <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf>, <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf>, <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> ;
     skos:definition "The basis on which a price is quoted, such as a spot transaction, a physical price assessment, a futures settlement or a kind of wholesale sale."@en ;
     skos:hasTopConcept <https://w3id.org/ds-bp/ontology/price-basis/bulk>,
         <https://w3id.org/ds-bp/ontology/price-basis/dealer-tank-wagon>,
@@ -819,7 +825,8 @@ dsbp:Benchmark a owl:Class ;
 dsbp:MarketRegions a skos:ConceptScheme ;
     rdfs:label "pricing locations"@en ;
     dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp>,
-        <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf>, <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx> ;
+        <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf>, <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx>,
+        <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> ;
     skos:altLabel "market regions"@en ;
     skos:definition "Locations specified for delivery by a price publisher, contract or statistical series."@en ;
     skos:hasTopConcept <https://w3id.org/ds-bp/ontology/region/chicago>,
@@ -1116,7 +1123,7 @@ dsbp:differentialMarker a owl:ObjectProperty ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/price-basis/physical-assessment> a skos:Concept ;
-    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf> ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf>, <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> ;
     skos:definition "A cash price assessed by a publisher for physical delivery under a stated product specification, pricing location and delivery window."@en ;
     skos:inScheme dsbp:PriceBasis ;
     skos:notation "physical-assessment" ;
