@@ -364,7 +364,7 @@ def test_every_link_on_every_page_resolves():
 def test_without_a_decisions_page_nothing_links_to_it(monkeypatch):
     # The decisions page is not built (the decision of 2026-10-31), so the navigation has no link to it, and every
     # link that is generated resolves.
-    reduced = [s for s in b.all_pages() if not s.get("decisions")]
+    reduced = [s for s in b.pages() if not s.get("decisions")]
     monkeypatch.setattr(b, "pages", lambda: reduced)
     built = b.build_all()
     assert b.DECISIONS_PAGE not in built
@@ -394,18 +394,18 @@ def test_a_missing_source_makes_no_page():
     assert all(os.path.exists(os.path.join(b.ROOT, src)) for spec in b.pages() for src in spec["sources"])
 
 
-def page(spec_out="business_architecture/ontology/README.html"):
+def page(spec_out="ds_business_process/ontology/MODULES.html"):
     specs = b.pages()
     spec = next(s for s in specs if s["out"] == spec_out)
     return b.Page(spec, b.generated_map(specs))
 
 
-SRC = os.path.normpath(os.path.join(b.ROOT, "business_architecture/ontology/README.md"))
+SRC = os.path.normpath(os.path.join(b.ROOT, "ds_business_process/ontology/MODULES.md"))
 
 
 def test_a_link_to_a_generated_document_goes_to_its_page():
-    assert 'href="MODULES.html"' in page().inline(SRC, "[guide](MODULES.md)")
-    assert 'href="kpi/README.html#releases"' in page().inline(SRC, "[kpi](kpi/README.md#releases)")
+    assert 'href="#top"' in page().inline(SRC, "[guide](MODULES.md)")
+    assert 'href="kpi/README.html#scope"' in page().inline(SRC, "[kpi](kpi/README.md#scope)")
 
 
 def test_a_link_to_another_file_stays_relative():
@@ -422,3 +422,17 @@ def test_an_escaped_pipe_stays_in_its_cell_and_strikethrough_renders():
     out = page().table(SRC, ["| A | B |", "|---|---|", r"| split on `\|` | ~~old~~ new |"])
     assert "<td>split on <code>|</code></td>" in out
     assert "<del>old</del> new" in out
+
+
+def test_reference_navigation_uses_generated_module_guide():
+    out = PAGES["ds_business_process/ontology/integration/authority.html"]
+    assert '<a href="../MODULES.html">Ontology guide</a>' in out
+    assert '<a href="../MODULES.html">ontology guide</a>' in out
+    assert ">Decisions</a>" not in out
+    assert page().inline(SRC, "Decision DEC-1234.") == "Decision DEC-1234."
+
+
+def test_a_heading_link_resolves_from_the_markdown_source():
+    rendered = page()
+    rendered.spec = {**rendered.spec, "title": "[Measure guide](kpi/README.md)"}
+    assert '<h1><a href="kpi/README.html">Measure guide</a></h1>' in rendered.render()

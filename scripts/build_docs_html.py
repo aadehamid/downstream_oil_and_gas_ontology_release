@@ -5,15 +5,14 @@ Run from the repository root:
   python3 scripts/build_docs_html.py            write every page
   python3 scripts/build_docs_html.py --check    exit 1 when a committed page differs from a fresh build
 
-The Markdown is the master copy. Each page is generated from it through scripts/docs_template.html, sits
-next to its Markdown with the same base name, and is never edited by hand. The decision records are one
-page, business_architecture/domain/decisions/decisions.html, with an index and an anchor per record
-(#the decision of 2026-10-25). scripts/test_docs_html.py runs --check, so a Markdown change that is not rebuilt
-fails scripts/check.sh.
+Markdown is the source for generated pages. Each page normally sits beside its source with the same
+base name. The reference pages under ds_business_process/ choose their own guide links and skip the
+historical decision navigation. The historical decision index combines its DEC-NNNN records into
+decisions.html with an anchor for each record. scripts/test_docs_html.py checks the generated pages.
 
-Links: a relative link to a Markdown file that has a page here goes to that page; a link to a decision
-record goes to its anchor on decisions.html; a decision ID in running text (the decision of 2026-10-25) becomes a
-link to its anchor; any other relative link stays a relative path. Standard library only. The renderer
+A relative link to a generated Markdown document points to its HTML page. On historical pages with a
+decision index, relative links to records and DEC-NNNN references point to the corresponding anchor.
+Other relative links keep their file targets. Standard library only. The renderer
 covers the Markdown these files use: ATX headings, paragraphs, thematic breaks (dropped), HTML comments
 (dropped), fenced code (also inside list items), tables, nested ordered and unordered lists, block quotes,
 `code`, **bold**, *italic*, ~~strikethrough~~, [links](...), bare https URLs, and an escaped pipe in a table
@@ -41,7 +40,7 @@ def relpath(path, start):
 
 
 TEMPLATE = os.path.join(ROOT, "scripts", "docs_template.html")
-# Every generated page carries this mark; the template takes it from here, and scripts/epm_facts.py reads it.
+# Every generated page carries this mark. marked_pages() uses it to find orphaned HTML.
 GENERATOR = "scripts/build_docs_html.py"
 MARK = f'<meta name="generator" content="{GENERATOR}">'
 
@@ -589,28 +588,31 @@ class Page:
 
     def render(self):
         if self.decisions:
+            heading_source = self.spec["intro"]
             body = self.render_decisions()
             sources = (f"<code>{html.escape(os.path.basename(self.spec['intro']))}</code> and the "
                        f"{len(self.spec['sources'])} records <code>DEC-*.md</code> in this folder")
         else:
-            rel = self.spec["sources"][0]
-            src = os.path.normpath(os.path.join(ROOT, rel))
-            body = self.blocks(src, drop_title(self.read(rel)))
-            sources = f"<code>{html.escape(os.path.basename(rel))}</code>"
+            heading_source = self.spec["sources"][0]
+            src = os.path.normpath(os.path.join(ROOT, heading_source))
+            body = self.blocks(src, drop_title(self.read(heading_source)))
+            sources = f"<code>{html.escape(os.path.basename(heading_source))}</code>"
         toc = "\n".join(f'<li class="l{lvl}"><a href="#{aid}">{self.inline_plain(text)}</a></li>'
                         for lvl, aid, text in self.toc)
         with open(TEMPLATE, encoding="utf-8") as f:
             page = f.read()
         if not self.decisions_page:  # no decisions page in this run: no link to it in the navigation
             page = page.replace('    <a href="{{DECISIONS}}">Decisions</a>\n', "")
+        guide = self.spec.get("guide", GUIDE)
+        guide_target = self.generated.get(os.path.normpath(os.path.join(ROOT, guide)), guide)
         values = {
             "{{GENERATOR}}": GENERATOR,
             "{{TITLE}}": self.inline_plain(self.spec["title"]),
-            "{{H1}}": self.inline(self.spec["sources"][0], self.spec["title"]),
+            "{{H1}}": self.inline(os.path.join(ROOT, heading_source), self.spec["title"]),
             "{{SCOPE}}": html.escape(self.spec["scope"]),
             "{{LEAD}}": html.escape(self.spec["lead"]),
             "{{SOURCES}}": sources,
-            "{{GUIDE}}": html.escape(self.to(self.spec.get("guide", GUIDE))),
+            "{{GUIDE}}": html.escape(self.to(guide_target) or "#top"),
             "{{DECISIONS}}": html.escape(self.to(DECISIONS_PAGE) or "#top"),
             "{{TOC}}": toc,
             "{{BODY}}": body,
