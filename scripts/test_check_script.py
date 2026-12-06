@@ -117,7 +117,8 @@ def _is_suite(line):
 
 def _serial(line):
     """A command without the scoped check's pytest-xdist options."""
-    for words in (" --with pytest-xdist==3.8.0", " -n auto --maxprocesses=8 --dist load"):
+    workers = os.environ.get("CHECK_WORKERS") or "auto"
+    for words in (" --with pytest-xdist==3.8.0", f" -n {workers} --maxprocesses=8 --dist load"):
         line = line.replace(words, "")
     return line
 
@@ -158,7 +159,12 @@ def test_the_parts_of_ci_run_every_command_of_the_whole_script_once():
     assert all(parts) and sorted(flat) == sorted(every) and len(set(flat)) == len(every)
 
 
-def test_the_scoped_check_runs_the_ds_business_process_checks_as_the_whole_script_does():
+@pytest.mark.parametrize("workers", [None, "4"])
+def test_the_scoped_check_runs_the_ds_business_process_checks_as_the_whole_script_does(monkeypatch, workers):
+    if workers is None:
+        monkeypatch.delenv("CHECK_WORKERS", raising=False)
+    else:
+        monkeypatch.setenv("CHECK_WORKERS", workers)
     whole, scoped = _dry(), _dry("--dsbp")
     dsbp = [line for line in whole if "ds_business_process/" in line and "doc_snippets" not in line]
     # the tests (spread over the processors in the scoped check), the graph's summary and its check
