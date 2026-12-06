@@ -49,6 +49,32 @@ def changed_positions(graph):
     return [int(row.position) for row in rows]
 
 
+def test_market_schemes_state_the_same_top_concepts_in_both_directions():
+    graph = market_graph()
+    schemes = set(graph.subjects(RDF.type, SKOS.ConceptScheme))
+    assert {DS[name] for name in ("Series", "MarketRegions", "BenchmarkKind", "PriceBasis")} <= schemes
+    for scheme in schemes:
+        top = set(graph.objects(scheme, SKOS.hasTopConcept))
+        assert top
+        assert top == set(graph.subjects(SKOS.topConceptOf, scheme))
+        assert top <= set(graph.subjects(SKOS.inScheme, scheme))
+
+
+def test_market_price_definition_refuses_an_observed_value():
+    graph = market_graph()
+    price = DS["price/propane-mt-belvieu-eia-fob"]
+    graph.add((price, RDF.value, Literal("1.23", datatype=XSD.decimal)))
+    conforms, results, _ = validate(graph, shacl_graph=Graph().parse(SHAPES), inference="none")
+    assert not conforms
+    shape = URIRef("https://w3id.org/ds-bp/ontology/modules/market-data/shapes/NoPrices")
+    assert any(
+        (result, SH.focusNode, price) in results
+        and (result, SH.resultPath, RDF.value) in results
+        and (result, SH.sourceConstraintComponent, SH.ClosedConstraintComponent) in results
+        for result in results.subjects(SH.sourceShape, shape)
+    )
+
+
 def test_saved_recipe_competency_answers():
     cases = json.loads((REGRESSION / "cases.json").read_bytes())
     registered = module_questions(MODULE)

@@ -6,6 +6,10 @@ The working ontology and shapes came from the verified 12-module preview. The ma
 
 The working graph distinguishes market observations, their price basis and pricing location, and the recipes for crack spreads. The complete profile now has a synthetic replay for commodity, specification, differential marker and currency. The [term map](../../migration/market-data-term-map.csv) records the terms checked so far. Remaining terms need dispositions before the full V2 check and publication package.
 
+## Build the current package
+
+The predecessor builder and its test suite stay in the protected 1.2 tree under DSBP-DEC-0197. They use the 1.2 tables, company recipes and pricing view bindings. For the current package, edit the committed [Market Data graph and shapes](../../ontology/market-data/README.md), then run the [assembly and replay](../B72-release-package-inputs/README.md). The tests here check published recipes, source records, pricing locations and observations. The predecessor working graph and four content tables still need migration dispositions.
+
 ## Issued assessment versions
 
 [Decision DSBP-DEC-0170](../../registers/decision-register.md) adds an optional profile for publisher-issued versions. An issued version links to a market observation and carries the publisher, price kind, and source evidence. Use Dublin Core's `dcterms:issued` at the precision the source supports. A correction can point to an earlier issued version for the same observation, publisher and price kind. An external record reference can identify where a licensed user can retrieve the value.
