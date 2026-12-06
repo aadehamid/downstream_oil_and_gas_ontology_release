@@ -511,7 +511,7 @@ def test_projection_runner_distinguishes_findings_from_execution_failure(tmp_pat
     scratch.mkdir()
     checker.write_text(
         "from pathlib import Path\nimport sys\ndef main(args):\n"
-        "    assert sys.flags.isolated and sys.dont_write_bytecode\n"
+        "    assert sys.flags.isolated and sys.dont_write_bytecode and sys.flags.utf8_mode\n"
         "    assert Path.cwd() == Path(args[0])\n    return 1\n", encoding="utf-8")
     assert preflight.run_check(scratch, checker, [str(scratch)]) == 1
     for body in ("raise RuntimeError('fixture checker failure')", "raise SystemExit()", "raise SystemExit(1)",
@@ -704,3 +704,44 @@ def test_projection_cli_reports_invalid_package_data_as_operational_error(
         preflight.main()
     assert stopped.value.code == 2
     assert message in capsys.readouterr().err
+
+
+def test_projection_accepts_a_temporary_directory_alias(full_selection, tmp_path, monkeypatch, projection_tools):
+    preflight, receipt = projection_tools
+    tree, document = full_selection
+    index = tmp_path / "candidate-index.json"
+    index.write_bytes(INDEX.document_bytes(document))
+    profile = tmp_path / "profile.json"
+    profile.write_text("{}", encoding="utf-8")
+    real_work = tmp_path / "work"
+    real_work.mkdir()
+    alias = tmp_path / "temporary"
+    try:
+        alias.symlink_to(real_work, target_is_directory=True)
+    except OSError:
+        pytest.skip("This workstation does not allow symlinks.")
+    monkeypatch.setenv("TMPDIR", str(alias))
+    install_projection_tools(tree, receipt, preflight.CHECKER_TOOLS, preview=False)
+
+    def inspect(root, script, args):
+        assert root.parent == real_work.resolve()
+        assert script.parent.is_relative_to(root)
+        return 0
+
+    monkeypatch.setattr(preflight, "run_check", inspect)
+    assert preflight.check(tree, index, profile, candidate=True) == 0
+    assert not list(real_work.iterdir())
+
+    tools = preflight.CHECKER_TOOLS | {preflight.SHACL_CHECKER, preflight.derived.SKOLEMIZER}
+    install_projection_tools(tree, receipt, tools, preview=False)
+
+    def stage_output(bundle, selection, authority, folder, *, skolemizer):
+        data = b"# verified stand-in graph\n"
+        (folder / "core.ttl").write_bytes(data)
+        return [{"path": "core.ttl", "sha256": sha256(data).hexdigest()}]
+
+    monkeypatch.setattr(preflight.derived, "write_graphs", stage_output)
+    output = alias / "derived"
+    assert preflight.check(tree, index, profile, candidate=True, authority="https://example.org",
+                           derived_out=output) == 0
+    assert (real_work / "derived" / "derived-inputs.json").is_file()

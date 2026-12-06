@@ -51,7 +51,7 @@ sys.exit(status)
 
 def run_check(root, script, args):
     script = Path(script).absolute()
-    result = subprocess.run([sys.executable, "-I", "-B", "-c", RUN_CHECK, str(script), *args], cwd=root)
+    result = subprocess.run([sys.executable, "-I", "-B", "-X", "utf8", "-c", RUN_CHECK, str(script), *args], cwd=root)
     if result.returncode not in (0, 1):
         raise ValueError(f"The packaged checker did not complete its check (exit {result.returncode}): {script.name}")
     return result.returncode
@@ -127,9 +127,12 @@ def check(bundle, index_path, profile_path, *, preview=False, candidate=False, a
         output_parent = derived_out.parent
     canonical_parent = build_index.operator_directory(output_parent)
     for protected in (bundle, PROJECT.parent):
-        build_index.protect_output_paths([output_parent], (), protected)
+        if build_index.selector.path_uses_root(output_parent, protected):
+            raise ValueError(f"The temporary workspace must be outside the protected input: {protected}")
         if derived_out is not None:
             build_index.protect_output_paths([derived_out], (), protected)
+    if derived_out is not None:
+        derived_out = canonical_parent / derived_out.name
     receipt = PROJECT / "migration/skills-source.json"
     receipt_bytes = build_index.read_regular(receipt)
     required = CHECKER_TOOLS if derived_out is None else CHECKER_TOOLS | {derived.SKOLEMIZER, SHACL_CHECKER}
