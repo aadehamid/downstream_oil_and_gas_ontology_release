@@ -156,6 +156,7 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
         <p>Contents</p>
         <ul>
 <li class="l2"><a href="#derived-projection-inputs">Derived projection inputs</a></li>
+<li class="l2"><a href="#inspect-the-package-based-run-plan">Inspect the package-based run plan</a></li>
         </ul>
       </details>
     </nav>
@@ -172,6 +173,24 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
 <pre><code class="lang-sh">uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 python ds_business_process/batches/B72-release-package-inputs/projection_preflight.py --release-tree "$preview" --index "$preview/preview-index.json" --profile ds_business_process/projection/reference-profile.json --preview --skolem-authority "$authority" --derived-out "$derived"</code></pre>
 <p>The command proves that reversing the generated identifiers recovers the source graph. It treats plain strings as <code>xsd:string</code> and compares language tags in lowercase. It preserves lexical forms for numbers and other typed values. <a href="https://www.w3.org/TR/rdf11-concepts/#section-Graph-Literal">RDF 1.1 literal terms</a> It checks the derived graphs with the packaged shapes and records the source and output hashes in <code>derived-inputs.json</code>. The manifest records the package phase and the projection design check's exit status. The directory includes the effective <code>projection-config.json</code> used for the check and the manifest records its hash. Use status 0 as the gate for projection design readiness.</p>
 <p>The <a href="neo4j-spec-schema-1.1.0.json">Neo4j JSON Schema</a> is the publisher's version 1.1.0, retained byte for byte for offline verification of the future graph specification export. <a href="https://neo4j.com/docs/ontology-graph-spec/">Neo4j Ontology Graph Specification</a></p>
+<h2 id="inspect-the-package-based-run-plan">Inspect the package-based run plan<a class="hl" href="#inspect-the-package-based-run-plan" aria-label="Link to this section">#</a></h2>
+<p>Use the complete package selection that was reviewed for the rehearsal. The pin file gives one module and version per line. The commit identifies the source of the assembled selection. Keep the template, generated configuration and outputs in an operator directory outside the checkout and the assembled release. Use a scratch copy of the assembled tree for this rehearsal. Use Python's <code>-B</code> option to avoid writing bytecode files into that copy. <a href="../batches/B71-skill-bundle/README.md">Skill receipt and assembly</a></p>
+<p>For a file-only plan, prepare <code>plan-template.json</code> in the operator directory. Put the effective projection profile from the preflight beside the template. The version pins in that profile must match the pin file. Supply the Java runtime and the ROBOT jar pinned by the bundled skill if the plan needs to include the reasoning step. <a href="../../skills/ontology-to-lpg/references/running.md">ROBOT prerequisite</a></p>
+<pre><code class="lang-json">{
+  "projection_config": "projection-config.json",
+  "robot_jar": "robot.jar",
+  "out": "outputs"
+}</code></pre>
+<p>Set <code>bundle</code> to the assembled package directory, <code>work</code> to the operator directory, <code>pins</code> to the reviewed pin file and <code>commit</code> to the source commit. Use the source checkout to generate the run configuration.</p>
+<pre><code class="lang-sh">python3 -B ds_business_process/batches/B72-release-package-inputs/build_index.py \
+    --source "$bundle" --pins "$pins" --commit "$commit" \
+    --out "$work/package-index.json" --store-template "$work/plan-template.json" \
+    --store-run "$work/run.json"</code></pre>
+<p>Use the copy of the bundled runner to inspect the two file-producing steps.</p>
+<pre><code class="lang-sh">uv run --no-project --with rdflib==7.6.0 python3 -B "$bundle/skills/ontology-to-lpg/scripts/run_projection.py" \
+    --config "$work/run.json" --only project,graph-type --plan</code></pre>
+<p>Expect <code>project</code> and <code>graph-type</code> to be marked to run. The plan skips all store steps and leaves the output directory absent. It does not check whether the data can project. Keep <code>--plan</code> for this package-based configuration until the runner can use the verified derived RDF in place of the original, which may contain blank nodes.</p>
+<p>The file-only projection experiment used the derived graphs and the packaged shapes. It produced the projected triples, retained inferences and an advisory Graph Type statement. The packaged run still needs to preserve the original module pins, release catalog and SHACL while projecting those derived graphs. The export derives Graph Type coverage from shapes it can represent. Inspect its omissions before relying on a constraint in Neo4j. <a href="https://neo4j.com/docs/cypher-manual/current/schema/graph-types/">Neo4j Graph Type reference</a></p>
       <p class="end">Generated from <code>README.md</code> by <code>scripts/build_docs_html.py</code>. Start with the <a href="../README.md">ontology guide</a>.</p>
     </article>
   </div>
