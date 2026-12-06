@@ -1,0 +1,79 @@
+"""Verify the retained record of selected predecessor releases and their files."""
+
+import argparse
+import csv
+from hashlib import sha256
+from io import StringIO
+import json
+from pathlib import PurePosixPath, Path
+from subprocess import CalledProcessError
+
+from build_files_map import BASELINE, HERE, REPO, baseline_git, tree_paths
+
+RELEASES = "business_architecture/ontology/releases"
+ARCHIVE = f"{RELEASES}/previous"
+PACKAGES = ("core/2.3.0", "integration/2.4.0", "market-data/1.0.0", "technical-graph/1.0.0")
+CHANGELOGS = (
+    *(f"core/CHANGELOG-2.{minor}.0.md" for minor in range(5)),
+    *(f"{module}/CHANGELOG.md" for module in ("integration", "logical-model", "market-data", "technical-graph")),
+)
+INVENTORY = HERE / "release-history.csv"
+
+
+def history_csv(repo):
+    """Read the protected tree and verify each archived package against its own manifest."""
+    paths = tree_paths(repo, BASELINE)
+
+    def read(path):
+        return baseline_git(repo, "cat-file", "blob", f"{BASELINE}:{path}")
+
+    rows = []
+    for suffix in (*CHANGELOGS, "previous/README.md"):
+        path = f"{RELEASES}/{suffix}"
+        rows.append((path, sha256(read(path)).hexdigest(), ""))
+    for package in PACKAGES:
+        prefix = f"{ARCHIVE}/{package}/"
+        manifest_path = prefix + "manifest.json"
+        manifest_bytes = read(manifest_path)
+        manifest = json.loads(manifest_bytes)
+        module, version = package.split("/")
+        if (manifest["module"], manifest["version"]) != (module, version):
+            raise ValueError(f"Archive manifest has the wrong identity: {manifest_path}")
+        hashes = manifest["files"]
+        if any(PurePosixPath(name).name != name or not name for name in hashes):
+            raise ValueError(f"Archive manifest has a nonlocal file: {manifest_path}")
+        package_paths = {path for path in paths if path.startswith(prefix)}
+        if package_paths != {manifest_path, *(prefix + name for name in hashes)}:
+            raise ValueError(f"Archive manifest inventory differs from the protected tree: {manifest_path}")
+        rows.append((manifest_path, sha256(manifest_bytes).hexdigest(), ""))
+        for name, expected in hashes.items():
+            path = prefix + name
+            actual = sha256(read(path)).hexdigest()
+            if actual != expected:
+                raise ValueError(f"Archive file differs from its manifest: {path}")
+            rows.append((path, actual, manifest_path))
+    out = StringIO()
+    writer = csv.writer(out, lineterminator="\n")
+    writer.writerow(("predecessor_path", "sha256", "verified_by_manifest"))
+    writer.writerows(sorted(rows))
+    return out.getvalue()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, help="write a fresh history inventory to a new path")
+    args = parser.parse_args()
+    try:
+        expected = history_csv(REPO)
+        if args.out:
+            with args.out.open("x", encoding="utf-8", newline="") as stream:
+                stream.write(expected)
+        elif INVENTORY.read_bytes() != expected.encode("utf-8"):
+            raise ValueError("The checked-in history inventory differs from the protected tree.")
+    except (CalledProcessError, OSError, ValueError, KeyError) as error:
+        parser.exit(1, f"{error}\n")
+    print(f"Verified {len(expected.splitlines()) - 1} predecessor files in the release history.")
+
+
+if __name__ == "__main__":
+    main()
