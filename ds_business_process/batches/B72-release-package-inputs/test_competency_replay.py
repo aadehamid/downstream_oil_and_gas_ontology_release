@@ -197,3 +197,61 @@ def test_registry_rejects_invalid_fixture_declarations(entry, message, tmp_path,
     case = {"queries": ["one"], **entry}
     with pytest.raises(ValueError, match=message):
         replay.validate_query_coverage({"case": case}, project)
+
+
+def test_a_control_can_violate_a_shape_that_the_release_case_passes():
+    cases = json.loads((replay.REGRESSION / "cases.json").read_bytes())
+    question = "q38a-measure-placement-is-contextual"
+    case = {"modules": ["core", "integration"], "default_graph_shapes": ["integration"], "queries": [question],
+            "empty_result_controls": cases["reference-placement"]["empty_result_controls"]}
+    path = replay.PROJECT / "ontology/integration"
+    data = {"integration": Graph().parse(path / "integration.ttl"),
+            "core": Graph().parse(path.parent / "core/core.ttl")}
+    shapes = {"integration": Graph().parse(path / "integration-shapes.ttl")}
+    assert replay.case_findings(case, data, replay.REGRESSION, shapes=shapes) == []
+
+    data["integration"].parse(replay.PROJECT / case["empty_result_controls"][question])
+    with pytest.raises(ValueError, match="integration: competency graph violates the packaged shapes"):
+        replay.case_findings(case, data, replay.REGRESSION, shapes=shapes)
+
+
+def test_shape_supplier_must_be_in_the_default_graph():
+    case = {"queries": ["one"], "modules": [], "named_modules": ["market-data"],
+            "default_graph_shapes": ["market-data"]}
+    with pytest.raises(ValueError, match="shapes need their module in the default graph"):
+        replay.validate_query_coverage({"case": case}, replay.REGRESSION)
+
+
+def test_market_recipe_inspection_uses_the_selected_package_shape(tmp_path, monkeypatch, capsys):
+    module = replay.PROJECT / "ontology/market-data"
+    graph = tmp_path / "selected.ttl"
+    graph.write_bytes((module / "market-data.ttl").read_bytes())
+    shape = tmp_path / "selected-shape.ttl"
+    shape.write_bytes((module / "market-data-shapes.ttl").read_bytes())
+    index = {
+        "modules": sorted(replay.build_index.MODULES), "commit": "abc",
+        "inputs": [{"module": "market-data", "path": graph.name}],
+        "packageRecords": {"market-data": {"shapes": {"path": shape.name}}},
+    }
+    monkeypatch.setattr(replay.build_index, "verify_reviewed_index", lambda *_args, **_options: index)
+    monkeypatch.setattr(replay.subprocess, "check_output", lambda args, **_options: "abc\n" if args[1] == "rev-parse" else "")
+    question = "q31b-same-ratio-different-series"
+    replay.run(tmp_path, tmp_path / "index.json", question=question, limit=0)
+    assert "3 row(s)" in capsys.readouterr().out
+    shape.write_text(
+        "@prefix sh: <http://www.w3.org/ns/shacl#> .\n"
+        "<urn:test:gate> a sh:NodeShape ; sh:targetNode <urn:test:focus> ;\n"
+        "  sh:property [ sh:path <urn:test:missing> ; sh:minCount 1 ] .\n"
+    )
+    with pytest.raises(ValueError, match="market-data: competency graph violates the packaged shapes"):
+        replay.run(tmp_path, tmp_path / "index.json", question=question)
+
+
+def test_issuance_replay_uses_the_registered_deployment_fixture():
+    cases = json.loads((replay.REGRESSION / "cases.json").read_bytes())
+    case = cases["market-issuance"]
+    module = replay.PROJECT / "ontology/market-data/market-data.ttl"
+    modules = {"market-data": Graph().parse(module)}
+    assert replay.case_findings(case, modules, replay.REGRESSION) == []
+    without_fixture = {**case, "fixtures": []}
+    assert replay.case_findings(without_fixture, modules, replay.REGRESSION)

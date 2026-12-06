@@ -4,7 +4,7 @@ Competency questions state what the ontology must answer. The [question register
 
 Each SPARQL file in [queries](queries/) has a CSV in [answers](answers/) with the same base name. The CSV gives the expected column names and rows. The release replay compares column names and matches rows regardless of order, including duplicate counts. Keep a new or changed query, its expected answer and its case entry in the same change. Record questions that still need data or a decision in the question register.
 
-For a violation query that should return zero rows, save its column names in the answer CSV. Give it an `empty_result_controls` entry in the same case. The full replay first adds the specified synthetic fixture to the default graph and checks the exact rows from [control-answers](control-answers/). It then runs the same query against the original case. Zero rows show that the query found no match in that case. [SPARQL 1.1 Query Language](https://www.w3.org/TR/sparql-query/#queryDataset)
+For a violation query that should return zero rows, save its column names in the answer CSV. Give it an `empty_result_controls` entry in the same case. The full replay applies any packaged shapes to the original case. It adds the synthetic fixture to a fresh copy of the case and checks the exact rows from [control-answers](control-answers/). The fixture can deliberately break a shape. The replay then runs the same query against the original case. Zero rows show that the query found no match in that case. [SPARQL 1.1 Query Language](https://www.w3.org/TR/sparql-query/#queryDataset)
 
 ## Verify or inspect the answers
 

@@ -77,7 +77,7 @@ def read_turtle(path):
         raise ValueError(f"{path}: invalid Turtle ({error})") from error
 
 
-def scoped_graph(case, modules, *, extra_fixtures=(), shapes=None):
+def scoped_graph(case, modules, *, extra_fixtures=()):
     named = case.get("named_modules", [])
     graph = Dataset() if named else Graph()
     data = graph.default_graph if named else graph
@@ -95,6 +95,12 @@ def scoped_graph(case, modules, *, extra_fixtures=(), shapes=None):
                 raise ValueError(f"{path}: " + "\n".join(problems))
         fixtures += source
     data += fixtures
+    return graph
+
+
+def checked_graph(case, modules, shapes):
+    graph = scoped_graph(case, modules)
+    data = graph.default_graph if isinstance(graph, Dataset) else graph
     for module in case.get("default_graph_shapes", ()):
         if shapes is None or module not in shapes:
             raise ValueError(f"Missing packaged shapes for {module}.")
@@ -108,6 +114,7 @@ def case_findings(case, modules, regression, *, shapes=None):
     queries = regression / "queries"
     answers = regression / "answers"
     control_answers = regression / "control-answers"
+    graph = checked_graph(case, modules, shapes)
     findings = []
     controlled = set()
     for question, fixture in case.get("empty_result_controls", {}).items():
@@ -116,13 +123,13 @@ def case_findings(case, modules, regression, *, shapes=None):
         if not head or rows or not violations:
             findings.append(f"{question}: expected a header-only release answer and a nonempty control answer.")
             continue
-        graph = scoped_graph(case, modules, extra_fixtures=(fixture,), shapes=shapes)
-        problems = competency_questions(graph, queries, control_answers, [question])
+        control = scoped_graph(case, modules, extra_fixtures=(fixture,))
+        problems = competency_questions(control, queries, control_answers, [question])
         if problems:
             findings.extend(f"Control for {question}: {problem}" for problem in problems)
         else:
             controlled.add(question)
-    return findings + competency_questions(scoped_graph(case, modules, shapes=shapes), queries, answers, case["queries"],
+    return findings + competency_questions(graph, queries, answers, case["queries"],
                                            control_checked=frozenset(controlled))
 
 
@@ -203,7 +210,7 @@ def run(release, index_path, *, preview=False, question=None, limit=20):
     if question is not None:
         for case in cases.values():
             if question in case["queries"]:
-                show_question(scoped_graph(case, modules, shapes=shapes),
+                show_question(checked_graph(case, modules, shapes),
                               REGRESSION / "queries" / f"{question}.rq", limit)
                 return
         raise ValueError(f"Unknown question {question!r}. Use --list to see registered questions.")
