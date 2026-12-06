@@ -595,7 +595,8 @@ def test_the_module_adds_no_taxonomy_failure():
         out = subprocess.run([sys.executable, str(script), f"--code-property={DCTERMS.identifier}", *map(str, paths)],
                              capture_output=True, text=True)
         return sorted(line for line in out.stdout.splitlines() if line.startswith("FAIL "))
-    added = set(fails([d.WORKING_CORE, VS_DIR / "value-stream.ttl"])) - set(fails([d.WORKING_CORE]))
+    dependencies = [d.WORKING_CORE, DSBP_ROOT / "ontology/kpi/kpi.ttl"]
+    added = set(fails([*dependencies, VS_DIR / "value-stream.ttl"])) - set(fails(dependencies))
     # The working profile uses SHACL for the two polymorphic links (DSBP-DEC-0167).
     product_links = {
         f"FAIL domain-range: dsbp:{link} has 0 rdfs:{constraint} values; it needs exactly one"
