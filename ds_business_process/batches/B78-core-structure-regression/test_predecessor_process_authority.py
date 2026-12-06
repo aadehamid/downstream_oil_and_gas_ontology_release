@@ -9,8 +9,8 @@ import subprocess
 import sys
 
 import pytest
-from rdflib import Graph, URIRef
-from rdflib.namespace import SKOS
+from rdflib import Graph, Namespace, URIRef
+from rdflib.namespace import RDF, SKOS
 
 BATCH = Path(__file__).resolve().parent
 sys.path.insert(0, str(BATCH.parent / "B66-release-file-map"))
@@ -30,10 +30,11 @@ def predecessor(path):
     return committed_blob(REPO, BASELINE, str(path.as_posix()))
 
 
-def nodes(rows):
-    for row in rows:
-        yield row
-        yield from nodes(row.get("children", ()))
+def located_nodes(rows, parent=""):
+    for index, row in enumerate(rows):
+        pointer = f"{parent}/{index}"
+        yield pointer, row
+        yield from located_nodes(row.get("children", ()), f"{pointer}/children")
 
 
 @pytest.mark.parametrize("broken", [False, True])
@@ -63,7 +64,8 @@ def test_predecessor_integrity_suite_replays_at_the_frozen_commit(tmp_path, brok
         assert result.stderr.strip().endswith("OK")
 
 
-def test_every_predecessor_map_node_and_gap_target_has_one_core_disposition():
+@pytest.fixture(scope="module")
+def predecessor_processes():
     frozen_core = Path("business_architecture/ontology/releases/core/2.4.0/core.ttl")
     graph = Graph().parse(BytesIO(predecessor(frozen_core)), format="turtle")
     old_map = json.loads(predecessor(OLD_AUTHORITY / TREE))
@@ -71,10 +73,31 @@ def test_every_predecessor_map_node_and_gap_target_has_one_core_disposition():
         rows = list(csv.DictReader(stream))
     dispositions = {row["baseline_iri"]: row for row in rows}
     assert len(dispositions) == len(rows)
+    notations = defaultdict(set)
+    labels = defaultdict(set)
+    for iri in dispositions:
+        for value in graph.objects(URIRef(iri), SKOS.notation):
+            notations[str(value)].add(iri)
+        for value in graph.objects(URIRef(iri), SKOS.prefLabel):
+            labels[str(value)].add(iri)
+    reconciled = []
+    used = set()
+    for pointer, row in located_nodes(old_map):
+        found = notations[row["id"]] if "id" in row else labels[row["name"]]
+        assert len(found) == 1, pointer
+        iri, = found
+        assert iri not in used
+        used.add(iri)
+        reconciled.append((pointer, row, dispositions[iri]))
+    assert used == dispositions.keys() and len(used) == 707
+    return reconciled
+
+
+def test_every_predecessor_map_node_and_gap_target_has_one_core_disposition(predecessor_processes):
     active = {
-        row["iri"] for row in nodes(json.loads((PROJECT / "process-authority" / TREE).read_bytes()))
+        row["iri"] for _, row in located_nodes(json.loads((PROJECT / "process-authority" / TREE).read_bytes()))
     }
-    for row in rows:
+    for _, _, row in predecessor_processes:
         if row["status"] == "excluded":
             assert not row["new_iri"], row
         elif row["status"] == "deprecated":
@@ -83,33 +106,49 @@ def test_every_predecessor_map_node_and_gap_target_has_one_core_disposition():
             assert row["status"] in {"retained", "relabeled", "modified"}, row
             assert row["new_iri"] in active, row
 
-    notations = defaultdict(set)
-    labels = defaultdict(set)
-    for iri in dispositions:
-        for value in graph.objects(URIRef(iri), SKOS.notation):
-            notations[str(value)].add(iri)
-        for value in graph.objects(URIRef(iri), SKOS.prefLabel):
-            labels[str(value)].add(iri)
-    used = set()
-    by_id = {}
-    for row in nodes(old_map):
-        if "id" in row:
-            found = notations[row["id"]]
-        else:
-            found = labels[row["name"]]
-        assert len(found) == 1, row["name"]
-        iri, = found
-        assert iri not in used
-        used.add(iri)
-        if "id" in row:
-            by_id[row["id"]] = iri
+    by_id = {record["id"]: disposition for _, record, disposition in predecessor_processes if "id" in record}
     assert len(by_id) == 697
-    assert len(used) == len(dispositions) == 707
 
     for filename in STREAMS:
         stream = json.loads(predecessor(OLD_AUTHORITY / filename))
         for entry in stream["gapAnalysis"]:
             for old_id in entry["closestProcessIds"]:
-                assert dispositions[by_id[old_id]]["status"] in {
+                assert by_id[old_id]["status"] in {
                     "retained", "relabeled", "modified", "deprecated", "excluded",
                 }
+
+
+def test_each_predecessor_system_field_has_one_disposition(predecessor_processes):
+    fields = {"systems", "salesforce"}
+    expected = {
+        f"{pointer}/{field}": (record[field], disposition)
+        for pointer, record, disposition in predecessor_processes for field in fields & record.keys()
+    }
+    with (PROJECT / "migration/process-authority-system-fields.csv").open(newline="", encoding="utf-8") as stream:
+        ledger = list(csv.DictReader(stream))
+    indexed = {row["pointer"]: row for row in ledger}
+    assert len(indexed) == len(ledger) == 185
+    assert indexed.keys() == expected.keys()
+
+    dsbp = Namespace("https://w3id.org/ds-bp/ontology/")
+    graph = Graph().parse(PROJECT / "ontology/system/system.ttl")
+    supported = []
+    for pointer, (values, disposition) in expected.items():
+        row = indexed[pointer]
+        assert row["baseline_process"] == disposition["baseline_iri"]
+        assert row["reference_process"] == disposition["new_iri"]
+        assert row["value_count"] == str(len(values))
+        assert row["basis"] == "DSBP-DEC-0105"
+        if row["status"] == "reference-capability":
+            supported.append(row["capability"])
+            assert pointer.endswith("/systems")
+            assert values == ["Bridger Insight"]
+            capability = URIRef(row["capability"])
+            assert (capability, RDF.type, dsbp.SystemCapability) in graph
+            assert (capability, dsbp.capabilityUsedIn, URIRef(row["reference_process"])) in graph
+            example = URIRef("https://lexisnexisrisk.com/en-us/business-services/products/bridger-insight-xg")
+            assert (capability, SKOS.example, example) in graph
+        else:
+            assert row["status"] == "predecessor-only"
+            assert not row["capability"]
+    assert supported == [str(dsbp["system-capability/sanctions-screening"])]

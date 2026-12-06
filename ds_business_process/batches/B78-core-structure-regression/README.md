@@ -14,3 +14,9 @@ The [predecessor replay](test_predecessor_process_authority.py) runs the ten ori
 The current [process map test](test_process_map_export.py) checks identity, direct hierarchy, office lane codes and the saved parent-child answer. The [Value Stream export tests](../B34-value-stream-module/test_authority_exports.py) check the current schema, process and capability references, flow endpoints and product references. The [Data Product tests](../B60-data-product/test_b60_data_product.py) cover the reference profile. The predecessor replay still validates the company portfolio and its original schema.
 
 The predecessor JSON file also carries field data that needs its own migration trace. The hierarchy and test replays account for their respective structures.
+
+### System assignments in the predecessor process map
+
+The [system field ledger](../../migration/process-authority-system-fields.csv) traces each of the 165 system lists and 20 Salesforce product lists to its JSON pointer in the protected predecessor. Each row also identifies the predecessor process and, when one exists, its current Core process. The original values are kept in the protected file. The row's value count covers the entire list.
+
+DSBP-DEC-0105 carries industry capabilities into the System module when public evidence links the capability to the work. Legacy system assignments and commercial product suggestions stay in the predecessor as implementation context or research leads. One link has a reference successor. Sanctions screening supports the KYC process, and the System module cites the vendor's public page for its labelled example. The ledger traces that capability and the test checks its process link. [System migration decision](../B30-system-module/README.md)
