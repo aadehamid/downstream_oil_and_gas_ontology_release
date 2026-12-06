@@ -8,6 +8,7 @@ from pathlib import Path
 import subprocess
 import sys
 
+import pytest
 from rdflib import Graph, URIRef
 from rdflib.namespace import SKOS
 
@@ -35,7 +36,8 @@ def nodes(rows):
         yield from nodes(row.get("children", ()))
 
 
-def test_predecessor_integrity_suite_replays_at_the_frozen_commit(tmp_path):
+@pytest.mark.parametrize("broken", [False, True])
+def test_predecessor_integrity_suite_replays_at_the_frozen_commit(tmp_path, broken):
     files = (
         OLD_TEST,
         *(OLD_AUTHORITY / name for name in (TREE, "office_lanes.json", "data_product_portfolio.json", *STREAMS)),
@@ -45,10 +47,20 @@ def test_predecessor_integrity_suite_replays_at_the_frozen_commit(tmp_path):
         destination = tmp_path / path
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_bytes(predecessor(path))
-    result = subprocess.run([sys.executable, "-B", str(tmp_path / OLD_TEST)], check=True,
+    if broken:
+        target = tmp_path / OLD_AUTHORITY / TREE
+        doc = json.loads(target.read_bytes())
+        doc[0]["children"][0]["id"] = doc[0]["children"][1]["id"]
+        target.write_text(json.dumps(doc), encoding="utf-8")
+    result = subprocess.run([sys.executable, "-B", str(tmp_path / OLD_TEST)],
                             capture_output=True, text=True, cwd=tmp_path)
     assert "Ran 10 tests " in result.stderr
-    assert result.stderr.strip().endswith("OK")
+    if broken:
+        assert result.returncode == 1
+        assert "FAIL: test_process_map_node_ids_are_unique" in result.stderr
+    else:
+        assert result.returncode == 0, result.stderr
+        assert result.stderr.strip().endswith("OK")
 
 
 def test_every_predecessor_map_node_and_gap_target_has_one_core_disposition():
@@ -59,6 +71,17 @@ def test_every_predecessor_map_node_and_gap_target_has_one_core_disposition():
         rows = list(csv.DictReader(stream))
     dispositions = {row["baseline_iri"]: row for row in rows}
     assert len(dispositions) == len(rows)
+    active = {
+        row["iri"] for row in nodes(json.loads((PROJECT / "process-authority" / TREE).read_bytes()))
+    }
+    for row in rows:
+        if row["status"] == "excluded":
+            assert not row["new_iri"], row
+        elif row["status"] == "deprecated":
+            assert row["new_iri"] and row["new_iri"] not in active, row
+        else:
+            assert row["status"] in {"retained", "relabeled", "modified"}, row
+            assert row["new_iri"] in active, row
 
     notations = defaultdict(set)
     labels = defaultdict(set)

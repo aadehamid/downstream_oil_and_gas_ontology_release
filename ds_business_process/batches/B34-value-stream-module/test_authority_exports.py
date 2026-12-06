@@ -1,7 +1,6 @@
 """Check the process-authority files against the candidate and the locked questions."""
 
 import csv
-import importlib.util
 import json
 from pathlib import Path
 import subprocess
@@ -10,13 +9,17 @@ import sys
 from jsonschema import Draft202012Validator, FormatChecker
 import pytest
 from rdflib import Graph, Literal, URIRef
-from rdflib.namespace import DCTERMS, RDF, SKOS
+from rdflib.namespace import DCTERMS, OWL, RDF, SKOS
 
 ROOT = Path(__file__).resolve().parents[2]
 AUTHORITY = ROOT / "process-authority"
-spec = importlib.util.spec_from_file_location("value_stream_authority", AUTHORITY / "build_value_streams.py")
-exporter = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(exporter)
+B66 = ROOT / "batches/B66-release-file-map"
+sys.path[:0] = [str(AUTHORITY), str(B66)]
+try:
+    import build_value_streams as exporter
+    from build_files_map import BASELINE, REPO, committed_blob
+finally:
+    del sys.path[:2]
 DS = exporter.DS
 
 
@@ -64,16 +67,30 @@ def test_export_preserves_both_locked_competency_answers(documents):
 
 def test_export_preserves_exact_graph_members_and_flows(graphs, documents):
     graph = graphs[0]
+    core_map = json.loads((AUTHORITY / "downstream_process_map.json").read_text(encoding="utf-8"))
+
+    def node_ids(rows):
+        return {row["id"] for row in rows} | {
+            child for row in rows for child in node_ids(row.get("children", []))
+        }
+
+    active_ids = node_ids(core_map)
     for stream, filename in exporter.STREAM_FILES.items():
         doc = documents[filename]
         stages = {URIRef(item["iri"]): item for item in doc["stages"]}
         assert set(stages) == set(graph.objects(stream, DS.hasStage))
         assert [stage["sequence"] for stage in doc["stages"]] == list(range(1, len(stages) + 1))
+        for cap in doc["capabilities"]:
+            targets = graph.objects(URIRef(cap["iri"]), DS.alignsToProcessGroup)
+            assert set(cap["alignsToProcessGroups"]) == {str(target).rsplit("/", 1)[-1] for target in targets}
+            assert set(cap["alignsToProcessGroups"]) <= active_ids
         ids = {}
         for uri, stage in stages.items():
             steps = {URIRef(step["iri"]): step["id"] for step in stage["processes"]}
             assert steps.keys() == set(graph.objects(uri, DS.hasProcess))
             ids.update(steps)
+            for step in stage["processes"]:
+                assert set(step["linkedProcessIds"]) <= active_ids
         expected = {(ids[start], ids[end], kind) for pred, kind in exporter.FLOWS.items()
                     for start, end in graph.subject_objects(pred) if start in ids and end in ids}
         assert {(row["from"], row["to"], row["kind"]) for row in doc["flows"]} == expected
@@ -110,8 +127,9 @@ def test_export_carries_approved_link_shapes_without_inventing_links(graphs):
     products = Graph() + products
     process = DS["value-stream-process/rack-price-setting"]
     product = DS["product/export-test"]
-    products.add((product, RDF.type, DS.DataProduct))
+    products.add((product, RDF.type, URIRef("https://www.omg.org/spec/DPROD/DataProduct")))
     graph.add((process, DS.produces, product))
+    graph.add((process, DS.consumes, product))
     link = DS["measure-link/export-test"]
     graph.add((process, DS.measureLink, link))
     for predicate, value in (
@@ -121,8 +139,65 @@ def test_export_carries_approved_link_shapes_without_inventing_links(graphs):
         graph.add((link, predicate, value))
     doc = exporter.build_documents(graph, core, products, kpi)["value_stream_commercial_lifecycle.json"]
     step = next(p for stage in doc["stages"] for p in stage["processes"] if p["iri"] == str(process))
-    assert step["produces"] == [str(product)] and step["consumes"] == []
+    assert step["produces"] == [str(product)] and step["consumes"] == [str(product)]
     assert step["measures"] == [{"measureId": "DSBP-M-000001", "relationship": "informs", "basis": "Fixture"}]
+
+
+@pytest.mark.parametrize("predicate", [DS.produces, DS.consumes])
+@pytest.mark.parametrize("resource_type", [None, URIRef("http://www.w3.org/ns/dcat#Dataset"), OWL.Ontology])
+def test_export_rejects_non_products(graphs, predicate, resource_type):
+    graph, core, products, kpi = graphs
+    graph = Graph() + graph
+    products = Graph() + products
+    product = DS["product/export-test"]
+    if resource_type is not None:
+        products.add((product, RDF.type, resource_type))
+    graph.add((DS["value-stream-process/rack-price-setting"], predicate, product))
+    with pytest.raises(ValueError, match="unknown Data Product"):
+        exporter.build_documents(graph, core, products, kpi)
+
+
+@pytest.mark.parametrize("predicate", [DS.realizes, DS.alignsToProcessGroup])
+@pytest.mark.parametrize("defect", ["retired", "typed outside Core", "wrong scheme", "malformed ID"])
+def test_export_rejects_inactive_or_invalid_core_targets(graphs, predicate, defect):
+    graph, core, products, kpi = graphs
+    core = Graph() + core
+    _, target = next(graph.subject_objects(predicate))
+    if defect == "retired":
+        flag = Literal("1", datatype=URIRef("http://www.w3.org/2001/XMLSchema#boolean"), normalize=False)
+        core.add((target, OWL.deprecated, flag))
+    elif defect == "typed outside Core":
+        core.remove((target, RDF.type, SKOS.Concept))
+    elif defect == "wrong scheme":
+        core.set((target, SKOS.inScheme, DS.otherScheme))
+    else:
+        core.set((target, SKOS.notation, Literal("DSBP-P-invalid")))
+    with pytest.raises(ValueError, match="Unknown Core process|Invalid Core concept identity"):
+        exporter.build_documents(graph, core, products, kpi)
+
+
+@pytest.mark.parametrize("defect", ["retired measure", "unknown measure", "unrecognized relationship"])
+def test_export_rejects_invalid_measure_links(graphs, defect):
+    graph, core, products, kpi = graphs
+    graph = Graph() + graph
+    kpi = Graph() + kpi
+    process = DS["value-stream-process/rack-price-setting"]
+    link = DS["measure-link/export-test"]
+    measure = DS["measure/DSBP-M-000001"]
+    if defect == "retired measure":
+        kpi.add((measure, OWL.deprecated, Literal(True)))
+    elif defect == "unknown measure":
+        measure = DS["measure/unknown"]
+    relationship = DS["measure-relationship/informs"]
+    if defect == "unrecognized relationship":
+        graph.set((relationship, SKOS.notation, Literal("unknown")))
+    graph.add((process, DS.measureLink, link))
+    graph.add((link, RDF.type, DS.MeasureLink))
+    graph.add((link, DS.measure, measure))
+    graph.add((link, DS.relationship, relationship))
+    graph.add((link, DCTERMS.bibliographicCitation, Literal("Fixture")))
+    with pytest.raises(ValueError, match="Unknown KPI measure|Unrecognized or unsupported measure link"):
+        exporter.build_documents(graph, core, products, kpi)
 
 
 def test_predecessor_gap_ledger_traces_each_archived_entry():
@@ -132,7 +207,7 @@ def test_predecessor_gap_ledger_traces_each_archived_entry():
     expected = set()
     for name in exporter.STREAM_FILES.values():
         file = f"business_architecture/business_process/{name}"
-        original = json.loads((ROOT.parent / file).read_text(encoding="utf-8"))
+        original = json.loads(committed_blob(REPO, BASELINE, file))
         expected.update((file, f"/gapAnalysis/{index}", gap["item"])
                         for index, gap in enumerate(original["gapAnalysis"]))
     assert expected == traced and len(ledger) == len(traced)

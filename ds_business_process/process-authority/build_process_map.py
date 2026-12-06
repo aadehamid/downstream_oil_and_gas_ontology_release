@@ -4,33 +4,13 @@ import argparse
 from collections import defaultdict
 import json
 from pathlib import Path
-import re
 
-from rdflib import Graph, Literal, URIRef
-from rdflib.namespace import OWL, RDF, SKOS, XSD
+from rdflib import Graph, URIRef
+from rdflib.namespace import OWL, RDF, SKOS
 
-from build_value_streams import DS, HERE, literal, refs
+from authority_graph import DS, HERE, core_scheme, deprecated, literal, process_identity, refs
 
 FILENAME = "downstream_process_map.json"
-CORE_SCHEMES = {DS["modules/core"], URIRef("https://w3id.org/mpc/ontology/modules/core")}
-
-
-def deprecated(graph, node):
-    flag = graph.value(node, OWL.deprecated, any=False)
-    if flag is None:
-        return False
-    if (not isinstance(flag, Literal) or flag.datatype != XSD.boolean or flag.ill_typed
-            or type(flag.toPython()) is not bool):
-        raise ValueError(f"Invalid deprecation flag: {node}")
-    return flag.toPython()
-
-
-def core_scheme(core):
-    schemes = [node for node in core.subjects(RDF.type, OWL.Ontology) if node in CORE_SCHEMES
-               and (node, RDF.type, SKOS.ConceptScheme) in core]
-    if len(schemes) != 1:
-        raise ValueError("Expected one recognized Core ontology and concept scheme.")
-    return schemes[0]
 
 
 def lane_codes(lane, allowed):
@@ -41,6 +21,8 @@ def lane_codes(lane, allowed):
     members = set(lane.subjects(SKOS.inScheme, DS.OfficeLanes))
     if members != codes.keys() or set(lane.objects(DS.OfficeLanes, SKOS.hasTopConcept)) != members:
         raise ValueError("The Lane scheme does not match the approved office lane list.")
+    if set(lane.subjects(SKOS.topConceptOf, DS.OfficeLanes)) - members:
+        raise ValueError("The Lane scheme names a root outside its approved members.")
     for node, code in codes.items():
         if ((node, RDF.type, DS.OfficeLane) not in lane or (node, RDF.type, SKOS.Concept) not in lane
                 or refs(lane, node, SKOS.inScheme) != [DS.OfficeLanes]
@@ -62,13 +44,7 @@ def build_map(core, lane, allowed_lanes):
 
     rows = {}
     for node in sorted(active):
-        ident = literal(core, node, SKOS.notation)
-        value = core.value(node, DS.taxonomyLevel, any=False)
-        level = value.toPython() if isinstance(value, Literal) else None
-        if (not re.fullmatch(r"DSBP-P-[0-9]{6}", ident) or node != DS[f"process/{ident}"]
-                or (node, RDF.type, SKOS.Concept) not in core or refs(core, node, SKOS.inScheme) != [scheme]
-                or type(level) is not int or level < 0):
-            raise ValueError(f"Invalid Core concept identity or level: {node}")
+        ident, level = process_identity(core, node, scheme)
         rows[node] = {"id": ident, "iri": str(node), "level": level,
                       "name": literal(core, node, SKOS.prefLabel),
                       "description": literal(core, node, SKOS.definition)}
@@ -100,7 +76,9 @@ def build_map(core, lane, allowed_lanes):
             raise ValueError(f"Core concept requires one direct parent at the preceding level: {node}")
         else:
             children[parents[0]].append(row)
-    if declared_roots != {URIRef(row["iri"]) for row in roots}:
+    if declared_roots != {URIRef(row["iri"]) for row in roots} or (
+        set(core.subjects(SKOS.topConceptOf, scheme)) != declared_roots
+    ):
         raise ValueError("The Core scheme names a root outside the active hierarchy.")
     for parent, group in children.items():
         rows[parent]["children"] = group

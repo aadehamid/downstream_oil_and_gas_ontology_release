@@ -4,33 +4,18 @@ import argparse
 import json
 from pathlib import Path
 
-from rdflib import Graph, Literal, Namespace, URIRef
+from rdflib import Graph, Literal, URIRef
 from rdflib.namespace import DCTERMS, OWL, RDF, SKOS
 
-HERE = Path(__file__).resolve().parent
-DS = Namespace("https://w3id.org/ds-bp/ontology/")
+from authority_graph import DS, HERE, core_scheme, deprecated, literal, process_identity, refs
+
+DPROD_DATA_PRODUCT = URIRef("https://www.omg.org/spec/DPROD/DataProduct")
 MODULE = DS["modules/value-stream"]
 STREAM_FILES = {
     DS["stream/commercial-hydrocarbon-lifecycle"]: "value_stream_commercial_lifecycle.json",
     DS["stream/order-to-cash"]: "value_stream_order_to_cash.json",
 }
 FLOWS = {DS.feeds: "feeds", DS.informs: "informs", DS.loopsTo: "loops_to"}
-
-
-def literal(graph, node, predicate, *, required=True):
-    value = graph.value(node, predicate, any=False)
-    if value is None and not required:
-        return None
-    if not isinstance(value, Literal) or not str(value).strip():
-        raise ValueError(f"{node} needs non-empty text for {predicate}")
-    return str(value)
-
-
-def refs(graph, node, predicate):
-    targets = set(graph.objects(node, predicate))
-    if any(not isinstance(target, URIRef) for target in targets):
-        raise ValueError(f"{node} has a non-IRI target for {predicate}")
-    return sorted(targets)
 
 
 def concept(graph, node, cls, id_prefix):
@@ -49,14 +34,12 @@ def concept(graph, node, cls, id_prefix):
     return fields
 
 
-def core_ids(core, targets):
+def core_ids(core, scheme, targets):
     result = []
     for node in targets:
-        if (node, DS.taxonomyLevel, None) not in core:
+        if (node, DS.taxonomyLevel, None) not in core or deprecated(core, node):
             raise ValueError(f"Unknown Core process referenced by Value Stream: {node}")
-        ident = literal(core, node, SKOS.notation)
-        if node != DS[f"process/{ident}"] or not ident.startswith("DSBP-P-"):
-            raise ValueError(f"Core process identity and notation disagree: {node}, {ident}")
+        ident, _ = process_identity(core, node, scheme)
         result.append(ident)
     return sorted(result)
 
@@ -70,9 +53,8 @@ def measure_links(graph, kpi, process):
         relationship = graph.value(link, DS.relationship, any=False)
         if not isinstance(target, URIRef) or not isinstance(relationship, URIRef):
             raise ValueError(f"Incomplete measure link: {link}")
-        if (target, RDF.type, DS.MeasureDefinition) not in kpi or (
-            relationship, SKOS.inScheme, DS.MeasureRelationship
-        ) not in graph:
+        if ((target, RDF.type, DS.MeasureDefinition) not in kpi or deprecated(kpi, target)
+                or (relationship, SKOS.inScheme, DS.MeasureRelationship) not in graph):
             raise ValueError(f"Unknown KPI measure or relationship for {link}")
         ident = literal(kpi, target, SKOS.notation)
         kind = literal(graph, relationship, SKOS.notation)
@@ -90,6 +72,7 @@ def build_documents(graph, core, products, kpi):
         raise ValueError("Expected the Value Stream ontology header")
     if set(graph.subjects(RDF.type, DS.ValueStream)) != STREAM_FILES.keys():
         raise ValueError("Value Stream must define both process-authority streams")
+    scheme = core_scheme(core)
     outputs = {}
     assigned = set()
     ids = set()
@@ -101,7 +84,7 @@ def build_documents(graph, core, products, kpi):
         capabilities = {}
         for cap in refs(graph, stream, DS.usesCapabilityInStream):
             item = concept(graph, cap, DS.Capability, "cap-")
-            item["alignsToProcessGroups"] = core_ids(core, refs(graph, cap, DS.alignsToProcessGroup))
+            item["alignsToProcessGroups"] = core_ids(core, scheme, refs(graph, cap, DS.alignsToProcessGroup))
             capabilities[cap] = item
         doc["capabilities"] = sorted(capabilities.values(), key=lambda item: item["id"])
         doc["stages"] = []
@@ -123,10 +106,11 @@ def build_documents(graph, core, products, kpi):
                 if cap not in capabilities:
                     raise ValueError(f"{process} must use a capability in {stream}")
                 step["capabilityId"] = capabilities[cap]["id"]
-                step["linkedProcessIds"] = core_ids(core, refs(graph, process, DS.realizes))
+                step["linkedProcessIds"] = core_ids(core, scheme, refs(graph, process, DS.realizes))
                 for predicate, key in ((DS.produces, "produces"), (DS.consumes, "consumes")):
                     targets = refs(graph, process, predicate)
-                    if any((target, RDF.type, None) not in products for target in targets):
+                    if any((target, RDF.type, DPROD_DATA_PRODUCT) not in products
+                           or deprecated(products, target) for target in targets):
                         raise ValueError(f"{process} has an unknown Data Product target for {predicate}")
                     step[key] = [str(target) for target in targets]
                 step["measures"] = measure_links(graph, kpi, process)

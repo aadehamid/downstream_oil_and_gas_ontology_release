@@ -1,6 +1,7 @@
 import csv
 import json
 from pathlib import Path
+from shutil import copyfile
 import subprocess
 import sys
 
@@ -42,7 +43,7 @@ def test_export_reproduces_the_file_and_the_core_hierarchy(inputs, tmp_path):
     index = {row["id"]: (row, direct_parent) for row, direct_parent in placed}
     assert len(index) == len(placed)
 
-    scheme = next(core.subjects(RDF.type, OWL.Ontology))
+    scheme, = set(core.subjects(RDF.type, OWL.Ontology))
     processes = {s for s in core.subjects(SKOS.inScheme, scheme)
                  if not any(flag.toPython() is True for flag in core.objects(s, OWL.deprecated))}
     assert {row["iri"] for row in document} == {str(node) for node in core.objects(scheme, SKOS.hasTopConcept)}
@@ -50,6 +51,11 @@ def test_export_reproduces_the_file_and_the_core_hierarchy(inputs, tmp_path):
     with (ROOT / "regression/answers/q01a-children.csv").open(newline="", encoding="utf-8") as stream:
         expected = {tuple(row) for row in list(csv.reader(stream))[1:]}
     assert {(parent, row["id"]) for row, parent in placed if parent is not None} == expected
+    with (ROOT / "regression/answers/q09a-lane-processes.csv").open(newline="", encoding="utf-8") as stream:
+        expected_lanes = {(row["lane"], row["process"]) for row in csv.DictReader(stream)}
+    actual_lanes = {(str(DS[f"lane/{row['officeLane'].replace('_', '-')}"]), row["iri"])
+                    for row, _ in placed if "officeLane" in row}
+    assert actual_lanes == expected_lanes and len(actual_lanes) == 7
     assert set(index) == {str(core.value(process, SKOS.notation)) for process in processes}
     for process in processes:
         ident = str(core.value(process, SKOS.notation))
@@ -100,7 +106,7 @@ def test_export_refuses_a_broken_taxonomy(inputs, defect, message):
     core, lane = inputs
     bad = Graph() + core
     child, _ = next(core.subject_objects(SKOS.broader))
-    scheme = next(core.subjects(RDF.type, OWL.Ontology))
+    scheme, = set(core.subjects(RDF.type, OWL.Ontology))
     root = next(core.objects(scheme, SKOS.hasTopConcept))
     if defect == "missing level":
         bad.remove((child, DS.taxonomyLevel, None))
@@ -139,3 +145,92 @@ def test_export_refuses_an_invalid_declared_lane(inputs, predicate, value):
     bad.set((office, predicate, value))
     with pytest.raises(ValueError, match="Invalid approved office lane or code"):
         build_map(core, bad, LANE_CODES)
+
+
+@pytest.mark.parametrize(("defect", "message"), [
+    ("extra ontology header", "recognized Core ontology"),
+    ("reverse root only", "root outside the active hierarchy"),
+    ("retired reverse root", "root outside the active hierarchy"),
+    ("retired forward root", "root outside the active hierarchy"),
+    ("retired parent", "requires one direct parent"),
+    ("retired placement", "Unresolved office lane placement"),
+    ("invalid deprecation", "Invalid deprecation flag"),
+    ("root with a parent", "Invalid Core root"),
+    ("multiple parents", "requires one direct parent"),
+    ("level jump", "requires one direct parent"),
+])
+def test_export_refuses_an_inconsistent_core_contract(inputs, defect, message):
+    original, lane = inputs
+    core = Graph() + original
+    scheme, = set(core.subjects(RDF.type, OWL.Ontology))
+    root = next(core.objects(scheme, SKOS.hasTopConcept))
+    child, parent = next(core.subject_objects(SKOS.broader))
+    retired = DS["process/DSBP-P-999999"]
+    if defect == "extra ontology header":
+        core.add((DS.foreignOntology, RDF.type, OWL.Ontology))
+    elif defect == "reverse root only":
+        core.add((DS.foreignConcept, SKOS.topConceptOf, scheme))
+    elif defect in {"retired reverse root", "retired forward root"}:
+        core.add((retired, OWL.deprecated, Literal(True)))
+        core.add((retired, SKOS.topConceptOf, scheme))
+        core.add((retired, SKOS.inScheme, scheme))
+        if defect == "retired forward root":
+            core.add((scheme, SKOS.hasTopConcept, retired))
+    elif defect == "retired parent":
+        nonroot_parent = next(parent for parent in core.objects(None, SKOS.broader)
+                              if (parent, SKOS.broader, None) in core
+                              and (parent, DS.officeLane, None) not in lane)
+        core.add((nonroot_parent, OWL.deprecated, Literal(True)))
+    elif defect == "retired placement":
+        process = next(lane.subjects(DS.officeLane, None))
+        core.add((process, OWL.deprecated, Literal(True)))
+    elif defect == "invalid deprecation":
+        core.add((child, OWL.deprecated, Literal("true")))
+    elif defect == "root with a parent":
+        core.add((root, SKOS.broader, child))
+    elif defect == "multiple parents":
+        core.add((child, SKOS.broader, DS.foreignConcept))
+    else:
+        core.set((child, DS.taxonomyLevel, Literal(int(core.value(parent, DS.taxonomyLevel)) + 2)))
+    with pytest.raises(ValueError, match=message):
+        build_map(core, lane, LANE_CODES)
+
+
+@pytest.mark.parametrize(("defect", "message"), [
+    ("extra reverse root", "root outside its approved members"),
+    ("missing header", "Expected the Lane ontology"),
+    ("missing top concept", "does not match the approved office lane list"),
+    ("multiple placements", "Expected one office lane"),
+    ("unknown process", "Unresolved office lane placement"),
+])
+def test_export_refuses_an_inconsistent_lane_contract(inputs, defect, message):
+    core, original = inputs
+    lane = Graph() + original
+    process, office = next(lane.subject_objects(DS.officeLane))
+    if defect == "extra reverse root":
+        lane.add((DS.foreignConcept, SKOS.topConceptOf, DS.OfficeLanes))
+    elif defect == "missing header":
+        lane.remove((DS["modules/lane"], RDF.type, OWL.Ontology))
+    elif defect == "missing top concept":
+        lane.remove((DS.OfficeLanes, SKOS.hasTopConcept, office))
+    elif defect == "multiple placements":
+        lane.add((process, DS.officeLane, DS["lane/unknown"]))
+    else:
+        lane.add((DS.foreignConcept, DS.officeLane, office))
+    with pytest.raises(ValueError, match=message):
+        build_map(core, lane, LANE_CODES)
+
+
+def test_export_accepts_the_staged_core_header(tmp_path):
+    ontology = tmp_path / "ontology"
+    out = tmp_path / "output"
+    working = ROOT / "ontology/core/core.ttl"
+    (ontology / "core").mkdir(parents=True)
+    (ontology / "lane").mkdir()
+    copyfile(ROOT / "ontology/lane/lane.ttl", ontology / "lane/lane.ttl")
+    stage = ROOT / "batches/B70-core-release-shapes/stage_core.py"
+    subprocess.run([sys.executable, str(stage), "--input", str(working),
+                    "--out", str(ontology / "core/core.ttl")], check=True)
+    subprocess.run([sys.executable, str(AUTHORITY / "build_process_map.py"),
+                    "--ontology-root", str(ontology), "--out-dir", str(out)], check=True)
+    assert (out / FILENAME).read_bytes() == (AUTHORITY / FILENAME).read_bytes()
