@@ -3540,6 +3540,30 @@ m:DSBP-M-000171 a skos:Concept,
             dsbp:expression "E = K * sum(V_esi * C_ei) / (L * 1000000)" ] ;
     dsbp:unitOfMeasure "milligrams per liter" .
 
+m:DSBP-M-000172 a skos:Concept,
+        dsbp:MeasureDefinition ;
+    dcterms:source <https://www.eia.gov/survey/form/eia_856/instructions.pdf> ;
+    skos:definition "The sum of reported foreign crude oil acquisition volumes acquired directly from nonaffiliated third parties in the report month for importation into the United States."@en ;
+    skos:inScheme dsbp:Measures ;
+    skos:notation "DSBP-M-000172" ;
+    skos:prefLabel "Reported foreign crude oil acquisition volume from direct nonaffiliated sellers"@en ;
+    skos:scopeNote "Additivity: semi-additive across disjoint eligible parcels in one report month and revision basis."@en,
+        "Sum whole barrels from Form EIA-856 Part 3 column (I) for original report-month rows with Type of Transaction code T in column (b). The reporting population is firms acquiring at least 500,000 barrels of eligible foreign crude oil that month. Exclude same-month give-ups and keep prior-month resubmissions with their earlier reporting period."@en ;
+    skos:topConceptOf dsbp:Measures ;
+    dsbp:additivity <https://w3id.org/ds-bp/ontology/additivity/semi-additive> ;
+    dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/aggregate> ;
+    dsbp:hasClassification [ dsbp:classificationReason "The reporting form records actual crude parcel volumes acquired in the report month."@en ;
+            dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
+        [ dsbp:classificationReason "The reporting instructions state that acquisition data support forecasting and analysis. This slice isolates direct nonaffiliated transactions."@en ;
+            dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
+    dsbp:isMeasureOf process:DSBP-P-000229 ;
+    dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
+    dsbp:measurePopulation [ dcterms:source <https://www.eia.gov/survey/form/eia_856/instructions.pdf> ;
+            dsbp:excludes "Other transaction codes, same-month cargo give-ups and resubmissions affecting earlier report months."@en ;
+            dsbp:includes "Original report-month foreign crude oil acquisitions for U.S. import coded T in Part 3 column (b). Reporting firms acquired at least 500,000 barrels of foreign crude oil for U.S. import in the month."@en ] ;
+    dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
+    dsbp:unitOfMeasure "barrels" .
+
 <https://www.aiche.org/sites/default/files/docs/embedded-pdf/CCPS_ProcessSafety2011_2-24-web.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Revised January 2011"@en ;
     dcterms:publisher "Center for Chemical Process Safety (AIChE)"@en ;
@@ -4254,6 +4278,12 @@ m:DSBP-M-000014 a skos:Concept,
     dcterms:publisher "U.S. Energy Information Administration (EIA)"@en ;
     dcterms:title "U.S. Refinery Crude Oil Input Qualities"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.eia.gov/survey/form/eia_856/instructions.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Instructions (OMB approval expires 2028-01-31)"@en ;
+    dcterms:publisher "U.S. Energy Information Administration"@en ;
+    dcterms:title "EIA-856 Monthly Foreign Crude Oil Acquisition Report Instructions"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://www.eia.gov/todayinenergy/detail.php?id=11891> a dcterms:BibliographicResource ;
     dcterms:hasVersion "2013-06-28"@en ;
@@ -5760,14 +5790,6 @@ dsbp:MeasureNature a skos:ConceptScheme ;
     skos:prefLabel "Lower is better"@en ;
     skos:topConceptOf dsbp:Direction .
 
-<https://w3id.org/ds-bp/ontology/additivity/semi-additive> a skos:Concept ;
-    dcterms:source <https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/additive-semi-additive-non-additive-fact/> ;
-    skos:definition "Can be summed across some dimensions but not all, typically not across time, as a balance or an inventory."@en ;
-    skos:inScheme dsbp:Additivity ;
-    skos:notation "additivity/semi-additive" ;
-    skos:prefLabel "Semi-additive"@en ;
-    skos:topConceptOf dsbp:Additivity .
-
 m:DSBP-M-000022 a skos:Concept,
         dsbp:MeasureDefinition ;
     dcterms:source <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-refining-and-marketing.pdf>,
@@ -5794,6 +5816,14 @@ m:DSBP-M-000022 a skos:Concept,
     dcterms:publisher "U.S. SEC (Federal Register)"@en ;
     dcterms:title "Commission Guidance on MD&A (Release 33-10751; 34-88094; FR-87), 85 FR 10568"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://w3id.org/ds-bp/ontology/additivity/semi-additive> a skos:Concept ;
+    dcterms:source <https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/additive-semi-additive-non-additive-fact/> ;
+    skos:definition "Can be summed across some dimensions but not all, typically not across time, as a balance or an inventory."@en ;
+    skos:inScheme dsbp:Additivity ;
+    skos:notation "additivity/semi-additive" ;
+    skos:prefLabel "Semi-additive"@en ;
+    skos:topConceptOf dsbp:Additivity .
 
 <https://w3id.org/ds-bp/ontology/measure-role/decision-support> a skos:Concept ;
     dcterms:source <https://govinfo.gov/content/pkg/FR-2020-02-25/pdf/2020-02296.pdf> ;
@@ -6127,5 +6157,6 @@ dsbp:Measures a skos:ConceptScheme ;
         m:DSBP-M-000168,
         m:DSBP-M-000169,
         m:DSBP-M-000170,
-        m:DSBP-M-000171 ;
+        m:DSBP-M-000171,
+        m:DSBP-M-000172 ;
     skos:scopeNote "Each measure has a stable SKOS notation in the form DSBP-M- followed by six digits. The notation stays the same when the measure's role changes."@en .

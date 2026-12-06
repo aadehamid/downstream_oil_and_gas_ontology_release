@@ -56,6 +56,7 @@ VOLUME_DECISION = "DSBP-DEC-0199"
 VOLUME_BOUNDARY_DECISION = "DSBP-DEC-0203"
 PURCHASE_SCOPE_DECISION = "DSBP-DEC-0206"
 PURCHASE_EVIDENCE_DECISION = "DSBP-DEC-0207"
+FOREIGN_CRUDE_DECISION = "DSBP-DEC-0208"
 WORKFORCE_LOADING_DECISION = "DSBP-DEC-0200"
 MODULE = "kpi"
 OLD_NS = d.module_namespace(MODULE)
@@ -707,9 +708,14 @@ def evidence_ids(text: str) -> list[str]:
     return [ID_ALIAS.get(x.strip(), x.strip()) for x in re.split(r"[;,]", text) if x.strip()]
 
 
+def adopted_measures() -> list[dict]:
+    with (HERE / "adopted-measures.csv").open(newline="", encoding="utf-8") as stream:
+        return list(csv.DictReader(stream))
+
+
 def ready_measures() -> list[dict]:
     rows = []
-    for r in read("measures.csv"):
+    for r in [*read("measures.csv"), *adopted_measures()]:
         if r["status"] != "ready" or r["key"] in SASB_HELD or r["key"] in CONTRACT_PARAMETERS | EVIDENCE_HELD:
             continue
         r = dict(r)
@@ -830,6 +836,12 @@ def links(core: rdflib.Graph | None = None) -> list[dict]:
                      Literal("Revised by batch B42 under DSBP-DEC-0117.", lang="en")) in core
     out = []
     research = read("measure-process-links.csv")
+    research += [
+        {"measure_key": row["key"], "process_notation": row["process"], "primary": "yes",
+         "match_type": row["process_match"], "gap_process": "",
+         "link_reason": f"The reported acquisitions are a volume of purchasing activity within Supply and Trading ({FOREIGN_CRUDE_DECISION})."}
+        for row in adopted_measures()
+    ]
     if malformed := [row["measure_key"] for row in research if None in row or None in row.values()]:
         raise ValueError(f"Malformed measure-process link rows: {', '.join(malformed)}")
     unmatched = sorted(set(K2) - {(r["measure_key"], r["process_notation"]) for r in research})
@@ -1664,14 +1676,14 @@ def manifest(module_text: bytes, shapes_text: bytes, triples: int, counts: dict)
         "baseline": {"module": MODULE, "version": "1.3.0",
                      "path": "business_architecture/ontology/releases/kpi/1.3.0/kpi.ttl"},
         "decisions": [DECISION, POPULATION_DECISION, VOLUME_DECISION, WORKFORCE_LOADING_DECISION,
-                      VOLUME_BOUNDARY_DECISION, PURCHASE_SCOPE_DECISION, PURCHASE_EVIDENCE_DECISION],
+                      VOLUME_BOUNDARY_DECISION, PURCHASE_SCOPE_DECISION, PURCHASE_EVIDENCE_DECISION, FOREIGN_CRUDE_DECISION],
         "questions": {"13": ["q13c-measure-natures"], "27": ["q27b-typical-kpis"], "28": ["q28-measure-population"], "32": ["q32b-crack-is-not"],
                       "33": ["q33b-measure-of-process", "q33c-waiting-links"], "34": ["q34b-measure-components"]},
         "measures": counts,
         "release_gate": "the release fails while pending-repoint.csv in batch B35 holds a row, unless the owner "
                         "declined the process it waits for (decision pack 4, K-1).",
         "quotations": "B35's quotes.csv, opened-rows.csv, population-method.csv, rechecked-rows.csv, volume-evidence.csv, "
-                      "volume-context.csv and workforce-and-loading-evidence.csv stay outside "
+                      "volume-context.csv, eia-856-evidence.csv and workforce-and-loading-evidence.csv stay outside "
                       "the package. Publisher terms govern the quoted passages.",
         "triples": triples, "approved_by": None,
         "files": {f"{MODULE}-shapes.ttl": hashlib.sha256(shapes_text).hexdigest(),
@@ -1704,7 +1716,8 @@ def changelog(c: dict) -> str:
         f"- The population profile records published inclusions and exclusions ({POPULATION_DECISION}).\n"
         f"- The catalogue reserves the draft contract commitment ID ({VOLUME_BOUNDARY_DECISION}). "
         f"The broad unrelated-seller purchase volume keeps its draft ID and stays outside the active catalogue "
-        f"pending exact-scope evidence ({PURCHASE_EVIDENCE_DECISION}).\n")
+        f"pending exact-scope evidence ({PURCHASE_EVIDENCE_DECISION}).\n"
+        f"- The catalogue adds reported direct nonaffiliated foreign crude acquisitions for U.S. import ({FOREIGN_CRUDE_DECISION}).\n")
 
 
 def build(core: rdflib.Graph | None = None) -> dict:

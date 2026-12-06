@@ -108,7 +108,8 @@ def baseline():
 @pytest.fixture(scope="module")
 def research():
     """The research table's ready measures, as the batch copied it, with nothing the batch changed."""
-    return [r for r in read_csv(HERE / "inputs" / "measures.csv") if r["status"] == "ready"]
+    return [r for r in [*read_csv(HERE / "inputs" / "measures.csv"),
+                        *read_csv(HERE / "adopted-measures.csv")] if r["status"] == "ready"]
 
 
 @pytest.fixture(scope="module")
@@ -233,7 +234,7 @@ def test_k2_every_ready_measure_is_in_the_module_at_a_neutral_id(module, researc
     assert k2(module, research, ids) == []
     notations = sorted(ids.values())
     assert notations == [f"DSBP-M-{i:06d}" for i in range(1, len(notations) + 1)]
-    assert len(measures(module)) == 164
+    assert len(measures(module)) == 165
 
 
 def test_k2_fails_on_a_copy_with_the_old_identifier_policy(module, research, ids):
@@ -356,7 +357,7 @@ def test_k3_each_measure_has_one_nature_its_roles_and_a_reason_for_each(module, 
     kpis = {m for m in module.subjects(DS.measureRole, ROLE["typical-kpi"])}
     assert len(kpis) == 14
     natures = {slug(n): sum(1 for _ in module.subjects(DS.measureNature, n)) for n in set(module.objects(None, DS.measureNature))}
-    assert natures == {"operational": 113, "financial": 19, "observation": 13, "market": 12, "risk": 6, "forecast": 1}
+    assert natures == {"operational": 114, "financial": 19, "observation": 13, "market": 12, "risk": 6, "forecast": 1}
 
 
 def test_k3_fails_on_a_copy_with_a_wrong_nature_a_lost_reason_or_a_market_kpi(module, research, ids):
@@ -731,6 +732,28 @@ def test_purchase_volume_retains_evidence_and_reserves_its_id(module, ids, outpu
     assert b35.m_iri("DSBP-M-000158") not in set(module.all_nodes())
     for key in ("ids", "links", "answer:q33b-measure-of-process"):
         assert "DSBP-M-000158" not in outputs[key]
+
+
+def test_eia_856_volume_has_a_distinct_reported_population(module, ids, outputs):
+    key = "eia-856-direct-nonaffiliated-crude-acquisition-volume"
+    assert ids[key] == "DSBP-M-000172"
+    measure = by_key(module, ids)[key]
+    source = URIRef("https://www.eia.gov/survey/form/eia_856/instructions.pdf")
+    assert set(module.objects(measure, DCTERMS.source)) == {source}
+    assert set(module.objects(measure, DS.isMeasureOf)) == {b35.p_iri("DSBP-P-000229")}
+    assert not list(module.objects(measure, DS.informsProcess))
+    assert set(module.objects(measure, DS.measureNature)) == {NATURE["operational"]}
+    assert set(module.objects(measure, DS.measureRole)) == {ROLE["analysis"]}
+    assert set(module.objects(measure, DS.constructionKind)) == {DS["construction-kind/aggregate"]}
+    assert set(module.objects(measure, DS.additivity)) == {DS["additivity/semi-additive"]}
+    assert set(module.objects(measure, DS.unitOfMeasure)) == {Literal("barrels")}
+    note = " ".join(map(str, module.objects(measure, SKOS.scopeNote)))
+    for term in ("column (I)", "column (b)", "500,000", "same-month give-ups", "prior-month resubmissions"):
+        assert term in note
+    records = list(module.objects(measure, DS.measurePopulation))
+    assert len(records) == 1
+    assert "original report-month" in str(module.value(records[0], DS.includes)).lower()
+    assert "parent-rollup" in next(row for row in outputs["links"].splitlines() if row.startswith(ids[key]))
 
 
 def test_contract_commitment_id_is_reserved_outside_the_measure_catalogue(module, ids, outputs):
@@ -1409,11 +1432,12 @@ def test_the_manifest_names_the_core_and_hashes_its_files(outputs):
     assert "Publisher terms govern the quoted passages." in m["quotations"]
     assert "stay outside the package" in m["quotations"]
     for name in ("quotes.csv", "opened-rows.csv", "population-method.csv", "rechecked-rows.csv",
-                 "volume-evidence.csv", "volume-context.csv", "workforce-and-loading-evidence.csv"):
+                 "volume-evidence.csv", "volume-context.csv", "eia-856-evidence.csv", "workforce-and-loading-evidence.csv"):
         assert name in m["quotations"]
     assert m["decisions"] == [b35.DECISION, b35.POPULATION_DECISION, b35.VOLUME_DECISION,
                               b35.WORKFORCE_LOADING_DECISION, b35.VOLUME_BOUNDARY_DECISION,
-                              b35.PURCHASE_SCOPE_DECISION, b35.PURCHASE_EVIDENCE_DECISION]
+                              b35.PURCHASE_SCOPE_DECISION, b35.PURCHASE_EVIDENCE_DECISION,
+                              b35.FOREIGN_CRUDE_DECISION]
     assert "proposed_decisions" not in m
     assert b35.POPULATION_DECISION not in m["release_gate"]
     assert m["requires"]["party"]["path"] == "ds_business_process/ontology/party/party.ttl"
@@ -1508,13 +1532,13 @@ def fresh(tmp_path_factory):
 # B51 replaces these files. These hashes pin the output of the current B35 builder before B51 applies links.
 B35_PRE_REPOINT_HASHES = {
     "shapes": "f0e4516311ec8d79c1f959a406716af8f52a915034c214ead434e458412d5a1e",
-    "approved": "a3af0b746c5700e05ab7c14d3f048ed3155a6e778db113dc14763890da7ae267",
-    "answer:q33b-measure-of-process": "4dd1d12706aa39d64f3562aa777d8cebd4e95a24a3d293431a4c5571826f806b",
+    "approved": "3f04c0e3f5095fe97b6d2a67345ce1028e82e626b177285412060fd4d534a7b0",
+    "answer:q33b-measure-of-process": "706958e1e280ebdc05e2afeb43797f01cb1ddfdda61aed7292832307b58f97f8",
     "answer:q33c-waiting-links": "bfb798353fd837aef060b7a8dfc63e87702aff30c284da261a240740a9dda28c",
-    "changelog": "5e37d0b70bc71349a6c476c3d036e8d98af14f9ba6e9ca0f5dc490b09c84625e",
-    "links": "389a8610e6793431487bce8e0c05df7ef39b7ec81147288515d6d3a57f7bb5e4",
-    "manifest": "143d20be8b522282258bbfb32176c8de95c68326e76a4cb395b162dfa0f3bba4",
-    "module": "55c0b262a717586f581b13bd4341527a282443371ce1e9ae7da08cefd52f53e1",
+    "changelog": "05391e19502c78be004945026c6143615d8aa40637d4154b105a0ae287a81811",
+    "links": "5d6eb596e9530c3f476b6e4c4b8f6a742f6d92d1427f79ca3e8dc2f0a50c8c55",
+    "manifest": "87ece68dfce521f6f47a502f8294a78381910390f7dbd07f1ee3e3519b3de2d3",
+    "module": "f3416abc2d6352660203d16e45b26ade9ff393970993ca90ea095820c887f75a",
     "pending": "f6912a43aa87e35662be50e4f19080a244ede21de4ab2dab02d3dd042f2a036e",
 }
 

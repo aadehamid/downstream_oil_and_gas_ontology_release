@@ -1,6 +1,6 @@
 relation,kind,links
 https://w3id.org/ds-bp/ontology/consumes,https://w3id.org/ds-bp/ontology/placement-kind/context,0
-https://w3id.org/ds-bp/ontology/informsProcess,https://w3id.org/ds-bp/ontology/placement-kind/context,158
+https://w3id.org/ds-bp/ontology/informsProcess,https://w3id.org/ds-bp/ontology/placement-kind/context,157
 https://w3id.org/ds-bp/ontology/isMeasureOf,https://w3id.org/ds-bp/ontology/placement-kind/context,165
 https://w3id.org/ds-bp/ontology/measureLink,https://w3id.org/ds-bp/ontology/placement-kind/context,0
 https://w3id.org/ds-bp/ontology/officeLane,https://w3id.org/ds-bp/ontology/placement-kind/context,7

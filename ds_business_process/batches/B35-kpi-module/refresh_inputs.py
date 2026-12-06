@@ -11,7 +11,7 @@ rows the ready measures and the code lists cite, from the research's `evidence.c
 `opened-rows.csv`, `population-method.csv`, `volume-evidence.csv`, `workforce-and-loading-evidence.csv` and `rechecked-rows.csv`. Later rechecks replace matching evidence IDs.
 The refresh keeps the approved URL and clears passages with a failed or link-only verdict. The script
 writes `sources.csv`, one record for each source a usable row is from that the core and the party module do not already
-describe. With `--prune`, after a build, it keeps only the source records the module cites. build_candidate.py reads only `inputs/`, `quotes.csv` and `sources.csv`, so its test needs no research folder.
+describe. With `--prune`, after a build, it keeps only the active or reserved source records. build_candidate.py reads only `inputs/`, `quotes.csv` and `sources.csv`, so its test needs no research folder.
 
 With --keep-inputs the script rebuilds only sources.csv from the saved quotes and publication versions.
 
@@ -191,6 +191,7 @@ def main(research: Path, copy: bool = True) -> None:
     quotes += [dict(r, access_date="2026-12-02", verdict="verified") for r in read(HERE / "opened-rows.csv")]
     quotes += read(HERE / "population-method.csv")
     quotes += read(HERE / "volume-evidence.csv")
+    quotes += read(HERE / "eia-856-evidence.csv")
     quotes += read(HERE / "workforce-and-loading-evidence.csv")
     for q in quotes:
         q["url"] = SAME_SOURCE.get(q["url"], q["url"])
@@ -259,9 +260,10 @@ def source_records(quotes: list[dict], existing_sources: set) -> list[dict]:
 def prune() -> None:
     module = rdflib.Graph().parse(DSBP_ROOT / "ontology" / "kpi" / "kpi.ttl")
     cited = {str(o) for o in module.objects(None, DCTERMS.source)}
-    sources = [s for s in read(HERE / "sources.csv") if s["url"] in cited]
+    held_evidence = {row["url"] for row in read(HERE / "volume-evidence.csv")}
+    sources = [s for s in read(HERE / "sources.csv") if s["url"] in cited or s["url"] in held_evidence]
     write(HERE / "sources.csv", SOURCE_COLUMNS, sources)
-    print(f"{len(sources)} source records the module cites")
+    print(f"{len(sources)} active or reserved source records")
 
 
 if __name__ == "__main__":
