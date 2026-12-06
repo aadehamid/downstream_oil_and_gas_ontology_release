@@ -109,6 +109,7 @@ dsbp:hasClassification a owl:ObjectProperty ;
     dcterms:source <https://govinfo.gov/content/pkg/FR-2020-02-25/pdf/2020-02296.pdf> ;
     rdfs:domain dsbp:MeasureDefinition ;
     rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/kpi> ;
+    rdfs:range dsbp:MeasureClassification ;
     skos:definition "Links a measure to the record of one of its classifications: one record for its nature and one for each of its roles, each with its reason."@en .
 
 dsbp:hasComponent a owl:ObjectProperty ;
@@ -116,6 +117,7 @@ dsbp:hasComponent a owl:ObjectProperty ;
     dcterms:source <https://ifrs.org/content/dam/ifrs/sasb/general/sasb-standards-application-guidance-2018-10.pdf> ;
     rdfs:domain dsbp:MeasureDefinition ;
     rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/kpi> ;
+    rdfs:range dsbp:MeasureComponent ;
     skos:definition "Links a measure to the record of one part it is calculated from, which names the part and its role in the calculation."@en .
 
 dsbp:hasComponentMeasure a owl:ObjectProperty ;
@@ -163,6 +165,7 @@ dsbp:measurePopulation a owl:ObjectProperty ;
     rdfs:label "measure population"@en ;
     dcterms:source <https://ec.europa.eu/eurostat/documents/3859598/13925930/KS-GQ-21-021-EN-N.pdf/143394de-e5a0-31ac-2c90-2aa9c15803f0> ;
     rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/kpi> ;
+    rdfs:range dsbp:MeasurePopulation ;
     skos:definition "Connects a measure to a published statement about what it counts or leaves out."@en .
 
 dsbp:measureRole a owl:ObjectProperty ;
@@ -186,6 +189,7 @@ dsbp:publicFormula a owl:ObjectProperty ;
     dcterms:source <https://ifrs.org/content/dam/ifrs/sasb/general/sasb-standards-application-guidance-2018-10.pdf> ;
     rdfs:domain dsbp:MeasureDefinition ;
     rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/kpi> ;
+    rdfs:range dsbp:PublicFormula ;
     skos:definition "Links a measure to the formula a public source gives for it, where that formula is the same for every company."@en .
 
 dsbp:unitOfMeasure a owl:DatatypeProperty ;
@@ -363,6 +367,34 @@ dsbp:unitOfMeasure a owl:DatatypeProperty ;
     dcterms:publisher "ASTM International"@en ;
     dcterms:title "ASTM D1655-24 Standard Specification for Aviation Turbine Fuels (scope page)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
+
+dsbp:MeasureClassification a owl:Class ;
+    rdfs:label "measure classification record"@en ;
+    dcterms:source <https://govinfo.gov/content/pkg/FR-2020-02-25/pdf/2020-02296.pdf>,
+        <https://www.w3.org/TR/swbp-n-aryRelations/> ;
+    rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/kpi> ;
+    skos:definition "A record of one measure nature or role that gives the assigned code-list value and the reason for assigning it."@en .
+
+dsbp:MeasureComponent a owl:Class ;
+    rdfs:label "measure component record"@en ;
+    dcterms:source <https://ifrs.org/content/dam/ifrs/sasb/general/sasb-standards-application-guidance-2018-10.pdf>,
+        <https://www.w3.org/TR/swbp-n-aryRelations/> ;
+    rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/kpi> ;
+    skos:definition "A record of one part of a measure's calculation, with the part's role and either its measure or its name."@en .
+
+dsbp:MeasurePopulation a owl:Class ;
+    rdfs:label "measure population record"@en ;
+    dcterms:source <https://ec.europa.eu/eurostat/documents/3859598/13925930/KS-GQ-21-021-EN-N.pdf/143394de-e5a0-31ac-2c90-2aa9c15803f0>,
+        <https://www.w3.org/TR/swbp-n-aryRelations/> ;
+    rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/kpi> ;
+    skos:definition "A record of what a cited publication includes in or excludes from a measure's scope."@en .
+
+dsbp:PublicFormula a owl:Class ;
+    rdfs:label "public formula record"@en ;
+    dcterms:source <https://ifrs.org/content/dam/ifrs/sasb/general/sasb-standards-application-guidance-2018-10.pdf>,
+        <https://www.w3.org/TR/swbp-n-aryRelations/> ;
+    rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/kpi> ;
+    skos:definition "A record of a measure's calculation expression as stated by a cited public source."@en .
 
 <https://w3id.org/ds-bp/ontology/component-role/aggregated-input> a skos:Concept ;
     dcterms:source <https://ifrs.org/content/dam/ifrs/sasb/general/sasb-standards-application-guidance-2018-10.pdf> ;
@@ -4455,12 +4487,6 @@ m:DSBP-M-000014 a skos:Concept,
     dcterms:title "Par Pacific Form 10-K FY2020 (glossary)"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
-<https://ec.europa.eu/eurostat/documents/3859598/13925930/KS-GQ-21-021-EN-N.pdf/143394de-e5a0-31ac-2c90-2aa9c15803f0> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2021 re-edition"@en ;
-    dcterms:publisher "Eurostat"@en ;
-    dcterms:title "European Statistical System handbook for quality and metadata reports"@en ;
-    dsbp:accessDate "2026-12-04"^^xsd:date .
-
 <https://s29.q4cdn.com/769728925/files/doc_downloads/2025/10/2024_HF-Sinclair-Sustainability-Report.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "2024 report (published 2025)"@en ;
     dcterms:publisher "HF Sinclair"@en ;
@@ -5339,6 +5365,12 @@ m:DSBP-M-000152 a skos:Concept,
     dcterms:title "ARKO Corp. Form 10-K for fiscal year 2025"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
+<https://ec.europa.eu/eurostat/documents/3859598/13925930/KS-GQ-21-021-EN-N.pdf/143394de-e5a0-31ac-2c90-2aa9c15803f0> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2021 re-edition"@en ;
+    dcterms:publisher "Eurostat"@en ;
+    dcterms:title "European Statistical System handbook for quality and metadata reports"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
 <https://s29.q4cdn.com/382181944/files/doc_news/HF-Sinclair-Reports-2025-Fourth-Quarter-and-Unaudited-Full-Year-Results-and-Announces-Regular-Cash-Dividend-2026.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "2026-02-18"@en ;
     dcterms:publisher "HF Sinclair Corporation"@en ;
@@ -5846,12 +5878,6 @@ dsbp:MeasureNature a skos:ConceptScheme ;
     skos:prefLabel "Lower is better"@en ;
     skos:topConceptOf dsbp:Direction .
 
-<https://govinfo.gov/content/pkg/FR-2020-02-25/pdf/2020-02296.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2020-02-25 (effective)"@en ;
-    dcterms:publisher "U.S. SEC (Federal Register)"@en ;
-    dcterms:title "Commission Guidance on MD&A (Release 33-10751; 34-88094; FR-87), 85 FR 10568"@en ;
-    dsbp:accessDate "2026-12-02"^^xsd:date .
-
 m:DSBP-M-000022 a skos:Concept,
         dsbp:MeasureDefinition ;
     dcterms:source <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-refining-and-marketing.pdf>,
@@ -5872,6 +5898,12 @@ m:DSBP-M-000022 a skos:Concept,
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/input> ;
     dsbp:unitOfMeasure "hours" .
+
+<https://govinfo.gov/content/pkg/FR-2020-02-25/pdf/2020-02296.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2020-02-25 (effective)"@en ;
+    dcterms:publisher "U.S. SEC (Federal Register)"@en ;
+    dcterms:title "Commission Guidance on MD&A (Release 33-10751; 34-88094; FR-87), 85 FR 10568"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/additivity/semi-additive> a skos:Concept ;
     dcterms:source <https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/additive-semi-additive-non-additive-fact/> ;

@@ -16,7 +16,7 @@ from pathlib import Path
 
 import rdflib
 from rdflib import Literal, URIRef
-from rdflib.namespace import RDFS, SKOS
+from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS
 
 HERE = Path(__file__).resolve().parent
 B35_DIR = HERE.parent / "B35-kpi-module"
@@ -29,6 +29,18 @@ sys.modules.setdefault("b35_build_candidate", b35)
 _spec.loader.exec_module(b35)
 
 DS = b35.DS
+RECORD_DECISION = "DSBP-DEC-0184"
+QUALIFIED_RECORD_PATTERN = URIRef("https://www.w3.org/TR/swbp-n-aryRelations/")
+RECORD_RANGES = (
+    (DS.hasClassification, DS.MeasureClassification, "measure classification record",
+     "A record of one measure nature or role that gives the assigned code-list value and the reason for assigning it."),
+    (DS.hasComponent, DS.MeasureComponent, "measure component record",
+     "A record of one part of a measure's calculation, with the part's role and either its measure or its name."),
+    (DS.publicFormula, DS.PublicFormula, "public formula record",
+     "A record of a measure's calculation expression as stated by a cited public source."),
+    (DS.measurePopulation, DS.MeasurePopulation, "measure population record",
+     "A record of what a cited publication includes in or excludes from a measure's scope."),
+)
 PENDING_COLUMNS = ["measure", "measure_key", "link", "current_process", "gap_process", "proposed_id",
                    "proposed_level", "proposed_parent", "parent_status", "proposal"]
 LINK_COLUMNS = ["notation", "measure_key", "link", "process", "match", "reason", "waits_for"]
@@ -258,6 +270,17 @@ def build(outputs: dict, core: rdflib.Graph, module: rdflib.Graph) -> dict:
     """Apply waiting links to the B35 graph without reassigning its blank-node identifiers."""
     module_new, remaining, links, report = apply(module, rows_of(outputs["pending"]), rows_of(outputs["links"]), core)
     module_new.add((DS.classificationValue, RDFS.range, SKOS.Concept))
+    for property_iri, record, label, definition in RECORD_RANGES:
+        content_source = module_new.value(property_iri, DCTERMS.source, any=False)
+        if content_source is None:
+            raise ValueError(f"{property_iri} must cite its public source.")
+        module_new.add((property_iri, RDFS.range, record))
+        module_new.add((record, RDF.type, OWL.Class))
+        module_new.add((record, RDFS.isDefinedBy, b35.ONTOLOGY))
+        module_new.add((record, RDFS.label, Literal(label, lang="en")))
+        module_new.add((record, SKOS.definition, Literal(definition, lang="en")))
+        module_new.add((record, DCTERMS.source, content_source))
+        module_new.add((record, DCTERMS.source, QUALIFIED_RECORD_PATTERN))
     if problems := b35.module_text_problems(module_new):
         raise ValueError("the module's own text: " + "; ".join(problems[:20]))
     module_text = (module_new.serialize(format="turtle").rstrip() + "\n").encode("utf-8")
@@ -265,9 +288,12 @@ def build(outputs: dict, core: rdflib.Graph, module: rdflib.Graph) -> dict:
     out = dict(outputs)
     out["module"] = module_text.decode("utf-8")
     manifest = json.loads(b35.manifest(module_text, outputs["shapes"].encode("utf-8"), len(module_new), c))
-    manifest["decisions"] = manifest["decisions"] + [DECISION, "DSBP-DEC-0176"]
+    manifest["decisions"] = manifest["decisions"] + [DECISION, "DSBP-DEC-0176", RECORD_DECISION]
     out["manifest"] = json.dumps(manifest, indent=2) + "\n"
-    out["changelog"] = b35.changelog(c) + changelog_entry(report)
+    out["changelog"] = (b35.changelog(c) + changelog_entry(report) + f"\n## KPI record ranges ({RECORD_DECISION})\n\n"
+                        "Declare the range class of each classification, component, public formula and population link. "
+                        "Structural validation still accepts linked records without asserted types.\n")
+    out["approved"] = "".join(f"{term}\n" for term in b35.approved(module_new))
     out["pending"] = b35.dict_csv(PENDING_COLUMNS, remaining)
     out["links"] = b35.csv_text(LINK_COLUMNS, sorted(tuple(x[k] for k in LINK_COLUMNS) for x in links))
     out["answer:q33b-measure-of-process"] = b35.csv_text(

@@ -12,3 +12,7 @@ Predecessor: the kpi module of KPI Store 1.2, release 1.3.0 (`business_architect
 ## Waiting links (DSBP-DEC-0131)
 
 86 approved links point at their intended processes. 4 stay at the nearest existing process, which the owner chose, and say so in a note. 0 still wait for a process the core does not hold yet.
+
+## KPI record ranges (DSBP-DEC-0184)
+
+Declare the range class of each classification, component, public formula and population link. Structural validation still accepts linked records without asserted types.

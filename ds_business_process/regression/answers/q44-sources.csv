@@ -50,8 +50,14 @@ https://w3id.org/ds-bp/ontology/MarketPrice,http://purl.org/dc/terms/source,http
 https://w3id.org/ds-bp/ontology/MarketPrice,http://purl.org/dc/terms/source,https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp,"Spot Prices: Table Definitions, Sources, and Explanatory Notes"
 https://w3id.org/ds-bp/ontology/MarketPrice,http://purl.org/dc/terms/source,https://www.epa.gov/renewable-fuel-standard/overview-renewable-fuel-standard-program,Overview of the Renewable Fuel Standard Program
 https://w3id.org/ds-bp/ontology/MarketRegions,http://purl.org/dc/terms/source,https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp,"Spot Prices: Table Definitions, Sources, and Explanatory Notes"
+https://w3id.org/ds-bp/ontology/MeasureClassification,http://purl.org/dc/terms/source,https://govinfo.gov/content/pkg/FR-2020-02-25/pdf/2020-02296.pdf,"Commission Guidance on MD&A (Release 33-10751; 34-88094; FR-87), 85 FR 10568"
+https://w3id.org/ds-bp/ontology/MeasureClassification,http://purl.org/dc/terms/source,https://www.w3.org/TR/swbp-n-aryRelations/,Defining N-ary Relations on the Semantic Web
+https://w3id.org/ds-bp/ontology/MeasureComponent,http://purl.org/dc/terms/source,https://ifrs.org/content/dam/ifrs/sasb/general/sasb-standards-application-guidance-2018-10.pdf,SASB Standards Application Guidance
+https://w3id.org/ds-bp/ontology/MeasureComponent,http://purl.org/dc/terms/source,https://www.w3.org/TR/swbp-n-aryRelations/,Defining N-ary Relations on the Semantic Web
 https://w3id.org/ds-bp/ontology/MeasureDefinition,http://purl.org/dc/terms/source,https://govinfo.gov/content/pkg/FR-2020-02-25/pdf/2020-02296.pdf,"Commission Guidance on MD&A (Release 33-10751; 34-88094; FR-87), 85 FR 10568"
 https://w3id.org/ds-bp/ontology/MeasureNature,http://purl.org/dc/terms/source,https://govinfo.gov/content/pkg/FR-2020-02-25/pdf/2020-02296.pdf,"Commission Guidance on MD&A (Release 33-10751; 34-88094; FR-87), 85 FR 10568"
+https://w3id.org/ds-bp/ontology/MeasurePopulation,http://purl.org/dc/terms/source,https://ec.europa.eu/eurostat/documents/3859598/13925930/KS-GQ-21-021-EN-N.pdf/143394de-e5a0-31ac-2c90-2aa9c15803f0,European Statistical System handbook for quality and metadata reports
+https://w3id.org/ds-bp/ontology/MeasurePopulation,http://purl.org/dc/terms/source,https://www.w3.org/TR/swbp-n-aryRelations/,Defining N-ary Relations on the Semantic Web
 https://w3id.org/ds-bp/ontology/MeasureRole,http://purl.org/dc/terms/source,https://govinfo.gov/content/pkg/FR-2020-02-25/pdf/2020-02296.pdf,"Commission Guidance on MD&A (Release 33-10751; 34-88094; FR-87), 85 FR 10568"
 https://w3id.org/ds-bp/ontology/Measures,http://purl.org/dc/terms/source,https://sasb.org/wp-content/uploads/2019/05/SASB-Conceptual-Framework.pdf,SASB Conceptual Framework
 https://w3id.org/ds-bp/ontology/MetricView,http://purl.org/dc/terms/source,https://www.postgresql.org/docs/18/sql-createview.html,CREATE VIEW
@@ -70,6 +76,8 @@ https://w3id.org/ds-bp/ontology/PriceSpread,http://purl.org/dc/terms/source,http
 https://w3id.org/ds-bp/ontology/PriceSpread,http://purl.org/dc/terms/source,https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm,"HF Sinclair Corporation, Form 10-K for the fiscal year ended December 31, 2025"
 https://w3id.org/ds-bp/ontology/ProcessPlacementKinds,http://purl.org/dc/terms/source,https://www.w3.org/TR/skos-reference/,SKOS Simple Knowledge Organization System Reference
 https://w3id.org/ds-bp/ontology/Product,http://purl.org/dc/terms/source,https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf,"Petroleum Marketing Monthly, Glossary"
+https://w3id.org/ds-bp/ontology/PublicFormula,http://purl.org/dc/terms/source,https://ifrs.org/content/dam/ifrs/sasb/general/sasb-standards-application-guidance-2018-10.pdf,SASB Standards Application Guidance
+https://w3id.org/ds-bp/ontology/PublicFormula,http://purl.org/dc/terms/source,https://www.w3.org/TR/swbp-n-aryRelations/,Defining N-ary Relations on the Semantic Web
 https://w3id.org/ds-bp/ontology/QualityCheck,http://purl.org/dc/terms/source,https://openlineage.io/spec/facets/1-2-0/DataQualityAssertionsDatasetFacet.json,OpenLineage Data Quality Assertions Dataset Facet
 https://w3id.org/ds-bp/ontology/ReportedMeasure,http://purl.org/dc/terms/source,https://www.w3.org/TR/prov-o/,PROV-O: The PROV Ontology
 https://w3id.org/ds-bp/ontology/RoleTypes,http://purl.org/dc/terms/source,https://www.w3.org/TR/vocab-org/,The Organization Ontology

@@ -10,6 +10,10 @@ Read the construction kind to distinguish a base measure, an aggregate, a ratio 
 
 A population record states what the cited publication includes, excludes or both. Read the scope and source with the boundary. For example, the EIA refiner acquisition cost tables include transportation and other fees paid by the refiner and exclude crude oil bought for the Strategic Petroleum Reserve. That boundary applies to those tables. The [population query](../../regression/queries/q28-measure-population.rq) returns the measure identifier, source and recorded boundaries. An absent population record leaves that boundary unspecified.
 
+## Record types in projection
+
+The classification, component, public formula and population links each name their record type through an RDFS range. The source graph can carry these records without asserting their types. The existing shapes check the linked records by their fields. A projection that labels the records by class uses the inferred types (DSBP-DEC-0184). [RDFS range](https://www.w3.org/TR/rdf-schema/#ch_range)
+
 ## Files and checks
 
 | File | Use |

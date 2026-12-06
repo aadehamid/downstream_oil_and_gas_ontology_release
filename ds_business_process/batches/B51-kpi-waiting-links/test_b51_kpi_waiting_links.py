@@ -575,3 +575,47 @@ def test_b51_cli_keeps_b35_component_order_across_processes(tmp_path):
     text = (paths[0] / "ontology/kpi/kpi.ttl").read_text(encoding="utf-8")
     ratio = text.split("m:DSBP-M-000006 a ", 1)[1].split("\nm:DSBP-M-000007 a ", 1)[0]
     assert ratio.index("component-role/numerator") < ratio.index("component-role/denominator")
+
+
+def test_kpi_projection_ranges_infer_the_types_of_untyped_records(monkeypatch):
+    from owlrl import DeductiveClosure, RDFS_Semantics
+    from rdflib import BNode
+    from rdflib.namespace import OWL
+
+    monkeypatch.syspath_prepend(str(REPO / "skills/ontology-to-lpg/scripts"))
+    import check_projection_rules as rules
+
+    module = rdflib.Graph().parse(b35.OUT["module"])
+    core = d.load(d.WORKING_CORE)
+    party = rdflib.Graph().parse(d.WORKING_CORE.parents[1] / "party/party.ttl")
+    records = module + core + party
+    expected = {
+        DS.hasClassification: DS.MeasureClassification,
+        DS.hasComponent: DS.MeasureComponent,
+        DS.publicFormula: DS.PublicFormula,
+        DS.measurePopulation: DS.MeasurePopulation,
+    }
+    definitions = rdflib.Graph()
+    fixture = rdflib.Graph()
+    instances = {}
+    for property_iri, record_type in expected.items():
+        assert set(module.objects(property_iri, RDFS.range)) == {record_type}
+        assert (record_type, RDF.type, OWL.Class) in module
+        for triple in module.triples((record_type, None, None)):
+            definitions.add(triple)
+        measure, record = next(module.subject_objects(property_iri))
+        assert isinstance(record, BNode)
+        assert not list(module.objects(record, RDF.type))
+        fixture.add((measure, property_iri, record))
+        fixture.add((property_iri, RDFS.range, record_type))
+        instances[record] = record_type
+    assert not d.evidence(rdflib.Graph(), definitions, [], records=records)
+    assert len(instances) == len(expected)
+    DeductiveClosure(RDFS_Semantics).expand(fixture)
+    assert all((record, RDF.type, record_type) in fixture for record, record_type in instances.items())
+
+    config = rules.Config(json.loads((d.WORKING_CORE.parents[2] / "projection/reference-profile.json").read_bytes()))
+    assert not rules.check_rule_1(module, config, sorted(expected))
+    for property_iri, record_type in expected.items():
+        module.remove((property_iri, RDFS.range, record_type))
+    assert len(rules.check_rule_1(module, config, sorted(expected))) == len(expected)

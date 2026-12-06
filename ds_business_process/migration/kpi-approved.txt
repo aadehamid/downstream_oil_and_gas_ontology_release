@@ -46,10 +46,14 @@ https://w3id.org/ds-bp/ontology/Additivity
 https://w3id.org/ds-bp/ontology/ComponentRole
 https://w3id.org/ds-bp/ontology/ConstructionKind
 https://w3id.org/ds-bp/ontology/Direction
+https://w3id.org/ds-bp/ontology/MeasureClassification
+https://w3id.org/ds-bp/ontology/MeasureComponent
 https://w3id.org/ds-bp/ontology/MeasureDefinition
 https://w3id.org/ds-bp/ontology/MeasureNature
+https://w3id.org/ds-bp/ontology/MeasurePopulation
 https://w3id.org/ds-bp/ontology/MeasureRole
 https://w3id.org/ds-bp/ontology/Measures
+https://w3id.org/ds-bp/ontology/PublicFormula
 https://w3id.org/ds-bp/ontology/additivity
 https://w3id.org/ds-bp/ontology/additivity/additive
 https://w3id.org/ds-bp/ontology/additivity/non-additive
