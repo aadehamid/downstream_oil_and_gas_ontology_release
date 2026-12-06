@@ -110,6 +110,24 @@ def test_curated_predecessor_identity_map_matches_core_migration(predecessor_pro
             assert disposition["status"] in {"excluded", "deprecated"}
 
 
+def test_historical_step3_taxonomy_has_a_disposition_and_a_current_graph(predecessor_processes):
+    path = Path("business_architecture/ontology/build/output/step3-taxonomy.ttl")
+    historical = Graph().parse(BytesIO(predecessor(path)), format="turtle")
+    old_scheme = URIRef("https://w3id.org/mpc/ontology/modules/core")
+    old_nodes = set(historical.subjects(SKOS.inScheme, old_scheme))
+    assert len(old_nodes) == 683
+    by_iri = {row["baseline_iri"]: row for _, _, row in predecessor_processes}
+    assert {str(node) for node in old_nodes} <= by_iri.keys()
+    core = Graph().parse(PROJECT / "ontology/core/core.ttl")
+    processes = set(core.subjects(SKOS.inScheme, old_scheme))
+    for node in old_nodes:
+        row = by_iri[str(node)]
+        if row["status"] == "excluded":
+            assert row["new_iri"] == ""
+        else:
+            assert URIRef(row["new_iri"]) in processes, row
+
+
 def test_every_predecessor_map_node_and_gap_target_has_one_core_disposition(predecessor_processes):
     active = {
         row["iri"] for _, row in located_nodes(json.loads((PROJECT / "process-authority" / TREE).read_text(encoding="utf-8")))
