@@ -204,6 +204,13 @@ def _done_job():
     return jobs, jobs["done"]
 
 
+def test_the_validation_jobs_can_read_the_protected_predecessor():
+    jobs, _ = _done_job()
+    for name in ("check", "check-suite", "check-plain-account"):
+        checkout = next(step for step in jobs[name]["steps"] if step.get("uses", "").startswith("actions/checkout@"))
+        assert checkout.get("with", {}).get("fetch-depth") == 0, name
+
+
 def test_the_done_job_needs_every_other_job_and_runs_unless_the_run_was_cancelled_with_no_failure():
     """A run that a newer push cancels shows as cancelled, not failed; a job that failed still fails done, also in a
     cancelled run, and a job skipped because one before it failed fails done too (failure() covers every ancestor)."""
