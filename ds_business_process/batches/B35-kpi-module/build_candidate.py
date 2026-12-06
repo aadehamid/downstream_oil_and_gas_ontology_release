@@ -57,6 +57,7 @@ VOLUME_BOUNDARY_DECISION = "DSBP-DEC-0203"
 PURCHASE_SCOPE_DECISION = "DSBP-DEC-0206"
 PURCHASE_EVIDENCE_DECISION = "DSBP-DEC-0207"
 FOREIGN_CRUDE_DECISION = "DSBP-DEC-0208"
+FUEL_ETHANOL_DECISION = "DSBP-DEC-0212"
 WORKFORCE_LOADING_DECISION = "DSBP-DEC-0200"
 MODULE = "kpi"
 OLD_NS = d.module_namespace(MODULE)
@@ -1707,14 +1708,15 @@ def manifest(module_text: bytes, shapes_text: bytes, triples: int, counts: dict)
         "baseline": {"module": MODULE, "version": "1.3.0",
                      "path": "business_architecture/ontology/releases/kpi/1.3.0/kpi.ttl"},
         "decisions": [DECISION, POPULATION_DECISION, VOLUME_DECISION, WORKFORCE_LOADING_DECISION,
-                      VOLUME_BOUNDARY_DECISION, PURCHASE_SCOPE_DECISION, PURCHASE_EVIDENCE_DECISION, FOREIGN_CRUDE_DECISION],
+                      VOLUME_BOUNDARY_DECISION, PURCHASE_SCOPE_DECISION, PURCHASE_EVIDENCE_DECISION, FOREIGN_CRUDE_DECISION,
+                      FUEL_ETHANOL_DECISION],
         "questions": {"13": ["q13c-measure-natures"], "27": ["q27b-typical-kpis"], "28": ["q28-measure-population"], "32": ["q32b-crack-is-not"],
                       "33": ["q33b-measure-of-process", "q33c-waiting-links"], "34": ["q34b-measure-components"]},
         "measures": counts,
         "release_gate": "the release fails while pending-repoint.csv in batch B35 holds a row, unless the owner "
                         "declined the process it waits for (decision pack 4, K-1).",
         "quotations": "B35's quotes.csv, opened-rows.csv, population-method.csv, rechecked-rows.csv, volume-evidence.csv, "
-                      "volume-context.csv, eia-856-evidence.csv and workforce-and-loading-evidence.csv stay outside "
+                      "volume-context.csv, eia-856-evidence.csv, eia-819-evidence.csv and workforce-and-loading-evidence.csv stay outside "
                       "the package. Publisher terms govern the quoted passages.",
         "triples": triples, "approved_by": None,
         "files": {f"{MODULE}-shapes.ttl": hashlib.sha256(shapes_text).hexdigest(),
@@ -1748,7 +1750,8 @@ def changelog(c: dict) -> str:
         f"- The catalogue reserves the draft contract commitment ID ({VOLUME_BOUNDARY_DECISION}). "
         f"The broad unrelated-seller purchase volume keeps its draft ID and stays outside the active catalogue "
         f"pending exact-scope evidence ({PURCHASE_EVIDENCE_DECISION}).\n"
-        f"- The catalogue adds reported direct nonaffiliated foreign crude acquisitions for U.S. import ({FOREIGN_CRUDE_DECISION}).\n")
+        f"- The catalogue adds reported direct nonaffiliated foreign crude acquisitions for U.S. import ({FOREIGN_CRUDE_DECISION}).\n"
+        f"- The catalogue adds reported fuel ethanol production volume and operable production capacity ({FUEL_ETHANOL_DECISION}).\n")
 
 
 def build(core: rdflib.Graph | None = None) -> dict:

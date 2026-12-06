@@ -1,0 +1,13 @@
+# Which measures quantify fuel ethanol production and at what reporting grain?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX process: <https://w3id.org/ds-bp/ontology/process/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?notation ?unit ?grain ?additivity WHERE {
+  ?measure a dsbp:MeasureDefinition ;
+           dsbp:isMeasureOf process:DSBP-P-000865 ;
+           skos:notation ?notation ;
+           dsbp:unitOfMeasure ?unit ;
+           dsbp:grain ?grain ;
+           dsbp:additivity/skos:prefLabel ?additivity .
+}

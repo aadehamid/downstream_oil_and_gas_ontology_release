@@ -164,3 +164,5 @@ employees-covered-by-collective-bargaining,DSBP-M-000169,https://w3id.org/ds-bp/
 transport-work-by-mode,DSBP-M-000170,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000170
 rack-vapor-emission-rate,DSBP-M-000171,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000171
 eia-856-direct-nonaffiliated-crude-acquisition-volume,DSBP-M-000172,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000172
+eia-819-fuel-ethanol-production-volume,DSBP-M-000173,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000173
+eia-819-operable-fuel-ethanol-production-capacity,DSBP-M-000174,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000174

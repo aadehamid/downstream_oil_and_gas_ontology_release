@@ -30,6 +30,7 @@
     "DSBP-DEC-0206",
     "DSBP-DEC-0207",
     "DSBP-DEC-0208",
+    "DSBP-DEC-0212",
     "DSBP-DEC-0131",
     "DSBP-DEC-0176",
     "DSBP-DEC-0184",
@@ -65,18 +66,18 @@
     "nature_forecast": 1,
     "nature_market": 12,
     "nature_observation": 13,
-    "nature_operational": 114,
+    "nature_operational": 116,
     "nature_risk": 6,
-    "ready": 165,
+    "ready": 167,
     "typical_kpi": 14,
     "waiting_links": 0
   },
   "release_gate": "the release fails while pending-repoint.csv in batch B35 holds a row, unless the owner declined the process it waits for (decision pack 4, K-1).",
-  "quotations": "B35's quotes.csv, opened-rows.csv, population-method.csv, rechecked-rows.csv, volume-evidence.csv, volume-context.csv, eia-856-evidence.csv and workforce-and-loading-evidence.csv stay outside the package. Publisher terms govern the quoted passages. B51's grain-quotes.csv stays outside the package.",
-  "triples": 6286,
+  "quotations": "B35's quotes.csv, opened-rows.csv, population-method.csv, rechecked-rows.csv, volume-evidence.csv, volume-context.csv, eia-856-evidence.csv, eia-819-evidence.csv and workforce-and-loading-evidence.csv stay outside the package. Publisher terms govern the quoted passages. B51's grain-quotes.csv stays outside the package.",
+  "triples": 6347,
   "approved_by": null,
   "files": {
     "kpi-shapes.ttl": "cf8391066e1b4696ac46832d1492513cb58605ea74da0b64f05779eee625ae50",
-    "kpi.ttl": "02b3b17af5c91a8684181285ee9b5295b88962a32a45adbfb089b0a431fbd823"
+    "kpi.ttl": "721da8aa16d8db7fdb964a1163aae7f10342ce521d0d752a4f3b64e992a4a33c"
   }
 }

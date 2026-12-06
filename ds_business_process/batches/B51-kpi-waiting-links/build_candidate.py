@@ -315,6 +315,15 @@ def build(outputs: dict, core: rdflib.Graph, module: rdflib.Graph) -> dict:
         raise ValueError("The benzene calculation grain requires the measure and its cited regulation.")
     verify_grain_evidence(HERE / "grain-quotes.csv")
     module_new.set((benzene, DS.grain, Literal(BENZENE_GRAIN)))
+    eia_grains = {
+        "DSBP-M-000173": "Reporting plant × fuel ethanol product line × report month",
+        "DSBP-M-000174": "Reporting plant × first day of report month",
+    }
+    for notation, grain in eia_grains.items():
+        measure = b35.m_iri(notation)
+        if (measure, DCTERMS.source, URIRef("https://www.eia.gov/survey/form/eia_819/instructions.pdf")) not in module_new:
+            raise ValueError(f"{notation} requires its cited EIA-819 instructions.")
+        module_new.set((measure, DS.grain, Literal(grain)))
     if problems := b35.module_text_problems(module_new):
         raise ValueError("the module's own text: " + "; ".join(problems[:20]))
     module_text = (module_new.serialize(format="turtle").rstrip() + "\n").encode("utf-8")
@@ -332,7 +341,7 @@ def build(outputs: dict, core: rdflib.Graph, module: rdflib.Graph) -> dict:
                         "Declare the range class of each classification, component, public formula and population link. "
                         "Structural validation still accepts linked records without asserted types.\n"
                         f"\n## Measure grain ({GRAIN_DECISION})\n\n"
-                        "Record the calculation grain of the regulated refinery fenceline benzene measure. "
+                        "Record the reporting grain for the fenceline benzene and EIA-819 measures. "
                         "The shapes allow one nonblank string when a measure states a grain.\n")
     out["approved"] = "".join(f"{term}\n" for term in b35.approved(module_new))
     out["pending"] = b35.dict_csv(PENDING_COLUMNS, remaining)

@@ -234,7 +234,7 @@ def test_k2_every_ready_measure_is_in_the_module_at_a_neutral_id(module, researc
     assert k2(module, research, ids) == []
     notations = sorted(ids.values())
     assert notations == [f"DSBP-M-{i:06d}" for i in range(1, len(notations) + 1)]
-    assert len(measures(module)) == 165
+    assert len(measures(module)) == 167
 
 
 def test_k2_fails_on_a_copy_with_the_old_identifier_policy(module, research, ids):
@@ -357,7 +357,7 @@ def test_k3_each_measure_has_one_nature_its_roles_and_a_reason_for_each(module, 
     kpis = {m for m in module.subjects(DS.measureRole, ROLE["typical-kpi"])}
     assert len(kpis) == 14
     natures = {slug(n): sum(1 for _ in module.subjects(DS.measureNature, n)) for n in set(module.objects(None, DS.measureNature))}
-    assert natures == {"operational": 114, "financial": 19, "observation": 13, "market": 12, "risk": 6, "forecast": 1}
+    assert natures == {"operational": 116, "financial": 19, "observation": 13, "market": 12, "risk": 6, "forecast": 1}
 
 
 def test_k3_fails_on_a_copy_with_a_wrong_nature_a_lost_reason_or_a_market_kpi(module, research, ids):
@@ -1003,12 +1003,12 @@ def test_refresh_keeps_the_rechecked_phmsa_passage_and_source_date(tmp_path, mon
     scratch_batch = tmp_path / "batch"
     copytree(HERE / "inputs", scratch_batch / "inputs")
     for name in ("opened-rows.csv", "population-method.csv", "volume-evidence.csv",
-                 "eia-856-evidence.csv", "adopted-measures.csv", "workforce-and-loading-evidence.csv", "publication-versions.csv"):
+                 "eia-856-evidence.csv", "eia-819-evidence.csv", "adopted-measures.csv", "workforce-and-loading-evidence.csv", "publication-versions.csv"):
         copyfile(HERE / name, scratch_batch / name)
     monkeypatch.setattr(refresh_inputs, "HERE", scratch_batch)
     ids_path = scratch_batch / "inputs" / "measure-ids.csv"
     rows = ids_path.read_text().splitlines(keepends=True)
-    ids_path.write_text("".join(row for row in rows if "DSBP-M-000172" not in row))
+    ids_path.write_text("".join(row for row in rows if not any(f"DSBP-M-{n:06d}" in row for n in (172, 173, 174))))
 
     rechecked = next(row for row in read_csv(HERE / "rechecked-rows.csv") if row["id"] == "WC3")
     refresh_inputs.write(scratch_batch / "rechecked-rows.csv", refresh_inputs.QUOTE_COLUMNS, [rechecked])
@@ -1030,7 +1030,7 @@ def test_refresh_keeps_the_rechecked_phmsa_passage_and_source_date(tmp_path, mon
                          "passage": "An unopened result.", "access_date": "2026-12-05"})
 
     adopted_path = scratch_batch / "adopted-measures.csv"
-    adopted, = read_csv(adopted_path)
+    adopted, *_ = read_csv(adopted_path)
     adopted["evidence"] += "; W-ADOPTED"
     refresh_inputs.write(adopted_path, list(adopted), [adopted])
     with (research / "evidence.csv").open("a", encoding="utf-8", newline="") as stream:
@@ -1513,7 +1513,7 @@ def test_the_manifest_names_the_core_and_hashes_its_files(outputs):
     assert "Publisher terms govern the quoted passages." in m["quotations"]
     assert "stay outside the package" in m["quotations"]
     for name in ("quotes.csv", "opened-rows.csv", "population-method.csv", "rechecked-rows.csv",
-                 "volume-evidence.csv", "volume-context.csv", "eia-856-evidence.csv", "workforce-and-loading-evidence.csv"):
+                 "volume-evidence.csv", "volume-context.csv", "eia-856-evidence.csv", "eia-819-evidence.csv", "workforce-and-loading-evidence.csv"):
         assert name in m["quotations"]
     assert m["decisions"] == [b35.DECISION, b35.POPULATION_DECISION, b35.VOLUME_DECISION,
                               b35.WORKFORCE_LOADING_DECISION, b35.VOLUME_BOUNDARY_DECISION,

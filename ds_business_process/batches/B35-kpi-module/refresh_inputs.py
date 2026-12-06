@@ -8,7 +8,7 @@ The research folder is the project's `wave1/kpi/`, outside the repository. The s
 `measure-process-links.csv`, `legacy-map.csv` and `ready-keys.txt` into `inputs/`; gives each ready measure that has
 none the next neutral ID in `inputs/measure-ids.csv`, so an ID once given never moves; writes `quotes.csv`, the evidence
 rows the ready measures and the code lists cite, from the research's `evidence.csv`, this batch's own rows below and
-`opened-rows.csv`, `population-method.csv`, `volume-evidence.csv`, `eia-856-evidence.csv`, `workforce-and-loading-evidence.csv` and `rechecked-rows.csv`. Later rechecks replace matching evidence IDs.
+`opened-rows.csv`, `population-method.csv`, `volume-evidence.csv`, `eia-856-evidence.csv`, `eia-819-evidence.csv`, `workforce-and-loading-evidence.csv` and `rechecked-rows.csv`. Later rechecks replace matching evidence IDs.
 The refresh keeps the approved URL and clears passages with a failed or link-only verdict. The script
 writes `sources.csv`, one record for each source a usable row is from that the core and the party module do not already
 describe. With `--prune`, after a build, it keeps only the active or reserved source records. The build reads the frozen inputs, adopted measures, quotes and sources from this batch.
@@ -191,6 +191,7 @@ def main(research: Path, copy: bool = True) -> None:
     quotes += read(HERE / "volume-evidence.csv")
     quotes += read(HERE / "workforce-and-loading-evidence.csv")
     quotes += read(HERE / "eia-856-evidence.csv")
+    quotes += read(HERE / "eia-819-evidence.csv")
     for q in quotes:
         q["url"] = SAME_SOURCE.get(q["url"], q["url"])
         if q["verdict"] == "failed":

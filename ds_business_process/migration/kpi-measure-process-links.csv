@@ -321,3 +321,5 @@ DSBP-M-000170,transport-work-by-mode,isMeasureOf,DSBP-P-000682,parent-rollup,"It
 DSBP-M-000171,rack-vapor-emission-rate,informsProcess,DSBP-P-000730,exact,"The core now holds ""Manage Air Emissions and Greenhouse Gases"" (DSBP-P-000730), the process this link waited for (DSBP-DEC-0131).",
 DSBP-M-000171,rack-vapor-emission-rate,isMeasureOf,DSBP-P-000801,exact,"The core now holds ""Load Products at the Loading Rack"" (DSBP-P-000801), the process this link waited for (DSBP-DEC-0131).",
 DSBP-M-000172,eia-856-direct-nonaffiliated-crude-acquisition-volume,isMeasureOf,DSBP-P-000229,parent-rollup,The reported acquisitions are a volume of purchasing activity within Supply and Trading.,
+DSBP-M-000173,eia-819-fuel-ethanol-production-volume,isMeasureOf,DSBP-P-000865,exact,The measured gallons are the direct output of Produce Fuel Ethanol.,
+DSBP-M-000174,eia-819-operable-fuel-ethanol-production-capacity,isMeasureOf,DSBP-P-000865,exact,The reported capability is for Produce Fuel Ethanol.,

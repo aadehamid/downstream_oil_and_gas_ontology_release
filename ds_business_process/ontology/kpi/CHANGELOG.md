@@ -4,12 +4,13 @@ Predecessor: the kpi module of KPI Store 1.2, release 1.3.0 (`business_architect
 
 ## 1.0.0 (candidate, not released)
 
-- 165 measure definitions built from downstream industry evidence, each with one nature, one or more roles and a reason for each; 14 play the typical-KPI role (DSBP-DEC-0110).
+- 167 measure definitions built from downstream industry evidence, each with one nature, one or more roles and a reason for each; 14 play the typical-KPI role (DSBP-DEC-0110).
 - Each measure is a measure of one process of the core; 0 measures have 0 links that await re-pointing (decision pack 4, K-1).
 - 1.2's measure kinds, planning personas, KPI-candidate flag and company measure codes leave the module.
 - The population profile records published inclusions and exclusions (DSBP-DEC-0151).
 - The catalogue reserves the draft contract commitment ID (DSBP-DEC-0203). The broad unrelated-seller purchase volume keeps its draft ID and stays outside the active catalogue pending exact-scope evidence (DSBP-DEC-0207).
 - The catalogue adds reported direct nonaffiliated foreign crude acquisitions for U.S. import (DSBP-DEC-0208).
+- The catalogue adds reported fuel ethanol production volume and operable production capacity (DSBP-DEC-0212).
 
 ## Waiting links (DSBP-DEC-0131)
 
@@ -21,4 +22,4 @@ Declare the range class of each classification, component, public formula and po
 
 ## Measure grain (DSBP-DEC-0188)
 
-Record the calculation grain of the regulated refinery fenceline benzene measure. The shapes allow one nonblank string when a measure states a grain.
+Record the reporting grain for the fenceline benzene and EIA-819 measures. The shapes allow one nonblank string when a measure states a grain.

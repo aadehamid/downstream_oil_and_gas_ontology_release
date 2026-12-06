@@ -263,6 +263,8 @@ https://w3id.org/ds-bp/ontology/measure/DSBP-M-000169
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000170
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000171
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000172
+https://w3id.org/ds-bp/ontology/measure/DSBP-M-000173
+https://w3id.org/ds-bp/ontology/measure/DSBP-M-000174
 https://w3id.org/ds-bp/ontology/measureNature
 https://w3id.org/ds-bp/ontology/measurePopulation
 https://w3id.org/ds-bp/ontology/measureRole
@@ -336,6 +338,7 @@ https://www.eia.gov/outlooks/steo/pdf/steo_full.pdf
 https://www.eia.gov/petroleum/articles/refoutagesindex.php
 https://www.eia.gov/petroleum/gasdiesel/gas_proc-methods.php
 https://www.eia.gov/petroleum/storagecapacity/
+https://www.eia.gov/survey/form/eia_819/instructions.pdf
 https://www.eia.gov/survey/form/eia_856/form.pdf
 https://www.eia.gov/survey/form/eia_856/instructions.pdf
 https://www.eia.gov/todayinenergy/detail.php?id=11891

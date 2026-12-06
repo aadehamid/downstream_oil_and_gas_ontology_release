@@ -119,3 +119,4 @@ Before a question is locked, every list of values a question names (fields, cate
 ## Additional reference regressions
 
 - Q76. Which production process makes fuel ethanol, where does it sit, and which process does the renewable fuel blending measure evaluate? (DSBP-DEC-0211)
+- Q77. Which measures quantify fuel ethanol production, and at what units, reporting grains and additivity? (DSBP-DEC-0212)
