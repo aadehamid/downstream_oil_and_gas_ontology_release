@@ -4529,7 +4529,8 @@ Out of scope: Hedge strategy, authorization, and execution (DSBP-P-000262, DSBP-
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000376> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12942> ;
-    dcterms:source <https://www.api.org/-/media/files/publications/2025-catalog/03_measurement_2025.pdf> ;
+    dcterms:source <https://egon.cheme.cmu.edu/Papers/paper_FOCAPO_extended_submittedVersion.pdf>,
+        <https://www.api.org/-/media/files/publications/2025-catalog/03_measurement_2025.pdf> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000374> ;
     skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
         "Revised by batch B39 under DSBP-DEC-0114."@en ;
@@ -15532,7 +15533,8 @@ Out of scope: Carrier contracting (DSBP-P-000249) | transportation deal capture 
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000374> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12960> ;
-    dcterms:source <https://www.sciencedirect.com/science/article/pii/S2214716021000129> ;
+    dcterms:source <https://egon.cheme.cmu.edu/Papers/paper_FOCAPO_extended_submittedVersion.pdf>,
+        <https://www.sciencedirect.com/science/article/pii/S2214716021000129> ;
     skos:altLabel "Feedstock Supply Position Management"@en ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000359> ;
     skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
@@ -18846,6 +18848,12 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     skos:notation "REVIEW LINK" ;
     skos:prefLabel "Review link"@en ;
     skos:topConceptOf dsbp:ApqcMappingDecision .
+
+<https://egon.cheme.cmu.edu/Papers/paper_FOCAPO_extended_submittedVersion.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Extended conference submission"@en ;
+    dcterms:publisher "Carnegie Mellon University, Department of Chemical Engineering"@en ;
+    dcterms:title "Petroleum Allocation at Petrobras: Mathematical Model and a Solution Algorithm"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://greenvoyage2050.imo.org/wp-content/uploads/2023/04/Business-process-appendix-220718.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Publisher file Business-process-appendix-220718"@en ;
