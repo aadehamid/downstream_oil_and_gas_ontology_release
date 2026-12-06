@@ -58,6 +58,7 @@
       "q07b-no-owning-process",
       "q59a-declared-input-status-domain"
     ],
+    "default_graph_shapes": ["data-product", "value-stream"],
     "fixtures": [
       "batches/B60-data-product/fixtures/data-products.ttl"
     ]

@@ -7,6 +7,9 @@ import subprocess
 import sys
 
 import pytest
+from pyshacl import validate
+from rdflib import Graph, Namespace
+from rdflib.namespace import RDF, RDFS, SH
 
 
 SCRIPT = Path(__file__).with_name("build_index.py")
@@ -259,6 +262,14 @@ def test_case_sensitive_files_can_have_distinct_paths(tmp_path):
     assert not INDEX.same_path(lower, upper)
 
 
+def replace_package_file(file, content):
+    file.write_text(content, encoding="utf-8")
+    manifest = file.with_name("manifest.json")
+    document = json.loads(manifest.read_bytes())
+    document["files"][file.name] = sha256(file.read_bytes()).hexdigest()
+    manifest.write_text(json.dumps(document), encoding="utf-8")
+
+
 def test_combined_shapes_apply_core_targets_to_data_product(full_selection, tmp_path):
     tree, reviewed = full_selection
     pins = {row["module"]: row["version"] for row in reviewed["inputs"]}
@@ -266,14 +277,7 @@ def test_combined_shapes_apply_core_targets_to_data_product(full_selection, tmp_
     product = tree / next(row["path"] for row in reviewed["inputs"] if row["module"] == "data-product")
     index = tmp_path / "index.json"
 
-    def replace(file, content):
-        file.write_text(content, encoding="utf-8")
-        manifest = file.with_name("manifest.json")
-        document = json.loads(manifest.read_bytes())
-        document["files"][file.name] = sha256(file.read_bytes()).hexdigest()
-        manifest.write_text(json.dumps(document), encoding="utf-8")
-
-    replace(core, """
+    replace_package_file(core, """
         @prefix sh: <http://www.w3.org/ns/shacl#> .
         @prefix dct: <http://purl.org/dc/terms/> .
         <urn:test:source> a sh:NodeShape ;
@@ -284,12 +288,80 @@ def test_combined_shapes_apply_core_targets_to_data_product(full_selection, tmp_
     record = '<urn:test:version> a <http://purl.org/dc/terms/BibliographicResource> .\n'
     cmd = [sys.executable, str(SCRIPT.with_name("check_combined_shapes.py")),
            "--release-tree", str(tree), "--index", str(index), "--preview"]
-    replace(product, header + record)
+    replace_package_file(product, header + record)
     index.write_bytes(INDEX.document_bytes({**INDEX.release_index(tree, pins, COMMIT), "preview": True}))
     passing = subprocess.run(cmd, capture_output=True, text=True)
     assert passing.returncode == 0, passing.stderr
-    replace(product, header)
+    replace_package_file(product, header)
     index.write_bytes(INDEX.document_bytes({**INDEX.release_index(tree, pins, COMMIT), "preview": True}))
     failing = subprocess.run(cmd, capture_output=True, text=True)
     assert failing.returncode == 1
     assert "Violation on urn:test:version" in failing.stderr
+
+
+def test_package_shape_check_requires_a_declared_dependency(full_selection, tmp_path):
+    tree, original = full_selection
+    pins = {row["module"]: row["version"] for row in original["inputs"]}
+    root = tree / "releases"
+    core = root / "core" / CANDIDATE
+    product = root / "data-product" / CANDIDATE
+    replace_package_file(core / "core.ttl", '<urn:test:required> a <urn:test:Resource> .')
+    replace_package_file(product / "data-product.ttl", '<urn:test:uses> <urn:test:requires> <urn:test:required> .')
+    replace_package_file(product / "shapes.ttl", """
+        @prefix sh: <http://www.w3.org/ns/shacl#> .
+        <urn:test:dependency> a sh:NodeShape ;
+            sh:targetObjectsOf <urn:test:requires> ;
+            sh:class <urn:test:Resource> .
+    """)
+    index = tmp_path / "index.json"
+    cmd = [sys.executable, str(SCRIPT.with_name("check_combined_shapes.py")),
+           "--release-tree", str(tree), "--index", str(index), "--preview"]
+
+    def replay(*flags):
+        reviewed = {**INDEX.release_index(tree, pins, COMMIT), "preview": True}
+        index.write_bytes(INDEX.document_bytes(reviewed))
+        return subprocess.run([*cmd, *flags], capture_output=True, text=True)
+
+    result = replay("--package-closures")
+    assert result.returncode == 0, result.stderr
+    manifest = product / "manifest.json"
+    document = json.loads(manifest.read_bytes())
+    document["depends_on"].clear()
+    manifest.write_text(json.dumps(document), encoding="utf-8")
+    result = replay()
+    assert result.returncode == 0, result.stderr
+    result = replay("--package-closures")
+    assert result.returncode == 1
+    assert "data-product" in result.stderr and "Violation on urn:test:required" in result.stderr
+
+
+def test_combined_reference_shapes_detect_legacy_cross_module_defects():
+    from assemble_preview import MODULE_DIR, core_stage
+
+    shapes = Graph()
+    data = Graph()
+    for module in sorted(INDEX.MODULES):
+        graph = Graph().parse(MODULE_DIR / module / f"{module}.ttl")
+        data += core_stage.prepare_core(graph) if module == "core" else graph
+        shapes.parse(MODULE_DIR / module / f"{module}-shapes.ttl")
+    data.parse(MODULE_DIR.parent / "batches/B60-data-product/fixtures/data-products.ttl")
+    conforms, _, message = validate(data, shacl_graph=shapes, advanced=True)
+    assert conforms, message
+
+    dsbp = Namespace("https://w3id.org/ds-bp/ontology/")
+    fixture = Namespace("https://example.org/data-product-fixture/")
+    invalid_product = fixture.unknownProduct
+    data.add((fixture.reviewProcess, dsbp.produces, invalid_product))
+    for parent in (dsbp.Person, dsbp.Organization):
+        data.add((fixture[f"CustomerUnder{parent.split('/')[-1]}"], RDFS.subClassOf, parent))
+    conforms, report, message = validate(data, shacl_graph=shapes, advanced=True)
+    assert not conforms, message
+    assert {
+        tuple(report.value(result, field) for field in (SH.focusNode, SH.resultPath, SH.value,
+                                                        SH.sourceConstraintComponent))
+        for result in report.subjects(RDF.type, SH.ValidationResult)
+    } == {
+        (fixture.reviewProcess, dsbp.produces, invalid_product, SH.ClassConstraintComponent),
+        (fixture.CustomerUnderPerson, None, fixture.CustomerUnderPerson, SH.SPARQLConstraintComponent),
+        (fixture.CustomerUnderOrganization, None, fixture.CustomerUnderOrganization, SH.SPARQLConstraintComponent),
+    }

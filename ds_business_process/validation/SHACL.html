@@ -155,6 +155,7 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
         <summary>Contents</summary>
         <p>Contents</p>
         <ul>
+<li class="l2"><a href="#package-dependency-checks">Package dependency checks</a></li>
 <li class="l2"><a href="#controlled-values">Controlled values</a></li>
         </ul>
       </details>
@@ -164,7 +165,10 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
 <p>Run the combined check from the checkout that built the package. Set <code>preview</code> to the absolute path of the assembled preview.</p>
 <pre><code class="lang-bash">uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyyaml==6.0.3 python ds_business_process/batches/B72-release-package-inputs/check_combined_shapes.py --release-tree "$preview" --index "$preview/preview-index.json" --preview</code></pre>
 <p>Use the reviewed index and omit <code>--preview</code> when checking a reviewed release. A passing check reports the module count and source commit. A failure reports the focus node and constraint message.</p>
-<p>The combined check uses the reference package graphs with no added entailment regime. Run the <a href="../regression/README.html">competency replay</a> for cases that add fixtures or use named graphs.</p>
+<p>The combined check uses the reference package graphs with no added entailment regime. Run the <a href="../regression/README.html">competency replay</a> for cases that add fixtures or use named graphs. The <a href="../batches/B72-release-package-inputs/test_b72_release_package_inputs.py">package tests</a> also run the combined shapes with a synthetic deployment. The tests reject a process link to an undefined product and a customer class placed under Person or Organization.</p>
+<h2 id="package-dependency-checks">Package dependency checks<a class="hl" href="#package-dependency-checks" aria-label="Link to this section">#</a></h2>
+<p>Add <code>--package-closures</code> to check each package's shapes against that package and its declared dependencies. The index must list the complete release. A package can pass in the combined check while failing on its own if it uses a term from a package it does not declare.</p>
+<p>Use the pinned 1.2 checkout at <code>ddf6b68</code> to verify its shipped package history. Run <code>python -m pytest -q -rs business_architecture/ontology/validation/test_release_package_shapes.py</code> there with pytest, RDFLib and pySHACL installed. The predecessor check requires the newest and previous versions named in its inventory. It reports a skip for an archive package if that archive's dependency versions are unavailable. <a href="https://github.com/aadehamid/downstream_oil_and_gas_ontology_release/blob/ddf6b68b614c8ae5cdaeb935fe435562bf2678d0/business_architecture/ontology/validation/test_release_package_shapes.py">Predecessor package test</a></p>
 <h2 id="controlled-values">Controlled values<a class="hl" href="#controlled-values" aria-label="Link to this section">#</a></h2>
 <p>Core and Organization check each controlled-value assignment, including assignments whose subjects have no type. A value must belong to the scheme its property names. RACI values must also come from the four levels shipped with the Organization module. See the <a href="../ontology/core/core-shapes.ttl">Core shapes</a>, the <a href="../ontology/organization/organization-shapes.ttl">Organization shapes</a> and <a href="https://www.w3.org/TR/shacl/#targetObjectsOf">W3C SHACL</a>.</p>
 <p>The Core term map records the retirement of the scoped-sequence property and its list under DSBP-DEC-0097. The continuing checks include the Core business domain and evidence basis. <a href="../migration/core-term-map.csv">Core term map</a></p>
