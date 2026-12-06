@@ -1,0 +1,18 @@
+# Which measure counts fuel ethanol leaving the plant, and which process does it measure?
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX process: <https://w3id.org/ds-bp/ontology/process/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?notation ?process ?unit ?grain ?includes ?excludes WHERE {
+  ?measure a dsbp:MeasureDefinition ;
+           dsbp:isMeasureOf process:DSBP-P-000890 ;
+           dcterms:source <https://www.eia.gov/survey/form/eia_819/instructions.pdf> ;
+           skos:notation ?notation ;
+           dsbp:unitOfMeasure ?unit ;
+           dsbp:grain ?grain ;
+           dsbp:measurePopulation ?population .
+  BIND(process:DSBP-P-000890 AS ?process)
+  ?population dsbp:includes ?includes ;
+              dsbp:excludes ?excludes .
+}

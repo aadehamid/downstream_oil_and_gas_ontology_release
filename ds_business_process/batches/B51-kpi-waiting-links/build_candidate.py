@@ -318,6 +318,7 @@ def build(outputs: dict, core: rdflib.Graph, module: rdflib.Graph) -> dict:
     eia_grains = {
         "DSBP-M-000173": "Reporting plant × fuel ethanol product line × report month",
         "DSBP-M-000174": "Reporting plant × first day of report month",
+        "DSBP-M-000175": "Reporting plant × fuel ethanol product line × report month",
     }
     for notation, grain in eia_grains.items():
         measure = b35.m_iri(notation)

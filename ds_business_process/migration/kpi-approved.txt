@@ -265,6 +265,7 @@ https://w3id.org/ds-bp/ontology/measure/DSBP-M-000171
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000172
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000173
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000174
+https://w3id.org/ds-bp/ontology/measure/DSBP-M-000175
 https://w3id.org/ds-bp/ontology/measureNature
 https://w3id.org/ds-bp/ontology/measurePopulation
 https://w3id.org/ds-bp/ontology/measureRole

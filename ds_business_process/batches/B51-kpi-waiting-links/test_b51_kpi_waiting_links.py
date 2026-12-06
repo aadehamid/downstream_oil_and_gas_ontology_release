@@ -125,13 +125,13 @@ def core35():
         if (source, RDF.type, DCTERMS.BibliographicResource) not in before_targets:
             for triple in landing_core.triples((source, None, None)):
                 before_targets.add(triple)
-    # The current catalogue also measures a process added after this topology.
-    # Keep that process available without introducing any B51 re-point targets.
-    fuel_ethanol = b35.p_iri("DSBP-P-000865")
+    # Keep the later measured processes available without adding any B51 re-point targets.
     current = d.load(d.WORKING_CORE)
-    assert (fuel_ethanol, SKOS.notation, None) in current
-    for triple in current.triples((fuel_ethanol, None, None)):
-        before_targets.add(triple)
+    for notation in ("DSBP-P-000865", "DSBP-P-000890"):
+        process = b35.p_iri(notation)
+        assert (process, SKOS.notation, None) in current
+        for triple in current.triples((process, None, None)):
+            before_targets.add(triple)
     return before_targets
 
 

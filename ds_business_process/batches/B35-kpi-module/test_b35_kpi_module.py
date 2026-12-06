@@ -234,7 +234,7 @@ def test_k2_every_ready_measure_is_in_the_module_at_a_neutral_id(module, researc
     assert k2(module, research, ids) == []
     notations = sorted(ids.values())
     assert notations == [f"DSBP-M-{i:06d}" for i in range(1, len(notations) + 1)]
-    assert len(measures(module)) == 167
+    assert len(measures(module)) == 168
 
 
 def test_k2_fails_on_a_copy_with_the_old_identifier_policy(module, research, ids):
@@ -357,7 +357,7 @@ def test_k3_each_measure_has_one_nature_its_roles_and_a_reason_for_each(module, 
     kpis = {m for m in module.subjects(DS.measureRole, ROLE["typical-kpi"])}
     assert len(kpis) == 14
     natures = {slug(n): sum(1 for _ in module.subjects(DS.measureNature, n)) for n in set(module.objects(None, DS.measureNature))}
-    assert natures == {"operational": 116, "financial": 19, "observation": 13, "market": 12, "risk": 6, "forecast": 1}
+    assert natures == {"operational": 117, "financial": 19, "observation": 13, "market": 12, "risk": 6, "forecast": 1}
 
 
 def test_k3_fails_on_a_copy_with_a_wrong_nature_a_lost_reason_or_a_market_kpi(module, research, ids):
@@ -1010,7 +1010,7 @@ def test_refresh_keeps_the_rechecked_phmsa_passage_and_source_date(tmp_path, mon
     monkeypatch.setattr(refresh_inputs, "HERE", scratch_batch)
     ids_path = scratch_batch / "inputs" / "measure-ids.csv"
     rows = ids_path.read_text().splitlines(keepends=True)
-    ids_path.write_text("".join(row for row in rows if not any(f"DSBP-M-{n:06d}" in row for n in (172, 173, 174))))
+    ids_path.write_text("".join(row for row in rows if not any(f"DSBP-M-{n:06d}" in row for n in (172, 173, 174, 175))))
 
     rechecked = next(row for row in read_csv(HERE / "rechecked-rows.csv") if row["id"] == "WC3")
     refresh_inputs.write(scratch_batch / "rechecked-rows.csv", refresh_inputs.QUOTE_COLUMNS, [rechecked])
@@ -1521,7 +1521,7 @@ def test_the_manifest_names_the_core_and_hashes_its_files(outputs):
     assert m["decisions"] == [b35.DECISION, b35.POPULATION_DECISION, b35.VOLUME_DECISION,
                               b35.WORKFORCE_LOADING_DECISION, b35.VOLUME_BOUNDARY_DECISION,
                               b35.PURCHASE_SCOPE_DECISION, b35.PURCHASE_EVIDENCE_DECISION,
-                              b35.FOREIGN_CRUDE_DECISION, b35.FUEL_ETHANOL_DECISION]
+                              b35.FOREIGN_CRUDE_DECISION, b35.FUEL_ETHANOL_DECISION, b35.FUEL_ETHANOL_SHIPMENT_DECISION]
     assert "proposed_decisions" not in m
     assert b35.POPULATION_DECISION not in m["release_gate"]
     assert m["requires"]["party"]["path"] == "ds_business_process/ontology/party/party.ttl"
@@ -1616,13 +1616,13 @@ def fresh(tmp_path_factory):
 # B51 replaces these files. These hashes pin the output of the current B35 builder before B51 applies links.
 B35_PRE_REPOINT_HASHES = {
     "shapes": "f0e4516311ec8d79c1f959a406716af8f52a915034c214ead434e458412d5a1e",
-    "approved": "aa7d22ad89ffeaf6e5bd02eb28dea95a737816a7dd0cd2ed96fde23228590140",
-    "answer:q33b-measure-of-process": "a7f3a0b053c391cdddc6e3f71a542ea9c6ab91acf5f8850039237cbce183b4c5",
+    "approved": "11ca77251dca55b0d20546c1595df233bfd54f884a3b19e529a71f661f7e31b3",
+    "answer:q33b-measure-of-process": "d64935443ab1e487d91623575dbcde8c76d02452b0c60a9c1c51fd932ffd5b3f",
     "answer:q33c-waiting-links": "bfb798353fd837aef060b7a8dfc63e87702aff30c284da261a240740a9dda28c",
-    "changelog": "c3de064a4f3ab4307770aa75bcffb2eeb4f8980e46e28af25004efd2f2e32250",
-    "links": "0b9088d79b92610e0e99a2cd47e276345c4064096caf284aec913683d06e4b72",
-    "manifest": "02bce6e9892b1a3d23ea36a83b3be05e158d46de2d268bbf1654437b1d0aa42f",
-    "module": "be2d6cc6e1713702b9e034ccec0d63a84d4cd58bcf06cc5981f064e864d4c099",
+    "changelog": "2b2e43e6d48b79f3de9b21d179526cef85d9eb4fa511cbe6670a850674845e3c",
+    "links": "e18454e33ef8081d15ee1c170a985b8e6cfc92cfc1105b7cf73f160c0e540108",
+    "manifest": "974acff4fed947a4134f1f023de9b24cf70500ef69423f21a7fdbcd63eed29dd",
+    "module": "99426d38b453ed083ad7fd0e4b6eddfd24a74bffb593a8172b29af81489daebc",
     "pending": "f6912a43aa87e35662be50e4f19080a244ede21de4ab2dab02d3dd042f2a036e",
 }
 

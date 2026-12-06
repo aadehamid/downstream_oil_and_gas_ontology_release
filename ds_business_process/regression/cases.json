@@ -378,6 +378,6 @@
   "fuel-ethanol-production": {
     "modules": ["core", "kpi", "party"],
     "default_graph_shapes": ["core"],
-    "queries": ["q76-fuel-ethanol-production", "q77-fuel-ethanol-measures", "q78-plant-dispatch"]
+    "queries": ["q76-fuel-ethanol-production", "q77-fuel-ethanol-measures", "q78-plant-dispatch", "q79-fuel-ethanol-shipments"]
   }
 }

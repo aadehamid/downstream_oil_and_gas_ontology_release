@@ -1,0 +1,2 @@
+notation,process,unit,grain,includes,excludes
+DSBP-M-000175,https://w3id.org/ds-bp/ontology/process/DSBP-P-000890,gallons,Reporting plant × fuel ethanol product line × report month,"Fuel ethanol shipped out of the plant by any mode, including transfers to plants and storage facilities owned or operated by the same company.","Receipts, onsite use or loss, stock and shipments reported as other products, including finished gasoline blends."
