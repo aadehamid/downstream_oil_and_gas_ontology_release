@@ -43,7 +43,7 @@ def check(release, index_path, runs, *, preview=False):
     findings = check_shapes.results(validation_graph(reference, deployment), shapes)
     if findings:
         raise ValueError("Process-run SHACL:\n" + "\n".join(check_shapes.describe(row) for row in findings))
-    print(f"Process-run SHACL passed against indexed Core {core['version']} on {index['commit']}.")
+    print(f"Process-run SHACL passed for {runs.name} with {SHAPES.name} against indexed Core {core['version']} on {index['commit']}.")
 
 
 def main():

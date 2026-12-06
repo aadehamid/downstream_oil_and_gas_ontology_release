@@ -11,23 +11,31 @@
 # Run on the selected deployment process-run graph together with the packaged Core graph.
 shp:ProcessRun a sh:NodeShape ;
     sh:targetClass prov:Activity ;
+    sh:targetSubjectsOf prov:qualifiedAssociation, prov:startedAtTime, prov:endedAtTime ;
+    sh:class prov:Activity ;
     sh:not shp:CoreMembership ;
     sh:property [ sh:path prov:qualifiedAssociation ; sh:minCount 1 ; sh:maxCount 1 ;
-                  sh:class prov:Association ; sh:node shp:Association ] ;
+                  sh:class prov:Association ; sh:node shp:Association ;
+                  sh:message "A run must have one qualified association with a deployment plan." ] ;
     sh:property [ sh:path prov:startedAtTime ; sh:minCount 1 ; sh:maxCount 1 ;
-                  sh:datatype xsd:dateTime ] ;
-    sh:property [ sh:path prov:endedAtTime ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] .
+                  sh:datatype xsd:dateTime ; sh:message "A run must have one start timestamp." ] ;
+    sh:property [ sh:path prov:endedAtTime ; sh:maxCount 1 ; sh:datatype xsd:dateTime ;
+                  sh:message "A run can have one end timestamp." ] .
 
 shp:Association a sh:NodeShape ;
+    sh:targetSubjectsOf prov:hadPlan ;
+    sh:class prov:Association ;
     sh:property [ sh:path prov:hadPlan ; sh:minCount 1 ; sh:maxCount 1 ;
-                  sh:class prov:Plan ; sh:nodeKind sh:IRI ; sh:node shp:DeploymentPlan ] ;
+                  sh:class prov:Plan ; sh:nodeKind sh:IRI ; sh:node shp:DeploymentPlan ;
+                  sh:message "An association must point to one named deployment plan." ] ;
     sh:property [ sh:path prov:agent ; sh:nodeKind sh:IRI ] .
 
 shp:DeploymentPlan a sh:NodeShape ;
     sh:not shp:CoreMembership ;
     sh:not [ sh:class prov:Activity ] ;
     sh:property [ sh:path dcterms:subject ; sh:minCount 1 ; sh:maxCount 1 ;
-                  sh:nodeKind sh:IRI ; sh:class skos:Concept ; sh:node shp:EligibleProcess ] .
+                  sh:nodeKind sh:IRI ; sh:class skos:Concept ; sh:node shp:EligibleProcess ;
+                  sh:message "The plan’s subject must identify one active process in Core." ] .
 
 shp:CoreMembership a sh:NodeShape ;
     sh:property [ sh:path skos:inScheme ; sh:hasValue <https://w3id.org/ds-bp/ontology/modules/core> ] .
