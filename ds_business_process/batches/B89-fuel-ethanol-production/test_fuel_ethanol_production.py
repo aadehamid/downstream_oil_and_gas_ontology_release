@@ -1,4 +1,4 @@
-"""Verify the approved production scope and its working Core artifacts."""
+"""Verify the approved production scope and its Core snapshot."""
 
 import csv
 import hashlib
@@ -71,7 +71,9 @@ def test_primary_sources_have_one_core_record_and_reach_the_process(core):
         assert (uri, RDF.type, DCTERMS.BibliographicResource) in core
         assert str(core.value(uri, DCTERMS.title, any=False)) == evidence["title"]
         assert str(core.value(uri, DCTERMS.hasVersion, any=False)) == evidence["version"]
-        assert str(core.value(uri, DS.accessDate, any=False)) == "2026-12-06"
+        assert core.value(uri, DS.accessDate, any=False) == Literal(evidence["access_date"], datatype=XSD.date)
+        issued = Literal(evidence["issued"], datatype=XSD.date) if evidence["issued"] else None
+        assert core.value(uri, DCTERMS.issued, any=False) == issued
 
 
 def test_the_question_detects_a_blending_measure_attached_to_production(core):

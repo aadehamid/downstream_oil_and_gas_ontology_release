@@ -1,12 +1,15 @@
 """Verify source scope and metadata for the feedstock branch."""
 
 import csv
+import importlib.util
 from pathlib import Path
 import subprocess
 import sys
 
-from rdflib import Graph, Namespace, URIRef
-from rdflib.namespace import DCTERMS, RDF
+import pytest
+from rdflib import Graph, Literal, Namespace, URIRef
+from rdflib.compare import isomorphic
+from rdflib.namespace import DCTERMS, RDF, SKOS, XSD
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
@@ -49,11 +52,64 @@ def test_primary_evidence_supports_feedstock_planning_without_product_terminal_g
         assert (source, RDF.type, DCTERMS.BibliographicResource) in graph
         for field, predicate in (
             ("title", DCTERMS.title), ("publisher", DCTERMS.publisher),
-            ("version", DCTERMS.hasVersion), ("access_date", DS.accessDate),
+            ("version", DCTERMS.hasVersion),
         ):
-            assert str(graph.value(source, predicate, any=False)) == row[field]
+            assert graph.value(source, predicate, any=False) == Literal(row[field], lang="en")
+        assert graph.value(source, DS.accessDate, any=False) == Literal(row["access_date"], datatype=XSD.date)
+        issued = Literal(row["issued"], datatype=XSD.gYearMonth) if row["issued"] else None
+        assert graph.value(source, DCTERMS.issued, any=False) == issued
     for process in ("DSBP-P-000373", "DSBP-P-000374", "DSBP-P-000376"):
         assert all(
             "hm-32." not in str(source)
             for source in graph.objects(DS[f"process/{process}"], DCTERMS.source)
         )
+
+
+def test_core_changes_only_the_recorded_feedstock_evidence():
+    before = subprocess.check_output(
+        ["git", "show", "ce7e9c7d2ac596f987b59d8ecf58d314f0e4a0d0:ds_business_process/ontology/core/core.ttl"],
+        cwd=PROJECT.parent, text=True, encoding="utf-8",
+    )
+    old = Graph().parse(data=before, format="turtle")
+    new = Graph().parse(RELEASE_FILES["--out"])
+    with (HERE / "sources.csv").open(newline="", encoding="utf-8") as stream:
+        sources = {URIRef(row["url"]) for row in csv.DictReader(stream)}
+
+    removed_text = " EI HM 32 daily stock-control practice context."
+    inventory = DS["process/DSBP-P-000376"]
+    original = old.value(inventory, SKOS.editorialNote, any=False)
+    assert removed_text in str(original)
+    assert new.value(inventory, SKOS.editorialNote, any=False) == Literal(
+        str(original).replace(removed_text, ""), lang="en",
+    )
+    note = Literal("B91 corrects source scope under the evidence policy in DSBP-DEC-0002.", lang="en")
+    for notation in ("DSBP-P-000373", "DSBP-P-000374", "DSBP-P-000376"):
+        process = DS[f"process/{notation}"]
+        assert (process, SKOS.changeNote, note) in new
+        new.remove((process, SKOS.changeNote, note))
+        for graph in (old, new):
+            graph.remove((process, DCTERMS.source, None))
+    for graph in (old, new):
+        graph.remove((inventory, SKOS.editorialNote, None))
+    for source in sources:
+        assert not (source, None, None) in old
+        new.remove((source, None, None))
+    assert isomorphic(old, new)
+
+
+@pytest.mark.parametrize(("updates", "row_note", "match"), [
+    ([("old", "new"), ("old", "new")], "prior", "Duplicate parent trace"),
+    ([("old", "new")], "altered", "Preceding parent trace differs"),
+    ([("unmapped", "new")], "prior", "Parent traces have no preceding row"),
+])
+def test_parent_trace_refuses_wrong_predecessor_records(tmp_path, monkeypatch, updates, row_note, match):
+    spec = importlib.util.spec_from_file_location("feedstock_sources_builder", HERE / "build_candidate.py")
+    builder = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(builder)
+    monkeypatch.setattr(builder, "HERE", tmp_path)
+    with (tmp_path / "parent-trace-notes.csv").open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(("baseline_iri", "new_iri", "before", "after"))
+        writer.writerows((old, new, "prior", "updated") for old, new in updates)
+    with pytest.raises(ValueError, match=match):
+        builder.apply_parent_trace_notes([{"baseline_iri": "old", "new_iri": "new", "note": row_note}])

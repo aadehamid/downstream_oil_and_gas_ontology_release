@@ -1,4 +1,4 @@
-"""Apply the nomination changes after the logistics batch and write the current Core files."""
+"""Apply the nomination changes after the logistics batch and write that batch's Core outputs."""
 
 import argparse
 import importlib.util

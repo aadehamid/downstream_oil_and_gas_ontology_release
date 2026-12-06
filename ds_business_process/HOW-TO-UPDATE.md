@@ -47,7 +47,7 @@ Build and verify the viewers and intake pack against the new preview index. Keep
 
 Keep the previous bundle and its package index available while you check the replacement. Open the replacement in a separate directory. Keep local settings, filled forms and deployment graphs in the operator directory. Finish open requests with their original forms and index, or enter them on the replacement pack and check them again. When a deployment has its own ontology edits, record those edits and review them against the replacement reference graph before carrying them forward.
 
-Use Python 3.11 or later and uv. From a clean checkout for the proposed bundle's source commit, set `previous` and `proposed` to the two assembled bundle directories. Use the package index that arrived with each bundle. Compare the reported index hashes with the reviewed values supplied with those bundles.
+Use Git, Python 3.11 or later and uv. The commands need access to the package registry or a uv cache with the pinned dependencies. From a clean Git checkout for the proposed bundle's source commit, set `previous` and `proposed` to the two assembled bundle directories. Use the package index that arrived with each bundle. Compare the reported index hashes with the reviewed values supplied with those bundles.
 
 ```sh usage=ds_business_process/batches/B72-release-package-inputs/compare_bundles.py
 uv run --no-project --with rdflib==7.6.0 python ds_business_process/batches/B72-release-package-inputs/compare_bundles.py \

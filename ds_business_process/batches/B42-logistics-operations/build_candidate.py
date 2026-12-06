@@ -21,7 +21,7 @@ its map row turns excluded, with a note naming the process it was merged into. `
 moved process's downstream-specific content and the words that carry it in the process that stays; the batch test
 checks every row (the owner's fidelity rule of 2026-12-02 02:21 UTC).
 
-The batch extends the preceding Core builder with its CSV changes. B87 builds on this result and B90 compares the current Core and its accompanying files.
+The batch extends the preceding Core builder with its CSV changes. B87 builds on this result and the latest Core batch compares the working outputs.
 """
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Verify the working Core outputs and the dispatch process placement."""
+"""Verify the dispatch snapshot and the dispatch process placement."""
 
 import csv
 import hashlib
