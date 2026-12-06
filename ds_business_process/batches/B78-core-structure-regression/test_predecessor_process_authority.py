@@ -236,3 +236,39 @@ def test_archived_classification_flags_trace_to_current_core_scope(predecessor_p
             evidence = [str(text).casefold() for predicate in (SKOS.definition, SKOS.scopeNote)
                         for text in graph.objects(term, predicate)]
             assert any(row["core_evidence"].casefold() in text for text in evidence), pointer
+
+
+def test_archived_variants_resolve_to_their_current_process_context(predecessor_processes):
+    expected = {
+        f"{pointer}/variants": (record["variants"], disposition)
+        for pointer, record, disposition in predecessor_processes if "variants" in record
+    }
+    with (PROJECT / "migration/process-authority-variants.csv").open(newline="", encoding="utf-8") as stream:
+        rows = list(csv.DictReader(stream))
+    ledger = {row["pointer"]: row for row in rows}
+    assert len(ledger) == len(rows) == 47
+    assert ledger.keys() == expected.keys()
+
+    graph = Graph().parse(PROJECT / "ontology/core/core.ttl")
+    counts = Counter()
+    for pointer, (values, disposition) in expected.items():
+        row = ledger[pointer]
+        assert row["baseline_process"] == disposition["baseline_iri"], pointer
+        assert row["predecessor_values"].split("; ") == values, pointer
+        term = URIRef(row["reference_process"])
+        assert (term, RDF.type, SKOS.Concept) in graph, pointer
+        text = [str(value).casefold() for predicate in (SKOS.prefLabel, SKOS.definition, SKOS.scopeNote)
+                for value in graph.objects(term, predicate)]
+        assert row["core_evidence"].strip(), pointer
+        assert any(row["core_evidence"].casefold() in section for section in text), pointer
+        status = row["disposition"]
+        counts[status] += 1
+        if status == "merged-scope":
+            assert disposition["status"] == "excluded" and not disposition["new_iri"]
+            assert row["basis"] in {"DSBP-DEC-0114", "DSBP-DEC-0117"}
+            assert row["basis"] in disposition["note"] and str(term).rsplit("/", 1)[1] in disposition["note"]
+        else:
+            assert str(term) == disposition["new_iri"], pointer
+            if status == "contract-context":
+                assert str(term).endswith("/DSBP-P-000350"), pointer
+    assert counts == {"scope": 40, "merged-scope": 6, "contract-context": 1}
