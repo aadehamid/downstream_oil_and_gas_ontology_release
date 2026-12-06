@@ -169,7 +169,7 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
     <article>
 <p>Start with Core to find a process and its stable identifier. Use that identifier to follow a measure, a responsibility, a system capability or a value-stream step back to the process. For deployment records, use the same reference identifiers in a separate graph that supplies the company's own facts.</p>
 <h2 id="select-a-package-set">Select a package set<a class="hl" href="#select-a-package-set" aria-label="Link to this section">#</a></h2>
-<p>Read the per-module manifests for versions, file hashes and dependencies. Use the package index from the same build to select the exact versions together. The assembly and replay commands verify those pins before they use the graphs. <a href="../batches/B72-release-package-inputs/README.md">Package assembly</a></p>
+<p>Read the per-module manifests for versions, file hashes and dependencies. Use the package index from the same build to select the exact versions together. The assembly and replay commands verify the package index against the selected package files. <a href="../batches/B72-release-package-inputs/README.md">Package assembly</a></p>
 <p>Each package includes an ontology graph named for the module, a <code>shapes.ttl</code> graph for validation, a <code>catalog.ttl</code> record for discovery, and a manifest. The manifest lists any additional artifacts. Use the ontology graph for queries, the shapes to check the data and the catalog to identify the distribution. <a href="../validation/SHACL.html">Combined SHACL checks</a> · <a href="../projection/README.html">Projection preflight</a></p>
 <div class="tblwrap"><table><thead><tr><th>Module</th><th>What it answers</th><th>Required packages</th></tr></thead><tbody><tr><td><code>core</code></td><td>What work does a downstream business perform, and how does that work fit together?</td><td>None</td></tr><tr><td><code>data-product</code></td><td>What inputs, outputs, service ports, status and domain does a data product declare?</td><td><code>core</code></td></tr><tr><td><code>integration</code></td><td>What does a placement link claim, and what evidence governs it?</td><td><code>core</code>, <code>kpi</code>, <code>lane</code>, <code>market-data</code>, <code>value-stream</code></td></tr><tr><td><code>kpi</code></td><td>What does a measure mean, how is it constructed and which process does it describe?</td><td><code>core</code>, <code>party</code></td></tr><tr><td><code>lane</code></td><td>Which office function typically performs this commercial process?</td><td><code>core</code></td></tr><tr><td><code>logical-model</code></td><td>How can a project describe entities, attributes and keys and link them to the reference?</td><td><code>core</code>, <code>party</code>, <code>system</code></td></tr><tr><td><code>market-data</code></td><td>Which price basis, benchmark or spread recipe does a definition identify?</td><td><code>core</code>, <code>kpi</code>, <code>party</code></td></tr><tr><td><code>organization</code></td><td>How does a role type take responsibility for a process?</td><td><code>core</code></td></tr><tr><td><code>party</code></td><td>How do parties, their contextual roles, accounts, sites and customer stages relate?</td><td><code>core</code></td></tr><tr><td><code>system</code></td><td>Which system capabilities support a process?</td><td><code>core</code></td></tr><tr><td><code>technical-graph</code></td><td>What evidence identifies the asset version, run or measure a deployment actually reported?</td><td><code>core</code>, <code>kpi</code>, <code>system</code></td></tr><tr><td><code>transport-mode</code></td><td>Which transport mode is recorded for a process?</td><td><code>core</code>, <code>organization</code>, <code>party</code></td></tr><tr><td><code>value-stream</code></td><td>Which processes put a stage's steps into practice?</td><td><code>core</code>, <code>data-product</code>, <code>kpi</code>, <code>party</code></td></tr></tbody></table></div>
 <h2 id="follow-links-between-modules">Follow links between modules<a class="hl" href="#follow-links-between-modules" aria-label="Link to this section">#</a></h2>
@@ -179,19 +179,32 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
 <pre><code class="lang-turtle">@prefix proc: &lt;https://w3id.org/ds-bp/ontology/process/&gt; .
 @prefix skos: &lt;http://www.w3.org/2004/02/skos/core#&gt; .
 
-proc:DSBP-P-000001 skos:broader proc:DSBP-P-000676 .</code></pre>
+proc:DSBP-P-000001 skos:broader proc:DSBP-P-000676 ;
+    skos:prefLabel "Commercial &amp; Marketing"@en .
+proc:DSBP-P-000676 skos:prefLabel "Downstream Operations"@en .
+proc:DSBP-P-000217 skos:prefLabel "Perform Production Accounting"@en .
+proc:DSBP-P-000230 skos:prefLabel "Trading Management"@en .
+proc:DSBP-P-000250 skos:prefLabel "Trade Capture"@en .
+proc:DSBP-P-000427 skos:prefLabel "Terminal Loading"@en .</code></pre>
 <h3 id="kpi-and-market-data">KPI and Market Data<a class="hl" href="#kpi-and-market-data" aria-label="Link to this section">#</a></h3>
-<p>Gross input to atmospheric crude distillation units describes Perform Production Accounting. The ICE Brent Crude futures benchmark links to the separate Futures settlement price measure definition. Benchmark identifiers and measure definitions let a project join its own data without including price observations or targets in the reference. <a href="kpi/README.html">KPI</a> · <a href="market-data/README.html">Market Data</a></p>
+<p>Gross input to atmospheric crude distillation units is a measure of the Perform Production Accounting process. The ICE Brent Crude futures benchmark links to the separate Futures settlement price measure definition. Benchmark identifiers and measure definitions let a project join its own data without including price observations or targets in the reference. <a href="kpi/README.html">KPI</a> · <a href="market-data/README.html">Market Data</a></p>
 <pre><code class="lang-turtle">@prefix dsbp: &lt;https://w3id.org/ds-bp/ontology/&gt; .
 @prefix measure: &lt;https://w3id.org/ds-bp/ontology/measure/&gt; .
 @prefix proc: &lt;https://w3id.org/ds-bp/ontology/process/&gt; .
 
-measure:DSBP-M-000001 dsbp:isMeasureOf proc:DSBP-P-000217 .</code></pre>
+@prefix skos: &lt;http://www.w3.org/2004/02/skos/core#&gt; .
+
+measure:DSBP-M-000001 dsbp:isMeasureOf proc:DSBP-P-000217 ;
+    skos:prefLabel "Gross input to atmospheric crude distillation units"@en .
+measure:DSBP-M-000031 skos:prefLabel "Futures settlement price"@en .</code></pre>
 <pre><code class="lang-turtle">@prefix dsbp: &lt;https://w3id.org/ds-bp/ontology/&gt; .
 @prefix measure: &lt;https://w3id.org/ds-bp/ontology/measure/&gt; .
 
+@prefix skos: &lt;http://www.w3.org/2004/02/skos/core#&gt; .
+
 &lt;https://w3id.org/ds-bp/ontology/benchmark/ice-brent-futures&gt;
-    dsbp:priceOf measure:DSBP-M-000031 .</code></pre>
+    dsbp:priceOf measure:DSBP-M-000031 ;
+    skos:prefLabel "ICE Brent Crude futures"@en .</code></pre>
 <h3 id="party-and-organization">Party and Organization<a class="hl" href="#party-and-organization" aria-label="Link to this section">#</a></h3>
 <p>The Party module links the Onboarding stage to Core processes. Organization defines <code>forProcess</code> for responsibility assignments. To answer who is accountable at a particular company, add its assignments with the role and the RACI level. <a href="party/README.html">Party</a> · <a href="organization/README.html">Organization</a></p>
 <pre><code class="lang-turtle">@prefix dsbp: &lt;https://w3id.org/ds-bp/ontology/&gt; .
@@ -202,9 +215,11 @@ measure:DSBP-M-000001 dsbp:isMeasureOf proc:DSBP-P-000217 .</code></pre>
 <pre><code class="lang-turtle">@prefix dsbp: &lt;https://w3id.org/ds-bp/ontology/&gt; .
 @prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
 
-dsbp:forProcess rdfs:domain dsbp:ResponsibilityAssignment .</code></pre>
+dsbp:forProcess rdfs:domain dsbp:ResponsibilityAssignment .
+dsbp:assignedRole rdfs:domain dsbp:ResponsibilityAssignment .
+dsbp:raciLevel rdfs:domain dsbp:ResponsibilityAssignment .</code></pre>
 <h3 id="lane-transport-mode-and-system">Lane, Transport Mode and System<a class="hl" href="#lane-transport-mode-and-system" aria-label="Link to this section">#</a></h3>
-<p>Trading Management has a Front Office placement. Terminal Loading has a Terminal Transfer classification. The System module records sanctions screening as a capability used in one of the Onboarding processes above. These links answer different questions about the work. <a href="lane/README.html">Lane</a> · <a href="system/README.html">System</a></p>
+<p>Trading Management has a Front Office placement. Terminal Loading has a Terminal Transfer classification. The System module records sanctions screening as a capability used in one of the Onboarding processes above. These links answer different questions about the work. <a href="lane/README.html">Lane</a> · <a href="../batches/B46-transport-lanes/README.md">Transport Mode</a> · <a href="system/README.html">System</a></p>
 <pre><code class="lang-turtle">@prefix dsbp: &lt;https://w3id.org/ds-bp/ontology/&gt; .
 @prefix proc: &lt;https://w3id.org/ds-bp/ontology/process/&gt; .
 
@@ -220,15 +235,24 @@ proc:DSBP-P-000427
 &lt;https://w3id.org/ds-bp/ontology/system-capability/sanctions-screening&gt;
     dsbp:capabilityUsedIn proc:DSBP-P-000624 .</code></pre>
 <h3 id="value-stream-and-integration">Value Stream and Integration<a class="hl" href="#value-stream-and-integration" aria-label="Link to this section">#</a></h3>
-<p>Deal Negotiation and Capture realizes Trade Capture in the Commercial Hydrocarbon Lifecycle. Integration identifies <code>consumes</code> as contextual placement. Use declared production to identify an owning process under the product placement rule. <a href="value-stream/README.html">Value Stream</a></p>
+<p>Deal Negotiation and Capture is a step in the Commercial Hydrocarbon Lifecycle. It realizes the Trade Capture process in Core. Integration identifies <code>consumes</code> as contextual placement. Use declared production to identify an owning process under the product placement rule. <a href="value-stream/README.html">Value Stream</a> · <a href="../batches/B63-integration/README.md">Integration</a></p>
 <pre><code class="lang-turtle">@prefix dsbp: &lt;https://w3id.org/ds-bp/ontology/&gt; .
 @prefix proc: &lt;https://w3id.org/ds-bp/ontology/process/&gt; .
 
+@prefix skos: &lt;http://www.w3.org/2004/02/skos/core#&gt; .
+
+&lt;https://w3id.org/ds-bp/ontology/stream/commercial-hydrocarbon-lifecycle&gt;
+    skos:prefLabel "Commercial Hydrocarbon Lifecycle"@en ;
+    dsbp:hasStage &lt;https://w3id.org/ds-bp/ontology/stage/market-strategy-formation&gt; .
+&lt;https://w3id.org/ds-bp/ontology/stage/market-strategy-formation&gt;
+    dsbp:hasProcess &lt;https://w3id.org/ds-bp/ontology/value-stream-process/deal-negotiation-capture&gt; .
 &lt;https://w3id.org/ds-bp/ontology/value-stream-process/deal-negotiation-capture&gt;
+    skos:prefLabel "Deal Negotiation and Capture"@en ;
     dsbp:realizes proc:DSBP-P-000250 .</code></pre>
 <pre><code class="lang-turtle">@prefix dsbp: &lt;https://w3id.org/ds-bp/ontology/&gt; .
 
-dsbp:consumes dsbp:placementKind &lt;https://w3id.org/ds-bp/ontology/placement-kind/context&gt; .</code></pre>
+dsbp:consumes dsbp:placementKind &lt;https://w3id.org/ds-bp/ontology/placement-kind/context&gt; .
+dsbp:produces dsbp:placementKind &lt;https://w3id.org/ds-bp/ontology/placement-kind/owning-process&gt; .</code></pre>
 <h3 id="data-product-logical-model-and-technical-graph">Data Product, Logical Model and Technical Graph<a class="hl" href="#data-product-logical-model-and-technical-graph" aria-label="Link to this section">#</a></h3>
 <p>Data Product cites the DPROD vocabulary for design declarations. Logical Model defines <code>logicalKey</code> to link an entity description to a declared key. Technical Graph links a reported measure record to the exact measure definition. Apply those three profiles to the design and deployment records supplied by your project. <a href="data-product/README.html">Data Product</a> · <a href="logical-model/README.html">Logical Model</a> · <a href="technical-graph/README.html">Technical Graph</a></p>
 <pre><code class="lang-turtle">@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .

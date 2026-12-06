@@ -12,7 +12,7 @@ Status: 66 of the 70 competency questions are locked and the other 4 moved to th
 - `validation/`: the release checks and their tests.
 - [Module guide](ontology/MODULES.md) lists the packages and shows how their graphs connect.
 - [Projection preflight](projection/README.md) checks whether the selected packages meet the Neo4j projection design rules.
-- `batches/`: one folder per batch, each with its script and its test. `batches/batch_suite.py` lists the tests for `scripts/check.sh`, so a new batch adds its test in its own folder. `scripts/check-dsbp.sh` is the check before you push a change to this folder only. It leaves out a frozen batch's test only when `batches/frozen.sha256` lists it and every file the test read, the decision register and BUILD-STATUS among them, is unchanged; the newest batch's test still rebuilds the whole chain from B3 (DSBP-DEC-0103).
+- `batches/`: one folder per batch, with its tests and any scripts it needs. `batches/batch_suite.py` lists the tests for `scripts/check.sh`, so a new batch adds its test in its own folder. `scripts/check-dsbp.sh` is the check before you push a change to this folder only. It leaves out a frozen batch's test only when `batches/frozen.sha256` lists it and every file the test read, the decision register and BUILD-STATUS among them, is unchanged; the newest batch's test still rebuilds the whole chain from B3 (DSBP-DEC-0103).
 
 The plan and the baseline assessment were shared privately with the decision owner. What later work needs from them is in `registers/decision-register.md` and `foundations/`.
 
