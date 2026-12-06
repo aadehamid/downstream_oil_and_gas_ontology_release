@@ -1,0 +1,19 @@
+# Q16. Which names and scope notes are recorded for active Core concepts?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT DISTINCT ?concept ?field ?value ?language WHERE {
+  ?concept a skos:Concept ;
+      skos:inScheme <https://w3id.org/ds-bp/ontology/modules/core> ;
+      ?predicate ?value .
+  VALUES (?predicate ?field) {
+    (skos:prefLabel "preferred")
+    (skos:altLabel "alias")
+    (dsbp:priorPreferredLabel "former")
+    (skos:scopeNote "scopeNote")
+  }
+  FILTER(isIRI(?concept) && isLiteral(?value))
+  FILTER NOT EXISTS { ?concept owl:deprecated ?retired . FILTER(?retired = true) }
+  BIND(LANG(?value) AS ?language)
+}

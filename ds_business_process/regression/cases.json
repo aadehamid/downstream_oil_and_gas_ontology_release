@@ -129,6 +129,11 @@
       "q14b-processes-are-not-measures": "regression/fixtures/process-measure-overlap.ttl"
     }
   },
+  "process-names": {
+    "modules": [],
+    "queries": ["q16-process-names"],
+    "fixtures": ["regression/fixtures/process-names.ttl"]
+  },
   "measure-catalogue": {
     "modules": [],
     "named_modules": ["kpi"],

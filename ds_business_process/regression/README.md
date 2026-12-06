@@ -6,6 +6,10 @@ Each SPARQL file in [queries](queries/) has a CSV in [answers](answers/) with th
 
 For a violation query that should return zero rows, save its column names in the answer CSV. Give it an `empty_result_controls` entry in the same case. The full replay applies any packaged shapes to the original case. It adds the synthetic fixture to a fresh copy of the case and checks the exact rows from [control-answers](control-answers/). The fixture can deliberately break a shape. The replay then runs the same query against the original case. Zero rows show that the query found no match in that case. [SPARQL 1.1 Query Language](https://www.w3.org/TR/sparql-query/#queryDataset)
 
+## Process names
+
+Q16 lists the preferred labels, aliases, former preferred labels and scope notes recorded for active Core concepts. Each row identifies the field and the language. A former preferred label records the concept's naming history. The scope note shows any exclusions as written.
+
 ## APQC comparison
 
 Q11 uses all 2,012 elements of the APQC Downstream Petroleum Process Classification Framework, edition 7.2.2. The [pinned APQC workbook](../reference/APQC-PCF-Downstream-Petroleum-v7.2.2.xlsx) supplies the identifier, name and hierarchy identifier from its Combined sheet. The [survey register](../foundations/survey-register.md) records the comparison with the 1.2 copy. The replay checks the assembled Core and edition graphs against the packaged Core shapes before running the questions. The replay loads the [attributed edition graph](../batches/B82-apqc-coverage/apqc-elements.ttl) alongside the packaged Core graph. The edition graph stays outside the Core package.

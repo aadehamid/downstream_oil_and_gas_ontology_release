@@ -1,0 +1,8 @@
+concept,field,value,language
+https://example.org/dsbp/process-names/review,preferred,Review Inventory,en
+https://example.org/dsbp/process-names/review,alias,Inventory Review,en
+https://example.org/dsbp/process-names/review,alias,Revue des stocks,fr
+https://example.org/dsbp/process-names/review,former,Check Inventory,en
+https://example.org/dsbp/process-names/review,former,Review Stock,en
+https://example.org/dsbp/process-names/review,scopeNote,Excludes posting inventory adjustments.,en
+https://example.org/dsbp/process-names/correct,preferred,Post Inventory Adjustments,en

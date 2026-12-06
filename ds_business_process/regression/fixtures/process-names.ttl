@@ -1,0 +1,23 @@
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix ex: <https://example.org/dsbp/process-names/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:review a skos:Concept ;
+    skos:inScheme <https://w3id.org/ds-bp/ontology/modules/core> ;
+    skos:prefLabel "Review Inventory"@en ;
+    skos:altLabel "Inventory Review"@en, "Revue des stocks"@fr ;
+    dsbp:priorPreferredLabel "Check Inventory"@en, "Review Stock"@en ;
+    skos:scopeNote "Excludes posting inventory adjustments."@en .
+
+ex:correct a skos:Concept ;
+    skos:inScheme <https://w3id.org/ds-bp/ontology/modules/core> ;
+    skos:prefLabel "Post Inventory Adjustments"@en .
+
+ex:retired a skos:Concept ;
+    skos:inScheme <https://w3id.org/ds-bp/ontology/modules/core> ;
+    skos:prefLabel "Adjust Stock"@en ; owl:deprecated "1"^^xsd:boolean .
+
+ex:external a skos:Concept ; skos:inScheme ex:externalScheme ;
+    skos:prefLabel "External Inventory Activity"@en .
