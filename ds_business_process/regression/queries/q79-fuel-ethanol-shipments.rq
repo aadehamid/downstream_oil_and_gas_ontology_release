@@ -2,20 +2,20 @@
 PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
-PREFIX process: <https://w3id.org/ds-bp/ontology/process/>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 
-SELECT ?notation ?process ?unit ?grain ?includes ?excludes WHERE {
+SELECT ?notation ?process ?unit ?grain ?additivity ?includes ?excludes WHERE {
   FILTER NOT EXISTS { ?measure owl:deprecated true }
   ?measure a dsbp:MeasureDefinition ;
            dcterms:source <https://www.eia.gov/survey/form/eia_819/form.xlsx> ;
-           dsbp:isMeasureOf process:DSBP-P-000890 ;
+           dsbp:isMeasureOf ?process ;
            dcterms:source <https://www.eia.gov/survey/form/eia_819/instructions.pdf> ;
            skos:notation ?notation ;
+           dsbp:additivity/skos:prefLabel ?additivity ;
            dsbp:unitOfMeasure ?unit ;
            dsbp:grain ?grain ;
            dsbp:measurePopulation ?population .
-  BIND(process:DSBP-P-000890 AS ?process)
+  VALUES ?notation { "DSBP-M-000175" }
   ?population dsbp:includes ?includes ;
               dsbp:excludes ?excludes .
 }

@@ -12,6 +12,7 @@ Predecessor: the kpi module of KPI Store 1.2, release 1.3.0 (`business_architect
 - The catalogue adds reported direct nonaffiliated foreign crude acquisitions for U.S. import (DSBP-DEC-0208).
 - The catalogue adds reported fuel ethanol production volume and operable production capacity (DSBP-DEC-0212).
 - The catalogue adds reported fuel ethanol plant shipment volume (DSBP-DEC-0214).
+- The shipments measure counts gross plant departures within the EIA reporting population (DSBP-DEC-0216).
 
 ## Waiting links (DSBP-DEC-0131)
 

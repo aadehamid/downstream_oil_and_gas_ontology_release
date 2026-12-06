@@ -2248,10 +2248,8 @@ https://w3id.org/ds-bp/ontology/process/DSBP-P-000865,http://purl.org/dc/terms/s
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000865,http://purl.org/dc/terms/source,https://www.sec.gov/Archives/edgar/data/744187/000093041326000937/c115944_10k-ixbrl.htm,"REX American Resources Corporation Form 10-K for the fiscal year ended January 31, 2026"
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000865,http://purl.org/dc/terms/source,https://www.sec.gov/Archives/edgar/data/823277/000082327725000038/chscp-20250831.htm,"CHS Inc. Form 10-K for the fiscal year ended August 31, 2025"
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000890,http://purl.org/dc/terms/source,https://afdc.energy.gov/fuels/ethanol-production,Ethanol Production and Distribution
-https://w3id.org/ds-bp/ontology/process/DSBP-P-000890,http://purl.org/dc/terms/source,https://scor.ascm.org/processes/fulfill/F2.10,F2.10 Ship Product
-https://w3id.org/ds-bp/ontology/process/DSBP-P-000890,http://purl.org/dc/terms/source,https://scor.ascm.org/processes/fulfill/F3.9,F3.9 Ship Product
-https://w3id.org/ds-bp/ontology/process/DSBP-P-000890,http://purl.org/dc/terms/source,https://www.ascm.org/globalassets/ascm_website_assets/docs/scor/scor_crosswalk.pdf,SCOR DS / SCOR 12 Comparison Document
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000890,http://purl.org/dc/terms/source,https://www.eia.gov/survey/form/eia_810/instructions.pdf,"Form EIA-810, Monthly Refinery Report, Instructions"
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000890,http://purl.org/dc/terms/source,https://www.eia.gov/survey/form/eia_819/instructions.pdf,Form EIA-819 Monthly Report of Fuels from Non-Biogenic Waste and Biofuels Instructions
 https://w3id.org/ds-bp/ontology/produces,http://purl.org/dc/terms/source,https://www.omg.org/spec/DPROD/20260601/dprod-ontology.ttl,The Data Product (DPROD) Ontology
 https://w3id.org/ds-bp/ontology/product,http://purl.org/dc/terms/source,https://www.ecfr.gov/current/title-26/chapter-I/subchapter-D/part-48/subpart-H/subject-group-ECFRfec64af5287e9f1/section-48.4081-1,"26 CFR 48.4081-1, Taxable fuel; definitions"
 https://w3id.org/ds-bp/ontology/product,http://purl.org/dc/terms/source,https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf,"Petroleum Marketing Monthly, Glossary"

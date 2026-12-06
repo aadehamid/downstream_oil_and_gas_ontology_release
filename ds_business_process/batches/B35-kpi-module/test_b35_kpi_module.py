@@ -1521,7 +1521,7 @@ def test_the_manifest_names_the_core_and_hashes_its_files(outputs):
     assert m["decisions"] == [b35.DECISION, b35.POPULATION_DECISION, b35.VOLUME_DECISION,
                               b35.WORKFORCE_LOADING_DECISION, b35.VOLUME_BOUNDARY_DECISION,
                               b35.PURCHASE_SCOPE_DECISION, b35.PURCHASE_EVIDENCE_DECISION,
-                              b35.FOREIGN_CRUDE_DECISION, b35.FUEL_ETHANOL_DECISION, b35.FUEL_ETHANOL_SHIPMENT_DECISION]
+                              b35.FOREIGN_CRUDE_DECISION, b35.FUEL_ETHANOL_DECISION, b35.FUEL_ETHANOL_SHIPMENT_DECISION, b35.DISPATCH_BOUNDARY_DECISION]
     assert "proposed_decisions" not in m
     assert b35.POPULATION_DECISION not in m["release_gate"]
     assert m["requires"]["party"]["path"] == "ds_business_process/ontology/party/party.ttl"
@@ -1616,13 +1616,13 @@ def fresh(tmp_path_factory):
 # B51 replaces these files. These hashes pin the output of the current B35 builder before B51 applies links.
 B35_PRE_REPOINT_HASHES = {
     "shapes": "f0e4516311ec8d79c1f959a406716af8f52a915034c214ead434e458412d5a1e",
-    "approved": "9c2a2df4be19a261f1525f164e57167c4707d4bed3bf9366967f3c508ceb6ce8",
+    "approved": "9df65eac83288e7235c22d225284a0a58d0d3520dfd230917de939a9a4bb3e9c",
     "answer:q33b-measure-of-process": "d64935443ab1e487d91623575dbcde8c76d02452b0c60a9c1c51fd932ffd5b3f",
     "answer:q33c-waiting-links": "bfb798353fd837aef060b7a8dfc63e87702aff30c284da261a240740a9dda28c",
-    "changelog": "2b2e43e6d48b79f3de9b21d179526cef85d9eb4fa511cbe6670a850674845e3c",
-    "links": "e18454e33ef8081d15ee1c170a985b8e6cfc92cfc1105b7cf73f160c0e540108",
-    "manifest": "50ea9cc79ad3eab1761414e087a85033bd195a4f3979dc61731723214bb676ee",
-    "module": "3130c7209fa665c43b0db449e0ee3002b15807dacdef183bc2e7bac326d1643b",
+    "changelog": "556fab5aadbaf4f83cf21564027b9e2d55d9635ae6220d838596f1028aed69ff",
+    "links": "80cedeae4c16dc3f5f9abd9608859c10dccb9e459d51b7b1563f5cadf0af91f3",
+    "manifest": "5fafc9d352424c4e1537b677254407cfa77724a491c5c1e3f28525337fe87b11",
+    "module": "cdb3ff295626078a273e999706ec3e93a7911332925880a414a7e31902982292",
     "pending": "f6912a43aa87e35662be50e4f19080a244ede21de4ab2dab02d3dd042f2a036e",
 }
 

@@ -3551,8 +3551,8 @@
             "id": "DSBP-P-000890",
             "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000890",
             "level": 2,
-            "name": "Dispatch Products from Operating Sites",
-            "description": "Release finished downstream products from a production site for physical shipment to a customer or another operating site, including a plant or storage facility operated by the same company."
+            "name": "Dispatch Products from Production Sites",
+            "description": "Release finished products, blendstocks and other intermediates from a refinery or other production site for physical shipment to a customer or another site, including a plant or storage facility operated by the same company."
           }
         ]
       },

@@ -323,4 +323,4 @@ DSBP-M-000171,rack-vapor-emission-rate,isMeasureOf,DSBP-P-000801,exact,"The core
 DSBP-M-000172,eia-856-direct-nonaffiliated-crude-acquisition-volume,isMeasureOf,DSBP-P-000229,parent-rollup,The reported acquisitions are a volume of purchasing activity within Supply and Trading.,
 DSBP-M-000173,eia-819-fuel-ethanol-production-volume,isMeasureOf,DSBP-P-000865,exact,The measured gallons are the direct output of Produce Fuel Ethanol.,
 DSBP-M-000174,eia-819-operable-fuel-ethanol-production-capacity,isMeasureOf,DSBP-P-000865,exact,The reported capability is for Produce Fuel Ethanol.,
-DSBP-M-000175,eia-819-fuel-ethanol-plant-shipments,isMeasureOf,DSBP-P-000890,exact,The measured gallons are released from the reporting plant to an external or intracompany destination.,
+DSBP-M-000175,eia-819-fuel-ethanol-plant-shipments,isMeasureOf,DSBP-P-000890,parent-rollup,EIA-819 reports a fuel ethanol subset of the products dispatched from production sites.,

@@ -515,7 +515,15 @@ def test_eia_queries_replay_and_preserve_product_code_scope():
         assert f"code {code}" in scope
     assert "Exclude receipts, denatured fuel ethanol code 190" in scope
     shipment = b35.m_iri("DSBP-M-000175")
-    assert "code 190" in " ".join(map(str, graph.objects(shipment, SKOS.scopeNote)))
+    shipment_scope = " ".join(map(str, graph.objects(shipment, SKOS.scopeNote)))
+    assert "Code 190 includes the denaturant" in shipment_scope
+    assert "does not measure unique network throughput" in shipment_scope
+    assert "50 U.S. States, District of Columbia and U.S. Territories" in shipment_scope
+    assert "another departure of that product" in shipment_scope
+    graph.set((shipment, DS.isMeasureOf, b35.p_iri("DSBP-P-000865")))
+    query = (regression / "queries/q79-fuel-ethanol-shipments.rq").read_text(encoding="utf-8")
+    _, wrong = d.answer_rows(graph, query)
+    assert wrong and wrong[0][1] == str(b35.p_iri("DSBP-P-000865"))
 
 
 def test_working_core_closes_every_approved_decision(tmp_path):

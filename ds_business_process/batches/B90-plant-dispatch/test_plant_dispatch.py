@@ -1,9 +1,12 @@
 """Verify the working Core outputs and the dispatch process placement."""
 
 import csv
+import importlib.util
 from pathlib import Path
 import subprocess
 import sys
+
+import pytest
 
 from rdflib import Graph, Namespace, URIRef
 from rdflib.namespace import DCTERMS, RDF, SKOS
@@ -45,9 +48,29 @@ def test_dispatch_placement_requires_the_logistics_parent_and_keeps_production_s
 
     dispatch = PROCESS["DSBP-P-000890"]
     evidence = set(graph.objects(dispatch, DCTERMS.source))
-    assert URIRef("https://scor.ascm.org/processes/fulfill/F2.10") in evidence
-    assert URIRef("https://scor.ascm.org/processes/fulfill/F3.9") in evidence
-    assert all((source, RDF.type, DCTERMS.BibliographicResource) in graph for source in evidence)
+    assert URIRef("https://www.eia.gov/survey/form/eia_819/instructions.pdf") in evidence
+    comparisons = set(graph.objects(dispatch, DCTERMS.references))
+    assert URIRef("https://scor.ascm.org/processes/fulfill/F2.10") in comparisons
+    assert URIRef("https://scor.ascm.org/processes/fulfill/F3.9") in comparisons
+    assert comparisons.isdisjoint(evidence)
+    assert all((source, RDF.type, DCTERMS.BibliographicResource) in graph for source in evidence | comparisons)
+    assert "blendstocks and other intermediates" in str(graph.value(dispatch, SKOS.definition, any=False))
+    for notation in ("000106", "000682", "000774", "000797", "000799", "000801", "000860", "000865"):
+        scope = str(graph.value(PROCESS[f"DSBP-P-{notation}"], SKOS.scopeNote, any=False))
+        assert "Dispatch Products from Production Sites" in scope
 
     graph.set((dispatch, SKOS.broader, PROCESS["DSBP-P-000863"]))
     assert sorted(list(map(str, row)) for row in graph.query(query)) != expected
+
+
+def test_dispatch_builder_rejects_an_existing_process_identifier():
+    spec = importlib.util.spec_from_file_location("dispatch_builder", HERE / "build_candidate.py")
+    builder = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(builder)
+    previous = builder.previous_batch()
+    graph = previous.build()[0]
+    dispatch = PROCESS["DSBP-P-000890"]
+    graph.add((dispatch, RDF.type, SKOS.Concept))
+    with pytest.raises(ValueError, match="expected plant dispatch change"):
+        previous.previous_batch().apply_changes(graph, HERE, "plant dispatch")
+    assert (dispatch, RDF.type, SKOS.Concept) in graph

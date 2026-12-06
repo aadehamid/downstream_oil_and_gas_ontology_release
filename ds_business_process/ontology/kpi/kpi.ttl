@@ -3621,12 +3621,12 @@ m:DSBP-M-000175 a skos:Concept,
         dsbp:MeasureDefinition ;
     dcterms:source <https://www.eia.gov/survey/form/eia_819/form.xlsx>,
         <https://www.eia.gov/survey/form/eia_819/instructions.pdf> ;
-    skos:definition "The cumulative volume of fuel ethanol shipped out of a plant during the EIA-819 report month."@en ;
+    skos:definition "The gross volume of fuel ethanol products shipped out of a reporting plant during the EIA-819 report month."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000175" ;
     skos:prefLabel "Reported fuel ethanol plant shipment volume"@en ;
-    skos:scopeNote "Additivity: additive across disjoint plants, products and report months over time using the same reporting basis."@en,
-        "Use Part 4 shipments for conventional code 195, advanced code 221, cellulosic code 197 or denatured fuel ethanol code 190. Include all transport modes and transfers to other plants and storage facilities owned or operated by the same company. Exclude receipts, onsite use or losses, stock and shipments reported under other fuel product lines."@en ;
+    skos:scopeNote "Additivity: additive across disjoint reporting plants, product lines and periods over time as gross departures on the same reporting basis. It does not measure unique network throughput."@en,
+        "Use Part 4 shipments of fuel alcohol-producing plants in the 50 U.S. States, District of Columbia and U.S. Territories. Select conventional fuel ethanol code 195, advanced code 221, cellulosic code 197 or denatured code 190. Code 190 includes the denaturant in the shipped volume. Count all transport modes and shipments to other plants and storage facilities owned or operated by the same company. Exclude receipts, plant use, losses, stock and other product lines such as gasoline blended with ethanol. Count departures from the reporting plant. A subsequent dispatch from another reporting plant counts there as another departure of that product."@en ;
     skos:topConceptOf dsbp:Measures ;
     dsbp:additivity <https://w3id.org/ds-bp/ontology/additivity/additive> ;
     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/base> ;
@@ -3638,8 +3638,8 @@ m:DSBP-M-000175 a skos:Concept,
     dsbp:isMeasureOf process:DSBP-P-000890 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
     dsbp:measurePopulation [ dcterms:source <https://www.eia.gov/survey/form/eia_819/instructions.pdf> ;
-            dsbp:excludes "Receipts, onsite use or loss, stock and shipments reported as other products, including finished gasoline blends."@en ;
-            dsbp:includes "Fuel ethanol shipped out of the plant by any mode, including transfers to plants and storage facilities owned or operated by the same company."@en ] ;
+            dsbp:excludes "Receipts, onsite use or loss, stock and shipments reported as other products, including gasoline blended with ethanol."@en ;
+            dsbp:includes "Departures of reported fuel ethanol products from a fuel alcohol-producing plant in the EIA-819 reporting population, by any mode, including transfers to other plants and storage facilities owned or operated by the same company."@en ] ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:unitOfMeasure "gallons" .
 
@@ -5644,12 +5644,6 @@ m:DSBP-M-000029 a skos:Concept,
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:title "Table Definitions, Sources, and Explanatory Notes (Weekly Supply Estimates)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
-
-<https://www.eia.gov/survey/form/eia_819/instructions.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Instructions (OMB No. 1905-0165 expires 2029-07-31)"@en ;
-    dcterms:publisher "U.S. Energy Information Administration"@en ;
-    dcterms:title "Form EIA-819 Monthly Report of Fuels from Non-Biogenic Waste and Biofuels Instructions"@en ;
-    dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://www.phmsa.dot.gov/data-and-statistics/pipeline/national-pipeline-performance-measures> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Last updated Tuesday, September 8, 2026"@en ;

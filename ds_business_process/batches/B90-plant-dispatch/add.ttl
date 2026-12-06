@@ -1,38 +1,72 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
 @prefix process: <https://w3id.org/ds-bp/ontology/process/> .
-@prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+process:DSBP-P-000106 skos:changeNote "Dispatch boundary clarified by B90 under DSBP-DEC-0216."@en ;
+    skos:scopeNote """Covers shipper-side load administration: releasing and authorizing scheduled loads, confirming loaded volumes and documentation (measurement tickets, bills of lading, quality certificates) per despatch practice (EI HM 32), recording the load against movement and stock records, and flagging load exceptions. The physical loading operation is owned by the terminal operator (Midstream or third party) per the locked Midstream rule. Excludes nomination management (DSBP-P-000105) and in-transit tracking (DSBP-P-000107).
+In scope: Authorize and release scheduled loads | confirm loaded quantities and quality documentation | record loads into movement and inventory records | flag load exceptions
+Out of scope: Physical loading operation (terminal operator: Midstream or third party) | nomination management (DSBP-P-000105) | in-transit tracking (DSBP-P-000107) Load authorization and confirmation establish the loading record. Dispatch Products from Production Sites covers actual departure across the production-site boundary."""@en .
+
+process:DSBP-P-000774 skos:changeNote "Dispatch boundary clarified by B90 under DSBP-DEC-0216."@en ;
+    skos:scopeNote "Perform Production Accounting and Inventory Management supply the figures; this process prepares and files the reports. Environmental, health and safety reports belong to Regulatory Reporting. Energy agencies also ask pipeline operators for reports of products in transit, such as the United States' monthly product pipeline report; those join this process when their own forms are read. Act on the reporting boundary the applicable form states. A refinery may report transfers to onsite petrochemical units as shipments under EIA-810 even if they do not cross the physical boundary used by Dispatch Products from Production Sites."@en .
+
+process:DSBP-P-000797 skos:changeNote "Dispatch boundary clarified by B90 under DSBP-DEC-0216."@en ;
+    skos:scopeNote "Covers tank cars spotted on track at rail terminals, transloading operations and refinery rail facilities. In the United States, 49 CFR 173.31(g) sets the rules for securing tank cars placed for loading or unloading, and 49 CFR 174.67 adds those for unloading at transloading operations. Loading railcars at a terminal's loading rack, where the rack serves trucks and railcars alike, belongs to Load Products at the Loading Rack. This process owns rail loading and unloading. Dispatch Products from Production Sites covers the loaded railcars leaving the production site."@en .
+
+process:DSBP-P-000799 skos:changeNote "Dispatch boundary clarified by B90 under DSBP-DEC-0216."@en ;
+    skos:scopeNote "Includes transfers at a refinery's own marine docks. The vessel's side of the transfer belongs to the carrier, in Marine Transportation Services. In the United States, 33 CFR part 154 applies to each facility able to transfer oil or hazardous materials in bulk to or from a vessel with a total capacity of 250 barrels or more. Recording vessel and barge movements against deals belongs to Perform Physical Movement Actualization (DSBP-P-000297). This process owns physical transfer at the dock. Dispatch Products from Production Sites covers the cargo departure from the production site."@en .
+
+process:DSBP-P-000801 skos:changeNote "Dispatch boundary clarified by B90 under DSBP-DEC-0216."@en ;
+    skos:scopeNote "Terminal Loading decides who may lift product and how much; this process loads within those limits. The condition and availability of the rack's equipment is coordinated by Manage Site Assets (Tank, Rack, Etc.). In the United States, 40 CFR part 60 subpart XX and part 63 subpart BBBBBB set the vapor collection and emission rules for gasoline loading at bulk gasoline terminals, and 40 CFR 1090.1110 the product transfer documents. This process covers racks at terminals the company's marketing and distribution business operates; a rack at a terminal that a midstream or logistics business operates is run by that operator within Terminal Services, and a refinery's own truck rack follows the same rules and belongs to the refinery's operations. This process owns rack loading. Dispatch Products from Production Sites covers the subsequent departure from a production site."@en .
+
+process:DSBP-P-000860 skos:changeNote "Dispatch boundary clarified by B90 under DSBP-DEC-0216."@en ;
+    skos:scopeNote "Includes sourcing and pretreating renewable feedstocks, converting them into fuel, and the registrations and carbon-intensity certifications that the credit programs require of a producer and on which its fuel's credits rest. A company may make the fuels alone or through a joint venture. Running the credits themselves, generating, buying, selling and retiring them and claiming the tax credit, belongs to Manage Environmental Credits and Clean-Fuel Incentives, under Supply & Trading, where a refiner that makes no renewable fuel also meets its obligation; trading renewable fuels and credits stays with Trading Management, and selling the fuels runs through the processes that sell the other refined products, under Commercial & Marketing, and delivering them through Midstream & Logistics. Renewable feedstock co-processed with petroleum feedstocks in a petroleum refinery's own units is run by Operate Refinery Process Units, under Refining; its feedstock is sourced under Source Renewable Feedstocks and its pathway registered under Certify Renewable Fuel Pathways and Carbon Intensity. Fuel ethanol production is included. Blending ethanol into finished gasoline at a terminal stays in Terminal Services. A company without this business leaves this area empty. Physical release from the renewable fuel production site belongs to Dispatch Products from Production Sites under Midstream & Logistics."@en .
+
+process:DSBP-P-000865 skos:changeNote "Dispatch boundary clarified by B90 under DSBP-DEC-0216."@en ;
+    skos:scopeNote "Includes converting renewable feedstocks and recovering fuel ethanol from the resulting process stream. Fermenting starch-based feedstocks is one production route. Feedstocks and coproducts vary by route. Terminal blending into finished gasoline, distribution, producer pathway certification and the management of environmental credits belong to their respective processes. Fuel ethanol departing the production site is counted under Dispatch Products from Production Sites. Making fuel ethanol and dispatching it are separate processes."@en .
+
 process:DSBP-P-000890 a skos:Concept ;
-    dcterms:source <https://www.eia.gov/survey/form/eia_810/instructions.pdf>,
-        <https://afdc.energy.gov/fuels/ethanol-production>,
-        <https://scor.ascm.org/processes/fulfill/F2.10>,
+    dcterms:references <https://scor.ascm.org/processes/fulfill/F2.10>,
         <https://scor.ascm.org/processes/fulfill/F3.9>,
         <https://www.ascm.org/globalassets/ascm_website_assets/docs/scor/scor_crosswalk.pdf> ;
+    dcterms:source <https://afdc.energy.gov/fuels/ethanol-production>,
+        <https://www.eia.gov/survey/form/eia_810/instructions.pdf>,
+        <https://www.eia.gov/survey/form/eia_819/instructions.pdf> ;
     skos:broader process:DSBP-P-000682 ;
-    skos:changeNote "Added by batch B90 under DSBP-DEC-0213."@en ;
-    skos:definition "Release finished downstream products from a production site for physical shipment to a customer or another operating site, including a plant or storage facility operated by the same company."@en ;
+    skos:changeNote "Added by batch B90 under DSBP-DEC-0213."@en,
+        "Clarified under DSBP-DEC-0216."@en ;
+    skos:definition "Release finished products, blendstocks and other intermediates from a refinery or other production site for physical shipment to a customer or another site, including a plant or storage facility operated by the same company."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000890" ;
-    skos:prefLabel "Dispatch Products from Operating Sites"@en ;
-    skos:scopeNote "Covers the physical release from a refinery or other production plant by any transport mode. For a loaded vehicle or vessel, use departure from the production site. For a direct transfer, use the verified transfer across the outbound shipping interface. A loading authorization, an order, a prepared shipping document or a movement posted for settlement does not establish departure on its own. Excludes transfers within the same operating boundary, production, scheduled load administration, physical loading, onward carriage, receipt, terminal operations, commercial fulfillment and statutory reporting."@en ;
+    skos:prefLabel "Dispatch Products from Production Sites"@en ;
+    skos:scopeNote "Covers actual departure from the production site by any transport mode. For a loaded vehicle or vessel, use departure. For direct transfer, use the verified crossing of the outbound shipping interface. Loading, load administration, transport scheduling, commercial coordination, onward carriage, receipt, terminal operations and statutory reporting are separate. An order, shipping document or settlement entry alone does not establish departure. An onsite transfer that stays within the production site is outside physical dispatch, even when a survey counts it as a refinery shipment. ASCM Ship Product for customers and internal business units helps distinguish dispatch from loading and proof of delivery. Those references cover broader fulfillment and are comparative."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://scor.ascm.org/processes/fulfill/F2.10> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "SCOR Digital Standard, F2.10"@en ;
+    dcterms:hasVersion "Web page, no edition stated"@en ;
     dcterms:publisher "Association for Supply Chain Management"@en ;
     dcterms:title "F2.10 Ship Product"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://scor.ascm.org/processes/fulfill/F3.9> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "SCOR Digital Standard, F3.9"@en ;
+    dcterms:hasVersion "Web page, no edition stated"@en ;
     dcterms:publisher "Association for Supply Chain Management"@en ;
     dcterms:title "F3.9 Ship Product"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
 
+process:DSBP-P-000682 skos:changeNote "Dispatch boundary clarified by B90 under DSBP-DEC-0216."@en ;
+    skos:scopeNote "Includes pipeline, marine, rail and truck transportation; terminal and tank-farm operations, with the controls on who may lift product at a terminal; storage; and blending outside refinery process units. The asset owner, the asset operator, the service provider and the service customer are separate roles, and one party may hold several. What is bought, sold and delivered belongs to Supply & Trading, and planning volumes and timing belongs to Planning, Scheduling & Optimization. Dispatch Products from Production Sites covers physical release from refineries and other production plants across transport modes. The mode services cover the subsequent carriage."@en .
+
 <https://www.ascm.org/globalassets/ascm_website_assets/docs/scor/scor_crosswalk.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "SCOR DS to SCOR 12.0 crosswalk"@en ;
+    dcterms:hasVersion "Comparison of SCOR DS and SCOR 12.0"@en ;
     dcterms:publisher "Association for Supply Chain Management"@en ;
     dcterms:title "SCOR DS / SCOR 12 Comparison Document"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.eia.gov/survey/form/eia_819/instructions.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Instructions (OMB No. 1905-0165 expires 2029-07-31)"@en ;
+    dcterms:publisher "U.S. Energy Information Administration"@en ;
+    dcterms:title "Form EIA-819 Monthly Report of Fuels from Non-Biogenic Waste and Biofuels Instructions"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .

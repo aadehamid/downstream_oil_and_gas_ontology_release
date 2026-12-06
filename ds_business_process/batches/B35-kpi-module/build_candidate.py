@@ -59,6 +59,7 @@ PURCHASE_EVIDENCE_DECISION = "DSBP-DEC-0207"
 FOREIGN_CRUDE_DECISION = "DSBP-DEC-0208"
 FUEL_ETHANOL_DECISION = "DSBP-DEC-0212"
 FUEL_ETHANOL_SHIPMENT_DECISION = "DSBP-DEC-0214"
+DISPATCH_BOUNDARY_DECISION = "DSBP-DEC-0216"
 WORKFORCE_LOADING_DECISION = "DSBP-DEC-0200"
 MODULE = "kpi"
 OLD_NS = d.module_namespace(MODULE)
@@ -1712,7 +1713,7 @@ def manifest(module_text: bytes, shapes_text: bytes, triples: int, counts: dict)
                      "path": "business_architecture/ontology/releases/kpi/1.3.0/kpi.ttl"},
         "decisions": [DECISION, POPULATION_DECISION, VOLUME_DECISION, WORKFORCE_LOADING_DECISION,
                       VOLUME_BOUNDARY_DECISION, PURCHASE_SCOPE_DECISION, PURCHASE_EVIDENCE_DECISION, FOREIGN_CRUDE_DECISION,
-                      FUEL_ETHANOL_DECISION, FUEL_ETHANOL_SHIPMENT_DECISION],
+                      FUEL_ETHANOL_DECISION, FUEL_ETHANOL_SHIPMENT_DECISION, DISPATCH_BOUNDARY_DECISION],
         "questions": {"13": ["q13c-measure-natures"], "27": ["q27b-typical-kpis"], "28": ["q28-measure-population"], "32": ["q32b-crack-is-not"],
                       "33": ["q33b-measure-of-process", "q33c-waiting-links"], "34": ["q34b-measure-components"]},
         "measures": counts,
@@ -1755,7 +1756,8 @@ def changelog(c: dict) -> str:
         f"pending exact-scope evidence ({PURCHASE_EVIDENCE_DECISION}).\n"
         f"- The catalogue adds reported direct nonaffiliated foreign crude acquisitions for U.S. import ({FOREIGN_CRUDE_DECISION}).\n"
         f"- The catalogue adds reported fuel ethanol production volume and operable production capacity ({FUEL_ETHANOL_DECISION}).\n"
-        f"- The catalogue adds reported fuel ethanol plant shipment volume ({FUEL_ETHANOL_SHIPMENT_DECISION}).\n")
+        f"- The catalogue adds reported fuel ethanol plant shipment volume ({FUEL_ETHANOL_SHIPMENT_DECISION}).\n"
+        f"- The shipments measure counts gross plant departures within the EIA reporting population ({DISPATCH_BOUNDARY_DECISION}).\n")
 
 
 def build(core: rdflib.Graph | None = None) -> dict:
