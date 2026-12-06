@@ -8,7 +8,8 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 SELECT ?production ?parent ?area ?blendingMeasure ?blendingProcess
 WHERE {
     p:DSBP-P-000865 a skos:Concept ; skos:broader ?parent .
-    ?parent skos:broader ?area .
+    ?parent a skos:Concept ; skos:broader ?area .
+    ?area a skos:Concept .
     m:DSBP-M-000143 a dsbp:MeasureDefinition ; dsbp:isMeasureOf ?blendingProcess .
     FILTER NOT EXISTS { p:DSBP-P-000865 owl:deprecated ?retired . FILTER (?retired = true) }
     FILTER NOT EXISTS { ?parent owl:deprecated ?retired . FILTER (?retired = true) }
