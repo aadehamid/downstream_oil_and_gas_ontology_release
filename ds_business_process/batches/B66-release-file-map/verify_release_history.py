@@ -5,11 +5,13 @@ import csv
 from hashlib import sha256
 from io import StringIO
 import json
-from pathlib import PurePosixPath, Path
+from pathlib import Path, PurePosixPath
+import re
 from subprocess import CalledProcessError
 
 from build_files_map import BASELINE, HERE, REPO, baseline_git, tree_paths
 
+ORIGINAL_RELEASE = "business_architecture/ontology/release"
 RELEASES = "business_architecture/ontology/releases"
 ARCHIVE = f"{RELEASES}/previous"
 PACKAGES = ("core/2.3.0", "integration/2.4.0", "market-data/1.0.0", "technical-graph/1.0.0")
@@ -20,6 +22,36 @@ CHANGELOGS = (
 INVENTORY = HERE / "release-history.csv"
 
 
+def archive_rows(package, paths, read):
+    prefix = f"{ARCHIVE}/{package}/"
+    manifest_path = prefix + "manifest.json"
+    manifest_bytes = read(manifest_path)
+    manifest = json.loads(manifest_bytes)
+    module, version = package.split("/")
+    if not isinstance(manifest, dict) or (manifest.get("module"), manifest.get("version")) != (module, version):
+        raise ValueError(f"Archive manifest has the wrong identity: {manifest_path}")
+    hashes = manifest.get("files")
+    if not isinstance(hashes, dict) or not hashes:
+        raise ValueError(f"Archive manifest needs file hashes: {manifest_path}")
+    if any(name in {"", ".", "..", "manifest.json"} or PurePosixPath(name).name != name
+           or chr(92) in name or ":" in name for name in hashes):
+        raise ValueError(f"Archive manifest has an invalid local file: {manifest_path}")
+    if any(not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest)
+           for digest in hashes.values()):
+        raise ValueError(f"Archive manifest has an invalid digest: {manifest_path}")
+    package_paths = {path for path in paths if path.startswith(prefix)}
+    if package_paths != {manifest_path, *(prefix + name for name in hashes)}:
+        raise ValueError(f"Archive manifest inventory differs from the protected tree: {manifest_path}")
+    rows = [(manifest_path, sha256(manifest_bytes).hexdigest(), "")]
+    for name, expected in hashes.items():
+        path = prefix + name
+        actual = sha256(read(path)).hexdigest()
+        if actual != expected:
+            raise ValueError(f"Archive file differs from its manifest: {path}")
+        rows.append((path, actual, manifest_path))
+    return rows
+
+
 def history_csv(repo):
     """Read the protected tree and verify each archived package against its own manifest."""
     paths = tree_paths(repo, BASELINE)
@@ -27,31 +59,11 @@ def history_csv(repo):
     def read(path):
         return baseline_git(repo, "cat-file", "blob", f"{BASELINE}:{path}")
 
-    rows = []
-    for suffix in (*CHANGELOGS, "previous/README.md"):
-        path = f"{RELEASES}/{suffix}"
-        rows.append((path, sha256(read(path)).hexdigest(), ""))
+    notes = [f"{RELEASES}/{suffix}" for suffix in (*CHANGELOGS, "previous/README.md")]
+    notes.extend(f"{ORIGINAL_RELEASE}/CHANGELOG.{ext}" for ext in ("md", "html"))
+    rows = [(path, sha256(read(path)).hexdigest(), "") for path in notes]
     for package in PACKAGES:
-        prefix = f"{ARCHIVE}/{package}/"
-        manifest_path = prefix + "manifest.json"
-        manifest_bytes = read(manifest_path)
-        manifest = json.loads(manifest_bytes)
-        module, version = package.split("/")
-        if (manifest["module"], manifest["version"]) != (module, version):
-            raise ValueError(f"Archive manifest has the wrong identity: {manifest_path}")
-        hashes = manifest["files"]
-        if any(PurePosixPath(name).name != name or not name for name in hashes):
-            raise ValueError(f"Archive manifest has a nonlocal file: {manifest_path}")
-        package_paths = {path for path in paths if path.startswith(prefix)}
-        if package_paths != {manifest_path, *(prefix + name for name in hashes)}:
-            raise ValueError(f"Archive manifest inventory differs from the protected tree: {manifest_path}")
-        rows.append((manifest_path, sha256(manifest_bytes).hexdigest(), ""))
-        for name, expected in hashes.items():
-            path = prefix + name
-            actual = sha256(read(path)).hexdigest()
-            if actual != expected:
-                raise ValueError(f"Archive file differs from its manifest: {path}")
-            rows.append((path, actual, manifest_path))
+        rows.extend(archive_rows(package, paths, read))
     out = StringIO()
     writer = csv.writer(out, lineterminator="\n")
     writer.writerow(("predecessor_path", "sha256", "verified_by_manifest"))

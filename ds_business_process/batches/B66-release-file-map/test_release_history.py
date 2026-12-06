@@ -1,7 +1,11 @@
 """Check the archived package record and its migration entries."""
 
 import csv
+from hashlib import sha256
 from io import StringIO
+import json
+
+import pytest
 
 import verify_release_history as history
 from build_files_map import PROJECT
@@ -16,7 +20,42 @@ def test_archive_inventory_matches_the_protected_tree_and_the_migration_ledger()
     paths = {row["predecessor_path"] for row in inventory}
     assert len(inventory) == len(ledger) == len(paths)
     assert paths == {row["path"] for row in ledger}
+    assert all((row["disposition"], row["kind"], row["target_path"], row["basis"]) ==
+               ("superseded", "excluded", "", "Owner release-history card HC-3") and row["reason"]
+               for row in ledger)
     for row in inventory:
         manifest = row["verified_by_manifest"]
         if manifest:
             assert manifest in paths and manifest.rpartition("/")[0] == row["predecessor_path"].rpartition("/")[0]
+
+
+@pytest.mark.parametrize("change, message", [
+    ("wrong-version", "wrong identity"),
+    ("nonlocal-file", "invalid local file"),
+    ("self-manifest", "invalid local file"),
+    ("malformed-hash", "invalid digest"),
+    ("additional-file", "inventory differs"),
+    ("changed-bytes", "differs from its manifest"),
+])
+def test_archive_manifest_rejects_bad_identity_shape_and_bytes(change, message):
+    prefix = f"{history.ARCHIVE}/core/2.3.0/"
+    files = {prefix + "core.ttl": b"verified"}
+    manifest = {
+        "module": "core", "version": "2.3.0",
+        "files": {"core.ttl": sha256(files[prefix + "core.ttl"]).hexdigest()},
+    }
+    if change == "wrong-version":
+        manifest["version"] = "2.4.0"
+    elif change in ("nonlocal-file", "self-manifest"):
+        name = ".." if change == "nonlocal-file" else "manifest.json"
+        manifest["files"][name] = "a" * 64
+    elif change == "malformed-hash":
+        manifest["files"]["core.ttl"] = "no digest"
+    elif change == "additional-file":
+        files[prefix + "other.ttl"] = b"other"
+    else:
+        files[prefix + "core.ttl"] = b"changed"
+    files[prefix + "manifest.json"] = json.dumps(manifest).encode()
+
+    with pytest.raises(ValueError, match=message):
+        history.archive_rows("core/2.3.0", set(files), files.__getitem__)

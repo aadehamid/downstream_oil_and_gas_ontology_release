@@ -97,6 +97,17 @@ def release_index(source, pins, commit):
     releases = source / "releases"
     if selector.resolve_path(releases) != releases or not releases.is_dir():
         raise ValueError("The assembled release needs a local releases directory")
+    extra = []
+    for entry in releases.iterdir():
+        if entry.name == "catalog.ttl":
+            continue  # Verified against the catalog input below.
+        if entry.name == "previous" or entry.is_symlink() or not entry.is_dir():
+            extra.append(entry.relative_to(releases).as_posix())
+            continue
+        extra.extend(path.relative_to(releases).as_posix() for path in entry.iterdir()
+                     if path.is_symlink() or not path.is_dir())
+    if extra:
+        raise ValueError(f"Release tree contains files or archive paths outside selected packages: {', '.join(sorted(extra))}.")
     selected = {(module, version) for module, version in pins.items()}
     available = {(folder.parent.name, folder.name) for folder in releases.glob("*/*") if folder.is_dir()}
     if selected != available:

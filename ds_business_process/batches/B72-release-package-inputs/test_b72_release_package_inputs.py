@@ -130,6 +130,16 @@ def test_unselected_package_and_symlinked_input_are_rejected(tmp_path):
         INDEX.release_index(tmp_path, pins, COMMIT)
 
 
+@pytest.mark.parametrize("name", ["previous/README.md", "core/CHANGELOG-2.0.0.md", "release-history.csv"])
+def test_archive_files_cannot_enter_the_active_package_tree(tmp_path, name):
+    write_package(tmp_path, "core", CANDIDATE)
+    archive = tmp_path / "releases" / name
+    archive.parent.mkdir(parents=True, exist_ok=True)
+    archive.write_text("Earlier release material")
+    with pytest.raises(ValueError, match="outside selected packages"):
+        INDEX.release_index(tmp_path, {"core": CANDIDATE}, COMMIT)
+
+
 def test_file_only_projection_recipe_uses_same_inputs(full_selection, tmp_path):
     tree, reviewed = full_selection
     template = tmp_path / "template.json"
