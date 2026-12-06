@@ -19,3 +19,13 @@ uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyyaml==6
 The command checks that every query has one case and a saved answer. For the release rehearsal, supply the full release tree and its reviewed index without the preview option. The fixture questions use synthetic records.
 
 To list available queries or inspect a single answer, use the [competency regression guide](../../regression/README.md).
+
+## Check the impact of a module change
+
+The [dependency report](package_impact.py) shows the changed module first, then each module that directly or indirectly pins it. It checks the working manifests and follows the same dependency order as the assembler.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/package_impact.py
+uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyyaml==6.0.3 python ds_business_process/batches/B72-release-package-inputs/package_impact.py kpi
+```
+
+Run the full assembly after changing any module. The [package builder](../../../skills/ontology/scripts/build_package.py) writes the versioned graphs, shapes, package catalog, changelog and manifest. The [catalog builder](../../../skills/ontology/scripts/build_catalog.py) reads those package catalog records and creates the collection catalog. Consumers use the index's exact module and version pins.

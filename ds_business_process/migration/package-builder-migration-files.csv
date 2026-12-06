@@ -1,0 +1,7 @@
+path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like
+business_architecture/ontology/release/build_catalog.py,migrate-generalized,generalized,skills/ontology/scripts/build_catalog.py,Build the collection catalog from the selected module package records.,GOAL.md done line 5,,,,
+business_architecture/ontology/release/build_module.py,migrate-generalized,generalized,skills/ontology/scripts/build_package.py,Assemble and verify a versioned module package with explicit dependencies and manifest hashes.,GOAL.md done line 5,,,,
+business_architecture/ontology/release/dependents.py,migrate-generalized,generalized,ds_business_process/batches/B72-release-package-inputs/package_impact.py,Report direct and transitive dependents in the current package assembly order.,GOAL.md done line 5,,,,
+business_architecture/ontology/release/test_build_catalog.py,migrate-generalized,generalized,skills/ontology/scripts/test_build_catalog.py,Exercise collection catalog generation and verification.,GOAL.md done line 5,,,,
+business_architecture/ontology/release/test_build_module.py,migrate-generalized,generalized,skills/ontology/scripts/test_build_package.py,Exercise package assembly and verification including versioned dependency and integrity checks.,GOAL.md done line 5,,,,
+business_architecture/ontology/release/test_dependents.py,migrate-generalized,generalized,ds_business_process/batches/B72-release-package-inputs/test_package_impact.py,Exercise dependency order and closure and reject unavailable dependencies.,GOAL.md done line 5,,,,
