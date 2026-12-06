@@ -204,10 +204,14 @@ def main(research: Path, copy: bool = True) -> None:
 def publication_version(note: str) -> str:
     """Keep the publisher's version note apart from the evidence row's read date."""
     note = re.sub(
-        r"(?:[,;]\s*|\s+as\s+|\s+|^)\(?accessed\s+\d{4}-\d{2}-\d{2}\)?\.?$",
+        r"(?:[,;]\s*|\s+|^)\(?(?:as )?(?:read(?: on)?|accessed|retrieved|consulted|viewed)"
+        r"\s+\d{4}-\d{2}-\d{2}\)?\.?$",
         "", note.strip(), flags=re.IGNORECASE,
-    ).strip().removeprefix("accessed ")
-    if note.lower() in {"web page", "current web page", "blog", "glossary"}:
+    ).rstrip(" ,;")
+    if note.casefold() == "accessed live page, undated":
+        return "live page, undated"
+    if (note.lower() in {"web page", "current web page", "blog", "glossary"}
+            or builder.VERSION_WORKING_NOTE.search(note)):
         return ""
     return note
 
@@ -235,6 +239,8 @@ def source_records(quotes: list[dict], existing_sources: set) -> list[dict]:
         ))
         version = (publisher_versions.get(url) or publication_version(version_row["version"])
                    or "Version not recorded")
+        if builder.VERSION_WORKING_NOTE.search(version):
+            raise ValueError(f"{url}: publisher version contains an access or working note")
         tier = min(TIER[q["tier"]] for q in rows)
         first = min((q["id"] for q in rows), key=id_order)
         sources.append({"key": "kpi-" + re.sub(r"[^a-z0-9]+", "-", first.lower()).strip("-"), "url": url,

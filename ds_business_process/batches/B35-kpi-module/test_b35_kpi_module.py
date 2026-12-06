@@ -480,16 +480,17 @@ def test_k5_each_measure_is_a_measure_of_one_core_process(module, core, pending)
     assert len(names) == len({p["gap_process"] for p in pending}), "one missing process under two names"
     # A missing process sits one level below its parent, in the core or among the missing processes; a process the
     # research proposes no home for (decision pack 4, K-2) has no level and says so.
-    levels = {str(lab): int(str(lv)) for s, lv in core.subject_objects(DS.taxonomyLevel)
-              for lab in core.objects(s, SKOS.prefLabel)}
-    levels |= {p["gap_process"]: int(p["proposed_level"][1:]) for p in pending if p["proposed_level"]}
+    levels = {p["gap_process"].casefold(): int(p["proposed_level"][1:]) for p in pending if p["proposed_level"]}
+    levels.update({str(lab).casefold(): int(str(lv)) for s, lv in core.subject_objects(DS.taxonomyLevel)
+                   for lab in core.objects(s, SKOS.prefLabel)})
     for p in pending:
         if p["gap_process"] in b35.NO_PROPOSAL:
             assert not p["proposed_level"] and p["proposal"].startswith("none: decision pack 4, K-2"), p
             continue
         assert p["proposed_level"] in {"L2", "L3", "L4", "L5"} and not p["proposal"], p
-        if p["proposed_parent"] in levels:
-            assert int(p["proposed_level"][1:]) == levels[p["proposed_parent"]] + 1, p
+        parent = p["proposed_parent"].casefold()
+        if parent in levels:
+            assert int(p["proposed_level"][1:]) == levels[parent] + 1, p
     assert len({p["gap_process"] for p in pending if p["gap_process"] not in b35.NO_PROPOSAL}) == 25
     # Each parent says where it is; the re-pointing script needs it.
     core_labels = {str(lab) for s, _ in core.subject_objects(DS.taxonomyLevel) for lab in core.objects(s, SKOS.prefLabel)}
@@ -975,6 +976,24 @@ def test_gap_level_rejects_a_cycle_even_when_a_level_is_given(target, core_level
         b35.gap_table([target, "B step (under A step)"])
 
 
+
+def test_reviewed_core_parent_takes_precedence_over_a_proposal(monkeypatch):
+    core = rdflib.Graph()
+    parent = URIRef("https://example.org/core/refining")
+    core.add((parent, DS.taxonomyLevel, Literal(1)))
+    core.add((parent, SKOS.prefLabel, Literal("Refining", lang="en")))
+    monkeypatch.setattr(b35, "core_levels", lambda: {"refining": 1})
+    gaps = b35.gap_table(["Example child (L4 under REFINING)", "refining (L3)"])
+    assert gaps["example child"]["level"] == "L2"
+    rows = [
+        {"gap_process": "Example Child", "proposed_parent": "REFINING (proposed NEW-REFINING)"},
+        {"gap_process": "refining", "proposed_parent": ""},
+        {"gap_process": "Another Child", "proposed_parent": "example child"},
+    ]
+    resolved = b35.with_parent_status(rows, core)
+    assert (resolved[0]["proposed_parent"], resolved[0]["parent_status"]) == ("Refining", "core")
+    assert (resolved[2]["proposed_parent"], resolved[2]["parent_status"]) == ("Example Child", "target in this file")
+
 def test_refresh_separates_the_publisher_version_from_the_latest_read_date(monkeypatch):
     monkeypatch.syspath_prepend(str(HERE))
     import refresh_inputs
@@ -988,6 +1007,31 @@ def test_refresh_separates_the_publisher_version_from_the_latest_read_date(monke
     unknown, = refresh_inputs.source_records([latest, snippet], set())
     assert (unknown["version"], unknown["access_date"]) == ("Version not recorded", "2026-12-04")
 
+
+
+@pytest.mark.parametrize(("version", "published"), [
+    ("Revision 2, as read 2026-12-05", "Revision 2"),
+    ("Revision 2 (retrieved 2026-12-05)", "Revision 2"),
+    ("Read on 2026-12-05", ""),
+    ("press release (undated in snippet)", ""),
+    ("edition to confirm at build", ""),
+    ("accessed live page, undated", "live page, undated"),
+])
+def test_publication_version_excludes_access_and_working_notes(version, published, monkeypatch):
+    monkeypatch.syspath_prepend(str(HERE))
+    import refresh_inputs
+
+    assert refresh_inputs.publication_version(version) == published
+
+
+def test_builder_detects_working_notes_in_a_bibliographic_version(module):
+    note = "Section edition to confirm at build"
+    source = next(module.subjects(RDF.type, DCTERMS.BibliographicResource))
+    altered = module + rdflib.Graph()
+    altered.set((source, DCTERMS.hasVersion, Literal(note)))
+    assert b35.module_text_problems(altered) == [
+        f"{source} {DCTERMS.hasVersion}: access or working note in the publication version"
+    ]
 
 def test_eia_table_definition_records_keep_their_publisher_notes(module):
     sources = {row["key"]: row for row in read_csv(HERE / "sources.csv")}
@@ -1004,7 +1048,7 @@ def test_committed_source_versions_match_the_rdf_without_read_dates(module):
     metadata = {row["url"]: row for row in versions}
     for row in read_csv(HERE / "sources.csv"):
         version = row["version"]
-        assert not re.search(r"\b(?:accessed|retrieved|consulted|viewed)\b", version, re.I), row["key"]
+        assert not b35.VERSION_WORKING_NOTE.search(version), row["key"]
         assert set(module.objects(URIRef(row["url"]), DCTERMS.hasVersion)) == {Literal(version)}
         if row["url"] in metadata:
             assert version == metadata[row["url"]]["version"]
@@ -1018,6 +1062,9 @@ def test_futures_open_interest_cites_the_opened_cftc_pages(module, ids):
     assert all(str(source).endswith("/index.htm") for source in sources)
     assert set(module.objects(measure, DCTERMS.source)) == sources
     assert all(b35.checked_passage(quotes[key]) for key in ("WH1", "WH3"))
+    nature = DS["measure-nature/market"]
+    assert (nature, DCTERMS.source, URIRef(quotes["WH1"]["url"])) in module
+    assert all("search-result" not in str(note) for note in module.objects(nature, SKOS.editorialNote))
 
 
 def test_owned_source_records_reproduce_from_the_committed_quotes(monkeypatch):

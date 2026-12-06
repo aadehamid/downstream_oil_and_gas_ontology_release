@@ -250,7 +250,7 @@ dsbp:unitOfMeasure a owl:DatatypeProperty ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://investor.caseys.com/node/7121/pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "press release (undated in snippet)" ;
+    dcterms:hasVersion "Press release dated 2021-06-08" ;
     dcterms:publisher "Casey's General Stores"@en ;
     dcterms:title "Casey's Finishes Year Strong with Record Results"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
@@ -3689,12 +3689,6 @@ m:DSBP-M-000171 a skos:Concept,
     dcterms:title "Disaggregated Explanatory Notes"@en ;
     dsbp:accessDate "2026-12-05"^^xsd:date .
 
-<https://www.cftc.gov/MarketReports/CommitmentsofTraders/ExplanatoryNotes/index.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "no date shown" ;
-    dcterms:publisher "U.S. Commodity Futures Trading Commission"@en ;
-    dcterms:title "Explanatory Notes"@en ;
-    dsbp:accessDate "2026-12-05"^^xsd:date .
-
 <https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-306/subject-group-ECFR989c00c4fe7c248/section-306.10> a dcterms:BibliographicResource ;
     dcterms:hasVersion "eCFR current, up to date as of 11/30/2026" ;
     dcterms:publisher "U.S. Federal Trade Commission (eCFR, 16 CFR part 306)"@en ;
@@ -4320,6 +4314,12 @@ m:DSBP-M-000014 a skos:Concept,
     dcterms:title "Phillips 66 Reports Second-Quarter Results"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
+<https://www.cftc.gov/MarketReports/CommitmentsofTraders/ExplanatoryNotes/index.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "no date shown" ;
+    dcterms:publisher "U.S. Commodity Futures Trading Commission"@en ;
+    dcterms:title "Explanatory Notes"@en ;
+    dsbp:accessDate "2026-12-05"^^xsd:date .
+
 <https://www.ecfr.gov/current/title-17/chapter-II/part-229/subpart-229.300/section-229.305> a dcterms:BibliographicResource ;
     dcterms:hasVersion "eCFR current (title 17 up to date as of 11/30/2026)" ;
     dcterms:publisher "U.S. Securities and Exchange Commission, eCFR"@en ;
@@ -4369,7 +4369,7 @@ m:DSBP-M-000014 a skos:Concept,
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/section-60.502> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR title 40 as read 2026-12-02 (\"up to date as of 11/30/2026\"); section amendment date to confirm from the versions API at build" ;
+    dcterms:hasVersion "Section version dated 2016-12-23 in the eCFR version history" ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
     dcterms:title "40 CFR 60.502, Standard for VOC emissions from bulk gasoline terminals (Subpart XX)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
@@ -5981,9 +5981,10 @@ m:DSBP-M-000022 a skos:Concept,
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/measure-nature/market> a skos:Concept ;
-    dcterms:source <https://www.iosco.org/library/pubdocs/pdf/IOSCOPD391.pdf> ;
+    dcterms:source <https://www.cftc.gov/MarketReports/CommitmentsofTraders/ExplanatoryNotes/index.htm>,
+        <https://www.iosco.org/library/pubdocs/pdf/IOSCOPD391.pdf> ;
     skos:definition "A price, a price spread or another statistic formed by a market as a whole, such as open interest, not by one company's activity."@en ;
-    skos:editorialNote "Its anchor, IOSCO's principles for oil price reporting agencies, covers prices. The words \"or another statistic formed by a market as a whole, such as open interest\" rest on the CFTC's Commitments of Traders explanatory notes, read as search-result excerpts only; a quote from the opened page is owed."@en ;
+    skos:editorialNote "The CFTC defines open interest as the total of outstanding futures and option contracts."@en ;
     skos:inScheme dsbp:MeasureNature ;
     skos:notation "measure-nature/market" ;
     skos:prefLabel "Market"@en ;
