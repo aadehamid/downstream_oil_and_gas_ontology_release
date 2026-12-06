@@ -1,5 +1,4 @@
-# Which active Core processes record a rejected APQC match or no candidate?
-# Show recorded context with its original predicate. Some decisions have no context in Core.
+# Where does the reference depart from APQC 7.2.2, and what reason is recorded?
 PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
@@ -8,16 +7,26 @@ PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
 PREFIX decision: <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/>
 PREFIX kind: <https://w3id.org/ds-bp/ontology/concept-kind/>
 PREFIX mod: <https://w3id.org/ds-bp/ontology/modules/>
+PREFIX src: <https://w3id.org/ds-bp/ontology/source/>
+PREFIX review: <https://example.org/dsbp/apqc-review/>
 
-SELECT DISTINCT ?process ?decision ?noteProperty ?note WHERE {
+SELECT DISTINCT ?process ?outcome ?element ?basis ?reason WHERE {
   mod:core a owl:Ontology .
-  ?process a skos:Concept ; skos:inScheme mod:core ; dsbp:taxonomyLevel ?level ; dsbp:apqcMappingDecision ?decision .
+  ?process a skos:Concept ; skos:inScheme mod:core ; dsbp:taxonomyLevel ?level .
   FILTER(isIRI(?process) && DATATYPE(?level) = xsd:integer && ?level > 0)
   FILTER NOT EXISTS { ?process owl:deprecated true }
   FILTER NOT EXISTS { ?process dsbp:conceptKind kind:structural-anchor }
-  VALUES ?decision { decision:rejected decision:no-candidate }
+  ?record a review:Boundary ; dcterms:subject ?process ; dcterms:isPartOf src:apqc-pcf-7.2.2 ;
+    review:outcome ?outcome ; dcterms:bibliographicCitation ?basis .
+  VALUES ?outcome { review:hierarchy-departure decision:rejected decision:no-candidate }
   OPTIONAL {
-    VALUES ?noteProperty { skos:editorialNote dcterms:provenance skos:changeNote }
-    ?process ?noteProperty ?note .
+    ?record dcterms:references ?element .
+    ?element dcterms:isPartOf src:apqc-pcf-7.2.2 .
   }
+  FILTER (!EXISTS { ?record dcterms:references ?candidate } || BOUND(?element))
+  OPTIONAL {
+    ?record dcterms:description ?description .
+    FILTER(isLiteral(?description) && REGEX(STR(?description), "\\S"))
+  }
+  BIND(COALESCE(?description, "No edition-specific reason recorded."@en) AS ?reason)
 }

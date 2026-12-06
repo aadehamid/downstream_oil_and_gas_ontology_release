@@ -1,13 +1,16 @@
 element,id,name
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10002,10002,Develop Vision and Strategy
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10003,10003,Develop and Manage Products and Services
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10004,10004,Market and Sell Products and Services
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10007,10007,Develop and Manage Human Capital
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10012,10012,Manage External Relationships
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10013,10013,Develop and Manage Business Capabilities
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10015,10015,Develop business strategy
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10016,10016,Execute and measure strategic initiatives
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10017,10017,Assess the external environment
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10018,10018,Survey market and determine customer needs and wants
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10019,10019,Assess the internal environment
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10020,10020,Establish strategic vision
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10021,10021,Analyze and evaluate competition
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10022,10022,Identify economic trends
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10023,10023,Identify political and regulatory issues
@@ -27,9 +30,11 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10037,10037,Develo
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10038,10038,Define and evaluate strategic options to achieve the objectives
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10040,10040,Coordinate and align functional and process strategies
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10041,10041,Create organizational design
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10042,10042,Develop and set organizational goals
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10043,10043,Formulate business unit strategies
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10044,10044,Define current business
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10045,10045,Formulate mission
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10046,10046,Communicate mission
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10047,10047,Define strategic options
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10048,10048,Assess and analyze impact of each option
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10049,10049,Evaluate breadth and depth of organizational structure
@@ -41,6 +46,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10054,10054,Develo
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10055,10055,Assess organizational implication of feasible alternatives
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10056,10056,Migrate to new organization
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10057,10057,Develop strategic initiatives
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10058,10058,Evaluate strategic initiatives
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10059,10059,Select strategic initiatives
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10060,10060,Establish high-level measures
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10061,10061,Manage product and service portfolio
@@ -69,6 +75,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10088,10088,Build 
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10089,10089,Eliminate quality and reliability problems
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10090,10090,Conduct in-house product/service testing and evaluate feasibility
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10091,10091,Identify design/development performance indicators
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10092,10092,Collaborate on design with suppliers and external partners
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10093,10093,Prepare detailed market study
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10094,10094,Conduct customer tests and interviews
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10095,10095,Finalize product/service characteristics and business cases
@@ -78,12 +85,16 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10098,10098,Develo
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10099,10099,Design and obtain necessary capabilities/materials and equipment
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10100,10100,Install and validate production/service delivery process
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10101,10101,"Understand markets, customers, and capabilities"
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10102,10102,Develop marketing strategy
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10103,10103,Develop sales strategy
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10105,10105,Develop and manage sales plans
-https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10108,10108,Conduct customer and market research
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10106,10106,Perform customer and market intelligence analysis
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10107,10107,Evaluate and prioritize market opportunities
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10109,10109,Identify market segments
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10110,10110,Analyze market and industry trends
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10111,10111,"Analyze competing organizations, competitive/substitute products/services"
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10112,10112,Evaluate existing products/services
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10113,10113,Assess internal and external business environment
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10114,10114,Understand consumer needs and predict customer purchasing behavior
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10115,10115,Determine market share gain/loss
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10116,10116,Quantify market opportunities
@@ -92,33 +103,39 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10118,10118,Priori
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10119,10119,Validate opportunities
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10120,10120,Test with customers/consumers
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10121,10121,Confirm internal capabilities
-https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10123,10123,Define pricing strategy
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10124,10124,Establish guidelines for applying pricing and discounting of products/services
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10125,10125,Approve pricing strategies/policies and targets
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10126,10126,Evaluate channel attributes and potential partners
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10127,10127,Determine channel role and fit with target segments
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10128,10128,Select channels for target segments
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10129,10129,Develop sales forecast
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10130,10130,Develop sales partner/alliance relationships
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10131,10131,Establish overall sales budgets
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10132,10132,Establish sales goals and measures
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10133,10133,Establish customer management measures
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10134,10134,Gather current and historic order information
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10135,10135,Analyze sales trends and patterns
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10136,10136,Generate sales forecast
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10137,10137,Analyze historical and planned promotions and events
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10138,10138,Identify alliance opportunities
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10139,10139,Design alliance programs and methods for selecting and managing relationships
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10140,10140,Select alliances
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10141,10141,Develop partner and alliance management strategies
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10142,10142,Establish partner and alliance management goals
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10143,10143,Calculate product revenue
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10144,10144,Determine variable costs
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10145,10145,Determine overhead and fixed costs
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10146,10146,Calculate net profit
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10147,10147,Create budget
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10148,10148,"Establish goals, objectives, and metrics for products/services by channel/segment"
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10149,10149,Establish marketing budgets
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10153,10153,Track customer management measures
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10154,10154,Develop and manage packaging strategy
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10155,10155,Confirm marketing alignment to business strategy
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10156,10156,Determine costs of marketing
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10157,10157,Create marketing budget
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10159,10159,Develop marketing messages
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10160,10160,Define target audience
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10167,10167,Define promotional concepts and objectives
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10168,10168,Plan and test promotional activities
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10169,10169,Execute promotional activities
@@ -145,6 +162,9 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10190,10190,Perfor
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10191,10191,Perform pre-sales activities
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10192,10192,Close the sale
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10193,10193,Record outcome of sales process
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10194,10194,Accept and validate sales orders
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10195,10195,Collect and maintain account information
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10196,10196,Determine availability
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10197,10197,Determine fulfillment process
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10198,10198,Enter orders into system
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10199,10199,Process back orders and updates
@@ -157,13 +177,18 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10205,10205,Record
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10206,10206,Record key customer communication profile details
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10207,10207,Review involved party information
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10208,10208,Terminate involved party information
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10209,10209,Determine sales resource allocation
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10210,10210,Establish incentive plan
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10211,10211,Provide sales and product/service training to sales partners/alliances
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10214,10214,Evaluate partner/alliance results
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10215,10215,Plan for and align supply chain resources
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10216,10216,Procure materials and services
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10217,10217,Produce/Assemble/Test product
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10218,10218,Service products
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10219,10219,Manage logistics and warehousing
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10222,10222,Manage demand for products
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10223,10223,Create materials plan
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10224,10224,Create and manage master production schedule
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10226,10226,Establish distribution planning constraints
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10227,10227,Review distribution planning policies
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10229,10229,Define manufacturing goals
@@ -172,16 +197,19 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10231,10231,Define
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10232,10232,Define capital expense policies
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10233,10233,Define capacities
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10234,10234,Define production network and supply constraints
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10235,10235,Develop baseline demand forecasts
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10236,10236,Collaborate demand with customers
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10237,10237,Develop demand consensus forecast
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10238,10238,Determine available to promise
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10239,10239,Monitor activity against demand forecast and revise forecast
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10240,10240,Evaluate and revise demand forecasting approach
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10241,10241,Measure demand forecast accuracy
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10242,10242,Create unconstrained plan
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10243,10243,Collaborate with supplier and contract manufacturers
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10244,10244,Identify critical materials and supplier capacity
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10245,10245,Monitor material specifications
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10246,10246,Generate constrained plan
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10252,10252,Maintain master data
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10253,10253,Determine finished goods inventory requirements at destination
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10254,10254,Calculate requirements at destination
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10255,10255,Calculate consolidation at source
@@ -197,6 +225,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10265,10265,Establ
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10266,10266,Establish dynamic deployment policies
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10267,10267,Establish distribution center layout constraints
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10268,10268,Establish inventory management constraints
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10269,10269,Establish transportation management constraints
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10270,10270,Establish appropriate performance indicators (metrics)
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10271,10271,Establish monitoring frequency
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10272,10272,Calculate performance measures
@@ -217,9 +246,12 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10286,10286,Seek o
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10287,10287,Collaborate with suppliers to identify sourcing opportunities
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10288,10288,Select suppliers
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10289,10289,Certify and validate suppliers
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10290,10290,Negotiate and establish contracts
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10291,10291,Manage contracts
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10292,10292,Process/Review requisitions
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10293,10293,Approve requisitions
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10294,10294,Solicit/Track vendor quotes
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10295,10295,Create/Distribute purchase orders
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10296,10296,Expedite orders and satisfy inquiries
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10297,10297,Reconcile purchase orders
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10298,10298,Research/Resolve order exceptions
@@ -227,6 +259,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10299,10299,Monito
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10300,10300,Prepare/Analyze procurement and vendor performance
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10301,10301,Support inventory and production processes
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10302,10302,Monitor quality of product delivered
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10303,10303,Schedule production
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10304,10304,Produce/Assemble product
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10306,10306,Generate line level plan
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10307,10307,Generate detailed schedule
@@ -235,6 +268,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10309,10309,Releas
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10310,10310,Manage raw material inventory
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10311,10311,Execute detailed line schedule
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10313,10313,Rerun defective items
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10314,10314,Assess production performance
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10315,10315,Schedule preventive (planned) maintenance (preventive maintenance orders)
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10316,10316,Schedule requested (unplanned) maintenance (work order cycle)
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10318,10318,Calibrate test equipment
@@ -243,12 +277,14 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10320,10320,Confir
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10321,10321,Identify and schedule resources to meet service requirements
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10322,10322,Provide service to specific customers
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10323,10323,Ensure quality of service
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10324,10324,Process customer request
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10325,10325,Create customer profile
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10326,10326,Generate service order
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10327,10327,Create resourcing plan and schedule
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10328,10328,Create service order fulfillment schedule
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10330,10330,Organize daily service order fulfillment schedule
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10331,10331,Execute product repair
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10332,10332,Manage service order fulfillment
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10334,10334,Identify completed service orders for feedback
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10335,10335,Identify incomplete service orders and service failures
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10336,10336,Solicit customer feedback on services delivered
@@ -259,12 +295,14 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10341,10341,Operat
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10343,10343,Translate customer service requirements into logistics requirements
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10344,10344,Design logistics network
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10345,10345,Communicate outsourcing needs
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10346,10346,Develop and maintain delivery service policy
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10347,10347,Optimize transportation schedules and costs
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10348,10348,Define key performance measures
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10349,10349,Plan inbound material receipts
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10350,10350,Manage inbound material flow
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10351,10351,Monitor inbound delivery performance
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10352,10352,Manage flow of returned products
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10353,10353,Track inventory deployment
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10354,10354,"Receive, inspect, and store inbound deliveries"
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10355,10355,Track product availability
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10356,10356,"Pick, pack, and ship product for delivery"
@@ -322,6 +360,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10424,10424,Plan e
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10425,10425,Develop compensation plan
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10426,10426,Develop succession plan
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10427,10427,Develop employee diversity plan
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10428,10428,Develop other HR programs
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10429,10429,Develop HR policies
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10430,10430,Administer HR policies
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10431,10431,Plan employee benefits
@@ -351,6 +390,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10458,10458,Test c
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10459,10459,Select and reject candidates
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10460,10460,Obtain candidate background information
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10463,10463,Draw up and make offer
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10464,10464,Negotiate offer
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10465,10465,Hire candidate
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10466,10466,Create applicant record
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10467,10467,Manage/track applicant data
@@ -399,18 +439,23 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10515,10515,Manage
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10516,10516,Develop and implement employee outplacement
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10517,10517,Manage resource deployment
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10520,10520,Manage expatriates
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10522,10522,Manage reporting processes
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10523,10523,Manage employee inquiry process
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10524,10524,Manage and maintain employee data
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10525,10525,Manage human resource information systems HRIS
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10526,10526,Develop and manage employee metrics
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10527,10527,Develop and manage time and attendance systems
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10529,10529,Develop employee communication plan
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10530,10530,Manage/Collect employee suggestions and perform employee research
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10531,10531,Manage employee grievances
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10532,10532,Deliver employee communications
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10728,10728,Perform planning and management accounting
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10729,10729,Perform revenue accounting
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10730,10730,Perform general accounting and reporting
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10731,10731,Manage fixed-asset project accounting
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10732,10732,Process payroll
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10733,10733,Process accounts payable and expense reimbursements
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10734,10734,Manage treasury operations
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10735,10735,Manage internal controls
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10736,10736,Manage taxes
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10737,10737,Manage international funds/consolidation
@@ -435,6 +480,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10755,10755,Manage
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10756,10756,Process accounts payable (AP)
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10757,10757,Process expense reimbursements
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10758,10758,Manage treasury policies and procedures
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10759,10759,Manage cash
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10760,10760,Manage in-house bank accounts
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10761,10761,Manage debt and investment
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10762,10762,"Establish internal controls, policies, and procedures"
@@ -446,8 +492,10 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10767,10767,Monito
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10768,10768,Manage transactions
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10769,10769,Monitor currency exposure/hedge currency
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10770,10770,Report results
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10771,10771,Develop and maintain budget policies and procedures
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10772,10772,Prepare periodic budgets and plans
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10773,10773,Prepare periodic financial forecasts
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10774,10774,Perform inventory accounting
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10775,10775,Perform cost of sales analysis
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10776,10776,Perform product costing
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10777,10777,Perform variance analysis
@@ -474,6 +522,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10797,10797,Post r
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10798,10798,Resolve customer billing inquiries
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10799,10799,Establish AR policies
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10800,10800,Receive/Deposit customer payments
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10801,10801,Apply cash remittances
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10802,10802,Prepare AR reports
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10803,10803,Post AR activity to the general ledger
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10804,10804,Establish policies for delinquent accounts
@@ -487,12 +536,14 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10811,10811,Corres
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10812,10812,Discuss resolution with internal parties
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10813,10813,Prepare chargeback invoices
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10814,10814,Process related entries
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10815,10815,Negotiate service-level agreements
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10816,10816,Establish accounting policies
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10817,10817,Set and enforce approval limits
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10818,10818,Establish common financial systems
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10819,10819,Maintain chart of accounts
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10820,10820,Process journal entries
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10821,10821,Process allocations
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10822,10822,Process period end adjustments
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10823,10823,Post and reconcile intercompany transactions
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10824,10824,Reconcile general ledger accounts
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10825,10825,Perform consolidations and process eliminations
@@ -551,6 +602,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10877,10877,Respon
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10878,10878,Retain records
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10879,10879,Adjust accounting records
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10880,10880,Establish and communicate expense reimbursement policies and approval limits
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10881,10881,Capture and report relevant tax data
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10882,10882,Approve reimbursements and advances
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10883,10883,Process reimbursements and advances
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10884,10884,Manage personnel accounts
@@ -604,14 +656,18 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10931,10931,Prepar
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10932,10932,Prepare foreign taxes
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10933,10933,Calculate deferred taxes
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10934,10934,Account for taxes
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10935,10935,Monitor tax compliance
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10936,10936,Address tax inquiries
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10937,10937,Plan and acquire assets
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10940,10940,Dispose of assets
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10941,10941,Develop property strategy and long term vision
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10943,10943,Plan facility
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10944,10944,Provide workspace and facilities
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10947,10947,Perform preventative asset maintenance
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10949,10949,Manage facilities operations
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10952,10952,Develop exit strategy
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10953,10953,Perform sale or trade
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10954,10954,Perform abandonment
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10955,10955,Confirm alignment of property requirements with business strategy
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10956,10956,Appraise the external environment
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10957,10957,Determine build or buy decision
@@ -636,6 +692,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11036,11036,"Plan,
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11037,11037,Communicate with shareholders
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11038,11038,Manage government relations
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11039,11039,Manage relations with quasi-government bodies
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11040,11040,Manage relations with trade or industry groups
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11041,11041,Manage lobby activities
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11042,11042,Report financial results
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11043,11043,Report audit findings
@@ -644,7 +701,6 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11045,11045,Manage
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11046,11046,Develop and perform preventive law programs
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11047,11047,Ensure compliance
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11048,11048,Manage outside counsel
-https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11049,11049,Protect intellectual property
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11050,11050,Resolve disputes and litigations
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11051,11051,Provide legal advice/counseling
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11052,11052,Negotiate and document agreements/contracts
@@ -668,6 +724,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11070,11070,Issue 
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11071,11071,Create and manage organizational performance strategy
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11072,11072,Benchmark performance
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11073,11073,Develop and manage enterprise-wide knowledge management (KM) capability
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11074,11074,Manage change
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11075,11075,Create enterprise measurement systems model
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11076,11076,Measure process efficiency
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11077,11077,Measure cost effectiveness
@@ -678,6 +735,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11084,11084,Develo
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11085,11085,Conduct internal process and external competitive benchmarking
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11087,11087,Conduct gap analysis
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11088,11088,Establish need for change
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11095,11095,Develop KM strategy
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11096,11096,Assess KM capabilities
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11100,11100,Develop governance model with roles and accountability
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11102,11102,Define roles and accountability of core group versus operating units
@@ -710,6 +768,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11132,11132,Promot
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11133,11133,Realign and refresh project management strategy and approaches
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11134,11134,Plan for change
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11135,11135,Design the change
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11136,11136,Implement change
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11137,11137,Sustain improvement
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11138,11138,Select process improvement methodology
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11139,11139,Assess readiness for change
@@ -746,6 +805,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11171,11171,Valida
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11172,11172,Develop new branding
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11173,11173,Develop sales/key account plan
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11174,11174,Manage customer relationships
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11175,11175,Report on profitability
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11179,11179,Manage environmental health and safety (EHS)
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11180,11180,Determine environmental health and safety impacts
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11181,11181,Develop and execute functional EHS program
@@ -773,6 +833,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11206,11206,Amend 
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11208,11208,Monitor and execute risk and hedging transactions
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11209,11209,Manage interest rate risk
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11210,11210,Manage foreign exchange risk
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11211,11211,Manage exposure risk
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11213,11213,Evaluate and refine hedging positions
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11214,11214,Produce hedge accounting transactions and reports
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11215,11215,Monitor credit
@@ -791,16 +852,23 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11243,11243,Evalua
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11250,11250,Define business process objectives and risks
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11251,11251,Define entity/unit risk tolerances
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11276,11276,Perform construction performance management
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11331,11331,Define product/service requirements
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11417,11417,Monitor initial production runs
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11418,11418,Request engineering/process change
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11423,11423,Conduct post launch review
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11424,11424,Review market performance
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11425,11425,Review effectiveness of supply chain and distribution network
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11426,11426,Review quality and performance of the product/service
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11427,11427,Conduct financial review
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11428,11428,Conduct new product development process assessment
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11465,11465,Develop customer trade strategy and customer objectives/targets
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11466,11466,Conduct planning activities for major trade customers
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11468,11468,Communicate planning information to customer teams
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11495,11495,Implement promotional pricing programs
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11496,11496,Implement other retail pricing programs
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11497,11497,Communicate and implement price changes
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11521,11521,Define trade programs and funding options
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11522,11522,Develop promotional and category management calendars (trade marketing calendars)
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11523,11523,Create strategic and tactical sales plans by customer
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11622,11622,Develop training program
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11623,11623,Develop recruitment program
@@ -808,18 +876,22 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11687,11687,Solici
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11688,11688,Analyze customer service data and identify improvement opportunities
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11689,11689,Identify common customer complaints
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11740,11740,Manage product and service master data
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11741,11741,Manage materials master lists
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11742,11742,Manage bills of material
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11743,11743,Manage routings
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11744,11744,Manage specifications
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11745,11745,Manage drawings
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11746,11746,Manage product/material classification
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11747,11747,Develop and maintain quality/inspection documents
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11748,11748,Maintain process specification data
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11749,11749,Manage traceability data
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11750,11750,Review and approve data access requests
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11773,11773,Match opportunities to business strategy
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11779,11779,"Develop and manage sales proposals, bids, and quotes"
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11780,11780,Refine customer requirements
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11781,11781,Receive Request For Proposal (RFP)/Request For Quote (RFQ)
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11782,11782,Review RFP/RFQ request
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11783,11783,Perform competitive analysis
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11784,11784,Validate with strategy/business plans
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11785,11785,Understand customer business and requirements
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11787,11787,Identify staffing requirements
@@ -876,11 +948,15 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12882,12882,Define
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12883,12883,Define and manage strategy for all other channels
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12884,12884,Develop and manage wholesale/rack fuels pricing
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12889,12889,Develop and manage retail fuels pricing
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12893,12893,Adjudicate credit
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12894,12894,Manage wholesale/rack accounts
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12895,12895,Establish lifting agreements
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12896,12896,Qualify truck transportation
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12897,12897,Establish rack clearances
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12898,12898,Sell ancillary products and services
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12899,12899,Evaluate supply network
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12900,12900,Determine inventory targets
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12901,12901,Forecast equity crude production
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12902,12902,Identify long and short positions
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12903,12903,Evaluate commodity values
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12904,12904,Gather market prices
@@ -892,12 +968,14 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12911,12911,Monito
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12913,12913,"Execute spot purchases, sales and buy/sells"
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12914,12914,Sell by-products
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12915,12915,Execute paper deals
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12916,12916,Review detailed production schedule
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12917,12917,Monitor plant inventories
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12918,12918,Perform production yield accounting and mass balance reconciliation
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12919,12919,Perform quality assurance
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12920,12920,Monitor and control production quality for each stream
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12921,12921,Monitor quality of delivered or received materials
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12922,12922,Operate laboratory
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12923,12923,Manage bulk transportation
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12924,12924,Arrange logistics contracts
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12925,12925,"Schedule and nominate pipeline, truck, rail, barge and/or tanker shipments"
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12926,12926,Manage pipeline shipments
@@ -914,8 +992,11 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12936,12936,Manage
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12937,12937,Manage claims
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12938,12938,Process and audit bulk carrier invoices and documents
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12939,12939,Plan inbound crude production receipts
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12940,12940,Reconcile inventories
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12941,12941,Manage bulk inventories
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12942,12942,Manage bulk inventory
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12943,12943,Manage leased space (throughputs)
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12944,12944,Manage third party bulk storage
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12945,12945,Manage bulk in-transit inventories
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12947,12947,Manage commercial and retail inventories
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12948,12948,Forecast end user demand
@@ -941,9 +1022,13 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12974,12974,Develo
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12976,12976,Plan and develop retail sites
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12977,12977,Plan major maintenance and plant turnarounds
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12978,12978,Analyze assets and predict facility maintenance requirements
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12979,12979,Optimize plant units
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12980,12980,Plan ongoing maintenance
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/13169,13169,Conduct pricing analysis
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/13289,13289,Identify implications for key operating model business elements that require change
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/13290,13290,Identify implications for key technology aspects
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/13482,13482,"Analyze problems, requests, and inquiries"
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/13930,13930,Manage rack allocations
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/13931,13931,Perform retail sales
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/14007,14007,Perform recovery workout
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/14008,14008,Manage default accounts
@@ -957,11 +1042,13 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/14091,14091,Contro
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/14092,14092,Classify products
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/14093,14093,Calculate duty
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/14094,14094,Communicate with customs
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/14095,14095,Document trade
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/14096,14096,Process trade preferences
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/14097,14097,Handle restitution
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/14098,14098,Prepare letter of credit
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/14133,14133,Manage internal audits
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/14137,14137,Maintain controls-related technologies and tools
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/14187,14187,Analyze credit scoring history
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/14188,14188,Forecast credit scoring requirement
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/14189,14189,Develop sustainability strategy
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/14193,14193,Define production process
@@ -979,6 +1066,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16381,16381,Establ
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16382,16382,Assign and support process ownership
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16383,16383,Perform process governance activities
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16384,16384,Define and manage process frameworks
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16385,16385,Establish and maintain process framework
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16386,16386,Identify cross-functional processes
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16387,16387,Define processes
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16388,16388,Scope processes
@@ -1001,6 +1089,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16404,16404,Monito
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16405,16405,Manage programs
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16406,16406,Establish program structure and approach
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16407,16407,Manage program stakeholders and partners
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16408,16408,Manage program execution
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16409,16409,Review and report program performance
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16410,16410,Manage projects
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16411,16411,Establish project scope
@@ -1011,6 +1100,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16415,16415,Report
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16416,16416,Manage project scope
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16417,16417,Review and report project performance
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16418,16418,Close projects
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16436,16436,Measure and benchmark
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16437,16437,"Manage Enterprise Risk, Compliance, Remediation, and Resiliency"
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16439,16439,Establish the enterprise risk framework and policies
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16440,16440,Determine risk tolerance for organization
@@ -1035,6 +1125,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16459,16459,Implem
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16460,16460,Monitor risks
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16461,16461,Analyze risk activities and update plans
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16462,16462,Report on risk activities
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16463,16463,Manage regulatory compliance
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16464,16464,Develop regulatory compliance procedures
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16465,16465,Identify applicable regulatory requirements
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16466,16466,Monitor the regulatory environment for changing or emerging regulations
@@ -1043,10 +1134,13 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16468,16468,Implem
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16469,16469,Monitor and test regulatory compliance position and existing controls
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16470,16470,Maintain relationships with regulators as appropriate
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16471,16471,Share knowledge of specific risks across other parts of the organization
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16500,16500,Analyze performance
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16501,16501,Develop plan for improvements
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16573,16573,Establish channel-specific metrics and targets
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16575,16575,Monitor and report events influencing factors
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16590,16590,Define omni-channel strategy
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16591,16591,Define omni-channel requirements
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16592,16592,Develop omni-channel policies and procedures
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16598,16598,Collect and merge internal and third-party customer information
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16599,16599,De-duplicate customer data
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16612,16612,Define and manage personas
@@ -1057,16 +1151,20 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16616,16616,Develo
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16617,16617,Monitor effectiveness of personalized offers and adjust offers accordingly
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16627,16627,Monitor and respond to social media activity
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16629,16629,Manage product marketing content
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16630,16630,Manage product images
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16633,16633,Monitor customer loyalty program benefits to the enterprise and the customer
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16790,16790,Identify intellectual property concerns
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16791,16791,Evaluate IP acquisition options
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16792,16792,Conduct organization restructuring opportunities
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16793,16793,Identify restructuring opportunities
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16794,16794,Perform due-diligence
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16795,16795,Analyze deal options
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16796,16796,Evaluate acquisition options
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16797,16797,Evaluate merger options
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16798,16798,Evaluate de-merger options
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16799,16799,Evaluate divesture options
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16800,16800,Develop B2B strategy
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16801,16801,Develop service as a product strategy
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16802,16802,Develop B2C strategy
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16803,16803,Develop partner/alliance strategy
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16805,16805,Develop merger/demerger/acquisition/exit strategy
@@ -1081,17 +1179,19 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16814,16814,Derive
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16815,16815,Define post launch support model
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16817,16817,Provide warranty-related recommendations
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16818,16818,"Design and manage product data, design, and bill of materials"
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16819,16819,Design for manufacturing
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16820,16820,Design for product servicing
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16821,16821,Design for re-manufacturing
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16822,16822,Review product troubleshooting methodology
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16823,16823,Design for product upgrades
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16824,16824,Develop plan for new product/service development and introduction/launch
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16826,16826,Review infringement of patents and copyrights
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16827,16827,Determine patent and copyright needs
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16848,16848,Develop marketing communication strategy
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16849,16849,Develop customer communication calendar
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16850,16850,Define public relations (PR) strategy
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16851,16851,Define direct marketing strategy
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16853,16853,Identify new media for marketing communication
-https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16854,16854,Define new media communication strategy
-https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16855,16855,Define point of sale (POS) communication strategy
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16890,16890,Create and manage warranty rules/claim codes for products
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16893,16893,Determine and document warranty policies
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16905,16905,Define reverse logistics strategy
@@ -1104,6 +1204,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16958,16958,Manage
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16970,16970,Perform waste and hazardous goods management
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/17040,17040,Define the business concept and long-term vision
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/17041,17041,Maintain master production schedule
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/17042,17042,Plan distribution requirements
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/17043,17043,"Develop and manage human resources (HR) planning, policies, and strategies"
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/17045,17045,Develop and implement workforce strategy and policies
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/17046,17046,Develop competency management models
@@ -1121,6 +1222,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/17060,17060,Manage
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/17389,17389,Identify product/service bundling opportunities
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/17404,17404,Identify/perform cross-sell/up-sell activity
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/17462,17462,Manage business unit and function risk
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/17467,17467,Manage compliance
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/17468,17468,Establish compliance framework and policies
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/17469,17469,Develop enterprise compliance policies and procedures
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/17470,17470,Implement enterprise compliance activities
@@ -1151,6 +1253,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/17494,17494,Determ
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/17495,17495,Identify root cause(s)
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/17496,17496,Take corrective or preventative action
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/17497,17497,Close non-conformance
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/17498,17498,Implement and maintain the enterprise quality management system (EQMS)
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/17499,17499,Define the quality strategy
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/17500,17500,"Plan and deploy the EQMS scope, targets, and goals"
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/17501,17501,"Identify core EQMS processes, controls, and metrics"
@@ -1172,6 +1275,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/18116,18116,Develo
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/18126,18126,Provide customer feedback to product management on customer service experience
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/18129,18129,Assess adequacy of insurance coverage
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/18130,18130,Manage product copy
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/18627,18627,Define communication guidelines and mechanisms
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/18629,18629,Establish partner and alliance agreements
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/18641,18641,Provide marketing materials to sales partners/alliances
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/18916,18916,Communicate strategies internally and externally
@@ -1192,6 +1296,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19220,19220,Develo
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19221,19221,Obtain construction permissions
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19222,19222,Design assets
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19223,19223,Plan construction resources
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19224,19224,Manage asset construction
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19225,19225,Monitor work performance
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19226,19226,Undertake construction quality control
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19227,19227,Create work and asset records
@@ -1207,6 +1312,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19239,19239,Plan a
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19240,19240,Develop maintenance strategies
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19241,19241,Specify maintenance policies
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19242,19242,Identify work management tasks & priorities
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19243,19243,Conduct resource planning
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19244,19244,Create work plans
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19245,19245,Manage asset maintenance
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19246,19246,Schedule maintenance work
@@ -1239,6 +1345,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19517,19517,Develo
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19518,19518,Establish retail and wholesale distribution goals
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19519,19519,Establish direct supply customer goals
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19520,19520,Develop overall trading strategy and measurement approach
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19521,19521,Define objectives
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19522,19522,Define evaluation criteria
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19523,19523,Assess and analyze long term market dynamics
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19524,19524,Develop possible strategies
@@ -1268,7 +1375,9 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19547,19547,Calcul
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19548,19548,Determine other carbon margins and costs
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19549,19549,Calculate P&L on certificate trading
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19550,19550,"Review supply, production, distribution and materials strategies"
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19551,19551,Define standard operating procedures
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19552,19552,Define support utilities strategy
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19553,19553,Collaborate with regulators
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19554,19554,Forecast equity additives production and availability
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19555,19555,Determine product storage facility requirements
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19556,19556,Calculate hydrocarbon/product requirements
@@ -1276,11 +1385,13 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19557,19557,Calcul
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19558,19558,Establish storage management constraints
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19560,19560,Establish in-house and contract certified laboratory for fuel quality analysis
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19561,19561,Manage volume of products delivered
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19562,19562,Manage support utilities
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19563,19563,Model and simulate plant
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19564,19564,Manage waste products and hazardous materials
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19565,19565,Optimize production and yield
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19566,19566,Monitor and optimize production process
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19567,19567,Automate and control plant
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19568,19568,Perform advanced process control
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19569,19569,Perform real-time optimization
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19570,19570,Manage plant alarms and alerts
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19571,19571,Report quality and volumes to regulatory agencies as required
@@ -1292,6 +1403,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19578,19578,Execut
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19579,19579,Manage foreign exchange market data
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19580,19580,Determine foreign exchange exposure for all currencies
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19581,19581,Determine foreign exchange hedge requirements in accordance with risk policy
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19582,19582,Execute foreign exchange trades
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19583,19583,Manage foreign exchange balance sheet risk
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19584,19584,Determine current customer exposures and limit exceptions
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19585,19585,Resolve customer exposure limit violations
@@ -1310,6 +1422,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19597,19597,Compil
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19598,19598,Measure product quality
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19599,19599,Establish HSSE organizational structure and resources
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19600,19600,"Establish supporting agreements with local, regional and specialized for HSSE support"
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19601,19601,Manage HSSE documents and records
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19602,19602,Develop and manage HSSE communications
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19603,19603,Develop and manage location awareness HSSE program
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19604,19604,Develop and manage location awareness for emissions monitoring/control program
@@ -1323,27 +1436,33 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19611,19611,Reconc
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19646,19646,Carry out post launch analytics to test the acceptability in the market
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19647,19647,Apply data and analytics to review supply chain methodologies
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19669,19669,Generate new product/service concepts
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19696,19696,Govern and manage product/service development program
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19697,19697,Define product technical documentation management requirements
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19698,19698,Generate and define new product/service ideas
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19941,19941,Conduct mandatory and elective reviews
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19945,19945,Identify competitors
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19946,19946,Capture customer needs and wants
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19947,19947,Assess customer needs and wants
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19948,19948,Analyze internal operations
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19949,19949,Define the strategic vision
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19950,19950,Develop global support strategy
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19951,19951,Develop shared services strategy
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19952,19952,Develop innovation strategy and framework
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19953,19953,Identify organizational goals
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19954,19954,Establish baseline metrics
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19955,19955,Monitor performance against goals
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19956,19956,Analyze business unit strategies
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19957,19957,Identify core competency for each business unit
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19958,19958,Refine business unit strategies in support of company strategy
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19959,19959,Develop customer experience strategy
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19960,19960,Assess customer experience
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19961,19961,Identify and review customer touchpoints
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19962,19962,Assess customer experience across touchpoints
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19963,19963,Perform root cause analysis of problematic customer experiences
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19964,19964,Design customer experience
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19965,19965,Create customer journey maps
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19966,19966,Define single view of the customer for the organization
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19968,19968,Validate with customers
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19969,19969,Align experience with brand values and business strategies
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19970,19970,Develop content strategy
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19971,19971,Design customer experience support structure
@@ -1352,6 +1471,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19973,19973,Identi
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19974,19974,Develop customer experience roadmap to develop and implement defined capabilities
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19975,19975,Identify strategic priorities
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19976,19976,Develop strategic initiatives based on business/customer value
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19977,19977,Review with stakeholders
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19978,19978,Determine business value for each strategic priority
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19979,19979,Determine the customer value for each strategic priority
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19980,19980,Prioritize strategic initiatives
@@ -1364,7 +1484,6 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19986,19986,Gather
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19987,19987,Analyze new product/service ideas and requirements
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19988,19988,Evaluate new product/service inputs and requirements
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19989,19989,Formulate new product/service concepts
-https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19990,19990,Define product/service development requirements
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19991,19991,Define basic functional requirements
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19992,19992,Develop user experience requirements
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19993,19993,Design and prototype products and services
@@ -1375,10 +1494,13 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19997,19997,Prepar
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19998,19998,Validate launch procedures
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19999,19999,Establish pricing targets
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20000,20000,Define and manage channel strategy
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20001,20001,Determine channels to be supported
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20003,20003,Identify required channel capabilities
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20004,20004,Orchestrate seamless customer experience across supported channels
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20005,20005,Develop and manage execution roadmap
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20006,20006,Analyze and manage channel performance
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20007,20007,Define customer loyalty program
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20008,20008,Develop and manage marketing plans
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20009,20009,Understand resource requirements for each product/service and delivery channel/method
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20010,20010,Develop and manage promotional activities
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20011,20011,Manage opportunity pipeline
@@ -1412,8 +1534,8 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20038,20038,Review
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20039,20039,Define service delivery workplace layout and infrastructure
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20040,20040,Manage service delivery resources
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20041,20041,Manage service delivery resource demand
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20042,20042,Monitor pipeline
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20043,20043,Develop baseline forecasts
-https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20044,20044,Collaborate with customers
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20045,20045,Develop consensus forecast
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20046,20046,Determine availability of skills to deliver on current and forecast customer orders
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20047,20047,Monitor activity against forecast and revise forecast
@@ -1450,9 +1572,11 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20077,20077,Comple
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20078,20078,Conduct service delivery/project review and evaluate success
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20079,20079,Complete/finalize financial management activities
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20080,20080,Confirm delivery according to contract terms
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20081,20081,Release resources
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20082,20082,Manage service delivery completion
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20083,20083,Harvest knowledge
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20084,20084,Archive records and update systems
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20085,20085,Manage Customer Service
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20086,20086,Define customer service requirements across the enterprise
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20087,20087,Define customer service experience
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20088,20088,Define and manage customer service channel strategy
@@ -1460,14 +1584,18 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20089,20089,Define
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20090,20090,Agree on warranty responsibilities with suppliers
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20091,20091,Define warranty related offerings for customers
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20092,20092,Develop recall strategy
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20094,20094,Process returns
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20095,20095,Process return and record reason
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20096,20096,Receive warranty claim
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20097,20097,Investigate warranty issues
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20098,20098,Define issue
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20099,20099,Investigate issue/perform root cause analysis
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20100,20100,Receive investigation result/recommendation for corrective action
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20101,20101,Determine responsible party
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20102,20102,Manage pre-authorizations
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20103,20103,Notify originator of approve/reject decision
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20104,20104,Authorize payment
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20105,20105,Close claim
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20106,20106,Manage supplier recovery
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20107,20107,Create supplier recovery claims
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20108,20108,Negotiate recoveries with suppliers
@@ -1507,6 +1635,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20145,20145,Assign
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20146,20146,Report on change
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20147,20147,Evaluate process performance
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20148,20148,Collect performance data
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20593,20593,Develop and manage pricing
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20595,20595,Evaluate customer service operations and customer satisfaction
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20599,20599,"Manage employee on-boarding, development, and training"
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20604,20604,Publish accounting policies
@@ -1527,6 +1656,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20618,20618,Manage
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20619,20619,Define future IT services
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20620,20620,Determine  IT performance indicators
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20621,20621,Create IT marketing messages
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20622,20622,Create IT service marketing plan
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20623,20623,Provide IT transformation guidance
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20624,20624,Develop IT transformation plans
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20625,20625,Collect IT customer requirements
@@ -1538,8 +1668,10 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20630,20630,Suppor
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20631,20631,Develop transformation roadmap
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20632,20632,Develop and manage IT service levels
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20633,20633,Understand IT service requirements
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20634,20634,Forecast IT service demand
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20635,20635,Maintain IT services catalog
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20636,20636,Define service level agreement
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20637,20637,Maintain IT customer contracts
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20638,20638,Negotiate and establish service level agreements
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20640,20640,Develop and maintain improvement processes
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20641,20641,Manage IT customer relationships
@@ -1564,6 +1696,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20660,20660,Manage
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20661,20661,Establish and validate IT value criteria
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20662,20662,Determine IT portfolio investment balance
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20663,20663,Evaluate  proposed IT investment projects
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20664,20664,Prioritize IT projects
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20665,20665,Align IT resources to strategic priorities
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20667,20667,Align IT portfolio to business objectives
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20668,20668,Define and maintain enterprise architecture
@@ -1571,6 +1704,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20670,20670,Create
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20671,20671,Establish and operate enterprise architecture governance
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20672,20672,Research technologies to innovate IT services and solutions
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20673,20673,Provide input to definition and prioritization of IT projects
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20674,20674,Define IT service management strategy
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20675,20675,Establish  IT service management strategy and goals
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20676,20676,Identify  IT service operating and process requirements
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20677,20677,Define IT service catalog
@@ -1578,10 +1712,13 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20678,20678,Establ
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20679,20679,Define and implement IT service management
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20680,20680,Define and deploy support service management process tools and methods
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20681,20681,Monitor and report IT performance
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20682,20682,Control IT management system
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20683,20683,Determine IT performance measures
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20684,20684,Define IT control points and assurance procedures governance model
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20685,20685,Monitor and analyze overall IT performance
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20686,20686,Monitor and analyze IT financial performance
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20687,20687,Monitor and analyze IT value and benefits
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20688,20688,Optimize IT resource allocation
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20689,20689,Manage IT projects and services interdependencies
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20690,20690,Report  IT service and project performance
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20692,20692,"Select, deploy, and operate IT performance analytics tools"
@@ -1600,7 +1737,9 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20705,20705,Develo
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20706,20706,Develop and manage IT resilience and risk
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20707,20707,"Develop IT compliance, risk, and security strategy"
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20708,20708,Determine and evaluate IT regulatory and audit requirements
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20709,20709,Establish IT risk tolerance
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20710,20710,Establish risk ownership
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20711,20711,Establish and maintain risk management roles
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20712,20712,Establish compliance objectives
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20713,20713,Identify and evaluate IT risk
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20714,20714,Evaluate  IT-related risks resiliency
@@ -1617,9 +1756,11 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20724,20724,Create
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20725,20725,Develop and deploy risk management training
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20726,20726,Establish risk reporting capabilities and responsibilities
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20727,20727,Establish communication standards
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20728,20728,Conduct IT risk and threat assessments
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20729,20729,Monitor and manage IT activity risk
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20730,20730,"Identify, supervise and monitor IT risk mitigation measures"
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20731,20731,Plan and manage IT continuity
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20732,20732,Evaluate IT continuity
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20733,20733,Identify IT continuity gaps
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20734,20734,Manage IT business continuity
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20735,20735,"Develop and manage IT security, privacy, and data protection"
@@ -1652,6 +1793,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20761,20761,Audit 
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20762,20762,Respond to IT information security and network breaches
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20763,20763,Conduct penetration testing
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20764,20764,Audit integration of user identity and authorization systems
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20765,20765,Manage information
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20766,20766,Define business information and analytics strategy
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20767,20767,"Establish data, information, and analytic objectives"
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20768,20768,"Establish data, information, and analytic governance"
@@ -1693,6 +1835,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20803,20803,Identi
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20804,20804,Promote adoption of existing service/solution architecture
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20805,20805,Develop and maintain service/solution architectures
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20806,20806,Assess IT service/solution architecture conformance
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20807,20807,Manage architectural exceptions
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20808,20808,Execute IT service/solution creation and testing
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20809,20809,Execute IT service/solution development lifecycle
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20810,20810,Assess and validate IT service/solution requirements
@@ -1704,6 +1847,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20815,20815,Bundle
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20816,20816,Manage service/solution process exceptions
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20817,20817,Perform service/solution maintenance and testing
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20818,20818,Execute IT service/solution maintenance lifecycle
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20819,20819,Assess IT remediation
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20820,20820,Modify service/solution design
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20821,20821,Perform IT service/solution remediation
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20822,20822,Manage service/solution operations
@@ -1735,6 +1879,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20847,20847,Docume
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20848,20848,Implement technology solutions
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20849,20849,Confirm hardware/software operational status
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20850,20850,Confirm operational availability
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20851,20851,Execute internal IT implementation plan
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20852,20852,Confirm implementation completion
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20853,20853,Implement software change/release
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20854,20854,Perform post-installation testing
@@ -1758,12 +1903,14 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20871,20871,Determ
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20872,20872,Define IT service delivery sourcing strategy
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20873,20873,Define and develop service support strategy
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20874,20874,Assess business objectives and IT service support delivery
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20875,20875,Define IT service support portfolio
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20876,20876,Create and maintain IT support model
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20877,20877,Develop IT support service sourcing strategy
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20878,20878,Establish support service framework
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20879,20879,Provide service support tools and technology
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20880,20880,Plan and manage service delivery control
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20881,20881,Plan operational activities for IT service delivery
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20882,20882,Schedule service delivery resources
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20883,20883,Maintain/optimize batch job schedule
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20884,20884,Schedule change/release windows
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20885,20885,Schedule/optimize backup and archive activities
@@ -1800,6 +1947,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20916,20916,Perfor
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20917,20917,Install/configure/upgrade infrastructure components
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20918,20918,Maintain IT asset records
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20919,20919,Administer IT licenses/user agreements
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20920,20920,Provide IT infrastructure service and capabilities
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20921,20921,Operate IT user support
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20922,20922,Triage IT issues/requests
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20923,20923,Provide IT resolution capabilities
@@ -1807,6 +1955,8 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20925,20925,Manage
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20926,20926,Escalate IT requests
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20927,20927,Resolve IT issues/requests
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20928,20928,Execute IT continuity and recovery action
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20929,20929,Manage corporate credit cards
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20930,20930,Establish corporate credit card policies and approval limits
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20931,20931,Process corporate credit card requests
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20932,20932,Order corporate credit cards
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20933,20933,Manage corporate credit card accounts
@@ -1826,6 +1976,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20946,20946,Assemb
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20947,20947,Secure appropriate approvals
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20948,20948,Identify integration points with existing models
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20949,20949,Adopt the business model
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20950,20950,Maintain business models
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20951,20951,Establish business model maintenance parameters
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20952,20952,Accept business model feedback parameters
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20953,20953,Prioritize and manage incoming feedback
@@ -1841,6 +1992,7 @@ https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20962,20962,Analyz
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20963,20963,Report on data
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20964,20964,Identify remedial actions
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20965,20965,Design and implement KM capabilities
+https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20966,20966,Design resource model for KM approaches
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20967,20967,Leverage and enhance IT for KM approaches
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20968,20968,Develop measures
 https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20969,20969,Evolve and sustain KM capabilities

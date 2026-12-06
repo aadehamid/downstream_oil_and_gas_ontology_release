@@ -64,3 +64,56 @@ def test_workbook_rejects_incomplete_and_duplicate_rows(row, message):
     assert checked_rows(iter([header, (None, None, None), first])) == [first]
     with pytest.raises(ValueError, match=message):
         checked_rows(iter([header, first, row]))
+
+
+def test_review_records_identify_real_pairs_and_edition_scoped_departures():
+    from rdflib import Namespace
+
+    project = REPO / "ds_business_process"
+    core = Graph().parse(project / "ontology/core/core.ttl")
+    edition = Graph().parse(OUTPUT)
+    reviewed = Graph().parse(project / "regression/fixtures/apqc-review.ttl")
+    review = Namespace("https://example.org/dsbp/apqc-review/")
+    dsbp = Namespace("https://w3id.org/ds-bp/ontology/")
+    decision = Namespace(str(dsbp) + "apqc-mapping-decision/")
+    seen = set()
+    for record in reviewed.subjects(RDF.type, RDF.Statement):
+        process = reviewed.value(record, RDF.subject, any=False)
+        element = reviewed.value(record, RDF.object, any=False)
+        outcome = reviewed.value(record, review.outcome, any=False)
+        assert (process, element) not in seen
+        seen.add((process, element))
+        assert reviewed.value(record, RDF.predicate, any=False) == DCTERMS.references
+        assert (process, DCTERMS.references, element) in core
+        assert (element, DCTERMS.isPartOf, EDITION) in edition
+        assert reviewed.value(record, DCTERMS.isPartOf, any=False) == EDITION
+        assert str(reviewed.value(record, DCTERMS.description, any=False) or "").strip()
+        assert str(reviewed.value(record, DCTERMS.bibliographicCitation, any=False) or "").strip()
+        notes = " ".join(str(note) for note in core.objects(process, SKOS.editorialNote))
+        if outcome == decision.adopted:
+            assert set(core.objects(process, DCTERMS.references)) == {element}
+            assert (process, dsbp.apqcMappingDecision, decision.adopted) in core
+        elif outcome == review["comparison-only"]:
+            assert "genuine comparative anchor" in notes
+        else:
+            assert outcome == review.disqualified
+            assert "false-direction match" in notes or "unrelated IT candidate" in notes
+    assert seen
+
+    register = (project / "registers/decision-register.md").read_text(encoding="utf-8")
+    for record in reviewed.subjects(RDF.type, review.Boundary):
+        process = reviewed.value(record, DCTERMS.subject, any=False)
+        outcome = reviewed.value(record, review.outcome, any=False)
+        assert (process, RDF.type, SKOS.Concept) in core
+        assert reviewed.value(record, DCTERMS.isPartOf, any=False) == EDITION
+        basis = reviewed.value(record, DCTERMS.bibliographicCitation, any=False)
+        assert basis
+        if outcome == review["hierarchy-departure"]:
+            for number in str(basis).split(" and "):
+                assert f"| {number} |" in register
+        else:
+            assert outcome in {decision.rejected, decision["no-candidate"]}
+            element = reviewed.value(record, DCTERMS.references, any=False)
+            assert (process, DCTERMS.references, element) in core
+            assert (element, DCTERMS.isPartOf, EDITION) in edition
+            assert (process, dsbp.apqcMappingDecision, outcome) in core

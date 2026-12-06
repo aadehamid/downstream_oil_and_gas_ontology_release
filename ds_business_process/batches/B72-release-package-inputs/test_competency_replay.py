@@ -67,6 +67,8 @@ def test_apqc_queries_distinguish_coverage_from_audit_references():
         @prefix mod: <https://w3id.org/ds-bp/ontology/modules/> .
         @prefix src: <https://w3id.org/ds-bp/ontology/source/> .
         @prefix decision: <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/> .
+        @prefix review: <https://example.org/dsbp/apqc-review/> .
+        @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
         @prefix kind: <https://w3id.org/ds-bp/ontology/concept-kind/> .
         @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
         @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -74,11 +76,11 @@ def test_apqc_queries_distinguish_coverage_from_audit_references():
         @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
         mod:core a owl:Ontology .
         ex:comparison a skos:Concept ; skos:inScheme mod:core ; dsbp:taxonomyLevel 2 ;
-            dcterms:references ex:matched, ex:otherEdition ;
+            dcterms:references ex:matched, ex:gap, ex:otherEdition ;
             dsbp:apqcMappingDecision decision:review-link .
         ex:rejected a skos:Concept ; skos:inScheme mod:core ; dsbp:taxonomyLevel 2 ;
             dcterms:references ex:gap ; dsbp:apqcMappingDecision decision:rejected ;
-            dcterms:provenance "Different scope"@en .
+            skos:changeNote "Batch change history"@en ; skos:editorialNote "Unrelated note"@en .
         ex:withoutNote a skos:Concept ; skos:inScheme mod:core ; dsbp:taxonomyLevel 3 ;
             dsbp:apqcMappingDecision decision:no-candidate .
         ex:asserted a skos:Concept ; skos:inScheme mod:core ; dsbp:taxonomyLevel 2 ;
@@ -98,19 +100,40 @@ def test_apqc_queries_distinguish_coverage_from_audit_references():
             dcterms:identifier "3" ; rdfs:label "Close match"@en .
         ex:otherEdition a dcterms:BibliographicResource ; dcterms:isPartOf ex:anotherEdition ;
             dcterms:identifier "4" ; rdfs:label "Other edition"@en .
+        ex:pair a rdf:Statement ; rdf:subject ex:comparison ; rdf:predicate dcterms:references ;
+            rdf:object ex:matched ; dcterms:isPartOf src:apqc-pcf-7.2.2 ;
+            review:outcome review:comparison-only ; dcterms:description "Same scope"@en .
+        ex:wrongEditionPair a rdf:Statement ; rdf:subject ex:comparison ; rdf:predicate dcterms:references ;
+            rdf:object ex:gap ; dcterms:isPartOf ex:anotherEdition ;
+            review:outcome review:comparison-only ; dcterms:description "Elsewhere"@en .
+        ex:rejectedDecision a review:Boundary ; dcterms:subject ex:rejected ; dcterms:isPartOf src:apqc-pcf-7.2.2 ;
+            dcterms:references ex:gap ; review:outcome decision:rejected ;
+            dcterms:bibliographicCitation "Decision record"@en ; dcterms:description "Different scope"@en .
+        ex:recordWithoutNote a review:Boundary ; dcterms:subject ex:withoutNote ; dcterms:isPartOf src:apqc-pcf-7.2.2 ;
+            review:outcome decision:no-candidate ; dcterms:bibliographicCitation "Edition review"@en .
+        ex:wrongEditionBoundary a review:Boundary ; dcterms:subject ex:comparison ; dcterms:isPartOf ex:anotherEdition ;
+            review:outcome decision:rejected ; dcterms:bibliographicCitation "Other edition review"@en .
+        ex:missingEditionElement a review:Boundary ; dcterms:subject ex:comparison ; dcterms:isPartOf src:apqc-pcf-7.2.2 ;
+            review:outcome decision:rejected ; dcterms:bibliographicCitation "Wrong candidate"@en ;
+            dcterms:references ex:otherEdition .
     """, format="turtle")
     fixture = Namespace("https://example.org/apqc-control/")
     decision = Namespace("https://w3id.org/ds-bp/ontology/apqc-mapping-decision/")
+    review = Namespace("https://example.org/dsbp/apqc-review/")
     expected = {
         "q11-apqc-references": {
-            (fixture.comparison, fixture.matched, Literal("1"), DCTERMS.references, decision["review-link"]),
-            (fixture.rejected, fixture.gap, Literal("2"), DCTERMS.references, decision.rejected),
-            (fixture.asserted, fixture.close, Literal("3"), SKOS.closeMatch, None),
+            (fixture.comparison, fixture.matched, Literal("1"), DCTERMS.references, decision["review-link"],
+             review["comparison-only"]),
+            (fixture.comparison, fixture.gap, Literal("2"), DCTERMS.references, decision["review-link"], None),
+            (fixture.rejected, fixture.gap, Literal("2"), DCTERMS.references, decision.rejected, None),
+            (fixture.asserted, fixture.close, Literal("3"), SKOS.closeMatch, None, None),
         },
         "q11b-apqc-no-counterpart": {(fixture.gap, Literal("2"), Literal("Audit history", lang="en"))},
         "q12-apqc-divergence": {
-            (fixture.rejected, decision.rejected, DCTERMS.provenance, Literal("Different scope", lang="en")),
-            (fixture.withoutNote, decision["no-candidate"], None, None),
+            (fixture.rejected, decision.rejected, fixture.gap, Literal("Decision record", lang="en"),
+             Literal("Different scope", lang="en")),
+            (fixture.withoutNote, decision["no-candidate"], None, Literal("Edition review", lang="en"),
+             Literal("No edition-specific reason recorded.", lang="en")),
         },
     }
     for question, rows in expected.items():
@@ -118,6 +141,9 @@ def test_apqc_queries_distinguish_coverage_from_audit_references():
         actual = list(graph.query(query))
         assert len(actual) == len(rows)
         assert set(actual) == rows
+        graph.remove((URIRef(replay.build_index.MODULE_NAMESPACE + "core"), RDF.type, OWL.Ontology))
+        assert not list(graph.query(query))
+        graph.add((URIRef(replay.build_index.MODULE_NAMESPACE + "core"), RDF.type, OWL.Ontology))
 
 
 def test_wording_publication_does_not_share_its_landing_page_with_a_copy():

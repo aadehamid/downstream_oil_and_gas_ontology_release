@@ -23,7 +23,7 @@
       "q11b-apqc-no-counterpart",
       "q12-apqc-divergence"
     ],
-    "fixtures": ["batches/B82-apqc-coverage/apqc-elements.ttl"]
+    "fixtures": ["batches/B82-apqc-coverage/apqc-elements.ttl", "regression/fixtures/apqc-review.ttl"]
   },
   "raci": {
     "modules": [
