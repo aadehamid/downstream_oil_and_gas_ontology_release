@@ -180,11 +180,11 @@ def test_final_audit_checks_committed_targets_for_migrations_and_supersessions(t
     artifact.parent.mkdir()
     artifact.write_text("successor")
     rows = [row("one", target), row("two", target, "superseded", "excluded")]
-    assert builder.audit(rows, {"one", "two"}, tmp_path, tracked_targets=set())[2] == [
-        f"Target not recorded at the source commit: one -> {target}",
-        f"Target not recorded at the source commit: two -> {target}",
+    assert builder.audit(rows, {"one", "two"}, tmp_path, source_tree={})[2] == [
+        f"Target is not a regular file at the source commit: one -> {target}",
+        f"Target is not a regular file at the source commit: two -> {target}",
     ]
-    assert not builder.audit(rows, {"one", "two"}, tmp_path, tracked_targets={target})[2]
+    assert not builder.audit(rows, {"one", "two"}, tmp_path, source_tree={target: (b"100644", b"blob", b"id")})[2]
 
 
 @pytest.mark.parametrize("state", ("inventory", "unapproved", "stale", "approved"))
@@ -197,10 +197,14 @@ def test_file_map_requires_the_exact_approved_exclusions_only_at_final_cut(
     release.mkdir()
     target = "current.txt"
     (tmp_path / target).write_text("current")
+    alias = "releases/core/core.ttl"
+    resolved_target = "releases/core/1.0.0-rc.2/core.ttl"
+    (release / resolved_target).parent.mkdir(parents=True)
+    (release / resolved_target).write_text("verified package")
     rows = [
         row("unchanged", target),
         row("archived", "", "exclude", "excluded"),
-        row("superseded", target, "superseded", "excluded"),
+        row("superseded", alias, "superseded", "excluded"),
     ]
     shard = migration / "test-files.csv"
     builder.write_map(shard, rows)
@@ -210,15 +214,16 @@ def test_file_map_requires_the_exact_approved_exclusions_only_at_final_cut(
     expected = (
         b"path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like\n"
         b"archived,exclude,excluded,,Tested predecessor disposition.,Release criterion.,,,,\n"
-        b"superseded,superseded,excluded,current.txt,Tested predecessor disposition.,Release criterion.,,,,\n"
+        b"superseded,superseded,excluded,releases/core/1.0.0-rc.2/core.ttl,Tested predecessor disposition.,Release criterion.,,,,\n"
     )
-    committed = expected.replace(b"Tested predecessor disposition.", b"Different rationale.", 1) \
-        if state == "stale" else expected
+    committed = expected.replace(resolved_target.encode(), alias.encode()) if state == "stale" else expected
     def git(repo, *args):
         if args == ("rev-parse", "HEAD"):
             return b"source-commit"
         if args == ("status", "--porcelain", "--untracked-files=no"):
             return b""
+        if args == ("rev-parse", "--verify", "--end-of-options", "source-commit^{commit}"):
+            return b"source-commit"
         pytest.fail(f"Unexpected Git call: {args}")
 
     reads = []
@@ -232,9 +237,9 @@ def test_file_map_requires_the_exact_approved_exclusions_only_at_final_cut(
     monkeypatch.setattr(builder, "REPO", tmp_path)
     monkeypatch.setattr(builder, "PROJECT", project)
     monkeypatch.setattr(builder, "baseline_git", git)
-    monkeypatch.setattr(builder, "tree_paths", lambda repo, ref: tracked)
+    monkeypatch.setattr(builder, "tree_entries", lambda repo, ref: {path: (b"100644", b"blob", b"id") for path in tracked})
     monkeypatch.setattr(builder, "baseline_modes", lambda repo: {item["path"]: b"100644" for item in rows})
-    monkeypatch.setattr(builder, "indexed_targets", lambda *a, **kw: ({}, False, b"index"))
+    monkeypatch.setattr(builder, "indexed_targets", lambda *a, **kw: ({alias: resolved_target}, False, b"index"))
     for name in ("verified_viewer_targets", "verified_skill_targets", "verified_intake_targets"):
         monkeypatch.setattr(builder, name, lambda *a, **kw: {})
 
@@ -285,6 +290,67 @@ def test_committed_migration_ledger_ignores_working_bytes_and_repository_environ
         builder.verify_commit(tmp_path, tree)
 
 
+def test_final_targets_use_committed_bytes_and_git_modes(tmp_path, monkeypatch):
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    old = tmp_path / "old.txt"
+    old.write_bytes(b"frozen\n")
+    builder.baseline_git(tmp_path, "add", "old.txt")
+    identity = ("-c", "user.name=Test", "-c", "user.email=test@example.org")
+    builder.baseline_git(tmp_path, *identity, "commit", "-qm", "predecessor")
+    monkeypatch.setattr(builder, "BASELINE", builder.baseline_git(tmp_path, "rev-parse", "HEAD").decode().strip())
+    successor = tmp_path / "successor.txt"
+    successor.write_bytes(old.read_bytes())
+    builder.baseline_git(tmp_path, "add", "successor.txt")
+    blob = builder.baseline_git(tmp_path, "rev-parse", ":successor.txt").decode().strip()
+    builder.baseline_git(tmp_path, "update-index", "--add", "--cacheinfo", f"120000,{blob},fake-link")
+    builder.baseline_git(tmp_path, "update-index", "--chmod=+x", "successor.txt")
+    builder.baseline_git(tmp_path, *identity, "commit", "-qm", "successor")
+    source = builder.tree_entries(tmp_path, "HEAD")
+    successor.write_bytes(b"unreviewed working contents")
+    (tmp_path / "fake-link").write_bytes(old.read_bytes())
+    as_is = row("old.txt", "successor.txt", "migrate-as-is", "as-is")
+    assert builder.audit([as_is], {"old.txt"}, tmp_path, source_tree=source)[2] == []
+    assert builder.audit([as_is], {"old.txt"}, tmp_path, source_tree=source,
+                         predecessor_modes={"old.txt": b"100644"})[2] == [
+        "As-is target changes the predecessor's Git file mode: old.txt",
+    ]
+    link = row("old.txt", "fake-link")
+    assert builder.audit([link], {"old.txt"}, tmp_path, source_tree=source)[2] == [
+        "Target is not a regular file at the source commit: old.txt -> fake-link",
+    ]
+
+
+def test_final_skill_bundle_uses_the_committed_receipt(tmp_path):
+    repo = tmp_path / "source"
+    repo.mkdir()
+    subprocess.run(["git", "init", "-q", str(repo)], check=True)
+    path = "skills/demo/SKILL.md"
+    bundle = tmp_path / "bundle"
+    skill = bundle / path
+    assembled_receipt = bundle / "migration/skills-source.json"
+    committed_receipt = repo / builder.SKILL_RECEIPT
+    for item in (skill, committed_receipt, assembled_receipt):
+        item.parent.mkdir(parents=True, exist_ok=True)
+
+    def edit(content):
+        skill.write_bytes(content)
+        receipt = json.dumps({"preview": False, "files": [{
+            "path": path, "mode": "100644", "sha256": hashlib.sha256(content).hexdigest(),
+        }]}).encode()
+        for item in (committed_receipt, assembled_receipt):
+            item.write_bytes(receipt)
+
+    edit(b"committed skill")
+    builder.baseline_git(repo, "add", builder.SKILL_RECEIPT)
+    builder.baseline_git(repo, "-c", "user.name=Test", "-c", "user.email=test@example.org",
+                         "commit", "-qm", "committed receipt")
+    commit = builder.baseline_git(repo, "rev-parse", "HEAD").decode().strip()
+    assert builder.verified_skill_targets(bundle, repo, commit) == {path: "100644"}
+    edit(b"altered after commit")
+    with pytest.raises(ValueError, match="assembled skill receipt differs"):
+        builder.verified_skill_targets(bundle, repo, commit)
+
+
 def test_superseded_skill_records_the_verified_successor_path(tmp_path):
     assembled = tmp_path / "assembled"
     target = "skills/ontology/scripts/current.py"
@@ -299,19 +365,26 @@ def test_superseded_skill_records_the_verified_successor_path(tmp_path):
     assert resolved[0]["target_path"] == target
 
 
-def test_review_export_cannot_overwrite_owner_record_with_a_case_variant(tmp_path, monkeypatch, capsys):
-    monkeypatch.setattr(builder, "REPO", tmp_path)
+@pytest.mark.parametrize("relative", [
+    "ds_business_process/migration/OWNER-APPROVED-EXCLUSIONS.CSV",
+    "ds_business_process/migration/SKILLS-SOURCE.JSON",
+    "ds_business_process/migration/NEW-files.CSV",
+    "ds_business_process/ontology/core/Core.ttl",
+    "release/releases/catalog.ttl",
+    "alternate.txt",
+])
+def test_review_export_cannot_overwrite_inputs(tmp_path, monkeypatch, relative):
     monkeypatch.setattr(builder, "PROJECT", tmp_path / "ds_business_process")
-    destination = tmp_path / builder.APPROVED_EXCLUSIONS
-    destination.parent.mkdir(parents=True)
-    destination.write_text("owner record")
-    monkeypatch.setattr(sys, "argv", ["build_files_map.py", "--inventory", "--exclusions-out",
-                                     str(destination.with_name(destination.name.upper()))])
-    with pytest.raises(SystemExit) as error:
-        builder.main()
-    assert error.value.code == 2
-    assert "separately from their input files" in capsys.readouterr().err
-    assert destination.read_text() == "owner record"
+    output = tmp_path / relative
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text("input evidence")
+    release = tmp_path / "release"
+    release.mkdir(exist_ok=True)
+    tracked = {"ds_business_process/ontology/core/core.ttl"}
+    rows = [row("legacy.txt", "alternate.txt")]
+    with pytest.raises(ValueError, match="input files|protected input|migration ledger|tracked source|migration successor"):
+        builder.protect_map_output(output, tmp_path, release, None, tracked, rows, review=True)
+    assert output.read_text() == "input evidence"
 
 
 @pytest.mark.parametrize("replace_fails", (False, True))
@@ -357,11 +430,11 @@ def test_viewer_migration_requires_a_verified_release_output(tmp_path):
     saved.parent.mkdir(parents=True)
     saved.write_text("verified release page")
     rows = [row(output, tracked, kind="rebuilt")]
-    assert builder.audit(rows, {output}, tmp_path, release, tracked_targets={tracked})[2] == [
+    assert builder.audit(rows, {output}, tmp_path, release, source_tree={tracked: (b"100644", b"blob", b"id")})[2] == [
         f"Missing or unsafe target: {output} -> {tracked}",
     ]
     resolved, missing, findings = builder.audit(
-        rows, {output}, tmp_path, release, {output: output}, tracked_targets=set())
+        rows, {output}, tmp_path, release, {output: output}, source_tree={})
     assert not missing and not findings
     assert resolved[0]["target_path"] == output
     rows[0]["target_path"] = "draft/index.html"
@@ -378,7 +451,7 @@ def test_unrelated_predecessor_cannot_claim_reserved_release_output(tmp_path, ta
     local.write_text("unverified working copy")
     old = "legacy/live-store-result.json"
     assert any("Target is reserved" in finding for finding in
-               builder.audit([row(old, target, kind="rebuilt")], {old}, tmp_path, tracked_targets={target})[2])
+               builder.audit([row(old, target, kind="rebuilt")], {old}, tmp_path, source_tree={target: (b"100644", b"blob", b"id")})[2])
 
 
 def test_verifier_refuses_to_credit_partial_or_stale_viewers(tmp_path, monkeypatch):
@@ -418,7 +491,7 @@ def test_related_migration_cannot_use_unverified_source_copies(tmp_path, target)
     saved.parent.mkdir(parents=True)
     saved.write_text("unverified source copy")
     rows = [row("old-tool", target, "superseded", "excluded")]
-    assert builder.audit(rows, {"old-tool"}, tmp_path, tracked_targets={target})[2] == [
+    assert builder.audit(rows, {"old-tool"}, tmp_path, source_tree={target: (b"100644", b"blob", b"id")})[2] == [
         f"Missing or unsafe target: old-tool -> {target}",
     ]
 

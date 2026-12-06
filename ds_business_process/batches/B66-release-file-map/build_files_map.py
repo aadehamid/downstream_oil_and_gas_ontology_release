@@ -18,6 +18,9 @@ PROJECT = HERE.parents[1]
 REPO = PROJECT.parent
 BASELINE = "ddf6b68b614c8ae5cdaeb935fe435562bf2678d0"
 APPROVED_EXCLUSIONS = "ds_business_process/migration/owner-approved-exclusions.csv"
+SKILL_RECEIPT = "ds_business_process/migration/skills-source.json"
+FILE_MAP = "ds_business_process/migration/files.csv"
+REGULAR_MODES = {b"100644", b"100755"}
 COLUMNS = (
     "path", "disposition", "kind", "target_path", "reason", "basis",
     "company_terms", "env_names", "old_ns_iris", "credential_like",
@@ -65,25 +68,27 @@ def committed_blob(repo, commit, path):
     entry = baseline_git(repo, "--literal-pathspecs", "ls-tree", "-z", commit, "--", path)
     metadata, separator, name = entry.rstrip(b"\0").partition(b"\t")
     mode, kind, blob = metadata.split() if separator else (None, None, None)
-    if name.decode("utf-8") != path or kind != b"blob" or mode not in {b"100644", b"100755"}:
+    if name.decode("utf-8") != path or kind != b"blob" or mode not in REGULAR_MODES:
         raise ValueError(f"Expected a committed regular file: {path}")
     return baseline_git(repo, "cat-file", "blob", blob.decode("ascii"))
 
 
+def tree_entries(repo, ref):
+    entries = {}
+    for entry in baseline_git(repo, "ls-tree", "-rz", ref).split(b"\0"):
+        if entry:
+            metadata, name = entry.split(b"\t", 1)
+            entries[name.decode("utf-8")] = tuple(metadata.split())
+    return entries
+
+
 def tree_paths(repo, ref):
-    raw = baseline_git(repo, "ls-tree", "-rz", "--name-only", ref)
-    return {path.decode("utf-8") for path in raw.split(b"\0") if path}
+    return set(tree_entries(repo, ref))
 
 
 def baseline_modes(repo):
     verify_commit(repo, BASELINE)
-    raw = baseline_git(repo, "ls-tree", "-rz", BASELINE)
-    modes = {}
-    for entry in raw.split(b"\0"):
-        if entry:
-            metadata, name = entry.split(b"\t", 1)
-            modes[name.decode("utf-8")] = metadata.split(b" ", 1)[0]
-    return modes
+    return {path: mode for path, (mode, _, _) in tree_entries(repo, BASELINE).items()}
 
 
 def baseline_paths(repo):
@@ -104,10 +109,17 @@ def collect(shards, read=None):
     return sorted(rows, key=lambda row: row["path"])
 
 
-def regular_target(root, name):
+def safe_relative(name):
     relative = PurePosixPath(name)
     if (not name or relative.is_absolute() or relative.as_posix() != name
             or ".." in relative.parts or ":" in name or chr(92) in name):
+        return None
+    return relative
+
+
+def regular_target(root, name):
+    relative = safe_relative(name)
+    if relative is None:
         return None
     path = root.joinpath(*relative.parts)
     return path if path.resolve() == path and path.is_file() else None
@@ -199,11 +211,16 @@ def verify_package_artifacts(root, index, index_builder):
                            lambda name: index_builder.read_package_file(root, relative.with_name(name)))
 
 
-def indexed_targets(root, path, *, preview=False, expected_commit=None):
+def package_index_builder():
     spec = importlib.util.spec_from_file_location(
         "migration_package_index", HERE.parent / "B72-release-package-inputs/build_index.py")
     index_builder = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(index_builder)
+    return index_builder
+
+
+def indexed_targets(root, path, *, preview=False, expected_commit=None):
+    index_builder = package_index_builder()
     index_bytes = index_builder.read_operator_file(path)
     index = index_builder.verify_index_bytes(root, index_bytes, allow_preview=preview)
     if expected_commit and index["commit"] != expected_commit:
@@ -240,19 +257,22 @@ def verified_viewer_targets(root, index, *, preview):
     return verified
 
 
-def verified_skill_targets(root, repo, tracked, *, preview=False):
-    receipt = "ds_business_process/migration/skills-source.json"
-    committed = regular_target(repo, receipt)
+def verified_skill_targets(root, repo, commit, *, preview=False):
     assembled = root / "migration" / "skills-source.json"
     if not assembled.exists() and not assembled.is_symlink() and not (root / "skills").exists():
         return {}
-    if committed is None or (tracked is not None and receipt not in tracked):
-        raise ValueError("Skill verification needs the source checkout's tracked receipt.")
+    if commit is None:
+        path = regular_target(repo, SKILL_RECEIPT)
+        if path is None:
+            raise ValueError("Skill verification needs a regular source checkout receipt.")
+        receipt = path.read_bytes()
+    else:
+        receipt = committed_blob(repo, commit, SKILL_RECEIPT)
     spec = importlib.util.spec_from_file_location(
         "release_skills", HERE.parent / "B71-skill-bundle/stage_skills.py")
     skills = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(skills)
-    return skills.verify(root, committed, allow_preview=preview)
+    return skills.verify_receipt(root, receipt, allow_preview=preview)
 
 
 def verified_intake_targets(root, index, *, preview):
@@ -300,16 +320,21 @@ def package_alias(row):
             if name == "shapes.ttl":
                 aliases.add(working + f"{module}-shapes.ttl")
         expected = f"releases/{module}/{name}"
-    if expected is None and not target.startswith("releases/"):
-        return None
-    if row["disposition"] != "migrate-generalized":
+    if expected is None:
+        if not target.startswith("releases/"):
+            return None
+        parts = PurePosixPath(target).parts
+        if (row["disposition"] == "superseded" and safe_relative(target) is not None
+                and (target == "releases/catalog.ttl" or len(parts) == 3)):
+            return target
+    if row["disposition"] not in {"migrate-generalized", "superseded"}:
         raise ValueError(f"Invalid package artifact disposition: {row['path']}")
     if target not in aliases and target != expected:
         raise ValueError(f"Package artifact target does not match its predecessor: {row['path']} -> {target}")
     return expected
 
 
-def audit(rows, expected, repo, release=None, release_targets=None, *, tracked_targets=None,
+def audit(rows, expected, repo, release=None, release_targets=None, *, source_tree=None,
           predecessor_modes=None, skill_modes=None):
     counts = Counter(row["path"] for row in rows)
     missing = sorted(expected - counts.keys())
@@ -360,25 +385,35 @@ def audit(rows, expected, repo, release=None, release_targets=None, *, tracked_t
             root = release if alias else repo
             if alias:
                 target = (release_targets or {}).get(alias, "")
-            elif tracked_targets is not None and target not in tracked_targets:
-                findings.append(f"Target not recorded at the source commit: {old} -> {target}")
-            artifact = regular_target(root, target) if root else None
-            if artifact is None:
-                findings.append(f"Missing or unsafe target: {old} -> {row['target_path']}")
-            elif disposition == "migrate-as-is" and old in expected:
-                if artifact.read_bytes() != baseline_git(repo, "cat-file", "blob", f"{BASELINE}:{old}"):
-                    findings.append(f"As-is target differs from the predecessor: {old}")
-                if predecessor_modes is not None:
-                    previous = predecessor_modes[old]
+            if not alias and source_tree is not None:
+                mode, kind, blob = source_tree.get(target, (None, None, None))
+                if safe_relative(target) is None or mode not in REGULAR_MODES or kind != b"blob":
+                    findings.append(f"Target is not a regular file at the source commit: {old} -> {target}")
+                elif disposition == "migrate-as-is" and old in expected:
+                    actual = baseline_git(repo, "cat-file", "blob", blob.decode("ascii"))
+                    findings.extend(as_is_findings(repo, old, actual, mode, predecessor_modes))
+            else:
+                artifact = regular_target(root, target) if root else None
+                if artifact is None:
+                    findings.append(f"Missing or unsafe target: {old} -> {row['target_path']}")
+                elif disposition == "migrate-as-is" and old in expected:
                     recorded = (skill_modes or {}).get(target) if alias else None
                     mode = (recorded.encode("ascii") if recorded else
                             b"100755" if artifact.stat().st_mode & stat.S_IXUSR else b"100644")
-                    if mode != previous:
-                        findings.append(f"As-is target changes the predecessor's Git file mode: {old}")
+                    findings.extend(as_is_findings(repo, old, artifact.read_bytes(), mode, predecessor_modes))
         elif disposition != "superseded":
             findings.append(f"Unknown disposition: {old} -> {disposition}")
         resolved.append(dict(row, target_path=target))
     return resolved, missing, findings
+
+
+def as_is_findings(repo, old, actual, mode, predecessor_modes):
+    findings = []
+    if actual != baseline_git(repo, "cat-file", "blob", f"{BASELINE}:{old}"):
+        findings.append(f"As-is target differs from the predecessor: {old}")
+    if predecessor_modes is not None and mode != predecessor_modes[old]:
+        findings.append(f"As-is target changes the predecessor's Git file mode: {old}")
+    return findings
 
 
 def excluded_rows(rows):
@@ -417,6 +452,29 @@ def write_map(path, rows):
         temporary.unlink(missing_ok=True)
 
 
+def protect_map_output(output, repo, release, index, tracked, rows, *, review):
+    if output is None:
+        return
+    resolved = output.resolve()
+    protected = [repo / APPROVED_EXCLUSIONS, repo / SKILL_RECEIPT]
+    if index is not None:
+        protected.append(index)
+    if output.is_symlink() or any(str(resolved).casefold() == str(path.resolve()).casefold() for path in protected):
+        raise ValueError("Write file maps and review exports separately from their input files.")
+    if release is not None:
+        package_index_builder().protect_output_paths([output], [], release)
+    name = str(resolved).casefold()
+    migration = str((PROJECT / "migration").resolve()).casefold()
+    if str(resolved.parent).casefold() == migration and resolved.name.casefold().endswith("-files.csv"):
+        raise ValueError("The output path is reserved for a migration ledger.")
+    if any(name == str((repo / row["target_path"]).resolve()).casefold() for row in rows if row["target_path"]):
+        raise ValueError("The output would replace a migration successor.")
+    if not review and resolved == repo / FILE_MAP:
+        return
+    if name in {str(repo / path).casefold() for path in tracked}:
+        raise ValueError("The output would replace a tracked source file.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inventory", action="store_true", help="print an audit without writing a file map")
@@ -435,24 +493,19 @@ def main():
     repo = REPO.resolve()
     release = args.release_tree.resolve() if args.release_tree else None
     shards = sorted((PROJECT / "migration").glob("*-files.csv"))
-    protected = [repo / APPROVED_EXCLUSIONS, *shards]
-    if args.package_index is not None:
-        protected.append(args.package_index)
-    outputs = [args.exclusions_out] if args.inventory else [args.out]
-    if any(str(output.resolve()).casefold() == str(path.resolve()).casefold()
-           for output in outputs if output is not None for path in protected):
-        parser.error("Write file maps and review exports separately from their input files.")
     try:
         predecessor_modes = baseline_modes(repo)
         expected = set(predecessor_modes)
         commit = baseline_git(repo, "rev-parse", "HEAD").decode().strip()
-        tracked = None
+        if not args.inventory:
+            verify_commit(repo, commit)
+        source_tree = tree_entries(repo, commit)
+        tracked = set(source_tree)
         if args.inventory:
             rows = collect(shards)
         else:
             if baseline_git(repo, "status", "--porcelain", "--untracked-files=no"):
                 raise ValueError("The final file map requires a clean tracked source checkout.")
-            tracked = tree_paths(repo, commit)
             uncommitted = sorted(path.relative_to(REPO).as_posix() for path in shards
                                  if path.relative_to(REPO).as_posix() not in tracked)
             if uncommitted:
@@ -461,6 +514,8 @@ def main():
             committed = sorted(path for path in tracked if PurePosixPath(path).parent.as_posix() == ledger_dir
                                and path.endswith("-files.csv"))
             rows = collect(committed, lambda path: committed_blob(repo, commit, path))
+        output = args.exclusions_out if args.inventory else args.out
+        protect_map_output(output, repo, release, args.package_index, tracked, rows, review=args.inventory)
         aliases = {}
         skill_modes = {}
         if release:
@@ -469,12 +524,12 @@ def main():
                 expected_commit=commit if not args.inventory else None)
             aliases.update(verified_viewer_targets(release, args.package_index, preview=marked_preview))
             aliases.update(verified_intake_targets(release, args.package_index, preview=marked_preview))
-            skill_modes = verified_skill_targets(release, repo, tracked, preview=marked_preview)
+            skill_modes = verified_skill_targets(release, repo, None if args.inventory else commit, preview=marked_preview)
             aliases.update({path: path for path in skill_modes})
             if any(path in PROJECTION_MIGRATIONS for path in (row["path"] for row in rows)):
                 aliases.update(verified_projection_targets(release, index_bytes, preview=marked_preview))
         resolved, missing, findings = audit(
-            rows, expected, repo, release, aliases, tracked_targets=tracked, predecessor_modes=predecessor_modes,
+            rows, expected, repo, release, aliases, source_tree=None if args.inventory else source_tree, predecessor_modes=predecessor_modes,
             skill_modes=skill_modes)
     except (KeyError, OSError, TypeError, ValueError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"{error}\n")
