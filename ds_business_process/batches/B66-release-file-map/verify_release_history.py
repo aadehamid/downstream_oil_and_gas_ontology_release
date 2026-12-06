@@ -33,6 +33,14 @@ CORE_BUILD_INPUTS = (
     "frozen/b75fd991e243-downstream_process_map.json",
     "frozen/c351ef0ecb1e-downstream_process_map.json",
 )
+EDITORIAL_BUILD = "business_architecture/ontology/build/scripts"
+EDITORIAL_WRAPPERS = (
+    "step3d-naming-pass-apply.py",
+    *(f"step3d-naming-pass-apply-batch{number}.py" for number in range(1, 7)),
+    "step3d-naming-pass-apply-kpi6.py",
+    "step3d-ptc001-tree-pass.py",
+    "step3d-ptc001-workbook-update.py",
+)
 INVENTORY = HERE / "release-history.csv"
 
 
@@ -78,6 +86,7 @@ def history_csv(repo):
     historical = notes + [
         f"{ORIGINAL_RELEASE}/{name}" for name in (*CORE_BUILDERS, *CORE_BUILD_TESTS, *CORE_BUILD_INPUTS)
     ]
+    historical.extend(f"{EDITORIAL_BUILD}/{name}" for name in EDITORIAL_WRAPPERS)
     rows = [(path, sha256(read(path)).hexdigest(), "") for path in historical]
     for package in PACKAGES:
         rows.extend(archive_rows(package, paths, read))

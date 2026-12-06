@@ -28,6 +28,8 @@ The [release history inventory](release-history.csv) records the paths and SHA-2
 
 The same inventory records the six version-specific Core builders, their two tests, four frozen process maps, the reader, the expected text for 2.2.0, and the frozen directory placeholder. DSBP-DEC-0194 keeps those files at the protected predecessor for historical audit. The hash check confirms their identity. A historical rebuild may also need earlier packages and tools. Use the pinned 1.0 checkout and its [assembly procedure](../B72-release-package-inputs/README.md) to build the current graph.
 
+DSBP-DEC-0195 adds ten one-time edit scripts that applied approved labels and hierarchy changes to the predecessor's process map and workbook. The inventory records their hashes from the protected tree. The [Core process migration map](../../migration/core-process-map.csv) traces predecessor concept identities to their current dispositions. Read the [parked changes evidence](../B12-parked-changes/README.md) and [step names evidence](../B15-step-names/README.md) for the context kept in Core.
+
 Run the verifier from a Git checkout with the pinned predecessor commit. It reads the exact tree and compares the archived files with their manifests. Some archived packages depended on versions outside the protected tree. For example, Market Data 1.0.0 names KPI 1.0.1, which the tree does not contain.
 
 ```sh usage=ds_business_process/batches/B66-release-file-map/verify_release_history.py

@@ -29,6 +29,9 @@ def test_archive_inventory_matches_the_protected_tree_and_the_migration_ledger()
     assert {row["path"] for row in ledger if row["basis"] == "DSBP-DEC-0194"} == {
         f"{history.ORIGINAL_RELEASE}/{name}" for name in core_build
     }
+    wrappers = {f"{history.EDITORIAL_BUILD}/{name}" for name in history.EDITORIAL_WRAPPERS}
+    assert len(wrappers) == 10
+    assert {row["path"] for row in ledger if row["basis"] == "DSBP-DEC-0195"} == wrappers
     for row in ledger:
         assert row["disposition"] == "superseded"
         assert row["kind"] == "excluded"
@@ -36,6 +39,8 @@ def test_archive_inventory_matches_the_protected_tree_and_the_migration_ledger()
         if row["basis"] == "DSBP-DEC-0194":
             name = row["path"].removeprefix(history.ORIGINAL_RELEASE + "/")
             assert row["target_path"] == core_build[name]
+        elif row["basis"] == "DSBP-DEC-0195":
+            assert row["target_path"] == "ds_business_process/migration/core-process-map.csv"
         else:
             assert row["basis"] == "Owner release-history card HC-3"
             assert not row["target_path"]
