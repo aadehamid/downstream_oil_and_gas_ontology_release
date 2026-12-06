@@ -1,6 +1,6 @@
 # Process authority files
 
-[The downstream process map](downstream_process_map.json) exports the active Core hierarchy. Each node has a stable process ID, an IRI, a label, a definition and a taxonomy level. The child lists follow asserted direct parent links. The two level-zero nodes are taxonomy roots. The export carries approved office lane placements using the codes in [the lane list](office_lanes.json).
+[The downstream process map](downstream_process_map.json) exports the active Core hierarchy. Each node has a stable process ID, an IRI, a label, a definition and a taxonomy level. The child lists follow asserted direct parent links. The two level-zero nodes are taxonomy roots. The export checks both directions of each root declaration. It carries approved office lane placements using the codes in the lane list. The export stops if a concept has no level, its parent is invalid, or its lane is unknown or deprecated. [Lane list](office_lanes.json)
 
 From the repository root, run the process map exporter with RDFLib installed.
 

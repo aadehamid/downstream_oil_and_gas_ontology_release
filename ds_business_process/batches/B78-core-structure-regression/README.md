@@ -6,3 +6,11 @@ The four queries carry forward the Core structure checks from 1.2. They use the 
 - Question 2 identifies processes with missing or invalid parent links, including disconnected cycles. It also lists planned child notes on processes that have no active child.
 
 The working Core used for this replay has 595 active processes, two declared roots and 593 parent links. The orphan query expects `none`. The planned-children query expects 12 rows. The file rehearsal translates the Core scheme IRI to its neutral form before matching the answers. Run the queries against the exact final package and reconcile any answer changes with the approved hierarchy.
+
+## Process authority integrity tests
+
+The [predecessor replay](test_predecessor_process_authority.py) runs the ten original process-authority integrity tests against files from the protected Git commit. It traces every process node and every value-stream gap target through the Core migration map. It uses exact Core notations for numbered JSON nodes and unique frozen labels for the structural nodes without a JSON ID.
+
+The current [process map test](test_process_map_export.py) checks identity, direct hierarchy, office lane codes and the saved parent-child answer. The [Value Stream export tests](../B34-value-stream-module/test_authority_exports.py) check the current schema, process and capability references, flow endpoints and product references. The [Data Product tests](../B60-data-product/test_b60_data_product.py) cover the reference profile. The predecessor replay still validates the company portfolio and its original schema.
+
+The predecessor JSON file also carries field data that needs its own migration trace. The hierarchy and test replays account for their respective structures.
