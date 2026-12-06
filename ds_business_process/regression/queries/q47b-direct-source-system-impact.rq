@@ -11,6 +11,12 @@ SELECT DISTINCT ?system ?database ?databaseVersion ?affectedAsset ?affectedVersi
   ?affectedAsset a/rdfs:subClassOf* dsbp:DataObject .
   {
     ?affectedVersion (prov:wasDerivedFrom|prov:wasRevisionOf|prov:wasQuotedFrom|prov:hadPrimarySource) ?databaseVersion .
+    # An unqualified assertion cannot resolve a conflicting activity for this version pair.
+    FILTER NOT EXISTS {
+      ?affectedVersion (prov:qualifiedDerivation|prov:qualifiedRevision|prov:qualifiedQuotation|prov:qualifiedPrimarySource) ?qualification .
+      ?qualification prov:entity ?databaseVersion ; prov:hadActivity ?claimedRun .
+      FILTER NOT EXISTS { ?affectedVersion prov:wasGeneratedBy ?claimedRun }
+    }
   } UNION {
     VALUES (?qualifiedProperty ?kind) {
       (prov:qualifiedDerivation prov:Derivation)

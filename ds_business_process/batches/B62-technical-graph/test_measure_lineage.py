@@ -33,6 +33,9 @@ def test_reported_measure_lineage_requires_a_derivation_for_each_input():
     association = graph.value(EX.publishedOutput, PROV.qualifiedDerivation)
     graph.set((association, PROV.hadActivity, EX.differentRun))
     assert EX.qualifiedInput not in {row.input for row in graph.query(query)}
+    graph.add((EX.publishedOutput, PROV.wasDerivedFrom, EX.qualifiedInput))
+    assert EX.qualifiedInput not in {row.input for row in graph.query(query)}
+    graph.remove((EX.publishedOutput, PROV.wasDerivedFrom, EX.qualifiedInput))
     graph.remove((association, PROV.hadActivity, None))
     graph.set((association, RDF.type, EX.RecordedRevision))
     graph.add((EX.RecordedRevision, RDFS.subClassOf, PROV.Revision))
@@ -79,6 +82,9 @@ def test_reported_measure_checks_use_each_contributing_version():
     derivation = graph.value(EX.publishedOutput, PROV.qualifiedDerivation, any=False)
     graph.set((derivation, PROV.hadActivity, EX.differentRun))
     assert answers() == {row for row in expected if row[4] != str(EX.qualifiedInput)}
+    graph.add((EX.publishedOutput, PROV.wasDerivedFrom, EX.qualifiedInput))
+    assert answers() == {row for row in expected if row[4] != str(EX.qualifiedInput)}
+    graph.remove((EX.publishedOutput, PROV.wasDerivedFrom, EX.qualifiedInput))
     graph.add((EX.directInput, PROV.wasDerivedFrom, EX.newerInput))
     assert {row[4] for row in answers()} == {str(node) for node in (
         EX.directInput, EX.newerInput, EX.publishedOutput, EX.otherOutput,
@@ -221,6 +227,16 @@ def test_observed_impact_distinguishes_direct_derivation_from_reachability():
     graph.set((derivation, RDF.type, PROV.Revision))
     assert answers() == expected
     graph.set((derivation, PROV.hadActivity, EX.differentRun))
+    graph.add((EX.publishedOutput, PROV.wasRevisionOf, EX.qualifiedInput))
+    assert answers() == without_qualified
+
+    corroborated = BNode()
+    graph.add((EX.publishedOutput, PROV.qualifiedRevision, corroborated))
+    graph.add((corroborated, PROV.entity, EX.qualifiedInput))
+    graph.add((corroborated, RDF.type, PROV.Revision))
+    assert answers() == expected
+    graph.remove((EX.publishedOutput, PROV.qualifiedRevision, corroborated))
+    graph.remove((EX.publishedOutput, PROV.wasRevisionOf, EX.qualifiedInput))
 
     # A separate valid path still connects the qualified input to the downstream version.
     graph.add((EX.otherOutput, PROV.wasDerivedFrom, EX.qualifiedInput))
@@ -259,6 +275,9 @@ def test_direct_source_system_impact_requires_recorded_version_derivation():
     derivation = graph.value(ex.quantityVersion, PROV.qualifiedDerivation, any=False)
     graph.add((derivation, PROV.hadActivity, ex.unrelatedRun))
     assert len(answers()) == 1
+    graph.add((ex.quantityVersion, PROV.wasDerivedFrom, ex.meteringSnapshot))
+    assert len(answers()) == 1
+    graph.remove((ex.quantityVersion, PROV.wasDerivedFrom, ex.meteringSnapshot))
     graph.set((derivation, PROV.hadActivity, ex.refresh))
     assert answers() == sorted(expected)
     graph.remove((derivation, RDF.type, PROV.Derivation))

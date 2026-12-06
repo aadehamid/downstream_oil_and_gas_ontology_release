@@ -20,6 +20,12 @@ WHERE {
         && !sameTerm(?output, ?input))
     {
       ?output (prov:wasDerivedFrom|prov:wasRevisionOf|prov:wasQuotedFrom|prov:hadPrimarySource) ?input .
+      # An unqualified assertion cannot resolve a conflicting activity for this version pair.
+      FILTER NOT EXISTS {
+        ?output (prov:qualifiedDerivation|prov:qualifiedRevision|prov:qualifiedQuotation|prov:qualifiedPrimarySource) ?qualification .
+        ?qualification prov:entity ?input ; prov:hadActivity ?claimedRun .
+        FILTER NOT EXISTS { ?output prov:wasGeneratedBy ?claimedRun }
+      }
     }
     UNION {
       VALUES (?qualifiedProperty ?kind) {
