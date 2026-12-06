@@ -25,7 +25,7 @@ def test_market_observation_requires_assessment_time_and_methodology_version():
     graph.add((OBSERVATION, DS.assessedFor, Literal("2026-09-15T15:00:00-04:00", datatype=XSD.dateTime)))
     graph.add((OBSERVATION, DS.priceUnit, Literal("US dollars per gallon")))
     graph.add((OBSERVATION, DCTERMS.source,
-               URIRef("https://www.argusmedia.com/-/media/Files/methodology/argus-us-products.ashx")))
+               URIRef("https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx")))
     graph.add((OBSERVATION, DS.methodologyVersion, Literal("October 2025")))
     assert validate(graph, shacl_graph=shapes, inference="none")[0]
 

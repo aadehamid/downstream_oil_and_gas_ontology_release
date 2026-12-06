@@ -302,18 +302,35 @@ def test_pricing_location_hierarchy_rejects_bad_links(change, member, scheme):
 
 
 @pytest.mark.parametrize(("price", "region"), [
-    ("benchmark/opis-chicago-comprehensive-cbob-cash", "chicago"),
-    ("benchmark/opis-chicago-comprehensive-ulsd-cash", "chicago"),
-    ("price/opis-chicago-wolverine-cbob-cash", "chicago-wolverine"),
-    ("price/opis-chicago-wolverine-ulsd-cash", "chicago-wolverine"),
+    ("price/opis-chicago-comprehensive-cbob-cash", "opis-chicago-comprehensive"),
+    ("price/opis-chicago-comprehensive-ulsd-cash", "opis-chicago-comprehensive"),
+    ("price/opis-chicago-wolverine-cbob-cash", "opis-chicago-wolverine"),
+    ("price/opis-chicago-wolverine-ulsd-cash", "opis-chicago-wolverine"),
     ("price/opis-group-3-ulsd-cash", "opis-group-3-central-oklahoma"),
     ("price/opis-group-3-suboctane-cash", "opis-group-3-central-oklahoma"),
-    ("benchmark/argus-usgc-waterborne-cbob-a-cash", "argus-usgc-waterborne"),
-    ("benchmark/argus-colonial-pasadena-cbob-a-cash", "usgc-colonial-pasadena"),
+    ("price/argus-usgc-waterborne-cbob-a-cash", "argus-usgc-waterborne"),
+    ("price/argus-colonial-pasadena-cbob-a-cash", "argus-colonial-pasadena"),
 ])
 def test_cash_assessments_keep_their_published_location(price, region):
     graph = market_graph()
     definition = DS[price]
     assert set(graph.objects(definition, DS.priceBasis)) == {DS["price-basis/physical-cash-assessment"]}
     assert set(graph.objects(definition, DS.region)) == {DS[f"region/{region}"]}
+    assert (definition, RDF.type, DS.MarketPrice) in graph
     assert (definition, RDF.type, DS.SimplePriceDifferential) not in graph
+    assert (definition, RDF.type, DS.Benchmark) not in graph
+    assert not set(graph.objects(definition, DS.benchmarkKind))
+    expected_measure = {DS["measure/DSBP-M-000030"]} if region == "opis-chicago-wolverine" else set()
+    assert set(graph.objects(definition, DS.priceOf)) == expected_measure
+
+
+def test_a_physical_cash_assessment_requires_a_location():
+    graph = market_graph()
+    definition = DS["price/opis-chicago-wolverine-cbob-cash"]
+    graph.remove((definition, DS.region, None))
+    conforms, results, _ = validate(graph, shacl_graph=Graph().parse(SHAPES), inference="none")
+    assert not conforms
+    shape = URIRef("https://w3id.org/ds-bp/ontology/modules/market-data/shapes/PhysicalPriceLocation")
+    assert any((result, SH.focusNode, definition) in results
+               and (result, SH.sourceConstraintComponent, SH.OrConstraintComponent) in results
+               for result in results.subjects(SH.sourceShape, shape))

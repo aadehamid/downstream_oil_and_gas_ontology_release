@@ -24,10 +24,10 @@
       "purpose": "public source record for the EIA Petroleum Marketing Monthly glossary"
     }
   },
-  "triples": 1128,
+  "triples": 1136,
   "approved_by": null,
   "files": {
-    "market-data.ttl": "a572cf99f5349d4e53c4ca9338ac3422c2f912d51eef7c5f08b33b871596d4c7",
+    "market-data.ttl": "d1fa793772201453186747a48d164c04166401a421ce2e521c003986cb5d4ce7",
     "market-data-shapes.ttl": "576225895ccbf68249ee7e3c7798924b28bf173b07ca5cf36db6f39bd6d3c108"
   },
   "recovered_from": {
@@ -55,6 +55,7 @@
     "DSBP-DEC-0185",
     "DSBP-DEC-0191",
     "DSBP-DEC-0196",
-    "DSBP-DEC-0198"
+    "DSBP-DEC-0198",
+    "DSBP-DEC-0202"
   ]
 }

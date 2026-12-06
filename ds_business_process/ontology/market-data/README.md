@@ -8,7 +8,7 @@ A market observation points to a market price or price spread. Both fall under t
 
 ## Benchmarks and recipes
 
-Market price definitions describe the commodity and applicable location or contract in text. The graph can record a price basis, and every Benchmark needs one. A spot price or a physical cash assessment needs one pricing location. A daily futures settlement price carries no pricing location. A complete observation uses the quotation profile below for its commodity, specification and applicable terms. The price basis can distinguish spot, daily futures settlement, rack, bulk and dealer tank wagon prices. The `priceOf` and `seriesOf` relations point to measure definitions from the KPI module. Link a price to a measure only when the measure covers its price basis, commodity and aggregation scope. [Market Data graph](market-data.ttl) · [Market Data shapes](market-data-shapes.ttl)
+Market price definitions describe the commodity and applicable location or contract in text. The graph can record a price basis, and every Benchmark needs one. A spot price or a physical cash assessment needs one pricing location. A daily futures settlement price carries no pricing location. A complete observation uses the quotation profile below for its commodity, specification and applicable terms. The price basis distinguishes spot, physical cash assessment, daily futures settlement, rack, bulk and dealer tank wagon prices. The `priceOf` and `seriesOf` relations point to measure definitions from the KPI module. Link a price to a measure only when the method establishes that the price fits the measure's timing, commodity and aggregation scope. The OPIS Wolverine cash prices fit the prompt-delivery product spot measure. [Market Data graph](market-data.ttl) · [Market Data shapes](market-data-shapes.ttl)
 
 A pricing location belongs to one scheme. It is a top concept or has one broader location in that scheme. The location hierarchy has no cycles. [Decision DSBP-DEC-0196](../../registers/decision-register.md)
 
@@ -33,7 +33,7 @@ The Q67 replay shows the EIA spot location, CME's contract delivery terms, ICE's
 | File | Purpose |
 | --- | --- |
 | [Market Data graph](market-data.ttl) | Defines benchmarks, price bases, prices, recipes and assessment metadata. |
-| [Market Data shapes](market-data-shapes.ttl) | Checks spot and physical assessment locations, location hierarchy, recipe legs and ratios, and observations. The issued-version shape also runs when the graph uses its class or a property that triggers it. |
+| [Market Data shapes](market-data-shapes.ttl) | Checks spot and physical cash assessment locations, location hierarchy, recipe legs and ratios, and observations. The issued-version shape also runs when the graph uses its class or a property that triggers it. |
 | [Manifest](manifest.json) | Records working dependencies and file hashes. |
 | [Market Data evidence rows](../../batches/B33-market-data-module/sources.csv) · [Combined source register](../../registers/sources.csv) | The batch lists recovered Market Data sources and new evidence for issued versions. The combined register includes records owned by Core, KPI and Party that Market Data cites. |
 | [Regression fixtures and tests](../../batches/B33-market-data-module/) | Exercise valid and invalid observations, correction links and publication cutoffs. |

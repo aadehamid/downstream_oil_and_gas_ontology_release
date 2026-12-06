@@ -35,6 +35,8 @@ https://w3id.org/ds-bp/ontology/measure/DSBP-M-000030,https://w3id.org/ds-bp/ont
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000030,https://w3id.org/ds-bp/ontology/priceOf,https://w3id.org/ds-bp/ontology/benchmark/usgc-ulsd,definition
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000030,https://w3id.org/ds-bp/ontology/priceOf,https://w3id.org/ds-bp/ontology/price/nyh-ulsd,definition
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000030,https://w3id.org/ds-bp/ontology/priceOf,https://w3id.org/ds-bp/ontology/price/usgc-jet,definition
+https://w3id.org/ds-bp/ontology/measure/DSBP-M-000030,https://w3id.org/ds-bp/ontology/priceOf,https://w3id.org/ds-bp/ontology/price/opis-chicago-wolverine-cbob-cash,definition
+https://w3id.org/ds-bp/ontology/measure/DSBP-M-000030,https://w3id.org/ds-bp/ontology/priceOf,https://w3id.org/ds-bp/ontology/price/opis-chicago-wolverine-ulsd-cash,definition
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000031,https://w3id.org/ds-bp/ontology/priceOf,https://w3id.org/ds-bp/ontology/benchmark/ice-brent-futures,definition
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000031,https://w3id.org/ds-bp/ontology/priceOf,https://w3id.org/ds-bp/ontology/benchmark/nymex-ny-harbor-ulsd,definition
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000031,https://w3id.org/ds-bp/ontology/priceOf,https://w3id.org/ds-bp/ontology/benchmark/nymex-rbob,definition

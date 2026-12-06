@@ -17,7 +17,7 @@ dsbp:CrudeDifferential a owl:Class ;
 
 dsbp:assessedFor a owl:DatatypeProperty ;
     rdfs:label "assessed for"@en ;
-    dcterms:source <https://www.argusmedia.com/-/media/Files/methodology/argus-us-products.ashx>,
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx>,
         <https://www.iosco.org/library/pubdocs/pdf/IOSCOPD391.pdf>,
         <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf>,
         <https://www.spglobal.com/platts/plattscontent/_assets/_files/en/our-methodology/methodology-specifications/europe-africa-refined-products-methodology.pdf>,
@@ -55,7 +55,7 @@ dsbp:benchmarkKind a owl:ObjectProperty ;
 
 dsbp:deliveryPeriod a owl:DatatypeProperty ;
     rdfs:label "delivery period"@en ;
-    dcterms:source <https://www.argusmedia.com/-/media/Files/methodology/argus-us-products.ashx>,
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx>,
         <https://www.iosco.org/library/pubdocs/pdf/IOSCOPD391.pdf>,
         <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf>,
         <https://www.spglobal.com/platts/plattscontent/_assets/_files/en/our-methodology/methodology-specifications/europe-africa-refined-products-methodology.pdf>,
@@ -76,7 +76,7 @@ dsbp:leg a owl:ObjectProperty ;
 
 dsbp:methodologyVersion a owl:DatatypeProperty ;
     rdfs:label "methodology version"@en ;
-    dcterms:source <https://www.argusmedia.com/-/media/Files/methodology/argus-us-products.ashx>,
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx>,
         <https://www.iosco.org/library/pubdocs/pdf/IOSCOPD391.pdf>,
         <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf>,
         <https://www.spglobal.com/platts/plattscontent/_assets/_files/en/our-methodology/methodology-specifications/europe-africa-refined-products-methodology.pdf>,
@@ -92,7 +92,7 @@ dsbp:methodologyVersion a owl:DatatypeProperty ;
 
 dsbp:observationOf a owl:ObjectProperty ;
     rdfs:label "observation of"@en ;
-    dcterms:source <https://www.argusmedia.com/-/media/Files/methodology/argus-us-products.ashx>,
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx>,
         <https://www.iosco.org/library/pubdocs/pdf/IOSCOPD391.pdf>,
         <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf>,
         <https://www.spglobal.com/platts/plattscontent/_assets/_files/en/our-methodology/methodology-specifications/europe-africa-refined-products-methodology.pdf>,
@@ -119,7 +119,7 @@ dsbp:priceOf a owl:ObjectProperty ;
 
 dsbp:priceUnit a owl:DatatypeProperty ;
     rdfs:label "price unit"@en ;
-    dcterms:source <https://www.argusmedia.com/-/media/Files/methodology/argus-us-products.ashx>,
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx>,
         <https://www.iosco.org/library/pubdocs/pdf/IOSCOPD391.pdf>,
         <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf>,
         <https://www.spglobal.com/platts/plattscontent/_assets/_files/en/our-methodology/methodology-specifications/europe-africa-refined-products-methodology.pdf>,
@@ -149,7 +149,7 @@ dsbp:recipeRatio a owl:DatatypeProperty ;
 
 dsbp:region a owl:ObjectProperty ;
     rdfs:label "pricing location"@en ;
-    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp>, <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> ;
+    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp>, <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf>, <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf>, <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx> ;
     rdfs:range skos:Concept ;
     skos:altLabel "region"@en ;
     skos:definition "The delivery or transfer location specified by the method that defines a quoted price."@en ;
@@ -179,8 +179,8 @@ dsbp:seriesOf a owl:ObjectProperty ;
     dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/futures-settlement> ;
     dsbp:priceOf <https://w3id.org/ds-bp/ontology/measure/DSBP-M-000031> .
 
-<https://w3id.org/ds-bp/ontology/benchmark/argus-usgc-waterborne-cbob-a-cash> a skos:Concept,
-        dsbp:Benchmark ;
+<https://w3id.org/ds-bp/ontology/price/argus-usgc-waterborne-cbob-a-cash> a skos:Concept,
+        dsbp:MarketPrice ;
     dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx> ;
     skos:definition "The Argus cash price assessment for waterborne regular CBOB A gasoline sold FOB U.S. Gulf Coast for domestic shipment, with delivery 5 to 15 days forward."@en ;
     skos:inScheme dsbp:Series ;
@@ -188,7 +188,6 @@ dsbp:seriesOf a owl:ObjectProperty ;
     skos:prefLabel "Argus U.S. Gulf Coast waterborne regular CBOB A cash assessment"@en ;
     skos:scopeNote "Argus bases this cash assessment on the corresponding Colonial Pipeline prompt cycle plus its published waterborne premium. The methodology table lists CME NYMEX RBOB settlement for the separately quoted differential."@en ;
     skos:topConceptOf dsbp:Series ;
-    dsbp:benchmarkKind <https://w3id.org/ds-bp/ontology/benchmark-kind/product-benchmark> ;
     dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
     dsbp:region <https://w3id.org/ds-bp/ontology/region/argus-usgc-waterborne> .
 
@@ -698,7 +697,7 @@ dsbp:BenchmarkSeries a owl:Class ;
 
 dsbp:MarketObservation a owl:Class ;
     rdfs:label "market observation"@en ;
-    dcterms:source <https://www.argusmedia.com/-/media/Files/methodology/argus-us-products.ashx>,
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx>,
         <https://www.iosco.org/library/pubdocs/pdf/IOSCOPD391.pdf>,
         <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf>,
         <https://www.spglobal.com/platts/plattscontent/_assets/_files/en/our-methodology/methodology-specifications/europe-africa-refined-products-methodology.pdf>,
@@ -743,17 +742,11 @@ dsbp:MarketObservation a owl:Class ;
     skos:prefLabel "Product benchmark"@en ;
     skos:topConceptOf dsbp:BenchmarkKind .
 
-<https://www.argusmedia.com/-/media/Files/methodology/argus-us-products.ashx> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "October 2025"@en ;
-    dcterms:publisher "Argus Media"@en ;
-    dcterms:title "Argus US Products: methodology and specifications guide"@en ;
-    dsbp:accessDate "2026-11-29"^^xsd:date .
-
 <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "September 2026"@en ;
     dcterms:publisher "Oil Price Information Service (OPIS)"@en ;
     dcterms:title "OPIS U.S. Refined Products Market Methodology"@en ;
-    dsbp:accessDate "2026-11-29"^^xsd:date .
+    dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://www.spglobal.com/platts/plattscontent/_assets/_files/en/our-methodology/methodology-specifications/europe-africa-refined-products-methodology.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "July 2026"@en ;
@@ -834,7 +827,7 @@ dsbp:MarketRegions a skos:ConceptScheme ;
         <https://w3id.org/ds-bp/ontology/region/mont-belvieu>,
         <https://w3id.org/ds-bp/ontology/region/new-york-harbor>,
         <https://w3id.org/ds-bp/ontology/region/st-james-la>,
-        <https://w3id.org/ds-bp/ontology/region/usgc>, <https://w3id.org/ds-bp/ontology/region/argus-usgc-waterborne>, <https://w3id.org/ds-bp/ontology/region/usgc-colonial-pasadena>,
+        <https://w3id.org/ds-bp/ontology/region/usgc>, <https://w3id.org/ds-bp/ontology/region/argus-usgc-waterborne>, <https://w3id.org/ds-bp/ontology/region/argus-colonial-pasadena>,
         <https://w3id.org/ds-bp/ontology/region/opis-group-3-central-oklahoma> .
 
 <https://www.cmegroup.com/articles/2024/trading-crack-spreads.html> a dcterms:BibliographicResource ;
@@ -859,8 +852,8 @@ dsbp:Series a skos:ConceptScheme ;
         <https://w3id.org/ds-bp/ontology/benchmark/nymex-ny-harbor-ulsd>,
         <https://w3id.org/ds-bp/ontology/benchmark/nymex-rbob>,
         <https://w3id.org/ds-bp/ontology/benchmark/nymex-wti>,
-        <https://w3id.org/ds-bp/ontology/benchmark/argus-usgc-waterborne-cbob-a-cash>,
-        <https://w3id.org/ds-bp/ontology/benchmark/argus-colonial-pasadena-cbob-a-cash>,
+        <https://w3id.org/ds-bp/ontology/price/argus-usgc-waterborne-cbob-a-cash>,
+        <https://w3id.org/ds-bp/ontology/price/argus-colonial-pasadena-cbob-a-cash>,
         <https://w3id.org/ds-bp/ontology/benchmark/usgc-conventional-gasoline>,
         <https://w3id.org/ds-bp/ontology/benchmark/usgc-lls>,
         <https://w3id.org/ds-bp/ontology/benchmark/usgc-ulsd>,
@@ -878,8 +871,8 @@ dsbp:Series a skos:ConceptScheme ;
         <https://w3id.org/ds-bp/ontology/price/usgc-jet>,
         <https://w3id.org/ds-bp/ontology/series/crack-nymex-3-2-1>,
         <https://w3id.org/ds-bp/ontology/series/crack-usgc-lls-3-2-1>,
-        <https://w3id.org/ds-bp/ontology/benchmark/opis-chicago-comprehensive-cbob-cash>,
-        <https://w3id.org/ds-bp/ontology/benchmark/opis-chicago-comprehensive-ulsd-cash>,
+        <https://w3id.org/ds-bp/ontology/price/opis-chicago-comprehensive-cbob-cash>,
+        <https://w3id.org/ds-bp/ontology/price/opis-chicago-comprehensive-ulsd-cash>,
         <https://w3id.org/ds-bp/ontology/price/opis-chicago-wolverine-cbob-cash>,
         <https://w3id.org/ds-bp/ontology/price/opis-chicago-wolverine-ulsd-cash>,
         <https://w3id.org/ds-bp/ontology/price/opis-group-3-ulsd-cash>,
@@ -948,7 +941,7 @@ dsbp:correctsIssuedVersion a owl:ObjectProperty ;
     dcterms:hasVersion "November 2026"@en ;
     dcterms:publisher "Argus Media"@en ;
     dcterms:title "Argus US Products Methodology and Specifications Guide"@en ;
-    dsbp:accessDate "2026-12-05"^^xsd:date .
+    dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://www.opis.com/wp-content/uploads/2026/08/OPIS-Spot-Price-Assessment-General-Methodology.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "August 2026"@en ;
@@ -1145,34 +1138,32 @@ dsbp:differentialMarker a owl:ObjectProperty ;
     skos:broader <https://w3id.org/ds-bp/ontology/region/chicago> .
 
 <https://w3id.org/ds-bp/ontology/region/group-3> a skos:Concept ;
-    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf>, <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx> ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx> ;
     skos:definition "The pipeline refined products pricing location at Tulsa, Oklahoma, in the Group 3 market."@en ;
     skos:inScheme dsbp:MarketRegions ;
     skos:notation "group-3"^^xsd:string ;
     skos:prefLabel "Group 3 (Tulsa)"@en ;
     skos:topConceptOf dsbp:MarketRegions .
 
-<https://w3id.org/ds-bp/ontology/benchmark/opis-chicago-comprehensive-cbob-cash> a skos:Concept, dsbp:Benchmark ;
+<https://w3id.org/ds-bp/ontology/price/opis-chicago-comprehensive-cbob-cash> a skos:Concept, dsbp:MarketPrice ;
     dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf> ;
     skos:definition "The OPIS cash assessment of regular CBOB for seller’s-option FOB delivery at eligible Chicago-area pipeline or storage locations in the published assessment cycle."@en ;
     skos:inScheme dsbp:Series ;
     skos:notation "opis-chicago-comprehensive-cbob-cash"^^xsd:string ;
     skos:prefLabel "OPIS Chicago Comprehensive regular CBOB cash assessment"@en ;
     skos:topConceptOf dsbp:Series ;
-    dsbp:benchmarkKind <https://w3id.org/ds-bp/ontology/benchmark-kind/product-benchmark> ;
     dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
-    dsbp:region <https://w3id.org/ds-bp/ontology/region/chicago> .
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/opis-chicago-comprehensive> .
 
-<https://w3id.org/ds-bp/ontology/benchmark/opis-chicago-comprehensive-ulsd-cash> a skos:Concept, dsbp:Benchmark ;
+<https://w3id.org/ds-bp/ontology/price/opis-chicago-comprehensive-ulsd-cash> a skos:Concept, dsbp:MarketPrice ;
     dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf> ;
     skos:definition "The OPIS cash assessment of ultra-low sulfur diesel with at most 15 parts per million sulfur for seller’s-option FOB delivery at eligible Chicago-area pipeline or storage locations in the published assessment cycle."@en ;
     skos:inScheme dsbp:Series ;
     skos:notation "opis-chicago-comprehensive-ulsd-cash"^^xsd:string ;
     skos:prefLabel "OPIS Chicago Comprehensive ULSD cash assessment"@en ;
     skos:topConceptOf dsbp:Series ;
-    dsbp:benchmarkKind <https://w3id.org/ds-bp/ontology/benchmark-kind/product-benchmark> ;
     dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
-    dsbp:region <https://w3id.org/ds-bp/ontology/region/chicago> .
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/opis-chicago-comprehensive> .
 
 <https://w3id.org/ds-bp/ontology/price/opis-chicago-wolverine-cbob-cash> a skos:Concept, dsbp:MarketPrice ;
     dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf> ;
@@ -1182,7 +1173,8 @@ dsbp:differentialMarker a owl:ObjectProperty ;
     skos:prefLabel "OPIS Chicago Wolverine regular CBOB cash assessment"@en ;
     skos:topConceptOf dsbp:Series ;
     dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
-    dsbp:region <https://w3id.org/ds-bp/ontology/region/chicago-wolverine> .
+    dsbp:priceOf <https://w3id.org/ds-bp/ontology/measure/DSBP-M-000030> ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/opis-chicago-wolverine> .
 
 <https://w3id.org/ds-bp/ontology/price/opis-chicago-wolverine-ulsd-cash> a skos:Concept, dsbp:MarketPrice ;
     dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf> ;
@@ -1192,7 +1184,8 @@ dsbp:differentialMarker a owl:ObjectProperty ;
     skos:prefLabel "OPIS Chicago Wolverine ULSD cash assessment"@en ;
     skos:topConceptOf dsbp:Series ;
     dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
-    dsbp:region <https://w3id.org/ds-bp/ontology/region/chicago-wolverine> .
+    dsbp:priceOf <https://w3id.org/ds-bp/ontology/measure/DSBP-M-000030> ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/opis-chicago-wolverine> .
 
 <https://w3id.org/ds-bp/ontology/price/opis-group-3-ulsd-cash> a skos:Concept, dsbp:MarketPrice ;
     dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf> ;
@@ -1216,15 +1209,15 @@ dsbp:differentialMarker a owl:ObjectProperty ;
     dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
     dsbp:region <https://w3id.org/ds-bp/ontology/region/opis-group-3-central-oklahoma> .
 
-<https://w3id.org/ds-bp/ontology/region/usgc-colonial-pasadena> a skos:Concept ;
+<https://w3id.org/ds-bp/ontology/region/argus-colonial-pasadena> a skos:Concept ;
     dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx> ;
     skos:definition "The Colonial Pipeline pricing location at Pasadena, Texas."@en ;
     skos:inScheme dsbp:MarketRegions ;
-    skos:notation "usgc-colonial-pasadena" ;
-    skos:prefLabel "Colonial Pipeline at Pasadena, Texas"@en ;
+    skos:notation "argus-colonial-pasadena" ;
+    skos:prefLabel "Argus Colonial Pipeline at Pasadena, Texas"@en ;
     skos:topConceptOf dsbp:MarketRegions .
 
-<https://w3id.org/ds-bp/ontology/benchmark/argus-colonial-pasadena-cbob-a-cash> a skos:Concept, dsbp:Benchmark ;
+<https://w3id.org/ds-bp/ontology/price/argus-colonial-pasadena-cbob-a-cash> a skos:Concept, dsbp:MarketPrice ;
     dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx> ;
     skos:definition "The Argus cash price assessment of regular CBOB A gasoline sold FOB Colonial Pipeline at Pasadena for the named cycle."@en ;
     skos:inScheme dsbp:Series ;
@@ -1232,9 +1225,8 @@ dsbp:differentialMarker a owl:ObjectProperty ;
     skos:prefLabel "Argus Colonial Pipeline at Pasadena regular CBOB A cash assessment"@en ;
     skos:scopeNote "Use the CME NYMEX RBOB settlement and contract period stated in the Argus methodology when identifying the separately quoted differential."@en ;
     skos:topConceptOf dsbp:Series ;
-    dsbp:benchmarkKind <https://w3id.org/ds-bp/ontology/benchmark-kind/product-benchmark> ;
     dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
-    dsbp:region <https://w3id.org/ds-bp/ontology/region/usgc-colonial-pasadena> .
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/argus-colonial-pasadena> .
 
 <https://w3id.org/ds-bp/ontology/region/argus-usgc-waterborne> a skos:Concept ;
     dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx> ;
@@ -1251,3 +1243,19 @@ dsbp:differentialMarker a owl:ObjectProperty ;
     skos:notation "opis-group-3-central-oklahoma" ;
     skos:prefLabel "OPIS Group 3 Central Oklahoma pricing area"@en ;
     skos:topConceptOf dsbp:MarketRegions .
+
+<https://w3id.org/ds-bp/ontology/region/opis-chicago-comprehensive> a skos:Concept ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf> ;
+    skos:definition "The seller's-option Chicago-area pipeline or storage locations eligible for delivery under the OPIS Chicago Comprehensive refined products method."@en ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:notation "opis-chicago-comprehensive" ;
+    skos:prefLabel "OPIS Chicago Comprehensive delivery area"@en ;
+    skos:broader <https://w3id.org/ds-bp/ontology/region/chicago> .
+
+<https://w3id.org/ds-bp/ontology/region/opis-chicago-wolverine> a skos:Concept ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf> ;
+    skos:definition "The Wolverine Pipeline origin specified for delivery under the OPIS Wolverine Pipeline refined products method."@en ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:notation "opis-chicago-wolverine" ;
+    skos:prefLabel "OPIS Wolverine Pipeline origin"@en ;
+    skos:broader <https://w3id.org/ds-bp/ontology/region/chicago> .
