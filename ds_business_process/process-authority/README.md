@@ -1,5 +1,17 @@
 # Process authority files
 
+[The downstream process map](downstream_process_map.json) exports the active Core hierarchy. Each node has a stable process ID, an IRI, a label, a definition and a taxonomy level. The child lists follow asserted direct parent links. The two level-zero nodes are taxonomy roots. The export carries approved office lane placements using the codes in [the lane list](office_lanes.json).
+
+From the repository root, run the process map exporter with RDFLib installed.
+
+```sh usage=ds_business_process/process-authority/build_process_map.py
+uv run --no-project --with rdflib==7.6.0 python ds_business_process/process-authority/build_process_map.py
+```
+
+Use `--out-dir` for a separate output folder. Use `--ontology-root` for a folder with the Core and Lane Turtle files at `<module>/<module>.ttl`.
+
+## Value Stream files
+
 The two Value Stream files are JSON exports of the working reference graph. They carry the stream, stage, capability and process notations. Core links use the neutral process notations. The source URLs, scope notes, trigger and outcome come from the graph.
 
 Stages follow their declared sequence. Within a stage, the file sorts processes by ID for reproducible output. The process list does not establish execution order. The schema requires each process to name its capability and keeps the measure, product and flow fields available for approved links. An empty list means the candidate graph has no corresponding assertions for that process or stream.
