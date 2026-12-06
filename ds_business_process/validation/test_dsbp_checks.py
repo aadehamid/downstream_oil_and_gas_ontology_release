@@ -1915,6 +1915,24 @@ def test_the_command_line_reads_the_modules_questions_from_its_manifest(tmp_path
     assert "V9: pass" in capsys.readouterr().out
 
 
+def test_v9_checked_control_requires_a_valid_empty_result(tmp_path):
+    graph = rdflib.Graph()
+    query = "SELECT ?p WHERE { ?p a <urn:example:Conflict> }"
+    queries, answers = _q(tmp_path, query, "p\n")
+    checked = {"control_checked": frozenset({"q"})}
+    assert d.competency_questions(graph, queries, answers, **checked) == []
+    assert "records no rows" in d.competency_questions(graph, queries, answers)[0]
+
+    graph.add((URIRef("urn:example:record"), RDF.type, URIRef("urn:example:Conflict")))
+    assert "returns 1 rows, not the 0" in d.competency_questions(graph, queries, answers, **checked)[0]
+    graph.remove((None, None, None))
+
+    (answers / "q.csv").write_text("", encoding="utf-8")
+    assert "records no rows" in d.competency_questions(graph, queries, answers, **checked)[0]
+    (answers / "q.csv").write_text("wrong_header\n", encoding="utf-8")
+    assert "returns the variables" in d.competency_questions(graph, queries, answers, **checked)[0]
+
+
 def test_v9_empty_kpi_waiting_list_checks_the_graph_independently(tmp_path):
     graph = rdflib.Graph()
     query = (d.ROOT / "ds_business_process/regression/queries/q33c-waiting-links.rq").read_text(encoding="utf-8")

@@ -21,6 +21,15 @@ sys.path.insert(0, str(PROJECT / "validation"))
 from dsbp_checks import competency_questions, fixture_defects, read_answer  # noqa: E402
 
 
+def project_fixture(value):
+    if not isinstance(value, str) or not value.strip() or Path(value).is_absolute():
+        raise ValueError(f"Expected a project-relative fixture file: {value!r}")
+    fixture = PROJECT / value
+    if not fixture.is_file() or not fixture.resolve().is_relative_to(PROJECT):
+        raise ValueError(f"Expected a project fixture file: {value}")
+    return fixture
+
+
 def validate_query_coverage(cases, regression):
     counts = Counter(query for case in cases.values() for query in case["queries"])
     queries = {path.stem for path in (regression / "queries").glob("*.rq")}
@@ -34,9 +43,17 @@ def validate_query_coverage(cases, regression):
                 not isinstance(namespace, str) or not namespace.startswith("https://example.org/")
                 or namespace == "https://example.org/" or not namespace.endswith("/") or not case.get("fixtures")):
             raise ValueError(f"{name}: a local fixture needs a dedicated example namespace and fixture file.")
-        for query, fixture in case.get("empty_result_controls", {}).items():
-            if query not in case["queries"] or not isinstance(fixture, str) or not fixture:
+        if "fixtures" in case and not isinstance(case["fixtures"], list):
+            raise ValueError(f"{name}: fixtures must be a list of project paths.")
+        for fixture in case.get("fixtures", ()):
+            project_fixture(fixture)
+        declared_controls = case.get("empty_result_controls", {})
+        if not isinstance(declared_controls, dict):
+            raise ValueError(f"{name}: empty_result_controls must map queries to fixture paths.")
+        for query, fixture in declared_controls.items():
+            if query not in case["queries"]:
                 raise ValueError(f"{name}: invalid empty-result control for {query}.")
+            project_fixture(fixture)
             controls.add(query)
     control_answers = {path.stem for path in (regression / "control-answers").glob("*.csv")}
     differences = {
@@ -72,10 +89,7 @@ def scoped_graph(case, modules, *, extra_fixtures=(), shapes=None):
     fixtures = Graph()
     namespace = case.get("local_fixture_namespace")
     for path in (*case.get("fixtures", ()), *extra_fixtures):
-        fixture = PROJECT / path
-        if not fixture.resolve().is_relative_to(PROJECT) or not fixture.is_file():
-            raise ValueError(f"Expected a project fixture: {path}")
-        source = read_turtle(fixture)
+        source = read_turtle(project_fixture(path))
         if namespace:
             if problems := fixture_defects(source, data, namespace):
                 raise ValueError(f"{path}: " + "\n".join(problems))

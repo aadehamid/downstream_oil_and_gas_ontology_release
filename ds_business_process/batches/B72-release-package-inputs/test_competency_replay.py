@@ -73,6 +73,21 @@ def test_zero_result_query_checks_the_exact_control_and_the_clean_case(tmp_path)
     modules["kpi"].add((focus, RDF.type, URIRef("https://w3id.org/ds-bp/ontology/MeasureDefinition")))
     assert any("not expected" in problem for problem in replay.case_findings(case, modules, tmp_path))
     modules["core"].remove((focus, None, None))
+    modules["kpi"].remove((focus, None, None))
+
+    # An overlap with the control's own IRI gives the control its exact expected
+    # answer. The clean run must still fail.
+    fixture = replay.PROJECT / case["empty_result_controls"][question]
+    modules["core"].parse(fixture)
+    findings = replay.case_findings(case, modules, tmp_path)
+    assert len(findings) == 1 and findings[0].startswith("V9:")
+    assert "returns 1 rows, not the 0" in findings[0]
+    modules["core"] = Graph()
+
+    release_answer = tmp_path / "answers" / f"{question}.csv"
+    release_answer.write_text("process\nhttps://example.org/overlap\n")
+    assert any("header-only release answer" in problem for problem in replay.case_findings(case, modules, tmp_path))
+    release_answer.write_text("process\n")
 
     path = tmp_path / "queries" / f"{question}.rq"
     path.write_text("SELECT ?process WHERE { VALUES ?process {} }")
@@ -162,3 +177,23 @@ def test_operator_errors_name_invalid_input(tmp_path):
     graph.write_text("@prefix broken .")
     with pytest.raises(ValueError, match=r"invalid\.ttl: invalid Turtle"):
         replay.read_turtle(graph)
+
+
+@pytest.mark.parametrize(("entry", "message"), [
+    ({"fixtures": "fixture.ttl"}, "fixtures must be a list"),
+    ({"fixtures": ["missing.ttl"]}, "Expected a project fixture file"),
+    ({"fixtures": ["../outside.ttl"]}, "Expected a project fixture file"),
+    ({"empty_result_controls": ["one"]}, "must map queries to fixture paths"),
+    ({"empty_result_controls": {"another": "fixture.ttl"}}, "invalid empty-result control for another"),
+    ({"empty_result_controls": {"one": 42}}, "Expected a project-relative fixture file"),
+    ({"empty_result_controls": {"one": " "}}, "Expected a project-relative fixture file"),
+    ({"empty_result_controls": {"one": "../outside.ttl"}}, "Expected a project fixture file"),
+])
+def test_registry_rejects_invalid_fixture_declarations(entry, message, tmp_path, monkeypatch):
+    project = tmp_path / "project"
+    project.mkdir()
+    (tmp_path / "outside.ttl").touch()
+    monkeypatch.setattr(replay, "PROJECT", project)
+    case = {"queries": ["one"], **entry}
+    with pytest.raises(ValueError, match=message):
+        replay.validate_query_coverage({"case": case}, project)
