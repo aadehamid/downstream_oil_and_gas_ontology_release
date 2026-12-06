@@ -197,6 +197,12 @@ def test_shared_process_names_count_only_active_core_parents():
         graph.add((ex.a, SKOS.broader, parent))
     graph.add((ex.b, SKOS.broader, ex.retired))
     graph.add((ex.retired, OWL.deprecated, Literal("1", datatype=XSD.boolean, normalize=False)))
+    graph.add((ex.valid, OWL.deprecated, Literal(False)))
+    graph.add((ex.a, OWL.deprecated, Literal(False)))
+    graph.add((ex.a, SKOS.prefLabel, Literal("LOADING", lang="en-US")))
+    graph.add((ex.b, SKOS.broader, ex.valid))
+    for ineligible in (ex.outsideCore, ex.untyped, anonymous):
+        graph.add((ineligible, SKOS.prefLabel, Literal("Loading", lang="en")))
     query = (replay.REGRESSION / "queries/q38c-same-name-processes.rq").read_text()
     result = graph.query(query)
     assert list(map(str, result.vars)) == ["name", "processes", "parents"]
