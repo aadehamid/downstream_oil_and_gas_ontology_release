@@ -20,6 +20,7 @@ BASELINE = "ddf6b68b614c8ae5cdaeb935fe435562bf2678d0"
 APPROVED_EXCLUSIONS = "ds_business_process/migration/owner-approved-exclusions.csv"
 SKILL_RECEIPT = "ds_business_process/migration/skills-source.json"
 FILE_MAP = "ds_business_process/migration/files.csv"
+RELEASE_INDEX = "package-index.json"
 CORE_STAGE = "ds_business_process/batches/B70-core-release-shapes/stage_core.py"
 AUTHORITY_MIGRATIONS = {
     f"business_architecture/business_process/{name}": f"process-authority/{name}"
@@ -288,7 +289,12 @@ def indexed_targets(root, path, *, preview=False, expected_commit=None):
         for name in (*manifest["files"], manifest_path.name):
             files[f"releases/{module}/{name}"] = manifest_path.with_name(name).as_posix()
     files.update({path: path for path in authority_paths})
-    return files, index.get("preview", False), index_bytes
+    marked_preview = index.get("preview", False)
+    bundled_index = "preview-index.json" if marked_preview else RELEASE_INDEX
+    index_copy = regular_target(root, bundled_index)
+    if index_copy is not None and index_copy.read_bytes() == index_bytes:
+        files[RELEASE_INDEX] = bundled_index
+    return files, marked_preview, index_bytes
 
 
 def verified_viewer_targets(root, index, *, preview):
@@ -412,6 +418,11 @@ def audit(rows, expected, repo, release=None, release_targets=None, *, source_tr
             findings.append(f"Invalid assembled process authority disposition: {old} -> {target}")
         if release_name in AUTHORITY_MIGRATIONS.values() and release_name != authority:
             findings.append(f"Target is reserved for a verified process authority export: {old} -> {target}")
+        if old == "release.json" and (disposition, row["kind"], target) != (
+                "migrate-generalized", "rebuilt", RELEASE_INDEX):
+            findings.append(f"Invalid assembled release index disposition: {old} -> {target}")
+        if target == RELEASE_INDEX and old != "release.json":
+            findings.append(f"Target is reserved for the predecessor release record: {old} -> {target}")
         projection = PROJECTION_MIGRATIONS.get(old)
         if release_name.startswith("projection/offline/") and projection != release_name:
             findings.append(f"Target is reserved for verified offline projection outputs: {old} -> {target}")
@@ -439,7 +450,9 @@ def audit(rows, expected, repo, release=None, release_targets=None, *, source_tr
                     findings.append(f"Wrong migration kind: {old} -> {row['kind']}")
             alias = package_alias(row)
             if alias is None:
-                if projection:
+                if old == "release.json":
+                    alias = RELEASE_INDEX
+                elif projection:
                     alias = projection
                 elif old in VIEWER_MIGRATIONS or assembled_intake or (old.startswith("skills/") and target == old):
                     alias = old

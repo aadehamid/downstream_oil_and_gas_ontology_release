@@ -2,6 +2,7 @@ path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_ir
 .gitattributes,migrate-as-is,as-is,.gitattributes,Keep the predecessor repository's text and binary file rules.,GOAL.md done line 5,,,,
 .github/workflows/check.yml,migrate-generalized,generalized,.github/workflows/check.yml,Run the scoped or full checks on the supported runners. Store rehearsal is gated by the explicit workflow input.,DSBP-DEC-0101 and DSBP-DEC-0103,,,,
 .gitignore,migrate-generalized,generalized,.gitignore,Keep the predecessor ignore rules and exclude the project's local agent memory.,DSBP-DEC-0051; GOAL.md done line 5,,,,
+release.json,migrate-generalized,rebuilt,package-index.json,Identify the reference release and its exact package versions. Keep the old augmentation in the protected history and use the deployment model contract for local models.,GOAL.md done line 5 and DSBP-DEC-0192,,,,
 scripts/build_docs_html.py,migrate-generalized,generalized,scripts/build_docs_html.py,Render the inherited Markdown guides and the new 1.0 guides through the repository template.,GOAL.md done lines 5 and 10,,,,
 scripts/check.sh,migrate-generalized,generalized,scripts/check.sh,Keep the full repository check entry point and add the checks for the 1.0 ontology and package.,DSBP-DEC-0103; GOAL.md done lines 5 and 10,,,,
 scripts/check_standalone.py,migrate-generalized,generalized,scripts/check_standalone.py,Verify standalone source and release requirements for the 1.0 ontology alongside the protected predecessor.,GOAL.md done lines 5 and 10,,,,

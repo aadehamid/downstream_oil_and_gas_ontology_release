@@ -609,6 +609,33 @@ def indexed_core_package(tmp_path, monkeypatch):
     return tmp_path.resolve(), release / "core" / version, index, build_package
 
 
+def test_release_json_migrates_to_the_bundled_verified_index(indexed_core_package):
+    root, _, reseal, _ = indexed_core_package
+    bundled = reseal()
+    supplied = root / "operator-index.json"
+    supplied.write_bytes(bundled.read_bytes())
+    old = "release.json"
+    rows = [row(old, "package-index.json", kind="rebuilt")]
+
+    files, preview, _ = builder.indexed_targets(root, supplied, preview=True)
+    resolved, missing, findings = builder.audit(rows, {old}, root, root, files)
+    assert preview and not missing and not findings
+    assert resolved[0]["target_path"] == "preview-index.json"
+
+    bundled.write_text("{}", encoding="utf-8")
+    files, _, _ = builder.indexed_targets(root, supplied, preview=True)
+    assert builder.audit(rows, {old}, root, root, files)[2] == [
+        "Missing or unsafe target: release.json -> package-index.json",
+    ]
+
+
+def test_release_json_cannot_migrate_to_a_source_tree_file(tmp_path):
+    old = "release.json"
+    (tmp_path / old).write_text("{}", encoding="utf-8")
+    _, _, findings = builder.audit([row(old, old, kind="rebuilt")], {old}, tmp_path)
+    assert "Invalid assembled release index disposition: release.json -> release.json" in findings
+
+
 def test_indexed_targets_rejects_a_different_committed_staging_transform(indexed_core_package, monkeypatch):
     root, _, reseal, _ = indexed_core_package
     original = builder.committed_blob
