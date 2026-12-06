@@ -15,7 +15,7 @@ The [synthetic example](example-run.ttl) uses the Core definition for Set Up and
 Set `bundle` and `index` to the assembled package tree and its verified index. Set `runs` to the selected deployment Turtle file. Run from the source checkout. Add `--preview` for a marked preview index.
 
 ```sh usage=ds_business_process/batches/B72-release-package-inputs/check_process_runs.py
-uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 python3 -B \
+uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 python -B \
     ds_business_process/batches/B72-release-package-inputs/check_process_runs.py \
     --release-tree "$bundle" --index "$index" --runs "$runs"
 ```

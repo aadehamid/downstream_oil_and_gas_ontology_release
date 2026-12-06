@@ -38,6 +38,7 @@ For a file-only plan, prepare `plan-template.json` in the operator directory. Pu
 {
   "projection_config": "projection-config.json",
   "robot_jar": "robot.jar",
+  "separator": "_",
   "out": "outputs"
 }
 ```
@@ -54,7 +55,7 @@ python3 -B ds_business_process/batches/B72-release-package-inputs/build_index.py
 Use the copy of the bundled runner to inspect the two file-producing steps.
 
 ```sh usage=skills/ontology-to-lpg/scripts/run_projection.py
-uv run --no-project --with rdflib==7.6.0 python3 -B "$bundle/skills/ontology-to-lpg/scripts/run_projection.py" \
+uv run --no-project --with rdflib==7.6.0 python -B "$bundle/skills/ontology-to-lpg/scripts/run_projection.py" \
     --config "$work/run.json" --only project,graph-type --plan
 ```
 
@@ -65,7 +66,7 @@ Expect `project` and `graph-type` to be marked to run. The plan skips every othe
 From the source checkout, set `index` to the index for the selected bundle, `authority` to the HTTPS authority for generated identifiers, `robot` to the pinned ROBOT jar and `output` to a new directory outside the checkout and package. Pass `--preview` for an explicitly marked preview. Use `--candidate` for an unmarked prerelease selection. Omit both flags for issued packages.
 
 ```sh usage=ds_business_process/batches/B72-release-package-inputs/run_indexed_projection.py
-uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 python3 -B \
+uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 python -B \
     ds_business_process/batches/B72-release-package-inputs/run_indexed_projection.py \
     --release-tree "$bundle" --index "$index" --profile ds_business_process/projection/reference-profile.json \
     --skolem-authority "$authority" --robot-jar "$robot" --out "$output" --preview
@@ -73,29 +74,31 @@ uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigrap
 
 The command copies the verified index to `package-index.json`. It keeps the original manifests, catalogs and shapes under `source-records/` and writes the reversible RDF copy under `derived/`. The two projection steps use that copy with the original shapes.
 
-Read `indexed-projection.json` for the source commit, the input and output hashes, and the tools used. The command writes it after both steps pass and their manifests agree with the selected inputs. A failed run can leave diagnostic files without this record. Use a new directory for each retry. The clean-store load, comparison and reset rehearsal remains outstanding.
+Read `indexed-projection.json` for the source commit, the input and output hashes, and the tools used. The projection manifest records the ROBOT and ELK versions specified in the reference profile. The completion receipt binds the exact jar and the receipt for the staged driver. The command writes it after both steps pass and their manifests agree with the selected inputs. A failed run can leave diagnostic files without this record. Use a new directory for each retry. The clean-store load, comparison and reset rehearsal remains outstanding.
 
 The driver writes an advisory statement and an omission list in `projection/graph-type.cypher`. It generates that file without sending the statement to Neo4j. Applying graph types requires Neo4j Enterprise Edition with Cypher 25. Neo4j introduced graph types in 2026.02 and made them generally available in 2026.06. A graph type constrains only its listed elements. Check the omissions before you rely on a constraint in the graph. [Neo4j Graph Type reference](https://neo4j.com/docs/cypher-manual/25/schema/graph-types/)
 
 ## Replace predecessor projection inputs
 
-Use the package index to see which graphs the projection reads. Each selected module names its content, shapes, catalog and manifest, with hashes. The preflight checks the reference profile against that selection and creates the effective configuration. The indexed runner saves both the selected inputs and the generated run configuration with its output.
+Use the package index to see which graphs the projection reads. Each selected module names its content, shapes, catalog and manifest, with hashes. The preflight checks the reference profile against that selection and creates the effective configuration. The indexed runner saves the index, original package records, derived RDF and generated run configuration. Use the index to verify the original content files in the input bundle.
 
 | Predecessor role | 1.0 location |
 | --- | --- |
 | Print the module, shapes and package paths | [Package index builder](../batches/B72-release-package-inputs/build_index.py) and the verified index it writes. |
 | Configure Rule 4a for the reference ontology | [Reference profile](reference-profile.json) and the effective configuration the preflight derives from it. |
 | Generate the run file for projection and inference | [Indexed projection driver](../batches/B72-release-package-inputs/run_indexed_projection.py) and its saved `offline-run.json`. |
-| Verify that the runner reads the pinned inputs | [Indexed projection tests](../batches/B72-release-package-inputs/test_indexed_projection.py) and the package and receipt checks the driver runs. |
+| Verify that the runner reads the pinned inputs | [Package index and driver-plan tests](../batches/B72-release-package-inputs/test_b72_release_package_inputs.py) and [indexed projection tests](../batches/B72-release-package-inputs/test_indexed_projection.py). The file-only rehearsal also runs the staged driver against the verified package. |
 
-Use the file-only steps above to rehearse the RDF transformation, inference and advisory property graph statement. Store connection settings, saved store comparisons and the live load and reset sequence require the store runbook. The file-only command writes its results outside both the source checkout and the input bundle.
+Use the file-only steps above to rehearse the RDF transformation, inference and advisory property graph statement. The predecessor store settings, saved store comparisons, and live load and reset steps still need migration. The file ledger will account for the predecessor projection guides, run configuration and test after that work is verified. The file-only command writes its results outside both the source checkout and the input bundle.
 
 ## Retain the indexed inference outputs with the release
 
 After the offline driver completes, set `output` to its result directory. Run the retention command against the same assembled package and index. Pass `--preview` only when using a preview index.
 
 ```sh usage=ds_business_process/batches/B72-release-package-inputs/retain_projection_outputs.py
-uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 python3 -B     ds_business_process/batches/B72-release-package-inputs/retain_projection_outputs.py     --run "$output" --release-tree "$bundle" --index "$index" --preview
+uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 python -B \
+    ds_business_process/batches/B72-release-package-inputs/retain_projection_outputs.py \
+    --run "$output" --release-tree "$bundle" --index "$index" --preview
 ```
 
 The command checks the original package records and all recorded offline output hashes. It copies the completion receipt and the kept inferred triples into a new `projection/offline/` folder. Keep the working run directory as rehearsal evidence. The file migration audit checks that the retained receipt and RDF match the selected package, staged skills and recorded inference bytes.

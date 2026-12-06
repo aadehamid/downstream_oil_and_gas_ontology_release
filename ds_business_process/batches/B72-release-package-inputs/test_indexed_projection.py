@@ -81,6 +81,7 @@ def test_completion_binds_projected_files_to_verified_package(tmp_path, monkeypa
         config_file = Path(argv[4])
         config = json.loads(config_file.read_text(encoding="utf-8"))
         calls.append(config)
+        assert config["separator"] == "_"
         assert list(map(Path, config["files"])) == [out / "derived/core.ttl"]
         assert list(map(Path, config["shapes"])) == [out / "source-records/releases/core/1.0.0-rc.1/shapes.ttl"]
         projection = Path(config["out"])

@@ -127,7 +127,7 @@ def run(bundle, index_path, profile, authority, robot, out, *, preview=False, ca
     config_bytes = build_index.document_bytes({
         "mode": "files", "store_mode": "external", "projection_config": str(derived / proof["profile"]),
         "files": list(map(str, files)), "shapes": list(map(str, shape_paths)),
-        "robot_jar": str(robot), "out": str(out / "projection"),
+        "robot_jar": str(robot), "out": str(out / "projection"), "separator": "_",
     })
     config.write_bytes(config_bytes)
     input_hashes.update({config: sha256(config_bytes).hexdigest(), robot: robot_hash,

@@ -1,4 +1,8 @@
 {
+  "versions": {
+    "robot": "1.9.10",
+    "reasoner": "ELK (through ROBOT)"
+  },
   "rule4": "4a",
   "rule4_reason": "The selected validator reads RDF 1.1.",
   "own_namespaces": [
