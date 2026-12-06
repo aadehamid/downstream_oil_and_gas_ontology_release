@@ -8,7 +8,7 @@ import sys
 import pytest
 from pyshacl import validate
 from rdflib import Graph, Literal, Namespace
-from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SH, SKOS
+from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SH, SKOS, XSD
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
@@ -35,19 +35,54 @@ def profile():
     return core_stage.prepare_core(working), Graph().parse(SHAPES)
 
 
-def test_core_staging_moves_only_the_header_and_its_references():
+def test_core_staging_changes_only_header_and_taxonomy_metadata():
     working = Graph().parse(CORE / "core.ttl")
     staged = core_stage.prepare_core(working)
     header = core_stage.PREDECESSOR_HEADER
     removed = {(s, p, o) for s, p, o in working if s == header and p in core_stage.PACKAGE_METADATA}
     mapped = {tuple(SCHEME if term == header else term for term in triple)
               for triple in working if triple not in removed}
-    assert set(staged) == mapped
+    edition = DSBP["source/apqc-pcf-7.2.2"]
+    removed_metadata = {
+        (DSBP.plannedChildNote, RDFS.range, RDF.langString),
+        (DSBP.priorPreferredLabel, RDFS.range, RDF.langString),
+        (SCHEME, DCTERMS.creator, Literal("The decision owner")),
+        (edition, DCTERMS.issued, Literal("2025-05-30")),
+    }
+    added_metadata = {
+        (SCHEME, DCTERMS.creator, Literal("The decision owner", lang="en")),
+        (edition, DCTERMS.issued, Literal("2025-05-30", datatype=XSD.date)),
+    }
+    assert mapped - set(staged) == removed_metadata
+    assert set(staged) - mapped == added_metadata
+    assert set(core_stage.prepare_core(staged)) == set(staged)
     assert (header, RDF.type, OWL.Ontology) in working
     assert (SCHEME, RDF.type, OWL.Ontology) in staged
     working.add((SCHEME, RDF.type, OWL.Ontology))
     with pytest.raises(ValueError, match="one recognized ontology header"):
         core_stage.prepare_core(working)
+
+
+def test_staged_core_passes_taxonomy_without_predecessor_exceptions(profile, tmp_path):
+    graph, _ = profile
+    candidate = tmp_path / "core.ttl"
+    graph.serialize(candidate, format="turtle")
+    command = REPO / "skills/ontology/scripts/check_taxonomy.py"
+    result = subprocess.run(
+        [sys.executable, str(command), f"--code-property={DCTERMS.identifier}", str(candidate)],
+        capture_output=True, text=True, check=False,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+
+
+@pytest.mark.parametrize("annotation", (DSBP.plannedChildNote, DSBP.priorPreferredLabel))
+def test_historical_annotations_still_require_language_tags(profile, annotation):
+    graph, shapes = profile
+    broken = graph + Graph()
+    focus = next(broken.subjects(annotation))
+    broken.add((focus, annotation, Literal("Untagged history")))
+    assert any(subject == focus and path == annotation and constraint == SH.DatatypeConstraintComponent
+               for subject, _, path, constraint, _ in violations(broken, shapes))
 
 
 def violations(data, shapes):

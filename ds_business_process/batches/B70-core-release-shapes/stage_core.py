@@ -3,11 +3,13 @@
 from argparse import ArgumentParser
 from pathlib import Path
 
-from rdflib import Graph, URIRef
-from rdflib.namespace import DCTERMS, OWL, RDF
+from rdflib import Graph, Literal, Namespace, URIRef
+from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, XSD
 
 PREDECESSOR_HEADER = URIRef("https://w3id.org/mpc/ontology/modules/core")
 RELEASE_HEADER = URIRef("https://w3id.org/ds-bp/ontology/modules/core")
+DSBP = Namespace("https://w3id.org/ds-bp/ontology/")
+HISTORICAL_ANNOTATIONS = (DSBP.plannedChildNote, DSBP.priorPreferredLabel)
 PACKAGE_METADATA = {OWL.priorVersion, OWL.versionIRI, OWL.versionInfo, DCTERMS.rights,
                     DCTERMS.issued, DCTERMS.modified}
 
@@ -25,6 +27,20 @@ def prepare_core(working: Graph) -> Graph:
         if subject == header and predicate in PACKAGE_METADATA:
             continue
         result.add(tuple(RELEASE_HEADER if term == header else term for term in triple))
+    for annotation in HISTORICAL_ANNOTATIONS:
+        if (annotation, RDF.type, OWL.AnnotationProperty) in result:
+            result.remove((annotation, RDFS.range, RDF.langString))
+
+    creator = (RELEASE_HEADER, DCTERMS.creator, Literal("The decision owner"))
+    if creator in result:
+        result.remove(creator)
+        result.add((RELEASE_HEADER, DCTERMS.creator, Literal("The decision owner", lang="en")))
+
+    apqc_edition = DSBP["source/apqc-pcf-7.2.2"]
+    issue_date = (apqc_edition, DCTERMS.issued, Literal("2025-05-30"))
+    if issue_date in result:
+        result.remove(issue_date)
+        result.add((apqc_edition, DCTERMS.issued, Literal("2025-05-30", datatype=XSD.date)))
     return result
 
 
