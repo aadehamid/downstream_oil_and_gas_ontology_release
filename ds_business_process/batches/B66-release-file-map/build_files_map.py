@@ -4,6 +4,7 @@ import argparse
 from collections import Counter
 import csv
 import importlib.util
+from io import StringIO
 import json
 import stat
 from pathlib import Path, PurePosixPath
@@ -15,6 +16,7 @@ HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
 REPO = PROJECT.parent
 BASELINE = "ddf6b68b614c8ae5cdaeb935fe435562bf2678d0"
+APPROVED_EXCLUSIONS = "ds_business_process/migration/owner-approved-exclusions.csv"
 COLUMNS = (
     "path", "disposition", "kind", "target_path", "reason", "basis",
     "company_terms", "env_names", "old_ns_iris", "credential_like",
@@ -360,14 +362,36 @@ def audit(rows, expected, repo, release=None, release_targets=None, *, tracked_t
     return resolved, missing, findings
 
 
+def excluded_rows(rows):
+    return sorted((row for row in rows if row["disposition"] in {"exclude", "superseded"}),
+                  key=lambda row: row["path"])
+
+
+def map_text(rows):
+    stream = StringIO()
+    writer = csv.DictWriter(stream, fieldnames=COLUMNS, lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    return stream.getvalue()
+
+
+def verify_owner_exclusions(rows, repo, commit, tracked):
+    exclusions = excluded_rows(rows)
+    if not exclusions and APPROVED_EXCLUSIONS not in tracked:
+        return
+    if APPROVED_EXCLUSIONS not in tracked:
+        raise ValueError("The selected source commit needs the owner's approved exclusion list.")
+    approved = baseline_git(repo, "cat-file", "blob", f"{commit}:{APPROVED_EXCLUSIONS}")
+    if approved != map_text(exclusions).encode("utf-8"):
+        raise ValueError("The owner's approved exclusion list differs from the current ledger rows.")
+
+
 def write_map(path, rows):
     with tempfile.NamedTemporaryFile(mode="w", newline="", encoding="utf-8", dir=path.parent,
                                      delete=False) as stream:
         temporary = Path(stream.name)
         try:
-            writer = csv.DictWriter(stream, fieldnames=COLUMNS, lineterminator="\n")
-            writer.writeheader()
-            writer.writerows(rows)
+            stream.write(map_text(rows))
             stream.flush()
             temporary.replace(path)
         finally:
@@ -381,12 +405,18 @@ def main():
     parser.add_argument("--release-tree", type=Path)
     parser.add_argument("--package-index", type=Path)
     parser.add_argument("--out", type=Path, default=PROJECT / "migration/files.csv")
+    parser.add_argument("--exclusions-out", type=Path, help="export the complete exclusion list for owner review")
     args = parser.parse_args()
     if bool(args.release_tree) != bool(args.package_index) or (args.preview and not args.inventory):
         parser.error("Provide the release tree and package index together. --preview requires --inventory.")
     if not args.inventory and not args.release_tree:
         parser.error("The final map requires an assembled release and its verified package index.")
+    if args.exclusions_out and not args.inventory:
+        parser.error("--exclusions-out requires --inventory.")
     repo = REPO.resolve()
+    approval_path = (repo / APPROVED_EXCLUSIONS).resolve()
+    if approval_path in {path.resolve() for path in (args.exclusions_out, args.out) if path is not None}:
+        parser.error("The file map builder does not write the owner's approved exclusion list.")
     release = args.release_tree.resolve() if args.release_tree else None
     try:
         shards = sorted((PROJECT / "migration").glob("*-files.csv"))
@@ -427,8 +457,14 @@ def main():
         print(finding)
     if missing or findings:
         return 1
-    if not args.inventory:
-        write_map(args.out, resolved)
+    try:
+        if args.exclusions_out:
+            write_map(args.exclusions_out, excluded_rows(rows))
+        if not args.inventory:
+            verify_owner_exclusions(rows, repo, commit, tracked)
+            write_map(args.out, resolved)
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        parser.exit(1, f"{error}\n")
     return 0
 
 

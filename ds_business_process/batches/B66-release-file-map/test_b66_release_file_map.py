@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 
 import pytest
 from rdflib import Graph, Namespace, URIRef
@@ -184,6 +185,73 @@ def test_final_audit_checks_committed_targets_for_migrations_and_supersessions(t
         f"Target not recorded at the source commit: two -> {target}",
     ]
     assert not builder.audit(rows, {"one", "two"}, tmp_path, tracked_targets={target})[2]
+
+
+@pytest.mark.parametrize("state", ("inventory", "unapproved", "stale", "approved"))
+def test_file_map_requires_the_exact_approved_exclusions_only_at_final_cut(
+        tmp_path, monkeypatch, state):
+    project = tmp_path / "ds_business_process"
+    migration = project / "migration"
+    migration.mkdir(parents=True)
+    release = tmp_path / "release"
+    release.mkdir()
+    target = "current.txt"
+    (tmp_path / target).write_text("current")
+    rows = [
+        row("unchanged", target),
+        row("archived", "", "exclude", "excluded"),
+        row("superseded", target, "superseded", "excluded"),
+    ]
+    shard = migration / "test-files.csv"
+    builder.write_map(shard, rows)
+    tracked = {target, shard.relative_to(tmp_path).as_posix()}
+    if state in {"stale", "approved"}:
+        tracked.add(builder.APPROVED_EXCLUSIONS)
+    expected = builder.map_text(builder.excluded_rows(rows)).encode()
+    committed = expected.replace(b"Tested predecessor disposition.", b"Different rationale.", 1) \
+        if state == "stale" else expected
+    git_calls = []
+
+    def git(repo, *args):
+        git_calls.append(args)
+        if args == ("rev-parse", "HEAD"):
+            return b"source-commit"
+        if args == ("status", "--porcelain", "--untracked-files=no"):
+            return b""
+        if args == ("cat-file", "blob", f"source-commit:{builder.APPROVED_EXCLUSIONS}"):
+            return committed
+        pytest.fail(f"Unexpected Git call: {args}")
+
+    monkeypatch.setattr(builder, "REPO", tmp_path)
+    monkeypatch.setattr(builder, "PROJECT", project)
+    monkeypatch.setattr(builder, "baseline_git", git)
+    monkeypatch.setattr(builder, "tree_paths", lambda repo, ref: tracked)
+    monkeypatch.setattr(builder, "baseline_modes", lambda repo: {item["path"]: b"100644" for item in rows})
+    monkeypatch.setattr(builder, "indexed_targets", lambda *a, **kw: ({}, False, b"index"))
+    for name in ("verified_viewer_targets", "verified_skill_targets", "verified_intake_targets"):
+        monkeypatch.setattr(builder, name, lambda *a, **kw: {})
+
+    final = tmp_path / "files.csv"
+    review = tmp_path / "exclusions-for-review.csv"
+    args = ["build_files_map.py", "--release-tree", str(release), "--package-index", "unused",
+            "--out", str(final)]
+    if state == "inventory":
+        args.extend(["--inventory", "--exclusions-out", str(review)])
+    monkeypatch.setattr(sys, "argv", args)
+    if state in {"unapproved", "stale"}:
+        with pytest.raises(SystemExit) as exc:
+            builder.main()
+        assert exc.value.code == 1
+        assert not final.exists()
+    else:
+        assert builder.main() == 0
+        if state == "inventory":
+            assert review.read_bytes() == expected
+            assert not final.exists()
+            assert not any(call[0] == "cat-file" for call in git_calls)
+        else:
+            assert final.is_file()
+            assert ("cat-file", "blob", f"source-commit:{builder.APPROVED_EXCLUSIONS}") in git_calls
 
 
 def test_viewer_migration_requires_a_verified_release_output(tmp_path):
