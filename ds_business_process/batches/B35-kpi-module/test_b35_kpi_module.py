@@ -1022,6 +1022,12 @@ def test_refresh_separates_the_publisher_version_from_the_latest_read_date(monke
 @pytest.mark.parametrize(("version", "published"), [
     ("Revision 2, as read 2026-12-05", "Revision 2"),
     ("Revision 2 (retrieved 2026-12-05)", "Revision 2"),
+    ("Revision 2, retrieved on 2026-12-05", "Revision 2"),
+    ("Revision 2 (accessed on 2026-12-05)", "Revision 2"),
+    ("Revision 2 on the access date", "Revision 2"),
+    ("87 FR 63955; eCFR current, displayed up to date as of 11/30/2026", "87 FR 63955"),
+    ("eCFR current as of 2026-12-02", ""),
+    ("Report edition (snippet)", ""),
     ("Read on 2026-12-05", ""),
     ("press release (undated in snippet)", ""),
     ("edition to confirm at build", ""),
@@ -1056,7 +1062,12 @@ def test_committed_source_versions_match_the_rdf_without_read_dates(module):
     versions = read_csv(HERE / "publication-versions.csv")
     assert len({row["url"] for row in versions}) == len(versions)
     metadata = {row["url"]: row for row in versions}
-    for row in read_csv(HERE / "sources.csv"):
+    sources = read_csv(HERE / "sources.csv")
+    urls = {URIRef(row["url"]) for row in sources}
+    assert len(sources) == len(urls) == 204
+    assert set(module.subjects(RDF.type, DCTERMS.BibliographicResource)) == urls
+    assert {URIRef(url) for url in metadata} <= urls
+    for row in sources:
         version = row["version"]
         assert not b35.VERSION_WORKING_NOTE.search(version), row["key"]
         assert set(module.objects(URIRef(row["url"]), DCTERMS.hasVersion)) == {Literal(version)}

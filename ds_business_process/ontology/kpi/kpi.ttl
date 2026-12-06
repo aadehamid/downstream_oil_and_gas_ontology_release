@@ -3690,7 +3690,7 @@ m:DSBP-M-000171 a skos:Concept,
     dsbp:accessDate "2026-12-05"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-306/subject-group-ECFR989c00c4fe7c248/section-306.10> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026" ;
+    dcterms:hasVersion "Version not recorded" ;
     dcterms:publisher "U.S. Federal Trade Commission (eCFR, 16 CFR part 306)"@en ;
     dcterms:title "16 CFR 306.10 Automotive fuel rating posting"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
@@ -3708,49 +3708,49 @@ m:DSBP-M-000171 a skos:Concept,
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-J/part-372/subpart-A/section-372.3> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "87 FR 63955, Oct. 21, 2022 (latest amendment); eCFR current, displayed up to date as of 11/30/2026" ;
+    dcterms:hasVersion "87 FR 63955, Oct. 21, 2022 (latest amendment)" ;
     dcterms:publisher "EPA, eCFR"@en ;
     dcterms:title "40 CFR 372.3 -- Definitions."@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-C/section-1090.210> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026" ;
+    dcterms:hasVersion "Version not recorded" ;
     dcterms:publisher "U.S. EPA (eCFR, 40 CFR part 1090)"@en ;
     dcterms:title "40 CFR 1090.210 Benzene standards"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-C/section-1090.215> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026" ;
+    dcterms:hasVersion "Version not recorded" ;
     dcterms:publisher "U.S. EPA (eCFR, 40 CFR part 1090)"@en ;
     dcterms:title "40 CFR 1090.215 Gasoline RVP standards"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-D/section-1090.305> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026" ;
+    dcterms:hasVersion "Version not recorded" ;
     dcterms:publisher "U.S. EPA (eCFR, 40 CFR part 1090)"@en ;
     dcterms:title "40 CFR 1090.305 ULSD standards"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/section-68.42> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "69 FR 18831, Apr. 9, 2004 (latest amendment); eCFR current, displayed up to date as of 11/30/2026" ;
+    dcterms:hasVersion "69 FR 18831, Apr. 9, 2004 (latest amendment)" ;
     dcterms:publisher "EPA, eCFR"@en ;
     dcterms:title "40 CFR 68.42 -- Five-year accident history."@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/section-80.1427> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR current, displayed up to date as of 11/30/2026" ;
+    dcterms:hasVersion "Version not recorded" ;
     dcterms:publisher "EPA, eCFR"@en ;
     dcterms:title "40 CFR 80.1427 -- How are RINs used to demonstrate compliance?"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/section-80.1429> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR current, displayed up to date as of 11/30/2026" ;
+    dcterms:hasVersion "Version not recorded" ;
     dcterms:publisher "EPA, eCFR"@en ;
     dcterms:title "40 CFR 80.1429 -- Requirements for separating RINs from volumes of renewable fuel or RNG."@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-49/section-195.49> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "75 FR 72907, Nov. 26, 2010; eCFR current, displayed up to date as of 11/30/2026" ;
+    dcterms:hasVersion "75 FR 72907, Nov. 26, 2010" ;
     dcterms:publisher "PHMSA (U.S. DOT), eCFR"@en ;
     dcterms:title "49 CFR 195.49 -- Annual report."@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
@@ -4321,43 +4321,43 @@ m:DSBP-M-000014 a skos:Concept,
     dsbp:accessDate "2026-12-05"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-17/chapter-II/part-229/subpart-229.300/section-229.305> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR current (title 17 up to date as of 11/30/2026)" ;
+    dcterms:hasVersion "Version not recorded" ;
     dcterms:publisher "U.S. Securities and Exchange Commission, eCFR"@en ;
     dcterms:title "17 CFR 229.305 -- (Item 305) Quantitative and qualitative disclosures about market risk."@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-18/chapter-I/subchapter-P/part-352> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR current as of 2026-12-02" ;
+    dcterms:hasVersion "Version not recorded" ;
     dcterms:publisher "FERC (eCFR, 18 CFR part 352)"@en ;
     dcterms:title "18 CFR Part 352 Uniform Systems of Accounts Prescribed for Oil Pipeline Companies"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1407> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "91 FR 16489, Apr. 1, 2026 (latest amendment); eCFR current, displayed up to date as of 11/30/2026" ;
+    dcterms:hasVersion "91 FR 16489, Apr. 1, 2026 (latest amendment)" ;
     dcterms:publisher "EPA, eCFR"@en ;
     dcterms:title "40 CFR 80.1407 -- How are the Renewable Volume Obligations calculated?"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-C/section-1090.205> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026" ;
+    dcterms:hasVersion "Version not recorded" ;
     dcterms:publisher "U.S. EPA (eCFR, 40 CFR part 1090)"@en ;
     dcterms:title "40 CFR 1090.205 Sulfur standards"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-H/section-1090.700> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026" ;
+    dcterms:hasVersion "Version not recorded" ;
     dcterms:publisher "U.S. EPA (eCFR, 40 CFR part 1090)"@en ;
     dcterms:title "40 CFR 1090.700 Compliance with average standards"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-H/section-1090.715> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026" ;
+    dcterms:hasVersion "Version not recorded" ;
     dcterms:publisher "U.S. EPA (eCFR, 40 CFR part 1090)"@en ;
     dcterms:title "40 CFR 1090.715 Deficit carryforward"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-H/section-1090.720> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026" ;
+    dcterms:hasVersion "Version not recorded" ;
     dcterms:publisher "U.S. EPA (eCFR, 40 CFR part 1090)"@en ;
     dcterms:title "40 CFR 1090.720 Credit use"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
@@ -4369,7 +4369,7 @@ m:DSBP-M-000014 a skos:Concept,
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/section-60.502> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Section version dated 2016-12-23 in the eCFR version history" ;
+    dcterms:hasVersion "Only version listed in the eCFR section history (dated 2016-12-23)" ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
     dcterms:title "40 CFR 60.502, Standard for VOC emissions from bulk gasoline terminals (Subpart XX)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
@@ -5341,13 +5341,13 @@ m:DSBP-M-000152 a skos:Concept,
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-306/subject-group-ECFR63541141e6a1d80/section-306.0> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026" ;
+    dcterms:hasVersion "Version not recorded" ;
     dcterms:publisher "U.S. Federal Trade Commission (eCFR, 16 CFR part 306)"@en ;
     dcterms:title "16 CFR 306.0 Definitions"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-30/chapter-II/subchapter-B/part-250/subpart-L/section-250.1202> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR up to date as of 11/30/2026" ;
+    dcterms:hasVersion "Version not recorded" ;
     dcterms:publisher "BSEE (eCFR)"@en ;
     dcterms:title "30 CFR 250.1202 Liquid hydrocarbon measurement"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
@@ -5680,7 +5680,7 @@ m:DSBP-M-000029 a skos:Concept,
     dsbp:unitOfMeasure "US dollars per barrel" .
 
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-J/section-1090.905> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026" ;
+    dcterms:hasVersion "Version not recorded" ;
     dcterms:publisher "U.S. EPA (eCFR, 40 CFR part 1090)"@en ;
     dcterms:title "40 CFR 1090.905 Reports by gasoline manufacturers"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .

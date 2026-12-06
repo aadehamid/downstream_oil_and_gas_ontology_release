@@ -204,10 +204,14 @@ def main(research: Path, copy: bool = True) -> None:
 def publication_version(note: str) -> str:
     """Keep the publisher's version note apart from the evidence row's read date."""
     note = re.sub(
-        r"(?:[,;]\s*|\s+|^)\(?(?:as )?(?:read(?: on)?|accessed|retrieved|consulted|viewed)"
+        r"(?:[,;]\s*|\s+|^)\(?(?:as )?(?:read|accessed|retrieved|consulted|viewed)(?: on)?"
         r"\s+\d{4}-\d{2}-\d{2}\)?\.?$",
         "", note.strip(), flags=re.IGNORECASE,
     ).rstrip(" ,;")
+    note = re.sub(r"(?:[,;]\s*|^)eCFR current(?:, displayed)?[,]? (?:up to date )?as of .+$",
+                  "", note, flags=re.IGNORECASE).rstrip(" ,;")
+    note = re.sub(r"(?:[,;]\s*|\s+|^)\(?(?:as read )?on (?:the )?access date\)?\.?$",
+                  "", note, flags=re.IGNORECASE).rstrip(" ,;")
     if note.casefold() == "accessed live page, undated":
         return "live page, undated"
     if (note.lower() in {"web page", "current web page", "blog", "glossary"}
@@ -226,19 +230,28 @@ def source_records(quotes: list[dict], existing_sources: set) -> list[dict]:
             raise ValueError(f"{q['id']}: the source record needs a valid access date")
         if usable and q["url"] not in existing_sources:
             by_url.setdefault(q["url"], []).append(q)
-    publisher_versions = {row["url"]: row["version"] for row in read(HERE / "publication-versions.csv")}
+    publisher_versions = {}
+    for row in read(HERE / "publication-versions.csv"):
+        url = row["url"]
+        version = row["version"]
+        if (url in publisher_versions or not version.strip() or builder.VERSION_WORKING_NOTE.search(version)
+                or not row["publisher_evidence"].startswith(("https://", "http://"))
+                or not _is_date(row["metadata_read_date"])):
+            raise ValueError(f"{url}: invalid or duplicate publisher version record")
+        publisher_versions[url] = version
     sources = []
     for url, rows in by_url.items():
         opened = [q for q in rows if builder.checked_passage(q) or builder.opened_earlier(q)]
         candidates = opened or rows
-        best = max(candidates, key=lambda q: (q["access_date"], bool(q["version"] and
-                   "accessed" not in q["version"].lower()), len(q["title"])))
-        version_row = max(candidates, key=lambda q: (
-            bool(publication_version(q["version"])), q["access_date"],
-            "accessed" not in q["version"].lower(), len(q["title"]),
+        best = max(candidates, key=lambda q: (
+            q["access_date"], not builder.VERSION_WORKING_NOTE.search(q["version"]), len(q["title"]),
         ))
-        version = (publisher_versions.get(url) or publication_version(version_row["version"])
-                   or "Version not recorded")
+        dated_versions = [(publication_version(q["version"]), q) for q in candidates]
+        derived, _ = max(dated_versions, key=lambda pair: (
+            bool(pair[0]), pair[1]["access_date"], not builder.VERSION_WORKING_NOTE.search(pair[1]["version"]),
+            len(pair[1]["title"]),
+        ))
+        version = publisher_versions.get(url) or derived or "Version not recorded"
         if builder.VERSION_WORKING_NOTE.search(version):
             raise ValueError(f"{url}: publisher version contains an access or working note")
         tier = min(TIER[q["tier"]] for q in rows)

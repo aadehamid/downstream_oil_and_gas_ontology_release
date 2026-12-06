@@ -341,7 +341,8 @@ WORKING = re.compile(r"not quoted here|before the build|before release|held if n
                      r" names|SASB text read from|settled by the owner|metric code is in|was dropped|\bverified\b|is shipped"
                      r"|[Dd]eprecated after|1\.2(?:'s)? (?:\w+ )?planners|Further properties", re.I)
 VERSION_WORKING_NOTE = re.compile(
-    r"\b(?:accessed|retrieved|consulted|viewed|as read|search date|in (?:a )?snippet|at build|to confirm)\b"
+    r"\b(?:accessed|retrieved|consulted|viewed|as read|search date|snippets?|at build|to confirm)\b"
+    r"|\b(?:on (?:the )?access date|(?:current|up to date) as of)\b"
     r"|\bread (?:on )?\d{4}-\d{2}-\d{2}\b", re.I,
 )
 NUMBER = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten"}
