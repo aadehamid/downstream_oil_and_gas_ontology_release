@@ -47,7 +47,7 @@ B87 clarifies the records exchanged between a pipeline shipper and carrier under
 
 B89 adds Produce Fuel Ethanol under Produce Renewable Fuels. [B89 fuel ethanol production](batches/B89-fuel-ethanol-production/README.md)
 
-B90 adds Dispatch Products from Production Sites under Midstream & Logistics. B91 builds the current Core and six migration files after correcting feedstock evidence and recording four already approved moves in the migration map. Core has 597 processes. [B90 plant dispatch](batches/B90-plant-dispatch/README.md) · [B91 feedstock evidence and move traces](batches/B91-feedstock-arrival-sources/README.md)
+B90 adds Dispatch Products from Production Sites under Midstream & Logistics. B91 corrects feedstock evidence and records four already approved moves in the migration map. B92 defines Marketing by its channels and customer work and builds the current Core and six migration files. Core has 597 processes. [B90 plant dispatch](batches/B90-plant-dispatch/README.md) · [B91 feedstock evidence and move traces](batches/B91-feedstock-arrival-sources/README.md) · [B92 Marketing boundaries](batches/B92-marketing-boundaries/README.md)
 
 ## Next
 

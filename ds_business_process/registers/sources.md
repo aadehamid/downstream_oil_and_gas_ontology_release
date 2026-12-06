@@ -2,7 +2,7 @@
 
 The sources DS_Business_Process lists and cites, in one place. `build_source_register.py` writes this page and `sources.csv` from the lists below and the working release, the core and the modules after it; edit those lists, never this page. Its test fails when the register is stale, or when the working release cites a source that no list holds.
 
-645 rows. The working release cites 592 of them. A row's count of citations is the number of terms and records that link to it through `dcterms:source`. The ontology records comparisons, such as the ASCM shipping references, through `dcterms:references`. The standards-by-module rows follow the survey register. APQC's process elements, which the core links as a crosswalk by `dcterms:references`, are counted in the survey register, not here.
+647 rows. The working release cites 594 of them. A row's count of citations is the number of terms and records that link to it through `dcterms:source`. The ontology records comparisons, such as the ASCM shipping references, through `dcterms:references`. The standards-by-module rows follow the survey register. APQC's process elements, which the core links as a crosswalk by `dcterms:references`, are counted in the survey register, not here.
 
 | Listed in | Rows |
 |---|---|
@@ -39,6 +39,7 @@ The sources DS_Business_Process lists and cites, in one place. `build_source_reg
 | `batches/B89-fuel-ethanol-production/sources.csv` | 3 |
 | `batches/B90-plant-dispatch/sources.csv` | 4 |
 | `batches/B91-feedstock-arrival-sources/sources.csv` | 5 |
+| `batches/B92-marketing-boundaries/sources.csv` | 2 |
 | `batches/B6-sources/register.csv` | 47 |
 | `foundations/survey-register.md` | 31 |
 

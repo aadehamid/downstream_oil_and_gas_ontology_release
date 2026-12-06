@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
 DS = Namespace("https://w3id.org/ds-bp/ontology/")
 
-RELEASE_FILES = {
+SNAPSHOT_FILES = {
     "--out": PROJECT / "ontology/core/core.ttl",
     "--map-out": PROJECT / "migration/core-process-map.csv",
     "--approved-out": PROJECT / "migration/core-approved.txt",
@@ -26,12 +26,19 @@ RELEASE_FILES = {
 }
 
 
-def test_the_release_file_is_what_the_script_writes(tmp_path):
-    paths = {flag: tmp_path / file.name for flag, file in RELEASE_FILES.items()}
+def snapshot(path):
+    relative = path.relative_to(PROJECT.parent).as_posix()
+    return subprocess.check_output(
+        ["git", "show", f"7f417b46fd17a7556dc4e8f98b0106495fff216d:{relative}"], cwd=PROJECT.parent,
+    )
+
+
+def test_the_feedstock_snapshot_is_what_the_script_writes(tmp_path):
+    paths = {flag: tmp_path / file.name for flag, file in SNAPSHOT_FILES.items()}
     arguments = [value for flag, path in paths.items() for value in (flag, str(path))]
     subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *arguments], check=True)
     for flag, path in paths.items():
-        assert path.read_bytes() == RELEASE_FILES[flag].read_bytes(), path.name
+        assert path.read_bytes() == snapshot(SNAPSHOT_FILES[flag]), path.name
 
 
 def test_primary_evidence_supports_feedstock_planning_without_product_terminal_guidance():
@@ -77,7 +84,7 @@ def test_core_changes_only_the_recorded_feedstock_evidence():
         cwd=PROJECT.parent, text=True, encoding="utf-8",
     )
     old = Graph().parse(data=before, format="turtle")
-    new = Graph().parse(RELEASE_FILES["--out"])
+    new = Graph().parse(data=snapshot(SNAPSHOT_FILES["--out"]), format="turtle")
     with (HERE / "sources.csv").open(newline="", encoding="utf-8") as stream:
         sources = {URIRef(row["url"]) for row in csv.DictReader(stream)}
 

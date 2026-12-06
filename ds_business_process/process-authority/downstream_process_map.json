@@ -1454,7 +1454,7 @@
             "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000399",
             "level": 2,
             "name": "Marketing",
-            "description": "Marketing Includes Processes Such As Performing Market Analysis, Developing Marketing Strategy, New Product Development, Managing Retail Marketing Operations. It Includes Processes Required To Take The Products & Services From Strategic Conception, Through Planning To Operational Execution.",
+            "description": "The commercial processes that develop offers, manage sales channels and customer relationships, and bring downstream products and services to their customers.",
             "children": [
               {
                 "id": "DSBP-P-000400",

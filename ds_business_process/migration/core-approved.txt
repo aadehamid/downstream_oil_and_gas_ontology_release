@@ -892,6 +892,7 @@ DSBP-P-000395
 DSBP-P-000396
 DSBP-P-000397
 DSBP-P-000398
+DSBP-P-000399
 DSBP-P-000401
 DSBP-P-000402
 DSBP-P-000403
@@ -2254,6 +2255,7 @@ https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.
 https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm
 https://www.sec.gov/Archives/edgar/data/1694426/000162828026028089/dk-ex991earningsreleasex03.htm
 https://www.sec.gov/Archives/edgar/data/1694426/000162828026071515/dk-20260930.htm
+https://www.sec.gov/Archives/edgar/data/1823794/000119312526162863/arko-2025-annual_report.pdf
 https://www.sec.gov/Archives/edgar/data/1842279/000184227923000092/opal_naesbbaseagreementxmm.htm
 https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm
 https://www.sec.gov/Archives/edgar/data/1915657/000191565726000071/dinoex99109-30x2026.htm
@@ -2274,6 +2276,7 @@ https://www.sec.gov/Archives/edgar/data/890447/000158069522000039/ex10-12.htm
 https://www.sec.gov/Archives/edgar/data/92344/000119312505052213/dex10iib1.htm
 https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/cvx-20251231.htm
 https://www.spr.doe.gov/reports/docs/crudeoilassaymanual.pdf
+https://www.suncor.com/-/media/project/suncor/files/investor-centre/annual-report-2025/2025-aif-en.pdf
 https://www.synchrony.com/phillips66
 https://www.tsa.gov/sites/default/files/signed_security-directive-pipeline-2021-01g-and-transmittal-memo_508c.pdf
 https://www.tsa.gov/sites/default/files/signed_security_directive_pipeline-2021-02g_and_transmittal_memo_508c.pdf

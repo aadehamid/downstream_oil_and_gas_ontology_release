@@ -10,4 +10,4 @@ The removed statements record the earlier citation and editorial wording. The ad
 
 The parent-trace table records four approved moves that were missing their migration notes. Each row identifies the old and current process by IRI and requires the prior note before applying its replacement. The existing direct-parent tests compare all 11 changes with the frozen process map and current Core. [Parent trace tests](../B78-core-structure-regression/README.md)
 
-B91 runs after B90. Its test builds Core and six migration files in a temporary directory and compares every byte with the working files. B90 still replays the dispatch snapshot.
+B91 runs after B90. Its test builds Core and six migration files in a temporary directory and compares every byte with the recorded B91 snapshot. B92 builds the working files. B90 still replays the dispatch snapshot.

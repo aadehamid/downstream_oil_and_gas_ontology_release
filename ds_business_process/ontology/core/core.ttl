@@ -14182,6 +14182,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Delek US Holdings Reports First Quarter 2026 Results (Exhibit 99.1 to Form 8-K)"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
+<https://www.sec.gov/Archives/edgar/data/1823794/000119312526162863/arko-2025-annual_report.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2025 Annual Report"@en ;
+    dcterms:publisher "ARKO Corp."@en ;
+    dcterms:title "ARKO Corp. 2025 Annual Report"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
 <https://www.sec.gov/Archives/edgar/data/48039/000004803915000057/hfc2015analystdayslidesf.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "exhibit to the Form 8-K filed 2015-09-03"@en ;
     dcterms:issued "2015-09-03"^^xsd:date ;
@@ -14243,6 +14249,13 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:publisher "Chevron Corporation"@en ;
     dcterms:title "Chevron Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
     dsbp:accessDate "2026-11-24"^^xsd:date .
+
+<https://www.suncor.com/-/media/project/suncor/files/investor-centre/annual-report-2025/2025-aif-en.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "FY2025 Annual Information Form"@en ;
+    dcterms:issued "2026-02-25"^^xsd:date ;
+    dcterms:publisher "Suncor Energy Inc."@en ;
+    dcterms:title "Suncor Energy Inc. Annual Information Form 2025"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://www.synchrony.com/phillips66> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
@@ -17003,13 +17016,6 @@ Out of scope: Credit-memo and correction issuance (DSBP-P-000633 controlled docu
     dcterms:title "17 CFR 229.101, Description of business (Regulation S-K, Item 101)"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
-<https://www.sec.gov/Archives/edgar/data/1552275/000155227526000021/sun-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001552275-26-000021"@en ;
-    dcterms:issued "2026-02-19"^^xsd:date ;
-    dcterms:publisher "Sunoco LP"@en ;
-    dcterms:title "Sunoco LP, Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    dsbp:accessDate "2026-12-01"^^xsd:date .
-
 <https://www.uspto.gov/trademarks/basics> a dcterms:BibliographicResource ;
     dcterms:hasVersion "last updated 2026-11-24"@en ;
     dcterms:publisher "United States Patent and Trademark Office"@en ;
@@ -17365,6 +17371,13 @@ Out of scope: Price, terms, and rebate determination (their owners) | tax positi
     dcterms:rights "US federal motor-fuels excise tax mechanics and terminology context. Does not cover state motor-fuel or non-US regimes, does not determine internal tax-function ownership or process design, and is not tax advice. Evidence only, not text to copy."@en ;
     dcterms:title "Publication 510, Excise Taxes"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
+
+<https://www.sec.gov/Archives/edgar/data/1552275/000155227526000021/sun-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001552275-26-000021"@en ;
+    dcterms:issued "2026-02-19"^^xsd:date ;
+    dcterms:publisher "Sunoco LP"@en ;
+    dcterms:title "Sunoco LP, Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.w3.org/TR/prov-o/> a dcterms:BibliographicResource ;
     dcterms:hasVersion "W3C Recommendation"@en ;
@@ -18226,11 +18239,16 @@ Out of scope: Legal services and legal-risk management (Legal & Corporate Commun
     dsbp:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000399> a skos:Concept ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1552275/000155227526000021/sun-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1823794/000119312526162863/arko-2025-annual_report.pdf>,
+        <https://www.suncor.com/-/media/project/suncor/files/investor-centre/annual-report-2025/2025-aif-en.pdf> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000001> ;
-    skos:definition "Marketing Includes Processes Such As Performing Market Analysis, Developing Marketing Strategy, New Product Development, Managing Retail Marketing Operations. It Includes Processes Required To Take The Products & Services From Strategic Conception, Through Planning To Operational Execution."@en ;
+    skos:changeNote "B92 revises Marketing's scope and records public evidence under DSBP-DEC-0219."@en ;
+    skos:definition "The commercial processes that develop offers, manage sales channels and customer relationships, and bring downstream products and services to their customers."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000399" ;
     skos:prefLabel "Marketing"@en ;
+    skos:scopeNote "Includes market analysis, marketing strategy, offer and channel design, product and service development within this branch, marketing and sales planning, customer order management, and customer support. Routes to market can include company-operated retail, dealer and branded supply relationships, branded and unbranded wholesale, and direct sales to commercial and industrial customers. A station may remain in the branded supply network after a dealer takes over its operation. Promotions and loyalty can span several channels. Commodity trading belongs to Supply & Trading. Physical terminal operations belong to Midstream & Logistics."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://www.eia.gov/outlooks/documentation/workshops/pdf/VDiVita%20LFMM%20White%20Paper.pdf> a dcterms:BibliographicResource ;
