@@ -32,6 +32,7 @@ def data():
         if module == "party":
             provenance.graph(DS["modules/party"]).parse(source)
     shapes = Graph().parse(ontology / "logical-model/logical-model-shapes.ttl")
+    shapes.parse(ontology / "system/system-shapes.ttl")
     assert validate(validation, shacl_graph=shapes, inference="none")[0]
     return validation, provenance
 

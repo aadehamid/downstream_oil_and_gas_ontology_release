@@ -19,6 +19,7 @@ def test_reported_measure_lineage_requires_a_derivation_for_each_input():
     for module in ("core", "kpi", "party", "system", "technical-graph"):
         graph.parse(ontology / module / f"{module}.ttl")
     shapes = Graph().parse(ontology / "technical-graph/technical-graph-shapes.ttl")
+    shapes.parse(ontology / "system/system-shapes.ttl")
     assert validate(graph, shacl_graph=shapes, inference="none")[0]
     query = (PROJECT / "regression/queries/q45a-reported-measure-lineage.rq").read_text(encoding="utf-8")
     with (PROJECT / "regression/answers/q45a-reported-measure-lineage.csv").open(newline="", encoding="utf-8") as stream:

@@ -13,10 +13,8 @@ ex:catalogExport a dsbp:LogicalModel ;
 ex:customerEntity a owl:Class ;
     dsbp:inModel ex:catalogExport ;
     dsbp:describes dsbp:CustomerAccount ;
-    dsbp:sourceSystem ex:customerSystemCategory ;
+    dsbp:sourceSystem <https://w3id.org/ds-bp/ontology/system-capability/retail-point-of-sale> ;
     dsbp:logicalKey ex:primaryKey, ex:alternateKey .
-
-ex:customerSystemCategory a dsbp:SystemCapability .
 
 ex:primaryKey dsbp:logicalKeyKind key:primary ;
     dsbp:keyAttributes ( ex:partitionCode ex:accountNumber ) .

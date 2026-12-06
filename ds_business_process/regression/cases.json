@@ -242,15 +242,17 @@
   },
   "lineage": {
     "modules": [
+      "core",
       "technical-graph",
-      "kpi"
+      "kpi",
+      "system"
     ],
     "queries": [
       "q45a-reported-measure-lineage",
       "q46a-latest-recorded-refresh",
       "q47a-observed-technical-impact"
     ],
-    "default_graph_shapes": ["technical-graph"],
+    "default_graph_shapes": ["system", "technical-graph"],
     "fixtures": [
       "batches/B62-technical-graph/fixtures/measure-lineage.ttl",
       "batches/B62-technical-graph/fixtures/refresh-outcomes.ttl"
@@ -307,6 +309,7 @@
       "q55a-logical-implementations",
       "q55b-not-implemented"
     ],
+    "default_graph_shapes": ["system", "logical-model"],
     "fixtures": [
       "batches/B61-logical-model/fixtures/customer-keys.ttl"
     ]
