@@ -946,9 +946,8 @@ def family_fails(module: rdflib.Graph, core: rdflib.Graph) -> list[str]:
     return fails
 
 
-# areas a later core batch adds, which this batch's figures and README do not count: batch B49, DSBP-DEC-0129, adds
-# Renewable Fuels, which has no family either
-LATER_AREAS = {"DSBP-P-000860"}
+# B31's recorded figures predate the Renewable Fuels and New Product & Service Development areas.
+LATER_AREAS = {"DSBP-P-000860", "DSBP-P-000492"}
 
 
 def areas(core) -> set:
