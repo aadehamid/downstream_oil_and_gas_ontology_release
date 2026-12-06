@@ -120,6 +120,26 @@ def test_process_selector_and_area_check_distinguish_a_subtree_from_a_selected_s
         assert check._invalid(cat, lists, {key: root["id"]}, cat.by_id[key])
 
 
+
+def test_measured_process_choices_include_work_outside_the_area_that_uses_the_measure():
+    cat = CLASSIFICATION.apply(catalogue.load(LEGACY))
+    data = fixture_data()
+    lists = data["lists"]
+    assigned = BASE + "process/assigned"
+    anchor = BASE + "process/anchor"
+    lists["processes"].extend([
+        {"id": assigned, "label": "Assigned process", "level": 1, "area": "operations"},
+        {"id": anchor, "label": "Structural anchor", "level": 1, "structural_anchor": True},
+    ])
+    question = cat.by_id[CLASSIFICATION.MEASURED_PROCESS]
+    replies = {"1.1": "finance", "4.1": "yes", CLASSIFICATION.MEASURED_PROCESS: PROCESS}
+    offered = rules.options(cat, lists, question, replies)
+    assert {option["id"] for option in offered} == {PROCESS, assigned, "@not-in-list"}
+    assert not CLASSIFICATION.answer_errors(replies, lists["processes"])
+    browser_question = next(q for q in page.data(cat, data, {})["questions"] if q["id"] == question["id"])
+    assert browser_question["operational_process"]
+    assert "narrow_by" not in browser_question
+
 def test_reference_item_matches_system_aliases_independent_of_namespace():
     lists = fixture_data()["lists"]
     lists["systems"] = [{"id": BASE + "asset/example", "label": "Inventory", "names": ["Inventory", "Stock control"]}]
@@ -180,7 +200,6 @@ def test_rejects_market_kpi_missing_reasons_and_duplicate_process_links():
     assert "Give a nature reason of at least 10 characters." in output
     assert "Give a reason of at least 10 characters for role 2." in output
     assert "The measured process cannot also be an explicit process the measure informs." in output
-    assert "The measured process must belong to the business area selected in 1.1." in output
     assert rules.is_asked(cat, answers, cat.by_id[CLASSIFICATION.DIRECTION])
     assert CLASSIFICATION.DIRECTION in output
     answers.pop("6.2")

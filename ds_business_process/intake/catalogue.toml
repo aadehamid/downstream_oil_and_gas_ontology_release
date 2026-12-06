@@ -674,7 +674,7 @@ fact = ["F9", "F11", "F21"]
   [[question.route]]
   when = "@new-document"
   outcome = "note"
-  notice = "This is a new source document. The Architect gives it an evidence tier before the KPI is added."
+  notice = "This source is outside the selectable list. The Architect reviews its evidence tier."
 
   [question.detail]
   label = "The document, its date and the page or section"

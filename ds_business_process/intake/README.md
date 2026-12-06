@@ -68,6 +68,16 @@ and signatures are fictional. Choices that refer to the ontology use 1.0 terms.
 - [Equipment vocabulary module](examples/sample-equipment-terms.new-module.json)
 - [Product reference table module](examples/sample-products.new-module.json)
 
+The built pack also includes two measure examples in JSON and Excel. Open
+`examples/crack-spreads-pricing.xlsx` to see a market benchmark. Open
+`examples/rm-margin-per-barrel.xlsx` to see a financial measure. The renderer reads
+their definitions and classifications from the selected KPI package. The
+[example specification](examples/examples.toml) supplies the fictional deployment answers.
+
+The financial example shows how Finance uses a result that measures Refining.
+Section 1 checks the area that uses the measure. Section 4 records the work the
+measure evaluates. [EIA financial terms](https://www.eia.gov/finance/performanceprofiles/terms.php) · [CVR Energy results](https://www.sec.gov/Archives/edgar/data/0001376139/000137613923000044/exhibit991-cviq22023earnin.htm)
+
 A table request on the Reference item form uses the `catalog.schema.table` naming convention.
 Enter the name from your deployment. The checker verifies the form and leaves
 catalog permissions and naming policy to the deployment. [Databricks Unity Catalog object hierarchy](https://docs.databricks.com/aws/en/data-governance/unity-catalog/securable-objects)

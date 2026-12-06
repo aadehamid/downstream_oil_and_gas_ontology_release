@@ -1,0 +1,58 @@
+# The pack builder reads measure identity, definition and classification from the
+# selected KPI package. The report cadence, grain, users and signatures illustrate
+# fictional deployments.
+
+[[example]]
+file = "crack-spreads-pricing"
+measure = "DSBP-M-000032"
+
+[example.answers]
+"1.1" = "https://w3id.org/ds-bp/ontology/business-domain/commercial"
+"1.2" = "https://w3id.org/ds-bp/ontology/process/DSBP-P-000230"
+"1.3" = "https://w3id.org/ds-bp/ontology/process/DSBP-P-000262"
+"1.4" = "Trading compares the published benchmark with alternative feedstock and product positions."
+"1.5" = "market-price"
+"2.5" = "None stated"
+"3.1" = "For a 3-2-1 recipe, subtract the cost of three barrels of crude from the value of two barrels of gasoline and one barrel of distillate. Divide the difference by three."
+"3.2" = "US dollars per barrel"
+"3.3" = "Daily, by published series."
+"3.5" = ["@new-document"]
+"3.5.detail" = "EIA, An introduction to crack spreads, 2011-06-02, discussion of the 3-2-1 crack spread. https://www.eia.gov/todayinenergy/detail.php?id=1630"
+"3.8" = "One published value for each trading day and each selected series."
+"4.8" = "The calculation uses published crude and product prices."
+"5.4" = "The training deployment reads published crack spread benchmarks."
+"6.1" = ["https://w3id.org/ds-bp/ontology/role-type/purchasing-agent"]
+"6.7" = "yes"
+"6.8" = "Example commercial planning lead"
+"6.9" = "Example market data steward"
+
+[example.role_reasons]
+analysis = "Planners compare the spread with financial results to explain differences."
+benchmark = "Published series provide a market reference for a defined recipe."
+
+[[example]]
+file = "rm-margin-per-barrel"
+measure = "DSBP-M-000010"
+
+[example.answers]
+"1.1" = "https://w3id.org/ds-bp/ontology/business-domain/finance"
+"1.2" = "https://w3id.org/ds-bp/ontology/process/DSBP-P-000687"
+"1.4" = "Finance compares the month's realized refining margin with the operating plan."
+"1.5" = "financial-performance"
+"2.5" = "Track realized refining margin."
+"3.1" = "Divide realized refining margin by net refinery throughput for the same period. This example uses throughput as its barrel basis."
+"3.2" = "US dollars per barrel"
+"3.3" = "Monthly, by refinery."
+"3.5" = ["@new-document"]
+"3.5.detail" = "Valero Energy second-quarter 2025 results, 2025-07-24, refining margin per barrel of throughput. https://www.sec.gov/Archives/edgar/data/1035002/000103500225000060/a6302025exh9901earningsrel.htm"
+"3.8" = "One value for each closed month and refinery."
+"4.8" = "It expresses a realized financial result per unit of throughput."
+"4.14" = "https://w3id.org/ds-bp/ontology/direction/higher-is-better"
+"5.4" = "Public results include refining margin per barrel of throughput, with a disclosed numerator and denominator."
+"6.1" = ["https://w3id.org/ds-bp/ontology/role-type/senior-management"]
+"6.8" = "Example finance lead"
+"6.9" = "Example financial performance data steward"
+
+[example.role_reasons]
+analysis = "Finance explains the gap between the realized margin and the plan."
+typical-kpi = "Refining companies publish refining margin per barrel as a headline financial result."

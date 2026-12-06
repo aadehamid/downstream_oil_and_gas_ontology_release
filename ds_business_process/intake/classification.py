@@ -68,12 +68,10 @@ def apply(base):
             "type": "choice",
             "source": "processes",
             "operational_process": True,
-            "narrow_by": "1.1",
-            "effective_area_only": True,
             "option": [{"id": "@not-in-list", "label": "Process not in the ontology"}],
             "route": [{"when": "@not-in-list", "outcome": "process-map-request",
                        "notice": "Fill in the process map request for the missing measured process."}],
-            "why": "The measured process is the work described by the number. Other processes may use it.",
+            "why": "Choose the work the number evaluates. It may be outside the area that uses the measure.",
             "feeds": "`dsbp:isMeasureOf`. Use the narrowest process the evidence supports.",
             "fact": ["F8"],
         },
@@ -130,6 +128,10 @@ def apply(base):
         ask_when_text="Asked for a measure with Market nature.",
     )
     old["2.5"]["feeds"] = "The objective stays with the intake record."
+    old["1.1"]["text"] = "Which business area uses the measure in this request?"
+    old["1.1"]["why"] = "The area narrows the processes that use the measure."
+    old["1.2"]["text"] = "Which process in that area uses the measure?"
+    old["1.2"]["why"] = "Name the use described in the request."
     old["1.3"].update(narrow_by="1.1", effective_area_only=True)
     for key in ("1.2", "1.3", "6.2"):
         old[key]["feeds"] = "`dsbp:informsProcess` when this process uses the measure and differs from the measured process."
@@ -177,7 +179,7 @@ def apply(base):
 
 
 
-def answer_errors(answers, processes):
+def answer_errors(answers, _processes):
     """Check release-specific constraints on a submitted measure definition."""
     if rules.real_values(answers, "4.1") != ["yes"]:
         return []
@@ -196,9 +198,4 @@ def answer_errors(answers, processes):
     context = {process for key in ("1.2", "1.3", "6.2") for process in rules.real_values(answers, key)}
     if measured & context:
         errors.append("The measured process cannot also be an explicit process the measure informs.")
-    area = rules.real_values(answers, "1.1")
-    if area and measured:
-        by_id = {process["id"]: process for process in processes}
-        if any(iri in by_id and by_id[iri].get("area") != area[0] for iri in measured):
-            errors.append("The measured process must belong to the business area selected in 1.1.")
     return errors

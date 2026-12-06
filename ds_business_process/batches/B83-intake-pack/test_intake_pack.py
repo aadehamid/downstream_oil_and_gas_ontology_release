@@ -161,3 +161,43 @@ def test_checker_reports_invalid_package_turtle_as_input_error(tmp_path, monkeyp
         check_answers.main(["answers.json", "--source", str(tmp_path), "--index", "index.json", "--pack", str(tmp_path)])
     assert error.value.code == 2
     assert "Invalid Turtle in core.ttl" in capsys.readouterr().err
+
+
+def test_measure_examples_use_selected_package_records_and_keep_roles_in_order():
+    from ds_business_process.intake import measure_examples
+
+    cat = classification.apply(catalogue.load(render_pack.HERE))
+    measures = [
+        {
+            "notation": "DSBP-M-000032", "preferred_name": "Package crack spread",
+            "definition": "Definition from the selected package",
+            "nature": classification.MARKET,
+            "roles": ["https://w3id.org/ds-bp/ontology/measure-role/benchmark",
+                      "https://w3id.org/ds-bp/ontology/measure-role/analysis"],
+            "process": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000151",
+            "informs": ["https://w3id.org/ds-bp/ontology/process/DSBP-P-000262",
+                        "https://w3id.org/ds-bp/ontology/process/DSBP-P-000369"],
+        },
+        {
+            "notation": "DSBP-M-000010", "preferred_name": "Package refining margin",
+            "definition": "Definition from the selected package",
+            "nature": "https://w3id.org/ds-bp/ontology/measure-nature/financial",
+            "roles": [classification.TYPICAL_KPI],
+            "process": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000684",
+            "informs": ["https://w3id.org/ds-bp/ontology/process/DSBP-P-000687"],
+        },
+    ]
+    selection = {"versions": {"kpi": "1.0.0"}, "lists": {"measures": measures}}
+    spec = (render_pack.HERE / measure_examples.SPEC).read_bytes()
+    result = measure_examples.build(spec, cat, selection)
+    crack = result["crack-spreads-pricing"]
+    assert crack.kpi_name == measures[0]["preferred_name"]
+    assert crack.answers["2.2"] == measures[0]["definition"]
+    assert crack.answers[classification.ROLE_REASONS][0].startswith("Published series")
+    assert crack.answers["6.2"] == measures[0]["informs"][1:]
+    margin = result["rm-margin-per-barrel"]
+    assert margin.answers[classification.MEASURED_PROCESS] == measures[1]["process"]
+    assert margin.answers["1.2"] == measures[1]["informs"][0]
+    measures[1]["informs"] = []
+    with pytest.raises(ValueError, match="does not inform the configured example process"):
+        measure_examples.build(spec, cat, selection)

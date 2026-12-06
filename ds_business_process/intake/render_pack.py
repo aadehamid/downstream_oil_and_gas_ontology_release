@@ -9,8 +9,8 @@ HERE = Path(__file__).resolve().parent
 if __name__ == "__main__" and not __package__:
     sys.path.insert(0, str(HERE.parents[1]))
 
-from ds_business_process.intake import build_picklists, classification
-from kpi_store.intake import build as guide, catalogue, page, picklists, workbook
+from ds_business_process.intake import build_picklists, classification, measure_examples
+from kpi_store.intake import answers, build as guide, catalogue, examples, page, picklists, workbook
 
 INPUTS = ("README.md", "catalogue.toml", "settings.toml", "answers.schema.json", "how-to-use-the-form.html")
 HTML = "kpi-intake-form.html"
@@ -22,7 +22,9 @@ EXAMPLES = (
     "examples/sample-pricing-coordinator.process-map-request.json",
     "examples/sample-products.new-module.json",
 )
-FILES = {*INPUTS, *EXAMPLES, HTML, XLSX, picklists.FILE, guide.EXPLAINER, guide.ARCHITECT}
+FILES = {
+    *INPUTS, *EXAMPLES, measure_examples.SPEC, HTML, XLSX, picklists.FILE, guide.EXPLAINER, guide.ARCHITECT,
+}
 
 
 def load_selection(source, index, *, preview=False):
@@ -45,8 +47,17 @@ def render(source, index, output, *, preview=False, verify=False):
     cat, built = load_selection(source, index, preview=preview)
 
     outputs = {name: verifier.read_regular(HERE / name) for name in (*INPUTS, *EXAMPLES)}
+    outputs[measure_examples.SPEC] = verifier.read_regular(HERE / measure_examples.SPEC)
+    filled = measure_examples.build(outputs[measure_examples.SPEC], cat, built)
+    illustrated_keys = {key for intake in filled.values() for key in intake.answers}
+    column = {
+        key: value for key, value in examples.example_column(cat, built["lists"], filled.values()).items()
+        if key in illustrated_keys
+    }
+    for name, intake in filled.items():
+        outputs[f"examples/{name}.json"] = answers.dumps(intake).encode("utf-8")
     outputs[picklists.FILE] = picklists.dumps(built).encode("utf-8")
-    outputs[HTML] = page.render(cat, built, {}).encode("utf-8")
+    outputs[HTML] = page.render(cat, built, column).encode("utf-8")
     outputs[guide.EXPLAINER] = guide.explainer_text(cat).encode("utf-8")
     outputs[guide.ARCHITECT] = guide.architect_text(
         cat, built["lists"],
@@ -72,24 +83,28 @@ def render(source, index, output, *, preview=False, verify=False):
             '--index "$bundle/package-index.json" --out "$bundle/intake-new"'
         ),
     ).encode("utf-8")
-    book = workbook.build(cat, built["lists"], {})
+    workbooks = {XLSX: workbook.build(cat, built["lists"], column)}
+    for name, intake in filled.items():
+        workbooks[f"examples/{name}.xlsx"] = workbook.build(cat, built["lists"], column, intake)
     if verify:
         paths = {path.relative_to(output).as_posix() for path in output.rglob("*")}
-        if paths != FILES | {"examples"}:
+        if paths != outputs.keys() | workbooks.keys() | {"examples"}:
             raise ValueError("The intake pack inventory differs from the expected files.")
         for name, expected in outputs.items():
             if verifier.read_regular(output / name) != expected:
                 raise ValueError(f"The intake pack is stale: {name}")
-        verifier.read_regular(output / XLSX)
-        if not workbook.same_content(output / XLSX, book):
-            raise ValueError(f"The intake workbook differs from a fresh build: {XLSX}")
+        for name, book in workbooks.items():
+            verifier.read_regular(output / name)
+            if not workbook.same_content(output / name, book):
+                raise ValueError(f"The intake workbook differs from a fresh build: {name}")
     else:
         with TemporaryDirectory(prefix="intake-pack-", dir=output.parent) as folder:
             stage = Path(folder) / "intake"
             (stage / "examples").mkdir(parents=True)
             for name, content in outputs.items():
                 (stage / name).write_bytes(content)
-            workbook.save(book, stage / XLSX)
+            for name, book in workbooks.items():
+                workbook.save(book, stage / name)
             if output.exists() or output.is_symlink():
                 raise ValueError("The intake pack destination already exists.")
             stage.rename(output)
