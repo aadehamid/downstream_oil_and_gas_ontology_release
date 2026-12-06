@@ -38,3 +38,11 @@ ex:unknownObservation a dsbp:CheckObservation ; dsbp:forVersion ex:recordedVersi
     dsbp:evaluates ex:rangeCheck ; dsbp:checkResult result:unknown .
 ex:populationCheck a dsbp:QualityCheck .
 ex:rangeCheck a dsbp:QualityCheck .
+
+ex:tiedAsset a dsbp:Table ; dsbp:builtBy ex:builder, ex:unrelatedBuilder .
+ex:tiedVersionUtc a prov:Entity ; dsbp:versionOf ex:tiedAsset ; prov:wasGeneratedBy ex:completedRun .
+ex:tiedVersionOffset a prov:Entity ; dsbp:versionOf ex:tiedAsset ; prov:wasGeneratedBy ex:offsetRun .
+ex:offsetRun a prov:Activity ;
+    dsbp:runStatus status:completed ;
+    prov:endedAtTime "2026-09-17T14:00:00+02:00"^^xsd:dateTime ;
+    prov:qualifiedAssociation [ a prov:Association ; prov:hadPlan ex:unrelatedBuilder ] .

@@ -30,9 +30,8 @@ shp:AssetReplacement-object a sh:PropertyShape ;
 
 shp:BuilderRun a sh:NodeShape ;
     sh:class prov:Activity ;
-    sh:property [ sh:datatype xsd:dateTime ;
-            sh:maxCount 1 ;
-            sh:path prov:endedAtTime ],
+    sh:node shp:BuilderRun-CompletedEndTime ;
+    sh:property shp:BuilderRun-endedAtTime,
         [ sh:class prov:Association ;
             sh:maxCount 1 ;
             sh:minCount 1 ;
@@ -50,10 +49,32 @@ shp:BuilderRun a sh:NodeShape ;
             sh:path dsbp:runStatus ] ;
     sh:targetSubjectsOf dsbp:runStatus .
 
+shp:BuilderRun-CompletedEndTime a sh:NodeShape ;
+    sh:message "A completed builder run records when it ended." ;
+    sh:or (
+        [ sh:not [ sh:property [
+            sh:path dsbp:runStatus ;
+            sh:hasValue <https://w3id.org/ds-bp/ontology/run-status/completed>
+        ] ] ]
+        [ sh:property [ sh:path prov:endedAtTime ; sh:minCount 1 ] ]
+    ) .
+
+shp:BuilderRun-endedAtTime a sh:PropertyShape ;
+    sh:datatype xsd:dateTime ;
+    sh:minCount 0 ;
+    sh:maxCount 1 ;
+    sh:path prov:endedAtTime ;
+    sh:pattern "(Z|[+-][0-9]{2}:[0-9]{2})$" .
+
+shp:CheckObservation-observedAt a sh:PropertyShape ;
+    sh:datatype xsd:dateTime ;
+    sh:minCount 0 ;
+    sh:maxCount 1 ;
+    sh:path dsbp:observedAt ;
+    sh:pattern "(Z|[+-][0-9]{2}:[0-9]{2})$" .
+
 shp:CheckObservation a sh:NodeShape ;
-    sh:property [ sh:datatype xsd:dateTime ;
-            sh:maxCount 1 ;
-            sh:path dsbp:observedAt ],
+    sh:property shp:CheckObservation-observedAt,
         [ sh:class skos:Concept ;
             sh:maxCount 1 ;
             sh:node [ sh:property [ sh:hasValue dsbp:CheckSeverities ;

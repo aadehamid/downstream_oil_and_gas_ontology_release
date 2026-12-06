@@ -4,6 +4,7 @@ import csv
 from pathlib import Path
 
 from pyshacl import validate
+import pytest
 from rdflib import BNode, Graph, Literal, Namespace
 from rdflib.namespace import DCTERMS, RDF, RDFS, SH
 
@@ -78,18 +79,81 @@ def test_latest_refresh_compares_writes_across_all_designated_builders():
     assert asset_versions() == {EX.recordedVersion, EX.unrelatedVersion}
 
 
-def test_recorded_write_time_must_be_a_date_time():
+@pytest.mark.parametrize("case", ["missing", "plain text", "no offset", "ill-typed", "two recorded times"])
+def test_latest_refresh_stays_unknown_when_a_designated_completion_cannot_be_ordered(case):
+    from rdflib.namespace import XSD
+
+    graph = Graph().parse(HERE / "fixtures/refresh-outcomes.ttl")
+    dsbp = Namespace("https://w3id.org/ds-bp/ontology/")
+    graph.add((EX.asset, dsbp.builtBy, EX.unrelatedBuilder))
+    field = (EX.unrelatedRun, PROV.endedAtTime)
+    if case == "missing":
+        graph.remove((*field, None))
+    elif case == "plain text":
+        graph.set((*field, Literal("2026-09-19T12:00:00Z")))
+    elif case == "no offset":
+        graph.set((*field, Literal("2026-09-19T12:00:00", datatype=XSD.dateTime)))
+    elif case == "ill-typed":
+        graph.set((*field, Literal("yesterday", datatype=XSD.dateTime)))
+    else:
+        graph.add((*field, Literal("2026-09-20T12:00:00Z", datatype=XSD.dateTime)))
+    query = (PROJECT / "regression/queries/q46a-latest-recorded-refresh.rq").read_text(encoding="utf-8")
+    assert {row.asset for row in graph.query(query)} == {EX.uncheckedAsset, EX.tiedAsset}
+
+
+@pytest.mark.parametrize("record", ["completion", "observation"])
+@pytest.mark.parametrize(("case", "constraint"), [
+    ("plain", SH.DatatypeConstraintComponent),
+    ("without offset", SH.PatternConstraintComponent),
+    ("different second value", SH.MaxCountConstraintComponent),
+])
+def test_recorded_refresh_timestamps_require_one_zoned_date_time_when_present(record, case, constraint):
+    from rdflib.namespace import XSD
+
+    dsbp = Namespace("https://w3id.org/ds-bp/ontology/")
+    shape_ns = Namespace("https://w3id.org/ds-bp/ontology/modules/technical-graph/shapes/")
+    fields = {
+        "completion": (EX.completedRun, PROV.endedAtTime, shape_ns["BuilderRun-endedAtTime"]),
+        "observation": (EX.warningObservation, dsbp.observedAt, shape_ns["CheckObservation-observedAt"]),
+    }
+    subject, predicate, source_shape = fields[record]
     graph = Graph().parse(HERE / "fixtures/refresh-outcomes.ttl")
     module = PROJECT / "ontology/technical-graph"
     graph.parse(module / "technical-graph.ttl")
-    graph.set((EX.completedRun, PROV.endedAtTime, Literal("yesterday")))
+    if case == "plain":
+        graph.set((subject, predicate, Literal("yesterday")))
+    elif case == "without offset":
+        graph.set((subject, predicate, Literal("2026-09-17T12:01:00", datatype=XSD.dateTime)))
+    else:
+        graph.add((subject, predicate, Literal("2026-09-17T12:01:00Z", datatype=XSD.dateTime)))
     shapes = Graph().parse(module / "technical-graph-shapes.ttl")
     conforms, results, report = validate(graph, shacl_graph=shapes, inference="none")
     assert not conforms, report
     assert any(
+        (result, SH.focusNode, subject) in results
+        and (result, SH.sourceShape, source_shape) in results
+        and (result, SH.resultPath, predicate) in results
+        and (result, SH.resultSeverity, SH.Violation) in results
+        and (result, SH.sourceConstraintComponent, constraint) in results
+        for result in results.subjects(RDF.type, SH.ValidationResult)
+    ), report
+
+
+def test_completed_builder_run_requires_end_time():
+    graph = Graph().parse(HERE / "fixtures/refresh-outcomes.ttl")
+    module = PROJECT / "ontology/technical-graph"
+    graph.parse(module / "technical-graph.ttl")
+    shapes = Graph().parse(module / "technical-graph-shapes.ttl")
+    graph.remove((EX.failedRun, PROV.endedAtTime, None))
+    assert validate(graph, shacl_graph=shapes, inference="none")[0]
+    graph.remove((EX.completedRun, PROV.endedAtTime, None))
+    conforms, results, report = validate(graph, shacl_graph=shapes, inference="none")
+    assert not conforms, report
+    assert any(
         (result, SH.focusNode, EX.completedRun) in results
-        and (result, SH.resultPath, PROV.endedAtTime) in results
-        and (result, SH.sourceConstraintComponent, SH.DatatypeConstraintComponent) in results
+        and (result, SH.sourceShape, Namespace("https://w3id.org/ds-bp/ontology/modules/technical-graph/shapes/").BuilderRun) in results
+        and (result, SH.resultSeverity, SH.Violation) in results
+        and (result, SH.sourceConstraintComponent, SH.NodeConstraintComponent) in results
         for result in results.subjects(RDF.type, SH.ValidationResult)
     ), report
 

@@ -10,7 +10,20 @@ SELECT DISTINCT ?asset ?version ?run ?completedAt ?observation ?check ?result ?s
       ?candidateVersion dsbp:versionOf ?asset ; prov:wasGeneratedBy ?candidateRun .
       ?candidateRun dsbp:runStatus status:completed ; prov:endedAtTime ?finished ;
           prov:qualifiedAssociation/prov:hadPlan ?builder .
-      FILTER(datatype(?finished) = xsd:dateTime)
+      FILTER(datatype(?finished) = xsd:dateTime && TZ(xsd:dateTime(STR(?finished))) != "")
+      FILTER NOT EXISTS {
+        ?asset dsbp:builtBy ?uncheckedBuilder .
+        ?uncheckedVersion dsbp:versionOf ?asset ; prov:wasGeneratedBy ?uncheckedRun .
+        ?uncheckedRun dsbp:runStatus status:completed ;
+            prov:qualifiedAssociation/prov:hadPlan ?uncheckedBuilder .
+        OPTIONAL { ?uncheckedRun prov:endedAtTime ?uncheckedEnd . }
+        BIND(TZ(xsd:dateTime(STR(?uncheckedEnd))) AS ?offset)
+        FILTER(!BOUND(?offset) || ?offset = "" || datatype(?uncheckedEnd) != xsd:dateTime ||
+            EXISTS {
+              ?uncheckedRun prov:endedAtTime ?otherEnd .
+              FILTER(!sameTerm(?uncheckedEnd, ?otherEnd))
+            })
+      }
     }
     GROUP BY ?asset
   }
@@ -18,7 +31,7 @@ SELECT DISTINCT ?asset ?version ?run ?completedAt ?observation ?check ?result ?s
   ?version dsbp:versionOf ?asset ; prov:wasGeneratedBy ?run .
   ?run dsbp:runStatus status:completed ; prov:endedAtTime ?completedAt ;
       prov:qualifiedAssociation/prov:hadPlan ?builder .
-  FILTER(datatype(?completedAt) = xsd:dateTime && ?completedAt = ?latest)
+  FILTER(datatype(?completedAt) = xsd:dateTime && TZ(xsd:dateTime(STR(?completedAt))) != "" && ?completedAt = ?latest)
   OPTIONAL {
     ?observation a dsbp:CheckObservation ; dsbp:forVersion ?version ; dsbp:inRun ?run ; dsbp:evaluates ?check .
     OPTIONAL { ?observation dsbp:checkResult ?result }

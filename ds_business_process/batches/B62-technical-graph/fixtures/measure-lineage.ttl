@@ -4,6 +4,7 @@
 @prefix measure: <https://w3id.org/ds-bp/ontology/measure/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix status: <https://w3id.org/ds-bp/ontology/run-status/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 ex:report a dsbp:ReportedMeasure ;
     dsbp:reportsMeasure measure:DSBP-M-000001 ;
@@ -29,6 +30,7 @@ ex:otherOutput a prov:Entity ;
 
 ex:calculation a prov:Activity ;
     dsbp:runStatus status:completed ;
+    prov:endedAtTime "2026-09-17T10:00:00Z"^^xsd:dateTime ;
     prov:qualifiedAssociation [ a prov:Association ; prov:hadPlan ex:job ] ;
     prov:used ex:directInput, ex:qualifiedInput, ex:otherInput .
 
