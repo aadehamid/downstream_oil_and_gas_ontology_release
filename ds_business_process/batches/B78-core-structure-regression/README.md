@@ -5,7 +5,7 @@ The four queries carry forward the Core structure checks from 1.2. They use the 
 - Question 1 lists each active parent and child. Its path query follows two selected processes to their roots and includes the root-only case.
 - Question 2 identifies processes with missing or invalid parent links, including disconnected cycles. It also lists planned child notes on processes that have no active child.
 
-The working Core used for this replay has 595 active processes, two declared roots and 593 parent links. The orphan query expects `none`. The planned-children query expects 12 rows. The file rehearsal translates the Core scheme IRI to its neutral form before matching the answers. Run the queries against the exact final package and reconcile any answer changes with the approved hierarchy.
+This replay expects two declared roots. The saved parent-child answer lists the current direct links. The orphan query expects `none`. The planned-children query expects 12 rows. The file rehearsal translates the Core scheme IRI to its neutral form before matching the answers. Run the queries against the exact final package and reconcile any answer changes with the approved hierarchy.
 
 ## Process authority integrity tests
 
@@ -13,9 +13,9 @@ The [predecessor replay](test_predecessor_process_authority.py) runs the ten ori
 
 The current [process map test](test_process_map_export.py) checks identity, direct hierarchy, office lane codes and the saved parent-child answer. The [Value Stream export tests](../B34-value-stream-module/test_authority_exports.py) check the current schema, process and capability references, flow endpoints and product references. The [Data Product tests](../B60-data-product/test_b60_data_product.py) cover the reference profile. The predecessor replay still validates the company portfolio and its original schema.
 
-The [file ledger](../../migration/process-authority-test-files.csv) links the predecessor process map to the current Core and Lane export. The replay accounts for every field in the frozen map. The export supplies active names and levels from Core, follows its asserted parent links and takes approved office lane codes from Lane. The predecessor keeps the original process identifiers and field values.
+The [file ledger](../../migration/process-authority-test-files.csv) links the predecessor process map to the current Core and Lane export. The replay inventories the field names in the frozen process map and checks the cohort-specific traces below. The export supplies active names and levels from Core, follows its asserted parent links and takes approved office lane codes from Lane. The predecessor keeps the original process identifiers and field values.
 
-The replay checks all 207 archived descriptions. The 153 descriptions of moved planning steps stay in the predecessor under DSBP-DEC-0069. One emptied grouping was excluded under DSBP-DEC-0017. The other 53 descriptions point through the process map to their current Core definitions. Eleven match the original text. The other 42 use the current wording, while the predecessor keeps the original text. The seven office lane codes match the approved export. The predecessor's one retired node remains excluded under DSBP-DEC-0043. The field traces below account for the remaining archived content.
+The replay checks all 207 archived descriptions. The 153 descriptions of moved planning steps stay in the predecessor under DSBP-DEC-0069. One emptied grouping was excluded under DSBP-DEC-0017. The other 53 descriptions point through the process map to their current Core definitions. Eleven match the original text. The other 42 use the current wording, while the predecessor keeps the original text. The seven office lane codes match the approved export. The predecessor's one retired node remains excluded under DSBP-DEC-0043. The current export validates names, levels and direct parents against current Core. The historical basis for each changed name, level, parent link and definition still needs a separate trace.
 
 ### System assignments in the predecessor process map
 

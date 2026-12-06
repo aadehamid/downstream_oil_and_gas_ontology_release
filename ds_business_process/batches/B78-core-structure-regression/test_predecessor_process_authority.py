@@ -422,7 +422,7 @@ def test_the_archived_classification_questions_have_traceable_decisions(predeces
         assert f"| DSBP-DEC-{decision} |" in decisions
 
 
-def test_process_map_field_migration_covers_every_archived_field(predecessor_processes, moved_planning_rows):
+def test_field_inventory_tracks_descriptions_lane_codes_and_retirement(predecessor_processes, moved_planning_rows):
     """Check the schema inventory and the three fields outside the cohort-specific tests."""
     expected_fields = {
         "name", "level", "id", "children", "description", "deprecated", "officeLane",
