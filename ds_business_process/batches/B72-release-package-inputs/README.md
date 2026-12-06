@@ -17,3 +17,5 @@ uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyyaml==6
 ```
 
 The command checks that every query has one case and a saved answer. For the release rehearsal, supply the full release tree and its reviewed index without the preview option. The fixture questions use synthetic records.
+
+To list available queries or inspect a single answer, use the [competency regression guide](../../regression/README.md).

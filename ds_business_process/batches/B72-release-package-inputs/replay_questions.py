@@ -1,4 +1,4 @@
-"""Run every registered competency query against the reviewed package graphs."""
+"""Inspect or verify registered competency queries against the selected package graphs."""
 
 from argparse import ArgumentParser
 from collections import Counter
@@ -8,6 +8,7 @@ import subprocess
 import sys
 
 from rdflib import Dataset, Graph, URIRef
+from rdflib.namespace import RDFS, SKOS
 
 import build_index
 
@@ -50,7 +51,35 @@ def scoped_graph(case, modules):
     return graph
 
 
-def run(release, index_path, *, preview=False):
+def query_description(path):
+    with path.open(encoding="utf-8") as source:
+        first_line = source.readline().strip()
+    return first_line[1:].strip() if first_line.startswith("#") else ""
+
+
+def show_question(graph, path, limit):
+    descriptions = list(graph.graphs()) if isinstance(graph, Dataset) else [graph]
+
+    def display(value):
+        if value is None:
+            return "-"
+        if isinstance(value, URIRef):
+            for predicate in (SKOS.prefLabel, RDFS.label):
+                labels = {str(label) for data in descriptions for label in data.objects(value, predicate)}
+                if labels:
+                    return next(iter(labels)) if len(labels) == 1 else str(value)
+        return str(value)
+
+    result = graph.query(path.read_text(encoding="utf-8"))
+    rows = list(result)
+    print(query_description(path) or path.stem)
+    print(f"{len(rows)} row(s)")
+    print("  " + " | ".join(map(str, result.vars)))
+    for row in rows[:limit]:
+        print("  " + " | ".join(display(value) for value in row))
+
+
+def run(release, index_path, *, preview=False, question=None, limit=20):
     selection = build_index.verify_reviewed_index(release, index_path, allow_preview=preview)
     if set(selection["modules"]) != build_index.MODULES:
         raise ValueError("Competency replay needs the complete module selection.")
@@ -69,6 +98,12 @@ def run(release, index_path, *, preview=False):
     }
     cases = json.loads((REGRESSION / "cases.json").read_bytes())
     validate_query_coverage(cases, REGRESSION)
+    if question is not None:
+        for case in cases.values():
+            if question in case["queries"]:
+                show_question(scoped_graph(case, modules), REGRESSION / "queries" / f"{question}.rq", limit)
+                return
+        raise ValueError(f"Unknown question {question!r}. Use --list to see registered questions.")
     failures = []
     count = 0
     for name, case in cases.items():
@@ -87,13 +122,35 @@ def run(release, index_path, *, preview=False):
     print(f"{count} competency queries passed on {commit}.")
 
 
-if __name__ == "__main__":
+def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--release-tree", type=Path, required=True)
-    parser.add_argument("--index", type=Path, required=True)
+    parser.add_argument("--release-tree", type=Path)
+    parser.add_argument("--index", type=Path)
     parser.add_argument("--preview", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--list", action="store_true", help="list registered queries without opening a package")
+    mode.add_argument("--question", help="show the answer to one registered query")
+    parser.add_argument("--limit", type=int, help="maximum number of rows to display with --question (default 20)")
     options = parser.parse_args()
+    if options.limit is not None and (not options.question or options.limit < 0):
+        parser.error("--limit needs --question and a non-negative integer.")
+    if options.list:
+        if options.release_tree or options.index or options.preview:
+            parser.error("--list reads the checkout. Omit the package options.")
+        cases = json.loads((REGRESSION / "cases.json").read_bytes())
+        validate_query_coverage(cases, REGRESSION)
+        for name in sorted(query for case in cases.values() for query in case["queries"]):
+            description = query_description(REGRESSION / "queries" / f"{name}.rq")
+            print(f"{name}  {description}" if description else name)
+        return
+    if not options.release_tree or not options.index:
+        parser.error("Provide --release-tree and --index, or use --list.")
+    run(options.release_tree, options.index, preview=options.preview, question=options.question,
+        limit=20 if options.limit is None else options.limit)
+
+
+if __name__ == "__main__":
     try:
-        run(options.release_tree, options.index, preview=options.preview)
+        main()
     except (KeyError, OSError, ValueError) as error:
         raise SystemExit(str(error)) from error

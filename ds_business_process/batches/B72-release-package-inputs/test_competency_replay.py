@@ -3,8 +3,8 @@
 import json
 
 import pytest
-from rdflib import Graph, URIRef
-from rdflib.namespace import RDF
+from rdflib import Graph, Literal, URIRef
+from rdflib.namespace import RDF, SKOS
 
 import replay_questions as replay
 
@@ -35,3 +35,21 @@ def test_named_module_is_visible_only_in_its_named_graph():
     graph = replay.scoped_graph(case, {"party": Graph().add(facts)})
     assert facts not in graph.default_graph
     assert facts in graph.graph(URIRef(replay.build_index.MODULE_NAMESPACE + "party"))
+
+
+def test_question_displays_named_graph_labels_unbound_values_and_full_count(tmp_path, capsys):
+    first = URIRef("https://example.org/a")
+    second = URIRef("https://example.org/b")
+    party = Graph().add((first, SKOS.prefLabel, Literal("First party")))
+    party.add((second, SKOS.prefLabel, Literal("Second party")))
+    graph = replay.scoped_graph({"modules": [], "named_modules": ["party"]}, {"party": party})
+    query = tmp_path / "inspect.rq"
+    query.write_text(
+        "# Which parties have labels?\n"
+        f"SELECT ?party ?missing WHERE {{ GRAPH <{replay.build_index.MODULE_NAMESPACE}party> "
+        "{ ?party <http://www.w3.org/2004/02/skos/core#prefLabel> ?label } } ORDER BY ?party\n"
+    )
+    replay.show_question(graph, query, limit=1)
+    assert capsys.readouterr().out.splitlines() == [
+        "Which parties have labels?", "2 row(s)", "  party | missing", "  First party | -",
+    ]
