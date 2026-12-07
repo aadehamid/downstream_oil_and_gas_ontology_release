@@ -130,6 +130,36 @@ def register_projection_namespace(raw, key):
     return (json.dumps(profile, indent=2) + "\n").encode("utf-8")
 
 
+def module_documents(key, version, pattern, queries, decision):
+    """Record the first source registration without implying that a package has issued."""
+    authority = (
+        f"This registration is a disposable rehearsal under {decision}."
+        if decision.startswith("TRAINING-")
+        else f"See {decision} in the [decision register](../../registers/decision-register.md) "
+             "for the approval and module ownership."
+    )
+    query_list = "".join(
+        f"- [{name}](../../regression/queries/{name}.rq) · [Expected answers](../../regression/answers/{name}.csv)\n"
+        for name in queries
+    )
+    readme = (
+        f"# {key}\n\n"
+        f"The [{key} model]({key}.ttl) records the scope, definitions and public citations. "
+        f"The [SHACL shapes]({key}-shapes.ttl) constrain its data. "
+        "The [working manifest](manifest.json) records the package dependencies.\n\n"
+        f"Source registration uses the {pattern.replace('-', ' ')} pattern. {authority}\n\n"
+        "## Competency questions\n\n"
+        + query_list
+    )
+    changelog = (
+        f"# {key} changelog\n\n"
+        f"## {version} source registration\n\n"
+        f"Add the model, shapes and competency questions under {decision}. "
+        "Record package issuance through the release process.\n"
+    )
+    return {"README.md": readme.encode("utf-8"), "CHANGELOG.md": changelog.encode("utf-8")}
+
+
 def registration_changes(checkout, bundle, selected, document, archive_bytes, decision, *,
                          pattern, citation_terms, draft=None, include_guide=True):
     proposal = document["proposal"]
@@ -210,6 +240,9 @@ def registration_changes(checkout, bundle, selected, document, archive_bytes, de
         "files": {name: sha256(data).hexdigest() for name, data in files.items()},
     }
     changes[registration / "manifest.json"] = (json.dumps(manifest, indent=2) + "\n").encode("utf-8")
+    if include_guide:
+        for name, content in module_documents(key, manifest["version"], pattern, queries, decision).items():
+            changes[registration / name] = content
     return changes
 
 

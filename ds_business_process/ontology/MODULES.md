@@ -29,9 +29,9 @@ Each package includes an ontology graph named for the module, a `shapes.ttl` gra
 Use the [ontology skill's onboarding steps](../../skills/ontology/references/new-module.md)
 to review scope, evidence and competency questions. For a vocabulary request,
 start from the [reviewed source archive](../intake/README.md#stage-vocabulary-source-files)
-or its registration patch. A registration patch adds the module's
-dependency row and quotes one asserted statement in this guide. Keep
-signed records with the approval record.
+or its registration patch. The patch adds the module README, source
+changelog, dependency row and an asserted example in this guide. Keep the
+signed request with the approval record.
 
 1. Record the module owner and approval in the [decision register](../registers/decision-register.md).
    Record every public citation in the [source register](../registers/sources.md).
@@ -55,7 +55,7 @@ signed records with the approval record.
    project's viewer, release catalog and operator guides too. Regenerate
    the HTML guides after applying a registration patch or changing
    their Markdown. Run `python3 scripts/build_docs_html.py` from the
-   source checkout.
+   source checkout. It also builds the new module's README page.
 5. Commit the candidate source and build the complete preview. Run the
    packaged graph checks, combined SHACL and competency replay. Run the
    projection preflight with `--preview` and the complete index. The

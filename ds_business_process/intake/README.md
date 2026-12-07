@@ -503,8 +503,9 @@ decision in the working decision register. Use `Proposal SHA-256` and
 `Approval SHA-256` followed by the corresponding digest in backticks.
 A preview instead requires a training decision.
 
-The patch adds the source, shapes and working manifest, registers the
-module and its query, and updates the citation answers. Review it and
+The patch adds the source, shapes, working manifest, README and source
+changelog. It registers the module and its query and updates the citation
+answers. Review it and
 run `git apply --check "$patch"` in an isolated checkout of the commit
 named in the patch. Apply the reviewed patch to a branch from that commit.
 Use the [registration procedure](../ontology/MODULES.md#register-an-approved-module)

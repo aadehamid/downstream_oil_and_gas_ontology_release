@@ -225,6 +225,9 @@ def all_pages():
         "technical-graph": "How to record asset evidence and compare a deployment with its design.",
         "value-stream": "How to read and regenerate the Commercial Hydrocarbon Lifecycle and Order to Cash exports.",
     }
+    for manifest in sorted(glob.glob(os.path.join(ROOT, "ds_business_process/ontology/*/manifest.json"))):
+        module = os.path.basename(os.path.dirname(manifest))
+        downstream_module_leads.setdefault(module, "Read the module scope, dependencies and competency questions.")
     for module, lead in downstream_module_leads.items():
         spec = single(f"ds_business_process/ontology/{module}/README.md", lead, scope="DS_Business_Process module")
         spec.update(guide="ds_business_process/README.md", legacy_decision_nav=False)

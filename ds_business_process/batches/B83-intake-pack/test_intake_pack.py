@@ -1146,8 +1146,19 @@ def test_reference_table_registers_rows_with_checked_sources_and_types(tmp_path,
     applied_guide = applied / guide.relative_to(checkout)
     assert "| `example-table` |" in applied_guide.read_text(encoding="utf-8")
     assert "<!-- module: example-table -->" in applied_guide.read_text(encoding="utf-8")
+    module = applied / "ds_business_process/ontology/example-table"
+    readme = module / "README.md"
+    readme_bytes = readme.read_bytes()
+    assert b"example-table-reference-table.rq" in readme_bytes
+    assert b"disposable rehearsal under TRAINING-1" in readme_bytes
+    changelog = (module / "CHANGELOG.md").read_bytes()
+    assert b"## 1.0.0 source registration" in changelog and b"TRAINING-1" in changelog
+    readme.write_bytes(readme_bytes + b"Local guide edits.\n")
+    with pytest.raises(ValueError, match="differs from the approved registration.*README.md"):
+        registration.verify_registered(applied, *records)
+    registration.verify_registered(applied, *records, source_only=True)
+    readme.write_bytes(readme_bytes)
     (applied / registration.REGRESSION / "cases.json").write_text("{}\n", encoding="utf-8")
-    (applied / "ds_business_process/ontology/example-table/README.md").write_text("# Example table\n", encoding="utf-8")
     with pytest.raises(ValueError, match="differs from the approved registration.*cases.json"):
         registration.verify_registered(applied, *records)
     registration.verify_registered(applied, *records, source_only=True)

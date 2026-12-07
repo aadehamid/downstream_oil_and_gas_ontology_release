@@ -399,6 +399,17 @@ def test_a_missing_source_makes_no_page():
     assert all(os.path.exists(os.path.join(b.ROOT, src)) for spec in b.pages() for src in spec["sources"])
 
 
+def test_registered_module_readme_gets_a_page_without_an_explicit_lead(tmp_path, monkeypatch):
+    monkeypatch.setattr(b, "ROOT", str(tmp_path))
+    relative = "ds_business_process/ontology/sample-module"
+    module = tmp_path / relative
+    module.mkdir(parents=True)
+    (module / "README.md").write_text("# Sample module\n", encoding="utf-8")
+    assert f"{relative}/README.html" not in b.build_all()
+    (module / "manifest.json").write_text('{"module": "sample-module"}\n', encoding="utf-8")
+    assert "Sample module" in b.build_all()[f"{relative}/README.html"]
+
+
 def page(spec_out="ds_business_process/ontology/MODULES.html"):
     specs = b.pages()
     spec = next(s for s in specs if s["out"] == spec_out)
