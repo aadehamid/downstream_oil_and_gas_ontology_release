@@ -1,10 +1,10 @@
-"""Build intake packs, check forms, compare measure changes or refresh a shared intake folder."""
+"""Build intake packs, check forms and module drafts, or compare approved changes."""
 
 from argparse import ArgumentParser
 from importlib import import_module
 import sys
 
-COMMANDS = {"build": "render_pack", "check": "check_answers", "compare-term-changes": "compare_terms",
+COMMANDS = {"build": "render_pack", "check": "check_answers", "check-module-draft": "check_module_draft", "compare-term-changes": "compare_terms",
             "compare-domain-settings": "domain_activation", "compare-reference-items": "compare_reference_items",
             "compare-new-measures": "compare_new_measures", "compare-core-process-map": "compare_core_process_map",
             "compare-process-responsibility": "compare_process_responsibility", "folders": "folders"}

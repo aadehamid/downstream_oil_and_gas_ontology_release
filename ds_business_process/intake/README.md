@@ -503,6 +503,36 @@ adds the competency query with its dependency closure and updates the
 edition's citation answers. Apply the reviewed patch as part of the
 [project's registration procedure](../ontology/MODULES.md#register-an-approved-module).
 
+## Check a specialist module draft
+
+For a new-modelling request, ask the specialist for five files.
+Use the module namespace for model terms and its `shapes/` namespace for
+named shapes. Give each class and property an English label, definition
+and a public source IRI from the selected dependencies.
+
+| File | Contents |
+| --- | --- |
+| `model.ttl` | The proposed classes, properties and named individuals. |
+| `shapes.ttl` | SHACL Core constraints scoped to the proposed module. |
+| `questions.json` | A list of `id`, `question`, `sparql` and `expected` records. Use ASK with a boolean answer or SELECT with expected rows of strings. |
+| `examples.json` | `pass` contains passing Turtle. `fail` lists `id`, `breaks`, `shape`, `add` and `remove` records for changes that break a named shape. |
+| `summary.json` | One `term` IRI, `meaning` and `example` for each class, property and named shape. |
+
+Use `https://example.org/ds-bp/draft/<module>/` for example subjects.
+Keep these example graphs with the draft evidence. The packaged ontology
+uses the model and its shapes.
+
+Run `python -m ds_business_process.intake check-module-draft "$draft"`
+with `--module "$module" --source "$bundle" --index "$index" --out "$report"`.
+Add `--requires "$dependency"` for each direct dependency and `--preview`
+for a marked preview. Include `--with pyshacl==0.40.2` in the uv
+dependencies. Use a new report file outside both input directories.
+
+The report records the exact source commit, dependency pins, file hashes,
+competency results, failed-shape examples and summary check. Carry the
+report into the reasoning, independent review and approval steps before
+the module enters the release.
+
 ## Practice with a filled form
 
 Run the same check on any of these JSON files. The requests, source descriptions

@@ -1060,3 +1060,74 @@ def test_reference_table_explains_an_unsupported_datatype():
 
     with pytest.raises(ValueError, match="need a lexical validator for .*NCName"):
         typed_value("example", "http://www.w3.org/2001/XMLSchema#NCName")
+
+
+def test_module_draft_checks_answers_and_each_negative_shape():
+    from rdflib import Graph, Literal, URIRef
+    from rdflib.namespace import DCTERMS, RDF
+
+    from ds_business_process.intake.check_module_draft import review_draft
+    from ds_business_process.intake.build_picklists import DS
+
+    namespace = f"{DS}modules/example-draft/"
+    local = "https://example.org/ds-bp/draft/example-draft/"
+    term, shape = namespace + "Entry", namespace + "shapes/Entry"
+    source = URIRef("https://example.org/public-source")
+    reference = Graph()
+    reference.add((source, RDF.type, DCTERMS.BibliographicResource))
+    reference.add((source, DCTERMS.title, Literal("Synthetic reference")))
+    reference.add((source, DCTERMS.publisher, Literal("Example publisher")))
+    reference.add((source, DCTERMS.hasVersion, Literal("Rehearsal 1")))
+    reference.add((source, DS.accessDate, Literal("2026-12-07")))
+    model = f"""
+      @prefix owl: <http://www.w3.org/2002/07/owl#> .
+      @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+      @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+      @prefix dcterms: <http://purl.org/dc/terms/> .
+      <{term}> a owl:Class ; rdfs:label "Entry"@en ;
+          skos:definition "An entry used in the draft rehearsal."@en ; dcterms:source <{source}> .
+    """
+    shapes = f"""
+      @prefix sh: <http://www.w3.org/ns/shacl#> .
+      <{shape}> a sh:NodeShape ; sh:targetClass <{term}> ;
+          sh:property [ sh:path <http://www.w3.org/2000/01/rdf-schema#label> ; sh:minCount 1 ] .
+    """
+    passing = f'<{local}entry> a <{term}> ; <http://www.w3.org/2000/01/rdf-schema#label> "Entry"@en .'
+    examples = {"pass": passing, "fail": [{
+        "id": "missing-label", "breaks": "An entry needs a label.", "shape": shape,
+        "add": "", "remove": f'<{local}entry> <http://www.w3.org/2000/01/rdf-schema#label> "Entry"@en .',
+    }]}
+    questions = [{"id": "Q1", "question": "Which entry is in the example?",
+                  "sparql": f"SELECT ?entry WHERE {{ ?entry a <{term}> }}", "expected": [[local + "entry"]]}]
+    summary = [{"term": iri, "meaning": "An example entry.", "example": "The entry in the training fixture."}
+               for iri in (term, shape)]
+    files = {
+        "model.ttl": model, "shapes.ttl": shapes,
+        "questions.json": json.dumps(questions), "examples.json": json.dumps(examples),
+        "summary.json": json.dumps(summary),
+    }
+    assert review_draft(files, "example-draft", reference, Graph()) == {
+        "questions": ["Q1"], "failingExamples": ["missing-label"], "summary": "pass",
+    }
+    questions[0]["expected"] = [[local + "unknown"]]
+    with pytest.raises(ValueError, match="Competency answer differs"):
+        review_draft({**files, "questions.json": json.dumps(questions)}, "example-draft", reference, Graph())
+    original = examples["fail"]
+    examples["fail"] = []
+    with pytest.raises(ValueError, match="failing example for every named node shape"):
+        review_draft({**files, "examples.json": json.dumps(examples)}, "example-draft", reference, Graph())
+    examples["fail"] = original
+    with pytest.raises(ValueError, match="may declare only new terms"):
+        review_draft({**files, "model.ttl": model.replace(term, str(source))}, "example-draft", reference, Graph())
+
+
+@pytest.mark.parametrize("query", [
+    "SELECT ?subject FROM <https://example.org/dataset> WHERE { ?subject ?p ?o }",
+    "ASK { SERVICE <https://example.org/sparql> { ?subject ?p ?o } }",
+    "SELECT ?subject WHERE { { SELECT ?subject WHERE { SERVICE <https://example.org/sparql> { ?subject ?p ?o } } } }",
+])
+def test_module_draft_does_not_run_queries_outside_the_given_graph(query):
+    from ds_business_process.intake.check_module_draft import local_query
+
+    with pytest.raises(ValueError, match="must use the supplied graph"):
+        local_query(query)
