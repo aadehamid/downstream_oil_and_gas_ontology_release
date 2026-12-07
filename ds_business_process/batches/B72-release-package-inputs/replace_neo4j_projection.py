@@ -15,6 +15,8 @@ from reset_neo4j_projection import RefusedReset, UnconfirmedReset, apply, fields
 from sync_store_reports import neo4j_result
 
 SIZE = 1000
+REPO_ROOT = Path(__file__).resolve().parents[3]
+CHECK_SCRIPT = "ds_business_process/batches/B72-release-package-inputs/check_neo4j_projection.py"
 
 
 def resource_rows(tx, neo):
@@ -140,12 +142,17 @@ def previous_checkout_check(paths, checkout, *, preview):
     commit = json.loads(indexer.read_operator_file(paths[1]))["commit"]
     if not isinstance(commit, str) or not re.fullmatch(r"[a-f0-9]{40}", commit):
         raise ValueError("The previous package index must identify an exact Git commit.")
-    command = ["git", "--no-replace-objects", "-C", str(checkout)]
+    git = ["git", "--no-replace-objects", "-C"]
+    trusted = subprocess.run(git + [str(REPO_ROOT), "cat-file", "blob", f"{commit}:{CHECK_SCRIPT}"],
+                             capture_output=True)
+    if trusted.returncode or indexer.read_package_file(checkout, CHECK_SCRIPT) != trusted.stdout:
+        raise ValueError("The previous projection checker must match a commit in the source repository.")
+    command = git + [str(checkout)]
     head = subprocess.run(command + ["rev-parse", "HEAD"], capture_output=True, text=True, check=False)
     status = subprocess.run(command + ["status", "--short"], capture_output=True, text=True, check=False)
     if head.returncode or head.stdout.strip() != commit or status.returncode or status.stdout:
         raise ValueError("Use a clean previous checkout of the commit named in the previous index.")
-    script = checkout / "ds_business_process/batches/B72-release-package-inputs/check_neo4j_projection.py"
+    script = checkout / CHECK_SCRIPT
     arguments = ["--release-tree", str(paths[0].resolve()), "--index", str(paths[1].resolve()),
                  "--projection", str(paths[2].resolve()), "--load-report", str(paths[3].resolve()), "--plan"]
     if preview:
@@ -155,7 +162,7 @@ def previous_checkout_check(paths, checkout, *, preview):
     if result.returncode:
         raise ValueError("The previous checkout could not verify the retained package and projection.")
     previous = json.loads(result.stdout)
-    if (previous.get("sourceCommit") != commit or previous.get("planned") is not True
+    if (not isinstance(previous, dict) or previous.get("sourceCommit") != commit or previous.get("planned") is not True
             or not all(is_digest(previous.get(key)) for key in ("expectedGraphHash", "loadReportSha256"))):
         raise ValueError("The previous checkout did not return a verified file-only check.")
     return previous

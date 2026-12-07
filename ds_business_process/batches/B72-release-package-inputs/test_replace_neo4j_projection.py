@@ -135,7 +135,7 @@ def test_file_plan_verifies_both_packages_before_any_live_inputs(monkeypatch, tm
     assert selected == [current[0], previous[0]]
 
 
-def test_prior_checkout_runs_the_original_file_only_verifier(tmp_path):
+def test_prior_checkout_runs_the_original_file_only_verifier(tmp_path, monkeypatch):
     import json
     import subprocess
 
@@ -158,7 +158,10 @@ def test_prior_checkout_runs_the_original_file_only_verifier(tmp_path):
     index = tmp_path / "prior-index.json"
     index.write_text(json.dumps({"commit": commit}))
     paths = tmp_path / "bundle", index, tmp_path / "projection", tmp_path / "report"
+    with pytest.raises(ValueError, match="commit in the source repository"):
+        replacement.previous_checkout_check(paths, root, preview=True)
+    monkeypatch.setattr(replacement, "REPO_ROOT", root)
     assert replacement.previous_checkout_check(paths, root, preview=True)["sourceCommit"] == commit
-    script.write_text("raise AssertionError('Dirty previous checkout was executed')")
+    (root / "dirty.txt").write_text("changed")
     with pytest.raises(ValueError, match="clean previous checkout"):
         replacement.previous_checkout_check(paths, root, preview=True)
