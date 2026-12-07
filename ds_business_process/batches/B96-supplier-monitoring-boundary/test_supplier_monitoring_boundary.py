@@ -67,7 +67,7 @@ def test_b96_core_replaces_only_the_supplier_scope(predecessor):
 
 
 def test_management_keeps_qualification_and_monitoring_sources(predecessor):
-    graph = Graph().parse(PROJECT / "ontology/core/core.ttl")
+    graph = builder()["build"]()[0]
     assert set(graph.objects(SELECTION, DCTERMS.source)) == set(predecessor.objects(SELECTION, DCTERMS.source))
     references = set(graph.objects(MANAGEMENT, DCTERMS.source))
     prior = HERE.parent / "B94-supplier-performance"

@@ -31,7 +31,7 @@ SNAPSHOT_FILES = {
 
 @pytest.fixture(scope="module")
 def current():
-    return Graph().parse(SNAPSHOT_FILES["--out"])
+    return runpy.run_path(str(HERE / "build_candidate.py"))["build"]()[0]
 
 
 def test_b97_core_and_migration_reproduce_the_recorded_snapshot(tmp_path):

@@ -1,6 +1,6 @@
 """Verify the exact scope changes and the boundary of the contributor notes."""
 
-import csv
+import hashlib
 from pathlib import Path
 import runpy
 import subprocess
@@ -15,7 +15,7 @@ PROJECT = HERE.parents[1]
 DS = Namespace("https://w3id.org/ds-bp/ontology/")
 PROCESS = Namespace(DS["process/"])
 DECISION = "DSBP-DEC-0223"
-RELEASE_FILES = {
+SNAPSHOT_FILES = {
     "--out": PROJECT / "ontology/core/core.ttl",
     "--map-out": PROJECT / "migration/core-process-map.csv",
     "--approved-out": PROJECT / "migration/core-approved.txt",
@@ -41,17 +41,31 @@ def predecessor():
     return runpy.run_path(str(HERE.parent / "B97-service-development-pilots/build_candidate.py"))["build"]()
 
 
-def test_current_core_and_migration_reproduce(tmp_path):
-    paths = {flag: tmp_path / file.name for flag, file in RELEASE_FILES.items()}
+@pytest.fixture(scope="module")
+def snapshot():
+    return runpy.run_path(str(HERE / "build_candidate.py"))["build"]()
+
+
+def test_b98_reproduces_the_recorded_snapshot(tmp_path):
+    paths = {flag: tmp_path / file.name for flag, file in SNAPSHOT_FILES.items()}
     arguments = [arg for flag, path in paths.items() for arg in (flag, str(path))]
     subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *arguments], check=True)
-    for flag, path in paths.items():
-        assert path.read_bytes() == RELEASE_FILES[flag].read_bytes(), path.name
+    # B98 outputs recorded at 1910217.
+    expected = {
+        "core.ttl": "285d66378b7a46a9d7841ffb2a6434c320948316012d4a5d9494a2211baeaa1f",
+        "core-process-map.csv": "1699c49c36c5cbdc3a40b49051c9c1653046b193aa340fb3054b2ca81039e3c8",
+        "core-approved.txt": "a33b313ad852c8c6131350c3a32b4877b2dd5f6a691d1187bf43c168637e3c25",
+        "core-term-map.csv": "2348870649aea4c4208097ba757bc750d3729e5b7007d3daee6592a4a9aa2a91",
+        "core-source-map.csv": "9419f2b14258f38b1115eba52676b2c675487e73b4137f62b848d1506a598fe1",
+        "core-fact-map.csv": "525a413be1ee59c1e69c0c6bf5c23ae66ea9eaa6afed090686764ba4d781dbc3",
+        "core-removals.txt": "05f7df059e6bee94fd0c9e381dfb60f4ea917d075a216b60bb770c8aa70311f4",
+    }
+    assert {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in paths.values()} == expected
 
 
-def test_only_the_authorized_literals_change(predecessor):
+def test_only_the_authorized_literals_change(predecessor, snapshot):
     before = predecessor[0]
-    after = Graph().parse(RELEASE_FILES["--out"])
+    after = snapshot[0]
     added = after - before
     removed = before - after
     assert set(added.predicates()) == {SKOS.scopeNote, SKOS.note}
@@ -77,10 +91,9 @@ def test_only_the_authorized_literals_change(predecessor):
     assert "Commercial & Marketing" in str(after.value(process(521), SKOS.note))
 
 
-def test_trace_amends_only_changed_predecessor_rows(predecessor):
+def test_trace_amends_only_changed_predecessor_rows(predecessor, snapshot):
     trace_before = {row["baseline_iri"]: row for row in predecessor[1]}
-    with RELEASE_FILES["--map-out"].open(newline="", encoding="utf8") as stream:
-        trace_after = {row["baseline_iri"]: row for row in csv.DictReader(stream)}
+    trace_after = {row["baseline_iri"]: row for row in snapshot[1]}
     assert len(trace_after) == 707 and set(trace_after) == set(trace_before)
     scopes = {str(process(number)) for number in SCOPE_CORRECTIONS}
     changed = scopes | {str(process(number)) for number in NOTE_IDS}

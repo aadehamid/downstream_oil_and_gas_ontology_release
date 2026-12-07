@@ -3160,7 +3160,7 @@
                 "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000503",
                 "level": 3,
                 "name": "Conduct Product and Service Development",
-                "description": "Develop each product or service from an approved concept. Specify the product or service, formulate the product or design the service, test the result and prepare the evidence for its launch approvals. Use prototypes or pilots where a service design changes functionality or delivery and the trial suits the change."
+                "description": "Conduct the development of each product or service, covering specification, formulation or service design, testing and validation (including optional prototypes or pilot trials where a service design changes functionality or delivery), and pre-launch readiness evidence from gate entry to development completion under the program's standards."
               },
               {
                 "id": "DSBP-P-000504",
