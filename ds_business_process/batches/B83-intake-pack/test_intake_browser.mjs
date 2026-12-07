@@ -62,8 +62,8 @@ try {
   assert.ok(!saved.answers["4.13"].includes("Unpaired text from Excel."));
   const examplePath = join(dirname(form), "examples", "crack-spreads-pricing.json");
   const example = JSON.parse(await readFile(examplePath, "utf8"));
-  const load = (data) => page.locator("#load-file").setInputFiles({
-    name: "browser-check.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(data)),
+  const load = (data, name = "browser-check.json") => page.locator("#load-file").setInputFiles({
+    name, mimeType: "application/json", buffer: Buffer.from(JSON.stringify(data)),
   });
   await load(example);
   await page.waitForFunction((name) => document.querySelector('[data-question="2.1"] input')?.value === name,
@@ -120,8 +120,8 @@ try {
   const statusLine = page.locator("#status");
 
   await openForm("KPI intake");
-  await load(example);
-  await page.getByText(/Loaded browser-check.json/).waitFor();
+  await load(example, "process-filter-example.json");
+  await statusLine.getByText(/Loaded process-filter-example\.json/).waitFor();
   const processData = JSON.parse(await page.locator("#intake-data").textContent()).lists.processes;
   const byProcess = new Map(processData.map((row) => [row.id, row]));
   const offered = (id) => question(id).locator(".picker-list input").evaluateAll(
@@ -135,7 +135,9 @@ try {
     assert.equal(ancestor, example.answers["1.2"]);
     assert.equal(byProcess.get(id).area, example.answers["1.1"]);
   }
-  assert.ok((await offered("1.2")).every((id) => byProcess.get(id).areas.includes(example.answers["1.1"])));
+  const processes = await offered("1.2");
+  assert.ok(processes.includes(example.answers["1.2"]));
+  assert.ok(processes.every((id) => byProcess.get(id).areas.includes(example.answers["1.1"])));
   await choose("4.1", "no");
   await question("4.10").waitFor({ state: "hidden" });
   await choose("4.1", "yes");
@@ -145,7 +147,8 @@ try {
   const domainRoute = question("1.5").locator('[data-notice="domain-activation"]');
   assert.match(await domainRoute.innerText(), /Domain activation required/);
   await domainRoute.getByRole("button", { name: "Open the domain activation form" }).press("Enter");
-  assert.ok(await question("D1").isVisible());
+  await question("D1").waitFor();
+  assert.equal(await page.getByRole("tab", { name: "Domain activation", exact: true }).getAttribute("aria-selected"), "true");
   await openForm("KPI intake");
   await choose("1.5", "market-price");
   await choose("1.3", "@not-in-list");
@@ -154,19 +157,26 @@ try {
   assert.match(await page.locator('[data-section="1"] .section-progress').innerText(),
     /1 required answer left/);
   await missingStep.fill("Compare the proposed purchase.");
-  assert.doesNotMatch(await page.locator('[data-section="1"] .section-progress').innerText(),
-    /required answers? left/);
+  assert.match(await page.locator('[data-section="1"] .section-progress').innerText(),
+    /^Routed: process map request · 1 optional unanswered$/);
   await question("1.3").locator('[data-notice="process-map-request"] .notice-open').click();
-  assert.ok(await question("P1").isVisible());
+  await question("P1").waitFor();
+  assert.equal(await page.getByRole("tab", { name: "Process map request", exact: true }).getAttribute("aria-selected"), "true");
 
   await load({ format: 1, form: "domain-activation", answers: { D1: "Example domain", "2.1": "Wrong form" } });
   await statusLine.getByText(/Left out 1 answer.*2\.1/).waitFor();
+  await question("D1").waitFor();
+  assert.equal(await page.getByRole("tab", { name: "Domain activation", exact: true }).getAttribute("aria-selected"), "true");
   assert.equal(await question("D1").locator("input").inputValue(), "Example domain");
   await openForm("KPI intake");
   assert.equal(await question("2.1").locator("input").inputValue(), example.answers["2.1"]);
 
   await openForm("Reference item");
   await question("R1").locator("input").fill("Example scheduler");
+  await choose("R2", "table");
+  await question("R8").waitFor();
+  await choose("R2", "system");
+  await question("R3").waitFor();
   await choose("R2", "role");
   assert.ok(await question("R2").locator('[data-notice="needs-specialist"]').isVisible());
   assert.equal(await question("R3").isVisible(), false);
@@ -180,10 +190,74 @@ try {
   assert.equal(itemFile.suggestedFilename(), "example-scheduler.reference-item.json");
   const item = JSON.parse(await readFile(await itemFile.path(), "utf8"));
   assert.equal(item.form, "reference-item");
-  assert.equal(item.answers.R2, "system");
+  assert.deepEqual(item.answers, {
+    R1: "Example scheduler", R2: "system", R3: "Schedules the example work.",
+    R5: "https://w3id.org/ds-bp/ontology/system-kind/application",
+  });
+
+  await openForm("Term change");
+  await question("T1").locator(".picker-search").fill("Crude unit utilization rate");
+  const measure = "https://w3id.org/ds-bp/ontology/measure/DSBP-M-000003";
+  await choose("T1", measure);
+  await question("T4").locator("textarea").fill("atmospheric crude unit utilization");
+  const termDownload = page.waitForEvent("download");
+  await page.locator("#save").click();
+  const termFile = await termDownload;
+  assert.equal(termFile.suggestedFilename(), "crude-unit-utilization-rate.term-change.json");
+  const term = JSON.parse(await readFile(await termFile.path(), "utf8"));
+  assert.equal(term.form, "term-change");
+  assert.equal(term.kpi_name, "Crude unit utilization rate");
+  assert.deepEqual(term.answers, { T1: measure, T4: ["atmospheric crude unit utilization"], T8: "yes" });
 
   await openForm("KPI intake");
+  await page.locator("#clear").click();
+  await page.locator("#clear-confirm").click();
+  const sectionProgress = (section) => page.locator(`[data-section="${section}"] .section-progress`);
+  assert.ok(await question("3.9").locator('input[value="draft"]').isChecked());
+  assert.equal(await question("3.13").isVisible(), false);
+  assert.equal(await sectionProgress(3).innerText(), "6 required answers left · 5 optional unanswered");
+  await question("3.12").locator("textarea").fill("Low: under 5 days of cover");
+  await question("3.13").waitFor();
+  assert.equal(await sectionProgress(3).innerText(), "7 required answers left · 4 optional unanswered");
+  await question("3.13").locator("input").fill("From 2026-01-01");
+  await question("3.8").locator("input").fill("One value for each day and each terminal.");
+  assert.equal(await sectionProgress(3).innerText(), "5 required answers left · 4 optional unanswered");
+  assert.equal(await sectionProgress(6).innerText(), "3 required answers left · 3 optional unanswered");
+  await question("6.8").locator("input").fill("Supply Operations Manager");
+  await question("6.9").locator("input").fill("Inventory Representative");
+  assert.equal(await sectionProgress(6).innerText(), "1 required answer left · 3 optional unanswered");
+  await choose("3.7", "restricted");
+  assert.deepEqual(await question("3.7").locator(".notice-reviewers li").allTextContents(),
+    ["Privacy", "Security", "Compliance", "Risk"]);
+
   const draftName = page.locator('[data-question="2.1"] input');
+  const domainOwner = page.locator('[data-signer="domain-owner"] .signer-status');
+  const sign = async (id) => {
+    const signer = page.locator('[data-signer="' + id + '"]');
+    await signer.locator('[data-sign="name"]').fill("Form reviewer");
+    await signer.locator('[data-sign="date"]').fill("2026-11-12");
+  };
+  await draftName.fill("Offline test measure");
+  for (const id of ["data-owner", "domain-confirmation", "architect"]) await sign(id);
+  assert.equal(await signOff.innerText(), "3 of 3 required signed");
+  const sameName = question("2.1").locator('[data-notice="same-name"]');
+  await draftName.fill("allocate crude and feedstock");
+  assert.match(await sameName.innerText(), /Enterprise Data Governance/);
+  assert.equal(await signOff.innerText(), "3 of 3 required signed");
+  await question("2.2").locator("textarea").fill("Volume available for allocation in the next period.");
+  assert.equal(await domainOwner.innerText(), "Needed if the check confirms: the name exists in the core module");
+  assert.equal(await signOff.innerText(), "3 of 4 required signed");
+  await sign("domain-owner");
+  assert.equal(await signOff.innerText(), "4 of 4 required signed");
+  const conflictDownload = page.waitForEvent("download");
+  await page.locator("#save").click();
+  const conflict = JSON.parse(await readFile(await (await conflictDownload).path(), "utf8"));
+  assert.deepEqual(conflict.sign_offs["domain-owner"], { name: "Form reviewer", date: "2026-11-12" });
+  await page.locator('[data-signer="domain-owner"] [data-sign="name"]').fill("");
+  await draftName.fill("Core ontology decision owner");
+  assert.match(await sameName.innerText(), /Enterprise Data Governance/);
+  assert.equal(await domainOwner.innerText(), "Only if the check finds a conflicting definition");
+  assert.equal(await signOff.innerText(), "3 of 3 required signed");
   await draftName.fill("Offline draft measure");
   await page.reload();
   await page.getByText(/unsaved draft was restored/).waitFor();
@@ -209,6 +283,11 @@ try {
   await page.locator("#theme").selectOption("dark");
   await page.reload();
   assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.locator("#theme").selectOption("system");
+  assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.waitForFunction(() => document.documentElement.dataset.theme === "light");
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator("#tabs").waitFor({ state: "hidden" });
   await page.locator("#contents").waitFor({ state: "hidden" });
@@ -236,7 +315,7 @@ try {
   await guide.locator('a[href="kpi-intake-form.html"]').click();
   await guide.waitForURL(pathToFileURL(join(dirname(form), "kpi-intake-form.html")).href);
   assert.ok(await guide.getByRole("tab", { name: "KPI intake", exact: true }).isVisible());
-  await checkChoiceCompatibility(context, form, network, errors);
+  await checkChoiceCompatibility(browser, form, network, errors);
   assert.deepEqual(network, []);
   assert.deepEqual(errors, []);
   console.log("Intake forms, saved answers and sign-off checks passed in offline Chrome.");
@@ -245,7 +324,7 @@ try {
 }
 
 
-async function checkChoiceCompatibility(context, form, network, errors) {
+async function checkChoiceCompatibility(browser, form, network, errors) {
   const marker = '<script id="intake-data" type="application/json">';
   const [before, rest] = (await readFile(form, "utf8")).split(marker);
   const end = rest.indexOf("</script>");
@@ -253,25 +332,32 @@ async function checkChoiceCompatibility(context, form, network, errors) {
   const gained = "urn:role:existing-reviewer";
   const hidden = "urn:role:hidden-reviewer";
   const added = "new:local-reviewer";
+  assert.match(data.added_mark, /\S/);
+  assert.match(data.hidden_mark, /\S/);
+  const gainedName = "Existing reviewer </script> & <!--";
   data.lists.roles.push(
-    { id: gained, label: "Existing reviewer", aliases: ["new:former-reviewer"], was: ["Former reviewer"] },
+    { id: gained, label: gainedName, aliases: ["new:former-reviewer"], was: ["Former reviewer"] },
     { id: hidden, label: "Hidden reviewer", hidden: true },
     { id: added, label: "Local reviewer" + data.added_mark, added: true },
   );
-  const directory = await mkdtemp(join(tmpdir(), "intake-browser-choices-"));
-  const page = await context.newPage();
+  const fixtureContext = await browser.newContext({ acceptDownloads: true });
+  let directory;
   try {
+    directory = await mkdtemp(join(tmpdir(), "intake-browser-choices-"));
+    const page = await fixtureContext.newPage();
     await page.route(/^https?:/, (route) => {
       network.push(route.request().url());
       return route.abort();
     });
     page.on("pageerror", (error) => errors.push(error.message));
     const fixture = join(directory, "intake.html");
-    const payload = JSON.stringify(data).replaceAll("<", "\u003c").replaceAll("&", "\u0026");
+    const payload = JSON.stringify(data).replaceAll("<", "\\u003c");
     await writeFile(fixture, before + marker + payload + rest.slice(end), "utf8");
     await page.goto(pathToFileURL(fixture).href);
     const card = page.locator('[data-question="6.1"]');
     const search = card.locator(".picker-search");
+    await search.fill("Existing reviewer");
+    await card.locator('input[value="' + gained + '"]').waitFor();
     await search.fill("Hidden reviewer");
     assert.equal(await card.locator(`input[value="${hidden}"]`).count(), 0);
     const saved = {
@@ -284,17 +370,20 @@ async function checkChoiceCompatibility(context, form, network, errors) {
     });
     await page.getByText(/Existing reviewer.*is now in the ontology/).waitFor();
     assert.deepEqual(await card.locator(".picker-chosen .chosen-label").allTextContents(),
-      ["Existing reviewer", "Hidden reviewer" + data.hidden_mark, "Local reviewer" + data.added_mark]);
+      [gainedName, "Hidden reviewer" + data.hidden_mark, "Local reviewer" + data.added_mark]);
     const additions = card.locator('[data-notice="to-add"]');
     assert.match(await additions.innerText(), /Local reviewer/);
     assert.doesNotMatch(await additions.innerText(), /Existing reviewer/);
-    assert.equal(await card.locator('[data-notice="process-map-request"]').count(), 0);
 
     const request = page.waitForEvent("download");
     await page.locator("#save").click();
     const exported = JSON.parse(await readFile(await (await request).path(), "utf8"));
     assert.deepEqual(exported.answers["6.1"], [gained, hidden, added]);
 
+    await page.waitForFunction((expected) => {
+      const draft = JSON.parse(localStorage.getItem("kpi-intake-draft-1"));
+      return JSON.stringify(draft?.state["kpi-intake"].answers["6.1"]) === JSON.stringify(expected);
+    }, [gained, hidden, added]);
     await page.evaluate(() => {
       const key = "kpi-intake-draft-1";
       const draft = JSON.parse(localStorage.getItem(key));
@@ -304,9 +393,9 @@ async function checkChoiceCompatibility(context, form, network, errors) {
     await page.reload();
     await page.getByText(/draft was restored.*Existing reviewer/).waitFor();
     assert.deepEqual(await card.locator(".picker-chosen .chosen-label").allTextContents(),
-      ["Existing reviewer"]);
+      [gainedName]);
   } finally {
-    await page.close();
-    await rm(directory, { recursive: true, force: true });
+    await fixtureContext.close();
+    if (directory) await rm(directory, { recursive: true, force: true });
   }
 }
