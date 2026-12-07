@@ -20,7 +20,7 @@ assertions.
 | Pin two process maps and the earlier Core package | Verify the signed [Core change plan](../../intake/README.md#prepare-a-core-process-map-change-for-review) against the package index. The plan binds the selected graph and source commit. |
 | Build approved process and business-area additions | Stage the verified plan as a source patch and rebuild Core locally. Validate the rebuilt graph against the selected Core shapes and replay the affected competency answers. The added RDF statements can also be recovered from the built graph pair. |
 | Select the version and dated release record | Use the [indexed version procedure](../B72-release-package-inputs/README.md#rehearse-a-version-change) and the project's approved change record. Keep the previous verified index and compare it with the new selection. |
-| Package and verify | Use [the preview assembler](../B72-release-package-inputs/assemble_preview.py) to build the candidate preview in a new directory. Build Turtle, JSON-LD, shapes, catalog, changelog and manifest. Generate [counts and facts](../B72-release-package-inputs/core_reports.py) from the selected graph, then verify the package hashes and replay the competency questions. |
+| Package and verify | Use [the preview assembler](../B72-release-package-inputs/assemble_preview.py) to build the candidate preview in a new directory. After approval, use [the issued assembler](../B72-release-package-inputs/assemble_issued.py) to build Turtle, JSON-LD, shapes, catalog, changelog and manifest. Generate [counts and facts](../B72-release-package-inputs/core_reports.py) from the selected graph, then verify the package hashes and replay the competency questions. |
 
 Keep the exact source commit and package file hashes in the index. Record
 the change decision and approval in the release evidence. The release owner
@@ -28,7 +28,11 @@ approves the candidate. The previous issued package stays available for
 comparison and rollback. The protected 1.2 template and its inputs remain
 available for historical reconstruction.
 
-The procedures above cover Core authoring and preview assembly. The
-predecessor template also wrote an issued version with its own manifest
-approval and rebuild option. The file migration stays open until the
-issued package procedure and its release evidence are verified.
+The [issued cut procedure](../B72-release-package-inputs/README.md#build-the-approved-issued-selection)
+records the approval by hash in the issued index. Its manifest records the
+approval words, the version, the dependency pins and the file hashes. Use
+the indexed source commit and the approved preview index hash to reproduce
+the cut. Rebuild into a new directory and verify the selected files.
+[Issued assembly tests](../B72-release-package-inputs/test_assemble_issued.py)
+exercise the cut with a complete synthetic selection and test that changed
+graphs and shapes stop the build.
