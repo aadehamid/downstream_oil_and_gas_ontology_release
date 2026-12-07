@@ -72,12 +72,20 @@ def shapes():
     return Graph().parse(PROJECT / "ontology/market-data/market-data-shapes.ttl")
 
 
-def assert_trace(frozen, trace, reference, shapes, ledger):
+@pytest.fixture()
+def source_register():
+    with (PROJECT / "registers/sources.csv").open(encoding="utf-8", newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
+def assert_trace(frozen, trace, reference, shapes, ledger, source_register):
     frozen_rows, original = frozen
     by_iri = {row["baseline_iri"]: row for row in ledger}
     assert len(by_iri) == len(ledger), "A term has more than one disposition"
-    with (PROJECT / "registers/sources.csv").open(encoding="utf-8", newline="") as handle:
-        registered = {row["address"] for row in csv.DictReader(handle)}
+    registered = {
+        row["address"] for row in source_register
+        if row["status"] == "read" and not row["flag"].strip()
+    }
     selected = [
         (ordinal, row) for ordinal, row in enumerate(frozen_rows, 1)
         if row["reported_as"] == "differential"
@@ -89,10 +97,10 @@ def assert_trace(frozen, trace, reference, shapes, ledger):
     for (ordinal, row), trace_row in zip(selected, trace, strict=True):
         payload = json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
         assert trace_row["row_sha256"] == sha256(payload).hexdigest()
-        assert trace_row["binding_gap"], "Each row records the missing binding details"
+        assert trace_row["binding_gap"].strip(), "Each row records the missing binding details"
         urls = trace_row["public_sources"].split()
         assert urls == ([PLATTS, ICE[ordinal]] if ordinal in ICE else [ARGUS])
-        assert set(urls) <= registered
+        assert set(urls) <= registered, "Each source must have a read and unflagged register entry"
         old = OLD[f"price/{row['slug'].removeprefix('price-')}"]
         candidate_iri = DS[str(old).removeprefix(str(OLD))]
         for iri in (old, candidate_iri):
@@ -117,18 +125,21 @@ def assert_trace(frozen, trace, reference, shapes, ledger):
             for predicate in MAPPINGS:
                 assert (URIRef(iri), predicate, None) not in reference
                 assert (None, predicate, URIRef(iri)) not in reference
-    assert module_moved(source, dispositions, reference, [], OLD) == []
+    failures = module_moved(source, dispositions, reference, [], OLD)
+    assert not failures, f"Excluded differential bindings must stay out of the graph: {failures}"
 
 
-def test_the_ten_frozen_bindings_have_distinct_evidence_and_dispositions(frozen, trace, reference, shapes, ledger):
-    assert_trace(frozen, trace, reference, shapes, ledger)
+def test_the_ten_frozen_bindings_have_distinct_evidence_and_dispositions(
+    frozen, trace, reference, shapes, ledger, source_register,
+):
+    assert_trace(frozen, trace, reference, shapes, ledger, source_register)
 
 
 @pytest.mark.parametrize("defect", (
-    "digest", "omission", "wrong analogue", "false mapping", "wrong named source", "empty private gap",
+    "digest", "omission", "wrong analogue", "false mapping", "wrong named source",
     "unsupported named mapping", "shape binding", "analogue identity", "duplicate disposition",
 ))
-def test_trace_refuses_invalid_bindings(frozen, trace, reference, shapes, ledger, defect):
+def test_trace_refuses_invalid_bindings(frozen, trace, reference, shapes, ledger, source_register, defect):
     ordinal = int(trace[-1]["source_row"])
     legacy = frozen[0][ordinal - 1]["slug"].removeprefix("price-")
     term = OLD[f"price/{legacy}"]
@@ -141,8 +152,6 @@ def test_trace_refuses_invalid_bindings(frozen, trace, reference, shapes, ledger
         trace[0]["public_analogues"] = str(DS["price/argus-wti-midland-differential"])
     elif defect == "wrong named source":
         trace[-1]["public_sources"] = ARGUS
-    elif defect == "empty private gap":
-        trace[-1]["binding_gap"] = ""
     elif defect == "unsupported named mapping":
         entry["status"] = "modified"
         entry["new_iri"] = str(DS["price/argus-wti-midland-differential"])
@@ -158,4 +167,40 @@ def test_trace_refuses_invalid_bindings(frozen, trace, reference, shapes, ledger
         row = next(row for row in ledger if row["baseline_iri"] == str(old))
         row["new_iri"] = trace[0]["public_analogues"]
     with pytest.raises(AssertionError):
-        assert_trace(frozen, trace, reference, shapes, ledger)
+        assert_trace(frozen, trace, reference, shapes, ledger, source_register)
+
+
+def test_trace_refuses_whitespace_gap_even_when_the_ledger_note_matches(
+    frozen, trace, reference, shapes, ledger, source_register,
+):
+    ordinal = int(trace[-1]["source_row"])
+    slug = frozen[0][ordinal - 1]["slug"].removeprefix("price-")
+    entry = next(row for row in ledger if row["baseline_iri"] == str(OLD[f"price/{slug}"]))
+    gap = " "
+    entry["note"] = entry["note"].replace(trace[-1]["binding_gap"], gap)
+    trace[-1]["binding_gap"] = gap
+    with pytest.raises(AssertionError, match="Each row records the missing binding details"):
+        assert_trace(frozen, trace, reference, shapes, ledger, source_register)
+
+
+@pytest.mark.parametrize(("field", "value"), (("status", "surveyed"), ("flag", "partial")))
+def test_trace_refuses_a_source_without_qualified_evidence(
+    frozen, trace, reference, shapes, ledger, source_register, field, value,
+):
+    source = ICE[27]
+    for row in source_register:
+        if row["address"] == source:
+            row[field] = value
+    with pytest.raises(AssertionError, match="Each source must have a read and unflagged register entry"):
+        assert_trace(frozen, trace, reference, shapes, ledger, source_register)
+
+
+@pytest.mark.parametrize("namespace", (OLD, DS))
+def test_trace_refuses_an_excluded_binding_in_the_reference_graph(
+    frozen, trace, reference, shapes, ledger, source_register, namespace,
+):
+    ordinal = int(trace[-1]["source_row"])
+    slug = frozen[0][ordinal - 1]["slug"].removeprefix("price-")
+    reference.add((namespace[f"price/{slug}"], RDF.type, DS.MarketPrice))
+    with pytest.raises(AssertionError, match="Excluded differential bindings must stay out of the graph"):
+        assert_trace(frozen, trace, reference, shapes, ledger, source_register)
