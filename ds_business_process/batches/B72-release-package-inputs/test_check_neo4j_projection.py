@@ -61,6 +61,7 @@ def selection(tmp_path, monkeypatch):
         (scripts / "neo4j.py").write_text(
             'from contextlib import nullcontext\n'
             'READ_ACCESS = "READ"\n'
+            'read_calls = 0\n'
             'class Result:\n'
             '    def single(self, *, strict):\n'
             '        assert strict is True\n'
@@ -80,10 +81,15 @@ def selection(tmp_path, monkeypatch):
             '        return SimpleNamespace(data=lambda: plans[query])\n'
             'class Session:\n'
             '    def execute_read(self, callback):\n'
-            '        assert not getattr(self, "used", False)\n'
-            '        self.used = True\n'
+            '        global read_calls\n'
+            '        read_calls += 1\n'
             '        return callback(Transaction())\n'
             'class Driver:\n'
+            '    def __enter__(self):\n'
+            '        return self\n'
+            '    def __exit__(self, kind, value, traceback):\n'
+            '        if kind is None:\n'
+            '            assert read_calls == 1\n'
             '    def session(self, *, database, default_access_mode):\n'
             '        assert database == "ontology" and default_access_mode == READ_ACCESS\n'
             '        return nullcontext(Session())\n'
@@ -91,7 +97,7 @@ def selection(tmp_path, monkeypatch):
             '    @staticmethod\n'
             '    def driver(uri, *, auth, connection_timeout, max_transaction_retry_time):\n'
             '        assert uri == "neo4j+s://example.test:7687" and auth == ("read_user", "fixture-only")\n'
-            '        return nullcontext(Driver())\n')
+            '        return Driver()\n')
 
     monkeypatch.setattr(sync, "verified_inputs", verified)
     monkeypatch.setattr(sync, "checked_file", checked)
@@ -217,3 +223,21 @@ def test_partial_technical_selection_refuses_before_reading_rehearsal(tmp_path):
     inputs = [tmp_path / "not-present"] * 4
     with pytest.raises(ValueError, match="Technical Graph dataset and its reviewed"):
         sync.check(*inputs, technical_sha256="0" * 64)
+
+
+def test_cli_reports_missing_technical_dependency_as_invalid_input(selection, monkeypatch, capsys):
+    bundle, index, projection, report = selection
+    monkeypatch.setattr(sys, "argv", [
+        "check_neo4j_projection.py", "--release-tree", str(bundle), "--index", str(index),
+        "--projection", str(projection), "--load-report", str(report),
+        "--technical-dataset", "reviewed.nq", "--technical-sha256", "0" * 64, "--plan",
+    ])
+
+    def unavailable(*args, **kwargs):
+        raise ModuleNotFoundError("No module named 'sqlglot'")
+
+    monkeypatch.setattr(sync, "check", unavailable)
+    with pytest.raises(SystemExit) as result:
+        sync.main()
+    assert result.value.code == 2
+    assert "sqlglot" in capsys.readouterr().err

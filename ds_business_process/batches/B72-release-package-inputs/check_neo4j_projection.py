@@ -82,8 +82,8 @@ def check(bundle, index, run, report_path, *, preview=False, login_path=None,
         if technical_dataset is not None:
             from project_technical_graph import verified_plans
 
-            bundle, run = map(indexer.operator_directory, (bundle, run))
-            technical, = verified_plans(bundle, index, run, commit, outputs,
+            resolved_bundle, resolved_run = map(indexer.operator_directory, (bundle, run))
+            technical, = verified_plans(resolved_bundle, index, resolved_run, commit, outputs,
                                         [(technical_dataset, technical_sha256)], preview=preview)
             technical_expected = expectation(technical, overlay=TECHNICAL)
         login = read_login(login_path, bundle, run) if login_path is not None else None
@@ -113,7 +113,7 @@ def main():
                        preview=args.preview, login_path=args.login, model_dataset=args.model_dataset,
                        model_sha256=args.model_sha256, technical_dataset=args.technical_dataset,
                        technical_sha256=args.technical_sha256)
-    except (OSError, KeyError, TypeError, ValueError, SyntaxError) as error:
+    except (ImportError, OSError, KeyError, TypeError, ValueError, SyntaxError) as error:
         parser.exit(2, f"{error}\n")
     print(json.dumps(result, indent=2))
     overlays_match = all(
