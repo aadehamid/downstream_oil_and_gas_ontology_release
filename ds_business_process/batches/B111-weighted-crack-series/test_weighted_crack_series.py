@@ -33,7 +33,7 @@ def test_reported_weights_use_a_separate_dated_profile(graph):
     assert (DS.CompositeCrackSpreadSeries, RDF.type, None) in graph
     okay, _, report = validate_recipe(graph)
     assert okay, report
-    assert set(graph.objects(EX.blended, DS.blendProfile)) == {EX.prior, EX.subsequent}
+    assert set(graph.objects(EX.blended, DS.blendProfile)) == {EX.prior, EX.subsequent, EX["first-half-2026"]}
     assert set(graph.objects(EX.prior, DS.effectiveUntil)) == set(graph.objects(EX.subsequent, DS.effectiveFrom))
     assert competency_questions(graph, PROJECT / "regression/queries", PROJECT / "regression/answers",
                                 ["q81-dated-crack-blend-weights"]) == []

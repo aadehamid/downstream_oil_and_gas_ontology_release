@@ -1,0 +1,16 @@
+source_row,row_sha256,disposition,target,public_source
+1,05e8514c045589352866e95dab34c679a4e2950bda41168de03534932f31ed89,reporting-example,https://example.org/regional-crack-blend/gulf,https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm
+2,38c4d5350d95ddfa7bed5b63877f69cfdb70a0607286b23a5c40b1a3b9e436ae,reporting-example,https://example.org/regional-crack-blend/mid,https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm
+3,c711a8108e15f821ac17228ee99083b8041ead154f6f7ca26b137a21d3f6ddce,reporting-example,https://example.org/regional-crack-blend/west,https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm
+4,a2df9c3a1a868874e0c864607a837ac64d7c3628aa49fa9da4a987636693dc0e,reporting-example,https://example.org/regional-crack-blend/blended,https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm
+5,28d9e3d5991d2d2bd8c83638e9697c983338527c318798397bc8d6277a2ac4a6,reference,https://w3id.org/ds-bp/ontology/series/crack-nymex-3-2-1,https://www.cmegroup.com/articles/2024/trading-crack-spreads.html
+6,17c9782814c9920c9177c3d5820318e7004ddfad44cd9acb40235c93a0837354,company-layer,,
+7,7edbbd3e0e95c492a985943a071c3e700285871a62fb4ff0d1adc425b1d50c0d,company-layer,,
+8,0a04355c709a5e2a60ac545b63351f2543354695acaeb66039b3d6737bc8a79e,company-layer,,
+9,5c5a11c6b26a0cb60b19839ede8e28562422053342c8e18fd4b6a0d9e1e7d130,company-layer,,
+10,c1b8f9a3ae9b6a7d72e91738110c062832e7f8213b45c7b3e3e7a07577b2a66a,company-layer,,
+11,94c4a2dc50913cc0caba70a02ca22afe4549ea2abceb22ca9adbdabb441eb96b,company-layer,,
+12,737bb9b5d6752207c78e05b08b8aefdd67e90628fb2babe17c061b0401825056,company-layer,,
+13,5ecb3b4ddf925fbb6eab191be980123e8b8665882765fec3c570ee74b41f488e,company-layer,,
+14,7e12c2951f06397a637c56f80e58d3bac98a8555b6846b47450e123ea9cc0ee3,company-layer,,
+15,f21cab1522b0b614fb7aaae396ea08b4fefc700939468af91dd6191c02bfca92,company-layer,,

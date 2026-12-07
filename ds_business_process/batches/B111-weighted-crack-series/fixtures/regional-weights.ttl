@@ -5,15 +5,34 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 ex:blended a dsbp:CompositeCrackSpreadSeries ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> ;
     skos:prefLabel "Blended 3-2-1 reporting crack spread"@en ;
-    dsbp:blendProfile ex:prior, ex:subsequent .
+    dsbp:blendProfile ex:prior, ex:subsequent, ex:first-half-2026 .
 
-ex:gulf a dsbp:CrackSpreadSeries ;
-    skos:prefLabel "Gulf Coast MEH crack spread"@en .
-ex:mid a dsbp:CrackSpreadSeries ;
-    skos:prefLabel "Mid-Continent WTI crack spread"@en .
-ex:west a dsbp:CrackSpreadSeries ;
-    skos:prefLabel "West Coast ANS crack spread"@en .
+ex:gulf a dsbp:FractionalCrackSpreadSeries ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> ;
+    skos:prefLabel "Gulf Coast MEH crack spread"@en ;
+    skos:notation "gulf-reporting-recipe-example" ;
+    skos:definition "A price-based benchmark refining margin per barrel of crude from the regional product basket."@en ;
+    dsbp:publishedRecipeName "USGC MEH 3-2-1"@en ;
+    dsbp:crudeLeg ex:gulf-crude ;
+    dsbp:productLeg ex:gulf-gasoline, ex:gulf-diesel .
+ex:mid a dsbp:FractionalCrackSpreadSeries ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> ;
+    skos:prefLabel "Mid-Continent WTI crack spread"@en ;
+    skos:notation "mid-reporting-recipe-example" ;
+    skos:definition "A price-based benchmark refining margin per barrel of crude from the regional product basket."@en ;
+    dsbp:publishedRecipeName "Mid-Continent WTI 3-2-1"@en ;
+    dsbp:crudeLeg ex:mid-crude ;
+    dsbp:productLeg ex:mid-gasoline, ex:mid-diesel .
+ex:west a dsbp:FractionalCrackSpreadSeries ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> ;
+    skos:prefLabel "West Coast ANS crack spread"@en ;
+    skos:notation "west-reporting-recipe-example" ;
+    skos:definition "A price-based benchmark refining margin per barrel of crude from the regional product basket."@en ;
+    dsbp:publishedRecipeName "West Coast ANS 3-2-1"@en ;
+    dsbp:crudeLeg ex:west-crude ;
+    dsbp:productLeg ex:west-gasoline, ex:west-diesel .
 
 ex:prior a dsbp:DatedBlendProfile ;
     dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> ;
@@ -33,3 +52,67 @@ ex:prior-west a dsbp:BlendSeriesComponent ; dsbp:constituentSeries ex:west ; dsb
 ex:subsequent-gulf a dsbp:BlendSeriesComponent ; dsbp:constituentSeries ex:gulf ; dsbp:seriesWeight 0.42 .
 ex:subsequent-mid a dsbp:BlendSeriesComponent ; dsbp:constituentSeries ex:mid ; dsbp:seriesWeight 0.40 .
 ex:subsequent-west a dsbp:BlendSeriesComponent ; dsbp:constituentSeries ex:west ; dsbp:seriesWeight 0.18 .
+
+ex:gulf-crude a dsbp:FractionalRecipeLeg ;
+    dsbp:legPriceDefinition ex:gulf-crude-price ;
+    dsbp:legBarrels 3.0 .
+ex:gulf-crude-price a dsbp:MarketPriceDefinition ;
+    skos:prefLabel "MEH crude"@en .
+
+ex:gulf-gasoline a dsbp:FractionalRecipeLeg ;
+    dsbp:legPriceDefinition ex:gulf-gasoline-price ;
+    dsbp:legBarrels 2.0 .
+ex:gulf-gasoline-price a dsbp:MarketPriceDefinition ;
+    skos:prefLabel "USGC CBOB gasoline"@en .
+
+ex:gulf-diesel a dsbp:FractionalRecipeLeg ;
+    dsbp:legPriceDefinition ex:gulf-diesel-price ;
+    dsbp:legBarrels 1.0 .
+ex:gulf-diesel-price a dsbp:MarketPriceDefinition ;
+    skos:prefLabel "USGC ULSD"@en .
+
+ex:mid-crude a dsbp:FractionalRecipeLeg ;
+    dsbp:legPriceDefinition ex:mid-crude-price ;
+    dsbp:legBarrels 3.0 .
+ex:mid-crude-price a dsbp:MarketPriceDefinition ;
+    skos:prefLabel "WTI crude"@en .
+
+ex:mid-gasoline a dsbp:FractionalRecipeLeg ;
+    dsbp:legPriceDefinition ex:mid-gasoline-price ;
+    dsbp:legBarrels 2.0 .
+ex:mid-gasoline-price a dsbp:MarketPriceDefinition ;
+    skos:prefLabel "Chicago CBOB gasoline"@en .
+
+ex:mid-diesel a dsbp:FractionalRecipeLeg ;
+    dsbp:legPriceDefinition ex:mid-diesel-price ;
+    dsbp:legBarrels 1.0 .
+ex:mid-diesel-price a dsbp:MarketPriceDefinition ;
+    skos:prefLabel "Chicago ULSD"@en .
+
+ex:west-crude a dsbp:FractionalRecipeLeg ;
+    dsbp:legPriceDefinition ex:west-crude-price ;
+    dsbp:legBarrels 3.0 .
+ex:west-crude-price a dsbp:MarketPriceDefinition ;
+    skos:prefLabel "ANS crude"@en .
+
+ex:west-gasoline a dsbp:FractionalRecipeLeg ;
+    dsbp:legPriceDefinition ex:west-gasoline-price ;
+    dsbp:legBarrels 2.0 .
+ex:west-gasoline-price a dsbp:MarketPriceDefinition ;
+    skos:prefLabel "Los Angeles CARBOB"@en .
+
+ex:west-diesel a dsbp:FractionalRecipeLeg ;
+    dsbp:legPriceDefinition ex:west-diesel-price ;
+    dsbp:legBarrels 1.0 .
+ex:west-diesel-price a dsbp:MarketPriceDefinition ;
+    skos:prefLabel "Los Angeles CARB diesel"@en .
+
+ex:first-half-2026 a dsbp:DatedBlendProfile ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000061/mpc-20260630.htm> ;
+    dsbp:effectiveFrom "2026-01-01"^^xsd:date ;
+    dsbp:effectiveUntil "2026-07-01"^^xsd:date ;
+    dsbp:blendComponent ex:2026-gulf, ex:2026-mid, ex:2026-west .
+
+ex:2026-gulf a dsbp:BlendSeriesComponent ; dsbp:constituentSeries ex:gulf ; dsbp:seriesWeight 0.42 .
+ex:2026-mid a dsbp:BlendSeriesComponent ; dsbp:constituentSeries ex:mid ; dsbp:seriesWeight 0.40 .
+ex:2026-west a dsbp:BlendSeriesComponent ; dsbp:constituentSeries ex:west ; dsbp:seriesWeight 0.18 .
