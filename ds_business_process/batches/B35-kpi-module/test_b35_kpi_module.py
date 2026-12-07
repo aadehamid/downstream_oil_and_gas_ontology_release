@@ -1092,74 +1092,57 @@ def test_refresh_separates_the_publisher_version_from_the_latest_read_date(monke
     ("Revision 2, retrieved on 2026-12-05", "Revision 2"),
     ("Revision 2 (accessed on 2026-12-05)", "Revision 2"),
     ("Revision 2 on the access date", "Revision 2"),
-    ("87 FR 63955; eCFR current, displayed up to date as of 11/30/2026", "87 FR 63955"),
-    ("eCFR current as of 2026-12-02", ""),
-    ("eCFR text as of 2026-11-30", ""),
-    ("eCFR displayed as of 11/30/2026", ""),
-    ("eCFR as displayed", ""),
-    ("eCFR, as displayed", ""),
-    ("eCFR (current)", ""),
-    ("eCFR (as of 2026-11-30)", ""),
-    ("eCFR title 40 as of 2026-11-30", ""),
-    ("72 FR 41223; eCFR, text as of 2026-11-30", "72 FR 41223"),
-    ("61 FR 7421 (eCFR current), Feb. 28, 1996", "61 FR 7421, Feb. 28, 1996"),
-    ("72 FR 41223; eCFR up to date as of 11/30/2026", "72 FR 41223"),
-    ("eCFR text as of 2026-11-30; 72 FR 41223", "72 FR 41223"),
-    ("72 FR 41223; eCFR text as of 2026-11-30", "72 FR 41223"),
-    ("61 FR 7421 (eCFR current (title 17 up to date as of 11/30/2026))", "61 FR 7421"),
-    ("eCFR current as accessed 2026-12-02", ""),
-    ("eCFR current as displayed, accessed 2026-12-02", ""),
-    ("live page, accessed 2026-12-02", ""),
-    ("current CFR", ""),
-    ("current text, accessed 2026-12-02", ""),
-    ("61 FR 7421, Feb. 28, 1996; eCFR current", "61 FR 7421, Feb. 28, 1996"),
-    ("61 FR 14032, Mar. 29, 1996; eCFR displayed up to date as of 11/30/2026", "61 FR 14032, Mar. 29, 1996"),
-    ("eCFR text as of 2026-11-30, 72 FR 41223", "72 FR 41223"),
-    ("61 FR 7421, eCFR current, Feb. 28, 1996", "61 FR 7421, Feb. 28, 1996"),
-    ("72 FR 41223; eCFR title 40 up to date as of 11/30/2026", "72 FR 41223"),
-    ("72 FR 41223 (eCFR title 40 up to date as of 11/30/2026)", "72 FR 41223"),
-    ("text as of 2026-11-01", ""),
-    ("eCFR title 40 text as of 2026-11-30", ""),
-    ("eCFR title 40, as of 2026-11-30", ""),
-    ("eCFR text (as of 2026-11-30)", ""),
-    ("accessed live page , undated.", "live page, undated"),
-    ("eCFR (text as of 2026-11-30)", ""),
-    ("72 FR 41223; eCFR (text as of 2026-11-30)", "72 FR 41223"),
-    ("61 FR 7421; eCFR current (title 17 up to date as of 11/30/2026)", "61 FR 7421"),
-    ("72 FR 41223; eCFR current (as of 11/30/2026)", "72 FR 41223"),
-    ("72 FR 41223; eCFR current, displayed up to date as of Nov. 30, 2026", "72 FR 41223"),
-    ("eCFR, text (as of 2026-11-30)", ""),
-    ("eCFR, text as displayed", ""),
-    ("eCFR, text displayed as of 2026-11-30", ""),
-    ("eCFR, text current", ""),
-    ("eCFR title 40, text (as of 2026-11-30)", ""),
-    ("72 FR 41223; eCFR, text up to date as of 2026-11-30", "72 FR 41223"),
-    ("72 FR 41223; eCFR title 40, text up to date as of 2026-11-30", "72 FR 41223"),
-    ("72 FR 41223; eCFR (text as of 2026-11-30).", "72 FR 41223"),
-    ("72 FR 41223; eCFR (text as of November 2026)", "72 FR 41223"),
-    ("eCFR title 40; text as of 2026-11-30", ""),
-    ("72 FR 41223; eCFR (current)", "72 FR 41223"),
-    ("72 FR 41223; eCFR (as displayed)", "72 FR 41223"),
-    ("72 FR 41223; eCFR current (text as of 2026-11-30)", "72 FR 41223"),
-    ("61 FR 7421; eCFR current (title 17, up to date as of 11/30/2026)", "61 FR 7421"),
-    ("61 FR 7421; eCFR (title 17 up to date as of 11/30/2026)", "61 FR 7421"),
-    ("72 FR 41223; eCFR current.", "72 FR 41223"),
-    ("72 FR 41223; eCFR current text as of 2026-11-30", "72 FR 41223"),
-    ("72 FR 41223 (eCFR (text as of 2026-11-30))", "72 FR 41223"),
-    ("72 FR 41223 (eCFR text (as of 2026-11-30))", "72 FR 41223"),
-    ("72 FR 41223 (eCFR (current))", "72 FR 41223"),
-    ("72 FR 41223 (effective July 27, 2007); eCFR current.", "72 FR 41223 (effective July 27, 2007)"),
     ("Report edition (snippet)", ""),
     ("Read on 2026-12-05", ""),
-    ("press release (undated in snippet)", ""),
-    ("edition to confirm at build", ""),
     ("accessed live page, undated", "live page, undated"),
+    ("72 FR 41223 (effective July 27, 2007); accessed 2026-12-02", "72 FR 41223 (effective July 27, 2007)"),
+    ("72 FR 41223 (effective July 27, 2007, accessed 2026-12-02)", ""),
+    ("72 FR 41223, as of July 27, 2007", "72 FR 41223, as of July 27, 2007"),
+    ("Title 40, Part 60, 2026 edition", "Title 40, Part 60, 2026 edition"),
 ])
-def test_publication_version_excludes_access_and_working_notes(version, published, monkeypatch):
+def test_publication_version_keeps_complete_publisher_notes(version, published, monkeypatch):
     monkeypatch.syspath_prepend(str(HERE))
     import refresh_inputs
 
     assert refresh_inputs.publication_version(version) == published
+
+
+@pytest.mark.parametrize("legacy_note", [
+    "72 FR 41223; eCFR (text as of 2026-11-30, title 40)",
+    "72 FR 41223 (eCFR current, accessed 2026-12-02)",
+    "72 FR 41223 (effective July 27, 2007; eCFR current)",
+    "72 FR 41223 (eCFR (text (as of 2026-11-30)))",
+    "61 FR 7421, (eCFR current), Feb. 28, 1996",
+    "72 FR 41223 (as of July 27, 2007); eCFR current",
+    "eCFR current; Title 40, Part 60",
+    "eCFR title 40, 2026 edition",
+    "72 FR 41223; eCFR, up to date (as of 2026-11-30)",
+    "72 FR 41223 (eCFR)",
+    "72 FR 41223 (eCFR title 40 text)",
+    "eCFR's versions of title 40",
+])
+def test_ecfr_version_uses_the_verified_record_without_parsing_the_old_quote(legacy_note, monkeypatch):
+    monkeypatch.syspath_prepend(str(HERE))
+    import refresh_inputs
+
+    row = next(row for row in b35.read_quotes().values() if row["id"] == "WC34")
+    frozen = dict(row, version=legacy_note)
+    source, = refresh_inputs.source_records([frozen], set())
+    assert source["version"] == "61 FR 7421, Feb. 28, 1996"
+    assert source["access_date"] == frozen["access_date"]
+    assert frozen["version"] == legacy_note
+    assert b35.has_working_version_note(legacy_note)
+
+
+def test_unreviewed_ecfr_quote_keeps_its_note_without_publishing_a_version(monkeypatch):
+    monkeypatch.syspath_prepend(str(HERE))
+    import refresh_inputs
+
+    row = next(row for row in b35.read_quotes().values() if row["id"] == "WC34")
+    quote = dict(row, url="https://www.ecfr.gov/current/title-40/section-9999.1")
+    source, = refresh_inputs.source_records([quote], set())
+    assert source["access_date"] == quote["access_date"]
+    assert source["version"] == "Version not recorded"
 
 
 def test_builder_detects_working_notes_in_a_bibliographic_version(module):
@@ -1184,7 +1167,9 @@ def test_reused_ecfr_citation_rejects_display_date(module):
     ]
 
 
-@pytest.mark.parametrize("version", [None, "", "text as of 2026-11-01", "eCFR title 40, as of 2026-11-30"])
+@pytest.mark.parametrize("version", [None, "", "text as of 2026-11-01", "eCFR title 40, as of 2026-11-30",
+                                     "eCFR text", "eCFR up to date (as of 2026-11-30)",
+                                     "72 FR 41223 (eCFR title 40 text)", "eCFR (title 40)"])
 def test_reused_ecfr_dependency_guards_versions_on_the_bare_host(version):
     source = URIRef("https://ecfr.gov/current/title-40/section-63.11132")
     module = rdflib.Graph()
@@ -1215,9 +1200,13 @@ def test_committed_source_versions_match_the_rdf_without_read_dates(module):
     assert len(sources) == len(urls) == 204
     assert set(module.subjects(RDF.type, DCTERMS.BibliographicResource)) == urls
     assert {URIRef(url) for url in metadata} <= urls
+    regulations = {row["url"] for row in sources if b35.ECFR_URL.match(row["url"])}
+    assert len(regulations) == 24
+    assert regulations <= metadata.keys()
+    assert all(metadata[url]["version"] != "Version not recorded" for url in regulations)
     for row in sources:
         version = row["version"]
-        assert not b35.VERSION_WORKING_NOTE.search(version), row["key"]
+        assert not b35.has_working_version_note(version), row["key"]
         assert set(module.objects(URIRef(row["url"]), DCTERMS.hasVersion)) == {Literal(version)}
         if row["url"] in metadata:
             assert version == metadata[row["url"]]["version"]

@@ -201,92 +201,26 @@ def main(research: Path, copy: bool = True) -> None:
     print(f"{len(ready)} ready measures, {len(ids)} IDs, {len(quotes)} evidence rows, {written} source records")
 
 
-# A display note may have parentheses. A publisher's citation can contain both
-# punctuation and dates, so remove recognized notes without scanning past their field.
-DISPLAY_PREFIX = re.compile(
-    r"^(?:(?:eCFR|title\s+\d+|text)\b[\s,]*)*"
-    r"(?:current|(?:as\s+)?displayed|(?:up to date\s+)?as of)\b",
-    re.IGNORECASE,
+ACCESS_STAMP = (
+    r"(?:(?:(?:as )?(?:read|accessed|retrieved|consulted|viewed)(?: on)? "
+    r"\d{4}-\d{2}-\d{2})|(?:as read )?on (?:the )?access date)"
 )
-DISPLAY_LABEL = re.compile(r"eCFR(?:\s+title\s+\d+)?(?:\s+text)?", re.IGNORECASE)
-DISPLAY_FOLLOWUP = re.compile(r"text|title\s+\d+", re.IGNORECASE)
-MONTH_DAY = re.compile(r"\b[a-z]{3,9}\.?\s+\d{1,2}$", re.IGNORECASE)
-INNER_PARENTHESIS = re.compile(r"\(\s*([^()]*)\)")
-DISPLAY_DATE = (
-    r"(?:\d{4}-\d{2}-\d{2}|\d{1,2}/\d{1,2}/\d{4}|"
-    r"[a-z]{3,9}\.?(?:\s+\d{1,2},?)?\s+\d{4}|\d{1,2}\s+[a-z]{3,9}\.?\s+\d{4})"
+TRAILING_ACCESS_STAMP = re.compile(
+    rf"(?:^|[;,]\s*|\s+)\({ACCESS_STAMP}\)\.?$"
+    rf"|(?:^|[;,]\s*|\s+){ACCESS_STAMP}\.?$", re.I,
 )
-DISPLAY_TAIL = re.compile(
-    rf"(?:(?:(?:as\s+)?displayed|text|up to date)\s*)*(?:as of\s+)?(?:{DISPLAY_DATE})?",
-    re.IGNORECASE,
-)
-
-
-def is_display_field(value: str) -> bool:
-    value = value.strip().rstrip(".").rstrip()
-    if DISPLAY_LABEL.fullmatch(value):
-        return True
-    prefix = DISPLAY_PREFIX.match(value)
-    return bool(prefix and DISPLAY_TAIL.fullmatch(value[prefix.end():].strip()))
-
-
-
-def without_display_notes(note: str) -> str:
-    """Remove display fields while retaining adjacent publication fields in order."""
-    while True:
-        cleaned = INNER_PARENTHESIS.sub(
-            lambda part: "" if is_display_field(part[1].strip()) else part[0],
-            note,
-        )
-        if cleaned == note:
-            break
-        note = cleaned
-
-    fields = []
-    depth = 0
-    start = 0
-    separator = ""
-    for index, character in enumerate(note):
-        if character == "(":
-            depth += 1
-        elif character == ")":
-            depth = max(0, depth - 1)
-        elif character in ",;" and depth == 0:
-            field = note[start:index]
-            if character == "," and MONTH_DAY.search(field.strip()) and re.match(r"\s*\d{4}\b", note[index + 1:]):
-                continue
-            fields.append((separator, field))
-            separator, start = character, index + 1
-    fields.append((separator, note[start:]))
-
-    kept = []
-    after_display = False
-    for separator, field in fields:
-        value = field.strip()
-        display = is_display_field(value) or (after_display and DISPLAY_FOLLOWUP.fullmatch(value))
-        after_display = bool(display)
-        if not display:
-            kept.append((separator, field.rstrip()))
-    if not kept:
-        return ""
-    return (kept[0][1] + "".join(delimiter + field for delimiter, field in kept[1:])).strip(" ,;")
 
 
 def publication_version(note: str) -> str:
-    """Keep the publisher's version note apart from the evidence row's read date."""
-    note = re.sub(
-        r"(?:[,;]\s*|\s+|^)\(?(?:as )?(?:read|accessed|retrieved|consulted|viewed)(?: on)?"
-        r"\s+\d{4}-\d{2}-\d{2}\)?\.?$",
-        "", note.strip(), flags=re.IGNORECASE,
-    ).rstrip(" ,;")
-    if re.search(builder.ECFR_FETCH_NOTE, note, re.IGNORECASE):
-        note = without_display_notes(note)
-    note = re.sub(r"(?:[,;]\s*|\s+|^)\(?(?:as read )?on (?:the )?access date\)?\.?$",
-                  "", note, flags=re.IGNORECASE).rstrip(" ,;")
+    """Keep a publication note with at most a final, separate retrieval annotation."""
+    note = note.strip()
     if re.fullmatch(r"accessed live page\s*,\s*undated\.?", note, flags=re.IGNORECASE):
         return "live page, undated"
+    end = TRAILING_ACCESS_STAMP.search(note)
+    if end:
+        note = note[:end.start()].rstrip(" ,;")
     if (note.lower() in {"web page", "current web page", "blog", "glossary"}
-            or builder.VERSION_WORKING_NOTE.search(note)):
+            or builder.has_working_version_note(note)):
         return ""
     return note
 
@@ -305,7 +239,7 @@ def source_records(quotes: list[dict], existing_sources: set) -> list[dict]:
     for row in read(HERE / "publication-versions.csv"):
         url = row["url"]
         version = row["version"]
-        if (url in publisher_versions or not version.strip() or builder.VERSION_WORKING_NOTE.search(version)
+        if (url in publisher_versions or not version.strip() or builder.has_working_version_note(version)
                 or not row["publisher_evidence"].startswith(("https://", "http://"))
                 or not _is_date(row["metadata_read_date"])):
             raise ValueError(f"{url}: invalid or duplicate publisher version record")
@@ -315,15 +249,17 @@ def source_records(quotes: list[dict], existing_sources: set) -> list[dict]:
         opened = [q for q in rows if builder.checked_passage(q) or builder.opened_earlier(q)]
         candidates = opened or rows
         best = max(candidates, key=lambda q: (
-            q["access_date"], not builder.VERSION_WORKING_NOTE.search(q["version"]), len(q["title"]),
+            q["access_date"], not builder.has_working_version_note(q["version"]), len(q["title"]),
         ))
-        dated_versions = [(publication_version(q["version"]), q) for q in candidates]
-        derived, _ = max(dated_versions, key=lambda pair: (
-            bool(pair[0]), pair[1]["access_date"], not builder.VERSION_WORKING_NOTE.search(pair[1]["version"]),
-            len(pair[1]["title"]),
-        ))
-        version = publisher_versions.get(url) or derived or "Version not recorded"
-        if builder.VERSION_WORKING_NOTE.search(version):
+        version = publisher_versions.get(url)
+        if version is None and not builder.ECFR_URL.match(url):
+            versions = ((publication_version(q["version"]), q) for q in candidates)
+            version, _ = max(versions, key=lambda pair: (
+                bool(pair[0]), pair[1]["access_date"], not builder.has_working_version_note(pair[1]["version"]),
+                len(pair[1]["title"]),
+            ))
+        version = version or "Version not recorded"
+        if builder.has_working_version_note(version):
             raise ValueError(f"{url}: publisher version contains an access or working note")
         tier = min(TIER[q["tier"]] for q in rows)
         first = min((q["id"] for q in rows), key=id_order)

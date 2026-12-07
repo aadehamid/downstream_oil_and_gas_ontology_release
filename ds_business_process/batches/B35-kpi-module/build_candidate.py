@@ -342,21 +342,26 @@ WORKING = re.compile(r"not quoted here|before the build|before release|held if n
                      r"|[Nn]eeds (?:one|the current)|could not be opened|snippets?\b|gap-fill|sweep|\bISO \d|scope note"
                      r" names|SASB text read from|settled by the owner|metric code is in|was dropped|\bverified\b|is shipped"
                      r"|[Dd]eprecated after|1\.2(?:'s)? (?:\w+ )?planners|Further properties", re.I)
-ECFR_FETCH_NOTE = (
-    r"\beCFR\b(?:[\s,;()]+(?:title\s+\d+|text))*[\s,;()]+"
-    r"(?:current|(?:as\s+)?displayed|(?:up to date\s+)?as of)\b"
-    r"|\btext\s+as\s+of\b"
-    r"|(?:^|[,;]\s*)eCFR(?:\s+title\s+\d+)?[.\s]*(?=[,;]|$)"
-)
 ECFR_URL = re.compile(r"^https?://(?:www\.)?ecfr\.gov/", re.I)
-
+ECFR_HISTORY_ATTRIBUTION = re.compile(
+    r"(?:\b\d{4}-\d{2}-\d{2}, per eCFR's (?:section history|versions of title [0-9]+)\b"
+    r"|\bno amendment in eCFR's versions of title [0-9]+\b"
+    r"|\b(?:Earliest|Only) version (?:listed )?in the eCFR section history"
+    r"(?=:\s*\d{4}-\d{2}-\d{2}\b| \(dated \d{4}-\d{2}-\d{2}\)))",
+    re.I,
+)
 VERSION_WORKING_NOTE = re.compile(
     r"\b(?:accessed|retrieved|consulted|viewed|as read|search date|snippets?|at build|to confirm)\b"
-    r"|\b(?:on (?:the )?access date|(?:current|up to date) as of)\b"
-    rf"|{ECFR_FETCH_NOTE}"
+    r"|\b(?:on (?:the )?access date|(?:current|up to date) as of|text as of|eCFR)\b"
     r"|^(?:current (?:CFR|text|web page)|live page)$"
     r"|\bread (?:on )?\d{4}-\d{2}-\d{2}\b", re.I,
 )
+
+
+def has_working_version_note(version: str) -> bool:
+    """Recognize retrieval annotations without treating publisher history as a display stamp."""
+    return bool(VERSION_WORKING_NOTE.search(ECFR_HISTORY_ATTRIBUTION.sub("", version)))
+
 NUMBER = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten"}
 # Whole-phrase rewrites, applied before the general rules, where those would leave a sentence that misleads.
 TEXT_FIXES = [
@@ -949,7 +954,7 @@ def reused_regulation_version_problems(module: rdflib.Graph, *dependencies: rdfl
             versions = [str(value) for value in graph.objects(source, DCTERMS.hasVersion)]
             if len(versions) != 1 or not versions[0].strip():
                 problems.append(f"{source}: expected one eCFR dependency publication version")
-            elif VERSION_WORKING_NOTE.search(versions[0]):
+            elif has_working_version_note(versions[0]):
                 problems.append(f"{source}: eCFR access or working note in a dependency publication version")
     return sorted(problems)
 
@@ -1259,7 +1264,7 @@ def module_text_problems(g: rdflib.Graph) -> list[str]:
               and p != DCTERMS.bibliographicCitation for x in text_problems(str(o))]
     errors.extend(f"{source} {DCTERMS.hasVersion}: access or working note in the publication version"
                   for source in records for version in g.objects(source, DCTERMS.hasVersion)
-                  if VERSION_WORKING_NOTE.search(str(version)))
+                  if has_working_version_note(str(version)))
     return errors
 
 
