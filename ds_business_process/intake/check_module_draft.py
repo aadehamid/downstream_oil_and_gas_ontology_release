@@ -6,6 +6,7 @@ from hashlib import sha256
 from importlib.metadata import version
 import json
 from pathlib import Path
+import re
 
 from pyparsing import ParseResults
 from rdflib import BNode, Graph, Literal, URIRef
@@ -155,6 +156,12 @@ def validate_shape_scope(shapes, namespace, terms, properties):
     return reached_by_root
 
 
+def question_key(value):
+    if not re.fullmatch(r"[a-zA-Z][a-zA-Z0-9_-]{0,19}", value):
+        raise ValueError("Start each competency question ID with a letter. Use up to 20 letters, digits, hyphens or underscores.")
+    return value.lower()
+
+
 def question_ids(data, questions, namespaces):
     if not isinstance(questions, list) or not questions:
         raise ValueError("Provide at least one competency question.")
@@ -162,7 +169,7 @@ def question_ids(data, questions, namespaces):
     for row in questions:
         if (not isinstance(row, dict) or set(row) != {"id", "question", "sparql", "expected"}
                 or any(not isinstance(row[key], str) or not row[key].strip() for key in ("id", "question", "sparql"))
-                or row["id"] in seen):
+                or question_key(row["id"]) in seen):
             raise ValueError("Each competency question needs a distinct ID, question, query and expected result.")
         query = local_query(row["sparql"])
         from rdflib.paths import Path as RDFPath
@@ -193,8 +200,8 @@ def question_ids(data, questions, namespaces):
             raise ValueError(f"Could not run draft competency question {row['id']}: {error}") from None
         if not matches:
             raise ValueError(f"Competency answer differs for {row['id']}.")
-        seen.add(row["id"])
-    return sorted(seen)
+        seen.add(question_key(row["id"]))
+    return sorted(row["id"] for row in questions)
 
 
 def validate_draft_shapes(data, shapes, *, focus=None, advanced=False):

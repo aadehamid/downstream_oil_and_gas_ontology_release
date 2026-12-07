@@ -144,7 +144,7 @@ def registration_changes(checkout, bundle, selected, document, archive_bytes, de
             requires = json.loads(archive.read("source-selection.json"))["requires"]
         queries = [query]
     if any((checkout / path).exists() for path in changes):
-        raise ValueError("The new query or answer file already exists.")
+        raise ValueError("A new regression file already exists.")
     changes.update({registration / name: data for name, data in files.items()})
     graph = Graph().parse(data=files[f"{key}.ttl"], format="turtle")
     selected_rows = {row["module"]: row for row in selected["inputs"]}

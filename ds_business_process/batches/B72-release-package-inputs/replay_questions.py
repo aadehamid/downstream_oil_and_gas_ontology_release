@@ -2,6 +2,7 @@
 
 from argparse import ArgumentParser
 from collections import Counter
+from hashlib import sha256
 import json
 from pathlib import Path
 import subprocess
@@ -60,6 +61,9 @@ def validate_query_coverage(cases, regression):
             ) != 1 or case.get("named_modules"):
                 raise ValueError(f"{name}: a specialist draft case needs one local fixture and one module's shapes.")
             project_fixture(case["draft_negative_examples"])
+            digests = case.get("draft_fixture_sha256")
+            if not isinstance(digests, dict) or set(digests) != {case["fixtures"][0], case["draft_negative_examples"]}:
+                raise ValueError(f"{name}: record one digest for each approved draft fixture.")
         declared_controls = case.get("empty_result_controls", {})
         if not isinstance(declared_controls, dict):
             raise ValueError(f"{name}: empty_result_controls must map queries to fixture paths.")
@@ -124,7 +128,10 @@ def checked_graph(case, modules, shapes):
     for module in case.get("default_graph_shapes", ()):
         if shapes is None or module not in shapes:
             raise ValueError(f"Missing packaged shapes for {module}.")
-        conforms, _, report = validate(data, shacl_graph=shapes[module], inference="none", advanced=True)
+        shape_graph = shapes[module]
+        if "draft_negative_examples" in case:
+            shape_graph = Graph() + shape_graph
+        conforms, _, report = validate(data, shacl_graph=shape_graph, inference="none", advanced=True)
         if not conforms:
             raise ValueError(f"{module}: competency graph violates the packaged shapes.\n{report}")
     return graph
@@ -132,24 +139,35 @@ def checked_graph(case, modules, shapes):
 
 def check_draft_controls(case, modules, shapes, queries):
     """Recheck the approved negative examples against the registered package."""
-    sys.path.insert(0, str(PROJECT.parent))
+    if str(PROJECT.parent) not in sys.path:
+        sys.path.insert(0, str(PROJECT.parent))
     from ds_business_process.intake import approval, check_module_draft
 
     module, = case["default_graph_shapes"]
+    if shapes is None or module not in shapes:
+        raise ValueError(f"Missing packaged shapes for {module}.")
     namespace = case["local_fixture_namespace"]
     base = Graph()
     for key in case["modules"]:
         base += modules[key]
     model = modules[module]
-    shape_graph = shapes[module]
+    shape_graph = Graph() + shapes[module]
     properties = {prop for kind in (OWL.ObjectProperty, OWL.DatatypeProperty) for prop in model.subjects(RDF.type, kind)}
     reachable = check_module_draft.validate_shape_scope(
-        shape_graph, build_index.MODULE_NAMESPACE + module + "/", set(model.subjects()), properties
+        shape_graph, build_index.MODULE_NAMESPACE + module + "/",
+        set(model.subjects()) - {URIRef(build_index.MODULE_NAMESPACE + module)}, properties
     )
-    fixture = read_turtle(project_fixture(case["fixtures"][0]))
-    controls = json.loads(project_fixture(case["draft_negative_examples"]).read_bytes(), object_pairs_hook=approval.unique_fields)
-    if not isinstance(controls, list):
-        raise ValueError("A specialist draft case needs a list of negative examples.")
+    fixture_path, = case["fixtures"]
+    negative_path = case["draft_negative_examples"]
+    contents = {}
+    for path in (fixture_path, negative_path):
+        contents[path] = project_fixture(path).read_bytes()
+        if sha256(contents[path]).hexdigest() != case["draft_fixture_sha256"][path]:
+            raise ValueError(f"{path}: the fixture differs from the registered draft.")
+    fixture = check_module_draft.turtle(contents[fixture_path], fixture_path)
+    controls = json.loads(contents[negative_path], object_pairs_hook=approval.unique_fields)
+    if not isinstance(controls, list) or not controls:
+        raise ValueError("A specialist draft case needs at least one negative example.")
     check_module_draft.check_examples(base, fixture, shape_graph, controls, namespace, reachable)
     for question in case["queries"]:
         check_module_draft.local_query((queries / f"{question}.rq").read_text(encoding="utf-8"))
@@ -159,9 +177,9 @@ def case_findings(case, modules, regression, *, shapes=None):
     queries = regression / "queries"
     answers = regression / "answers"
     control_answers = regression / "control-answers"
-    graph = checked_graph(case, modules, shapes)
     if "draft_negative_examples" in case:
         check_draft_controls(case, modules, shapes, queries)
+    graph = checked_graph(case, modules, shapes)
     findings = []
     controlled = set()
     for question, fixture in case.get("empty_result_controls", {}).items():

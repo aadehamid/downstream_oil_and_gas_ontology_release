@@ -520,7 +520,9 @@ and a public source IRI from the selected dependencies.
 
 Use `https://example.org/ds-bp/draft/<module>/` for example subjects.
 Give each named shape a focus node in the passing graph. Refer to a
-draft term or example in each competency query. Keep the example graphs
+draft term or example in each competency query. Start each question ID
+with a letter. Use up to 20 letters, digits, hyphens or underscores.
+Use IDs that differ even when written in lowercase. Keep the example graphs
 with the draft evidence. The packaged ontology
 uses the model and its shapes.
 
@@ -577,8 +579,8 @@ reviewer record its new digest before verifying the proposal.
 The patch adds the approved model and shapes to the package source.
 It registers each approved question and its expected answers. It keeps
 the passing example and the examples that break shapes in the regression
-fixtures. The packaged question runner checks those examples against
-the registered module.
+fixtures. From the source checkout, the question runner verifies the
+registered fixture digests and checks the examples against the package.
 
 Review and apply the patch in a clean checkout of the exact source
 commit named in the proposal. Then build the package and replay its

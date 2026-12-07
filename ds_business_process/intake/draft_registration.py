@@ -5,7 +5,6 @@ from hashlib import sha256
 from io import StringIO
 import json
 from pathlib import Path
-import re
 
 from rdflib import Literal, URIRef
 from rdflib.namespace import DCTERMS, OWL, RDF
@@ -45,18 +44,18 @@ def registration_files(folder, proposal):
         fixtures: with_newline(examples["pass"]),
         negative: with_newline(json.dumps(examples["fail"], ensure_ascii=False, indent=2)),
     }
+    fixtures_by_path = {path.relative_to(REGRESSION.parent).as_posix(): sha256(raw).hexdigest()
+                        for path, raw in changes.items()}
     fixture_config = {
         "fixtures": [fixtures.relative_to(REGRESSION.parent).as_posix()],
         "local_fixture_namespace": f"https://example.org/ds-bp/draft/{key}/",
         "draft_negative_examples": negative.relative_to(REGRESSION.parent).as_posix(),
+        "draft_fixture_sha256": fixtures_by_path,
     }
     questions = json.loads(contents["questions.json"], object_pairs_hook=approval.unique_fields)
     names = []
     for row in questions:
-        question_id = row["id"].casefold()
-        if not re.fullmatch(r"[a-z][a-z0-9_-]{0,19}", question_id):
-            raise ValueError("A specialist competency question ID needs a short name with letters and digits.")
-        name = f"{key}-{question_id}"
+        name = f"{key}-{check_module_draft.question_key(row['id'])}"
         if name in names:
             raise ValueError("Specialist competency question IDs must be distinct regardless of case.")
         names.append(name)

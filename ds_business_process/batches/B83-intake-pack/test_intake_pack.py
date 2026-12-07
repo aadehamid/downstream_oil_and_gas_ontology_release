@@ -1062,11 +1062,11 @@ def test_reference_table_explains_an_unsupported_datatype():
         typed_value("example", "http://www.w3.org/2001/XMLSchema#NCName")
 
 
-def test_module_draft_checks_answers_and_each_negative_shape():
+@pytest.fixture
+def draft_example():
     from rdflib import Graph, Literal, URIRef
     from rdflib.namespace import DCTERMS, RDF
 
-    from ds_business_process.intake.check_module_draft import review_draft
     from ds_business_process.intake.build_picklists import DS
 
     namespace = f"{DS}modules/example-draft/"
@@ -1106,6 +1106,17 @@ def test_module_draft_checks_answers_and_each_negative_shape():
         "questions.json": json.dumps(questions), "examples.json": json.dumps(examples),
         "summary.json": json.dumps(summary),
     }
+    return files, reference, term, shape, local, source
+
+
+def test_module_draft_checks_answers_and_each_negative_shape(draft_example):
+    from rdflib import Graph
+
+    from ds_business_process.intake.check_module_draft import review_draft
+
+    files, reference, term, shape, local, source = draft_example
+    questions, examples = json.loads(files["questions.json"]), json.loads(files["examples.json"])
+    model, shapes = files["model.ttl"], files["shapes.ttl"]
     assert review_draft(files, "example-draft", reference, Graph()) == {
         "questions": ["Q1"], "failingExamples": ["missing-label"], "summary": "pass", "reasoning": "pass",
     }
@@ -1125,6 +1136,90 @@ def test_module_draft_checks_answers_and_each_negative_shape():
         review_draft({**files, "shapes.ttl": nested}, "example-draft", reference, Graph())
     with pytest.raises(ValueError, match="may declare only new terms"):
         review_draft({**files, "model.ttl": model.replace(term, str(source))}, "example-draft", reference, Graph())
+
+
+def test_approved_draft_files_replay_ask_select_and_failed_shape(tmp_path, monkeypatch, draft_example):
+    from hashlib import sha256
+    from importlib import import_module
+
+    from rdflib import Graph
+
+    from ds_business_process.intake import check_module_draft, draft_registration, module_registration
+
+    files, reference, term, _, local, _ = draft_example
+    questions = json.loads(files["questions.json"])
+    questions.extend([
+        {"id": "Q2", "question": "Does the example contain an entry?",
+         "sparql": f"ASK {{ <{local}entry> a <{term}> }}", "expected": True},
+        {"id": "Q3", "question": "What are the entry's labels?",
+         "sparql": f"SELECT ?label ?missing {{ ?entry a <{term}> ; "
+                   "<http://www.w3.org/2000/01/rdf-schema#label> ?label }",
+         "expected": [["Entry", ""]]},
+    ])
+    files["questions.json"] = json.dumps(questions)
+    assert check_module_draft.review_draft(files, "example-draft", reference, Graph())["questions"] == ["Q1", "Q2", "Q3"]
+
+    draft = tmp_path / "draft"
+    draft.mkdir()
+    for name, content in files.items():
+        (draft / name).write_text(content, encoding="utf-8")
+    proposal = {
+        "module": "example-draft", "title": "Example", "description": "A synthetic draft.",
+        "draftFiles": {name: sha256(content.encode()).hexdigest() for name, content in files.items()},
+    }
+    staged = draft_registration.registration_files(draft, proposal)
+    assert staged == draft_registration.registration_files(draft, proposal)
+    source_files, changes, names, fixture = staged
+    assert set(source_files) == {"example-draft.ttl", "example-draft-shapes.ttl"}
+    cases = module_registration.register_questions(
+        b'{"all": {"modules": ["core"], "queries": ["q44-sources"]}}',
+        "example-draft", names, {"core"}, {"core"}, fixture=fixture,
+    )
+    case = json.loads(cases)["example-draft"]
+    for path, content in changes.items():
+        target = tmp_path / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(content)
+
+    runner_dir = Path(__file__).resolve().parents[1] / "B72-release-package-inputs"
+    monkeypatch.syspath_prepend(str(runner_dir))
+    replay = import_module("replay_questions")
+    project = tmp_path / "ds_business_process"
+    monkeypatch.setattr(replay, "PROJECT", project)
+    modules = {"core": reference, "example-draft": Graph().parse(data=source_files["example-draft.ttl"], format="turtle")}
+    shapes = {"example-draft": Graph().parse(data=source_files["example-draft-shapes.ttl"], format="turtle")}
+    assert replay.case_findings(case, modules, project / "regression", shapes=shapes) == []
+
+    negative_name = case["draft_negative_examples"]
+    negative = project / negative_name
+    example = json.loads(negative.read_bytes())
+    example[0]["add"] = example[0]["remove"]
+    negative.write_text(json.dumps(example), encoding="utf-8")
+    with pytest.raises(ValueError, match="differs from the registered draft"):
+        replay.case_findings(case, modules, project / "regression", shapes=shapes)
+    case["draft_fixture_sha256"][negative_name] = sha256(negative.read_bytes()).hexdigest()
+    with pytest.raises(ValueError, match="did not fail its named shape"):
+        replay.case_findings(case, modules, project / "regression", shapes=shapes)
+
+    (draft / "model.ttl").write_text(files["model.ttl"] + "# changed", encoding="utf-8")
+    with pytest.raises(ValueError, match="changed after the approved check"):
+        draft_registration.registration_files(draft, proposal)
+
+
+@pytest.mark.parametrize("ids, error", [
+    (["Q.1"], "Start each competency question ID"),
+    (["Q1", "q1"], "distinct ID"),
+])
+def test_draft_question_ids_are_checked_before_approval(draft_example, ids, error):
+    from rdflib import Graph
+
+    from ds_business_process.intake.check_module_draft import review_draft
+
+    files, reference, *_ = draft_example
+    question, = json.loads(files["questions.json"])
+    files["questions.json"] = json.dumps([dict(question, id=identifier) for identifier in ids])
+    with pytest.raises(ValueError, match=error):
+        review_draft(files, "example-draft", reference, Graph())
 
 
 @pytest.mark.parametrize("query", [
