@@ -100,7 +100,10 @@ def record_file(args, destination, document, *, verify, description):
                                        preview=document["selection"]["preview"], route=proposal["route"],
                                        signoff_roles=proposal["signOffStatements"], kind=proposal["kind"])
             if args.stage_source_patch is not None:
-                from ds_business_process.intake import source_patch
+                if proposal["kind"] == "core-process-addition":
+                    from ds_business_process.intake import core_process_source as source_patch
+                else:
+                    from ds_business_process.intake import source_patch
 
                 patch = args.stage_source_patch
                 for root in (args.source, args.pack, HERE.parents[1]):
@@ -229,7 +232,7 @@ def main(argv=None, *, prog=None):
     output.add_argument("--verify-core-process-map", type=Path, help="Rebuild and compare a saved Core process plan.")
     parser.add_argument("--authoring", type=Path, help="Author evidence for a new measure plan.")
     parser.add_argument("--approval", type=Path, help="Check an approval record against a saved plan.")
-    parser.add_argument("--stage-source-patch", type=Path, help="Rebuild an approved measure plan into a Git patch.")
+    parser.add_argument("--stage-source-patch", type=Path, help="Rebuild an approved ontology plan into a Git patch.")
     parser.add_argument("--preview", action="store_true", help="Use a marked preview index.")
     args = parser.parse_args(argv)
     deployment_output = args.stage_reference_item or args.stage_process_responsibility
@@ -246,8 +249,8 @@ def main(argv=None, *, prog=None):
     core_plan = args.propose_core_process_map or args.verify_core_process_map
     if args.approval is not None and not (args.verify_term_change or args.verify_new_measure or args.verify_core_process_map):
         parser.error("--approval requires --verify-term-change, --verify-new-measure or --verify-core-process-map")
-    if args.stage_source_patch is not None and (args.approval is None or core_plan is not None):
-        parser.error("--stage-source-patch requires --approval and a saved measure plan")
+    if args.stage_source_patch is not None and args.approval is None:
+        parser.error("--stage-source-patch requires --approval and a saved plan")
     try:
         plan = args.propose_term_change or args.verify_term_change
         receipt = args.checked_request or args.verify_request or plan or new_plan or core_plan

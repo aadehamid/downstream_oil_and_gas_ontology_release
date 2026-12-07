@@ -4,7 +4,7 @@ from argparse import ArgumentParser
 from pathlib import Path
 
 from rdflib import Graph, Literal, Namespace, URIRef
-from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, XSD
+from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS, XSD
 
 PREDECESSOR_HEADER = URIRef("https://w3id.org/mpc/ontology/modules/core")
 RELEASE_HEADER = URIRef("https://w3id.org/ds-bp/ontology/modules/core")
@@ -15,7 +15,10 @@ PACKAGE_METADATA = {OWL.priorVersion, OWL.versionIRI, OWL.versionInfo, DCTERMS.r
                     DCTERMS.issued, DCTERMS.modified}
 
 
-def prepare_core(working: Graph) -> Graph:
+def prepare_core(working: Graph, *, rehearsal=False) -> Graph:
+    if not rehearsal and any(str(note).startswith("Core intake decision TRAINING-")
+                             for note in working.objects(None, SKOS.changeNote)):
+        raise ValueError("An approved training addition belongs only in a disposable Core rehearsal.")
     headers = set(working.subjects(RDF.type, OWL.Ontology))
     if headers not in ({PREDECESSOR_HEADER}, {RELEASE_HEADER}):
         raise ValueError("The selected Core source must declare one recognized ontology header.")

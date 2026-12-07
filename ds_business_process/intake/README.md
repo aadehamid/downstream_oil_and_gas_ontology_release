@@ -328,15 +328,18 @@ one area unambiguously.
 
 With the Process owner and Architect sign-offs, run the form check with
 `--propose-core-process-map "$plan"`. Review the proposed parent, level,
-business area for each addition. The plan marks an area chosen in P8 that
-differs from the parent's assigned area. Check that the P7 sources support
-the full request. The plan lists later steps and deployment responsibilities
+and business area for each addition. The plan marks an area chosen in P8 that
+differs from the area Core would inherit. It reports an unresolved comparison
+when Core cannot identify a single current area. Check that the P7 sources
+support each addition. The plan lists later steps and deployment responsibilities
 that depend on Core changes. Its process
 identifiers are assigned when the changes are prepared for the source build.
 
 Use `--verify-core-process-map "$plan"` to check the saved plan against the
 same form and package selection. Add `--approval "$approval"` to verify the
-exact decision record and sign-offs.
+exact decision record and sign-offs. Add `--stage-source-patch "$patch"` to
+rebuild Core locally and prepare the reviewed additions as a Git patch. The
+patch includes any competency answers affected by the new terms.
 
 ## Stage roles and responsibilities from a process-map request
 

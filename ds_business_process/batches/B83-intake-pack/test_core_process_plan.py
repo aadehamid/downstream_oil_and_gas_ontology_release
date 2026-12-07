@@ -73,3 +73,53 @@ def test_ambiguous_and_retired_inherited_area_need_a_selection(graph):
     graph.add((existing, OWL.deprecated, Literal(True)))
     with pytest.raises(ValueError, match="Choose a business area in P8"):
         core_process_plan.inherited_area(graph, parent)
+
+
+@pytest.mark.parametrize(("selected", "conflict"), [("refining", False), ("trading", True)])
+def test_compare_selected_area_with_ancestor_area(graph, selected, conflict):
+    parent = DS["process/DSBP-P-000217"]
+    ancestor = DS["process/DSBP-P-000216"]
+    refining = DS["business-domain/refining"]
+    graph.remove((parent, DS.businessDomain, refining))
+    graph.add((parent, SKOS.broader, ancestor))
+    graph.add((ancestor, DS.businessDomain, refining))
+    graph.add((DS["business-domain/trading"], SKOS.inScheme, DS.BusinessDomain))
+    _, processes, _ = core_process_plan.proposed_entries(graph, {
+        "P1": ["Review controls"], "P2": [str(parent)], "P3": ["Review the documented controls."],
+        "P8": str(DS[f"business-domain/{selected}"]),
+    })
+    assert processes[0]["parentAreaConflict"] is conflict
+
+
+def test_explicit_area_can_resolve_ambiguous_parent(graph):
+    parent = DS["process/DSBP-P-000217"]
+    graph.add((parent, DS.businessDomain, DS["business-domain/other"]))
+    _, processes, _ = core_process_plan.proposed_entries(graph, {
+        "P1": ["Review controls"], "P2": [str(parent)], "P3": ["Review the documented controls."],
+        "P8": str(DS["business-domain/refining"]),
+    })
+    assert processes[0]["parentAreaConflict"] is None
+
+
+@pytest.mark.parametrize("field", ["P2", "P3"])
+def test_reject_answer_without_corresponding_entry(graph, field):
+    with pytest.raises(ValueError, match="corresponding entry in P1"):
+        core_process_plan.proposed_entries(graph, {"P1": [""], field: ["Orphaned answer"]})
+
+
+def test_reject_missing_parent(graph):
+    with pytest.raises(ValueError, match="Choose a current Core parent"):
+        core_process_plan.proposed_entries(graph, {
+            "P1": ["Review controls"], "P2": [str(DS["process/DSBP-P-999999"])],
+            "P3": ["Review the documented controls."],
+        })
+
+
+def test_keep_roles_without_optional_purposes():
+    assert core_process_plan.role_entries({
+        "P1": ["Process", "First role", "Second role"], "P2": ["parent", "@role", "@role"],
+        "P3": ["Process definition", "First purpose"],
+    }) == [
+        {"name": "First role", "purpose": "First purpose"},
+        {"name": "Second role", "purpose": ""},
+    ]
