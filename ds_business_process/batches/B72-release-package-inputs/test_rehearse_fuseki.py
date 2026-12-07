@@ -10,6 +10,7 @@ from types import SimpleNamespace
 import pytest
 
 import rehearse_fuseki as rehearsal
+import sync_store_reports as sync
 
 
 class BadStoreInput(Exception):
@@ -146,3 +147,37 @@ def test_invalid_live_rdf_is_reported_after_cleanup(run_inputs, monkeypatch):
         rehearsal.rehearse(args)
     assert isinstance(caught.value.__cause__, BadStoreInput)
     assert server.returncode == -9
+
+
+@pytest.mark.parametrize(("field", "value"), [
+    ("commit", "other-commit"), ("preview", False), ("preview", 1), ("action", "load"),
+])
+def test_report_writer_refuses_conflicting_observation_identity(tmp_path, field, value):
+    with pytest.raises(ValueError, match="conflicts with the observed " + field):
+        rehearsal.save_report(tmp_path, "check", {field: value}, commit="fixture-commit",
+                              preview=True, action="check")
+    assert not (tmp_path / "check.json").exists()
+
+
+def test_saved_rehearsal_check_can_be_compared_with_the_selected_dataset(run_inputs, monkeypatch):
+    args, _ = run_inputs
+    expected = {"expected_hash": "q" * 64, "expected_quads": 1, "graph_counts": {"urn:graph": [1, 1]}}
+    observed = dict(expected, hashes_equal=True, actual_hash=expected["expected_hash"], actual_quads=1)
+    results = iter([(True, dict(observed, published=True)), (True, observed),
+                    (True, dict(observed, published=False)), (True, {"changed": True, "actual_quads": 0})])
+    monkeypatch.setattr(rehearsal, "operate", lambda *a: next(results))
+    rehearsal.rehearse(args)
+
+    for name, action in (("first-load", "load"), ("check", "check"),
+                         ("repeat-load", "load"), ("reset", "reset")):
+        saved = json.loads((args.work / (name + ".json")).read_text())
+        assert (saved["commit"], saved["preview"], saved["action"]) == ("fixture-commit", True, action)
+        status = sync.rdf_result("fuseki", saved, commit="fixture-commit", preview=True, expected=expected)
+        if name == "check":
+            assert status == "current"
+            assert sync.rdf_result("fuseki", saved, commit="different", preview=True,
+                                   expected=expected) == "different-selection"
+            assert sync.rdf_result("fuseki", saved, commit="fixture-commit", preview=False,
+                                   expected=expected) == "different-selection"
+        else:
+            assert status in {"missing-observation", "different-selection"}

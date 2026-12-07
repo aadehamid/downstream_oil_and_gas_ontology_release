@@ -35,13 +35,48 @@ stores. [Release acceptance criteria](../GOAL.md)
 | 2. Test the Neo4j load and copy | Start two distinct, empty disposable databases. Run the rehearsal with the pinned plugins and the saved walks. [Neo4j rehearsal](README.md#rehearse-the-projection-in-disposable-neo4j-databases) | The validated load report, source and copy verification, saved-walk reports, competency question results and empty post-reset database counts. |
 | 3. Test the Fuseki load and reset | Start a fresh in-memory dataset using the rehearsal command. [Fuseki rehearsal](README.md#rehearse-the-release-in-fuseki) | First-load and repeat-load results, the dataset check, the saved Core question result, reset to zero and server shutdown. |
 | 4. Test Databricks row encoding | Run the local rehearsal for the same package. [Databricks offline rehearsal](README.md#rehearse-databricks-row-encoding-offline) | Matching RDF hashes for the package and reconstructed Delta rows. |
-| 5. Compare available observations | Use the original index, offline projection and Neo4j load report. Pass the saved store checks from the same selection. [Content sync](README.md#compare-the-store-check-reports) | The original observations and the sync summary. An omitted observation leaves that store pending and makes the comparison exit 1. |
+| 5. Compare available observations | Use the original index, offline projection and Neo4j load report. Pass the checks you collected for that selection. Treat the Fuseki check as evidence of its contents before reset. [Content sync](README.md#compare-the-store-check-reports) | The original observations and the sync summary. Expect exit 1 for the disposable rehearsal. The offline Databricks test supplies no live observation. Any omitted store check is listed as `missing-observation`. |
 
 After a failed step, keep its log and check the reported package, store and
 action. Use a new workspace for a restarted file-only run. Check each
-disposable store's state after an interrupted write. The Fuseki replacement
-and reset commands require the dataset to match the verified prior
-selection. [Fuseki replacement](README.md#replace-a-release-in-the-dedicated-fuseki-dataset)
+disposable Neo4j store's state after an interrupted write. The Fuseki rehearsal
+stops its own in-memory server. Start a new disposable Fuseki run after a
+failure.
+
+## Copy the rehearsal commands
+
+Run from the source checkout. For the commands below set `bundle` to the
+assembled preview, `index` to its index, and `robot` and `fuseki_jar` to the
+pinned jars. Set `authority` to the HTTPS authority for generated
+identifiers. Use new operator directories for `output`, `neo4j_work` and
+`fuseki_work`. For the Neo4j step prepare two distinct disposable servers
+and their separate login files using the prerequisites above.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/run_indexed_projection.py
+uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 python -B \
+    ds_business_process/batches/B72-release-package-inputs/run_indexed_projection.py \
+    --release-tree "$bundle" --index "$index" --profile ds_business_process/projection/reference-profile.json \
+    --skolem-authority "$authority" --robot-jar "$robot" --out "$output" --preview
+```
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/rehearse_neo4j.py
+uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 --with neo4j==6.4.1 python -B \
+    ds_business_process/batches/B72-release-package-inputs/rehearse_neo4j.py \
+    --release-tree "$bundle" --index "$index" --run "$output" --plugins "$plugins" --work "$neo4j_work" \
+    --source-env "$source_env" --target-env "$target_env" --fuseki-jar "$fuseki_jar"
+```
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/rehearse_fuseki.py
+uv run --no-project --with rdflib==7.6.0 --with pyoxigraph==0.5.13 python -B \
+    ds_business_process/batches/B72-release-package-inputs/rehearse_fuseki.py \
+    --release-tree "$bundle" --index "$index" --jar "$fuseki_jar" --work "$fuseki_work" --preview
+```
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/rehearse_databricks.py
+uv run --no-project --with rdflib==7.6.0 --with pyoxigraph==0.5.13 python -B \
+    ds_business_process/batches/B72-release-package-inputs/rehearse_databricks.py \
+    --release-tree "$bundle" --index "$index" --preview
+```
 
 ## After approval
 
@@ -49,11 +84,16 @@ Use the approved selection and the owner's recorded target identities.
 Run the read-only checks and resolve any discrepancy before an approved
 write. The owner runs the first Databricks load from the indexed notebook.
 [Neo4j content check](README.md#check-the-neo4j-projection-without-writing)
+· [Fuseki content check](README.md#check-a-dedicated-local-dataset)
+· [Databricks content check](README.md#check-replace-or-reset-the-databricks-table)
 · [First Databricks load](README.md#first-databricks-load)
 
 Keep the new and previous verified selections with the load and check
 reports. After a load, replacement or reset, make fresh read-only
-observations before using the sync summary as evidence.
+observations before using the sync summary as evidence. The dedicated Fuseki
+replacement and reset commands compare the live dataset with the applicable
+verified selection before making changes.
+[Fuseki replacement](README.md#replace-a-release-in-the-dedicated-fuseki-dataset)
 
 The target runbook still needs verified Windows setup, sign-in and setup
 checks, the approved Enterprise load and replacement procedure, and
