@@ -947,3 +947,21 @@ def test_reference_table_resolves_ordered_cells_and_enforces_ranges():
         reference_table_plan.table_rows({"N10": ["One"], "N11": ["3 | Shared name"]}, selected, ambiguous)
     exact, _ = reference_table_plan.table_rows({"N10": ["One"], "N11": [f"3 | {ex.active}"]}, selected, ambiguous)
     assert exact[0]["values"][1] == str(ex.active)
+
+
+@pytest.mark.parametrize(("invalid", "valid", "datatype"), [
+    ("1_000", "+1000", "integer"),
+    ("1e3", "1000.00", "decimal"),
+    ("NaN", ".2", "decimal"),
+    ("nan", "NaN", "double"),
+    ("inf", "INF", "float"),
+    ("20261207", "2026-12-07", "date"),
+    ("TRUE", "true", "boolean"),
+])
+def test_reference_table_checks_rdf_datatype_lexical_values(invalid, valid, datatype):
+    from ds_business_process.intake.reference_table_plan import typed_value
+
+    iri = "http://www.w3.org/2001/XMLSchema#" + datatype
+    typed_value(valid, iri)
+    with pytest.raises(ValueError, match="not valid"):
+        typed_value(invalid, iri)

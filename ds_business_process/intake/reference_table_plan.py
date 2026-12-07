@@ -1,9 +1,10 @@
 """Resolve the rows of a proposed reference table against the selected packages."""
 
 from itertools import zip_longest
+import re
 
 from rdflib import Literal, URIRef
-from rdflib.namespace import OWL, RDF, RDFS
+from rdflib.namespace import OWL, RDF, RDFS, XSD
 
 from ds_business_process.intake import build_picklists, module_proposal, reference_choices, request_validation, rules
 
@@ -49,6 +50,28 @@ def selected_columns(answers, choices, schema, cls):
     return columns
 
 
+def typed_value(cell, datatype):
+    """Check the lexical spelling as well as RDFLib's datatype conversion."""
+    from ds_business_process.validation.dsbp_checks import INTEGER_TYPES
+
+    iri = URIRef(datatype)
+    if iri in INTEGER_TYPES or iri in {XSD.negativeInteger, XSD.nonPositiveInteger}:
+        pattern = r"[+-]?[0-9]+"
+    elif iri == XSD.decimal:
+        pattern = r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)"
+    elif iri in {XSD.float, XSD.double}:
+        pattern = r"(?:[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?|[+-]?INF|NaN)"
+    elif iri == XSD.boolean:
+        pattern = r"true|false|0|1"
+    elif iri == XSD.date:
+        pattern = r"-?[0-9]{4,}-[0-9]{2}-[0-9]{2}(?:Z|[+-](?:0[0-9]|1[0-3]):[0-5][0-9]|[+-]14:00)?"
+    else:
+        pattern = None
+    if ((pattern is not None and not re.fullmatch(pattern, cell))
+            or Literal(cell, datatype=iri, normalize=False).ill_typed is not False):
+        raise ValueError(f"N11 value {cell!r} is not valid for {datatype}.")
+
+
 def table_rows(answers, columns, schema):
     items = []
     dependencies = set()
@@ -70,9 +93,7 @@ def table_rows(answers, columns, schema):
                 cells[offset], owners = object_value(schema, column, cell)
                 dependencies |= owners
             elif column["kind"] == "typed":
-                literal = Literal(cell, datatype=URIRef(column["datatype"]), normalize=False)
-                if literal.ill_typed:
-                    raise ValueError(f"N11 value {cell!r} is not valid for {column['datatype']}.")
+                typed_value(cell, column["datatype"])
         items.append({"key": key, "name": name, "values": cells})
     if not items:
         raise ValueError("N10 needs at least one item.")
