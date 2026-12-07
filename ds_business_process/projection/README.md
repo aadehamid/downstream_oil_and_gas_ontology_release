@@ -193,6 +193,13 @@ The command checks that the endpoints lead to two distinct databases with no dat
 
 The second local database rehearses the copy step for an enterprise environment. The target environment and Databricks have their own operating procedures.
 
+### Rehearse a Logical Model overlay
+
+Build two distinct canonical N-Quads datasets with the [Logical Model adapter](../ontology/logical-model/README.md) and review their SHA-256 digests. Add `--model-dataset "$model_dataset" --model-sha256 "$model_sha256" --replacement-model-dataset "$replacement_model_dataset" --replacement-model-sha256 "$replacement_model_sha256"` to the disposable Neo4j command above. Set each variable to the reviewed file path or digest. With `--plan`, the command verifies both model selections from files and records their digests.
+
+In each disposable database, the command checks that the overlay is empty, loads the initial selection, repeats the load, and checks the replacement selection. It refuses a reset for a different selection. It replaces only an overlay that matches the reviewed previous selection, then checks the result and resets it to empty. Repeating a load, replacement or reset leaves the graph as it was. The command checks the reference graph hash and database identity before and after each change. Keep the `modelRehearsal` and `modelDatasets` fields in `rehearsal.json` as evidence.
+
+
 ### Check the Neo4j projection without writing
 
 Use the package index, the verified offline projection and the saved Neo4j load report. The check verifies the report against the projection's input fingerprints, runtime versions and separator before opening a store session. Set `bundle` and `index` to the selected package and its index, `output` to the verified offline projection directory and `load_report` to the report retained from the load.

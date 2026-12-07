@@ -1,0 +1,59 @@
+"""Check the model lifecycle write boundary and content identity."""
+
+from types import SimpleNamespace
+
+import pytest
+
+import neo4j_model_lifecycle as model
+import rehearse_neo4j_models as rehearsal
+
+
+@pytest.fixture
+def selection():
+    return {"source_commit": "reference", "model_dataset_sha256": "model",
+            "nodes": [{"labels": ["LogicalModel", "Model"], "props": {"uri": "example"}}],
+            "edges": []}
+
+
+def observed(selection, *, inbound=False):
+    return {"empty": False, "marker": model.marker(selection),
+            "content_sha256": model.marker(selection)["content_sha256"],
+            "node_count": 1, "edge_count": 0, "inbound": inbound}
+
+
+def test_fingerprint_ignores_label_and_row_order_but_sees_duplicate_rows(selection):
+    node, = selection["nodes"]
+    reversed_labels = {**node, "labels": list(reversed(node["labels"]))}
+    assert model.fingerprint([node], []) == model.fingerprint([reversed_labels], [])
+    assert model.fingerprint([node], []) != model.fingerprint([node, node], [])
+
+
+@pytest.mark.parametrize("action", ["load", "replace", "reset"])
+def test_inbound_edge_prevents_every_write(monkeypatch, selection, action):
+    observed_state = observed(selection, inbound=True)
+    monkeypatch.setattr(model, "observe", lambda tx: observed_state)
+    monkeypatch.setattr(model, "confirm_reference", lambda *args: None)
+    # The unimplemented tx object makes any unexpected query a test failure.
+    mode = {"previous": selection} if action == "replace" else {}
+    with pytest.raises(ValueError, match="requires"):
+        model.operate(object(), action, selection, database_id="db", reference_hash="expected",
+                      observe_reference=None, **mode)
+
+
+def test_wrong_reference_hash_fails_before_observing_model_content(selection):
+    calls = []
+
+    def run(query):
+        calls.append(query)
+        return SimpleNamespace(single=lambda strict: {"id": "expected"})
+    tx = SimpleNamespace(run=run)
+    with pytest.raises(ValueError, match="reference projection differs"):
+        model.operate(tx, "load", selection, database_id="expected", reference_hash="expected",
+                      observe_reference=lambda tx: ("different", 1, 0, 0))
+    assert len(calls) == 1
+
+
+def test_partial_model_pair_refused_without_reading_any_plan(monkeypatch):
+    monkeypatch.setattr(rehearsal, "plan", lambda *args, **kw: pytest.fail("Model file read"))
+    with pytest.raises(ValueError, match="both model datasets"):
+        rehearsal.selected_plans(None, None, (None, "first-digest", None, None), preview=True)

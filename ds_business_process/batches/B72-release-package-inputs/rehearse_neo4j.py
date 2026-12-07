@@ -18,6 +18,7 @@ import retain_projection_outputs as retention
 from rehearse_fuseki import disposable_server, verify_jar
 import run_indexed_projection as indexed
 from neo4j_observation import observe
+from rehearse_neo4j_models import rehearse_models, selected_plans
 
 PLUGIN_DIGESTS = {
     "4df40cea7444ea193d08f8a679aa998c498196fe149c8c02badb998f1c9580fb": "apoc.jar",
@@ -341,6 +342,11 @@ def execute(args):
         indexer.protect_output_paths([args.work], protected_files, protected)
     work = indexer.operator_directory(args.work.parent) / args.work.name
     commit, config, outputs, skill, records = verified_inputs(bundle, args.index, run, preview=args.preview)
+    model_fields = ("model_dataset", "model_sha256", "replacement_model_dataset", "replacement_model_sha256")
+    model_plans = selected_plans(bundle, args.index, tuple(getattr(args, field, None) for field in model_fields),
+                                 preview=args.preview)
+    if model_plans and any(plan["source_commit"] != commit for plan in model_plans):
+        raise ValueError("The model plans and Neo4j projection must use the same reference selection.")
     names = (ANSWER,) if args.fuseki_jar is None else (ANSWER, WALKS)
     committed = indexed.committed_files(commit, names)
     answer = committed[ANSWER]
@@ -370,6 +376,8 @@ def execute(args):
     env = {key: value for key, value in os.environ.items() if key not in {"PYTHONPATH", "PYTHONHOME"}}
     env["PYTHONDONTWRITEBYTECODE"] = "1"
     evidence = {"commit": commit, "preview": args.preview, "planned": args.plan}
+    if model_plans:
+        evidence["modelDatasets"] = [plan["model_dataset_sha256"] for plan in model_plans]
 
     with ExitStack() as resources:
         scratch = Path(resources.enter_context(TemporaryDirectory(prefix="driver-", dir=work)))
@@ -421,6 +429,9 @@ def execute(args):
             evidence["storeChecks"] = save_store_checks(
                 work, projected, scratch, commit=commit, separator=config["separator"],
                 logins=logins, database_ids=database_ids)
+            if model_plans:
+                evidence["modelRehearsal"] = rehearse_models(scratch, model_plans, logins,
+                                                            database_ids, evidence["graphHash"])
             for role, driver in drivers.items():
                 reset_store(driver, role)
                 evidence[role]["after_reset_nodes"] = 0
@@ -439,6 +450,10 @@ def main():
     parser.add_argument("--source-env", type=Path)
     parser.add_argument("--target-env", type=Path)
     parser.add_argument("--fuseki-jar", type=Path, help="Compare saved walks with a disposable Fuseki dataset.")
+    parser.add_argument("--model-dataset", type=Path)
+    parser.add_argument("--model-sha256")
+    parser.add_argument("--replacement-model-dataset", type=Path)
+    parser.add_argument("--replacement-model-sha256")
     parser.add_argument("--preview", action="store_true")
     parser.add_argument("--plan", action="store_true", help="Check the file inputs and print the plan without opening a store.")
     args = parser.parse_args()
