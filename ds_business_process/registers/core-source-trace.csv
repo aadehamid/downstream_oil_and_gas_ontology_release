@@ -59,6 +59,8 @@ DSBP-P-000104,source,https://doi.org/10.1007/978-3-319-42421-7_3,src-lnl-t2s-001
 DSBP-P-000104,source,https://www.energy.gov/sites/default/files/2023-08/Pipeline%20Backgrounder_FINAL_508.pdf,src-doe-rppl-001,verified,
 DSBP-P-000104,source,https://www.energyinst.org/technical/publications/topics/hydrocarbon-management/hm-32.-guide-to-hydrocarbon-management-at-petroleum-product-marketing-and-distribution-terminals,src-ei-hm32-001,verified-paywalled,"Its text is sold or for members, so only the publisher's page for it was read; check V6 counts it, but the claims it is cited for were not read in it"
 DSBP-P-000105,comparison,https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20851,,,
+DSBP-P-000105,source,https://docs.transmountain.com/Tolls-and-Tariffs/Service-Standards-Issue-No.10.pdf,pipeline-trans-mountain-service-standards-10,read,
+DSBP-P-000105,source,https://www.colpipe.com/wp-content/uploads/2026/10/FERC-98.76.pdf,pipeline-colonial-98-76-0,read,
 DSBP-P-000105,source,https://www.colpipe.com/wp-content/uploads/2026/10/Section-2-Informational-Topics-Effect.-C61-2026.pdf,pipeline-colonial-information-2026,read,
 DSBP-P-000105,source,https://www.energy.gov/sites/default/files/2023-08/Pipeline%20Backgrounder_FINAL_508.pdf,src-doe-rppl-001,verified,
 DSBP-P-000105,source,https://www.rrc.texas.gov/media/05rbswaj/200230.pdf,pipeline-plains-tx-200-23-0,read,
@@ -1379,7 +1381,9 @@ DSBP-P-000691,source,https://www.sec.gov/Archives/edgar/data/1506307/00015063072
 DSBP-P-000691,source,https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm,mplx-10k,read,
 DSBP-P-000691,source,https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm,dkl-10k,read,
 DSBP-P-000692,source,https://commoncarrier.energytransfer.com/InfoPost/CommonCarriers/resources/SPLPNR/Tariffs/SPLP_FERC_195.19.0.pdf,sunoco-tariff,read,
+DSBP-P-000692,source,https://docs.transmountain.com/Tolls-and-Tariffs/Service-Standards-Issue-No.10.pdf,pipeline-trans-mountain-service-standards-10,read,
 DSBP-P-000692,source,https://www.colpipe.com/wp-content/uploads/2025/02/FERC-98.66.1.pdf,colonial-rules,read,
+DSBP-P-000692,source,https://www.colpipe.com/wp-content/uploads/2026/10/FERC-98.76.pdf,pipeline-colonial-98-76-0,read,
 DSBP-P-000692,source,https://www.colpipe.com/wp-content/uploads/2026/10/Section-2-Informational-Topics-Effect.-C61-2026.pdf,pipeline-colonial-information-2026,read,
 DSBP-P-000692,source,https://www.energy.gov/sites/default/files/2023-08/Pipeline%20Backgrounder_FINAL_508.pdf,src-doe-rppl-001,verified,
 DSBP-P-000692,source,https://www.rrc.texas.gov/media/05rbswaj/200230.pdf,pipeline-plains-tx-200-23-0,read,

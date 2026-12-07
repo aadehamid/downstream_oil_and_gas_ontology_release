@@ -1,5 +1,6 @@
 """Verify the linked responsibilities and preserved site history."""
 
+from hashlib import sha256
 from pathlib import Path
 import runpy
 import subprocess
@@ -117,5 +118,13 @@ def test_core_and_migration_outputs_reproduce(tmp_path):
     cli = [arg for flag, path in outputs.items() for arg in (flag, str(path))]
     builder = HERE / "build_candidate.py"
     subprocess.run([sys.executable, str(builder), *cli], check=True)
+    # The B157 Core and approvals are predecessor snapshots for B160.
+    b157 = {
+        "--out": "2ccd0a05960fc8e025dda44f2db3e1d79b56015157157fe00e312d2bb9fc1c84",
+        "--approved-out": "92590b44f660f2561ada5ab295e8cb6f4f1a55218811c9e36e4576cd4f425ad7",
+    }
     for flag, path in outputs.items():
-        assert path.read_bytes() == RELEASE_FILES[flag].read_bytes(), path.name
+        if flag in b157:
+            assert sha256(path.read_bytes()).hexdigest() == b157[flag], path.name
+        else:
+            assert path.read_bytes() == RELEASE_FILES[flag].read_bytes(), path.name

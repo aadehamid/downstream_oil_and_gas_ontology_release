@@ -604,25 +604,27 @@ Out of scope: Trade negotiation and execution (Supply And Trading) | plan-period
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000105> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20851> ;
-    dcterms:source <https://www.colpipe.com/wp-content/uploads/2026/10/Section-2-Informational-Topics-Effect.-C61-2026.pdf>,
+    dcterms:source <https://docs.transmountain.com/Tolls-and-Tariffs/Service-Standards-Issue-No.10.pdf>,
+        <https://www.colpipe.com/wp-content/uploads/2026/10/FERC-98.76.pdf>,
+        <https://www.colpipe.com/wp-content/uploads/2026/10/Section-2-Informational-Topics-Effect.-C61-2026.pdf>,
         <https://www.energy.gov/sites/default/files/2023-08/Pipeline%20Backgrounder_FINAL_508.pdf>,
         <https://www.rrc.texas.gov/media/05rbswaj/200230.pdf>,
         <https://www.rrc.texas.gov/media/gpkf2zsy/150.pdf> ;
     skos:altLabel "Nominations Management"@en ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000104> ;
-    skos:changeNote "Nomination information flows clarified under DSBP-DEC-0209."@en,
+    skos:changeNote "DSBP-DEC-0284 distinguishes planned allocation and carrier capacity, and clarifies timing."@en,
+        "Nomination information flows clarified under DSBP-DEC-0209."@en,
         "Revised by batch B14 under DSBP-DEC-0085."@en ;
     skos:definition "Prepare, submit, and manage volume nominations to pipelines, vessels, rail, and terminal operators — matching the short-term schedule to each carrier's cycles, batch specifications, and deadlines, and managing confirmations, revisions, and allocations through the cycle."@en ;
     skos:editorialNote "1.2's intake review of 2026-09-19. Nomination practice per the DOE backgrounder: shippers nominate to common carriers roughly monthly, movements schedule in multi-day cycles, batches are segregated or fungible per tariff specification; revision and allocation management is intra-cycle. Evidence is contextual — nomination frequency, tariffs, and cycle structures vary by carrier and are not asserted as this organization's model. 'Execute' is read as executing the nomination process, not the physical movement. APQC 20851 is an unrelated IT candidate."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000105" ;
     skos:prefLabel "Plan & Execute Nominations"@en ;
-    skos:scopeNote """Covers the shipper-side nomination process: translating planned movements into nominations per carrier tariff and cycle rules, including segregated versus fungible batch specifications and cycle deadlines; submitting, confirming, and revising nominations; managing carrier allocation and prorationing effects; and keeping planned movements aligned with the carrier's schedule. A shipment nomination requests transport for a stated movement. The shipper records any separate carrier confirmation of allocated capacity and uses the carrier-issued schedule for expected movement timing. Excludes the carrier's own pipeline scheduling and batching operation; excludes movement quantity decisions, owned by Product Scheduling (DSBP-P-000100); excludes physical transport, owned by Midstream and carriers.
+    skos:scopeNote """Covers the shipper-side nomination process: translating planned movements into nominations per carrier tariff and cycle rules, including segregated versus fungible batch specifications and cycle deadlines; submitting, confirming, and revising nominations; managing carrier allocation and prorationing effects; and keeping planned movements aligned with the carrier's schedule. A shipment nomination requests transport for a stated movement. The shipper records any separate carrier confirmation of allocated capacity and uses the carrier-issued schedule for expected movement timing. Excludes the carrier's own pipeline scheduling and batching operation; excludes movement quantity decisions, owned by Product Scheduling (DSBP-P-000100); excludes physical transport, owned by Midstream and carriers. Cadence follows the applicable carrier and service. One refined-products pipeline tariff requires initial nominations by the first Tuesday of the month before shipment and sets closing dates for each cycle. One crude pipeline's service standards set monthly nomination dates and provide for revisions during the month.
 In scope: Prepare nominations per carrier cycles and specifications | submit, confirm, and revise nominations | manage carrier allocations and prorationing effects | align planned movements with the carrier-issued schedule and applicable capacity confirmations
 Out of scope: Carrier pipeline scheduling and batching operation (carriers, Midstream) | movement quantity decisions (DSBP-P-000100) | physical transport (Midstream, carriers)"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
     dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/commercial> ;
-    dsbp:cadence <https://w3id.org/ds-bp/ontology/cadence/monthly> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
     dsbp:keyInputFlow "batch specifications"@en,
         "carrier confirmation of allocated capacity, where applicable"@en,
@@ -10791,7 +10793,9 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000692> a skos:Concept ;
     dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
     dcterms:source <https://commoncarrier.energytransfer.com/InfoPost/CommonCarriers/resources/SPLPNR/Tariffs/SPLP_FERC_195.19.0.pdf>,
+        <https://docs.transmountain.com/Tolls-and-Tariffs/Service-Standards-Issue-No.10.pdf>,
         <https://www.colpipe.com/wp-content/uploads/2025/02/FERC-98.66.1.pdf>,
+        <https://www.colpipe.com/wp-content/uploads/2026/10/FERC-98.76.pdf>,
         <https://www.colpipe.com/wp-content/uploads/2026/10/Section-2-Informational-Topics-Effect.-C61-2026.pdf>,
         <https://www.energy.gov/sites/default/files/2023-08/Pipeline%20Backgrounder_FINAL_508.pdf>,
         <https://www.rrc.texas.gov/media/05rbswaj/200230.pdf>,
@@ -10799,7 +10803,8 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
         <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm>,
         <https://www.valero.com/sites/default/files/valero-documents/2026-01/Valero%20Partners%20Lucas%20LLC%20FERC%20No.%204.1.0%20Rules%20%26%20Regulations.pdf> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000690> ;
-    skos:changeNote "Nomination information flows clarified under DSBP-DEC-0209."@en,
+    skos:changeNote "DSBP-DEC-0284 distinguishes planned allocation and carrier capacity, and clarifies timing."@en,
+        "Nomination information flows clarified under DSBP-DEC-0209."@en,
         "Revised by batch B10 under DSBP-DEC-0081."@en,
         "Revised by batch B11 under DSBP-DEC-0082."@en,
         "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;
@@ -10807,7 +10812,7 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000692" ;
     skos:prefLabel "Schedule Pipeline Shipments"@en ;
-    skos:scopeNote "Covers carrier-side scheduling. The carrier uses nominations to plan and sequence shipments. The carrier-issued movement schedule describes expected receipt or delivery timing and may include volumes. Where the governing rules provide for allocation or confirmation, the carrier communicates that capacity decision separately from the movement schedule."@en ;
+    skos:scopeNote "Covers carrier-side scheduling. The carrier uses nominations to plan and sequence shipments. The carrier-issued movement schedule describes expected receipt or delivery timing and may include volumes. Where the governing rules provide for allocation or confirmation, the carrier communicates that capacity decision separately from the movement schedule. The carrier may revise the schedule during the period. A changed nomination affects the movement schedule when the carrier reflects it in an update. The carrier may move a batch in a different cycle from the one nominated. The applicable tariff, service standards and published dates govern nominations, confirmations and changes."@en ;
     dsbp:keyInputFlow "shipper shipment nominations"@en ;
     dsbp:primaryOutputFlow "Carrier-issued movement schedule and, where applicable, a separate capacity allocation or confirmation."@en ;
     dsbp:priorPreferredLabel "Schedule and Operate Pipeline Movements"@en ;
@@ -14533,6 +14538,13 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Sunoco Pipeline L.P., Local and Proportional Pipeline Tariff, F.E.R.C. No. 195.19.0"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
+<https://docs.transmountain.com/Tolls-and-Tariffs/Service-Standards-Issue-No.10.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Issue 10, effective 2024-09-01"@en ;
+    dcterms:issued "2024-06-14"^^xsd:date ;
+    dcterms:publisher "Trans Mountain Pipeline ULC"@en ;
+    dcterms:title "Service Standards Regarding the Transportation of Petroleum"@en ;
+    dsbp:accessDate "2026-12-07"^^xsd:date .
+
 <https://parmanenergy.com/wp-content/uploads/2024/10/Saint-Cloud-Fire-Sale-2024.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "2024 inventory sale"@en ;
     dcterms:publisher "Parman Energy"@en ;
@@ -15277,6 +15289,13 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:publisher "Colonial Pipeline Company"@en ;
     dcterms:title "Colonial Pipeline Company, Rules and Regulations Tariff Governing the Transportation of Petroleum Products, FERC No. 98.66.1"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
+
+<https://www.colpipe.com/wp-content/uploads/2026/10/FERC-98.76.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "FERC 98.76.0, effective 2026-11-01"@en ;
+    dcterms:issued "2026-10-16"^^xsd:date ;
+    dcterms:publisher "Colonial Pipeline Company"@en ;
+    dcterms:title "Colonial Pipeline Rules and Regulations Tariff FERC 98.76.0"@en ;
+    dsbp:accessDate "2026-12-07"^^xsd:date .
 
 <https://www.colpipe.com/wp-content/uploads/2026/10/Section-2-Informational-Topics-Effect.-C61-2026.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Issued October 2026, effective Cycle 61 of 2026"@en ;
@@ -16657,11 +16676,12 @@ dsbp:EvidenceBases a skos:ConceptScheme ;
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000010> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19569> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000002> ;
+    skos:changeNote "DSBP-DEC-0284 distinguishes planned allocation and carrier capacity, and clarifies timing."@en ;
     skos:definition "Optimize the integrated regional supply, demand, production, inventory, and product-movement plan to maximize commercial margin and reliably fulfill customer commitments within refinery, terminal, transportation, product-quality, and contractual constraints."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000010" ;
     skos:prefLabel "Regional Optimization"@en ;
-    skos:scopeNote "Regional Optimization determines the commercially preferred regional supply-and-disposition plan, including demand allocation, supply sourcing, product placement, inventory positioning, exchanges, and inter-regional movements. It does not directly operate refinery units, terminals, pipelines, vessels, trucks, or retail/wholesale delivery activities; those functions provide capabilities, constraints, and execution feedback to the optimization cycle."@en ;
+    skos:scopeNote "Regional Optimization determines the commercially preferred regional supply-and-disposition plan, including allocation of products to meet demand in the plan, supply sourcing, product placement, inventory positioning, exchanges, and inter-regional movements. Pipeline capacity is a constraint on the plan. The carrier allocates or apportions that capacity under its governing rules (DSBP-P-000692). It does not directly operate refinery units, terminals, pipelines, vessels, trucks, or retail/wholesale delivery activities; those functions provide capabilities, constraints, and execution feedback to the optimization cycle."@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/rejected> ;
     dsbp:taxonomyLevel 3 .
 
@@ -19206,6 +19226,13 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     skos:prefLabel "Cross-functional"@en ;
     skos:topConceptOf dsbp:BusinessDomain .
 
+<https://w3id.org/ds-bp/ontology/cadence/monthly> a skos:Concept ;
+    skos:definition "Once a month."@en ;
+    skos:inScheme dsbp:Cadence ;
+    skos:notation "cadence/monthly" ;
+    skos:prefLabel "Monthly"@en ;
+    skos:topConceptOf dsbp:Cadence .
+
 <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001628280-26-011499"@en ;
     dcterms:publisher "Valero Energy Corporation"@en ;
@@ -19223,13 +19250,6 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     dcterms:publisher "Phillips 66"@en ;
     dcterms:title "Phillips 66, Form 10-K for the fiscal year ended December 31, 2025"@en ;
     dsbp:accessDate "2026-11-24"^^xsd:date .
-
-<https://w3id.org/ds-bp/ontology/cadence/monthly> a skos:Concept ;
-    skos:definition "Once a month."@en ;
-    skos:inScheme dsbp:Cadence ;
-    skos:notation "cadence/monthly" ;
-    skos:prefLabel "Monthly"@en ;
-    skos:topConceptOf dsbp:Cadence .
 
 <https://w3id.org/ds-bp/ontology/cadence/daily> a skos:Concept ;
     skos:definition "Once a day."@en ;
