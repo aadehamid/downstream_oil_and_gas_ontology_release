@@ -29,6 +29,11 @@ LOCAL_COPIES = {
     "skills/scripts/playbook_template.html",
     "skills/scripts/test_playbook_html.py",
 }
+MAINTAINER_TESTS = {
+    "skills/ontology/scripts/test_playbook_guide.py": "scripts/test_playbook_guide.py",
+    "skills/scripts/test_playbook_html.py": "scripts/test_playbook_html.py",
+}
+BUNDLE_AUDITOR = "ds_business_process/batches/B66-release-file-map/build_files_map.py"
 COLUMNS = (
     "path", "disposition", "kind", "target_path", "reason", "basis",
     "company_terms", "env_names", "old_ns_iris", "credential_like",
@@ -134,7 +139,12 @@ def stage(source: Path, revision: str, out: Path, *, reviewed_source: bool = Fal
                 files[destination] = (revision, path, mode, blob)
 
         baseline = tracked(REPO, BASELINE, "skills")
-        for path in sorted(LOCAL_COPIES):
+        superseded = {
+            old: new for old, new in MAINTAINER_TESTS.items()
+            if old in baseline and old not in files and tracked(source, revision, new)
+        }
+        local_copies = LOCAL_COPIES - superseded.keys()
+        for path in sorted(local_copies):
             mode, blob = baseline[path]
             output = package / path
             output.parent.mkdir(parents=True, exist_ok=True)
@@ -143,14 +153,14 @@ def stage(source: Path, revision: str, out: Path, *, reviewed_source: bool = Fal
             output.write_bytes(git(REPO, "cat-file", "blob", blob))
             output.chmod(int(mode, 8) & 0o777)
             files[path] = (BASELINE, path, mode, blob)
-        missing = baseline.keys() - files.keys()
+        missing = baseline.keys() - files.keys() - superseded.keys()
         if missing:
             raise ValueError("Give these predecessor skill files an explicit disposition: " + ", ".join(sorted(missing)))
 
         receipts = []
         for destination, (commit, path, mode, blob) in sorted(files.items()):
             contents = (package / destination).read_bytes()
-            repository = REPO if destination in LOCAL_COPIES else source
+            repository = REPO if destination in local_copies else source
             if contents != git(repository, "cat-file", "blob", blob):
                 raise ValueError(f"The portable copy differs from the source Git blob: {destination}")
             receipts.append({"path": destination, "origin_path": path, "source_commit": commit,
@@ -161,16 +171,24 @@ def stage(source: Path, revision: str, out: Path, *, reviewed_source: bool = Fal
         with ledger.open("w", encoding="utf-8", newline="") as stream:
             writer = csv.DictWriter(stream, fieldnames=COLUMNS, lineterminator="\n")
             writer.writeheader()
-            for entry in receipts:
-                path = entry["path"]
-                if path in baseline:
+            for path in sorted(baseline):
+                if path in superseded:
+                    writer.writerow({
+                        "path": path, "target_path": BUNDLE_AUDITOR,
+                        "disposition": "superseded", "kind": "excluded",
+                        "reason": ("Source CI checks the playbook and renderer with maintainer fixtures. "
+                                   "The release audit checks the assembled skill files."),
+                        "basis": f"DSBP-DEC-0035; source commit {revision}; {superseded[path]}",
+                    })
+                else:
+                    commit = files[path][0]
                     copied = baseline[path] == files[path][-2:]
                     writer.writerow({
                         "path": path, "target_path": path,
                         "disposition": "migrate-as-is" if copied else "migrate-generalized",
                         "kind": "as-is" if copied else "generalized",
                         "reason": "Carry the reusable skill or its supporting file into the bundle.",
-                        "basis": f'DSBP-DEC-0035; source commit {entry["source_commit"]}',
+                        "basis": f"DSBP-DEC-0035; source commit {commit}",
                     })
 
         record = package / "migration" / "skills-source.json"

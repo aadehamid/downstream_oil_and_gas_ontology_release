@@ -113,6 +113,37 @@ for skill in args.skill:
         entry["path"]: entry["mode"] for entry in manifest
     }
 
+    bundle.git(shared, "restore", bundle.PORTABLE_COPIER)
+    guide_test = "skills/ontology/scripts/test_playbook_guide.py"
+    old_test = "skills/data/ontology/scripts/test_playbook_guide.py"
+    bundle.git(shared, "rm", old_test)
+    bundle.git(shared, "-c", "user.name=fixture", "-c", "user.email=fixture@example.org",
+               "commit", "-qm", "Omit a predecessor check without a replacement")
+    missing = bundle.git(shared, "rev-parse", "HEAD").decode().strip()
+    with pytest.raises(ValueError, match="explicit disposition: " + guide_test):
+        bundle.stage(shared, missing, tmp_path / "missing")
+    assert not (tmp_path / "missing").exists()
+    for old, new in bundle.MAINTAINER_TESTS.items():
+        content = bundle.git(shared, "show", f"{head}:{old_test}") if old == guide_test else (
+            bundle.git(bundle.REPO, "show", f"{bundle.BASELINE}:{old}")
+        )
+        (shared / new).write_bytes(content)
+        bundle.git(shared, "add", new)
+    bundle.git(shared, "-c", "user.name=fixture", "-c", "user.email=fixture@example.org",
+               "commit", "-qm", "Move project-specific check to maintainer CI")
+    moved = bundle.git(shared, "rev-parse", "HEAD").decode().strip()
+    reviewed = tmp_path / "reviewed"
+    assert bundle.stage(shared, moved, reviewed, reviewed_source=True) == len(baseline)
+    reviewed_receipt = reviewed / "migration/skills-source.json"
+    assert bundle.MAINTAINER_TESTS.keys().isdisjoint(bundle.verify(reviewed, reviewed_receipt))
+    with (reviewed / "migration/skills-files.csv").open(encoding="utf-8", newline="") as stream:
+        superseded = {row["path"]: row for row in csv.DictReader(stream) if row["disposition"] == "superseded"}
+    assert superseded.keys() == bundle.MAINTAINER_TESTS.keys()
+    for old, row in superseded.items():
+        assert row["target_path"] == bundle.BUNDLE_AUDITOR
+        assert moved in row["basis"]
+        assert bundle.MAINTAINER_TESTS[old] in row["basis"]
+
     changed_file = out / changed
     original = changed_file.read_bytes()
     changed_file.write_bytes(original + b"unreviewed content")
@@ -143,6 +174,11 @@ def test_checked_in_skill_dispositions_match_the_source_receipt():
     assert len(rows) == len(predecessor)
     assert {row["path"] for row in rows} == predecessor.keys()
     for row in rows:
+        if row["disposition"] == "superseded":
+            assert row["path"] in bundle.MAINTAINER_TESTS
+            assert row["target_path"] == bundle.BUNDLE_AUDITOR
+            assert row["path"] not in files
+            continue
         assert row["target_path"] == row["path"]
         entry = files[row["path"]]
         assert entry["mode"] in {"100644", "100755"}
