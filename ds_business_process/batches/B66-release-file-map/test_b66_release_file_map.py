@@ -50,6 +50,22 @@ def test_known_tree_and_unique_working_dispositions():
     assert not [finding for finding in findings if not finding.startswith("Missing or unsafe target:")]
 
 
+@pytest.mark.parametrize("extension", ("md", "html"))
+def test_projection_overview_migrates_to_matching_format_without_private_content(extension):
+    predecessor = f"business_architecture/ontology/projection/README.{extension}"
+    target = f"ds_business_process/projection/README.{extension}"
+    rows = builder.collect([builder.PROJECT / "migration" / "projection-files.csv"])
+    row = next(entry for entry in rows if entry["path"] == predecessor)
+    assert (row["disposition"], row["kind"], row["target_path"]) == (
+        "migrate-generalized", "generalized", target,
+    )
+    resolved, missing, findings = builder.audit(
+        [row], {predecessor}, builder.REPO, text_scan=builder.migrated_text_scan(),
+    )
+    assert not missing and not findings
+    assert all(resolved[0][column] == 0 for column in builder.COLUMNS[-4:])
+
+
 @pytest.mark.parametrize(("predecessor", "alias", "relative"), (
     ("core/2.4.0/shapes.ttl", "releases/core/shapes.ttl", "releases/core/1.0.0-rc.2/shapes.ttl"),
     ("catalog.ttl", "releases/catalog.ttl", "releases/catalog.ttl"),

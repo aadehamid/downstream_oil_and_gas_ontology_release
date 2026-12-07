@@ -16,6 +16,16 @@ For a reviewed prerelease selection, use its unmarked index and pass `--candidat
 
 Exit status 0 means the selected packages pass the projection design rules. Status 1 reports design findings. Status 2 reports invalid inputs or a check that could not run to completion. A passing preflight is required before the projection rehearsal. Inference, Neo4j projection and store comparison are later rehearsal steps.
 
+## What each store receives
+
+| Target | Package material | Verification |
+| --- | --- | --- |
+| Fuseki | The indexed package's Turtle files, including module content, shapes, catalogs and additional Turtle graphs. | Compare the dataset hash with the selected package. Replay the saved Core taxonomy answer. |
+| Neo4j | An indexed projection of RDF content and retained inferences. The projection uses the packaged shapes for validation. | Compare source and target graph hashes and replay the saved Core taxonomy answer on both servers. |
+| Databricks | Rows that encode the indexed RDF dataset. | Reconstruct the dataset from the rows and compare canonical hashes offline. |
+
+Keep the package index with the results. It identifies the exact selection used to compute each reported hash. The procedures below describe the reports to retain from each run.
+
 ## Derived projection inputs
 
 Set `authority` to your project's HTTPS authority for the generated identifiers. Set `derived` to a new directory beside the bundle. The RDF store tool assigns identifiers under `/.well-known/genid/` using RDF Dataset Canonicalization. [W3C RDF 1.1, replacing blank nodes with IRIs](https://www.w3.org/TR/rdf11-concepts/#section-skolemization) · [W3C RDF Dataset Canonicalization](https://www.w3.org/TR/rdf-canon/)
@@ -109,7 +119,7 @@ Use the package index to see which graphs the projection reads. Each selected mo
 | Generate the run file for projection and inference | [Indexed projection driver](../batches/B72-release-package-inputs/run_indexed_projection.py) and its saved `offline-run.json`. |
 | Verify that the runner reads the pinned inputs | [Package index and driver-plan tests](../batches/B72-release-package-inputs/test_b72_release_package_inputs.py) and [indexed projection tests](../batches/B72-release-package-inputs/test_indexed_projection.py). The file-only rehearsal also runs the staged driver against the verified package. |
 
-Use the file-only steps above to rehearse the RDF transformation, inference and advisory property graph statement. The procedures below rehearse local Neo4j and Fuseki. Target-environment settings and the Databricks operator steps still need migration. The Fuseki rehearsal below verifies the indexed RDF selection in a fresh local dataset. The file ledger will account for the predecessor projection guides, run configuration and test after that work is verified. The file-only command writes its results outside both the source checkout and the input bundle.
+Use the file-only steps above to rehearse the RDF transformation, inference and advisory property graph statement. The procedures below rehearse local Neo4j and Fuseki. Target-environment settings and the Databricks operator steps still need migration. The Fuseki rehearsal below verifies the indexed RDF selection in a fresh local dataset. The [migration ledger](../migration/projection-files.csv) records the predecessor projection overview and its HTML edition. The run configuration, store runbook and their tests each have their own migration scope. The file-only command writes its results outside both the source checkout and the input bundle.
 
 ## Retain the indexed inference outputs with the release
 
