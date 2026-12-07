@@ -127,3 +127,4 @@ Before a question is locked, every list of values a question names (fields, cate
 - Q81. Which constituent crack spread series and normalized weights apply to a composite on the requested dates? (DSBP-DEC-0235)
 - Q82. Which pricing reference, delivery location and delivery terms does each Argus physical crude differential use? (DSBP-DEC-0247)
 - Q83. Which product, grade and delivery terms identify each Chicago biofuel cash assessment, and what code does the publisher give it? (DSBP-DEC-0249)
+- Q84. Which settlement definitions does the NYMEX soybean oil and ULSD financial spread use, and how does the exchange calculate its floating price? (DSBP-DEC-0250)

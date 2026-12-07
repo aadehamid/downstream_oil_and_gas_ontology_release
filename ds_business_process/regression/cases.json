@@ -416,6 +416,11 @@
     "default_graph_shapes": ["market-data"],
     "queries": ["q83-chicago-biofuel-price-profiles"]
   },
+  "soybean-oil-ulsd-futures": {
+    "modules": ["market-data"],
+    "default_graph_shapes": ["market-data"],
+    "queries": ["q84-soybean-oil-ulsd-futures"]
+  },
   "fuel-ethanol-production": {
     "modules": ["core", "kpi", "party"],
     "default_graph_shapes": ["core", "kpi"],

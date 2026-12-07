@@ -24,11 +24,11 @@
       "purpose": "public source record for the EIA Petroleum Marketing Monthly glossary"
     }
   },
-  "triples": 1669,
+  "triples": 1722,
   "approved_by": null,
   "files": {
-    "market-data.ttl": "5cf22810bda18966baea5a7605814b522a2ca91df9c0ed07c92c8f92265ef3aa",
-    "market-data-shapes.ttl": "a115c181a255622fe5e98fda74a0226aff9f1be763909e482ed194d4d95171f8"
+    "market-data.ttl": "ead0d5e8834daf0120ab3da2e36a00b541ea9a795112d32043d665e007176de3",
+    "market-data-shapes.ttl": "10d2b04b8f7b8459d160fd1510dee6d68e7e02e9a77a6ca87374a226e8ebf7d1"
   },
   "recovered_from": {
     "assembly_commit": "125061eadd2ad3a9909d12f0d16dc8e153fdea38",
@@ -50,6 +50,9 @@
     ],
     "83": [
       "q83-chicago-biofuel-price-profiles"
+    ],
+    "84": [
+      "q84-soybean-oil-ulsd-futures"
     ]
   },
   "decisions": [
@@ -68,6 +71,7 @@
     "DSBP-DEC-0234",
     "DSBP-DEC-0235",
     "DSBP-DEC-0247",
-    "DSBP-DEC-0249"
+    "DSBP-DEC-0249",
+    "DSBP-DEC-0250"
   ]
 }

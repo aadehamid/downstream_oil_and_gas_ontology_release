@@ -1,0 +1,5 @@
+key,url,title,publisher,version,issued,access_date,tier,kind
+cme-cbot-soybean-oil-rule,https://www.cmegroup.com/content/dam/cmegroup/rulebook/CBOT/II/12/12.pdf,Chapter 12 Soybean Oil Futures,Chicago Board of Trade and CME Group,Chapter 12 as read on access date,,2026-12-06,1,exchange rulebook
+cme-nymex-ulsd-chapter-150,https://www.cmegroup.com/rulebook/NYMEX/1a/150.pdf,Chapter 150 NY Harbor ULSD Futures,NYMEX and CME Group,Chapter 150 as read on access date,,2026-12-06,1,exchange rulebook
+cme-nymex-sbo-ulsd-chapter-151,https://www.cmegroup.com/rulebook/NYMEX/1a/151.pdf,Chapter 151 Soybean Oil – NY Harbor ULSD Spread Financial Futures,NYMEX and CME Group,Chapter 151 as read on access date,,2026-12-06,1,exchange rulebook
+cme-soybean-oil-contract-spec,https://www.cmegroup.com/markets/agriculture/oilseeds/soybean-oil.contractSpecs.html,Soybean Oil Futures Contract Specifications,CME Group,Contract specification as read on access date,,2026-12-06,1,exchange contract specification

@@ -926,7 +926,10 @@ dsbp:Series a skos:ConceptScheme ;
         <https://w3id.org/ds-bp/ontology/price/argus-mars-month-two-differential>,
         <https://w3id.org/ds-bp/ontology/price/argus-wti-formula-basis>,
         <https://w3id.org/ds-bp/ontology/price/argus-wti-houston-meh-differential>,
-        <https://w3id.org/ds-bp/ontology/price/argus-wti-midland-differential> .
+        <https://w3id.org/ds-bp/ontology/price/argus-wti-midland-differential>,
+        <https://w3id.org/ds-bp/ontology/price/cbot-sbo>,
+        <https://w3id.org/ds-bp/ontology/price/nymex-ny-harbor-ulsd-futures-settlement>,
+        <https://w3id.org/ds-bp/ontology/price/nymex-soybean-oil-ulsd-spread-settlement> .
 
 
 dsbp:IssuedAssessmentVersion a owl:Class ;
@@ -1836,3 +1839,55 @@ dsbp:QuotedCommodities a skos:ConceptScheme ;
     dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx>, <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-biofuels.ashx> ;
     skos:hasTopConcept <https://w3id.org/ds-bp/ontology/commodity/crude-oil>,
         <https://w3id.org/ds-bp/ontology/commodity/biodiesel>, <https://w3id.org/ds-bp/ontology/commodity/fuel-ethanol> .
+
+<https://www.cmegroup.com/content/dam/cmegroup/rulebook/CBOT/II/12/12.pdf> a dcterms:BibliographicResource ;
+    dcterms:title "Chapter 12 Soybean Oil Futures"@en ;
+    dcterms:publisher "Chicago Board of Trade and CME Group"@en ;
+    dcterms:hasVersion "Chapter 12 as read on access date"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.cmegroup.com/rulebook/NYMEX/1a/150.pdf> a dcterms:BibliographicResource ;
+    dcterms:title "Chapter 150 NY Harbor ULSD Futures"@en ;
+    dcterms:publisher "NYMEX and CME Group"@en ;
+    dcterms:hasVersion "Chapter 150 as read on access date"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.cmegroup.com/rulebook/NYMEX/1a/151.pdf> a dcterms:BibliographicResource ;
+    dcterms:title "Chapter 151 Soybean Oil – NY Harbor ULSD Spread Financial Futures"@en ;
+    dcterms:publisher "NYMEX and CME Group"@en ;
+    dcterms:hasVersion "Chapter 151 as read on access date"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.cmegroup.com/markets/agriculture/oilseeds/soybean-oil.contractSpecs.html> a dcterms:BibliographicResource ;
+    dcterms:title "Soybean Oil Futures Contract Specifications"@en ;
+    dcterms:publisher "CME Group"@en ;
+    dcterms:hasVersion "Contract specification as read on access date"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://w3id.org/ds-bp/ontology/price/cbot-sbo> a skos:Concept, dsbp:MarketPrice ;
+    dcterms:source <https://www.cmegroup.com/content/dam/cmegroup/rulebook/CBOT/II/12/12.pdf>, <https://www.cmegroup.com/markets/agriculture/oilseeds/soybean-oil.contractSpecs.html> ;
+    skos:prefLabel "CBOT Soybean Oil Futures settlement"@en ;
+    skos:definition "The settlement price of a CBOT Chapter 12 futures contract for crude soybean oil. The trading unit is 60,000 pounds and the price is quoted in U.S. cents per pound."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:topConceptOf dsbp:Series ;
+    skos:notation "cbot-sbo" ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/futures-settlement> .
+
+<https://w3id.org/ds-bp/ontology/price/nymex-ny-harbor-ulsd-futures-settlement> a skos:Concept, dsbp:MarketPrice ;
+    dcterms:source <https://www.cmegroup.com/rulebook/NYMEX/1a/150.pdf> ;
+    skos:prefLabel "NYMEX NY Harbor ULSD Futures settlement"@en ;
+    skos:definition "The settlement price of a NYMEX Chapter 150 contract for physical delivery of 42,000 U.S. gallons of ultra-low sulfur diesel in New York Harbor. The price is quoted in U.S. dollars and cents per gallon."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:topConceptOf dsbp:Series ;
+    skos:notation "nymex-ny-harbor-ulsd-futures-settlement" ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/futures-settlement> .
+
+<https://w3id.org/ds-bp/ontology/price/nymex-soybean-oil-ulsd-spread-settlement> a skos:Concept, dsbp:MarketPrice ;
+    dcterms:source <https://www.cmegroup.com/rulebook/NYMEX/1a/151.pdf> ;
+    dcterms:requires <https://w3id.org/ds-bp/ontology/price/cbot-sbo>, <https://w3id.org/ds-bp/ontology/price/nymex-ny-harbor-ulsd-futures-settlement> ;
+    skos:prefLabel "NYMEX Soybean Oil – NY Harbor ULSD Spread Financial Futures settlement"@en ;
+    skos:definition "The NYMEX Chapter 151 cash settlement in U.S. dollars per gallon. Multiply the average of the first nearby non-spot CBOT soybean oil settlements by 0.075 and subtract the average of the first nearby NYMEX NY Harbor ULSD settlements. Use the second nearby ULSD settlement on the expiring ULSD contract's last trading day. Use the applicable business-day settlements from the last business day of the preceding month through the penultimate business day of the contract month."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:topConceptOf dsbp:Series ;
+    skos:notation "nymex-soybean-oil-ulsd-spread-settlement" ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/futures-settlement> .
