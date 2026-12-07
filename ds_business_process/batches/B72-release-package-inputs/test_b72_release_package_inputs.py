@@ -98,6 +98,25 @@ def test_issued_comparison_refuses_reissued_package_bytes(tmp_path):
         compare(before, after)
 
 
+def test_correction_plan_reads_issued_index_without_writing_the_bundle(tmp_path):
+    before = tmp_path / "previous"
+    comparison_bundle(before, "1.0.0", COMMIT)
+    original = {file: file.read_bytes() for file in before.rglob("*") if file.is_file()}
+    command = [sys.executable, str(SCRIPT.with_name("package_impact.py")), "core", "--from-issued", str(before)]
+    result = subprocess.run(command, check=True, capture_output=True, text=True)
+    source, *rows = result.stdout.splitlines()
+    assert source == f"# Previous issued Git commit {COMMIT}"
+    assert dict(row.split() for row in rows) == dict.fromkeys(INDEX.MODULES, "1.0.1-correction.1")
+    assert {file: file.read_bytes() for file in before.rglob("*") if file.is_file()} == original
+
+    graph = before / "releases/core/1.0.0/core.ttl"
+    graph.write_bytes(graph.read_bytes() + b"# altered bytes\n")
+    result = subprocess.run(command, check=False, capture_output=True, text=True)
+    assert result.returncode == 1
+    assert result.stdout == ""
+    assert "Manifest hash does not match" in result.stderr
+
+
 def test_upgrade_orders_issued_corrections_and_preview_revisions_numerically(tmp_path):
     before, after = tmp_path / "previous", tmp_path / "proposed"
     comparison_bundle(before, "1.0.0", COMMIT)

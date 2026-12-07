@@ -56,3 +56,21 @@ uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyyaml==6
 ```
 
 Run the full assembly after changing any module. The [package builder](../../../skills/ontology/scripts/build_package.py) writes the versioned graphs, shapes, package catalog, changelog and manifest. The [catalog builder](../../../skills/ontology/scripts/build_catalog.py) reads those package catalog records and creates the collection catalog. Consumers use the index's exact module and version pins.
+
+### Plan a correction to an issued bundle
+
+Start with the latest issued bundle in the release line. Set `issued` to its directory and `module` to the module that needs a correction. Set `pins` to a new output file for the proposed selections.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/package_impact.py
+uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyyaml==6.0.3 python \
+  ds_business_process/batches/B72-release-package-inputs/package_impact.py "$module" \
+  --from-issued "$issued" > "$pins"
+```
+
+The command verifies the issued index and preserves the pins for unaffected modules. It advances the selected module, modules with changed dependency lists, and their direct and indirect dependents. Each advances from its own issued version. A plain version advances to the next patch with the suffix `-correction.1`. A correction advances its correction number. For example, `1.2.0` gives `1.2.1-correction.1`, then `1.2.1-correction.2`. The next ordinary patch is `1.2.2`.
+
+Review the proposed pins against the issued version history before using them. This plan leaves the issued bundle untouched and creates no package. Use candidate pins to rehearse a change through the preview command above. Use the approval and release procedures before creating an issued package. [Update guide](../../HOW-TO-UPDATE.md#classify-the-change-before-editing)
+
+### Trace to the predecessor version helper
+
+Read the current Core version and path from the verified bundle index. The assembler's working input list names its Core source explicitly. The predecessor derived both from directory or builder names. The version ordering still uses numeric components and correction numbers. The package builder refuses to write into an existing issued version directory. A release correction takes a new version, and the approved issued package remains available for comparison and rollback.

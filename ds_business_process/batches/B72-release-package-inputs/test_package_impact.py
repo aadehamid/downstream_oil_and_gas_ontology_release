@@ -2,6 +2,8 @@
 
 import pytest
 
+import package_impact
+
 from assemble_preview import inputs, preview_versions
 from package_impact import affected_modules, upgrade_pins
 
@@ -77,3 +79,28 @@ def test_preview_assembly_refuses_incomplete_or_mixed_pins(tmp_path):
     pins.write_text("".join(f"{module} 1.0.0{'-rc.2' if module != 'core' else ''}\n" for module in inputs()))
     with pytest.raises(ValueError, match="cannot mix issued and candidate packages"):
         preview_versions(None, pins)
+
+
+def test_issued_correction_plan_advances_each_affected_pin_from_its_own_version():
+    planned = {
+        "core": (None, None, set()),
+        "measure": (None, None, {"core"}),
+        "recipe": (None, None, {"measure"}),
+        "detached": (None, None, set()),
+        "publisher": (None, None, {"detached"}),
+        "unrelated": (None, None, set()),
+    }
+    before = {name: data[2] for name, data in planned.items()}
+    before["detached"] = {"measure"}
+    issued = {
+        "core": "1.0.0", "measure": "1.1.0", "recipe": "1.1.2-correction.9",
+        "detached": "1.0.6", "publisher": "2.1.3-correction.1", "unrelated": "1.2.3",
+    }
+    assert package_impact.correction_pins(planned, issued, before, "measure") == {
+        "core": "1.0.0", "measure": "1.1.1-correction.1", "recipe": "1.1.2-correction.10",
+        "detached": "1.0.7-correction.1", "publisher": "2.1.3-correction.2", "unrelated": "1.2.3",
+    }
+    with pytest.raises(ValueError, match="verified issued selection"):
+        package_impact.correction_pins(planned, {"core": "1.0.0"}, before, "measure")
+    with pytest.raises(ValueError, match="requires issued package versions"):
+        package_impact.correction_pins(planned, dict.fromkeys(planned, "1.0.0-rc.1"), before, "measure")

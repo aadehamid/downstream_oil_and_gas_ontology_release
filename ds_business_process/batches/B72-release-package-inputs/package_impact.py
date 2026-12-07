@@ -22,13 +22,17 @@ def affected_modules(planned, module):
     return affected
 
 
-def upgrade_pins(planned, current, previous_dependencies, module, version):
-    """Advance the changed module and its dependents from an exact preview selection."""
+def affected_selection(planned, current, previous_dependencies, module, selection):
     if planned.keys() != current.keys() or planned.keys() != previous_dependencies.keys():
-        raise ValueError("The working module set differs from the verified preview.")
+        raise ValueError(f"The working module set differs from the verified {selection}.")
     roots = {module} | {name for name, (_, _, dependencies) in planned.items()
                         if dependencies != previous_dependencies[name]}
-    affected = sorted({name for root in roots for name in affected_modules(planned, root)})
+    return sorted({name for root in roots for name in affected_modules(planned, root)})
+
+
+def upgrade_pins(planned, current, previous_dependencies, module, version):
+    """Advance the changed module and its dependents from an exact preview selection."""
+    affected = affected_selection(planned, current, previous_dependencies, module, "preview")
     if not build_index.candidate_phase([version]):
         raise ValueError("The proposed version must be a candidate version.")
     order = build_index.selector.package_version_key
@@ -38,23 +42,48 @@ def upgrade_pins(planned, current, previous_dependencies, module, version):
     return dict(sorted({**current, **dict.fromkeys(affected, version)}.items()))
 
 
+def next_correction(version):
+    """Apply the correction numbering rule to a verified issued version."""
+    base, _, correction = version.partition("-correction.")
+    if correction:
+        return f"{base}-correction.{int(correction) + 1}"
+    prefix, patch = base.rsplit(".", 1)
+    return f"{prefix}.{int(patch) + 1}-correction.1"
+
+
+def correction_pins(planned, current, previous_dependencies, module):
+    """Propose new correction pins without writing to the issued selection."""
+    affected = affected_selection(planned, current, previous_dependencies, module, "issued selection")
+    if build_index.candidate_phase(current.values()):
+        raise ValueError("A correction plan requires issued package versions.")
+    changed = {name: next_correction(current[name]) for name in affected}
+    return dict(sorted({**current, **changed}.items()))
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("module")
-    parser.add_argument("--from-preview", type=Path, help="use the verified preview as the starting selection")
+    sources = parser.add_mutually_exclusive_group()
+    sources.add_argument("--from-preview", type=Path, help="use the verified preview as the starting selection")
+    sources.add_argument("--from-issued", type=Path, help="plan a correction from the verified issued index")
     parser.add_argument("--candidate", help="propose this candidate version for the affected modules")
     args = parser.parse_args()
     if bool(args.from_preview) != bool(args.candidate):
         parser.error("--from-preview and --candidate must be used together.")
     try:
         planned = inputs()
-        if args.from_preview:
-            index, _, packages = reviewed_bundle(args.from_preview, preview=True)
+        source = args.from_preview or args.from_issued
+        if source:
+            phase = "preview" if args.from_preview else "issued"
+            index, _, packages = reviewed_bundle(source, preview=bool(args.from_preview))
             current = {row["module"]: row["version"] for row in index["inputs"]}
             previous_dependencies = {name: set(dependencies)
                                      for name, (_, _, _, dependencies) in packages.items()}
-            proposed = upgrade_pins(planned, current, previous_dependencies, args.module, args.candidate)
-            print(f"# Previous preview Git commit {index['commit']}")
+            if args.from_preview:
+                proposed = upgrade_pins(planned, current, previous_dependencies, args.module, args.candidate)
+            else:
+                proposed = correction_pins(planned, current, previous_dependencies, args.module)
+            print(f"# Previous {phase} Git commit {index['commit']}")
             for module, version in proposed.items():
                 print(module, version)
         else:
