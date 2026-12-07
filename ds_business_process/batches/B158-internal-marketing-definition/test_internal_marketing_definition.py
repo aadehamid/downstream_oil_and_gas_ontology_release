@@ -18,6 +18,15 @@ CORE = PROJECT / "ontology/core/core.ttl"
 MIGRATION = PROJECT / "migration"
 PREVIOUS = "e4a25f5290cc9940b33858d05a9c3124ff3e4caf"
 BUILDER = runpy.run_path(str(HERE / "build_candidate.py"))
+RELEASE_FILES = {
+    "out": CORE,
+    "map-out": MIGRATION / "core-process-map.csv",
+    "approved-out": MIGRATION / "core-approved.txt",
+    "term-map-out": MIGRATION / "core-term-map.csv",
+    "source-map-out": MIGRATION / "core-source-map.csv",
+    "fact-map-out": MIGRATION / "core-fact-map.csv",
+    "removals-out": MIGRATION / "core-removals.txt",
+}
 
 
 def test_a_sourced_definition_preserves_the_process_boundary():
@@ -40,16 +49,7 @@ def test_a_sourced_definition_preserves_the_process_boundary():
 
 
 def test_latest_core_and_map_replay(tmp_path):
-    files = {
-        "out": CORE,
-        "map-out": MIGRATION / "core-process-map.csv",
-        "approved-out": MIGRATION / "core-approved.txt",
-        "term-map-out": MIGRATION / "core-term-map.csv",
-        "source-map-out": MIGRATION / "core-source-map.csv",
-        "fact-map-out": MIGRATION / "core-fact-map.csv",
-        "removals-out": MIGRATION / "core-removals.txt",
-    }
-    arguments = [arg for name, source in files.items() for arg in (f"--{name}", str(tmp_path / source.name))]
+    arguments = [arg for name, source in RELEASE_FILES.items() for arg in (f"--{name}", str(tmp_path / source.name))]
     subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *arguments], check=True)
-    for path in files.values():
+    for path in RELEASE_FILES.values():
         assert (tmp_path / path.name).read_bytes() == path.read_bytes()
