@@ -50,7 +50,9 @@ assembled preview, `index` to its index, and `robot` and `fuseki_jar` to the
 pinned jars. Set `authority` to the HTTPS authority for generated
 identifiers. Use new operator directories for `output`, `neo4j_work` and
 `fuseki_work`. For the Neo4j step prepare two distinct disposable servers
-and their separate login files using the prerequisites above.
+and their separate login files using the prerequisites above. Set
+`source_env` and `target_env` to those files, and `plugins` to the directory
+with the pinned APOC and n10s jars.
 
 ```sh usage=ds_business_process/batches/B72-release-package-inputs/run_indexed_projection.py
 uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 python -B \
@@ -63,7 +65,7 @@ uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigrap
 uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 --with neo4j==6.4.1 python -B \
     ds_business_process/batches/B72-release-package-inputs/rehearse_neo4j.py \
     --release-tree "$bundle" --index "$index" --run "$output" --plugins "$plugins" --work "$neo4j_work" \
-    --source-env "$source_env" --target-env "$target_env" --fuseki-jar "$fuseki_jar"
+    --source-env "$source_env" --target-env "$target_env" --fuseki-jar "$fuseki_jar" --preview
 ```
 
 ```sh usage=ds_business_process/batches/B72-release-package-inputs/rehearse_fuseki.py
