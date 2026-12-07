@@ -85,6 +85,7 @@ def test_offline_form_keeps_choice_text_inside_its_json_block(selection, name):
     html = raw.decode("utf-8")
     assert name not in html
     block = html.split('type="application/json">', 1)[1].split("</script>", 1)[0]
+    assert "<" not in block and "&" not in block
     form = json.loads(block)
     assert form["lists"]["measure-natures"][0]["label"] == name
     assert form["built_from"] == built["versions"]
@@ -97,6 +98,8 @@ def test_verify_rejects_an_edited_workbook_cell(selection):
     path = output / render_pack.XLSX
     book = load_workbook(path)
     try:
+        book.save(path)
+        render_pack.render(source, index, output, verify=True)
         book["Start"]["A7"] = "Changed operating instructions"
         book.save(path)
     finally:
@@ -121,8 +124,12 @@ def test_build_refuses_an_existing_pack_before_staging(selection, monkeypatch):
     assert before == {path.relative_to(output): path.read_bytes() for path in output.rglob("*") if path.is_file()}
 
 
-@pytest.mark.parametrize("name", [render_pack.XLSX, "examples"])
-def test_pack_verification_rejects_linked_contents(selection, name):
+@pytest.mark.parametrize(("name", "error"), [
+    (render_pack.XLSX, "Expected a regular file"),
+    (render_pack.HTML, "Expected a regular file"),
+    ("examples", "regular examples directory"),
+])
+def test_pack_verification_rejects_linked_contents(selection, name, error):
     source, index, output, _ = selection
     render_pack.render(source, index, output)
     path = output / name
@@ -134,7 +141,7 @@ def test_pack_verification_rejects_linked_contents(selection, name):
         path.symlink_to(external, target_is_directory=external.is_dir())
     except OSError:
         pytest.skip("This workstation does not allow symlinks.")
-    with pytest.raises(ValueError, match="regular file|inventory differs"):
+    with pytest.raises(ValueError, match=error):
         render_pack.render(source, index, output, verify=True)
     with pytest.raises(ValueError, match="new output directory"):
         render_pack.render(source, index, output)
@@ -143,7 +150,8 @@ def test_pack_verification_rejects_linked_contents(selection, name):
     assert after == before and path.is_symlink()
 
 
-def test_build_refuses_an_example_name_that_escapes_the_pack(selection, monkeypatch):
+@pytest.mark.parametrize("name", [b'"../../../escaped"', b'"/escaped"', b'"UpperCase"', b'""', b'1'])
+def test_build_refuses_an_example_name_that_escapes_the_pack(selection, monkeypatch, name):
     source, index, output, built = selection
     built["versions"]["kpi"] = "1.0.0"
     built["lists"]["measures"] = [{"id": "urn:measure:example", "notation": "DSBP-M-000032"}]
@@ -153,7 +161,9 @@ def test_build_refuses_an_example_name_that_escapes_the_pack(selection, monkeypa
     def invalid_example(path):
         raw = read(path)
         if path == render_pack.HERE / render_pack.measure_examples.SPEC:
-            return raw.replace(b'file = "crack-spreads-pricing"', b'file = "../../escaped"', 1)
+            original = b'file = "crack-spreads-pricing"'
+            assert raw.count(original) == 1
+            return raw.replace(original, b"file = " + name)
         return raw
 
     monkeypatch.setattr(verifier, "read_regular", invalid_example)
@@ -162,3 +172,69 @@ def test_build_refuses_an_example_name_that_escapes_the_pack(selection, monkeypa
     with pytest.raises(ValueError, match="Invalid measure example filename"):
         render_pack.render(source, index, output)
     assert set(output.parent.iterdir()) == before
+
+
+
+def test_pack_rejects_a_link_at_the_destination(selection):
+    source, index, output, _ = selection
+    actual = output.parent / "actual-intake"
+    render_pack.render(source, index, actual)
+    before = {path.relative_to(actual): path.read_bytes() for path in actual.rglob("*") if path.is_file()}
+    try:
+        output.symlink_to(actual, target_is_directory=True)
+    except OSError:
+        pytest.skip("This workstation does not allow symlinks.")
+    for verify in (False, True):
+        with pytest.raises(ValueError, match="Output would replace a protected input"):
+            render_pack.render(source, index, output, verify=verify)
+    assert output.is_symlink()
+    assert before == {path.relative_to(actual): path.read_bytes() for path in actual.rglob("*") if path.is_file()}
+
+
+def test_pack_verifies_with_a_filled_kpi_example(selection, monkeypatch):
+    source, index, output, built = selection
+    built["versions"]["kpi"] = "1.0.0"
+    role = "https://w3id.org/ds-bp/ontology/measure-role/analysis"
+    built["lists"]["measures"] = [
+        {"id": "urn:measure:example", "notation": "DSBP-M-000009",
+         "preferred_name": "Example market signal", "label": "Example market signal",
+         "definition": "An example market signal for this pack.",
+         "nature": classification.MARKET, "roles": [role], "process": "urn:process:observe",
+         "informs": ["urn:process:review"]},
+    ]
+    built["lists"]["processes"] = [{"id": "urn:process:review", "label": "Review signal", "level": 2}]
+    built["lists"]["measure-roles"] = [{"id": role, "label": "Analysis"}]
+    verifier = render_pack.build_picklists.package_index()
+    read = verifier.read_regular
+    specification = b'''[[example]]
+file = "market-signal"
+measure = "DSBP-M-000009"
+[example.answers]
+"1.2" = "urn:process:review"
+[example.role_reasons]
+analysis = "The signal informs the planning review."
+'''
+
+    def with_example(path):
+        return specification if path == render_pack.HERE / render_pack.measure_examples.SPEC else read(path)
+
+    monkeypatch.setattr(verifier, "read_regular", with_example)
+    monkeypatch.setattr(render_pack.build_picklists, "package_index", lambda: verifier)
+    render_pack.render(source, index, output)
+    render_pack.render(source, index, output, verify=True)
+    filled = output / "examples" / "market-signal.xlsx"
+    assert filled.is_file()
+    data = json.loads(filled.with_suffix(".json").read_bytes())
+    assert data["answers"]["2.1"] == "Example market signal"
+
+
+@pytest.mark.parametrize("name", ["pick-lists.json", "catalogue.toml", "settings.toml"])
+def test_pack_verification_refuses_stale_inputs_without_writing(selection, name):
+    source, index, output, _ = selection
+    render_pack.render(source, index, output)
+    path = output / name
+    changed = path.read_bytes() + b"\n"
+    path.write_bytes(changed)
+    with pytest.raises(ValueError, match=f"intake pack is stale: {name}"):
+        render_pack.render(source, index, output, verify=True)
+    assert path.read_bytes() == changed

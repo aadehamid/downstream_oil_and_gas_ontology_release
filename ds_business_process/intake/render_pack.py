@@ -105,6 +105,9 @@ def render(source, index, output, *, preview=False, verify=False, deployment=Non
     for name, intake in filled.items():
         workbooks[f"examples/{name}.xlsx"] = workbook.build(cat, built["lists"], column, intake)
     if verify:
+        examples = output / "examples"
+        if not examples.is_dir() or verifier.operator_directory(examples) != examples:
+            raise ValueError("Use a regular examples directory inside the intake pack.")
         paths = {path.relative_to(output).as_posix() for path in output.rglob("*")}
         if paths != outputs.keys() | workbooks.keys() | {"examples"}:
             raise ValueError("The intake pack inventory differs from the expected files.")

@@ -40,7 +40,7 @@ uv run --no-project --with rdflib==7.6.0 --with openpyxl==3.1.5 python ds_busine
 
 The catalogue tests verify question IDs, required fact routes and earlier workbook values after a choice moves into the ontology. They also check that invalid operator settings identify the affected list. [Catalogue tests](../batches/B83-intake-pack/test_intake_catalogue_contract.py)
 
-For a marked file preview, pass `--preview` and select its index. Add `--verify` to check the existing pack. Verification compares the browser form and lists byte for byte. It checks the workbook's sheets, cells, validation rules and hidden columns against a fresh build. Build into a new directory. If that build fails, staging is removed and you can retry at the same new path. An existing pack is preserved. [Pack build tests](../batches/B83-intake-pack/test_intake_build_contract.py)
+For a marked file preview, pass `--preview` and select its index. Add `--verify` to check the existing pack. Verification compares the browser form and lists byte for byte. It checks the workbook's sheets, cells, validation rules and hidden columns against a fresh build. Build into a new directory. If the builder reports a write failure during staging, you can retry at the same new path. The builder refuses an existing pack. [Pack build tests](../batches/B83-intake-pack/test_intake_build_contract.py)
 
 
 ## Build a pack for a deployment
