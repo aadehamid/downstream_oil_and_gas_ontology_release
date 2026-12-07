@@ -24,7 +24,7 @@ def run(file, source, index, pack, *, form=None, preview=False, deployment=None,
 
 def check_request(file, source, index, pack, *, form=None, preview=False, deployment=None, settings=None,
                   capture=False, plan=False, bind_deployment=False, authoring=None, core_plan=False, vocabulary_plan=False, vocabulary_evidence=None,
-                  reference_table_plan=False, reference_table_evidence=None):
+                  reference_table_plan=False, reference_table_evidence=None, draft_inputs=None):
     """Check the answers and retain the exact inputs used for a proposal review."""
     verifier = build_picklists.package_index()
     settings_content = render_pack.read_settings(source, pack, settings)
@@ -52,6 +52,8 @@ def check_request(file, source, index, pack, *, form=None, preview=False, deploy
         raise ValueError("A vocabulary proposal needs a new-module form.")
     if reference_table_plan and intake.form != "new-module":
         raise ValueError("A reference-table proposal needs a new-module form.")
+    if draft_inputs is not None and intake.form != "new-module":
+        raise ValueError("A specialist draft proposal needs a new-module form.")
     report = checker.check(cat, data, intake)
     if not capture or not report.complete:
         return report, None
@@ -103,6 +105,13 @@ def check_request(file, source, index, pack, *, form=None, preview=False, deploy
                 source, data, proposal, verifier.read_operator_file(reference_table_evidence)
             )
         document["proposal"] = proposal
+    if draft_inputs is not None:
+        from ds_business_process.intake import draft_proposal
+
+        folder, check, review = draft_inputs
+        document["proposal"] = draft_proposal.build(
+            source, index, cat, data, intake, draft=folder, report=check, review=review
+        )
     return report, document
 
 
@@ -110,9 +119,12 @@ def record_file(args, destination, document, *, verify, description):
     """Save a review record once, or compare it with the current checked inputs."""
     verifier = build_picklists.package_index()
     operator_inputs = (args.settings, args.deployment, args.authoring, args.vocabulary_evidence,
-                       args.reference_table_evidence)
+                       args.reference_table_evidence, args.draft_check, args.draft_review)
     protected = [args.file, args.index, *(path for path in operator_inputs if path is not None)]
-    for root in (args.source, args.pack, HERE.parents[1]):
+    roots = [args.source, args.pack, HERE.parents[1]]
+    if args.draft_folder is not None:
+        roots.append(args.draft_folder)
+    for root in roots:
         verifier.protect_output_paths([destination], protected, root)
     content = (json.dumps(document, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
     if verify:
@@ -290,6 +302,11 @@ def main(argv=None, *, prog=None):
     output.add_argument("--verify-new-vocabulary", type=Path, help="Rebuild and compare a saved vocabulary proposal.")
     output.add_argument("--propose-reference-table", type=Path, help="Save a proposed reference-table module.")
     output.add_argument("--verify-reference-table", type=Path, help="Rebuild and compare a saved reference-table proposal.")
+    output.add_argument("--propose-module-draft", type=Path, help="Save a reviewed specialist module draft proposal.")
+    output.add_argument("--verify-module-draft", type=Path, help="Rebuild and compare a saved specialist draft proposal.")
+    parser.add_argument("--draft-folder", type=Path, help="Folder containing the five reviewed draft files.")
+    parser.add_argument("--draft-check", type=Path, help="Mechanical check report for the exact draft.")
+    parser.add_argument("--draft-review", type=Path, help="Recorded independent review of the checked draft.")
     parser.add_argument("--authoring", type=Path, help="Author evidence for a new measure plan.")
     parser.add_argument("--vocabulary-evidence", type=Path, help="Public sources and locators for vocabulary definitions.")
     parser.add_argument("--reference-table-evidence", type=Path, help="Public sources and locators for table items.")
@@ -332,10 +349,18 @@ def main(argv=None, *, prog=None):
                               ("--stage-reference-table-registration", args.stage_reference_table_registration)):
         if requested is not None and not (args.verify_reference_table and args.approval and args.reference_table_evidence):
             parser.error(f"{option} requires --verify-reference-table, --approval and --reference-table-evidence")
+    draft_plan = args.propose_module_draft or args.verify_module_draft
+    draft_inputs = (args.draft_folder, args.draft_check, args.draft_review)
+    if draft_plan is not None and not all(draft_inputs):
+        parser.error("A specialist draft proposal requires --draft-folder, --draft-check and --draft-review")
+    if draft_plan is None and any(draft_inputs):
+        parser.error("--draft-folder, --draft-check and --draft-review require a specialist draft proposal option")
+    if draft_plan is not None and (args.stage_source_patch is not None or args.deployment is not None):
+        parser.error("Use specialist draft proposals without source-patch or deployment options")
     if args.approval is not None and not (args.verify_term_change or args.verify_new_measure
-                                         or args.verify_core_process_map or args.verify_new_vocabulary or args.verify_reference_table):
+                                         or args.verify_core_process_map or args.verify_new_vocabulary or args.verify_reference_table or args.verify_module_draft):
         parser.error("--approval requires --verify-term-change, --verify-new-measure, "
-                     "--verify-core-process-map, --verify-new-vocabulary or --verify-reference-table")
+                     "--verify-core-process-map, --verify-new-vocabulary, --verify-reference-table or --verify-module-draft")
     if vocabulary_plan is not None and args.deployment is not None:
         parser.error("--deployment is unavailable for vocabulary proposals")
     if args.stage_source_patch is not None and vocabulary_plan is not None:
@@ -348,7 +373,7 @@ def main(argv=None, *, prog=None):
         parser.error("--stage-source-patch requires --approval and a saved plan")
     try:
         plan = args.propose_term_change or args.verify_term_change
-        receipt = args.checked_request or args.verify_request or plan or new_plan or core_plan or vocabulary_plan or table_plan
+        receipt = args.checked_request or args.verify_request or plan or new_plan or core_plan or vocabulary_plan or table_plan or draft_plan
         report, request = check_request(args.file, args.source, args.index, args.pack, form=args.form,
                                         preview=args.preview, deployment=args.deployment, settings=args.settings,
                                         capture=any(value is not None for value in (receipt, args.stage_domain_settings,
@@ -359,17 +384,21 @@ def main(argv=None, *, prog=None):
                                         vocabulary_plan=vocabulary_plan is not None,
                                         vocabulary_evidence=args.vocabulary_evidence,
                                         reference_table_plan=table_plan is not None,
-                                        reference_table_evidence=args.reference_table_evidence)
+                                        reference_table_evidence=args.reference_table_evidence,
+                                        draft_inputs=draft_inputs if draft_plan is not None else None)
         if vocabulary_plan is not None:
             description = "vocabulary proposal"
         elif table_plan is not None:
             description = "reference-table proposal"
+        elif draft_plan is not None:
+            description = "specialist draft proposal"
         elif core_plan is not None:
             description = "Core process plan"
         else:
             description = "new measure plan" if new_plan else "term change plan" if plan else "checked request"
         verify = bool(args.verify_request or args.verify_term_change or args.verify_new_measure
-                      or args.verify_core_process_map or args.verify_new_vocabulary or args.verify_reference_table)
+                      or args.verify_core_process_map or args.verify_new_vocabulary or args.verify_reference_table
+                      or args.verify_module_draft)
         result = (record_file(args, receipt, request, verify=verify, description=description)
                   if receipt is not None and request is not None else None)
         if args.stage_domain_settings is not None and request is not None:

@@ -540,6 +540,32 @@ competency results, failed-shape examples, summary and reasoning check.
 It also records the checker hashes and tool versions.
 Carry it into independent review and approval before registering the module.
 
+## Bind a specialist design review to its proposal
+
+Give the design reviewer the form answers, the five draft files and the
+mechanical check report. Record the review in a format 1 JSON object.
+Use `answerSha256` for the SHA-256 of the form's answer map serialized as
+UTF-8 JSON with sorted keys, compact separators and literal Unicode. Use
+`checkSha256` for the exact mechanical report file's SHA-256.
+
+Record `drafter` and `reviewer` with `name`, `kind` and `family`.
+Use `human` or `model` for `kind`. Give a model's family, or use an empty
+string for a human. Use different people or assistants. If both are
+models, use different families. Record `reviewedOn` in YYYY-MM-DD form,
+the review location in `recordedIn`, `verdict` of `PASS` and a `findings`
+list. For each finding, record `finding` and `resolution`.
+
+Run the signed new-modelling form check with
+`--propose-module-draft "$proposal"` and the three review inputs
+`--draft-folder "$draft" --draft-check "$report" --draft-review "$review"`.
+The command reruns the mechanical checks. It binds the five file hashes,
+the design review and the source selection to the proposal.
+
+Verify the saved proposal with `--verify-module-draft "$proposal"` and the
+same inputs. Add `--approval "$approval"` to check the Data Owner,
+Architect and Ontology Owner signatures on the exact proposal. Use the
+verified proposal and review records in the project's new-module process.
+
 ## Practice with a filled form
 
 Run the same check on any of these JSON files. The requests, source descriptions

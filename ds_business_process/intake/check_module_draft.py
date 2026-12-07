@@ -17,6 +17,7 @@ from rdflib.plugins.sparql.parser import parseQuery
 from rdflib.plugins.sparql.parserutils import CompValue
 
 from ds_business_process.intake import approval, build_picklists, check_answers, draft_reasoning, module_registration, request_validation
+from ds_business_process.validation import dsbp_checks
 from ds_business_process.validation.dsbp_checks import DSBP, fixture_defects, require_public_bibliography
 
 FILES = ("model.ttl", "shapes.ttl", "questions.json", "examples.json", "summary.json")
@@ -300,6 +301,53 @@ def review_draft(files, key, dependency_data, dependency_shapes):
     return {"questions": questions, "failingExamples": failed, "summary": "pass", "reasoning": "pass"}
 
 
+def inspect_draft(source, index_path, folder, module, requires, *, preview):
+    """Run the mechanical gates and bind them to the exact draft and package bytes."""
+    verifier = build_picklists.package_index()
+    if (not request_validation.MODULE_KEY.fullmatch(module)
+            or len(module) > request_validation.NAME_LIMIT
+            or module.replace("-", "") in request_validation.RESERVED_PREFIXES):
+        raise ValueError("Choose a valid new module key outside the reserved prefixes.")
+    folder = verifier.operator_directory(folder)
+    paths = {name: folder / name for name in FILES}
+    files = {name: verifier.read_regular(path) for name, path in paths.items()}
+    index = verifier.read_operator_file(index_path)
+    selected = verifier.verify_index_bytes(source, index, allow_preview=preview)
+    inputs = {row["module"]: row for row in selected["inputs"]}
+    if module in inputs or set(requires) - inputs.keys() or len(set(requires)) != len(requires):
+        raise ValueError("Choose a new module key and distinct dependencies from the package selection.")
+    dependencies = {}
+    for key, package in selected["packageRecords"].items():
+        manifest = package["manifest"]
+        content = verifier.read_package_file(source, manifest["path"])
+        if sha256(content).hexdigest() != manifest["sha256"]:
+            raise ValueError(f"Selected manifest changed for {key}.")
+        dependencies[key] = set(json.loads(content)["depends_on"])
+    dependencies[module] = set(requires)
+    closure = module_registration.dependency_closure(module, dependencies)
+    data, shapes = Graph(), Graph()
+    for key in sorted(closure):
+        data += build_picklists.read_graph(source, inputs[key])
+        shapes += build_picklists.read_graph(source, selected["packageRecords"][key]["shapes"])
+    result = review_draft(files, module, data, shapes)
+    checker_paths = [__file__, approval.__file__, build_picklists.__file__, check_answers.__file__,
+                     draft_reasoning.__file__, dsbp_checks.__file__, module_registration.__file__,
+                     request_validation.__file__, verifier.__file__, verifier.selector.__file__]
+    return {
+        "checks": ["model", "shapes", "competency", "examples", "summary", "owl-rl"],
+        "checker": {Path(path).name: sha256(Path(path).read_bytes()).hexdigest()
+                    for path in checker_paths},
+        "toolVersions": {name: version(name) for name in ("rdflib", "pyshacl", "owlrl", "pyparsing")},
+        "format": 1, "module": module, "preview": bool(selected.get("preview")), "commit": selected["commit"],
+        "packageIndexSha256": sha256(index).hexdigest(), "requires": {key: inputs[key]["version"] for key in requires},
+        "files": {name: sha256(content).hexdigest() for name, content in files.items()}, **result,
+    }
+
+
+def report_bytes(document):
+    return (json.dumps(document, sort_keys=True, indent=2) + "\n").encode("utf-8")
+
+
 def main(argv=None, *, prog=None):
     parser = ArgumentParser(prog=prog, description=__doc__)
     parser.add_argument("draft", type=Path)
@@ -312,44 +360,11 @@ def main(argv=None, *, prog=None):
     args = parser.parse_args(argv)
     verifier = build_picklists.package_index()
     try:
-        if (not request_validation.MODULE_KEY.fullmatch(args.module)
-                or len(args.module) > request_validation.NAME_LIMIT
-                or args.module.replace("-", "") in request_validation.RESERVED_PREFIXES):
-            raise ValueError("Choose a valid new module key outside the reserved prefixes.")
         folder = verifier.operator_directory(args.draft)
-        paths = {name: folder / name for name in FILES}
         for root in (args.source, folder, Path(__file__).resolve().parents[2]):
-            verifier.protect_output_paths([args.out], [args.index, *paths.values()], root)
-        files = {name: verifier.read_regular(path) for name, path in paths.items()}
-        index = verifier.read_operator_file(args.index)
-        selected = verifier.verify_index_bytes(args.source, index, allow_preview=args.preview)
-        inputs = {row["module"]: row for row in selected["inputs"]}
-        if args.module in inputs or set(args.requires) - inputs.keys() or len(set(args.requires)) != len(args.requires):
-            raise ValueError("Choose a new module key and distinct dependencies from the package selection.")
-        dependencies = {}
-        for key, package in selected["packageRecords"].items():
-            manifest = package["manifest"]
-            content = verifier.read_package_file(args.source, manifest["path"])
-            if sha256(content).hexdigest() != manifest["sha256"]:
-                raise ValueError(f"Selected manifest changed for {key}.")
-            dependencies[key] = set(json.loads(content)["depends_on"])
-        dependencies[args.module] = set(args.requires)
-        closure = module_registration.dependency_closure(args.module, dependencies)
-        data, shapes = Graph(), Graph()
-        for key in sorted(closure):
-            data += build_picklists.read_graph(args.source, inputs[key])
-            shapes += build_picklists.read_graph(args.source, selected["packageRecords"][key]["shapes"])
-        result = review_draft(files, args.module, data, shapes)
-        report = {
-            "checks": ["model", "shapes", "competency", "examples", "summary", "owl-rl"],
-            "checker": {Path(path).name: sha256(Path(path).read_bytes()).hexdigest()
-                        for path in (__file__, draft_reasoning.__file__)},
-            "toolVersions": {name: version(name) for name in ("rdflib", "pyshacl", "owlrl")},
-            "format": 1, "module": args.module, "preview": bool(selected.get("preview")), "commit": selected["commit"],
-            "packageIndexSha256": sha256(index).hexdigest(), "requires": {key: inputs[key]["version"] for key in args.requires},
-            "files": {name: sha256(content).hexdigest() for name, content in files.items()}, **result,
-        }
-        check_answers.write_new_file(verifier, args.out, (json.dumps(report, sort_keys=True, indent=2) + "\n").encode(),
+            verifier.protect_output_paths([args.out], [args.index, *(folder / name for name in FILES)], root)
+        report = inspect_draft(args.source, args.index, folder, args.module, args.requires, preview=args.preview)
+        check_answers.write_new_file(verifier, args.out, report_bytes(report),
                                      "draft check report")
     except (OSError, ValueError) as error:
         parser.exit(2, f"{error}\n")

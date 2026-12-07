@@ -1232,6 +1232,11 @@ def test_module_draft_receipt_binds_exact_input_bytes_and_refuses_overwrite(tmp_
     record = json.loads(report.read_bytes())
     assert record["packageIndexSha256"] == sha256(index.read_bytes()).hexdigest()
     assert record["files"] == {name: sha256(value).hexdigest() for name, value in contents.items()}
+    assert set(record["checks"]) == {"model", "shapes", "competency", "examples", "summary", "owl-rl"}
+    assert set(record["toolVersions"]) == {"rdflib", "pyshacl", "owlrl", "pyparsing"}
+    assert record["checker"]["check_answers.py"] == sha256(Path(check_module_draft.check_answers.__file__).read_bytes()).hexdigest()
+    assert {"check_module_draft.py", "draft_reasoning.py", "dsbp_checks.py", "build_index.py",
+            "package_selection.py"} <= record["checker"].keys()
     with pytest.raises(SystemExit) as conflict:
         check_module_draft.main([*args, "--out", str(report)])
     assert conflict.value.code == 2
@@ -1240,3 +1245,49 @@ def test_module_draft_receipt_binds_exact_input_bytes_and_refuses_overwrite(tmp_
         check_module_draft.main([*args, "--requires", "missing", "--out", str(tmp_path / "missing.json")])
     assert unknown.value.code == 2
     assert not (tmp_path / "missing.json").exists()
+
+
+def test_specialist_design_review_binds_form_check_and_independent_model_family():
+    from ds_business_process.intake.draft_proposal import answer_digest, check_review
+
+    form = {"N3": "new-modelling", "N13": "Define a class for the example."}
+    report = "a" * 64
+    review = {
+        "format": 1, "answerSha256": answer_digest(form), "checkSha256": report,
+        "drafter": {"kind": "model", "name": "Drafter", "family": "Family Alpha"},
+        "reviewer": {"kind": "model", "name": "Reviewer", "family": "Family Beta"},
+        "reviewedOn": "2026-12-07", "recordedIn": "Synthetic design review", "verdict": "PASS",
+        "findings": [{"finding": "Provide a negative example.", "resolution": "Added the counterexample."}],
+    }
+    assert check_review(json.dumps(review), report, form) == review
+
+    for changes, expected in (
+        ({"answerSha256": "0" * 64}, "different answers"),
+        ({"checkSha256": "0" * 64}, "different mechanical check"),
+        ({"reviewer": {"kind": "model", "name": "Reviewer", "family": "family alpha"}}, "different model family"),
+        ({"reviewer": {"kind": "human", "name": "drafter", "family": ""}}, "distinct reviewer"),
+        ({"verdict": "HOLD"}, "passing independent design review"),
+        ({"findings": [{"finding": "A gate failed.", "resolution": ""}]}, "resolution of each finding"),
+    ):
+        with pytest.raises(ValueError, match=expected):
+            check_review(json.dumps({**review, **changes}), report, form)
+
+
+def test_specialist_draft_approval_requires_all_three_module_roles():
+    from hashlib import sha256
+
+    from ds_business_process.intake import approval
+
+    proposal = b"specialist draft with exact design review"
+    signatures = {role: {"name": "Test signer", "date": "2026-12-07", "words": "Approved for this rehearsal."}
+                  for role in approval.NEW_MODULE_ROLES}
+    record = {
+        "format": 2, "scope": "rehearsal", "outcome": "approved", "decision": "TRAINING-2",
+        "proposalSha256": sha256(proposal).hexdigest(), "signatures": signatures,
+    }
+    options = {"preview": True, "route": "major", "signoff_roles": approval.NEW_MODULE_ROLES,
+               "kind": "new-drafted-module"}
+    assert approval.verify(json.dumps(record), proposal, **options) == "TRAINING-2"
+    record["signatures"].pop("ontology-owner")
+    with pytest.raises(ValueError, match="match the plan's sign-off roles"):
+        approval.verify(json.dumps(record), proposal, **options)

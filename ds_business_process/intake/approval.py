@@ -19,7 +19,7 @@ def verify(raw, plan_bytes, *, preview, route, signoff_roles, kind="measure-term
     """Check the record's scope, plan digest, decision reference and required sign-offs."""
     names = {"measure-term-change": "term change", "new-measure": "new measure",
              "core-process-addition": "Core process", "new-vocabulary": "vocabulary",
-             "new-reference-table": "reference table"}
+             "new-reference-table": "reference table", "new-drafted-module": "specialist draft"}
     if kind not in names:
         raise ValueError("The plan has an unknown proposal kind.")
     noun = names[kind]
@@ -43,6 +43,7 @@ def verify(raw, plan_bytes, *, preview, route, signoff_roles, kind="measure-term
         "core-process-addition": {"minor"},
         "new-vocabulary": {"major"},
         "new-reference-table": {"major"},
+        "new-drafted-module": {"major"},
     }
     if route not in routes[kind]:
         raise ValueError(f"The {noun} plan has an unknown change class.")
@@ -55,7 +56,7 @@ def verify(raw, plan_bytes, *, preview, route, signoff_roles, kind="measure-term
         allowed = required | {"domain-owner"}
     elif kind == "core-process-addition":
         required = allowed = {"global-process-owner", "architect"}
-    elif kind in {"new-vocabulary", "new-reference-table"}:
+    elif kind in {"new-vocabulary", "new-reference-table", "new-drafted-module"}:
         required = allowed = NEW_MODULE_ROLES
     roles = set(signoff_roles)
     if not required <= roles <= allowed:
