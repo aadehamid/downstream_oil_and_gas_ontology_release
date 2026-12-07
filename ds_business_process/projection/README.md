@@ -275,6 +275,10 @@ Exit 0 means the row count and dataset hashes agree. The report gives the source
 
 The release owner runs this step after approval, from a Databricks notebook with a Spark session. Use the source Git checkout that contains the candidate commit and a local copy of its assembled package and unmarked package index. The notebook Python environment needs the pinned RDFLib and PyOxigraph versions from the dry run. Use an existing Unity Catalog schema and dedicate a table to this package. Keep exclusive write access to the target and this run's staging tables while the operation runs.
 
+Import the [indexed package notebook](databricks-package-notebook.py) into Databricks and start with a fresh Python session. Run the widget cell, fill in the four settings below, and choose the action. The default `check` reads the selected table. The release owner chooses `first-load` after approval. Choose `replace` or `reset` after approving that operation. The notebook runs the selected action once and prints its report. For a replacement, also fill in the previous bundle and index.
+
+You can also run the following cells directly in a notebook.
+
 Set `source_checkout` and `bundle` to their local paths in the notebook. Set `index` to the path to the reviewed package index and `target_table` to the three-part Unity Catalog table name.
 
 ```python skip reason="needs-client-server: uses the approved Unity Catalog target"

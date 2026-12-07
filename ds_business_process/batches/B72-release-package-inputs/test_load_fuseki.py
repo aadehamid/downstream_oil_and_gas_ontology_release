@@ -447,3 +447,63 @@ def test_documented_databricks_notebook_cells_run_in_sequence(reviewed_package, 
         exec(compile(cell, str(readme), "exec"), context)
         assert context["passed"]
     assert spark.tables == {table: []}
+
+
+def test_indexed_databricks_notebook_dispatches_one_action(reviewed_package, previous_package, spark, capsys):
+    from types import SimpleNamespace
+
+    notebook = loader.PROJECT / "projection/databricks-package-notebook.py"
+    code = compile(notebook.read_text(encoding="utf-8"), str(notebook), "exec")
+
+    class Widgets:
+        def __init__(self, settings):
+            self.settings = {name: str(value) for name, value in settings.items()}
+
+        def text(self, name, default):
+            self.settings.setdefault(name, default)
+
+        def dropdown(self, name, default, choices):
+            assert default == "check" and default in choices
+            self.settings.setdefault(name, default)
+
+        def get(self, name):
+            return self.settings[name]
+
+    previous, _ = previous_package
+    bundle, index = reviewed_package
+    table = "example_catalog.reference_store.rdf_quads"
+    settings = {"source_checkout": loader.PROJECT.parent, "target_table": table,
+                "bundle": previous["previous_bundle"], "index": previous["previous_index"], **previous}
+
+    def run(**overrides):
+        widgets = Widgets(settings | overrides)
+        before = list(sys.path)
+        try:
+            exec(code, {"spark": spark, "dbutils": SimpleNamespace(widgets=widgets)})
+        finally:
+            assert sys.path == before
+        return json.loads(capsys.readouterr().out)
+
+    with pytest.raises(RuntimeError, match="did not verify"):
+        run()
+    assert spark.tables == {}
+    capsys.readouterr()
+
+    first = run(action="first-load")
+    assert first["published"]
+    before = list(spark.statements)
+    assert run()["action"] == "check"
+    queries = spark.statements[len(before):]
+    assert queries and all(sql.startswith(("DESCRIBE DETAIL ", "SELECT ")) for sql in queries)
+
+    before = list(spark.statements)
+    with pytest.raises(ValueError, match="supported action"):
+        run(action="everything")
+    with pytest.raises(ValueError, match="previous_index"):
+        run(action="replace", previous_index="")
+    assert spark.statements == before
+
+    new = {"bundle": bundle, "index": index}
+    assert run(action="replace", **new)["published"]
+    assert run(action="reset", **new)["published"]
+    assert spark.tables == {table: []}
