@@ -298,6 +298,14 @@ form, compares them byte for byte with the updated settings, and records
 the domain ID and form hash. Linked Core process changes still need their
 own approval evidence.
 
+To verify that evidence, pass `--core-prerequisite PLAN APPROVAL`. Use the
+saved Core proposal for the prior pack and its matching approval record.
+The command checks the proposal against the original process-map
+request, checks the approval, and compares the updated Core graph with
+the approved additions. The record lists the linked choices and hashes
+of the proposal, approval and both Core graphs. Use both evidence options
+for a KPI that depends on both kinds of change.
+
 ## Stage a domain activation
 
 Copy the intake settings to the operator directory and build the pack with

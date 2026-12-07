@@ -5,8 +5,12 @@ import json
 from types import SimpleNamespace
 
 import pytest
+from rdflib import Graph, Literal, URIRef
+from rdflib.namespace import DCTERMS, OWL, RDF
 
-from ds_business_process.intake import answers, catalogue, checker, classification, domain_activation, linked_kpi, render_pack
+from ds_business_process.intake import (
+    answers, catalogue, checker, classification, domain_activation, linked_core, linked_kpi, render_pack,
+)
 from ds_business_process.intake.__main__ import main as intake_main
 
 
@@ -190,3 +194,19 @@ def test_domain_proof_requires_the_signed_form_and_exact_selected_activation(tmp
         }[scenario]
         with pytest.raises(ValueError, match=error):
             linked_kpi.prove_domain_activation(*arguments)
+
+
+def test_core_comparison_ignores_only_edition_metadata_on_the_ontology():
+    ontology = URIRef("urn:ontology")
+    evidence = URIRef("urn:source")
+    edition = (ontology, OWL.versionInfo, Literal("1.0.0-rc.1"))
+    held = {
+        (ontology, RDF.type, OWL.Ontology),
+        (ontology, DCTERMS.rights, Literal("CC BY 4.0")),
+        (evidence, DCTERMS.issued, Literal("2025")),
+    }
+    graph = Graph()
+    for triple in held | {edition}:
+        graph.add(triple)
+    assert set(linked_core.release_independent(graph)) == held
+    assert edition in graph

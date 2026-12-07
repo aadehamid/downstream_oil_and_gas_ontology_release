@@ -7,8 +7,10 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from rdflib.exceptions import UniquenessError
+
 from ds_business_process.intake import (
-    approval, answers, build_picklists, check_answers, checker, domain_activation, render_pack, rules,
+    approval, answers, build_picklists, check_answers, checker, domain_activation, linked_core, render_pack, rules,
 )
 
 QUESTIONS = ("1.1", "1.2", "1.3", "1.5")
@@ -116,6 +118,8 @@ def main(argv=None, *, prog=None):
     parser = ArgumentParser(prog=prog, description=__doc__)
     parser.add_argument("file", type=Path, help="Original KPI intake form in JSON or Excel.")
     parser.add_argument("--domain-activation-form", type=Path, help="Verify a signed domain activation in JSON or Excel.")
+    parser.add_argument("--core-prerequisite", nargs=2, type=Path, metavar=("PLAN", "APPROVAL"),
+                        help="Verify the applied Core addition against its saved plan and approval record.")
     for prefix in ("prior-", ""):
         for label in ("source", "index", "pack"):
             parser.add_argument(f"--{prefix}{label}", required=True, type=Path)
@@ -154,7 +158,12 @@ def main(argv=None, *, prog=None):
             receipt["domainActivation"] = prove_domain_activation(
                 file, verifier.read_operator_file(file), old_cat, old_data, links, before, after,
             )
+        if args.core_prerequisite is not None:
+            plan, approval_record = (verifier.read_operator_file(file) for file in args.core_prerequisite)
+            receipt["corePrerequisite"] = linked_core.prove(
+                args.prior_source, old_cat, old_data, old_digests, args.source, data, plan, approval_record, links,
+            )
         print(json.dumps(receipt, ensure_ascii=False, indent=2, sort_keys=True))
-    except (OSError, ValueError, answers.AnswersError) as error:
+    except (OSError, ValueError, answers.AnswersError, UniquenessError) as error:
         parser.exit(2, f"{error}\n")
     return 0 if report.complete else 1
