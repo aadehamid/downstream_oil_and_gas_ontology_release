@@ -426,7 +426,7 @@ definitions and broader terms returned by the query with the proposal. The ZIP h
 the query and expected answers, the source package pins, and the original
 proposal and approval records. Keep the ZIP with the private approval
 records. Use the source files in the
-[module onboarding steps](../../skills/ontology/references/new-module.md).
+[project's module registration procedure](../ontology/MODULES.md#register-an-approved-module).
 The module enters the bundle when its registration, checks and review pass.
 
 ## Practice with a filled form

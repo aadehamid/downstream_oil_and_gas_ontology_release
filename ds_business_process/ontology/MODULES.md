@@ -24,6 +24,35 @@ Each package includes an ontology graph named for the module, a `shapes.ttl` gra
 | `transport-mode` | Which transport mode is recorded for a process? | `core`, `organization`, `party` |
 | `value-stream` | Which processes put a stage's steps into practice? | `core`, `data-product`, `kpi`, `party` |
 
+## Register an approved module
+
+Use the [ontology skill's onboarding steps](../../skills/ontology/references/new-module.md)
+to review scope, evidence and competency questions. For a vocabulary request,
+use the [reviewed source archive](../intake/README.md#stage-vocabulary-source-files)
+as the starting point. Keep its signed records with the approval record.
+
+1. Record the module owner and decision. Record every source in the source
+   register, and check that each definition has a supporting passage.
+2. Put the ontology and shapes in `ds_business_process/ontology/<module>/` as
+   `<module>.ttl` and `<module>-shapes.ttl`. In the working
+   `manifest.json`, record the module key, direct dependencies and SHA-256
+   hashes of the working files. Use the same key in the package registry and
+   the row in this guide. [Package registry](../batches/B72-release-package-inputs/build_index.py)
+3. Add the query and reviewed answers to the competency registry. Where a
+   case tests the whole reference, include the new module and verify the
+   expected answers from the registered graphs. Keep the existing answers for
+   cases whose scope stays the same. [Competency registry](../regression/cases.json)
+4. Build the complete preview from the committed checkout. Verify the
+   packaged graphs, combined SHACL and competency replay. Set the projected
+   package selection from that preview's index, then run the projection
+   preflight. The profile receives its package pins from the index.
+   [Package assembly](../batches/B72-release-package-inputs/README.md) · [Projection preflight](../projection/README.md)
+
+Check the other registration surfaces the ontology skill lists, including
+the viewer, release catalog, operator guides and any dependent store
+configuration. Send the change through the normal review and candidate
+checks. The release owner approves the cut and any target-store loads.
+
 ## Follow links between modules
 
 Each block quotes triples from the named module. A block can show a reference relationship or a vocabulary statement that tells a consuming project how to attach its own records.
