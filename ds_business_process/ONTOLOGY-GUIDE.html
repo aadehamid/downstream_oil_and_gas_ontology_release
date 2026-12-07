@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="scripts/build_docs_html.py">
+<title>Read and build the downstream ontology</title>
+<style>
+/* Style: framed-sheet (tasteskill app sheet), screen "report", the same tokens as the stores runbook and the
+   ontology guide so the documents read as one set. Face: the frame tinted blue-grey, the accent teal on
+   links and the current contents entry. Generated from Markdown by scripts/build_docs_html.py: change the
+   Markdown or the template, never a generated page. */
+:root {
+  --ground: #f1f4f6;  --surface: #ffffff;  --raised: #f4f6f8;  --active: #ebedee;
+  --border: #e3e6e9;  --rule: #eef0f2;     --control: #cdced1;
+  --text: #131416;    --muted: #5d5f60;    --faint: #66686a;
+  --accent: #1b6c80;  --accent-soft: #e5f0f3;
+  --notice-bg: #fffbeb; --notice-line: #fde68a; --notice-ink: #92400e;
+  --code-bg: #f4f6f8;
+  --radius-card: 8px; --radius-control: 6px; --radius-sheet: 16px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --fs-title: 24px; --fs-section: 19px; --fs-sub: 16px; --fs-body: 15.5px; --fs-small: 12.5px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #0b0c0d; --surface: #141516; --raised: #1b1c1e; --active: #242628;
+    --border: #2a2c2f; --rule: #222426; --control: #44474b;
+    --text: #f2f3f3; --muted: #b4b6b8; --faint: #9a9c9e;
+    --accent: #5fb3c7; --accent-soft: #15292e;
+    --notice-bg: #261d0c; --notice-line: #3b2e14; --notice-ink: #f2cf94;
+    --code-bg: #1b1c1e;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--text); font: var(--fs-body)/1.65 var(--font); }
+.bar { height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 20px; border-bottom: 1px solid var(--border); background: var(--ground); position: sticky; top: 0; z-index: 3; }
+.bar .name { font-weight: 600; font-size: 14px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar .scope { color: var(--muted); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar nav { margin-left: auto; display: flex; gap: 16px; }
+.bar nav a { color: var(--muted); font-size: 13.5px; text-decoration: none; white-space: nowrap; }
+.bar nav a:hover { color: var(--text); }
+
+.sheet { max-width: 1136px; margin: 24px auto 40px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sheet); padding: 32px 24px 56px; }
+.head { max-width: 1088px; margin: 0 auto; }
+h1 { font-size: var(--fs-title); font-weight: 600; margin: 0; line-height: 1.25; letter-spacing: -.01em; }
+.lead { color: var(--text); font-size: 16px; margin: 8px 0 0; max-width: 76ch; }
+.from-line { color: var(--muted); font-size: var(--fs-small); margin: 8px 0 0; max-width: 100ch; }
+.notice { margin: 18px 0 0; background: var(--notice-bg); border: 1px solid var(--notice-line); color: var(--notice-ink); border-radius: var(--radius-control); padding: 8px 12px; font-size: 13px; max-width: 1088px; }
+.notice code { background: transparent; color: inherit; }
+
+/* contents rail and the text: 248 + 32 + 808 = 1088 */
+.layout { max-width: 1088px; margin: 28px auto 0; display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 32px; align-items: start; }
+.toc { position: sticky; top: 72px; max-height: calc(100vh - 96px); overflow-y: auto; font-size: 13.5px; padding-right: 4px; }
+.toc p { margin: 0 0 8px; font-weight: 600; font-size: 13.5px; }
+.toc ul { list-style: none; margin: 0; padding: 0; }
+.toc li a { display: block; color: var(--muted); text-decoration: none; padding: 4px 8px; border-radius: var(--radius-control); line-height: 1.4; }
+.toc li.l3 a { padding-left: 20px; font-size: 13px; }
+.toc li a:hover { color: var(--text); background: var(--raised); }
+.toc li a.on { color: var(--text); background: var(--accent-soft); }
+article { min-width: 0; }
+
+h2, h3, h4, h5, h6 { scroll-margin-top: 64px; line-height: 1.35; position: relative; }
+h2 { font-size: var(--fs-section); font-weight: 600; margin: 44px 0 8px; }
+article > h2:first-child, section.src:first-child > h2 { margin-top: 0; }
+h3 { font-size: var(--fs-sub); font-weight: 600; margin: 32px 0 6px; }
+h4, h5, h6 { font-size: 15px; font-weight: 600; margin: 24px 0 4px; }
+.hl { margin-left: 8px; color: var(--faint); text-decoration: none; font-weight: 400; opacity: 0; }
+h2:hover .hl, h3:hover .hl, h4:hover .hl, .hl:focus { opacity: 1; }
+section.src { padding-top: 8px; }
+section.src + section.src { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--border); }
+.from { color: var(--muted); font-size: var(--fs-small); margin: 0 0 14px; }
+p, li { max-width: 76ch; }
+p { margin: 10px 0; }
+ul, ol { padding-left: 24px; margin: 10px 0; }
+li { margin: 5px 0; }
+li > ul, li > ol { margin: 4px 0; }
+a { color: var(--accent); overflow-wrap: anywhere; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+strong { font-weight: 600; }
+code { font: 13.5px var(--mono); background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+pre { position: relative; background: var(--code-bg); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 14px 16px; overflow-x: auto; margin: 12px 0 16px; max-width: 100%; }
+pre code { background: none; padding: 0; font-size: 13px; line-height: 1.6; white-space: pre; overflow-wrap: normal; }
+.copy { position: absolute; top: 8px; right: 8px; font: 12px var(--font); background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: var(--radius-control); padding: 3px 8px; cursor: pointer; }
+.copy:hover { color: var(--text); }
+.tblwrap { overflow-x: auto; margin: 14px 0 12px; border: 1px solid var(--border); border-radius: var(--radius-card); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th.num, td.num { text-align: right; }
+th { text-align: left; font-weight: 600; font-size: 13px; color: var(--muted); padding: 9px 12px; border-bottom: 1px solid var(--border); background: var(--raised); vertical-align: bottom; }
+td { padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+td p { margin: 0; }
+tr:last-child td { border-bottom: 0; }
+td code, th code { font-size: 12.5px; }
+td:first-child code { white-space: nowrap; overflow-wrap: normal; }
+blockquote { margin: 12px 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--control); color: var(--text); }
+blockquote p { margin: 6px 0; }
+del { color: var(--muted); }
+section.rec { padding-top: 8px; }
+section.rec + section.rec { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); }
+table.index td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.toc li.l3 a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+figure.pic { margin: 16px 0 20px; }
+figure.pic img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius-card); background: #ffffff; }
+figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
+.end { color: var(--muted); font-size: var(--fs-small); margin-top: 48px; border-top: 1px solid var(--rule); padding-top: 14px; }
+
+@media (max-width: 960px) {
+  .sheet { margin: 0; border-radius: 0; border-width: 0; padding: 20px 16px 40px; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 20px; }
+  .toc { position: static; max-height: none; border: 1px solid var(--border); border-radius: var(--radius-card); padding: 4px 8px; }
+  .toc details summary { cursor: pointer; font-weight: 600; padding: 8px 4px; list-style-position: inside; }
+  .toc ul { padding-bottom: 8px; }
+  .toc details > p { display: none; }
+}
+@media (min-width: 961px) {
+  .toc details > summary { display: none; }
+}
+@media (max-width: 640px) {
+  pre { padding-top: 40px; }
+  /* The records index stacks on a phone: number and decision on one line, status and date under it. */
+  table.index thead { display: none; }
+  table.index tr { display: grid; grid-template-columns: 52px minmax(0, 1fr); border-bottom: 1px solid var(--rule); padding: 8px 0; }
+  table.index td { border: 0; padding: 0 10px; }
+  table.index td:nth-child(3), table.index td:nth-child(4) { grid-column: 2; color: var(--muted); font-size: 13px; text-align: left; white-space: normal; }
+  table.index td:first-child { grid-row: span 3; }
+  .bar .scope { display: none; }
+  .bar nav { gap: 12px; flex: none; }
+  /* A file name in a table's first column wraps on a phone, so the text beside it keeps its width. */
+  td:first-child { min-width: 9em; }
+  td:first-child code { white-space: normal; overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body id="top">
+<header class="bar">
+  <span class="name">Read and build the downstream ontology</span>
+  <span class="scope">DS_Business_Process ontology</span>
+  <nav aria-label="Documents">
+    <a href="ontology/MODULES.html">Ontology guide</a>
+    <a href="#top">Top</a>
+  </nav>
+</header>
+<div class="sheet">
+  <div class="head">
+    <h1>Read and build the downstream ontology</h1>
+    <p class="lead">Follow the process, measurement and evidence graphs from definition through deployment.</p>
+    <p class="from-line">Built from <code>ONTOLOGY-GUIDE.md</code>.</p>
+  </div>
+  <p class="notice">This page is generated from the Markdown beside it, which is the master copy. A change goes into the Markdown first; then <code>python3 scripts/build_docs_html.py</code> rebuilds this page.</p>
+  <div class="layout">
+    <nav class="toc" aria-label="Contents">
+      <details open>
+        <summary>Contents</summary>
+        <p>Contents</p>
+        <ul>
+<li class="l2"><a href="#find-the-right-graph">Find the right graph</a></li>
+<li class="l2"><a href="#follow-a-measure-into-the-process-tree">Follow a measure into the process tree</a></li>
+<li class="l2"><a href="#review-and-change-the-model">Review and change the model</a></li>
+<li class="l2"><a href="#carry-forward-the-architecture-review-distinctions">Carry forward the architecture review distinctions</a></li>
+<li class="l2"><a href="#follow-a-logical-model-into-deployment">Follow a logical model into deployment</a></li>
+<li class="l2"><a href="#use-the-stores-and-check-their-agreement">Use the stores and check their agreement</a></li>
+<li class="l2"><a href="#find-the-successor-to-a-predecessor-guide">Find the successor to a predecessor guide</a></li>
+        </ul>
+      </details>
+    </nav>
+    <article>
+<p>Use the package index that came with the bundle. It identifies the source commit, each selected module version and the files that belong to it. The two offline viewers read that selection. Start with a process ID, a measure ID or a label and follow its recorded links into the modules that own the corresponding definitions. <a href="README.html#what-the-bundle-contains">Bundle contents</a> · <a href="batches/B69-offline-viewer/README.md">Offline viewers</a></p>
+<h2 id="find-the-right-graph">Find the right graph<a class="hl" href="#find-the-right-graph" aria-label="Link to this section">#</a></h2>
+<div class="tblwrap"><table><thead><tr><th>Question</th><th>Where to start</th></tr></thead><tbody><tr><td>Where does the work sit?</td><td>Follow the active Core hierarchy. Read the Commercial Hydrocarbon Lifecycle and Order to Cash exports to see which capabilities and processes realize their stages. Use Lane to identify the office context. <a href="process-authority/README.md">Process authority</a> · <a href="ontology/value-stream/README.html">Value Stream</a></td></tr><tr><td>What does a measure mean?</td><td>Read the KPI definition, population, unit and primary process. Use Market Data for the definition of a published assessment or a series recipe. <a href="ontology/kpi/README.html">KPI</a> · <a href="ontology/market-data/README.html">Market Data</a></td></tr><tr><td>Which roles and data products are involved?</td><td>Read Organization for role types and reference responsibilities. Read Data Product and System for the design and supporting capabilities. Trace ownership through the declared relationship in Integration. <a href="ontology/MODULES.html">Module guide</a> · <a href="ontology/integration/placement.html">Process placement</a></td></tr><tr><td>Which system actually produced the data?</td><td>Consult the deployment's Technical Graph for its assets, versions, lineage and builds. Use a Logical Model graph for its modeled entities, attributes and keys. Use deployment records to verify the link from the design to a physical asset. <a href="ontology/technical-graph/README.html">Technical Graph</a> · <a href="ontology/logical-model/README.html">Logical Model</a></td></tr><tr><td>Which source supports the definition?</td><td>Follow the source links on the term or fact. Check the adopted authority and the reasons for any competing evidence in Integration. <a href="ontology/integration/authority.html">Evidence authority</a> · <a href="registers/sources.md">Source register</a></td></tr></tbody></table></div>
+<p>Reference modules hold the classes, properties and definitions, along with industry-neutral instances such as the process hierarchy and controlled terms. A deployment holds its named organization, local settings, actual system installations, observations and data bindings. Its business systems hold transaction records and measured values. <a href="foundations/policies.md">Modeling policies</a> · <a href="HOW-TO-UPDATE.html#keep-deployment-changes-with-the-deployment">Change scope</a></p>
+<p>RDF identifies statements and their resources. SKOS supplies labels, concept schemes and hierarchy links. SHACL tests constraints that the ontology expects data to satisfy. The package includes RDF in Turtle and JSON-LD and keeps the shapes and catalog beside each version. <a href="https://www.w3.org/TR/rdf11-concepts/">RDF 1.1</a> · <a href="https://www.w3.org/TR/skos-reference/">SKOS</a> · <a href="https://www.w3.org/TR/shacl/">SHACL</a></p>
+<h2 id="follow-a-measure-into-the-process-tree">Follow a measure into the process tree<a class="hl" href="#follow-a-measure-into-the-process-tree" aria-label="Link to this section">#</a></h2>
+<p>Search for <strong>Refinery throughput</strong> or its ID, <code>DSBP-M-000004</code>. The definition counts crude oil and other feedstocks processed in a period. Its unit is barrels per day. KPI classifies it as operational and records analysis and input roles. Its <code>isMeasureOf</code> link leads to <strong>Perform Production Accounting</strong> (<code>DSBP-P-000217</code>). Its <code>informsProcess</code> link leads to <strong>Refining</strong> (<code>DSBP-P-000684</code>), where the aggregate supports interpretation of per-barrel economics. <a href="ontology/kpi/kpi.ttl">KPI definitions</a> · <a href="https://www.eia.gov/tools/glossary/index.php?id=Refinery">EIA refinery inputs</a> · <a href="batches/B35-kpi-module/inputs/measure-process-links.csv">Placement evidence</a></p>
+<p>Follow the measure's source links before comparing it across deployments. Confirm the period, unit and included feedstocks. Use the source query to find evidence in the selected graph, then run the saved competency answers from the package index. The deployment owner can use the intake form to identify the physical inputs and the owner of their production. <a href="regression/queries/q44-sources.rq">Measure source query</a> · <a href="regression/README.html">Competency replay</a> · <a href="intake/README.md">Intake pack</a></p>
+<h2 id="review-and-change-the-model">Review and change the model<a class="hl" href="#review-and-change-the-model" aria-label="Link to this section">#</a></h2>
+<ol><li>Establish the scope, competency questions and evidence policy. Use the question to choose the owning module or deployment. <a href="foundations/requirements.yaml">Foundations</a> · <a href="foundations/scope-review.md">Scope</a></li><li>Record the original wording and source location for each incoming field. Assign the predecessor identity, proposed successor and evidence disposition in the working trace. Keep raw source evidence available for review. <a href="batches/B6-sources/README.md">Source intake</a> · <a href="batches/B22-fact-dispositions/README.md">Fact dispositions</a></li><li>Check the type of claim. Distinguish taxonomy parents from workflow sequence, a process from a capability or measure, and a primary measurement from a link used for analysis. Use qualified records when a fact needs its own evidence, condition, scope or other detail. <a href="ontology/integration/placement.html">Placement</a> · <a href="registers/core-source-trace.csv">Source-to-process trace</a></li><li>Record the proposed change, evidence and maintainer decision. Edit the owning graph, and use the source and term maps to detect duplicates, retired identifiers and pending decisions when another module depends on the change. <a href="registers/decision-register.md">Decision register</a> · <a href="HOW-TO-UPDATE.html">Change procedure</a></li><li>Build the selected packages and run the competency, shape, rights and release checks. Build the intake pack and both viewers from that index. Save the exact candidate and the check results for the release owner. <a href="batches/B72-release-package-inputs/README.md">Assembly</a> · <a href="validation/README.md">Validation</a> · <a href="batches/B75-release-rights/README.md">Rights</a></li></ol>
+<p>Use the <a href="../skills/ontology/references/playbook.md">ontology build playbook</a> for the reusable gated method. Use the <a href="BUILD-STATUS.md">build status</a> and <a href="registers/coverage.md">coverage register</a> for the current state and the closeout evidence.</p>
+<h2 id="carry-forward-the-architecture-review-distinctions">Carry forward the architecture review distinctions<a class="hl" href="#carry-forward-the-architecture-review-distinctions" aria-label="Link to this section">#</a></h2>
+<p>The predecessor playbook captured the source wording and review decisions in batches. These distinctions explain how to read the evidence and where to raise a change. Check the 1.0 decision register and the deployment's authority records before applying them as operating controls.</p>
+<div class="tblwrap"><table><thead><tr><th>Review area</th><th>Distinctions to retain</th></tr></thead><tbody><tr><td>Submission and stewardship</td><td>The accountable process decides the business content. Stewardship verifies the authority and completeness of the submission. Controlled inputs, traceable decisions and an exception owner preserve the record.</td></tr><tr><td>Billing, cash application and collection</td><td>Billing uses validated commercial and transaction evidence. A correction retains the link to its predecessor. Cash application follows remittance evidence with a separate record for exceptions. Dispute adjudication and collection recovery have separate responsibilities.</td></tr><tr><td>Accounting and credit</td><td>Finance and Tax establish accounting policy and delegated authorities. The applicable Credit authority decides exposure limits and holds. A commercial instruction for settlement or reimbursement has its own approval and execution evidence.</td></tr><tr><td>Service, release and exceptions</td><td>Service coordinates the customer request and routes substantive decisions to their owners. Released work carries its approval into execution. An exception goes through its governing authority independently of the process applying the control.</td></tr><tr><td>Planning and measurement</td><td>Analysis informs decisions, strategy establishes direction within delegated authority, and execution follows the approved plan. A forecast estimates an outcome, a target expresses a commitment, and a plan sets operating intent. Use the KPI intake to agree a measure's definition and its role.</td></tr><tr><td>Consent and physical operation</td><td>Contact uses permission evidence from the consent framework. The physical operation produces custody and measurement evidence. Commercial validation links that evidence to the commercial record.</td></tr><tr><td>Trading and loading</td><td>Book ownership and the system of record distinguish trading capture from terminal sales capture. Loading authorization draws on the approved controls for identity, credit, tax, allocation and safety. Track the owner and evidence of each control.</td></tr></tbody></table></div>
+<p><a href="registers/decision-register.md">Current decisions</a> · <a href="DATA-DOMAIN-REGISTER.html">Data responsibilities</a> · <a href="MARKET-DATA-AND-COMMERCIAL-RISK.html">Market Data and Commercial Risk</a></p>
+<h2 id="follow-a-logical-model-into-deployment">Follow a logical model into deployment<a class="hl" href="#follow-a-logical-model-into-deployment" aria-label="Link to this section">#</a></h2>
+<p>Keep the source export associated with its tool and version. Check that the export parses in its original format, identify its entities and keys, and review the links to business definitions. Verify the model and the links together before recording a build. Keep downstream instances and physical names in the deployment. <a href="ontology/logical-model/README.html">Logical Model procedure</a> · <a href="ontology/technical-graph/README.html">Technical Graph guide</a></p>
+<h2 id="use-the-stores-and-check-their-agreement">Use the stores and check their agreement<a class="hl" href="#use-the-stores-and-check-their-agreement" aria-label="Link to this section">#</a></h2>
+<p>Fuseki receives the selected RDF graphs. Neo4j receives the checked projection, including qualified relations and retained inference when it is selected. Databricks encodes the selected RDF data in rows and the load check reconstructs the dataset to compare hashes. Keep the index, exact run reports and saved graph walks together. Use disposable rehearsal servers for the validation before release. The deployment owner approves target loads. <a href="projection/README.html">Store procedures</a> · <a href="HANDOUT.html">Operator handout</a> · <a href="KNOWN-OPEN-ITEMS.html">Open validation and deployment items</a></p>
+<h2 id="find-the-successor-to-a-predecessor-guide">Find the successor to a predecessor guide<a class="hl" href="#find-the-successor-to-a-predecessor-guide" aria-label="Link to this section">#</a></h2>
+<p>The protected 1.2 tree at <code>ddf6b68</code> holds the original hierarchy, figures, examples, review logs and deployment assumptions. This guide links to the current 1.0 sources for each subject group.</p>
+<div class="tblwrap"><table><thead><tr><th>Predecessor document</th><th>Current material</th></tr></thead><tbody><tr><td>Ontology folder README</td><td>The <a href="README.html">release overview</a> and <a href="ontology/MODULES.html">module map</a> identify the active graphs, file contents, conventions and status.</td></tr><tr><td>Business Process Architecture Playbook</td><td><a href="#review-and-change-the-model">Model review</a> and <a href="#carry-forward-the-architecture-review-distinctions">architecture distinctions</a> preserve the review workflow and rules. The <a href="migration/core-term-map.csv">concept dispositions</a> and <a href="registers/core-source-trace.csv">source trace</a> point to the records that implement decisions.</td></tr><tr><td>Ontology guide</td><td><a href="#find-the-right-graph">Find the right graph</a> and the <a href="#follow-a-measure-into-the-process-tree">worked measure</a> explain how to move across modules. The <a href="regression/README.html">competency suite</a>, <a href="ontology/logical-model/README.html">model build</a> and <a href="projection/README.html">store guide</a> supply the executable checks.</td></tr><tr><td>End-to-end walkthrough</td><td>The current <a href="process-authority/README.md">process map and value streams</a>, <a href="../skills/ontology/references/playbook.md">build method</a>, <a href="HOW-TO-UPDATE.html">change procedure</a> and <a href="HANDOUT.html">operator handout</a> cover navigation, build, change and store rehearsal. The <a href="batches/B72-release-package-inputs/README.md">package index</a> and <a href="KNOWN-OPEN-ITEMS.html">open items</a> identify the exact selected inputs and remaining work.</td></tr></tbody></table></div>
+      <p class="end">Generated from <code>ONTOLOGY-GUIDE.md</code> by <code>scripts/build_docs_html.py</code>. Start with the <a href="ontology/MODULES.html">ontology guide</a>.</p>
+    </article>
+  </div>
+</div>
+<script>
+(function () {
+  if (navigator.clipboard) {
+    document.querySelectorAll("pre").forEach(function (pre) {
+      var b = document.createElement("button");
+      b.className = "copy"; b.type = "button"; b.textContent = "Copy";
+      b.addEventListener("click", function () {
+        navigator.clipboard.writeText(pre.querySelector("code").innerText).then(function () {
+          b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1500);
+        });
+      });
+      pre.appendChild(b);
+    });
+  }
+  var links = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+  var heads = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); })
+    .filter(Boolean);
+  if (!("IntersectionObserver" in window) || !heads.length) return;
+  var current = null;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        if (current) current.classList.remove("on");
+        current = byId[e.target.id];
+        if (current) current.classList.add("on");
+      }
+    });
+  }, { rootMargin: "-60px 0px -75% 0px" });
+  heads.forEach(function (h) { io.observe(h); });
+  if (window.matchMedia("(max-width: 960px)").matches) {
+    var d = document.querySelector(".toc details");
+    if (d) d.removeAttribute("open");
+  }
+})();
+</script>
+</body>
+</html>

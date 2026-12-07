@@ -6,6 +6,7 @@ Release 1.0 is in development. The [release goal](GOAL.md) defines the checks an
 
 ## Use the ontology
 
+- Follow a measure across modules and find the evidence and build steps behind it. [Ontology guide](ONTOLOGY-GUIDE.md)
 - Open `viewer/index.html` or `horoi_viewer/index.html` in an assembled bundle. Both pages work offline and show which packages and source commit they use. [Viewer guide](batches/B69-offline-viewer/README.md)
 - Browse the modules to find the graph that owns a term and check its dependencies. [Module guide](ontology/MODULES.md)
 - Check terms used in requests and guides. [Business glossary](BUSINESS-GLOSSARY.md)

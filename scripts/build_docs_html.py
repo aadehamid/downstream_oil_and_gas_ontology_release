@@ -163,6 +163,7 @@ def all_pages():
                           "how it is built and checked, and its releases.", scope="Module"))
     for source, lead in {
         "README.md": "Use, build and validate the downstream ontology preview.",
+        "ONTOLOGY-GUIDE.md": "Follow the process, measurement and evidence graphs from definition through deployment.",
         "best-practices/README.md": "Find the working guides for modeling and validating the ontology.",
     }.items():
         spec = single(f"ds_business_process/{source}", lead, scope="DS_Business_Process ontology")
