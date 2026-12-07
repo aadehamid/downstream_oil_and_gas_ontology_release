@@ -5,7 +5,7 @@ from hashlib import sha256
 import json
 import re
 
-VOCABULARY_ROLES = frozenset({"data-owner", "ontology-owner", "architect"})
+NEW_MODULE_ROLES = frozenset({"data-owner", "ontology-owner", "architect"})
 
 
 def unique_fields(pairs):
@@ -18,7 +18,8 @@ def unique_fields(pairs):
 def verify(raw, plan_bytes, *, preview, route, signoff_roles, kind="measure-term-change"):
     """Check the record's scope, plan digest, decision reference and required sign-offs."""
     names = {"measure-term-change": "term change", "new-measure": "new measure",
-             "core-process-addition": "Core process", "new-vocabulary": "vocabulary"}
+             "core-process-addition": "Core process", "new-vocabulary": "vocabulary",
+             "new-reference-table": "reference table"}
     if kind not in names:
         raise ValueError("The plan has an unknown proposal kind.")
     noun = names[kind]
@@ -41,6 +42,7 @@ def verify(raw, plan_bytes, *, preview, route, signoff_roles, kind="measure-term
         "new-measure": {"minor"},
         "core-process-addition": {"minor"},
         "new-vocabulary": {"major"},
+        "new-reference-table": {"major"},
     }
     if route not in routes[kind]:
         raise ValueError(f"The {noun} plan has an unknown change class.")
@@ -53,8 +55,8 @@ def verify(raw, plan_bytes, *, preview, route, signoff_roles, kind="measure-term
         allowed = required | {"domain-owner"}
     elif kind == "core-process-addition":
         required = allowed = {"global-process-owner", "architect"}
-    elif kind == "new-vocabulary":
-        required = allowed = VOCABULARY_ROLES
+    elif kind in {"new-vocabulary", "new-reference-table"}:
+        required = allowed = NEW_MODULE_ROLES
     roles = set(signoff_roles)
     if not required <= roles <= allowed:
         raise ValueError(f"The {noun} plan does not contain the required sign-off roles.")

@@ -23,7 +23,8 @@ def run(file, source, index, pack, *, form=None, preview=False, deployment=None,
 
 
 def check_request(file, source, index, pack, *, form=None, preview=False, deployment=None, settings=None,
-                  capture=False, plan=False, bind_deployment=False, authoring=None, core_plan=False, vocabulary_plan=False, vocabulary_evidence=None):
+                  capture=False, plan=False, bind_deployment=False, authoring=None, core_plan=False, vocabulary_plan=False, vocabulary_evidence=None,
+                  reference_table_plan=False):
     """Check the answers and retain the exact inputs used for a proposal review."""
     verifier = build_picklists.package_index()
     settings_content = render_pack.read_settings(source, pack, settings)
@@ -49,6 +50,8 @@ def check_request(file, source, index, pack, *, form=None, preview=False, deploy
         raise ValueError("A Core process plan requires a process-map request.")
     if vocabulary_plan and intake.form != "new-module":
         raise ValueError("A vocabulary proposal needs a new-module form.")
+    if reference_table_plan and intake.form != "new-module":
+        raise ValueError("A reference-table proposal needs a new-module form.")
     report = checker.check(cat, data, intake)
     if not capture or not report.complete:
         return report, None
@@ -89,6 +92,10 @@ def check_request(file, source, index, pack, *, form=None, preview=False, deploy
                 source, data, proposal, verifier.read_operator_file(vocabulary_evidence)
             )
         document["proposal"] = proposal
+    if reference_table_plan:
+        from ds_business_process.intake import reference_table_plan as reference_table
+
+        document["proposal"] = reference_table.build(source, cat, data, intake)
     return report, document
 
 
@@ -263,6 +270,8 @@ def main(argv=None, *, prog=None):
     output.add_argument("--verify-core-process-map", type=Path, help="Rebuild and compare a saved Core process plan.")
     output.add_argument("--propose-new-vocabulary", type=Path, help="Save a proposed vocabulary module.")
     output.add_argument("--verify-new-vocabulary", type=Path, help="Rebuild and compare a saved vocabulary proposal.")
+    output.add_argument("--propose-reference-table", type=Path, help="Save a proposed reference-table module.")
+    output.add_argument("--verify-reference-table", type=Path, help="Rebuild and compare a saved reference-table proposal.")
     parser.add_argument("--authoring", type=Path, help="Author evidence for a new measure plan.")
     parser.add_argument("--vocabulary-evidence", type=Path, help="Public sources and locators for vocabulary definitions.")
     vocabulary_output = parser.add_mutually_exclusive_group()
@@ -287,6 +296,7 @@ def main(argv=None, *, prog=None):
         parser.error("--authoring and a new measure plan option must be used together")
     core_plan = args.propose_core_process_map or args.verify_core_process_map
     vocabulary_plan = args.propose_new_vocabulary or args.verify_new_vocabulary
+    table_plan = args.propose_reference_table or args.verify_reference_table
     if args.vocabulary_evidence is not None and vocabulary_plan is None:
         parser.error("--vocabulary-evidence requires a vocabulary proposal option")
     for option, requested in (("--stage-vocabulary-source", args.stage_vocabulary_source),
@@ -294,18 +304,22 @@ def main(argv=None, *, prog=None):
         if requested is not None and not (args.verify_new_vocabulary and args.approval and args.vocabulary_evidence):
             parser.error(f"{option} requires --verify-new-vocabulary, --approval and --vocabulary-evidence")
     if args.approval is not None and not (args.verify_term_change or args.verify_new_measure
-                                         or args.verify_core_process_map or args.verify_new_vocabulary):
+                                         or args.verify_core_process_map or args.verify_new_vocabulary or args.verify_reference_table):
         parser.error("--approval requires --verify-term-change, --verify-new-measure, "
-                     "--verify-core-process-map or --verify-new-vocabulary")
+                     "--verify-core-process-map, --verify-new-vocabulary or --verify-reference-table")
     if vocabulary_plan is not None and args.deployment is not None:
         parser.error("--deployment is unavailable for vocabulary proposals")
     if args.stage_source_patch is not None and vocabulary_plan is not None:
         parser.error("--stage-source-patch is unavailable for vocabulary proposals")
+    if table_plan is not None and args.deployment is not None:
+        parser.error("--deployment is unavailable for reference-table proposals")
+    if table_plan is not None and args.stage_source_patch is not None:
+        parser.error("--stage-source-patch is unavailable for reference-table proposals")
     if args.stage_source_patch is not None and args.approval is None:
         parser.error("--stage-source-patch requires --approval and a saved plan")
     try:
         plan = args.propose_term_change or args.verify_term_change
-        receipt = args.checked_request or args.verify_request or plan or new_plan or core_plan or vocabulary_plan
+        receipt = args.checked_request or args.verify_request or plan or new_plan or core_plan or vocabulary_plan or table_plan
         report, request = check_request(args.file, args.source, args.index, args.pack, form=args.form,
                                         preview=args.preview, deployment=args.deployment, settings=args.settings,
                                         capture=any(value is not None for value in (receipt, args.stage_domain_settings,
@@ -314,15 +328,18 @@ def main(argv=None, *, prog=None):
                                         bind_deployment=deployment_output is not None,
                                         authoring=args.authoring, core_plan=core_plan is not None,
                                         vocabulary_plan=vocabulary_plan is not None,
-                                        vocabulary_evidence=args.vocabulary_evidence)
+                                        vocabulary_evidence=args.vocabulary_evidence,
+                                        reference_table_plan=table_plan is not None)
         if vocabulary_plan is not None:
             description = "vocabulary proposal"
+        elif table_plan is not None:
+            description = "reference-table proposal"
         elif core_plan is not None:
             description = "Core process plan"
         else:
             description = "new measure plan" if new_plan else "term change plan" if plan else "checked request"
         verify = bool(args.verify_request or args.verify_term_change or args.verify_new_measure
-                      or args.verify_core_process_map or args.verify_new_vocabulary)
+                      or args.verify_core_process_map or args.verify_new_vocabulary or args.verify_reference_table)
         result = (record_file(args, receipt, request, verify=verify, description=description)
                   if receipt is not None and request is not None else None)
         if args.stage_domain_settings is not None and request is not None:

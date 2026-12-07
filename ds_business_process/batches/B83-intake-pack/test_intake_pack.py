@@ -897,3 +897,53 @@ def test_registration_question_includes_transitive_dependencies_once():
     assert json.loads(updated)["vocabulary"]["modules"] == ["core", "kpi", "party", "vocabulary"]
     graph["core"] = {"party", "vocabulary"}
     assert dependency_closure("vocabulary", graph) == closure
+
+
+def test_reference_table_resolves_ordered_cells_and_enforces_ranges():
+    from rdflib import Graph, Literal, Namespace
+    from rdflib.namespace import OWL, RDF, RDFS, XSD
+
+    from ds_business_process.intake import reference_choices, reference_table_plan
+
+    ex = Namespace("https://example.org/reference/")
+    graph = Graph()
+    graph.add((ex.Subclass, RDFS.subClassOf, ex.Target))
+    graph.add((ex.active, RDF.type, ex.Subclass))
+    graph.add((ex.active, RDFS.label, Literal("Shared name", lang="en")))
+    graph.add((ex.retired, RDF.type, ex.Subclass))
+    graph.add((ex.retired, RDFS.label, Literal("Shared name", lang="en")))
+    graph.add((ex.retired, OWL.deprecated, Literal(True)))
+    graph.add((ex.outside, RDF.type, ex.Other))
+    graph.add((ex.outside, RDFS.label, Literal("Wrong type", lang="en")))
+    schema = reference_choices.ReferenceSchema({"party": graph}, str(ex))
+    columns = [
+        {"id": str(ex.target), "kind": "item", "range": str(ex.Target), "datatype": "", "domain": ""},
+        {"id": str(ex.count), "kind": "typed", "range": "", "datatype": str(XSD.integer), "domain": str(ex.Target)},
+    ]
+    form = {"N9": [str(ex.count), str(ex.target)], "N10": ["One", "Two"], "N11": ["3 | Shared name", "4 | active"]}
+    selected = reference_table_plan.selected_columns(form, columns, schema, str(ex.Subclass))
+    assert selected == columns[::-1]
+    items, requires = reference_table_plan.table_rows(form, selected, schema)
+    assert requires == {"party"}
+    assert items == [
+        {"key": "one", "name": "One", "values": ["3", str(ex.active)]},
+        {"key": "two", "name": "Two", "values": ["4", str(ex.active)]},
+    ]
+    with pytest.raises(ValueError, match="does not apply"):
+        reference_table_plan.selected_columns(form, columns, schema, str(ex.Other))
+
+    for values, error in (
+        (["three | active"], "not valid"),
+        (["3 | Wrong type"], "needs exactly one current item"),
+        (["3 | retired"], "needs exactly one current item"),
+        (["3 | active", "4 | active"], "corresponding item"),
+    ):
+        with pytest.raises(ValueError, match=error):
+            reference_table_plan.table_rows({"N10": ["One"], "N11": values}, selected, schema)
+    graph.add((ex.duplicate, RDF.type, ex.Subclass))
+    graph.add((ex.duplicate, RDFS.label, Literal("Shared name", lang="en")))
+    ambiguous = reference_choices.ReferenceSchema({"party": graph}, str(ex))
+    with pytest.raises(ValueError, match="needs exactly one current item"):
+        reference_table_plan.table_rows({"N10": ["One"], "N11": ["3 | Shared name"]}, selected, ambiguous)
+    exact, _ = reference_table_plan.table_rows({"N10": ["One"], "N11": [f"3 | {ex.active}"]}, selected, ambiguous)
+    assert exact[0]["values"][1] == str(ex.active)

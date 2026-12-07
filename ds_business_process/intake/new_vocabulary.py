@@ -2,7 +2,7 @@
 
 from itertools import zip_longest
 
-from ds_business_process.intake import approval, request_validation, rules
+from ds_business_process.intake import module_proposal, request_validation, rules
 
 
 def vocabulary_terms(answers):
@@ -30,26 +30,5 @@ def build(cat, selection, intake):
     answers = intake.answers
     if intake.form != "new-module" or rules.values(answers, "N3") != [request_validation.VOCABULARY]:
         raise ValueError("A vocabulary proposal needs a new-module form with the vocabulary pattern.")
-    approval.require_signed_form(intake.as_dict(), sorted(approval.VOCABULARY_ROLES))
-    titles = rules.values(answers, "N1")
-    descriptions = rules.values(answers, "N2")
-    sources = rules.values(answers, "N12")
-    if len(titles) != 1 or len(descriptions) != 1 or not sources:
-        raise ValueError("Give one title, one description and at least one source for the vocabulary.")
-    (title,), (description,) = titles, descriptions
-    key = request_validation.slug(title)
-    if key in {row["id"] for row in selection["lists"]["modules"]}:
-        raise ValueError(f"The selected ontology already has a module with key {key}.")
-    return {
-        "kind": "new-vocabulary",
-        "route": "major",
-        "bundleChange": "minor",
-        "moduleVersion": "1.0.0",
-        "module": key,
-        "title": title,
-        "description": description,
-        "sources": sources,
-        "terms": vocabulary_terms(answers),
-        "signOffStatements": {signer["id"]: cat.meaning(signer, intake.form)
-                              for signer in cat.signers(intake.form) if signer["id"] in approval.VOCABULARY_ROLES},
-    }
+    proposal = module_proposal.common_fields(cat, selection, intake, kind="new-vocabulary")
+    return {**proposal, "terms": vocabulary_terms(answers)}

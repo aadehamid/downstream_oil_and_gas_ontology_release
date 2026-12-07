@@ -446,6 +446,26 @@ named in the patch. Apply the reviewed patch to a branch from that commit.
 Use the [registration procedure](../ontology/MODULES.md#register-an-approved-module)
 for the module table, guides, complete preview and tests.
 
+## Prepare a reference-table module for review
+
+Use the new-module form and choose the reference-table pattern. Select
+one class in N8 and list its properties in column order in N9. For each
+item in N10, give the values in the same order in N11. Separate values
+with a vertical bar. For a property that links to an item, use its IRI,
+name or local key. Use the IRI if the name or key could refer to several
+items.
+
+Run the form check with `--propose-reference-table "$plan"` and a new
+output file outside the source checkout, package and intake pack. The
+proposal records the exact class, ordered columns, values and dependency
+pins. A value must fit the selected datatype or resolve to one current
+item in the property's range.
+
+Use `--verify-reference-table "$plan"` with the same inputs to compare the
+saved proposal. Add `--approval "$approval"` to verify the decision and the
+three required signers. Use the reviewed plan in the
+[module registration procedure](../ontology/MODULES.md#register-an-approved-module).
+
 ## Practice with a filled form
 
 Run the same check on any of these JSON files. The requests, source descriptions
