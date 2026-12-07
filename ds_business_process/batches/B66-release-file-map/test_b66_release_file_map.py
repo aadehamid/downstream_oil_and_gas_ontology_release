@@ -1518,3 +1518,23 @@ def test_root_operator_guide_preserves_the_predecessor_section_trace(guide, trac
     assert {row["target_path"] for row in rows} == {f"ds_business_process/{path}" for path in paths}
     _, missing, findings = builder.audit(rows, paths, builder.REPO, text_scan=builder.migrated_text_scan())
     assert not missing and not findings
+
+
+def test_business_glossary_migration_covers_every_predecessor_term():
+    source = "business_architecture/domain/business-glossary"
+    archived = builder.baseline_git(builder.REPO, "show", f"{builder.BASELINE}:{source}.md")
+    target = "ds_business_process/BUSINESS-GLOSSARY"
+    current = (builder.REPO / f"{target}.md").read_text(encoding="utf-8")
+
+    def terms(markdown):
+        return [line.split("|")[1].strip() for line in markdown.splitlines()
+                if line.startswith("| ") and not line.startswith(("| Term |", "| ---"))]
+
+    assert terms(archived.decode())
+    assert terms(current) == terms(archived.decode())
+    paths = {f"{source}.md", f"{source}.html"}
+    rows = [row for row in builder.collect([builder.PROJECT / "migration/operator-guide-files.csv"])
+            if row["path"] in paths]
+    assert {row["target_path"] for row in rows} == {f"{target}.md", f"{target}.html"}
+    _, missing, findings = builder.audit(rows, paths, builder.REPO, text_scan=builder.migrated_text_scan())
+    assert not missing and not findings

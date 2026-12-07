@@ -8,6 +8,7 @@ Release 1.0 is in development. The [release goal](GOAL.md) defines the checks an
 
 - Open `viewer/index.html` or `horoi_viewer/index.html` in an assembled bundle. Both pages work offline and show which packages and source commit they use. [Viewer guide](batches/B69-offline-viewer/README.md)
 - Browse the modules to find the graph that owns a term and check its dependencies. [Module guide](ontology/MODULES.md)
+- Check terms used in requests and guides. [Business glossary](BUSINESS-GLOSSARY.md)
 - Open the browser form or Excel workbook in the bundle's `intake/` folder to request a measure or ontology change. The offline form guide explains how to complete it. The build guide explains how to rebuild the pack, validate answers and run its examples. [Form guide](intake/how-to-use-the-form.html) · [Intake build](intake/README.md)
 - List the competency questions or run an individual question against the selected packages. [Competency regression guide](regression/README.md)
 - Use Logical Model for entities, attributes and declared keys. A deployment keeps its original source export and owns its links to business terms and implementation. [Logical Model guide](ontology/logical-model/README.md)

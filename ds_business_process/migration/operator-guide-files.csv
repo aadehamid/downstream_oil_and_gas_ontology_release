@@ -7,3 +7,5 @@ HANDOUT.html,migrate-generalized,generalized,ds_business_process/HANDOUT.html,Re
 README.md,migrate-generalized,generalized,ds_business_process/README.md,Route the predecessor release overview to the indexed reference package and its current operator procedures.,GOAL.md done line 5,,,,
 HOW-TO-UPDATE.md,migrate-generalized,generalized,ds_business_process/HOW-TO-UPDATE.md,Trace the predecessor change and upgrade procedures to supported reference workflows and open deployment work.,GOAL.md done lines 5 and 12,,,,
 HOW-TO-UPDATE.html,migrate-generalized,generalized,ds_business_process/HOW-TO-UPDATE.html,Render the generalized update guide from its matching Markdown.,GOAL.md done line 5,,,,
+business_architecture/domain/business-glossary.md,migrate-generalized,generalized,ds_business_process/BUSINESS-GLOSSARY.md,Carry all 21 predecessor terms forward with current module references and explicit historical scope.,GOAL.md done line 5,,,,
+business_architecture/domain/business-glossary.html,migrate-generalized,generalized,ds_business_process/BUSINESS-GLOSSARY.html,Render the generalized business glossary from its matching Markdown.,GOAL.md done line 5,,,,
