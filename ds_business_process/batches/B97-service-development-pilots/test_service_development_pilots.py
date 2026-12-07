@@ -1,6 +1,7 @@
 """Verify the delegated label, boundaries, evidence and snapshot replay."""
 
 import csv
+import hashlib
 from pathlib import Path
 import runpy
 import subprocess
@@ -17,7 +18,7 @@ PROCESS = Namespace(DS["process/"])
 DEVELOPMENT = PROCESS["DSBP-P-000503"]
 OLD_LABEL = Literal("Conduct Product Development", lang="en")
 NEW_LABEL = Literal("Conduct Product and Service Development", lang="en")
-RELEASE_FILES = {
+SNAPSHOT_FILES = {
     "--out": PROJECT / "ontology/core/core.ttl",
     "--map-out": PROJECT / "migration/core-process-map.csv",
     "--approved-out": PROJECT / "migration/core-approved.txt",
@@ -30,15 +31,24 @@ RELEASE_FILES = {
 
 @pytest.fixture(scope="module")
 def current():
-    return Graph().parse(RELEASE_FILES["--out"])
+    return Graph().parse(SNAPSHOT_FILES["--out"])
 
 
-def test_working_core_and_migration_reproduce(tmp_path):
-    paths = {flag: tmp_path / file.name for flag, file in RELEASE_FILES.items()}
+def test_b97_core_and_migration_reproduce_the_recorded_snapshot(tmp_path):
+    paths = {flag: tmp_path / file.name for flag, file in SNAPSHOT_FILES.items()}
     arguments = [arg for flag, path in paths.items() for arg in (flag, str(path))]
     subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *arguments], check=True)
-    for flag, path in paths.items():
-        assert path.read_bytes() == RELEASE_FILES[flag].read_bytes(), path.name
+    # B97 outputs recorded at 754564e.
+    expected = {
+        "core.ttl": "e7d28e35e335c295df1920e0b702feb5910acc59a0e530fd8f8c0bc04becdb26",
+        "core-process-map.csv": "3da3996ce7847cc70c037ed9671d07cb18c197ce4910aa2653e8ebec1c0608c0",
+        "core-approved.txt": "a33b313ad852c8c6131350c3a32b4877b2dd5f6a691d1187bf43c168637e3c25",
+        "core-term-map.csv": "2348870649aea4c4208097ba757bc750d3729e5b7007d3daee6592a4a9aa2a91",
+        "core-source-map.csv": "9419f2b14258f38b1115eba52676b2c675487e73b4137f62b848d1506a598fe1",
+        "core-fact-map.csv": "525a413be1ee59c1e69c0c6bf5c23ae66ea9eaa6afed090686764ba4d781dbc3",
+        "core-removals.txt": "05f7df059e6bee94fd0c9e381dfb60f4ea917d075a216b60bb770c8aa70311f4",
+    }
+    assert {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in paths.values()} == expected
 
 
 def test_service_development_retains_its_identity_and_has_optional_pilots(current):

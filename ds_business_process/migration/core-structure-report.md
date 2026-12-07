@@ -9,9 +9,9 @@ The Core process map links each predecessor identity to its disposition.
 
 | Predecessor disposition | Processes |
 | --- | ---: |
-| Retained | 478 |
+| Retained | 476 |
 | Relabeled | 19 |
-| Modified | 28 |
+| Modified | 30 |
 | Deprecated | 0 |
 | Excluded | 182 |
 | Total | 707 |
@@ -24,7 +24,7 @@ The exports use the IRI to connect a process across modules.
 
 | Working Core measure | Count |
 | --- | ---: |
-| Triples | 16846 |
+| Triples | 16868 |
 | Process concepts | 597 |
 | Active processes | 597 |
 | Deprecated process concepts | 0 |
