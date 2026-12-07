@@ -1,0 +1,140 @@
+from hashlib import sha256
+import json
+import subprocess
+import sys
+
+import pytest
+
+import compare_deployment as compare
+
+
+def table(name, kind="MANAGED"):
+    catalog, schema, object_name = name.split(".")
+    return dict(table_catalog=catalog, table_schema=schema, table_name=object_name, table_type=kind)
+
+
+def columns(table_name, *pairs):
+    return [{**table(table_name), "column_name": name, "data_type": kind} for name, kind in pairs]
+
+
+def declaration(name, *pairs, kind=None):
+    model = {"name": name, "columns": [{"name": key, "data_type": value} for key, value in pairs]}
+    return model if kind is None else model | {"type": kind}
+
+
+def edge(source, target):
+    return {"source": source, "target": target}
+
+
+def documents():
+    orders, items, summary = "example.sales.orders", "example.sales.items", "example.views.summary"
+    denied, orphan, data, foreign = (
+        "example.views.denied", "example.views.orphan", "example.sales.data", "example.unscoped.outside",
+    )
+    expected = {
+        "tables": [
+            declaration(orders, ("Amount", "decimal"), ("Missing", "string"), kind="MANAGED"),
+            declaration(items), declaration(summary, kind="METRIC_VIEW"), declaration(denied, ("ID", "long")),
+            declaration(orphan), declaration(data), declaration(foreign),
+        ],
+        "managed_schemas": ["example.views", "example.unscoped"],
+        "table_edges": [edge(orders, summary), edge(items, summary), edge(orders, denied), edge(items, denied),
+                        edge(orders, orphan), edge(foreign, orphan)],
+    }
+    observed = {
+        "schemas": ["example.sales", "example.views"],
+        "tables": {
+            orders: table("Example.sales.Orders"), items: table(items, "VIEW"),
+            summary: table(summary, "METRIC_VIEW"), denied: table(denied, "METRIC_VIEW"),
+            orphan: table(orphan), "example.views.unmodeled": table("example.views.Unmodeled"),
+            "example.sales.noise": table("example.sales.noise"),
+        },
+        "columns": {orders: columns("Example.sales.Orders", ("amount", "DOUBLE"))},
+        "table_edges": [edge(orders, summary), edge(orders, denied), edge(items, orphan)],
+        "metric_views": {
+            summary: {"status": "observed", "view_text": "version: 1.1\nsource: example.sales.orders\n",
+                      "measure_columns": [], "source_name": orders},
+            denied: {"status": "unreadable"},
+        },
+    }
+    return expected, observed
+
+
+def test_comparison_distinguishes_scope_observed_types_lineage_and_definition_failures():
+    expected, observed = documents()
+    report = compare.comparison(expected, observed)
+    rows = report["rows"]
+    must_appear = [
+        {"kind": "schema", "schema": "example.unscoped", "status": "out_of_scope"},
+        {"kind": "table", "table": "example.unscoped.outside", "status": "out_of_scope"},
+        {"kind": "table", "table": "example.sales.data", "status": "not_observed"},
+        {"kind": "table", "table": "example.views.Unmodeled", "status": "unmodeled"},
+        {"kind": "table", "table": "example.sales.orders", "observed": "Example.sales.Orders",
+         "status": "case_difference"},
+        {"kind": "column_type", "table": "example.sales.orders", "column": "Amount", "expected": "decimal",
+         "observed": "DOUBLE", "status": "type_difference"},
+        {"kind": "column", "table": "example.sales.orders", "column": "Missing", "status": "not_observed"},
+        {"kind": "columns", "table": "example.views.denied", "status": "evidence_unavailable"},
+        {"kind": "metric_view_definition", "table": "example.views.denied", "status": "evidence_unavailable",
+         "observation_status": "unreadable"},
+        {"kind": "table_edge", **edge("example.sales.orders", "example.views.summary"), "status": "verified",
+         "evidence": ["metric_view_definition", "table_lineage"]},
+        {"kind": "table_edge", **edge("example.sales.items", "example.views.summary"), "status": "not_observed"},
+        {"kind": "table_edge", **edge("example.unscoped.outside", "example.views.orphan"),
+         "status": "evidence_unavailable"},
+    ]
+    for row in must_appear:
+        assert row in rows
+    assert all(row.get("table") != "example.sales.noise" for row in rows)
+
+
+def test_comparison_refuses_forged_lineage_or_inventory_identity():
+    expected, observed = documents()
+    observed["table_edges"].append(edge("example.unscoped.outside", "example.views.summary"))
+    with pytest.raises(ValueError, match="inventoried tables"):
+        compare.comparison(expected, observed)
+    expected, observed = documents()
+    observed["columns"]["example.sales.orders"] = columns("example.sales.items", ("Amount", "DECIMAL"))
+    with pytest.raises(ValueError, match="column identity"):
+        compare.comparison(expected, observed)
+
+
+def test_cli_binds_metadata_inputs_to_the_comparison_output(tmp_path):
+    expected, observed = documents()
+    declaration_path, observation_path = tmp_path / "expected.json", tmp_path / "observed.json"
+    declaration_path.write_text(json.dumps(expected))
+    observation_path.write_text(json.dumps(observed))
+    command = [sys.executable, compare.__file__, "--expected", str(declaration_path), "--observed", str(observation_path)]
+    result = subprocess.run(command, capture_output=True, text=True, check=True)
+    report = json.loads(result.stdout)
+    assert report["observedSha256"] == sha256(observation_path.read_bytes()).hexdigest()
+    assert report["expectedSha256"] == sha256(declaration_path.read_bytes()).hexdigest()
+    assert report["rows"] == compare.comparison(expected, observed)["rows"]
+
+
+def test_live_collector_shape_becomes_definition_only_evidence():
+    from types import SimpleNamespace
+
+    from discover_databricks import discover
+
+    names = ["example.sales.orders", "example.views.revenue"]
+
+    def sql(statement, args):
+        if statement.startswith("DESCRIBE"):
+            assert args == {"view_name": "`example`.`views`.`revenue`"}
+            rows = [{"json": json.dumps({
+                "catalog_name": "example", "schema_name": "views", "table_name": "revenue",
+                "type": "METRIC_VIEW", "view_text": "version: 1.1\nsource: example.sales.orders\n",
+            })}]
+        elif "information_schema.tables" in statement:
+            rows = [table(names[0]), table(names[1], "METRIC_VIEW")]
+        else:
+            rows = []
+        return SimpleNamespace(collect=lambda: rows)
+
+    observed = discover(SimpleNamespace(sql=sql), ["example.sales", "example.views"], include_metric_definitions=True)
+    report = compare.comparison({"tables": [declaration(name) for name in names], "table_edges": [edge(*names)]},
+                                observed)
+    edges = [row for row in report["rows"] if row["kind"] == "table_edge"]
+    assert edges == [{"kind": "table_edge", **edge(*names), "status": "verified",
+                      "evidence": ["metric_view_definition"]}]

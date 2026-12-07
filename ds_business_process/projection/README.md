@@ -356,13 +356,25 @@ Retain the requested scope with the report. Each query observes what the session
 
 Pass the saved discovery dictionary to `interpret_discovery` from `interpret_metric_views.py`. Use PyYAML 6.0.3 and SQLGlot 30.31.0. The parser reads source names, query dependencies, join sources, authored filters, fields and measures from the observed definition. Common table expressions resolve within their SQL scope. Short table names use the inventoried catalog and schema of the view. Measure calls in SQL expressions carry their qualified references. The result keeps each view's status so a missing or unreadable definition stays visible. Use the original report when reviewing the interpretation. [Metric-view YAML reference](https://docs.databricks.com/aws/en/metric-views/yaml-ref)
 
-The parsed dependency list describes explicitly named assets. The deployment comparison still needs to resolve dynamic names, expand inherited fields with source schemas, and compare observed evidence with the expected deployment. [Remaining deployment checks](../KNOWN-OPEN-ITEMS.md#checks-for-the-target-deployment-tools)
+The parsed dependency list describes explicitly named assets. Dynamic names and inherited fields need the deployment's source schemas for interpretation. [Remaining deployment checks](../KNOWN-OPEN-ITEMS.md#checks-for-the-target-deployment-tools)
 
 ### Collect Genie configuration
 
 Pass the Databricks SDK's `WorkspaceClient().genie` to `read_genie_spaces` from `discover_genie.py`. Provide `space_ids` to select spaces by ID, or pass `all_visible=True` to inventory every space the client can list in that workspace. Databricks requires at least `CAN EDIT` on each space to export its serialized configuration. Save the result with the deployment's access-controlled records. The report includes configured tables and metric views, authored SQL filters, expressions and measures, and example questions with their SQL. The collector uses the SDK's read-only configuration methods. [Get Genie space](https://docs.databricks.com/api/workspace/genie/getspace) · [Genie SDK](https://databricks-sdk-py.readthedocs.io/en/latest/workspace/dashboards/genie.html) · [Serialized configuration](https://docs.databricks.com/aws/en/genie-agents/conversation-api)
 
 The report marks unreadable, missing, invalid and unsupported configurations for follow-up. Review the saved SQL and its dependencies before using it as evidence for a measure proposal. Keep deployment permissions and local business meaning with the proposal. [Remaining deployment checks](../KNOWN-OPEN-ITEMS.md#checks-for-the-target-deployment-tools)
+
+### Compare intended and observed deployment metadata
+
+Keep the expected deployment in an operator-owned JSON file. List the expected `tables` by their full deployed `name`. A table can also declare its `type` and a list of `columns` with `name` and optional `data_type`. List expected direct `table_edges` as `source` and `target` table names. List any `managed_schemas` where the operator wants the report to flag unmodeled tables. Supply the JSON report from `discover(spark, schemas)` as the observations.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/compare_deployment.py
+uv run --no-project --with pyyaml==6.0.3 --with sqlglot==30.31.0 python \
+  ds_business_process/batches/B72-release-package-inputs/compare_deployment.py \
+  --expected "$expected_deployment" --observed "$observed_deployment" > "$comparison_report"
+```
+
+The report records the SHA-256 hash of each input. It distinguishes case and type differences, objects outside the requested scope, records the session did not observe and relationships with unavailable evidence. A direct edge can be supported by table lineage, the metric-view definition or both. A table absent from the inventory may be outside the session's permissions. Review unmodeled rows with the deployment owner before proposing a change. Use the [remaining deployment checks](../KNOWN-OPEN-ITEMS.md#checks-for-the-target-deployment-tools) for review and correction.
 
 ## Compare the store check reports
 
