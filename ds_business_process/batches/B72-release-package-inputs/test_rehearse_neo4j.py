@@ -511,8 +511,15 @@ def test_technical_receipt_rejects_invalid_worker_observations(problem, message)
         rehearsal.verify_technical_reports(reports, technical, companion)
 
 
-@pytest.mark.parametrize("problem", [None, "database", "companion", "reference-report"])
-def test_technical_rehearsal_saves_bound_results_before_reset(tmp_path, problem):
+@pytest.mark.parametrize("problem, message", [
+    (None, None),
+    ("database", "different database"),
+    ("technical", "differs from the selected overlay"),
+    ("companion", "differs from the fixed companion"),
+    ("reference-hash", "used a different reference graph"),
+    ("reference-report", "projection changed"),
+])
+def test_technical_rehearsal_saves_bound_results_before_reset(tmp_path, problem, message):
     def marker_plan(name):
         return {"marker": {"content_sha256": name}, "edge_count": 1, "node_count": 2}
 
@@ -523,22 +530,28 @@ def test_technical_rehearsal_saves_bound_results_before_reset(tmp_path, problem)
     technical, companion = marker_plan("technical"), marker_plan("companion")
     reports, reference_digests = {}, {}
     for role, stem in (("source", "neo4j-source"), ("target", "neo4j-copy")):
-        reference = json.dumps({"databaseId": role, "actualGraphHash": "reference"}).encode()
+        reference = json.dumps({"databaseId": role, "expectedGraphHash": "reference",
+                                "actualGraphHash": "reference"}).encode()
         name = f"{stem}-check.json"
         (tmp_path / name).write_bytes(reference)
         reference_digests[name] = sha256(reference).hexdigest()
         reports[role] = {
             "database_id": role,
-            "replacement_check": dict(observation(technical), model_companion=observation(companion)),
+            "replacement_check": dict(observation(technical), database_id=role, reference_hash="reference",
+                                      model_companion=observation(companion)),
         }
     if problem is not None:
         if problem == "database":
-            reports["target"]["database_id"] = "another"
+            reports["target"]["replacement_check"]["database_id"] = "another"
+        elif problem == "reference-hash":
+            reports["target"]["replacement_check"]["reference_hash"] = "unexpected"
+        elif problem == "technical":
+            reports["target"]["replacement_check"]["content_sha256"] = "different"
         elif problem == "companion":
             reports["target"]["replacement_check"]["model_companion"]["content_sha256"] = "different"
         else:
             (tmp_path / "neo4j-copy-check.json").write_text("{}")
-        with pytest.raises(ValueError, match="different database|differs from the fixed companion|projection changed"):
+        with pytest.raises(ValueError, match=message):
             rehearsal.save_technical_store_checks(tmp_path, reports, technical, companion, reference_digests)
         assert not list(tmp_path.glob("*-technical-check.json"))
         return
@@ -549,5 +562,6 @@ def test_technical_rehearsal_saves_bound_results_before_reset(tmp_path, problem)
         content = (tmp_path / name).read_bytes()
         assert sha256(content).hexdigest() == digest
         saved = json.loads(content)
-        assert saved["technicalOverlay"]["observed"]["model_companion"] == saved["modelOverlay"]["observed"]
+        assert saved["technicalOverlay"]["observed"] == observation(technical)
+        assert saved["modelOverlay"]["observed"] == observation(companion)
         assert saved["actualGraphHash"] == "reference"

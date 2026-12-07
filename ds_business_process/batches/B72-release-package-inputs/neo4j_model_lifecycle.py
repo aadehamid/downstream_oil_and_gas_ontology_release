@@ -118,6 +118,7 @@ def confirm_reference(tx, database_id, reference_hash, observe_reference):
     actual_hash, _, _, _ = observe_reference(tx)
     if actual_hash != reference_hash:
         raise ModelRehearsalError("Neo4j reference projection differs from the verified selection.")
+    return actual_id, actual_hash
 
 
 def technical_namespace(graph):
@@ -158,7 +159,7 @@ def operate(tx, action, plan, *, database_id, reference_hash, observe_reference,
         raise ModelRehearsalError("Replacement requires exactly one verified previous overlay.")
     if overlay == TECHNICAL:
         confirm_technical_selection(plan, previous)
-    confirm_reference(tx, database_id, reference_hash, observe_reference)
+    reference_observed = confirm_reference(tx, database_id, reference_hash, observe_reference)
     companion_observed = confirm_companion(tx, model_companion) if overlay == TECHNICAL else None
     before = observe(tx, overlay=overlay)
     current = matches(before, plan, overlay=overlay)
@@ -166,7 +167,8 @@ def operate(tx, action, plan, *, database_id, reference_hash, observe_reference,
         state = "current" if current else ("empty" if before["empty"] else "different")
         result = {"changed": False, "state": state, **before}
         if companion_observed is not None:
-            result["model_companion"] = companion_observed
+            observed_id, observed_hash = reference_observed
+            result.update(model_companion=companion_observed, database_id=observed_id, reference_hash=observed_hash)
         return result
     if current and action in {"load", "replace"}:
         return {"changed": False, "state": "current", **before}

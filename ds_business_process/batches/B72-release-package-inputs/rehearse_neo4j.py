@@ -308,16 +308,21 @@ def save_technical_store_checks(work, reports, expected, companion, reference_di
         reference_name = f"{stem}-check.json"
         reference = json.loads(checked_file(work, reference_name, reference_digests[reference_name]))
         report = reports[role]
-        if reference["databaseId"] != report["database_id"]:
-            raise ValueError(f"The {role} Technical Graph observation came from a different database.")
         observed = report["replacement_check"]
+        if reference["databaseId"] != observed["database_id"] or reference["databaseId"] != report["database_id"]:
+            raise ValueError(f"The {role} Technical Graph observation came from a different database.")
+        if reference["actualGraphHash"] != observed["reference_hash"] or reference["expectedGraphHash"] != observed["reference_hash"]:
+            raise ValueError(f"The {role} Technical Graph observation used a different reference graph.")
         model_observed = observed["model_companion"]
         if not matches_expectation(observed, expected):
             raise ValueError(f"The {role} Technical Graph observation differs from the selected overlay.")
         if (companion is None and model_observed.get("empty") is not True
                 or companion is not None and not matches_expectation(model_observed, companion)):
             raise ValueError(f"The {role} Logical Model observation differs from the fixed companion.")
-        reference["technicalOverlay"] = {"expected": expected, "observed": observed, "matches": True}
+        content_keys = ("empty", "marker", "content_sha256", "node_count", "edge_count", "inbound")
+        reference["technicalOverlay"] = {
+            "expected": expected, "observed": {key: observed[key] for key in content_keys}, "matches": True,
+        }
         if companion is not None:
             reference["modelOverlay"] = {"expected": companion, "observed": model_observed, "matches": True}
         checks[f"{stem}-technical-check.json"] = indexer.document_bytes(reference)

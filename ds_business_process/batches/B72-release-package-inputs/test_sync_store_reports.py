@@ -10,6 +10,7 @@ import pytest
 import sync_store_reports as sync
 from neo4j_model_lifecycle import TECHNICAL
 from project_technical_graph import project as project_technical
+from rehearse_neo4j import save_technical_store_checks
 from technical_rdf_stores import read_technical_dataset
 from test_load_fuseki import rdfstore, write_model_selection
 from test_technical_deployment_mapping import approved
@@ -239,6 +240,23 @@ def test_reconcile_reviewed_technical_graphs(reports, selection, monkeypatch, tm
             elif problem == "different-counts":
                 payload["actual_quads"] = 0
         receipt.write_text(json.dumps(payload))
+    if model_options:
+        technical_reports, check_digests = {}, {}
+        for side, key in (("source", "neo4j-source"), ("target", "neo4j-copy")):
+            original = json.loads(reports[key].read_text())
+            del original["modelOverlay"], original["technicalOverlay"]
+            content = json.dumps(original).encode()
+            filename = f"{key}-check.json"
+            (tmp_path / filename).write_bytes(content)
+            check_digests[filename] = sha256(content).hexdigest()
+            technical_reports[side] = {
+                "database_id": original["databaseId"],
+                "replacement_check": dict(observed, model_companion=model_observed, changed=False,
+                                          state="current", database_id=original["databaseId"],
+                                          reference_hash=GRAPH_HASH),
+            }
+            reports[key] = tmp_path / f"{key}-technical-check.json"
+        save_technical_store_checks(tmp_path, technical_reports, expected, model_expected, check_digests)
     status = sync.reconcile(Path("bundle"), Path("index"), Path("run"), Path("load"), reports,
                             technical_dataset=path, technical_sha256=digest, **model_options)
     assert status["technicalOverlay"] == expected and status["passed"] is (role is None)
