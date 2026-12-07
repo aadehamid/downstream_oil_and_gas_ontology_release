@@ -64,7 +64,8 @@ def recover(before, after):
                             not properties.intersection({DS.includes, DS.excludes}))):
                     raise ValueError(f"The added measure has an incomplete {predicate} record: {measure}.")
                 for prop, obj in after.predicate_objects(value):
-                    if prop not in RECORD_PROPERTIES[predicate] or isinstance(obj, BNode):
+                    if (prop not in RECORD_PROPERTIES[predicate] or isinstance(obj, BNode)
+                            or len(list(after.objects(value, prop))) != 1):
                         raise ValueError(f"Unsupported {predicate} statement for {measure}.")
                     facts.add((value, prop, obj))
             else:

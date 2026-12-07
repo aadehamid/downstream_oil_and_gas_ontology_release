@@ -151,6 +151,19 @@ def test_source_graph_preserves_the_approved_population_and_distinct_processes(k
     with pytest.raises(ValueError, match="does not identify one scope note"):
         compare_new_measures.recover(kpi, after)
     after.remove(other_note)
-    after.add((neighbor, SKOS.altLabel, Literal("Unrelated name", lang="en")))
+    unrelated_alias = (neighbor, SKOS.altLabel, Literal("Unrelated name", lang="en"))
+    after.add(unrelated_alias)
     with pytest.raises(ValueError, match="outside the recovered measure additions"):
+        compare_new_measures.recover(kpi, after)
+    after.remove(unrelated_alias)
+
+    part = next(after.objects(measure, DS.hasComponent))
+    label = after.value(part, DS.componentLabel, any=False)
+    repeated = (part, DS.componentLabel, Literal("Unexpected second label"))
+    after.add(repeated)
+    with pytest.raises(ValueError, match="Unsupported .* statement"):
+        compare_new_measures.recover(kpi, after)
+    after.remove(repeated)
+    after.remove((part, DS.componentLabel, label))
+    with pytest.raises(ValueError, match="incomplete .* record"):
         compare_new_measures.recover(kpi, after)
