@@ -177,13 +177,14 @@ Use the source checkout, bundle, index and output directory from the verified fi
 2. Install the pinned n10s and APOC Core jars on the source server. Apply the source server settings in the plugin instructions before starting it. Leave both plugins off the target server. [Plugin downloads, checksums and server settings](../../skills/ontology-to-lpg/references/running.md)
 3. Make two private copies of the [Neo4j login example](neo4j-login.example) outside the checkout and package. Set each server's port and username. Add a line that assigns its password to `NEO4J_PASSWORD`. Use unquoted values without leading or trailing spaces. Set `source_env` and `target_env` to their paths.
 4. Set `bundle`, `index` and `output` to the inputs from the file-only run. Set `plugins` to the source server's plugin directory and `neo4j_work` to a new directory outside the checkout and inputs.
-5. Run the command. Add `--preview` for a marked preview. For a file-only check, omit both login options and add `--plan`.
+5. To compare saved walks across both databases and Fuseki, install Java 21 or later and set `fuseki_jar` to the pinned jar. Omit the entire `--fuseki-jar` option if you only need the Neo4j load, copy, competency question and reset. [Fuseki prerequisites](#rehearse-the-release-in-fuseki)
+6. Run the command. Add `--preview` for a marked preview. For a file-only plan, omit both login options and add `--plan`.
 
 ```sh usage=ds_business_process/batches/B72-release-package-inputs/rehearse_neo4j.py
 uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 --with neo4j==6.4.1 python -B \
     ds_business_process/batches/B72-release-package-inputs/rehearse_neo4j.py \
     --release-tree "$bundle" --index "$index" --run "$output" --plugins "$plugins" --work "$neo4j_work" \
-    --source-env "$source_env" --target-env "$target_env"
+    --source-env "$source_env" --target-env "$target_env" --fuseki-jar "$fuseki_jar"
 ```
 
 The command checks that the endpoints lead to two distinct databases with no data, constraints or user indexes. It checks the running Neo4j kernel on both servers and the n10s and APOC versions on the source. It loads and checks the source graph, verifies its module tags and copies it to the target. The driver compares the source and target graph hashes. The rehearsal records the matching hash, the checked versions and the hashes of the load and model review reports. Both databases must return the saved answer for the Core parent-child question. The command then deletes the rehearsal data and removes the URI uniqueness constraint it created. It verifies that each database has no data, constraints or user indexes. Keep `rehearsal.json` and the projection reports for release review. Dispose of both test servers after the run.

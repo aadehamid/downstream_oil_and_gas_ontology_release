@@ -35,11 +35,14 @@ This step is done when the request and its check report are saved. For an accept
 
 ## Rehearse a store load
 
-The Fuseki rehearsal starts its own in-memory test dataset on a loopback port. It loads the selected packages, checks that a repeat load takes no action, compares the stored graphs, replays a Core question and resets the dataset. Follow the prerequisites and use a new output directory outside the checkout and bundle. [Fuseki rehearsal and expected outputs](projection/README.md#rehearse-the-release-in-fuseki)
+Use one verified package selection throughout. Start from the clean checkout that matches the package index. Keep each rehearsal's evidence in its own directory outside the checkout and bundle.
 
-For an already running local Fuseki dataset, use a dedicated dataset and check that its URL names the intended environment before any write. A reset drops the matching named graphs. Get authorization for that dataset and stop other writers before reset. [Dedicated dataset instructions](projection/README.md#check-a-dedicated-local-dataset)
+1. Rehearse the RDF load in a fresh in-memory Fuseki dataset. The command checks the first load, repeat load, dataset contents and saved Core answer. It resets the dataset and verifies that it is empty. Save the step reports and server log. [Fuseki procedure](projection/README.md#rehearse-the-release-in-fuseki)
+2. Build the file-only projection from the same package index. Keep its output directory and receipt for the Neo4j rehearsal. [Projection build](projection/README.md#build-the-projection-from-the-verified-package-selection)
+3. Rehearse the Neo4j load and copy with two fresh test servers. Use the pinned Fuseki jar to compare saved walks before the resets. Save the rehearsal receipt and both walk reports. Confirm that both databases are empty after reset. [Neo4j procedure](projection/README.md#rehearse-the-projection-in-disposable-neo4j-databases)
+4. Rehearse the Databricks row encoding offline with the same package index. Save the local result with the other rehearsal reports. [Databricks offline procedure](projection/README.md#rehearse-databricks-row-encoding-offline)
 
-For Neo4j, use the verified file-only output and two fresh test servers. The rehearsal records the comparison, the Core question results and the empty databases after reset. Supply the pinned Fuseki jar to compare saved walks before the resets. Target-environment store instructions and the remaining 1.2 tool transition are still in preparation. [Neo4j rehearsal and expected outputs](projection/README.md#rehearse-the-projection-in-disposable-neo4j-databases)
+For an already running local Fuseki dataset, verify its URL and reserve it for this operation before any write. A reset drops the matching named graphs. Get authorization for that dataset and stop other writers before reset. [Dedicated dataset instructions](projection/README.md#check-a-dedicated-local-dataset)
 
 The release owner runs the first Databricks load after release approval.
 
