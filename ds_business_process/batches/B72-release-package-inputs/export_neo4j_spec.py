@@ -18,6 +18,7 @@ import run_indexed_projection as indexed
 
 
 SCHEMA = "ds_business_process/projection/neo4j-spec-schema-1.1.0.json"
+DESTINATION = "projection/neo4j-spec.json"
 TOOL = "skills/ontology-to-lpg/scripts/"
 RESOURCE = "Resource"
 
@@ -99,6 +100,10 @@ def verified_graph(bundle, index, *, shapes=False):
 
 def export(bundle, index_path, *, preview=False):
     selection = build_index.read_operator_file(index_path)
+    return design(bundle, selection, preview=preview)
+
+
+def design(bundle, selection, *, preview=False, require_committed_exporter=False):
     index = build_index.verify_index_bytes(bundle, selection, allow_preview=preview)
     if set(index["modules"]) != build_index.MODULES or index.get("preview", False) != preview:
         raise ValueError("Select a complete reference package and its matching preview mode.")
@@ -107,7 +112,13 @@ def export(bundle, index_path, *, preview=False):
     if build_index.read_operator_file(skill_recipe) != receipt:
         raise ValueError("The staged skill recipe differs from the package source commit.")
     indexed.preflight.skills.verify_receipt(bundle, receipt, allow_preview=preview)
+    exporter_path = Path(__file__)
+    exporter_bytes = build_index.read_operator_file(exporter_path)
     schema = indexed.committed_files(index["commit"], (SCHEMA,))[SCHEMA]
+    if require_committed_exporter:
+        relative = exporter_path.relative_to(indexed.preflight.PROJECT.parent).as_posix()
+        if indexed.committed_files(index["commit"], (relative,))[relative] != exporter_bytes:
+            raise ValueError("The Neo4j exporter differs from the package source commit.")
 
     data = verified_graph(bundle, index)
     shapes = to_canonical_graph(verified_graph(bundle, index, shapes=True))
@@ -129,20 +140,54 @@ def export(bundle, index_path, *, preview=False):
         "sourceCommit": index["commit"], "sourceIndexSha256": sha256(selection).hexdigest(),
         "skillReceiptSha256": sha256(receipt).hexdigest(), "schemaSha256": sha256(schema).hexdigest(),
         "profileSha256": sha256(profile).hexdigest(),
-        "exporterSha256": sha256(build_index.read_operator_file(Path(__file__))).hexdigest(),
+        "exporterSha256": sha256(exporter_bytes).hexdigest(),
     }
     return document(data, nodes, relations, omissions, settings.prefixes, json.loads(schema), index, provenance)
+
+
+def staged_path(bundle):
+    path = build_index.operator_directory(bundle) / DESTINATION
+    if path.parent.is_symlink():
+        raise ValueError("The projection directory must be inside the assembled bundle.")
+    return path
+
+
+def verified_staged(bundle, selection, *, preview=False):
+    path = staged_path(bundle)
+    if not path.exists() and not path.is_symlink():
+        return {}
+    actual = build_index.read_package_file(bundle, DESTINATION)
+    expected = build_index.document_bytes(design(bundle, selection, preview=preview, require_committed_exporter=True))
+    if actual != expected:
+        raise ValueError("The staged Neo4j specification differs from the verified package export.")
+    return {DESTINATION: DESTINATION}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--release-tree", required=True, type=Path)
     parser.add_argument("--index", required=True, type=Path)
-    parser.add_argument("--out", required=True, type=Path)
+    destination = parser.add_mutually_exclusive_group(required=True)
+    destination.add_argument("--out", type=Path)
+    destination.add_argument("--stage", action="store_true", help=f"use {DESTINATION} inside the assembly")
     parser.add_argument("--verify", action="store_true", help="compare an existing specification to a fresh export")
     parser.add_argument("--preview", action="store_true")
     args = parser.parse_args()
     try:
+        if args.stage:
+            target = staged_path(args.release_tree)
+            if args.verify:
+                if not verified_staged(args.release_tree, build_index.read_operator_file(args.index), preview=args.preview):
+                    raise ValueError("The staged Neo4j specification is missing.")
+                return
+            build_index.protect_output_paths((target,), (args.index,), indexed.preflight.PROJECT.parent)
+            selection = build_index.read_operator_file(args.index)
+            content = build_index.document_bytes(
+                design(args.release_tree, selection, preview=args.preview, require_committed_exporter=True))
+            target.parent.mkdir(exist_ok=True)
+            with target.open("xb") as stream:
+                stream.write(content)
+            return
         content = build_index.document_bytes(export(args.release_tree, args.index, preview=args.preview))
         if args.verify:
             if build_index.read_operator_file(args.out) != content:

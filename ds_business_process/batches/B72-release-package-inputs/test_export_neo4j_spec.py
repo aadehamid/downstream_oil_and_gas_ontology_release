@@ -74,3 +74,40 @@ def test_verify_refuses_different_bytes_without_rewriting(tmp_path, monkeypatch)
         exporter.main()
     assert error.value.code == 1
     assert destination.read_bytes() == expected + b" "
+
+
+def test_staged_spec_requires_exact_package_export(tmp_path, monkeypatch):
+    index = tmp_path / "preview-index.json"
+    index.write_bytes(b"selected preview")
+    calls = []
+
+    def verified_design(bundle, selection, *, preview, require_committed_exporter):
+        calls.append((bundle, selection, preview, require_committed_exporter))
+        return {"schema": "example"}
+
+    monkeypatch.setattr(exporter, "design", verified_design)
+    monkeypatch.setattr(sys, "argv", [
+        "export_neo4j_spec.py", "--release-tree", str(tmp_path), "--index", str(index),
+        "--stage", "--preview",
+    ])
+    assert not exporter.verified_staged(tmp_path, index.read_bytes(), preview=True)
+    exporter.main()
+    assert exporter.verified_staged(tmp_path, index.read_bytes(), preview=True) == {
+        exporter.DESTINATION: exporter.DESTINATION,
+    }
+    assert calls == [(tmp_path, b"selected preview", True, True)] * 2
+    destination = tmp_path / exporter.DESTINATION
+    destination.write_bytes(b"changed")
+    with pytest.raises(ValueError, match="differs from the verified package export"):
+        exporter.verified_staged(tmp_path, index.read_bytes(), preview=True)
+    with pytest.raises(SystemExit):
+        exporter.main()
+    assert destination.read_bytes() == b"changed"
+
+
+def test_staging_refuses_projection_directory_symlink(tmp_path):
+    release = tmp_path / "bundle"
+    release.mkdir()
+    (release / "projection").symlink_to(tmp_path, target_is_directory=True)
+    with pytest.raises(ValueError, match="inside the assembled bundle"):
+        exporter.verified_staged(release, b"index")

@@ -78,6 +78,7 @@ INTAKE_MIGRATIONS = {
 PROJECTION_MIGRATIONS = {
     "business_architecture/ontology/projection/inferred.nt": "projection/offline/inferred.nt",
     "business_architecture/ontology/projection/projection-manifest.json": "projection/offline/indexed-projection.json",
+    "business_architecture/ontology/projection/neo4j-spec.json": "projection/neo4j-spec.json",
 }
 
 
@@ -364,10 +365,12 @@ def verified_projection_targets(release, index_bytes, *, preview):
     scripts = str(HERE.parent / "B72-release-package-inputs")
     sys.path.insert(0, scripts)
     try:
+        from export_neo4j_spec import verified_staged
         from retain_projection_outputs import verified_retained
     finally:
         sys.path.remove(scripts)
-    return verified_retained(release, index_bytes, preview=preview)
+    return (verified_retained(release, index_bytes, preview=preview)
+            | verified_staged(release, index_bytes, preview=preview))
 
 
 def package_alias(row):
@@ -436,8 +439,10 @@ def audit(rows, expected, repo, release=None, release_targets=None, *, source_tr
         if release_name in {RELEASE_INDEX, PREVIEW_INDEX} and old != "release.json":
             findings.append(f"Target is reserved for the predecessor release record: {old} -> {target}")
         projection = PROJECTION_MIGRATIONS.get(old)
-        if release_name.startswith("projection/offline/") and projection != release_name:
-            findings.append(f"Target is reserved for verified offline projection outputs: {old} -> {target}")
+        reserved_projection = (release_name.startswith("projection/offline/")
+                               or release_name in PROJECTION_MIGRATIONS.values())
+        if reserved_projection and projection != release_name:
+            findings.append(f"Target is reserved for verified projection outputs: {old} -> {target}")
         if release_name in {f"intake/{name}" for name in INTAKE_MIGRATIONS} and old != release_name.replace(
                 "intake/", "kpi-intake/", 1):
             findings.append(f"Target is reserved for verified intake outputs: {old} -> {target}")

@@ -21,6 +21,7 @@ Release 1.0 is in development. The [release goal](GOAL.md) defines the checks an
 | `viewer/` and `horoi_viewer/` | The two offline viewers. Horoi's licence and notice sit beside its page. |
 | `intake/` | The browser form, workbook, answer schema, and guides for users and architects. |
 | `projection/offline/` | The retained inference output and its build receipt from the file-only projection run. |
+| `projection/neo4j-spec.json` | The advisory graph design generated from the selected packages and their shapes. |
 | `skills/` | The reusable method, review and operator files selected by the skill-bundle receipt. |
 | Skills source receipt in the migration folder | The pinned source commit, file hashes and modes for the staged skills. The current receipt is marked as a preview. |
 | `APQC-NOTICE.txt` | Attribution and licence notice for the APQC process classification material. |

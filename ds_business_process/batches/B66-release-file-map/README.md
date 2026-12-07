@@ -14,6 +14,8 @@ After the full inventory passes, run it with `--inventory --exclusions-out PATH`
 
 The audit reads skill targets from the assembled bundle. The final map reads the skill receipt from the indexed commit. The bundle carries a matching copy that pins the staged paths, bytes and Git modes.
 
+Stage the [Neo4j graph specification](../../projection/README.md#export-the-neo4j-graph-specification) before auditing the bundle. The audit regenerates the design from the verified package and staged skills, checks the exporter against the source commit, and compares the result with the staged file. Include `jsonschema==4.26.0` in the audit environment.
+
 The package inventory also checks the migrated release files against the source commit named by the index. It compares the ontology and shapes with the committed graphs and checks the packaged ontology's identity, dependency pins and JSON-LD. It replays Core staging from committed code. The staging code in the audit checkout must match the code in the indexed source commit. If it differs, run the audit from a checkout of the indexed commit. It rebuilds the collection catalog from the selected package records. A matching file hash alone does not establish that an artifact came from the declared source.
 
 ## Pending predecessor files

@@ -708,6 +708,7 @@ def test_viewer_migration_requires_a_verified_release_output(tmp_path):
 
 
 @pytest.mark.parametrize("target", ["projection/offline/indexed-projection.json",
+                                    "projection/neo4j-spec.json",
                                     "ds_business_process/intake/kpi-intake-form.xlsx"])
 def test_unrelated_predecessor_cannot_claim_reserved_release_output(tmp_path, target):
     local = tmp_path / target

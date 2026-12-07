@@ -42,6 +42,8 @@ The export uses the shipped projection skill's shape mapping. It records node la
 
 Repeat the command with `--verify` to compare the existing file with a fresh export. Exit status 1 means the files differ. Use the checkout and package selection that produced the file.
 
+To include the design in the release assembly, use `--stage` in place of `--out "$spec_file"`. This writes `projection/neo4j-spec.json` under the bundle directory and refuses to overwrite an existing file. The exporter must match the source commit in the index. Run again with `--stage --verify` to check the staged file. The [file migration audit](../batches/B66-release-file-map/README.md) checks the staged bytes before crediting the predecessor's graph specification.
+
 ## Inspect the package-based run plan
 
 Inspect the plan for the complete package selection. The pin file gives one module and version per line. The commit identifies the source of the assembled selection. Keep the template, generated configuration and outputs in an operator directory outside the checkout and the assembled release. Use a scratch copy of the assembled tree for this inspection. Use Python's `-B` option to avoid writing bytecode files into that copy. [Skill receipt and assembly](../batches/B71-skill-bundle/README.md)
