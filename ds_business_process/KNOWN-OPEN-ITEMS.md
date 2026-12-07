@@ -1,6 +1,6 @@
 # Known open items
 
-Use this working guide with the [operator handout](HANDOUT.md), the [update guide](HOW-TO-UPDATE.md) and the [release acceptance criteria](GOAL.md). Review each report against its source commit and package index before using it for a release decision. The predecessor open-items guides still need verified successors for the remaining operator workflows before their file dispositions are recorded. [Migration evidence and remaining files](batches/B66-release-file-map/README.md)
+Use this guide to check which operator steps and release decisions still need evidence. Review each report against its source commit and package index before using it for a release decision. [Operator handout](HANDOUT.md) · [Update guide](HOW-TO-UPDATE.md) · [Release acceptance criteria](GOAL.md)
 
 ## Release checks and rehearsals
 
@@ -23,13 +23,37 @@ Use this working guide with the [operator handout](HANDOUT.md), the [update guid
 - Review which instructions ran on each platform, which examples received static checks and which checks need a person or external service. Record skipped Windows skill tests and review whether a maintained successor still needs equivalent coverage. Check package changelogs for the applicable known-gap convention. [Command checks and their limits](../scripts/DOC-SNIPPETS.md) · [Skill gaps](registers/skill-gaps.csv)
 - Rebuild both offline viewers and the intake forms after an approved change. Keep active requests with their original pack and selection until the maintainer confirms their transition. Schedule unattended runs, service identities, target plugin changes and any backport through their own decisions. [Check a replacement bundle](HOW-TO-UPDATE.md#check-a-replacement-bundle) · [Decision register](registers/decision-register.md)
 
+### Checks for the target deployment tools
+
+Carry these checks into the deployment runbook as its missing procedures are implemented.
+
+- Verify the bundle and its configuration together before load. Detect inconsistent settings and package bytes after a partial transfer. Keep credentials outside the package and inspect the assembled files before distribution. Test database permissions and the operations the loader can execute. [Package and store checks](batches/B72-release-package-inputs/README.md)
+- Test a failed submission, an interrupted load and a retry. Confirm that a retry either resumes the recorded operation or starts a new one deliberately. Check that a missing or stale store record remains visible. Compare completed loads using content hashes and exact questions. [Store acceptance criteria](GOAL.md)
+- Test a partial reset, a store with other data and a concurrent writer. Confirm that the procedure leaves data outside the release alone. Verify graph identities and the exact edges, including replacement and lineage links. Counts alone cannot detect swapped endpoints. [Store and deployment gaps](#store-and-deployment-gaps)
+- Preserve the original discovery report and validate the kind of each row and the scope of each decision before applying a correction. Exercise failed staging, retry and rollback. Match schema and role mappings against the intended deployment and show why a question returns no rows. Verify those mappings again before a subsequent load. [Update guide](HOW-TO-UPDATE.md)
+- Check that release archives exclude runtime caches and private settings. Record the tool and dependency versions used for the rehearsal. Static checks can confirm that a document mentions an option or uses balanced Cypher syntax. Rehearse the command to prove its behavior. [Command checks](../scripts/DOC-SNIPPETS.md)
+
 ## Intake and modeling gaps
 
 - Confirm deployed systems, roles, domain ownership and responsibility assignments with their maintainer. Classify platform and source-system roles, portfolios and data products against the deployment evidence. Keep local examples in deployment records. [Deployment changes](HOW-TO-UPDATE.md#keep-deployment-changes-with-the-deployment)
 - Use the modeled grain and population for established measures where applicable. Review the catalogue's fields with no ontology target, including domain, quality rule, status, lifecycle and thresholds. Keep these answers in the request until an approved model or deployment record supplies a target. Review certification authority before assigning approval rights. [Intake catalogue](intake/catalogue.toml) · [KPI model](ontology/kpi/README.md)
 - The current checker records completeness and authorization for handoff. Migrating automated proposal, application and release-cut workflows is still open. Name checks find spelling conflicts. Semantic duplicates still need model review. [Intake procedure](intake/README.md) · [Migration evidence](batches/B66-release-file-map/README.md)
 - Review a requested benchmark measure independently of the published price it uses. Document its meaning, population and process placement. Keep an external analytics link as a proposal until its source identifier, filter, business meaning and authority are checked. [Market Data](ontology/market-data/README.md) · [KPI](ontology/kpi/README.md) · [Data Product](ontology/data-product/README.md)
+- Confirm a role or system with the deployment owner before adding, moving or retiring it. Reconcile local form options with the selected ontology. Distinguish platforms from source systems and portfolios from data products. Confirm domain ownership and governance responsibilities. Check dependent modules and any intake requests in progress before replacing a bundle. [Intake pack](intake/README.md) · [Update guide](HOW-TO-UPDATE.md)
 
 ## Remaining ontology decisions
 
 Use the coverage and decision registers for thin areas, dependencies and owner decisions. The source register and competency suite show support for current definitions and relationships. The predecessor ontology open-items guide also records parked scope triggers, business closeout questions and process-map and value-stream gaps. Its file trace is still open. Check conflicting reference and deployment claims with the maintainer of each graph. [Coverage](registers/coverage.md) · [Decision register](registers/decision-register.md) · [Scope review](foundations/scope-review.md) · [Reference and deployment edits](HOW-TO-UPDATE.md#keep-deployment-changes-with-the-deployment)
+
+## Trace to the predecessor operator guide
+
+The pinned predecessor retains the original open-items guide, including its platform-specific evidence and deployment instructions. Use the current checks below for the corresponding 1.0 work. This trace records the guidance migration. Each task closes when its own evidence or decision is recorded. [Predecessor guide at the pinned commit](https://github.com/aadehamid/downstream_oil_and_gas_ontology_release/blob/ddf6b68b614c8ae5cdaeb935fe435562bf2678d0/KNOWN-OPEN-ITEMS.md)
+
+| Predecessor section | Current reference |
+| --- | --- |
+| What has not run yet. What was rehearsed, and what was not. | [Release checks and rehearsals](#release-checks-and-rehearsals) |
+| Questions that wait for a person. | [Intake and modeling gaps](#intake-and-modeling-gaps) and [remaining ontology decisions](#remaining-ontology-decisions) |
+| Limits of this release. | [Release checks and rehearsals](#release-checks-and-rehearsals), [store and deployment gaps](#store-and-deployment-gaps) and [checks for the target deployment tools](#checks-for-the-target-deployment-tools) |
+| The KPI intake pack. Ontology updates to make on the target environment. | [Intake and modeling gaps](#intake-and-modeling-gaps) and [deployment changes](HOW-TO-UPDATE.md#keep-deployment-changes-with-the-deployment) |
+| Gaps in the ontology's content. | [Release checks and rehearsals](#release-checks-and-rehearsals) and [remaining ontology decisions](#remaining-ontology-decisions) |
+| Later, not in this release. | [Store and deployment gaps](#store-and-deployment-gaps) and [remaining ontology decisions](#remaining-ontology-decisions) |

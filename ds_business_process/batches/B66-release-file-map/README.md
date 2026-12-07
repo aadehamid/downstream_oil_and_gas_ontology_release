@@ -39,6 +39,8 @@ Six support files also remain pending. The workspace helper and its test need a 
 
 Compare the root handout and update guide at the frozen predecessor with the workflows below. The working guides cover the preview and local rehearsal. Record their predecessor Markdown and HTML dispositions after the remaining workflows have a verified successor or an approved disposition.
 
+The root open-items guide maps to [Known open items](../../KNOWN-OPEN-ITEMS.md#trace-to-the-predecessor-operator-guide). It traces the earlier platform and deployment limitations to the current operator checks. The separate ontology open-items guide still needs its trace to the current business questions and scope decisions.
+
 | Predecessor task | Working instructions | Remaining work |
 | --- | --- | --- |
 | Set up a workstation and refresh readers' files | [Build a preview](../../HANDOUT.md#assemble-and-check-the-preview), [refresh readers' files](../../HANDOUT.md#refresh-the-files-people-use), [shared intake folders](../../intake/README.md#set-up-a-shared-intake-folder) and [form settings](../../intake/README.md#change-the-form) | Write and rehearse issued-bundle setup, non-admin workstation prerequisites, target-store settings and Databricks sign-in. |
