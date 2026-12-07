@@ -85,9 +85,13 @@ def test_inspection_rejects_different_reference_or_database():
              "databaseContentSha256": "a" * 64, "databaseSchemaSha256": "b" * 64}
     reset.validate_inspection(valid, expected, "projection")
     for change in ({"loadReportSha256": "different"}, {"databaseName": "different"},
+                   {"databaseId": None}, {"databaseId": ""}, {"databaseId": " "},
                    {"databaseContentSha256": "unknown"}, {"totalNodes": 0}, {"matches": False}):
         with pytest.raises(ValueError, match="saved inspection"):
             reset.validate_inspection({**valid, **change}, expected, "projection")
+    del valid["databaseId"]
+    with pytest.raises(ValueError, match="saved inspection"):
+        reset.validate_inspection(valid, expected, "projection")
 
 
 def test_preview_plan_never_reads_login_or_store(monkeypatch, tmp_path):
@@ -113,3 +117,47 @@ def test_worker_outcome_requires_a_confirmable_report(monkeypatch, tmp_path):
         {"refused": "Scope changed."})))
     with pytest.raises(reset.RefusedReset, match="Scope changed"):
         reset.apply(tmp_path, {"action": "reset"})
+
+
+def test_isolated_worker_inspects_in_read_mode_and_refuses_a_different_database(tmp_path):
+    scripts = tmp_path / "skills/ontology-to-lpg/scripts"
+    scripts.mkdir(parents=True)
+    (scripts / "load_verify.py").write_text(
+        'def dump(tx):\n    return [], []\n'
+        'def hash_graph(tx):\n    return "empty-hash", 0, 0, 0\n')
+    (scripts / "neo4j.py").write_text(
+        'from contextlib import nullcontext\n'
+        'from types import SimpleNamespace\n'
+        'READ_ACCESS = "READ"\n'
+        'def unit_of_work(*, timeout):\n'
+        '    assert timeout == 120\n'
+        '    return lambda function: function\n'
+        'class Transaction:\n'
+        '    def run(self, query):\n'
+        '        if query.startswith("CALL db.info()"):\n'
+        '            return SimpleNamespace(single=lambda strict: {"id":"checked-id","name":"checked-name"})\n'
+        '        assert query.startswith(("SHOW CONSTRAINTS", "SHOW INDEXES"))\n'
+        '        return SimpleNamespace(data=list)\n'
+        'class GraphDatabase:\n'
+        '    @staticmethod\n'
+        '    def driver(uri, *, auth, connection_timeout, max_transaction_retry_time):\n'
+        '        assert max_transaction_retry_time == 0 and connection_timeout == 5\n'
+        '        if uri == "refused-connection":\n'
+        '            raise RuntimeError(auth[1])\n'
+        '        def session(*, database, default_access_mode):\n'
+        '            assert default_access_mode == READ_ACCESS\n'
+        '            def execute_read(function, **kwargs):\n'
+        '                return function(Transaction(), **kwargs)\n'
+        '            return nullcontext(SimpleNamespace(execute_read=execute_read))\n'
+        '        return nullcontext(SimpleNamespace(session=session))\n')
+    login = {"NEO4J_URI": "bolt://127.0.0.1:7687", "NEO4J_DATABASE": "checked-name",
+             "NEO4J_USERNAME": "operator", "NEO4J_PASSWORD": "local-fixture-secret"}
+    request = {"login": login, "expected_hash": "empty-hash", "previous": None, "action": "inspect"}
+    report = reset.apply(tmp_path, request)
+    assert report["databaseId"] == "checked-id" and report["totalNodes"] == 0
+    assert "local-fixture-secret" not in json.dumps(report)
+    with pytest.raises(reset.RefusedReset, match="configured Neo4j database"):
+        reset.apply(tmp_path, dict(request, login=dict(login, NEO4J_DATABASE="different-name")))
+    with pytest.raises(reset.UnconfirmedReset, match="did not confirm") as error:
+        reset.apply(tmp_path, dict(request, login=dict(login, NEO4J_URI="refused-connection")))
+    assert "local-fixture-secret" not in str(error.value)

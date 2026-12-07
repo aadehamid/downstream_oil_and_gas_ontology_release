@@ -31,10 +31,10 @@ def inventory(tx, hash_graph, dump):
     reference_hash, reference_nodes, reference_edges, _ = hash_graph(tx)
     nodes, edges = dump(tx)
     counts = Counter(tuple(node["labels"]) for node in nodes)
-    constraints = tx.run("""SHOW CONSTRAINTS YIELD name, type, entityType, labelsOrTypes, properties
-                            RETURN name, type, entityType, labelsOrTypes, properties ORDER BY name""").data()
-    indexes = tx.run("""SHOW INDEXES YIELD name, type, entityType, labelsOrTypes, properties, owningConstraint
-                        RETURN name, type, entityType, labelsOrTypes, properties, owningConstraint ORDER BY name""").data()
+    constraints = tx.run("""SHOW CONSTRAINTS YIELD name, type, entityType, labelsOrTypes, properties, propertyType
+                            RETURN name, type, entityType, labelsOrTypes, properties, propertyType ORDER BY name""").data()
+    indexes = tx.run("""SHOW INDEXES YIELD name, type, entityType, labelsOrTypes, properties, owningConstraint, options
+                        RETURN name, type, entityType, labelsOrTypes, properties, owningConstraint, options ORDER BY name""").data()
     return {
         "databaseId": identity["id"], "databaseName": identity["name"],
         "actualGraphHash": reference_hash, "nodes": reference_nodes, "relationships": reference_edges,
@@ -123,6 +123,7 @@ def is_digest(value):
 def validate_inspection(receipt, expected, name):
     if (not isinstance(receipt, dict) or neo4j_result(receipt, expected) != "current"
             or receipt.get("databaseName") != name
+            or not isinstance(receipt.get("databaseId"), str) or not receipt["databaseId"].strip()
             or not all(is_digest(receipt.get(key)) for key in ("databaseContentSha256", "databaseSchemaSha256"))
             or any(type(receipt.get(total)) is not int or receipt[total] < receipt[reference]
                    for total, reference in (("totalNodes", "nodes"), ("totalRelationships", "relationships")))):
