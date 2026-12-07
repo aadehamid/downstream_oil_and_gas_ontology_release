@@ -166,9 +166,11 @@ try {
   await definitionInput.fill("Revised definition wording for review.");
   await page.locator('[data-question="T9"] input').fill("https://example.com/public-source");
   await page.locator('[data-question="T10"] textarea').fill("Section 2, definitions.");
+  await page.locator('[data-question="T11"] textarea').fill("https://example.com/superseded");
   await definitionInput.fill("");
   await page.locator('[data-question="T9"]').waitFor({ state: "hidden" });
   await page.locator('[data-question="T10"]').waitFor({ state: "hidden" });
+  await page.locator('[data-question="T11"]').waitFor({ state: "hidden" });
   const signOff = page.locator('[data-nav="signoff"] .nav-count');
   const owner = page.locator('[data-signer="ontology-owner"] .signer-required');
   const compatibility = page.locator('[data-question="T8"]');

@@ -140,7 +140,7 @@ def edit_source(checkout, proposal, proposal_digest, approval_digest, decision):
     if str(SKOS.definition) in predicates and evidence is None:
         raise ValueError("A revised definition requires its approved public evidence.")
     if before is None:
-        raise ValueError("Choose a package whose source supports approved alias and informed-process edits.")
+        raise ValueError("Choose a package whose source supports the reviewed term-change register.")
     records.append({"proposal": proposal_digest, "approval": approval_digest, "decision": decision,
                     "subject": proposal["subject"], "changes": proposal["changes"],
                     **({"definitionEvidence": evidence} if evidence is not None else {})})

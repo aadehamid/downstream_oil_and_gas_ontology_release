@@ -209,8 +209,10 @@ For a definition change, enter the source IRI and the page, table or section
 that supports the revision. Use a public bibliography record owned by KPI,
 Core or Party. If the source is new, register and check the publication before
 building the package for the proposal. The reviewer verifies that the cited
-passage supports the new meaning. The patch preserves the locator and adds the
-citation when needed. [Change the owning graph](../HOW-TO-UPDATE.md#change-the-owning-graph)
+passage supports the new meaning. Enter any existing citation IRIs that no
+longer support the measure. The patch preserves the locator, adds the reviewed
+citation when needed and removes only the direct citations you list. It keeps
+the bibliography records and the citations from other subjects. [Change the owning graph](../HOW-TO-UPDATE.md#change-the-owning-graph)
 
 ## Practice with a filled form
 

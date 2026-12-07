@@ -42,11 +42,13 @@ def build(source, cat, selection, intake):
             changes.append(delta(predicate, previous, [proposed]))
 
     evidence = None
-    if rules.values(answers, "T3"):
-        evidence = definition_evidence(source, selection, graph, answers)
+    if any(change["predicate"] == str(SKOS.definition) for change in changes):
+        evidence = definition_evidence(source, selection, graph, measure, answers)
         citation = URIRef(evidence["source"])
-        if (measure, DCTERMS.source, citation) not in graph:
-            changes.append(delta(DCTERMS.source, [], [citation]))
+        removed = {URIRef(value) for value in evidence["superseded"]}
+        added = [] if (measure, DCTERMS.source, citation) in graph else [citation]
+        if removed or added:
+            changes.append(delta(DCTERMS.source, removed, added))
 
     for predicate, add, remove, make_term, read_values in (
         (SKOS.altLabel, "T4", "T5", english, rules.values),
@@ -97,7 +99,7 @@ def build(source, cat, selection, intake):
     }
 
 
-def definition_evidence(source, selection, graph, answers):
+def definition_evidence(source, selection, graph, measure, answers):
     citations = rules.values(answers, "T9")
     locators = rules.values(answers, "T10")
     if len(citations) != 1 or len(locators) != 1 or not citations[0].startswith(("https://", "http://")):
@@ -112,7 +114,10 @@ def definition_evidence(source, selection, graph, answers):
     if len(owners) != 1:
         raise ValueError(f"The definition needs one public bibliography owner in the selected KPI dependencies: {citation}.")
     require_public_bibliography(owners[0], citation)
-    return {"source": str(citation), "locator": locators[0]}
+    superseded = set(rules.values(answers, "T11"))
+    if str(citation) in superseded or not {URIRef(value) for value in superseded} <= set(graph.objects(measure, DCTERMS.source)):
+        raise ValueError("A superseded citation must be an existing measure source other than the proposed source.")
+    return {"source": str(citation), "locator": locators[0], "superseded": sorted(superseded)}
 
 
 def english(value):

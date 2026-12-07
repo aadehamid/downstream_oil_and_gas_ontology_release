@@ -48,10 +48,12 @@ def apply(graph, links, core, ds, path, *, register, party_path=None, rehearsal=
         if not isinstance(changes, list) or not changes:
             raise ValueError("An approved measure term change needs at least one RDF edit.")
         citation = None
+        superseded = set()
+        edited_sources = set()
         if "definitionEvidence" in record:
             if party is None and party_path is not None:
                 party = Graph().parse(party_path, format="turtle")
-            citation = public_citation(record["definitionEvidence"], (graph, core, party))
+            citation, superseded = public_citation(record["definitionEvidence"], (graph, core, party))
         predicates = set()
         for row in changes:
             if not isinstance(row, dict) or set(row) != {"predicate", "remove", "add"}:
@@ -67,8 +69,10 @@ def apply(graph, links, core, ds, path, *, register, party_path=None, rehearsal=
             if predicate == ds.informsProcess:
                 links = edit_links(graph, links, core, ds, measure, decision, removed, added)
             elif predicate == DCTERMS.source:
-                if citation is None or removed or added != {citation}:
-                    raise ValueError("Add only the approved definition source to the measure.")
+                expected_added = set() if citation in previous else {citation}
+                if citation is None or removed != superseded or added != expected_added:
+                    raise ValueError("The citation edits must match the approved definition evidence.")
+                edited_sources = removed
             elif any(not isinstance(term, Literal) or term.language != "en" or not str(term).strip()
                      for term in removed | added):
                 raise ValueError("Measure names, aliases and definitions must be English literals.")
@@ -78,7 +82,8 @@ def apply(graph, links, core, ds, path, *, register, party_path=None, rehearsal=
                 graph.add((measure, predicate, term))
         if SKOS.definition in predicates:
             definitions = set(graph.objects(measure, SKOS.definition))
-            if citation is None or len(definitions) != 1 or (measure, DCTERMS.source, citation) not in graph:
+            if (citation is None or len(definitions) != 1 or (measure, DCTERMS.source, citation) not in graph
+                    or superseded != edited_sources):
                 raise ValueError("A revised definition needs one definition and its approved public citation.")
         elif citation is not None:
             raise ValueError("A definition evidence record needs a revised definition.")
@@ -93,16 +98,21 @@ def apply(graph, links, core, ds, path, *, register, party_path=None, rehearsal=
 
 
 def public_citation(evidence, dependencies):
-    if (not isinstance(evidence, dict) or set(evidence) != {"source", "locator"}
-            or any(not isinstance(value, str) or not value.strip() for value in evidence.values())):
+    if (not isinstance(evidence, dict) or set(evidence) != {"source", "locator", "superseded"}
+            or any(not isinstance(evidence[key], str) or not evidence[key].strip() for key in ("source", "locator"))
+            or not isinstance(evidence["superseded"], list)
+            or any(not isinstance(value, str) or not value.strip() for value in evidence["superseded"])):
         raise ValueError("A definition evidence record needs one public source IRI and its supporting locator.")
     source = URIRef(evidence["source"])
+    superseded = {URIRef(value) for value in evidence["superseded"]}
+    if source in superseded or len(superseded) != len(evidence["superseded"]):
+        raise ValueError("Superseded definition sources must be distinct from each other and from the approved source.")
     owners = [owner for owner in dependencies if owner is not None
               and (source, RDF.type, DCTERMS.BibliographicResource) in owner]
     if len(owners) != 1:
         raise ValueError(f"The definition needs one public bibliography owner in the KPI dependencies: {source}.")
     require_public_bibliography(owners[0], source)
-    return source
+    return source, superseded
 
 
 def terms(values):

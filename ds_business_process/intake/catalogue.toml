@@ -1689,6 +1689,19 @@ feeds = "The page, table or section and what it supports. Keep the review eviden
 fact = []
 
 [[question]]
+id = "T11"
+section = "T"
+text = "Which existing source IRIs no longer support this measure?"
+asked_of = ["data-owner", "architect"]
+type = "list"
+rows = 4
+required = "optional"
+ask_when = [{ question = "T3", answered = true }]
+why = "Keep citations that still support the measure. Remove a citation when its material no longer applies."
+feeds = "Direct measure citations that the proposal removes. The bibliography records and other uses remain available."
+fact = []
+
+[[question]]
 id = "R1"
 section = "R"
 text = "What is the new item called?"

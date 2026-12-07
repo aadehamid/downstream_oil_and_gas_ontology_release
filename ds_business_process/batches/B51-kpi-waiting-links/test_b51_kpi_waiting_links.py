@@ -776,6 +776,9 @@ def test_approved_term_changes_update_graph_and_delivery_rows(tmp_path):
     graph.add((measure, SKOS.prefLabel, rdflib.Literal("Old name", lang="en")))
     graph.add((measure, SKOS.definition, rdflib.Literal("Original definition", lang="en")))
     publication = URIRef("https://example.com/public-measure-method")
+    old_publication = URIRef("https://example.com/superseded-measure-method")
+    graph.add((measure, DCTERMS.source, old_publication))
+    graph.add((old_publication, RDF.type, DCTERMS.BibliographicResource))
     core.add((publication, RDF.type, DCTERMS.BibliographicResource))
     core.add((publication, DCTERMS.title, rdflib.Literal("Synthetic method fixture")))
     core.add((publication, DCTERMS.publisher, rdflib.Literal("Example publisher")))
@@ -797,8 +800,9 @@ def test_approved_term_changes_update_graph_and_delivery_rows(tmp_path):
         {"predicate": str(SKOS.altLabel), "remove": ['"Preferred spelling"@en'], "add": ['"Old name"@en']},
         {"predicate": str(ds.informsProcess), "remove": [old.n3()], "add": [replacement.n3()]},
         {"predicate": str(SKOS.definition), "remove": ['"Original definition"@en'], "add": ['"Updated definition"@en']},
-        {"predicate": str(DCTERMS.source), "remove": [], "add": [publication.n3()]},
-    ], "definitionEvidence": {"source": str(publication), "locator": "Section 2."}}
+        {"predicate": str(DCTERMS.source), "remove": [old_publication.n3()], "add": [publication.n3()]},
+    ], "definitionEvidence": {"source": str(publication), "locator": "Section 2.",
+                               "superseded": [str(old_publication)]}}
     path.write_text(json.dumps([record]), encoding="utf-8")
     with pytest.raises(ValueError, match="requires a rehearsal"):
         apply(rdflib.Graph() + graph, links, core, ds, path, register=register)
@@ -818,9 +822,26 @@ def test_approved_term_changes_update_graph_and_delivery_rows(tmp_path):
     with pytest.raises(ValueError, match="lacks publisher"):
         apply(rdflib.Graph() + graph, links, incomplete_source, ds, path, register=register, rehearsal=True)
 
-    result, decisions = apply(graph, links, core, ds, path, register=register, rehearsal=True)
+    party = rdflib.Graph()
+    process_only = rdflib.Graph() + core
+    for triple in core.triples((publication, None, None)):
+        party.add(triple)
+        process_only.remove(triple)
+    party_path = tmp_path / "party.ttl"
+    party.serialize(party_path, format="turtle")
+    with pytest.raises(ValueError, match="one public bibliography owner"):
+        apply(rdflib.Graph() + graph, links, core, ds, path, register=register, party_path=party_path, rehearsal=True)
+    missing_evidence = {field: value for field, value in record.items() if field != "definitionEvidence"}
+    path.write_text(json.dumps([missing_evidence]), encoding="utf-8")
+    with pytest.raises(ValueError, match="citation edits must match"):
+        apply(rdflib.Graph() + graph, links, process_only, ds, path, register=register, rehearsal=True)
+    path.write_text(json.dumps([record]), encoding="utf-8")
+    result, decisions = apply(graph, links, process_only, ds, path, register=register,
+                              party_path=party_path, rehearsal=True)
     assert (measure, SKOS.definition, rdflib.Literal("Updated definition", lang="en")) in graph
     assert (measure, DCTERMS.source, publication) in graph
+    assert (measure, DCTERMS.source, old_publication) not in graph
+    assert (old_publication, RDF.type, DCTERMS.BibliographicResource) in graph
     assert (publication, RDF.type, DCTERMS.BibliographicResource) not in graph
     assert decisions == ["TRAINING-1"]
     assert set(graph.objects(measure, SKOS.prefLabel)) == {rdflib.Literal("Preferred spelling", lang="en")}
@@ -829,4 +850,4 @@ def test_approved_term_changes_update_graph_and_delivery_rows(tmp_path):
     assert result == [links[0], {**row, "link": "informsProcess", "process": "DSBP-P-000103",
                                   "reason": "Approved measure term change (TRAINING-1)."}]
     with pytest.raises(ValueError, match="does not match the current measure"):
-        apply(graph, result, core, ds, path, register=register, rehearsal=True)
+        apply(graph, result, process_only, ds, path, register=register, party_path=party_path, rehearsal=True)

@@ -101,3 +101,20 @@ def test_later_rename_uses_the_existing_term_change_register(tmp_path):
     relative, _, after = source_patch.edit_source(tmp_path, proposal(), "a" * 64, "b" * 64, "TRAINING-1")
     assert relative == source_patch.TERM_CHANGES
     assert len(json.loads(after)) == 2
+
+
+def test_stage_definition_requires_and_preserves_reviewed_public_evidence(tmp_path):
+    import json
+
+    register = tmp_path / source_patch.TERM_CHANGES
+    register.parent.mkdir(parents=True)
+    register.write_text("[]\n", encoding="utf-8")
+    document = proposal()
+    document["changes"][0]["predicate"] = str(SKOS.definition)
+    with pytest.raises(ValueError, match="requires its approved public evidence"):
+        source_patch.edit_source(tmp_path, document, "a" * 64, "b" * 64, "TRAINING-1")
+    evidence = {"source": "https://example.com/table", "locator": "Table 2, Definition", "superseded": []}
+    document["definitionEvidence"] = evidence
+    relative, _, proposed = source_patch.edit_source(tmp_path, document, "a" * 64, "b" * 64, "TRAINING-1")
+    assert relative == source_patch.TERM_CHANGES
+    assert json.loads(proposed)[0]["definitionEvidence"] == evidence
