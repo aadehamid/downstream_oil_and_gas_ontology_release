@@ -1,4 +1,4 @@
-"""Verify the editable Market Data graph migration from the frozen files."""
+"""Verify the frozen generated Market Data graph and its publication."""
 
 from hashlib import sha256
 import json
@@ -29,6 +29,9 @@ def evidence():
         for path in (WORKING, PUBLISHED, PUBLISHED.replace("market-data.ttl", "manifest.json"))
     ]
     assert sha256(published).hexdigest() == json.loads(manifest)["files"]["market-data.ttl"]
+    header = earlier.splitlines()[:3]
+    assert b"Built by build_market_data.py from regions.csv" in header[1]
+    assert b"Do not edit by hand." in header[2]
     readme = (HERE / "README.md").read_text(encoding="utf-8")
     for path, contents in ((WORKING, earlier), (PUBLISHED, published)):
         assert f"| `{path}` | `{sha256(contents).hexdigest()}` |" in readme
@@ -51,18 +54,17 @@ def verify_graphs(earlier, published, candidate, rows):
     assert module_moved(published, rows, candidate, [], OLD) == []
 
 
-def test_editable_graph_retains_the_predecessor_role(evidence):
-    tools, graphs, rows, candidate = evidence
+def test_frozen_generated_graph_is_contained_in_the_publication(evidence):
+    _, graphs, rows, candidate = evidence
     verify_graphs(*graphs, candidate, rows)
+
+
+def test_frozen_generated_graph_cannot_claim_the_editable_source_disposition(evidence):
+    tools, *_ = evidence
     ledger = PROJECT / "migration/market-data-files.csv"
     selected = [row for row in tools["collect"]([ledger]) if row["path"] == WORKING]
-    assert len(selected) == 1
-    assert tuple(selected[0][key] for key in ("disposition", "kind", "target_path")) == (
-        "migrate-generalized", "generalized", TARGET,
-    )
-    assert "DSBP-DEC-0272" in selected[0]["basis"]
-    _, missing, findings = tools["audit"](selected, {WORKING}, tools["REPO"])
-    assert not missing and not findings
+    assert not any(row["disposition"] == "migrate-generalized" and row["target_path"] == TARGET
+                   for row in selected)
 
 
 def test_check_rejects_noncontained_rdf_at_equal_counts(evidence):
