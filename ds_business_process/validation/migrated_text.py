@@ -170,35 +170,52 @@ class MigratedTextScan:
         rdf = self.rules.rdflib
         graph = rdf.Graph().parse(data=core, format="turtle")
         DCTERMS, OWL, RDF, SKOS = (rdf.namespace.DCTERMS, rdf.namespace.OWL, rdf.namespace.RDF, rdf.namespace.SKOS)
-        ontology = set(graph.subjects(RDF.type, OWL.Ontology))
+        scheme, = graph.subjects(RDF.type, OWL.Ontology)
         sources = self.rules._cited_sources(graph)
-        citations = {
-            (str(notation), str(source))
-            for process, source in graph.subject_objects(DCTERMS.source)
-            if isinstance(source, rdf.URIRef) and source in sources and self.rules._is_url(source)
-            and ontology.intersection(graph.objects(process, SKOS.inScheme))
-            for notation in graph.objects(process, SKOS.notation)
-        }
-        keys = {
-            (address, row["key"])
-            for row in csv.DictReader(StringIO(register.decode("utf-8-sig"), newline=""))
-            for address in (row["address"], *row["also_cited_as"].split())
-            if address
-        }
-        rows = csv.DictReader(StringIO(text, newline=""), strict=True)
-        columns = ["process_id", "relation", "target", "source_key", "source_status", "source_flag"]
-        if rows.fieldnames != columns:
-            raise ValueError("unexpected Core source trace columns")
+        process_ids = {}
+        citations = set()
+        for process, source in graph.subject_objects(DCTERMS.source):
+            if (process, SKOS.inScheme, scheme) not in graph:
+                continue
+            notation = graph.value(process, SKOS.notation, any=False)
+            if notation is None or process_ids.setdefault(str(notation), process) != process:
+                raise ValueError("expected distinct Core process notations")
+            if isinstance(source, rdf.URIRef) and source in sources and self.rules._is_url(source):
+                citations.add((str(notation), str(source)))
+
+        source_columns = ("key", "address", "also_cited_as", "title", "publisher", "version", "issued",
+                          "access_date", "tier", "kind", "listed_in", "status", "flag", "cited_by", "note")
+        keys = set()
+        addresses = {}
+        for row in self._csv_rows(register.decode("utf-8-sig"), source_columns):
+            key = row["key"]
+            if not key.strip() or key in keys:
+                raise ValueError("expected distinct source register keys")
+            keys.add(key)
+            for address in filter(None, (row["address"], *row["also_cited_as"].split())):
+                if address in addresses:
+                    raise ValueError("expected distinct source register addresses")
+                addresses[address] = key
+
+        columns = ("process_id", "relation", "target", "source_key", "source_status", "source_flag")
         count = 0
-        for row in rows:
-            if None in row or None in row.values():
-                raise ValueError("unexpected Core source trace row width")
+        for row in self._csv_rows(text, columns):
             cited = (row["relation"] == "source"
                      and (row["process_id"], row["target"]) in citations
-                     and (row["target"], row["source_key"]) in keys)
-            count += sum(self._company_count(value, citation=cited and name in {"target", "source_key"})
+                     and addresses.get(row["target"]) == row["source_key"])
+            count += sum(self._company_count(value, citation=cited and name == "target")
                          for name, value in row.items())
         return count
+
+    @staticmethod
+    def _csv_rows(text, columns):
+        rows = csv.DictReader(StringIO(text, newline=""), strict=True)
+        if tuple(rows.fieldnames or ()) != columns:
+            raise ValueError("unexpected CSV columns")
+        for row in rows:
+            if None in row or None in row.values():
+                raise ValueError("unexpected CSV row width")
+            yield row
 
     def _value_stream_company_count(self, text):
         def count(value, path):

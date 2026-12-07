@@ -16,7 +16,7 @@ The combined check uses the reference package graphs with no added entailment re
 
 Add `--package-closures` to check each package's shapes against that package and its declared dependencies. The index must list the complete release. A package can pass in the combined check while failing on its own if it uses a term from a package it does not declare.
 
-Use the pinned 1.2 checkout at `ddf6b68` to verify its shipped package history. Run `python -m pytest -q -rs business_architecture/ontology/validation/test_release_package_shapes.py` there with pytest, RDFLib and pySHACL installed. To run only the predecessor inventory tests, add `-k ReleaseInventory` to the command. They check that the archived tree holds the newest and previous versions its inventory requires. It reports a skip for an archive package if that archive's dependency versions are unavailable.
+Use the pinned 1.2 checkout at `ddf6b68` to verify its shipped package history. Run `python -m pytest --noconftest -q -rs business_architecture/ontology/validation/test_release_package_shapes.py` there with pytest, RDFLib and pySHACL installed. This runs the archived-tree inventory checks and the package shape tests together. The inventory requires the newest and previous package versions. A historical package test reports a skip if its dependency versions are unavailable.
 
 ## Controlled values
 

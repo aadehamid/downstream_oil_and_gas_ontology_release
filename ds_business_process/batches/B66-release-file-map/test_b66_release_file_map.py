@@ -157,6 +157,13 @@ def test_legacy_viewer_support_ledger_refuses_a_broken_exclusion(field, value, m
     assert any(finding.startswith(message) for finding in findings)
 
 
+def source_register_rows(*rows):
+    registry = builder.PROJECT / "registers/sources.csv"
+    header = registry.read_text(encoding="utf-8").splitlines()[0]
+    padding = "," * (len(header.split(",")) - 3)
+    return header + "\n" + "".join(f"{key},{address},{aliases}{padding}\n" for key, address, aliases in rows)
+
+
 def test_core_source_trace_exempts_only_the_verified_citation_fields(tmp_path):
     subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
     trace = builder.CORE_TRACE
@@ -183,7 +190,7 @@ def test_core_source_trace_exempts_only_the_verified_citation_fields(tmp_path):
     for name, contents in (
         (trace, header + rows),
         (core, graph),
-        (register, f"key,address,also_cited_as\nmarathon-filing,{address},\npublic-filing,{system},\n"),
+        (register, source_register_rows(("marathon-filing", address, ""), ("public-filing", system, ""))),
     ):
         path = tmp_path / name
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -199,9 +206,40 @@ def test_core_source_trace_exempts_only_the_verified_citation_fields(tmp_path):
     scan = builder.migrated_text_scan()
     committed, _, findings = builder.audit([migration], {"old.csv"}, tmp_path, source_tree=tree, text_scan=scan)
     inventory, _, _ = builder.audit([migration], {"old.csv"}, tmp_path, text_scan=scan)
-    assert committed[0]["company_terms"] == 8
-    assert inventory[0]["company_terms"] == 6
-    assert findings == [f"V5 migrated text (source): {trace}: company_terms=8"]
+    assert committed[0]["company_terms"] == 10
+    assert inventory[0]["company_terms"] == 9
+    assert findings == [f"V5 migrated text (source): {trace}: company_terms=10"]
+
+
+@pytest.mark.parametrize("defect", ["columns", "address", "key", "empty-key", "notation", "ontology"])
+def test_core_source_trace_fails_closed_on_ambiguous_citation_inputs(defect):
+    scan = builder.migrated_text_scan()
+    address = "https://www.sec.gov/Archives/edgar/data/12345/mpc-annual.htm"
+    graph = f"""
+        @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix dct: <http://purl.org/dc/terms/> .
+        <urn:scheme> a owl:Ontology .
+        <urn:process> skos:inScheme <urn:scheme> ; skos:notation "DSBP-P-000001" ;
+            dct:source <{address}> .
+    """
+    register = source_register_rows(("filing", address, ""))
+    if defect == "columns":
+        register = register.replace("key,address,", "key,unknown,")
+    elif defect == "address":
+        register = source_register_rows(("filing", address, ""), ("duplicate", "", address))
+    elif defect == "key":
+        register = source_register_rows(("filing", address, ""), ("filing", "", ""))
+    elif defect == "empty-key":
+        register = source_register_rows(("", address, ""))
+    elif defect == "notation":
+        graph += '<urn:process> skos:notation "DSBP-P-000002" .'
+    else:
+        graph += "<urn:other> a owl:Ontology ."
+    trace = "process_id,relation,target,source_key,source_status,source_flag\n"
+    trace += f"DSBP-P-000001,source,{address},filing,read,\n"
+    with pytest.raises(ValueError, match="could not verify the Core source trace"):
+        scan(builder.CORE_TRACE, trace.encode(), core_trace_inputs=(graph, register.encode()))
 
 
 def test_text_scan_applies_rdf_citation_and_example_rules():
