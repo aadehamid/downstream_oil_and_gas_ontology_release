@@ -1,59 +1,18 @@
 """Bind vocabulary definitions to public evidence and prepare reviewed source files."""
 
-from collections import defaultdict
-import csv
-from hashlib import sha256
-import io
-import json
 from pathlib import Path
-from zipfile import ZipFile, ZipInfo
 
 from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import DCTERMS, OWL, RDF, SKOS, XSD
 
-from ds_business_process.intake import approval, build_picklists
-from ds_business_process.validation.dsbp_checks import DSBP, require_public_bibliography
+from ds_business_process.intake import module_source
+from ds_business_process.validation.dsbp_checks import DSBP
 
 
 def evidence_for(source, selection, proposal, raw):
     """Resolve proof for the scheme and exactly the terms in this proposal."""
-    author = json.loads(raw, object_pairs_hook=approval.unique_fields)
-    if (not isinstance(author, dict) or set(author) != {"format", "definitions"}
-            or type(author["format"]) is not int or author["format"] != 1
-            or not isinstance(author["definitions"], dict)):
-        raise ValueError("Use a format 1 vocabulary evidence record with a definitions object.")
-    definitions = author["definitions"]
     targets = {"@scheme", *(term["key"] for term in proposal["terms"])}
-    if definitions.keys() != targets:
-        raise ValueError("Supply one evidence record for @scheme and every proposed term key.")
-    for record in definitions.values():
-        if (not isinstance(record, dict) or set(record) != {"source", "locator"}
-                or any(not isinstance(value, str) or not value.strip() or value != value.strip()
-                       for value in record.values())):
-            raise ValueError("Every vocabulary definition needs a public source IRI and a source locator.")
-
-    citations = {URIRef(record["source"]) for record in definitions.values()}
-    owners = defaultdict(list)
-    for package in selection["inputs"]:
-        graph = build_picklists.read_graph(source, package)
-        for citation in citations:
-            if (citation, RDF.type, DCTERMS.BibliographicResource) in graph:
-                owners[citation].append((package["module"], graph))
-    bibliography = {}
-    for citation in sorted(citations):
-        if len(owners[citation]) != 1:
-            raise ValueError(f"Choose one selected bibliography owner for {citation}.")
-        (owner, graph), = owners[citation]
-        require_public_bibliography(graph, citation)
-        if (citation, OWL.deprecated, None) in graph:
-            raise ValueError(f"Choose a current bibliography record for {citation}.")
-        bibliography[str(citation)] = owner
-    return {
-        "sha256": sha256(raw).hexdigest(),
-        "definitions": {key: {**record, "sourceOwner": bibliography[record["source"]]}
-                        for key, record in definitions.items()},
-        "requires": {owner: selection["versions"][owner] for owner in sorted(set(bibliography.values()))},
-    }
+    return module_source.bind_evidence(source, selection, raw, field="definitions", targets=targets)
 
 
 def model(proposal):
@@ -122,34 +81,8 @@ def source_archive(document, plan_bytes, approval_bytes, decision):
     actual = sorted([str(value) if value is not None else "" for value in row] for row in graph.query(query))
     if actual != expected:
         raise ValueError("The vocabulary question answers differ from the reviewed definitions and hierarchy.")
-    records = {
-        "format": 1,
-        "scope": "rehearsal" if document["selection"]["preview"] else "reference",
-        "decision": decision,
-        "selection": document["selection"],
-        "requires": proposal["evidence"]["requires"],
-    }
-    def as_json(value):
-        return json.dumps(value, sort_keys=True, indent=2, ensure_ascii=False) + "\n"
-
-    answers = io.StringIO()
-    writer = csv.writer(answers, lineterminator="\n")
-    writer.writerow(["term", "name", "broader", "definition"])
-    writer.writerows(actual)
-    key = proposal["module"]
-    # Sorted N-Triples is valid Turtle and has stable bytes for this graph, which has no blank nodes.
-    triples = sorted(graph.serialize(format="nt").splitlines())
-    files = {
-        f"{key}.ttl": "\n".join(triples) + "\n",
-        f"{key}-shapes.ttl": shapes,
-        "vocabulary.rq": query,
-        "expected.csv": answers.getvalue(),
-        "source-selection.json": as_json(records),
-        "proposal.json": plan_bytes,
-        "approval.json": approval_bytes,
-    }
-    archive_bytes = io.BytesIO()
-    with ZipFile(archive_bytes, "w") as archive:
-        for name, content in sorted(files.items()):
-            archive.writestr(ZipInfo(name), content)
-    return archive_bytes.getvalue()
+    return module_source.archive_source(
+        document, graph, shapes, query, ["term", "name", "broader", "definition"], actual,
+        query_name="vocabulary.rq", requires=proposal["evidence"]["requires"],
+        plan=plan_bytes, approval=approval_bytes, decision=decision,
+    )

@@ -463,8 +463,30 @@ item in the property's range.
 
 Use `--verify-reference-table "$plan"` with the same inputs to compare the
 saved proposal. Add `--approval "$approval"` to verify the decision and the
-three required signers. Use the reviewed plan in the
-[module registration procedure](../ontology/MODULES.md#register-an-approved-module).
+three required signers.
+
+## Stage reference-table source files
+
+Add `--reference-table-evidence "$evidence"` before saving the proposal
+for approval. In the evidence JSON, use `format` with value `1` and
+an `items` object keyed by the proposed item identifiers. Give each key
+a public bibliography `source` IRI from the selected packages and a
+`locator`. Review the located passages with the proposed rows.
+
+Verify the saved proposal with the same evidence file and approval.
+Add `--stage-reference-table-source "$archive"` and include
+`--with pyshacl==0.40.2` in the uv dependencies. Use a new local ZIP file
+outside the source, package and intake pack. The command checks new rows
+against the exact package shapes and compares the query results with the
+proposal. The ZIP contains the table, shapes, query, expected answers and
+review records.
+
+A class with a fixed allowed list needs a decision by its owning module
+before it can accept new entries. The sample Product form demonstrates
+intake. The current Party shape limits that class to its named products
+and refuses the sample's proposed additions. Follow the
+[module registration procedure](../ontology/MODULES.md#register-an-approved-module)
+for source files that pass the checks.
 
 ## Practice with a filled form
 

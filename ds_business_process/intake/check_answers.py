@@ -24,7 +24,7 @@ def run(file, source, index, pack, *, form=None, preview=False, deployment=None,
 
 def check_request(file, source, index, pack, *, form=None, preview=False, deployment=None, settings=None,
                   capture=False, plan=False, bind_deployment=False, authoring=None, core_plan=False, vocabulary_plan=False, vocabulary_evidence=None,
-                  reference_table_plan=False):
+                  reference_table_plan=False, reference_table_evidence=None):
     """Check the answers and retain the exact inputs used for a proposal review."""
     verifier = build_picklists.package_index()
     settings_content = render_pack.read_settings(source, pack, settings)
@@ -95,14 +95,22 @@ def check_request(file, source, index, pack, *, form=None, preview=False, deploy
     if reference_table_plan:
         from ds_business_process.intake import reference_table_plan as reference_table
 
-        document["proposal"] = reference_table.build(source, cat, data, intake)
+        proposal = reference_table.build(source, cat, data, intake)
+        if reference_table_evidence is not None:
+            from ds_business_process.intake import reference_table_source
+
+            proposal["evidence"] = reference_table_source.evidence_for(
+                source, data, proposal, verifier.read_operator_file(reference_table_evidence)
+            )
+        document["proposal"] = proposal
     return report, document
 
 
 def record_file(args, destination, document, *, verify, description):
     """Save a review record once, or compare it with the current checked inputs."""
     verifier = build_picklists.package_index()
-    operator_inputs = (args.settings, args.deployment, args.authoring, args.vocabulary_evidence)
+    operator_inputs = (args.settings, args.deployment, args.authoring, args.vocabulary_evidence,
+                       args.reference_table_evidence)
     protected = [args.file, args.index, *(path for path in operator_inputs if path is not None)]
     for root in (args.source, args.pack, HERE.parents[1]):
         verifier.protect_output_paths([destination], protected, root)
@@ -154,6 +162,15 @@ def record_file(args, destination, document, *, verify, description):
                 write_new_file(verifier, patch, vocabulary_registration.build_patch(
                     args.source, args.index, document, content, approval_bytes, decision
                 ), "vocabulary registration patch")
+            if args.stage_reference_table_source is not None:
+                from ds_business_process.intake import reference_table_source
+
+                archive = args.stage_reference_table_source
+                for root in (args.source, args.pack, HERE.parents[1]):
+                    verifier.protect_output_paths([archive], [*protected, destination, args.approval], root)
+                write_new_file(verifier, archive, reference_table_source.source_archive(
+                    args.source, args.index, document, content, approval_bytes, decision
+                ), "reference-table source archive")
             return f"Approval record {decision} matches"
         return "Verified"
 
@@ -274,7 +291,10 @@ def main(argv=None, *, prog=None):
     output.add_argument("--verify-reference-table", type=Path, help="Rebuild and compare a saved reference-table proposal.")
     parser.add_argument("--authoring", type=Path, help="Author evidence for a new measure plan.")
     parser.add_argument("--vocabulary-evidence", type=Path, help="Public sources and locators for vocabulary definitions.")
+    parser.add_argument("--reference-table-evidence", type=Path, help="Public sources and locators for table items.")
     vocabulary_output = parser.add_mutually_exclusive_group()
+    vocabulary_output.add_argument("--stage-reference-table-source", type=Path,
+                                   help="Build a source archive from a verified reference-table proposal.")
     vocabulary_output.add_argument("--stage-vocabulary-source", type=Path,
                                    help="Build a source archive from a verified vocabulary plan.")
     vocabulary_output.add_argument("--stage-vocabulary-registration", type=Path,
@@ -303,6 +323,12 @@ def main(argv=None, *, prog=None):
                               ("--stage-vocabulary-registration", args.stage_vocabulary_registration)):
         if requested is not None and not (args.verify_new_vocabulary and args.approval and args.vocabulary_evidence):
             parser.error(f"{option} requires --verify-new-vocabulary, --approval and --vocabulary-evidence")
+    if args.reference_table_evidence is not None and table_plan is None:
+        parser.error("--reference-table-evidence requires a reference-table proposal option")
+    if args.stage_reference_table_source is not None and not (
+        args.verify_reference_table and args.approval and args.reference_table_evidence
+    ):
+        parser.error("--stage-reference-table-source requires --verify-reference-table, --approval and --reference-table-evidence")
     if args.approval is not None and not (args.verify_term_change or args.verify_new_measure
                                          or args.verify_core_process_map or args.verify_new_vocabulary or args.verify_reference_table):
         parser.error("--approval requires --verify-term-change, --verify-new-measure, "
@@ -329,7 +355,8 @@ def main(argv=None, *, prog=None):
                                         authoring=args.authoring, core_plan=core_plan is not None,
                                         vocabulary_plan=vocabulary_plan is not None,
                                         vocabulary_evidence=args.vocabulary_evidence,
-                                        reference_table_plan=table_plan is not None)
+                                        reference_table_plan=table_plan is not None,
+                                        reference_table_evidence=args.reference_table_evidence)
         if vocabulary_plan is not None:
             description = "vocabulary proposal"
         elif table_plan is not None:
@@ -372,6 +399,8 @@ def main(argv=None, *, prog=None):
                 print(f"Saved the vocabulary source archive as {args.stage_vocabulary_source.name}.")
             if args.stage_vocabulary_registration is not None:
                 print(f"Saved the vocabulary registration patch as {args.stage_vocabulary_registration.name}.")
+            if args.stage_reference_table_source is not None:
+                print(f"Saved the reference-table source archive as {args.stage_reference_table_source.name}.")
         elif verify:
             noun = "request" if description == "checked request" else description
             print(f"The saved {noun} could not be verified because the form is incomplete.")

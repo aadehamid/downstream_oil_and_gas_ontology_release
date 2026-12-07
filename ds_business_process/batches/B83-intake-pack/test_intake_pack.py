@@ -965,3 +965,41 @@ def test_reference_table_checks_rdf_datatype_lexical_values(invalid, valid, data
     typed_value(valid, iri)
     with pytest.raises(ValueError, match="not valid"):
         typed_value(invalid, iri)
+
+
+def test_reference_table_staging_checks_the_selected_class_shapes(monkeypatch):
+    from io import BytesIO
+    from zipfile import ZipFile
+
+    from rdflib import Graph, Namespace
+    from rdflib.collection import Collection
+    from rdflib.namespace import DCTERMS, RDF, SH, SKOS
+
+    from ds_business_process.intake import reference_table_source
+
+    example = Namespace("https://example.org/reference/")
+    data = Graph()
+    data.add((example.source, RDF.type, DCTERMS.BibliographicResource))
+    shapes = Graph()
+    shapes.add((example.shape, SH.targetClass, example.Product))
+    evidence = {"items": {"one": {"source": str(example.source)}}, "requires": {"core": "1.0.0"}}
+    proposal = {
+        "module": "example-table", "title": "Example table", "description": "Products for this test.",
+        "class": str(example.Product), "requires": {"party": "1.0.0"}, "evidence": evidence,
+        "columns": [{"id": str(SKOS.definition), "kind": "text"}],
+        "items": [{"key": "one", "name": "One", "values": ["A definition for the test item."]}],
+    }
+    document = {"selection": {"preview": True}, "proposal": proposal}
+    monkeypatch.setattr(reference_table_source, "selected_graphs", lambda *_: (data, shapes))
+    records = (None, None, document, b"example plan", b"example approval", "TRAINING-1")
+    content = reference_table_source.source_archive(*records)
+    assert content == reference_table_source.source_archive(*records)
+    with ZipFile(BytesIO(content)) as archive:
+        assert "reference-table.rq" in archive.namelist()
+        assert b"One,A definition for the test item." in archive.read("expected.csv")
+        assert json.loads(archive.read("source-selection.json"))["requires"] == {"core": "1.0.0", "party": "1.0.0"}
+
+    shapes.add((example.shape, SH["in"], example.allowed))
+    Collection(shapes, example.allowed, [example.existing])
+    with pytest.raises(ValueError, match="violates the selected shapes"):
+        reference_table_source.source_archive(*records)
