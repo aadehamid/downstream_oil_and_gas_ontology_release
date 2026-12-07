@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(sys.argv[1]).parent))
 sys.path.insert(0, str(Path.cwd() / 'skills/ontology-to-lpg/scripts'))
 from load_verify import hash_graph
 from neo4j import GraphDatabase
-from neo4j_model_lifecycle import rehearse
+from neo4j_model_lifecycle import ModelRehearsalError, rehearse
 
 inputs = json.load(sys.stdin)
 address, auth = inputs['login']
@@ -27,8 +27,11 @@ try:
         with driver.session(database='neo4j') as session:
             result = rehearse(session, *inputs['plans'], database_id=inputs['database_id'],
                               reference_hash=inputs['reference_hash'], observe_reference=hash_graph)
+except ModelRehearsalError as error:
+    print(json.dumps({"error": str(error)}))
+    sys.exit(1)
 except Exception as error:
-    print(type(error).__name__, file=sys.stderr)
+    print(json.dumps({"error": type(error).__name__}))
     sys.exit(1)
 print(json.dumps(result))
 """
@@ -54,8 +57,10 @@ def rehearse_models(scratch, plans, logins, database_ids, reference_hash):
         result = subprocess.run([sys.executable, "-I", "-B", "-c", WORKER, str(Path(__file__).resolve())],
                                 cwd=scratch, input=json.dumps(inputs), capture_output=True, text=True)
         if result.returncode:
-            error_type = result.stderr.strip().splitlines()[-1:]
-            detail = error_type[0] if error_type and error_type[0].isidentifier() else "worker error"
-            raise ValueError(f"The {role} Neo4j model rehearsal failed ({detail}).")
+            try:
+                detail = json.loads(result.stdout)["error"]
+            except (ValueError, KeyError, TypeError):
+                detail = "No diagnostic was returned."
+            raise ValueError(f"The {role} Neo4j model rehearsal failed. {detail}")
         reports[role] = {"database_id": database_ids[role], **json.loads(result.stdout)}
     return reports

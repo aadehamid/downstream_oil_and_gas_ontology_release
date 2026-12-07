@@ -22,7 +22,8 @@ RETURN source.uri AS s, type(edge) AS t, target.uri AS o,
 READ_MARKERS = """
 MATCH (marker:LogicalModelMarker)
 OPTIONAL MATCH (marker)-[edge]-()
-RETURN labels(marker) AS labels, properties(marker) AS props, count(edge) AS linked
+WITH marker, count(edge) AS linked
+RETURN labels(marker) AS labels, properties(marker) AS props, linked
 """
 
 CREATE_EDGES = """
@@ -34,6 +35,10 @@ CREATE (source)-[edge:$(row.t)]->(target)
 SET edge = row.p
 RETURN count(edge) AS made
 """
+
+
+class ModelRehearsalError(ValueError):
+    """A model rehearsal condition safe to include in the operator report."""
 
 
 def encode(value):
@@ -83,10 +88,10 @@ def matches(observed, plan):
 def confirm_reference(tx, database_id, reference_hash, observe_reference):
     actual_id = tx.run("CALL db.info() YIELD id RETURN id").single(strict=True)["id"]
     if actual_id != database_id:
-        raise ValueError("Neo4j database identity differs from the selected rehearsal.")
+        raise ModelRehearsalError("Neo4j database identity differs from the selected rehearsal.")
     actual_hash, _, _, _ = observe_reference(tx)
     if actual_hash != reference_hash:
-        raise ValueError("Neo4j reference projection differs from the verified selection.")
+        raise ModelRehearsalError("Neo4j reference projection differs from the verified selection.")
 
 
 def operate(tx, action, plan, *, database_id, reference_hash, observe_reference, previous=None):
@@ -96,9 +101,9 @@ def operate(tx, action, plan, *, database_id, reference_hash, observe_reference,
     rollback. The reference hash covers only Resource nodes and their links.
     """
     if action not in {"check", "load", "replace", "reset"}:
-        raise ValueError(f"Unknown model operation {action!r}.")
+        raise ModelRehearsalError(f"Unknown model operation {action!r}.")
     if (action == "replace") != (previous is not None):
-        raise ValueError("Replacement requires exactly one verified previous overlay.")
+        raise ModelRehearsalError("Replacement requires exactly one verified previous overlay.")
     confirm_reference(tx, database_id, reference_hash, observe_reference)
     before = observe(tx)
     current = matches(before, plan)
@@ -110,11 +115,11 @@ def operate(tx, action, plan, *, database_id, reference_hash, observe_reference,
     if before["empty"] and action == "reset":
         return {"changed": False, "state": "empty", **before}
     if action == "load" and not before["empty"]:
-        raise ValueError("First model load requires an empty overlay.")
+        raise ModelRehearsalError("First model load requires an empty overlay.")
     if action == "replace" and not matches(before, previous):
-        raise ValueError("Replacement requires the previous overlay to match.")
+        raise ModelRehearsalError("Replacement requires the previous overlay to match.")
     if action == "reset" and not current:
-        raise ValueError("Reset requires the overlay to match.")
+        raise ModelRehearsalError("Reset requires the overlay to match.")
 
     # Use DELETE rather than DETACH DELETE for nodes. Any remaining links
     # prevent the transaction from committing.
@@ -132,30 +137,30 @@ def operate(tx, action, plan, *, database_id, reference_hash, observe_reference,
                rows=plan["nodes"]).consume()
         made = tx.run(CREATE_EDGES, rows=plan["edges"]).single(strict=True)["made"]
         if made != len(plan["edges"]):
-            raise ValueError("Model relationships have a missing or ambiguous endpoint.")
+            raise ModelRehearsalError("Model relationships have a missing or ambiguous endpoint.")
         tx.run("CREATE (marker:LogicalModelMarker) SET marker = $props", props=marker(plan)).consume()
 
     after = observe(tx)
     confirm_reference(tx, database_id, reference_hash, observe_reference)
     if action == "reset":
         if not after["empty"]:
-            raise ValueError("Model reset did not clear the overlay.")
+            raise ModelRehearsalError("Model reset did not clear the overlay.")
         return {"changed": True, "state": "empty", **after}
     if not matches(after, plan):
-        raise ValueError("Neo4j model content differs from the verified plan.")
+        raise ModelRehearsalError("Neo4j model content differs from the verified plan.")
     return {"changed": True, "state": "current", **after}
 
 
 def rehearse(session, initial, replacement, **scope):
     """Exercise the verified overlay against a caller-provisioned disposable store."""
     if marker(initial) == marker(replacement):
-        raise ValueError("Use two different reviewed model selections for replacement.")
+        raise ModelRehearsalError("Use two different reviewed model selections for replacement.")
 
     def step(mode, selection, state, changed, **previous):
         run = session.execute_read if mode == "check" else session.execute_write
         report = run(operate, mode, selection, **scope, **previous)
         if report["state"] != state or report["changed"] != changed:
-            raise ValueError(f"Model rehearsal {mode} did not reach the required state.")
+            raise ModelRehearsalError(f"Model rehearsal {mode} did not reach the required state.")
         return report
 
     def refuse(mode, selection, reason, **previous):
@@ -165,14 +170,28 @@ def rehearse(session, initial, replacement, **scope):
             if str(error) == reason:
                 return
             raise
-        raise ValueError(f"Model rehearsal {mode} accepted a mismatched overlay.")
+        raise ModelRehearsalError(f"Model rehearsal {mode} accepted a mismatched overlay.")
 
-    evidence = {
-        "initial_check": step("check", initial, "empty", False),
+    evidence = {"initial_check": step("check", initial, "empty", False)}
+    edge = next((row for row in initial["edges"] if row["ontology"]), None)
+    if edge:
+        absent = "urn:dsbp:rehearsal:missing-model-target"
+        dangling = {**initial, "edges": [*initial["edges"], {**edge, "o": absent}]}
+        refuse("load", dangling, "Model relationships have a missing or ambiguous endpoint.")
+        evidence["check_after_rolled_back_load"] = step("check", initial, "empty", False)
+    evidence.update({
         "load": step("load", initial, "current", True),
         "repeat_load": step("load", initial, "current", False),
         "changed_selection": step("check", replacement, "different", False),
-    }
+    })
+    with session.begin_transaction() as tx:
+        tx.run("CREATE (marker:LogicalModelMarker) SET marker = $props", props=marker(initial)).consume()
+        try:
+            evidence["duplicate_marker_check"] = operate(tx, "check", initial, **scope)
+            if evidence["duplicate_marker_check"]["state"] != "different":
+                raise ModelRehearsalError("Model rehearsal did not detect a duplicate marker.")
+        finally:
+            tx.rollback()
     refuse("reset", replacement, "Reset requires the overlay to match.")
     evidence["replace"] = step("replace", replacement, "current", True, previous=initial)
     evidence["repeat_replace"] = step("replace", replacement, "current", False, previous=initial)
