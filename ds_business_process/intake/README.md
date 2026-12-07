@@ -180,6 +180,26 @@ decision and signers through the project's approval procedure. Keep the
 approval record with the plan and restrict access as you do for the filled form.
 [Decision and change procedure](../HOW-TO-UPDATE.md#change-the-owning-graph)
 
+## Stage a source patch for a measure rename
+
+For a plan that changes one measure label, add `--stage-source-patch "$patch"`
+to the command with `--verify-term-change "$plan" --approval "$approval"`.
+Include `--with pyshacl==0.40.2 --with pyyaml==6.0.3` in the uv dependencies.
+Use a new patch file outside the checkout and bundle. The local checkout must
+hold the Git commit recorded in the plan.
+
+The command rebuilds the selected package from that commit and rehearses the
+edit in a private source copy. It gives you a Git patch when the rebuilt KPI
+graph matches the approved label change. The patch includes the source table
+and the affected generated files. Its header gives the source commit, proposal
+digest and scope. Review the patch and check it with
+`git apply --check "$patch"` in an isolated checkout of the selected commit.
+Use the project's decision and change procedure before applying the patch.
+Use a patch for a marked preview in a disposable checkout for rehearsal.
+
+For a definition, alias or process-link change, use the graph change procedure
+with the verified plan. [Change the owning graph](../HOW-TO-UPDATE.md#change-the-owning-graph)
+
 ## Practice with a filled form
 
 Run the same check on any of these JSON files. The requests, source descriptions

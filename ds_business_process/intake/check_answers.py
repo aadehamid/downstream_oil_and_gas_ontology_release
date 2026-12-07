@@ -83,9 +83,25 @@ def record_file(args, destination, document, *, verify, description):
             decision = approval.verify(verifier.read_operator_file(args.approval), content,
                                        preview=document["selection"]["preview"], route=proposal["route"],
                                        signoff_roles=proposal["signOffStatements"])
+            if args.stage_source_patch is not None:
+                from ds_business_process.intake import source_patch
+
+                patch = args.stage_source_patch
+                for root in (args.source, args.pack, HERE.parents[1]):
+                    verifier.protect_output_paths([patch], [*protected, destination, args.approval], root)
+                if patch.exists():
+                    raise ValueError("The source patch already exists. Choose a new file.")
+                write_new_file(verifier, patch,
+                               source_patch.build_patch(args.source, args.index, document, sha256(content).hexdigest()),
+                               "source patch")
             return f"Approval record {decision} matches"
         return "Verified"
 
+    write_new_file(verifier, destination, content, description)
+    return "Saved"
+
+
+def write_new_file(verifier, destination, content, description):
     directory = verifier.operator_directory(destination.parent)
     target = directory / destination.name
     temporary = None
@@ -99,7 +115,6 @@ def record_file(args, destination, document, *, verify, description):
     finally:
         if temporary is not None:
             temporary.unlink(missing_ok=True)
-    return "Saved"
 
 
 def report_path(file, form):
@@ -151,10 +166,13 @@ def main(argv=None, *, prog=None):
     output.add_argument("--propose-term-change", type=Path, help="Save the RDF changes proposed by a term-change form.")
     output.add_argument("--verify-term-change", type=Path, help="Rebuild and compare a saved term change plan.")
     parser.add_argument("--approval", type=Path, help="Check an approval record against --verify-term-change.")
+    parser.add_argument("--stage-source-patch", type=Path, help="Rebuild an approved measure rename into a Git patch.")
     parser.add_argument("--preview", action="store_true", help="Use a marked preview index.")
     args = parser.parse_args(argv)
     if args.approval is not None and args.verify_term_change is None:
         parser.error("--approval requires --verify-term-change")
+    if args.stage_source_patch is not None and args.approval is None:
+        parser.error("--stage-source-patch requires --approval and --verify-term-change")
     try:
         plan = args.propose_term_change or args.verify_term_change
         receipt = args.checked_request or args.verify_request or plan
@@ -172,6 +190,8 @@ def main(argv=None, *, prog=None):
             print(f"Saved the report as {saved.name}.")
         if result:
             print(f"{result} the {description} as {receipt.name}.")
+            if args.stage_source_patch is not None:
+                print(f"Saved the rebuilt source patch as {args.stage_source_patch.name}.")
         elif verify:
             noun = "term change plan" if plan is not None else "request"
             print(f"The saved {noun} could not be verified because the form is incomplete.")
