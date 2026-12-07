@@ -1194,7 +1194,7 @@
                         "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000348",
                         "level": 5,
                         "name": "Manage Environmental Compliance Credits",
-                        "description": "Run the lifecycle of the compliance credits of each fuel program, such as RINs under the United States' Renewable Fuel Standard or credits under a low carbon fuel standard: determine the compliance obligation, generate credits with qualifying fuel, buy, sell and transfer them, and retire them to show compliance."
+                        "description": "Manage compliance credits under the applicable fuel program. Determine the obligation, generate credits for eligible fuels or activities, buy, sell or transfer them as permitted, and apply them according to the program to show compliance."
                       },
                       {
                         "id": "DSBP-P-000349",
