@@ -56,7 +56,8 @@ def build(source, cat, selection, intake):
                     raise ValueError("An added alias repeats the wording of an existing alias.")
             changes.append(delta(predicate, removed, added))
 
-    if {str(label) for label in preferred} & {str(label) for label in aliases}:
+    label_changes = any(item["predicate"] in {str(SKOS.prefLabel), str(SKOS.altLabel)} for item in changes)
+    if label_changes and {str(label) for label in preferred} & {str(label) for label in aliases}:
         raise ValueError("The proposed preferred label also occurs as an alias.")
     if not changes:
         raise ValueError("The request produces no change to the selected KPI graph.")
@@ -65,13 +66,14 @@ def build(source, cat, selection, intake):
         raise ValueError("Removing an informed-process link changes an existing answer. Revise T8.")
     if compatibility != ["yes"]:
         route = "major"
-    elif any(item["add"] and item["predicate"] in {str(SKOS.altLabel), str(DS.informsProcess)} for item in changes):
+    elif any(item["predicate"] in {str(SKOS.altLabel), str(DS.informsProcess)} for item in changes):
         route = "minor"
     statements = {}
     for signer in cat.signers(intake.form):
         key = signer["id"]
         entry = intake.sign_offs.get(key, {})
-        if entry.get("name", "").strip() and entry.get("date", "").strip():
+        if isinstance(entry, dict) and all(isinstance(entry.get(field), str) and entry[field].strip()
+                                           for field in ("name", "date")):
             statements[key] = cat.meaning(signer, intake.form)
         elif cat.is_needed(signer, intake.form, answers):
             raise ValueError(f"The term change needs the {cat.roles[signer['role']]['short']} sign-off.")

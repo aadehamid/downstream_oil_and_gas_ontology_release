@@ -148,7 +148,8 @@ remove and add. Read the statements with the measure's current definition and
 check the effects on competency answers and integrations.
 
 The plan gives a patch, minor or major route. An added alias or informed-process
-link is minor when existing answers remain correct. Removing an informed-process
+link is minor when existing answers remain correct. Removing an alias is also
+minor if existing answers remain correct. Removing an informed-process
 link changes an existing competency answer. Choose No or Not sure on the
 compatibility question. A negative or uncertain answer makes the route major
 and requires the Ontology Owner's sign-off. Check the route with the reviewer before editing the graph.
@@ -170,7 +171,7 @@ exact approval words in a JSON file in the operator directory. Use these fields.
 | `scope` | `reference` for an unmarked package or `rehearsal` for a marked preview. |
 | `proposalSha256` | The SHA-256 of the saved plan file, including its formatting. |
 | `decision` | The project decision ID for a reference change, or a training ID such as `TRAINING-1` for a rehearsal. |
-| `signatures` | An object keyed by `data-owner` and `architect`. For a major change, include `ontology-owner`. Each entry has `name`, `date` in YYYY-MM-DD form and `words` as approved. |
+| `signatures` | An object keyed by the roles listed in the plan. The plan requires `data-owner` and `architect`, and adds `ontology-owner` for a major change. Use exactly the roles shown. Each entry has `name`, `date` in YYYY-MM-DD form and `words` as approved. |
 
 Add `--approval "$approval"` to the command with `--verify-term-change "$plan"`.
 The checker verifies that the plan can be regenerated and that the record

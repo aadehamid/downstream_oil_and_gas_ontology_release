@@ -95,7 +95,7 @@ def test_cli_plans_and_verifies_actual_removed_and_added_rdf(tmp_path, capsys, p
     signed = approvals(saved, major=True)
     record.write_text(json.dumps(signed), encoding="utf-8")
     assert intake_main([*verify, "--approval", str(record)]) == 0
-    assert "Verified approval record DSBP-DEC-9999" in capsys.readouterr().out
+    assert "Approval record DSBP-DEC-9999 matches" in capsys.readouterr().out
     signed["signatures"].pop("ontology-owner")
     record.write_text(json.dumps(signed), encoding="utf-8")
     with pytest.raises(SystemExit) as incomplete:
@@ -192,10 +192,10 @@ def approvals(plan_bytes, *, major=False, preview=False):
 def test_approval_record_refuses_changed_identity(field, value, message):
     plan = b'{"proposal":"example"}'
     record = approvals(plan, preview=True)
-    assert approval.verify(json.dumps(record), plan, preview=True, route="minor") == "TRAINING-1"
+    assert approval.verify(json.dumps(record), plan, preview=True, route="minor", signoff_roles={"data-owner", "architect"}) == "TRAINING-1"
     record[field] = value
     with pytest.raises(ValueError, match=message):
-        approval.verify(json.dumps(record), plan, preview=True, route="minor")
+        approval.verify(json.dumps(record), plan, preview=True, route="minor", signoff_roles={"data-owner", "architect"})
 
 
 @pytest.mark.parametrize(("key", "value", "message"), [
@@ -208,9 +208,35 @@ def test_approval_rejects_invalid_signer_detail(key, value, message):
     record = approvals(plan)
     record["signatures"]["architect"][key] = value
     with pytest.raises(ValueError, match=message):
-        approval.verify(json.dumps(record), plan, preview=False, route="patch")
+        approval.verify(json.dumps(record), plan, preview=False, route="patch", signoff_roles={"data-owner", "architect"})
 
 
 def test_approval_rejects_duplicate_fields():
     with pytest.raises(ValueError, match="repeats a JSON field"):
-        approval.verify(b'{"decision":"TRAINING-1","decision":"TRAINING-2"}', b"", preview=True, route="patch")
+        approval.verify(b'{"decision":"TRAINING-1","decision":"TRAINING-2"}', b"", preview=True, route="patch", signoff_roles={"data-owner", "architect"})
+
+
+def test_removing_an_alias_is_minor_and_keeps_optional_approval_roles(package):
+    cat, data, source, _ = package
+    request = filled(T5=["Former alias"])
+    request.sign_offs["ontology-owner"] = {"name": "Fictional optional reviewer", "date": "2026-12-07"}
+    plan = term_change.build(source, cat, data, request)
+    assert plan["route"] == "minor"
+    assert set(plan["signOffStatements"]) == {"data-owner", "architect", "ontology-owner"}
+    content = json.dumps(plan).encode()
+    record = approvals(content, major=True)
+    assert approval.verify(json.dumps(record), content, preview=False, route=plan["route"],
+                           signoff_roles=plan["signOffStatements"]) == "DSBP-DEC-9999"
+    record["signatures"].pop("ontology-owner")
+    with pytest.raises(ValueError, match="must match the plan's sign-off roles"):
+        approval.verify(json.dumps(record), content, preview=False, route=plan["route"],
+                        signoff_roles=plan["signOffStatements"])
+
+
+@pytest.mark.parametrize("other", [[], ["--propose-term-change", "new-plan.json"]])
+def test_approval_requires_saved_plan_verification(tmp_path, capsys, package, other):
+    _, _, _, options = package
+    with pytest.raises(SystemExit) as wrong:
+        intake_main(["check", str(tmp_path / "form.json"), *options, *other, "--approval", "approval.json"])
+    assert wrong.value.code == 2
+    assert "--approval requires --verify-term-change" in capsys.readouterr().err

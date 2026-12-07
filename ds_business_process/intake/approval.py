@@ -13,7 +13,7 @@ def unique_fields(pairs):
     return values
 
 
-def verify(raw, plan_bytes, *, preview, route):
+def verify(raw, plan_bytes, *, preview, route, signoff_roles):
     """Check the record's scope, plan digest, decision reference and required sign-offs."""
     record = json.loads(raw, object_pairs_hook=unique_fields)
     keys = {"format", "scope", "proposalSha256", "decision", "signatures"}
@@ -32,9 +32,12 @@ def verify(raw, plan_bytes, *, preview, route):
     required = {"data-owner", "architect"}
     if route == "major":
         required.add("ontology-owner")
+    roles = set(signoff_roles)
+    if not required <= roles or roles - {"data-owner", "architect", "ontology-owner"}:
+        raise ValueError("The term change plan does not contain the required sign-off roles.")
     signatures = record["signatures"]
-    if not isinstance(signatures, dict) or signatures.keys() != required:
-        raise ValueError(f"The approval record requires these sign-off roles: {', '.join(sorted(required))}.")
+    if not isinstance(signatures, dict) or signatures.keys() != roles:
+        raise ValueError(f"The approval record must match the plan's sign-off roles: {', '.join(sorted(roles))}.")
     for role, entry in signatures.items():
         if (not isinstance(entry, dict) or set(entry) != {"name", "date", "words"}
                 or any(not isinstance(value, str) or not value.strip() for value in entry.values())):

@@ -79,9 +79,11 @@ def record_file(args, destination, document, *, verify, description):
         if args.approval is not None:
             from ds_business_process.intake import approval
 
+            proposal = document["proposal"]
             decision = approval.verify(verifier.read_operator_file(args.approval), content,
-                                       preview=document["selection"]["preview"], route=document["proposal"]["route"])
-            return f"Verified approval record {decision} for"
+                                       preview=document["selection"]["preview"], route=proposal["route"],
+                                       signoff_roles=proposal["signOffStatements"])
+            return f"Approval record {decision} matches"
         return "Verified"
 
     directory = verifier.operator_directory(destination.parent)
