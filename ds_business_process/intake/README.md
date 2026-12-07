@@ -606,6 +606,12 @@ extra files. Then follow the
 [project's registration procedure](../ontology/MODULES.md#register-an-approved-module)
 to finish the release checks.
 
+Use `--verify-module-source "$checkout"` to check the same approved
+module after other registrations have changed the shared files. Use the
+original signed proposal and its inputs. This check compares the model,
+shapes and module regression files. Run it with the combined package
+checks to validate the current manifests and registry.
+
 ## Practice with a filled form
 
 Run the same check on any of these JSON files. The requests, source descriptions

@@ -283,19 +283,29 @@ def build_patch(bundle, index, document, plan_bytes, approval_bytes, decision, *
         return header + b"".join(patches)
 
 
-def verify_registered(target, bundle, index, document, plan_bytes, approval_bytes, decision, *, draft=None):
+def verify_registered(target, bundle, index, document, plan_bytes, approval_bytes, decision, *,
+                      draft=None, source_only=False):
     """Check the installed registration files against values regenerated from the approval."""
     verifier = build_picklists.package_index()
     target = verifier.operator_directory(target)
-    with registration(bundle, index, document, plan_bytes, approval_bytes, decision, draft=draft) as (_, changes, _):
+    module = PROJECT / "ontology" / document["proposal"]["module"]
+    with registration(bundle, index, document, plan_bytes, approval_bytes, decision, draft=draft) as (
+        original, changes, _
+    ):
+        if source_only:
+            changes = {
+                path: expected for path, expected in changes.items()
+                if path.name != "manifest.json" and not (original / path).exists()
+            }
         for path, expected in sorted(changes.items()):
             if verifier.read_package_file(target, path) != expected:
                 commit = document["selection"]["commit"]
-                raise ValueError(
-                    f"The registered file differs from the approved registration: {path}. "
-                    f"Compare immediately after applying the patch to source commit {commit}."
-                )
-        module = PROJECT / "ontology" / document["proposal"]["module"]
+                message = f"The registered file differs from the approved registration: {path}."
+                if not source_only:
+                    message += f" Compare immediately after applying the patch to source commit {commit}."
+                raise ValueError(message)
+        if source_only:
+            return
         expected_paths = {path.name for path in changes if path.parent == module}
         actual_paths = {path.name for path in (target / module).iterdir()}
         if unexpected := sorted(actual_paths - expected_paths):

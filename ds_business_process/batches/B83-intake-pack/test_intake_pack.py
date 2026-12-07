@@ -1079,6 +1079,15 @@ def test_reference_table_registers_rows_with_checked_sources_and_types(tmp_path,
     applied = copytree(checkout, tmp_path / "applied")
     subprocess.run(["git", "apply"], input=patch, cwd=applied, check=True, capture_output=True)
     registration.verify_registered(applied, *records)
+    (applied / registration.REGRESSION / "cases.json").write_text("{}\n", encoding="utf-8")
+    (applied / "ds_business_process/ontology/example-table/README.md").write_text("# Example table\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="differs from the approved registration.*cases.json"):
+        registration.verify_registered(applied, *records)
+    registration.verify_registered(applied, *records, source_only=True)
+    approved_data = applied / "ds_business_process/ontology/example-table/example-table.ttl"
+    approved_data.write_bytes(approved_data.read_bytes() + b"# Unreviewed file change\n")
+    with pytest.raises(ValueError, match="differs from the approved registration.*example-table.ttl"):
+        registration.verify_registered(applied, *records, source_only=True)
 
     data.remove(publisher)
     with pytest.raises(ValueError, match="bibliography.*lacks publisher"):
