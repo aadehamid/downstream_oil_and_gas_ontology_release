@@ -143,10 +143,12 @@ def test_relationship_uses_required_subclass_from_conjunctive_endpoint(mapper_in
         ex:Shape sh:targetClass ex:Source ;
             sh:property [ sh:path ex:link ; sh:class ex:Target ],
                         [ sh:path ex:label ; sh:datatype xsd:string ] .
+        ex:SubclassShape sh:targetClass ex:SpecificSource ;
+            sh:property [ sh:path ex:label ; sh:datatype xsd:string ; sh:minCount 1 ] .
         ex:SourceRestriction sh:targetSubjectsOf ex:link, ex:label ;
             sh:node [ sh:class ex:SpecificSource ] .
-        ex:TargetRestriction sh:targetObjectsOf ex:link ;
-            sh:and ( [ sh:class ex:Target ] [ sh:class ex:SpecificTarget ] ) .
+        ex:TargetRestriction sh:targetObjectsOf ex:link ; sh:class ex:Target .
+        ex:SamePath sh:targetSubjectsOf ex:link ; sh:path ex:link ; sh:class ex:SpecificTarget .
     """, format="turtle")
     data = Graph().parse(data="""
         @prefix ex: <urn:example:> .
@@ -158,7 +160,7 @@ def test_relationship_uses_required_subclass_from_conjunctive_endpoint(mapper_in
     nodes, relationships, omissions, prefixes = exporter.map_elements(*mapper_inputs, data, scope[0])
     nodes, relationships, _ = exporter.checked_elements(data, scope, nodes, relationships, omissions, prefixes)
     assert not nodes["ex_Source"]
-    assert set(nodes["ex_SpecificSource"]) == {"ex_label"}
+    assert nodes["ex_SpecificSource"] == {"ex_label": exporter.PropertyType("STRING", False, True)}
     assert relationships == {"ex_link": [("ex_SpecificSource", "ex_SpecificTarget")]}
 
 
@@ -191,6 +193,47 @@ def test_mapper_keeps_loader_cardinality_and_property_value_focus(mapper_inputs)
     assert any("DirectProperty: sh:property requires packaged SHACL validation" in note for note in omissions)
     assert any("multiple sh:class or sh:datatype constraints on urn:example:overlap" in note for note in omissions)
     assert not any("non-predicate path" in note for note in omissions)
+
+
+def test_loader_cardinality_and_omission_notes_use_the_same_property_types(mapper_inputs):
+    data = Graph().parse(data='<urn:example:instance> <urn:example:label> "One" .', format="turtle")
+    shapes = Graph().parse(data="""
+        @prefix sh: <http://www.w3.org/ns/shacl#> .
+        @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+        @prefix ex: <urn:example:> .
+        ex:RecordShape sh:targetClass ex:Record ;
+            sh:property [ sh:path ex:label ; sh:datatype xsd:string ],
+                        [ sh:path ex:label ; sh:datatype xsd:string ; sh:minCount 1 ] .
+        ex:ByIdentity sh:targetNode ex:instance ;
+            sh:node [ sh:property [ sh:path ex:label ; sh:maxCount 1 ] ] .
+    """, format="turtle")
+    positives, *_ = exporter.active_mapping_shapes(shapes)
+    nodes, _, omissions, _ = exporter.map_elements(*mapper_inputs, data, positives, loader_shapes=shapes)
+    assert not nodes["ex_Record"]["ex_label"].listed
+    differing_mapping, = [note for note in omissions if "second property shape" in note]
+    assert "STRING" in differing_mapping and "LIST" not in differing_mapping
+
+
+def test_shape_notes_cover_ambiguous_paths_and_invalid_counts(mapper_inputs):
+    shapes = Graph().parse(data="""
+        @prefix sh: <http://www.w3.org/ns/shacl#> .
+        @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+        @prefix ex: <urn:example:> .
+        ex:RecordShape sh:targetClass ex:Record ;
+            sh:property [ sh:path ex:badMax ; sh:datatype xsd:string ],
+                        [ sh:path ex:badMin ; sh:datatype xsd:string ; sh:minCount "one" ],
+                        [ sh:path ex:ambiguous, ( ex:ambiguous ex:label ) ; sh:datatype xsd:string ] .
+        ex:NegativeMax sh:targetSubjectsOf ex:badMax ; sh:path ex:badMax ; sh:maxCount -1 .
+    """, format="turtle")
+    data = Graph()
+    scope = exporter.active_mapping_shapes(shapes)
+    nodes, relationships, omissions, prefixes = exporter.map_elements(*mapper_inputs, data, scope[0])
+    nodes, _, omissions = exporter.checked_elements(data, scope, nodes, relationships, omissions, prefixes)
+    assert not nodes["ex_Record"]
+    assert any("expected one sh:path" in note for note in omissions)
+    assert any("complex sh:path" in note for note in omissions)
+    assert any("non-integer count on urn:example:badMin" in note for note in omissions)
+    assert any("sh:maxCount -1 prohibits urn:example:badMax" in note for note in omissions)
 
 
 def test_mapper_reads_utf8_temp_directory_in_ascii_locale(mapper_inputs, tmp_path, monkeypatch):

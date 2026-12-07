@@ -36,19 +36,17 @@ from rdflib.compare import to_canonical_graph
 
 root = Path(sys.argv[1])
 sys.path.insert(0, str(root / sys.argv[2]))
-from build import check_prefixes, element_types, load_config, multivalued
+import build
 
-settings = load_config(root / "projection-config.json")
-check_prefixes(settings.prefixes, "_")
+settings = build.load_config(root / "projection-config.json")
+build.check_prefixes(settings.prefixes, "_")
 data = Graph().parse(root / "data.nt", format="nt")
 shapes = to_canonical_graph(Graph().parse(root / "shapes.nt", format="nt"))
-nodes, relations, omissions = element_types(settings, shapes, data, "_")
 loader_shapes = Graph().parse(root / "loader-shapes.nt", format="nt")
-arrays = set(multivalued(data, loader_shapes))
-for props in nodes.values():
-    for key, (base, _, required) in props.items():
-        prefix, _, local = key.partition("_")
-        props[key] = [base, settings.prefixes[prefix] + local in arrays, required]
+arrays = build.multivalued(data, loader_shapes)
+# Use the loader's array choices for both the typed mapping and its diagnostics.
+build.multivalued = lambda _data, _shapes: arrays
+nodes, relations, omissions = build.element_types(settings, shapes, data, "_")
 print(json.dumps([nodes, {key: sorted(pairs) for key, pairs in relations.items()}, omissions, settings.prefixes],
                  ensure_ascii=False))
 """
@@ -247,22 +245,29 @@ def active_mapping_shapes(shapes):
                 omissions.add(f"{shape_name(node)}: expected one sh:path for graph specification mapping")
                 continue
             path, = paths
-            bounds = {
-                predicate: [value.toPython() for value in shapes.objects(node, predicate)
-                            if isinstance(value, Literal) and type(value.toPython()) is int]
-                for predicate in (SH.minCount, SH.maxCount)
-            }
-            if 0 in bounds[SH.maxCount]:
+            universal = isinstance(path, URIRef) and (root, SH.targetSubjectsOf, path) in shapes
+            if universal:
+                endpoints[SH.targetObjectsOf][path].update(shapes.objects(node, SH["class"]))
+
+            bounds = {predicate: [value.toPython() if isinstance(value, Literal) else None
+                                  for value in shapes.objects(node, predicate)]
+                      for predicate in (SH.minCount, SH.maxCount)}
+            if any(type(value) is not int for values in bounds.values() for value in values):
+                omissions.add(f"{shape_name(node)}: non-integer count on {shape_name(path)} requires SHACL validation")
+                continue
+            maximum = min(bounds[SH.maxCount], default=None)
+            if maximum is not None and maximum <= 0:
                 if isinstance(path, URIRef):
-                    universal = (root, SH.targetSubjectsOf, path) in shapes
                     prohibited[path].update(classes)
                     if universal:
                         prohibited[path].add(None)
                     if classes or universal:
-                        omissions.add(f"{shape_name(root)}: sh:maxCount 0 prohibits {path} for its matching targets")
+                        omissions.add(f"{shape_name(root)}: sh:maxCount {maximum} prohibits {path} for its matching targets")
                 continue
             if not classes:
                 continue
+            if any(bound < 0 for bound in bounds[SH.minCount]):
+                omissions.add(f"{shape_name(node)}: negative sh:minCount on {shape_name(path)} requires SHACL validation")
             types = {predicate: set(shapes.objects(node, predicate)) for predicate in (SH["class"], SH.datatype)}
             if any(len(values) > 1 for values in types.values()):
                 omissions.add(f"{shape_name(node)}: multiple sh:class or sh:datatype constraints on {shape_name(path)} "
@@ -288,7 +293,7 @@ def active_mapping_shapes(shapes):
         for predicate in set(shapes.predicates(node)):
             if str(predicate).startswith(str(SH)) and predicate not in SHAPE_METADATA | structural | translated:
                 omissions.add(f"{shape_name(node)}: sh:{predicate.split('#')[-1]} requires packaged SHACL validation")
-        if (path := shapes.value(node, SH.path)) is not None and not isinstance(path, URIRef):
+        if any(not isinstance(path, URIRef) for path in shapes.objects(node, SH.path)):
             omissions.add(f"{shape_name(node)}: complex sh:path requires packaged SHACL validation")
     return positives, endpoints, prohibited, omissions
 
@@ -336,9 +341,13 @@ def checked_elements(data, shapes, nodes, relations, omissions, prefixes):
                 extra.add(f"{label}.{key}: omitted from the single-label design. See packaged SHACL.")
             for candidate in allowed:
                 properties_for_label = narrowed_nodes.setdefault(candidate, {})
-                if key in properties_for_label and properties_for_label[key] != typed:
+                prior = properties_for_label.get(key)
+                if prior is None:
+                    properties_for_label[key] = typed
+                elif (prior.base, prior.listed) == (typed.base, typed.listed):
+                    properties_for_label[key] = prior._replace(required=prior.required or typed.required)
+                else:
                     conflicts.add((candidate, key))
-                properties_for_label.setdefault(key, typed)
     for label, key in conflicts:
         del narrowed_nodes[label][key]
         extra.add(f"{label}.{key}: conflicting property mappings require packaged SHACL validation.")
@@ -355,6 +364,7 @@ def checked_elements(data, shapes, nodes, relations, omissions, prefixes):
                 extra.add(f"{source}.{key} to {target}: omitted from the single-label design. See packaged SHACL.")
     allowed_relationships = {key: sorted(pairs) for key, pairs in allowed_relationships.items()}
     cleaned = [re.sub(r"\(cb[0-9a-f]+\)", "(anonymous shape)", item) for item in omissions]
+    narrowed_nodes = {label: props for label, props in narrowed_nodes.items() if props or label in nodes}
     return narrowed_nodes, allowed_relationships, [*cleaned, *sorted(extra)]
 
 
