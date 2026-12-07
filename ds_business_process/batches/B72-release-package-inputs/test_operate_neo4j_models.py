@@ -23,7 +23,7 @@ def verified(monkeypatch, tmp_path):
     @contextmanager
     def selection(*args, preview):
         assert args == ARGS
-        yield tmp_path, b"manifest", b"load report", REFERENCE["sourceCommit"], "_"
+        yield tmp_path, b"manifest", b"load report", REFERENCE["sourceCommit"], "_", {}
 
     monkeypatch.setattr(operator, "verified_selection", selection)
     monkeypatch.setattr(operator, "observe", lambda *a, **kw: REFERENCE)

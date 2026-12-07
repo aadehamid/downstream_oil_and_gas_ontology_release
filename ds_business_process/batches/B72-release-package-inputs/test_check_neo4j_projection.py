@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+import sys
 
 import pytest
 
@@ -17,6 +18,17 @@ NEO4J_DATABASE=ontology
 EXPECTED = "a" * 64
 MODEL = {"source_commit": "verified-commit", "model_dataset_sha256": "d" * 64,
          "nodes": [{"labels": ["LogicalModel", "Model"], "props": {"uri": "urn:model"}}], "edges": []}
+
+
+TECHNICAL = {
+    "source_commit": "verified-commit",
+    "technical_dataset_sha256": "e" * 64,
+    "reference_sha256": "f" * 64,
+    "loadable_sha256": "c" * 64,
+    "graph": "https://example.test/observations/checked-capture",
+    "nodes": [{"labels": ["Tech", "TechTable"], "props": {"uri": "urn:table"}}],
+    "edges": [],
+}
 
 
 @pytest.fixture
@@ -58,12 +70,18 @@ def selection(tmp_path, monkeypatch):
             '        if query == "CALL db.info() YIELD id RETURN id":\n'
             '            return Result()\n'
             '        from types import SimpleNamespace\n'
-            '        from neo4j_model_lifecycle import READ_NODES, READ_EDGES, READ_MARKERS\n'
+            '        from neo4j_model_lifecycle import READ_NODES, READ_EDGES, READ_MARKERS, TECHNICAL\n'
             f'        plans = {{READ_NODES: {MODEL["nodes"]!r}, READ_EDGES: [], '
             f'READ_MARKERS: [{{"labels": ["LogicalModelMarker"], "props": {model.marker(MODEL)!r}, "linked": 0}}]}}\n'
+            f'        plans[TECHNICAL.query(READ_NODES)] = {TECHNICAL["nodes"]!r}\n'
+            '        plans[TECHNICAL.query(READ_EDGES)] = []\n'
+            f'        plans[TECHNICAL.query(READ_MARKERS)] = [{{"labels": ["TechGraphMarker"], '
+            f'"props": {model.marker(TECHNICAL, overlay=model.TECHNICAL)!r}, "linked": 0}}]\n'
             '        return SimpleNamespace(data=lambda: plans[query])\n'
             'class Session:\n'
             '    def execute_read(self, callback):\n'
+            '        assert not getattr(self, "used", False)\n'
+            '        self.used = True\n'
             '        return callback(Transaction())\n'
             'class Driver:\n'
             '    def session(self, *, database, default_access_mode):\n'
@@ -148,3 +166,54 @@ def test_check_observes_verified_overlay_in_the_same_read_transaction(selection,
     assert result["modelOverlay"]["matches"] is True
     assert result["modelOverlay"]["observed"]["marker"] == model.marker(MODEL)
     assert calls == [(dataset, MODEL["model_dataset_sha256"], mode) for mode in (True, False)]
+
+
+@pytest.mark.parametrize("drift", [False, True])
+def test_cli_checks_both_overlays_in_one_read_transaction(selection, monkeypatch, tmp_path, capsys, drift):
+    import project_technical_graph
+
+    bundle, idx, projection, report = selection
+    dataset = tmp_path / "tech.nq"
+    commit = "verified-commit"
+    digest = TECHNICAL["technical_dataset_sha256"]
+
+    def plans(selected_bundle, index, run, source_commit, outputs, choices, *, preview):
+        assert (selected_bundle, index, run, source_commit) == (bundle, idx, projection, commit)
+        assert outputs[sync.MANIFEST] == "hash"
+        assert choices == [(dataset, digest)]
+        if drift:
+            return [{**TECHNICAL, "nodes": []}]
+        return [TECHNICAL]
+
+    monkeypatch.setattr(project_technical_graph, "verified_plans", plans)
+    monkeypatch.setattr(sync, "plan", lambda *args, **kw: MODEL)
+    args = [
+        "check_neo4j_projection.py", "--release-tree", str(bundle), "--index", str(idx),
+        "--projection", str(projection), "--load-report", str(report),
+        "--technical-dataset", str(dataset), "--technical-sha256", digest,
+        "--model-dataset", str(tmp_path / "model.nq"), "--model-sha256", MODEL["model_dataset_sha256"],
+    ]
+    monkeypatch.setattr(sys, "argv", args + ["--plan", "--preview"])
+    assert sync.main() == 0
+    planned = json.loads(capsys.readouterr().out)
+    assert planned["planned"] and "observed" not in planned["technicalOverlay"]
+    assert planned["technicalOverlay"]["expected"]["marker"]["reference_sha256"] == TECHNICAL["reference_sha256"]
+
+    report.write_text(json.dumps({**json.loads(report.read_text()), "determinism_hash_sorted": "b" * 64}))
+    login = tmp_path / "operator.env"
+    login.write_bytes(LOGIN)
+    monkeypatch.setattr(sys, "argv", args + ["--login", str(login)])
+    assert sync.main() == int(drift)
+    checked = json.loads(capsys.readouterr().out)
+    assert checked["databaseId"] == "database-one"
+    assert checked["matches"] is True
+    assert checked["modelOverlay"]["matches"] is True
+    assert checked["technicalOverlay"]["matches"] is not drift
+    assert checked["technicalOverlay"]["observed"]["marker"] == model.marker(TECHNICAL, overlay=model.TECHNICAL)
+    assert "fixture-only" not in json.dumps(checked)
+
+
+def test_partial_technical_selection_refuses_before_reading_rehearsal(tmp_path):
+    inputs = [tmp_path / "not-present"] * 4
+    with pytest.raises(ValueError, match="Technical Graph dataset and its reviewed"):
+        sync.check(*inputs, technical_sha256="0" * 64)

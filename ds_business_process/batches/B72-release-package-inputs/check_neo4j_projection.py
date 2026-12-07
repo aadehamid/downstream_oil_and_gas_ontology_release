@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 from urllib.parse import urlsplit
 
 import build_index as indexer
-from neo4j_model_lifecycle import expectation
+from neo4j_model_lifecycle import TECHNICAL, expectation
 from neo4j_observation import observe
 from project_logical_model import plan
 from rehearse_neo4j import checked_file, snapshot_skill, verified_inputs
@@ -52,7 +52,7 @@ def verified_selection(bundle, index, run, report_path, *, preview):
     with TemporaryDirectory(prefix="verified-neo4j-check-") as folder:
         scratch = Path(folder)
         snapshot_skill(bundle, scratch, skill, preview=preview)
-        yield scratch, manifest, report, commit, config["separator"]
+        yield scratch, manifest, report, commit, config["separator"], outputs
 
 
 def read_login(path, bundle, run):
@@ -63,22 +63,32 @@ def read_login(path, bundle, run):
 
 
 def check(bundle, index, run, report_path, *, preview=False, login_path=None,
-          model_dataset=None, model_sha256=None):
+          model_dataset=None, model_sha256=None, technical_dataset=None, technical_sha256=None):
     if preview and login_path is not None:
         raise ValueError("Use a marked preview only for a file-only plan.")
     if (model_dataset is None) != (model_sha256 is None):
         raise ValueError("Supply the model dataset and its reviewed SHA-256 together.")
+    if (technical_dataset is None) != (technical_sha256 is None):
+        raise ValueError("Supply the Technical Graph dataset and its reviewed SHA-256 together.")
     with verified_selection(bundle, index, run, report_path, preview=preview) as selected:
-        scratch, manifest, report, commit, separator = selected
+        scratch, manifest, report, commit, separator, outputs = selected
         model_expected = None
         if model_dataset is not None:
             model_plan = plan(bundle, index, model_dataset, model_sha256, preview=preview)
             if model_plan["source_commit"] != commit:
                 raise ValueError("The RDF model and Neo4j projection use different source commits.")
             model_expected = expectation(model_plan)
+        technical_expected = None
+        if technical_dataset is not None:
+            from project_technical_graph import verified_plans
+
+            bundle, run = map(indexer.operator_directory, (bundle, run))
+            technical, = verified_plans(bundle, index, run, commit, outputs,
+                                        [(technical_dataset, technical_sha256)], preview=preview)
+            technical_expected = expectation(technical, overlay=TECHNICAL)
         login = read_login(login_path, bundle, run) if login_path is not None else None
         return observe(scratch, manifest, report, commit=commit, separator=separator,
-                       login=login, model_expected=model_expected)
+                       login=login, model_expected=model_expected, technical_expected=technical_expected)
 
 
 def main():
@@ -92,6 +102,8 @@ def main():
     mode.add_argument("--login", type=Path)
     parser.add_argument("--model-dataset", type=Path)
     parser.add_argument("--model-sha256")
+    parser.add_argument("--technical-dataset", type=Path)
+    parser.add_argument("--technical-sha256")
     parser.add_argument("--preview", action="store_true")
     args = parser.parse_args()
     if args.preview and not args.plan:
@@ -99,12 +111,16 @@ def main():
     try:
         result = check(args.release_tree, args.index, args.projection, args.load_report,
                        preview=args.preview, login_path=args.login, model_dataset=args.model_dataset,
-                       model_sha256=args.model_sha256)
+                       model_sha256=args.model_sha256, technical_dataset=args.technical_dataset,
+                       technical_sha256=args.technical_sha256)
     except (OSError, KeyError, TypeError, ValueError, SyntaxError) as error:
         parser.exit(2, f"{error}\n")
     print(json.dumps(result, indent=2))
-    model_matches = args.model_dataset is None or result.get("modelOverlay", {}).get("matches") is True
-    return 0 if result["planned"] or (result["matches"] and model_matches) else 1
+    overlays_match = all(
+        dataset is None or result.get(key, {}).get("matches") is True
+        for dataset, key in ((args.model_dataset, "modelOverlay"), (args.technical_dataset, "technicalOverlay"))
+    )
+    return 0 if result["planned"] or (result["matches"] and overlays_match) else 1
 
 
 if __name__ == "__main__":

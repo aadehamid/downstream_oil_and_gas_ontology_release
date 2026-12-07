@@ -219,6 +219,8 @@ The plan returns the expected graph hash without opening a store connection. Use
 
 To check a Logical Model overlay as well, add `--model-dataset "$model_dataset" --model-sha256 "$model_sha256"` using the reviewed dataset and digest. The same read transaction checks the reference graph and the overlay.
 
+To include a Technical Graph, add `--technical-dataset "$technical_dataset" --technical-sha256 "$technical_sha256"`. Add `--with sqlglot==30.31.0 --with pyyaml==6.0.3` to the uv options. The same read transaction checks the reference and each selected overlay. Keep the `technicalOverlay` section of the JSON report with the load evidence. It records the reviewed digests, observed content and match result.
+
 The check compares the live `:Resource` graph, including relationship endpoints and properties, with the saved graph hash. It returns 0 for a match, 1 for different graph content and 2 when verification cannot complete. Use it for both projection copies. Check the separate [Fuseki](#check-a-dedicated-local-dataset) and [Databricks](#check-replace-or-reset-the-databricks-table) procedures for RDF content. [Python driver read transactions](https://neo4j.com/docs/python-manual/current/transactions/)
 
 

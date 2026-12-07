@@ -93,7 +93,7 @@ def run(bundle, index, projection, load_report, *, action, model_dataset, model_
     if preview and login_path is not None:
         raise ValueError("Use a marked preview only for a file-only plan.")
     with verified_selection(bundle, index, projection, load_report, preview=preview) as verified:
-        scratch, manifest, report, commit, separator = verified
+        scratch, manifest, report, commit, separator, _ = verified
         reference = observe(scratch, manifest, report, commit=commit, separator=separator, login=None)
         selection = plan(bundle, index, model_dataset, model_sha256, preview=preview)
         previous = None if previous_dataset is None else plan(
