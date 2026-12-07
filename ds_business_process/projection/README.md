@@ -190,6 +190,20 @@ The command checks that the endpoints lead to two distinct databases with no dat
 
 The second local database rehearses the copy step for an enterprise environment. The target environment and Databricks have their own operating procedures.
 
+### Check the Neo4j projection without writing
+
+Use the package index, the verified offline projection and the saved Neo4j load report. The check verifies the report against the projection's input fingerprints, runtime versions and separator before opening a store session. Set `bundle` and `index` to the selected package and its index, `output` to the verified offline projection directory and `load_report` to the report retained from the load.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/check_neo4j_projection.py
+uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 --with neo4j==6.4.1 python -B \
+    ds_business_process/batches/B72-release-package-inputs/check_neo4j_projection.py \
+    --release-tree "$bundle" --index "$index" --projection "$output" --load-report "$load_report" --preview --plan
+```
+
+The plan returns the expected graph hash without opening a store connection. Use `--preview` only with a marked preview. After approval, select the reviewed package and use `--login "$login_file"` in place of `--preview --plan`. Set `login_file` to the operator's settings file outside the checkout, bundle and projection folder. Use its four Neo4j settings to name the database and a read-only account. Use a verified TLS URI for a remote server and keep the target free of writes during the comparison.
+
+The check compares the live `:Resource` graph, including relationship endpoints and properties, with the saved graph hash. It returns 0 for a match, 1 for different graph content and 2 when verification cannot complete. Use it for both projection copies. Check the separate [Fuseki](#check-a-dedicated-local-dataset) and [Databricks](#check-replace-or-reset-the-databricks-table) procedures for RDF content. [Python driver read transactions](https://neo4j.com/docs/python-manual/current/transactions/)
+
 ## Rehearse the release in Fuseki
 
 Use the assembled package tree with its package index and matching staged skills receipt. Start with the Git checkout for the release, Python 3.11 or later, uv and Java 21 or later. Obtain the [Jena Fuseki 6.2.0 server jar](https://repo.maven.apache.org/maven2/org/apache/jena/jena-fuseki-server/6.2.0/jena-fuseki-server-6.2.0.jar) and keep it outside the checkout and package. The rehearsal verifies the jar's SHA-256 against the pinned value.
@@ -253,7 +267,7 @@ The release owner runs this step after approval, from a Databricks notebook with
 
 Set `source_checkout` and `bundle` to their local paths in the notebook. Set `index` to the path to the reviewed package index and `target_table` to the three-part Unity Catalog table name.
 
-```python usage=ds_business_process/batches/B72-release-package-inputs/load_databricks_first.py
+```python skip reason="needs-client-server: uses the approved Unity Catalog target"
 import json
 from pathlib import Path
 import sys
@@ -277,7 +291,7 @@ Use the dedicated unpartitioned Delta table and the notebook settings above. The
 
 Run the check against the package the table should hold. A missing table or a different hash returns `False`. The report records the comparison without updating a store marker.
 
-```python usage=ds_business_process/batches/B72-release-package-inputs/load_databricks_first.py
+```python skip reason="needs-client-server: uses the approved Unity Catalog target"
 from load_databricks_first import check_table
 
 passed, report = check_table(spark, Path(bundle), Path(index), target_table)
@@ -288,7 +302,7 @@ if not passed:
 
 For an approved replacement, set `previous_bundle` and `previous_index` to the verified package currently held in the table. Set `bundle` and `index` to the approved replacement. Before overwriting, the operation checks the new staging table and checks that the live table still matches the previous package. If the live table already matches the replacement, it returns a check report without writes.
 
-```python usage=ds_business_process/batches/B72-release-package-inputs/load_databricks_first.py
+```python skip reason="needs-client-server: uses the approved Unity Catalog target"
 from load_databricks_first import replace_verified
 
 passed, report = replace_verified(
@@ -302,7 +316,7 @@ if not passed:
 
 To empty the dedicated table during an approved reset, use the exact package currently held. The operator checks all rows against that selection before clearing them and verifies the table is empty afterward. A missing or already empty table requires no write.
 
-```python usage=ds_business_process/batches/B72-release-package-inputs/load_databricks_first.py
+```python skip reason="needs-client-server: uses the approved Unity Catalog target"
 from load_databricks_first import reset_verified
 
 passed, report = reset_verified(spark, Path(bundle), Path(index), target_table)

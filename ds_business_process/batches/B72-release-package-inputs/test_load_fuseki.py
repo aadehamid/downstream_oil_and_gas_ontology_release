@@ -424,3 +424,22 @@ def test_databricks_mutations_refuse_an_extra_column_or_partition(reviewed_packa
     with pytest.raises(ValueError, match="unpartitioned Delta table"):
         load_databricks_first.replace_verified(spark, *reviewed_package, table, **previous_args)
     assert all(sql.startswith("DESCRIBE DETAIL ") for sql in spark.statements)
+
+
+def test_documented_databricks_notebook_cells_run_in_sequence(reviewed_package, previous_package, spark):
+    readme = loader.PROJECT / "projection/README.md"
+    notebook = readme.read_text(encoding="utf-8").split("### First Databricks load", 1)[1]
+    cells = re.findall(r"```python skip [^\n]+\n(.+?)\n```", notebook, re.S)
+    assert len(cells) == 4
+
+    previous, _ = previous_package
+    bundle, index = reviewed_package
+    table = "example_catalog.reference_store.rdf_quads"
+    context = {"source_checkout": loader.PROJECT.parent, "spark": spark, "target_table": table,
+               "bundle": previous["previous_bundle"], "index": previous["previous_index"], **previous}
+    for number, cell in enumerate(cells):
+        if number == 2:
+            context.update(bundle=bundle, index=index)
+        exec(compile(cell, str(readme), "exec"), context)
+        assert context["passed"]
+    assert spark.tables == {table: []}
