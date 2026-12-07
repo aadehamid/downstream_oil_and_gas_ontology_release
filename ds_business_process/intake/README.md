@@ -342,13 +342,9 @@ rebuild Core locally and prepare the reviewed additions as a Git patch. The
 patch includes any competency answers affected by the new terms.
 
 For reference changes, add the exact plan and approval SHA-256 digests to
-the decision row in the current working checkout before staging. Use this
-format for the digests.
-
-```text
-Proposal SHA-256 `<plan digest>`
-Approval SHA-256 `<approval digest>`
-```
+the decision row in the current working checkout before staging. Write
+`Proposal SHA-256` and `Approval SHA-256` followed by a space and the
+corresponding digest in backticks.
 
 The selected package still determines the source snapshot for the patch.
 After applying the patch, run `scripts/check-dsbp.sh` before opening the pull
