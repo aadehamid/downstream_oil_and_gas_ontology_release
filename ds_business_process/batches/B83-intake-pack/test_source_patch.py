@@ -118,3 +118,18 @@ def test_stage_definition_requires_and_preserves_reviewed_public_evidence(tmp_pa
     relative, _, proposed = source_patch.edit_source(tmp_path, document, "a" * 64, "b" * 64, "TRAINING-1")
     assert relative == source_patch.TERM_CHANGES
     assert json.loads(proposed)[0]["definitionEvidence"] == evidence
+
+
+def test_rename_for_an_intake_addition_uses_the_change_register(tmp_path):
+    import json
+
+    path = tmp_path / source_patch.TERM_CHANGES
+    path.parent.mkdir(parents=True)
+    path.write_bytes(b"[]\n")
+    (tmp_path / source_patch.MEASURE_ADDITIONS).write_text(
+        json.dumps([{"notation": MEASURE.rsplit("/", 1)[-1]}]), encoding="utf-8")
+    relative, before, after = source_patch.edit_source(
+        tmp_path, proposal(), "a" * 64, "b" * 64, "TRAINING-1")
+    assert relative == source_patch.TERM_CHANGES
+    assert before == b"[]\n"
+    assert json.loads(after)[0]["subject"] == MEASURE

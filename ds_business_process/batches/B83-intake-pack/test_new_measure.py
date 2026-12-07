@@ -120,6 +120,13 @@ def test_source_graph_preserves_the_approved_population_and_distinct_processes(k
         "roles": [{"role": str(DS["measure-role/analysis"]), "reason": "It explains service results."}],
         "measuredProcess": str(measured), "informedProcesses": [str(informed)],
     }
+    neighbor = DS["measure/DSBP-M-000005"]
+    kpi.add((neighbor, RDF.type, DS.MeasureDefinition))
+    facts["distinctions"] = [{
+        "measure": str(neighbor),
+        "newNote": "This ratio divides volume by requested volume.",
+        "existingNote": "This measure gives the numerator in volume units.",
+    }]
     notation = measure_additions.next_notation(["DSBP-M-000002", "DSBP-M-000005"])
     assert notation == "DSBP-M-000006"
     proposed = measure_additions.addition(facts, notation, DS, {"kpi": kpi, "core": core})
@@ -130,4 +137,6 @@ def test_source_graph_preserves_the_approved_population_and_distinct_processes(k
     assert (measure, DS.isMeasureOf, measured) in proposed
     assert (measure, DS.informsProcess, informed) in proposed
     assert len(list(proposed.objects(measure, DS.hasComponent))) == 2
+    assert (measure, DS.notToBeConfusedWith, neighbor) in proposed
+    assert (neighbor, SKOS.scopeNote, Literal(facts["distinctions"][0]["existingNote"], lang="en")) in proposed
     assert not list(kpi.objects(measure, SKOS.prefLabel))

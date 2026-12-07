@@ -155,6 +155,7 @@ Save a format 1 JSON authoring file with these fields.
 | `components` | A list of objects with a `role` and either a `measure` IRI or a `label`. Use an empty list for a base measure. |
 | `sources` | A list of objects with the `source` IRI, a page or section `locator`, the quoted `passage` and an `accessDate` in YYYY-MM-DD form. Include each document identified in the signed form. |
 | `populationSource` | The IRI from `sources` that supports what the measure counts and leaves out. |
+| `distinctions` | If the form identifies a measure people confuse with this one, record an object for each `measure` IRI. Give the `newNote` and `existingNote` that explain the difference on each measure. |
 
 Run the form check with `--authoring "$authoring" --propose-new-measure "$plan"`.
 Set `plan` to a new file outside the source checkout, reference bundle and

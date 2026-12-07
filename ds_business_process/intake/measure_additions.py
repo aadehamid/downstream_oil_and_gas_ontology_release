@@ -109,6 +109,14 @@ def addition(facts, notation, ds, graphs):
         else:
             graph.add((record, ds.componentLabel, Literal(part["label"])))
 
+    for pair in facts.get("distinctions", []):
+        other = URIRef(pair["measure"])
+        if (other, RDF.type, ds.MeasureDefinition) not in kpi:
+            raise ValueError(f"The measure named in the approved distinction is absent: {other}.")
+        graph.add((subject, ds.notToBeConfusedWith, other))
+        graph.add((subject, SKOS.scopeNote, english(pair["newNote"])))
+        graph.add((other, SKOS.scopeNote, english(pair["existingNote"])))
+
     population = BNode(f"{notation}-population")
     graph.add((subject, ds.measurePopulation, population))
     graph.add((population, DCTERMS.source, URIRef(facts["populationSource"])))

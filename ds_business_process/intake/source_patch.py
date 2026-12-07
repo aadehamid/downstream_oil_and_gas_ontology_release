@@ -140,7 +140,11 @@ def edit_source(checkout, proposal, proposal_digest, approval_digest, decision):
     if not isinstance(records, list):
         raise ValueError("The measure term changes must be an ordered JSON list.")
     already_changed = any(record["subject"] == proposal["subject"] for record in records)
-    if predicates == {str(SKOS.prefLabel)} and not already_changed:
+    additions = checkout / MEASURE_ADDITIONS
+    earlier_additions = json.loads(additions.read_bytes()) if additions.is_file() else []
+    already_added = any(str(build_picklists.DS[f"measure/{row['notation']}"]) == proposal["subject"]
+                        for row in earlier_additions)
+    if predicates == {str(SKOS.prefLabel)} and not (already_changed or already_added):
         path, previous, after, _, _ = rename_source(checkout, proposal)
         return path, previous, after
     supported = {str(SKOS.prefLabel), str(SKOS.altLabel), str(SKOS.definition),

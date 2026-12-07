@@ -39,7 +39,8 @@ def choice(graph, identifier, scheme):
 def read_authoring(raw, graph):
     author = json.loads(raw, object_pairs_hook=approval.unique_fields)
     fields = {"format", "construction", "additivity", "additivityReason", "components", "sources", "populationSource"}
-    if not isinstance(author, dict) or set(author) != fields or type(author["format"]) is not int or author["format"] != 1:
+    if (not isinstance(author, dict) or set(author) - {"distinctions"} != fields
+            or type(author["format"]) is not int or author["format"] != 1):
         raise ValueError("Use a format 1 new measure authoring record with construction, additivity, additivityReason, "
                          "components, sources and populationSource.")
     construction = text(author, "construction")
@@ -94,9 +95,19 @@ def read_authoring(raw, graph):
     population_source = text(author, "populationSource")
     if population_source not in citations:
         raise ValueError("The population source must name a recorded source passage.")
+    distinctions = author.get("distinctions", [])
+    if not isinstance(distinctions, list):
+        raise ValueError("Record distinctions as a list of measure notes.")
+    required = {"measure", "newNote", "existingNote"}
+    for row in distinctions:
+        if not isinstance(row, dict) or set(row) != required:
+            raise ValueError("Each distinction needs a measure IRI and notes for both measures.")
+    distinctions = [{field: text(row, field) for field in sorted(required)} for row in distinctions]
+    if len({row["measure"] for row in distinctions}) != len(distinctions):
+        raise ValueError("Record only one distinction for each nearby measure.")
     return {"construction": construction, "additivity": additivity, "components": components,
             "additivityReason": text(author, "additivityReason"), "definitionEvidence": evidence,
-            "populationSource": population_source}
+            "populationSource": population_source, "distinctions": distinctions}
 
 
 def validate_sources(source, packages, graph, passages, answers):
@@ -154,6 +165,10 @@ def build(source, cat, selection, intake, authoring_bytes):
     authoring = read_authoring(authoring_bytes, graph)
 
     validate_sources(source, packages, graph, authoring["definitionEvidence"], answers)
+    distinctions = {row["measure"] for row in authoring["distinctions"]}
+    if distinctions != set(rules.real_values(answers, "5.2")) or any(
+            (URIRef(measure), RDF.type, DS.MeasureDefinition) not in graph for measure in distinctions):
+        raise ValueError("Author both scope notes for every existing measure selected in 5.2.")
 
     nature = choice(graph, one(answers, classification.MEASURE_NATURE), DS.MeasureNature)
     direction = one(answers, classification.DIRECTION, optional=True)
