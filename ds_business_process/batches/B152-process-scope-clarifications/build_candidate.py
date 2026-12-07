@@ -75,15 +75,20 @@ def apply_scopes(graph, approved):
         process = SHARED["PROCESS"][notation]
         if notation not in approved:
             raise ValueError(f"Expected the approved process {notation}.")
-        for predicate, (before, after) in changes.items():
+        for predicate, (before, _) in changes.items():
             if set(graph.objects(process, predicate)) != {Literal(before, lang="en")}:
                 raise ValueError(f"Unexpected preceding {predicate} for {notation}.")
+    for source in LUBRICANTS_SOURCES:
+        if (source, RDF.type, DCTERMS.BibliographicResource) not in graph:
+            raise ValueError(f"Expected the existing bibliographic record for {source}.")
+
+    for notation, changes in TRANSITIONS.items():
+        process = SHARED["PROCESS"][notation]
+        for predicate, (_, after) in changes.items():
             graph.set((process, predicate, Literal(after, lang="en")))
         decision = "DSBP-DEC-0268" if notation == LUBRICANTS else "DSBP-DEC-0269"
         graph.add((process, SKOS.changeNote, Literal(f"{decision} clarifies the scope.", lang="en")))
     for source in LUBRICANTS_SOURCES:
-        if (source, RDF.type, DCTERMS.BibliographicResource) not in graph:
-            raise ValueError(f"Expected the existing bibliographic record for {source}.")
         graph.add((SHARED["PROCESS"][LUBRICANTS], DCTERMS.source, source))
 
 
