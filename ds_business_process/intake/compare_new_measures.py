@@ -41,6 +41,7 @@ def recover(before, after):
     if not added:
         raise ValueError("The KPI graphs do not contain an added measure.")
     recovered = []
+    noted_neighbors = set()
     replay = Graph()
     for measure in sorted(added, key=str):
         notation = str(measure).removeprefix(f"{DS}measure/")
@@ -55,6 +56,13 @@ def recover(before, after):
                 if set(after.subject_predicates(value)) != {(measure, predicate)}:
                     raise ValueError(f"A measure record must belong to one added measure: {measure}.")
                 facts.add((measure, predicate, value))
+                properties = set(after.predicates(value))
+                if (predicate == DS.hasClassification and properties != RECORD_PROPERTIES[predicate]
+                        or predicate == DS.hasComponent and (DS.componentRole not in properties or
+                            len(properties.intersection({DS.componentMeasure, DS.componentLabel})) != 1)
+                        or predicate == DS.measurePopulation and (DCTERMS.source not in properties or
+                            not properties.intersection({DS.includes, DS.excludes}))):
+                    raise ValueError(f"The added measure has an incomplete {predicate} record: {measure}.")
                 for prop, obj in after.predicate_objects(value):
                     if prop not in RECORD_PROPERTIES[predicate] or isinstance(obj, BNode):
                         raise ValueError(f"Unsupported {predicate} statement for {measure}.")
@@ -78,10 +86,15 @@ def recover(before, after):
         for neighbor in facts.objects(measure, DS.notToBeConfusedWith):
             if neighbor not in existing:
                 raise ValueError(f"A distinction must name a previously built measure: {neighbor}.")
-            for note in set(after.objects(neighbor, SKOS.scopeNote)) - set(before.objects(neighbor, SKOS.scopeNote)):
+            notes = set(after.objects(neighbor, SKOS.scopeNote)) - set(before.objects(neighbor, SKOS.scopeNote))
+            if len(notes) > 1 or (notes and neighbor in noted_neighbors):
+                raise ValueError(f"The graph pair does not identify one scope note for the distinction: {neighbor}.")
+            if notes:
+                note, = notes
                 if not isinstance(note, Literal) or note.language != "en" or not str(note).strip():
                     raise ValueError(f"A distinction note must be nonblank English text: {neighbor}.")
                 facts.add((neighbor, SKOS.scopeNote, note))
+                noted_neighbors.add(neighbor)
         replay += facts
         recovered.append(statements(facts, measure))
     if not isomorphic(before + replay, after):

@@ -146,6 +146,11 @@ def test_source_graph_preserves_the_approved_population_and_distinct_processes(k
     assert recovered["subject"] == str(measure)
     recovered_graph = Graph().parse(data="\n".join(recovered["statements"]), format="turtle")
     assert isomorphic(recovered_graph, proposed)
+    other_note = (neighbor, SKOS.scopeNote, Literal("Unrelated scope note", lang="en"))
+    after.add(other_note)
+    with pytest.raises(ValueError, match="does not identify one scope note"):
+        compare_new_measures.recover(kpi, after)
+    after.remove(other_note)
     after.add((neighbor, SKOS.altLabel, Literal("Unrelated name", lang="en")))
     with pytest.raises(ValueError, match="outside the recovered measure additions"):
         compare_new_measures.recover(kpi, after)
