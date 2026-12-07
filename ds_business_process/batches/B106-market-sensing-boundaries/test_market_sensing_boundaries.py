@@ -1,6 +1,7 @@
 """Verify the operator evidence and the limits it leaves open."""
 
 import csv
+from hashlib import sha256
 from pathlib import Path
 import runpy
 import subprocess
@@ -15,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
 PROCESS = URIRef("https://w3id.org/ds-bp/ontology/process/DSBP-P-000495")
 DS = Namespace("https://w3id.org/ds-bp/ontology/")
-RELEASE_FILES = {
+SNAPSHOT_FILES = {
     "--out": PROJECT / "ontology/core/core.ttl",
     "--map-out": PROJECT / "migration/core-process-map.csv",
     "--approved-out": PROJECT / "migration/core-approved.txt",
@@ -26,8 +27,13 @@ RELEASE_FILES = {
 }
 
 
-def test_market_sensing_reports_operator_practice_and_open_questions():
-    graph = Graph().parse(PROJECT / "ontology/core/core.ttl")
+@pytest.fixture(scope="module")
+def snapshot():
+    return runpy.run_path(str(HERE / "build_candidate.py"))["build"]()
+
+
+def test_market_sensing_reports_operator_practice_and_open_questions(snapshot):
+    graph = snapshot[0]
     note = str(graph.value(PROCESS, SKOS.editorialNote, any=False))
     for phrase in (
         "adoption, potential and business applicability",
@@ -62,15 +68,14 @@ def test_source_metadata_matches_registered_publications():
                 )
 
 
-def test_only_the_market_sensing_editorial_note_changes():
+def test_only_the_market_sensing_editorial_note_changes(snapshot):
     preceding = HERE.parent / "B105-innovation-evidence-boundaries/build_candidate.py"
     before, before_rows, *_ = runpy.run_path(str(preceding))["build"]()
-    current = Graph().parse(PROJECT / "ontology/core/core.ttl")
+    current = snapshot[0]
     for diff in (before - current, current - before):
         assert len(diff) == 1
         assert set(diff.subject_predicates()) == {(PROCESS, SKOS.editorialNote)}
-    with (PROJECT / "migration/core-process-map.csv").open(newline="", encoding="utf-8") as stream:
-        current_rows = list(csv.DictReader(stream))
+    current_rows = snapshot[1]
     expected = [row.copy() for row in before_rows]
     match, = [row for row in expected if row["new_iri"] == str(PROCESS)]
     match["note"] += "; clarified Market Sensing evidence limits (DSBP-DEC-0230)"
@@ -88,8 +93,17 @@ def test_rejects_conflicting_editorial_note_before_mutation():
 
 
 def test_core_and_migration_outputs_reproduce(tmp_path):
-    paths = {flag: tmp_path / original.name for flag, original in RELEASE_FILES.items()}
+    paths = {flag: tmp_path / original.name for flag, original in SNAPSHOT_FILES.items()}
     args = [arg for flag, path in paths.items() for arg in (flag, str(path))]
     subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *args], check=True)
-    for flag, path in paths.items():
-        assert path.read_bytes() == RELEASE_FILES[flag].read_bytes(), path.name
+    # B106 outputs recorded at fb8e5fd.
+    expected = {
+        "core.ttl": "edf26691eb09deead9723a49795c4c85128c834f309810bf17adaa1699ce44a3",
+        "core-process-map.csv": "39f65192383b5bb7c265615f1aa695a7f32ca9f96effd3bc631c85919761e03a",
+        "core-approved.txt": "e7ebc2fb15b5c1c8109185c3c8a24df9021d4ac9996250f55af02439932860c7",
+        "core-term-map.csv": "2348870649aea4c4208097ba757bc750d3729e5b7007d3daee6592a4a9aa2a91",
+        "core-source-map.csv": "9419f2b14258f38b1115eba52676b2c675487e73b4137f62b848d1506a598fe1",
+        "core-fact-map.csv": "525a413be1ee59c1e69c0c6bf5c23ae66ea9eaa6afed090686764ba4d781dbc3",
+        "core-removals.txt": "05f7df059e6bee94fd0c9e381dfb60f4ea917d075a216b60bb770c8aa70311f4",
+    }
+    assert {path.name: sha256(path.read_bytes()).hexdigest() for path in paths.values()} == expected
