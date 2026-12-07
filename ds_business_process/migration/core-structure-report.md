@@ -9,9 +9,9 @@ The Core process map links each predecessor identity to its disposition.
 
 | Predecessor disposition | Processes |
 | --- | ---: |
-| Retained | 476 |
+| Retained | 475 |
 | Relabeled | 19 |
-| Modified | 30 |
+| Modified | 31 |
 | Deprecated | 0 |
 | Excluded | 182 |
 | Total | 707 |
