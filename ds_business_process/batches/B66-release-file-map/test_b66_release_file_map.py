@@ -102,6 +102,53 @@ def test_text_scan_uses_source_blob_and_ignores_exclusions(tmp_path):
     assert findings == [f"V5 migrated text (source): {target}: company_terms=2"]
 
 
+def test_core_source_trace_exempts_only_the_verified_citation_fields(tmp_path):
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    trace = builder.CORE_TRACE
+    core, register = builder.CORE_TRACE_INPUTS
+    address = "https://www.sec.gov/Archives/edgar/data/12345/mpc-annual.htm"
+    system = "https://example.org/XPIMS"
+    graph = f"""
+        @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix dct: <http://purl.org/dc/terms/> .
+        <urn:scheme> a owl:Ontology .
+        <urn:process> skos:inScheme <urn:scheme> ; skos:notation "DSBP-P-000001" ;
+            dct:source <{address}>, <{system}> .
+    """
+    header = "process_id,relation,target,source_key,source_status,source_flag\n"
+    rows = (
+        f"DSBP-P-000001,source,{address},marathon-filing,read,\n"
+        f"DSBP-P-000001,source,{address},marathon-filing,read,XPIMS\n"
+        f"DSBP-P-000002,source,{address},marathon-filing,read,\n"
+        f"DSBP-P-000001,comparison,{address},marathon-filing,read,\n"
+        f"DSBP-P-000001,source,{address},marathon-other,read,\n"
+        f"DSBP-P-000001,source,{system},public-filing,read,\n"
+    )
+    for name, contents in (
+        (trace, header + rows),
+        (core, graph),
+        (register, f"key,address,also_cited_as\nmarathon-filing,{address},\npublic-filing,{system},\n"),
+    ):
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(contents, encoding="utf-8")
+    subprocess.run(["git", "-C", str(tmp_path), "add", "."], check=True)
+    tree = builder.tree_entries(tmp_path, builder.baseline_git(tmp_path, "write-tree").decode().strip())
+    # The working copy must not add a citation to the committed scan.
+    (tmp_path / core).write_text(graph + f"""
+        <urn:other> skos:inScheme <urn:scheme> ; skos:notation "DSBP-P-000002" ;
+            dct:source <{address}> .
+    """, encoding="utf-8")
+    migration = row("old.csv", trace)
+    scan = builder.migrated_text_scan()
+    committed, _, findings = builder.audit([migration], {"old.csv"}, tmp_path, source_tree=tree, text_scan=scan)
+    inventory, _, _ = builder.audit([migration], {"old.csv"}, tmp_path, text_scan=scan)
+    assert committed[0]["company_terms"] == 8
+    assert inventory[0]["company_terms"] == 6
+    assert findings == [f"V5 migrated text (source): {trace}: company_terms=8"]
+
+
 def test_text_scan_applies_rdf_citation_and_example_rules():
     scan = builder.migrated_text_scan()
     graph = b"""

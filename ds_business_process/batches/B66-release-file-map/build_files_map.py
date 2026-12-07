@@ -42,6 +42,8 @@ AUTHORITY_MIGRATIONS["business_architecture/schema/value_stream.schema.json"] = 
 VALUE_STREAM_EXPORTS = {
     "process-authority/value_stream_commercial_lifecycle.json", "process-authority/value_stream_order_to_cash.json",
 }
+CORE_TRACE = "ds_business_process/registers/core-source-trace.csv"
+CORE_TRACE_INPUTS = ("ds_business_process/ontology/core/core.ttl", "ds_business_process/registers/sources.csv")
 NEO4J_SPEC = "projection/neo4j-spec.json"
 AUTHORITY_GENERATOR_INPUTS = (
     "batches/B72-release-package-inputs/build_index.py",
@@ -418,6 +420,18 @@ def package_alias(row):
     return expected
 
 
+def source_bytes(repo, target, source_tree):
+    if source_tree is not None:
+        mode, kind, blob = source_tree.get(target, (None, None, None))
+        if mode not in REGULAR_MODES or kind != b"blob":
+            raise ValueError(f"Expected a committed regular file: {target}")
+        return baseline_git(repo, "cat-file", "blob", blob.decode("ascii"))
+    path = regular_target(repo, target)
+    if path is None:
+        raise ValueError(f"Expected a regular source file: {target}")
+    return path.read_bytes()
+
+
 def audit(rows, expected, repo, release=None, release_targets=None, *, source_tree=None,
           predecessor_modes=None, skill_modes=None, text_scan=None):
     counts = Counter(row["path"] for row in rows)
@@ -518,6 +532,9 @@ def audit(rows, expected, repo, release=None, release_targets=None, *, source_tr
                     try:
                         if authority == alias == target and target in VALUE_STREAM_EXPORTS:
                             scanned[key] = text_scan(target, actual, verified_value_stream=True)
+                        elif not alias and target == CORE_TRACE:
+                            inputs = tuple(source_bytes(repo, path, source_tree) for path in CORE_TRACE_INPUTS)
+                            scanned[key] = text_scan(target, actual, core_trace_inputs=inputs)
                         elif alias == target and target in VIEWER_MIGRATIONS and target.endswith(".html"):
                             scanned[key] = text_scan(target, actual, verified_viewer=True)
                         elif alias == target and target.startswith("skills/") and target.endswith(".rml.ttl"):

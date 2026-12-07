@@ -20,6 +20,8 @@ The package inventory also checks the migrated release files against the source 
 
 For the two assembled value-stream exports, the audit checks the exact JSON against the generator and indexed graphs before it scans the files. The scan applies the RDF citation rule to external URLs in the generated source lists. It still checks those URLs for company-built systems and scans the rest of each document, including descriptions and modeled identifiers.
 
+The Core source trace can retain a company name in a citation address or its source key. The audit checks that Core cites that address for the same process and that the source register assigns that key to the address. All other trace fields and every internal system name remain subject to the scan.
+
 For each verified viewer, the scan reconstructs the embedded RDF statements and applies the same rules as it applies to a Turtle graph. A display label may carry the title of a cited publication or the final segment of its URL. The scan also checks the page, its other display text and its metadata.
 
 The RDF scan reads Turtle and N-Triples comments and namespace declarations as well as statements. For JSON-LD it checks local context declarations, named graph identifiers and the statements in each graph. It still verifies RDF syntax when it finds a credential pattern.

@@ -1,7 +1,8 @@
 """V5 scan of the exact successors selected by the file migration audit."""
 
+import csv
 import importlib.util
-from io import BytesIO
+from io import BytesIO, StringIO
 import json
 from pathlib import Path, PurePosixPath
 import re
@@ -165,6 +166,40 @@ class MigratedTextScan:
                 count += sum(self.rules._iri_names(address, term) for address in addresses)
         return count
 
+    def _core_trace_company_count(self, text, core, register):
+        rdf = self.rules.rdflib
+        graph = rdf.Graph().parse(data=core, format="turtle")
+        DCTERMS, OWL, RDF, SKOS = (rdf.namespace.DCTERMS, rdf.namespace.OWL, rdf.namespace.RDF, rdf.namespace.SKOS)
+        ontology = set(graph.subjects(RDF.type, OWL.Ontology))
+        sources = self.rules._cited_sources(graph)
+        citations = {
+            (str(notation), str(source))
+            for process, source in graph.subject_objects(DCTERMS.source)
+            if isinstance(source, rdf.URIRef) and source in sources and self.rules._is_url(source)
+            and ontology.intersection(graph.objects(process, SKOS.inScheme))
+            for notation in graph.objects(process, SKOS.notation)
+        }
+        keys = {
+            (address, row["key"])
+            for row in csv.DictReader(StringIO(register.decode("utf-8-sig"), newline=""))
+            for address in (row["address"], *row["also_cited_as"].split())
+            if address
+        }
+        rows = csv.DictReader(StringIO(text, newline=""), strict=True)
+        columns = ["process_id", "relation", "target", "source_key", "source_status", "source_flag"]
+        if rows.fieldnames != columns:
+            raise ValueError("unexpected Core source trace columns")
+        count = 0
+        for row in rows:
+            if None in row or None in row.values():
+                raise ValueError("unexpected Core source trace row width")
+            cited = (row["relation"] == "source"
+                     and (row["process_id"], row["target"]) in citations
+                     and (row["target"], row["source_key"]) in keys)
+            count += sum(self._company_count(value, citation=cited and name in {"target", "source_key"})
+                         for name, value in row.items())
+        return count
+
     def _value_stream_company_count(self, text):
         def count(value, path):
             if isinstance(value, dict):
@@ -259,7 +294,8 @@ class MigratedTextScan:
                      for match in TURTLE_LEXEMES.finditer(text) if match["comment"])
         return count
 
-    def __call__(self, name, data, *, verified_value_stream=False, verified_viewer=False, packaged_rml_sources=()):
+    def __call__(self, name, data, *, verified_value_stream=False, verified_viewer=False, packaged_rml_sources=(),
+                 core_trace_inputs=None):
         suffix = PurePosixPath(name).suffix.lower()
         binary_signature = BINARY_SIGNATURES.get(suffix)
         if binary_signature is not None:
@@ -288,6 +324,11 @@ class MigratedTextScan:
         rdf_format = RDF_FORMATS.get(suffix)
         if verified_value_stream:
             companies = self._value_stream_company_count(text)
+        elif core_trace_inputs is not None:
+            try:
+                companies = self._core_trace_company_count(text, *core_trace_inputs)
+            except Exception:
+                raise ValueError("could not verify the Core source trace citation fields") from None
         elif verified_viewer:
             companies = self._viewer_company_count(text)
         elif rdf_format:
