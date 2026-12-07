@@ -24,7 +24,8 @@ def apply(graph, approved):
         raise ValueError("The petrochemical process identifiers are already in use.")
     with (HERE / "sources.csv").open(newline="", encoding="utf-8") as handle:
         records = list(csv.DictReader(handle))
-    if {URIRef(row["url"]) for row in records} != set(patch.objects(None, DCTERMS.source)):
+    source_urls = {row["url"] for row in records}
+    if {URIRef(url) for url in source_urls} != set(patch.objects(None, DCTERMS.source)):
         raise ValueError("The production evidence and source records differ.")
     for row in records:
         source = URIRef(row["url"])
@@ -39,7 +40,7 @@ def apply(graph, approved):
             patch.add((source, DCTERMS.issued, Literal(row["issued"], datatype=XSD.date)))
     for triple in patch:
         graph.add(triple)
-    approved.update(ADDITIONS)
+    approved.update(ADDITIONS, source_urls)
 
 
 def build():

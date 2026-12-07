@@ -2088,6 +2088,8 @@ https://www.api.org/~/media/files/publications/whats%20new/580_e3%20pa.pdf
 https://www.aramco.com/-/media/images/annual-review-2017/pdfs/en/07-downstream-operations_en.pdf?la
 https://www.ascm.org/globalassets/ascm_website_assets/docs/ecm/ecm-cscp.pdf
 https://www.ascm.org/globalassets/ascm_website_assets/docs/scor/scor_crosswalk.pdf
+https://www.basf.com/global/en/investors/calendar-and-publications/factbook/segments/chemicals/petrochemicals
+https://www.basf.com/global/en/who-we-are/organization/locations/europe/german-sites/ludwigshafen/the-site/production/the-production-verbund/Steamcracker
 https://www.bimco.org/contractual-affairs/bimco-contracts/contracts/laytime-definitions-for-charter-parties-2013/
 https://www.bls.gov/iif/overview/compute-nonfatal-incidence-rates.htm
 https://www.bp.com/api/files/6cqieuqhq4no/master/33M2iHp8A6d07McKzKqLNP/12b5d4eccb4e02093d1ad9efc0d6a746/bp-annual-report-and-form-20f-2025.pdf
@@ -2251,6 +2253,7 @@ https://www.sec.gov/Archives/edgar/data/1306965/000162828026017024/shel-20251231
 https://www.sec.gov/Archives/edgar/data/1323468/000110465926021381/glp-20251231x10k.htm
 https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
 https://www.sec.gov/Archives/edgar/data/1376139/000137613926000047/exhibit991-notespricingpre.htm
+https://www.sec.gov/Archives/edgar/data/1489393/000148939326000012/lyb-20251231.htm
 https://www.sec.gov/Archives/edgar/data/1504461/000150446126000012/ngl-20260331.htm
 https://www.sec.gov/Archives/edgar/data/1506307/000150630726000011/kmi-20251231.htm
 https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm
@@ -2288,6 +2291,7 @@ https://www.sec.gov/Archives/edgar/data/823277/000082327725000038/chscp-20250831
 https://www.sec.gov/Archives/edgar/data/890447/000158069522000039/ex10-12.htm
 https://www.sec.gov/Archives/edgar/data/92344/000119312505052213/dex10iib1.htm
 https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/cvx-20251231.htm
+https://www.shell.com/business-customers/chemicals/manufacturing-locations.html
 https://www.shell.com/content/dam/shell/assets/en/business-functions/my-work-space/documents/supplier-quality-manual-versionnine.pdf
 https://www.spr.doe.gov/reports/docs/crudeoilassaymanual.pdf
 https://www.suncor.com/-/media/project/suncor/files/investor-centre/annual-report-2025/2025-aif-en.pdf
