@@ -14539,7 +14539,7 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
 <https://docs.transmountain.com/Tolls-and-Tariffs/Service-Standards-Issue-No.10.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Issue 10, effective 2024-09-01"@en ;
+    dcterms:hasVersion "No. 10, effective 2024-09-01"@en ;
     dcterms:issued "2024-06-14"^^xsd:date ;
     dcterms:publisher "Trans Mountain Pipeline ULC"@en ;
     dcterms:title "Service Standards Regarding the Transportation of Petroleum"@en ;
