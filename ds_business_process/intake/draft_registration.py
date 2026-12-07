@@ -44,13 +44,10 @@ def registration_files(folder, proposal):
         fixtures: with_newline(examples["pass"]),
         negative: with_newline(json.dumps(examples["fail"], ensure_ascii=False, indent=2)),
     }
-    fixtures_by_path = {path.relative_to(REGRESSION.parent).as_posix(): sha256(raw).hexdigest()
-                        for path, raw in changes.items()}
     fixture_config = {
         "fixtures": [fixtures.relative_to(REGRESSION.parent).as_posix()],
         "local_fixture_namespace": f"https://example.org/ds-bp/draft/{key}/",
         "draft_negative_examples": negative.relative_to(REGRESSION.parent).as_posix(),
-        "draft_fixture_sha256": fixtures_by_path,
     }
     questions = json.loads(contents["questions.json"], object_pairs_hook=approval.unique_fields)
     names = []
@@ -72,4 +69,8 @@ def registration_files(folder, proposal):
         comment = "\n".join(f"# {line}" for line in row["question"].splitlines())
         changes[REGRESSION / f"queries/{name}.rq"] = with_newline(comment + "\n" + row["sparql"])
         changes[REGRESSION / f"answers/{name}.csv"] = buffer.getvalue().encode("utf-8")
+    fixture_config["draft_replay_sha256"] = {
+        path.relative_to(REGRESSION.parent).as_posix(): sha256(raw).hexdigest()
+        for path, raw in changes.items()
+    }
     return files, changes, names, fixture_config

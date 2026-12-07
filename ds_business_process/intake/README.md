@@ -514,7 +514,7 @@ and a public source IRI from the selected dependencies.
 | --- | --- |
 | `model.ttl` | The proposed classes, properties and named individuals. |
 | `shapes.ttl` | SHACL Core constraints scoped to the proposed module. |
-| `questions.json` | A list of `id`, `question`, `sparql` and `expected` records. Use ASK with a boolean answer or SELECT with expected rows of strings. |
+| `questions.json` | A list of `id`, `question`, `sparql` and `expected` records. Use ASK with a boolean answer or SELECT with named result variables and expected rows of strings. |
 | `examples.json` | `pass` contains passing Turtle. `fail` lists `id`, `breaks`, `shape`, `add` and `remove` records for changes that break a named shape. |
 | `summary.json` | One `term` IRI, `meaning` and `example` for each class, property and named shape. |
 
@@ -580,7 +580,8 @@ The patch adds the approved model and shapes to the package source.
 It registers each approved question and its expected answers. It keeps
 the passing example and the examples that break shapes in the regression
 fixtures. From the source checkout, the question runner verifies the
-registered fixture digests and checks the examples against the package.
+registered question, answer and fixture digests. It checks the examples
+against the package.
 
 Review and apply the patch in a clean checkout of the exact source
 commit named in the proposal. Then build the package and replay its

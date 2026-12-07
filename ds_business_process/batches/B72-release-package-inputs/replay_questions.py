@@ -61,9 +61,15 @@ def validate_query_coverage(cases, regression):
             ) != 1 or case.get("named_modules"):
                 raise ValueError(f"{name}: a specialist draft case needs one local fixture and one module's shapes.")
             project_fixture(case["draft_negative_examples"])
-            digests = case.get("draft_fixture_sha256")
-            if not isinstance(digests, dict) or set(digests) != {case["fixtures"][0], case["draft_negative_examples"]}:
-                raise ValueError(f"{name}: record one digest for each approved draft fixture.")
+            paths = {case["fixtures"][0], case["draft_negative_examples"]}
+            paths.update(f"regression/{folder}/{question}.{extension}"
+                         for folder, extension in (("queries", "rq"), ("answers", "csv"))
+                         for question in case["queries"])
+            digests = case.get("draft_replay_sha256")
+            if not isinstance(digests, dict) or set(digests) != paths:
+                raise ValueError(f"{name}: record one digest for every approved draft question, answer and fixture.")
+        elif "draft_replay_sha256" in case:
+            raise ValueError(f"{name}: specify the approved negative examples for the draft.")
         declared_controls = case.get("empty_result_controls", {})
         if not isinstance(declared_controls, dict):
             raise ValueError(f"{name}: empty_result_controls must map queries to fixture paths.")
@@ -137,7 +143,7 @@ def checked_graph(case, modules, shapes):
     return graph
 
 
-def check_draft_controls(case, modules, shapes, queries):
+def check_draft_controls(case, modules, shapes):
     """Recheck the approved negative examples against the registered package."""
     if str(PROJECT.parent) not in sys.path:
         sys.path.insert(0, str(PROJECT.parent))
@@ -146,6 +152,8 @@ def check_draft_controls(case, modules, shapes, queries):
     module, = case["default_graph_shapes"]
     if shapes is None or module not in shapes:
         raise ValueError(f"Missing packaged shapes for {module}.")
+    if module not in case["modules"] or module not in modules:
+        raise ValueError(f"Missing module graph for {module}.")
     namespace = case["local_fixture_namespace"]
     base = Graph()
     for key in case["modules"]:
@@ -160,17 +168,17 @@ def check_draft_controls(case, modules, shapes, queries):
     fixture_path, = case["fixtures"]
     negative_path = case["draft_negative_examples"]
     contents = {}
-    for path in (fixture_path, negative_path):
+    for path, digest in case["draft_replay_sha256"].items():
         contents[path] = project_fixture(path).read_bytes()
-        if sha256(contents[path]).hexdigest() != case["draft_fixture_sha256"][path]:
-            raise ValueError(f"{path}: the fixture differs from the registered draft.")
+        if sha256(contents[path]).hexdigest() != digest:
+            raise ValueError(f"{path}: the replay file differs from the registered draft.")
     fixture = check_module_draft.turtle(contents[fixture_path], fixture_path)
     controls = json.loads(contents[negative_path], object_pairs_hook=approval.unique_fields)
     if not isinstance(controls, list) or not controls:
         raise ValueError("A specialist draft case needs at least one negative example.")
     check_module_draft.check_examples(base, fixture, shape_graph, controls, namespace, reachable)
     for question in case["queries"]:
-        check_module_draft.local_query((queries / f"{question}.rq").read_text(encoding="utf-8"))
+        check_module_draft.local_query(contents[f"regression/queries/{question}.rq"].decode("utf-8"))
 
 
 def case_findings(case, modules, regression, *, shapes=None):
@@ -178,7 +186,7 @@ def case_findings(case, modules, regression, *, shapes=None):
     answers = regression / "answers"
     control_answers = regression / "control-answers"
     if "draft_negative_examples" in case:
-        check_draft_controls(case, modules, shapes, queries)
+        check_draft_controls(case, modules, shapes)
     graph = checked_graph(case, modules, shapes)
     findings = []
     controlled = set()
@@ -274,7 +282,7 @@ def run(release, index_path, *, preview=False, question=None, limit=20):
         for case in cases.values():
             if question in case["queries"]:
                 if "draft_negative_examples" in case:
-                    check_draft_controls(case, modules, shapes, REGRESSION / "queries")
+                    check_draft_controls(case, modules, shapes)
                 show_question(checked_graph(case, modules, shapes),
                               REGRESSION / "queries" / f"{question}.rq", limit)
                 return

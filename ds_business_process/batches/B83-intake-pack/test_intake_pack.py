@@ -1169,13 +1169,57 @@ def test_approved_draft_files_replay_ask_select_and_failed_shape(tmp_path, monke
     }
     staged = draft_registration.registration_files(draft, proposal)
     assert staged == draft_registration.registration_files(draft, proposal)
-    source_files, changes, names, fixture = staged
+    source_files, _, names, _ = staged
+    assert names == ["example-draft-q1", "example-draft-q2", "example-draft-q3"]
     assert set(source_files) == {"example-draft.ttl", "example-draft-shapes.ttl"}
-    cases = module_registration.register_questions(
-        b'{"all": {"modules": ["core"], "queries": ["q44-sources"]}}',
-        "example-draft", names, {"core"}, {"core"}, fixture=fixture,
+
+    proposal.update({"requires": {"core": "1.0.0"}, "moduleVersion": "1.0.0"})
+    checkout = tmp_path / "source"
+    registry = checkout / module_registration.REGISTRY
+    registry.parent.mkdir(parents=True)
+    registry.write_text('MODULES = frozenset({\n    "core",\n})\n', encoding="utf-8")
+
+    def register():
+        return module_registration.registration_changes(
+            checkout, bundle, selected, {"proposal": proposal}, None, "TRAINING-1",
+            pattern="specialist-draft", citation_terms=None, draft=draft,
+        )
+
+    bundle = tmp_path / "bundle"
+    bundle.mkdir()
+    content = b'{"depends_on": {}}'
+    (bundle / "manifest.json").write_bytes(content)
+    selected = {
+        "modules": ["core"], "inputs": [{"module": "core", "version": "1.0.0"}],
+        "packageRecords": {"core": {"manifest": {"path": "manifest.json", "sha256": sha256(content).hexdigest()}}},
+    }
+    with pytest.raises(ValueError, match="source commit with specialist draft replay"):
+        runner = registry.with_name("replay_questions.py")
+        runner.write_text("# Older runner\n", encoding="utf-8")
+        register()
+    runner.write_text("def check_draft_controls(): pass\n", encoding="utf-8")
+    regression = checkout / module_registration.REGRESSION
+    (regression / "queries").mkdir(parents=True)
+    (regression / "answers").mkdir()
+    citation = module_registration.CITATIONS
+    (regression / "queries" / f"{citation}.rq").write_text(
+        "SELECT ?term ?source WHERE { ?term <http://purl.org/dc/terms/source> ?source }", encoding="utf-8",
     )
-    case = json.loads(cases)["example-draft"]
+    (regression / "answers" / f"{citation}.csv").write_bytes(b"term,source\n")
+    cases_path = module_registration.REGRESSION / "cases.json"
+    (checkout / cases_path).write_bytes(b'{"all": {"modules": ["core"], "queries": ["q44-sources"]}}')
+    monkeypatch.setattr(module_registration.build_picklists, "read_graph", lambda *_: reference)
+    selected["inputs"][0]["version"] = "1.0.1"
+    with pytest.raises(ValueError, match="source dependency versions differ"):
+        register()
+    selected["inputs"][0]["version"] = "1.0.0"
+    changes = register()
+    cases = json.loads(changes[cases_path])
+    case = cases["example-draft"]
+    manifest = json.loads(changes[Path("ds_business_process/ontology/example-draft/manifest.json")])
+    assert manifest["requires"] == {"core": "1.0.0"}
+    assert set(manifest["files"]) == set(source_files)
+    assert set(manifest["questions"]) == set(names)
     for path, content in changes.items():
         target = tmp_path / path
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -1186,9 +1230,24 @@ def test_approved_draft_files_replay_ask_select_and_failed_shape(tmp_path, monke
     replay = import_module("replay_questions")
     project = tmp_path / "ds_business_process"
     monkeypatch.setattr(replay, "PROJECT", project)
+    (project / "regression/queries" / f"{citation}.rq").write_bytes(
+        (regression / "queries" / f"{citation}.rq").read_bytes(),
+    )
     modules = {"core": reference, "example-draft": Graph().parse(data=source_files["example-draft.ttl"], format="turtle")}
     shapes = {"example-draft": Graph().parse(data=source_files["example-draft-shapes.ttl"], format="turtle")}
     assert replay.case_findings(case, modules, project / "regression", shapes=shapes) == []
+    replay.validate_query_coverage(cases, project / "regression")
+    with pytest.raises(ValueError, match="Missing packaged shapes"):
+        replay.case_findings(case, modules, project / "regression")
+    broken_case = {key: value for key, value in case.items() if key != "draft_negative_examples"}
+    with pytest.raises(ValueError, match="specify the approved negative examples"):
+        replay.validate_query_coverage({**cases, "example-draft": broken_case}, project / "regression")
+    query = project / "regression/queries/example-draft-q2.rq"
+    saved = query.read_bytes()
+    query.write_text("ASK { FILTER(false) }", encoding="utf-8")
+    with pytest.raises(ValueError, match="example-draft-q2.rq.*differs from the registered draft"):
+        replay.case_findings(case, modules, project / "regression", shapes=shapes)
+    query.write_bytes(saved)
 
     negative_name = case["draft_negative_examples"]
     negative = project / negative_name
@@ -1197,7 +1256,7 @@ def test_approved_draft_files_replay_ask_select_and_failed_shape(tmp_path, monke
     negative.write_text(json.dumps(example), encoding="utf-8")
     with pytest.raises(ValueError, match="differs from the registered draft"):
         replay.case_findings(case, modules, project / "regression", shapes=shapes)
-    case["draft_fixture_sha256"][negative_name] = sha256(negative.read_bytes()).hexdigest()
+    case["draft_replay_sha256"][negative_name] = sha256(negative.read_bytes()).hexdigest()
     with pytest.raises(ValueError, match="did not fail its named shape"):
         replay.case_findings(case, modules, project / "regression", shapes=shapes)
 
@@ -1220,6 +1279,13 @@ def test_draft_question_ids_are_checked_before_approval(draft_example, ids, erro
     files["questions.json"] = json.dumps([dict(question, id=identifier) for identifier in ids])
     with pytest.raises(ValueError, match=error):
         review_draft(files, "example-draft", reference, Graph())
+
+
+def test_draft_select_needs_a_stable_result_column_order():
+    from ds_business_process.intake.check_module_draft import local_query
+
+    with pytest.raises(ValueError, match="List the SELECT result variables"):
+        local_query("SELECT * WHERE { ?subject ?predicate ?object }")
 
 
 @pytest.mark.parametrize("query", [

@@ -66,6 +66,8 @@ def local_query(text):
     unavailable = {"ServiceGraphPattern", "DatasetClause", "GraphGraphPattern"}
     if any(isinstance(value, CompValue) and value.name in unavailable for value in query_nodes(tree)):
         raise ValueError("Draft queries must use the supplied graph. SERVICE, GRAPH and dataset clauses are unavailable.")
+    if tree[1].name == "SelectQuery" and not tree[1].projection:
+        raise ValueError("List the SELECT result variables in the intended answer column order.")
     try:
         query = translateQuery(tree)
     except Exception as error:
