@@ -1374,3 +1374,10 @@ dsbp:publishedRecipeName a owl:DatatypeProperty ;
     rdfs:label "Published recipe name"@en ;
     skos:definition "The name used by the publisher for the recipe, including any ratio appearing in the name."@en ;
     dcterms:source <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm> .
+
+<https://www.w3.org/TR/xmlschema11-2/> a dcterms:BibliographicResource ;
+    dcterms:title "W3C XML Schema Definition Language (XSD) 1.1 Part 2 Datatypes"@en ;
+    dcterms:publisher "World Wide Web Consortium (W3C)"@en ;
+    dcterms:hasVersion "W3C Recommendation"@en ;
+    dcterms:issued "2012-04-05"^^xsd:date ;
+    dsbp:accessDate "2026-12-05"^^xsd:date .
