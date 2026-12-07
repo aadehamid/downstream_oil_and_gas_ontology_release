@@ -7,7 +7,9 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from ds_business_process.intake import approval, answers, build_picklists, check_answers, checker, rules
+from ds_business_process.intake import (
+    approval, answers, build_picklists, check_answers, checker, domain_activation, render_pack, rules,
+)
 
 QUESTIONS = ("1.1", "1.2", "1.3", "1.5")
 MISSING = "@not-in-list"
@@ -81,18 +83,39 @@ def resolve(before_cat, before, after_cat, after, intake):
     return replace(intake, answers=updated), links
 
 
-def read_intake(file, raw, cat, data):
+def read_intake(file, raw, cat, data, *, form="kpi-intake"):
     if file.suffix.lower() == ".json":
         return answers.from_dict(json.loads(raw, object_pairs_hook=approval.unique_fields))
     with TemporaryDirectory(prefix="linked-kpi-form-") as folder:
         snapshot = Path(folder) / file.name
         snapshot.write_bytes(raw)
-        return answers.read(snapshot, cat, data["lists"], form="kpi-intake")
+        return answers.read(snapshot, cat, data["lists"], form=form)
+
+
+def prove_domain_activation(file, raw, cat, data, links, before, after):
+    """Reproduce the signed activation and bind it to the selected domain."""
+    request = read_intake(file, raw, cat, data, form="domain-activation")
+    if request.form != "domain-activation":
+        raise ValueError("Domain activation evidence requires a domain activation form.")
+    document = request.as_dict()
+    approval.require_signed_form(document, ("domain-owner", "architect"))
+    report = checker.check(cat, data, request)
+    if not report.complete:
+        raise ValueError("The domain activation form is incomplete. " + " ".join(report.blocking))
+    reproduced = domain_activation.stage(before, document)
+    if reproduced != after:
+        raise ValueError("The verified settings do not match the signed domain activation.")
+    selected = [link["selected"] for link in links if link["question"] == "1.5"]
+    activated = [row["id"] for row in domain_activation.compare(before, reproduced)]
+    if len(activated) != 1 or activated != selected:
+        raise ValueError("The signed activation must introduce the domain used by the KPI.")
+    return {"domain": activated[0], "formSha256": sha256(raw).hexdigest()}
 
 
 def main(argv=None, *, prog=None):
     parser = ArgumentParser(prog=prog, description=__doc__)
     parser.add_argument("file", type=Path, help="Original KPI intake form in JSON or Excel.")
+    parser.add_argument("--domain-activation-form", type=Path, help="Verify a signed domain activation in JSON or Excel.")
     for prefix in ("prior-", ""):
         for label in ("source", "index", "pack"):
             parser.add_argument(f"--{prefix}{label}", required=True, type=Path)
@@ -121,6 +144,16 @@ def main(argv=None, *, prog=None):
             "complete": report.complete,
             "blocking": report.blocking,
         }
+        if args.domain_activation_form is not None:
+            before = render_pack.read_settings(args.prior_source, args.prior_pack, args.prior_settings)
+            after = render_pack.read_settings(args.source, args.pack, args.settings)
+            if (sha256(before).hexdigest() != old_digests["settingsSha256"]
+                    or sha256(after).hexdigest() != digests["settingsSha256"]):
+                raise ValueError("The operator settings changed after intake pack verification.")
+            file = args.domain_activation_form
+            receipt["domainActivation"] = prove_domain_activation(
+                file, verifier.read_operator_file(file), old_cat, old_data, links, before, after,
+            )
         print(json.dumps(receipt, ensure_ascii=False, indent=2, sort_keys=True))
     except (OSError, ValueError, answers.AnswersError) as error:
         parser.exit(2, f"{error}\n")

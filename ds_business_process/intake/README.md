@@ -291,6 +291,13 @@ reports any remaining completeness or signature checks. Keep the original form a
 use the review record to confirm the links with its signers before
 preparing an approved measure proposal.
 
+To verify a linked domain activation, pass the signed JSON or Excel form
+with `--domain-activation-form`. Include `--with tomlkit==0.14.0` in the
+uv dependencies. The command reproduces the settings from the signed
+form, compares them byte for byte with the updated settings, and records
+the domain ID and form hash. Linked Core process changes still need their
+own approval evidence.
+
 ## Stage a domain activation
 
 Copy the intake settings to the operator directory and build the pack with

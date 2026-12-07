@@ -6,7 +6,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from ds_business_process.intake import answers, checker, linked_kpi
+from ds_business_process.intake import answers, catalogue, checker, classification, domain_activation, linked_kpi, render_pack
 from ds_business_process.intake.__main__ import main as intake_main
 
 
@@ -155,3 +155,38 @@ def test_link_review_binds_both_verified_packs_and_the_original_answers(proposal
     assert receipt["complete"] is False
     assert receipt["links"][2]["selected"] == "blend-step"
     assert form.read_bytes() == raw
+
+
+@pytest.mark.parametrize("scenario", ["valid", "unsigned", "incomplete", "different-bytes", "different-domain"])
+def test_domain_proof_requires_the_signed_form_and_exact_selected_activation(tmp_path, scenario):
+    here = render_pack.HERE
+    cat = classification.apply(catalogue.load(here))
+    sample = answers.read_json(here / "examples/customer.domain-activation.json")
+    data = {"lists": {name: [] for name in cat.ontology_lists}}
+    data["lists"]["business-areas"] = [{"id": sample.answers["D7"][0], "label": "Marketing"}]
+    before = (here / "settings.toml").read_bytes()
+    after = domain_activation.stage(before, sample.as_dict())
+    links = [{"question": "1.5", "selected": "customer"}]
+    if scenario == "unsigned":
+        del sample.sign_offs["domain-owner"]
+    if scenario == "incomplete":
+        del sample.answers["D3"]
+    if scenario == "different-bytes":
+        after += b"\n# Extra edit\n"
+    if scenario == "different-domain":
+        links[0]["selected"] = "different"
+    raw = answers.dumps(sample).encode("utf-8")
+    arguments = (tmp_path / "activation.json", raw, cat, data, links, before, after)
+    if scenario == "valid":
+        assert linked_kpi.prove_domain_activation(*arguments) == {
+            "domain": "customer", "formSha256": sha256(raw).hexdigest(),
+        }
+    else:
+        error = {
+            "unsigned": "domain-owner sign-off",
+            "incomplete": "activation form is incomplete",
+            "different-bytes": "settings do not match",
+            "different-domain": "introduce the domain used by the KPI",
+        }[scenario]
+        with pytest.raises(ValueError, match=error):
+            linked_kpi.prove_domain_activation(*arguments)
