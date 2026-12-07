@@ -214,6 +214,13 @@ def test_archived_taxonomy_copy_and_report_agree_with_the_earlier_snapshot():
         verify(original, duplicate + b"\n", earlier, historical)
     with pytest.raises(ValueError, match="workbook counts disagree"):
         verify(original, duplicate, earlier, historical.replace("503 approved rows", "502 approved rows"))
+    overlay = next(line for line in historical.splitlines() if line.startswith("- Workbook overlay:"))
+    with pytest.raises(ValueError, match="workbook counts disagree"):
+        verify(original, duplicate, earlier, historical.replace(overlay, f"{overlay}\n{overlay}"))
+    with pytest.raises(ValueError, match="report disagrees"):
+        verify(original, duplicate, earlier, historical.replace("Concepts: 683", "Concepts: 683.5"))
+    with pytest.raises(ValueError, match="taxonomy roots"):
+        verify(original, duplicate, earlier, historical.replace("`L0-enabling-functions`", "`missing-root`"))
     with pytest.raises(ValueError, match="taxonomy and identity snapshot disagree"):
         verify(original, duplicate, [dict(earlier[0], name="Incorrect title"), *earlier[1:]], historical)
 

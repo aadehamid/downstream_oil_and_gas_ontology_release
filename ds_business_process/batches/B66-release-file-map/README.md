@@ -16,7 +16,7 @@ The package inventory also checks the migrated release files against the source 
 
 ## Pending predecessor files
 
-Both frozen copies of the predecessor taxonomy graph point to the verified neutral Core package. The [identity and taxonomy checks](../B78-core-structure-regression/README.md) verify both Step 2 snapshots, the old reports' counts and the current process dispositions. The Step 2 snapshots and both authoring reports still need agreed file dispositions that account for their authoring and version history.
+Both frozen Step 3 taxonomy files have verified receipts. Their archival file dispositions remain open. The [identity and taxonomy checks](../B78-core-structure-regression/README.md) verify both Step 2 snapshots, the old reports' counts and the current process dispositions. The Step 2 snapshots and both authoring reports still need agreed file dispositions that account for their authoring and version history.
 
 Six support files also remain pending. The workspace helper and its test need a rehearsal with neutral configuration. The four source-description, published-figures and facts files need verified successors for their predecessor functions.
 

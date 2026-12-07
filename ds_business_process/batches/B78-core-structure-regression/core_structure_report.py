@@ -128,15 +128,22 @@ def verify_taxonomy_snapshot(original, duplicate, identities, report):
         "Untagged literals": ("Untagged prose literals", untagged),
     }
     for report_label, (_, count) in metrics.items():
-        values = re.findall(rf"^- {re.escape(report_label)}: (\d+)\b", report, re.MULTILINE)
+        values = re.findall(rf"^- {re.escape(report_label)}: (\d+)(?= |$)", report, re.MULTILINE)
         if values != [str(count)]:
             raise ValueError(f"The historical Step 3 report disagrees with its graph for {report_label}.")
-    overlay = re.search(
+    published_roots = re.findall(r"^- Top concepts: (.+)$", report, re.MULTILINE)
+    expected_roots = {records[node]["slug"] for node in roots}
+    if len(published_roots) != 1:
+        raise ValueError("Expected one top-concepts line in the historical Step 3 report.")
+    listed = re.findall(r"`([^`]+)`", published_roots[0])
+    if len(listed) != len(roots) or set(listed) != expected_roots:
+        raise ValueError("The historical Step 3 report disagrees with the taxonomy roots.")
+    overlay = re.findall(
         r"^- Workbook overlay: (\d+) approved rows .*?, (\d+) altLabels, (\d+) APQC references, "
         r"intake annotations\); (\d+) blocked rows .*?; (\d+) retired row", report, re.MULTILINE
     )
     overlay_counts = (len(approved), alt_labels, references, len(blocked), len(retired))
-    if not overlay or tuple(map(int, overlay.groups())) != overlay_counts:
+    if len(overlay) != 1 or tuple(map(int, overlay[0])) != overlay_counts:
         raise ValueError("The historical Step 3 workbook counts disagree with its graph.")
     labels = ("Workbook-approved processes", "Workbook alternative labels", "Workbook APQC references",
               "Blocked processes", "Retired processes")
