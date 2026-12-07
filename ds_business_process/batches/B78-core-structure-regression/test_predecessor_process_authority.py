@@ -392,14 +392,15 @@ def test_current_taxonomy_checks_the_entire_graph(defect, message):
 def test_historical_step3_taxonomy_has_a_disposition_and_a_current_graph(predecessor_processes):
     path = Path("business_architecture/ontology/build/output/step3-taxonomy.ttl")
     historical = Graph().parse(BytesIO(predecessor(path)), format="turtle")
-    old_scheme = URIRef("https://w3id.org/mpc/ontology/modules/core")
+    stage = runpy.run_path(str(BATCH.parent / "B70-core-release-shapes" / "stage_core.py"))
+    old_scheme, = historical.subjects(RDF.type, SKOS.ConceptScheme)
+    assert old_scheme == stage["PREDECESSOR_HEADER"]
     old_nodes = set(historical.subjects(SKOS.inScheme, old_scheme))
     assert len(old_nodes) == 683
     by_iri = {row["baseline_iri"]: row for _, _, row in predecessor_processes}
     assert {str(node) for node in old_nodes} <= by_iri.keys()
     core = Graph().parse(PROJECT / "ontology/core/core.ttl")
-    stage = BATCH.parent / "B70-core-release-shapes" / "stage_core.py"
-    released = runpy.run_path(str(stage))["prepare_core"](core)
+    released = stage["prepare_core"](core)
     released_scheme, = released.subjects(RDF.type, OWL.Ontology)
     assert released_scheme == URIRef("https://w3id.org/ds-bp/ontology/modules/core")
     processes = set(released.subjects(SKOS.inScheme, released_scheme))

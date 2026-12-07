@@ -8,9 +8,14 @@ from rdflib import Graph, URIRef
 from rdflib.namespace import DCTERMS
 
 from trace_predecessor_sources import (
-    BASELINE, PROJECT, REPO, baseline_git, committed_blob, frozen_rows, input_maps,
+    BASELINE, OLD_AUTHORITY, PROJECT, REPO, baseline_git, committed_blob, frozen_rows, input_maps,
     predecessor_rows, saved_answer, supplemental_rows, trace, verify_commit,
 )
+
+
+def source_with_local_name(identities, name):
+    result, = (iri for iri in identities if iri.rsplit("/", 1)[-1] == name)
+    return result
 
 
 def test_frozen_assignments_trace_to_module_dispositions_and_current_citations():
@@ -36,18 +41,17 @@ def test_frozen_assignments_trace_to_module_dispositions_and_current_citations()
     assert list(by_source) == [row["source"] for row in rows]
     assert len(by_source) == 106
 
-    old = "https://w3id.org/mpc/ontology/source/"
     assert all(record[4] != "no identity mapping" for records in by_source.values() for record in records)
     assert any(
         record[4:7] == ("cited", "", "")
-        for record in by_source[old + "cme-trading-crack-spreads-2024"]
+        for record in by_source[source_with_local_name(by_source, "cme-trading-crack-spreads-2024")]
     )
-    vendor_rows = by_source[old + "vendor-lexisnexis-bridger-insight-xg"]
+    vendor_rows = by_source[source_with_local_name(by_source, "vendor-lexisnexis-bridger-insight-xg")]
     assert {(record[1], record[2], record[4]) for record in vendor_rows} == {
         ("party-term-map.csv", "excluded", "no citation in replay"),
         ("system-term-map.csv", "retained", "no citation in replay"),
     }
-    assert set(by_source[old + "w3c-prov-o"]) == {
+    assert set(by_source[source_with_local_name(by_source, "w3c-prov-o")]) == {
         ("5", "data-product-term-map.csv", "excluded", "", "no citation in replay", "", ""),
         (
             "5", "source-identity-dispositions.csv", "public citation", "https://www.w3.org/TR/prov-o/",
@@ -58,15 +62,15 @@ def test_frozen_assignments_trace_to_module_dispositions_and_current_citations()
 
 
 def test_frozen_rdf_does_not_accept_a_changed_tier():
-    table = "source,tier\nhttps://example.org/source,1\n"
-    graph = b"""
-      @prefix dcterms: <http://purl.org/dc/terms/> .
-      @prefix auth: <https://w3id.org/mpc/ontology/modules/authority/> .
-      <https://example.org/source> a dcterms:BibliographicResource ;
-          auth:evidenceTier <https://w3id.org/mpc/ontology/modules/authority/tier/mpc> .
-    """
+    rows = predecessor_rows()
+    source, tier = rows[0]["source"], rows[0]["tier"]
+    table = committed_blob(REPO, BASELINE, f"{OLD_AUTHORITY}/source-tiers.csv").decode("utf-8")
+    graph = committed_blob(REPO, BASELINE, f"{OLD_AUTHORITY}/source-tiers.ttl")
+    old_row = f"{source},{tier}"
+    new_row = f"{source},{2 if tier == '1' else 1}"
+    assert table.count(old_row) == 1
     with pytest.raises(ValueError, match="disagrees"):
-        frozen_rows(table, graph)
+        frozen_rows(table.replace(old_row, new_row), graph)
 
 
 def test_supplemental_dispositions_follow_the_exact_source_identity_and_decisions():
@@ -79,16 +83,15 @@ def test_supplemental_dispositions_follow_the_exact_source_identity_and_decision
     cited = {row["source"] for row in saved_answer()}
     core = Graph().parse(PROJECT / "ontology/core/core.ttl")
 
-    old = "https://w3id.org/mpc/ontology/source/"
     for key in ("mpc-s01", "mplx-s01"):
-        source = URIRef(old + key)
+        source = URIRef(source_with_local_name(rows, key))
         row = rows.pop(str(source))
         assert row["basis"] == "DSBP-DEC-0053" and row["status"] == "public citation"
         assert [str(value) for value in frozen.objects(source, DCTERMS.bibliographicCitation)] == [row["new_iri"]]
         assert row["new_iri"] in cited
         assert (None, DCTERMS.source, URIRef(row["new_iri"])) in core
 
-    prov = URIRef(old + "w3c-prov-o")
+    prov = URIRef(source_with_local_name(rows, "w3c-prov-o"))
     row = rows.pop(str(prov))
     data_product_path = "business_architecture/ontology/releases/data-product/1.2.0/data-product.ttl"
     data_product = Graph().parse(data=committed_blob(REPO, BASELINE, data_product_path), format="turtle")
@@ -98,7 +101,7 @@ def test_supplemental_dispositions_follow_the_exact_source_identity_and_decision
     assert row["new_iri"] in cited
     assert (None, DCTERMS.source, URIRef(row["new_iri"])) in core
 
-    lei = URIRef(old + "gleif-lei")
+    lei = URIRef(source_with_local_name(rows, "gleif-lei"))
     row = rows.pop(str(lei))
     assert row["basis"] == "DSBP-DEC-0010" and row["status"] == "archived" and not row["new_iri"]
     assert len(set(frozen.subjects(DCTERMS.source, lei))) == 2
@@ -156,8 +159,9 @@ def test_empty_mapping_cannot_become_a_citation():
 
 def test_frozen_package_citations_to_archived_sources_are_scoped_to_core_and_company_reference():
     verify_commit(REPO, BASELINE)
+    identities = (row["baseline_iri"] for row in supplemental_rows())
     sources = tuple(map(URIRef, (
-        "https://w3id.org/mpc/ontology/source/gleif-lei",
+        source_with_local_name(identities, "gleif-lei"),
         "urn:epm:comment:6115309253",
         "urn:epm:comment:6116668059",
     )))

@@ -7,7 +7,7 @@ import sys
 
 import pytest
 from pyshacl import validate
-from rdflib import Graph, Literal, Namespace
+from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SH, SKOS, XSD
 
 HERE = Path(__file__).resolve().parent
@@ -17,7 +17,6 @@ CORE = PROJECT / "ontology/core"
 SHAPES = CORE / "core-shapes.ttl"
 DSBP = Namespace("https://w3id.org/ds-bp/ontology/")
 SHP = Namespace("https://w3id.org/ds-bp/ontology/modules/core/shapes/")
-LEGACY = Namespace("https://w3id.org/mpc/ontology/modules/")
 SCHEME = DSBP["modules/core"]
 RISK_CLOSE = DSBP["process/DSBP-P-000289"]
 OTHER_PROCESS = DSBP["process/DSBP-P-000217"]
@@ -164,6 +163,8 @@ def test_staging_core_processes_and_public_facts_conform(profile):
 @pytest.mark.parametrize("defect", ("empty", "legacy", "missing", "untyped", "dual", "legacy-version"))
 def test_core_identity_cannot_pass_by_omission_or_legacy_scheme(profile, defect):
     graph, shapes = profile
+    archived_scheme = core_stage.PREDECESSOR_HEADER
+    archived_version = URIRef(f"{archived_scheme}/2.4.0")
     broken = graph + Graph()
     if defect == "empty":
         broken = Graph()
@@ -175,9 +176,9 @@ def test_core_identity_cannot_pass_by_omission_or_legacy_scheme(profile, defect)
         if defect == "untyped":
             broken.remove((RISK_CLOSE, RDF.type, None))
     elif defect == "dual":
-        broken.add((RISK_CLOSE, SKOS.inScheme, LEGACY.core))
+        broken.add((RISK_CLOSE, SKOS.inScheme, archived_scheme))
     else:
-        broken.set((SCHEME, OWL.versionIRI, LEGACY["core/2.4.0"]))
+        broken.set((SCHEME, OWL.versionIRI, archived_version))
     if defect == "untyped":
         results = violations(broken, shapes, sparql=SHP["CoreHeader-allProcessesDeclared"], value=RISK_CLOSE)
     else:
@@ -189,7 +190,7 @@ def test_core_identity_cannot_pass_by_omission_or_legacy_scheme(profile, defect)
     elif defect == "untyped":
         assert (SCHEME, SHP.CoreHeader, None, SH.SPARQLConstraintComponent, SH.Violation) in results
     else:
-        iri = LEGACY.core if defect == "dual" else LEGACY["core/2.4.0"]
+        iri = archived_scheme if defect == "dual" else archived_version
         assert (iri, SHP.ReleaseIdentifiers, None, SH.NotConstraintComponent, SH.Violation) in results
 
 
@@ -249,7 +250,7 @@ def test_depth_notation_and_legacy_identifiers(profile):
     broken.add((roots[0], SKOS.broader, RISK_CLOSE))
     broken.set((nonroot, DSBP.taxonomyLevel, Literal(6)))
     broken.set((OTHER_PROCESS, SKOS.notation, graph.value(RISK_CLOSE, SKOS.notation)))
-    broken.add((LEGACY.other, RDFS.isDefinedBy, SCHEME))
+    broken.add((core_stage.PREDECESSOR_HEADER, RDFS.isDefinedBy, SCHEME))
     okay, report, text = validate(broken, shacl_graph=shapes)
     assert not okay, text
     findings = {(report.value(result, SH.value), str(report.value(result, SH.resultMessage)))
