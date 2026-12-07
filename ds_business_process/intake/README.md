@@ -38,6 +38,8 @@ uv run --no-project --with rdflib==7.6.0 --with openpyxl==3.1.5 python ds_busine
   --source "$bundle" --index "$bundle/package-index.json" --out "$bundle/intake"
 ```
 
+The catalogue tests verify question IDs, required fact routes and earlier workbook values after a choice moves into the ontology. They also check that invalid operator settings identify the affected list. [Catalogue tests](../batches/B83-intake-pack/test_intake_catalogue_contract.py)
+
 For a marked file preview, pass `--preview` and select its index. Add `--verify` to check the existing pack. Verification compares the browser form and lists byte for byte and compares the workbook's sheets, cells, validation rules and hidden columns with a fresh build.
 
 

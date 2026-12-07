@@ -378,10 +378,11 @@ def _pick_list_problems(pick_lists):
         if not isinstance(labels, dict) or not all(isinstance(v, str) and v.strip() for v in labels.values()):
             out.append(f"{where}: `labels` gives an entry the label the forms show, as \"<the entry>\" = \"<the label>\"")
         added = change.get("add", [])
-        ids = [a.get("id") for a in added if isinstance(a, dict)]
-        if (not isinstance(added, list) or len(ids) != len(added) or len(set(ids)) != len(ids)
-                or not all(isinstance(a.get("id"), str) and a["id"].strip() and isinstance(a.get("label"), str) and a["label"].strip()
-                           and not set(a) - {"id", "label"} for a in added)):
+        if (not isinstance(added, list)
+                or not all(isinstance(a, dict) and not set(a) - {"id", "label"}
+                           and all(isinstance(a.get(key), str) and a[key].strip() for key in ("id", "label"))
+                           for a in added)
+                or len({a["id"] for a in added}) != len(added)):
             out.append(f"{where}: each added entry needs an id and a label, nothing else, and no id twice")
         elif len({a["label"].strip().casefold() for a in added}) != len(added):
             out.append(f"{where}: two added entries have the same label. A workbook cell holds the label, so each needs its own")
