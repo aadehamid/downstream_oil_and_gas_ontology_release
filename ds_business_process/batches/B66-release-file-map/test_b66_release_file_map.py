@@ -45,6 +45,9 @@ def test_known_tree_and_unique_working_dispositions():
     assert len(before) == 1004
     assert len(paths) == len(set(paths))
     assert set(paths) <= before
+    _, _, findings = builder.audit(rows, before, builder.REPO)
+    # The source-only inventory has no assembled package targets.
+    assert not [finding for finding in findings if not finding.startswith("Missing or unsafe target:")]
 
 
 @pytest.mark.parametrize(("predecessor", "alias", "relative"), (
@@ -130,7 +133,7 @@ def test_legacy_viewer_support_exclusion_matches_the_frozen_comparison_and_sourc
     assert (migration["path"], migration["disposition"], migration["kind"], migration["target_path"]) == (
         path, "exclude", "excluded", "")
     assert migration["basis"] == "DSBP-DEC-0280 (proposed; owner approval pending)"
-    assert "comparing" in migration["reason"] and "package bytes" in migration["reason"]
+    assert "private source omitted from the reference release" in migration["reason"]
     _, missing, findings = builder.audit([migration], {path}, builder.REPO)
     assert not missing and not findings
 
@@ -141,10 +144,11 @@ def test_legacy_viewer_support_exclusion_matches_the_frozen_comparison_and_sourc
     assert titles["OLD_TITLE"] != titles["NEW_TITLE"]
     original = builder.committed_blob(
         builder.REPO, builder.BASELINE, "business_architecture/ontology/viewer/build.py").decode()
-    compare, = (node for node in ast.walk(ast.parse(original)) if isinstance(node, ast.If)
-                and isinstance(node.test, ast.Name) and node.test.id == "compare"
-                and any(isinstance(child, ast.Call) and isinstance(child.func, ast.Name)
-                        and child.func.id == "neutral_source_description" for child in ast.walk(node)))
+    viewer = ast.parse(original)
+    call, = (node for node in ast.walk(viewer) if isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+             and node.func.id == "neutral_source_description")
+    compare, = (node for node in ast.walk(viewer) if isinstance(node, ast.If)
+                and isinstance(node.test, ast.Name) and node.test.id == "compare" and call in ast.walk(node))
     assert "expected_inputs" in ast.get_source_segment(original, compare)
     assert "data = build_data(compare)" in ast.get_source_segment(original, compare)
 
@@ -154,10 +158,13 @@ def test_legacy_viewer_support_exclusion_matches_the_frozen_comparison_and_sourc
         archived = Graph().parse(data=builder.committed_blob(builder.REPO, builder.BASELINE, old), format="turtle")
         source, = (iri for iri in archived.subjects(RDF.type, DCTERMS.BibliographicResource)
                    if str(iri).endswith("/decision-owner-customer-inputs-2026-10-27"))
+        archived_titles = {str(title) for title in archived.objects(source, DCTERMS.title)}
+        assert archived_titles == (set() if module == "integration" else {titles["NEW_TITLE"]})
         if module != "ref-mpc":
             active = Graph().parse(builder.PROJECT / f"ontology/{module}/{module}.ttl")
             assert all(not str(term).endswith("/decision-owner-customer-inputs-2026-10-27")
                        for triple in active for term in triple)
+            assert set(titles.values()).isdisjoint(str(title) for title in active.objects(None, DCTERMS.title))
         if module in {"party", "system"}:
             mapping = builder.PROJECT / f"migration/{module}-term-map.csv"
             with mapping.open(encoding="utf-8", newline="") as stream:
@@ -169,6 +176,8 @@ def test_legacy_viewer_support_exclusion_matches_the_frozen_comparison_and_sourc
     ("kind", "as-is", "Invalid exclusion"),
     ("target_path", "wrong.py", "Invalid exclusion"),
     ("basis", "", "Missing reason or basis"),
+    ("reason", "", "Missing reason or basis"),
+    ("disposition", "unknown", "Unknown disposition"),
 ])
 def test_legacy_viewer_support_ledger_refuses_a_broken_exclusion(field, value, message):
     migration, = builder.collect([builder.PROJECT / "migration/viewer-support-files.csv"])
