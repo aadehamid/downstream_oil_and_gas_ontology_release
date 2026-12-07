@@ -36,3 +36,6 @@ the cut. Rebuild into a new directory and verify the selected files.
 [Issued assembly tests](../B72-release-package-inputs/test_assemble_issued.py)
 exercise the cut with a complete synthetic selection and test that changed
 graphs and shapes stop the build.
+
+The synthetic cut covers all 13 module slots. The real issued run and its
+release evidence follow the owner's approval of the 1.0 candidate.

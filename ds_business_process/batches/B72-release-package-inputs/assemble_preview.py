@@ -101,9 +101,9 @@ def assemble(out, version="1.0.0-rc.2", *, pins=None):
     assemble_selection(out, preview_versions(version, pins))
 
 
-def assemble_selection(out, versions, *, issue=None, verify_cut=None):
+def assemble_selection(out, versions, *, issue=None, approval_bytes=None, verify_cut=None):
     preview = issue is None
-    if not preview and verify_cut is None:
+    if not preview and (approval_bytes is None or verify_cut is None):
         raise ValueError("An issued assembly needs verification against the approved preview.")
     out = out.resolve()
     if out.is_relative_to(REPO) or out.exists():
@@ -188,7 +188,7 @@ def assemble_selection(out, versions, *, issue=None, verify_cut=None):
                 "status", "--porcelain", "--untracked-files=all", "--", "ds_business_process", "skills"):
             raise ValueError("The checkout changed during assembly.")
         if not preview:
-            (stage / "release-approval.json").write_bytes(build_index.document_bytes(issue))
+            (stage / "release-approval.json").write_bytes(approval_bytes)
         index = build_index.release_index(stage, versions, commit)
         index_path = stage / ("preview-index.json" if preview else "package-index.json")
         if preview:

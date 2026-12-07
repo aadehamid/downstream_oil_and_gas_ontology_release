@@ -112,19 +112,23 @@ def assemble(preview, index_path, approval_path, out):
     before = build_index.verify_index_bytes(preview, preview_bytes, allow_preview=True)
     if before.get("preview") is not True:
         raise ValueError("An issued cut needs an approved marked preview.")
-    plan = cut_plan(build_index.read_operator_file(approval_path), before, preview_bytes)
+    approval_bytes = build_index.read_operator_file(approval_path)
+    plan = cut_plan(approval_bytes, before, preview_bytes)
     versions = {module: record["version"] for module, record in plan["modules"].items()}
     check_rights = rights_checker()
     check_rights(preview, before, preview=True)
 
     def verify_cut(staged, staged_index):
         after = build_index.verify_reviewed_index(staged, staged_index)
+        if after.get("bundleFiles", {}).get("release-approval.json") != sha256(approval_bytes).hexdigest():
+            raise ValueError("The issued index must bind the exact approved cut plan bytes.")
         verify_preview_graphs(preview, before, staged, after)
         if build_index.verify_index_bytes(preview, preview_bytes, allow_preview=True) != before:
             raise ValueError("The approved preview changed during the cut.")
-        check_rights(staged, staged_index)
+        check_rights(staged, after)
 
-    assemble_preview.assemble_selection(out, versions, issue=plan, verify_cut=verify_cut)
+    assemble_preview.assemble_selection(out, versions, issue=plan, approval_bytes=approval_bytes,
+                                        verify_cut=verify_cut)
 
 
 def main(argv=None):

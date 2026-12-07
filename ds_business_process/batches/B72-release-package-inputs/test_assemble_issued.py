@@ -36,11 +36,15 @@ def planned_sources(tmp_path, monkeypatch):
         source = tmp_path / f"{module}.ttl"
         graph.serialize(source, format="turtle")
         shapes = tmp_path / f"{module}-shapes.ttl"
-        shapes.write_bytes(b"# The fixture has no shapes\n")
+        shapes.write_text(
+            f"<https://example.org/fixture/{module}/shape> a <http://www.w3.org/ns/shacl#NodeShape> .",
+            encoding="utf-8",
+        )
         planned[module] = (source, shapes, set() if module == "core" else {"core"})
     monkeypatch.setattr(assemble_preview, "inputs", lambda: planned)
     monkeypatch.setattr(assemble_preview, "git", lambda operation, *args: COMMIT if operation == "rev-parse" else "")
-    monkeypatch.setattr(assemble_preview, "authority_bytes", lambda *args: {})
+    monkeypatch.setattr(assemble_preview, "authority_bytes",
+                        lambda *args: {"process-authority/office_lanes.json": b'{"lanes": []}\n'})
     return planned
 
 
@@ -67,7 +71,7 @@ def preview_and_approval(tmp_path, planned_sources):
     assemble_preview.assemble(preview, CANDIDATE)
     index = preview / "preview-index.json"
     approval = tmp_path / "approval.json"
-    approval.write_bytes(build_index.document_bytes(approval_for(index.read_bytes())))
+    approval.write_bytes(json.dumps(approval_for(index.read_bytes()), separators=(",", ":")).encode())
     return preview, index, approval
 
 
@@ -79,6 +83,7 @@ def test_approved_cut_retains_content_and_records_issued_metadata(tmp_path, prev
     after = build_index.verify_reviewed_index(out, out / "package-index.json")
     assert {row["version"] for row in after["inputs"]} == {VERSION}
     assert index.read_bytes() == approved_index
+    assert (out / "release-approval.json").read_bytes() == approval.read_bytes()
     assert after["bundleFiles"]["release-approval.json"] == sha256(approval.read_bytes()).hexdigest()
     core = out / "releases/core" / VERSION
     manifest = json.loads((core / "manifest.json").read_bytes())
@@ -139,5 +144,24 @@ def test_cut_refuses_a_shapes_change_and_leaves_no_output(tmp_path, preview_and_
     )
     out = tmp_path / "refused"
     with pytest.raises(ValueError, match="shapes differ from the approved preview"):
+        assemble_issued.assemble(preview, index, approval, out)
+    assert not out.exists()
+
+
+def test_cut_refuses_a_different_source_commit(tmp_path, preview_and_approval, monkeypatch):
+    preview, index, approval = preview_and_approval
+    monkeypatch.setattr(assemble_preview, "git", lambda operation, *args: "b" * 40 if operation == "rev-parse" else "")
+    out = tmp_path / "refused"
+    with pytest.raises(ValueError, match="approved preview's source commit"):
+        assemble_issued.assemble(preview, index, approval, out)
+    assert not out.exists()
+
+
+def test_cut_refuses_changed_authority_files(tmp_path, preview_and_approval, monkeypatch):
+    preview, index, approval = preview_and_approval
+    monkeypatch.setattr(assemble_preview, "authority_bytes",
+                        lambda *args: {"process-authority/office_lanes.json": b'{"lanes": ["other"]}\n'})
+    out = tmp_path / "refused"
+    with pytest.raises(ValueError, match="office_lanes.json: the issued file differs"):
         assemble_issued.assemble(preview, index, approval, out)
     assert not out.exists()
