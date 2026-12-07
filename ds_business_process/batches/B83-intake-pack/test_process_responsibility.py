@@ -92,11 +92,12 @@ def test_blocks_unpaired_parent_unsupported_answers_and_file_source(deployment_i
     with pytest.raises(ValueError, match="unsupported answers.*P3"):
         process_responsibility.proposal(reference, before, str(LOCAL), intake)
     del answers["P3"]
-    file_source = URIRef("file:///deployment-policy.txt")
-    before.add((file_source, RDF.type, DCTERMS.BibliographicResource))
-    answers["P7"] = [str(file_source)]
-    with pytest.raises(ValueError, match="stable, current document IRIs"):
-        process_responsibility.proposal(reference, before, str(LOCAL), intake)
+    for scheme in ("file", "FILE"):
+        file_source = URIRef(f"{scheme}:///deployment-policy.txt")
+        before.add((file_source, RDF.type, DCTERMS.BibliographicResource))
+        answers["P7"] = [str(file_source)]
+        with pytest.raises(ValueError, match="stable, current document IRIs"):
+            process_responsibility.proposal(reference, before, str(LOCAL), intake)
 
 
 def test_recovers_role_only_and_assignment_only(deployment_inputs):

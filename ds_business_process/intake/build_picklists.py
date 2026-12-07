@@ -419,7 +419,7 @@ def deployment_options(path, source, verified, graphs, lists):
             continue
         if name not in graphs:
             raise ValueError(f"The selected packages do not define the deployment {name} records")
-        if any(not isinstance(term, URIRef) or str(term).startswith("file:") for term in records):
+        if any(not isinstance(term, URIRef) or str(term).lower().startswith("file:") for term in records):
             raise ValueError(f"Deployment {name} choices need stable IRI identifiers")
         if name in {"technical-graph", "data-product"}:
             for term in sorted(records):
@@ -428,7 +428,7 @@ def deployment_options(path, source, verified, graphs, lists):
         selected[name] = records
     if not selected:
         bibliography = list(overlay.subjects(RDF.type, DCTERMS.BibliographicResource))
-        if (not bibliography or any(not isinstance(doc, URIRef) or str(doc).startswith("file:") for doc in bibliography)
+        if (not bibliography or any(not isinstance(doc, URIRef) or str(doc).lower().startswith("file:") for doc in bibliography)
                 or any(kind != DCTERMS.BibliographicResource for kind in overlay.objects(None, RDF.type))):
             raise ValueError("The deployment file has no recognized intake records or stable bibliography records.")
 
@@ -453,7 +453,7 @@ def deployment_options(path, source, verified, graphs, lists):
     for name, iris_ in documents.items():
         existing = {row["id"]: row for row in lists[name]}
         for document in sorted(iris_):
-            if str(document).startswith("file:"):
+            if str(document).lower().startswith("file:"):
                 raise ValueError("Use a stable IRI for each deployment source document.")
             if (document, RDF.type, DCTERMS.BibliographicResource) not in combined:
                 raise ValueError(f"No bibliographic record for deployment source {document}")
@@ -466,7 +466,7 @@ def deployment_options(path, source, verified, graphs, lists):
 
     if organization := selected.get("organization"):
         for document in sources_for(organization, (DCTERMS.source,)):
-            if str(document).startswith("file:") or (document, RDF.type, DCTERMS.BibliographicResource) not in combined:
+            if str(document).lower().startswith("file:") or (document, RDF.type, DCTERMS.BibliographicResource) not in combined:
                 raise ValueError(f"No stable bibliographic record for deployment organization source {document}")
         roles = items(choices(overlay, set(overlay.subjects(RDF.type, ORG.Role))))
         for row in roles:

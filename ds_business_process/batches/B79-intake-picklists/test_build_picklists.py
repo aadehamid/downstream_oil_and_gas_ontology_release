@@ -373,3 +373,17 @@ def test_build_refuses_deployment_input_inside_reference_tree(tmp_path):
     deployment.write_text("", encoding="utf-8")
     with pytest.raises(ValueError, match="outside the reference bundle"):
         BUILD.build(tmp_path, tmp_path / "index.json", deployment=deployment)
+
+
+
+@pytest.mark.parametrize("content", [
+    "",
+    "<https://operator.example/s> <https://operator.example/p> <https://operator.example/v> .",
+    "<file:///local-policy> a <http://purl.org/dc/terms/BibliographicResource> .",
+    "<FILE:///local-policy> a <http://purl.org/dc/terms/BibliographicResource> .",
+])
+def test_deployment_starter_needs_a_record_or_stable_bibliography(tmp_path, content):
+    overlay = tmp_path / "starter.ttl"
+    overlay.write_text(content, encoding="utf-8")
+    with pytest.raises(ValueError, match="no recognized intake records or stable bibliography records"):
+        BUILD.deployment_options(overlay, tmp_path, {}, {"system": Graph()}, {})

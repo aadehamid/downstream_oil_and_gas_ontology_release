@@ -117,7 +117,7 @@ def proposal(reference, deployment, namespace, intake):
 
     sources = {reference_item.require_type(combined, value, DCTERMS.BibliographicResource)
                for value in rules.values(answers, "P7")}
-    if not sources or any(str(source).startswith("file:") or (source, OWL.deprecated, Literal(True)) in combined
+    if not sources or any(str(source).lower().startswith("file:") or (source, OWL.deprecated, Literal(True)) in combined
                           for source in sources):
         raise ValueError("P7 needs stable, current document IRIs from the deployment or the selected reference packages.")
     additions = Graph()
