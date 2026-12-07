@@ -143,17 +143,6 @@ def test_every_proposed_supersession_points_to_current_documentation(modes):
     originals = (HELPER["committed_blob"](REPO, BASELINE, path).decode("utf-8") for path in modes if "/answers/" in path)
     check_protected_answer_lines(output, originals)
 
-    selected = HELPER["baseline_git"](REPO, "rev-parse", "HEAD").decode().strip()
-    tracked = HELPER["tree_paths"](REPO, selected)
-    approval = HELPER["APPROVED_EXCLUSIONS"]
-    if approval in tracked:
-        raw = HELPER["committed_blob"](REPO, selected, approval).decode("utf-8")
-        approved = [row for row in csv.DictReader(raw.splitlines(keepends=True)) if row["path"] in modes]
-        assert sorted(approved, key=lambda row: row["path"]) == HELPER["excluded_rows"](ledger)
-    else:
-        with pytest.raises(ValueError, match="needs the owner's approved exclusion list"):
-            HELPER["verify_owner_exclusions"](ledger, REPO, selected, tracked)
-
 
 @pytest.mark.parametrize(("link", "message"), [
     ("/guide.md", "Unsafe history link"),

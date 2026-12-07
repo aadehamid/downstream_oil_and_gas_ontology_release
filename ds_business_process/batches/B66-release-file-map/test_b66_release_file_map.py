@@ -237,7 +237,9 @@ def test_final_audit_checks_committed_targets_for_migrations_and_supersessions(t
     assert not builder.audit(rows, {"one", "two"}, tmp_path, source_tree={target: (b"100644", b"blob", b"id")})[2]
 
 
-@pytest.mark.parametrize("state", ("inventory", "unapproved", "stale", "approved"))
+@pytest.mark.parametrize("state", (
+    "inventory", "unapproved", "untracked", "stale", "partial", "wrong-order", "crlf", "approved",
+))
 def test_file_map_requires_the_exact_approved_exclusions_only_at_final_cut(
         tmp_path, monkeypatch, capsys, state):
     project = tmp_path / "ds_business_process"
@@ -259,14 +261,22 @@ def test_file_map_requires_the_exact_approved_exclusions_only_at_final_cut(
     shard = migration / "test-files.csv"
     builder.write_map(shard, rows)
     tracked = {target, shard.relative_to(tmp_path).as_posix()}
-    if state in {"stale", "approved"}:
+    if state in {"stale", "partial", "wrong-order", "crlf", "approved"}:
         tracked.add(builder.APPROVED_EXCLUSIONS)
     expected = (
         b"path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like\n"
         b"archived,exclude,excluded,,Tested predecessor disposition.,Release criterion.,,,,\n"
         b"superseded,superseded,excluded,releases/core/1.0.0-rc.2/core.ttl,Tested predecessor disposition.,Release criterion.,,,,\n"
     )
-    committed = expected.replace(resolved_target.encode(), alias.encode()) if state == "stale" else expected
+    header, archived, superseded = expected.splitlines(keepends=True)
+    committed = {
+        "stale": expected.replace(resolved_target.encode(), alias.encode()),
+        "partial": header + archived,
+        "wrong-order": header + superseded + archived,
+        "crlf": expected.replace(b"\n", b"\r\n"),
+    }.get(state, expected)
+    if state == "untracked":
+        (tmp_path / builder.APPROVED_EXCLUSIONS).write_bytes(expected)
     def git(repo, *args):
         if args == ("rev-parse", "HEAD"):
             return b"source-commit"
@@ -302,11 +312,11 @@ def test_file_map_requires_the_exact_approved_exclusions_only_at_final_cut(
     if state == "inventory":
         args.extend(["--inventory", "--exclusions-out", str(review)])
     monkeypatch.setattr(sys, "argv", args)
-    if state in {"unapproved", "stale"}:
+    if state not in {"inventory", "approved"}:
         with pytest.raises(SystemExit) as exc:
             builder.main()
         assert exc.value.code == 1
-        message = ("needs the owner's approved exclusion list" if state == "unapproved"
+        message = ("needs the owner's approved exclusion list" if state in {"unapproved", "untracked"}
                    else "differs from the current ledger rows")
         assert message in capsys.readouterr().err
         assert not final.exists()

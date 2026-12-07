@@ -10,7 +10,7 @@ import runpy
 
 import pytest
 from rdflib import Graph, Literal, Namespace, URIRef
-from rdflib.namespace import OWL, RDF, SKOS
+from rdflib.namespace import OWL, RDF, SKOS, XSD
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
@@ -25,6 +25,7 @@ SCHEME = URIRef("https://w3id.org/mpc/ontology/modules/core")
 DS = Namespace("https://w3id.org/ds-bp/ontology/")
 SUCCESSOR = (HERE / "README.md").relative_to(REPO).as_posix()
 LEDGER = PROJECT / "migration/refinery-change-history-files.csv"
+AUTHORITY = runpy.run_path(str(PROJECT / "process-authority/authority_graph.py"))
 
 
 def read_rows(data, columns):
@@ -82,32 +83,6 @@ def check_ledger(ledger, historical):
 def test_inventory_retains_each_original_file_and_proposes_owner_review(receipts, entries):
     historical = check_receipts(receipts, entries)
     check_ledger(HELPER["collect"]([LEDGER]), historical)
-
-
-def test_refinery_history_approval_tracks_the_selected_source_revision():
-    selected = HELPER["baseline_git"](REPO, "rev-parse", "HEAD").decode().strip()
-    tracked = HELPER["tree_paths"](REPO, selected)
-    ledger = HELPER["collect"]([LEDGER])
-    approval = HELPER["APPROVED_EXCLUSIONS"]
-    if approval not in tracked:
-        with pytest.raises(ValueError, match="needs the owner's approved exclusion list"):
-            HELPER["verify_owner_exclusions"](ledger, REPO, selected, tracked)
-        return
-    raw = HELPER["committed_blob"](REPO, selected, approval).decode("utf-8")
-    affected = {row["path"] for row in ledger}
-    approved = [row for row in csv.DictReader(StringIO(raw)) if row["path"] in affected]
-    assert sorted(approved, key=lambda row: row["path"]) == HELPER["excluded_rows"](ledger)
-
-
-def test_a_partial_approval_is_rejected(monkeypatch):
-    ledger = HELPER["collect"]([LEDGER])
-    approval = HELPER["APPROVED_EXCLUSIONS"]
-    verify = HELPER["verify_owner_exclusions"]
-    selected = HELPER["baseline_git"](REPO, "rev-parse", "HEAD").decode().strip()
-    partial = HELPER["map_text"](HELPER["excluded_rows"](ledger[:-1])).encode("utf-8")
-    monkeypatch.setitem(verify.__globals__, "committed_blob", lambda *_: partial)
-    with pytest.raises(ValueError, match="approved exclusion list differs"):
-        verify(ledger, REPO, selected, {approval})
 
 
 @pytest.mark.parametrize(("field", "replacement", "message"), [
@@ -196,10 +171,13 @@ def check_current_core(register_rows, mapped_rows, core):
             assert (target, RDF.type, SKOS.Concept) in core and (target, SKOS.inScheme, SCHEME) in core, (
                 f"Missing process concept in Core: {target}"
             )
-            assert (target, OWL.deprecated, Literal(True)) not in core, f"Deprecated destination process: {target}"
-            assert (target, DS.conceptKind, DS["concept-kind/structural-anchor"]) not in core, (
-                f"Structural anchor used for a process: {target}"
-            )
+            assert not AUTHORITY["deprecated"](core, target), f"Deprecated destination process: {target}"
+            _, level = AUTHORITY["process_identity"](core, target, SCHEME)
+            assert level > 0 and not any(triple in core for triple in (
+                (target, DS.conceptKind, DS["concept-kind/structural-anchor"]),
+                (target, SKOS.topConceptOf, SCHEME),
+                (SCHEME, SKOS.hasTopConcept, target),
+            )), f"Structural anchor used for a process: {target}"
             assert counts[str(target)] == 1, f"Duplicate destination process: {target}"
     assert dispositions == {"retained": 16, "modified": 11, "excluded": 15}
 
@@ -231,6 +209,7 @@ def test_current_core_rejects_a_code_list_target(register_rows, mapped_rows, cor
 @pytest.mark.parametrize(("defect", "message"), [
     ("outside scheme", "Missing process concept in Core"),
     ("deprecated", "Deprecated destination process"),
+    ("non-canonical boolean", "Deprecated destination process"),
     ("root", "Structural anchor used for a process"),
     ("duplicate destination", "Duplicate destination process"),
 ])
@@ -242,8 +221,12 @@ def test_current_core_rejects_wrong_destination(register_rows, mapped_rows, core
         core.remove((target, SKOS.inScheme, SCHEME))
     elif defect == "deprecated":
         core.add((target, OWL.deprecated, Literal(True)))
+    elif defect == "non-canonical boolean":
+        core.add((target, OWL.deprecated, Literal("1", datatype=XSD.boolean, normalize=False)))
     elif defect == "root":
-        trace["new_iri"] = str(PROCESS["DSBP-P-000676"])
+        root = PROCESS["DSBP-P-000676"]
+        core.remove((root, DS.conceptKind, None))
+        trace["new_iri"] = str(root)
     else:
         other = next(row for row in mapped_rows if row["new_iri"] and row != trace)
         trace["new_iri"] = other["new_iri"]
