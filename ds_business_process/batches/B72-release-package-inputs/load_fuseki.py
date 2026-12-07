@@ -1,4 +1,4 @@
-"""Load, compare or clear one verified package selection in a dedicated Fuseki dataset."""
+"""Load, compare, replace or clear verified packages in a dedicated Fuseki dataset."""
 
 import argparse
 from hashlib import sha256
@@ -17,7 +17,7 @@ from run_indexed_projection import committed_files
 PROJECT = Path(__file__).resolve().parents[2]
 SKILL = "skills/rdf-store/scripts/rdfstore.py"
 RECEIPT = "ds_business_process/migration/skills-source.json"
-ACTIONS = ("load", "check", "reset")
+ACTIONS = ("load", "check", "replace", "reset")
 STORE_ERRORS = (OSError, HTTPException, ValueError, SyntaxError, RuntimeError, KeyError, TypeError)
 verifier_path = PROJECT / "batches/B71-skill-bundle/stage_skills.py"
 verifier_spec = importlib.util.spec_from_file_location("b72_stage_skills", verifier_path)
@@ -105,9 +105,31 @@ def local_store(dataset_url, rdfstore):
     return rdfstore.FusekiStore(f"{url}/data", f"{url}/query", f"{url}/update")
 
 
-def operate(store, expected, action, rdfstore):
+def drop_graphs(dataset, rdfstore):
+    return [f"DROP SILENT GRAPH {ox.NamedNode(name)}" for name in rdfstore.named_graphs(dataset)]
+
+
+def replace_matching(store, previous, expected, actual, rdfstore):
+    same, before = rdfstore.compare(previous, actual)
+    if not same:
+        raise ValueError("Replacement requires the dataset to match the verified previous package.")
+    # Both selections contain only package-derived named graphs. The caller holds exclusive write access.
+    operations = drop_graphs(previous, rdfstore)
+    for name in rdfstore.named_graphs(expected):
+        graph = ox.NamedNode(name)
+        triples = rdfstore.nt_bytes(expected, graph).decode("utf-8")
+        operations.append(f"INSERT DATA {{ GRAPH {graph} {{\n{triples}}} }}")
+    store._request(store.update_url, "POST", " ;\n".join(operations).encode("utf-8"),
+                   {"Content-Type": "application/sparql-update"})
+    passed, report = rdfstore.compare(expected, store.export())
+    return passed, dict(report, published=True, previous_hash=before["actual_hash"])
+
+
+def operate(store, expected, action, rdfstore, *, previous=None):
     if action not in ACTIONS:
         raise ValueError(f"Unknown Fuseki action: {action!r}")
+    if (action == "replace") != (previous is not None):
+        raise ValueError("Supply a verified previous selection only for replacement.")
     actual = store.export()
     equal, report = rdfstore.compare(expected, actual)
     if action == "check":
@@ -118,12 +140,16 @@ def operate(store, expected, action, rdfstore):
         if len(actual) != 0:
             raise ValueError("The dataset already holds a different graph selection. Check its source before replacement.")
         return rdfstore.roundtrip(store, expected)
+    if action == "replace":
+        if equal:
+            return True, dict(report, published=False)
+        return replace_matching(store, previous, expected, actual, rdfstore)
     if len(actual) == 0:
         return True, {"emptied": True, "changed": False, "actual_quads": 0}
     if not equal:
         raise ValueError("Reset requires the dataset to match the selected package. The store was unchanged.")
     # Declarations come from the exact selection. The default graph was verified empty.
-    update = " ;\n".join(f"DROP SILENT GRAPH <{name}>" for name in rdfstore.named_graphs(expected))
+    update = " ;\n".join(drop_graphs(expected, rdfstore))
     store._request(store.update_url, "POST", update.encode(), {"Content-Type": "application/sparql-update"})
     remaining = len(store.export())
     return remaining == 0, {"emptied": remaining == 0, "changed": True, "actual_quads": remaining}
@@ -134,18 +160,30 @@ def main():
     parser.add_argument("action", choices=ACTIONS)
     parser.add_argument("--release-tree", type=Path, required=True)
     parser.add_argument("--index", type=Path, required=True)
+    parser.add_argument("--previous-release-tree", type=Path)
+    parser.add_argument("--previous-index", type=Path)
     parser.add_argument("--dataset", required=True, help="URL of a dedicated local Fuseki dataset")
     parser.add_argument("--preview", action="store_true", help="use a complete marked preview for a test load")
     args = parser.parse_args()
+    replacement = args.action == "replace"
+    if (args.previous_release_tree is not None) != replacement or (args.previous_index is not None) != replacement:
+        parser.error("Supply both --previous-release-tree and --previous-index only for replace.")
     try:
         expected, commit, rdfstore = release_dataset(args.release_tree, args.index, preview=args.preview)
+        previous, previous_commit = None, None
+        if replacement:
+            previous, previous_commit, _ = release_dataset(
+                args.previous_release_tree, args.previous_index, preview=args.preview
+            )
         store = local_store(args.dataset, rdfstore)
     except (OSError, ValueError, KeyError, SyntaxError) as error:
         parser.exit(2, f"{error}\n")
     try:
-        passed, report = operate(store, expected, args.action, rdfstore)
+        passed, report = operate(store, expected, args.action, rdfstore, previous=previous)
     except (*STORE_ERRORS, rdfstore.BadInput) as error:
         parser.exit(1, f"{error}\n")
+    if previous_commit is not None:
+        report["previous_commit"] = previous_commit
     print(json.dumps(dict(report, commit=commit, action=args.action, preview=args.preview), sort_keys=True))
     return 0 if passed else 1
 

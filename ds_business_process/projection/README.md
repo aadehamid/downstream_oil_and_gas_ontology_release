@@ -142,7 +142,7 @@ The version IRI names each primary module graph. A suffix names each shape, cata
 
 ### Check a dedicated local dataset
 
-The same loader can use a running Fuseki dataset dedicated to this release. Set `fuseki_dataset` to its dataset URL with an explicit loopback port. Run the command with `load`, `check` or `reset` as needed. The example uses a preview. Clear an earlier release with its own verified package before loading a new one. Reserve the dataset for the release during load and reset.
+The same loader can use a running Fuseki dataset dedicated to this release. Set `fuseki_dataset` to its dataset URL with an explicit loopback port. Run the command with `load`, `check` or `reset` as needed. The example uses a preview. Reserve the dataset for the release during load and reset.
 
 ```sh usage=ds_business_process/batches/B72-release-package-inputs/load_fuseki.py
 uv run --no-project --with rdflib==7.6.0 --with pyoxigraph==0.5.13 python -B \
@@ -151,6 +151,21 @@ uv run --no-project --with rdflib==7.6.0 --with pyoxigraph==0.5.13 python -B \
 ```
 
 The loader reports matching hashes when the store holds the selected release. A load of the same release takes no action. Reset compares the live data with the full selection before dropping the named graphs and checking the result. Any other graph or a different value stops a write.
+
+### Replace a release in the dedicated Fuseki dataset
+
+Keep both indexed packages. Set `previous_bundle` and `previous_index` to the package already loaded. Set `bundle` and `index` to the incoming package. The example uses two previews. Omit `--preview` when both are issued packages.
+
+Reserve the dataset for this command during replacement. The command reads the running dataset and checks its hash against the previous package. This read is a separate request from the write, so other writers must stay stopped through the readback. If the contents match, one update request removes the previous graphs and inserts the incoming graphs. A transactional Fuseki dataset applies those operations together. The command then reads the dataset back and checks the new hash. [W3C SPARQL Update Services](https://www.w3.org/TR/sparql11-update/#updateServices) · [Apache Jena Transactions](https://jena.apache.org/documentation/txn/)
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/load_fuseki.py
+uv run --no-project --with rdflib==7.6.0 --with pyoxigraph==0.5.13 python -B \
+    ds_business_process/batches/B72-release-package-inputs/load_fuseki.py replace \
+    --release-tree "$bundle" --index "$index" --dataset "$fuseki_dataset" \
+    --previous-release-tree "$previous_bundle" --previous-index "$previous_index" --preview
+```
+
+Save the JSON report. An already current dataset returns `published: false`. A successful change returns `published: true` with both the previous hash and the new hash. To restore the previous package, swap the two package and index pairs and repeat the command. If a load or readback fails, compare the live dataset against both packages before retrying.
 
 ## Rehearse Databricks row encoding offline
 

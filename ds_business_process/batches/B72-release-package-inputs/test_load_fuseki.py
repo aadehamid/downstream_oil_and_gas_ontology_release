@@ -122,6 +122,59 @@ def test_unknown_operation_is_refused_before_store_access():
         loader.operate(None, None, "repeat", None)
 
 
+def test_replace_removes_retired_graphs_and_reloads_shared_graphs(rdfstore):
+    previous = ox.Dataset(ox.parse(
+        '<urn:s> <urn:p> <urn:old> <urn:previous> .\n<urn:s> <urn:p> <urn:old> <urn:shared> .',
+        format=ox.RdfFormat.N_QUADS,
+    ))
+    proposed = ox.Dataset(ox.parse(
+        '<urn:s> <urn:p> <urn:new> <urn:current> .\n<urn:s> <urn:p> "new"@en <urn:shared> .',
+        format=ox.RdfFormat.N_QUADS,
+    ))
+
+    class Store:
+        update_url = "http://127.0.0.1:1234/test/update"
+
+        def __init__(self):
+            self.dataset = previous
+            self.updates = []
+
+        def export(self):
+            return self.dataset
+
+        def _request(self, url, method, content, headers):
+            assert url == self.update_url and method == "POST"
+            assert headers == {"Content-Type": "application/sparql-update"}
+            self.updates.append(content.decode())
+            self.dataset = proposed
+
+    store = Store()
+    passed, report = loader.operate(store, proposed, "replace", rdfstore, previous=previous)
+    assert passed and report["published"]
+    assert report["previous_hash"] == rdfstore.dataset_hash(previous)
+    [update] = store.updates
+    assert update.startswith("DROP SILENT GRAPH <urn:previous> ;\nDROP SILENT GRAPH <urn:shared>")
+    assert "INSERT DATA { GRAPH <urn:current>" in update
+    assert 'INSERT DATA { GRAPH <urn:shared> {\n<urn:s> <urn:p> "new"@en .' in update
+    passed, report = loader.operate(store, proposed, "replace", rdfstore, previous=previous)
+    assert passed and not report["published"]
+    assert len(store.updates) == 1
+
+
+def test_replace_refuses_a_dataset_with_an_unrelated_default_graph(rdfstore):
+    previous = ox.Dataset(ox.parse('<urn:s> <urn:p> <urn:old> <urn:previous> .', format=ox.RdfFormat.N_QUADS))
+    proposed = ox.Dataset(ox.parse('<urn:s> <urn:p> <urn:new> <urn:current> .', format=ox.RdfFormat.N_QUADS))
+    actual = ox.Dataset(previous)
+    actual.add(ox.Quad(ox.NamedNode("urn:s"), ox.NamedNode("urn:p"), ox.NamedNode("urn:extra")))
+
+    class Store:
+        def export(self):
+            return actual
+
+    with pytest.raises(ValueError, match="match the verified previous package"):
+        loader.operate(Store(), proposed, "replace", rdfstore, previous=previous)
+
+
 def test_rdf_library_uses_the_selected_commit_receipt(tmp_path, monkeypatch):
     script = tmp_path / loader.SKILL
     script.parent.mkdir(parents=True)
