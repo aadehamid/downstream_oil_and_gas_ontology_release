@@ -32,13 +32,18 @@ MAPPING_FIELDS = {
 PUBLIC_NOTES = {
     "nyh-ulsd": "Replaces the owner-sourced cash and unnamed basis variants with the EIA spot scope for New York Harbor No. 2 ULSD. The inherited comparator has no confirmed public identity. DSBP-DEC-0246.",
     "usgc-jet": "Replaces the owner-sourced cash and unnamed basis variants with the EIA spot scope for kerosene-type jet fuel delivered to Texas and Louisiana coastal ports. The inherited comparator has no confirmed public identity. DSBP-DEC-0246.",
-    "biodiesel-d4-rin": "Carries the generic market price definition for separated D4 credits for biomass-based diesel. The assessment publisher and vintage remain unspecified. DSBP-DEC-0246.",
-    "ethanol-d6-rin": "Carries the generic market price definition for separated D6 renewable fuel credits. The scope extends beyond ethanol and specifies neither an assessment publisher nor a vintage. DSBP-DEC-0246.",
+    "biodiesel-d4-rin": "Carries the generic market price definition for separated D4 credits for biomass-based diesel. The assessment publisher and vintage remain unspecified. Any identity with the prior assessment remains unverified. DSBP-DEC-0246.",
+    "ethanol-d6-rin": "Carries the generic market price definition for separated D6 renewable fuel credits. The scope extends beyond ethanol and specifies neither an assessment publisher nor a vintage. Any identity with the prior assessment remains unverified. DSBP-DEC-0246.",
+}
+EXPECTED_DEFINITIONS = {
+    "nyh-ulsd": "The spot price of ultra-low sulfur diesel, No. 2 diesel fuel with no more than 15 parts per million of sulfur, for delivery in New York Harbor.",
+    "usgc-jet": "The spot price of kerosene-type jet fuel for delivery in any port city along the coastline of Texas and Louisiana.",
+    "biodiesel-d4-rin": "The market price of a separated Renewable Identification Number (RIN) with the D code 4, which denotes fuel categorized as biomass-based diesel under the Renewable Fuel Standard.",
+    "ethanol-d6-rin": "The market price of a separated Renewable Identification Number (RIN) with the D code 6, which denotes fuel categorized as renewable fuel under the Renewable Fuel Standard.",
 }
 SETTLEMENT_NOTE = "The private settlement binding remains at the pinned predecessor. The contract identity is unverified. DSBP-DEC-0246."
 REUSED_NOTE = "Preserve the exact deployment price binding in the protected predecessor under DSBP-DEC-0245."
-SPOT = {"nyh-ulsd": ("new-york-harbor", "ultra-low sulfur diesel"),
-        "usgc-jet": ("usgc", "kerosene-type jet fuel")}
+SPOT = {"nyh-ulsd": "new-york-harbor", "usgc-jet": "usgc"}
 RIN = {"biodiesel-d4-rin": ("4", "biomass-based diesel"), "ethanol-d6-rin": ("6", "renewable fuel")}
 
 
@@ -87,12 +92,23 @@ def test_price_rows_trace_to_the_frozen_table(frozen, trace):
     assert_price_table_trace(frozen[0], trace)
 
 
-@pytest.mark.parametrize("defect", ["wrong digest", "omission", "private public target"])
+@pytest.mark.parametrize("defect", (
+    "wrong digest", "omission", "private public target", "omitted source", "wrong source",
+    "wrong disposition", "duplicate row",
+))
 def test_broken_price_trace_is_refused(frozen, trace, defect):
     if defect == "wrong digest":
         trace[0]["row_sha256"] = "0" * 64
     elif defect == "omission":
         trace.pop()
+    elif defect == "omitted source":
+        trace[0]["public_sources"] = ""
+    elif defect == "wrong source":
+        trace[0]["public_sources"] = str(EPA)
+    elif defect == "wrong disposition":
+        trace[0]["disposition"] = "company-layer"
+    elif defect == "duplicate row":
+        trace.append(trace[0].copy())
     else:
         row = next(row for row in trace if row["disposition"] == "company-layer")
         row["target"] = str(DS["price/nyh-ulsd"])
@@ -140,7 +156,10 @@ def assert_price_boundaries(frozen, trace, model, ledger):
             assert row["note"] == PUBLIC_NOTES[name]
             binding = URIRef(entry["target"])
             assert set(graph.objects(binding, RDF.type)) == {SKOS.Concept, DS.MarketPrice}
-            assert not list(graph.subjects(DS.profilePriceDefinition, binding))
+            assert not list(graph.subjects(DS.profilePriceDefinition, binding)), "The public scope leaves the quotation profile unspecified"
+            assert set(graph.objects(binding, SKOS.definition)) == {
+                Literal(EXPECTED_DEFINITIONS[name], lang="en")
+            }, "Public price definition must match its sourced scope"
             for field in MAPPING_FIELDS:
                 assert (binding, field, None) not in graph
                 assert (None, field, binding) not in graph
@@ -151,20 +170,17 @@ def assert_price_boundaries(frozen, trace, model, ledger):
     assert len(protected) == 5
     assert len(reused) == 1
     assert len(rows) == len(protected) + len(PUBLIC_NOTES)
-    local_paths = {str(iri).removeprefix(str(OLD)) for iri in protected}
-    forbidden = protected | {DS[path] for path in local_paths}
-    ids = "|".join(sorted(path.split("-")[-1] for path in local_paths))
-    pattern = re.compile(rf"(?i)\b(?:price master|{ids})\b")
+    ids = "|".join(sorted(str(iri).rsplit("-", 1)[-1] for iri in protected))
+    pattern = re.compile(rf"(?i)(?<![a-z0-9])(?:price[\s_-]*master|owner[\s_-]*assets|(?:mpr[\s_-]*)?(?:{ids}))(?![a-z0-9])")
     for export in (graph, shapes):
-        assert not {term for triple in export for term in triple} & forbidden
-        assert not any(pattern.search(str(value)) for value in export.objects() if isinstance(value, Literal))
+        terms = {term for triple in export for term in triple if isinstance(term, (URIRef, Literal))}
+        assert not any(pattern.search(str(term)) for term in terms), "Protected deployment binding leaked"
     assert module_moved(source, rows, graph, [], OLD) == []
-    for name, (location, product) in SPOT.items():
+    for name, location in SPOT.items():
         price = DS[f"price/{name}"]
         assert set(graph.predicates(price)) <= CORE_PRICE_FIELDS | {DS.region, DS.priceBasis, DS.priceOf}
         assert set(graph.objects(price, DS.region)) == {DS[f"region/{location}"]}
         assert set(graph.objects(price, DS.priceBasis)) == {DS["price-basis/spot"]}
-        assert product in str(graph.value(price, SKOS.definition, any=False))
         assert (price, DCTERMS.source, EIA) in graph
 
     for name, (code, category) in RIN.items():
@@ -173,9 +189,6 @@ def assert_price_boundaries(frozen, trace, model, ledger):
         assert (price, DCTERMS.source, EPA) in graph
         assert (price, DCTERMS.source, CFR) in graph
         assert set(graph.objects(price, SKOS.prefLabel)) == {Literal(f"D{code} ({category}) RIN price", lang="en")}
-        definition = str(graph.value(price, SKOS.definition, any=False))
-        assert all(part in definition for part in ("separated Renewable Identification Number", f"D code {code}", category))
-        assert "ethanol" not in definition.casefold()
 
 
 
@@ -185,17 +198,33 @@ def test_reviewed_price_terms_keep_their_public_and_protected_boundaries(frozen,
 
 @pytest.mark.parametrize("defect", (
     "shape binding", "protected text", "incoming equivalence", "assumed RIN basis",
-    "assumed spot marker", "omitted statutory source", "narrowed RIN label", "duplicated map row", "false note",
+    "assumed spot marker", "implied quotation profile", "omitted statutory source", "narrowed RIN label",
+    "duplicated map row", "false note", "unsupported vintage", "alternate private IRI", "private view name",
 ))
 def test_refuses_price_binding_regressions(frozen, trace, model, ledger, defect):
     graph, shapes = model
     spot = DS["price/nyh-ulsd"]
     rin = DS["price/ethanol-d6-rin"]
     protected = next(row for row in ledger if row["note"] == SETTLEMENT_NOTE)
+    message = None
     if defect == "shape binding":
         shapes.add((URIRef(protected["baseline_iri"]), RDF.type, DS.MarketPrice))
+        message = "Protected deployment binding leaked"
     elif defect == "protected text":
-        graph.add((spot, SKOS.note, Literal("Use the protected Price Master binding")))
+        graph.add((DS["example-neutral"], SKOS.note, Literal("Use the protected PriceMaster binding")))
+        message = "Protected deployment binding leaked"
+    elif defect == "alternate private IRI":
+        shapes.add((DS["quotation-profile/mpr_572"], RDF.type, DS.MarketQuotationProfile))
+        message = "Protected deployment binding leaked"
+    elif defect == "private view name":
+        graph.add((DS["example-neutral"], SKOS.note, Literal("Uses OWNER-ASSETS")))
+        message = "Protected deployment binding leaked"
+    elif defect == "unsupported vintage":
+        graph.set((rin, SKOS.definition, Literal(EXPECTED_DEFINITIONS["ethanol-d6-rin"] + " Uses 2026 credits.", lang="en")))
+        message = "Public price definition must match its sourced scope"
+    elif defect == "implied quotation profile":
+        graph.add((DS["quotation-profile/assumed-cash"], DS.profilePriceDefinition, spot))
+        message = "The public scope leaves the quotation profile unspecified"
     elif defect == "incoming equivalence":
         graph.add((DS["benchmark/wti"], SKOS.closeMatch, spot))
     elif defect == "assumed RIN basis":
@@ -210,5 +239,5 @@ def test_refuses_price_binding_regressions(frozen, trace, model, ledger, defect)
         ledger.append(protected)
     else:
         protected["note"] = "Maps to an exchange futures contract."
-    with pytest.raises(AssertionError):
+    with pytest.raises(AssertionError, match=message):
         assert_price_boundaries(frozen, trace, model, ledger)
