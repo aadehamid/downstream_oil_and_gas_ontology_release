@@ -1476,3 +1476,23 @@ def test_final_map_protects_tracked_sources_through_checkout_aliases(tmp_path, m
                             (index, "separately from their input files")):
         with pytest.raises(ValueError, match=message):
             builder.protect_map_output(output, alias, None, index, {"input.txt"}, [], review=False)
+
+
+def test_ontology_open_items_migration_traces_every_predecessor_section():
+    source = "business_architecture/ontology/OPEN-ITEMS.md"
+    old = builder.baseline_git(builder.REPO, "show", f"{builder.BASELINE}:{source}").decode()
+    headings = {line.removeprefix("## ") for line in old.splitlines() if line.startswith("## ")}
+    assert headings
+    guide = (builder.PROJECT / "KNOWN-OPEN-ITEMS.md").read_text(encoding="utf-8")
+    trace = guide.split("## Trace to the predecessor ontology guide\n", 1)[1]
+    for heading in headings:
+        assert f"| {heading} |" in trace
+
+    paths = {source, source.removesuffix(".md") + ".html"}
+    rows = [row for row in builder.collect([builder.PROJECT / "migration/operator-guide-files.csv"])
+            if row["path"] in paths]
+    assert {row["target_path"] for row in rows} == {
+        "ds_business_process/KNOWN-OPEN-ITEMS.md", "ds_business_process/KNOWN-OPEN-ITEMS.html",
+    }
+    _, missing, findings = builder.audit(rows, paths, builder.REPO, text_scan=builder.migrated_text_scan())
+    assert not missing and not findings

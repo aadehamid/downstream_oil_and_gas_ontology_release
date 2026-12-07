@@ -180,6 +180,7 @@ def all_pages():
     out.append(vocabulary_guide)
     for source, lead in {
         "HANDOUT.md": "Use the viewers, check a preview, and rehearse a store load.",
+        "KNOWN-OPEN-ITEMS.md": "Review the evidence and decisions still needed for a release.",
         "HOW-TO-UPDATE.md": "Route ontology changes and validate them against the selected packages.",
     }.items():
         spec = single(f"ds_business_process/{source}", lead, scope="DS_Business_Process operations")
