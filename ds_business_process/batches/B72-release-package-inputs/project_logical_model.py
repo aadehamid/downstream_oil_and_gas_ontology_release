@@ -1,18 +1,32 @@
 """Build an offline Neo4j row plan from the reviewed Logical Model graph pair."""
 
 import argparse
+from hashlib import sha256
 import json
 from pathlib import Path
+import re
 
 import pyoxigraph as ox
 from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.exceptions import UniquenessError
-from rdflib.namespace import DCTERMS, OWL, RDF, RDFS
+from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SH
+from rdflib.plugins.parsers.ntriples import ParseError
 
 from load_fuseki import read_model_dataset, release_dataset
 
 DS = Namespace("https://w3id.org/ds-bp/ontology/")
 ER = Namespace("https://www.erstudio.com/semanticmodel/")
+
+
+def local_name(iri):
+    return re.split(r"[#/:]", str(iri))[-1]
+
+
+def named_values(values, subject, predicate):
+    values = set(values)
+    if not all(isinstance(value, URIRef) for value in values):
+        raise ValueError(f"{subject}: {predicate} requires named IRIs.")
+    return sorted(map(str, values))
 
 
 def metadata(graph, subject, *sources):
@@ -21,7 +35,7 @@ def metadata(graph, subject, *sources):
              if isinstance(value, Literal)}
     result = {"literals": sorted(f"{predicate.n3()} {value.n3()}" for predicate, value in terms)}
     for field, predicate in (("name", RDFS.label), ("description", DCTERMS.description),
-                             ("erstudio_id", DCTERMS.identifier)):
+                             ("erstudio_id", DCTERMS.identifier), ("created", DCTERMS.created), ("message", SH.message)):
         values = sorted({str(value) for prop, value in terms if prop == predicate})
         if values:
             result[field] = values[0] if len(values) == 1 else values
@@ -62,7 +76,9 @@ def add_model(export, layer, model, nodes, edges):
     slug = layer.value(model, DCTERMS.identifier, any=False)
     if not isinstance(slug, Literal) or str(slug) != str(model).rsplit("/", 1)[-1]:
         raise ValueError(f"{model}: annotation graph has a different model slug.")
-    add_node(nodes, model, "Model", {**metadata(layer, model), "slug": str(slug)}, None)
+    model_props = metadata(layer, model)
+    model_props.pop("erstudio_id")
+    add_node(nodes, model, "Model", {**model_props, "slug": str(slug)}, None)
 
     def edge(source, kind, target, *, ontology=False, **properties):
         if not isinstance(target, URIRef):
@@ -87,44 +103,21 @@ def add_model(export, layer, model, nodes, edges):
         attribute_owners[attribute] = owners
         sources = set(export.objects(attribute, ER.sourceAttribute))
         props = metadata(export, attribute, *sources)
-        props["datatypes"] = sorted(map(str, export.objects(attribute, RDFS.range)))
-        props["business_terms"] = sorted({str(term) for source in sources
-                                          for term in export.objects(source, ER.businessTerm)})
+        datatypes = named_values(export.objects(attribute, RDFS.range), attribute, RDFS.range)
+        terms = named_values((term for source in sources for term in export.objects(source, ER.businessTerm)),
+                             attribute, ER.businessTerm)
+        if datatypes:
+            names = sorted({local_name(iri) for iri in datatypes})
+            props["datatype"] = names[0] if len(names) == 1 else names
+            props["datatypes"] = datatypes
+        if terms:
+            props["business_term"] = terms[0] if len(terms) == 1 else terms
         add_node(nodes, attribute, "Attribute", props, str(slug))
         for entity in owners:
             edge(entity, "HAS_ATTRIBUTE", attribute)
 
-    for key in set(layer.objects(None, DS.logicalKey)):
-        entity = layer.value(None, DS.logicalKey, key, any=False)
-        kind = layer.value(key, DS.logicalKeyKind, any=False)
-        attributes = list(ordered_key(layer, key))
-        if (entity not in entities or not isinstance(kind, URIRef) or not attributes
-                or len(set(attributes)) != len(attributes)
-                or any(entity not in attribute_owners.get(attribute, ()) for attribute in attributes)):
-            raise ValueError(f"{key}: key must name distinct attributes of its entity.")
-        add_node(nodes, key, "Key", {"key_kind": str(kind)}, str(slug))
-        edge(entity, "HAS_KEY", key)
-        for position, attribute in enumerate(attributes, 1):
-            edge(key, "ON_ATTRIBUTE", attribute, position=position)
-
-    relationships = {}
-    for prop in export.subjects(RDF.type, OWL.ObjectProperty):
-        domains = set(export.objects(prop, RDFS.domain)) & entities
-        ranges = set(export.objects(prop, RDFS.range)) & entities
-        if domains and ranges:
-            relationships[prop] = domains, ranges
-    for prop, (domains, ranges) in relationships.items():
-        inverse_twins = {inverse for inverse in export.objects(prop, OWL.inverseOf)
-                         if inverse != prop and relationships.get(inverse) == (ranges, domains)}
-        if any((inverse, OWL.inverseOf, prop) not in export or inverse < prop for inverse in inverse_twins):
-            continue
-        labels = sorted(map(str, export.objects(prop, RDFS.label)))
-        props = {"uri": str(prop)}
-        if labels:
-            props["name"] = labels[0]
-        for source in domains:
-            for target in ranges:
-                edge(source, "RELATES_TO", target, **props)
+    add_keys(export, layer, model, entities, attribute_owners, nodes, edge)
+    add_relationships(export, entities, edge)
 
     for predicate, kind in ((DS.sourceSystem, "SOURCE_SYSTEM"), (DS.describes, "DESCRIBES"),
                             (DS.implementedBy, "IMPLEMENTED_BY")):
@@ -132,6 +125,66 @@ def add_model(export, layer, model, nodes, edges):
             if entity not in entities:
                 raise ValueError(f"{model}: {kind} source is outside the model.")
             edge(entity, kind, target, ontology=True)
+
+
+def add_keys(export, layer, model, entities, attribute_owners, nodes, edge):
+    source_keys = {}
+    for shape in set(export.subjects(ER.keyType, None)):
+        if not isinstance(shape, URIRef):
+            raise ValueError(f"{model}: export key shape must have an IRI.")
+        source_keys[URIRef(f"{model}/key/{sha256(str(shape).encode()).hexdigest()}")] = shape
+    keys = set(layer.objects(None, DS.logicalKey))
+    if keys != set(source_keys) or keys != set(layer.subjects(DS.keyAttributes, None)):
+        raise ValueError(f"{model}: the annotation keys differ from the export.")
+    for key, shape in source_keys.items():
+        entity = layer.value(None, DS.logicalKey, key, any=False)
+        kind = layer.value(key, DS.logicalKeyKind, any=False)
+        attributes = list(ordered_key(layer, key))
+        if (entity not in entities or not isinstance(kind, URIRef) or not attributes
+                or len(set(attributes)) != len(attributes)
+                or any(entity not in attribute_owners.get(attribute, ()) for attribute in attributes)):
+            raise ValueError(f"{key}: key must name distinct attributes of its entity.")
+        key_type = export.value(shape, ER.keyType, any=False)
+        kinds = {ER.PrimaryKey: DS["logical-key/primary"], ER.AlternateKey: DS["logical-key/alternate"]}
+        paths = {export.value(field, SH.path, any=False) for field in export.objects(shape, SH.property)}
+        if (entity != export.value(shape, SH.targetClass, any=False)
+                or kinds.get(key_type) != kind or paths != set(attributes)):
+            raise ValueError(f"{key}: key definition differs from the export.")
+        add_node(nodes, key, "Key", {**metadata(export, shape), "name": local_name(shape),
+                                     "source_key": str(shape), "key_type": local_name(key_type),
+                                     "key_kind": str(kind)}, str(model).rsplit("/", 1)[-1])
+        edge(entity, "HAS_KEY", key)
+        for position, attribute in enumerate(attributes, 1):
+            edge(key, "ON_ATTRIBUTE", attribute, position=position)
+
+
+def add_relationships(export, entities, edge):
+    relationships = {}
+    for prop in export.subjects(RDF.type, OWL.ObjectProperty):
+        domains = set(export.objects(prop, RDFS.domain)) & entities
+        ranges = set(export.objects(prop, RDFS.range)) & entities
+        if domains and ranges:
+            if not isinstance(prop, URIRef):
+                raise ValueError("A projected object property must have an IRI.")
+            relationships[prop] = domains, ranges
+    for prop, (domains, ranges) in relationships.items():
+        outgoing = set(export.objects(prop, OWL.inverseOf))
+        incoming = set(export.subjects(OWL.inverseOf, prop))
+        twins = {inverse for inverse in outgoing | incoming
+                 if inverse != prop and relationships.get(inverse) == (ranges, domains)}
+        if len(twins) > 1:
+            raise ValueError(f"{prop}: ambiguous inverse relationships.")
+        if twins:
+            twin, = twins
+            if twin in outgoing and (twin not in incoming or twin < prop):
+                continue
+        labels = sorted(map(str, export.objects(prop, RDFS.label)))
+        props = {"uri": str(prop)}
+        if labels:
+            props["name"] = labels[0]
+        for source in domains:
+            for target in ranges:
+                edge(source, "RELATES_TO", target, **props)
 
 
 def project(dataset, rdfstore):
@@ -171,7 +224,7 @@ def main():
     try:
         result = plan(args.release_tree, args.index, args.model_dataset, args.model_sha256,
                       preview=args.preview)
-    except (OSError, KeyError, ValueError, SyntaxError, UniquenessError) as error:
+    except (OSError, KeyError, ValueError, SyntaxError, UniquenessError, ParseError) as error:
         parser.exit(2, f"{error}\n")
     print(json.dumps(result, indent=2))
 
