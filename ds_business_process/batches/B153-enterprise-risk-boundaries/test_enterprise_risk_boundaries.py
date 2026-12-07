@@ -20,19 +20,12 @@ ASSESSMENT = PROCESSES["DSBP-P-000898"]
 STANDARD = URIRef("https://www.iso.org/standard/65694.html")
 PREVIEW = URIRef("https://preview.sist.si/sist-preview/65694/60673072317a4b96bd36efb910b68926/ISO-31000-2018.pdf")
 
-RELEASE_FILES = {
-    "--out": PROJECT / "ontology/core/core.ttl",
-    "--map-out": PROJECT / "migration/core-process-map.csv",
-    "--approved-out": PROJECT / "migration/core-approved.txt",
-    "--term-map-out": PROJECT / "migration/core-term-map.csv",
-    "--source-map-out": PROJECT / "migration/core-source-map.csv",
-    "--fact-map-out": PROJECT / "migration/core-fact-map.csv",
-    "--removals-out": PROJECT / "migration/core-removals.txt",
-}
+CORE = PROJECT / "ontology/core/core.ttl"
+
 
 @pytest.fixture
 def core():
-    return Graph().parse(RELEASE_FILES["--out"])
+    return Graph().parse(CORE)
 
 
 def replay(core):
