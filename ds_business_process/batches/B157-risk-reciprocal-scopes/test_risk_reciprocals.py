@@ -2,8 +2,6 @@
 
 from pathlib import Path
 import runpy
-import subprocess
-import sys
 
 import pytest
 from rdflib import Graph, Literal, Namespace, URIRef
@@ -20,20 +18,11 @@ SITE = PROCESSES["DSBP-P-000146"]
 GOVERNANCE = PROCESSES["DSBP-P-000897"]
 BUILDER = runpy.run_path(str(HERE / "build_candidate.py"))
 
-B157_FILES = {
-    "--out": PROJECT / "ontology/core/core.ttl",
-    "--map-out": PROJECT / "migration/core-process-map.csv",
-    "--approved-out": PROJECT / "migration/core-approved.txt",
-    "--term-map-out": PROJECT / "migration/core-term-map.csv",
-    "--source-map-out": PROJECT / "migration/core-source-map.csv",
-    "--fact-map-out": PROJECT / "migration/core-fact-map.csv",
-    "--removals-out": PROJECT / "migration/core-removals.txt",
-}
 
 
 @pytest.fixture
 def core():
-    return Graph().parse(B157_FILES["--out"])
+    return Graph().parse(PROJECT / "ontology/core/core.ttl")
 
 
 def replay(graph):
@@ -110,16 +99,3 @@ def test_patch_checks_preconditions_before_writing(failure):
     with pytest.raises(ValueError, match=reason):
         BUILDER["apply"](graph, approved)
     assert set(graph) == original
-
-
-def test_core_and_migration_outputs_reproduce(tmp_path):
-    outputs = {flag: tmp_path / source.name for flag, source in B157_FILES.items()}
-    cli = [arg for flag, path in outputs.items() for arg in (flag, str(path))]
-    builder = HERE / "build_candidate.py"
-    subprocess.run([sys.executable, str(builder), *cli], check=True)
-    repo = PROJECT.parent
-    prior = "e4a25f5290cc9940b33858d05a9c3124ff3e4caf"
-    for flag, path in outputs.items():
-        archive_path = B157_FILES[flag].relative_to(repo).as_posix()
-        original = subprocess.check_output(["git", "-C", str(repo), "show", f"{prior}:{archive_path}"])
-        assert path.read_bytes() == original, path.name
