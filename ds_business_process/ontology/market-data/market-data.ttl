@@ -170,6 +170,7 @@ dsbp:seriesOf a owl:ObjectProperty ;
     dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp>,
         <https://www.eia.gov/todayinenergy/detail.php?id=24692>,
         <https://www.ice.com/products/219/Brent-Crude-Futures>,
+        <https://www.ice.com/products/219/Brent-Crude-Futures/data-ICE>,
         <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> ;
     skos:definition "The ICE Brent Crude futures contract, a deliverable contract based on exchange of futures for physical with an option to cash settle, on Brent, a blended North Sea crude stream that serves as a marker for pricing a number of other crude streams."@en ;
     skos:inScheme dsbp:Series ;
@@ -554,6 +555,7 @@ dsbp:PriceSpread a owl:Class ;
         dsbp:Benchmark ;
     dcterms:source <https://www.cmegroup.com/articles/2024/trading-crack-spreads.html>,
         <https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude.contractSpecs.html>,
+        <https://www.cmegroup.com/rulebook/NYMEX/2/200.pdf>,
         <https://www.eia.gov/todayinenergy/detail.php?id=24692> ;
     skos:definition "The NYMEX WTI Crude Oil futures contract, the crude leg of the NYMEX 3:2:1 crack spread."@en ;
     skos:inScheme dsbp:Series ;

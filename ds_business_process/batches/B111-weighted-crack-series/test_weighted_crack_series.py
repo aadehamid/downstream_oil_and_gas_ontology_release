@@ -58,8 +58,15 @@ def test_invalid_period_weight_or_constituent_fails(graph, subject, property_iri
     assert not validate_recipe(graph)[0]
 
 
+def add_composite(graph, subject):
+    graph.add((subject, RDF.type, DS.CompositeCrackSpreadSeries))
+    for predicate in (DCTERMS.source, SKOS.prefLabel, SKOS.definition):
+        graph.add((subject, predicate, graph.value(EX.blended, predicate, any=False)))
+    graph.add((subject, SKOS.notation, Literal(str(subject).rsplit("/", 1)[-1])))
+
+
 def test_indirect_cycle_is_detected(graph):
-    graph.add((EX.other, RDF.type, DS.CompositeCrackSpreadSeries))
+    add_composite(graph, EX.other)
     graph.add((EX.other, DS.blendProfile, EX.other_profile))
     graph.add((EX.other_profile, RDF.type, DS.DatedBlendProfile))
     graph.add((EX.other_profile, DS.effectiveFrom, Literal("2024-01-01", datatype=DATE)))
@@ -83,7 +90,7 @@ def test_indirect_cycle_is_detected(graph):
 ])
 def test_rejects_records_shared_across_owners(graph, owner, relation, record):
     if relation == DS.blendProfile:
-        graph.add((owner, RDF.type, DS.CompositeCrackSpreadSeries))
+        add_composite(graph, owner)
     graph.add((owner, relation, record))
     assert not validate_recipe(graph)[0]
 
@@ -131,7 +138,7 @@ def test_fractional_constituent_can_be_blended_but_cannot_be_the_composite(graph
 
 
 def test_query_distinguishes_two_composites_with_a_shared_constituent(graph):
-    graph.add((EX.outer, RDF.type, DS.CompositeCrackSpreadSeries))
+    add_composite(graph, EX.outer)
     graph.add((EX.outer, DS.blendProfile, EX.outer_profile))
     graph.add((EX.outer_profile, RDF.type, DS.DatedBlendProfile))
     graph.add((EX.outer_profile, DS.effectiveFrom, Literal("2024-01-01", datatype=DATE)))

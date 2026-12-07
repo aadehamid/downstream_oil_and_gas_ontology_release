@@ -16,7 +16,8 @@ QUESTION = "q82-argus-crude-differential-profiles"
 PATOKA_PROFILE = DS["quotation-profile/argus-bakken-patoka-nov-2026"]
 MIDLAND_PROFILE = DS["quotation-profile/argus-wti-midland-nov-2026"]
 PATOKA = DS["price/argus-bakken-patoka-differential"]
-MARKER_ERROR = "A simple differential and its distinct marker share their quotation profile source."
+MARKER_ERROR = "A simple differential's distinct marker must cite its quotation profile source."
+QUOTE_SOURCE_ERROR = "A quotation profile and its price definition must cite the same methodology source."
 FORMULA_BASIS = DS["price/argus-wti-formula-basis"]
 CMA_NYMEX = DS["price/argus-cma-nymex"]
 
@@ -87,24 +88,24 @@ def test_replay_rejects_reference_swaps_by_the_same_publisher(profile, wrong_mar
     assert any(expected_defect in problem for problem in replay(graph))
 
 
-@pytest.mark.parametrize(("subject", "predicate", "value"), [
-    (CMA_NYMEX, DCTERMS.source, URIRef("https://example.org/another-method")),
-    (PATOKA, DCTERMS.source, URIRef("https://example.org/unrelated-differential")),
-    (PATOKA_PROFILE, DCTERMS.source, URIRef("https://example.org/unrelated-profile")),
-    (PATOKA_PROFILE, DS.differentialMarker, PATOKA),
-    (PATOKA_PROFILE, DS.differentialMarker, DS["benchmark/nymex-wti"]),
+@pytest.mark.parametrize(("subject", "predicate", "value", "message"), [
+    (CMA_NYMEX, DCTERMS.source, URIRef("https://example.org/another-method"), MARKER_ERROR),
+    (PATOKA, DCTERMS.source, URIRef("https://example.org/unrelated-differential"), QUOTE_SOURCE_ERROR),
+    (PATOKA_PROFILE, DCTERMS.source, URIRef("https://example.org/unrelated-profile"), QUOTE_SOURCE_ERROR),
+    (PATOKA_PROFILE, DS.differentialMarker, PATOKA, MARKER_ERROR),
+    (PATOKA_PROFILE, DS.differentialMarker, DS["benchmark/nymex-wti"], MARKER_ERROR),
 ])
-def test_profile_rejects_inconsistent_sources_and_markers(subject, predicate, value):
+def test_profile_rejects_inconsistent_sources_and_markers(subject, predicate, value, message):
     graph = Graph().parse(MARKET / "market-data.ttl")
     shapes = Graph().parse(MARKET / "market-data-shapes.ttl")
     graph.set((subject, predicate, value))
     conforms, report, _ = validate(graph, shacl_graph=shapes)
     assert not conforms
     assert any(
-        MARKER_ERROR in str(report.value(result, SH.resultMessage))
+        message in str(report.value(result, SH.resultMessage))
+        and (result, SH.resultSeverity, SH.Violation) in report
         for result in report.subjects(SH.focusNode, PATOKA_PROFILE)
     )
-
 
 def test_market_graph_passes_company_and_public_source_checks():
     graph = Graph().parse(MARKET / "market-data.ttl")

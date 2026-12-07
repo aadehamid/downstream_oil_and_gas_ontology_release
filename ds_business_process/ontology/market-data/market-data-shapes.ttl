@@ -447,7 +447,18 @@ shp:MarketQuotationProfile a sh:NodeShape ;
                             [ sh:path dsbp:currencyNotApplicable ; sh:maxCount 0 ] ]
               [ sh:property [ sh:path dsbp:currencyNotApplicable ; sh:hasValue true ; sh:maxCount 1 ],
                             [ sh:path dsbp:quotationCurrency ; sh:maxCount 0 ] ] ) ;
-    sh:sparql shp:SimpleDifferentialMarker, shp:QuotationCodeIdentifiesPrice .
+    sh:sparql shp:QuotationSourceMatchesPrice, shp:SimpleDifferentialMarker, shp:QuotationCodeIdentifiesPrice .
+
+shp:QuotationSourceMatchesPrice a sh:SPARQLConstraint ;
+    sh:message "A quotation profile and its price definition must cite the same methodology source." ;
+    sh:select """
+        PREFIX dcterms: <http://purl.org/dc/terms/>
+        PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+        SELECT $this WHERE {
+            $this dsbp:profilePriceDefinition ?price ; dcterms:source ?source .
+            FILTER NOT EXISTS { ?price dcterms:source ?source }
+        }
+    """ .
 
 shp:QuotationCodeIdentifiesPrice a sh:SPARQLConstraint ;
     sh:message "A publisher methodology edition uses an assessment code for one price definition." ;
@@ -465,7 +476,7 @@ shp:QuotationCodeIdentifiesPrice a sh:SPARQLConstraint ;
     """ .
 
 shp:SimpleDifferentialMarker a sh:SPARQLConstraint ;
-    sh:message "A simple differential and its distinct marker share their quotation profile source. Other definitions do not use a differential marker." ;
+    sh:message "A simple differential's distinct marker must cite its quotation profile source. Other definitions do not use a differential marker." ;
     sh:select """
         PREFIX dcterms: <http://purl.org/dc/terms/>
         PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
@@ -476,7 +487,6 @@ shp:SimpleDifferentialMarker a sh:SPARQLConstraint ;
             BIND(EXISTS { ?price rdf:type/rdfs:subClassOf* dsbp:SimplePriceDifferential } AS ?simple)
             FILTER((?simple && NOT EXISTS { $this dsbp:differentialMarker ?marker .
                                             ?marker dcterms:source ?source .
-                                            ?price dcterms:source ?source .
                                             FILTER(?marker != ?price) })
                    || (!?simple && EXISTS { $this dsbp:differentialMarker ?marker }))
         }

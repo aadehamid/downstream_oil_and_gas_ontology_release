@@ -16,6 +16,7 @@ SELECT DISTINCT ?observation ?price ?profile ?commodity ?specification ?marketLo
   OPTIONAL { ?observation dsbp:deliveryPeriod ?deliveryPeriod . }
   OPTIONAL {
     ?observation dsbp:quotationProfile ?profile .
+    ?price dcterms:source ?source .
     ?profile rdf:type/rdfs:subClassOf* dsbp:MarketQuotationProfile ;
         dsbp:profilePriceDefinition ?price ;
         dcterms:source ?source ;

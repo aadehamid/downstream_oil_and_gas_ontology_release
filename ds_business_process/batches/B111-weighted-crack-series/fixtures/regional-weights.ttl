@@ -7,6 +7,8 @@
 ex:blended a dsbp:CompositeCrackSpreadSeries ;
     dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> ;
     skos:prefLabel "Blended 3-2-1 reporting crack spread"@en ;
+    skos:definition "A synthetic composite crack spread used to test dated regional weights."@en ;
+    skos:notation "synthetic-blended-reporting-crack-spread" ;
     dsbp:blendProfile ex:prior, ex:subsequent, ex:first-half-2026 .
 
 ex:gulf a dsbp:FractionalCrackSpreadSeries ;

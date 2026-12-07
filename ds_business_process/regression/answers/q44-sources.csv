@@ -165,6 +165,7 @@ https://w3id.org/ds-bp/ontology/benchmark-kind/product-benchmark,http://purl.org
 https://w3id.org/ds-bp/ontology/benchmark/ice-brent-futures,http://purl.org/dc/terms/source,https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp,"Spot Prices: Table Definitions, Sources, and Explanatory Notes"
 https://w3id.org/ds-bp/ontology/benchmark/ice-brent-futures,http://purl.org/dc/terms/source,https://www.eia.gov/todayinenergy/detail.php?id=24692,Changing contract expiration dates will affect crude oil futures comparisons (Today in Energy)
 https://w3id.org/ds-bp/ontology/benchmark/ice-brent-futures,http://purl.org/dc/terms/source,https://www.ice.com/products/219/Brent-Crude-Futures,Brent Crude Futures
+https://w3id.org/ds-bp/ontology/benchmark/ice-brent-futures,http://purl.org/dc/terms/source,https://www.ice.com/products/219/Brent-Crude-Futures/data-ICE,Brent Crude Futures
 https://w3id.org/ds-bp/ontology/benchmark/ice-brent-futures,http://purl.org/dc/terms/source,https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm,"Delek US Holdings, Inc., Form 10-K for the fiscal year ended December 31, 2025"
 https://w3id.org/ds-bp/ontology/benchmark/nymex-ny-harbor-ulsd,http://purl.org/dc/terms/source,https://www.cmegroup.com/articles/2024/trading-crack-spreads.html,Trading Crack Spreads
 https://w3id.org/ds-bp/ontology/benchmark/nymex-ny-harbor-ulsd,http://purl.org/dc/terms/source,https://www.cmegroup.com/markets/energy/refined-products/heating-oil.contractSpecs.html,NY Harbor ULSD Futures Contract Specs
@@ -175,6 +176,7 @@ https://w3id.org/ds-bp/ontology/benchmark/nymex-rbob,http://purl.org/dc/terms/so
 https://w3id.org/ds-bp/ontology/benchmark/nymex-rbob,http://purl.org/dc/terms/source,https://www.eia.gov/outlooks/steo/archives/oct26.pdf,"Short-Term Energy Outlook, October 2026"
 https://w3id.org/ds-bp/ontology/benchmark/nymex-wti,http://purl.org/dc/terms/source,https://www.cmegroup.com/articles/2024/trading-crack-spreads.html,Trading Crack Spreads
 https://w3id.org/ds-bp/ontology/benchmark/nymex-wti,http://purl.org/dc/terms/source,https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude.contractSpecs.html,Crude Oil Futures - Contract Specs
+https://w3id.org/ds-bp/ontology/benchmark/nymex-wti,http://purl.org/dc/terms/source,https://www.cmegroup.com/rulebook/NYMEX/2/200.pdf,Chapter 200 Light Sweet Crude Oil Futures
 https://w3id.org/ds-bp/ontology/benchmark/nymex-wti,http://purl.org/dc/terms/source,https://www.eia.gov/todayinenergy/detail.php?id=24692,Changing contract expiration dates will affect crude oil futures comparisons (Today in Energy)
 https://w3id.org/ds-bp/ontology/benchmark/usgc-conventional-gasoline,http://purl.org/dc/terms/source,https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp,"Spot Prices: Table Definitions, Sources, and Explanatory Notes"
 https://w3id.org/ds-bp/ontology/benchmark/usgc-conventional-gasoline,http://purl.org/dc/terms/source,https://www.eia.gov/todayinenergy/includes/crackspread_explain.php,3:2:1 Crack Spread

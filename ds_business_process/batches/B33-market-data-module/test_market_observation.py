@@ -430,6 +430,28 @@ def test_quotation_profile_subclass_and_named_differential_evidence(quotation_gr
     assert not validate(data, shacl_graph=shapes, inference="none")[0]
 
 
+@pytest.mark.parametrize(("price", "profile", "observation"), [
+    (TERMS.argusMidland, TERMS.argusTerms, TERMS.midlandDifferential),
+    (DS["benchmark/wti"], TERMS.eiaTerms, TERMS.eiaSpot),
+])
+def test_quotation_evidence_requires_matching_price_source(quotation_graphs, price, profile, observation):
+    graph, shapes = quotation_graphs
+    data = graph + Graph()
+    query = (PROJECT / "regression/queries/q67-market-observation-terms.rq").read_text()
+    assert any(row.observation == observation and row.profile == profile for row in data.query(query))
+    data.set((price, DCTERMS.source, URIRef("https://example.org/another-methodology")))
+    row = next(row for row in data.query(query) if row.observation == observation)
+    assert row.profile is None and row.marker is None
+    conforms, report, _ = validate(data, shacl_graph=shapes)
+    assert not conforms
+    assert any(
+        (result, SH.resultSeverity, SH.Violation) in report
+        and (result, SH.resultMessage,
+             Literal("A quotation profile and its price definition must cite the same methodology source.")) in report
+        for result in report.subjects(SH.focusNode, profile)
+    )
+
+
 def test_cutoff_uses_valid_issued_version_subclasses():
     from ds_business_process.validation.dsbp_checks import competency_questions
 
