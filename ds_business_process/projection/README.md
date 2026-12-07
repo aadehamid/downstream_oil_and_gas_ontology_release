@@ -247,6 +247,16 @@ uv run --no-project --with rdflib==7.6.0 --with pyoxigraph==0.5.13 python -B \
 
 Save the JSON report. An already current dataset returns `published: false`. A successful change returns `published: true` with both the previous hash and the new hash. To restore the previous package, swap the two package and index pairs and repeat the command. If a load or readback fails, compare the live dataset against both packages before retrying.
 
+### Trace to the predecessor Fuseki loader
+
+The predecessor combined server management and package loading in one command. The current rehearsal starts and stops its own in-memory Java process. Use the pinned jar, Java 21 or later on the command path, and a new work directory outside the bundle. The rehearsal writes its process log and comparison reports in that directory.
+
+For a dataset that must survive a restart, provision a dedicated Fuseki service on loopback. Start the pinned jar with `--tdb2` and `--loc` pointing to a directory outside the bundle. Keep its service lifecycle with the local operator. Use the same indexed `check` command after restart to verify the data that persisted.
+
+The package selection includes added Turtle graphs from the verified manifests. Reserve a separate dataset for deployment graphs. In the release dataset, the loader checks the full RDF hash before any replacement or reset. A graph outside the verified selection stops the write. To roll back a replacement, supply the installed and prior indexes in reverse order. Preserve both indexes and the reports with the operator's record.
+
+The protected predecessor keeps the process-control and shared-dataset tests for its original command. Current tests cover disposable startup and shutdown, indexed graph names, protection of unexpected named and default graphs, and first load, repeat load, replacement and reset checks.
+
 ## Rehearse Databricks row encoding offline
 
 Use the same verified dataset as the Fuseki load. The rehearsal encodes it as seven Delta table columns, reconstructs the RDF from those rows and compares the RDFC-1.0 hashes. The column layout uses Databricks string columns. Datatype and language apply where the RDF term requires them. The package dataset uses named graphs. [Databricks CREATE TABLE](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-table-using) · [RDF Dataset Canonicalization 1.0](https://www.w3.org/TR/rdf-canon/)

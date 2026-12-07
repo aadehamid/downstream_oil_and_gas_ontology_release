@@ -165,15 +165,19 @@ def test_replace_removes_retired_graphs_and_reloads_shared_graphs(rdfstore):
     assert len(store.updates) == 1
 
 
-def test_replace_refuses_a_dataset_with_an_unrelated_default_graph(rdfstore):
+@pytest.mark.parametrize("extra_graph", (ox.DefaultGraph(), ox.NamedNode("urn:example:deployment")))
+def test_replace_refuses_a_dataset_with_an_unrelated_graph(rdfstore, extra_graph):
     previous = ox.Dataset(ox.parse('<urn:s> <urn:p> <urn:old> <urn:previous> .', format=ox.RdfFormat.N_QUADS))
     proposed = ox.Dataset(ox.parse('<urn:s> <urn:p> <urn:new> <urn:current> .', format=ox.RdfFormat.N_QUADS))
     actual = ox.Dataset(previous)
-    actual.add(ox.Quad(ox.NamedNode("urn:s"), ox.NamedNode("urn:p"), ox.NamedNode("urn:extra")))
+    actual.add(ox.Quad(ox.NamedNode("urn:s"), ox.NamedNode("urn:p"), ox.NamedNode("urn:extra"), extra_graph))
 
     class Store:
         def export(self):
             return actual
+
+        def _request(self, *args):
+            pytest.fail("Replacement must preserve unrelated data.")
 
     with pytest.raises(ValueError, match="match the verified previous package"):
         loader.operate(Store(), proposed, "replace", rdfstore, previous=previous)
