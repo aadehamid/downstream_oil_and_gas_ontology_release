@@ -64,11 +64,11 @@ def save_report(args, content):
     return destination
 
 
-def main(argv=None):
+def main(argv=None, *, prog=None):
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
-    parser = ArgumentParser(description=__doc__)
+    parser = ArgumentParser(prog=prog, description=__doc__)
     parser.add_argument("file", type=Path, help="A JSON answer file or a filled Excel workbook.")
     parser.add_argument("--source", required=True, type=Path)
     parser.add_argument("--index", required=True, type=Path)

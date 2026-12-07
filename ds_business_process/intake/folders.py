@@ -7,6 +7,8 @@ import sys
 from tempfile import TemporaryDirectory
 
 ROOT_NAME = "KPI-intake"
+CHECKOUT = Path(__file__).resolve().parents[2]
+BUNDLE_INDEXES = ("package-index.json", "preview-index.json")
 FORM_FOLDER = "the-form"
 REQUEST_FOLDERS = ("1-in-progress", "2-ready-for-check", "3-checked")
 FORM_FILES = ("kpi-intake-form.html", "kpi-intake-form.xlsx", "how-to-use-the-form.html")
@@ -50,11 +52,17 @@ def replace_file(path, content):
 
 def create(place, pack):
     """Copy the forms and guide without modifying the team's requests."""
-    place = Path(place).resolve(strict=True)
-    pack = Path(pack).resolve(strict=True)
+    place = Path(place)
+    pack = Path(pack)
     require_path(place, directory=True)
     require_path(pack, directory=True)
+    place = place.resolve(strict=True)
+    pack = pack.resolve(strict=True)
     top = place / ROOT_NAME
+    if any(parent.samefile(CHECKOUT) for parent in (place, *place.parents)):
+        raise ValueError("Keep the shared folder outside the source checkout.")
+    if any((parent / name).is_file() for parent in (top, place, *place.parents) for name in BUNDLE_INDEXES):
+        raise ValueError("Keep the shared folder outside the reference bundle.")
     if any(pack.samefile(parent) for parent in (place, *place.parents)):
         raise ValueError("Keep the shared folder and the built pack in separate directories.")
     directories = [top, top / FORM_FOLDER, *(top / folder for folder in REQUEST_FOLDERS)]
@@ -78,11 +86,11 @@ def create(place, pack):
     return top
 
 
-def main(argv=None):
+def main(argv=None, *, prog=None):
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
-    parser = ArgumentParser(description=__doc__)
+    parser = ArgumentParser(prog=prog, description=__doc__)
     parser.add_argument("place", type=Path, help="Existing directory for the shared folder.")
     parser.add_argument("--pack", required=True, type=Path, help="Directory of the built intake pack.")
     args = parser.parse_args(argv)

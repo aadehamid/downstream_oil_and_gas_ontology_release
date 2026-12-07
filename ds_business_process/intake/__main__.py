@@ -1,18 +1,20 @@
 """Build or verify intake packs, check filled forms, or refresh a shared intake folder."""
 
-from argparse import ArgumentParser, REMAINDER
+from argparse import ArgumentParser
+from importlib import import_module
 import sys
 
-from ds_business_process.intake import check_answers, folders, render_pack
+COMMANDS = {"build": "render_pack", "check": "check_answers", "folders": "folders"}
 
 
 def main(argv=None):
-    parser = ArgumentParser(prog="python -m ds_business_process.intake", description=__doc__)
-    commands = {"build": render_pack.main, "check": check_answers.main, "folders": folders.main}
-    parser.add_argument("command", choices=commands)
-    parser.add_argument("options", nargs=REMAINDER, help="Pass --help after a command for its options.")
-    args = parser.parse_args(argv)
-    return commands[args.command](args.options)
+    argv = sys.argv[1:] if argv is None else argv
+    parser = ArgumentParser(prog="python -m ds_business_process.intake", description=__doc__,
+                            epilog="Pass --help after a command for its options.")
+    parser.add_argument("command", choices=COMMANDS)
+    command = parser.parse_args(argv[:1]).command
+    module = import_module(f".{COMMANDS[command]}", package=__package__)
+    return module.main(argv[1:], prog=f"{parser.prog} {command}")
 
 
 if __name__ == "__main__":

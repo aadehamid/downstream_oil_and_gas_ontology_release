@@ -8,6 +8,7 @@ import sys
 import pytest
 
 from ds_business_process.intake import answers, catalogue, classification, guide, render_pack, request_validation
+from ds_business_process.intake.__main__ import main as intake_main
 from openpyxl import load_workbook
 
 
@@ -119,6 +120,7 @@ def test_check_command_checks_the_same_workflow_in_both_formats(tmp_path, monkey
     parent, = intake.answers["P2"]
     built = {
         "release": cat.release,
+        "commit": "a" * 40,
         "versions": {"core": "1.0.0"},
         "lists": {name: [] for name in cat.ontology_lists},
     }
@@ -137,8 +139,10 @@ def test_check_command_checks_the_same_workflow_in_both_formats(tmp_path, monkey
                             .replace('short = "Architect"', 'short = "Ontology reviewer"'), encoding="utf-8")
         options = ["--settings", str(settings)]
         cat = classification.apply(catalogue.load(render_pack.HERE, settings_content=settings.read_bytes()))
-    render_pack.render(source, index, pack, settings=settings)
-    render_pack.render(source, index, pack, verify=True, settings=settings)
+    build = ["build", "--source", str(source), "--index", str(index), "--out", str(pack), *options]
+    intake_main(build)
+    intake_main([*build, "--verify"])
+    assert capsys.readouterr().out.count("Intake pack checked against") == 2
     filled = tmp_path / f"filled.{format}"
     args = [str(filled), "--source", str(source), "--index", str(index), "--pack", str(pack),
             "--form", intake.form]
@@ -151,13 +155,21 @@ def test_check_command_checks_the_same_workflow_in_both_formats(tmp_path, monkey
             workbook.save(book, filled)
 
     save()
-    assert check_answers.main(args + options + ["--report"]) == 0
+    assert intake_main(["check", *args, *options, "--report"]) == 0
     output = capsys.readouterr().out
     assert "the intake is complete and signed" in output
     report_name = "filled.check.txt" if format == "json" else "filled.process-map-request.workbook.check.txt"
     report = tmp_path / report_name
     assert "the intake is complete and signed" in report.read_text(encoding="utf-8")
     assert f"Saved the report as {report_name}." in output
+
+    protected_input = source / filled.name
+    protected_input.write_bytes(filled.read_bytes())
+    with pytest.raises(SystemExit) as refused:
+        intake_main(["check", str(protected_input), *args[1:], *options, "--report"])
+    assert refused.value.code == 2
+    assert "protected input" in capsys.readouterr().err
+    assert not (source / report_name).exists()
 
     if custom_settings:
         assert (pack / "settings.toml").read_bytes() == settings.read_bytes()
@@ -188,7 +200,7 @@ def test_check_command_checks_the_same_workflow_in_both_formats(tmp_path, monkey
 
     intake.sign_offs.pop("architect")
     save()
-    assert check_answers.main(args + options + ["--report"]) == 1
+    assert intake_main(["check", *args, *options, "--report"]) == 1
     missing = f"{cat.roles['architect']['short']} has not signed"
     assert missing in capsys.readouterr().out
     assert missing in report.read_text(encoding="utf-8")
