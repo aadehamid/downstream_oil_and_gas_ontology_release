@@ -7,7 +7,7 @@ from urllib.parse import quote, urlsplit
 
 from rdflib import BNode, Graph, Literal, URIRef
 from rdflib.compare import isomorphic
-from rdflib.namespace import DCAT, DCTERMS, RDF, SKOS
+from rdflib.namespace import DCAT, DCTERMS, RDF, RDFS, SKOS
 
 from ds_business_process.intake import build_picklists, request_validation, rules
 from ds_business_process.intake.build_picklists import DS
@@ -39,6 +39,11 @@ def require_type(graph, value, kind):
     return term
 
 
+def held_names(graph, kinds, predicates):
+    return {str(label).casefold() for kind in kinds for subject in graph.subjects(RDF.type, kind)
+            for predicate in predicates for label in graph.objects(subject, predicate)}
+
+
 def qualified_relation(graph, subject, target, role, document):
     relation = BNode()
     graph.add((role, RDF.type, DCAT.Role))
@@ -59,8 +64,8 @@ def proposal(reference, deployment, namespace, intake):
     edited = Graph()
     if kind == "system":
         names = [name, *rules.values(answers, "R4")]
-        held_names = {label.casefold() for row in build_picklists.system_choices(combined) for label in row["names"]}
-        if held_names.intersection(label.casefold() for label in names):
+        held = held_names(combined, (DS.System,), (SKOS.prefLabel, SKOS.altLabel))
+        if held.intersection(label.casefold() for label in names):
             raise ValueError("A deployment system already uses the proposed name or alias.")
         slug = request_validation.slug(name)
         if not slug:
@@ -83,8 +88,8 @@ def proposal(reference, deployment, namespace, intake):
     elif kind == "table":
         if not request_validation.FULL_NAME.fullmatch(name):
             raise ValueError("The replica needs a catalog.schema.table name.")
-        held = build_picklists.deployment_lists({"technical-graph": combined}, [])["platform-tables"]
-        if name.casefold() in {row["label"].casefold() for row in held}:
+        held = held_names(combined, (DS.Table, DS.View, DS.MetricView), (DCTERMS.title, SKOS.prefLabel, RDFS.label))
+        if name.casefold() in held:
             raise ValueError("A deployment table or view already uses the proposed qualified name.")
         subject = URIRef(namespace + "table/" + quote(name, safe=""))
         system = require_type(combined, one(answers, "R8"), DS.System)
