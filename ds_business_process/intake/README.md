@@ -138,6 +138,35 @@ the record with those inputs. If the answers, sign-offs or selection changed,
 review the changes and save a new record. Record the change class and approval
 with the proposal. [Classify the change](../HOW-TO-UPDATE.md#classify-the-change-before-editing)
 
+## Prepare a new measure for review
+
+Complete and sign a KPI intake form. Enter a source for its definition and
+identify the supporting passage in answer 3.5. If the document is absent
+from the list, write its public URL in the answer detail. Before planning,
+confirm that KPI, Core or Party owns the public bibliography record.
+
+Save a format 1 JSON authoring file with these fields.
+
+| Field | What to enter |
+|---|---|
+| `construction` | `base`, `aggregate`, `ratio` or `derived`. |
+| `additivity` | `additive`, `semi-additive` or `non-additive`. Use `non-additive` for a ratio. |
+| `additivityReason` | Explain which dimensions can be summed and which cannot. Use the calculation, grain and population. |
+| `components` | A list of objects with a `role` and either a `measure` IRI or a `label`. Use an empty list for a base measure. |
+| `sources` | A list of objects with the `source` IRI, a page or section `locator`, the quoted `passage` and an `accessDate` in YYYY-MM-DD form. Include each document identified in the signed form. |
+| `populationSource` | The IRI from `sources` that supports what the measure counts and leaves out. |
+
+Run the form check with `--authoring "$authoring" --propose-new-measure "$plan"`.
+Set `plan` to a new file outside the source checkout, reference bundle and
+intake pack. Review the proposed definition, classification, calculation,
+population and evidence in that file.
+
+Use `--verify-new-measure "$plan"` with the same authoring file to rebuild and
+compare the plan. To verify a decision, add `--approval "$approval"`. The
+[approval record](#check-the-approval-record) binds the decision to the exact
+plan and names every role listed in it. The plan records the proposed source key. Identifier allocation belongs to
+the source addition.
+
 ## Plan a measure term change
 
 Use a complete term-change form. Run the same check with

@@ -23,7 +23,7 @@ def run(file, source, index, pack, *, form=None, preview=False, deployment=None,
 
 
 def check_request(file, source, index, pack, *, form=None, preview=False, deployment=None, settings=None,
-                  capture=False, plan=False, bind_deployment=False):
+                  capture=False, plan=False, bind_deployment=False, authoring=None):
     """Check the answers and retain the exact inputs used for a proposal review."""
     verifier = build_picklists.package_index()
     settings_content = render_pack.read_settings(source, pack, settings)
@@ -43,6 +43,8 @@ def check_request(file, source, index, pack, *, form=None, preview=False, deploy
     intake = answers.read(file, cat, data["lists"], form)
     if plan and intake.form != "term-change":
         raise ValueError("A measure term change plan requires a term-change form.")
+    if authoring is not None and intake.form != "kpi-intake":
+        raise ValueError("A new measure plan requires a KPI intake form.")
     report = checker.check(cat, data, intake)
     if not capture or not report.complete:
         return report, None
@@ -64,13 +66,18 @@ def check_request(file, source, index, pack, *, form=None, preview=False, deploy
         from ds_business_process.intake import term_change
 
         document["proposal"] = term_change.build(source, cat, data, intake)
+    if authoring is not None:
+        from ds_business_process.intake import new_measure
+
+        document["proposal"] = new_measure.build(source, cat, data, intake, verifier.read_operator_file(authoring))
     return report, document
 
 
 def record_file(args, destination, document, *, verify, description):
     """Save a review record once, or compare it with the current checked inputs."""
     verifier = build_picklists.package_index()
-    protected = [args.file, args.index, *[path for path in (args.settings, args.deployment) if path is not None]]
+    protected = [args.file, args.index, *[path for path in (args.settings, args.deployment, args.authoring)
+                                         if path is not None]]
     for root in (args.source, args.pack, HERE.parents[1]):
         verifier.protect_output_paths([destination], protected, root)
     content = (json.dumps(document, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
@@ -85,7 +92,7 @@ def record_file(args, destination, document, *, verify, description):
             approval_bytes = verifier.read_operator_file(args.approval)
             decision = approval.verify(approval_bytes, content,
                                        preview=document["selection"]["preview"], route=proposal["route"],
-                                       signoff_roles=proposal["signOffStatements"])
+                                       signoff_roles=proposal["signOffStatements"], kind=proposal["kind"])
             if args.stage_source_patch is not None:
                 from ds_business_process.intake import source_patch
 
@@ -209,7 +216,10 @@ def main(argv=None, *, prog=None):
     output.add_argument("--verify-request", type=Path, help="Check a saved request against current answers and inputs.")
     output.add_argument("--propose-term-change", type=Path, help="Save the RDF changes proposed by a term-change form.")
     output.add_argument("--verify-term-change", type=Path, help="Rebuild and compare a saved term change plan.")
-    parser.add_argument("--approval", type=Path, help="Check an approval record against --verify-term-change.")
+    output.add_argument("--propose-new-measure", type=Path, help="Save the reviewed facts for a new measure.")
+    output.add_argument("--verify-new-measure", type=Path, help="Rebuild and compare a saved new measure plan.")
+    parser.add_argument("--authoring", type=Path, help="Author evidence for a new measure plan.")
+    parser.add_argument("--approval", type=Path, help="Check an approval record against a saved plan.")
     parser.add_argument("--stage-source-patch", type=Path, help="Rebuild an approved measure term change into a Git patch.")
     parser.add_argument("--preview", action="store_true", help="Use a marked preview index.")
     args = parser.parse_args(argv)
@@ -219,21 +229,25 @@ def main(argv=None, *, prog=None):
         parser.error("--item-namespace requires --stage-reference-item")
     if args.stage_domain_settings is not None and args.settings is None:
         parser.error("--stage-domain-settings requires the operator's --settings file")
-    if args.approval is not None and args.verify_term_change is None:
-        parser.error("--approval requires --verify-term-change")
-    if args.stage_source_patch is not None and args.approval is None:
+    new_plan = args.propose_new_measure or args.verify_new_measure
+    if (new_plan is None) != (args.authoring is None):
+        parser.error("--authoring and a new measure plan option must be used together")
+    if args.approval is not None and args.verify_term_change is None and args.verify_new_measure is None:
+        parser.error("--approval requires --verify-term-change or --verify-new-measure")
+    if args.stage_source_patch is not None and (args.approval is None or args.verify_term_change is None):
         parser.error("--stage-source-patch requires --approval and --verify-term-change")
     try:
         plan = args.propose_term_change or args.verify_term_change
-        receipt = args.checked_request or args.verify_request or plan
+        receipt = args.checked_request or args.verify_request or plan or new_plan
         report, request = check_request(args.file, args.source, args.index, args.pack, form=args.form,
                                         preview=args.preview, deployment=args.deployment, settings=args.settings,
                                         capture=any(value is not None for value in (receipt, args.stage_domain_settings,
                                                                  args.stage_reference_item)),
                                         plan=plan is not None,
-                                        bind_deployment=args.stage_reference_item is not None)
-        description = "term change plan" if plan is not None else "checked request"
-        verify = bool(args.verify_request or args.verify_term_change)
+                                        bind_deployment=args.stage_reference_item is not None,
+                                        authoring=args.authoring)
+        description = "new measure plan" if new_plan else "term change plan" if plan else "checked request"
+        verify = bool(args.verify_request or args.verify_term_change or args.verify_new_measure)
         result = (record_file(args, receipt, request, verify=verify, description=description)
                   if receipt is not None and request is not None else None)
         if args.stage_domain_settings is not None and request is not None:
@@ -254,7 +268,7 @@ def main(argv=None, *, prog=None):
             if args.stage_source_patch is not None:
                 print(f"Saved the rebuilt source patch as {args.stage_source_patch.name}.")
         elif verify:
-            noun = "term change plan" if plan is not None else "request"
+            noun = "request" if description == "checked request" else description
             print(f"The saved {noun} could not be verified because the form is incomplete.")
         sys.stdout.flush()
     except (OSError, ValueError, answers.AnswersError, catalogue.CatalogueError) as exc:

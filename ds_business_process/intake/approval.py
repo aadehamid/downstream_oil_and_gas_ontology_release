@@ -1,4 +1,4 @@
-"""Check an operator's approval record against the exact verified term change plan."""
+"""Check an operator's approval record against the exact verified measure plan."""
 
 from datetime import date
 from hashlib import sha256
@@ -13,30 +13,37 @@ def unique_fields(pairs):
     return values
 
 
-def verify(raw, plan_bytes, *, preview, route, signoff_roles):
+def verify(raw, plan_bytes, *, preview, route, signoff_roles, kind="measure-term-change"):
     """Check the record's scope, plan digest, decision reference and required sign-offs."""
+    if kind not in {"measure-term-change", "new-measure"}:
+        raise ValueError("The plan has an unknown proposal kind.")
+    noun = "new measure" if kind == "new-measure" else "term change"
     record = json.loads(raw, object_pairs_hook=unique_fields)
     keys = {"format", "outcome", "scope", "proposalSha256", "decision", "signatures"}
     if not isinstance(record, dict) or set(record) != keys or type(record["format"]) is not int or record["format"] != 2:
         raise ValueError("The approval record needs format 2, outcome, scope, proposalSha256, decision and signatures.")
     if record["outcome"] != "approved":
-        raise ValueError("The decision record does not approve the term change.")
+        raise ValueError(f"The decision record does not approve the {noun}.")
     if record["proposalSha256"] != sha256(plan_bytes).hexdigest():
-        raise ValueError("The approval record identifies a different term change plan.")
+        raise ValueError(f"The approval record identifies a different {noun} plan.")
     scope = "rehearsal" if preview else "reference"
     if record["scope"] != scope:
         raise ValueError(f"This plan requires an approval record with {scope} scope.")
     decision_pattern = r"TRAINING-[0-9]+" if preview else r"DSBP-DEC-[0-9]{4,}"
     if not isinstance(record["decision"], str) or not re.fullmatch(decision_pattern, record["decision"]):
         raise ValueError("Use a training decision ID for a rehearsal or a project decision ID for a reference plan.")
-    if route not in {"patch", "minor", "major"}:
-        raise ValueError("The term change plan has an unknown change class.")
+    if route not in {"patch", "minor", "major"} or (kind == "new-measure" and route != "minor"):
+        raise ValueError(f"The {noun} plan has an unknown change class.")
     required = {"data-owner", "architect"}
     if route == "major":
         required.add("ontology-owner")
+    allowed = {"data-owner", "architect", "ontology-owner"}
+    if kind == "new-measure":
+        required.add("domain-confirmation")
+        allowed = required | {"domain-owner"}
     roles = set(signoff_roles)
-    if not required <= roles or roles - {"data-owner", "architect", "ontology-owner"}:
-        raise ValueError("The term change plan does not contain the required sign-off roles.")
+    if not required <= roles <= allowed:
+        raise ValueError(f"The {noun} plan does not contain the required sign-off roles.")
     signatures = record["signatures"]
     if not isinstance(signatures, dict) or signatures.keys() != roles:
         raise ValueError(f"The approval record must match the plan's sign-off roles: {', '.join(sorted(roles))}.")
