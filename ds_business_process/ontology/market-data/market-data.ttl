@@ -291,6 +291,7 @@ dsbp:seriesOf a owl:ObjectProperty ;
 <https://w3id.org/ds-bp/ontology/price/ethanol-d6-rin> a skos:Concept,
         dsbp:MarketPrice ;
     dcterms:source <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-A/section-80.2>,
+        <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1425>,
         <https://www.epa.gov/renewable-fuel-standard/overview-renewable-fuel-standard-program> ;
     skos:definition "The market price of a separated Renewable Identification Number (RIN) with the D code 6, which denotes fuel categorized as renewable fuel under the Renewable Fuel Standard."@en ;
     skos:inScheme dsbp:Series ;

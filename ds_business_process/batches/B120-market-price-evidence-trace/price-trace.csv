@@ -1,4 +1,4 @@
-source_row,row_sha256,disposition,target,public_source
+source_row,row_sha256,disposition,target,public_sources
 12,b9ca5a6f514503737bbfc0c623094de4311dfda62b7d641d5116f6ad9765f2c6,public-analogue,https://w3id.org/ds-bp/ontology/price/nyh-ulsd,https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp
 17,a0a29cd270703c9ee7468c29192369870f5a95ecdc23c2f76aa19cf35a6d3dff,public-analogue,https://w3id.org/ds-bp/ontology/price/usgc-jet,https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp
 28,c0e13d7447d2ba43f44dda4ca0abb8c7985635d19ba779596ae0ab086e938bad,company-layer,,
@@ -6,5 +6,5 @@ source_row,row_sha256,disposition,target,public_source
 30,101ac4b290e9ead697bfea7f0e0f135b8217e310313f0362186f77494c0b65e7,company-layer,,
 31,54b59abeeb690bf698280f5a5edf8259da1c3dbe7035e081f53e84f6d5923f46,company-layer,,
 32,2e1060c8a98890668bd78e995d56afc280182cac6c9270ef3a63880809a6fbd5,company-layer,,
-35,e1a1c271d58d5b40e8cf59c64f4dcddef9abf435758b7dd071a363b0a5764c5a,public-analogue,https://w3id.org/ds-bp/ontology/price/biodiesel-d4-rin,https://www.epa.gov/renewable-fuel-standard/overview-renewable-fuel-standard-program
-37,b0be49a3dd75f2551218e39f165ff22fd9c13573371eb77899a318ecf732e056,public-analogue,https://w3id.org/ds-bp/ontology/price/ethanol-d6-rin,https://www.epa.gov/renewable-fuel-standard/overview-renewable-fuel-standard-program
+35,e1a1c271d58d5b40e8cf59c64f4dcddef9abf435758b7dd071a363b0a5764c5a,public-analogue,https://w3id.org/ds-bp/ontology/price/biodiesel-d4-rin,https://www.epa.gov/renewable-fuel-standard/overview-renewable-fuel-standard-program https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1425
+37,b0be49a3dd75f2551218e39f165ff22fd9c13573371eb77899a318ecf732e056,public-analogue,https://w3id.org/ds-bp/ontology/price/ethanol-d6-rin,https://www.epa.gov/renewable-fuel-standard/overview-renewable-fuel-standard-program https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1425
