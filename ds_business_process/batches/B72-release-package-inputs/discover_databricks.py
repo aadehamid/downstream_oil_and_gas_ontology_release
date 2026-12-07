@@ -1,5 +1,7 @@
 """Read an explicitly scoped Databricks inventory and its observed lineage."""
 
+import json
+
 
 def schema_pairs(schemas):
     pairs = set()
@@ -24,11 +26,63 @@ def row_values(row):
     return dict(row.asDict() if hasattr(row, "asDict") else row)
 
 
+TABLE_FIELDS = ("table_catalog", "table_schema", "table_name")
+
+
 def table_key(row):
-    return ".".join(row[field].lower() for field in ("table_catalog", "table_schema", "table_name"))
+    return ".".join(row[field].lower() for field in TABLE_FIELDS)
 
 
-def discover(spark, schemas):
+def metric_definition(spark, table):
+    name = ".".join("`" + table[field].replace("`", "``") + "`" for field in TABLE_FIELDS)
+    try:
+        rows = spark.sql(
+            "DESCRIBE TABLE EXTENDED IDENTIFIER(:view_name) AS JSON",
+            args={"view_name": name},
+        ).collect()
+    except Exception as error:
+        # A view can disappear or lose permissions after the inventory query.
+        return {"status": "unreadable", "error_type": type(error).__name__}
+
+    try:
+        row, = rows
+        payload, = row_values(row).values()
+        document = json.loads(payload)
+        schema = document.get("schema_name")
+        if not schema and isinstance(document.get("namespace"), list) and document["namespace"]:
+            schema = document["namespace"][-1]
+        observed = (document.get("catalog_name"), schema, document.get("table_name"))
+        if not all(isinstance(part, str) for part in observed) or (
+            tuple(part.lower() for part in observed)
+            != tuple(table[field].lower() for field in TABLE_FIELDS)
+        ):
+            return {"status": "identity_mismatch"}
+        if document.get("type") != "METRIC_VIEW":
+            return {"status": "type_mismatch"}
+        view_text = document.get("view_text")
+        if not isinstance(view_text, str) or not view_text.strip():
+            return {"status": "missing_definition"}
+        columns = document.get("columns", [])
+        properties = document.get("table_properties", {})
+        if not isinstance(columns, list) or not isinstance(properties, dict):
+            return {"status": "invalid_description"}
+        measure_columns = [column["name"] for column in columns if column.get("is_measure") is True]
+        source_name = properties.get("metric_view.from.name")
+        if any(not isinstance(column, str) or not column for column in measure_columns) or (
+            source_name is not None and not isinstance(source_name, str)
+        ):
+            return {"status": "invalid_description"}
+        return {
+            "status": "observed",
+            "view_text": view_text,
+            "measure_columns": measure_columns,
+            "source_name": source_name,
+        }
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return {"status": "invalid_description"}
+
+
+def discover(spark, schemas, *, include_metric_definitions=False):
     """Collect metadata and lineage observations without changing the workspace."""
     pairs = schema_pairs(schemas)
     bindings = {}
@@ -94,7 +148,7 @@ def discover(spark, schemas):
         {"source": source, "source_column": source_column, "target": target, "target_column": target_column}
         for source, target, source_column, target_column in sorted(column_pairs)
     ]
-    return {
+    report = {
         "schemas": sorted(scope),
         "tables": dict(sorted(tables.items())),
         "columns": {name: sorted(rows, key=lambda row: (row["ordinal_position"], row["column_name"]))
@@ -102,3 +156,9 @@ def discover(spark, schemas):
         "table_edges": table_edges,
         "column_edges": column_edges,
     }
+    if include_metric_definitions:
+        report["metric_views"] = {
+            key: metric_definition(spark, table)
+            for key, table in sorted(tables.items()) if table["table_type"].upper() == "METRIC_VIEW"
+        }
+    return report

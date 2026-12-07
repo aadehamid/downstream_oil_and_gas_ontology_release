@@ -346,7 +346,9 @@ Use the same source checkout with a Spark session that has read access to the tw
 
 The report retains each observed spelling and column position. Table lineage records the latest reported event for each observed source and target pair. The timestamp is in microseconds from the UTC epoch. Associated entity IDs keep their workspace, kind and spelling. Column lineage keeps the reported column names, including earlier names. Review that evidence before treating a name change as a rename. [Column positions](https://docs.databricks.com/aws/en/sql/language-manual/information-schema/columns) · [Timestamp conversion](https://docs.databricks.com/aws/en/sql/language-manual/functions/unix_micros)
 
-Retain the requested scope with the report. Each query observes what the session can read at the time it runs. Use the [remaining deployment checks](../KNOWN-OPEN-ITEMS.md#checks-for-the-target-deployment-tools) for view definitions, builder records, measure proposals and correction review.
+On Databricks Runtime 16.2 or later, pass `include_metric_definitions=True` to describe each observed metric view in the selected schemas. The report records the definition as returned, along with the measure column names and the reported source when present. A missing, unreadable or mismatched description gets its own status. Keep the report with the deployment records because definitions can contain SQL, filters and identifiers. [JSON descriptions](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-aux-describe-table) · [Identifier parameters](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-names-identifier-clause)
+
+Retain the requested scope with the report. Each query observes what the session can read at the time it runs. Use the [remaining deployment checks](../KNOWN-OPEN-ITEMS.md#checks-for-the-target-deployment-tools) for builder records, measure proposals and correction review.
 
 ## Compare the store check reports
 

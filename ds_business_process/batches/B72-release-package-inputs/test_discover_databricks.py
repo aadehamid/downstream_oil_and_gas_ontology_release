@@ -1,3 +1,4 @@
+import json
 from types import SimpleNamespace
 
 import pytest
@@ -73,6 +74,7 @@ def test_reads_only_explicit_schemas_and_keeps_observed_lineage():
         "source": "example.orders.input", "source_column": "EarlierAmount",
         "target": "example.metrics.output", "target_column": "Amount",
     }]
+    assert "metric_views" not in report
     assert len(spark.calls) == 4
     for sql, parameters in spark.calls:
         assert sql.startswith("SELECT ")
@@ -87,3 +89,65 @@ def test_reads_only_explicit_schemas_and_keeps_observed_lineage():
 def test_requires_an_explicit_qualified_scope_before_queries(schemas):
     with pytest.raises(ValueError, match="catalog.schema"):
         discovery.discover(None, schemas)
+
+
+def test_metric_definitions_preserve_yaml_and_report_a_failed_read():
+    class Spark:
+        def __init__(self):
+            self.described = []
+
+        def sql(self, sql, args):
+            if sql.startswith("DESCRIBE "):
+                assert sql == "DESCRIBE TABLE EXTENDED IDENTIFIER(:view_name) AS JSON"
+                assert set(args) == {"view_name"}
+                name = args["view_name"]
+                self.described.append(name)
+                if name == "`Example`.`Sales`.`Denied`":
+                    raise PermissionError("private details")
+                assert name == "`Example`.`Sales`.`Revenue``View`"
+                return SimpleNamespace(collect=lambda: [{"json": json.dumps({
+                    "catalog_name": "example", "namespace": ["sales"], "table_name": "REVENUE`VIEW",
+                    "type": "METRIC_VIEW", "view_text": "source: example.sales.orders\n",
+                    "columns": [{"name": "Region"}, {"name": "Revenue", "is_measure": True}],
+                    "table_properties": {"metric_view.from.name": "example.sales.orders", "extra": "private"},
+                    "owner": "private",
+                })}])
+            if "information_schema.tables" in sql:
+                return SimpleNamespace(collect=lambda: [
+                    dict(table_catalog="Example", table_schema=schema, table_name=name, table_type=kind)
+                    for schema, name, kind in (
+                        ("Sales", "Denied", "METRIC_VIEW"), ("Sales", "Revenue`View", "METRIC_VIEW"),
+                        ("Sales", "Orders", "MANAGED"), ("Archive", "Other", "METRIC_VIEW"),
+                    )
+                ])
+            return SimpleNamespace(collect=list)
+
+    spark = Spark()
+    report = discovery.discover(spark, ["example.sales"], include_metric_definitions=True)
+    assert spark.described == ["`Example`.`Sales`.`Denied`", "`Example`.`Sales`.`Revenue``View`"]
+    assert report["metric_views"] == {
+        "example.sales.denied": {"status": "unreadable", "error_type": "PermissionError"},
+        "example.sales.revenue`view": {
+            "status": "observed", "view_text": "source: example.sales.orders\n",
+            "measure_columns": ["Revenue"], "source_name": "example.sales.orders",
+        },
+    }
+
+
+@pytest.mark.parametrize(("changes", "status"), [
+    ({"table_name": "another"}, "identity_mismatch"),
+    ({"type": "VIEW"}, "type_mismatch"),
+    ({"view_text": " "}, "missing_definition"),
+    ({"columns": [{"is_measure": True}]}, "invalid_description"),
+    ({"table_properties": {"metric_view.from.name": 7}}, "invalid_description"),
+])
+def test_metric_definition_never_attaches_invalid_observations(changes, status):
+    document = {
+        "catalog_name": "example", "schema_name": "sales", "table_name": "revenue",
+        "type": "METRIC_VIEW", "view_text": "source: example.sales.orders",
+    }
+    spark = SimpleNamespace(sql=lambda *args, **kwargs: SimpleNamespace(
+        collect=lambda: [{"json": json.dumps(document | changes)}],
+    ))
+    table = {"table_catalog": "example", "table_schema": "sales", "table_name": "revenue"}
+    assert discovery.metric_definition(spark, table) == {"status": status}
