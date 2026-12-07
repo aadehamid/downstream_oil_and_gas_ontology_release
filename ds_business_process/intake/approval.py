@@ -1,4 +1,4 @@
-"""Check an operator's approval record against the exact verified measure plan."""
+"""Check an operator's approval record against the exact verified ontology plan."""
 
 from datetime import date
 from hashlib import sha256
@@ -15,9 +15,10 @@ def unique_fields(pairs):
 
 def verify(raw, plan_bytes, *, preview, route, signoff_roles, kind="measure-term-change"):
     """Check the record's scope, plan digest, decision reference and required sign-offs."""
-    if kind not in {"measure-term-change", "new-measure"}:
+    names = {"measure-term-change": "term change", "new-measure": "new measure", "core-process-addition": "Core process"}
+    if kind not in names:
         raise ValueError("The plan has an unknown proposal kind.")
-    noun = "new measure" if kind == "new-measure" else "term change"
+    noun = names[kind]
     record = json.loads(raw, object_pairs_hook=unique_fields)
     keys = {"format", "outcome", "scope", "proposalSha256", "decision", "signatures"}
     if not isinstance(record, dict) or set(record) != keys or type(record["format"]) is not int or record["format"] != 2:
@@ -32,7 +33,7 @@ def verify(raw, plan_bytes, *, preview, route, signoff_roles, kind="measure-term
     decision_pattern = r"TRAINING-[0-9]+" if preview else r"DSBP-DEC-[0-9]{4,}"
     if not isinstance(record["decision"], str) or not re.fullmatch(decision_pattern, record["decision"]):
         raise ValueError("Use a training decision ID for a rehearsal or a project decision ID for a reference plan.")
-    if route not in {"patch", "minor", "major"} or (kind == "new-measure" and route != "minor"):
+    if route not in {"patch", "minor", "major"} or (kind != "measure-term-change" and route != "minor"):
         raise ValueError(f"The {noun} plan has an unknown change class.")
     required = {"data-owner", "architect"}
     if route == "major":
@@ -41,6 +42,8 @@ def verify(raw, plan_bytes, *, preview, route, signoff_roles, kind="measure-term
     if kind == "new-measure":
         required.add("domain-confirmation")
         allowed = required | {"domain-owner"}
+    elif kind == "core-process-addition":
+        required = allowed = {"global-process-owner", "architect"}
     roles = set(signoff_roles)
     if not required <= roles <= allowed:
         raise ValueError(f"The {noun} plan does not contain the required sign-off roles.")

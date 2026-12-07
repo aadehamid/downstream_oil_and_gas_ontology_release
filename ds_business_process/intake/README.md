@@ -317,6 +317,25 @@ Pass the same `--source`, `--index`, `--item-namespace` and, for a preview,
 facts. The comparison refuses any graph change outside the one addition.
 Keep the signed form with the review record.
 
+## Prepare a Core process-map change for review
+
+For a new business area, process or step, use the process-map request.
+In P2 select the Core parent or new-area option for each entry. In P3
+give a one-sentence definition for each Core addition. Put any scope note
+on a separate line. In P7 give the IRIs of public evidence already registered
+in Core. In P8 select the business area if the parent does not identify
+one area unambiguously.
+
+With the Process owner and Architect sign-offs, run the form check with
+`--propose-core-process-map "$plan"`. Review the proposed parent, level,
+business area and source for each addition. The plan lists later steps and
+deployment responsibilities that depend on Core changes. Its process
+identifiers are assigned when the changes are prepared for the source build.
+
+Use `--verify-core-process-map "$plan"` to check the saved plan against the
+same form and package selection. Add `--approval "$approval"` to verify the
+exact decision record and sign-offs.
+
 ## Stage roles and responsibilities from a process-map request
 
 Build an intake pack with the current deployment Turtle file. Include the

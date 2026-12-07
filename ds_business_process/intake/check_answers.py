@@ -23,7 +23,7 @@ def run(file, source, index, pack, *, form=None, preview=False, deployment=None,
 
 
 def check_request(file, source, index, pack, *, form=None, preview=False, deployment=None, settings=None,
-                  capture=False, plan=False, bind_deployment=False, authoring=None):
+                  capture=False, plan=False, bind_deployment=False, authoring=None, core_plan=False):
     """Check the answers and retain the exact inputs used for a proposal review."""
     verifier = build_picklists.package_index()
     settings_content = render_pack.read_settings(source, pack, settings)
@@ -45,6 +45,8 @@ def check_request(file, source, index, pack, *, form=None, preview=False, deploy
         raise ValueError("A measure term change plan requires a term-change form.")
     if authoring is not None and intake.form != "kpi-intake":
         raise ValueError("A new measure plan requires a KPI intake form.")
+    if core_plan and intake.form != "process-map-request":
+        raise ValueError("A Core process plan requires a process-map request.")
     report = checker.check(cat, data, intake)
     if not capture or not report.complete:
         return report, None
@@ -70,6 +72,10 @@ def check_request(file, source, index, pack, *, form=None, preview=False, deploy
         from ds_business_process.intake import new_measure
 
         document["proposal"] = new_measure.build(source, cat, data, intake, verifier.read_operator_file(authoring))
+    if core_plan:
+        from ds_business_process.intake import core_process_plan
+
+        document["proposal"] = core_process_plan.build(source, cat, data, intake)
     return report, document
 
 
@@ -219,6 +225,8 @@ def main(argv=None, *, prog=None):
     output.add_argument("--verify-term-change", type=Path, help="Rebuild and compare a saved term change plan.")
     output.add_argument("--propose-new-measure", type=Path, help="Save the reviewed facts for a new measure.")
     output.add_argument("--verify-new-measure", type=Path, help="Rebuild and compare a saved new measure plan.")
+    output.add_argument("--propose-core-process-map", type=Path, help="Save a proposed Core process-map addition.")
+    output.add_argument("--verify-core-process-map", type=Path, help="Rebuild and compare a saved Core process plan.")
     parser.add_argument("--authoring", type=Path, help="Author evidence for a new measure plan.")
     parser.add_argument("--approval", type=Path, help="Check an approval record against a saved plan.")
     parser.add_argument("--stage-source-patch", type=Path, help="Rebuild an approved measure plan into a Git patch.")
@@ -235,22 +243,26 @@ def main(argv=None, *, prog=None):
     new_plan = args.propose_new_measure or args.verify_new_measure
     if (new_plan is None) != (args.authoring is None):
         parser.error("--authoring and a new measure plan option must be used together")
-    if args.approval is not None and args.verify_term_change is None and args.verify_new_measure is None:
-        parser.error("--approval requires --verify-term-change or --verify-new-measure")
-    if args.stage_source_patch is not None and args.approval is None:
-        parser.error("--stage-source-patch requires --approval and a saved plan")
+    core_plan = args.propose_core_process_map or args.verify_core_process_map
+    if args.approval is not None and not (args.verify_term_change or args.verify_new_measure or args.verify_core_process_map):
+        parser.error("--approval requires --verify-term-change, --verify-new-measure or --verify-core-process-map")
+    if args.stage_source_patch is not None and (args.approval is None or core_plan is not None):
+        parser.error("--stage-source-patch requires --approval and a saved measure plan")
     try:
         plan = args.propose_term_change or args.verify_term_change
-        receipt = args.checked_request or args.verify_request or plan or new_plan
+        receipt = args.checked_request or args.verify_request or plan or new_plan or core_plan
         report, request = check_request(args.file, args.source, args.index, args.pack, form=args.form,
                                         preview=args.preview, deployment=args.deployment, settings=args.settings,
                                         capture=any(value is not None for value in (receipt, args.stage_domain_settings,
                                                                  deployment_output)),
                                         plan=plan is not None,
                                         bind_deployment=deployment_output is not None,
-                                        authoring=args.authoring)
-        description = "new measure plan" if new_plan else "term change plan" if plan else "checked request"
-        verify = bool(args.verify_request or args.verify_term_change or args.verify_new_measure)
+                                        authoring=args.authoring, core_plan=core_plan is not None)
+        if core_plan is not None:
+            description = "Core process plan"
+        else:
+            description = "new measure plan" if new_plan else "term change plan" if plan else "checked request"
+        verify = bool(args.verify_request or args.verify_term_change or args.verify_new_measure or args.verify_core_process_map)
         result = (record_file(args, receipt, request, verify=verify, description=description)
                   if receipt is not None and request is not None else None)
         if args.stage_domain_settings is not None and request is not None:
