@@ -218,7 +218,10 @@ def publication_version(note: str) -> str:
         return "live page, undated"
     end = TRAILING_ACCESS_STAMP.search(note)
     if end:
-        note = note[:end.start()].rstrip(" ,;")
+        publisher = note[:end.start()].rstrip(" ,;")
+        if publisher.count("(") != publisher.count(")"):
+            return ""
+        note = publisher
     if (note.lower() in {"web page", "current web page", "blog", "glossary"}
             or builder.has_working_version_note(note)):
         return ""

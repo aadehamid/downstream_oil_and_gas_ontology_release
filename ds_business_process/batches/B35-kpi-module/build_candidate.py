@@ -352,7 +352,8 @@ ECFR_HISTORY_ATTRIBUTION = re.compile(
 )
 VERSION_WORKING_NOTE = re.compile(
     r"\b(?:accessed|retrieved|consulted|viewed|as read|search date|snippets?|at build|to confirm)\b"
-    r"|\b(?:on (?:the )?access date|(?:current|up to date) as of|text as of|eCFR)\b"
+    r"|\b(?:on (?:the )?access date|eCFR)\b"
+    r"|\b(?:current|up to date|text|displayed)[\s,(]+as of\b"
     r"|^(?:current (?:CFR|text|web page)|live page)$"
     r"|\bread (?:on )?\d{4}-\d{2}-\d{2}\b", re.I,
 )

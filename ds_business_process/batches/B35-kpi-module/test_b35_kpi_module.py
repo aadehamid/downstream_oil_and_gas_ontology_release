@@ -1097,6 +1097,7 @@ def test_refresh_separates_the_publisher_version_from_the_latest_read_date(monke
     ("accessed live page, undated", "live page, undated"),
     ("72 FR 41223 (effective July 27, 2007); accessed 2026-12-02", "72 FR 41223 (effective July 27, 2007)"),
     ("72 FR 41223 (effective July 27, 2007, accessed 2026-12-02)", ""),
+    ("72 FR 41223 (effective July 27, 2007, accessed 2026-12-02", ""),
     ("72 FR 41223, as of July 27, 2007", "72 FR 41223, as of July 27, 2007"),
     ("Title 40, Part 60, 2026 edition", "Title 40, Part 60, 2026 edition"),
 ])
@@ -1169,7 +1170,9 @@ def test_reused_ecfr_citation_rejects_display_date(module):
 
 @pytest.mark.parametrize("version", [None, "", "text as of 2026-11-01", "eCFR title 40, as of 2026-11-30",
                                      "eCFR text", "eCFR up to date (as of 2026-11-30)",
-                                     "72 FR 41223 (eCFR title 40 text)", "eCFR (title 40)"])
+                                     "72 FR 41223 (eCFR title 40 text)", "eCFR (title 40)",
+                                     "section last amended 2020-12-04, per eCFR's versions of title 40; "
+                                     "up to date (as of 2026-11-30)"])
 def test_reused_ecfr_dependency_guards_versions_on_the_bare_host(version):
     source = URIRef("https://ecfr.gov/current/title-40/section-63.11132")
     module = rdflib.Graph()
