@@ -65,24 +65,47 @@ def test_history_rejects_tampered_records(receipts, modes, field, value, message
         check_history(receipts, modes)
 
 
-SLUG = runpy.run_path(str(REPO / "scripts/build_docs_html.py"))["slug"]
+RENDERER = runpy.run_path(str(REPO / "scripts/build_docs_html.py"))
 SUCCESSOR = (HERE / "README.md").relative_to(REPO).as_posix()
 LEDGER = PROJECT / "migration/kpi-decision-history-files.csv"
 
 
+def markdown_prose(text):
+    return RENDERER["outside_fences"](text.splitlines())
+
+
+def history_links(document):
+    text = "\n".join(markdown_prose(document))
+    return [
+        *re.findall(r"\]\(([^)]+)\)", text),
+        *re.findall(r"^ {0,3}\[[^\]]+\]:[ \t]+<?([^\s>]+)>?", text, re.MULTILINE),
+    ]
+
+
 def check_link(repo, document, link):
-    name, _, fragment = link.partition("#")
+    name, separator, fragment = link.partition("#")
     tail = name
     base = PurePosixPath(document).parent
     while tail.startswith("../") and base != PurePosixPath("."):
         tail = tail[3:]
         base = base.parent
     assert HELPER["safe_relative"](tail) is not None, "Unsafe history link"
-    target = HELPER["regular_target"](repo, (base / tail).as_posix())
+    relative = base / tail
+    if document.startswith("ds_business_process/"):
+        assert relative.parts[0] == "ds_business_process", "History link leaves current project"
+    target = HELPER["regular_target"](repo, relative.as_posix())
     assert target, "Invalid history link target"
-    if fragment:
-        headings = re.findall(r"^#{1,6} +(.+)$", target.read_text(encoding="utf-8"), re.MULTILINE)
-        assert fragment in {SLUG(heading) for heading in headings}, "Missing history link heading"
+    if separator:
+        assert fragment, "Empty history link fragment"
+        generated = HELPER["regular_target"](repo, relative.with_suffix(".html").as_posix())
+        if generated and target.suffix == ".md":
+            anchors = set(re.findall(r'<h[1-6]\b[^>]*\bid="([^"]+)"',
+                                     generated.read_text(encoding="utf-8")))
+        else:
+            lines = markdown_prose(target.read_text(encoding="utf-8"))
+            anchors = {RENDERER["slug"](match.group(1)) for line in lines
+                       if (match := re.match(r"^#{1,6} +(.+)$", line))}
+        assert fragment in anchors, "Missing history link heading"
 
 
 def check_ledger(ledger, modes, successor):
@@ -110,7 +133,7 @@ def test_every_proposed_supersession_points_to_current_documentation(modes):
     historical_ids = {Path(path).stem for path in modes if Path(path).stem.startswith("KPI-DEC-")}
     assert set(re.findall(r"^\| (KPI-DEC-\d{4})\.", text, re.MULTILINE)) == historical_ids
     assert BASELINE in text
-    links = re.findall(r"\]\(([^)]+)\)", text)
+    links = history_links(text)
     assert links and any("#" in link for link in links)
     for link in links:
         check_link(REPO, SUCCESSOR, link)
@@ -134,15 +157,31 @@ def test_every_proposed_supersession_points_to_current_documentation(modes):
 
 @pytest.mark.parametrize(("link", "message"), [
     ("/guide.md", "Unsafe history link"),
+    ("../guide.md#", "Empty history link fragment"),
+    ("../guide.md#inside-a-fence", "Missing history link heading"),
+    ("../guide.md#inside-a-comment", "Missing history link heading"),
     ("../../../guide.md", "Unsafe history link"),
     ("dir/../guide.md", "Unsafe history link"),
     ("../missing.md", "Invalid history link target"),
     ("../guide.md#missing", "Missing history link heading"),
 ])
 def test_history_links_reject_invalid_routes(tmp_path, link, message):
-    (tmp_path / "guide.md").write_text("# Available section\n", encoding="utf-8")
+    (tmp_path / "guide.md").write_text(
+        "# Available section\n\n```sh\n# inside a fence\n```\n\n<!--\n# inside a comment\n-->\n", encoding="utf-8",
+    )
     with pytest.raises(AssertionError, match=message):
         check_link(tmp_path, "history/README.md", link)
+
+
+def test_history_links_use_generated_anchors_and_read_reference_definitions(tmp_path):
+    (tmp_path / "guide.md").write_text("# Dropped title\n\n## Current section\n", encoding="utf-8")
+    (tmp_path / "guide.html").write_text('<h1>Dropped title</h1><h2 id="current-section">Current section</h2>',
+                                      encoding="utf-8")
+    links = history_links("[title][guide]\n\n[guide]: ../guide.md#dropped-title")
+    assert links == ["../guide.md#dropped-title"]
+    with pytest.raises(AssertionError, match="Missing history link heading"):
+        check_link(tmp_path, "history/README.md", links[0])
+    check_link(tmp_path, "history/README.md", "../guide.md#current-section")
 
 
 def test_history_links_refuse_symlinks(tmp_path):
