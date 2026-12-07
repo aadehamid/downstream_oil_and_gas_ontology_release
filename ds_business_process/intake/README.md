@@ -228,6 +228,25 @@ measured-process assignments. A citation change must accompany a revised
 definition. Use the comparison to check the rebuild against the saved plan
 before submitting it for review.
 
+## Stage a domain activation
+
+Copy the intake settings to the operator directory and build the pack with
+that settings file. Use a domain activation form signed by the Domain Owner
+and Architect. Run the form check with `--settings "$settings"` and
+`--stage-domain-settings "$updated"`. Include `--with tomlkit==0.14.0` in
+the uv dependencies. Set `updated` to a new file outside the source, bundle
+and intake pack.
+
+The command activates the named domain or adds it. Use the domain ID or an
+unambiguous label to activate an existing domain. The staged file keeps
+other settings and comments. Review the new file and rebuild and verify the
+intake pack with it before using the updated choices.
+
+Use `python -m ds_business_process.intake compare-domain-settings "$settings" "$updated"`
+to get the settings digests and the activations in JSON. This comparison runs
+with the Python standard library. It refuses removals, deactivations, changes
+to active domains and edits outside domain activation.
+
 ## Practice with a filled form
 
 Run the same check on any of these JSON files. The requests, source descriptions
