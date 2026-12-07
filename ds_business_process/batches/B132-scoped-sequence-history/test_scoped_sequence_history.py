@@ -7,8 +7,8 @@ from pathlib import Path
 import runpy
 
 import pytest
-from rdflib import Graph, Namespace, URIRef
-from rdflib.namespace import RDF
+from rdflib import Graph, Literal, Namespace, URIRef
+from rdflib.namespace import RDF, RDFS, SH, SKOS
 
 from ds_business_process.validation.dsbp_checks import read_terms
 
@@ -23,10 +23,11 @@ SUCCESSOR = (HERE / "README.md").relative_to(REPO).as_posix()
 OLD_TERMS = "https://w3id.org/mpc/ontology/modules/core/"
 OLD_NODES = "https://w3id.org/mpc/ontology/sequence/"
 TERMS = Namespace("https://w3id.org/ds-bp/ontology/")
-RETIRED = {
-    "ScopedSequence", "ScopeUnits", "earlierProcess", "laterProcess", "sequenceScope",
-    "sequenceCondition", "refinesSequence", "sourceRow",
-}
+REVISED = {"linksToAncestor", "evidenceBasis", "EvidenceBases"}
+RETIRED_PREFIXES = (
+    OLD_NODES, str(TERMS["sequence/"]), "https://w3id.org/ds-bp/sequence/",
+    OLD_TERMS + "scope-unit/", str(TERMS["scope-unit/"]),
+)
 
 
 def original(path):
@@ -39,6 +40,7 @@ def history():
         reader = csv.DictReader(stream)
         assert reader.fieldnames == ["predecessor_path", "sha256", "git_mode"]
         rows = list(reader)
+    assert all(None not in row and None not in row.values() for row in rows), "Malformed receipt row"
     return rows
 
 
@@ -55,7 +57,8 @@ def check_history(rows):
 def test_each_retired_artifact_has_one_auditable_disposition(history):
     check_history(history)
     originals = {row["predecessor_path"] for row in history}
-    ledger = TOOLS["collect"]([LEDGER])
+    all_rows = TOOLS["collect"](sorted(LEDGER.parent.glob("*-files.csv")))
+    ledger = [row for row in all_rows if row["path"].startswith(PREFIX)]
     resolved, missing, findings = TOOLS["audit"](ledger, originals, REPO)
     assert not missing and not findings
     assert resolved == ledger and len(ledger) == len(originals)
@@ -69,41 +72,96 @@ def test_each_retired_artifact_has_one_auditable_disposition(history):
     assert not any(pattern.search(output) for _, pattern, _ in read_terms()), "Company term in sequence history"
 
 
-def test_a_changed_predecessor_digest_is_refused(history):
-    history[0]["sha256"] = "0" * 64
-    with pytest.raises(AssertionError, match="Historical digest differs"):
+@pytest.mark.parametrize(("field", "value", "message"), [
+    ("sha256", "0" * 64, "Historical digest differs"),
+    ("git_mode", "000000", "Historical mode differs"),
+    ("predecessor_path", PREFIX + "other.csv", "Historical paths differ"),
+])
+def test_changed_predecessor_receipts_are_refused(history, field, value, message):
+    history[0][field] = value
+    with pytest.raises(AssertionError, match=message):
         check_history(history)
 
 
-def test_protected_source_rows_match_the_original_sequence_nodes():
+def test_protected_source_rows_match_original_nodes_and_their_core_dispositions():
     records = list(csv.DictReader(StringIO(original(PREFIX + "scoped-sequences.csv").decode("utf-8"))))
     graph = Graph().parse(data=original(PREFIX + "scoped-sequences.ttl"), format="turtle")
-    nodes = {URIRef(OLD_NODES + row["node_slug"]) for row in records}
-    assert records and len(nodes) == len(records)
-    assert nodes == set(graph.subjects(RDF.type, URIRef(OLD_TERMS + "ScopedSequence")))
+    nodes = {OLD_NODES + row["node_slug"] for row in records}
+    assert len(nodes) == len(records) == 17
+    assert sum(bool(row["condition"]) for row in records) == 5
+    assert {URIRef(node) for node in nodes} == set(graph.subjects(RDF.type, URIRef(OLD_TERMS + "ScopedSequence")))
+    with (PROJECT / "migration/core-fact-map.csv").open(newline="", encoding="utf-8") as stream:
+        mappings = [row for row in csv.DictReader(stream) if row["baseline_iri"].startswith(OLD_NODES)]
+    assert len(mappings) == len(nodes) and {row["baseline_iri"] for row in mappings} == nodes
+    for row in mappings:
+        assert (row["status"], row["new_iri"]) == ("excluded", "")
+        assert "DSBP-DEC-0093" in row["note"]
 
 
 def check_retired_terms(graph, retired):
     alternate = {str(TERMS[term.removeprefix(OLD_TERMS)]) for term in retired}
+    forbidden = retired | alternate
     assert not any(
-        str(iri) in retired or str(iri) in alternate or str(iri).startswith(OLD_NODES)
+        str(iri) in forbidden or str(iri).startswith(RETIRED_PREFIXES)
         for triple in graph for iri in triple if isinstance(iri, URIRef)
     ), "Retired sequence term or node in Core"
+    for query in graph.objects(None, SH.select):
+        assert not any(name in str(query) for name in forbidden), "Retired sequence term in a shape query"
 
 
-def test_the_owner_retired_these_terms_from_current_core():
+@pytest.fixture()
+def vocabulary():
+    graph = Graph().parse(data=original(PREFIX + "vocabulary.ttl"), format="turtle")
+    terms = {str(term) for term in graph.subjects(RDF.type, None) if str(term).startswith(OLD_TERMS)}
+    revised = {OLD_TERMS + term for term in REVISED}
+    assert len(terms) == 23 and revised <= terms
+    return terms - revised, revised
+
+
+def test_core_accounts_for_every_term_in_the_original_vocabulary(vocabulary):
+    retired, revised = vocabulary
     with (PROJECT / "migration/core-term-map.csv").open(newline="", encoding="utf-8") as stream:
         by_iri = {row["baseline_iri"]: row for row in csv.DictReader(stream)}
-    scope_values = {iri for iri in by_iri if iri.startswith(OLD_TERMS + "scope-unit/")}
-    assert len(scope_values) == 10
-    retired = {OLD_TERMS + term for term in RETIRED} | scope_values
     for iri in retired:
         row = by_iri[iri]
         assert (row["status"], row["new_iri"]) == ("excluded", "")
         assert "DSBP-DEC-0097" in row["note"]
     core = PROJECT / "ontology/core"
-    graph = Graph().parse(core / "core.ttl") + Graph().parse(core / "core-shapes.ttl")
-    check_retired_terms(graph, retired)
-    graph.add((TERMS["process/example"], RDF.type, TERMS.ScopedSequence))
+    graph = Graph().parse(core / "core.ttl")
+    shapes = Graph().parse(core / "core-shapes.ttl")
+    for iri in revised:
+        row = by_iri[iri]
+        term = TERMS[iri.removeprefix(OLD_TERMS)]
+        assert (row["status"], row["new_iri"]) == ("modified", str(term))
+        assert any(graph.objects(term, RDF.type))
+    for term in (TERMS.linksToAncestor, TERMS.evidenceBasis):
+        assert (term, RDFS.domain, TERMS.CanonicalFact) in graph
+    assert (TERMS.EvidenceBases, RDF.type, SKOS.ConceptScheme) in graph
+    stage = runpy.run_path(str(HERE.parent / "B70-core-release-shapes/stage_core.py"))["prepare_core"]
+    check_retired_terms(graph + shapes, retired)
+    check_retired_terms(stage(graph) + shapes, retired)
+
+
+@pytest.mark.parametrize("leak", [
+    TERMS.ScopedSequence,
+    TERMS["sequence/example"],
+    TERMS["scope-unit/new"],
+    TERMS["evidence-basis/source-confirmed"],
+    URIRef(OLD_NODES + "old-example"),
+])
+def test_retired_sequence_terms_or_nodes_are_rejected(vocabulary, leak):
+    retired, _ = vocabulary
+    graph = Graph()
+    graph.add((TERMS["process/example"], RDF.type, leak))
     with pytest.raises(AssertionError, match="Retired sequence term or node"):
+        check_retired_terms(graph, retired)
+
+
+def test_retired_term_is_rejected_in_a_shape_query(vocabulary):
+    retired, _ = vocabulary
+    graph = Graph()
+    graph.add((TERMS["shape/example"], SH.select, Literal(
+        f"SELECT $this WHERE {{ $this a <{TERMS.ScopedSequence}> }}",
+    )))
+    with pytest.raises(AssertionError, match="Retired sequence term in a shape query"):
         check_retired_terms(graph, retired)
