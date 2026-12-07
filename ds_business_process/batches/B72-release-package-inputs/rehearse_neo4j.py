@@ -17,6 +17,7 @@ import build_index as indexer
 import retain_projection_outputs as retention
 from rehearse_fuseki import disposable_server, verify_jar
 import run_indexed_projection as indexed
+from neo4j_observation import observe
 
 PLUGIN_DIGESTS = {
     "4df40cea7444ea193d08f8a679aa998c498196fe149c8c02badb998f1c9580fb": "apoc.jar",
@@ -270,6 +271,24 @@ def verified_reports(projected, stdout, *, scratch, env):
     return {"graphHash": hashes[0], "reports": reports}
 
 
+def save_store_checks(work, projected, scratch, *, commit, separator, logins, database_ids):
+    manifest = indexer.read_package_file(projected, "projection-manifest.json")
+    report = indexer.read_package_file(projected, "projection-report.json")
+    checks = {}
+    for role, name in (("source", "neo4j-source-check.json"), ("target", "neo4j-copy-check.json")):
+        address, (user, password) = logins[role]
+        login = {"NEO4J_URI": address, "NEO4J_USERNAME": user,
+                 "NEO4J_PASSWORD": password, "NEO4J_DATABASE": "neo4j"}
+        observed = observe(scratch, manifest, report, commit=commit, separator=separator, login=login)
+        if observed["matches"] is not True or observed["databaseId"] != database_ids[role]:
+            raise ValueError(f"The {role} store check differs from the verified rehearsal graph or database.")
+        checks[name] = indexer.document_bytes(observed)
+    for name, content in checks.items():
+        with (work / name).open("xb") as stream:
+            stream.write(content)
+    return {name: sha256(content).hexdigest() for name, content in checks.items()}
+
+
 def verify_walk_reports(projected, queries):
     expected = {(row["name"], row["iri"], row["hops"]) for row in queries}
     if not expected or len(expected) != len(queries) or len({name for name, _, _ in expected}) != len(expected):
@@ -356,7 +375,7 @@ def execute(args):
         scratch = Path(resources.enter_context(TemporaryDirectory(prefix="driver-", dir=work)))
         skill_receipt = snapshot_skill(bundle, scratch, skill, preview=args.preview)
         command = [sys.executable, "-B", str(scratch / indexed.DRIVER), "--config", str(plan), "--only", steps]
-        drivers, database_ids = {}, set()
+        drivers, database_ids = {}, {}
         for role, (address, auth) in logins.items():
             if not args.plan:
                 from neo4j import GraphDatabase
@@ -364,9 +383,9 @@ def execute(args):
                 driver = resources.enter_context(GraphDatabase.driver(address, auth=auth,
                                                                        connection_timeout=2, max_transaction_retry_time=0))
                 database_id = check_empty_store(driver, role)
-                if database_id in database_ids:
+                if database_id in database_ids.values():
                     raise ValueError("The loopback ports lead to the same Neo4j database.")
-                database_ids.add(database_id)
+                database_ids[role] = database_id
                 drivers[role] = driver
             login = scratch / f"{role}.env"
             write_login(login, address, auth)
@@ -399,6 +418,9 @@ def execute(args):
                 evidence[role] = {"q01a_rows": verify_taxonomy(driver, expected, config["separator"])}
             for role, driver in drivers.items():
                 verify_reset_scope(driver, role)
+            evidence["storeChecks"] = save_store_checks(
+                work, projected, scratch, commit=commit, separator=config["separator"],
+                logins=logins, database_ids=database_ids)
             for role, driver in drivers.items():
                 reset_store(driver, role)
                 evidence[role]["after_reset_nodes"] = 0

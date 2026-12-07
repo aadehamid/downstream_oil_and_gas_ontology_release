@@ -117,6 +117,7 @@ def rehearsal_args(tmp_path, monkeypatch):
 
     monkeypatch.setattr(rehearsal, "snapshot_skill", snapshot)
     monkeypatch.setattr(rehearsal, "verified_reports", lambda *args, **kwargs: {"graphHash": "a" * 64})
+    monkeypatch.setattr(rehearsal, "save_store_checks", lambda *args, **kwargs: {"check.json": "b" * 64})
     return args
 
 
@@ -265,6 +266,7 @@ def test_live_rehearsal_checks_both_stores_before_load_and_reset(rehearsal_args,
         receipt = json.loads((args.work / "rehearsal.json").read_bytes())
         assert receipt["sourceN10sVersion"] == rehearsal.N10S_VERSION
         assert receipt["sourceApocVersion"] == rehearsal.APOC_VERSION
+        assert receipt["storeChecks"] == {"check.json": "b" * 64}
         assert receipt["source"] == receipt["target"] == {
             "q01a_rows": 1, "after_reset_nodes": 0, "after_reset_constraints": 0, "after_reset_user_indexes": 0,
         }
@@ -408,3 +410,47 @@ def test_walk_plan_checks_jar_and_uses_no_live_fuseki(rehearsal_args, monkeypatc
     rehearsal.execute(args)
     assert verified == [args.fuseki_jar]
     assert (args.work / "walks.json").read_bytes() == walks
+
+
+@pytest.mark.parametrize("change", [None, {"matches": False}, {"databaseId": "other-db"}])
+def test_saves_store_check_reports_only_when_both_are_current(tmp_path, monkeypatch, change):
+    work = tmp_path / "evidence"
+    projected = tmp_path / "projection"
+    work.mkdir()
+    projected.mkdir()
+    scratch = tmp_path / "scratch"
+    manifest = b'{"manifest":true}'
+    report = b'{"report":true}'
+    (projected / "projection-manifest.json").write_bytes(manifest)
+    (projected / "projection-report.json").write_bytes(report)
+    logins = {"source": ("bolt://127.0.0.1:18100", ("neo4j", "fixture-source")),
+              "target": ("bolt://127.0.0.1:18101", ("neo4j", "fixture-copy"))}
+    database_ids = {"source": "source-db", "target": "copy-db"}
+    expected = {"sourceCommit": "indexed", "loadReportSha256": sha256(report).hexdigest(),
+                "planned": False, "matches": True, "expectedGraphHash": "1" * 64,
+                "actualGraphHash": "1" * 64, "nodes": 2, "relationships": 1}
+
+    def observe(path, manifest_bytes, report_bytes, *, commit, separator, login):
+        assert (path, manifest_bytes, report_bytes, commit, separator) == (scratch, manifest, report, "indexed", "_")
+        role = "source" if login["NEO4J_URI"].endswith(":18100") else "target"
+        assert login["NEO4J_PASSWORD"] == logins[role][1][1] and login["NEO4J_DATABASE"] == "neo4j"
+        observation = dict(expected, databaseId=database_ids[role])
+        return observation | change if role == "target" and change is not None else observation
+
+    monkeypatch.setattr(rehearsal, "observe", observe)
+    args = (work, projected, scratch)
+    kwargs = dict(commit="indexed", separator="_", logins=logins, database_ids=database_ids)
+    if change is not None:
+        with pytest.raises(ValueError, match="target store check differs"):
+            rehearsal.save_store_checks(*args, **kwargs)
+        assert not list(work.iterdir())
+    else:
+        from sync_store_reports import neo4j_result
+
+        checks = rehearsal.save_store_checks(*args, **kwargs)
+        for role, filename in (("source", "neo4j-source-check.json"), ("target", "neo4j-copy-check.json")):
+            raw = (work / filename).read_bytes()
+            observed = json.loads(raw)
+            assert checks[filename] == sha256(raw).hexdigest()
+            assert observed == dict(expected, databaseId=database_ids[role])
+            assert neo4j_result(observed, expected) == "current"

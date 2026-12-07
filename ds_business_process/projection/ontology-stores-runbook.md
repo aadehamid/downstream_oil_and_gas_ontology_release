@@ -32,10 +32,10 @@ stores. [Release acceptance criteria](../GOAL.md)
 | Step | Procedure | Evidence to keep |
 | --- | --- | --- |
 | 1. Build the projection | Run the file-only projection on the verified package. Keep the output in the directory where it ran. [Indexed build](README.md#build-the-projection-from-the-verified-package-selection) | A passing run and its indexed projection receipt. Keep the manifest and output files with the receipt. |
-| 2. Test the Neo4j load and copy | Start two distinct, empty disposable databases. Run the rehearsal with the pinned plugins and the saved walks. [Neo4j rehearsal](README.md#rehearse-the-projection-in-disposable-neo4j-databases) | The validated load report, source and copy verification, saved-walk reports, competency question results and empty post-reset database counts. |
+| 2. Test the Neo4j load and copy | Start two distinct, empty disposable databases. Run the rehearsal with the pinned plugins and the saved walks. [Neo4j rehearsal](README.md#rehearse-the-projection-in-disposable-neo4j-databases) | The validated load report, source and copy check receipts, saved-walk reports, competency question results and empty post-reset database counts. |
 | 3. Test the Fuseki load and reset | Start a fresh in-memory dataset using the rehearsal command. [Fuseki rehearsal](README.md#rehearse-the-release-in-fuseki) | First-load and repeat-load results, the dataset check, the saved Core question result, reset to zero and server shutdown. |
 | 4. Test Databricks row encoding | Run the local rehearsal for the same package. [Databricks offline rehearsal](README.md#rehearse-databricks-row-encoding-offline) | Matching RDF hashes for the package and reconstructed Delta rows. |
-| 5. Compare available observations | Use the original index, offline projection and Neo4j load report. Pass the checks you collected for that selection. Treat the Fuseki check as evidence of its contents before reset. [Content sync](README.md#compare-the-store-check-reports) | The original observations and the sync summary. Expect exit 1 for the disposable rehearsal. The offline Databricks test supplies no live observation. Any omitted store check is listed as `missing-observation`. |
+| 5. Compare available observations | Use the original index, offline projection and Neo4j load report. Pass the saved Neo4j source, Neo4j copy and Fuseki checks. These show the contents before reset. [Content sync](README.md#compare-the-store-check-reports) | The original observations and sync summary. Expect the three disposable stores to read `current` and Databricks to read `missing-observation`. The offline Databricks test supplies no live observation, so the summary exits 1. |
 
 After a failed step, keep its log and check the reported package, store and
 action. Use a new workspace for a restarted file-only run. Check each
@@ -81,15 +81,16 @@ uv run --no-project --with rdflib==7.6.0 --with pyoxigraph==0.5.13 python -B \
 ```
 
 After the disposable Neo4j run, set `load_report` to
-`$neo4j_work/projection/projection-report.json`. Compare the saved Fuseki
-check with that selection. The command prints a summary and exits 1 if the
-other store observations are omitted.
+`$neo4j_work/projection/projection-report.json`. Compare the saved Neo4j and Fuseki
+checks with that selection. These checks show what the stores held before
+reset. The command exits 1 because the Databricks observation is omitted.
 
 ```sh usage=ds_business_process/batches/B72-release-package-inputs/sync_store_reports.py
 uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 python -B \
     ds_business_process/batches/B72-release-package-inputs/sync_store_reports.py \
     --release-tree "$bundle" --index "$index" --projection "$output" --load-report "$load_report" \
-    --fuseki "$fuseki_work/check.json" --preview
+    --neo4j-source "$neo4j_work/neo4j-source-check.json" \
+    --neo4j-copy "$neo4j_work/neo4j-copy-check.json" --fuseki "$fuseki_work/check.json" --preview
 ```
 
 ## After approval
