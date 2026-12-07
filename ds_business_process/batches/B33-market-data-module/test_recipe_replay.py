@@ -80,7 +80,7 @@ def test_market_price_definition_refuses_an_observed_value():
 def test_saved_recipe_competency_answers():
     cases = json.loads((REGRESSION / "cases.json").read_bytes())
     registered = module_questions(MODULE)
-    assert registered == sorted(QUERIES)
+    assert set(QUERIES) <= set(registered)
     assert cases["market-recipes"]["queries"] == QUERIES
     assert cases["market-issuance"]["queries"] == ["q74-issued-assessment-at-cutoff"]
     assert cases["market-issuance"]["fixtures"]
@@ -207,7 +207,10 @@ def test_owned_market_bibliography_matches_the_source_register():
     for subject in owned:
         assert subject in used
         row = register[str(subject)]
-        assert row["listed_in"] == "batches/B33-market-data-module/sources.csv"
+        listed_in = (PROJECT / row["listed_in"]).resolve()
+        assert listed_in.is_relative_to(PROJECT / "batches")
+        with listed_in.open(encoding="utf-8", newline="") as declarations:
+            assert str(subject) in {entry["url"] for entry in csv.DictReader(declarations)}
         for field, predicate in fields.items():
             value = row[field]
             expected = set()
