@@ -222,3 +222,26 @@ def test_technical_replace_rejects_previous_model_arguments(monkeypatch, capsys)
         operator.main()
     assert rejected.value.code == 2
     assert "overlay being changed" in capsys.readouterr().err
+
+
+def test_planned_technical_replacement_with_different_namespace_exits_two(technical_operation, monkeypatch, capsys):
+    import project_technical_graph
+
+    def plan_pair(*args, **kwargs):
+        previous = dict(TECHNICAL_PLAN, graph="https://another.test/observations/previous")
+        return [TECHNICAL_PLAN, previous]
+
+    monkeypatch.setattr(project_technical_graph, "verified_plans", plan_pair)
+    monkeypatch.setattr(operator, "read_login", lambda *a: pytest.fail("Read credentials"))
+    monkeypatch.setattr(operator, "apply", lambda *a: pytest.fail("Connected to Neo4j"))
+    monkeypatch.setattr(sys, "argv", [
+        "operate_neo4j_models.py", "replace", "--release-tree", "bundle", "--index", "index",
+        "--projection", "projection", "--load-report", "load-report", "--technical-dataset", "tech.nq",
+        "--technical-sha256", "current-tech", "--previous-technical-dataset", "previous.nq",
+        "--previous-technical-sha256", "prior-tech", "--plan", "--preview",
+    ])
+    with pytest.raises(SystemExit) as refusal:
+        operator.main()
+    assert refusal.value.code == 2
+    received = capsys.readouterr()
+    assert not received.out and "same deployment namespace" in received.err

@@ -126,3 +126,27 @@ def test_technical_operation_rejects_malformed_capture_scope(technical, graph):
 def test_technical_selection_rejects_invalid_pair_before_reading(choices):
     with pytest.raises(ValueError, match="two different reviewed Technical Graph datasets"):
         rehearsal.selected_technical_plans(None, None, None, None, None, choices, preview=False)
+
+
+@pytest.mark.parametrize("ontology", [None, 1, "true"])
+def test_operation_rejects_unspecified_or_nonboolean_endpoint_scope(technical, ontology):
+    improper = {**technical, "edges": [{"s": "source", "t": "TO", "o": "target", "p": {}, "ontology": ontology}]}
+    with pytest.raises(ValueError, match="whether it ends at a reference node"):
+        model.operate(object(), "load", improper, database_id="db", reference_hash="digest",
+                      observe_reference=None, overlay=model.TECHNICAL)
+
+
+def test_fingerprint_detects_each_kind_of_row_change(selection):
+    node, = selection["nodes"]
+    edge = {"s": "model", "t": "IMPLEMENTS", "o": "reference", "ontology": True, "p": {"predicate": "implements"}}
+    expected = model.fingerprint([node], [edge])
+    changes = [
+        model.fingerprint([dict(node, labels=["LogicalModel", "Table"])], [edge]),
+        model.fingerprint([dict(node, props={"uri": "example", "name": "new"})], [edge]),
+        model.fingerprint([node], [dict(edge, t="DESCRIBES")]),
+        model.fingerprint([node], [dict(edge, ontology=False)]),
+        model.fingerprint([node], [dict(edge, p={"predicate": "other"})]),
+        model.fingerprint([node], [dict(edge, o="other-target")]),
+        model.fingerprint([node], []),
+    ]
+    assert len(set(changes)) == len(changes) and expected not in changes

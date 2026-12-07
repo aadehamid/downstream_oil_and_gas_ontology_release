@@ -144,3 +144,29 @@ def test_cli_uses_verified_input_bindings(selection, tmp_path, monkeypatch, caps
     assert result["technical_dataset_sha256"] == technical_digest
     assert result["loadable_sha256"] == loadable_digest
     assert any(edge["ontology"] and edge["o"] == str(MEASURE) for edge in result["edges"])
+
+
+@pytest.mark.parametrize("iri, label", [
+    ("https://example.test/links/inModel", "IN_MODEL"),
+    ("http://www.w3.org/ns/prov#wasGeneratedBy", "WAS_GENERATED_BY"),
+    ("urn:example:describes", "DESCRIBES"),
+])
+def test_projection_relationship_type_uses_predicate_local_name(iri, label):
+    assert projection.edge_type(iri) == label
+
+
+def test_projection_preserves_rdf_scalar_type_precision_and_language(selection):
+    path, _, _, _, _ = selection
+    dataset = ox.Dataset(ox.parse(path=path, format=ox.RdfFormat.N_QUADS))
+    graph = next(iter(dataset)).graph_name
+    item = ox.NamedNode(str(DEPLOY) + "fixture/typed-observation")
+    xsd = "http://www.w3.org/2001/XMLSchema#"
+    values = (
+        ox.Literal("1234567.123456789123456789", datatype=ox.NamedNode(xsd + "decimal")),
+        ox.Literal("2026-12-04T01:02:03.123456+02:00", datatype=ox.NamedNode(xsd + "dateTime")),
+        ox.Literal("Observation", language="fr"),
+    )
+    for counter, value in enumerate(values):
+        dataset.add(ox.Quad(item, ox.NamedNode(f"urn:example:field{counter}"), value, graph))
+    rows = project(dataset, b"")
+    assert {triple.object for triple in rdf_triples(rows) if triple.subject == item} == set(values)

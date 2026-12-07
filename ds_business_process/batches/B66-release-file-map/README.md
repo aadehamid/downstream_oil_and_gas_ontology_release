@@ -59,6 +59,10 @@ The root open-items guide maps to [Known open items](../../KNOWN-OPEN-ITEMS.md#t
 
 The [projection file ledger](../../migration/projection-files.csv) records the generalized projection guide and store tools. The [projection input ledger](../../migration/projection-inputs-files.csv) traces the predecessor driver guide to the updated projection guide. The predecessor Windows sandbox runbook still awaits a complete target rehearsal. Keep environment names and credentials with the deployment.
 
+The predecessor Neo4j subgraph helper maps to the [shared overlay transaction](../B72-release-package-inputs/neo4j_model_lifecycle.py). It reads and changes the selected Logical Model or Technical Graph overlay and permits links to verified reference nodes. It checks database identity and reference content before and after a write. Unexpected links prevent deletion, and a missing endpoint prevents the transaction from committing. Each overlay has its own marker and content fingerprint. The new marker identifies the verified selection, so deploy it through a checked load with the new package.
+
+The [overlay checks](../B72-release-package-inputs/test_neo4j_model_lifecycle.py) cover changes to labels, node properties, relationship properties and targets. The [Technical Graph row tests](../B72-release-package-inputs/test_project_technical_graph.py) verify predicate names and recover RDF literal types, precision and language from the projected rows. The [disposable Neo4j rehearsal](../../projection/README.md#rehearse-a-technical-graph-overlay) covers a missing endpoint, duplicate marker, mismatched companion and a full replacement and reset.
+
 | Predecessor procedure | Current procedure and remaining verification |
 | --- | --- |
 | Select package graphs and configure the driver | Use the [package-based run plan](../../projection/README.md#inspect-the-package-based-run-plan) and the [indexed file-only build](../../projection/README.md#build-the-projection-from-the-verified-package-selection). Keep target configuration with its operator. |

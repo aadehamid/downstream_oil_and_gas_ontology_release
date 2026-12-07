@@ -157,6 +157,8 @@ def operate(tx, action, plan, *, database_id, reference_hash, observe_reference,
         raise ModelRehearsalError(f"Unknown model operation {action!r}.")
     if (action == "replace") != (previous is not None):
         raise ModelRehearsalError("Replacement requires exactly one verified previous overlay.")
+    if any(type(edge.get("ontology")) is not bool for edge in plan["edges"]):
+        raise ModelRehearsalError("Every overlay relationship must identify whether it ends at a reference node.")
     if overlay == TECHNICAL:
         confirm_technical_selection(plan, previous)
     reference_observed = confirm_reference(tx, database_id, reference_hash, observe_reference)
