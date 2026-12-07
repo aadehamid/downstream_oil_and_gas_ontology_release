@@ -1,0 +1,2 @@
+path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like
+business_architecture/ontology/market-data/market-prices.csv,superseded,excluded,ds_business_process/batches/B126-refined-price-trace/README.md,Trace all 44 frozen price rows and their public evidence through six successor records. Preserve the exact original bindings at the protected baseline.,DSBP-DEC-0253 (file exclusion awaits owner approval); GOAL.md done line 5,,,,
