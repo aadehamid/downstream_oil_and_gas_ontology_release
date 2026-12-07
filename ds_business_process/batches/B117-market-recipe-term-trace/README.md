@@ -1,0 +1,7 @@
+# Recipe and leg term trace
+
+The term map now accounts for every inherited spread recipe and leg. The canonical CME 3:2:1 recipe keeps its existing four entries. The recipe uses WTI crude, RBOB gasoline and New York Harbor ULSD futures in recorded positions. [CME, Trading Crack Spreads, 2024](https://www.cmegroup.com/articles/2024/trading-crack-spreads.html)
+
+Four issuer-specific recipes and nine recipe legs are public qualification examples. Each migration note identifies the exact fixture term. The regional definitions keep the filed price roles and volumes, and the composite uses the weights and periods the filings establish. The examples and the CME reference describe different published methods. [Filed reporting recipes](https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm) · [2026 blend weights](https://www.sec.gov/Archives/edgar/data/1510295/000151029526000061/mpc-20260630.htm) · [Series replay](../B112-predecessor-series-trace/README.md)
+
+The other ten recipes and their sixteen legs remain in the protected predecessor. The tests read the frozen RDF, check each ledger disposition, and verify the public targets against the data in the series and benchmark table traces. Final release and artifact approval remain with the owner. [Term map](../../migration/market-data-term-map.csv) · [Benchmark trace](../B115-predecessor-benchmark-trace/README.md) · [Decision register](../../registers/decision-register.md)
