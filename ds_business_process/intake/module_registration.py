@@ -119,7 +119,7 @@ def verify_dependency_versions(requires, selected_rows):
 
 
 def register_projection_namespace(raw, key):
-    """Give a drafted class and property namespace a stable projection prefix."""
+    """Give a registered module namespace a stable projection prefix."""
     profile = json.loads(raw)
     prefixes = profile["prefixes"]
     namespace = f"{DSBP}modules/{key}/"
@@ -217,10 +217,10 @@ def registration_changes(checkout, bundle, selected, document, archive_bytes, de
 
         reference_table_source.verify_item_evidence(proposal, graph, reference)
     module = f"{DSBP}modules/{key}"
+    changes[PROJECTION_PROFILE] = register_projection_namespace((checkout / PROJECTION_PROFILE).read_bytes(), key)
     if draft is not None:
         from rdflib.namespace import DCTERMS
 
-        changes[PROJECTION_PROFILE] = register_projection_namespace((checkout / PROJECTION_PROFILE).read_bytes(), key)
         citation_terms = set(map(str, graph.subjects(DCTERMS.source)))
     citations, answers = citation_answers(checkout, combined, citation_terms)
     changes[citations] = answers

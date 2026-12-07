@@ -1116,6 +1116,9 @@ def test_reference_table_registers_rows_with_checked_sources_and_types(tmp_path,
     registry = checkout / registration.REGISTRY
     registry.parent.mkdir(parents=True)
     registry.write_text('MODULES = frozenset({\n    "core", "party",\n})\n', encoding="utf-8")
+    profile = checkout / registration.PROJECTION_PROFILE
+    profile.parent.mkdir(parents=True)
+    profile.write_bytes(b'{"prefixes":{"dsbp":"https://w3id.org/ds-bp/ontology/"}}\n')
     guide = seed_module_guide(checkout, ("core", "party"))
     regression = checkout / registration.REGRESSION
     (regression / "queries").mkdir(parents=True)
@@ -1144,6 +1147,9 @@ def test_reference_table_registers_rows_with_checked_sources_and_types(tmp_path,
     applied = copytree(checkout, tmp_path / "applied")
     subprocess.run(["git", "apply"], input=patch, cwd=applied, check=True, capture_output=True)
     registration.verify_registered(applied, *records)
+    assert json.loads((applied / registration.PROJECTION_PROFILE).read_bytes())["prefixes"] == {
+        "dsbp": str(DSBP), "dsbpExampleTable": str(DSBP["modules/example-table/"]),
+    }
     applied_guide = applied / guide.relative_to(checkout)
     assert "| `example-table` |" in applied_guide.read_text(encoding="utf-8")
     assert "<!-- module: example-table -->" in applied_guide.read_text(encoding="utf-8")

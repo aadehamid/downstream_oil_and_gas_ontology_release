@@ -48,6 +48,8 @@ signed records with the approval record.
    whose scope stays the same, and verify changed answers from the
    registered graphs. Where the questions depend on external
    records, use a conforming test graph under the skill's example rule.
+   Run `replay_questions.py --list` from the package validation tools to
+   list the registered questions, including those in a new module.
    [Competency registry](../regression/cases.json)
 4. Search for an existing module's name to find other registration points.
    Check the release builder, check scripts, projection inputs and prefixes,
@@ -56,6 +58,8 @@ signed records with the approval record.
    the HTML guides after applying a registration patch or changing
    their Markdown. Run `python3 scripts/build_docs_html.py` from the
    source checkout. It also builds the new module's README page.
+   The registration patch adds the module's fixed prefix to the
+   [projection profile](../projection/reference-profile.json).
 5. Commit the candidate source and build the complete preview. Run the
    packaged graph checks, combined SHACL and competency replay. Run the
    projection preflight with `--preview` and the complete index. The
