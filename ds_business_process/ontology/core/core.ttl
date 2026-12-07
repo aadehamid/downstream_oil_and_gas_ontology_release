@@ -11893,6 +11893,34 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
     skos:scopeNote "Analyze performance, gaps and cross-process interactions. Agree improvements with process owners, coordinate their work and verify the effect against the agreed objectives. Process owners and delivery teams implement the changes."@en ;
     dsbp:taxonomyLevel 2 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000895> a skos:Concept ;
+    dcterms:source <https://corporate.exxonmobil.com/locations/netherlands/our-operations>,
+        <https://richmond.chevron.com/-/media/richmond/news/documents/richmond-today/Richmond-Today-06-2019.pdf>,
+        <https://www.exxonmobil.com/en-us/basestocks/pds/gl-xx-americas-core>,
+        <https://www.shell.com/business-customers/marine/news-and-media-releases/news-and-media-2016/shell-indonesia-lubes-plant-producing-marine-lubricants.html> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000712> ;
+    skos:changeNote "B140 adds this process under DSBP-DEC-0265."@en ;
+    skos:definition "Convert suitable feedstocks into lubricant-grade base oils for sale or for use in products such as lubricants."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000895" ;
+    skos:prefLabel "Manufacture Base Oils"@en ;
+    skos:scopeNote "Covers conversion to the specified base oil grade and applicable quality checks and disposition before transfer. Use existing Refining processes for shared refinery operations and fuel production. Use Manufacture Finished Lubricants when the base oil becomes a finished lubricant."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000896> a skos:Concept ;
+    dcterms:source <https://corporate.exxonmobil.com/locations/netherlands/our-operations>,
+        <https://www.fuchs.com/fileadmin/Home/Hauptversammlung/HV_2025/Englisch/FPL_GB24_englisch_final_interaktiv_geschuetzt.pdf>,
+        <https://www.sec.gov/Archives/edgar/data/2026793/000119312524229454/d824889df1a.htm>,
+        <https://www.shell.com/business-customers/marine/news-and-media-releases/news-and-media-2016/shell-indonesia-lubes-plant-producing-marine-lubricants.html> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000712> ;
+    skos:changeNote "B140 adds this process under DSBP-DEC-0265."@en ;
+    skos:definition "Produce finished lubricants from base oils and applicable additives according to an established formulation."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000896" ;
+    skos:prefLabel "Manufacture Finished Lubricants"@en ;
+    skos:scopeNote "Use purchased or internally produced base oils. Include the applicable production checks and release decision. Fill and package where the product ships in containers, or prepare it for bulk transfer. Use technical development for new formulation trials and the existing commercial processes for distribution and engine oil licensing."@en ;
+    dsbp:taxonomyLevel 2 .
+
 dsbp:requires a owl:ObjectProperty ;
     rdfs:label "requires"@en ;
     dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, requires definition (2026-09-25)"@en ;
@@ -12044,6 +12072,12 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:rights "US sanctions-screening and compliance-program context, including SDN/consolidated-list screening and risk-based compliance expectations. Applicability, screening frequency, match handling, true/false-match adjudication, blocking/rejecting, reporting, and program design are determined by Compliance/Legal under applicable law and enterprise policy. The source does not determine commercial credit process ownership or legal conclusions."@en ;
     dcterms:title "Office of Foreign Assets Control"@en ;
     rdfs:comment "The agency's home page, which links its programs and lists. The page was read on 2026-11-28; the work itself was not."@en .
+
+<https://richmond.chevron.com/-/media/richmond/news/documents/richmond-today/Richmond-Today-06-2019.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "June 2019 issue"@en ;
+    dcterms:publisher "Chevron"@en ;
+    dcterms:title "Richmond Today"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://scor.ascm.org/processes/fulfill/F2.10> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Web page, no edition stated"@en ;
@@ -12897,21 +12931,6 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     skos:notation "DSBP-P-000711" ;
     skos:prefLabel "Enterprise Risk Management"@en ;
     skos:scopeNote "Sets the common way risks are assessed and reported across the company, and coordinates site business risk (Coordinate Site Business Risk Management). The process-safety and other EHS risks themselves are managed in Environment, Health & Safety, and cybersecurity risk in Information Technology."@en ;
-    dsbp:taxonomyLevel 1 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000712> a skos:Concept ;
-    dcterms:source <https://www.eia.gov/tools/glossary/index.php?id=L>,
-        <https://www.sec.gov/Archives/edgar/data/1306965/000162828026017024/shel-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/2013745/000201374526000007/clmt-20251231x10k.htm>,
-        <https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000676> ;
-    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0030)."@en ;
-    skos:definition "Make base oils, and the finished lubricating oils, waxes, white oils, solvents and other specialty products made from refinery streams, and blend, package, sell and deliver them, so that customers receive products to their specification."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000712" ;
-    skos:prefLabel "Lubricants & Specialties"@en ;
-    skos:scopeNote "Includes base oil and finished lubricant manufacture, blending and packaging, specialty products such as waxes, white oils and solvents, and their marketing and delivery. Fuels made in the same refinery belong to Refining. A company without this business leaves this process empty."@en ;
     dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000736> a skos:Concept ;
@@ -14181,11 +14200,23 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Clean Air Act Section 112(r): Accidental Release Prevention / Risk Management Plan Rule"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
+<https://www.exxonmobil.com/en-us/basestocks/pds/gl-xx-americas-core> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Americas CORE product data sheet dated August 2020"@en ;
+    dcterms:publisher "ExxonMobil"@en ;
+    dcterms:title "Americas CORE base stocks"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
 <https://www.franchise-circlek.com/why-circle-k> a dcterms:BibliographicResource ;
     dcterms:hasVersion "online guidance as read"@en ;
     dcterms:publisher "Circle K"@en ;
     dcterms:title "Why Circle K"@en ;
     dsbp:accessDate "2026-12-03"^^xsd:date .
+
+<https://www.fuchs.com/fileadmin/Home/Hauptversammlung/HV_2025/Englisch/FPL_GB24_englisch_final_interaktiv_geschuetzt.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2024 Annual Report"@en ;
+    dcterms:publisher "FUCHS SE"@en ;
+    dcterms:title "Annual Report 2024"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://www.irs.gov/instructions/i7218> a dcterms:BibliographicResource ;
     dcterms:hasVersion "December 2025 revision"@en ;
@@ -14325,6 +14356,13 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:hasVersion "2025 Annual Report"@en ;
     dcterms:publisher "ARKO Corp."@en ;
     dcterms:title "ARKO Corp. 2025 Annual Report"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.sec.gov/Archives/edgar/data/2026793/000119312524229454/d824889df1a.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Form F-1 amendment filed 1 October 2024"@en ;
+    dcterms:issued "2024-10-01"^^xsd:date ;
+    dcterms:publisher "Moove Lubricants Holdings"@en ;
+    dcterms:title "Moove Lubricants Holdings Form F-1/A"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/48039/000004803915000057/hfc2015analystdayslidesf.htm> a dcterms:BibliographicResource ;
@@ -14480,6 +14518,13 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:publisher "Sunoco Pipeline L.P."@en ;
     dcterms:title "Sunoco Pipeline L.P., Local and Proportional Pipeline Tariff, F.E.R.C. No. 195.19.0"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
+
+<https://corporate.exxonmobil.com/locations/netherlands/our-operations> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher page modified 29 August 2025"@en ;
+    dcterms:issued "2024-03-11"^^xsd:date ;
+    dcterms:publisher "ExxonMobil"@en ;
+    dcterms:title "Our operations"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://petrobras.com.br/documents/2677942/45035442/RS_2025_ING_v19_final.pdf/50b5dc8f-8274-d8dc-2b50-8357eea1e617?version=1.0&t=1784637922000&download=true> a dcterms:BibliographicResource ;
     dcterms:hasVersion "2025 sustainability report"@en ;
@@ -15513,6 +15558,13 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "Manufacturing locations"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
 
+<https://www.shell.com/business-customers/marine/news-and-media-releases/news-and-media-2016/shell-indonesia-lubes-plant-producing-marine-lubricants.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "9 November 2016 plant release"@en ;
+    dcterms:issued "2016-11-09"^^xsd:date ;
+    dcterms:publisher "Shell"@en ;
+    dcterms:title "Shell Indonesia Lubes plant ramps up production, now producing Marine Lubricants"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
 <https://www.spr.doe.gov/reports/docs/crudeoilassaymanual.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "5th edition"@en ;
     dcterms:issued "2024-08-01"^^xsd:date ;
@@ -16217,6 +16269,21 @@ Out of scope: Staffing, technology, capital, and service-level decisions (Their 
     skos:scopeNote "The customer's side is DSBP-P-000394 Negotiate Storage / Throughput Agreements, DSBP-P-000112 Manage Third Party Storage, DSBP-P-000297 Perform Physical Movement Actualization and DSBP-P-000310 Settle Transportation and Storage Charges."@en,
         "The line-up of tanks that feed or receive from refinery process units belongs to refinery operations."@en ;
     dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000712> a skos:Concept ;
+    dcterms:source <https://www.eia.gov/tools/glossary/index.php?id=L>,
+        <https://www.sec.gov/Archives/edgar/data/1306965/000162828026017024/shel-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/2013745/000201374526000007/clmt-20251231x10k.htm>,
+        <https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000676> ;
+    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0030)."@en ;
+    skos:definition "Make base oils, and the finished lubricating oils, waxes, white oils, solvents and other specialty products made from refinery streams, and blend, package, sell and deliver them, so that customers receive products to their specification."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000712" ;
+    skos:prefLabel "Lubricants & Specialties"@en ;
+    skos:scopeNote "Includes base oil and finished lubricant manufacture, blending and packaging, specialty products such as waxes, white oils and solvents, and their marketing and delivery. Fuels made in the same refinery belong to Refining. A company without this business leaves this process empty."@en ;
+    dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000739> a skos:Concept ;
     dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119>,

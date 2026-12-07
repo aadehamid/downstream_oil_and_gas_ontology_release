@@ -440,5 +440,10 @@
     "modules": ["core"],
     "default_graph_shapes": ["core"],
     "queries": ["q87-business-process-excellence"]
+  },
+  "lubricants-manufacturing": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q88-lubricants-manufacturing"]
   }
 }

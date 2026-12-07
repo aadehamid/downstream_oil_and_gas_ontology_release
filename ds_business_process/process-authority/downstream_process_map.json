@@ -3818,6 +3818,20 @@
                 "description": "Obtain and keep the licence to display an industry program's quality marks on the company's engine oils, such as the API Engine Oil Quality Marks, by meeting the program's requirements and answering its testing of oils bought in the market."
               }
             ]
+          },
+          {
+            "id": "DSBP-P-000895",
+            "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000895",
+            "level": 2,
+            "name": "Manufacture Base Oils",
+            "description": "Convert suitable feedstocks into lubricant-grade base oils for sale or for use in products such as lubricants."
+          },
+          {
+            "id": "DSBP-P-000896",
+            "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000896",
+            "level": 2,
+            "name": "Manufacture Finished Lubricants",
+            "description": "Produce finished lubricants from base oils and applicable additives according to an established formulation."
           }
         ]
       },
