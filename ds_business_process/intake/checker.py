@@ -282,6 +282,8 @@ def _term_change(lists, intake, report):
     processes = {row["id"]: row for row in lists["processes"]}
     added_processes = set(rules.real_values(answers, "T6"))
     removed_processes = set(rules.real_values(answers, "T7"))
+    if removed_processes and rules.values(answers, "T8") == ["yes"]:
+        lines.append("T8: removing an informed-process link changes an existing answer. Choose No or Not sure")
     if measure:
         others = measure.get("other_names", [])
         preferred = measure.get("preferred_name", measure["label"])

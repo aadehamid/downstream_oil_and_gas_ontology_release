@@ -12,12 +12,20 @@ def build(source, cat, selection, intake):
     if intake.form != "term-change":
         raise ValueError("A measure term change plan requires a term-change form.")
     answers = intake.answers
-    measure = URIRef(rules.values(answers, "T1")[0])
-    package = next(row for row in selection["inputs"] if row["module"] == "kpi")
+    subjects = rules.values(answers, "T1")
+    compatibility = rules.values(answers, "T8")
+    if len(subjects) != 1 or compatibility not in (["yes"], ["no"], ["not-sure"]):
+        raise ValueError("A term change requires one measure and a compatibility answer.")
+    measure = URIRef(subjects[0])
+    package = next((row for row in selection.get("inputs", []) if row["module"] == "kpi"), None)
+    if package is None:
+        raise ValueError("A term change requires a verified KPI package.")
     graph = build_picklists.read_graph(source, package)
     if (measure, RDF.type, DS.MeasureDefinition) not in graph:
         raise ValueError("The requested measure is absent from the selected KPI graph.")
     changes = []
+    preferred = set(graph.objects(measure, SKOS.prefLabel))
+    aliases = set(graph.objects(measure, SKOS.altLabel))
 
     for key, predicate in (("T2", SKOS.prefLabel), ("T3", SKOS.definition)):
         requested = rules.values(answers, key)
@@ -25,7 +33,12 @@ def build(source, cat, selection, intake):
             previous = list(graph.objects(measure, predicate))
             if len(previous) != 1 or not isinstance(previous[0], Literal) or previous[0].language != "en":
                 raise ValueError(f"{key} needs one English literal in the selected KPI graph.")
-            changes.append(delta(predicate, previous, [Literal(requested[0], lang="en")]))
+            proposed = english(requested[0])
+            if proposed == previous[0]:
+                raise ValueError(f"{key} repeats the current value of the selected measure.")
+            if predicate == SKOS.prefLabel:
+                preferred = {proposed}
+            changes.append(delta(predicate, previous, [proposed]))
 
     for predicate, add, remove, make_term, read_values in (
         (SKOS.altLabel, "T4", "T5", english, rules.values),
@@ -37,15 +50,31 @@ def build(source, cat, selection, intake):
             previous = set(graph.objects(measure, predicate))
             if added & previous or not removed <= previous:
                 raise ValueError(f"{add} and {remove} do not match the selected KPI graph.")
+            if predicate == SKOS.altLabel:
+                aliases = previous.difference(removed).union(added)
+                if {str(value) for value in added} & {str(value) for value in previous - removed}:
+                    raise ValueError("An added alias repeats the wording of an existing alias.")
             changes.append(delta(predicate, removed, added))
 
+    if {str(label) for label in preferred} & {str(label) for label in aliases}:
+        raise ValueError("The proposed preferred label also occurs as an alias.")
     if not changes:
         raise ValueError("The request produces no change to the selected KPI graph.")
     route = "patch"
-    if rules.values(answers, "T8")[0] in {"no", "not-sure"}:
+    if rules.real_values(answers, "T7") and compatibility == ["yes"]:
+        raise ValueError("Removing an informed-process link changes an existing answer. Revise T8.")
+    if compatibility != ["yes"]:
         route = "major"
     elif any(item["add"] and item["predicate"] in {str(SKOS.altLabel), str(DS.informsProcess)} for item in changes):
         route = "minor"
+    statements = {}
+    for signer in cat.signers(intake.form):
+        key = signer["id"]
+        entry = intake.sign_offs.get(key, {})
+        if entry.get("name", "").strip() and entry.get("date", "").strip():
+            statements[key] = cat.meaning(signer, intake.form)
+        elif cat.is_needed(signer, intake.form, answers):
+            raise ValueError(f"The term change needs the {cat.roles[signer['role']]['short']} sign-off.")
     return {
         "kind": "measure-term-change",
         "route": route,
@@ -53,8 +82,7 @@ def build(source, cat, selection, intake):
         "moduleGraphSha256": package["sha256"],
         "subject": str(measure),
         "changes": changes,
-        "signOffStatements": {signer["id"]: cat.meaning(signer, intake.form)
-                              for signer in cat.signers(intake.form) if signer["id"] in intake.sign_offs},
+        "signOffStatements": statements,
     }
 
 

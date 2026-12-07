@@ -69,7 +69,8 @@ def filled(**requested):
 def test_cli_plans_and_verifies_actual_removed_and_added_rdf(tmp_path, capsys, package):
     cat, data, source, options = package
     request = filled(T2="Former alias", T3="Updated definition", T4=["@Accepted alias"],
-                     T5=["Former alias"], T6=[str(ANOTHER)], T7=[str(INFORMED)])
+                     T5=["Former alias"], T6=[str(ANOTHER)], T7=[str(INFORMED)], T8="no")
+    request.sign_offs["ontology-owner"] = {"name": "Fictional owner", "date": "2026-12-07"}
     form = tmp_path / "form.json"
     form.write_text(answers.dumps(request), encoding="utf-8")
     output = tmp_path / "proposal.json"
@@ -79,9 +80,9 @@ def test_cli_plans_and_verifies_actual_removed_and_added_rdf(tmp_path, capsys, p
     saved = output.read_bytes()
     plan = json.loads(saved)["proposal"]
     assert plan["subject"] == str(MEASURE)
-    assert plan["route"] == "minor"
+    assert plan["route"] == "major"
     assert plan["moduleGraphSha256"] == sha256(original).hexdigest()
-    assert set(plan["signOffStatements"]) == {"data-owner", "architect"}
+    assert set(plan["signOffStatements"]) == {"data-owner", "architect", "ontology-owner"}
     assert plan["changes"] == [
         {"predicate": str(SKOS.prefLabel), "remove": ['"Original label"@en'], "add": ['"Former alias"@en']},
         {"predicate": str(SKOS.definition), "remove": ['"Original definition"@en'], "add": ['"Updated definition"@en']},
@@ -131,3 +132,28 @@ def test_plan_refuses_to_remove_an_rdf_literal_missing_from_graph(package):
     cat, data, source, _ = package
     with pytest.raises(ValueError, match="do not match the selected KPI graph"):
         term_change.build(source, cat, data, filled(T5=["Not an alias"]))
+
+
+@pytest.mark.parametrize(("fields", "message"), [
+    ({"T2": "Original label"}, "repeats the current value"),
+    ({"T3": "Original definition", "T4": ["A new alias"]}, "repeats the current value"),
+    ({"T2": "Former alias"}, "also occurs as an alias"),
+    ({"T4": ["Original label"]}, "also occurs as an alias"),
+    ({"T7": [str(INFORMED)]}, "changes an existing answer"),
+    ({"T7": [str(INFORMED)], "T8": "no"}, "Ontology Owner sign-off"),
+    ({"T2": "Revised label", "T8": ""}, "requires one measure and a compatibility answer"),
+])
+def test_plan_checks_its_own_graph_and_signoff_preconditions(package, fields, message):
+    cat, data, source, _ = package
+    with pytest.raises(ValueError, match=message):
+        term_change.build(source, cat, data, filled(**fields))
+
+
+def test_command_refuses_two_output_actions(tmp_path, capsys, package):
+    _, _, _, options = package
+    with pytest.raises(SystemExit) as incompatible:
+        intake_main(["check", str(tmp_path / "form.json"), *options,
+                     "--checked-request", str(tmp_path / "request.json"),
+                     "--verify-term-change", str(tmp_path / "plan.json")])
+    assert incompatible.value.code == 2
+    assert "not allowed with argument" in capsys.readouterr().err

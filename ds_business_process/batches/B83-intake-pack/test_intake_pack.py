@@ -564,9 +564,10 @@ def test_term_change_checks_existing_process_links(added, removed, message):
         for name in ("measured", "informed", "available", "anchor")
     ]
     lists["measures"] = [{"id": "measure", "label": "Measure", "process": "measured", "informs": ["informed"]}]
-    intake = answers.Intake(form="term-change", answers={"T1": "measure", "T6": added, "T7": removed, "T8": "yes"},
+    intake = answers.Intake(form="term-change",
+                            answers={"T1": "measure", "T6": added, "T7": removed, "T8": "no" if removed else "yes"},
                             sign_offs={role: {"name": "Example reviewer", "date": "2026-12-07"}
-                                       for role in ("data-owner", "architect")})
+                                       for role in ("data-owner", "architect", "ontology-owner")})
     report = checker.check(cat, {"lists": lists}, intake)
     if message:
         assert any(message in line for line in report.blocking), report.blocking

@@ -148,9 +148,10 @@ remove and add. Read the statements with the measure's current definition and
 check the effects on competency answers and integrations.
 
 The plan gives a patch, minor or major route. An added alias or informed-process
-link is minor when existing answers remain correct. A negative or uncertain
-compatibility answer makes the route major and requires the Ontology Owner's
-sign-off. Check the route with the reviewer before editing the graph.
+link is minor when existing answers remain correct. Removing an informed-process
+link changes an existing competency answer. Choose No or Not sure on the
+compatibility question. A negative or uncertain answer makes the route major
+and requires the Ontology Owner's sign-off. Check the route with the reviewer before editing the graph.
 
 Run the same check with `--verify-term-change "$plan"` to regenerate the plan
 and compare it with the saved file. It includes the source package and form
