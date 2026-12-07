@@ -1273,7 +1273,7 @@ def valid_fixture_namespace(namespace: object) -> bool:
 
 
 def fixture_defects(fixture: rdflib.Graph, reference: rdflib.Graph, local_namespace: str) -> list[str]:
-    """Check a separately authored deployment fixture before loading it with the reference."""
+    """Check a local example before loading it with the company-neutral reference."""
     if not valid_fixture_namespace(local_namespace):
         raise ValueError("A local fixture needs a dedicated example namespace.")
     declared = set(reference.subjects())
@@ -1300,7 +1300,7 @@ def fixture_defects(fixture: rdflib.Graph, reference: rdflib.Graph, local_namesp
         if (predicate in schema_properties or str(predicate).startswith(str(OWL))
                 or predicate == RDF.type and (value in schema_types or str(value).startswith(str(OWL)))):
             defects.add(f"Fixture declares schema: {subject} {predicate} {value}")
-    return sorted(defects)
+    return sorted(defects | set(company_neutral(fixture)))
 
 
 def answer_rows(graph: rdflib.Graph, query: str) -> tuple[list[str], list[tuple]]:

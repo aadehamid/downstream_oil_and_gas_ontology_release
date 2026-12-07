@@ -10,7 +10,7 @@ import re
 import runpy
 
 import pytest
-from rdflib import Graph, Namespace, URIRef
+from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import DCTERMS, RDF, SKOS
 
 HERE = Path(__file__).resolve().parent
@@ -149,19 +149,55 @@ def test_filed_and_exchange_leg_roles(predecessor):
                               for position, (slug, barrels) in enumerate(expected, 1)]
 
 
-def test_company_only_series_stay_outside_the_replay(predecessor):
-    fixture = Graph().parse(FIXTURE)
-    market = Graph().parse(PROJECT / "ontology/market-data/market-data.ttl")
-    check = runpy.run_path(str(PROJECT / "validation/dsbp_checks.py"))
-    private_slugs = {row["slug"] for row in predecessor[5:]}
-    prices = {row["mpr"] for row in predecessor[4:] if row["mpr"]}
-    private_text = {row[field].casefold() for row in predecessor[5:]
-                    for field in ("label", "definition") if row[field]}
-    private_tokens = re.compile(
-        r"(?<![a-z0-9])(?:" + "|".join(map(re.escape, sorted(private_slugs | prices))) + r")(?![a-z0-9])", re.I
+def assert_no_private_series_evidence(graph, predecessor):
+    private = predecessor[5:]
+    private_slugs = {row["slug"] for row in private}
+    private_ids = {row["mpr"] for row in predecessor[4:] if row["mpr"]}
+    for row in private:
+        for leg in row["legs"].split(";"):
+            marker = leg.partition(":")[0]
+            if marker.startswith("mpr-"):
+                private_slugs.add(marker)
+                private_ids.add(marker.removeprefix("mpr-"))
+
+    def phrases(records):
+        return {
+            value.casefold().strip()
+            for row in records
+            for value in (*(row[key] for key in ("label", "note", "definition")), *row["aliases"].split(";"))
+            if value.strip()
+        }
+
+    unique_phrases = phrases(private) - phrases(predecessor[:5])
+    content = sorted(private_slugs | private_ids | unique_phrases)
+    protected = re.compile(
+        r"(?<![a-z0-9])(?:" + "|".join(map(re.escape, content)) + r")(?![a-z0-9])", re.I
     )
-    for graph in (fixture, market):
-        assert check["company_neutral"](graph) == []
-        for node in {value for triple in graph for value in triple}:
-            assert not private_tokens.search(str(node))
-            assert str(node).casefold() not in private_text
+    internal_ref = re.compile(r"\bprice\s+master\s+(?:ID\s+)?[0-9]+\b", re.I)
+    for node in {value for statement in graph for value in statement}:
+        assert not protected.search(str(node)) and not internal_ref.search(str(node)), "Private series content"
+
+
+@pytest.mark.parametrize("path", [FIXTURE, PROJECT / "ontology/market-data/market-data.ttl"])
+def test_company_only_series_stay_outside_the_replay(predecessor, path):
+    graph = Graph().parse(path)
+    check = runpy.run_path(str(PROJECT / "validation/dsbp_checks.py"))
+    assert check["company_neutral"](graph) == []
+    assert_no_private_series_evidence(graph, predecessor)
+
+
+@pytest.mark.parametrize("field", ["label", "aliases", "note", "leg", "leg number"])
+def test_private_series_text_and_identifier_are_refused(predecessor, field):
+    private = predecessor[5:]
+    if field in {"leg", "leg number"}:
+        data = next(row["legs"].split(":", 1)[0] for row in private if row["legs"].startswith("mpr-"))
+        if field == "leg number":
+            data = data.removeprefix("mpr-")
+    else:
+        data = next(row[field] for row in private if row[field])
+        if field == "aliases":
+            data = data.split(";", 1)[0]
+    fixture = Graph().parse(FIXTURE)
+    fixture.add((EX.gulf, SKOS.note, Literal(f"Prior system used {data}.", lang="en")))
+    with pytest.raises(AssertionError, match="Private series content"):
+        assert_no_private_series_evidence(fixture, predecessor)

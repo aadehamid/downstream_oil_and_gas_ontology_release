@@ -806,3 +806,14 @@ def test_process_names_preserve_language_and_ignore_bad_labels_or_retired_concep
     assert answers() == active + Counter([(str(correct), "preferred", "Post Inventory Adjustments", "en")])
     graph.add((correct, OWL.deprecated, Literal("1", datatype=XSD.boolean, normalize=False)))
     assert answers() == active
+
+
+def test_reference_replay_refuses_a_company_system_in_a_local_fixture(tmp_path, monkeypatch):
+    namespace = "https://example.org/neutral-reference-test/"
+    fixture = Graph()
+    fixture.add((URIRef(namespace + "example"), SKOS.note, Literal("Uses XPIMS.", lang="en")))
+    fixture.serialize(tmp_path / "fixture.ttl", format="turtle")
+    monkeypatch.setattr(replay, "PROJECT", tmp_path)
+    case = {"modules": [], "queries": ["example"], "fixtures": ["fixture.ttl"], "local_fixture_namespace": namespace}
+    with pytest.raises(ValueError, match=r"fixture\.ttl: V5: .*XPIMS"):
+        replay.scoped_graph(case, {})
