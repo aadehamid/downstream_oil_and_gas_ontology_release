@@ -434,14 +434,13 @@ def build(outputs: dict, core: rdflib.Graph, module: rdflib.Graph, *, rehearsal=
 
     out["approved"] = "".join(f"{term}\n" for term in b35.approved(module_new))
     out["pending"] = b35.dict_csv(PENDING_COLUMNS, remaining)
-    for name in CATALOGUE_ANSWERS:
-        out[f"answer:{name}"] = GRAIN_ANSWER.with_name(f"{name}.csv").read_text(encoding="utf-8")
+    catalogue_answers(out, ids)
     if additions:
         out["ids"] = b35.csv_text(["key", "notation", "iri"], [
             *((row["key"], row["notation"], row["iri"]) for row in rows_of(out["ids"])),
             *((row["key"], row["notation"], str(b35.m_iri(row["notation"]))) for row in additions),
         ])
-        extend_measure_answers(out, additions, graphs)
+        extend_measure_answers(out, additions, graphs, links)
     out["links"] = b35.csv_text(LINK_COLUMNS, sorted(tuple(x[k] for k in LINK_COLUMNS) for x in links))
     out["answer:q33b-measure-of-process"] = b35.csv_text(
         b35.HEADERS["q33b-measure-of-process"],
@@ -462,7 +461,48 @@ def build(outputs: dict, core: rdflib.Graph, module: rdflib.Graph, *, rehearsal=
     return out
 
 
-def extend_measure_answers(out, additions, graphs):
+def catalogue_answers(out, base_ids):
+    """Remove rows generated for additions before rebuilding them from current source."""
+    base = {str(b35.m_iri(notation)) for notation in base_ids.values()}
+    uri_prefix = f"{DS}measure/"
+
+    def from_addition(iri):
+        return iri.startswith(uri_prefix) and iri not in base
+
+    generated_columns = {
+        "q37a-typical-kpi-placement": "measure",
+        "q44-sources": "term",
+        "q44c-multiple-cited-sources": "term",
+    }
+    retired_citations = set()
+    retained_citations = set()
+    for name in CATALOGUE_ANSWERS:
+        text = GRAIN_ANSWER.with_name(f"{name}.csv").read_text(encoding="utf-8")
+        header, *rows = csv.reader(io.StringIO(text))
+        retained = rows
+        if name in generated_columns:
+            column = header.index(generated_columns[name])
+            retained = [row for row in rows if not from_addition(row[column])]
+            if name == "q44-sources":
+                source = header.index("source")
+                retired_citations = {row[source] for row in rows if from_addition(row[column])}
+                retained_citations = {row[source] for row in retained}
+        elif name == "q39b-meaning-dependents":
+            changed, relation, dependent = (header.index(label) for label in ("changed", "relation", "dependent"))
+            forward = {str(DS.isMeasureOf), str(DS.componentMeasure)}
+            retained = [
+                row for row in rows
+                if not (row[relation] in forward and from_addition(row[dependent])
+                        or row[relation] == str(DS.informsProcess) and from_addition(row[changed]))
+            ]
+        elif name == "q44b-evidence-priority":
+            source = header.index("source")
+            retired = retired_citations - retained_citations
+            retained = [row for row in rows if row[source] not in retired]
+        out[f"answer:{name}"] = b35.csv_text(header, retained) if len(retained) != len(rows) else text
+
+
+def extend_measure_answers(out, additions, graphs, links=None):
     """Extend the independent competency expectations from approved measure facts."""
     nature_query = "q13c-measure-natures"
     counts = {row["nature"]: int(row["measures"]) for row in rows_of(out[f"answer:{nature_query}"])}
@@ -477,8 +517,14 @@ def extend_measure_answers(out, additions, graphs):
         iri = str(b35.m_iri(notation))
         nature = measure["nature"]
         counts[nature] = counts.get(nature, 0) + 1
-        primary = measure["measuredProcess"]
-        informed = measure["informedProcesses"]
+        if links is None:
+            primary = measure["measuredProcess"]
+            informed = measure["informedProcesses"]
+        else:
+            primary, = [str(b35.p_iri(link["process"])) for link in links
+                        if link["notation"] == notation and link["link"] == "isMeasureOf"]
+            informed = [str(b35.p_iri(link["process"])) for link in links
+                        if link["notation"] == notation and link["link"] == "informsProcess" and link["process"]]
         if any(role["role"] == str(DS["measure-role/typical-kpi"]) for role in measure["roles"]):
             new_rows["q27b-typical-kpis"].append((notation, measure["direction"]))
             new_rows["q37a-typical-kpi-placement"].append((iri, str(DS.isMeasureOf), primary))
@@ -494,13 +540,13 @@ def extend_measure_answers(out, additions, graphs):
                 new_rows["q34b-measure-components"].append(
                     (notation, component.rsplit("/", 1)[-1], str(DS[f"component-role/{part['role']}"])))
                 dependents.append((component, str(DS.componentMeasure), iri, "definition"))
-        evidence_rows = measure["definitionEvidence"]
-        if len(evidence_rows) > 1:
-            new_rows["q44c-multiple-cited-sources"].append((iri, str(len(evidence_rows)), ""))
-        for evidence in evidence_rows:
-            source = evidence["source"]
-            owner = graphs[evidence["sourceOwner"]]
-            title = str(owner.value(URIRef(source), DCTERMS.title, any=False) or "")
+        cited = (sorted(map(str, graphs["kpi"].objects(URIRef(iri), DCTERMS.source))) if links is not None
+                 else [row["source"] for row in measure["definitionEvidence"]])
+        if len(cited) > 1:
+            new_rows["q44c-multiple-cited-sources"].append((iri, str(len(cited)), ""))
+        for source in cited:
+            titles = {str(title) for graph in graphs.values() for title in graph.objects(URIRef(source), DCTERMS.title)}
+            title, = titles
             new_rows["q44-sources"].append((iri, str(DCTERMS.source), source, title))
             if source not in cited_sources:
                 if priorities is None:
