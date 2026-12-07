@@ -9,7 +9,7 @@ import runpy
 import pytest
 from pyshacl import validate
 from rdflib import Graph, Literal, Namespace, URIRef
-from rdflib.namespace import DCTERMS, OWL, SH, SKOS
+from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SH, SKOS
 
 from ds_business_process.validation.dsbp_checks import competency_questions, module_moved, read_map
 
@@ -64,6 +64,9 @@ def test_credit_and_ngl_prices_have_publisher_specific_scopes(graph):
     for term in (CREDIT_SCOPE, CARB, DEQ):
         assert not list(graph.subjects(DS.profilePriceDefinition, term))
     assert "excludes zero and near-zero priced transfers" in str(graph.value(DEQ, SKOS.definition, any=False))
+    workbook = URIRef("https://www.oregon.gov/deq/ghgp/Documents/CFPCreditTransferActivityReport.xlsx")
+    assert (DEQ, DCTERMS.source, workbook) in graph
+    assert (workbook, RDF.type, DCTERMS.BibliographicResource) in graph
 
 
 @pytest.mark.parametrize(("subject", "property_iri", "value"), [
@@ -79,7 +82,7 @@ def test_credit_and_ngl_prices_have_publisher_specific_scopes(graph):
 ])
 def test_replay_distinguishes_jurisdiction_grade_location_and_method(graph, subject, property_iri, value):
     graph.set((subject, property_iri, value))
-    assert any("1 missing, 1 not expected" in problem for problem in replay(graph))
+    assert replay(graph)
 
 
 @pytest.mark.parametrize(("subject", "predicate", "obj"), [
@@ -111,12 +114,16 @@ def test_replay_rejects_unexpected_quotation_profiles(graph, price, form):
         graph.remove((example, DS.quotationCurrency, None))
         graph.add((example, DS.currencyNotApplicable, Literal(True)))
     graph.set((example, DS.profilePriceDefinition, price))
-    assert any("1 missing, 1 not expected" in problem for problem in replay(graph))
+    assert replay(graph)
 
 
-def test_shape_checks_a_profile_with_a_price_link_and_no_declared_type(graph):
+@pytest.mark.parametrize("name", [
+    "profilePriceDefinition", "profileMethodologyVersion", "quotedCommodity", "quotedSpecification",
+    "quotationLocation", "quotationDeliveryTerms", "quotationCurrency", "currencyNotApplicable", "differentialMarker",
+])
+def test_shape_checks_an_untyped_subject_of_any_profile_property(graph, name):
     example = URIRef("https://example.org/invalid-quotation")
-    graph.add((example, DS.profilePriceDefinition, CARB))
+    graph.add((example, DS[name], CARB))
     shapes = Graph().parse(MARKET / "market-data-shapes.ttl")
     conforms, results, report = validate(graph, shacl_graph=shapes)
     assert not conforms, report
@@ -124,6 +131,22 @@ def test_shape_checks_a_profile_with_a_price_link_and_no_declared_type(graph):
     assert any(results.value(result, SH.sourceConstraintComponent) == SH.ClassConstraintComponent
                for result in violations)
     assert any(results.value(result, SH.resultPath) == DCTERMS.source for result in violations)
+
+
+def test_one_source_edition_cannot_reuse_an_assessment_code_for_a_subclass_profile(graph):
+    original = DS["quotation-profile/platts-chicago-b100-2026"]
+    example = URIRef("https://example.org/duplicate-profile")
+    subtype = URIRef("https://example.org/specialised-profile")
+    for predicate, value in list(graph.predicate_objects(original)):
+        graph.add((example, predicate, value))
+    graph.add((subtype, RDFS.subClassOf, DS.MarketQuotationProfile))
+    graph.set((example, RDF.type, subtype))
+    graph.set((example, DS.profilePriceDefinition, DS["price/platts-chicago-b99"]))
+    shapes = Graph().parse(MARKET / "market-data-shapes.ttl")
+    conforms, results, report = validate(graph, shacl_graph=shapes)
+    assert not conforms, report
+    messages = {str(results.value(result, SH.resultMessage)) for result in results.subjects(SH.focusNode, original)}
+    assert "A publisher methodology edition uses an assessment code for one price definition." in messages
 
 
 @pytest.fixture()

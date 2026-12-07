@@ -422,7 +422,10 @@ shp:QuotationProfileMatchesObservation a sh:SPARQLConstraint ;
 shp:MarketQuotationProfile a sh:NodeShape ;
     sh:targetClass dsbp:MarketQuotationProfile ;
     sh:targetObjectsOf dsbp:quotationProfile ;
-    sh:targetSubjectsOf dsbp:profilePriceDefinition ;
+    sh:targetSubjectsOf dsbp:profilePriceDefinition, dsbp:profileMethodologyVersion,
+        dsbp:quotedCommodity, dsbp:quotedSpecification, dsbp:quotationLocation,
+        dsbp:quotationDeliveryTerms, dsbp:quotationCurrency, dsbp:currencyNotApplicable,
+        dsbp:differentialMarker ;
     sh:class dsbp:MarketQuotationProfile ;
     sh:nodeKind sh:IRI ;
     sh:closed true ;
@@ -466,10 +469,12 @@ shp:QuotationCodeIdentifiesPrice a sh:SPARQLConstraint ;
     sh:select """
         PREFIX dcterms: <http://purl.org/dc/terms/>
         PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+        PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
         SELECT $this WHERE {
             $this dcterms:source ?source ; dsbp:profileMethodologyVersion ?version ;
                 dcterms:identifier ?code ; dsbp:profilePriceDefinition ?price .
-            ?other a dsbp:MarketQuotationProfile ; dcterms:source ?source ;
+            ?other rdf:type/rdfs:subClassOf* dsbp:MarketQuotationProfile ; dcterms:source ?source ;
                 dsbp:profileMethodologyVersion ?version ; dcterms:identifier ?code ;
                 dsbp:profilePriceDefinition ?differentPrice .
             FILTER(?price != ?differentPrice)

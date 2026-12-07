@@ -1941,6 +1941,13 @@ dsbp:QuotedCommodities a skos:ConceptScheme ;
     dcterms:issued "2026-11-10"^^xsd:date ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
 
+<https://www.oregon.gov/deq/ghgp/Documents/CFPCreditTransferActivityReport.xlsx> a dcterms:BibliographicResource ;
+    dcterms:title "Monthly CFP Credit Transfer Report for October 2026"@en ;
+    dcterms:publisher "Oregon Department of Environmental Quality"@en ;
+    dcterms:hasVersion "October 2026 report"@en ;
+    dcterms:issued "2026-11-02"^^xsd:date ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
 <https://www.oregon.gov/deq/ghgp/cfp/pages/monthly-data.aspx> a dcterms:BibliographicResource ;
     dcterms:title "Monthly Credit Transaction Report"@en ;
     dcterms:publisher "Oregon Department of Environmental Quality"@en ;
@@ -1985,7 +1992,7 @@ dsbp:QuotedCommodities a skos:ConceptScheme ;
     skos:notation "oregon-deq-cfp-monthly-transfer-average" ;
     skos:inScheme dsbp:Series ;
     skos:topConceptOf dsbp:Series ;
-    dcterms:source <https://www.oregon.gov/deq/ghgp/cfp/pages/monthly-data.aspx> .
+    dcterms:source <https://www.oregon.gov/deq/ghgp/cfp/pages/monthly-data.aspx>, <https://www.oregon.gov/deq/ghgp/Documents/CFPCreditTransferActivityReport.xlsx> .
 
 <https://w3id.org/ds-bp/ontology/commodity/california-lcfs-credit> a skos:Concept ;
     skos:prefLabel "California LCFS credit"@en ;
