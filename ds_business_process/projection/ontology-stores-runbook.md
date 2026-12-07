@@ -110,9 +110,9 @@ replacement and reset commands compare the live dataset with the applicable
 verified selection before making changes.
 [Fuseki replacement](README.md#replace-a-release-in-the-dedicated-fuseki-dataset)
 · [Dedicated Neo4j inspection and reset](README.md#inspect-and-clear-a-dedicated-neo4j-database-after-approval)
+· [Neo4j reference replacement](README.md#replace-a-verified-neo4j-reference-copy-after-approval)
 
 The target runbook still needs verified Windows setup, sign-in and setup
-checks, the approved Enterprise load and replacement procedure, and
-recovery after an interrupted target update. The clean-environment replay
+checks, the first approved Enterprise load, and recovery verification in the target configuration. The clean-environment replay
 and owner-environment evidence are release requirements.
 [Open store procedures](../KNOWN-OPEN-ITEMS.md#store-and-deployment-gaps)

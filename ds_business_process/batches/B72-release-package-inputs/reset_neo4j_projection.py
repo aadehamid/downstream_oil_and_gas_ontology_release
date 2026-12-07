@@ -102,8 +102,8 @@ print(json.dumps(result))
 """
 
 
-def apply(scratch, request):
-    result = subprocess.run([sys.executable, "-I", "-B", "-c", WORKER, str(Path(__file__).resolve().parent)],
+def apply(scratch, request, *, worker=WORKER):
+    result = subprocess.run([sys.executable, "-I", "-B", "-c", worker, str(Path(__file__).resolve().parent)],
                             cwd=scratch, input=json.dumps(request), capture_output=True, text=True)
     try:
         report = json.loads(result.stdout)

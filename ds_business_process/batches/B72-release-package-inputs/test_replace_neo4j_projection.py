@@ -1,0 +1,135 @@
+"""Check the reviewed source and atomic target replacement boundaries."""
+
+from contextlib import contextmanager
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+import replace_neo4j_projection as replacement
+
+
+def inventory(tx, *callbacks):
+    return tx.inventory()
+
+
+class Graph:
+    def __init__(self):
+        self.database = {"id": "target", "name": "projection"}
+        self.content = "previous"
+        self.extra = 0
+        self.schema = "schema"
+        self.property = "tag copied from source"
+        self.calls = []
+
+    def inventory(self):
+        return {"databaseId": self.database["id"], "databaseName": self.database["name"],
+                "actualGraphHash": self.content, "nodes": 1, "relationships": 1,
+                "databaseContentSha256": self.content, "databaseSchemaSha256": self.schema,
+                "totalNodes": 1 + self.extra, "totalRelationships": 1}
+
+    def run(self, query, **kwargs):
+        if query.startswith("CALL db.info()"):
+            return SimpleNamespace(single=lambda strict: self.database)
+        self.calls.append(query)
+        if query == "write-edges":
+            self.content = "incoming"
+        return SimpleNamespace(consume=lambda: None)
+
+
+@pytest.fixture
+def selected(monkeypatch):
+    monkeypatch.setattr(replacement, "inventory", inventory)
+
+    def batches(tx, query, size):
+        assert size == 1000
+        if query == "nodes":
+            yield [{"uri": "example", "labels": ["Resource"], "props": {"graph": tx.property}}]
+        else:
+            yield [{"s": "example", "t": "REF", "o": "example", "props": {}}]
+
+    def normalize(nodes, edges):
+        return nodes, edges
+
+    copy = SimpleNamespace(batches=batches, NODES="nodes", EDGES="edges",
+                           WRITE_NODES="write-nodes", WRITE_EDGES="write-edges")
+    load = SimpleNamespace(canonical_dump=normalize, hash_graph=None, dump=None,
+                           graph_hash=lambda nodes, edges: "incoming")
+    graph = Graph()
+    inspection = {**graph.inventory(), "expectedGraphHash": "previous"}
+    incoming = {"databaseId": "source", "expectedGraphHash": "incoming"}
+    nodes, edges = replacement.resource_rows(graph, copy)
+    return graph, dict(inspection=inspection, incoming=incoming, name="projection", nodes=nodes, edges=edges,
+                       copy=copy, load=load)
+
+
+def test_atomic_replacement_writes_nodes_before_edges_and_can_repeat(selected):
+    graph, options = selected
+    assert replacement.replace(graph, **options)["changed"]
+    assert graph.calls == ["MATCH (node:Resource) DETACH DELETE node", "write-nodes", "write-edges"]
+    assert not replacement.replace(graph, **options)["changed"]
+    assert len(graph.calls) == 3
+
+
+@pytest.mark.parametrize("drift, message", [
+    ("identity", "same database"),
+    ("schema", "identity or schema"),
+    ("other-graph", "must hold only the reference projection"),
+    ("previous", "differs from the inspected previous release"),
+])
+def test_replacement_refuses_unknown_target_before_any_write(selected, drift, message):
+    graph, options = selected
+    if drift == "identity":
+        graph.database["id"] = "source"
+    elif drift == "schema":
+        graph.schema = "new-schema"
+    elif drift == "other-graph":
+        graph.extra = 1
+    else:
+        graph.content = "new-unrelated"
+    with pytest.raises(replacement.RefusedReset, match=message):
+        replacement.replace(graph, **options)
+    assert graph.calls == []
+
+
+def test_overwriting_only_a_module_tag_fails_the_exact_copy_comparison(selected):
+    graph, options = selected
+    graph.property = "different tag"
+    with pytest.raises(replacement.RefusedReset, match="failed verification"):
+        replacement.replace(graph, **options)
+    assert graph.calls[-1] == "write-edges"
+
+
+def test_source_check_verifies_the_database_identity_and_extracted_rows(selected):
+    graph, options = selected
+    args = dict(observation=options["incoming"], name="projection", copy=options["copy"], load=options["load"])
+    with pytest.raises(replacement.RefusedReset, match="source connection"):
+        replacement.source_rows(graph, **args)
+    graph.database["id"] = "source"
+    assert replacement.source_rows(graph, **args) == (options["nodes"], options["edges"])
+    options["load"].graph_hash = lambda *a: "drifted"
+    with pytest.raises(replacement.RefusedReset, match="source projection differs"):
+        replacement.source_rows(graph, **args)
+    assert graph.calls == []
+
+
+def test_file_plan_verifies_both_packages_before_any_live_inputs(monkeypatch, tmp_path):
+    selected = []
+
+    @contextmanager
+    def verify(*args, preview):
+        assert preview
+        selected.append(args[0])
+        yield tmp_path, b"manifest", b"report", str(args[0]), "_", {}
+
+    monkeypatch.setattr(replacement, "verified_selection", verify)
+    monkeypatch.setattr(replacement, "observe", lambda *a, **kw: {"sourceCommit": kw["commit"]})
+    monkeypatch.setattr(replacement, "apply", lambda *a, **kw: pytest.fail("Connected to Neo4j"))
+    current = (Path("incoming"), None, None, None)
+    previous = (Path("previous"), None, None, None)
+    result = replacement.run(current, previous, preview=True)
+    assert result == {"planned": True, "incoming": {"sourceCommit": "incoming"}, "previous": {"sourceCommit": "previous"}}
+    assert selected == [current[0], previous[0]]
+    with pytest.raises(ValueError, match="both logins and observations"):
+        replacement.run(current, previous, preview=True, target_login=Path("login"))
+    assert selected == [current[0], previous[0]]

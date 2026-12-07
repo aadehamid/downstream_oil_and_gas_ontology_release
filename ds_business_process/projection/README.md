@@ -268,6 +268,26 @@ uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigrap
 
 For a file-only check, keep `inspect`, replace the login option with `--plan` and add `--preview` for a marked preview. For an approved reset, change `inspect` to `reset` and add `--inspection "$inspection"` using the exact saved inspection. The server checks the database identity, full contents and schema in the same transaction that clears the database. The result records zero nodes and relationships and the preserved schema fingerprint. Repeating the same reset returns an empty result when the database identity and schema still match. After a connection failure, inspect the named database before retrying or reloading.
 
+### Replace a verified Neo4j reference copy after approval
+
+Keep the incoming and previous package indexes, offline projections and validated load reports. Run a [read-only check](#check-the-neo4j-projection-without-writing) on the verified incoming source and an [inspection](#inspect-and-clear-a-dedicated-neo4j-database-after-approval) on the target holding the previous package. Keep both results with the approved operation.
+
+The target must hold only the inspected reference graph. Preserve deployment inputs and use their reviewed overlay procedures to remove those records before inspecting a replacement target. Recheck and load the reviewed overlays for the new reference after a successful replacement. Keep other writers stopped through verification and use the deployment backup procedure before the change.
+
+Set the incoming variables as in the read-only check and the `previous_` variables to the same items for the package currently held by the target. The file-only plan verifies both packages and saved load reports. Add `--preview` when both are marked previews.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/replace_neo4j_projection.py
+uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 --with neo4j==6.4.1 python -B \
+    ds_business_process/batches/B72-release-package-inputs/replace_neo4j_projection.py \
+    --release-tree "$bundle" --index "$index" --projection "$output" --load-report "$load_report" \
+    --previous-release-tree "$previous_bundle" --previous-index "$previous_index" \
+    --previous-projection "$previous_output" --previous-load-report "$previous_load_report" --plan
+```
+
+After approval on issued packages, replace `--plan` with `--target-login "$target_login" --source-login "$source_login" --source-check "$source_check" --target-inspection "$target_inspection"`. Use the private logins and the two saved observations. The source is read in a read-only transaction. A single target transaction checks the prior content and database identity, replaces the reference graph, and compares the observed result with the incoming graph and its stored properties before committing. It keeps the target schema. Repeating a verified replacement makes no change.
+
+Keep the operation report and the fresh target check for the incoming release. A refusal returns 1, invalid inputs return 2, and an unconfirmed result returns 3. If a connection fails during the change, run the read-only target check for both releases. A confirmed incoming graph completes the change. A confirmed previous graph allows the same operation to be retried after checking the saved inspection. Use the deployment backup procedure if neither report matches.
+
 ## Rehearse the release in Fuseki
 
 Use the assembled package tree with its package index and matching staged skills receipt. Start with the Git checkout for the release, Python 3.11 or later, uv and Java 21 or later. Obtain the [Jena Fuseki 6.2.0 server jar](https://repo.maven.apache.org/maven2/org/apache/jena/jena-fuseki-server/6.2.0/jena-fuseki-server-6.2.0.jar) and keep it outside the checkout and package. The rehearsal verifies the jar's SHA-256 against the pinned value.
