@@ -22,17 +22,18 @@ import sys
 sys.path.insert(0, sys.argv[1])
 sys.path.insert(0, str(Path.cwd() / 'skills/ontology-to-lpg/scripts'))
 from load_verify import hash_graph
-from neo4j import GraphDatabase
+from neo4j import GraphDatabase, unit_of_work
 from neo4j_model_lifecycle import ModelRehearsalError, operate
 
 request = json.load(sys.stdin)
 login = request['login']
+transaction = unit_of_work(timeout=120)(operate)
 try:
     with GraphDatabase.driver(login['NEO4J_URI'], auth=(login['NEO4J_USERNAME'], login['NEO4J_PASSWORD']),
                               connection_timeout=5, max_transaction_retry_time=0) as driver:
         with driver.session(database=login['NEO4J_DATABASE']) as session:
             result = session.execute_write(
-                operate, request['action'], request['selection'], previous=request['previous'],
+                transaction, request['action'], request['selection'], previous=request['previous'],
                 database_id=request['database_id'], reference_hash=request['reference_hash'],
                 observe_reference=hash_graph)
 except ModelRehearsalError as error:
@@ -45,6 +46,14 @@ print(json.dumps(result))
 """
 
 
+class RefusedOperation(ValueError):
+    """The transaction declined the change."""
+
+
+class UnconfirmedOperation(RuntimeError):
+    """No committed outcome was returned by the worker."""
+
+
 def apply(scratch, request):
     result = subprocess.run([sys.executable, "-I", "-B", "-c", TRANSACTION, str(Path(__file__).resolve().parent)],
                             cwd=scratch, input=json.dumps(request), capture_output=True, text=True)
@@ -55,15 +64,20 @@ def apply(scratch, request):
     except ValueError:
         report = {}
     if result.returncode == 1 and isinstance(report.get("refused"), str):
-        raise ValueError(report["refused"])
+        raise RefusedOperation(report["refused"])
     if request["action"] == "reset":
         confirmed = (report.get("state") == "empty" and report.get("empty") is True
-                     and report.get("node_count") == report.get("edge_count") == 0)
+                     and report.get("inbound") is False and report.get("marker") is None
+                     and all(type(report.get(key)) is int and report[key] == 0
+                             for key in ("node_count", "edge_count")))
     else:
         confirmed = (report.get("state") == "current"
                      and matches_expectation(report, expectation(request["selection"])))
     if result.returncode or not confirmed or not isinstance(report.get("changed"), bool):
-        raise ValueError("Neo4j did not confirm the operation. Run a fresh read-only check before retrying.")
+        error_type = report.get("unverified")
+        diagnosis = f" ({error_type})" if isinstance(error_type, str) and error_type.isidentifier() else ""
+        raise UnconfirmedOperation(f"Neo4j did not confirm the operation{diagnosis}. "
+                                   "Run a fresh read-only check before retrying.")
     return report
 
 
@@ -122,6 +136,10 @@ def main():
                      model_dataset=args.model_dataset, model_sha256=args.model_sha256,
                      previous_dataset=args.previous_model_dataset, previous_sha256=args.previous_model_sha256,
                      login_path=args.login, check_report=args.reference_check, preview=args.preview)
+    except RefusedOperation as error:
+        parser.exit(1, f"{error}\n")
+    except UnconfirmedOperation as error:
+        parser.exit(3, f"{error}\n")
     except (OSError, ValueError, KeyError, TypeError, SyntaxError) as error:
         parser.exit(2, f"{error}\n")
     print(json.dumps(report, indent=2))

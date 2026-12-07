@@ -218,7 +218,7 @@ The check compares the live `:Resource` graph, including relationship endpoints 
 
 ### Operate a Logical Model overlay after approval
 
-Use this procedure for one Neo4j database at a time. Obtain an exclusive writer window for the database and take a backup under the site's recovery procedure. Save a fresh reference-only check using the procedure above. Use the verified release, projection and its load report from that check. Keep the backup, both model datasets when replacing, and the checks outside the release.
+Use this procedure for one Neo4j database at a time. Use the rehearsed Neo4j 2025.06.2 server, which supports dynamic labels and relationship types. Obtain an exclusive writer window for the database and take a backup under the site's recovery procedure. Save a fresh reference-only check using the procedure above. Use the verified release, projection and its load report from that check. Keep the backup, both model datasets when replacing, and the checks outside the release.
 
 Set `model_dataset` and `model_sha256` to the selected canonical N-Quads file and its reviewed SHA-256 digest. Use the command below for a first load. With `--plan`, it verifies the files and reports the intended selection without connecting. Add `--preview` only when planning against a marked preview.
 
@@ -229,15 +229,15 @@ uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigrap
     --model-dataset "$model_dataset" --model-sha256 "$model_sha256" --plan
 ```
 
-To apply the approved operation, use `--login "$write_login_file" --reference-check "$reference_check"` in place of `--plan`. Set `write_login_file` to the operator's private login file and `reference_check` to the saved reference-only observation. The command checks the live database identity and reference graph hash against that observation. It adds only the model overlay. Run the read-only check with the model arguments afterward and save the report.
+To apply the approved operation, use `--login "$write_login_file" --reference-check "$reference_check"` in place of `--plan`. Set `write_login_file` to the operator's private login file and `reference_check` to the saved reference-only observation. The command checks the live database identity and reference graph hash against that observation. The transaction changes only the model overlay and has a two-minute server timeout. After load or replacement, run the read-only check with the model arguments and retain a matching report. After reset, check with the removed model. Retain the report showing a matching reference graph and `modelOverlay.observed.empty` set to `true`. The check exits 1 because the removed model is absent.
 
 | Operation | Selection |
 | --- | --- |
 | `load` | Use the model to add. The overlay must be empty or already match that selection. |
-| `replace` | Use the new model. Append `--previous-model-dataset "$previous_model_dataset" --previous-model-sha256 "$previous_model_sha256"` for the exact model already present. |
+| `replace` | Use the new model. Append `--previous-model-dataset "$previous_model_dataset" --previous-model-sha256 "$previous_model_sha256"` for the exact model already present. Both datasets must use the same reference release. |
 | `reset` | Use the model to remove. The overlay must be empty or match that selection. |
 
-If the connection drops or the command cannot confirm the result, check the reference and model contents before retrying. A read-only check can compare the database with the old and new selections. If the old selection matches, retry with the same inputs. If the new selection matches, retain that check as evidence. For a reset, the model check should report an empty overlay. If neither selection matches after a failed replacement, keep the writer window and use the saved reports and the site backup to recover. A model operation refuses an unexpected graph and never deletes it to force a retry.
+The operation exits 0 when it confirms the outcome, 1 when the transaction refuses the change, 2 for invalid inputs, and 3 when the result is unconfirmed. If the connection drops or the command cannot confirm the result, check the reference and model contents before retrying. A read-only check can compare the database with the old and new selections. If the old selection matches, retry with the same inputs. If the new selection matches, retain that check as evidence. For a reset, the model check should report an empty overlay. If neither selection matches after a failed replacement, keep the writer window and use the saved reports and the site backup to recover. A model operation refuses an unexpected graph and never deletes it to force a retry.
 
 ## Rehearse the release in Fuseki
 

@@ -137,9 +137,8 @@ def test_shared_entities_keep_two_memberships_but_keys_are_scoped(source):
         add_model(export, second_layer, second, nodes, edges)
 
 
-def test_plan_checks_model_digest_and_emits_no_rows_on_cli_error(
-    source, package, rdfstore, tmp_path, monkeypatch, capsys,
-):
+@pytest.fixture
+def reviewed_model(source, rdfstore, tmp_path):
     graphs = ox.Dataset()
     for part, graph in zip(("export", "annotations"), source):
         for triple in ox.parse(graph.serialize(format="nt"), format=ox.RdfFormat.N_TRIPLES):
@@ -147,7 +146,11 @@ def test_plan_checks_model_digest_and_emits_no_rows_on_cli_error(
     raw = "".join(rdfstore.canonical_lines(graphs)).encode()
     model_file = tmp_path / "model.nq"
     model_file.write_bytes(raw)
-    digest = sha256(raw).hexdigest()
+    return model_file, sha256(raw).hexdigest()
+
+
+def test_plan_checks_model_digest_and_emits_no_rows_on_cli_error(reviewed_model, package, monkeypatch, capsys):
+    model_file, digest = reviewed_model
     result = plan(*package, model_file, digest, preview=True)
     assert (result["model_dataset_sha256"], len(result["nodes"]), len(result["edges"])) == (digest, 14, 20)
     assert result == plan(*package, model_file, digest, preview=True)

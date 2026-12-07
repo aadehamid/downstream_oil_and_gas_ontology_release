@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 import operate_neo4j_models as operator
+from test_project_logical_model import package, rdfstore, reviewed_model, source
 
 
 PLAN = {"source_commit": "reference", "model_dataset_sha256": "current",
@@ -93,5 +94,51 @@ def test_worker_refusal_or_ambiguous_result_never_reports_success(monkeypatch, t
     from types import SimpleNamespace
 
     monkeypatch.setattr(operator.subprocess, "run", lambda *a, **kw: SimpleNamespace(returncode=code, stdout=output))
-    with pytest.raises(ValueError, match=expected):
+    exception = operator.RefusedOperation if code == 1 else operator.UnconfirmedOperation
+    with pytest.raises(exception, match=expected):
         operator.apply(tmp_path, {"action": "load", "selection": PLAN})
+
+
+def test_isolated_worker_accepts_a_real_model_plan_and_refuses_a_wrong_database(package, reviewed_model, tmp_path):
+    selected = operator.plan(*package, *reviewed_model, preview=True)
+    scratch = tmp_path / "projection-worker"
+    scripts = scratch / "skills/ontology-to-lpg/scripts"
+    scripts.mkdir(parents=True)
+    (scripts / "load_verify.py").write_text(
+        'def hash_graph(tx):\n'
+        '    return "verified-reference-hash", 1, 1, 0\n'
+    )
+    (scripts / "neo4j.py").write_text(
+        'from contextlib import nullcontext\n'
+        'from types import SimpleNamespace\n'
+        'def unit_of_work(*, timeout):\n'
+        '    assert timeout == 120\n'
+        '    return lambda callback: callback\n'
+        'class Transaction:\n'
+        '    def run(self, query):\n'
+        '        if query == "CALL db.info() YIELD id RETURN id":\n'
+        '            return SimpleNamespace(single=lambda strict: {"id":"checked-id"})\n'
+        '        from neo4j_model_lifecycle import READ_MARKERS, READ_NODES, READ_EDGES\n'
+        '        assert query in (READ_MARKERS, READ_NODES, READ_EDGES)\n'
+        '        return SimpleNamespace(data=list)\n'
+        'class Session:\n'
+        '    def execute_write(self, callback, *args, **kwargs):\n'
+        '        return callback(Transaction(), *args, **kwargs)\n'
+        'class GraphDatabase:\n'
+        '    @staticmethod\n'
+        '    def driver(address, *, auth, connection_timeout, max_transaction_retry_time):\n'
+        '        assert (address, auth) == ("bolt://127.0.0.1:7687", ("test","discard-this"))\n'
+        '        def session(*, database):\n'
+        '            assert database == "verified-graph"\n'
+        '            return nullcontext(Session())\n'
+        '        return nullcontext(SimpleNamespace(session=session))\n'
+    )
+    login = {"NEO4J_URI": "bolt://127.0.0.1:7687", "NEO4J_USERNAME": "test",
+             "NEO4J_PASSWORD": "discard-this", "NEO4J_DATABASE": "verified-graph"}
+    inputs = {"login": login, "database_id": "checked-id", "reference_hash": "verified-reference-hash",
+              "action": "reset", "selection": selected, "previous": None}
+    report = operator.apply(scratch, inputs)
+    assert report["state"] == "empty" and report["changed"] is False
+    assert "discard-this" not in json.dumps(report)
+    with pytest.raises(operator.RefusedOperation, match="database identity differs"):
+        operator.apply(scratch, dict(inputs, database_id="different-id"))
