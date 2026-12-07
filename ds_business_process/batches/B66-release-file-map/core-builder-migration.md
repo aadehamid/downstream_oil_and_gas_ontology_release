@@ -10,7 +10,10 @@ and the `businessDomain` property. Original citations remain at their
 protected 1.2 paths. The working Core uses updated historical citation
 wording where needed. The [package audit](test_b66_release_file_map.py)
 rebuilds the expected graph from the working source and refuses a resealed
-package that omits a source fact.
+package that omits a required source fact. Core staging keeps both historical
+annotations and uses their SHACL rules for language-tagged values under
+DSBP-DEC-0210. The staging test accounts for the two former RDF range
+assertions.
 
 | Earlier template step | Current procedure |
 | --- | --- |

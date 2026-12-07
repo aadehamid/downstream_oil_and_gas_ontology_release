@@ -10,13 +10,14 @@ import json
 import os
 from pathlib import Path
 import re
+import runpy
 import subprocess
 import sys
 from zipfile import ZipFile
 
 import pytest
 from rdflib import Graph, Literal, Namespace, URIRef
-from rdflib.namespace import DCTERMS, OWL, RDF, SKOS
+from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS
 
 DCAT = Namespace("http://www.w3.org/ns/dcat#")
 
@@ -1740,11 +1741,20 @@ def test_core_vocabulary_is_retained_from_the_protected_release():
     assert len(set(successors.values())) == len(vocabulary_terms)
 
     core = Graph().parse(builder.PROJECT / "ontology/core/core.ttl")
-    for term in vocabulary_terms:
-        assert set(released.objects(term, RDF.type))
-        for predicate, value in released.predicate_objects(term):
-            if predicate != DCTERMS.bibliographicCitation:
-                assert (successors[term], successors.get(predicate, predicate), successors.get(value, value)) in core
+    assert all((term, RDF.type, None) in released for term in vocabulary_terms)
+    expected = {
+        (successors[term], successors.get(predicate, predicate), successors.get(value, value))
+        for term in vocabulary_terms for predicate, value in released.predicate_objects(term)
+        if predicate != DCTERMS.bibliographicCitation
+    }
+    assert expected <= set(core)
+    stage = runpy.run_path(str(builder.REPO / builder.CORE_STAGE))["prepare_core"]
+    staged = stage(core)
+    neutral = Namespace("https://w3id.org/ds-bp/ontology/")
+    revised_ranges = {
+        (neutral[name], RDFS.range, RDF.langString) for name in ("plannedChildNote", "priorPreferredLabel")
+    }
+    assert expected - set(staged) == revised_ranges
 
     legacy_property = URIRef("https://w3id.org/mpc/ontology/modules/core/responsibleDomain")
     provisional, = vocabulary.objects(legacy_property, SKOS.definition)
