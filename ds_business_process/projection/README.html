@@ -173,6 +173,7 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
 <li class="l2"><a href="#rehearse-databricks-row-encoding-offline">Rehearse Databricks row encoding offline</a></li>
 <li class="l3"><a href="#first-databricks-load">First Databricks load</a></li>
 <li class="l3"><a href="#check-replace-or-reset-the-databricks-table">Check, replace or reset the Databricks table</a></li>
+<li class="l3"><a href="#collect-deployment-metadata-and-lineage">Collect deployment metadata and lineage</a></li>
 <li class="l2"><a href="#compare-the-store-check-reports">Compare the store check reports</a></li>
         </ul>
       </details>
@@ -343,6 +344,10 @@ passed, report = reset_verified(spark, Path(bundle), Path(index), target_table)
 print(json.dumps(report, indent=2))
 if not passed:
     raise RuntimeError("The Databricks table still contains rows.")</code></pre>
+<h3 id="collect-deployment-metadata-and-lineage">Collect deployment metadata and lineage<a class="hl" href="#collect-deployment-metadata-and-lineage" aria-label="Link to this section">#</a></h3>
+<p>Use the same source checkout with a Spark session that has read access to the two Unity Catalog information-schema views and the table and column lineage system tables. Import <code>discover</code> from <code>discover_databricks.py</code> and call <code>discover(spark, schemas)</code> with a list of explicit <code>catalog.schema</code> pairs. Save the returned dictionary as JSON outside the reference bundle. The collector reads metadata and lineage through parameterized SQL. <a href="https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-parameter-marker">Databricks parameters</a> · <a href="https://docs.databricks.com/aws/en/sql/language-manual/information-schema/tables">Inventory tables</a> · <a href="https://docs.databricks.com/aws/en/admin/system-tables/lineage">Lineage system tables</a></p>
+<p>The report retains each observed spelling and column position. Table lineage records the latest reported event for each observed source and target pair. The timestamp is in microseconds from the UTC epoch. Associated entity IDs keep their workspace, kind and spelling. Column lineage keeps the reported column names, including earlier names. Review that evidence before treating a name change as a rename. <a href="https://docs.databricks.com/aws/en/sql/language-manual/information-schema/columns">Column positions</a> · <a href="https://docs.databricks.com/aws/en/sql/language-manual/functions/unix_micros">Timestamp conversion</a></p>
+<p>Retain the requested scope with the report. Each query observes what the session can read at the time it runs. Use the <a href="../KNOWN-OPEN-ITEMS.html#checks-for-the-target-deployment-tools">remaining deployment checks</a> for view definitions, builder records, measure proposals and correction review.</p>
 <h2 id="compare-the-store-check-reports">Compare the store check reports<a class="hl" href="#compare-the-store-check-reports" aria-label="Link to this section">#</a></h2>
 <p>After approval and load, save a read-only check report from each Neo4j database, the Fuseki dataset and the Databricks notebook. Use the same selected package for all four checks. The report comparison verifies the RDF hash and named graph counts, or the projection graph hash linked to the verified load report. It requires separate Neo4j database identities. A plan, load message or matching total alone cannot replace a check report.</p>
 <p>Set <code>neo4j_source_report</code>, <code>neo4j_copy_report</code>, <code>fuseki_report</code> and <code>databricks_report</code> to the four saved check results. Use the same <code>bundle</code>, <code>index</code>, <code>output</code> and <code>load_report</code> as the Neo4j check.</p>

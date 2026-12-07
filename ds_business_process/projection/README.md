@@ -340,6 +340,14 @@ if not passed:
 ```
 
 
+### Collect deployment metadata and lineage
+
+Use the same source checkout with a Spark session that has read access to the two Unity Catalog information-schema views and the table and column lineage system tables. Import `discover` from `discover_databricks.py` and call `discover(spark, schemas)` with a list of explicit `catalog.schema` pairs. Save the returned dictionary as JSON outside the reference bundle. The collector reads metadata and lineage through parameterized SQL. [Databricks parameters](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-parameter-marker) · [Inventory tables](https://docs.databricks.com/aws/en/sql/language-manual/information-schema/tables) · [Lineage system tables](https://docs.databricks.com/aws/en/admin/system-tables/lineage)
+
+The report retains each observed spelling and column position. Table lineage records the latest reported event for each observed source and target pair. The timestamp is in microseconds from the UTC epoch. Associated entity IDs keep their workspace, kind and spelling. Column lineage keeps the reported column names, including earlier names. Review that evidence before treating a name change as a rename. [Column positions](https://docs.databricks.com/aws/en/sql/language-manual/information-schema/columns) · [Timestamp conversion](https://docs.databricks.com/aws/en/sql/language-manual/functions/unix_micros)
+
+Retain the requested scope with the report. Each query observes what the session can read at the time it runs. Use the [remaining deployment checks](../KNOWN-OPEN-ITEMS.md#checks-for-the-target-deployment-tools) for view definitions, builder records, measure proposals and correction review.
+
 ## Compare the store check reports
 
 After approval and load, save a read-only check report from each Neo4j database, the Fuseki dataset and the Databricks notebook. Use the same selected package for all four checks. The report comparison verifies the RDF hash and named graph counts, or the projection graph hash linked to the verified load report. It requires separate Neo4j database identities. A plan, load message or matching total alone cannot replace a check report.
