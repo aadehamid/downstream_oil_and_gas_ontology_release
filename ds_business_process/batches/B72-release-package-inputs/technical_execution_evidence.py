@@ -6,7 +6,7 @@ from urllib.parse import quote
 from rdflib import Literal
 from rdflib.namespace import DCTERMS, PROV, RDF, RDFS, SKOS, XSD
 
-from technical_deployment_mapping import DS, observed_asset, reference_iri
+from technical_deployment_mapping import BUILDER_ID, DS, observed_asset, reference_iri, string_rows
 
 
 COMPLETED = DS["run-status/completed"]
@@ -29,6 +29,14 @@ def index_records(runtime, family, deployment):
     ):
         raise ValueError(f"Runtime {family} records must have the required profile fields.")
     for row in rows:
+        for key, value in row.items():
+            if key == "builder":
+                string_rows([value], set(BUILDER_ID), "runtime builder")
+            elif key == "outputs":
+                if not isinstance(value, list) or any(not isinstance(item, str) or not item.strip() for item in value):
+                    raise ValueError("Recorded run outputs must be a list of version IDs.")
+            elif not isinstance(value, str) or not value.strip():
+                raise ValueError(f"Runtime {family} records require a nonempty string in {key}.")
         identifier = row["id"]
         if not isinstance(identifier, str) or not identifier.strip() or identifier in records:
             raise ValueError(f"Each runtime {family} record needs a unique ID.")
@@ -87,8 +95,6 @@ def add_runtime(runtime, assets, plans, reference, deployment, graph):
         graph.add((association, RDF.type, PROV.Association))
         graph.add((association, PROV.hadPlan, plan))
         outputs = row.get("outputs", [])
-        if not isinstance(outputs, list):
-            raise ValueError("Recorded run outputs must be a list of version IDs.")
         for identifier in outputs:
             version = required_record(versions, identifier, "output version")
             if version in generated:

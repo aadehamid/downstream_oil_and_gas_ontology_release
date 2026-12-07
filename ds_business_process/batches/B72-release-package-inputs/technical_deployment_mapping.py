@@ -85,21 +85,33 @@ def reference_iri(value, reference):
 
 
 def approved_design(value, selection):
-    reference = selection.graph
-    design = reference_iri(value, reference)
+    design = reference_iri(value, selection.graph)
+    evidence = (selection.graph,)
     if selection.design_graph is not None and (design, None, None) in selection.design_graph:
-        reference = reference + selection.design_graph
-        reference_iri(value, reference)
-    if (design, RDF.type, DPROD.DataProduct) in reference:
-        return design
-    products = set(reference.objects(design, DCTERMS.isPartOf))
-    for predicate, kind in ((DPROD.outputDataset, DCAT.Dataset), (DPROD.outputPort, DCAT.DataService)):
-        if (design, RDF.type, kind) in reference:
-            products.update(reference.subjects(predicate, design))
-    if not any((product, RDF.type, DPROD.DataProduct) in reference
-               and (product, OWL.deprecated, Literal(True)) not in reference for product in products):
+        reference_iri(value, selection.design_graph)
+        evidence += (selection.design_graph,)
+    products = set()
+    for source in evidence:
+        if (design, RDF.type, DPROD.DataProduct) in source:
+            products.add(design)
+        products.update(source.objects(design, DCTERMS.isPartOf))
+        for predicate, kind in ((DPROD.outputDataset, DCAT.Dataset), (DPROD.outputPort, DCAT.DataService)):
+            if (design, RDF.type, kind) in source:
+                products.update(source.subjects(predicate, design))
+    if not any(any((product, RDF.type, DPROD.DataProduct) in source for source in evidence)
+               and not any((product, OWL.deprecated, Literal(True)) in source for source in evidence)
+               for product in products):
         raise ValueError(f"The selected reference contains no active product for design {design}.")
     return design
+
+
+def string_rows(rows, fields, family):
+    if not isinstance(rows, list) or any(
+        not isinstance(row, dict) or set(row) != fields
+        or any(not isinstance(value, str) or not value.strip() for value in row.values()) for row in rows
+    ):
+        raise ValueError(f"Reviewed {family} records require only these string fields: {', '.join(sorted(fields))}.")
+    return rows
 
 
 def observed_asset(assets, value):
@@ -195,17 +207,18 @@ def add_layers(profile, assets, reference, deployment, graph):
     scheme = deployment["profile/layers"]
     graph.add((scheme, RDF.type, SKOS.ConceptScheme))
     layers = {}
-    for record in profile.get("concepts", []):
+    for record in string_rows(profile.get("concepts", []), {"id", "label"}, "layer concepts"):
         key, label = record["id"], record["label"]
-        if not all(isinstance(value, str) and value.strip() for value in (key, label)) or key in layers:
-            raise ValueError("A reviewed layer requires a unique ID and label.")
+        if key in layers:
+            raise ValueError("A reviewed layer requires a unique ID.")
         layer = deployment[f"profile/layer/{quote(key, safe='')}"]
         layers[key] = layer
         graph.add((layer, RDF.type, SKOS.Concept))
         graph.add((layer, SKOS.inScheme, scheme))
         graph.add((layer, SKOS.prefLabel, Literal(label)))
     for family, predicate in (("actual", "actualLayer"), ("declared", "declaredLayer")):
-        for row in profile.get(family, []):
+        key = "asset" if family == "actual" else "design"
+        for row in string_rows(profile.get(family, []), {key, "layer"}, f"{family} layers"):
             subject = (observed_asset(assets, row["asset"]) if family == "actual"
                        else approved_design(row["design"], reference))
             if row["layer"] not in layers:
@@ -236,12 +249,7 @@ def apply_mapping(mapping, discovery_digest, reference, report, readings, assets
                        "layers", "runtime", *FIELDS}:
         raise ValueError("The reviewed mapping contains an unknown field.")
     for family, fields in FIELDS.items():
-        rows = mapping.get(family, [])
-        if not isinstance(rows, list) or any(
-            not isinstance(row, dict) or set(row) != fields
-            or any(not isinstance(value, str) or not value.strip() for value in row.values()) for row in rows
-        ):
-            raise ValueError(f"Reviewed {family} records require only these string fields: {', '.join(sorted(fields))}.")
+        string_rows(mapping.get(family, []), fields, family)
     graph.add((capture, deployment["profile/referenceCommit"], Literal(reference.commit)))
     graph.add((capture, deployment["profile/referenceSha256"], Literal(reference.digest)))
     if reference.design_digest is not None:

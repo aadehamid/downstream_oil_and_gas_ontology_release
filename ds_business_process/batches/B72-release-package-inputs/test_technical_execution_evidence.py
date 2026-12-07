@@ -69,7 +69,7 @@ def test_reviewed_runtime_replays_layers_refresh_and_reported_lineage(recorded):
 @pytest.mark.parametrize(("family", "field", "value", "message"), [
     ("runs", "outputs", ["missing"], "unrecorded output version"),
     ("runs", "ended_at", "2026-01-02T02:30:00", "explicit UTC offset"),
-    ("runs", "ended_at", None, "recorded end time"),
+    ("runs", "ended_at", None, "nonempty string"),
     ("runs", "status", str(PASS), "must belong to"),
     ("derivations", "output", "input-1", "generating run"),
     ("derivations", "input", "output-1", "contain a cycle"),
@@ -79,4 +79,31 @@ def test_runtime_reports_fail_closed_on_unproven_links(recorded, family, field, 
     raw, reviewed, reference = recorded
     reviewed["runtime"][family][0][field] = value
     with pytest.raises(ValueError, match=message):
+        export(raw, str(DEPLOY), mapping_raw=json.dumps(reviewed).encode(), reference=reference)
+
+
+@pytest.mark.parametrize(("family", "field", "value"), [
+    ("concepts", "id", ["not a layer"]),
+    ("actual", "layer", {"unsupported": "scheme"}),
+    ("declared", "unexpected", "unknown field"),
+])
+def test_malformed_layer_rows_are_refused(recorded, family, field, value):
+    raw, reviewed, reference = recorded
+    reviewed["layers"][family][0][field] = value
+    with pytest.raises(ValueError, match="records require only these string fields"):
+        export(raw, str(DEPLOY), mapping_raw=json.dumps(reviewed).encode(), reference=reference)
+
+
+@pytest.mark.parametrize(("family", "field", "value"), [
+    ("runs", "outputs", [["missing"]]),
+    ("runs", "builder", {"workspace": "name"}),
+    ("runs", "ended_at", 5),
+    ("derivations", "run", ["malformed"]),
+    ("observations", "observed_at", 5),
+    ("reports", "measure", ["malformed"]),
+])
+def test_malformed_runtime_values_are_refused(recorded, family, field, value):
+    raw, reviewed, reference = recorded
+    reviewed["runtime"][family][0][field] = value
+    with pytest.raises(ValueError, match="runtime builder|list of version IDs|nonempty string"):
         export(raw, str(DEPLOY), mapping_raw=json.dumps(reviewed).encode(), reference=reference)

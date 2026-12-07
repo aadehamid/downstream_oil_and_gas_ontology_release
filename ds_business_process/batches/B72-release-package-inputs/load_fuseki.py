@@ -191,14 +191,18 @@ def read_model_dataset(path, expected_hash, rdfstore):
     return dataset
 
 
-def with_model_graphs(reference, models, rdfstore):
-    if set(rdfstore.named_graphs(reference)) & set(rdfstore.named_graphs(models)):
-        raise ValueError("Model graph names must be separate from the reference package.")
+def with_named_overlay(reference, overlay, rdfstore, *, label):
+    if set(rdfstore.named_graphs(reference)) & set(rdfstore.named_graphs(overlay)):
+        raise ValueError(f"{label.capitalize()} graph names must be separate from the reference package.")
     dataset = ox.Dataset(reference)
-    for quad in models:
-        dataset.add(ox.Quad(rdfstore.apart(quad.subject, "model"), quad.predicate,
-                            rdfstore.apart(quad.object, "model"), quad.graph_name))
+    for quad in overlay:
+        dataset.add(ox.Quad(rdfstore.apart(quad.subject, label), quad.predicate,
+                            rdfstore.apart(quad.object, label), quad.graph_name))
     return dataset
+
+
+def with_model_graphs(reference, models, rdfstore):
+    return with_named_overlay(reference, models, rdfstore, label="model")
 
 
 def append_model_dataset(reference, rdfstore, model_dataset, model_sha256):
@@ -210,30 +214,34 @@ def append_model_dataset(reference, rdfstore, model_dataset, model_sha256):
     return with_model_graphs(reference, models, rdfstore)
 
 
-def operate_model_graphs(store, reference, models, action, rdfstore, *, previous=None):
+def operate_overlay_graphs(store, reference, overlay, action, rdfstore, *, label, previous=None):
     if action not in ACTIONS or (action == "replace") != (previous is not None):
-        raise ValueError("Supply a verified previous model dataset only for replacement.")
-    with_models = with_model_graphs(reference, models, rdfstore)
-    desired = reference if action == "reset" else with_models
+        raise ValueError(f"Supply a verified previous {label} dataset only for replacement.")
+    with_overlay = with_named_overlay(reference, overlay, rdfstore, label=label)
+    desired = reference if action == "reset" else with_overlay
     actual = store.export()
     equal, report = rdfstore.compare(desired, actual)
     if action == "check" or equal:
         return equal, dict(report, published=False)
 
     if action == "replace":
-        before = with_model_graphs(reference, previous, rdfstore)
+        before = with_named_overlay(reference, previous, rdfstore, label=label)
     else:
-        before = with_models if action == "reset" else reference
+        before = with_overlay if action == "reset" else reference
     same, _ = rdfstore.compare(before, actual)
     if not same:
-        raise ValueError("The dataset differs from the verified starting selection. No model graph changed.")
+        raise ValueError(f"The dataset differs from the verified starting selection. No {label} graph changed.")
 
-    remove, add = ox.Dataset() if previous is None else previous, models
+    remove, add = ox.Dataset() if previous is None else previous, overlay
     if action == "reset":
-        remove, add = models, ox.Dataset()
+        remove, add = overlay, ox.Dataset()
     update_named_graphs(store, remove, add, rdfstore)
     passed, report = rdfstore.compare(desired, store.export())
     return passed, dict(report, published=True)
+
+
+def operate_model_graphs(store, reference, models, action, rdfstore, *, previous=None):
+    return operate_overlay_graphs(store, reference, models, action, rdfstore, label="model", previous=previous)
 
 
 def main():

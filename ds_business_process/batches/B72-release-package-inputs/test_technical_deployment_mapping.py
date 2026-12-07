@@ -5,7 +5,7 @@ import json
 
 import pyoxigraph as ox
 import pytest
-from rdflib import Graph, Literal, URIRef
+from rdflib import Dataset, Graph, Literal, URIRef
 from rdflib.namespace import DCAT, DCTERMS, OWL, PROV, RDF
 
 import technical_deployment_mapping as mapping
@@ -151,9 +151,9 @@ def test_mapping_rejects_wrong_row_fields(approved, malformed):
 
 def test_deployment_member_can_resolve_to_a_reference_product(approved):
     raw, reviewed, selection = approved
-    reference_graph = Graph()
-    reference_graph.add((PRODUCT, RDF.type, mapping.DPROD.DataProduct))
-    reference_graph.add((MEASURE, RDF.type, DS.MeasureDefinition))
+    reference_graph = Dataset(default_union=True)
+    reference_graph.graph(URIRef("https://example.org/reference/graph")).add((PRODUCT, RDF.type, mapping.DPROD.DataProduct))
+    reference_graph.graph(URIRef("https://example.org/reference/measures")).add((MEASURE, RDF.type, DS.MeasureDefinition))
     local_graph = Graph()
     local_graph.add((DESIGN, DCTERMS.isPartOf, PRODUCT))
     reference = mapping.Reference(selection.commit, selection.digest, reference_graph, "design-digest", local_graph)

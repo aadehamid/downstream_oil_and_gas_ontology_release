@@ -77,3 +77,28 @@ Add a `runtime` object when reviewed records identify exact versions, runs or ch
 | `reports` | `id`, reported `version`, and the exact reference `measure` IRI. |
 
 Only list derivations the underlying record establishes. A run can generate several versions without every input contributing to every output. The export checks the recorded derivation against the generating run, then emits the qualified version link. The layer, refresh and measure-lineage questions read these explicit assertions. [PROV-O derivation and generation](https://www.w3.org/TR/prov-o/#wasDerivedFrom) · [Technical Graph replay examples](../../batches/B62-technical-graph/README.md)
+
+
+## Rehearse the Technical Graph in RDF stores
+
+Use the export with a reviewed mapping. Set `technical_dataset` to its N-Quads file and `technical_sha256` to the reviewed file digest. Use the same reference tree and index as the export. The command checks the reference binding, the named graph and the Technical Graph shapes against that package. A marked preview is for rehearsal.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/technical_rdf_stores.py
+uv run --no-project --with rdflib==7.6.0 --with pyoxigraph==0.5.13 --with sqlglot==30.31.0 --with pyyaml==6.0.3 --with pyshacl==0.40.2 python -B \
+    ds_business_process/batches/B72-release-package-inputs/technical_rdf_stores.py load \
+    --release-tree "$bundle" --index "$index" --technical-dataset "$technical_dataset" \
+    --technical-sha256 "$technical_sha256" --plan
+```
+
+The file-only plan encodes the selected RDF into Databricks row format, reads it back and compares graph hashes and counts. Add `--preview` for a marked preview. If the reference selection has a fixed Logical Model overlay, supply its `--model-dataset` and reviewed `--model-sha256` in every Technical Graph operation.
+
+For a [disposable Fuseki rehearsal](../../projection/README.md#rehearse-the-release-in-fuseki), load the indexed reference and the fixed model overlay first. Use `--dataset "$dataset"` in place of `--plan`, with `dataset` set to the disposable loopback URL. Use the owner's approved procedure before connecting to a target. Keep exclusive write access during the comparison and update.
+
+| Action | Required state and inputs |
+| --- | --- |
+| `load` | Use the reviewed graph. The dataset must match the fixed base or already contain the exact selected graph. |
+| `check` | Use the reviewed graph. The check compares live content with the base and selected overlay. |
+| `replace` | Use the new reviewed graph and add `--previous-technical-dataset` and `--previous-technical-sha256` for the exact overlay already present in the same deployment. |
+| `reset` | Use the graph to remove. The result retains the exact reference and fixed Logical Model graphs. |
+
+Save the reports for the live load, check, replacement and reset. If a check fails, compare content with the expected selection before repeating a write. Keep the deployment design file alongside the evidence for design and accountability queries. [Fuseki Graph Store Protocol](https://jena.apache.org/documentation/fuseki2/fuseki-config-endpoint.html)

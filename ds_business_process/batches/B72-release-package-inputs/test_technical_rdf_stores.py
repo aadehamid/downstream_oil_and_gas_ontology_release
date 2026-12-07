@@ -1,0 +1,80 @@
+"""Verify Technical Graph identity, SHACL and RDF row round trips before a store operation."""
+
+from hashlib import sha256
+import json
+from pathlib import Path
+
+import pyoxigraph as ox
+import pytest
+from rdflib import URIRef
+from rdflib.namespace import DCTERMS
+
+from export_technical_discovery import export
+from technical_rdf_stores import MODULE_NAMESPACE, read_technical_dataset, rehearse_rows
+from test_load_fuseki import rdfstore
+from test_technical_execution_evidence import recorded
+from test_technical_deployment_mapping import approved
+from test_export_technical_discovery import DEPLOY, observation_graph
+from technical_deployment_mapping import Reference
+
+TECH = Path(__file__).resolve().parents[2] / "ontology/technical-graph"
+SHAPES = ox.NamedNode(f"{MODULE_NAMESPACE}technical-graph/1.0.0-rc.2/shapes")
+
+
+@pytest.fixture
+def selection(recorded, rdfstore, tmp_path):
+    raw, reviewed, reference = recorded
+    context = ox.NamedNode(f"{MODULE_NAMESPACE}technical-graph/1.0.0-rc.2")
+    dataset = ox.Dataset(ox.Quad(triple.subject, triple.predicate, triple.object, context)
+                         for triple in ox.parse(reference.graph.serialize(format="nt"), format=ox.RdfFormat.N_TRIPLES))
+    for triple in ox.parse(path=TECH / "technical-graph-shapes.ttl", format=ox.RdfFormat.TURTLE):
+        dataset.add(ox.Quad(triple.subject, triple.predicate, triple.object, SHAPES))
+    digest = rdfstore.dataset_hash(dataset)
+    reviewed["reference_sha256"] = digest
+    selected = Reference(reference.commit, digest, reference.graph, reference.design_digest)
+    content = export(raw, str(DEPLOY), mapping_raw=json.dumps(reviewed).encode(), reference=selected)
+    path = tmp_path / "technical.nq"
+    path.write_bytes(content)
+    return path, digest, dataset, reference.commit, rdfstore
+
+
+def checked(path, dataset, commit, rdfstore):
+    return read_technical_dataset(path, sha256(path.read_bytes()).hexdigest(), dataset, commit, rdfstore)
+
+
+def rewrite(path, graph):
+    context = ox.NamedNode(graph.identifier)
+    triples = ox.parse(graph.serialize(format="nt"), format=ox.RdfFormat.N_TRIPLES)
+    quads = (ox.Quad(row.subject, row.predicate, row.object, context) for row in triples)
+    path.write_bytes(b"".join(sorted(ox.serialize(quads, format=ox.RdfFormat.N_QUADS).splitlines(keepends=True))))
+
+
+def test_technical_graph_round_trips_with_exact_shacl_profile(selection):
+    path, _, dataset, commit, rdfstore = selection
+    overlay = checked(path, dataset, commit, rdfstore)
+    result = rehearse_rows(overlay, rdfstore)
+    assert result["passed"] and result["row_count"] == len(overlay) > 90
+
+
+def test_rejects_valid_hash_for_the_wrong_reference_selection(selection):
+    path, _, dataset, _, rdfstore = selection
+    with pytest.raises(ValueError, match="bound to a different reference"):
+        checked(path, dataset, "wrong source commit", rdfstore)
+
+
+def test_rejects_content_that_breaks_selected_shapes_even_when_hash_is_current(selection):
+    path, _, dataset, commit, rdfstore = selection
+    graph = observation_graph(path.read_bytes())
+    graph.remove((DEPLOY["runtime/runs/run-1"], URIRef("http://www.w3.org/ns/prov#endedAtTime"), None))
+    rewrite(path, graph)
+    with pytest.raises(ValueError, match="does not conform"):
+        checked(path, dataset, commit, rdfstore)
+
+
+def test_rejects_outside_namespace_assertions_even_with_current_hash(selection):
+    path, _, dataset, commit, rdfstore = selection
+    graph = observation_graph(path.read_bytes())
+    graph.add((URIRef("https://example.org/outside"), DCTERMS.replaces, URIRef("https://example.org/target")))
+    rewrite(path, graph)
+    with pytest.raises(ValueError, match="outside the deployment namespace"):
+        checked(path, dataset, commit, rdfstore)
