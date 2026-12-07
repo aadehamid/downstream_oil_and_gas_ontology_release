@@ -25,7 +25,9 @@ def neo4j_result(report, expected):
     expected_identity = {key: expected[key] for key in ("sourceCommit", "loadReportSha256", "expectedGraphHash")}
     if any(report.get(key) != value for key, value in expected_identity.items()):
         return "different-selection"
-    if report.get("planned") is not False or not isinstance(report.get("databaseId"), str) or not report["databaseId"]:
+    database = report.get("databaseId")
+    if (report.get("planned") is not False or not isinstance(database, str)
+            or not database.strip() or database != database.strip()):
         return "missing-observation"
     if (report.get("matches") is not True or report.get("actualGraphHash") != expected["expectedGraphHash"]
             or any(type(report.get(key)) is not int or report[key] <= 0 for key in ("nodes", "relationships"))):
@@ -45,10 +47,19 @@ def rdf_result(role, report, *, commit, preview, expected):
     if not checked:
         return "missing-observation"
     if (report.get("hashes_equal") is not True or report.get("actual_hash") != expected["expected_hash"]
-            or report.get("actual_quads") != expected["expected_quads"]
-            or report.get("graph_counts") != expected["graph_counts"]):
+            or not rdf_counts_match(report, expected)):
         return "different-content"
     return "current"
+
+
+def rdf_counts_match(report, expected):
+    for key in ("expected_quads", "actual_quads"):
+        count = report.get(key)
+        if type(count) is not int or count != expected["expected_quads"]:
+            return False
+    counts = report.get("graph_counts")
+    return (isinstance(counts, dict) and counts == expected["graph_counts"]
+            and all(type(count) is int for pair in counts.values() for count in pair))
 
 
 def reconcile(bundle, index, run, load_report, reports, *, preview=False):
