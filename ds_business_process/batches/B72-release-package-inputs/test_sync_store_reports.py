@@ -1,6 +1,7 @@
 """Require each observed store to match an independently verified package."""
 
 import json
+import sys
 from pathlib import Path
 
 import pytest
@@ -81,3 +82,43 @@ def test_requires_all_four_store_receipts(reports):
     reports.pop("neo4j-copy")
     with pytest.raises(ValueError, match="four stores"):
         reconcile(reports)
+
+
+def test_missing_observation_preserves_the_other_results(reports):
+    reports["neo4j-copy"] = None
+    result = reconcile(reports)
+    assert not result["passed"]
+    assert result["stores"]["neo4j-copy"] == {"status": "missing-observation", "reportSha256": None}
+    assert all(result["stores"][role]["status"] == "current" for role in
+               ("neo4j-source", "fuseki", "databricks"))
+
+
+def test_no_observations_never_passes(reports):
+    result = reconcile(dict.fromkeys(reports))
+    assert not result["passed"]
+    assert all(row == {"status": "missing-observation", "reportSha256": None}
+               for row in result["stores"].values())
+
+
+def test_cli_omitted_report_exits_with_an_unpassed_summary(reports, monkeypatch, capsys):
+    command = ["sync_store_reports.py", "--release-tree", "bundle", "--index", "index",
+               "--projection", "run", "--load-report", "load"]
+    for role in ("neo4j-source", "fuseki", "databricks"):
+        command.extend(("--" + role, str(reports[role])))
+    monkeypatch.setattr(sys, "argv", command)
+    assert sync.main() == 1
+    result = json.loads(capsys.readouterr().out)
+    assert not result["passed"]
+    assert result["stores"]["neo4j-copy"]["status"] == "missing-observation"
+    assert result["stores"]["databricks"]["status"] == "current"
+
+
+def test_cli_unreadable_supplied_report_exits_as_an_input_error(reports, monkeypatch, capsys):
+    argv = ["sync_store_reports.py", "--release-tree", "bundle", "--index", "index",
+            "--projection", "run", "--load-report", "load", "--neo4j-copy", str(reports["neo4j-copy"])]
+    reports["neo4j-copy"].unlink()
+    monkeypatch.setattr(sys, "argv", argv)
+    with pytest.raises(SystemExit) as error:
+        sync.main()
+    assert error.value.code == 2
+    assert not capsys.readouterr().out

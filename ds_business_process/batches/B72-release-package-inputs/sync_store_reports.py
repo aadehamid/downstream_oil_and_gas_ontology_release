@@ -16,6 +16,8 @@ def read_reports(paths):
     reports = {}
     for role in ROLES:
         path = paths[role]
+        if path is None:
+            continue
         raw = indexer.read_operator_file(path)
         reports[role] = (json.loads(raw), sha256(raw).hexdigest())
     return reports
@@ -72,7 +74,11 @@ def reconcile(bundle, index, run, load_report, reports, *, preview=False):
         raise ValueError("The verified RDF and projection checks use different source commits.")
     observations = read_reports(reports)
     status = {}
-    for role, (report, digest) in observations.items():
+    for role in ROLES:
+        if role not in observations:
+            status[role] = {"status": "missing-observation", "reportSha256": None}
+            continue
+        report, digest = observations[role]
         if not isinstance(report, dict):
             raise ValueError(f"Use an object for the {role} check report.")
         if role.startswith("neo4j"):
@@ -94,10 +100,10 @@ def main():
     parser.add_argument("--index", type=Path, required=True)
     parser.add_argument("--projection", type=Path, required=True)
     parser.add_argument("--load-report", type=Path, required=True)
-    parser.add_argument("--neo4j-source", type=Path, required=True)
-    parser.add_argument("--neo4j-copy", type=Path, required=True)
-    parser.add_argument("--fuseki", type=Path, required=True)
-    parser.add_argument("--databricks", type=Path, required=True)
+    parser.add_argument("--neo4j-source", type=Path, help="saved check report, when available")
+    parser.add_argument("--neo4j-copy", type=Path, help="saved check report, when available")
+    parser.add_argument("--fuseki", type=Path, help="saved check report, when available")
+    parser.add_argument("--databricks", type=Path, help="saved check report, when available")
     parser.add_argument("--preview", action="store_true")
     args = parser.parse_args()
     reports = {role: getattr(args, role.replace("-", "_")) for role in ROLES}

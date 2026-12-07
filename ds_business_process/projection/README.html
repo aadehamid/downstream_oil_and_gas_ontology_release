@@ -399,6 +399,7 @@ if not passed:
     --release-tree "$bundle" --index "$index" --projection "$output" --load-report "$load_report" \
     --neo4j-source "$neo4j_source_report" --neo4j-copy "$neo4j_copy_report" \
     --fuseki "$fuseki_report" --databricks "$databricks_report"</code></pre>
+<p>If a store check cannot produce a report, omit its report argument. The summary identifies that store as missing an observation and still records the results for the other stores. Keep the failed check's exit status with your run evidence and rerun the check when the store is available.</p>
 <p>Exit 0 means all four reports show the selected contents at the time of the checks. Exit 1 identifies differences or missing observations. Exit 2 means an input could not be verified or read. This command compares files and opens no store connection. Retain the four inputs with the summary. Run a fresh check after a write, failure or reset. Verify the deployment's logical-model mapping and its competency questions separately.</p>
       <p class="end">Generated from <code>README.md</code> by <code>scripts/build_docs_html.py</code>. Start with the <a href="../README.html">ontology guide</a>.</p>
     </article>
