@@ -965,6 +965,16 @@ def test_the_role_families_sit_on_the_cores_areas(module, core):
         assert str(core.value(a, SKOS.prefLabel)) in readme.split("have no family yet")[1].split(".")[0], a
 
 
+def test_later_core_areas_are_present_without_a_b31_family(module, core):
+    full_l1 = {p for p in d.processes(core) if core.value(p, d.DSBP.taxonomyLevel) == Literal(1)}
+    later = full_l1 - areas(core)
+    assert {str(core.value(area, SKOS.prefLabel, any=False)) for area in later} == {
+        "Renewable Fuels", "New Product & Service Development",
+    }
+    family_areas = {module.value(family, DCTERMS.subject) for family in module.subjects(RDF.type, SKOS.Collection)}
+    assert later.isdisjoint(family_areas)
+
+
 def test_the_family_test_fails_on_a_member_outside_its_area(module, core):
     bad = copy(module)
     bad.add((b31.family_iri("midstream-and-logistics"), SKOS.member, role("credit-analyst")))
