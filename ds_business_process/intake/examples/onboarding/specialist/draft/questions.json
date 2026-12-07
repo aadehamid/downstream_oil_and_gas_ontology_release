@@ -1,12 +1,20 @@
 [
   {
     "id": "Q1",
-    "question": "Which Core process does the sample area cover?",
+    "question": "Which Core process does each sample area cover?",
     "sparql": "SELECT ?area ?process WHERE { ?area <https://w3id.org/ds-bp/ontology/modules/sample-area/coversProcess> ?process . }",
     "expected": [
       [
         "https://example.org/ds-bp/draft/sample-area/planning-desk",
         "https://w3id.org/ds-bp/ontology/process/DSBP-P-000128"
+      ],
+      [
+        "https://example.org/ds-bp/draft/sample-area/feedstock-lab",
+        "https://w3id.org/ds-bp/ontology/process/DSBP-P-000149"
+      ],
+      [
+        "https://example.org/ds-bp/draft/sample-area/inventory-office",
+        "https://w3id.org/ds-bp/ontology/process/DSBP-P-000110"
       ]
     ]
   }

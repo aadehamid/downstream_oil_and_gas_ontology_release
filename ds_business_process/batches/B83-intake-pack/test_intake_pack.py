@@ -1423,6 +1423,25 @@ def test_specialist_model_can_link_to_core_skos_concepts(draft_example):
     assert properties == {predicate}
 
 
+def test_tracked_specialist_onboarding_draft_against_staged_core():
+    from runpy import run_path
+
+    from rdflib import Graph
+
+    from ds_business_process.intake.check_module_draft import FILES, review_draft
+
+    project = render_pack.HERE.parent
+    draft = render_pack.HERE / "examples/onboarding/specialist/draft"
+    stage = project / "batches/B70-core-release-shapes/stage_core.py"
+    core = project / "ontology/core"
+    reference = run_path(str(stage))["prepare_core"](Graph().parse(core / "core.ttl"))
+    shapes = Graph().parse(core / "core-shapes.ttl")
+    report = review_draft({name: (draft / name).read_bytes() for name in FILES}, "sample-area", reference, shapes)
+
+    assert report["questions"] == ["Q1"]
+    assert report["failingExamples"] == ["missing-process", "not-a-concept", "wrong-scheme"]
+
+
 def test_module_draft_checks_answers_and_each_negative_shape(draft_example):
     from rdflib import Graph
 
@@ -1841,14 +1860,11 @@ def test_specialist_proposal_and_registration_use_the_normal_approval_command(tm
     for filename in ("catalogue.toml", "settings.toml"):
         (pack / filename).write_bytes((render_pack.HERE / filename).read_bytes())
     (pack / picklist_settings.FILE).write_text(picklist_settings.dumps(data), encoding="utf-8")
-    example = render_pack.HERE / "examples" / "sample-equipment-terms.new-module.json"
+    example = render_pack.HERE / "examples/onboarding/specialist/form.json"
     form = json.loads(example.read_bytes())
-    form["kpi_name"] = "Sample Draft"
-    form["answers"] = {"N1": "Sample Draft", "N2": "A synthetic specialist draft.", "N3": "new-modelling",
-                       "N12": ["Training reference"], "N13": "Define a named entry."}
     answer = tmp_path / "answer.json"
     answer.write_text(json.dumps(form), encoding="utf-8")
-    report = {"module": "sample-draft", "commit": "a" * 40, "packageIndexSha256": "b" * 64, "requires": {"kpi": "1.0.0"},
+    report = {"module": "sample-area", "commit": "a" * 40, "packageIndexSha256": "b" * 64, "requires": {"kpi": "1.0.0"},
               "files": {name: "c" * 64 for name in check_module_draft.FILES}}
     mechanical, review = tmp_path / "check.json", tmp_path / "review.json"
     mechanical.write_bytes(check_module_draft.report_bytes(report))

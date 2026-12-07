@@ -704,19 +704,23 @@ contains the EIA glossary citation. Create the approval with scope
 from those inputs.
 
 The [specialist training form](examples/onboarding/specialist/form.json)
-and [draft files](examples/onboarding/specialist/draft) show a second
-pattern. They link a fictional refinery area to a Core process. The EIA
-glossary supplies context for the example. The area and its mapping are
-fictional. Run the specialist draft check with `--module sample-area`
-and `--requires core`. The passing example uses the process already
-defined in Core. The shape requires the Core concept scheme. The
-negative example removes the process link, and the competency question
-returns the area and process.
+and [draft files](examples/onboarding/specialist/draft) link three
+fictional refinery areas to Core processes. The EIA glossary supplies
+context on refinery terminology. The example keeps its fictional rows in
+the regression fixtures. The shape checks that each target is a SKOS
+concept with a Core process ID in the Core concept scheme.
+
+Run `python -m ds_business_process.intake check-module-draft` with the
+draft directory, `--module sample-area --requires core --preview`, and
+the selected preview's `--source` and `--index`. Use `--out "$report"`
+to save the report. Include `owlrl==7.6.2` among the uv dependencies for
+these specialist checks.
 
 Follow the [specialist review procedure](#bind-a-specialist-design-review-to-its-proposal)
-to record a review and create a proposal from this draft. Use a training
-approval with scope `rehearsal`. Repeat the verified specialist proposal
-command with its draft inputs and `--rehearse-module-registration "$work"`.
+to record a training review and create the proposal from the report.
+Create a training approval with scope `rehearsal` and the proposal's
+digest. Repeat the verified specialist proposal command with the same
+draft inputs, `--preview` and `--rehearse-module-registration "$work"`.
 
 ## Practice with a filled form
 

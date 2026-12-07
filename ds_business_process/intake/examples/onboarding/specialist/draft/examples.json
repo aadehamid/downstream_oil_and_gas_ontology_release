@@ -1,11 +1,25 @@
 {
-  "pass": "<https://example.org/ds-bp/draft/sample-area/planning-desk> a <https://w3id.org/ds-bp/ontology/modules/sample-area/Area> .\n<https://example.org/ds-bp/draft/sample-area/planning-desk> <https://w3id.org/ds-bp/ontology/modules/sample-area/coversProcess> <https://w3id.org/ds-bp/ontology/process/DSBP-P-000128> .\n",
+  "pass": "<https://example.org/ds-bp/draft/sample-area/planning-desk> a <https://w3id.org/ds-bp/ontology/modules/sample-area/Area> .\n<https://example.org/ds-bp/draft/sample-area/planning-desk> <https://w3id.org/ds-bp/ontology/modules/sample-area/coversProcess> <https://w3id.org/ds-bp/ontology/process/DSBP-P-000128> .\n<https://example.org/ds-bp/draft/sample-area/feedstock-lab> a <https://w3id.org/ds-bp/ontology/modules/sample-area/Area> .\n<https://example.org/ds-bp/draft/sample-area/feedstock-lab> <https://w3id.org/ds-bp/ontology/modules/sample-area/coversProcess> <https://w3id.org/ds-bp/ontology/process/DSBP-P-000149> .\n<https://example.org/ds-bp/draft/sample-area/inventory-office> a <https://w3id.org/ds-bp/ontology/modules/sample-area/Area> .\n<https://example.org/ds-bp/draft/sample-area/inventory-office> <https://w3id.org/ds-bp/ontology/modules/sample-area/coversProcess> <https://w3id.org/ds-bp/ontology/process/DSBP-P-000110> .\n",
   "fail": [
     {
       "id": "missing-process",
       "breaks": "A sample area needs a process.",
       "shape": "https://w3id.org/ds-bp/ontology/modules/sample-area/shapes/Area",
       "add": "",
+      "remove": "<https://example.org/ds-bp/draft/sample-area/planning-desk> <https://w3id.org/ds-bp/ontology/modules/sample-area/coversProcess> <https://w3id.org/ds-bp/ontology/process/DSBP-P-000128> ."
+    },
+    {
+      "id": "wrong-scheme",
+      "breaks": "A business domain belongs to another concept scheme.",
+      "shape": "https://w3id.org/ds-bp/ontology/modules/sample-area/shapes/Area",
+      "add": "<https://example.org/ds-bp/draft/sample-area/planning-desk> <https://w3id.org/ds-bp/ontology/modules/sample-area/coversProcess> <https://w3id.org/ds-bp/ontology/business-domain/commercial> .",
+      "remove": "<https://example.org/ds-bp/draft/sample-area/planning-desk> <https://w3id.org/ds-bp/ontology/modules/sample-area/coversProcess> <https://w3id.org/ds-bp/ontology/process/DSBP-P-000128> ."
+    },
+    {
+      "id": "not-a-concept",
+      "breaks": "A sample area lacks the class and scheme of a Core process.",
+      "shape": "https://w3id.org/ds-bp/ontology/modules/sample-area/shapes/Area",
+      "add": "<https://example.org/ds-bp/draft/sample-area/planning-desk> <https://w3id.org/ds-bp/ontology/modules/sample-area/coversProcess> <https://example.org/ds-bp/draft/sample-area/feedstock-lab> .",
       "remove": "<https://example.org/ds-bp/draft/sample-area/planning-desk> <https://w3id.org/ds-bp/ontology/modules/sample-area/coversProcess> <https://w3id.org/ds-bp/ontology/process/DSBP-P-000128> ."
     }
   ]

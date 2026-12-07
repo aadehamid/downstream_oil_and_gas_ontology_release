@@ -9,6 +9,7 @@
         sh:path a:coversProcess ;
         sh:minCount 1 ;
         sh:class skos:Concept ;
+        sh:pattern "^https://w3id[.]org/ds-bp/ontology/process/DSBP-P-[0-9]{6}$" ;
         sh:node [
             sh:property [
                 sh:path skos:inScheme ;
