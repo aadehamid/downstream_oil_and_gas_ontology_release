@@ -1,0 +1,126 @@
+"""Exercise prerequisite choice resolution and the linked KPI review command."""
+
+from hashlib import sha256
+import json
+from types import SimpleNamespace
+
+import pytest
+
+from ds_business_process.intake import answers, checker, linked_kpi
+from ds_business_process.intake.__main__ import main as intake_main
+
+
+@pytest.fixture
+def proposal_inputs():
+    area = "business-areas"
+    process = "processes"
+    domain = "settings:domains"
+    questions = {
+        "1.1": {"id": "1.1", "source": area},
+        "1.2": {"id": "1.2", "source": process, "levels": [1, 3]},
+        "1.3": {"id": "1.3", "source": process, "levels": [4, 6], "under": "1.2"},
+        "1.5": {"id": "1.5", "source": domain},
+    }
+    for question in questions.values():
+        question["type"] = "choice"
+    inactive = [{"id": "distribution", "label": "Distribution", "active": False}]
+    activated = [{"id": "distribution", "label": "Renamed distribution", "active": True}]
+    before_cat = SimpleNamespace(by_id=questions, fixed_list=lambda source: inactive if source == domain else None)
+    after_cat = SimpleNamespace(by_id=questions, fixed_list=lambda source: activated if source == domain else None)
+    retained = {"id": "existing", "label": "Existing process", "level": 3, "parent": None}
+    before = {"lists": {area: [], process: [retained]}}
+    after = {"lists": {
+        area: [{"id": "distribution", "label": "East region"}],
+        process: [
+            retained,
+            {"id": "process-new", "label": "DSBP-P-999999 Plan customer’s blend", "notation": "DSBP-P-999999",
+             "level": 3, "parent": None},
+            {"id": "blend-step", "label": "Review specification", "level": 4, "parent": "process-new"},
+            {"id": "existing-step", "label": "Review specification", "level": 4, "parent": "existing"},
+        ],
+    }}
+    form = answers.Intake(answers={
+        "1.1": "@not-in-list", "1.1.detail": "East region",
+        "1.2": "@not-in-list", "1.2.detail": "PLAN  CUSTOMER'S BLEND",
+        "1.3": "@not-in-list", "1.3.detail": "Review specification",
+        "1.5": "distribution", "2.1": "Synthetic measure",
+    })
+    return before_cat, before, after_cat, after, form
+
+
+def test_new_choices_follow_each_list_and_the_resolved_process(proposal_inputs):
+    *_, original = proposal_inputs
+    effective, links = linked_kpi.resolve(*proposal_inputs)
+    assert effective.answers == {
+        "1.1": "distribution", "1.2": "process-new", "1.3": "blend-step",
+        "1.5": "distribution", "2.1": "Synthetic measure",
+    }
+    assert links[-1] == {
+        "question": "1.5", "list": "settings:domains", "original": "distribution",
+        "requested": "distribution", "selected": "distribution",
+    }
+    assert original.answers["1.2"] == "@not-in-list"
+    assert original.answers["1.2.detail"] == "PLAN  CUSTOMER'S BLEND"
+
+
+@pytest.mark.parametrize("scenario, message", [
+    ("another-step", "Question 1.3.*found 2"),
+    ("old-process", "Question 1.2.*found 0"),
+    ("hidden-process", "Question 1.2.*found 0"),
+    ("inactive-domain", "Question 1.5.*found 0"),
+])
+def test_unavailable_or_ambiguous_links_are_refused(proposal_inputs, scenario, message):
+    _, _, after_cat, after, intake = proposal_inputs
+    if scenario == "another-step":
+        row = after["lists"]["processes"][2]
+        after["lists"]["processes"].append(dict(row, id="other-review"))
+    elif scenario == "old-process":
+        intake.answers["1.2.detail"] = "Existing process"
+    elif scenario == "hidden-process":
+        after["lists"]["processes"][1]["hidden"] = True
+    elif scenario == "inactive-domain":
+        after_cat.fixed_list = lambda source: (
+            [{"id": "different", "label": "Distribution", "active": True}] if source == "settings:domains" else None
+        )
+    with pytest.raises(ValueError, match=message):
+        linked_kpi.resolve(*proposal_inputs)
+
+
+def test_link_review_binds_both_verified_packs_and_the_original_answers(proposal_inputs, tmp_path, monkeypatch, capsys):
+    old_cat, old, cat, data, intake = proposal_inputs
+    old.update({"commit": "a" * 40, "packageIndexSha256": "b" * 64})
+    data.update({"commit": "c" * 40, "packageIndexSha256": "d" * 64, "preview": True})
+    observed = []
+
+    def verified(source, index, pack, *, preview, settings):
+        observed.append((source.name, index.name, pack.name, preview, settings))
+        if source.name == "prior":
+            return old_cat, old, {"settingsSha256": "e" * 64}
+        return cat, data, {"settingsSha256": "f" * 64}
+
+    def checked(used_cat, used_data, resolved):
+        assert used_cat is cat and used_data is data
+        assert resolved.answers["1.2"] == "process-new"
+        return checker.Report(blocking=["Synthetic KPI still needs review."])
+
+    monkeypatch.setattr(linked_kpi.check_answers, "verified_pack", verified)
+    monkeypatch.setattr(linked_kpi.checker, "check", checked)
+    form = tmp_path / "form.json"
+    raw = answers.dumps(intake).encode("utf-8")
+    form.write_bytes(raw)
+    assert intake_main([
+        "resolve-kpi-links", str(form), "--prior-source", "prior", "--prior-index", "before.json",
+        "--prior-pack", "prior-pack", "--source", "after", "--index", "after.json", "--pack", "after-pack",
+        "--preview",
+    ]) == 1
+    receipt = json.loads(capsys.readouterr().out)
+    assert observed == [
+        ("prior", "before.json", "prior-pack", False, None),
+        ("after", "after.json", "after-pack", True, None),
+    ]
+    assert receipt["formSha256"] == sha256(raw).hexdigest()
+    assert receipt["priorSelection"]["commit"] == "a" * 40
+    assert receipt["selection"]["commit"] == "c" * 40
+    assert receipt["complete"] is False
+    assert receipt["links"][2]["selected"] == "blend-step"
+    assert form.read_bytes() == raw

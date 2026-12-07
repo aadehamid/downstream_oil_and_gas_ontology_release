@@ -271,6 +271,24 @@ measured-process assignments. A citation change must accompany a revised
 definition. Use the comparison to check the rebuild against the saved plan
 before submitting it for review.
 
+## Review links for a KPI with prerequisites
+
+Use `python -m ds_business_process.intake resolve-kpi-links` to compare the
+KPI form's original choices with the choices after a domain activation
+or Core process-map change. Build an intake pack for each selection.
+
+Pass the original form, then `--prior-source`, `--prior-index` and
+`--prior-pack` for the original selection. Pass `--source`, `--index`
+and `--pack` for the updated selection. Use `--prior-settings` or
+`--settings` for the respective operator settings files. Use
+`--prior-preview` or `--preview` with the respective marked preview.
+
+The command prints a JSON review record with the proposed choice IDs
+and hashes for the original form and both selections. It reports any
+remaining completeness or signature checks. Keep the original form and
+use the review record to confirm the links with its signers before
+preparing an approved measure proposal.
+
 ## Stage a domain activation
 
 Copy the intake settings to the operator directory and build the pack with

@@ -22,10 +22,8 @@ def run(file, source, index, pack, *, form=None, preview=False, deployment=None,
     return report
 
 
-def check_request(file, source, index, pack, *, form=None, preview=False, deployment=None, settings=None,
-                  capture=False, plan=False, bind_deployment=False, authoring=None, core_plan=False, vocabulary_plan=False, vocabulary_evidence=None,
-                  reference_table_plan=False, reference_table_evidence=None, draft_inputs=None):
-    """Check the answers and retain the exact inputs used for a proposal review."""
+def verified_pack(source, index, pack, *, preview=False, deployment=None, settings=None):
+    """Rebuild the pick lists and check the saved intake pack against them."""
     verifier = build_picklists.package_index()
     settings_content = render_pack.read_settings(source, pack, settings)
     catalogue_content = verifier.read_regular(HERE / "catalogue.toml")
@@ -41,6 +39,32 @@ def check_request(file, source, index, pack, *, form=None, preview=False, deploy
     picklists_content = picklist_settings.dumps(data).encode("utf-8")
     if verifier.read_regular(pack / picklist_settings.FILE) != picklists_content:
         raise ValueError("Rebuild the intake pack. Its pick lists differ from the selected packages and settings.")
+    return cat, data, {
+        "catalogueSha256": sha256(catalogue_content).hexdigest(),
+        "settingsSha256": sha256(settings_content).hexdigest(),
+        "pickListsSha256": sha256(picklists_content).hexdigest(),
+    }
+
+
+def selected_inputs(data, digests):
+    """Identify the exact verified choices behind a checked request."""
+    commit, digest = data.get("commit"), data.get("packageIndexSha256")
+    if not commit or not digest:
+        raise ValueError("The checked request requires a verified package commit and index.")
+    return {
+        "preview": bool(data.get("preview")),
+        "commit": commit,
+        "packageIndexSha256": digest,
+        **digests,
+    }
+
+
+def check_request(file, source, index, pack, *, form=None, preview=False, deployment=None, settings=None,
+                  capture=False, plan=False, bind_deployment=False, authoring=None, core_plan=False, vocabulary_plan=False, vocabulary_evidence=None,
+                  reference_table_plan=False, reference_table_evidence=None, draft_inputs=None):
+    """Check the answers and retain the exact inputs used for a proposal review."""
+    cat, data, digests = verified_pack(source, index, pack, preview=preview, deployment=deployment, settings=settings)
+    verifier = build_picklists.package_index()
     intake = answers.read(file, cat, data["lists"], form)
     if plan and intake.form != "term-change":
         raise ValueError("A measure term change plan requires a term-change form.")
@@ -57,17 +81,7 @@ def check_request(file, source, index, pack, *, form=None, preview=False, deploy
     report = checker.check(cat, data, intake)
     if not capture or not report.complete:
         return report, None
-    commit, digest = data.get("commit"), data.get("packageIndexSha256")
-    if not commit or not digest:
-        raise ValueError("The checked request requires a verified package commit and index.")
-    selection = {
-        "preview": bool(data.get("preview")),
-        "commit": commit,
-        "packageIndexSha256": digest,
-        "catalogueSha256": sha256(catalogue_content).hexdigest(),
-        "settingsSha256": sha256(settings_content).hexdigest(),
-        "pickListsSha256": sha256(picklists_content).hexdigest(),
-    }
+    selection = selected_inputs(data, digests)
     if bind_deployment:
         selection["deploymentSha256"] = data["deploymentSha256"]
     document = {"format": 1, "selection": selection, "request": intake.as_dict()}

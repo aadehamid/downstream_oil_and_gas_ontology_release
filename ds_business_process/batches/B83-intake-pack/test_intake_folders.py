@@ -106,7 +106,7 @@ def test_group_help_and_folders_work_without_site_packages(tmp_path, pack):
     env = {key: value for key, value in os.environ.items() if key != "PYTHONPATH"}
     top = subprocess.run([*module, "--help"], cwd=checkout, env=env, capture_output=True, text=True)
     assert top.returncode == 0
-    assert ("{build,check,check-module-draft,compare-term-changes,compare-domain-settings,"
+    assert ("{build,check,check-module-draft,resolve-kpi-links,compare-term-changes,compare-domain-settings,"
             "compare-reference-items,compare-new-measures,compare-core-process-map,"
             "compare-process-responsibility,folders}") in top.stdout
     help_output = subprocess.run([*module, "folders", "--help"], cwd=checkout, env=env,
