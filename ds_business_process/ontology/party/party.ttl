@@ -155,10 +155,11 @@ dsbp:creditTerms a owl:DatatypeProperty ;
 <https://w3id.org/ds-bp/ontology/customer-class/terminal-rack-customer> a skos:Concept ;
     dcterms:source <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf> ;
     skos:broader <https://w3id.org/ds-bp/ontology/customer-class/sales-for-resale> ;
-    skos:definition "A customer that buys at a terminal rack: wholesale truckload or smaller purchases whose title transfers at the terminal. Each lifting records the position holder, the customer and the carrier, usually as party transaction associations."@en ;
+    skos:definition "A purchaser that buys petroleum products for resale in truckload or smaller quantities and takes title at the terminal."@en ;
     skos:inScheme dsbp:customer-class ;
     skos:notation "terminal-rack-customer" ;
-    skos:prefLabel "Rack customer"@en .
+    skos:prefLabel "Rack customer"@en ;
+    skos:scopeNote "Covers purchases for resale at a terminal rack under the EIA reporting category. Terminal racks can also serve buyers purchasing for their own consumption. Classify each purchase by its purpose. Each lifting records the position holder, the customer and the carrier, usually as party transaction associations."@en .
 
 <https://w3id.org/ds-bp/ontology/customer-class/unbranded-customer> a skos:Concept ;
     dcterms:source <https://oecd.org/content/dam/oecd/en/publications/reports/2013/11/competition-in-road-fuel_24734d9e/272e3238-en.pdf>,
@@ -172,10 +173,11 @@ dsbp:creditTerms a owl:DatatypeProperty ;
 <https://w3id.org/ds-bp/ontology/customer-class/wholesale-marketing> a skos:Concept ;
     dcterms:source <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf> ;
     skos:broader <https://w3id.org/ds-bp/ontology/customer-class/sales-for-resale> ;
-    skos:definition "A customer that buys in bulk: wholesale purchases in single transactions larger than a truckload."@en ;
+    skos:definition "A purchaser that buys petroleum products for resale in an individual transaction exceeding the size of a truckload."@en ;
     skos:inScheme dsbp:customer-class ;
     skos:notation "wholesale-marketing" ;
-    skos:prefLabel "Bulk customer"@en .
+    skos:prefLabel "Bulk customer"@en ;
+    skos:scopeNote "Covers purchases for resale under the EIA bulk-sales category. Large-volume purchases can also serve buyers purchasing for their own consumption. Classify each purchase by its purpose."@en .
 
 dsbp:exercisedWithin a owl:ObjectProperty ;
     rdfs:label "exercised within"@en ;

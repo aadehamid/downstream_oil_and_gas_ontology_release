@@ -65,6 +65,8 @@ The core already declares `dsbp:governedBy`, with another meaning. 1.2's party m
 
 The branded classes rest on the Petroleum Marketing Practices Act's franchisee. The unbranded classes rest on EIA's retailer and reseller, which say nothing of brands, together with the OECD Competition Committee's report Competition in Road Fuel (2013), which names "unbranded independent retailers" and retailers (supermarkets) that "buy unbranded fuel", and whose United States contribution names "unbranded wholesale prices", the prices at which resellers buy unbranded product. The unbranded retailer's "not a franchisee" rests on the Act's franchisee. A test checks that each class whose label names a brand quotes a passage that does. The dealer tank wagon customer is a customer whose retail outlets buy at EIA's dealer tank wagon prices.
 
+DSBP-DEC-0279 clarifies Rack customer and Bulk customer. Both classes apply to purchases for resale under the EIA reporting categories. The [customer purchase evidence](customer-purchase-evidence.md) shows how those categories relate to end-user purchases, distribution roles, brand licensing and transport.
+
 The shape on a customer's class now says a class assignment names a class, never one of the two sales-type groupings.
 
 ### Products, sites and agreements

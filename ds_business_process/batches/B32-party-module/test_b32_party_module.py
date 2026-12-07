@@ -420,6 +420,23 @@ def test_p6_customer_classes_and_products_rest_on_tier_1(module):
     assert len(set(module.subjects(SKOS.inScheme, new("customer-class")))) == 10
 
 
+@pytest.mark.parametrize(("identifier", "definition", "scope_example"), [
+    ("terminal-rack-customer",
+     "A purchaser that buys petroleum products for resale in truckload or smaller quantities and takes title at the terminal.",
+     "Terminal racks can also serve buyers purchasing for their own consumption."),
+    ("wholesale-marketing",
+     "A purchaser that buys petroleum products for resale in an individual transaction exceeding the size of a truckload.",
+     "Large-volume purchases can also serve buyers purchasing for their own consumption."),
+])
+def test_rack_and_bulk_customer_classes_apply_to_resale_purchases(module, identifier, definition, scope_example):
+    concept = new(f"customer-class/{identifier}")
+    assert set(module.objects(concept, SKOS.definition)) == {Literal(definition, lang="en")}
+    assert set(module.objects(concept, SKOS.broader)) == {new("customer-class/sales-for-resale")}
+    assert scope_example in str(module.value(concept, SKOS.scopeNote, any=False))
+    assert (concept, DCTERMS.source,
+            URIRef("https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf")) in module
+
+
 def test_p6_fails_on_a_copy_without_its_source(module):
     bad = copy(module)
     bad.remove((new("product/butane"), DCTERMS.source, None))
