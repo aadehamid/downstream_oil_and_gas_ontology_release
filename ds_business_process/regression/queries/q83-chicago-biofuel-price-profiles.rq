@@ -2,10 +2,11 @@
 PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
 
-SELECT ?price ?profile ?source ?version ?commodity ?specification ?location ?terms ?currency ?identifier WHERE {
+SELECT ?price ?profile ?source ?version ?basis ?commodity ?specification ?location ?terms ?currency ?identifier WHERE {
   ?price a dsbp:MarketPrice ;
+    dcterms:source ?source ;
     dsbp:region ?location ;
-    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> .
+    dsbp:priceBasis ?basis .
   ?profile a dsbp:MarketQuotationProfile ;
     dsbp:profilePriceDefinition ?price ;
     dcterms:source ?source ;
@@ -15,6 +16,13 @@ SELECT ?price ?profile ?source ?version ?commodity ?specification ?location ?ter
     dsbp:quotationLocation ?location ;
     dsbp:quotationDeliveryTerms ?terms ;
     dsbp:quotationCurrency ?currency .
+  VALUES ?basis { <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> <https://w3id.org/ds-bp/ontology/price-basis/derived-fixed-price> }
+  VALUES ?location {
+    <https://w3id.org/ds-bp/ontology/region/chicago>
+    <https://w3id.org/ds-bp/ontology/region/chicago-kinder-morgan-argo>
+    <https://w3id.org/ds-bp/ontology/region/platts-chicago-biofuel-barge-system>
+    <https://w3id.org/ds-bp/ontology/region/opis-chicago-sme-rail-terminals>
+  }
   VALUES ?commodity { <https://w3id.org/ds-bp/ontology/commodity/biodiesel> <https://w3id.org/ds-bp/ontology/commodity/fuel-ethanol> }
   OPTIONAL { ?profile dcterms:identifier ?identifier }
 }

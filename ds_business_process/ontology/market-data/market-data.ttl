@@ -819,6 +819,7 @@ dsbp:PriceBasis a skos:ConceptScheme ;
     skos:hasTopConcept <https://w3id.org/ds-bp/ontology/price-basis/bulk>,
         <https://w3id.org/ds-bp/ontology/price-basis/dealer-tank-wagon>,
         <https://w3id.org/ds-bp/ontology/price-basis/futures-settlement>,
+        <https://w3id.org/ds-bp/ontology/price-basis/derived-fixed-price>,
         <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment>,
         <https://w3id.org/ds-bp/ontology/price-basis/rack>,
         <https://w3id.org/ds-bp/ontology/price-basis/spot> .
@@ -1174,6 +1175,14 @@ dsbp:differentialMarker a owl:ObjectProperty ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:title "Mont Belvieu, TX Propane Spot Price FOB (Dollars per Gallon)"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://w3id.org/ds-bp/ontology/price-basis/derived-fixed-price> a skos:Concept ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-biofuels.ashx> ;
+    skos:definition "A fixed price calculated by adding an assessed differential to its specified reference price."@en ;
+    skos:inScheme dsbp:PriceBasis ;
+    skos:notation "derived-fixed-price" ;
+    skos:prefLabel "derived fixed price"@en ;
+    skos:topConceptOf dsbp:PriceBasis .
 
 <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> a skos:Concept ;
     dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf>, <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf>, <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx> ;
@@ -1649,7 +1658,7 @@ dsbp:effectiveUntil a owl:DatatypeProperty ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://www.spglobal.com/content/dam/spglobal/ci/en/documents/platts/en/our-methodology/methodology-specifications/biofuels/global-biofuels.pdf> a dcterms:BibliographicResource ;
-    dcterms:title "Platts Global Biofuels Specifications Guide"@en ;
+    dcterms:title "Specifications Guide Global Biofuels"@en ;
     dcterms:publisher "Platts"@en ;
     dcterms:hasVersion "October 2026"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
@@ -1662,8 +1671,9 @@ dsbp:effectiveUntil a owl:DatatypeProperty ;
 
 <https://www.spglobal.com/energy/en/pricing-benchmarks/our-methodology/subscriber-notes/040326-platts-to-launch-b99-biodiesel-chicago-houston-new-york-assessments-update-b100-effective-may-4> a dcterms:BibliographicResource ;
     dcterms:title "Platts to launch B99 biodiesel Chicago, Houston, New York assessments, update B100 effective May 4"@en ;
-    dcterms:publisher "Platts"@en ;
+    dcterms:publisher "S&P Global Energy"@en ;
     dcterms:hasVersion "Effective 2026-05-04"@en ;
+    dcterms:issued "2026-04-03"^^xsd:date ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/commodity/biodiesel> a skos:Concept ;
@@ -1683,13 +1693,14 @@ dsbp:effectiveUntil a owl:DatatypeProperty ;
     skos:topConceptOf dsbp:QuotedCommodities .
 
 <https://w3id.org/ds-bp/ontology/price/argus-chicago-b100> a skos:Concept, dsbp:MarketPrice ;
-    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-biofuels.ashx>, <https://view.argusmedia.com/rs/584-BUW-606/images/BIO_Sample_Argus%20Americas%20Biofuels%20(2026-09-03).pdf> ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-biofuels.ashx> ;
     skos:prefLabel "Argus Chicago FOB B100"@en ;
     skos:notation "argus-chicago-b100" ;
-    skos:definition "The outright Chicago FOB B100 price published by Argus using its assessed differential to the front-month NYMEX ULSD settlement."@en ;
+    skos:definition "A fixed Chicago FOB B100 price under the Argus US biodiesel methodology, calculated by adding the assessed differential to the front-month NYMEX ULSD settlement."@en ;
+    skos:scopeNote "The fixed-price calculation, the assessed differential and any month-to-date average describe different values."@en ;
     skos:inScheme dsbp:Series ;
     skos:topConceptOf dsbp:Series ;
-    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/derived-fixed-price> ;
     dsbp:region <https://w3id.org/ds-bp/ontology/region/chicago-kinder-morgan-argo> .
 
 <https://w3id.org/ds-bp/ontology/quotation-profile/argus-chicago-b100-2026> a dsbp:MarketQuotationProfile ;
@@ -1715,8 +1726,8 @@ dsbp:effectiveUntil a owl:DatatypeProperty ;
 <https://w3id.org/ds-bp/ontology/quotation-profile/platts-chicago-b100-2026> a dsbp:MarketQuotationProfile ;
     dcterms:identifier "AAURR00" ;
     dsbp:profilePriceDefinition <https://w3id.org/ds-bp/ontology/price/platts-chicago-b100> ;
-    dcterms:source <https://www.spglobal.com/energy/en/pricing-benchmarks/our-methodology/subscriber-notes/040326-platts-to-launch-b99-biodiesel-chicago-houston-new-york-assessments-update-b100-effective-may-4> ;
-    dsbp:profileMethodologyVersion "Effective 2026-05-04" ;
+    dcterms:source <https://www.spglobal.com/content/dam/spglobal/ci/en/documents/platts/en/our-methodology/methodology-specifications/biofuels/global-biofuels.pdf> ;
+    dsbp:profileMethodologyVersion "October 2026" ;
     dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/biodiesel> ;
     dsbp:quotedSpecification "100% FAME biodiesel meeting ASTM D6751 and a FAME carbon intensity of 28.51 g CO₂e/MJ. The assessment factors in the D4 RIN and 45Z credit." ;
     dsbp:quotationLocation <https://w3id.org/ds-bp/ontology/region/platts-chicago-biofuel-barge-system> ;
@@ -2068,13 +2079,6 @@ dsbp:QuotedCommodities a skos:ConceptScheme ;
     skos:inScheme dsbp:MarketRegions ;
     skos:topConceptOf dsbp:MarketRegions ;
     dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-Biofuels-Market-Methodology.pdf> .
-
-<https://view.argusmedia.com/rs/584-BUW-606/images/BIO_Sample_Argus%20Americas%20Biofuels%20(2026-09-03).pdf> a dcterms:BibliographicResource ;
-    dcterms:title "Argus Americas Biofuels"@en ;
-    dcterms:publisher "Argus Media"@en ;
-    dcterms:hasVersion "Number 26-169"@en ;
-    dcterms:issued "2026-09-03"^^xsd:date ;
-    dsbp:accessDate "2026-12-06"^^xsd:date .
 
 dsbp:spreadInputPrice a owl:ObjectProperty ;
     rdfs:label "spread input price"@en ;

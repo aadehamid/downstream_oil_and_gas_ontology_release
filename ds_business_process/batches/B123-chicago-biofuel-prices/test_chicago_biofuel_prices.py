@@ -41,6 +41,9 @@ def test_the_six_physical_prices_replay_with_distinct_publisher_terms(graph):
     conforms, _, report = validate(graph, shacl_graph=shapes)
     assert conforms, report
     assert replay(graph) == []
+    assert set(graph.objects(DS["price/argus-chicago-b100"], DS.priceBasis)) == {
+        DS["price-basis/derived-fixed-price"],
+    }
     for price in BIODIESEL | ETHANOL:
         concept = DS[f"price/{price}"]
         assert set(graph.objects(concept, SKOS.inScheme)) == {DS.Series}
@@ -50,7 +53,7 @@ def test_the_six_physical_prices_replay_with_distinct_publisher_terms(graph):
             assert (None, predicate, concept) not in graph
 
 
-@pytest.mark.parametrize("defect", ("swapped ethanol terms", "wrong B99 symbol", "missing credit conditions"))
+@pytest.mark.parametrize("defect", ("swapped ethanol terms", "wrong B99 symbol", "missing credit conditions", "wrong price source"))
 def test_replay_detects_changed_published_terms(graph, defect):
     argus = DS["quotation-profile/argus-chicago-argo-ethanol-prompt-2026"]
     opis = DS["quotation-profile/opis-chicago-ethanol-prompt-2026"]
@@ -58,10 +61,29 @@ def test_replay_detects_changed_published_terms(graph, defect):
         graph.set((argus, DS.quotationDeliveryTerms, graph.value(opis, DS.quotationDeliveryTerms, any=False)))
     elif defect == "wrong B99 symbol":
         graph.set((DS["quotation-profile/platts-chicago-b99-2026"], DCTERMS.identifier, Literal("BIODD00")))
-    else:
+    elif defect == "missing credit conditions":
         profile = DS["quotation-profile/platts-chicago-b100-2026"]
         graph.set((profile, DS.quotedSpecification, Literal("100% biodiesel meeting ASTM D6751")))
+    else:
+        graph.set((DS["price/argus-chicago-argo-ethanol-prompt"], DCTERMS.source,
+                   URIRef("https://example.org/another-methodology")))
     assert replay(graph)
+
+
+def test_chicago_query_excludes_another_delivery_region(graph):
+    chicago_price = DS["price/platts-chicago-b99"]
+    chicago_profile = DS["quotation-profile/platts-chicago-b99-2026"]
+    another_price = URIRef("https://example.org/non-chicago-price")
+    another_profile = URIRef("https://example.org/non-chicago-profile")
+    region = DS["region/usgc"]
+    for predicate, obj in list(graph.predicate_objects(chicago_price)):
+        graph.add((another_price, predicate, obj))
+    for predicate, obj in list(graph.predicate_objects(chicago_profile)):
+        graph.add((another_profile, predicate, obj))
+    graph.set((another_profile, DS.profilePriceDefinition, another_price))
+    graph.set((another_profile, DS.quotationLocation, region))
+    graph.set((another_price, DS.region, region))
+    assert replay(graph) == []
 
 
 def test_one_profile_cannot_carry_two_publisher_assessment_codes(graph):
@@ -74,8 +96,11 @@ def test_one_profile_cannot_carry_two_publisher_assessment_codes(graph):
 def test_profile_code_cannot_name_two_prices_in_one_methodology(graph):
     source = DS["quotation-profile/platts-chicago-b99-2026"]
     other = DS["quotation-profile/platts-chicago-b100-2026"]
-    for field in (DCTERMS.source, DS.profileMethodologyVersion, DCTERMS.identifier):
-        graph.set((other, field, graph.value(source, field, any=False)))
+    assert graph.value(source, DCTERMS.source, any=False) == graph.value(other, DCTERMS.source, any=False)
+    assert graph.value(source, DS.profileMethodologyVersion, any=False) == graph.value(
+        other, DS.profileMethodologyVersion, any=False,
+    )
+    graph.set((other, DCTERMS.identifier, graph.value(source, DCTERMS.identifier, any=False)))
     shapes = Graph().parse(MARKET / "market-data-shapes.ttl")
     conforms, report, _ = validate(graph, shacl_graph=shapes)
     assert not conforms

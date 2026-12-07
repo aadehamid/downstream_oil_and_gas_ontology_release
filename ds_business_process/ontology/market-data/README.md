@@ -26,7 +26,7 @@ A composite spread names the contributing series and their decimal weights for e
 
 ## Publisher quotation profiles
 
-Q82 distinguishes Argus's US pipeline crude differentials by assessment, delivery and pricing reference. Q83 distinguishes Chicago biofuel cash assessments by publisher, grade, delivery and the published quotation code where verified. Record a confirmed publisher assessment code as `dcterms:identifier` on the quotation profile. For a given publisher methodology edition, a code identifies one price definition. Use the source's code for the specific quote form, such as daily outright, monthly average or differential. [Argus crude profiles](../../batches/B121-argus-crude-differentials/README.md) · [Chicago biofuel profiles](../../batches/B123-chicago-biofuel-prices/README.md)
+Q82 distinguishes Argus's US pipeline crude differentials by assessment, delivery and pricing reference. Q83 distinguishes Chicago biofuel prices by publisher, grade, delivery, price basis and the published quotation code where verified. Record a confirmed publisher assessment code as `dcterms:identifier` on the quotation profile. For a given publisher methodology edition, a code identifies one price definition. Use the source's code for the specific quote form, such as daily outright, monthly average or differential. [Argus crude profiles](../../batches/B121-argus-crude-differentials/README.md) · [Chicago biofuel profiles](../../batches/B123-chicago-biofuel-prices/README.md)
 
 ## Assessments and issue history
 
