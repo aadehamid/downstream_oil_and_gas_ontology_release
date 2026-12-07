@@ -48,9 +48,25 @@ def test_the_six_physical_prices_replay_with_distinct_publisher_terms(graph):
         concept = DS[f"price/{price}"]
         assert set(graph.objects(concept, SKOS.inScheme)) == {DS.Series}
         assert set(graph.objects(concept, RDF.type)) == {SKOS.Concept, DS.MarketPrice}
-        for predicate in (OWL.sameAs, SKOS.closeMatch, SKOS.exactMatch):
+    assert_no_identity_mappings(graph)
+
+
+def assert_no_identity_mappings(graph):
+    predicates = (OWL.sameAs, SKOS.mappingRelation, SKOS.closeMatch, SKOS.exactMatch,
+                  SKOS.broadMatch, SKOS.narrowMatch, SKOS.relatedMatch,
+                  DCTERMS.replaces, DCTERMS.isReplacedBy)
+    for price in BIODIESEL | ETHANOL:
+        concept = DS[f"price/{price}"]
+        for predicate in predicates:
             assert (concept, predicate, None) not in graph
             assert (None, predicate, concept) not in graph
+
+
+@pytest.mark.parametrize("predicate", (DCTERMS.replaces, SKOS.broadMatch))
+def test_chicago_price_guard_rejects_replacement_or_mapping(graph, predicate):
+    graph.add((DS["price/argus-chicago-b100"], predicate, DS["price/platts-chicago-b100"]))
+    with pytest.raises(AssertionError):
+        assert_no_identity_mappings(graph)
 
 
 @pytest.mark.parametrize("defect", ("swapped ethanol terms", "wrong B99 symbol", "missing credit conditions", "wrong price source"))

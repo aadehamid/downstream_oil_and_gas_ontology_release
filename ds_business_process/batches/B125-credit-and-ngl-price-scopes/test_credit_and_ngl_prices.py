@@ -23,6 +23,8 @@ CREDIT_SCOPE = DS["price/opis-lcfs"]
 PROPANE_SCOPE = DS["price/propane-mt-belvieu-non-tet"]
 CARB = DS["price/carb-lcfs-monthly-transfer-average"]
 DEQ = DS["price/oregon-deq-cfp-monthly-transfer-average"]
+CALIFORNIA_PROGRAM = DS["price/california-lcfs-credit"]
+OREGON_PROGRAM = DS["price/oregon-cfp-credit"]
 OREGON_OPIS = DS["price/opis-oregon-cfp-daily-prompt"]
 CALIFORNIA_OPIS = DS["price/opis-california-lcfs-daily-prompt"]
 NORMAL_BUTANE = DS["price/opis-mont-belvieu-enterprise-normal-butane"]
@@ -42,9 +44,11 @@ def replay(graph):
 
 
 def assert_no_price_identity(graph):
-    prices = (CREDIT_SCOPE, PROPANE_SCOPE, CARB, DEQ, CALIFORNIA_OPIS, OREGON_OPIS, NORMAL_BUTANE, ISOBUTANE)
+    prices = (CREDIT_SCOPE, PROPANE_SCOPE, CARB, DEQ, CALIFORNIA_OPIS, OREGON_OPIS,
+              NORMAL_BUTANE, ISOBUTANE, CALIFORNIA_PROGRAM, OREGON_PROGRAM)
     predicates = (OWL.sameAs, SKOS.mappingRelation, SKOS.exactMatch, SKOS.closeMatch,
-                  SKOS.broadMatch, SKOS.narrowMatch, SKOS.relatedMatch)
+                  SKOS.broadMatch, SKOS.narrowMatch, SKOS.relatedMatch,
+                  DCTERMS.replaces, DCTERMS.isReplacedBy)
     for term in prices:
         for predicate in predicates:
             assert (term, predicate, None) not in graph
@@ -80,6 +84,9 @@ def test_replay_distinguishes_jurisdiction_grade_location_and_method(graph, subj
 
 @pytest.mark.parametrize(("subject", "predicate", "obj"), [
     (DEQ, SKOS.exactMatch, OREGON_OPIS),
+    (DEQ, DCTERMS.replaces, OREGON_OPIS),
+    (URIRef("https://example.org/credit"), DCTERMS.isReplacedBy, CALIFORNIA_PROGRAM),
+    (CALIFORNIA_PROGRAM, SKOS.exactMatch, OREGON_PROGRAM),
     (NORMAL_BUTANE, SKOS.broadMatch, ISOBUTANE),
     (URIRef("https://example.org/butane"), OWL.sameAs, NORMAL_BUTANE),
 ])
