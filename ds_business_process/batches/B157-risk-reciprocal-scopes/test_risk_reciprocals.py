@@ -117,5 +117,9 @@ def test_core_and_migration_outputs_reproduce(tmp_path):
     cli = [arg for flag, path in outputs.items() for arg in (flag, str(path))]
     builder = HERE / "build_candidate.py"
     subprocess.run([sys.executable, str(builder), *cli], check=True)
+    repo = PROJECT.parent
+    prior = "e4a25f5290cc9940b33858d05a9c3124ff3e4caf"
     for flag, path in outputs.items():
-        assert path.read_bytes() == RELEASE_FILES[flag].read_bytes(), path.name
+        archive_path = RELEASE_FILES[flag].relative_to(repo).as_posix()
+        original = subprocess.check_output(["git", "-C", str(repo), "show", f"{prior}:{archive_path}"])
+        assert path.read_bytes() == original, path.name

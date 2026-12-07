@@ -6793,16 +6793,20 @@ Out of scope: Digital planning/execution (DSBP-P-000522, DSBP-P-000570) | digita
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000484> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16852> ;
+    dcterms:source <https://www.gov.uk/government/publications/government-functional-standard-govs-011-communication/government-functional-standard-govs-011-communications>,
+        <https://www.iabc.com/catalyst/article/can-internal-communications-drive-revenue-some-tangible-approaches>,
+        <https://www.intercom.com/blog/sales-enablement-product-launch> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000478> ;
-    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+    skos:changeNote "DSBP-DEC-0278 sources the definition and retains the APQC comparison."@en,
+        "Revised by batch B11 under DSBP-DEC-0082."@en,
         "Revised by batch B14 under DSBP-DEC-0085."@en ;
-    skos:definition "Developing a program to promote the objectives, values, products and services of the company to its employees by treating them as potential customers, in order to extend company client base, increase employee engagement or to foster brand advocacy."@en ;
+    skos:definition "Set the objectives, employee audiences, key messages and channel priorities for communications about the organization’s brands, products and services."@en ;
     skos:editorialNote "1.2's intake review of 2026-09-18, bundled fix. Row was approved in the earlier change pre-intake pass with an empty scope_note and has been the single blocking finding of 1.2's workbook validation script since an earlier change. Only the missing scope_note was added; the approved definition, status, and all other fields are unchanged. Boundaries asserted here are drawn from existing taxonomy siblings and the locked Legal & Corp Comm decision, not from new research. Phase 1 fields remain empty, consistent with this row staying on the PRE_INTAKE_APPROVED allowlist for the later backfill pass."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000484" ;
     skos:prefLabel "Define Internal Marketing Communications Strategy"@en ;
     skos:scopeNote "Covers setting the strategy for communicating brand, offer, and marketing messages to the organization's own employees as an internal audience: audience and channel choice, message and tone direction, and the intended engagement or advocacy outcome. Strategy only. Excludes executing internal communications, owned by Implement Internal Communications (DSBP-P-000539), and excludes campaign-level planning, owned by Marketing Communications Planning (DSBP-P-000529). Excludes external, media, public, investor, and government communications, which the locked Legal & Corp Comm boundary places outside this branch. Excludes employee relations, terms of employment, and HR policy communication."@en ;
-    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/adopted> ;
+    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
     dsbp:taxonomyLevel 5 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000485> a skos:Concept ;
@@ -12168,6 +12172,13 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:title "Oil Workers Reach New Deal"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
+<https://w3id.org/ds-bp/ontology/apqc-mapping-decision/adopted> a skos:Concept ;
+    skos:definition "The APQC element's text was adopted for the concept."@en ;
+    skos:inScheme dsbp:ApqcMappingDecision ;
+    skos:notation "ADOPTED" ;
+    skos:prefLabel "Adopted"@en ;
+    skos:topConceptOf dsbp:ApqcMappingDecision .
+
 <https://w3id.org/ds-bp/ontology/business-domain/it-services> a skos:Concept ;
     dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
@@ -14239,6 +14250,27 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Why Circle K"@en ;
     dsbp:accessDate "2026-12-03"^^xsd:date .
 
+<https://www.gov.uk/government/publications/government-functional-standard-govs-011-communication/government-functional-standard-govs-011-communications> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Version 2.1"@en ;
+    dcterms:issued "2023-11-30"^^xsd:date ;
+    dcterms:publisher "Government Communication Service"@en ;
+    dcterms:title "Government Functional Standard - GovS 011: Communications"@en ;
+    dsbp:accessDate "2026-12-07"^^xsd:date .
+
+<https://www.iabc.com/catalyst/article/can-internal-communications-drive-revenue-some-tangible-approaches> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher article dated 23 September 2025"@en ;
+    dcterms:issued "2025-09-23"^^xsd:date ;
+    dcterms:publisher "International Association of Business Communicators"@en ;
+    dcterms:title "Can Internal Communications Drive Revenue? Some Tangible Approaches"@en ;
+    dsbp:accessDate "2026-12-07"^^xsd:date .
+
+<https://www.intercom.com/blog/sales-enablement-product-launch> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher article dated 9 July 2018"@en ;
+    dcterms:issued "2018-07-09"^^xsd:date ;
+    dcterms:publisher "Intercom"@en ;
+    dcterms:title "Launch to sell – leverage sales enablement to maximize product launches"@en ;
+    dsbp:accessDate "2026-12-07"^^xsd:date .
+
 <https://www.irs.gov/instructions/i7218> a dcterms:BibliographicResource ;
     dcterms:hasVersion "December 2025 revision"@en ;
     dcterms:publisher "Internal Revenue Service"@en ;
@@ -14568,13 +14600,6 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:publisher "Chevron"@en ;
     dcterms:title "Richmond Today"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
-
-<https://w3id.org/ds-bp/ontology/apqc-mapping-decision/adopted> a skos:Concept ;
-    skos:definition "The APQC element's text was adopted for the concept."@en ;
-    skos:inScheme dsbp:ApqcMappingDecision ;
-    skos:notation "ADOPTED" ;
-    skos:prefLabel "Adopted"@en ;
-    skos:topConceptOf dsbp:ApqcMappingDecision .
 
 <https://w3id.org/ds-bp/ontology/business-domain/refining> a skos:Concept ;
     skos:definition "The refining domain."@en ;
