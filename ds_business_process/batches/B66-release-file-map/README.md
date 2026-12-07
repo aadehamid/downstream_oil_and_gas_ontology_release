@@ -14,6 +14,19 @@ The audit reads skill targets from the assembled bundle. The final map reads the
 
 The package inventory also checks the migrated release files against the source commit named by the index. It compares the ontology and shapes with the committed graphs and checks the packaged ontology's identity, dependency pins and JSON-LD. It replays Core staging from committed code. The staging code in the audit checkout must match the code in the indexed source commit. If it differs, run the audit from a checkout of the indexed commit. It rebuilds the collection catalog from the selected package records. A matching file hash alone does not establish that an artifact came from the declared source.
 
+## Pending predecessor files
+
+The predecessor taxonomy graph points to the verified neutral Core package. The predecessor identity and taxonomy reports remain pending until a successor preserves their workbook and version context. The current Core structure report describes the working tree.
+
+Six support files also remain pending. The workspace helper and its test need a rehearsal with neutral configuration. The four source-description, published-figures and facts files need verified successors for their predecessor functions.
+
+- `scripts/rehearsal_workspace.py`
+- `scripts/test_rehearsal_workspace.py`
+- `scripts/epm_source_descriptions.py`
+- `scripts/test_published_figures.py`
+- `scripts/epm_facts.py`
+- `scripts/test_epm_facts.py`
+
 ## Operator guide migration
 
 Compare the root handout and update guide at the frozen predecessor with the workflows below. The working guides cover the preview and local rehearsal. Record their predecessor Markdown and HTML dispositions after the remaining workflows have a verified successor or an approved disposition.

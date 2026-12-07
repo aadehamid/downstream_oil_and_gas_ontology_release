@@ -11,7 +11,7 @@ import sys
 
 import pytest
 from rdflib import Graph, Literal, Namespace, URIRef
-from rdflib.namespace import DCTERMS, RDF, RDFS, SKOS
+from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS
 
 BATCH = Path(__file__).resolve().parent
 sys.path.insert(0, str(BATCH.parent / "B66-release-file-map"))
@@ -126,7 +126,11 @@ def test_historical_step3_taxonomy_has_a_disposition_and_a_current_graph(predece
     by_iri = {row["baseline_iri"]: row for _, _, row in predecessor_processes}
     assert {str(node) for node in old_nodes} <= by_iri.keys()
     core = Graph().parse(PROJECT / "ontology/core/core.ttl")
-    processes = set(core.subjects(SKOS.inScheme, old_scheme))
+    stage = BATCH.parent / "B70-core-release-shapes" / "stage_core.py"
+    released = runpy.run_path(str(stage))["prepare_core"](core)
+    released_scheme, = released.subjects(RDF.type, OWL.Ontology)
+    assert released_scheme == URIRef("https://w3id.org/ds-bp/ontology/modules/core")
+    processes = set(released.subjects(SKOS.inScheme, released_scheme))
     for node in old_nodes:
         row = by_iri[str(node)]
         if row["status"] == "excluded":

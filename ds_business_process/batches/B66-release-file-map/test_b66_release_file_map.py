@@ -695,6 +695,17 @@ def test_release_index_names_are_reserved_for_the_predecessor_release_record(tmp
     assert f"Target is reserved for the predecessor release record: {old} -> {target}" in findings
 
 
+def test_historical_taxonomy_resolves_only_to_packaged_core(tmp_path):
+    path = "business_architecture/ontology/build/output/step3-taxonomy.ttl"
+    target = "releases/core/core.ttl"
+    assert builder.package_alias(row(path, target, kind="rebuilt")) == target
+    for alternative in ("ds_business_process/ontology/core/core.ttl", "releases/party/party.ttl"):
+        with pytest.raises(ValueError, match="Package artifact target does not match"):
+            builder.package_alias(row(path, alternative, kind="rebuilt"))
+    _, _, findings = builder.audit([row(path, target, kind="rebuilt")], {path}, tmp_path, tmp_path, {})
+    assert findings == [f"Missing or unsafe target: {path} -> {target}"]
+
+
 def test_prefixed_package_target_cannot_fall_back_to_a_source_tree_file(tmp_path):
     old = "some-file"
     target = "ds_business_process/releases/core/core.ttl"
